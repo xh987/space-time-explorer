@@ -5,19 +5,11 @@
       <view class="star-burst" v-for="n in 5" :key="n" :class="'star-' + n">⭐</view>
     </view>
 
-    <!-- 自定义导航栏 -->
-    <view class="nav-bar" :style="{ paddingTop: statusBarHeight + 'px', height: (statusBarHeight + 88) + 'px' }">
-      <view class="nav-content">
-        <view class="nav-back" @tap="goHome">
-          <text class="back-icon">←</text>
-        </view>
-        <text class="nav-title">{{ showCardModal ? '获得知识卡片' : '答题结果' }}</text>
-        <view class="nav-placeholder"></view>
-      </view>
-    </view>
+    <!-- 导航栏组件 -->
+    <NavBar :title="showCardModal ? '获得知识卡片' : '答题结果'" @back="goHome" />
 
     <!-- 占位元素，防止内容被导航栏遮挡 -->
-    <view :style="{ height: (statusBarHeight + 88) + 'px' }"></view>
+    <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
     <!-- Boss关卡：获得卡片按钮页面 -->
     <view v-if="isBossLevel && !showCardModal" class="get-card-section">
@@ -131,7 +123,7 @@
       <!-- 得分卡片 -->
       <view class="score-card">
         <text class="score-title">本次得分</text>
-        <text class="score-value">{{ store.score || 0 }}</text>
+        <text class="score-value">{{ safeScore }}</text>
         <view class="score-detail">
           <text>答对 {{ safeCorrectCount }} 题</text>
           <text>答错 {{ safeWrongCount }} 题</text>
@@ -238,27 +230,16 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
-import { typeNames } from '../../utils/questionLoader'
+import { typeNames, parseLevelId } from '../../utils/questionLoader'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
 import { getKnowledgeCard } from '../../utils/knowledgeCards'
+import { getCardIcon } from '../../utils/cardIcons'
+import { useNavBar } from '../../composables/useNavBar'
+import NavBar from '../../components/NavBar.vue'
 
-// 卡片图标映射
-const cardIcons = {
-  '第1课': '🦴', '第2课': '🌾', '第3课': '🏯',
-  '第4课': '👑', '第5课': '⚔️', '第6课': '🗡️',
-  '第7课': '📖', '第8课': '🏺', '第9课': '🏛️',
-  '第10课': '🔥', '第11课': '🛡️', '第12课': '🌊',
-  '第13课': '📜', '第14课': '🐩', '第15课': '🔬',
-  '第16课': '⚔️', '第17课': '🐎', '第18课': '🌸',
-  '第19课': '🏔️', '第20课': '🎨'
-}
-const getCardIcon = (chapter) => cardIcons[chapter] || '📖'
-
-// 获取状态栏高度
-const statusBarHeight = ref(0)
-const systemInfo = uni.getSystemInfoSync()
-statusBarHeight.value = systemInfo.statusBarHeight || 0
+const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
 const showReview = ref(true)
@@ -266,19 +247,32 @@ const newAchievements = ref([])
 const gameMode = ref('random')
 const levelId = ref(null)
 const chapter = ref('')
+const subject = ref('history')
 const showCelebration = ref(false)
 const isBossLevel = ref(false)
 const showCardModal = ref(false)
 const cardViewed = ref(false)
 
+// 从 URL 参数恢复的关键结果数据（防止 store 数据丢失）
+const urlCorrectCount = ref(null)
+const urlTotalQuestions = ref(null)
+const urlScore = ref(null)
+
 const answerRecords = computed(() => store.answers || [])
 
-// 安全获取正确数（防止持久化数据污染）
+// 安全获取正确数：优先使用 URL 参数，回退到 store
 const safeCorrectCount = computed(() => {
+  if (typeof urlCorrectCount.value === 'number' && !isNaN(urlCorrectCount.value)) {
+    return urlCorrectCount.value
+  }
   const c = store.correctCount
   return typeof c === 'number' && !isNaN(c) ? c : 0
 })
+// 安全获取错误数：优先从 URL 参数计算，回退到 store
 const safeWrongCount = computed(() => {
+  if (typeof urlCorrectCount.value === 'number' && typeof urlTotalQuestions.value === 'number') {
+    return Math.max(0, urlTotalQuestions.value - urlCorrectCount.value)
+  }
   const w = store.wrongCount
   return typeof w === 'number' && !isNaN(w) ? w : 0
 })
@@ -316,13 +310,24 @@ const knowledgeCard = computed(() => {
 const earnedExp = computed(() => 10 + safeCorrectCount.value * 10)
 const earnedCoins = computed(() => 5 + safeCorrectCount.value * 5)
 
+// 安全获取得分：优先使用 URL 参数，回退到 store
+const safeScore = computed(() => {
+  if (typeof urlScore.value === 'number' && !isNaN(urlScore.value)) {
+    return urlScore.value
+  }
+  return store.score || 0
+})
+
 const formatUserAnswer = (record) => {
   const q = record.question
   if (!q) return '-'
   if (q.type === 'choice') {
-    const labels = ['A', 'B', 'C', 'D']
+    const labels = ['A', 'B', 'C', 'D', 'E', 'F']
     const idx = record.userAnswer
-    return idx !== null && idx !== undefined ? `${labels[idx]}. ${q.options[idx] || ''}` : '未作答'
+    if (idx !== null && idx !== undefined && idx < labels.length) {
+      return `${labels[idx]}. ${q.options[idx] || ''}`
+    }
+    return '未作答'
   } else if (q.type === 'fill') {
     return record.userAnswer || '未作答'
   } else if (q.type === 'judge') {
@@ -334,7 +339,10 @@ const formatUserAnswer = (record) => {
 const formatCorrectAnswer = (question) => {
   if (!question) return '-'
   if (question.type === 'choice') {
-    const labels = ['A', 'B', 'C', 'D']
+    const labels = ['A', 'B', 'C', 'D', 'E', 'F']
+    if (question.answer >= labels.length) {
+      return String(question.answer)
+    }
     return `${labels[question.answer]}. ${question.options[question.answer] || ''}`
   } else if (question.type === 'fill') {
     return Array.isArray(question.answer) ? question.answer.join(' / ') : String(question.answer)
@@ -344,28 +352,34 @@ const formatCorrectAnswer = (question) => {
   return '-'
 }
 
-onMounted(() => {
-  // 获取页面参数 - 兼容小程序多种获取方式
-  let options = {}
-  try {
-    const pages = getCurrentPages()
-    const currentPage = pages[pages.length - 1]
-    options = currentPage.$page?.options || currentPage.options || {}
-    // 如果 options 为空，尝试从 $route 或 query 获取
-    if (!options.mode && currentPage.$route?.query) {
-      options = currentPage.$route.query
-    }
-  } catch (e) {
-    console.warn('[Result] Failed to get page options:', e)
-  }
+onLoad((options) => {
+  gameMode.value = options?.mode || 'random'
+  levelId.value = options?.levelId || null
+  chapter.value = decodeURIComponent(options?.chapter || '')
+  subject.value = options?.subject || 'history'
+  isBossLevel.value = options?.isBoss === '1'
 
-  gameMode.value = options.mode || 'random'
-  levelId.value = options.levelId || null
-  chapter.value = decodeURIComponent(options.chapter || '')
-  isBossLevel.value = options.isBoss === '1'
+  // 优先从 URL 参数恢复关键结果数据
+  const parsedCorrect = parseInt(options?.correct)
+  const parsedTotal = parseInt(options?.total)
+  const parsedScore = parseInt(options?.score)
+  if (!isNaN(parsedCorrect)) urlCorrectCount.value = parsedCorrect
+  if (!isNaN(parsedTotal)) urlTotalQuestions.value = parsedTotal
+  if (!isNaN(parsedScore)) urlScore.value = parsedScore
 
   console.log('[Result] Page params:', { mode: gameMode.value, levelId: levelId.value, chapter: chapter.value, isBoss: isBossLevel.value })
   console.log('[Result] Knowledge card:', knowledgeCard.value)
+
+  // 检查答题数据是否有效，防止时序问题导致 earnedExp 计算异常
+  // 如果 URL 参数提供了基本结果数据，则允许继续显示结果（即使 store 已丢失）
+  const hasUrlData = typeof urlCorrectCount.value === 'number' && typeof urlTotalQuestions.value === 'number'
+  if (store.answers.length === 0 && !hasUrlData) {
+    uni.showToast({ title: '数据已过期', icon: 'none', duration: 2000 })
+    setTimeout(() => {
+      uni.switchTab({ url: '/pages/index/index' })
+    }, 1500)
+    return
+  }
 
   const leveledUp = store.addExp(earnedExp.value)
   store.addCoins(earnedCoins.value)
@@ -419,6 +433,14 @@ const updateGameStats = () => {
     store.perfectAccuracyRounds = (store.perfectAccuracyRounds || 0) + 1
   }
 
+  // 快速答题统计：答题数量 >= 10 且总用时 <= 120秒（2分钟）
+  if (store.answers.length >= 10) {
+    const totalTime = store.answers.reduce((sum, a) => sum + (a.timeSpent || 0), 0)
+    if (totalTime <= 120) {
+      store.fastRounds = (store.fastRounds || 0) + 1
+    }
+  }
+
   const ch = chapter.value
   if (ch && !store.completedChapters.includes(ch)) {
     store.completedChapters.push(ch)
@@ -440,6 +462,9 @@ const checkNewAchievements = () => {
   }
 }
 
+// 注意：成就检查仅在结果页触发。如果用户中途退出（不进入结果页），
+// 成就会在下次进入结果页时触发（因为成就基于累计数据），所以实际上不会丢失。
+
 // 显示知识卡片
 const showKnowledgeCard = () => {
   showCardModal.value = true
@@ -450,13 +475,46 @@ const closeCardModal = () => {
   showCardModal.value = false
 }
 
+// 构建返回地图页的URL
+const getMapUrl = (highlightId) => {
+  const params = []
+  params.push('subject=' + subject.value)
+
+  // 根据关卡ID解析章节号，判断册别
+  // 七上: 1-20, 七下: 21-40, 八上: 41-60, 八下: 61-80
+  let volume = 'upper'
+  if (highlightId) {
+    const parsed = parseLevelId(highlightId)
+    const chapter = parsed.chapter
+    if (chapter >= 61) {
+      volume = 'grade8b'  // 八年级下册
+    } else if (chapter >= 41) {
+      volume = 'grade8a'  // 八年级上册
+    } else if (chapter >= 21) {
+      volume = 'lower'    // 七年级下册
+    } else {
+      volume = 'upper'    // 七年级上册
+    }
+  } else {
+    // 非关卡模式时，根据当前 subject 推断默认册别
+    if (subject.value === 'morality') {
+      volume = 'upper'
+    } else {
+      volume = 'upper'
+    }
+  }
+  params.push('volume=' + volume)
+  params.push('highlight=' + highlightId)
+  return '/pages/adventure-map/adventure-map?' + params.join('&')
+}
+
 // 保存卡片并继续 - Boss关卡收下卡片后直接跳转地图
 const saveCardAndContinue = () => {
   showCardModal.value = false
   if (gameMode.value === 'level' && levelId.value) {
     const completedLevelId = levelId.value
     store.resetGame()
-    uni.redirectTo({ url: '/pages/adventure-map/adventure-map?highlight=' + completedLevelId })
+    uni.redirectTo({ url: getMapUrl(completedLevelId) })
   } else {
     cardViewed.value = true
     uni.showToast({ title: '卡片已收录', icon: 'success', duration: 1500 })
@@ -475,7 +533,7 @@ const skipCardAndContinue = () => {
   if (gameMode.value === 'level' && levelId.value) {
     const completedLevelId = levelId.value
     store.resetGame()
-    uni.redirectTo({ url: '/pages/adventure-map/adventure-map?highlight=' + completedLevelId })
+    uni.redirectTo({ url: getMapUrl(completedLevelId) })
   } else {
     cardViewed.value = true
   }
@@ -486,24 +544,29 @@ const playAgain = () => {
     const completedLevelId = levelId.value
     // 先跳转再重置数据，避免当前页面显示空白
     uni.redirectTo({
-      url: '/pages/adventure-map/adventure-map?highlight=' + completedLevelId,
+      url: getMapUrl(completedLevelId),
       success: () => { store.resetGame() },
-      fail: () => { store.resetGame() }
+      fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
     })
     return
   }
+  const params = new URLSearchParams()
+  params.append('mode', gameMode.value)
+  params.append('count', String(store.questionCount || 10))
+  params.append('unlockedOnly', '1')
+  params.append('subject', subject.value)
   uni.redirectTo({
-    url: '/pages/game/game?mode=' + gameMode.value + '&count=' + (store.questionCount || 10) + '&unlockedOnly=1',
+    url: '/pages/game/game?' + params.toString(),
     success: () => { store.resetGame() },
-    fail: () => { store.resetGame() }
+    fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
   })
 }
 
 const reviewWrong = () => {
   uni.redirectTo({
-    url: '/pages/game/game?mode=wrong',
+    url: '/pages/game/game?mode=wrong&subject=' + encodeURIComponent(subject.value),
     success: () => { store.resetGame() },
-    fail: () => { store.resetGame() }
+    fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
   })
 }
 
@@ -511,38 +574,13 @@ const goHome = () => {
   uni.switchTab({
     url: '/pages/index/index',
     success: () => { store.resetGame() },
-    fail: () => { store.resetGame() }
+    fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
   })
 }
 </script>
 
 <style scoped>
 .result-page { min-height: 100vh; background: #f5f5f5; }
-.nav-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  z-index: 100;
-  box-sizing: border-box;
-}
-.nav-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 32rpx;
-  padding-right: 32rpx;
-}
-.nav-back { width: 60px; }
-.back-icon { font-size: 36px; color: #333; font-weight: bold; }
-.nav-title { font-size: 17px; font-weight: bold; color: #333; }
-.nav-placeholder { width: 60px; }
 
 /* Boss关卡获得卡片页面 */
 .get-card-section {

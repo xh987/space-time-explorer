@@ -3,6 +3,12 @@ node_modules/
 
 # Build output
 dist/
+unpackage/
+
+# Secrets & signing
+*.keystore
+*证书*.txt
+证书备份/
 
 # IDE
 .vscode/

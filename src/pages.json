@@ -64,6 +64,41 @@
         "navigationBarTitleText": "事件详情",
         "navigationStyle": "custom"
       }
+    },
+    {
+      "path": "pages/geo-explore/geo-explore",
+      "style": {
+        "navigationBarTitleText": "地理探索图谱",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/book-select/book-select",
+      "style": {
+        "navigationBarTitleText": "知识词书",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/book-home/book-home",
+      "style": {
+        "navigationBarTitleText": "词书学习",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/book-study/book-study",
+      "style": {
+        "navigationBarTitleText": "词书学习",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/book-rank/book-rank",
+      "style": {
+        "navigationBarTitleText": "学习排行榜",
+        "navigationStyle": "custom"
+      }
     }
   ],
   "globalStyle": {
@@ -74,27 +109,21 @@
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#667eea",
+    "selectedColor": "#2563EB",
     "borderStyle": "black",
     "backgroundColor": "#ffffff",
     "list": [
       {
         "pagePath": "pages/index/index",
+        "text": "首页",
         "iconPath": "static/images/home.png",
-        "selectedIconPath": "static/images/home-active.png",
-        "text": "首页"
-      },
-      {
-        "pagePath": "pages/timeline/timeline",
-        "iconPath": "static/images/timeline.png",
-        "selectedIconPath": "static/images/timeline-active.png",
-        "text": "时间轴"
+        "selectedIconPath": "static/images/home-active.png"
       },
       {
         "pagePath": "pages/profile/profile",
+        "text": "我的",
         "iconPath": "static/images/profile.png",
-        "selectedIconPath": "static/images/profile-active.png",
-        "text": "我的"
+        "selectedIconPath": "static/images/profile-active.png"
       }
     ]
   }

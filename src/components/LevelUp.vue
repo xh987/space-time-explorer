@@ -1,5 +1,6 @@
+<!-- 升级弹窗组件 - 当前预留，供未来等级提升弹窗使用 -->
 <template>
-  <view class="level-up-overlay" v-if="visible">
+  <view class="level-up-overlay" v-if="visible" :style="{ zIndex: Z_INDEX.LEVEL_UP }">
     <view class="level-up-bg" @tap="close">
       <view class="level-up-card" @tap.stop>
         <view class="sparkle-container">
@@ -25,11 +26,11 @@
 
 <script setup>
 import { computed } from 'vue'
+import { Z_INDEX } from '../utils/constants'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
   newLevel: { type: Number, default: 1 },
-  oldLevel: { type: Number, default: 1 },
   coinsReward: { type: Number, default: 0 }
 })
 
@@ -48,7 +49,7 @@ const close = () => { emit('close') }
 </script>
 
 <style scoped>
-.level-up-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; }
+.level-up-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; }
 .level-up-bg {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(0,0,0,0.8);

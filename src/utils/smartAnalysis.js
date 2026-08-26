@@ -6,6 +6,39 @@
 import { chapterNames, unitGroups } from './questionLoader'
 
 /**
+ * 按章节统计答题数据（公共函数）
+ * 支持两种数据格式：
+ *   1. answers 格式：{ question: { tags: [...] }, isCorrect }
+ *   2. answerHistory 格式：{ chapter: '第X课...', isCorrect }
+ * @param {Array} answers - 答题记录
+ * @returns {Object} { [chapterTag]: { tag, total, correct, wrong } }
+ */
+function getChapterStats(answers) {
+  const stats = {}
+  answers.forEach(record => {
+    // 优先从 question.tags 提取章节标签，回退到 chapter 字段
+    let chapterTag
+    if (record.question?.tags) {
+      chapterTag = record.question.tags.find(t => t.startsWith('第') && t.includes('课'))
+    } else if (record.chapter) {
+      chapterTag = record.chapter
+    }
+    if (!chapterTag) return
+
+    if (!stats[chapterTag]) {
+      stats[chapterTag] = { tag: chapterTag, total: 0, correct: 0, wrong: 0 }
+    }
+    stats[chapterTag].total++
+    if (record.isCorrect) {
+      stats[chapterTag].correct++
+    } else {
+      stats[chapterTag].wrong++
+    }
+  })
+  return stats
+}
+
+/**
  * 分析薄弱章节
  * @param {Array} answers - 答题记录
  * @returns {Array} 薄弱章节列表（按错误率排序）
@@ -13,33 +46,7 @@ import { chapterNames, unitGroups } from './questionLoader'
 export function analyzeWeakChapters(answers = []) {
   if (answers.length === 0) return []
 
-  // 按章节统计
-  const chapterStats = {}
-
-  answers.forEach(record => {
-    if (!record.question) return
-
-    // 获取章节标签
-    const chapterTag = record.question.tags?.find(t => t.startsWith('第') && t.includes('课'))
-    if (!chapterTag) return
-
-    if (!chapterStats[chapterTag]) {
-      chapterStats[chapterTag] = {
-        tag: chapterTag,
-        total: 0,
-        correct: 0,
-        wrong: 0,
-        accuracy: 0
-      }
-    }
-
-    chapterStats[chapterTag].total++
-    if (record.isCorrect) {
-      chapterStats[chapterTag].correct++
-    } else {
-      chapterStats[chapterTag].wrong++
-    }
-  })
+  const chapterStats = getChapterStats(answers)
 
   // 计算正确率并筛选（至少答过3题才统计）
   const result = Object.values(chapterStats)
@@ -90,7 +97,8 @@ export function analyzeWeakPoints(wrongQuestions = []) {
  * @returns {Object} 推荐内容
  */
 export function generateRecommendations(store) {
-  const answers = store.answers || []
+  // 使用 answerHistory（全部历史答题记录）而非 answers（仅当前轮次）
+  const answers = store.answerHistory || []
   const wrongQuestions = store.wrongQuestions || []
 
   const recommendations = {
@@ -136,32 +144,40 @@ export function generateRecommendations(store) {
  * @returns {Object} 各单元进度
  */
 export function calculateProgress(answers = []) {
+  // 先构建 chapter -> { correct, total } 的 Map，避免嵌套循环
+  const chapterMap = {}
+  answers.forEach(a => {
+    if (!a.question?.tags) return
+    a.question.tags.forEach(tag => {
+      if (!chapterMap[tag]) chapterMap[tag] = { total: 0, correct: 0 }
+      chapterMap[tag].total++
+      if (a.isCorrect) chapterMap[tag].correct++
+    })
+  })
+
   const progress = {}
 
   unitGroups.forEach(unit => {
-    const unitAnswers = answers.filter(a => {
-      if (!a.question?.tags) return false
-      return a.question.tags.some(tag => unit.chapters.includes(tag))
+    // 汇总单元下所有章节数据
+    let total = 0
+    let correct = 0
+    const chapters = unit.chapters.map(ch => {
+      const chData = chapterMap[ch] || { total: 0, correct: 0 }
+      total += chData.total
+      correct += chData.correct
+      return {
+        tag: ch,
+        name: chapterNames[ch],
+        total: chData.total,
+        correct: chData.correct
+      }
     })
-
-    const total = unitAnswers.length
-    const correct = unitAnswers.filter(a => a.isCorrect).length
 
     progress[unit.name] = {
       total,
       correct,
       accuracy: total > 0 ? Math.round((correct / total) * 100) : 0,
-      chapters: unit.chapters.map(ch => {
-        const chAnswers = answers.filter(a =>
-          a.question?.tags?.includes(ch)
-        )
-        return {
-          tag: ch,
-          name: chapterNames[ch],
-          total: chAnswers.length,
-          correct: chAnswers.filter(a => a.isCorrect).length
-        }
-      })
+      chapters
     }
   })
 
@@ -248,19 +264,7 @@ export function analyzeKnowledgeMastery(answers = []) {
     weak: []       // <50%
   }
 
-  const chapterStats = {}
-
-  answers.forEach(record => {
-    if (!record.question) return
-    const chapterTag = record.question.tags?.find(t => t.startsWith('第') && t.includes('课'))
-    if (!chapterTag) return
-
-    if (!chapterStats[chapterTag]) {
-      chapterStats[chapterTag] = { tag: chapterTag, total: 0, correct: 0 }
-    }
-    chapterStats[chapterTag].total++
-    if (record.isCorrect) chapterStats[chapterTag].correct++
-  })
+  const chapterStats = getChapterStats(answers)
 
   Object.values(chapterStats).forEach(stat => {
     if (stat.total < 3) return // 至少3题才统计

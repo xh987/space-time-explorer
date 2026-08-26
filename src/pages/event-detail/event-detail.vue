@@ -1,18 +1,10 @@
 <template>
   <view class="event-detail-page">
-    <!-- 顶部导航 -->
-    <view class="nav-bar" :style="{ background: event?.color || '#667eea', paddingTop: statusBarHeight + 'px', height: (statusBarHeight + 88) + 'px' }">
-      <view class="nav-content">
-        <view class="nav-back" @tap="goBack">
-          <text class="back-icon">←</text>
-        </view>
-        <text class="nav-title">{{ event?.title || '事件详情' }}</text>
-        <view class="nav-placeholder"></view>
-      </view>
-    </view>
+    <!-- 导航栏组件 -->
+    <NavBar :title="event?.title || '事件详情'" :bgColor="event?.color || '#667eea'" textColor="white" @back="goBack" />
 
     <!-- 占位元素，防止内容被导航栏遮挡 -->
-    <view :style="{ height: (statusBarHeight + 88) + 'px' }"></view>
+    <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
     <scroll-view v-if="event" class="detail-scroll" scroll-y>
       <view class="detail-content">
@@ -142,11 +134,10 @@
 import { computed, ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { getEventById } from '../../utils/timelineData'
+import { useNavBar } from '../../composables/useNavBar'
+import NavBar from '../../components/NavBar.vue'
 
-// 获取状态栏高度
-const statusBarHeight = ref(0)
-const systemInfo = uni.getSystemInfoSync()
-statusBarHeight.value = systemInfo.statusBarHeight || 0
+const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const eventId = ref('')
 
@@ -181,58 +172,6 @@ const goBack = () => {
 .event-detail-page {
   min-height: 100vh;
   background: #f5f7fa;
-}
-
-/* 顶部导航栏 */
-.nav-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  box-sizing: border-box;
-}
-
-.nav-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 32rpx;
-  padding-right: 32rpx;
-}
-
-.nav-back {
-  width: 80rpx;
-  height: 80rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.back-icon {
-  font-size: 40rpx;
-  color: white;
-}
-
-.nav-title {
-  font-size: 34rpx;
-  font-weight: bold;
-  color: white;
-  flex: 1;
-  text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  margin: 0 16rpx;
-}
-
-.nav-placeholder {
-  width: 80rpx;
 }
 
 /* 滚动区域 */

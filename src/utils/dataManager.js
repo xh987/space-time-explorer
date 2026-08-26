@@ -1,0 +1,459 @@
+/**
+ * 数据管理器 - APP端核心数据存储与管理
+ * 负责：数据分层存储、版本管理、迁移、备份导出
+ */
+
+import { storage } from './cloudbase'
+
+// ==================== 常量定义 ====================
+
+const STORAGE_KEYS = {
+  META: 'ste_meta',
+  USER: 'ste_user_profile',
+  STUDY: 'ste_study_records',
+  GAME: 'ste_game_data',
+  SETTINGS: 'ste_app_settings'
+}
+
+const CURRENT_DATA_VERSION = 3
+
+// 词书内容版本映射（每次更新词书时修改）
+const BOOK_CONTENT_VERSIONS = {
+  'history-7a': '1.0.0',
+  'history-7b': '1.0.0',
+  'history-8a': '1.0.0',
+  'history-8b': '1.0.0',
+  'morality-7a': '1.0.0',
+  'morality-7b': '1.0.0',
+  'geography-7a': '1.0.0',
+  'geography-7b': '1.0.0',
+  'geography-8a': '1.0.0',
+  'geography-8b': '1.0.0'
+}
+
+// ==================== 数据迁移 ====================
+
+const migrations = {
+  // v1 -> v2: 从旧存储结构迁移
+  1: (data) => {
+    const result = { ...data }
+    // 旧数据没有分层，需要按类型归类
+    if (result.wrongQuestions || result.achievements) {
+      result._migratedFromV1 = true
+    }
+    return result
+  },
+  // v2 -> v3: 增加词书版本管理
+  2: (data) => {
+    const result = { ...data }
+    // 为已有词书学习记录添加版本号
+    if (result.bookPlans) {
+      for (const bookId of Object.keys(result.bookPlans)) {
+        if (!result.bookPlans[bookId].contentVersion) {
+          result.bookPlans[bookId].contentVersion = BOOK_CONTENT_VERSIONS[bookId] || '1.0.0'
+        }
+      }
+    }
+    if (result.bookStudyRecords) {
+      for (const record of result.bookStudyRecords) {
+        if (!record.contentVersion) {
+          record.contentVersion = BOOK_CONTENT_VERSIONS[record.bookId] || '1.0.0'
+        }
+      }
+    }
+    return result
+  }
+}
+
+/**
+ * 执行数据迁移
+ */
+function migrateData(data, fromVersion) {
+  let result = { ...data }
+  for (let v = fromVersion; v < CURRENT_DATA_VERSION; v++) {
+    const migration = migrations[v]
+    if (migration) {
+      try {
+        result = migration(result)
+        console.log(`[DataManager] Migrated data from v${v} to v${v + 1}`)
+      } catch (e) {
+        console.error(`[DataManager] Migration failed v${v} -> v${v + 1}:`, e)
+      }
+    }
+  }
+  result._dataVersion = CURRENT_DATA_VERSION
+  return result
+}
+
+// ==================== 元数据管理 ====================
+
+/**
+ * 获取/初始化元数据
+ */
+function getMeta() {
+  try {
+    const raw = storage.getItem(STORAGE_KEYS.META)
+    if (raw) {
+      const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+      return {
+        dataVersion: parsed.dataVersion || 1,
+        createdAt: parsed.createdAt || Date.now(),
+        lastBackupAt: parsed.lastBackupAt || null,
+        bookVersions: parsed.bookVersions || {},
+        appVersion: parsed.appVersion || '1.0.0'
+      }
+    }
+  } catch (e) {
+    console.warn('[DataManager] Failed to load meta:', e)
+  }
+  // 初始化新元数据
+  const meta = {
+    dataVersion: CURRENT_DATA_VERSION,
+    createdAt: Date.now(),
+    lastBackupAt: null,
+    bookVersions: { ...BOOK_CONTENT_VERSIONS },
+    appVersion: '1.0.0'
+  }
+  saveMeta(meta)
+  return meta
+}
+
+function saveMeta(meta) {
+  storage.setItem(STORAGE_KEYS.META, JSON.stringify(meta))
+}
+
+// ==================== 分层数据加载/保存 ====================
+
+/**
+ * 加载指定层级的数据
+ */
+function loadLayer(key, defaultValue = {}) {
+  try {
+    const raw = storage.getItem(key)
+    if (raw) {
+      const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+      const version = parsed._dataVersion || 1
+      if (version < CURRENT_DATA_VERSION) {
+        return migrateData(parsed, version)
+      }
+      // 删除内部字段后返回
+      const { _dataVersion, _updatedAt, ...data } = parsed
+      return data
+    }
+  } catch (e) {
+    console.warn(`[DataManager] Failed to load ${key}:`, e)
+  }
+  return defaultValue
+}
+
+/**
+ * 保存指定层级的数据
+ */
+function saveLayer(key, data) {
+  const toSave = {
+    ...data,
+    _dataVersion: CURRENT_DATA_VERSION,
+    _updatedAt: Date.now()
+  }
+  storage.setItem(key, JSON.stringify(toSave))
+}
+
+// ==================== 词书版本管理 ====================
+
+/**
+ * 检查词书是否有更新
+ * @param {string} bookId - 词书ID
+ * @returns {boolean} 是否有更新
+ */
+export function checkBookUpdate(bookId) {
+  const meta = getMeta()
+  const currentVersion = BOOK_CONTENT_VERSIONS[bookId]
+  const savedVersion = meta.bookVersions[bookId]
+  return currentVersion !== savedVersion
+}
+
+/**
+ * 更新词书版本记录
+ * @param {string} bookId - 词书ID
+ */
+export function updateBookVersion(bookId) {
+  const meta = getMeta()
+  meta.bookVersions[bookId] = BOOK_CONTENT_VERSIONS[bookId]
+  saveMeta(meta)
+}
+
+/**
+ * 获取所有有更新的词书
+ */
+export function getUpdatedBooks() {
+  const meta = getMeta()
+  const updated = []
+  for (const [bookId, currentVersion] of Object.entries(BOOK_CONTENT_VERSIONS)) {
+    if (meta.bookVersions[bookId] !== currentVersion) {
+      updated.push({ bookId, fromVersion: meta.bookVersions[bookId], toVersion: currentVersion })
+    }
+  }
+  return updated
+}
+
+/**
+ * 合并词书学习记录（处理词书更新后的数据迁移）
+ * @param {Array} oldRecords - 旧学习记录
+ * @param {Array} newPoints - 新词书的所有知识点
+ * @param {string} bookId - 词书ID
+ */
+export function mergeBookRecords(oldRecords, newPoints, bookId) {
+  const newPointIds = new Set(newPoints.map(p => p.id))
+  const recordMap = new Map()
+
+  // 保留仍然存在的知识点的学习记录
+  for (const record of oldRecords) {
+    if (newPointIds.has(record.pointId)) {
+      recordMap.set(record.pointId, {
+        ...record,
+        contentVersion: BOOK_CONTENT_VERSIONS[bookId] || '1.0.0'
+      })
+    }
+  }
+
+  // 为新增知识点创建初始记录
+  for (const point of newPoints) {
+    if (!recordMap.has(point.id)) {
+      recordMap.set(point.id, {
+        pointId: point.id,
+        bookId: bookId,
+        status: 'new', // new, learning, review, mastered
+        reviewCount: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        lastReviewDate: null,
+        nextReviewDate: null,
+        contentVersion: BOOK_CONTENT_VERSIONS[bookId] || '1.0.0',
+        addedAt: Date.now()
+      })
+    }
+  }
+
+  return Array.from(recordMap.values())
+}
+
+// ==================== 数据备份/导出 ====================
+
+/**
+ * 导出所有数据为 JSON 对象
+ */
+export function exportAllData() {
+  const meta = getMeta()
+  const exportData = {
+    exportVersion: '1.0',
+    exportTime: Date.now(),
+    appVersion: meta.appVersion,
+    dataVersion: CURRENT_DATA_VERSION,
+    user: loadLayer(STORAGE_KEYS.USER, {}),
+    study: loadLayer(STORAGE_KEYS.STUDY, {}),
+    game: loadLayer(STORAGE_KEYS.GAME, {}),
+    settings: loadLayer(STORAGE_KEYS.SETTINGS, {})
+  }
+  return exportData
+}
+
+/**
+ * 导出数据为文件（APP端保存到本地）
+ */
+export function exportToFile() {
+  const data = exportAllData()
+  const jsonStr = JSON.stringify(data, null, 2)
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
+  const fileName = `时空探险家备份_${timestamp}.json`
+
+  // #ifdef APP-PLUS
+  // APP端保存到下载目录
+  const fs = uni.getFileSystemManager()
+  const filePath = `${uni.env.USER_DATA_PATH}/${fileName}`
+  try {
+    fs.writeFileSync(filePath, jsonStr, 'utf8')
+    return { success: true, filePath, fileName, size: jsonStr.length }
+  } catch (e) {
+    return { success: false, error: e.message }
+  }
+  // #endif
+
+  // #ifdef H5
+  // H5端下载文件
+  const blob = new Blob([jsonStr], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  a.click()
+  URL.revokeObjectURL(url)
+  return { success: true, fileName }
+  // #endif
+
+  return { success: false, error: '当前平台不支持文件导出' }
+}
+
+/**
+ * 从 JSON 对象导入数据
+ * @param {Object} data - 导入的数据
+ * @param {Object} options - 选项 { merge: boolean }
+ */
+export function importFromData(data, options = {}) {
+  if (!data || typeof data !== 'object') {
+    return { success: false, error: '数据格式无效' }
+  }
+
+  try {
+    // 数据版本检查
+    const importVersion = data.dataVersion || 1
+    if (importVersion > CURRENT_DATA_VERSION) {
+      return { success: false, error: '备份数据版本高于当前应用，请升级应用后导入' }
+    }
+
+    if (options.merge) {
+      // 合并模式：保留本地数据，导入数据补充
+      return mergeImportData(data)
+    } else {
+      // 覆盖模式：完全替换
+      if (data.user) saveLayer(STORAGE_KEYS.USER, data.user)
+      if (data.study) saveLayer(STORAGE_KEYS.STUDY, data.study)
+      if (data.game) saveLayer(STORAGE_KEYS.GAME, data.game)
+      if (data.settings) saveLayer(STORAGE_KEYS.SETTINGS, data.settings)
+    }
+
+    // 更新元数据
+    const meta = getMeta()
+    meta.lastBackupAt = Date.now()
+    saveMeta(meta)
+
+    return { success: true, message: '数据导入成功' }
+  } catch (e) {
+    return { success: false, error: e.message }
+  }
+}
+
+/**
+ * 合并导入数据（取较新的数据）
+ */
+function mergeImportData(importData) {
+  const layers = [
+    { key: STORAGE_KEYS.USER, data: importData.user },
+    { key: STORAGE_KEYS.STUDY, data: importData.study },
+    { key: STORAGE_KEYS.GAME, data: importData.game },
+    { key: STORAGE_KEYS.SETTINGS, data: importData.settings }
+  ]
+
+  for (const { key, data } of layers) {
+    if (!data) continue
+    const local = loadLayer(key, {})
+    const merged = { ...local, ...data }
+    // 对于数组类型的数据，取并集
+    for (const [k, v] of Object.entries(data)) {
+      if (Array.isArray(v) && Array.isArray(local[k])) {
+        // 根据类型选择合并策略
+        if (k === 'wrongQuestions' || k === 'bookStudyRecords') {
+          // 按ID去重合并
+          const map = new Map()
+          for (const item of [...local[k], ...v]) {
+            const id = item.id || item.pointId
+            if (id) {
+              const existing = map.get(id)
+              if (!existing || (item.lastUpdated || 0) > (existing.lastUpdated || 0)) {
+                map.set(id, item)
+              }
+            }
+          }
+          merged[k] = Array.from(map.values())
+        } else if (k === 'answerHistory') {
+          // 按时间合并，取最新的
+          const all = [...local[k], ...v]
+          all.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          const seen = new Set()
+          merged[k] = []
+          for (const item of all) {
+            const key = item.id || `${item.questionId}_${item.timestamp}`
+            if (!seen.has(key)) {
+              seen.add(key)
+              merged[k].push(item)
+            }
+          }
+        } else {
+          // 简单取并集
+          merged[k] = [...new Set([...local[k], ...v])]
+        }
+      }
+    }
+    saveLayer(key, merged)
+  }
+
+  return { success: true, message: '数据合并成功' }
+}
+
+// ==================== 数据清理 ====================
+
+/**
+ * 清理过期数据
+ * @param {number} maxAgeDays - 最大保留天数
+ */
+export function cleanupOldData(maxAgeDays = 365) {
+  const cutoff = Date.now() - maxAgeDays * 24 * 60 * 60 * 1000
+  const game = loadLayer(STORAGE_KEYS.GAME, {})
+
+  // 清理旧答题历史
+  if (game.answerHistory) {
+    const before = game.answerHistory.length
+    game.answerHistory = game.answerHistory.filter(h => (h.timestamp || 0) > cutoff)
+    console.log(`[DataManager] Cleaned answer history: ${before} -> ${game.answerHistory.length}`)
+  }
+
+  // 清理旧错题（已掌握的）
+  if (game.wrongQuestions) {
+    const before = game.wrongQuestions.length
+    game.wrongQuestions = game.wrongQuestions.filter(q => {
+      // 保留最近答错的，或wrongCount > 0的
+      return (q.wrongCount || 0) > 0 || (q.lastWrongTime || 0) > cutoff
+    })
+    console.log(`[DataManager] Cleaned wrong questions: ${before} -> ${game.wrongQuestions.length}`)
+  }
+
+  saveLayer(STORAGE_KEYS.GAME, game)
+}
+
+// ==================== 导出 API ====================
+
+export const dataManager = {
+  // 元数据
+  getMeta,
+  saveMeta,
+
+  // 分层数据
+  loadUser: () => loadLayer(STORAGE_KEYS.USER, {}),
+  saveUser: (data) => saveLayer(STORAGE_KEYS.USER, data),
+  loadStudy: () => loadLayer(STORAGE_KEYS.STUDY, {}),
+  saveStudy: (data) => saveLayer(STORAGE_KEYS.STUDY, data),
+  loadGame: () => loadLayer(STORAGE_KEYS.GAME, {}),
+  saveGame: (data) => saveLayer(STORAGE_KEYS.GAME, data),
+  loadSettings: () => loadLayer(STORAGE_KEYS.SETTINGS, {}),
+  saveSettings: (data) => saveLayer(STORAGE_KEYS.SETTINGS, data),
+
+  // 词书版本
+  checkBookUpdate,
+  updateBookVersion,
+  getUpdatedBooks,
+  mergeBookRecords,
+
+  // 备份导出
+  exportAllData,
+  exportToFile,
+  importFromData,
+
+  // 清理
+  cleanupOldData,
+
+  // 常量
+  CURRENT_DATA_VERSION,
+  STORAGE_KEYS,
+  BOOK_CONTENT_VERSIONS
+}
+
+export default dataManager

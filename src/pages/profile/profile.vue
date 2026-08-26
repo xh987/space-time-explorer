@@ -3,48 +3,20 @@
     <!-- 用户信息卡片 -->
     <view class="user-card">
       <view class="avatar-section">
-        <image
-          v-if="wxAvatarUrl"
-          class="avatar-img"
-          :src="wxAvatarUrl"
-          mode="aspectFill"
-        />
-        <text v-else class="avatar-icon">👤</text>
+        <text class="avatar-icon">👤</text>
       </view>
-      <text class="user-name">{{ wxNickname }}</text>
+      <text class="user-name">{{ store.user.nickname }}</text>
       <text class="user-level">Lv.{{ store.user.level }} 时空学徒</text>
       <view class="exp-section">
         <view class="exp-bar">
           <view class="exp-fill" :style="{ width: expPercent + '%' }"></view>
         </view>
-        <text class="exp-text">{{ store.user.exp % 100 }} / 100 EXP</text>
+        <text class="exp-text">{{ store.user.exp - store.expAtCurrentLevel(store.user.level) }} / {{ store.expNeededForNextLevel(store.user.level) }} EXP</text>
       </view>
-      <!-- 微信登录状态 -->
-      <view class="login-status">
-        <text v-if="isLoggedIn" class="login-badge logged-in">
-          <text class="badge-dot">🟢</text> 已登录
-        </text>
-        <text v-else class="login-badge not-logged">
-          <text class="badge-dot">⚪</text> 未登录
-        </text>
-      </view>
-      <!-- 微信登录/退出按钮 -->
-      <view class="login-actions">
-        <view
-          v-if="!isLoggedIn"
-          class="wx-login-btn"
-          @click="handleWxLogin"
-        >
-          <text class="wx-icon">💬</text>
-          <text>微信登录</text>
-        </view>
-        <view
-          v-else
-          class="wx-logout-btn"
-          @click="handleWxLogout"
-        >
-          <text>退出登录</text>
-        </view>
+      <!-- 学习统计 -->
+      <view class="study-stats">
+        <text class="stat-item">📚 学习 {{ userStore.studyDays }} 天</text>
+        <text class="stat-item">🎯 正确率 {{ userStore.accuracy }}%</text>
       </view>
     </view>
 
@@ -107,8 +79,29 @@
       </view>
     </view>
 
+    <!-- 数据管理 -->
+    <view class="menu-section">
+      <text class="section-title">💾 数据管理</text>
+      <view class="menu-item" @tap="exportData">
+        <text class="menu-icon-text">📤</text>
+        <text class="menu-text">导出备份</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" @tap="showImportDialog">
+        <text class="menu-icon-text">📥</text>
+        <text class="menu-text">导入备份</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" @tap="showDataStats">
+        <text class="menu-icon-text">📊</text>
+        <text class="menu-text">数据统计</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
     <!-- 功能菜单 -->
     <view class="menu-section">
+      <text class="section-title">📚 学习功能</text>
       <view class="menu-item" @tap="showWrongQuestions">
         <text class="menu-icon-text">📇</text>
         <text class="menu-text">错题本</text>
@@ -124,6 +117,117 @@
         <text class="menu-icon-text">🗑️</text>
         <text class="menu-text">清除错题本</text>
         <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" @tap="showDebugInput">
+        <text class="menu-icon-text">🔧</text>
+        <text class="menu-text">调试模式</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 调试模式面板 -->
+    <view v-if="isDebugMode" class="debug-panel">
+      <text class="debug-panel-title">调试模式</text>
+      <view class="debug-row">
+        <text class="debug-label">当前日期：{{ debugDateStr }}</text>
+        <view class="btn-debug" @tap="advanceOneDay">
+          <text class="btn-debug-text">过一天</text>
+        </view>
+      </view>
+      <view class="debug-row">
+        <text class="debug-label">连续过天</text>
+        <view class="btn-debug" @tap="advanceSevenDays">
+          <text class="btn-debug-text">过七天</text>
+        </view>
+      </view>
+      <view class="debug-row">
+        <view class="btn-debug btn-debug-exit" @tap="exitDebugMode">
+          <text class="btn-debug-text">退出调试</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 调试密码输入弹窗 -->
+    <view v-if="showDebugDialog" class="debug-overlay" @tap="cancelDebug">
+      <view class="debug-dialog" @tap.stop>
+        <text class="debug-dialog-title">输入管理员密码</text>
+        <input class="debug-dialog-input" type="text" password placeholder="请输入密码" v-model="debugPassword" />
+        <view class="debug-dialog-btns">
+          <view class="debug-dialog-btn cancel" @tap="cancelDebug">
+            <text class="debug-dialog-btn-text">取消</text>
+          </view>
+          <view class="debug-dialog-btn confirm" @tap="verifyDebugPassword">
+            <text class="debug-dialog-btn-text">确认</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据导入弹窗 -->
+    <view v-if="showImportPanel" class="popup-mask" @tap="showImportPanel = false">
+      <view class="popup-bottom" @tap.stop>
+        <view class="popup-header">
+          <text class="popup-title">导入备份数据</text>
+          <text class="close-btn" @tap="showImportPanel = false">X</text>
+        </view>
+        <view class="import-content">
+          <textarea class="import-textarea" v-model="importText" placeholder="请粘贴备份JSON数据" />
+          <view class="import-btns">
+            <view class="import-btn merge" @tap="doImport(true)">
+              <text>合并导入</text>
+            </view>
+            <view class="import-btn replace" @tap="doImport(false)">
+              <text>覆盖导入</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据统计弹窗 -->
+    <view v-if="showStatsPanel" class="popup-mask" @tap="showStatsPanel = false">
+      <view class="popup-bottom" @tap.stop>
+        <view class="popup-header">
+          <text class="popup-title">数据统计</text>
+          <text class="close-btn" @tap="showStatsPanel = false">X</text>
+        </view>
+        <scroll-view scroll-y class="stats-scroll">
+          <view class="stats-grid">
+            <view class="stat-card">
+              <text class="stat-num">{{ store.answerHistory.length }}</text>
+              <text class="stat-label">总答题数</text>
+            </view>
+            <view class="stat-card">
+              <text class="stat-num">{{ store.completedChapters.length }}</text>
+              <text class="stat-label">已完成章节</text>
+            </view>
+            <view class="stat-card">
+              <text class="stat-num">{{ Object.keys(store.levelProgress).length }}</text>
+              <text class="stat-label">已闯关数</text>
+            </view>
+            <view class="stat-card">
+              <text class="stat-num">{{ store.achievements.length }}</text>
+              <text class="stat-label">获得成就</text>
+            </view>
+            <view class="stat-card">
+              <text class="stat-num">{{ store.bookStudyRecords.length }}</text>
+              <text class="stat-label">已学知识点</text>
+            </view>
+            <view class="stat-card">
+              <text class="stat-num">{{ Object.keys(store.bookPlans).length }}</text>
+              <text class="stat-label">进行中的计划</text>
+            </view>
+          </view>
+          <view class="stats-detail">
+            <text class="detail-title">📈 答题趋势（最近7天）</text>
+            <view class="trend-bars">
+              <view v-for="(day, i) in last7Days" :key="i" class="trend-bar">
+                <view class="trend-fill" :style="{ height: day.percent + '%' }"></view>
+                <text class="trend-label">{{ day.label }}</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
       </view>
     </view>
 
@@ -163,15 +267,26 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
+import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionLoader'
-import { doWxLogin, syncToCloud, syncFromCloud } from '../../utils/wxLogin'
 
 const store = useGameStore()
+const userStore = useUserStore()
 const showWrongList = ref(false)
+
+// 设置
 const questionCount = ref(10)
 const difficulty = ref(0)
 const questionType = ref('')
 const useAdaptive = ref(false)
+
+// 导入
+const showImportPanel = ref(false)
+const importText = ref('')
+
+// 统计
+const showStatsPanel = ref(false)
 
 onMounted(() => {
   questionCount.value = store.questionCount || 10
@@ -180,24 +295,33 @@ onMounted(() => {
   useAdaptive.value = store.useAdaptive || false
 })
 
-const expPercent = computed(() => store.user.exp % 100)
-
-// 微信头像和昵称计算属性
-const wxAvatarUrl = computed(() => {
-  if (store.wxLoginInfo.isLoggedIn && store.wxLoginInfo.userInfo) {
-    return store.wxLoginInfo.userInfo.avatarUrl || ''
-  }
-  return ''
+const expPercent = computed(() => {
+  const needed = store.expNeededForNextLevel(store.user.level)
+  const base = store.expAtCurrentLevel(store.user.level)
+  const current = store.user.exp - base
+  return Math.min(Math.round((current / needed) * 100), 100)
 })
 
-const wxNickname = computed(() => {
-  if (store.wxLoginInfo.isLoggedIn && store.wxLoginInfo.userInfo) {
-    return store.wxLoginInfo.userInfo.nickName || store.user.nickname
+// 最近7天答题统计
+const last7Days = computed(() => {
+  const days = []
+  const today = new Date()
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today)
+    d.setDate(d.getDate() - i)
+    const dateStr = d.toISOString().split('T')[0]
+    const count = store.answerHistory.filter(h => {
+      const hDate = new Date(h.timestamp).toISOString().split('T')[0]
+      return hDate === dateStr
+    }).length
+    days.push({
+      label: `${d.getMonth() + 1}/${d.getDate()}`,
+      count,
+      percent: Math.min(100, count * 10)
+    })
   }
-  return store.user.nickname
+  return days
 })
-
-const isLoggedIn = computed(() => store.wxLoginInfo.isLoggedIn)
 
 const typeLabel = (type) => typeNames[type] || type
 
@@ -212,7 +336,10 @@ const showWrongQuestions = () => { showWrongList.value = true }
 
 const formatAnswer = (question) => {
   if (question.type === 'choice') {
-    const labels = ['A', 'B', 'C', 'D']
+    const labels = ['A', 'B', 'C', 'D', 'E', 'F']
+    if (question.answer >= labels.length) {
+      return String(question.answer)
+    }
     return `${labels[question.answer]}. ${question.options[question.answer] || ''}`
   } else if (question.type === 'fill') {
     return Array.isArray(question.answer) ? question.answer.join(' / ') : String(question.answer)
@@ -242,68 +369,141 @@ const startWrongPractice = () => {
   uni.navigateTo({ url: '/pages/game/game?mode=wrong' })
 }
 
-// 微信登录
-const handleWxLogin = async () => {
-  uni.showLoading({ title: '登录中...' })
-  try {
-    const result = await doWxLogin()
-    if (result.success) {
-      store.setWxLoginInfo({
-        isLoggedIn: true,
-        openId: result.openId,
-        code: result.code,
-        userInfo: result.userInfo
-      })
+// ==================== 数据管理 ====================
 
-      // 尝试从云数据库同步数据
-      const cloudData = await syncFromCloud(result.openId)
-      if (cloudData) {
-        store.mergeFromCloud(cloudData)
-        uni.showToast({ title: '登录成功，已恢复云端数据', icon: 'none' })
-      } else {
-        // 首次登录，将本地数据同步到云数据库
-        await syncToCloud(result.openId, {
-          user: store.user,
-          wrongQuestions: store.wrongQuestions,
-          achievements: store.achievements,
-          maxCombo: store.maxCombo,
-          perfectRounds: store.perfectRounds,
-          completedChapters: store.completedChapters,
-          streakDays: store.streakDays,
-          lastCheckInDate: store.lastCheckInDate,
-          checkInDates: store.checkInDates,
-          wrongPracticeCorrect: store.wrongPracticeCorrect,
-          perfectAccuracyRounds: store.perfectAccuracyRounds,
-          fastRounds: store.fastRounds,
-          unlockedLevels: store.unlockedLevels,
-          levelProgress: store.levelProgress,
-          answerHistory: store.answerHistory,
-          questionStats: store.questionStats
-        })
-        uni.showToast({ title: '登录成功，数据已备份到云端', icon: 'success' })
-      }
-    } else {
-      uni.showToast({ title: '登录失败：' + result.error, icon: 'none' })
-    }
-  } catch (e) {
-    uni.showToast({ title: '登录失败', icon: 'none' })
-  } finally {
-    uni.hideLoading()
+const exportData = () => {
+  const result = dataManager.exportToFile()
+  if (result.success) {
+    uni.showModal({
+      title: '备份成功',
+      content: `文件已保存：${result.fileName || result.filePath}\n请妥善保管备份文件，可用于数据恢复或换机迁移。`,
+      showCancel: false
+    })
+  } else {
+    uni.showToast({ title: '导出失败：' + result.error, icon: 'none' })
   }
 }
 
-// 微信退出登录
-const handleWxLogout = () => {
-  uni.showModal({
-    title: '确认退出',
-    content: '退出登录后，本地数据仍会保留。是否继续？',
-    success: (res) => {
-      if (res.confirm) {
-        store.wxLogout()
-        uni.showToast({ title: '已退出登录', icon: 'success' })
+const showImportDialog = () => {
+  importText.value = ''
+  showImportPanel.value = true
+}
+
+const doImport = (merge) => {
+  if (!importText.value.trim()) {
+    uni.showToast({ title: '请输入备份数据', icon: 'none' })
+    return
+  }
+  try {
+    const data = JSON.parse(importText.value.trim())
+    uni.showModal({
+      title: merge ? '确认合并导入' : '确认覆盖导入',
+      content: merge ? '合并模式：保留本地数据，导入数据补充' : '覆盖模式：将完全替换当前所有数据',
+      success: (res) => {
+        if (res.confirm) {
+          const result = dataManager.importFromData(data, { merge })
+          if (result.success) {
+            // 重新加载所有 store
+            store.loadFromStorage()
+            userStore.loadFromStorage()
+            uni.showToast({ title: '导入成功，请重启应用', icon: 'success' })
+            showImportPanel.value = false
+          } else {
+            uni.showToast({ title: '导入失败：' + result.error, icon: 'none' })
+          }
+        }
       }
+    })
+  } catch (e) {
+    uni.showToast({ title: '数据格式错误', icon: 'none' })
+  }
+}
+
+const showDataStats = () => {
+  showStatsPanel.value = true
+}
+
+// ===== 调试模式 =====
+var DEBUG_PASSWORD = '123'
+var showDebugDialog = ref(false)
+var debugPassword = ref('')
+
+var isDebugMode = computed(function() {
+  return store.isDebugMode
+})
+
+var debugDateStr = computed(function() {
+  return store.getTodayStr()
+})
+
+function showDebugInput() {
+  if (isDebugMode.value) return
+  debugPassword.value = ''
+  showDebugDialog.value = true
+}
+
+function cancelDebug() {
+  showDebugDialog.value = false
+  debugPassword.value = ''
+}
+
+function verifyDebugPassword() {
+  if (debugPassword.value === DEBUG_PASSWORD) {
+    store.enterDebugMode()
+    showDebugDialog.value = false
+    debugPassword.value = ''
+    uni.showToast({ title: '已进入调试模式', icon: 'none' })
+  } else {
+    uni.showToast({ title: '密码错误', icon: 'none' })
+  }
+}
+
+function advanceOneDay() {
+  _advanceDays(1)
+}
+
+function advanceSevenDays() {
+  _advanceDays(7)
+}
+
+function _advanceDays(days) {
+  store.advanceDebugDays(days)
+
+  var plans = store.bookPlans || {}
+  var hasPlan = false
+  for (var bookId in plans) {
+    var plan = plans[bookId]
+    if (!plan) continue
+    hasPlan = true
+
+    var nextDateStr = store.getTodayStr()
+
+    if (plan.todayDate && plan.todayDate !== nextDateStr) {
+      if (plan.todayNewPoints && plan.todayNewPoints.length > 0) {
+        plan.yesterdayNewPoints = plan.todayNewPoints.slice()
+      } else {
+        plan.yesterdayNewPoints = []
+      }
+      plan.todayNewPoints = []
     }
-  })
+
+    plan.todayDate = nextDateStr
+    plan.todayCompleted = 0
+    plan.todayNewCompleted = 0
+    plan.todayReviewCompleted = 0
+    plan.extraToday = 0
+  }
+  if (hasPlan) {
+    store.bookPlans = plans
+    store.saveToStorage()
+  }
+
+  uni.showToast({ title: '已过' + days + '天：' + debugDateStr.value, icon: 'none' })
+}
+
+function exitDebugMode() {
+  store.exitDebugMode()
+  uni.showToast({ title: '已退出调试模式', icon: 'none' })
 }
 </script>
 
@@ -316,112 +516,131 @@ const handleWxLogout = () => {
 }
 .avatar-section { margin-bottom: 32rpx; }
 .avatar-icon { font-size: 160rpx; }
-.avatar-img { width: 160rpx; height: 160rpx; border-radius: 50%; border: 4rpx solid rgba(255,255,255,0.5); }
 .user-name { font-size: 48rpx; font-weight: bold; display: block; margin-bottom: 16rpx; }
 .user-level { font-size: 32rpx; opacity: 0.9; display: block; margin-bottom: 40rpx; }
 .exp-section { max-width: 300rpx; margin: 0 auto; }
 .exp-bar { height: 20rpx; background: rgba(255,255,255,0.3); border-radius: 10rpx; overflow: hidden; margin-bottom: 16rpx; }
 .exp-fill { height: 100%; background: #2ecc71; border-radius: 10rpx; transition: width 0.3s ease; }
 .exp-text { font-size: 28rpx; opacity: 0.9; }
-
-/* 登录状态 */
-.login-status { margin-top: 20rpx; }
-.login-badge { font-size: 26rpx; padding: 8rpx 24rpx; border-radius: 24rpx; display: inline-flex; align-items: center; gap: 8rpx; }
-.login-badge.logged-in { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
-.login-badge.not-logged { background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); }
-.badge-dot { font-size: 20rpx; }
-
-/* 登录按钮 */
-.login-actions { margin-top: 24rpx; }
-.wx-login-btn {
-  display: inline-flex; align-items: center; gap: 12rpx;
-  background: #07C160; color: white;
-  padding: 16rpx 48rpx; border-radius: 40rpx;
-  font-size: 30rpx; font-weight: bold;
-  border: none;
-}
-.wx-login-btn::after { border: none; }
-.wx-icon { font-size: 32rpx; }
-.wx-logout-btn {
-  display: inline-flex; align-items: center;
-  background: rgba(255,255,255,0.2); color: white;
-  padding: 16rpx 48rpx; border-radius: 40rpx;
-  font-size: 28rpx;
-  border: none;
-}
-.wx-logout-btn::after { border: none; }
+.study-stats { margin-top: 24rpx; display: flex; justify-content: center; gap: 32rpx; }
+.stat-item { font-size: 26rpx; opacity: 0.85; }
 
 .resources-card {
   display: flex; justify-content: space-around;
-  background: white; padding: 48rpx 32rpx;
-  margin: -20rpx 32rpx 32rpx; border-radius: 32rpx;
-  box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.1);
+  background: white; margin: 20rpx; padding: 32rpx;
+  border-radius: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
 }
 .resource-item { text-align: center; }
-.resource-icon { font-size: 64rpx; display: block; }
-.resource-value { font-size: 48rpx; font-weight: bold; color: #333; display: block; margin: 16rpx 0 8rpx; }
-.resource-label { font-size: 28rpx; color: #999; display: block; }
+.resource-icon { font-size: 48rpx; display: block; }
+.resource-value { font-size: 40rpx; font-weight: bold; color: #333; display: block; margin: 8rpx 0; }
+.resource-label { font-size: 24rpx; color: #999; }
 
-.settings-card { background: white; border-radius: 32rpx; padding: 40rpx; margin: 32rpx; box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.1); }
-.card-title { font-size: 32rpx; font-weight: bold; color: #333; margin-bottom: 32rpx; display: block; }
-.settings-list { display: flex; flex-direction: column; gap: 32rpx; }
-.setting-item { display: flex; flex-direction: column; gap: 16rpx; }
+.settings-card {
+  background: white; margin: 20rpx; padding: 32rpx;
+  border-radius: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.card-title { font-size: 32rpx; font-weight: bold; color: #333; margin-bottom: 24rpx; display: block; }
+.settings-list { display: flex; flex-direction: column; gap: 24rpx; }
+.setting-item { display: flex; flex-direction: column; gap: 12rpx; }
 .setting-label { font-size: 28rpx; color: #666; }
-.setting-hint { font-size: 24rpx; color: #999; margin-left: 48rpx; }
-.radio-group { display: flex; gap: 24rpx; flex-wrap: wrap; }
+.radio-group { display: flex; gap: 16rpx; flex-wrap: wrap; }
 .radio-item {
-  padding: 12rpx 32rpx; background: #f0f0f0; border-radius: 32rpx;
-  font-size: 26rpx; color: #666;
+  padding: 12rpx 28rpx; border-radius: 28rpx;
+  background: #f0f0f0; color: #666; font-size: 26rpx;
+  transition: all 0.2s;
 }
 .radio-item.active { background: #667eea; color: white; }
-.checkbox-row { display: flex; align-items: center; gap: 16rpx; }
-.checkbox-icon { font-size: 36rpx; }
+.checkbox-row { display: flex; align-items: center; gap: 12rpx; }
+.checkbox-icon { font-size: 32rpx; }
 .checkbox-text { font-size: 28rpx; color: #333; }
+.setting-hint { font-size: 24rpx; color: #999; margin-left: 44rpx; }
 
-.menu-section { padding: 0 32rpx; }
-.menu-item {
-  display: flex; align-items: center; gap: 24rpx;
-  background: white; padding: 40rpx 32rpx; margin-bottom: 2rpx;
+.menu-section {
+  background: white; margin: 20rpx; padding: 24rpx 32rpx;
+  border-radius: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
 }
-.menu-item:first-child { border-radius: 24rpx 24rpx 0 0; }
-.menu-item:last-child { border-radius: 0 0 24rpx 24rpx; margin-bottom: 0; }
-.menu-item.disabled { opacity: 0.5; }
-.menu-icon-text { font-size: 40rpx; }
+.section-title { font-size: 32rpx; font-weight: bold; color: #333; margin-bottom: 16rpx; display: block; }
+.menu-item {
+  display: flex; align-items: center; padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item.disabled { opacity: 0.4; }
+.menu-icon-text { font-size: 36rpx; margin-right: 20rpx; width: 48rpx; text-align: center; }
 .menu-text { flex: 1; font-size: 30rpx; color: #333; }
-.menu-badge { background: #e74c3c; color: white; font-size: 24rpx; padding: 4rpx 16rpx; border-radius: 20rpx; }
-.menu-arrow { color: #ccc; font-size: 28rpx; }
+.menu-badge {
+  background: #e74c3c; color: white; font-size: 22rpx;
+  padding: 4rpx 14rpx; border-radius: 20rpx; margin-right: 16rpx;
+}
+.menu-arrow { font-size: 28rpx; color: #ccc; }
 
 /* 弹窗 */
-.popup-mask {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.5); z-index: 999;
-  display: flex; align-items: flex-end;
+.popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
+.popup-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: white; border-radius: 32rpx 32rpx 0 0;
+  max-height: 80vh;
 }
-.popup-bottom { width: 100%; height: 80vh; background: white; border-radius: 48rpx 48rpx 0 0; }
 .popup-header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 32rpx 40rpx; border-bottom: 2rpx solid #eee;
+  display: flex; align-items: center; padding: 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
 }
-.popup-title { font-size: 36rpx; font-weight: bold; }
-.practice-btn { font-size: 28rpx; color: #667eea; font-weight: bold; margin-right: 32rpx; }
-.close-btn { font-size: 40rpx; color: #999; }
-.wrong-scroll { height: calc(80vh - 60rpx); }
-.empty-state { padding: 120rpx; text-align: center; color: #999; }
+.popup-title { flex: 1; font-size: 32rpx; font-weight: bold; }
+.practice-btn { color: #667eea; font-size: 28rpx; margin-right: 24rpx; }
+.close-btn { font-size: 32rpx; color: #999; padding: 8rpx; }
+.wrong-scroll { max-height: 60vh; padding: 24rpx; }
+.empty-state { text-align: center; padding: 80rpx 0; color: #999; font-size: 28rpx; }
+.wrong-item { background: #f8f8f8; border-radius: 12rpx; padding: 24rpx; margin-bottom: 16rpx; }
+.wrong-item-header { display: flex; justify-content: space-between; margin-bottom: 12rpx; }
+.wrong-type-tag { font-size: 22rpx; padding: 4rpx 12rpx; border-radius: 8rpx; }
+.wrong-type-tag.choice { background: #e3f2fd; color: #1976d2; }
+.wrong-type-tag.judge { background: #fff3e0; color: #f57c00; }
+.wrong-type-tag.fill { background: #e8f5e9; color: #388e3c; }
+.delete-btn { color: #e74c3c; font-size: 28rpx; padding: 4rpx 12rpx; }
+.wrong-question { font-size: 28rpx; color: #333; display: block; margin-bottom: 12rpx; line-height: 1.5; }
+.wrong-answer { font-size: 26rpx; color: #27ae60; display: block; margin-bottom: 8rpx; }
+.wrong-explanation { font-size: 24rpx; color: #999; display: block; line-height: 1.4; }
 
-.wrong-item { background: #f8f9fa; border-radius: 24rpx; padding: 32rpx; margin: 32rpx; }
-.wrong-item-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; }
-.wrong-type-tag {
-  display: inline-block; padding: 4rpx 16rpx; border-radius: 16rpx;
-  font-size: 22rpx; font-weight: bold; color: white;
+/* 导入 */
+.import-content { padding: 24rpx; }
+.import-textarea {
+  width: 100%; height: 300rpx; border: 1rpx solid #ddd;
+  border-radius: 12rpx; padding: 16rpx; font-size: 24rpx;
+  box-sizing: border-box;
 }
-.wrong-type-tag.choice { background: #667eea; }
-.wrong-type-tag.fill { background: #2ecc71; }
-.wrong-type-tag.judge { background: #e67e22; }
-.delete-btn { color: #ccc; padding: 8rpx; font-size: 28rpx; }
-.wrong-question { font-size: 30rpx; color: #333; margin-bottom: 16rpx; line-height: 1.5; display: block; }
-.wrong-answer { font-size: 28rpx; color: #2ecc71; font-weight: bold; margin-bottom: 12rpx; display: block; }
-.wrong-explanation {
-  font-size: 26rpx; color: #888; line-height: 1.5; padding: 16rpx 24rpx;
-  background: #f0f3ff; border-radius: 16rpx; border-left: 6rpx solid #667eea; display: block;
-}
+.import-btns { display: flex; gap: 24rpx; margin-top: 24rpx; }
+.import-btn { flex: 1; text-align: center; padding: 24rpx; border-radius: 12rpx; font-size: 28rpx; }
+.import-btn.merge { background: #667eea; color: white; }
+.import-btn.replace { background: #e74c3c; color: white; }
+
+/* 统计 */
+.stats-scroll { max-height: 70vh; padding: 24rpx; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16rpx; margin-bottom: 32rpx; }
+.stat-card { background: #f8f8f8; border-radius: 12rpx; padding: 24rpx; text-align: center; }
+.stat-num { font-size: 40rpx; font-weight: bold; color: #667eea; display: block; }
+.stat-label { font-size: 24rpx; color: #666; margin-top: 8rpx; display: block; }
+.stats-detail { margin-top: 24rpx; }
+.detail-title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 16rpx; display: block; }
+.trend-bars { display: flex; align-items: flex-end; justify-content: space-around; height: 200rpx; }
+.trend-bar { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.trend-fill { width: 40rpx; background: linear-gradient(to top, #667eea, #764ba2); border-radius: 8rpx 8rpx 0 0; min-height: 4rpx; }
+.trend-label { font-size: 20rpx; color: #999; margin-top: 8rpx; }
+
+/* 调试 */
+.debug-panel { background: white; margin: 20rpx; padding: 24rpx; border-radius: 16rpx; }
+.debug-panel-title { font-size: 28rpx; font-weight: bold; margin-bottom: 16rpx; display: block; }
+.debug-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16rpx; }
+.debug-label { font-size: 28rpx; color: #666; }
+.btn-debug { background: #667eea; color: white; padding: 12rpx 32rpx; border-radius: 8rpx; }
+.btn-debug-exit { background: #e74c3c; }
+.btn-debug-text { font-size: 26rpx; }
+.debug-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999; }
+.debug-dialog { background: white; border-radius: 16rpx; padding: 40rpx; width: 80%; max-width: 500rpx; }
+.debug-dialog-title { font-size: 32rpx; font-weight: bold; text-align: center; margin-bottom: 24rpx; display: block; }
+.debug-dialog-input { border: 1rpx solid #ddd; border-radius: 8rpx; padding: 16rpx; font-size: 28rpx; margin-bottom: 24rpx; }
+.debug-dialog-btns { display: flex; gap: 24rpx; }
+.debug-dialog-btn { flex: 1; text-align: center; padding: 20rpx; border-radius: 8rpx; }
+.debug-dialog-btn.cancel { background: #f0f0f0; color: #666; }
+.debug-dialog-btn.confirm { background: #667eea; color: white; }
+.debug-dialog-btn-text { font-size: 28rpx; }
 </style>

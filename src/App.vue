@@ -1,9 +1,13 @@
 <script>
+import { CLOUD_ENV_ID } from './utils/constants'
+
 export default {
   onLaunch() {
     console.log('App Launch')
-    // 初始化云开发
+    // 初始化云开发（仅小程序环境）
+    // #ifdef MP-WEIXIN
     this.initCloudDev()
+    // #endif
     // 确保首次启动时正确跳转到首页
     const pages = getCurrentPages()
     if (pages.length === 0) {
@@ -21,7 +25,7 @@ export default {
       try {
         if (typeof wx !== 'undefined' && wx.cloud) {
           wx.cloud.init({
-            env: 'cloudbase-d7g248t6d4bc643c7',
+            env: CLOUD_ENV_ID,
             traceUser: true
           })
           console.log('[App] 云开发初始化成功')

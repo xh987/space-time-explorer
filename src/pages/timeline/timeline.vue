@@ -1,19 +1,26 @@
 <template>
   <view class="timeline-page">
-    <!-- 顶部导航栏 - 适配安全区域 -->
-    <view class="nav-bar" :style="{ paddingTop: statusBarHeight + 'px', height: (statusBarHeight + 88) + 'px' }">
-      <view class="nav-content">
-        <view class="nav-back" @tap="goBack">
-          <text class="back-icon">←</text>
-        </view>
-        <text class="nav-title">📅 历史时间轴</text>
-        <view class="nav-placeholder"></view>
-      </view>
-    </view>
+    <!-- 导航栏组件 -->
+    <NavBar title="📅 历史时间轴" bgColor="rgba(26, 26, 46, 0.95)" textColor="white" borderBottom="2rpx solid rgba(255, 255, 255, 0.1)" @back="goBack" />
+
     <!-- 占位元素，防止内容被导航栏遮挡 -->
-    <view :style="{ height: (statusBarHeight + 88) + 'px' }"></view>
+    <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
     <view class="timeline-content">
+      <!-- 时间轴线路切换 -->
+      <view class="line-switcher">
+        <view
+          v-for="line in lineOptions"
+          :key="line.key"
+          class="line-tab"
+          :class="{ active: currentLine === line.key }"
+          @tap="switchLine(line.key)"
+        >
+          <text class="line-tab-label">{{ line.label }}</text>
+          <text class="line-tab-desc">{{ line.desc }}</text>
+        </view>
+      </view>
+
       <!-- 解锁进度卡片 -->
       <view class="progress-overview">
         <view class="progress-card">
@@ -116,6 +123,14 @@
           </view>
         </view>
       </view>
+
+      <!-- 加载更多按钮 -->
+      <view class="load-more-section" v-if="hasMoreChapters">
+        <view class="load-more-btn" @tap="loadMore">
+          <text class="load-more-text">展开更多章节（剩余{{ remainingChapters }}章）</text>
+          <text class="load-more-arrow">▼</text>
+        </view>
+      </view>
     </view>
   </view>
 </template>
@@ -125,29 +140,108 @@ import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
 import { timelineEvents, getEventById, getUnlockProgress } from '../../utils/timelineData'
 import { chapterNames } from '../../utils/questionLoader'
+import NavBar from '../../components/NavBar.vue'
+
+import { useNavBar } from '../../composables/useNavBar'
 
 const store = useGameStore()
 
-// 获取状态栏高度
-const statusBarHeight = ref(0)
-const systemInfo = uni.getSystemInfoSync()
-statusBarHeight.value = systemInfo.statusBarHeight || 0
+const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
-const groupedEvents = computed(() => timelineEvents)
+// 时间轴线路切换：ancient=中国古代史(七年级)，modern=中国近现代史(八年级)
+const currentLine = ref('ancient')
 
-const unlockProgress = computed(() => getUnlockProgress(store.unlockedLevels))
+const lineOptions = [
+  { key: 'ancient', label: '🏛️ 中国古代史', desc: '七年级' },
+  { key: 'modern', label: '🔥 中国近现代史', desc: '八年级' }
+]
+
+// 分页/懒加载：每页显示的章节数
+const PAGE_SIZE = 5
+const displayedChapterCount = ref(PAGE_SIZE)
+
+// 根据当前线路筛选事件
+const allGroupedEvents = computed(() => {
+  const result = {}
+  Object.entries(timelineEvents).forEach(([chapter, events]) => {
+    // 提取课号判断年级
+    const match = chapter.match(/第(\d+)课/)
+    if (match) {
+      const chapterNum = parseInt(match[1])
+      if (currentLine.value === 'ancient' && chapterNum <= 40) {
+        result[chapter] = events
+      } else if (currentLine.value === 'modern' && chapterNum >= 41) {
+        result[chapter] = events
+      }
+    }
+  })
+  return result
+})
+
+// 当前线路切换时重置分页
+const switchLine = (key) => {
+  currentLine.value = key
+  displayedChapterCount.value = PAGE_SIZE
+}
+
+// 分页后的分组事件
+const groupedEvents = computed(() => {
+  const entries = Object.entries(allGroupedEvents.value)
+  const sliced = entries.slice(0, displayedChapterCount.value)
+  const result = {}
+  sliced.forEach(([chapter, events]) => {
+    result[chapter] = events
+  })
+  return result
+})
+
+// 是否还有更多章节可加载
+const hasMoreChapters = computed(() => {
+  const totalChapters = Object.keys(allGroupedEvents.value).length
+  return displayedChapterCount.value < totalChapters
+})
+
+// 剩余未显示的章节数
+const remainingChapters = computed(() => {
+  const totalChapters = Object.keys(allGroupedEvents.value).length
+  return Math.max(0, totalChapters - displayedChapterCount.value)
+})
+
+// 加载更多章节
+const loadMore = () => {
+  displayedChapterCount.value += PAGE_SIZE
+}
+
+// 当前线路的解锁进度（使用所有事件而非分页后的事件）
+// 使用 store.unlockedChapters 判断解锁（通关后解锁）
+const unlockProgress = computed(() => {
+  const allEvents = []
+  Object.values(allGroupedEvents.value).forEach(chapterEvents => {
+    allEvents.push(...chapterEvents)
+  })
+  const unlockedChapters = store.unlockedChapters || []
+  const unlockedCount = allEvents.filter(e =>
+    unlockedChapters.includes(e.chapter)
+  ).length
+  return {
+    total: allEvents.length,
+    unlocked: unlockedCount,
+    percentage: allEvents.length > 0 ? Math.round((unlockedCount / allEvents.length) * 100) : 0
+  }
+})
 
 const isEventUnlocked = (eventId) => {
   const event = getEventById(eventId)
   if (!event) return false
-  return store.unlockedLevels.includes(event.unlockLevel)
+  const unlockedChapters = store.unlockedChapters || []
+  return unlockedChapters.includes(event.chapter)
 }
 
 const getChapterName = (chapter) => chapterNames[chapter] || ''
 
 const viewEventDetail = (event) => {
   if (!isEventUnlocked(event.id)) {
-    uni.showToast({ title: `通关${event.unlockLevel}后解锁`, icon: 'none' })
+    uni.showToast({ title: `通关${event.chapter}后解锁`, icon: 'none' })
     return
   }
   uni.navigateTo({
@@ -171,58 +265,45 @@ const goBack = () => {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
 }
 
-/* 导航栏 - 适配安全区域 */
-.nav-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: rgba(26, 26, 46, 0.95);
-  z-index: 100;
-  border-bottom: 2rpx solid rgba(255, 255, 255, 0.1);
-  box-sizing: border-box;
-}
-
-/* 导航栏内容 - 固定在底部88rpx区域 */
-.nav-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 32rpx;
-  padding-right: 32rpx;
-}
-
-.nav-back {
-  width: 80rpx;
-  height: 80rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.back-icon {
-  font-size: 40rpx;
-  color: white;
-}
-
-.nav-title {
-  font-size: 34rpx;
-  font-weight: bold;
-  color: white;
-}
-
-.nav-placeholder {
-  width: 80rpx;
-}
-
 .timeline-content {
   padding: 32rpx;
   padding-bottom: 200rpx;
+}
+
+/* 线路切换 */
+.line-switcher {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.line-tab {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.15);
+  border-radius: 24rpx;
+  padding: 24rpx 20rpx;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.line-tab.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.line-tab-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 8rpx;
+}
+
+.line-tab-desc {
+  display: block;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* 进度卡片 */
@@ -493,5 +574,32 @@ const goBack = () => {
 
 .event-status.locked {
   color: rgba(255, 255, 255, 0.35);
+}
+
+/* 加载更多 */
+.load-more-section {
+  display: flex;
+  justify-content: center;
+  padding: 32rpx 0 48rpx;
+}
+
+.load-more-btn {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 32rpx;
+  padding: 20rpx 40rpx;
+}
+
+.load-more-text {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.load-more-arrow {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
 }
 </style>

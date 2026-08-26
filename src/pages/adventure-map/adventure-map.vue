@@ -1,20 +1,18 @@
 <template>
   <view class="chapter-map-page">
-    <!-- 自定义导航栏（替代 van-nav-bar） -->
-    <view class="nav-bar" :style="{ paddingTop: safeAreaTop + 'px' }">
-      <view class="nav-content">
-        <view class="nav-back" @tap="goBack">
-          <text class="back-arrow">←</text>
-        </view>
-        <text class="nav-title">{{ pageTitle }}</text>
-        <view class="nav-placeholder"></view>
-      </view>
-    </view>
+    <!-- 导航栏组件 -->
+    <NavBar :title="pageTitle" :boxShadow="true" @back="goBack" />
 
     <!-- 占位元素，防止内容被导航栏遮挡 -->
-    <view :style="{ height: navBarTotalHeight + 'px' }"></view>
+    <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
-    <view class="map-content" v-if="questions.length > 0">
+    <!-- 加载中状态 -->
+    <view v-if="isLoading" class="loading">
+      <text class="loading-icon">⏳</text>
+      <text class="loading-text">正在加载{{ pageTitle }}...</text>
+    </view>
+
+    <view class="map-content" v-else-if="questions.length > 0">
       <!-- 探险进度概览 -->
       <view class="progress-overview">
         <view class="progress-card">
@@ -61,7 +59,7 @@
                 <text class="chapter-icon">📖</text>
                 <view class="chapter-info">
                   <text class="chapter-tag">{{ chapterTag }}</text>
-                  <text class="chapter-name">{{ chapterNames[chapterTag] }}</text>
+                  <text class="chapter-name">{{ chapterNames[chapterTag] || '' }}</text>
                 </view>
                 <text v-if="!isChapterUnlocked(chapterTag)" class="lock-icon">🔒</text>
               </view>
@@ -120,54 +118,83 @@
       </view>
     </view>
 
-    <!-- 加载中 -->
+    <!-- 加载失败 -->
     <view v-else class="loading">
-      <text>加载中...</text>
+      <text class="loading-icon">❌</text>
+      <text class="loading-text">加载失败，请重试</text>
+      <button class="retry-btn" @tap="retryLoad">重新加载</button>
     </view>
   </view>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { onLoad, onUnload } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import {
-  loadAllQuestions,
-  chapterNames,
-  unitGroups,
+  loadQuestionsByVolume,
+  getChapterNames,
+  getUnitGroups,
   getChapterLevels,
   getLevelQuestions,
   getUnlockedChapters,
-  volumeConfig
+  getVolumeConfig,
+  parseLevelId,
+  buildLevelId
 } from '../../utils/questionLoader'
+import { useNavBar } from '../../composables/useNavBar'
+import NavBar from '../../components/NavBar.vue'
 
-// 获取状态栏高度和安全区域
-const systemInfo = uni.getSystemInfoSync()
-const statusBarHeight = ref(systemInfo.statusBarHeight || 0)
-const safeAreaTop = ref(systemInfo.safeAreaInsets?.top || systemInfo.statusBarHeight || 0)
-const navBarTotalHeight = ref((systemInfo.statusBarHeight || 0) + 44) // 44px 是导航栏内容高度
+const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
 
-// 当前册别（从URL参数获取）
+// 当前学科和册别（从URL参数获取）
+const currentSubject = ref('history')
 const currentVolume = ref('upper')
 
 // 数据
 const questions = ref([])
+const isLoading = ref(false)
 
 // 解锁动画状态
 const highlightLevelId = ref(null)
 const newlyUnlockedId = ref(null)
 const showUnlockAnimation = ref(false)
 
+// setTimeout 引用，用于清理
+const unlockTimer = ref(null)
+const highlightTimer = ref(null)
+
+// 当前学科的单元组
+const unitGroups = computed(() => getUnitGroups(currentSubject.value))
+
+// 当前学科的章节名称
+const chapterNames = computed(() => getChapterNames(currentSubject.value))
+
+// 当前学科的册别配置
+const volumeConfig = computed(() => getVolumeConfig(currentSubject.value))
+
 // 过滤后的单元组（只显示当前册别）
 const filteredUnitGroups = computed(() => {
-  return unitGroups.filter(unit => unit.volume === currentVolume.value)
+  return unitGroups.value.filter(unit => unit.volume === currentVolume.value)
 })
+
+// 学科名称映射
+const subjectNames = {
+  history: '历史',
+  morality: '道法',
+  geography: '地理'
+}
 
 // 页面标题
 const pageTitle = computed(() => {
-  const config = volumeConfig[currentVolume.value]
-  return config ? `🗺️ ${config.name}探险地图` : '🗺️ 时空探险地图'
+  const config = volumeConfig.value[currentVolume.value]
+  const subjectName = subjectNames[currentSubject.value] || ''
+  if (currentSubject.value === 'geography') {
+    return config ? `🗺️ 地理探索图谱 · ${config.shortName}` : '🗺️ 地理探索图谱'
+  }
+  return config ? `🗺️ ${subjectName}${config.name}探险地图` : '🗺️ 时空探险地图'
 })
 
 // 计算属性
@@ -179,7 +206,7 @@ const totalLevels = computed(() => {
   let count = 0
   filteredUnitGroups.value.forEach(unit => {
     unit.chapters.forEach(chapter => {
-      const levels = getChapterLevels(chapter, questions.value)
+      const levels = getChapterLevels(chapter, questions.value, currentSubject.value)
       count += levels.length
     })
   })
@@ -191,7 +218,7 @@ const currentVolumeLevelIds = computed(() => {
   const ids = new Set()
   filteredUnitGroups.value.forEach(unit => {
     unit.chapters.forEach(chapter => {
-      const levels = getChapterLevels(chapter, questions.value)
+      const levels = getChapterLevels(chapter, questions.value, currentSubject.value)
       levels.forEach(l => ids.add(l.id))
     })
   })
@@ -241,11 +268,11 @@ const getLevelStars = (levelId) => {
 }
 
 const getChapterLevelsData = (chapterTag) => {
-  return getChapterLevels(chapterTag, questions.value)
+  return getChapterLevels(chapterTag, questions.value, currentSubject.value)
 }
 
 const getChapterProgress = (chapterTag) => {
-  const levels = getChapterLevels(chapterTag, questions.value)
+  const levels = getChapterLevels(chapterTag, questions.value, currentSubject.value)
   const completed = levels.filter(l => isLevelCompleted(l.id)).length
   const stars = levels.reduce((sum, l) => sum + getLevelStars(l.id), 0)
   const maxStars = levels.length * 3
@@ -261,7 +288,7 @@ const startLevel = (level) => {
   store.startLevel(level.id, levelQuestions)
 
   uni.navigateTo({
-    url: '/pages/game/game?mode=level&levelId=' + level.id + '&chapter=' + encodeURIComponent(level.chapter)
+    url: '/pages/game/game?mode=level&levelId=' + level.id + '&chapter=' + encodeURIComponent(level.chapter) + '&subject=' + currentSubject.value
   })
 }
 
@@ -274,7 +301,7 @@ const startSpeedChallenge = (level) => {
   store.startLevel(level.id + '-speed', levelQuestions)
 
   uni.navigateTo({
-    url: '/pages/game/game?mode=speed&levelId=' + level.id + '&chapter=' + encodeURIComponent(level.chapter) + '&timeLimit=60'
+    url: '/pages/game/game?mode=speed&levelId=' + level.id + '&chapter=' + encodeURIComponent(level.chapter) + '&timeLimit=60' + '&subject=' + currentSubject.value
   })
 }
 
@@ -283,63 +310,102 @@ const goBack = () => {
   uni.navigateBack({ delta: 1 })
 }
 
-// 初始化
-onMounted(async () => {
-  // 解析URL参数
-  const pages = getCurrentPages()
-  const currentPage = pages[pages.length - 1]
-  const options = currentPage.$page?.options || currentPage.options || {}
-
-  // 获取册别参数，默认七上
-  if (options.volume && ['upper', 'lower'].includes(options.volume)) {
-    currentVolume.value = options.volume
+// 册别到 volume 参数的映射
+const mapVolumeToLoader = (subject, volume) => {
+  if (subject === 'morality') {
+    if (volume === 'upper') return 'morality7a'
+    if (volume === 'lower') return 'morality7b'
+    return volume
   }
+  if (subject === 'geography') {
+    if (volume === 'upper') return 'grade7a'
+    if (volume === 'lower') return 'grade7b'
+    if (volume === 'grade8a') return 'grade8a'
+    if (volume === 'grade8b') return 'grade8b'
+    return volume
+  }
+  // history
+  if (volume === 'upper') return 'grade7a'
+  if (volume === 'lower') return 'grade7b'
+  if (volume === 'grade8a') return 'grade8a'
+  if (volume === 'grade8b') return 'grade8b'
+  return volume
+}
 
+// 加载数据
+const loadData = async () => {
+  isLoading.value = true
   try {
-    const data = await loadAllQuestions()
+    const volumeKey = mapVolumeToLoader(currentSubject.value, currentVolume.value)
+    const data = await loadQuestionsByVolume(currentSubject.value, volumeKey)
     questions.value = Array.isArray(data) ? data : []
   } catch (e) {
     console.error('Failed to load questions:', e)
     questions.value = []
+  } finally {
+    isLoading.value = false
   }
+}
+
+const retryLoad = () => {
+  loadData()
+}
+
+// 初始化
+const pageOptions = ref({})
+
+onLoad((options) => {
+  pageOptions.value = options || {}
+
+  // 获取学科参数，默认历史
+  if (options?.subject && ['history', 'morality', 'geography'].includes(options.subject)) {
+    currentSubject.value = options.subject
+  }
+
+  // 获取册别参数，默认七上
+  if (options?.volume && ['upper', 'lower', 'grade8a', 'grade8b'].includes(options.volume)) {
+    currentVolume.value = options.volume
+  }
+})
+
+onMounted(async () => {
+  const options = pageOptions.value
+
+  // 按需加载对应册别的数据
+  await loadData()
 
   // 处理highlight参数 - 从result页面返回时高亮并播放解锁动画
   const highlightId = options.highlight
 
   if (highlightId) {
-    // highlightId 格式为 "1-1" 或 "L21-1" (chapter-level)
+    // highlightId 格式为 "1-1" 或 "L21-1" (历史) 或 "dao-1-1" 或 "dao-L14-1" (道法)
     highlightLevelId.value = highlightId
 
     // 检查是否有新解锁的关卡（下一关）
     await nextTick()
     setTimeout(() => {
       // 解析当前关卡ID，找出下一关
-      const isLower = highlightId.startsWith('L')
-      const cleanId = isLower ? highlightId.substring(1) : highlightId
-      const parts = cleanId.split('-')
-      if (parts.length >= 2) {
-        const chapter = parseInt(parts[0])
-        const currentLevelNum = parseInt(parts[1])
+      const parsed = parseLevelId(highlightId)
+      const { chapter, level: currentLevelNum, isLower, subjectId } = parsed
 
-        // 判断下一关：第3关（Boss）完成后解锁下一章第1关，其他解锁同章下一关
-        let nextLevelId
-        const prefix = isLower ? 'L' : ''
-        if (currentLevelNum >= 3) {
-          nextLevelId = `${prefix}${chapter + 1}-1`
-        } else {
-          nextLevelId = `${prefix}${chapter}-${currentLevelNum + 1}`
-        }
+      // 判断下一关：第3关（Boss）完成后解锁下一章第1关，其他解锁同章下一关
+      let nextLevelId
+      if (currentLevelNum >= 3) {
+        nextLevelId = buildLevelId(chapter + 1, 1, subjectId)
+      } else {
+        nextLevelId = buildLevelId(chapter, currentLevelNum + 1, subjectId)
+      }
 
-        // 如果下一关已解锁，播放解锁动画
-        if (store.unlockedLevels.includes(nextLevelId)) {
-          newlyUnlockedId.value = nextLevelId
-          showUnlockAnimation.value = true
+      // 如果下一关已解锁，播放解锁动画
+      if (store.unlockedLevels.includes(nextLevelId)) {
+        newlyUnlockedId.value = nextLevelId
+        showUnlockAnimation.value = true
 
-          // 3秒后停止动画
-          setTimeout(() => {
-            showUnlockAnimation.value = false
-          }, 3000)
-        }
+        // 3秒后停止动画
+        if (unlockTimer.value) clearTimeout(unlockTimer.value)
+        unlockTimer.value = setTimeout(() => {
+          showUnlockAnimation.value = false
+        }, 3000)
       }
 
       // 滚动到高亮的关卡
@@ -359,10 +425,22 @@ onMounted(async () => {
       })
 
       // 清除高亮
-      setTimeout(() => {
+      if (highlightTimer.value) clearTimeout(highlightTimer.value)
+      highlightTimer.value = setTimeout(() => {
         highlightLevelId.value = null
       }, 2000)
     }, 500)
+  }
+})
+
+onUnload(() => {
+  if (unlockTimer.value) {
+    clearTimeout(unlockTimer.value)
+    unlockTimer.value = null
+  }
+  if (highlightTimer.value) {
+    clearTimeout(highlightTimer.value)
+    highlightTimer.value = null
   }
 })
 </script>
@@ -373,66 +451,39 @@ onMounted(async () => {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-/* 导航栏 */
-.nav-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
-}
-
-.nav-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 32rpx;
-  padding-right: 32rpx;
-}
-
-.nav-back {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.back-arrow {
-  font-size: 20px;
-  color: #333;
-  font-weight: bold;
-}
-
-.nav-title {
-  font-size: 17px;
-  font-weight: bold;
-  color: #333;
-}
-
-.nav-placeholder {
-  width: 40px;
-}
-
 .map-content {
   padding: 16px;
 }
 
 .loading {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 80vh;
   color: white;
   font-size: 16px;
+}
+
+.loading-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.loading-text {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.retry-btn {
+  background: white;
+  color: #667eea;
+  border-radius: 24px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
 }
 
 /* 进度概览 */

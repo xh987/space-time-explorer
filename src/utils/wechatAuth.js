@@ -1,17 +1,8 @@
 // 微信登录适配 - uni-app 版本
-const storage = {
-  getItem(key) {
-    try { return uni.getStorageSync(key) || null } catch (e) { return null }
-  },
-  setItem(key, value) {
-    try { uni.setStorageSync(key, value) } catch (e) {}
-  },
-  removeItem(key) {
-    try { uni.removeStorageSync(key) } catch (e) {}
-  }
-}
+import { storage } from './cloudbase'
 
 const WX_CONFIG = {
+  // TODO: 请在此处填入微信开放平台的 appId，未配置时 H5 微信登录将不可用
   appId: '',
   scope: 'snsapi_userinfo'
 }
@@ -72,15 +63,21 @@ export function checkWechatCallback() {
   return { code: null, isCallback: false }
 }
 
-// 用code登录
-export async function loginWithWechatCode(code) {
+// 用code登录（小程序端）
+export async function loginWithWechatCode(code, userProfile) {
   try {
-    // 模拟返回
-    const mockOpenid = 'wx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8)
+    // #ifdef H5
+    if (!WX_CONFIG.appId) {
+      return { success: false, message: 'H5 微信登录未配置 appId，请联系管理员' }
+    }
+    // #endif
+
+    // TODO: 将 code 发送到后端服务器，换取 openid 和用户信息
+    // 当前为临时方案：使用 getUserProfile 获取的用户信息直接保存
     const userInfo = {
-      userId: mockOpenid,
-      nickname: '微信用户' + Math.floor(Math.random() * 10000),
-      avatar: '',
+      userId: 'wx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8),
+      nickname: (userProfile && userProfile.nickName) || '微信用户',
+      avatar: (userProfile && userProfile.avatarUrl) || '',
       isWechat: true,
       loginAt: Date.now()
     }
@@ -123,6 +120,16 @@ export function logout() {
 export function isWechatBrowser() {
   // #ifdef H5
   return /MicroMessenger/i.test(navigator.userAgent)
+  // #endif
+  // #ifndef H5
+  return false
+  // #endif
+}
+
+// 判断 H5 微信登录是否可用（appId 已配置且在微信浏览器中）
+export function isWechatH5Available() {
+  // #ifdef H5
+  return !!WX_CONFIG.appId && isWechatBrowser()
   // #endif
   // #ifndef H5
   return false

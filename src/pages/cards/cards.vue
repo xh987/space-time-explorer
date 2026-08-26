@@ -1,37 +1,44 @@
 <template>
   <view class="card-collection-page">
-    <!-- 顶部导航栏 -->
-    <view class="nav-bar" :style="{ paddingTop: statusBarHeight + 'px', height: (statusBarHeight + 88) + 'px' }">
-      <view class="nav-content">
-        <view class="nav-back" @tap="goBack">
-          <text class="back-icon">←</text>
-        </view>
-        <text class="nav-title"></text>
-        <view class="nav-placeholder"></view>
-      </view>
-    </view>
+    <!-- 导航栏组件 -->
+    <NavBar bgColor="rgba(26, 26, 46, 0.95)" textColor="white" borderBottom="2rpx solid rgba(255, 255, 255, 0.1)" @back="goBack" />
 
     <!-- 占位元素，防止内容被导航栏遮挡 -->
-    <view :style="{ height: (statusBarHeight + 88) + 'px' }"></view>
+    <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
     <view class="collection-content">
+      <!-- 学科切换标签 -->
+      <view class="subject-tabs">
+        <view
+          v-for="sub in subjects"
+          :key="sub.id"
+          class="subject-tab"
+          :class="{ active: currentSubject === sub.id }"
+          :style="{ borderColor: currentSubject === sub.id ? sub.color : 'transparent' }"
+          @tap="switchSubject(sub.id)"
+        >
+          <text class="tab-icon">{{ sub.icon }}</text>
+          <text class="tab-name" :style="{ color: currentSubject === sub.id ? sub.color : 'rgba(255,255,255,0.5)' }">{{ sub.name }}</text>
+        </view>
+      </view>
+
       <!-- 收集进度 -->
       <view class="collection-header">
         <view class="header-card">
-          <text class="header-title">知识图鉴</text>
+          <text class="header-title">{{ currentSubjectName }}知识图鉴</text>
           <text class="header-subtitle">通关章节解锁对应知识卡片</text>
           <view class="header-stats">
             <text class="count-num">{{ collectedCount }}</text>
             <text class="count-label">/ {{ totalCount }}</text>
           </view>
           <view class="progress-ring">
-            <view class="progress-fill" :style="{ width: (collectedCount / totalCount * 100) + '%' }"></view>
+            <view class="progress-fill" :style="{ width: totalCount > 0 ? (collectedCount / totalCount * 100) + '%' : '0%' }"></view>
           </view>
         </view>
       </view>
 
       <!-- 单元分组展示 -->
-      <view v-for="unit in unitGroups" :key="unit.name" class="unit-section">
+      <view v-for="unit in currentUnitGroups" :key="unit.name" class="unit-section">
         <text class="unit-title">{{ unit.name }}</text>
         <view class="cards-grid">
           <view
@@ -49,8 +56,8 @@
             <view v-else class="card-unlocked">
               <text class="card-bg-icon">{{ getCardIcon(chapter) }}</text>
               <text class="card-chapter">{{ chapter }}</text>
-              <text class="card-name">{{ knowledgeCards[chapter]?.title || '' }}</text>
-              <text class="card-period">{{ knowledgeCards[chapter]?.period || '' }}</text>
+              <text class="card-name">{{ currentKnowledgeCards[chapter]?.title || '' }}</text>
+              <text class="card-period">{{ currentKnowledgeCards[chapter]?.period || '' }}</text>
               <text class="card-badge">✅</text>
             </view>
           </view>
@@ -96,47 +103,65 @@
 import { ref, computed } from 'vue'
 import { useGameStore } from '../../stores'
 import { knowledgeCards } from '../../utils/knowledgeCards'
-import { unitGroups, getUnlockedChapters } from '../../utils/questionLoader'
+import { knowledgeCardsMorality } from '../../utils/knowledgeCardsMorality'
+import { knowledgeCardsGeography } from '../../utils/knowledgeCardsGeography'
+import { getUnitGroups } from '../../utils/chapterConfig'
+import { getCardIcon } from '../../utils/cardIcons'
+import { useNavBar } from '../../composables/useNavBar'
+import NavBar from '../../components/NavBar.vue'
 
-// 获取状态栏高度
-const statusBarHeight = ref(0)
-const systemInfo = uni.getSystemInfoSync()
-statusBarHeight.value = systemInfo.statusBarHeight || 0
+const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
 const showDetail = ref(false)
 const currentChapter = ref('')
+const currentSubject = ref('history')
+
+// 学科配置（历史、道法、地理）
+const subjects = [
+  { id: 'history', name: '历史', icon: '🏛️', color: '#FFD700' },
+  { id: 'morality', name: '道法', icon: '⚖️', color: '#4CAF50' },
+  { id: 'geography', name: '地理', icon: '🌍', color: '#2196F3' }
+]
+
+const currentSubjectName = computed(() => {
+  const sub = subjects.find(s => s.id === currentSubject.value)
+  return sub ? sub.name : '历史'
+})
+
+// 当前学科的知识卡片数据
+const currentKnowledgeCards = computed(() => {
+  switch (currentSubject.value) {
+    case 'morality': return knowledgeCardsMorality
+    case 'geography': return knowledgeCardsGeography
+    default: return knowledgeCards
+  }
+})
+
+// 当前学科的单元分组
+const currentUnitGroups = computed(() => {
+  return getUnitGroups(currentSubject.value)
+})
 
 const currentCard = computed(() => {
   if (!currentChapter.value) return null
-  return knowledgeCards[currentChapter.value] || null
+  return currentKnowledgeCards.value[currentChapter.value] || null
 })
 
-const totalCount = computed(() => Object.keys(knowledgeCards).length)
+const totalCount = computed(() => Object.keys(currentKnowledgeCards.value).length)
 
-const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels))
+// 使用 store.unlockedChapters 判断知识图鉴解锁（通关后解锁）
+const unlockedChapters = computed(() => store.unlockedChapters || [])
 
 const collectedCount = computed(() => {
   let count = 0
   unlockedChapters.value.forEach(ch => {
-    if (knowledgeCards[ch]) count++
+    if (currentKnowledgeCards.value[ch]) count++
   })
   return count
 })
 
 const isUnlocked = (chapter) => unlockedChapters.value.includes(chapter)
-
-const cardIcons = {
-  '第1课': '🦴', '第2课': '🌾', '第3课': '🏯',
-  '第4课': '👑', '第5课': '⚔️', '第6课': '🗡️',
-  '第7课': '📖', '第8课': '🏺', '第9课': '🏛️',
-  '第10课': '🔥', '第11课': '🛡️', '第12课': '🌊',
-  '第13课': '📜', '第14课': '🐩', '第15课': '🔬',
-  '第16课': '⚔️', '第17课': '🐎', '第18课': '🌸',
-  '第19课': '🏔️', '第20课': '🎨'
-}
-
-const getCardIcon = (chapter) => cardIcons[chapter] || '📖'
 
 const viewCard = (chapter) => {
   if (!isUnlocked(chapter)) return
@@ -144,8 +169,17 @@ const viewCard = (chapter) => {
   showDetail.value = true
 }
 
+const switchSubject = (subjectId) => {
+  currentSubject.value = subjectId
+}
+
 const goBack = () => {
-  uni.navigateBack()
+  const pages = getCurrentPages()
+  if (pages.length > 1) {
+    uni.navigateBack()
+  } else {
+    uni.switchTab({ url: '/pages/index/index' })
+  }
 }
 </script>
 
@@ -157,53 +191,6 @@ const goBack = () => {
   padding-bottom: 80rpx;
 }
 
-/* 顶部导航栏 */
-.nav-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: rgba(26, 26, 46, 0.95);
-  z-index: 100;
-  border-bottom: 2rpx solid rgba(255, 255, 255, 0.1);
-  box-sizing: border-box;
-}
-
-.nav-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 32rpx;
-  padding-right: 32rpx;
-}
-
-.nav-back {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.back-icon {
-  font-size: 20px;
-  color: white;
-}
-
-.nav-title {
-  font-size: 17px;
-  font-weight: bold;
-  color: white;
-}
-
-.nav-placeholder {
-  width: 40px;
-}
 .collection-content { padding-top: 32rpx; }
 
 .collection-header { margin-bottom: 40rpx; }
@@ -249,6 +236,30 @@ const goBack = () => {
 }
 .card-period { font-size: 22rpx; color: rgba(255,255,255,0.5); display: block; }
 .card-badge { position: absolute; top: 16rpx; right: 16rpx; font-size: 28rpx; }
+
+/* 学科切换标签 */
+.subject-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+  padding: 0 20rpx;
+}
+.subject-tab {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 40rpx;
+  background: rgba(255,255,255,0.08);
+  border-radius: 40rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+.subject-tab.active {
+  background: rgba(255,255,255,0.15);
+}
+.tab-icon { font-size: 36rpx; }
+.tab-name { font-size: 28rpx; font-weight: bold; }
 
 /* 弹窗 */
 .popup-mask {

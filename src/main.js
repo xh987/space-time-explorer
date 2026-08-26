@@ -1,7 +1,7 @@
 import { createSSRApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
-import { piniaPersistPlugin } from './stores/index.js'
+import { piniaPersistPlugin } from './stores/piniaPlugin.js'
 
 export function createApp() {
   const app = createSSRApp(App)

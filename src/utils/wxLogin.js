@@ -3,7 +3,7 @@
  * 处理微信小程序登录、用户信息获取和云数据库同步
  */
 
-const ENV_ID = 'cloudbase-d7g248t6d4bc643c7'
+import { CLOUD_ENV_ID } from './constants'
 let db = null
 let cloudInited = false
 
@@ -16,7 +16,7 @@ export function initCloud() {
     // 直接使用全局 wx 对象，不通过 uni-app 模块
     if (wx && wx.cloud) {
       wx.cloud.init({
-        env: ENV_ID,
+        env: CLOUD_ENV_ID,
         traceUser: true
       })
       db = wx.cloud.database()

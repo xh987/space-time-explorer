@@ -105,7 +105,7 @@ export const achievements = [
   // 闯关成就
   {
     id: 'level_first_clear',
-    name: '初出茅庐',
+    name: '闯关新手',
     description: '首次通关一个关卡',
     icon: '🗡️',
     rarity: 'common',
@@ -144,14 +144,6 @@ export const achievements = [
     condition: (stats) => (stats.streakDays || 0) >= 3
   },
   {
-    id: 'streak_7',
-    name: '持之以恒',
-    description: '连续打卡7天',
-    icon: '💪',
-    rarity: 'rare',
-    condition: (stats) => (stats.streakDays || 0) >= 7
-  },
-  {
     id: 'total_100',
     name: '勤学苦练',
     description: '累计答题100题',
@@ -166,14 +158,6 @@ export const achievements = [
     icon: '🎓',
     rarity: 'rare',
     condition: (stats) => (stats.totalAnswered || 0) >= 500
-  },
-  {
-    id: 'no_wrong_10',
-    name: '十全十美',
-    description: '连续答对10题',
-    icon: '🏆',
-    rarity: 'epic',
-    condition: (stats) => (stats.maxCombo || 0) >= 10
   },
   // 时间轴成就
   {
@@ -286,6 +270,66 @@ export function getAchievementProgress(achievementId, stats = {}) {
       current = (stats.completedChapters || []).length
       target = 20
       break
+    case 'level_first_clear': {
+      const completedLevels = Object.keys(stats.levelProgress || {}).filter(k => stats.levelProgress[k].completed).length
+      current = Math.min(completedLevels, 1)
+      target = 1
+      break
+    }
+    case 'level_three_stars': {
+      const threeStarCount = Object.values(stats.levelProgress || {}).filter(p => p.stars >= 3).length
+      current = Math.min(threeStarCount, 1)
+      target = 1
+      break
+    }
+    case 'level_five_clear': {
+      const completedLevels5 = Object.keys(stats.levelProgress || {}).filter(k => stats.levelProgress[k].completed).length
+      current = Math.min(completedLevels5, 5)
+      target = 5
+      break
+    }
+    case 'level_ten_clear': {
+      const completedLevels10 = Object.keys(stats.levelProgress || {}).filter(k => stats.levelProgress[k].completed).length
+      current = Math.min(completedLevels10, 10)
+      target = 10
+      break
+    }
+    case 'streak_3':
+      current = Math.min(stats.streakDays || 0, 3)
+      target = 3
+      break
+    case 'total_100':
+      current = Math.min(stats.totalAnswered || 0, 100)
+      target = 100
+      break
+    case 'total_500':
+      current = Math.min(stats.totalAnswered || 0, 500)
+      target = 500
+      break
+    case 'timeline_first':
+      current = Math.min(stats.timelineUnlocked || 0, 1)
+      target = 1
+      break
+    case 'timeline_half': {
+      const totalTimeline = stats.timelineTotal || 73
+      current = Math.min(stats.timelineUnlocked || 0, Math.ceil(totalTimeline / 2))
+      target = Math.ceil(totalTimeline / 2)
+      break
+    }
+    case 'timeline_master': {
+      const totalTimelineAll = stats.timelineTotal || 73
+      current = Math.min(stats.timelineUnlocked || 0, totalTimelineAll)
+      target = totalTimelineAll
+      break
+    }
+    case 'speed_demon':
+      current = Math.min(stats.fastRounds || 0, 1)
+      target = 1
+      break
+    case 'accuracy_king':
+      current = Math.min(stats.perfectAccuracyRounds || 0, 1)
+      target = 1
+      break
     default:
       current = 0
       target = 1
@@ -304,9 +348,10 @@ export function getAchievementProgress(achievementId, stats = {}) {
  * @returns {Object} 统计数据
  */
 export function calculateStats(store) {
-  const answers = store.answers || []
-  const totalAnswered = answers.length
-  const totalCorrect = answers.filter(a => a.isCorrect).length
+  // 使用 answerHistory（历史记录）而非 answers（当前轮次临时数据）来计算累计统计
+  const history = store.answerHistory || []
+  const totalAnswered = history.length
+  const totalCorrect = history.filter(a => a.isCorrect).length
 
   // 计算完美回合（单次答题全对）
   // 这里简化处理，实际应该在游戏结束时记录
@@ -327,6 +372,7 @@ export function calculateStats(store) {
     perfectAccuracyRounds: store.perfectAccuracyRounds || 0,
     fastRounds: store.fastRounds || 0,
     levelProgress: store.levelProgress || {},
-    timelineUnlocked: timelineProgress.unlocked
+    timelineUnlocked: timelineProgress.unlocked,
+    timelineTotal: timelineProgress.total
   }
 }
