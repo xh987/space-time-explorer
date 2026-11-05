@@ -11,7 +11,9 @@
     "dev:app-android": "uni -p app-android",
     "build:app-android": "uni build -p app-android",
     "deploy:prepare": "npm run build:h5 && node scripts/prepare-deploy.mjs",
-    "deploy:serve": "node scripts/serve-site.cjs"
+    "deploy:serve": "node scripts/serve-site.cjs",
+    "publish:prep": "npm run deploy:prepare && node scripts/preflight-publish.mjs",
+    "publish:verify": "node deploy-kit/verify-online.mjs"
   },
   "dependencies": {
     "@dcloudio/uni-app": "3.0.0-4010520240507001",
