@@ -7,130 +7,124 @@
     <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
     <view class="timeline-content">
-      <!-- 时间轴线路切换 -->
-      <view class="line-switcher">
+      <!-- 四册课轴切换 -->
+      <view class="book-switcher">
         <view
-          v-for="line in lineOptions"
-          :key="line.key"
-          class="line-tab"
-          :class="{ active: currentLine === line.key }"
-          @tap="switchLine(line.key)"
+          v-for="book in books"
+          :key="book.key"
+          class="book-tab"
+          :class="{ active: currentBookKey === book.key }"
+          @tap="switchBook(book.key)"
         >
-          <text class="line-tab-label">{{ line.label }}</text>
-          <text class="line-tab-desc">{{ line.desc }}</text>
+          <text class="book-tab-label">{{ book.shortName }}</text>
+          <text class="book-tab-desc">{{ book.chapterCount }}课</text>
         </view>
       </view>
 
-      <!-- 解锁进度卡片 -->
+      <!-- 本册概览 -->
       <view class="progress-overview">
         <view class="progress-card">
-          <text class="progress-title">时间轴解锁进度</text>
+          <text class="progress-title">{{ currentBook.name }} · 课轴</text>
           <view class="progress-stats">
             <view class="stat-item">
-              <text class="stat-value">{{ unlockProgress.unlocked }}</text>
-              <text class="stat-label">已解锁</text>
+              <text class="stat-value">{{ unlockedChapterCount }}</text>
+              <text class="stat-label">已解锁课</text>
             </view>
             <view class="stat-item">
-              <text class="stat-value">{{ unlockProgress.total }}</text>
-              <text class="stat-label">总事件</text>
+              <text class="stat-value">{{ currentBook.chapterCount }}</text>
+              <text class="stat-label">总课数</text>
             </view>
             <view class="stat-item">
-              <text class="stat-value">{{ unlockProgress.percentage }}%</text>
-              <text class="stat-label">完成度</text>
+              <text class="stat-value">{{ currentBook.eventCount }}</text>
+              <text class="stat-label">事件数</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-value">{{ currentBook.imageCount }}</text>
+              <text class="stat-label">时间轴图</text>
             </view>
           </view>
           <view class="progress-bar">
-            <view class="progress-fill" :style="{ width: unlockProgress.percentage + '%' }"></view>
+            <view class="progress-fill" :style="{ width: chapterProgress + '%' }"></view>
           </view>
         </view>
       </view>
 
-      <!-- 时间轴主体 -->
-      <view
-        v-for="(chapterEvents, chapter, chapterIndex) in groupedEvents"
-        :key="chapter"
-        class="chapter-section"
-      >
-        <!-- 章节标题 - 在时间轴外面 -->
-        <view class="chapter-header">
-          <view class="chapter-badge">{{ chapter }}</view>
-          <text class="chapter-name">{{ getChapterName(chapter) }}</text>
-        </view>
+      <!-- 册轴：20 个课节点 -->
+      <view class="axis">
+        <view
+          v-for="(chapter, index) in currentBook.chapters"
+          :key="chapter.chapterTag"
+          class="axis-node"
+        >
+          <view class="axis-rail">
+            <view class="axis-dot" :class="{ unlocked: isChapterUnlocked(chapter), expanded: expandedChapter === chapter.chapterTag }"></view>
+            <view v-if="index < currentBook.chapters.length - 1" class="axis-line"></view>
+          </view>
 
-        <!-- 时间轴事件区域 -->
-        <view class="timeline-wrapper">
-          <!-- 中间竖线 -->
-          <view class="timeline-line"></view>
+          <view class="node-main">
+            <view
+              class="node-card"
+              :class="{ expanded: expandedChapter === chapter.chapterTag, unlocked: isChapterUnlocked(chapter) }"
+              @tap="toggleChapter(chapter)"
+            >
+              <view class="node-head">
+                <text class="node-tag">第{{ chapter.chapterNum }}课</text>
+                <text class="node-name">{{ chapter.name }}</text>
+              </view>
+              <view class="node-meta">
+                <text class="node-events">{{ chapter.eventCount }} 个事件</text>
+                <text v-if="chapter.image" class="node-image-badge">📷 时间轴插图</text>
+                <text class="node-state" :class="{ unlocked: isChapterUnlocked(chapter) }">
+                  {{ isChapterUnlocked(chapter) ? '已解锁' : '未解锁' }}
+                </text>
+              </view>
+            </view>
 
-          <!-- 事件列表 -->
-          <view
-            v-for="(event, index) in chapterEvents"
-            :key="event.id"
-            class="timeline-row"
-            :class="index % 2 === 0 ? 'row-left' : 'row-right'"
-          >
-            <!-- 左侧事件（偶数） -->
-            <template v-if="index % 2 === 0">
-              <view class="card-side">
+            <!-- 节点展开：课内插图 + 事件 + 进关 -->
+            <view v-if="expandedChapter === chapter.chapterTag" class="node-detail">
+              <view v-if="chapter.image" class="detail-image" @tap="openPreview(chapter)">
+                <image class="detail-image-img" :src="getImageUrl(chapter.image)" mode="widthFix"></image>
+                <text class="detail-image-hint">点击放大</text>
+              </view>
+              <view v-else class="detail-no-image">
+                <text class="detail-no-image-text">本课暂无时间轴插图</text>
+              </view>
+
+              <view class="detail-events">
                 <view
-                  class="event-card"
-                  :class="{ unlocked: isEventUnlocked(event.id), locked: !isEventUnlocked(event.id) }"
-                  @tap="viewEventDetail(event)"
+                  v-for="event in chapter.events"
+                  :key="event.id"
+                  class="detail-event"
+                  @tap="viewEventDetail(event, chapter)"
                 >
-                  <view class="event-icon" :style="{ background: isEventUnlocked(event.id) ? event.color : '#888' }">
-                    <text>{{ isEventUnlocked(event.id) ? event.icon : '🔒' }}</text>
+                  <view class="detail-event-icon" :style="{ background: event.color || '#667eea' }">
+                    <text>{{ event.icon || '📌' }}</text>
                   </view>
-                  <view class="event-text">
-                    <text class="event-date">{{ event.date }}</text>
-                    <text class="event-title">{{ event.title }}</text>
-                    <text class="event-brief">{{ event.brief }}</text>
-                    <text class="event-status" :class="{ unlocked: isEventUnlocked(event.id), locked: !isEventUnlocked(event.id) }">
-                      {{ isEventUnlocked(event.id) ? '✅ 已解锁' : '🔒 通关' + event.unlockLevel + '解锁' }}
-                    </text>
+                  <view class="detail-event-body">
+                    <text class="detail-event-date">{{ event.date }}</text>
+                    <text class="detail-event-title">{{ event.title }}</text>
                   </view>
+                  <text class="detail-event-arrow">›</text>
                 </view>
               </view>
-              <view class="dot-side">
-                <view class="timeline-dot" :class="{ unlocked: isEventUnlocked(event.id) }"></view>
-              </view>
-            </template>
 
-            <!-- 右侧事件（奇数） -->
-            <template v-if="index % 2 === 1">
-              <view class="dot-side">
-                <view class="timeline-dot" :class="{ unlocked: isEventUnlocked(event.id) }"></view>
-              </view>
-              <view class="card-side">
-                <view
-                  class="event-card"
-                  :class="{ unlocked: isEventUnlocked(event.id), locked: !isEventUnlocked(event.id) }"
-                  @tap="viewEventDetail(event)"
-                >
-                  <view class="event-icon" :style="{ background: isEventUnlocked(event.id) ? event.color : '#888' }">
-                    <text>{{ isEventUnlocked(event.id) ? event.icon : '🔒' }}</text>
-                  </view>
-                  <view class="event-text">
-                    <text class="event-date">{{ event.date }}</text>
-                    <text class="event-title">{{ event.title }}</text>
-                    <text class="event-brief">{{ event.brief }}</text>
-                    <text class="event-status" :class="{ unlocked: isEventUnlocked(event.id), locked: !isEventUnlocked(event.id) }">
-                      {{ isEventUnlocked(event.id) ? '✅ 已解锁' : '🔒 通关' + event.unlockLevel + '解锁' }}
-                    </text>
-                  </view>
+              <view class="detail-enter" @tap="enterChapter(chapter)">
+                <view class="detail-enter-left">
+                  <text class="detail-enter-text">{{ isChapterUnlocked(chapter) ? '进入第 1 关' : '查看本课关卡' }}</text>
+                  <text class="detail-enter-sub">关卡 ID：{{ chapter.levelId }}</text>
                 </view>
+                <text class="detail-enter-arrow">→</text>
               </view>
-            </template>
+            </view>
           </view>
         </view>
       </view>
+    </view>
 
-      <!-- 加载更多按钮 -->
-      <view class="load-more-section" v-if="hasMoreChapters">
-        <view class="load-more-btn" @tap="loadMore">
-          <text class="load-more-text">展开更多章节（剩余{{ remainingChapters }}章）</text>
-          <text class="load-more-arrow">▼</text>
-        </view>
-      </view>
+    <!-- 插图放大遮罩 -->
+    <view v-if="previewImage" class="preview-mask" @tap="closePreview">
+      <image class="preview-image" :src="getImageUrl(previewImage)" mode="aspectFit"></image>
+      <text class="preview-tip">点击任意位置关闭</text>
     </view>
   </view>
 </template>
@@ -138,115 +132,79 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
-import { timelineEvents, getEventById, getUnlockProgress } from '../../utils/timelineData'
-import { chapterNames } from '../../utils/questionConfig'
+import { historyTimelineBooks } from '../../utils/timelineBookData'
+import { getImageUrl, getUnlockedChapters } from '../../utils/questionConfig'
 import NavBar from '../../components/NavBar.vue'
 
 import { useNavBar } from '../../composables/useNavBar'
 
 const store = useGameStore()
 
-const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
+const { navBarPlaceholderHeight } = useNavBar()
 
-// 时间轴线路切换：ancient=中国古代史(七年级)，modern=中国近现代史(八年级)
-const currentLine = ref('ancient')
+const books = historyTimelineBooks
+const currentBookKey = ref(books[0].key)
+const expandedChapter = ref(null)
 
-const lineOptions = [
-  { key: 'ancient', label: '🏛️ 中国古代史', desc: '七年级' },
-  { key: 'modern', label: '🔥 中国近现代史', desc: '八年级' }
-]
-
-// 分页/懒加载：每页显示的章节数
-const PAGE_SIZE = 5
-const displayedChapterCount = ref(PAGE_SIZE)
-
-// 根据当前线路筛选事件
-const allGroupedEvents = computed(() => {
-  const result = {}
-  Object.entries(timelineEvents).forEach(([chapter, events]) => {
-    // 提取课号判断年级
-    const match = chapter.match(/第(\d+)课/)
-    if (match) {
-      const chapterNum = parseInt(match[1])
-      if (currentLine.value === 'ancient' && chapterNum <= 40) {
-        result[chapter] = events
-      } else if (currentLine.value === 'modern' && chapterNum >= 41) {
-        result[chapter] = events
-      }
-    }
-  })
-  return result
+const currentBook = computed(() => {
+  return books.find(book => book.key === currentBookKey.value) || books[0]
 })
 
-// 当前线路切换时重置分页
-const switchLine = (key) => {
-  currentLine.value = key
-  displayedChapterCount.value = PAGE_SIZE
+// 已解锁章节：与探险地图同一判定口径
+const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels || []))
+
+const isChapterUnlocked = (chapter) => unlockedChapters.value.includes(chapter.chapterTag)
+
+const unlockedChapterCount = computed(() => {
+  return currentBook.value.chapters.filter(chapter => isChapterUnlocked(chapter)).length
+})
+
+const chapterProgress = computed(() => {
+  const total = currentBook.value.chapters.length
+  return total > 0 ? Math.round((unlockedChapterCount.value / total) * 100) : 0
+})
+
+const switchBook = (key) => {
+  currentBookKey.value = key
+  expandedChapter.value = null
 }
 
-// 分页后的分组事件
-const groupedEvents = computed(() => {
-  const entries = Object.entries(allGroupedEvents.value)
-  const sliced = entries.slice(0, displayedChapterCount.value)
-  const result = {}
-  sliced.forEach(([chapter, events]) => {
-    result[chapter] = events
-  })
-  return result
-})
-
-// 是否还有更多章节可加载
-const hasMoreChapters = computed(() => {
-  const totalChapters = Object.keys(allGroupedEvents.value).length
-  return displayedChapterCount.value < totalChapters
-})
-
-// 剩余未显示的章节数
-const remainingChapters = computed(() => {
-  const totalChapters = Object.keys(allGroupedEvents.value).length
-  return Math.max(0, totalChapters - displayedChapterCount.value)
-})
-
-// 加载更多章节
-const loadMore = () => {
-  displayedChapterCount.value += PAGE_SIZE
+const toggleChapter = (chapter) => {
+  expandedChapter.value = expandedChapter.value === chapter.chapterTag ? null : chapter.chapterTag
 }
 
-// 当前线路的解锁进度（使用所有事件而非分页后的事件）
-// 使用 store.unlockedChapters 判断解锁（通关后解锁）
-const unlockProgress = computed(() => {
-  const allEvents = []
-  Object.values(allGroupedEvents.value).forEach(chapterEvents => {
-    allEvents.push(...chapterEvents)
-  })
-  const unlockedChapters = store.unlockedChapters || []
-  const unlockedCount = allEvents.filter(e =>
-    unlockedChapters.includes(e.chapter)
-  ).length
-  return {
-    total: allEvents.length,
-    unlocked: unlockedCount,
-    percentage: allEvents.length > 0 ? Math.round((unlockedCount / allEvents.length) * 100) : 0
-  }
-})
+const previewImage = ref('')
 
-const isEventUnlocked = (eventId) => {
-  const event = getEventById(eventId)
-  if (!event) return false
-  const unlockedChapters = store.unlockedChapters || []
-  return unlockedChapters.includes(event.chapter)
+const openPreview = (chapter) => {
+  if (!chapter.image) return
+  previewImage.value = chapter.image
 }
 
-const getChapterName = (chapter) => chapterNames[chapter] || ''
+const closePreview = () => {
+  previewImage.value = ''
+}
 
-const viewEventDetail = (event) => {
-  if (!isEventUnlocked(event.id)) {
+// 事件详情沿用原有解锁口径：本课解锁后才能查看
+const viewEventDetail = (event, chapter) => {
+  if (!isChapterUnlocked(chapter)) {
     uni.showToast({ title: `通关${event.chapter}后解锁`, icon: 'none' })
     return
   }
   uni.navigateTo({
     url: `/pages/event-detail/event-detail?id=${event.id}`
   })
+}
+
+// 节点直达该课真实第 1 关；未解锁时落到本册地图，避免只弹提示
+const enterChapter = (chapter) => {
+  const baseUrl = '/packageQuiz/adventure-map/adventure-map?subject=history&volume='
+    + currentBook.value.volume + '&chapter=' + encodeURIComponent(chapter.chapterTag)
+  if (isChapterUnlocked(chapter)) {
+    uni.navigateTo({ url: `${baseUrl}&levelId=${chapter.levelId}` })
+  } else {
+    uni.showToast({ title: '第 1 关尚未解锁，已打开本册地图', icon: 'none' })
+    uni.navigateTo({ url: baseUrl })
+  }
 }
 
 const goBack = () => {
@@ -270,67 +228,66 @@ const goBack = () => {
   padding-bottom: 200rpx;
 }
 
-/* 线路切换 */
-.line-switcher {
+/* 四册切换 */
+.book-switcher {
   display: flex;
-  gap: 16rpx;
-  margin-bottom: 32rpx;
+  gap: 12rpx;
+  margin-bottom: 28rpx;
 }
 
-.line-tab {
+.book-tab {
   flex: 1;
   background: rgba(255, 255, 255, 0.08);
   border: 2rpx solid rgba(255, 255, 255, 0.15);
-  border-radius: 24rpx;
-  padding: 24rpx 20rpx;
+  border-radius: 20rpx;
+  padding: 18rpx 8rpx;
   text-align: center;
-  transition: all 0.3s;
 }
 
-.line-tab.active {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
+.book-tab.active {
+  background: rgba(255, 215, 0, 0.18);
+  border-color: rgba(255, 215, 0, 0.5);
 }
 
-.line-tab-label {
+.book-tab-label {
   display: block;
   font-size: 28rpx;
   font-weight: bold;
   color: white;
-  margin-bottom: 8rpx;
 }
 
-.line-tab-desc {
+.book-tab-desc {
   display: block;
-  font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 4rpx;
 }
 
-/* 进度卡片 */
+/* 概览卡片 */
 .progress-overview {
-  margin-bottom: 40rpx;
+  margin-bottom: 32rpx;
 }
 
 .progress-card {
   background: rgba(255, 255, 255, 0.1);
   border: 2rpx solid rgba(255, 255, 255, 0.2);
-  border-radius: 32rpx;
-  padding: 40rpx;
+  border-radius: 28rpx;
+  padding: 28rpx;
   color: white;
 }
 
 .progress-title {
-  font-size: 36rpx;
+  font-size: 30rpx;
   font-weight: bold;
-  margin-bottom: 32rpx;
   display: block;
   text-align: center;
+  margin-bottom: 24rpx;
 }
 
 .progress-stats {
   display: flex;
   justify-content: space-around;
-  margin-bottom: 32rpx;
+  margin-bottom: 20rpx;
 }
 
 .stat-item {
@@ -338,268 +295,297 @@ const goBack = () => {
 }
 
 .stat-value {
-  font-size: 56rpx;
+  font-size: 44rpx;
   font-weight: bold;
   color: gold;
   display: block;
 }
 
 .stat-label {
-  font-size: 24rpx;
+  font-size: 20rpx;
   opacity: 0.7;
-  margin-top: 8rpx;
+  margin-top: 6rpx;
   display: block;
 }
 
 .progress-bar {
-  height: 16rpx;
+  height: 12rpx;
   background: rgba(255, 255, 255, 0.2);
-  border-radius: 8rpx;
+  border-radius: 6rpx;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   background: linear-gradient(90deg, gold, #ffaa00);
-  border-radius: 8rpx;
+  border-radius: 6rpx;
   transition: width 0.3s ease;
 }
 
-/* 章节 - 标题在时间轴外面 */
-.chapter-section {
-  margin-bottom: 48rpx;
-}
-
-.chapter-header {
+/* 册轴 */
+.axis-node {
   display: flex;
-  align-items: center;
-  gap: 20rpx;
-  margin-bottom: 32rpx;
-  padding-left: 8rpx;
+  align-items: stretch;
 }
 
-.chapter-badge {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  padding: 10rpx 24rpx;
-  border-radius: 40rpx;
-  font-size: 24rpx;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.chapter-name {
-  font-size: 30rpx;
-  font-weight: bold;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* 时间轴包裹器 - 左右各占50% */
-.timeline-wrapper {
-  position: relative;
+.axis-rail {
+  width: 28rpx;
   display: flex;
   flex-direction: column;
-}
-
-/* 中间竖线 */
-.timeline-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 4rpx;
-  background: linear-gradient(180deg, #667eea, #764ba2);
-  transform: translateX(-50%);
-  z-index: 1;
-}
-
-/* 每一行事件 */
-.timeline-row {
-  display: flex;
   align-items: center;
-  margin-bottom: 20rpx;
-  position: relative;
-  z-index: 2;
-}
-
-/* 左侧事件：卡片在左，圆点在右 */
-.timeline-row.row-left {
-  flex-direction: row;
-}
-
-/* 右侧事件：圆点在左，卡片在右 */
-.timeline-row.row-right {
-  flex-direction: row;
-}
-
-/* 卡片侧 - 占50%宽度 */
-.card-side {
-  width: 50%;
-  box-sizing: border-box;
-}
-
-.row-left .card-side {
-  padding-right: 16rpx;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.row-right .card-side {
-  padding-left: 16rpx;
-  display: flex;
-  justify-content: flex-start;
-}
-
-/* 圆点侧 - 占50%宽度 */
-.dot-side {
-  width: 50%;
-  display: flex;
-  align-items: center;
-  position: relative;
-}
-
-/* 左侧事件：圆点贴在dot-side左边缘，然后左移一半宽度，让中心对齐50% */
-.row-left .dot-side {
-  justify-content: flex-start;
-}
-
-.row-left .dot-side .timeline-dot {
-  transform: translateX(-50%);
-}
-
-/* 右侧事件：圆点贴在dot-side右边缘，然后右移一半宽度，让中心对齐50% */
-.row-right .dot-side {
-  justify-content: flex-end;
-}
-
-.row-right .dot-side .timeline-dot {
-  transform: translateX(50%);
-}
-
-.timeline-dot {
-  width: 24rpx;
-  height: 24rpx;
-  border-radius: 50%;
-  background: #888;
-  border: 4rpx solid rgba(255, 255, 255, 0.3);
-  z-index: 3;
-}
-
-.timeline-dot.unlocked {
-  background: gold;
-  box-shadow: 0 0 16rpx rgba(255, 215, 0, 0.6);
-}
-
-/* 事件卡片 */
-.event-card {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  width: 300rpx;
-  background: rgba(255, 255, 255, 0.08);
-  border: 2rpx solid rgba(255, 255, 255, 0.15);
-  border-radius: 16rpx;
-  padding: 14rpx 16rpx;
-  box-sizing: border-box;
-}
-
-.event-card.unlocked {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 215, 0, 0.25);
-}
-
-.event-card.locked {
-  opacity: 0.5;
-}
-
-/* 图标 */
-.event-icon {
-  width: 48rpx;
-  height: 48rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24rpx;
   flex-shrink: 0;
 }
 
-/* 文字区域 */
-.event-text {
+.axis-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #667eea;
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+  margin-top: 30rpx;
+  flex-shrink: 0;
+}
+
+.axis-dot.unlocked {
+  background: gold;
+  box-shadow: 0 0 12rpx rgba(255, 215, 0, 0.6);
+}
+
+.axis-dot.expanded {
+  width: 26rpx;
+  height: 26rpx;
+  margin-top: 27rpx;
+  border-color: gold;
+}
+
+.axis-line {
+  flex: 1;
+  width: 4rpx;
+  background: rgba(255, 255, 255, 0.18);
+  margin-top: 8rpx;
+}
+
+.node-main {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  padding-left: 16rpx;
+  padding-bottom: 20rpx;
 }
 
-.event-date {
-  font-size: 18rpx;
-  color: gold;
-  font-weight: bold;
-  display: block;
-  line-height: 1.2;
-  margin-bottom: 2rpx;
+.node-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
 }
 
-.event-title {
+.node-card.unlocked {
+  border-color: rgba(255, 215, 0, 0.35);
+  background: rgba(255, 215, 0, 0.08);
+}
+
+.node-card.expanded {
+  border-color: rgba(255, 215, 0, 0.6);
+}
+
+.node-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.node-tag {
   font-size: 24rpx;
   font-weight: bold;
+  color: gold;
+  flex-shrink: 0;
+}
+
+.node-name {
+  font-size: 26rpx;
   color: white;
-  display: block;
-  line-height: 1.2;
-  margin-bottom: 2rpx;
-  white-space: nowrap;
   overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.event-brief {
-  font-size: 18rpx;
-  color: rgba(255, 255, 255, 0.5);
-  display: block;
-  line-height: 1.2;
-  margin-bottom: 2rpx;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.node-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 20rpx;
 }
 
-.event-status {
-  font-size: 16rpx;
-  display: block;
+.node-events {
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.event-status.unlocked {
+.node-image-badge {
+  color: #7dd3fc;
+}
+
+.node-state {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.node-state.unlocked {
   color: #4ade80;
 }
 
-.event-status.locked {
+/* 节点展开 */
+.node-detail {
+  margin-top: 16rpx;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2rpx solid rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+
+.detail-image {
+  position: relative;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #0b1220;
+}
+
+.detail-image-img {
+  width: 100%;
+  display: block;
+}
+
+.detail-image-hint {
+  position: absolute;
+  right: 16rpx;
+  bottom: 16rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.detail-no-image {
+  padding: 24rpx;
+  border: 2rpx dashed rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  text-align: center;
+}
+
+.detail-no-image-text {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.detail-events {
+  margin-top: 16rpx;
+}
+
+.detail-event {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 14rpx 0;
+  border-bottom: 2rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.detail-event:last-child {
+  border-bottom: none;
+}
+
+.detail-event-icon {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.detail-event-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-event-date {
+  display: block;
+  font-size: 20rpx;
+  color: gold;
+}
+
+.detail-event-title {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.detail-event-arrow {
+  font-size: 28rpx;
   color: rgba(255, 255, 255, 0.35);
 }
 
-/* 加载更多 */
-.load-more-section {
-  display: flex;
-  justify-content: center;
-  padding: 32rpx 0 48rpx;
-}
-
-.load-more-btn {
+.detail-enter {
+  margin-top: 20rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
   display: flex;
   align-items: center;
-  gap: 12rpx;
-  background: rgba(255, 255, 255, 0.1);
-  border: 2rpx solid rgba(255, 255, 255, 0.2);
-  border-radius: 32rpx;
-  padding: 20rpx 40rpx;
 }
 
-.load-more-text {
+.detail-enter-left {
+  flex: 1;
+}
+
+.detail-enter-text {
+  display: block;
   font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.7);
+  font-weight: bold;
+  color: white;
 }
 
-.load-more-arrow {
-  font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.5);
+.detail-enter-sub {
+  display: block;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4rpx;
+}
+
+.detail-enter-arrow {
+  font-size: 32rpx;
+  color: white;
+}
+
+/* 插图放大 */
+.preview-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+}
+
+.preview-image {
+  width: 100%;
+  height: 70vh;
+}
+
+.preview-tip {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 24rpx;
 }
 </style>

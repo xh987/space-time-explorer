@@ -409,9 +409,9 @@ const isGeoUnlocked = computed(() => {
 })
 
 const geoUnlockHint = computed(() => {
-  var remaining = 8 - completedLevelCount.value
+  var remaining = 30 - totalQuestions.value
   if (remaining <= 0) return '即将解锁...'
-  return '通关' + remaining + '个关卡解锁'
+  return '答对' + remaining + '道题解锁'
 })
 
 // ===== 智能推荐 =====
