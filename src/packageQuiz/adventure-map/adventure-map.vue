@@ -13,10 +13,9 @@
     </view>
 
     <view class="map-content" v-else-if="filteredUnitGroups.length > 0 || placeholderChapters.length > 0">
-      <!-- 整册无题：显式空态，结构照常展示 -->
+      <!-- 整册无题：统一空态，结构照常展示 -->
       <view v-if="questions.length === 0" class="volume-empty-banner">
-        <text class="volume-empty-title">🚧 本册内容准备中</text>
-        <text class="volume-empty-desc">题目正在补充，关卡暂不可进入</text>
+        <EmptyState emoji="🚧" title="本册内容准备中" desc="题目正在补充，关卡暂不可进入" />
       </view>
       <!-- 探险进度概览 -->
       <view class="progress-overview">
@@ -74,18 +73,17 @@
               }"
             >
               <view class="chapter-header">
-                <text class="chapter-icon">📖</text>
+                <view class="app-icon chapter-icon" :class="isChapterUnlocked(chapterTag) ? 'icon-chapter' : 'icon-lock'"></view>
                 <view class="chapter-info">
                   <text class="chapter-tag">{{ chapterTag }}</text>
                   <text class="chapter-name">{{ chapterNames[chapterTag] || '' }}</text>
                 </view>
-                <text v-if="isChapterPerfect(chapterTag)" class="chapter-perfect-badge">🚩</text>
-                <text v-if="!isChapterUnlocked(chapterTag)" class="lock-icon">🔒</text>
+                <text class="chapter-state-badge" :class="chapterStateClass(chapterTag)">{{ chapterStateLabel(chapterTag) }}</text>
               </view>
 
-              <!-- 章节题目为空：显式空态，不渲染空关卡 -->
+              <!-- 章节题目为空：统一空态 -->
               <view v-if="getChapterLevelsData(chapterTag).length === 0" class="chapter-empty-state">
-                <text class="chapter-empty-text">🚧 内容准备中</text>
+                <EmptyState compact emoji="🚧" title="内容准备中" desc="该课题目待补充，暂不可进入" />
               </view>
 
               <template v-else>
@@ -106,24 +104,21 @@
                   }"
                   @tap="startLevel(level)"
                 >
-                  <text class="level-icon">
-                    <text v-if="level.isBoss">👹</text>
-                    <text v-else-if="level.levelNum === 1">🔍</text>
-                    <text v-else-if="level.levelNum === 2">📜</text>
-                  </text>
+                  <view class="app-icon icon-level level-icon" :class="{ 'level-icon-boss': level.isBoss }"></view>
                   <text class="level-name">{{ level.name }}</text>
                   <view class="level-stars">
-                    <text
+                    <view
                       v-for="n in 3"
                       :key="n"
-                      class="star"
+                      class="app-icon icon-star star"
                       :class="{ active: getLevelStars(level.id) >= n }"
-                    >⭐</text>
+                    ></view>
                   </view>
                   <text class="level-count">{{ level.questionCount }}题</text>
                   <!-- 速通挑战按钮 -->
                   <view v-if="isLevelCompleted(level.id)" class="speed-btn" @tap.stop="startSpeedChallenge(level)">
-                    ⏱️ 速通
+                    <view class="app-icon icon-timer speed-icon"></view>
+                    <text class="speed-text">速通</text>
                   </view>
                   <!-- 解锁动画覆盖层 -->
                   <view v-if="showUnlockAnimation && newlyUnlockedId === level.id" class="unlock-overlay">
@@ -145,12 +140,12 @@
                   <text class="challenge-desc">仅难度3/4 · 全对3星</text>
                 </view>
                 <view class="challenge-stars">
-                  <text
+                  <view
                     v-for="n in 3"
                     :key="n"
-                    class="star"
+                    class="app-icon icon-star star"
                     :class="{ active: getChallengeStars(chapterTag) >= n }"
-                  >⭐</text>
+                  ></view>
                 </view>
                 <text class="challenge-count">{{ getChallengeCount(chapterTag) }}题</text>
               </view>
@@ -176,14 +171,15 @@
               class="chapter-card empty placeholder"
             >
               <view class="chapter-header">
-                <text class="chapter-icon">📖</text>
+                <view class="app-icon icon-lock chapter-icon"></view>
                 <view class="chapter-info">
                   <text class="chapter-tag">{{ chapterTag }}</text>
                   <text class="chapter-name">{{ chapterNames[chapterTag] || '课程内容待补充' }}</text>
                 </view>
+                <text class="chapter-state-badge state-locked">待补充</text>
               </view>
               <view class="chapter-empty-state">
-                <text class="chapter-empty-text">🚧 内容准备中 · 暂不可进入</text>
+                <EmptyState compact emoji="🚧" title="内容准备中" desc="暂不可进入" />
               </view>
             </view>
           </view>
@@ -191,19 +187,14 @@
       </view>
     </view>
 
-    <!-- 整册无配置：显式空态 -->
+    <!-- 整册无配置：统一空态 -->
     <view v-else-if="volumeAvailability === 'empty'" class="loading empty-state">
-      <text class="loading-icon">🚧</text>
-      <text class="loading-text">内容准备中</text>
-      <text class="empty-hint">该册题目正在整理，敬请期待</text>
-      <button class="retry-btn" @tap="goBack">返回册别选择</button>
+      <EmptyState emoji="🚧" title="内容准备中" desc="该册题目正在整理，敬请期待" action-text="返回册别选择" @action="goBack" />
     </view>
 
-    <!-- 加载失败 -->
+    <!-- 加载失败：统一空态 -->
     <view v-else class="loading">
-      <text class="loading-icon">❌</text>
-      <text class="loading-text">加载失败，请重试</text>
-      <button class="retry-btn" @tap="retryLoad">重新加载</button>
+      <EmptyState emoji="❌" title="加载失败" desc="网络或数据异常，请重新加载" action-text="重新加载" @action="retryLoad" />
     </view>
   </view>
 </template>
@@ -230,6 +221,7 @@ import { buildBossLevelQuestions } from '../../utils/levelUtils'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
+import EmptyState from '../../components/EmptyState.vue'
 import {
   countChallengeQuestions,
   getChallengeQuestions,
@@ -414,12 +406,35 @@ const isChapterPerfect = (chapterTag) => {
   return levels.length > 0 && levels.every(l => getLevelStars(l.id) === 3)
 }
 
+const getChapterStars = (chapterTag) => {
+  const levels = getChapterLevelsData(chapterTag)
+  return levels.reduce((sum, l) => sum + getLevelStars(l.id), 0)
+}
+
+// 章节卡右上角状态文字：3★ / 已通关 / 未开始 等
+const chapterStateLabel = (chapterTag) => {
+  if (!isChapterUnlocked(chapterTag)) return '未解锁'
+  if (getChapterLevelsData(chapterTag).length === 0) return '待补充'
+  if (isChapterPerfect(chapterTag)) return '3★'
+  if (isChapterCleared(chapterTag)) return '已通关'
+  const stars = getChapterStars(chapterTag)
+  return stars > 0 ? stars + '★' : '未开始'
+}
+
+const chapterStateClass = (chapterTag) => {
+  if (!isChapterUnlocked(chapterTag)) return 'state-locked'
+  if (getChapterLevelsData(chapterTag).length === 0) return 'state-locked'
+  if (isChapterPerfect(chapterTag)) return 'state-perfect'
+  if (isChapterCleared(chapterTag)) return 'state-cleared'
+  return getChapterStars(chapterTag) > 0 ? 'state-progress' : 'state-todo'
+}
+
 const getChapterProgress = (chapterTag) => {
   const levels = getChapterLevels(chapterTag, questions.value, currentSubject.value)
   const completed = levels.filter(l => isLevelCompleted(l.id)).length
   const stars = levels.reduce((sum, l) => sum + getLevelStars(l.id), 0)
   const maxStars = levels.length * 3
-  return `${completed}/${levels.length}关 ⭐${stars}/${maxStars}`
+  return `${completed}/${levels.length}关 · ${stars}/${maxStars} 星`
 }
 
 const getChallengeCount = (chapterTag) => {
@@ -705,14 +720,14 @@ onUnload(() => {
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .chapter-map-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: $grad-brand-diag;
 }
 
 .map-content {
-  padding: 16px;
+  padding: $sp-12;
 }
 
 .loading {
@@ -721,137 +736,92 @@ onUnload(() => {
   align-items: center;
   justify-content: center;
   height: 80vh;
-  color: white;
-  font-size: 16px;
+  color: $c-white;
+  font-size: $fs-16;
+  padding: 0 $sp-16;
 }
 
 .loading-icon {
-  font-size: 48px;
-  margin-bottom: 16px;
+  font-size: $fs-32;
+  margin-bottom: $sp-16;
   display: block;
 }
 
 .loading-text {
-  font-size: 16px;
-  margin-bottom: 20px;
+  font-size: $fs-16;
+  margin-bottom: $sp-20;
 }
 
-.retry-btn {
-  background: white;
-  color: #667eea;
-  border-radius: 24px;
-  padding: 12px 32px;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
-}
-
-.empty-hint {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.75);
-  margin-bottom: 20px;
-}
-
-.chapter-card.empty {
-  background: rgba(255, 255, 255, 0.92);
+/* 整册无题 / 整册无配置：统一空态容器 */
+.volume-empty-banner {
+  margin-bottom: $sp-16;
 }
 
 .chapter-empty-state {
-  padding: 14px 0 6px;
-  text-align: center;
-}
-
-.chapter-empty-text {
-  font-size: 13px;
-  color: #999;
-}
-
-/* 整册无题：页面顶部统一空态 */
-.volume-empty-banner {
-  margin-bottom: 16px;
-  padding: 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px dashed #d8d8d8;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.volume-empty-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #666;
-}
-
-.volume-empty-desc {
-  margin-top: 6px;
-  font-size: 12px;
-  color: #999;
+  padding: $sp-8 0 0;
 }
 
 /* 课号存在但题库缺失：占位卡不可进入 */
 .chapter-card.placeholder {
   border-style: dashed;
-  background: rgba(255, 255, 255, 0.72);
-  opacity: 0.92;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* 进度概览 */
 .progress-overview {
-  margin-bottom: 20px;
+  margin-bottom: $sp-20;
 }
 
 .progress-card {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: $c-white;
+  border-radius: $r-16;
+  padding: $sp-20;
+  box-shadow: $shadow-2;
 }
 
 .volume-title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px dashed #e5e7eb;
+  padding-bottom: $sp-12;
+  margin-bottom: $sp-12;
+  border-bottom: 1px dashed $c-gray-200;
 }
 
 .volume-title-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: $sp-8;
 }
 
 .volume-title-label {
-  font-size: 12px;
-  color: #999;
+  font-size: $fs-12;
+  color: $c-gray-500;
 }
 
 .volume-title-name {
-  font-size: 20px;
+  font-size: $fs-20;
   font-weight: bold;
-  color: #667eea;
+  color: $c-brand;
 }
 
 .volume-title-stars {
-  font-size: 12px;
-  color: #999;
+  font-size: $fs-12;
+  color: $c-gray-500;
 }
 
 .progress-title {
-  font-size: 18px;
+  font-size: $fs-18;
   font-weight: bold;
-  color: #333;
-  margin-bottom: 16px;
+  color: $c-gray-900;
+  margin-bottom: $sp-16;
   display: block;
 }
 
 .progress-stats {
   display: flex;
   justify-content: space-around;
-  margin-bottom: 16px;
+  margin-bottom: $sp-16;
 }
 
 .stat-item {
@@ -859,142 +829,189 @@ onUnload(() => {
 }
 
 .stat-value {
-  font-size: 28px;
+  font-size: $fs-24;
   font-weight: bold;
-  color: #667eea;
+  color: $c-brand;
   display: block;
 }
 
 .stat-label {
-  font-size: 12px;
-  color: #999;
-  margin-top: 4px;
+  font-size: $fs-12;
+  color: $c-gray-500;
+  margin-top: $sp-4;
   display: block;
 }
 
 .progress-bar {
   height: 8px;
-  background: #e0e0e0;
-  border-radius: 4px;
+  background: $c-gray-200;
+  border-radius: $r-6;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #667eea, #764ba2);
-  border-radius: 4px;
-  transition: width 0.3s ease;
+  background: $grad-brand;
+  border-radius: $r-6;
+  transition: width $motion-slow ease;
 }
 
 /* 章节列表 */
 .unit-section {
-  margin-bottom: 24px;
+  margin-bottom: $sp-24;
 }
 
 .unit-header {
-  margin-bottom: 12px;
+  margin-bottom: $sp-12;
 }
 
 .unit-name {
-  font-size: 16px;
+  font-size: $fs-16;
   font-weight: bold;
-  color: white;
+  color: $c-white;
   background: rgba(255, 255, 255, 0.2);
-  padding: 8px 16px;
-  border-radius: 20px;
+  padding: $sp-8 $sp-16;
+  border-radius: $r-20;
 }
 
 .chapters-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: $sp-16;
 }
 
+/* 章节卡：左侧 4px 状态色条 + 右上角状态文字 */
 .chapter-card {
-  background: white;
-  border-radius: 16px;
-  padding: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: $c-white;
+  border-radius: $r-16;
+  padding: $sp-12;
+  box-shadow: $shadow-2;
+  border: 1px solid $c-gray-200;
+  border-left: 4px solid $c-gray-300;
 }
 
 .chapter-card.locked {
-  opacity: 0.7;
-  background: #f5f5f5;
+  background: $c-gray-100;
+  border-left-color: $c-gray-300;
 }
 
-/* 课卡点亮：未通关保持灰，全通关变亮，全 3 星加旗 */
 .chapter-card.chapter-todo {
-  background: #eceef2;
-  border: 2px solid transparent;
+  background: $c-gray-50;
+  border-left-color: $c-brand;
+}
+
+/* 锁定卡一律中性灰，红色只保留答错反馈 */
+.chapter-card.locked,
+.chapter-card.locked.chapter-todo,
+.chapter-card.locked.chapter-cleared {
+  border-left-color: $c-gray-300;
 }
 
 .chapter-card.chapter-cleared {
-  background: #ffffff;
-  border: 2px solid #10B981;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+  background: $c-white;
+  border-left-color: $c-success;
 }
 
 .chapter-card.chapter-perfect {
-  border-color: #F59E0B;
-  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.3);
+  border-left-color: $c-warning;
 }
 
-.chapter-perfect-badge {
-  font-size: 20px;
+.chapter-state-badge {
+  font-size: $fs-12;
+  font-weight: bold;
+  padding: 2px $sp-8;
+  border-radius: $r-pill;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: $sp-8;
+}
+
+.chapter-state-badge.state-locked,
+.chapter-state-badge.state-todo {
+  background: $c-gray-100;
+  color: $c-gray-600;
+}
+
+.chapter-state-badge.state-progress {
+  background: $c-brand-soft;
+  color: $c-brand;
+}
+
+.chapter-state-badge.state-cleared {
+  background: $c-success-bg;
+  color: $c-success-text;
+}
+
+.chapter-state-badge.state-perfect {
+  background: $c-warning-bg;
+  color: $c-warning-text;
 }
 
 .chapter-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: $sp-12;
+  margin-bottom: $sp-16;
 }
 
 .chapter-icon {
-  font-size: 32px;
+  width: 28px;
+  height: 28px;
+  color: $c-brand;
+}
+
+.chapter-card.locked .chapter-icon,
+.chapter-card.placeholder .chapter-icon {
+  color: $c-gray-400;
 }
 
 .chapter-info {
   flex: 1;
+  min-width: 0;
 }
 
 .chapter-tag {
-  font-size: 12px;
-  color: #667eea;
+  font-size: $fs-12;
+  color: $c-brand;
   font-weight: bold;
   display: block;
+}
+
+.chapter-card.locked .chapter-tag {
+  color: $c-gray-500;
 }
 
 .chapter-name {
-  font-size: 15px;
-  color: #333;
+  font-size: $fs-16;
+  color: $c-gray-900;
   font-weight: bold;
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.lock-icon {
-  font-size: 24px;
-  color: #9CA3AF;
-  filter: grayscale(1);
+.chapter-card.locked .chapter-name {
+  color: $c-gray-600;
 }
 
 /* 关卡列表 */
 .levels-row {
   display: flex;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: $sp-12;
 }
 
 /* 挑战关（独立入口，不占原有三关位置） */
 .challenge-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  margin-bottom: 12px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #fff8e1, #ffecb3);
-  border: 2px solid #ffc107;
+  gap: $sp-12;
+  padding: $sp-12;
+  margin-bottom: $sp-12;
+  border-radius: $r-12;
+  background: $c-warning-bg;
+  border: 2px solid $c-warning;
 }
 
 .challenge-row.disabled {
@@ -1002,94 +1019,93 @@ onUnload(() => {
 }
 
 .challenge-icon {
-  font-size: 22px;
+  font-size: $fs-20;
 }
 
 .challenge-info {
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .challenge-name {
-  font-size: 14px;
+  font-size: $fs-14;
   font-weight: bold;
-  color: #8d6e00;
+  color: $c-warning-text;
 }
 
 .challenge-desc {
-  font-size: 11px;
-  color: #9e7d00;
+  font-size: $fs-12;
+  color: $c-warning-text;
 }
 
 .challenge-stars {
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .challenge-count {
-  font-size: 11px;
-  color: #8d6e00;
+  font-size: $fs-12;
+  color: $c-warning-text;
 }
 
 .level-node {
   flex: 1;
-  background: #f8f9fa;
-  border-radius: 12px;
-  padding: 12px 8px;
+  min-width: 0;
+  background: $c-gray-50;
+  border-radius: $r-12;
+  padding: $sp-12 $sp-8;
   text-align: center;
-  transition: all 0.2s ease;
+  transition: all $motion-base ease;
   border: 2px solid transparent;
   position: relative;
 }
 
 .level-node.locked {
-  opacity: 1;
-  background: #E5E7EB;
+  background: $c-gray-200;
 }
 
-.level-node.locked .level-name {
-  color: #6B7280;
-}
-
+.level-node.locked .level-name,
 .level-node.locked .level-count {
-  color: #6B7280;
+  color: $c-gray-600;
 }
 
 .level-node.locked .level-icon {
-  filter: grayscale(1);
-  opacity: 0.7;
-}
-
-.level-node.locked .star {
-  opacity: 0.3;
+  color: $c-gray-400;
 }
 
 .level-node.completed {
-  background: #ECFDF5;
-  border-color: #10B981;
+  background: $c-success-bg;
+  border-color: $c-success;
 }
 
-.level-node.completed .level-name {
-  color: #047857;
-}
-
+.level-node.completed .level-name,
 .level-node.completed .level-count {
-  color: #047857;
+  color: $c-success-text;
 }
 
 .level-node.in-progress {
-  background: #fff3cd;
-  border-color: #ffc107;
+  background: $c-brand-soft;
+  border-color: $c-brand;
   animation: pulse 2s infinite;
 }
 
 .level-node.boss:not(.locked) {
-  background: #7C3AED;
-  color: white;
+  background: $c-boss;
 }
 
 .level-node.boss.completed:not(.locked) {
-  background: linear-gradient(135deg, #10B981, #047857);
+  background: $c-boss;
+}
+
+.level-node.boss:not(.locked) .level-name {
+  color: $c-white;
+}
+
+.level-node.boss:not(.locked) .level-count {
+  color: $c-white;
 }
 
 @keyframes pulse {
@@ -1098,58 +1114,72 @@ onUnload(() => {
 }
 
 .level-icon {
-  font-size: 24px;
-  margin-bottom: 4px;
-  display: block;
+  width: 24px;
+  height: 24px;
+  margin-bottom: $sp-4;
+  color: $c-gray-500;
+}
+
+.level-node.locked .level-icon {
+  color: $c-gray-400;
+}
+
+.level-icon-boss {
+  color: $c-white;
 }
 
 .level-name {
-  font-size: 12px;
-  color: #666;
-  margin-bottom: 4px;
+  font-size: $fs-12;
+  color: $c-gray-600;
+  margin-bottom: $sp-4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   display: block;
 }
 
-.level-node.boss:not(.locked) .level-name {
-  color: white;
-}
-
 .level-stars {
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   margin-bottom: 2px;
 }
 
 .star {
-  opacity: 0.3;
+  width: 14px;
+  height: 14px;
+  color: $c-gray-300;
 }
 
 .star.active {
-  opacity: 1;
+  color: $c-warning;
+}
+
+.level-node.boss:not(.locked) .star {
+  color: $c-gray-300;
+}
+
+.level-node.boss:not(.locked) .star.active {
+  color: $c-warning;
 }
 
 .level-count {
-  font-size: 12px;
-  color: #6B7280;
+  font-size: $fs-12;
+  color: $c-gray-500;
   display: block;
-}
-
-.level-node.boss:not(.locked) .level-count {
-  color: rgba(255, 255, 255, 0.8);
 }
 
 /* 高亮和解锁动画 */
 .level-node.highlight {
-  box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
-  transition: box-shadow 0.3s ease;
+  box-shadow: 0 0 20px rgba(90, 103, 216, 0.6);
+  transition: box-shadow $motion-slow ease;
 }
 
 .level-node.just-unlocked {
   animation: unlockBounce 0.6s ease;
-  border-color: #ffd700 !important;
-  box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+  border-color: $c-warning !important;
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
 }
 
 @keyframes unlockBounce {
@@ -1170,24 +1200,24 @@ onUnload(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 215, 0, 0.15);
-  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.15);
+  border-radius: $r-12;
   animation: unlockFadeIn 0.5s ease;
   z-index: 10;
   pointer-events: none;
 }
 
 .unlock-sparkle {
-  font-size: 28px;
+  font-size: $fs-24;
   animation: sparkleRotate 1s ease infinite;
   display: block;
 }
 
 .unlock-text {
-  font-size: 12px;
+  font-size: $fs-12;
   font-weight: bold;
-  color: #ffd700;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  color: $c-warning-text;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   animation: unlockTextPulse 1s ease infinite;
 }
 
@@ -1209,26 +1239,38 @@ onUnload(() => {
 /* 章节进度 */
 .chapter-progress {
   text-align: center;
-  padding-top: 8px;
-  border-top: 1px dashed #ddd;
+  padding-top: $sp-8;
+  border-top: 1px dashed $c-gray-200;
 }
 
 .progress-text {
-  font-size: 12px;
-  color: #666;
+  font-size: $fs-12;
+  color: $c-gray-500;
 }
 
-/* 速通挑战按钮：并入关卡行，44px 文字按钮 */
+/* 速通挑战按钮：44px 文字按钮 */
 .speed-btn {
-  margin-top: 8px;
+  margin-top: $sp-8;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  border-radius: 8px;
-  background: #F3F4F6;
-  border: 1px solid #E5E7EB;
-  color: #374151;
+  gap: $sp-4;
+  font-size: $fs-12;
+  border-radius: $r-8;
+  background: $c-gray-100;
+  border: 1px solid $c-gray-200;
+  color: $c-gray-600;
+}
+
+.speed-icon {
+  width: 14px;
+  height: 14px;
+  color: $c-gray-600;
+}
+
+.speed-text {
+  font-size: $fs-12;
+  color: $c-gray-600;
 }
 </style>

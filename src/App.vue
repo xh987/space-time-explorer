@@ -40,6 +40,59 @@ view, text, image, scroll-view, swiper, button, input, textarea, navigator {
   box-sizing: border-box;
 }
 
+/* 统一线性图标：24px 单色，颜色由 currentColor 继承。
+   采用 mask + background-color 着色，SVG 源文件保持单色可复用。 */
+.app-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  vertical-align: middle;
+}
+
+.icon-chapter {
+  -webkit-mask-image: url('./static/icons/icon-chapter.svg');
+  mask-image: url('./static/icons/icon-chapter.svg');
+}
+.icon-level {
+  -webkit-mask-image: url('./static/icons/icon-level.svg');
+  mask-image: url('./static/icons/icon-level.svg');
+}
+.icon-atlas {
+  -webkit-mask-image: url('./static/icons/icon-atlas.svg');
+  mask-image: url('./static/icons/icon-atlas.svg');
+}
+.icon-lock {
+  -webkit-mask-image: url('./static/icons/icon-lock.svg');
+  mask-image: url('./static/icons/icon-lock.svg');
+}
+.icon-star {
+  -webkit-mask-image: url('./static/icons/icon-star.svg');
+  mask-image: url('./static/icons/icon-star.svg');
+}
+.icon-timer {
+  -webkit-mask-image: url('./static/icons/icon-timer.svg');
+  mask-image: url('./static/icons/icon-timer.svg');
+}
+.icon-coin {
+  -webkit-mask-image: url('./static/icons/icon-coin.svg');
+  mask-image: url('./static/icons/icon-coin.svg');
+}
+.icon-exp {
+  -webkit-mask-image: url('./static/icons/icon-exp.svg');
+  mask-image: url('./static/icons/icon-exp.svg');
+}
+
 /* H5 竖屏锁定：横屏时旋转回竖屏 */
 /* #ifdef H5 */
 @media screen and (orientation: landscape) and (max-width: 900px) {

@@ -5,6 +5,7 @@
 
 import { defineStore } from 'pinia'
 import { dataManager } from '../utils/dataManager'
+import { getLocalDateKey } from '../utils/dailyQuiz'
 
 function generateUserId() {
   return 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9)
@@ -115,8 +116,8 @@ export const useUserStore = defineStore('user', {
       this.totalAnswered++
       if (isCorrect) this.totalCorrect++
 
-      // 记录学习日期
-      const today = new Date().toISOString().split('T')[0]
+      // 记录学习日期（本地时区，避免 UTC 把凌晨算到前一天）
+      const today = getLocalDateKey()
       if (this.lastStudyDate !== today) {
         this.studyDays++
         this.lastStudyDate = today
@@ -143,11 +144,22 @@ export const useUserStore = defineStore('user', {
     },
 
     // 从存储加载（用于外部调用刷新）
+    // 存储为空时必须回落到默认值，否则换账号后仍会残留上一账号的资料
     loadFromStorage() {
       const saved = dataManager.loadUser()
-      if (saved.userId) {
-        this.$patch(saved)
-      }
+      this.$patch({
+        userId: saved.userId || generateUserId(),
+        nickname: saved.nickname || '时空探险家',
+        avatar: saved.avatar || '',
+        createdAt: saved.createdAt || Date.now(),
+        level: saved.level || 1,
+        exp: saved.exp || 0,
+        coins: saved.coins || 0,
+        totalAnswered: saved.totalAnswered || 0,
+        totalCorrect: saved.totalCorrect || 0,
+        studyDays: saved.studyDays || 0,
+        lastStudyDate: saved.lastStudyDate || null
+      })
     },
 
     // 重置用户数据（谨慎使用）

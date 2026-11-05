@@ -21,11 +21,11 @@
 
       <view class="reward-preview">
         <view class="reward-item-large">
-          <text class="reward-icon-large">⭐</text>
+          <view class="app-icon icon-exp reward-icon-large"></view>
           <text class="reward-text-large">+{{ earnedExp }} 经验</text>
         </view>
         <view class="reward-item-large">
-          <text class="reward-icon-large">💎</text>
+          <view class="app-icon icon-coin reward-icon-large"></view>
           <text class="reward-text-large">+{{ earnedCoins }} 金币</text>
         </view>
       </view>
@@ -140,7 +140,7 @@
           <text class="result-volume-title-stars">{{ volumeTitleInfo.stars }}/{{ volumeTitleInfo.maxStars }} 星</text>
         </view>
         <view class="level-result-stars">
-          <text v-for="n in 3" :key="n" class="result-star" :class="{ active: levelStars >= n }">⭐</text>
+          <view v-for="n in 3" :key="n" class="app-icon icon-star result-star" :class="{ active: levelStars >= n }"></view>
         </view>
         <view class="level-result-info">
           <text>正确率: {{ accuracy }}%</text>
@@ -153,7 +153,7 @@
       <view v-if="gameMode === 'challenge'" class="level-result-section">
         <text class="level-result-title">挑战结算</text>
         <view class="level-result-stars">
-          <text v-for="n in 3" :key="n" class="result-star" :class="{ active: challengeStars >= n }">⭐</text>
+          <view v-for="n in 3" :key="n" class="app-icon icon-star result-star" :class="{ active: challengeStars >= n }"></view>
         </view>
         <view class="level-result-info">
           <text>正确率: {{ accuracy }}%</text>
@@ -166,11 +166,11 @@
         <text class="reward-title">获得奖励</text>
         <view class="reward-items">
           <view class="reward-item">
-            <text class="reward-icon">⭐</text>
+            <view class="app-icon icon-exp reward-icon"></view>
             <text class="reward-text">+{{ earnedExp }} 经验</text>
           </view>
           <view class="reward-item">
-            <text class="reward-icon">💎</text>
+            <view class="app-icon icon-coin reward-icon"></view>
             <text class="reward-text">+{{ earnedCoins }} 金币</text>
           </view>
         </view>
@@ -764,12 +764,12 @@ const goHome = () => {
 }
 </script>
 
-<style scoped>
-.result-page { min-height: 100vh; background: #f5f5f5; }
+<style lang="scss" scoped>
+.result-page { min-height: 100vh; background: $c-bg; }
 
 /* Boss关卡获得卡片页面 */
 .get-card-section {
-  padding: 40rpx;
+  padding: $spr-40;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -778,8 +778,8 @@ const goHome = () => {
 
 .boss-complete-animation {
   text-align: center;
-  margin-bottom: 48rpx;
-  animation: bossAppear 0.8s ease-out;
+  margin-bottom: $spr-48;
+  animation: bossAppear $motion-slow ease-out;
 }
 
 @keyframes bossAppear {
@@ -791,69 +791,71 @@ const goHome = () => {
 .boss-icon {
   font-size: 120rpx;
   display: block;
-  margin-bottom: 24rpx;
+  margin-bottom: $spr-24;
 }
 
 .boss-title {
-  font-size: 48rpx;
+  font-size: $fsr-48;
   font-weight: bold;
-  color: #ff6b6b;
+  color: $c-error-text;
   display: block;
-  margin-bottom: 16rpx;
+  margin-bottom: $spr-16;
 }
 
 .boss-subtitle {
-  font-size: 28rpx;
-  color: #666;
+  font-size: $fsr-28;
+  color: $c-gray-500;
   display: block;
 }
 
 .reward-preview {
   display: flex;
-  gap: 32rpx;
-  margin-bottom: 48rpx;
+  gap: $spr-32;
+  margin-bottom: $spr-48;
 }
 
 .reward-item-large {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8rpx;
-  padding: 24rpx 32rpx;
-  background: white;
-  border-radius: 20rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  gap: $spr-8;
+  padding: $spr-24 $spr-32;
+  background: $c-white;
+  border-radius: $rr-16;
+  box-shadow: $shadow-1;
 }
 
 .reward-icon-large {
-  font-size: 48rpx;
+  width: 48rpx;
+  height: 48rpx;
+  color: $c-warning;
 }
 
 .reward-text-large {
-  font-size: 28rpx;
+  font-size: $fsr-28;
   font-weight: bold;
-  color: #333;
+  color: $c-gray-900;
 }
 
 .card-preview {
   position: relative;
-  margin-bottom: 64rpx;
+  margin-bottom: $spr-64;
   text-align: center;
 }
 
 .card-hint {
-  font-size: 32rpx;
-  color: #667eea;
+  font-size: $fsr-32;
+  color: $c-brand;
   font-weight: bold;
   display: block;
-  margin-bottom: 24rpx;
+  margin-bottom: $spr-24;
 }
 
 .card-glow {
   width: 200rpx;
   height: 200rpx;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, rgba(255, 215, 0, 0) 70%);
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.6) 0%, rgba(245, 158, 11, 0) 70%);
   margin: 0 auto;
   animation: glowPulse 2s ease-in-out infinite;
 }
@@ -864,18 +866,18 @@ const goHome = () => {
 }
 
 .btn-get-card {
-  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
-  color: #333;
-  border-radius: 48rpx;
-  padding: 32rpx 64rpx;
-  font-size: 36rpx;
+  background: $c-warning;
+  color: $c-gray-900;
+  border-radius: $rr-pill;
+  padding: $spr-32 $spr-64;
+  font-size: $fsr-36;
   font-weight: bold;
   border: none;
   display: flex;
   align-items: center;
-  gap: 16rpx;
-  margin-bottom: 32rpx;
-  box-shadow: 0 8rpx 24rpx rgba(255, 215, 0, 0.4);
+  gap: $spr-16;
+  margin-bottom: $spr-32;
+  box-shadow: $shadow-2;
   animation: btnBounce 1s ease-in-out infinite;
 }
 
@@ -885,13 +887,13 @@ const goHome = () => {
 }
 
 .btn-icon {
-  font-size: 40rpx;
+  font-size: $fsr-40;
 }
 
 .btn-skip {
   background: transparent;
-  color: #999;
-  font-size: 28rpx;
+  color: $c-gray-500;
+  font-size: $fsr-28;
   border: none;
 }
 
@@ -902,23 +904,23 @@ const goHome = () => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(17, 24, 39, 0.6);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40rpx;
+  padding: $spr-40;
 }
 
 .card-modal {
-  background: #f8f9fa;
-  border-radius: 32rpx;
+  background: $c-gray-50;
+  border-radius: $rr-32;
   width: 100%;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  animation: modalSlideUp 0.5s ease-out;
-  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.3);
+  animation: modalSlideUp $motion-slow ease-out;
+  box-shadow: $shadow-2;
   overflow: hidden;
 }
 
@@ -930,8 +932,8 @@ const goHome = () => {
 /* 卡片获得动画 */
 .card-reveal-animation {
   text-align: center;
-  padding: 24rpx 32rpx 12rpx;
-  animation: revealPulse 0.6s ease-out;
+  padding: $spr-24 $spr-32 $spr-16;
+  animation: revealPulse $motion-slow ease-out;
 }
 
 @keyframes revealPulse {
@@ -943,51 +945,51 @@ const goHome = () => {
 .reveal-emoji {
   font-size: 56rpx;
   display: block;
-  margin-bottom: 8rpx;
+  margin-bottom: $spr-8;
 }
 
 .reveal-title {
-  font-size: 32rpx;
+  font-size: $fsr-32;
   font-weight: bold;
-  color: #333;
+  color: $c-gray-900;
   display: block;
 }
 
 .knowledge-card-display {
-  padding: 0 32rpx 24rpx;
+  padding: 0 $spr-32 $spr-24;
   flex: 1;
   overflow: hidden;
 }
 
 /* 白色纸张风格知识卡片 */
 .knowledge-card-paper {
-  background: white;
-  border-radius: 24rpx;
-  padding: 32rpx;
+  background: $c-white;
+  border-radius: $rr-24;
+  padding: $spr-32;
   height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
-  border: 2rpx solid #e8e8e8;
+  box-shadow: $shadow-1;
+  border: 2rpx solid $c-gray-200;
 }
 
 /* 卡片头部 */
 .card-paper-header {
   display: flex;
   align-items: center;
-  gap: 20rpx;
-  margin-bottom: 20rpx;
+  gap: $spr-24;
+  margin-bottom: $spr-24;
 }
 
 .card-paper-icon {
   width: 80rpx;
   height: 80rpx;
-  background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
-  border-radius: 20rpx;
+  background: $c-gray-100;
+  border-radius: $rr-16;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 44rpx;
+  font-size: $fsr-48;
   flex-shrink: 0;
 }
 
@@ -996,30 +998,30 @@ const goHome = () => {
 }
 
 .card-paper-title {
-  font-size: 36rpx;
+  font-size: $fsr-36;
   font-weight: bold;
-  color: #333;
+  color: $c-gray-900;
   display: block;
-  margin-bottom: 8rpx;
+  margin-bottom: $spr-8;
 }
 
 .card-paper-period {
   display: inline-block;
-  background: #f0f0f0;
-  border-radius: 12rpx;
-  padding: 6rpx 16rpx;
+  background: $c-gray-100;
+  border-radius: $rr-12;
+  padding: 6rpx $spr-16;
 }
 
 .card-paper-period text {
   font-size: 22rpx;
-  color: #888;
+  color: $c-gray-500;
 }
 
 /* 分隔线 */
 .card-paper-divider {
   height: 2rpx;
-  background: #f0f0f0;
-  margin-bottom: 20rpx;
+  background: $c-gray-100;
+  margin-bottom: $spr-24;
 }
 
 /* 卡片滚动区域 */
@@ -1030,43 +1032,43 @@ const goHome = () => {
 
 /* 章节标题 */
 .card-paper-section {
-  margin-bottom: 24rpx;
+  margin-bottom: $spr-24;
 }
 
 .card-paper-section-title {
   display: flex;
   align-items: center;
   gap: 10rpx;
-  margin-bottom: 16rpx;
-  font-size: 28rpx;
+  margin-bottom: $spr-16;
+  font-size: $fsr-28;
   font-weight: bold;
-  color: #333;
+  color: $c-gray-900;
 }
 
 .section-title-icon {
-  font-size: 28rpx;
+  font-size: $fsr-28;
 }
 
 /* 知识点列表 */
 .card-paper-points {
   display: flex;
   flex-direction: column;
-  gap: 12rpx;
+  gap: $spr-16;
 }
 
 .card-paper-point {
   display: flex;
   align-items: flex-start;
   gap: 14rpx;
-  padding: 16rpx 20rpx;
-  background: #f8f9fa;
-  border-radius: 16rpx;
+  padding: $spr-16 $spr-24;
+  background: $c-gray-50;
+  border-radius: $rr-16;
 }
 
 .point-badge {
   width: 36rpx;
   height: 36rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: $c-brand;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1077,47 +1079,47 @@ const goHome = () => {
 .point-badge text {
   font-size: 22rpx;
   font-weight: bold;
-  color: white;
+  color: $c-white;
 }
 
 .point-content {
   flex: 1;
-  font-size: 28rpx;
-  color: #444;
+  font-size: $fsr-28;
+  color: $c-gray-600;
   line-height: 1.5;
 }
 
 /* 知识总结 */
 .card-paper-summary {
-  background: #fffbeb;
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
-  border: 2rpx solid #fef3c7;
+  background: #FFFBEB; /* 总结框专用浅底（比 $c-warning-bg 更浅，仅此一处） */
+  border-radius: $rr-16;
+  padding: $spr-24 $spr-24;
+  border: 2rpx solid $c-warning-bg;
 }
 
 .card-paper-summary text {
-  font-size: 26rpx;
-  color: #666;
+  font-size: $fsr-28;
+  color: $c-gray-500;
   line-height: 1.7;
   display: block;
 }
 
 /* 操作按钮 */
 .card-modal-actions {
-  padding: 0 32rpx 32rpx;
+  padding: 0 $spr-32 $spr-32;
   display: flex;
   flex-direction: column;
-  gap: 16rpx;
+  gap: $spr-16;
 }
 
 .btn-share-card {
-  background: white;
-  color: #667eea;
-  border-radius: 48rpx;
+  background: $c-white;
+  color: $c-brand;
+  border-radius: $rr-pill;
   padding: 22rpx;
-  font-size: 28rpx;
+  font-size: $fsr-28;
   font-weight: bold;
-  border: 2rpx solid #e0e0e0;
+  border: 2rpx solid $c-gray-200;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1125,119 +1127,119 @@ const goHome = () => {
 }
 
 .btn-share-icon {
-  font-size: 30rpx;
+  font-size: $fsr-32;
 }
 
 .btn-save-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-radius: 48rpx;
+  background: $c-brand;
+  color: $c-white;
+  border-radius: $rr-pill;
   padding: 26rpx;
-  font-size: 30rpx;
+  font-size: $fsr-32;
   font-weight: bold;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10rpx;
-  box-shadow: 0 6rpx 20rpx rgba(102, 126, 234, 0.4);
+  box-shadow: $shadow-2;
 }
 
 .btn-save-icon {
-  font-size: 32rpx;
+  font-size: $fsr-32;
 }
 
 /* 普通结算页面 */
-.result-content { padding: 20px; }
+.result-content { padding: $sp-20; }
 
 .score-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 20px; padding: 32px; text-align: center; color: white; margin-bottom: 20px;
+  background: $c-brand;
+  border-radius: $r-20; padding: $sp-32; text-align: center; color: $c-white; margin-bottom: $sp-20;
 }
-.score-title { font-size: 18px; opacity: 0.9; display: block; margin-bottom: 16px; }
-.score-value { font-size: 64px; font-weight: bold; display: block; margin-bottom: 16px; }
-.score-detail { display: flex; justify-content: center; gap: 24px; font-size: 16px; opacity: 0.9; }
-.combo-info { margin-top: 12px; font-size: 16px; color: #F9CA24; display: block; }
+.score-title { font-size: $fs-18; color: $c-white; display: block; margin-bottom: $sp-16; }
+.score-value { font-size: 64px; font-weight: bold; display: block; margin-bottom: $sp-16; }
+.score-detail { display: flex; justify-content: center; gap: $sp-24; font-size: $fs-16; color: $c-white; }
+.combo-info { margin-top: $sp-12; font-size: $fs-16; color: $c-warning-text; display: block; }
 
-.reward-section { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-.reward-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 16px; display: block; text-align: center; }
-.reward-items { display: flex; justify-content: center; gap: 12px; }
-.reward-item { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; gap: 6px; padding: 12px; background: #f8f9fa; border-radius: 12px; }
-.reward-icon { font-size: 24px; }
-.reward-text { font-size: 15px; font-weight: bold; color: #333; white-space: nowrap !important; word-break: keep-all; }
+.reward-section { background: $c-white; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
+.reward-title { font-size: $fs-18; font-weight: bold; color: $c-gray-900; margin-bottom: $sp-16; display: block; text-align: center; }
+.reward-items { display: flex; justify-content: center; gap: $sp-12; }
+.reward-item { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; gap: 6px; padding: $sp-12; background: $c-gray-50; border-radius: $r-12; }
+.reward-icon { width: 24px; height: 24px; color: $c-warning; }
+.reward-text { font-size: $fs-16; font-weight: bold; color: $c-gray-900; white-space: nowrap !important; word-break: keep-all; }
 
-.review-section { background: white; border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+.review-section { background: $c-white; border-radius: $r-16; overflow: hidden; margin-bottom: $sp-20; }
 .review-title {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 16px 20px; font-size: 18px; font-weight: bold; color: #333;
-  border-bottom: 1px solid #f0f0f0;
+  padding: $sp-16 $sp-20; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
+  border-bottom: 1px solid $c-gray-100;
 }
 .review-list { max-height: 600px; overflow-y: auto; }
-.review-item { padding: 16px 20px; border-bottom: 1px solid #f5f5f5; }
-.review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.review-item { padding: $sp-16 $sp-20; border-bottom: 1px solid $c-gray-50; }
+.review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: $sp-8; }
 .review-index {
   width: 28px; height: 28px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 14px; font-weight: bold; color: white;
+  font-size: $fs-14; font-weight: bold; color: $c-white;
 }
-.review-correct .review-index { background: #2ecc71; }
-.review-wrong .review-index { background: #e74c3c; }
-.review-status { font-size: 14px; font-weight: bold; }
-.review-correct .review-status { color: #2ecc71; }
-.review-wrong .review-status { color: #e74c3c; }
-.review-body { padding-left: 4px; }
-.review-question { font-size: 15px; color: #333; font-weight: 500; margin-bottom: 8px; line-height: 1.5; display: block; }
-.review-answer-info { background: #f8f9fa; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-.your-answer { font-size: 14px; color: #e74c3c; display: block; margin-bottom: 4px; }
-.correct-answer-text { font-size: 14px; color: #2ecc71; font-weight: bold; display: block; }
+.review-correct .review-index { background: $c-success; }
+.review-wrong .review-index { background: $c-error-text; }
+.review-status { font-size: $fs-14; font-weight: bold; }
+.review-correct .review-status { color: $c-success-text; }
+.review-wrong .review-status { color: $c-error-text; }
+.review-body { padding-left: $sp-4; }
+.review-question { font-size: $fs-16; color: $c-gray-900; font-weight: 500; margin-bottom: $sp-8; line-height: 1.5; display: block; }
+.review-answer-info { background: $c-gray-50; border-radius: $r-8; padding: 10px $sp-12; margin-bottom: $sp-8; }
+.your-answer { font-size: $fs-14; color: $c-error-text; display: block; margin-bottom: $sp-4; }
+.correct-answer-text { font-size: $fs-14; color: $c-success-text; font-weight: bold; display: block; }
 .review-explanation {
-  font-size: 13px; color: #888; line-height: 1.5; padding: 8px 12px;
-  background: #f0f3ff; border-radius: 8px; border-left: 3px solid #667eea; display: block;
+  font-size: $fs-14; color: $c-gray-500; line-height: 1.5; padding: $sp-8 $sp-12;
+  background: $c-brand-soft; border-radius: $r-8; border-left: 3px solid $c-brand; display: block;
 }
 
-.achievement-section { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-.achievement-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 16px; display: block; text-align: center; }
-.achievement-list { display: flex; flex-direction: column; gap: 12px; }
+.achievement-section { background: $c-white; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
+.achievement-title { font-size: $fs-18; font-weight: bold; color: $c-gray-900; margin-bottom: $sp-16; display: block; text-align: center; }
+.achievement-list { display: flex; flex-direction: column; gap: $sp-12; }
 .achievement-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 16px; border-radius: 12px;
+  display: flex; align-items: center; gap: $sp-12;
+  padding: $sp-16; border-radius: $r-12;
 }
 .achievement-icon { font-size: 40px; }
 .achievement-info { flex: 1; }
-.achievement-name { font-size: 16px; font-weight: bold; margin-bottom: 4px; display: block; }
-.achievement-desc { font-size: 13px; color: #666; display: block; }
+.achievement-name { font-size: $fs-16; font-weight: bold; margin-bottom: $sp-4; display: block; }
+.achievement-desc { font-size: $fs-14; color: $c-gray-500; display: block; }
 .achievement-rarity {
-  font-size: 12px; font-weight: bold; padding: 4px 8px;
-  border-radius: 8px; background: rgba(255, 255, 255, 0.5);
+  font-size: $fs-12; font-weight: bold; padding: $sp-4 $sp-8;
+  border-radius: $r-8; background: rgba(255, 255, 255, 0.5);
 }
 
 .level-result-section {
-  background: white; border-radius: 16px; padding: 20px;
-  margin-bottom: 16px; text-align: center;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  background: $c-white; border-radius: $r-16; padding: $sp-20;
+  margin-bottom: $sp-16; text-align: center;
+  box-shadow: $shadow-1;
 }
-.level-result-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 16px; display: block; }
-.result-volume-title { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
-.result-volume-title-name { font-size: 16px; font-weight: bold; color: #667eea; }
-.result-volume-title-stars { font-size: 12px; color: #999; }
-.level-result-stars { font-size: 36px; margin-bottom: 12px; }
-.result-star { opacity: 0.2; }
-.result-star.active { opacity: 1; }
-.level-result-info { color: #666; font-size: 14px; margin-bottom: 12px; }
-.level-result-message { font-size: 16px; color: #333; font-weight: bold; display: block; }
-.level-result-tip { font-size: 13px; color: #e74c3c; display: block; margin-top: 6px; }
+.level-result-title { font-size: $fs-18; font-weight: bold; color: $c-gray-900; margin-bottom: $sp-16; display: block; }
+.result-volume-title { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: $sp-12; }
+.result-volume-title-name { font-size: $fs-16; font-weight: bold; color: $c-brand; }
+.result-volume-title-stars { font-size: $fs-12; color: $c-gray-500; }
+.level-result-stars { display: flex; align-items: center; justify-content: center; gap: $sp-8; margin-bottom: $sp-12; }
+.result-star { width: 32px; height: 32px; color: $c-gray-300; }
+.result-star.active { color: $c-warning; }
+.level-result-info { color: $c-gray-500; font-size: $fs-14; margin-bottom: $sp-12; }
+.level-result-message { font-size: $fs-16; color: $c-gray-900; font-weight: bold; display: block; }
+.level-result-tip { font-size: $fs-14; color: $c-error-text; display: block; margin-top: 6px; }
 
 /* 剧情收束卡片 */
 .story-close-card {
-  margin: 16px 20px 0;
-  background: #fff;
-  border-radius: 16px;
-  border-left: 4px solid #667eea;
-  padding: 16px 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin: $sp-16 $sp-20 0;
+  background: $c-white;
+  border-radius: $r-16;
+  border-left: 4px solid $c-brand;
+  padding: $sp-16 $sp-20;
+  box-shadow: $shadow-1;
 }
-.story-close-label { font-size: 14px; font-weight: bold; color: #667eea; display: block; margin-bottom: 8px; }
-.story-close-text { font-size: 15px; color: #333; line-height: 1.7; display: block; }
+.story-close-label { font-size: $fs-14; font-weight: bold; color: $c-brand; display: block; margin-bottom: $sp-8; }
+.story-close-text { font-size: $fs-16; color: $c-gray-900; line-height: 1.7; display: block; }
 
 /* 庆祝动画层 */
 .celebration-layer {
@@ -1261,14 +1263,16 @@ const goHome = () => {
   100% { transform: scale(0.5) rotate(360deg) translateY(-100px); opacity: 0; }
 }
 
-.action-buttons { margin-top: 32px; }
+.action-buttons { margin-top: $sp-32; }
 .btn-primary {
-  background: linear-gradient(to right, #667eea, #764ba2);
-  color: white; border-radius: 24px; padding: 16px;
-  font-size: 16px; font-weight: bold; border: none; margin-bottom: 12px;
+  background: $c-brand;
+  color: $c-white; border-radius: $r-12; height: $btn-lg; line-height: $btn-lg;
+  font-size: $fs-16; font-weight: bold; border: none; margin-bottom: $sp-12;
 }
+.btn-primary:active { background: $c-brand-pressed; }
 .btn-default {
-  background: white; color: #667eea; border-radius: 24px; padding: 16px;
-  font-size: 16px; font-weight: bold; border: 1px solid #667eea; margin-bottom: 12px;
+  background: $c-white; color: $c-brand; border-radius: $r-12; height: $btn-md; line-height: $btn-md;
+  font-size: $fs-16; font-weight: bold; border: 1px solid $c-brand; margin-bottom: $sp-12;
 }
+.btn-default:active { background: $c-brand-soft; }
 </style>

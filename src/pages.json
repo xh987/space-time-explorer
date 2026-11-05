@@ -39,7 +39,7 @@
   "globalStyle": {
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "时空探险家",
-    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarBackgroundColor": "#5A67D8",
     "backgroundColor": "#f5f5f5"
   },
   "tabBar": {
@@ -70,7 +70,7 @@
           "path": "volume-select/volume-select",
           "style": {
             "navigationBarTitleText": "选择册别",
-            "navigationBarBackgroundColor": "#667eea",
+            "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
         },
@@ -78,7 +78,7 @@
           "path": "adventure-map/adventure-map",
           "style": {
             "navigationBarTitleText": "选择关卡",
-            "navigationBarBackgroundColor": "#667eea",
+            "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
         },
@@ -100,7 +100,7 @@
           "path": "knowledge-atlas/knowledge-atlas",
           "style": {
             "navigationBarTitleText": "知识图鉴",
-            "navigationBarBackgroundColor": "#667eea",
+            "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
         },
@@ -108,7 +108,7 @@
           "path": "sprint/sprint",
           "style": {
             "navigationBarTitleText": "抢答赛",
-            "navigationBarBackgroundColor": "#EA580C",
+            "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
         }

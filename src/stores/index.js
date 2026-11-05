@@ -11,6 +11,7 @@ import { MAX_ANSWER_HISTORY } from '../utils/constants'
 import { calculateScore } from '../utils/scoreUtils'
 import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
+import { getLocalDateKey } from '../utils/dailyQuiz'
 
 // 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
 const DEFAULT_UNLOCKED_LEVELS = [
@@ -128,9 +129,9 @@ export const useGameStore = defineStore('game', {
         if (this.isDebugMode) {
           const d = new Date()
           d.setDate(d.getDate() + this.debugDateOffset)
-          return d.toISOString().split('T')[0]
+          return getLocalDateKey(d)
         }
-        return new Date().toISOString().split('T')[0]
+        return getLocalDateKey()
       }
     }
   },
@@ -450,10 +451,16 @@ export const useGameStore = defineStore('game', {
       this.currentLevelId = levelId
       const isSpeed = levelId.endsWith('-speed')
       const session = !isSpeed ? this.levelSessions[levelId] : null
+      const currentIds = (questions || []).map(q => (q && q.id) || null)
+      // 续答必须逐项比对题目 id：题库换题后题量可能不变，只比题量会把答案错位到新题上
+      // 老快照没有 questionIds，无法保证一致，一律重建本关
+      const sessionIds = session && Array.isArray(session.questionIds) ? session.questionIds : null
       const restorable = !!(
         session &&
         Array.isArray(session.answers) &&
-        session.totalQuestions === (questions || []).length
+        sessionIds &&
+        sessionIds.length === currentIds.length &&
+        sessionIds.every((id, index) => id === currentIds[index])
       )
 
       this.questions = questions
@@ -495,6 +502,7 @@ export const useGameStore = defineStore('game', {
         maxCombo: this.maxCombo,
         currentIndex: this.currentQuestionIndex,
         totalQuestions: this.questions.length,
+        questionIds: this.questions.map(q => (q && q.id) || null),
         updatedAt: Date.now()
       }
       if (persist) this.saveToStorage()
@@ -678,7 +686,9 @@ export const useGameStore = defineStore('game', {
         isDebugMode: saved.isDebugMode || false,
         debugDateOffset: saved.debugDateOffset || 0
       }
-      this.$patch(safeData)
+      // 直接赋值而不是 $patch：换账号后 levelProgress / challengeStars 等对象字段
+      // 必须被整体替换，$patch 的深合并会把上一账号的键留在空对象里
+      Object.assign(this, safeData)
     }
   }
 })

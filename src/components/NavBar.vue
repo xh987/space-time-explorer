@@ -29,7 +29,7 @@ const props = defineProps({
   },
   textColor: {
     type: String,
-    default: '#333'
+    default: '#1F2937'
   },
   boxShadow: {
     type: Boolean,
@@ -83,7 +83,7 @@ const handleBack = () => {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .nav-bar {
   position: fixed;
   top: 0;
@@ -102,7 +102,7 @@ const handleBack = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 0 $sp-12;
 }
 
 .nav-back {
@@ -114,19 +114,19 @@ const handleBack = () => {
 }
 
 .back-icon {
-  font-size: 20px;
+  font-size: $fs-20;
   font-weight: bold;
 }
 
 .nav-title {
-  font-size: 17px;
+  font-size: $fs-16;
   font-weight: bold;
   flex: 1;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin: 0 8px;
+  margin: 0 $sp-8;
 }
 
 .nav-placeholder {

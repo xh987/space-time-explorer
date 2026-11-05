@@ -9,7 +9,7 @@
  * 因此只需要缓存这一份外壳即可实现全站离线。
  */
 
-const VERSION = 'v5'
+const VERSION = 'v6'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 const SHELL_URL = './'
 // 只预缓存小体积资源；应用外壳（3.5MB 单文件 HTML）由首次导航请求写入缓存，

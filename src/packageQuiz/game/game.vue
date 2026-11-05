@@ -25,8 +25,19 @@
         </view>
       </view>
 
+      <!-- 0 题兜底：统一空态，杜绝 1/0 白屏 -->
+      <view v-if="questions.length === 0" class="empty-wrap">
+        <EmptyState
+          emoji="📭"
+          title="本关暂无题目"
+          desc="该关题库尚未覆盖，请返回选择其他关卡"
+          action-text="返回"
+          @action="goBack"
+        />
+      </view>
+
       <!-- 进度条 -->
-      <view class="progress-section">
+      <view v-if="questions.length > 0" class="progress-section">
         <view class="progress-bar">
           <view class="progress-fill" :style="{ width: progress + '%' }"></view>
         </view>
@@ -34,13 +45,14 @@
       </view>
 
       <!-- 限时倒计时 -->
-      <view v-if="gameMode === 'speed'" class="timer-section">
+      <view v-if="gameMode === 'speed' && questions.length > 0" class="timer-section">
         <view class="timer-bar" :class="{ warning: timeRemaining <= TIMER_WARNING_THRESHOLD, danger: timeRemaining <= TIMER_DANGER_THRESHOLD }">
           <view class="timer-fill" :style="{ width: (timeRemaining / timeLimit * 100) + '%' }"></view>
         </view>
-        <text class="timer-text" :class="{ warning: timeRemaining <= TIMER_WARNING_THRESHOLD, danger: timeRemaining <= TIMER_DANGER_THRESHOLD }">
-          ⏱️ {{ timeRemaining }}s
-        </text>
+        <view class="timer-text" :class="{ warning: timeRemaining <= TIMER_WARNING_THRESHOLD, danger: timeRemaining <= TIMER_DANGER_THRESHOLD }">
+          <view class="app-icon icon-timer timer-icon"></view>
+          <text class="timer-value">{{ timeRemaining }}s</text>
+        </view>
       </view>
 
       <!-- 连击显示 -->
@@ -197,6 +209,7 @@ import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 import ComboDisplay from '../../components/ComboDisplay.vue'
+import EmptyState from '../../components/EmptyState.vue'
 import {
   getChallengeQuestions,
   getChallengeKey,
@@ -244,11 +257,13 @@ const comboLevels = [
 ]
 
 const gameTitle = computed(() => {
-  if (gameMode.value === 'speed') return `⏱️ 限时挑战`
-  if (gameMode.value === 'level') return `关卡挑战 ${currentIndex.value + 1}/${questions.value.length}`
-  if (gameMode.value === 'daily') return `每日挑战 ${currentIndex.value + 1}/${questions.value.length}`
-  if (gameMode.value === 'wrong') return `错题重练 ${currentIndex.value + 1}/${questions.value.length}`
-  return `答题 ${currentIndex.value + 1}/${questions.value.length}`
+  const total = questions.value.length
+  const count = total > 0 ? ` ${currentIndex.value + 1}/${total}` : ''
+  if (gameMode.value === 'speed') return `限时挑战${count}`
+  if (gameMode.value === 'level') return `关卡挑战${count}`
+  if (gameMode.value === 'daily') return `每日挑战${count}`
+  if (gameMode.value === 'wrong') return `错题重练${count}`
+  return `答题${count}`
 })
 
 const currentQuestion = computed(() => questions.value[currentIndex.value])
@@ -650,8 +665,6 @@ onMounted(() => {
     questions.value = [...store.questions]
     if (questions.value.length === 0) {
       loading.value = false
-      uni.showToast({ title: '本关暂无题目', icon: 'none' })
-      setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
       return
     }
     // 续答：同步 store 中恢复的题号与连击
@@ -769,34 +782,37 @@ onUnload(() => {
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .game {
   min-height: 100vh;
-  background: #f5f5f5;
+  background: $c-bg;
 }
 .game.has-result { padding-bottom: 150px; }
 
 .loading-section {
   display: flex; justify-content: center; align-items: center;
-  min-height: 100vh; flex-direction: column; gap: 16px;
+  min-height: 100vh; flex-direction: column; gap: $sp-16;
 }
-.loading-text { color: #666; font-size: 16px; }
+.loading-text { color: $c-gray-500; font-size: $fs-16; }
+
+/* 0 题兜底 */
+.empty-wrap { padding: 48px $sp-16; }
 
 /* 进度条 */
 .progress-section {
-  padding: 16px; background: white;
-  display: flex; align-items: center; gap: 12px;
+  padding: $sp-16; background: $c-white;
+  display: flex; align-items: center; gap: $sp-12;
 }
 .progress-bar {
-  flex: 1; height: 8px; background: #e0e0e0;
-  border-radius: 4px; overflow: hidden;
+  flex: 1; height: 8px; background: $c-gray-200;
+  border-radius: $r-6; overflow: hidden;
 }
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #667eea, #764ba2);
-  border-radius: 4px; transition: width 0.3s ease;
+  background: $grad-brand;
+  border-radius: $r-6; transition: width $motion-slow ease;
 }
-.progress-text { font-size: 14px; color: #666; min-width: 50px; text-align: right; }
+.progress-text { font-size: $fs-14; color: $c-gray-500; min-width: 50px; text-align: right; }
 
 /* 连击里程碑 */
 .combo-milestone {
@@ -805,10 +821,10 @@ onUnload(() => {
   display: flex; align-items: center; justify-content: center;
   z-index: 1000;
 }
-.milestone-content { text-align: center; color: white; animation: milestone-bounce 0.5s ease; }
-.milestone-emoji { font-size: 80px; display: block; margin-bottom: 16px; animation: emoji-spin 0.6s ease; }
-.milestone-text { font-size: 32px; font-weight: bold; display: block; margin-bottom: 8px; }
-.milestone-combo { font-size: 24px; color: #F9CA24; display: block; }
+.milestone-content { text-align: center; color: $c-white; animation: milestone-bounce 0.5s ease; }
+.milestone-emoji { font-size: 80px; display: block; margin-bottom: $sp-16; animation: emoji-spin 0.6s ease; }
+.milestone-text { font-size: $fs-32; font-weight: bold; display: block; margin-bottom: $sp-8; }
+.milestone-combo { font-size: $fs-24; color: $c-warning; display: block; }
 
 @keyframes milestone-bounce { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
 @keyframes emoji-spin { 0% { transform: rotate(-180deg) scale(0); } 100% { transform: rotate(0) scale(1); } }
@@ -817,8 +833,8 @@ onUnload(() => {
 .score-float {
   position: fixed; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 48px; font-weight: bold; color: #FFD700;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  font-size: 48px; font-weight: bold; color: $c-warning;
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
   pointer-events: none; z-index: 1000;
   animation: scoreFloatAnim 1s ease forwards;
 }
@@ -828,137 +844,139 @@ onUnload(() => {
 }
 
 /* 题目区域 */
-.question-section { padding: 20px; }
-.question-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-.question-type { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; }
-.question-type.choice { background: #667eea; color: white; }
-.question-type.fill { background: #2ecc71; color: white; }
-.question-type.judge { background: #e67e22; color: white; }
-.question-difficulty { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
-.diff-1 { background: #d4edda; color: #155724; }
-.diff-2 { background: #fff3cd; color: #856404; }
-.diff-3 { background: #f8d7da; color: #721c24; }
-.question-content { font-size: 20px; font-weight: bold; color: #333; line-height: 1.6; margin-bottom: 24px; }
-.question-figure { margin-bottom: 24px; text-align: center; }
+.question-section { padding: $sp-20; }
+.question-meta { display: flex; align-items: center; gap: $sp-8; margin-bottom: $sp-16; }
+.question-type { display: inline-block; padding: $sp-4 $sp-12; border-radius: $r-12; font-size: $fs-12; font-weight: bold; }
+.question-type.choice { background: $c-brand; color: $c-white; }
+.question-type.fill { background: $c-success-text; color: $c-white; }
+.question-type.judge { background: $c-warning-text; color: $c-white; }
+.question-difficulty { display: inline-block; padding: $sp-4 10px; border-radius: $r-12; font-size: $fs-12; }
+.diff-1 { background: $c-success-bg; color: $c-success-text; }
+.diff-2 { background: $c-warning-bg; color: $c-warning-text; }
+.diff-3 { background: $c-error-bg; color: $c-error-text; }
+.question-content { font-size: $fs-20; font-weight: bold; color: $c-gray-900; line-height: 1.6; margin-bottom: $sp-24; }
+.question-figure { margin-bottom: $sp-24; text-align: center; }
 .question-image {
   width: 100%; max-width: 720px; margin: 0 auto; display: block;
-  border-radius: 8px; background: #fff; border: 1px solid #eee;
+  border-radius: $r-8; background: $c-white; border: 1px solid $c-gray-200;
 }
-.figure-hint { font-size: 12px; color: #999; display: block; margin-top: 8px; }
+.figure-hint { font-size: $fs-12; color: $c-gray-500; display: block; margin-top: $sp-8; }
 
 /* 选择题 */
-.options { display: flex; flex-direction: column; gap: 12px; }
+.options { display: flex; flex-direction: column; gap: $sp-12; }
 .option-item {
-  display: flex; align-items: center; padding: 16px;
-  background: white; border-radius: 12px;
-  border: 2px solid #e0e0e0;
-  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+  display: flex; align-items: center; padding: $sp-16;
+  background: $c-white; border-radius: $r-12;
+  border: 2px solid $c-gray-200;
+  transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
-.option-item.selected { border-color: #667eea; background: #f0f3ff; }
-.option-item.correct { border-color: #10B981; background: #ECFDF5; }
-.option-item.wrong { border-color: #EF4444; background: #FEF2F2; }
+.option-item.selected { border-color: $c-brand; background: $c-brand-soft; }
+.option-item.correct { border-color: $c-success; background: $c-success-bg; }
+.option-item.wrong { border-color: $c-error; background: $c-error-bg; }
 .option-item.dim { opacity: 0.6; }
 .option-label {
-  width: 32px; height: 32px; background: #f0f0f0;
+  width: 32px; height: 32px; background: $c-gray-100;
   border-radius: 50%; display: flex; align-items: center;
-  justify-content: center; font-weight: bold; margin-right: 12px;
-  flex-shrink: 0; font-size: 14px;
+  justify-content: center; font-weight: bold; margin-right: $sp-12;
+  flex-shrink: 0; font-size: $fs-14;
 }
-.option-item.correct .option-label { background: #10B981; color: white; }
-.option-item.wrong .option-label { background: #EF4444; color: white; }
-.option-text { flex: 1; font-size: 16px; }
-.option-icon { margin-left: 8px; flex-shrink: 0; font-size: 16px; font-weight: bold; }
-.correct-icon { color: #047857; }
-.wrong-icon { color: #B91C1C; }
+.option-item.correct .option-label { background: $c-success; color: $c-white; }
+.option-item.wrong .option-label { background: $c-error; color: $c-white; }
+.option-text { flex: 1; font-size: $fs-16; color: $c-gray-900; }
+.option-icon { margin-left: $sp-8; flex-shrink: 0; font-size: $fs-16; font-weight: bold; }
+.correct-icon { color: $c-success-text; }
+.wrong-icon { color: $c-error-text; }
 
 /* 判断题 */
-.judge-section { display: flex; gap: 16px; }
+.judge-section { display: flex; gap: $sp-16; }
 .judge-option {
   position: relative;
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  gap: 12px; padding: 32px 16px;
-  background: white; border-radius: 12px;
-  border: 2px solid #e0e0e0; font-size: 18px; font-weight: bold; color: #333;
-  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+  gap: $sp-12; padding: $sp-32 $sp-16;
+  background: $c-white; border-radius: $r-12;
+  border: 2px solid $c-gray-200; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
+  transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
-.judge-option.selected { border-color: #667eea; background: #f0f3ff; }
-.judge-option.correct { border-color: #10B981; background: #ECFDF5; color: #047857; }
-.judge-option.wrong { border-color: #EF4444; background: #FEF2F2; color: #B91C1C; }
+.judge-option.selected { border-color: $c-brand; background: $c-brand-soft; }
+.judge-option.correct { border-color: $c-success; background: $c-success-bg; color: $c-success-text; }
+.judge-option.wrong { border-color: $c-error; background: $c-error-bg; color: $c-error-text; }
 .judge-option.dim { opacity: 0.6; }
 .judge-icon { font-size: 28px; }
-.judge-state { position: absolute; top: 8px; right: 10px; font-size: 16px; font-weight: bold; }
-.judge-state.correct { color: #047857; }
-.judge-state.wrong { color: #B91C1C; }
+.judge-state { position: absolute; top: $sp-8; right: 10px; font-size: $fs-16; font-weight: bold; }
+.judge-state.correct { color: $c-success-text; }
+.judge-state.wrong { color: $c-error-text; }
 
 /* 填空题 */
 .fill-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: $sp-16;
 }
 .fill-input {
-  padding: 16px;
-  background: white;
-  border-radius: 12px;
-  border: 2px solid #e0e0e0;
-  font-size: 16px;
-  color: #333;
+  padding: $sp-16;
+  background: $c-white;
+  border-radius: $r-12;
+  border: 2px solid $c-gray-200;
+  font-size: $fs-16;
+  color: $c-gray-900;
 }
 .fill-input:focus {
-  border-color: #667eea;
+  border-color: $c-brand;
 }
 .submit-btn {
-  background: linear-gradient(to right, #667eea, #764ba2);
-  color: white;
-  border-radius: 24px;
-  padding: 16px;
-  font-size: 16px;
+  background: $c-brand;
+  color: $c-white;
+  border-radius: $r-20;
+  padding: $sp-16;
+  font-size: $fs-16;
   font-weight: bold;
   border: none;
 }
+.submit-btn:active { background: $c-brand-pressed; }
 
 /* 结果反馈 */
-.result-section { padding: 0 20px 8px; text-align: left; }
-.result-line { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.result-section { padding: 0 $sp-20 $sp-8; text-align: left; }
+.result-line { display: flex; align-items: center; gap: $sp-8; margin-bottom: $sp-12; }
 .result-mark {
   width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 14px; font-weight: bold; color: white; flex-shrink: 0;
+  font-size: $fs-14; font-weight: bold; color: $c-white; flex-shrink: 0;
 }
-.result-mark.correct { background: #10B981; }
-.result-mark.wrong { background: #EF4444; }
-.result-text { font-size: 18px; font-weight: bold; }
-.result-text.correct { color: #047857; }
-.result-text.wrong { color: #B91C1C; }
-.correct-answer { font-size: 15px; color: #047857; margin-bottom: 12px; font-weight: bold; }
-.explanation { background: white; padding: 16px; border-radius: 12px; text-align: left; margin-bottom: 8px; }
-.explanation-title { font-weight: bold; color: #667eea; margin-bottom: 8px; font-size: 16px; display: block; }
-.explanation-content { color: #666; line-height: 1.6; font-size: 15px; display: block; }
+.result-mark.correct { background: $c-success; }
+.result-mark.wrong { background: $c-error-text; }
+.result-text { font-size: $fs-18; font-weight: bold; }
+.result-text.correct { color: $c-success-text; }
+.result-text.wrong { color: $c-error-text; }
+.correct-answer { font-size: $fs-16; color: $c-success-text; margin-bottom: $sp-12; font-weight: bold; }
+.explanation { background: $c-white; padding: $sp-16; border-radius: $r-12; text-align: left; margin-bottom: $sp-8; }
+.explanation-title { font-weight: bold; color: $c-brand; margin-bottom: $sp-8; font-size: $fs-16; display: block; }
+.explanation-content { color: $c-gray-600; line-height: 1.6; font-size: $fs-16; display: block; }
 
 .report-error-btn {
-  margin: 8px 0 0;
+  margin: $sp-8 0 0;
   height: 44px;
   display: flex; align-items: center; justify-content: center;
-  background: #fff;
-  border: 1px solid #E5E7EB;
-  border-radius: 8px;
+  background: $c-white;
+  border: 1px solid $c-gray-200;
+  border-radius: $r-8;
 }
-.report-error-text { font-size: 13px; color: #6B7280; }
+.report-error-text { font-size: $fs-14; color: $c-gray-500; }
 
 .next-btn {
-  width: 100%; height: 52px;
-  background: linear-gradient(to right, #667eea, #764ba2);
-  color: white; border-radius: 24px; padding: 0 16px;
-  font-size: 16px; font-weight: bold; border: none;
+  width: 100%; height: $btn-lg;
+  background: $c-brand;
+  color: $c-white; border-radius: $r-20; padding: 0 $sp-16;
+  font-size: $fs-16; font-weight: bold; border: none;
 }
+.next-btn:active { background: $c-brand-pressed; }
 
 .answer-footer {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
-  background: #fff;
-  border-top: 1px solid #E5E7EB;
-  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 16px rgba(17, 24, 39, 0.06);
+  background: $c-white;
+  border-top: 1px solid $c-gray-200;
+  padding: $sp-12 $sp-20 calc(12px + env(safe-area-inset-bottom));
+  box-shadow: $shadow-1;
 }
 
 /* 剧情引子卡片 */
@@ -966,39 +984,45 @@ onUnload(() => {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(0, 0, 0, 0.55);
   display: flex; align-items: center; justify-content: center;
-  padding: 24px; z-index: 9998;
+  padding: $sp-24; z-index: 9998;
 }
 .story-card {
   width: 100%; max-width: 480px;
-  background: #fff; border-radius: 20px;
-  padding: 24px 20px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
-  display: flex; flex-direction: column; gap: 10px;
-  animation: storyPop 0.35s ease;
+  background: $c-white; border-radius: $r-20;
+  padding: $sp-24 $sp-20;
+  box-shadow: $shadow-2;
+  display: flex; flex-direction: column; gap: $sp-12;
+  animation: storyPop $motion-slow ease;
 }
 @keyframes storyPop {
   0% { transform: scale(0.9); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-.story-label { font-size: 14px; font-weight: bold; color: #667eea; }
-.story-chapter { font-size: 13px; color: #999; }
-.story-text { font-size: 17px; color: #333; line-height: 1.8; margin: 6px 0 12px; }
-.story-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.story-label { font-size: $fs-14; font-weight: bold; color: $c-brand; }
+.story-chapter { font-size: $fs-14; color: $c-gray-500; }
+.story-text { font-size: $fs-18; color: $c-gray-900; line-height: 1.8; margin: $sp-8 0 $sp-12; }
+.story-actions { display: flex; align-items: center; justify-content: space-between; gap: $sp-16; }
 .story-start-btn {
-  flex: 1; background: linear-gradient(to right, #667eea, #764ba2);
-  color: #fff; border: none; border-radius: 24px;
-  padding: 12px; font-size: 16px; font-weight: bold;
+  flex: 1; background: $c-brand;
+  color: $c-white; border: none; border-radius: $r-20;
+  padding: $sp-12; font-size: $fs-16; font-weight: bold;
 }
-.story-skip-btn { font-size: 14px; color: #999; padding: 8px 12px; }
+.story-start-btn:active { background: $c-brand-pressed; }
+.story-skip-btn { font-size: $fs-14; color: $c-gray-500; padding: $sp-8 $sp-12; }
 
 /* 限时倒计时 */
-.timer-section { padding: 8px 16px; background: white; }
-.timer-bar { height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
-.timer-fill { height: 100%; background: #667eea; border-radius: 3px; transition: width 1s linear; }
-.timer-bar.warning .timer-fill { background: #f39c12; }
-.timer-bar.danger .timer-fill { background: #e74c3c; animation: pulse-timer 0.5s infinite; }
+.timer-section { padding: $sp-8 $sp-16; background: $c-white; }
+.timer-bar { height: 6px; background: $c-gray-200; border-radius: $r-6; overflow: hidden; margin-bottom: $sp-4; }
+.timer-fill { height: 100%; background: $c-brand; border-radius: $r-6; transition: width 1s linear; }
+.timer-bar.warning .timer-fill { background: $c-warning; }
+.timer-bar.danger .timer-fill { background: $c-error; animation: pulse-timer 0.5s infinite; }
 @keyframes pulse-timer { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-.timer-text { text-align: center; font-size: 18px; font-weight: bold; color: #333; display: block; }
-.timer-text.warning { color: #f39c12; }
-.timer-text.danger { color: #e74c3c; }
+.timer-text {
+  display: flex; align-items: center; justify-content: center; gap: $sp-4;
+  font-size: $fs-18; font-weight: bold; color: $c-gray-900;
+}
+.timer-icon { width: 18px; height: 18px; color: currentColor; }
+.timer-value { font-size: $fs-18; font-weight: bold; }
+.timer-text.warning { color: $c-warning-text; }
+.timer-text.danger { color: $c-error-text; }
 </style>

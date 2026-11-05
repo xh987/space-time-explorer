@@ -14,7 +14,7 @@
         <text class="level-up-message">{{ message }}</text>
         <view class="level-up-rewards">
           <view class="reward-item" v-if="coinsReward > 0">
-            <text class="reward-icon">💎</text>
+            <view class="app-icon icon-coin reward-icon"></view>
             <text class="reward-text">+{{ coinsReward }} 金币</text>
           </view>
         </view>
@@ -91,7 +91,7 @@ const close = () => { emit('close') }
 }
 .level-up-rewards { margin-bottom: 24rpx; position: relative; }
 .reward-item { display: flex; align-items: center; justify-content: center; gap: 8rpx; }
-.reward-icon { font-size: 24rpx; }
+.reward-icon { width: 24rpx; height: 24rpx; color: #ffd700; }
 .reward-text { font-size: 16rpx; color: #ffd700; font-weight: bold; }
 .level-up-btn {
   width: 100%; padding: 16rpx; background: linear-gradient(135deg, #ffd700, #ffaa00);

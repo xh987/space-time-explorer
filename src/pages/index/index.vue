@@ -6,10 +6,15 @@
       <text class="loading-text">加载中...</text>
     </view>
 
-    <!-- 错误提示 -->
+    <!-- 错误提示（统一空态组件） -->
     <view v-else-if="loadError" class="error-screen">
-      <text class="error-icon">⚠️</text>
-      <text class="error-text">加载出错，请下拉刷新重试</text>
+      <EmptyState
+        emoji="⚠️"
+        title="加载出错"
+        desc="请下拉刷新，或重新加载页面"
+        action-text="重新加载"
+        @action="reloadPage"
+      />
     </view>
 
     <template v-else>
@@ -28,7 +33,7 @@
           </view>
           <view class="resources">
             <view class="resource-item">
-              <text>💎</text>
+              <view class="app-icon icon-coin resource-icon"></view>
               <text>{{ store.user.coins }}</text>
             </view>
           </view>
@@ -41,7 +46,12 @@
         </view>
       </view>
 
-      <!-- 2. 宫格功能区 -->
+      <!-- 首屏主行动：继续最近未通关的课 -->
+      <view class="continue-cta" @tap="handleContinue">
+        <text class="continue-cta-text">{{ continueLabel }}</text>
+      </view>
+
+      <!-- 2. 宫格功能区（次级入口：白底描边） -->
       <view class="grid-section">
         <!-- 第一行：探险模式 + 智能推荐 -->
         <view class="grid-row">
@@ -56,7 +66,7 @@
             <text class="grid-desc" v-if="isRecommendUnlocked">{{ recommendDescText }}</text>
             <!-- 锁定遮罩 -->
             <view v-if="!isRecommendUnlocked" class="lock-overlay">
-              <text class="lock-icon">🔒</text>
+              <view class="app-icon icon-lock lock-icon"></view>
               <text class="lock-hint">{{ recommendUnlockHint }}</text>
             </view>
           </view>
@@ -68,7 +78,7 @@
             <text class="grid-title">历史时间轴</text>
             <!-- 锁定遮罩 -->
             <view v-if="!isTimelineUnlocked" class="lock-overlay">
-              <text class="lock-icon">🔒</text>
+              <view class="app-icon icon-lock lock-icon"></view>
               <text class="lock-hint">{{ timelineUnlockHint }}</text>
             </view>
           </view>
@@ -77,7 +87,7 @@
             <text class="grid-title">地理探索图谱</text>
             <!-- 锁定遮罩 -->
             <view v-if="!isGeoUnlocked" class="lock-overlay">
-              <text class="lock-icon">🔒</text>
+              <view class="app-icon icon-lock lock-icon"></view>
               <text class="lock-hint">{{ geoUnlockHint }}</text>
             </view>
           </view>
@@ -129,8 +139,8 @@
         <text class="stats-text">已答题 {{ totalQuestions }} | 正确率 {{ correctRate }}% | 错题本 {{ store.wrongQuestions.length }}</text>
       </view>
 
-      <!-- 调试按钮（角落） -->
-      <view class="debug-fab" @tap="toggleDebugMode">
+      <!-- 调试按钮（角落，仅调试包显示） -->
+      <view v-if="isDevBuild" class="debug-fab" @tap="toggleDebugMode">
         <text class="debug-fab-text">{{ isDebugMode ? '🛠' : '🔧' }}</text>
       </view>
 
@@ -183,6 +193,9 @@ import { ref, computed, onMounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
+import EmptyState from '../../components/EmptyState.vue'
+import { getVolumeConfig, parseLevelId } from '../../utils/questionConfig'
+import { buildChapterTag } from '../../utils/levelUtils'
 import { getDailyQuizState, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
 import { dataManager } from '../../utils/dataManager'
 import { normalizeSprintBest } from '../../utils/sprintQuiz'
@@ -197,6 +210,8 @@ const { statusBarHeight } = useNavBar()
 
 const isReady = ref(false)
 const loadError = ref(false)
+// 调试扳手浮钮只在调试包显示，生产包隐藏
+const isDevBuild = process.env.NODE_ENV !== 'production'
 
 // ===== 每日一题（独立存储，与关卡体系隔离） =====
 const dailyState = ref(getDailyQuizState(store.getTodayStr()))
@@ -242,6 +257,59 @@ const expPercent = computed(() => {
   const current = store.user.exp - base
   return Math.min(Math.round((current / needed) * 100), 100)
 })
+
+// ===== 首屏主行动：最近未通关的课 =====
+const continueTarget = computed(() => {
+  const progress = store.levelProgress || {}
+  for (const id of Object.keys(progress)) {
+    const parsed = parseLevelId(id)
+    if (!parsed.chapter || !parsed.level) continue
+    const item = progress[id] || {}
+    if (item.completed) continue
+    const volumes = getVolumeConfig(parsed.subjectId) || {}
+    let volume = ''
+    Object.keys(volumes).some(function(v) {
+      const range = volumes[v] && volumes[v].chapterRange
+      if (range && parsed.chapter >= range[0] && parsed.chapter <= range[1]) {
+        volume = v
+        return true
+      }
+      return false
+    })
+    if (!volume) continue
+    return {
+      subject: parsed.subjectId,
+      volume: volume,
+      chapter: parsed.chapter,
+      chapterTag: buildChapterTag(parsed.chapter, parsed.subjectId),
+      levelId: id.replace(/-speed$/, '')
+    }
+  }
+  return null
+})
+
+const continueLabel = computed(() => {
+  const t = continueTarget.value
+  return t ? '继续第 ' + t.chapter + ' 课' : '开始第 1 课'
+})
+
+function handleContinue() {
+  const t = continueTarget.value
+  const url = '/packageQuiz/adventure-map/adventure-map?subject=' + (t ? t.subject : 'history')
+    + '&volume=' + (t ? t.volume : 'upper')
+    + '&chapter=' + encodeURIComponent(t ? t.chapterTag : '第1课')
+    + '&levelId=' + (t ? t.levelId : '1-1')
+  uni.navigateTo({ url: url })
+}
+
+function reloadPage() {
+  // #ifdef H5
+  location.reload()
+  // #endif
+  // #ifndef H5
+  uni.reLaunch({ url: '/pages/index/index' })
+  // #endif
+}
 
 // ===== 统计（读持久化的累计数据，不再依赖当前会话的 answers）=====
 const totalQuestions = computed(() => userStore.totalAnswered || 0)
@@ -421,30 +489,30 @@ onMounted(async () => {
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .home {
   min-height: 100vh;
-  background: #F5F2EE;
-  padding: 0 32rpx 80rpx;
+  background: $c-bg-warm;
+  padding: 0 $spr-32 $spr-64;
 }
 
 /* 加载中 */
 .loading-screen {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: #F5F2EE;
+  background: $c-bg-warm;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  gap: 20rpx;
+  gap: $spr-16;
 }
-.loading-icon { font-size: 80rpx; animation: bounce 1s ease infinite; }
-.loading-text { font-size: 32rpx; color: #7B68EE; font-weight: bold; }
+.loading-icon { font-size: $fsr-64; animation: bounce 1s ease infinite; }
+.loading-text { font-size: $fsr-28; color: $c-brand; font-weight: bold; }
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20rpx); }
+  50% { transform: translateY(-$spr-16); }
 }
 
 /* 错误提示 */
@@ -454,208 +522,231 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  gap: 20rpx;
+  padding: $spr-32;
 }
-.error-icon { font-size: 80rpx; }
-.error-text { font-size: 28rpx; color: #6B7280; }
 
 /* ===== 1. 顶部区域 ===== */
-.top-section { padding-top: 16rpx; margin-bottom: 24rpx; }
+.top-section { padding-top: $spr-16; margin-bottom: $spr-16; }
 
 .user-header {
   display: flex;
   align-items: center;
-  background: #FFFFFF;
-  border-radius: 24rpx;
-  padding: 20rpx 24rpx;
-  margin-bottom: 16rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  background: $c-white;
+  border-radius: $rr-24;
+  padding: $spr-16 $spr-24;
+  margin-bottom: $spr-16;
+  box-shadow: $shadow-1;
 }
 
-.avatar { margin-right: 16rpx; }
-.avatar-icon { font-size: 56rpx; }
+.avatar { margin-right: $spr-16; }
+.avatar-icon { font-size: $fsr-48; }
 
-.user-info { flex: 1; }
-.nickname { font-size: 30rpx; font-weight: bold; color: #1F2937; }
-.level { font-size: 24rpx; color: #6B7280; margin-top: 4rpx; }
+.user-info { flex: 1; min-width: 0; }
+.nickname { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; }
+.level { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
 
 .resources { display: flex; align-items: center; }
-.resource-item { display: flex; align-items: center; gap: 6rpx; font-size: 28rpx; font-weight: bold; color: #C41E3A; }
+.resource-item {
+  display: flex;
+  align-items: center;
+  gap: $spr-8;
+  font-size: $fsr-28;
+  font-weight: bold;
+  color: $c-warning-text;
+}
+.resource-icon { width: 28rpx; height: 28rpx; }
 
 .exp-bar {
   position: relative;
   height: 36rpx;
-  background: #F0E6D6;
-  border-radius: 18rpx;
+  background: $c-track-warm;
+  border-radius: $rr-pill;
   overflow: hidden;
 }
 .exp-progress {
   height: 100%;
-  background: linear-gradient(90deg, #667EEA, #764BA2);
-  border-radius: 18rpx;
-  transition: width 0.3s ease;
+  background: $grad-brand;
+  border-radius: $rr-pill;
+  transition: width $motion-slow ease;
 }
 .exp-text {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 24rpx;
-  color: #FFFFFF;
+  font-size: $fsr-24;
+  color: $c-white;
   font-weight: bold;
+  white-space: nowrap;
 }
 
-/* ===== 3. 宫格功能区 ===== */
-.grid-section { margin-bottom: 32rpx; }
+/* ===== 首屏主行动按钮（52px） ===== */
+.continue-cta {
+  height: $btnr-lg;
+  border-radius: $rr-24;
+  background: $c-brand;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spr-24;
+  box-shadow: $shadow-2;
+  transition: background $motion-fast ease;
+}
+.continue-cta:active { background: $c-brand-pressed; }
+.continue-cta-text {
+  font-size: $fsr-32;
+  font-weight: bold;
+  color: $c-white;
+  white-space: nowrap;
+}
+
+/* ===== 3. 宫格功能区（次级：白底描边） ===== */
+.grid-section { margin-bottom: $spr-32; }
 
 .grid-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20rpx;
-  margin-bottom: 20rpx;
+  gap: $spr-16;
+  margin-bottom: $spr-16;
 }
 .grid-row:last-child { margin-bottom: 0; }
 
 .grid-item {
-  border-radius: 24rpx;
-  padding: 32rpx 16rpx;
+  border-radius: $rr-24;
+  padding: $spr-32 $spr-16;
   text-align: center;
   min-height: 220rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+  background: $c-white;
+  border: 2rpx solid $c-gray-200;
+  box-shadow: $shadow-1;
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s ease;
+  transition: transform $motion-base ease;
 }
 
-/* 锁定状态 */
+/* 锁定状态：中性灰，红色只留答错 */
 .grid-item.locked {
-  filter: blur(2px) brightness(0.6) saturate(0.3);
-  pointer-events: auto;
+  background: $c-gray-100;
+  border-color: $c-gray-200;
+  box-shadow: none;
 }
 
-.grid-item-adventure { background: linear-gradient(135deg, #667EEA, #764BA2); }
-.grid-item-recommend { background: linear-gradient(135deg, #4FACFE, #00F2FE); }
-.grid-item-knowledge { background: linear-gradient(135deg, #FA709A, #FEE140); }
-.grid-item-timeline { background: linear-gradient(135deg, #1A2980, #26D0CE); }
-.grid-item-geo { background: linear-gradient(135deg, #27AE60, #2ECC71); }
+.grid-icon { font-size: $fsr-48; display: block; margin-bottom: $spr-24; }
+.grid-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; display: block; margin-bottom: $spr-8; }
+.grid-desc { font-size: $fsr-24; color: $c-gray-500; display: block; line-height: 1.4; }
 
-.grid-icon { font-size: 56rpx; display: block; margin-bottom: 12rpx; }
-.grid-title { font-size: 26rpx; font-weight: bold; color: #FFFFFF; display: block; margin-bottom: 4rpx; }
-.grid-desc { font-size: 22rpx; color: rgba(255, 255, 255, 0.85); display: block; }
-
-/* 毛玻璃锁定遮罩 */
+/* 锁定遮罩 */
 .lock-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.92);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12rpx;
-  border-radius: 24rpx;
+  gap: $spr-24;
+  border-radius: $rr-24;
   z-index: 2;
+  padding: 0 $spr-16;
 }
 
 .lock-icon {
-  font-size: 48rpx;
-  filter: drop-shadow(0 2rpx 4rpx rgba(0,0,0,0.3));
+  width: 44rpx;
+  height: 44rpx;
+  color: $c-gray-400;
 }
 
 .lock-hint {
-  font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.95);
+  font-size: $fsr-24;
+  color: $c-gray-600;
   font-weight: 500;
-  text-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.5);
-  padding: 0 16rpx;
+  padding: 0 $spr-16;
   text-align: center;
   line-height: 1.4;
 }
 
-/* ===== 每日一题 ===== */
+/* ===== 每日一题 / 抢答赛 ===== */
 .daily-card {
-  margin-bottom: 32rpx;
-  background: #FFFFFF;
-  border-radius: 24rpx;
-  padding: 24rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
-  border-left: 8rpx solid #F59E0B;
+  margin-bottom: $spr-32;
+  background: $c-white;
+  border-radius: $rr-24;
+  padding: $spr-24;
+  box-shadow: $shadow-1;
+  border-left: 8rpx solid $c-brand;
 }
-.daily-card.done { border-left-color: #10B981; }
-.sprint-card { border-left-color: #EA580C; }
-.sprint-card .daily-action { background: #EA580C; }
+.daily-card.done { border-left-color: $c-success; }
+.sprint-card { border-left-color: $c-brand; }
 .daily-row {
   display: flex;
   align-items: center;
-  gap: 16rpx;
+  gap: $spr-16;
 }
-.daily-icon { font-size: 48rpx; }
-.daily-body { flex: 1; display: flex; flex-direction: column; }
-.daily-title { font-size: 28rpx; font-weight: bold; color: #1F2937; }
-.daily-desc { font-size: 22rpx; color: #6B7280; margin-top: 4rpx; }
+.daily-icon { font-size: $fsr-48; color: $c-brand; }
+.daily-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.daily-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
+.daily-desc { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
 .daily-right { display: flex; flex-direction: column; align-items: flex-end; }
-.daily-progress { font-size: 26rpx; font-weight: bold; color: #F59E0B; }
+.daily-progress { font-size: $fsr-28; font-weight: bold; color: $c-brand; }
 .daily-action {
-  margin-top: 6rpx;
-  font-size: 22rpx;
-  color: #FFFFFF;
-  background: #F59E0B;
-  border-radius: 20rpx;
-  padding: 4rpx 20rpx;
+  margin-top: $spr-8;
+  font-size: $fsr-24;
+  color: $c-white;
+  background: $c-brand;
+  border-radius: $rr-pill;
+  padding: 4rpx $spr-24;
+  white-space: nowrap;
 }
-.daily-card.done .daily-progress { color: #10B981; }
-.daily-card.done .daily-action { background: #10B981; }
+.daily-card.done .daily-progress { color: $c-success-text; }
+.daily-card.done .daily-action { background: $c-success; }
 .daily-footer {
   display: flex;
   justify-content: space-between;
-  margin-top: 16rpx;
-  padding-top: 16rpx;
-  border-top: 1rpx dashed #E5E7EB;
-  font-size: 22rpx;
-  color: #6B7280;
+  margin-top: $spr-16;
+  padding-top: $spr-16;
+  border-top: 1rpx dashed $c-gray-200;
+  font-size: $fsr-24;
+  color: $c-gray-500;
 }
 
 /* ===== 4. 底部统计 ===== */
 .stats-row {
-  margin-top: 32rpx;
+  margin-top: $spr-32;
   text-align: center;
-  background: #FFFFFF;
-  border-radius: 24rpx;
-  padding: 24rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  background: $c-white;
+  border-radius: $rr-24;
+  padding: $spr-24;
+  box-shadow: $shadow-1;
 }
-.stats-text { font-size: 24rpx; color: #6B7280; letter-spacing: 2rpx; }
+.stats-text { font-size: $fsr-24; color: $c-gray-500; letter-spacing: 2rpx; }
 
-/* 调试按钮 */
+/* 调试按钮（仅调试包） */
 .debug-fab {
   position: fixed;
-  right: 24rpx;
+  right: $spr-24;
   bottom: 120rpx;
   width: 72rpx;
   height: 72rpx;
   border-radius: 50%;
-  background: rgba(102, 126, 234, 0.15);
+  background: $c-brand-soft;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
 }
-.debug-fab-text { font-size: 36rpx; }
+.debug-fab-text { font-size: $fsr-36; }
 
 /* 调试面板 */
 .debug-panel {
   position: fixed;
-  right: 24rpx;
+  right: $spr-24;
   bottom: 200rpx;
   width: 480rpx;
-  background: #FFFFFF;
-  border-radius: 16rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+  background: $c-white;
+  border-radius: $rr-16;
+  box-shadow: $shadow-2;
   z-index: 101;
   overflow: hidden;
 }
@@ -663,39 +754,38 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20rpx 24rpx;
-  background: #667eea;
+  padding: $spr-16 $spr-24;
+  background: $c-brand;
 }
-.debug-panel-title { color: #FFFFFF; font-size: 28rpx; font-weight: bold; }
-.debug-close { color: #FFFFFF; font-size: 32rpx; }
-.debug-panel-body { padding: 24rpx; }
-.debug-status { margin-bottom: 20rpx; font-size: 26rpx; color: #333; }
-.debug-actions { display: flex; flex-direction: column; gap: 16rpx; }
+.debug-panel-title { color: $c-white; font-size: $fsr-28; font-weight: bold; }
+.debug-close { color: $c-white; font-size: $fsr-32; }
+.debug-panel-body { padding: $spr-24; }
+.debug-status { margin-bottom: $spr-16; font-size: $fsr-28; color: $c-gray-900; }
+.debug-actions { display: flex; flex-direction: column; gap: $spr-16; }
 .debug-btn {
-  padding: 16rpx 24rpx;
-  background: #F3F4F6;
-  border-radius: 12rpx;
+  padding: $spr-16 $spr-24;
+  background: $c-gray-100;
+  border-radius: $rr-12;
   text-align: center;
 }
-.debug-btn-text { font-size: 26rpx; color: #374151; }
-.debug-btn-primary {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-}
-.debug-btn-text-primary { font-size: 26rpx; color: #FFFFFF; font-weight: bold; }
-.debug-btn-danger { background: #FEE2E2; }
-.debug-section-title { font-size: 26rpx; color: #374151; font-weight: bold; margin: 20rpx 0 12rpx; }
+.debug-btn-text { font-size: $fsr-28; color: $c-gray-600; }
+.debug-btn-primary { background: $c-brand; }
+.debug-btn-primary:active { background: $c-brand-pressed; }
+.debug-btn-text-primary { font-size: $fsr-28; color: $c-white; font-weight: bold; }
+.debug-btn-danger { background: $c-error-bg; }
+.debug-section-title { font-size: $fsr-28; color: $c-gray-600; font-weight: bold; margin: $spr-16 0 $spr-24; }
 .error-report-list { max-height: 600rpx; }
 .error-report-item {
-  padding: 16rpx;
-  background: #F9FAFB;
-  border-radius: 8rpx;
-  margin-bottom: 12rpx;
-  border: 1rpx solid #E5E7EB;
+  padding: $spr-16;
+  background: $c-gray-50;
+  border-radius: $rr-12;
+  margin-bottom: $spr-24;
+  border: 1rpx solid $c-gray-200;
 }
-.er-source { font-size: 22rpx; color: #DC2626; display: block; margin-bottom: 4rpx; }
-.er-term { font-size: 24rpx; color: #1F2937; font-weight: bold; display: block; margin-bottom: 4rpx; }
-.er-question { font-size: 22rpx; color: #4B5563; display: block; margin-bottom: 4rpx; }
-.er-options { font-size: 20rpx; color: #6B7280; display: block; }
-.er-correct { font-size: 22rpx; color: #059669; display: block; margin-top: 4rpx; }
-.er-empty { font-size: 24rpx; color: #9CA3AF; text-align: center; padding: 20rpx; }
+.er-source { font-size: $fsr-24; color: $c-error-text; display: block; margin-bottom: $spr-8; }
+.er-term { font-size: $fsr-24; color: $c-gray-900; font-weight: bold; display: block; margin-bottom: $spr-8; }
+.er-question { font-size: $fsr-24; color: $c-gray-600; display: block; margin-bottom: $spr-8; }
+.er-options { font-size: $fsr-24; color: $c-gray-500; display: block; }
+.er-correct { font-size: $fsr-24; color: $c-success-text; display: block; margin-top: $spr-8; }
+.er-empty { font-size: $fsr-24; color: $c-gray-500; text-align: center; padding: $spr-40; }
 </style>

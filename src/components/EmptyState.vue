@@ -1,0 +1,94 @@
+<template>
+  <view class="empty-state-card" :class="{ compact }">
+    <view class="empty-state-icon" :class="iconClass">
+      <text v-if="!iconClass" class="empty-state-emoji">{{ emoji }}</text>
+    </view>
+    <text class="empty-state-title">{{ title }}</text>
+    <text v-if="desc" class="empty-state-desc">{{ desc }}</text>
+    <view v-if="actionText" class="empty-state-action" @tap="onAction">
+      <text class="empty-state-action-text">{{ actionText }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup>
+const props = defineProps({
+  // 语义图标名：chapter / level / atlas / lock / star / timer / coin / exp
+  icon: { type: String, default: '' },
+  // 空态允许保留 emoji（庆祝/空态场景）
+  emoji: { type: String, default: '📭' },
+  title: { type: String, default: '暂无内容' },
+  desc: { type: String, default: '' },
+  actionText: { type: String, default: '' },
+  compact: { type: Boolean, default: false }
+})
+
+const emit = defineEmits(['action'])
+
+const iconClass = props.icon ? `app-icon icon-${props.icon}` : ''
+const onAction = () => emit('action')
+</script>
+
+<style scoped>
+.empty-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  border-radius: 12px;
+  background: #F9FAFB;
+  text-align: center;
+}
+
+.empty-state-card.compact {
+  padding: 20px 16px;
+}
+
+.empty-state-icon {
+  width: 72px;
+  height: 72px;
+  color: #9CA3AF;
+  margin-bottom: 12px;
+}
+
+.empty-state-emoji {
+  font-size: 64px;
+  line-height: 72px;
+  display: block;
+  text-align: center;
+}
+
+.empty-state-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1F2937;
+  display: block;
+}
+
+.empty-state-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.6;
+  display: block;
+}
+
+.empty-state-action {
+  margin-top: 20px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #5A67D8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-action-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+</style>

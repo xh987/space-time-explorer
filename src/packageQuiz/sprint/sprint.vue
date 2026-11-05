@@ -20,6 +20,7 @@
           <text class="sprint-subject">{{ currentSubjectLabel }}</text>
         </view>
         <view class="sprint-timer" :class="{ urgent: remaining <= 3 }">
+          <view class="app-icon icon-timer sprint-timer-icon"></view>
           <text class="sprint-timer-value">{{ Math.ceil(remaining) }}</text>
           <text class="sprint-timer-unit">秒</text>
         </view>
@@ -296,11 +297,11 @@ onUnmounted(clearTimer)
 load()
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .sprint-page {
   min-height: 100vh;
-  background: linear-gradient(160deg, #fff7ed 0%, #f5f5f5 40%);
-  padding: 32rpx 24rpx 48rpx;
+  background: $c-bg;
+  padding: $spr-32 $spr-24 $spr-48;
   box-sizing: border-box;
 }
 
@@ -313,7 +314,7 @@ load()
 }
 
 .sprint-state-icon { font-size: 64rpx; }
-.sprint-state-text { margin-top: 16rpx; font-size: 28rpx; color: #888888; }
+.sprint-state-text { margin-top: $spr-16; font-size: $fsr-28; color: $c-gray-500; }
 
 .sprint-quiz { display: flex; flex-direction: column; }
 
@@ -324,70 +325,72 @@ load()
 }
 
 .sprint-meta { display: flex; align-items: center; }
-.sprint-progress { font-size: 30rpx; font-weight: bold; color: #333333; }
+.sprint-progress { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
 .sprint-subject {
-  margin-left: 12rpx;
-  font-size: 22rpx;
-  color: #b45309;
-  background: #fef3c7;
-  border-radius: 16rpx;
+  margin-left: $spr-16;
+  font-size: $fsr-24;
+  color: $c-warning-text;
+  background: $c-warning-bg;
+  border-radius: $rr-12;
   padding: 4rpx 14rpx;
 }
 
 .sprint-timer {
   display: flex;
-  align-items: baseline;
-  color: #b45309;
+  align-items: center;
+  gap: $spr-8;
+  color: $c-brand;
 }
-.sprint-timer.urgent { color: #dc2626; }
-.sprint-timer-value { font-size: 44rpx; font-weight: bold; }
-.sprint-timer-unit { margin-left: 4rpx; font-size: 22rpx; }
+.sprint-timer.urgent { color: $c-error-text; }
+.sprint-timer-icon { width: 28rpx; height: 28rpx; }
+.sprint-timer-value { font-size: $fsr-40; font-weight: bold; }
+.sprint-timer-unit { font-size: $fsr-24; }
 
 .sprint-combo {
   margin-top: 14rpx;
   display: flex;
   justify-content: space-between;
-  font-size: 24rpx;
-  color: #999999;
+  font-size: $fsr-24;
+  color: $c-gray-500;
 }
-.sprint-combo.active .sprint-combo-text { color: #ea580c; font-weight: bold; }
+.sprint-combo.active .sprint-combo-text { color: $c-brand; font-weight: bold; }
 
 .sprint-timer-bar {
   margin-top: 10rpx;
   height: 10rpx;
-  background: #f1e3d3;
-  border-radius: 10rpx;
+  background: $c-gray-100;
+  border-radius: $rr-12;
   overflow: hidden;
 }
 .sprint-timer-fill {
   height: 100%;
-  background: linear-gradient(90deg, #f59e0b, #dc2626);
-  transition: width 0.1s linear;
+  background: $c-brand;
+  transition: width $motion-fast linear;
 }
 
 .sprint-question {
-  margin-top: 28rpx;
-  background: #ffffff;
-  border-radius: 20rpx;
-  padding: 32rpx 28rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  margin-top: $spr-24;
+  background: $c-white;
+  border-radius: $rr-16;
+  padding: $spr-32 $spr-24;
+  box-shadow: $shadow-1;
 }
-.sprint-question-text { font-size: 32rpx; color: #333333; line-height: 1.6; }
+.sprint-question-text { font-size: $fsr-32; color: $c-gray-900; line-height: 1.6; }
 
-.sprint-options { margin-top: 24rpx; }
+.sprint-options { margin-top: $spr-24; }
 
 .sprint-option {
   display: flex;
   align-items: center;
-  background: #ffffff;
-  border: 2rpx solid #ececec;
-  border-radius: 16rpx;
-  padding: 24rpx 20rpx;
-  margin-bottom: 16rpx;
+  background: $c-white;
+  border: 2rpx solid $c-gray-200;
+  border-radius: $rr-16;
+  padding: $spr-24 $spr-16;
+  margin-bottom: $spr-16;
 }
-.sprint-option.selected { border-color: #f59e0b; }
-.sprint-option.correct { border-color: #10b981; background: #ecfdf5; }
-.sprint-option.wrong { border-color: #ef4444; background: #fef2f2; }
+.sprint-option.selected { border-color: $c-brand; }
+.sprint-option.correct { border-color: $c-success; background: $c-success-bg; }
+.sprint-option.wrong { border-color: $c-error; background: $c-error-bg; }
 
 .sprint-option-index {
   width: 40rpx;
@@ -395,20 +398,20 @@ load()
   line-height: 40rpx;
   text-align: center;
   border-radius: 50%;
-  background: #f5f5f5;
-  color: #666666;
-  font-size: 22rpx;
-  margin-right: 16rpx;
+  background: $c-gray-100;
+  color: $c-gray-500;
+  font-size: $fsr-24;
+  margin-right: $spr-16;
 }
-.sprint-option-text { flex: 1; font-size: 28rpx; color: #333333; line-height: 1.5; }
+.sprint-option-text { flex: 1; font-size: $fsr-28; color: $c-gray-900; line-height: 1.5; }
 
 .sprint-feedback {
   margin-top: 6rpx;
   text-align: center;
-  font-size: 26rpx;
+  font-size: $fsr-28;
 }
-.sprint-feedback.correct { color: #10b981; }
-.sprint-feedback.wrong { color: #ef4444; }
+.sprint-feedback.correct { color: $c-success-text; }
+.sprint-feedback.wrong { color: $c-error-text; }
 
 .sprint-result {
   min-height: 70vh;
@@ -418,20 +421,20 @@ load()
 }
 .sprint-result-card {
   width: 100%;
-  background: #ffffff;
-  border-radius: 24rpx;
-  padding: 40rpx 28rpx;
-  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  background: $c-white;
+  border-radius: $rr-24;
+  padding: $spr-40 $spr-24;
+  box-shadow: $shadow-1;
 }
 .sprint-result-title {
   display: block;
   text-align: center;
-  font-size: 34rpx;
+  font-size: $fsr-32;
   font-weight: bold;
-  color: #333333;
+  color: $c-gray-900;
 }
 .sprint-result-grid {
-  margin-top: 32rpx;
+  margin-top: $spr-32;
   display: flex;
   justify-content: space-between;
 }
@@ -441,35 +444,36 @@ load()
   flex-direction: column;
   align-items: center;
 }
-.sprint-result-value { font-size: 40rpx; font-weight: bold; color: #ea580c; }
-.sprint-result-label { margin-top: 8rpx; font-size: 24rpx; color: #999999; }
+.sprint-result-value { font-size: $fsr-40; font-weight: bold; color: $c-brand; }
+.sprint-result-label { margin-top: $spr-8; font-size: $fsr-24; color: $c-gray-500; }
 
 .sprint-best-row {
-  margin-top: 28rpx;
-  padding-top: 20rpx;
-  border-top: 1rpx dashed #eeeeee;
+  margin-top: $spr-24;
+  padding-top: $spr-24;
+  border-top: 1rpx dashed $c-gray-200;
   text-align: center;
 }
-.sprint-best-text { font-size: 24rpx; color: #888888; }
+.sprint-best-text { font-size: $fsr-24; color: $c-gray-500; }
 
 .sprint-result-actions {
-  margin-top: 32rpx;
+  margin-top: $spr-32;
   display: flex;
-  gap: 20rpx;
+  gap: $spr-24;
 }
 .sprint-btn {
   flex: 1;
-  background: linear-gradient(135deg, #f59e0b, #ea580c);
-  border-radius: 40rpx;
+  background: $c-brand;
+  border-radius: $rr-40;
   padding: 22rpx 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.sprint-btn:active { background: $c-brand-pressed; }
 .sprint-btn.ghost {
-  background: #ffffff;
-  border: 2rpx solid #f59e0b;
+  background: $c-white;
+  border: 2rpx solid $c-brand;
 }
-.sprint-btn-text { font-size: 28rpx; color: #ffffff; font-weight: bold; }
-.sprint-btn-text.ghost { color: #b45309; }
+.sprint-btn-text { font-size: $fsr-28; color: $c-white; font-weight: bold; }
+.sprint-btn-text.ghost { color: $c-brand; }
 </style>

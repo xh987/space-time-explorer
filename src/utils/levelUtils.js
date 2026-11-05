@@ -152,8 +152,17 @@ export function buildBossLevelQuestions(levelId, levelQuestions, chapterQuestion
   if (maxInject <= 0) return base
 
   const chapterTag = buildChapterTag(parsed.chapter, parsed.subjectId)
+  // 错题池必须同时满足「同学科 + 同册 + 同课」：
+  // chapterQuestions 是按当前学科+册别加载的题目集，用题目 id 归属排除跨学科同课号错题
+  // （如历史第 1 课错题注入地理第 1 课 Boss），chapterTag 再限定本课。
+  // 不改 wrongQuestions 的存储结构，老存档无需迁移；题库更新后 id 失效的错题会被自然排除。
+  const chapterQuestionIds = new Set(
+    (Array.isArray(chapterQuestions) ? chapterQuestions : [])
+      .map(q => (q && q.id) || null)
+      .filter(Boolean)
+  )
   const pool = (Array.isArray(wrongQuestions) ? wrongQuestions : []).filter(q =>
-    q && q.id && q.tags && q.tags.includes(chapterTag)
+    q && q.id && q.tags && q.tags.includes(chapterTag) && chapterQuestionIds.has(q.id)
   )
   if (pool.length === 0) return base
 

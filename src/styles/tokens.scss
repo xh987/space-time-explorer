@@ -1,0 +1,117 @@
+/* 设计令牌：只定义变量，不产生任何 CSS 输出。
+   由 uni.scss 注入，所有 <style lang="scss"> 可直接使用。
+   第二批视觉修复：色值收敛 / 字号阶梯 / 圆角 / 间距 / 阴影 / 动效。 */
+
+/* ===== 字号阶梯（px，供现有 px 体系文件使用） ===== */
+$fs-12: 12px;
+$fs-14: 14px;
+$fs-16: 16px;
+$fs-18: 18px;
+$fs-20: 20px;
+$fs-24: 24px;
+$fs-32: 32px;
+
+/* 字号阶梯（rpx，供现有 rpx 体系文件使用；750 设计宽） */
+$fsr-24: 24rpx;
+$fsr-28: 28rpx;
+$fsr-32: 32rpx;
+$fsr-36: 36rpx;
+$fsr-40: 40rpx;
+$fsr-48: 48rpx;
+$fsr-64: 64rpx;
+
+/* ===== 语义色（共 28 个唯一色值） ===== */
+/* 品牌 */
+$c-brand: #5A67D8;          // 导航 / 主按钮底（白字对比 4.81:1）
+$c-brand-pressed: #4C51BF;  // 按下态
+$c-brand-light: #667EEA;    // 仅品牌渐变起点（EXP 进度条，第一批既定）
+$c-brand-deep: #764BA2;     // 仅品牌渐变终点（EXP 进度条，第一批既定）
+$c-brand-soft: #F0F3FF;     // 选中项浅底
+
+/* 背景 */
+$c-bg: #F5F5F5;
+$c-bg-warm: #F5F2EE;        // 首页暖白底
+$c-track-warm: #F0E6D6;     // 首页 EXP 轨道
+
+/* 中性 7 阶 + 白 */
+$c-white: #FFFFFF;
+$c-gray-50: #F9FAFB;
+$c-gray-100: #F3F4F6;
+$c-gray-200: #E5E7EB;
+$c-gray-300: #D1D5DB;       // 未点亮星实心
+$c-gray-400: #9CA3AF;       // 锁定图标 / 禁用文字
+$c-gray-500: #6B7280;       // 说明文字（白底 4.83:1）
+$c-gray-600: #4B5563;       // 锁定课名（#E5E7EB 底 5.51:1）
+$c-gray-900: #1F2937;       // 主文字
+
+/* 成功 */
+$c-success: #10B981;        // 填充 / 描边
+$c-success-text: #047857;   // 文字（≥4.5:1）
+$c-success-bg: #ECFDF5;
+
+/* 警示 / 星级金 */
+$c-warning: #F59E0B;        // 填充
+$c-warning-text: #B45309;   // 文字（≥4.5:1）
+$c-warning-bg: #FEF3C7;
+
+/* 错误：红色只留给答错与危险操作 */
+$c-error: #EF4444;          // 仅描边（非文本 2.54:1，不用于文字）
+$c-error-text: #B91C1C;     // 答错文字（≥4.5:1）
+$c-error-bg: #FEF2F2;
+
+/* BOSS */
+$c-boss: #7C3AED;
+$c-boss-bg: #F5F3FF;
+
+/* 品牌渐变（与第一批 EXP 条一致） */
+$grad-brand: linear-gradient(90deg, $c-brand-light, $c-brand-deep);
+$grad-brand-diag: linear-gradient(135deg, $c-brand-light, $c-brand-deep);
+
+/* ===== 圆角 ===== */
+$r-6: 6px;
+$r-8: 8px;
+$r-12: 12px;
+$r-16: 16px;
+$r-20: 20px;
+$r-pill: 999px;
+
+$rr-12: 12rpx;
+$rr-16: 16rpx;
+$rr-24: 24rpx;
+$rr-32: 32rpx;
+$rr-40: 40rpx;
+$rr-pill: 999rpx;
+
+/* ===== 间距 ===== */
+$sp-4: 4px;
+$sp-8: 8px;
+$sp-12: 12px;
+$sp-16: 16px;
+$sp-20: 20px;
+$sp-24: 24px;
+$sp-32: 32px;
+
+$spr-8: 8rpx;
+$spr-16: 16rpx;
+$spr-24: 24rpx;
+$spr-32: 32rpx;
+$spr-40: 40rpx;
+$spr-48: 48rpx;
+$spr-64: 64rpx;
+
+/* ===== 按钮高 ===== */
+$btn-sm: 32px;
+$btn-md: 44px;
+$btn-lg: 52px;
+
+$btnr-md: 88rpx;
+$btnr-lg: 104rpx;
+
+/* ===== 阴影 2 档 ===== */
+$shadow-1: 0 4rpx 16rpx rgba(17, 24, 39, 0.06);
+$shadow-2: 0 8rpx 32rpx rgba(17, 24, 39, 0.12);
+
+/* ===== 动效 3 档 ===== */
+$motion-fast: 120ms;
+$motion-base: 200ms;
+$motion-slow: 320ms;

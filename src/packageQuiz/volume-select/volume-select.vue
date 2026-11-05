@@ -39,7 +39,9 @@
           <!-- 册别图标 -->
           <view class="volume-icon-wrap">
             <text class="volume-icon">{{ volume.icon }}</text>
-            <text v-if="!volume.unlocked" class="volume-lock">🔒</text>
+            <view v-if="!volume.unlocked" class="volume-lock">
+              <view class="app-icon icon-lock volume-lock-icon"></view>
+            </view>
           </view>
 
           <!-- 册别信息 -->
@@ -59,7 +61,7 @@
 
           <!-- 星星统计 -->
           <view v-if="volume.availability === 'ready'" class="volume-stars">
-            <text class="star-icon">⭐</text>
+            <view class="app-icon icon-star star-icon"></view>
             <text class="star-count">{{ volume.totalStars }}</text>
           </view>
 
@@ -336,71 +338,73 @@ onMounted(async () => {
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .volume-select-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: $c-brand;
 }
 
 /* 内容区 */
 .select-content {
-  padding: 20px 16px;
+  padding: $sp-20 $sp-16;
 }
 
 .select-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: $sp-24;
 }
 
 .select-title {
-  font-size: 22px;
+  font-size: $fs-24;
   font-weight: bold;
-  color: white;
+  color: $c-white;
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: $sp-8;
 }
 
 .select-subtitle {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: $fs-14;
+  color: $c-white;
 }
 
 /* 学科切换标签 */
 .subject-tabs {
   display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: $sp-12;
+  margin-bottom: $sp-20;
   justify-content: center;
+  flex-wrap: nowrap;
 }
 
 .subject-tab {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 24px;
-  transition: all 0.3s ease;
+  gap: $sp-8;
+  padding: $sp-12 $sp-20;
+  background: transparent;
+  border: 1px solid $c-white;
+  border-radius: $r-pill;
+  transition: all $motion-slow ease;
 }
 
 .subject-tab.active {
-  background: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: $c-white;
+  box-shadow: $shadow-1;
 }
 
 .subject-icon {
-  font-size: 20px;
+  font-size: $fs-20;
 }
 
 .subject-name {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: $fs-14;
+  color: $c-white;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .subject-tab.active .subject-name {
-  color: #333;
+  color: $c-gray-900;
   font-weight: bold;
 }
 
@@ -410,38 +414,38 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
-  color: white;
+  padding: 60px $sp-20;
+  color: $c-white;
 }
 
 .loading-icon {
-  font-size: 48px;
-  margin-bottom: 16px;
+  font-size: $fs-32;
+  margin-bottom: $sp-16;
   display: block;
 }
 
 .loading-text {
-  font-size: 16px;
-  opacity: 0.9;
+  font-size: $fs-16;
+  color: $c-white;
 }
 
 /* 册别网格 */
 .volumes-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: $sp-16;
 }
 
 .volume-card {
-  background: white;
-  border-radius: 16px;
-  padding: 16px;
+  background: $c-white;
+  border-radius: $r-16;
+  padding: $sp-16;
   display: flex;
   align-items: center;
-  gap: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  gap: $sp-12;
+  box-shadow: $shadow-2;
   position: relative;
-  transition: transform 0.2s;
+  transition: transform $motion-base;
 }
 
 .volume-card:active {
@@ -449,24 +453,32 @@ onMounted(async () => {
 }
 
 .volume-card.locked {
-  opacity: 0.6;
-  background: #f5f5f5;
+  background: $c-gray-100;
+}
+
+.volume-card.locked .volume-name {
+  color: $c-gray-600;
+}
+
+.volume-card.locked .volume-desc,
+.volume-card.locked .progress-text,
+.volume-card.locked .star-count {
+  color: $c-gray-400;
 }
 
 .volume-card.empty {
-  opacity: 0.75;
-  background: #fafafa;
+  background: $c-gray-50;
 }
 
 .volume-empty-label {
-  font-size: 12px;
-  color: #999;
+  font-size: $fs-12;
+  color: $c-gray-500;
   min-width: 80px;
   text-align: right;
 }
 
 .volume-card.current {
-  border: 2px solid #ffd700;
+  border: 2px solid $c-warning;
 }
 
 /* 图标 */
@@ -477,9 +489,14 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  border-radius: 12px;
+  background: $grad-brand-diag;
+  border-radius: $r-12;
   flex-shrink: 0;
+}
+
+.volume-card.locked .volume-icon-wrap,
+.volume-card.empty .volume-icon-wrap {
+  background: $c-gray-300;
 }
 
 .volume-icon {
@@ -490,14 +507,18 @@ onMounted(async () => {
   position: absolute;
   top: -4px;
   right: -4px;
-  font-size: 16px;
-  background: white;
+  background: $c-white;
   border-radius: 50%;
   width: 20px;
   height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.volume-lock-icon {
+  width: 14px;
+  height: 14px;
+  color: $c-gray-400;
 }
 
 /* 信息 */
@@ -507,20 +528,23 @@ onMounted(async () => {
 }
 
 .volume-name {
-  font-size: 16px;
+  font-size: $fs-16;
   font-weight: bold;
-  color: #333;
+  color: $c-gray-900;
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: $sp-4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .volume-desc {
-  font-size: 12px;
-  color: #999;
+  font-size: $fs-12;
+  color: $c-gray-500;
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 进度 */
@@ -528,59 +552,61 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: $sp-4;
   min-width: 64px;
 }
 
 .progress-bar-wrap {
   width: 52px;
   height: 6px;
-  background: #e0e0e0;
-  border-radius: 3px;
+  background: $c-gray-200;
+  border-radius: $r-6;
   overflow: hidden;
 }
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #667eea, #764ba2);
-  border-radius: 3px;
-  transition: width 0.3s;
+  background: $grad-brand;
+  border-radius: $r-6;
+  transition: width $motion-slow;
 }
 
 .progress-text {
-  font-size: 12px;
-  color: #999;
+  font-size: $fs-12;
+  color: $c-gray-500;
 }
 
 /* 星星 */
 .volume-stars {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: $sp-4;
   min-width: 32px;
   justify-content: flex-end;
 }
 
 .star-icon {
-  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  color: $c-warning;
 }
 
 .star-count {
-  font-size: 13px;
-  color: #ff9500;
+  font-size: $fs-14;
+  color: $c-warning-text;
   font-weight: bold;
 }
 
 /* 当前标记 */
 .current-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  background: linear-gradient(90deg, #ffd700, #ffaa00);
-  color: white;
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  top: $sp-8;
+  right: $sp-8;
+  background: $c-warning-bg;
+  color: $c-warning-text;
+  font-size: $fs-12;
+  padding: 2px $sp-8;
+  border-radius: $r-pill;
   font-weight: bold;
 }
 </style>

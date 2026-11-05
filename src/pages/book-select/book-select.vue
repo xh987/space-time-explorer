@@ -186,6 +186,7 @@ import { ref, computed } from 'vue'
 import { useGameStore } from '../../stores'
 import { knowledgeBooks, bookCategories, filterBooks, getRecommendedBooks, getBookProgress as getBookProgressUtil, getBookActualWordCount } from '../../utils/knowledgeBook'
 import { isSubjectVisible } from '../../utils/subjectVisibility'
+import { getLocalDateKey } from '../../utils/dailyQuiz'
 import { useNavBar } from '../../composables/useNavBar'
 
 const store = useGameStore()
@@ -302,7 +303,8 @@ const confirmPlan = () => {
 
   var bookId = selectedBook.value.id
   var totalWords = selectedBookTotalWords.value
-  var today = new Date().toISOString().split('T')[0]
+  // 本地时区日期键，避免 UTC 在 00:00–07:59 把今天算成昨天
+  var today = getLocalDateKey()
 
   // 创建计划对象
   var plan = {

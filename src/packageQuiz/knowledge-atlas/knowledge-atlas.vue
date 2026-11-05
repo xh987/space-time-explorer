@@ -1,17 +1,19 @@
 <template>
   <view class="atlas-page">
     <view class="atlas-header">
-      <text class="atlas-title">知识图鉴</text>
       <text class="atlas-count">已收录 {{ collectedCount }}/{{ ATLAS_TOTAL }}</text>
       <text class="atlas-hint">每课三关全部通关后自动收录</text>
     </view>
 
-    <view v-if="collectedCount === 0" class="atlas-empty">
-      <text class="atlas-empty-icon">📭</text>
-      <text class="atlas-empty-text">还没有收录内容，通关后自动收录</text>
+    <view v-if="collectedCount === 0" class="atlas-empty-wrap">
+      <EmptyState
+        emoji="📭"
+        title="还没有收录内容"
+        desc="每课三关全部通关后自动收录"
+      />
     </view>
 
-    <view class="atlas-groups">
+    <view v-else class="atlas-groups">
       <view v-for="section in subjects" :key="section.id" class="atlas-subject">
         <view class="subject-header">
           <text class="subject-icon">{{ section.icon }}</text>
@@ -28,29 +30,27 @@
 
           <view class="atlas-grid">
             <view
-              v-for="chapter in group.chapters"
+              v-for="chapter in group.collectedChapters"
               :key="chapter.tag"
-              class="atlas-card"
-              :class="{ collected: chapter.collected }"
-              :style="chapter.collected ? { borderColor: group.color } : {}"
+              class="atlas-card collected"
+              :style="{ borderColor: group.color }"
               @tap="openChapter(group, chapter)"
             >
-              <template v-if="chapter.collected">
-                <text class="card-tag">{{ chapter.tag }}</text>
-                <text class="card-name">{{ chapter.name }}</text>
-                <view class="card-stars">
-                  <text
-                    v-for="n in 3"
-                    :key="n"
-                    class="card-star"
-                    :class="{ active: chapter.perfect >= n }"
-                  >★</text>
-                </view>
-              </template>
-              <template v-else>
-                <text class="card-lock">🔒</text>
-                <text class="card-locked-text">未解锁</text>
-              </template>
+              <text class="card-tag">{{ chapter.tag }}</text>
+              <text class="card-name">{{ chapter.name }}</text>
+              <view class="card-stars">
+                <view
+                  v-for="n in 3"
+                  :key="n"
+                  class="app-icon icon-star card-star"
+                  :class="{ active: chapter.perfect >= n }"
+                ></view>
+              </view>
+            </view>
+
+            <view v-if="group.lockedCount > 0" class="atlas-locked-row" @tap="toastLocked">
+              <view class="app-icon icon-lock locked-icon"></view>
+              <text class="locked-text">未收录 · {{ group.lockedCount }} 张</text>
             </view>
           </view>
         </view>
@@ -78,12 +78,12 @@
         <view class="detail-block">
           <text class="detail-label">星数</text>
           <view class="detail-stars">
-            <text
+            <view
               v-for="n in 3"
               :key="n"
-              class="card-star"
+              class="app-icon icon-star card-star detail-star"
               :class="{ active: detail.chapter.perfect >= n }"
-            >★</text>
+            ></view>
             <text class="detail-star-text">{{ detail.chapter.totalStars }}/{{ detail.chapter.max }} 星</text>
           </view>
         </view>
@@ -97,10 +97,26 @@ import { ref, computed } from 'vue'
 import { useGameStore } from '../../stores'
 import { ATLAS_TOTAL, buildAtlasGroups, countAtlasCollected } from '../../utils/knowledgeAtlas'
 import { getStoryIntro } from '../../utils/storyIntro'
+import EmptyState from '../../components/EmptyState.vue'
 
 const store = useGameStore()
 
-const subjects = computed(() => buildAtlasGroups(store.levelProgress))
+// 已收录置顶：每组只渲染已收录卡，未收录折叠为一行计数
+const subjects = computed(() =>
+  buildAtlasGroups(store.levelProgress).map(section => ({
+    ...section,
+    volumes: section.volumes.map(group => {
+      const collectedChapters = group.chapters
+        .filter(chapter => chapter.collected)
+        .sort((a, b) => a.num - b.num)
+      return {
+        ...group,
+        collectedChapters,
+        lockedCount: group.chapters.length - collectedChapters.length
+      }
+    })
+  }))
+)
 const collectedCount = computed(() => countAtlasCollected(store.levelProgress))
 
 const detail = ref(null)
@@ -118,75 +134,57 @@ const openChapter = (group, chapter) => {
   }
 }
 
+const toastLocked = () => {
+  uni.showToast({ title: '通关后收录', icon: 'none' })
+}
+
 const closeDetail = () => {
   detail.value = null
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .atlas-page {
   min-height: 100vh;
-  background: #f5f5f5;
-  padding-bottom: 40rpx;
+  background: $c-bg;
+  padding-bottom: $spr-40;
 }
 
 .atlas-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 36rpx 32rpx 40rpx;
+  background: $c-brand;
+  padding: $spr-32 $spr-32 $spr-40;
   display: flex;
   flex-direction: column;
-}
-
-.atlas-title {
-  font-size: 40rpx;
-  font-weight: bold;
-  color: #ffffff;
 }
 
 .atlas-count {
-  margin-top: 12rpx;
-  font-size: 30rpx;
-  color: #ffffff;
+  font-size: $fsr-32;
+  font-weight: bold;
+  color: $c-white;
 }
 
 .atlas-hint {
-  margin-top: 8rpx;
-  font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.8);
+  margin-top: $spr-8;
+  font-size: $fsr-24;
+  color: $c-white;
 }
 
-.atlas-empty {
-  margin: 24rpx 24rpx 0;
-  padding: 40rpx 24rpx;
-  background: #ffffff;
-  border-radius: 16rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.atlas-empty-icon {
-  font-size: 56rpx;
-}
-
-.atlas-empty-text {
-  margin-top: 12rpx;
-  font-size: 28rpx;
-  color: #888888;
+.atlas-empty-wrap {
+  padding: $spr-24 $spr-24 0;
 }
 
 .atlas-groups {
-  padding: 8rpx 24rpx 0;
+  padding: 8rpx $spr-24 0;
 }
 
 .atlas-subject {
-  margin-top: 32rpx;
+  margin-top: $spr-32;
 }
 
 .subject-header {
   display: flex;
   align-items: center;
-  padding: 0 8rpx 4rpx;
+  padding: 0 8rpx $spr-8;
 }
 
 .subject-icon {
@@ -196,59 +194,60 @@ const closeDetail = () => {
 
 .subject-name {
   flex: 1;
-  font-size: 32rpx;
+  font-size: $fsr-32;
   font-weight: bold;
-  color: #333333;
+  color: $c-gray-900;
 }
 
 .subject-count {
-  font-size: 24rpx;
-  color: #999999;
+  font-size: $fsr-24;
+  color: $c-gray-500;
 }
 
 .atlas-group {
-  margin-top: 24rpx;
-  background: #ffffff;
-  border-radius: 16rpx;
-  padding: 24rpx 20rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  margin-top: $spr-24;
+  background: $c-white;
+  border-radius: $rr-16;
+  padding: $spr-24 $spr-24;
+  box-shadow: $shadow-1;
 }
 
 .group-header {
   display: flex;
   align-items: center;
-  margin-bottom: 20rpx;
+  margin-bottom: $spr-24;
 }
 
 .group-icon {
-  font-size: 32rpx;
+  font-size: $fsr-32;
   margin-right: 10rpx;
 }
 
 .group-name {
   flex: 1;
-  font-size: 30rpx;
+  font-size: $fsr-28;
   font-weight: bold;
-  color: #333333;
+  color: $c-gray-900;
 }
 
 .group-count {
-  font-size: 24rpx;
-  color: #999999;
+  font-size: $fsr-24;
+  color: $c-gray-500;
 }
 
+/* 3 列改 2 列：卡高 ≥104px（208rpx @390） */
 .atlas-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16rpx;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spr-16;
 }
 
 .atlas-card {
-  min-height: 170rpx;
-  border-radius: 12rpx;
-  background: #f1f1f1;
-  border: 2rpx solid #e2e2e2;
-  padding: 16rpx 12rpx;
+  min-height: 208rpx;
+  border-radius: $rr-12;
+  background: $c-white;
+  border: 2rpx solid $c-gray-200;
+  padding: $spr-16 $spr-16;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -257,19 +256,18 @@ const closeDetail = () => {
 }
 
 .atlas-card.collected {
-  background: #ffffff;
-  border-width: 3rpx;
+  background: $c-white;
 }
 
 .card-tag {
-  font-size: 22rpx;
-  color: #888888;
+  font-size: 26rpx;
+  color: $c-gray-500;
 }
 
 .card-name {
   margin-top: 6rpx;
-  font-size: 24rpx;
-  color: #333333;
+  font-size: $fsr-28;
+  color: $c-gray-900;
   text-align: center;
   line-height: 1.35;
 }
@@ -278,27 +276,46 @@ const closeDetail = () => {
   margin-top: 10rpx;
   display: flex;
   flex-direction: row;
+  align-items: center;
+  gap: $spr-8;
 }
 
 .card-star {
-  font-size: 24rpx;
-  color: #d9d9d9;
-  margin: 0 2rpx;
+  width: 28rpx;
+  height: 28rpx;
+  color: $c-gray-300;
 }
 
 .card-star.active {
-  color: #f5a623;
+  color: $c-warning;
 }
 
-.card-lock {
-  font-size: 30rpx;
-  color: #b5b5b5;
+.detail-star {
+  width: 40rpx;
+  height: 40rpx;
 }
 
-.card-locked-text {
-  margin-top: 8rpx;
-  font-size: 22rpx;
-  color: #999999;
+.atlas-locked-row {
+  grid-column: 1 / -1;
+  height: 88rpx;
+  border-radius: $rr-12;
+  background: $c-gray-50;
+  border: 2rpx dashed $c-gray-200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spr-8;
+}
+
+.locked-icon {
+  width: 28rpx;
+  height: 28rpx;
+  color: $c-gray-400;
+}
+
+.locked-text {
+  font-size: $fsr-24;
+  color: $c-gray-500;
 }
 
 .atlas-mask {
@@ -307,7 +324,7 @@ const closeDetail = () => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(17, 24, 39, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -318,65 +335,66 @@ const closeDetail = () => {
   width: 620rpx;
   max-height: 80vh;
   overflow-y: auto;
-  background: #ffffff;
-  border-radius: 20rpx;
-  padding: 32rpx;
+  background: $c-white;
+  border-radius: $rr-16;
+  padding: $spr-32;
   box-sizing: border-box;
 }
 
 .detail-head {
   display: flex;
   align-items: flex-start;
-  padding-bottom: 20rpx;
-  border-bottom: 1rpx solid #f0f0f0;
+  padding-bottom: $spr-24;
+  border-bottom: 1rpx solid $c-gray-100;
 }
 
 .detail-tag {
-  font-size: 24rpx;
-  color: #999999;
-  margin-right: 12rpx;
+  font-size: $fsr-24;
+  color: $c-gray-500;
+  margin-right: $spr-16;
   margin-top: 6rpx;
 }
 
 .detail-name {
   flex: 1;
-  font-size: 32rpx;
+  font-size: $fsr-32;
   font-weight: bold;
-  color: #333333;
+  color: $c-gray-900;
 }
 
 .detail-close {
-  font-size: 36rpx;
-  color: #999999;
+  font-size: $fsr-36;
+  color: $c-gray-500;
   padding: 0 8rpx;
 }
 
 .detail-block {
-  margin-top: 24rpx;
+  margin-top: $spr-24;
 }
 
 .detail-label {
   display: block;
-  font-size: 26rpx;
+  font-size: $fsr-28;
   font-weight: bold;
-  color: #667eea;
-  margin-bottom: 8rpx;
+  color: $c-brand;
+  margin-bottom: $spr-8;
 }
 
 .detail-text {
-  font-size: 28rpx;
-  color: #444444;
+  font-size: $fsr-28;
+  color: $c-gray-600;
   line-height: 1.6;
 }
 
 .detail-stars {
   display: flex;
   align-items: center;
+  gap: $spr-8;
 }
 
 .detail-star-text {
-  margin-left: 12rpx;
-  font-size: 26rpx;
-  color: #666666;
+  margin-left: $spr-16;
+  font-size: $fsr-28;
+  color: $c-gray-500;
 }
 </style>
