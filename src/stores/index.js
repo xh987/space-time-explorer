@@ -9,11 +9,29 @@ import { useUserStore } from './user'
 import { useSettingsStore } from './settings'
 import { MAX_ANSWER_HISTORY } from '../utils/constants'
 import { calculateScore } from '../utils/scoreUtils'
-import { buildLevelId } from '../utils/levelUtils'
+import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
+import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
+
+// 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
+const DEFAULT_UNLOCKED_LEVELS = [
+  '1-1', 'L21-1', '41-1', 'L61-1', '81-1', '102-1',
+  'dao-1-1', 'dao-L14-1', 'dao-25-1', 'dao-37-1', 'dao-51-1', 'dao-59-1',
+  'geo-1-1', 'geo-18-1', 'geo-L21-1', 'geo-41-1', 'geo-L61-1',
+  'bio-1-1', 'bio-6-1', 'bio-10-1', 'bio-14-1', 'bio-20-1',
+  'chem-1-1', 'chem-7-1', 'chem-8-1', 'chem-13-1'
+]
+
+function mergeUnlockedLevels(savedLevels) {
+  return Array.from(new Set([
+    ...(Array.isArray(savedLevels) ? savedLevels : []),
+    ...DEFAULT_UNLOCKED_LEVELS
+  ]))
+}
 
 export const useGameStore = defineStore('game', {
   state: () => {
     const saved = dataManager.loadGame()
+    const savedMasteredIds = Array.isArray(saved.masteredQuestionIds) ? saved.masteredQuestionIds : []
     return {
       // 游戏状态（临时，不持久化）
       currentChapter: null,
@@ -39,14 +57,21 @@ export const useGameStore = defineStore('game', {
       wrongPracticeCorrect: saved.wrongPracticeCorrect || 0,
       perfectAccuracyRounds: saved.perfectAccuracyRounds || 0,
       fastRounds: saved.fastRounds || 0,
-      unlockedLevels: Array.isArray(saved.unlockedLevels)
-        ? saved.unlockedLevels
-        : ['1-1', 'L21-1', '41-1', 'L61-1', 'dao-1-1', 'dao-L14-1', 'geo-1-1', 'geo-L21-1', 'geo-41-1', 'geo-L61-1'],
+      // 每个册别的第 1 关默认解锁；与已保存进度合并，保证新增册别对老用户也能进入
+      unlockedLevels: mergeUnlockedLevels(saved.unlockedLevels),
       unlockedChapters: saved.unlockedChapters || [],
       levelProgress: saved.levelProgress || {},
+      // 未完成关卡的续答快照（按 levelId 存），老存档没有该字段时自动为空对象
+      levelSessions: (saved.levelSessions && typeof saved.levelSessions === 'object') ? saved.levelSessions : {},
       answerHistory: saved.answerHistory || [],
       questionStats: saved.questionStats || {},
-      wrongQuestions: saved.wrongQuestions || [],
+      wrongQuestions: (saved.wrongQuestions || []).filter(q => q && !savedMasteredIds.includes(q.id)),
+      // 错题重练连对计数：questionId -> 连续答对次数（0/1），老存档缺省为空对象
+      wrongReplayStreaks: (saved.wrongReplayStreaks && typeof saved.wrongReplayStreaks === 'object') ? saved.wrongReplayStreaks : {},
+      // 挑战关最佳星级：subject:chapterTag -> stars，老存档缺省为空对象
+      challengeStars: (saved.challengeStars && typeof saved.challengeStars === 'object') ? saved.challengeStars : {},
+      // 已掌握题目 id，老存档缺省为空数组
+      masteredQuestionIds: savedMasteredIds,
 
       // 词书学习数据
       bookStudyRecords: saved.bookStudyRecords || [],
@@ -71,10 +96,11 @@ export const useGameStore = defineStore('game', {
       return Math.round((state.currentQuestionIndex / state.questions.length) * 100)
     },
 
-    // 兼容 getter
+    // 兼容 getter：userStore 为扁平结构，直接暴露其响应式 state，
+    // 保证模板中 store.user.nickname / level / exp / coins 均可用
     user: () => {
       const userStore = useUserStore()
-      return userStore.user
+      return userStore.$state
     },
 
     questionCount: () => {
@@ -143,6 +169,8 @@ export const useGameStore = defineStore('game', {
       }
     },
 
+    // 未启用：主链路关卡模式固定按本关题目作答，当前没有入口会传入难度或自适应参数；
+    // 保留实现仅供后续接入，避免被误认为已生效。
     updateAdaptiveDifficulty() {
       const recent = this.answers.slice(-10)
       if (recent.length < 5) return this.currentDifficulty
@@ -190,6 +218,10 @@ export const useGameStore = defineStore('game', {
               firstWrongTime: Date.now(),
               lastWrongTime: Date.now()
             })
+          }
+          // 已标记掌握的题再次答错，重新回到错题本（移出已掌握名单）
+          if (this.masteredQuestionIds.length) {
+            this.masteredQuestionIds = this.masteredQuestionIds.filter(id => id !== question.id)
           }
         }
       }
@@ -246,6 +278,11 @@ export const useGameStore = defineStore('game', {
       const userStore = useUserStore()
       userStore.recordAnswer(isCorrect)
 
+      // 关卡模式下保存续答快照（不额外写盘，复用本次保存）
+      if (this.currentLevelId && !this.currentLevelId.endsWith('-speed')) {
+        this.saveLevelSession(false)
+      }
+
       this.saveToStorage()
     },
 
@@ -269,6 +306,18 @@ export const useGameStore = defineStore('game', {
     addCoins(amount) {
       const userStore = useUserStore()
       userStore.addCoins(amount)
+    },
+
+    // 当前等级起始经验（等级前缀总和）
+    expAtCurrentLevel(level) {
+      const userStore = useUserStore()
+      return userStore.expForLevel(level)
+    },
+
+    // 升下一级所需经验
+    expNeededForNextLevel(level) {
+      const userStore = useUserStore()
+      return userStore.expNeededForNextLevel(level)
     },
 
     // ==================== 闯关模式 ====================
@@ -298,13 +347,26 @@ export const useGameStore = defineStore('game', {
       const existing = this.levelProgress[cleanLevelId] || {}
       const newStars = Math.max(existing.stars || 0, stars)
       const newBestScore = Math.max(existing.bestScore || 0, score)
+      // 通关标准：至少 1 星（正确率 ≥50%，与 calculateStars 一致）
+      const passed = stars >= 1
 
       this.levelProgress[cleanLevelId] = {
         ...existing,
         stars: newStars,
-        completed: true,
+        completed: existing.completed || passed,
         bestScore: newBestScore,
-        completedAt: Date.now()
+        ...(passed ? { completedAt: Date.now() } : {})
+      }
+
+      // 本次结算后清空该关续答快照：失败则下次从第 1 题重新开始
+      if (this.levelSessions[cleanLevelId]) {
+        delete this.levelSessions[cleanLevelId]
+      }
+
+      // 未达标：不解锁任何关卡，直接保存并返回失败
+      if (!passed) {
+        this.saveToStorage()
+        return false
       }
 
       // 自动解锁下一关
@@ -316,37 +378,133 @@ export const useGameStore = defineStore('game', {
       } else if (cleanId.startsWith('geo-')) {
         subjectId = 'geography'
         cleanId = cleanId.substring(4)
+      } else if (cleanId.startsWith('bio-')) {
+        subjectId = 'biology'
+        cleanId = cleanId.substring(4)
+      } else if (cleanId.startsWith('chem-')) {
+        subjectId = 'chemistry'
+        cleanId = cleanId.substring(5)
       }
       let isLower = cleanId.startsWith('L')
       if (isLower) cleanId = cleanId.substring(1)
       const [chapter, level] = cleanId.split('-').map(Number)
 
-      if (level < 3) {
-        this.unlockLevel(buildLevelId(chapter, level + 1, subjectId))
-      } else {
-        this.unlockLevel(buildLevelId(chapter + 1, 1, subjectId))
+      // 自动解锁下一关：跳过无题课（占位课不生成关卡），找到最近的下一关
+      let nextChapterNum = chapter
+      let nextLevelNum = level + 1
+      if (level >= 3) {
+        nextChapterNum = chapter + 1
+        nextLevelNum = 1
       }
-
+      let nextLevelId = buildLevelId(nextChapterNum, nextLevelNum, subjectId)
+      let foundNext = true
+      const hasRegistry = hasAvailableLevelIds()
+      if (hasRegistry) {
+        let guard = 0
+        while (!isLevelAvailable(nextLevelId) && guard < 80) {
+          guard++
+          if (nextLevelNum < 3) {
+            nextLevelNum++
+          } else {
+            nextChapterNum++
+            nextLevelNum = 1
+          }
+          nextLevelId = buildLevelId(nextChapterNum, nextLevelNum, subjectId)
+        }
+        foundNext = isLevelAvailable(nextLevelId)
+      }
+      // 有登记表时只解锁真实存在的关卡；本册已无后续关卡则不再解锁占位课
+      if (!hasRegistry) {
+        this.unlockLevel(buildLevelId(chapter + 1, 1, subjectId))
+      } else if (foundNext) {
+        this.unlockLevel(nextLevelId)
+      }
       // 解锁对应章节
-      const chapterTag = `第${chapter}课`
+      const chapterTag = buildChapterTag(chapter, subjectId)
       if (!this.unlockedChapters.includes(chapterTag)) {
         this.unlockedChapters.push(chapterTag)
       }
+      // 跳课解锁时同步登记目标章节
+      if (foundNext) {
+        const nextTag = buildChapterTag(nextChapterNum, subjectId)
+        if (!this.unlockedChapters.includes(nextTag)) {
+          this.unlockedChapters.push(nextTag)
+        }
+      }
 
       this.saveToStorage()
+      return true
+    },
+
+    // 挑战关只记录自身最佳星级，不写 levelProgress / completedChapters / unlockedLevels
+    setChallengeStars(challengeKey, stars) {
+      if (!challengeKey) return
+      const previous = this.challengeStars[challengeKey] || 0
+      if (stars > previous) {
+        this.challengeStars[challengeKey] = stars
+        this.saveToStorage()
+      }
     },
 
     startLevel(levelId, questions) {
       this.currentLevelId = levelId
-      const progress = this.levelProgress[levelId]
-      const startIndex = progress?.currentIndex || 0
+      const isSpeed = levelId.endsWith('-speed')
+      const session = !isSpeed ? this.levelSessions[levelId] : null
+      const restorable = !!(
+        session &&
+        Array.isArray(session.answers) &&
+        session.totalQuestions === (questions || []).length
+      )
+
       this.questions = questions
-      this.currentQuestionIndex = startIndex
-      this.score = 0
-      this.correctCount = 0
-      this.wrongCount = 0
-      this.combo = 0
-      this.answers = []
+
+      if (restorable) {
+        // 续答：恢复已答记录、分数与连击，从下一道未答题继续
+        this.answers = session.answers
+        this.score = session.score || 0
+        this.correctCount = session.correctCount || 0
+        this.wrongCount = session.wrongCount || 0
+        this.combo = session.combo || 0
+        this.maxCombo = session.maxCombo || 0
+        this.currentQuestionIndex = Math.min(
+          this.answers.length,
+          Math.max(0, (questions || []).length - 1)
+        )
+      } else {
+        // 无快照或题目数变化（题库更新）时，从第 1 题重新开始
+        if (session) delete this.levelSessions[levelId]
+        this.currentQuestionIndex = 0
+        this.score = 0
+        this.correctCount = 0
+        this.wrongCount = 0
+        this.combo = 0
+        this.maxCombo = 0
+        this.answers = []
+      }
+    },
+
+    // 保存当前关卡的续答快照；persist=false 时复用调用方随后的写盘
+    saveLevelSession(persist = true) {
+      if (!this.currentLevelId || this.currentLevelId.endsWith('-speed')) return
+      this.levelSessions[this.currentLevelId] = {
+        answers: this.answers,
+        score: this.score,
+        correctCount: this.correctCount,
+        wrongCount: this.wrongCount,
+        combo: this.combo,
+        maxCombo: this.maxCombo,
+        currentIndex: this.currentQuestionIndex,
+        totalQuestions: this.questions.length,
+        updatedAt: Date.now()
+      }
+      if (persist) this.saveToStorage()
+    },
+
+    clearLevelSession(levelId) {
+      if (levelId && this.levelSessions[levelId]) {
+        delete this.levelSessions[levelId]
+        this.saveToStorage()
+      }
     },
 
     saveLevelProgress() {
@@ -355,6 +513,101 @@ export const useGameStore = defineStore('game', {
           currentIndex: this.currentQuestionIndex
         })
       }
+    },
+
+    // 错题标记为已掌握：移出错题本并记录 id，之后答错会自动移出已掌握名单
+    markQuestionMastered(questionId) {
+      if (!questionId) return
+      if (!this.masteredQuestionIds.includes(questionId)) {
+        this.masteredQuestionIds.push(questionId)
+      }
+      this.wrongQuestions = this.wrongQuestions.filter(q => q.id !== questionId)
+      if (this.wrongReplayStreaks) delete this.wrongReplayStreaks[questionId]
+      this.saveToStorage()
+    },
+
+    // 按课次分组抽取错题，供独立重练；同一课次连续排列，单次最多 limit 题
+    getWrongReplayQuestions(chapterTag = '', limit = 10) {
+      const filtered = this.wrongQuestions.filter(q =>
+        q && q.id && (!chapterTag || (q.tags || []).includes(chapterTag))
+      )
+      const groups = new Map()
+      const order = []
+      filtered.forEach(q => {
+        const key = (q.tags && q.tags[0]) || '其他'
+        if (!groups.has(key)) {
+          groups.set(key, [])
+          order.push(key)
+        }
+        groups.get(key).push(q)
+      })
+      const grouped = order.flatMap(key => groups.get(key))
+      return grouped.slice(0, limit).map(q => ({
+        ...q,
+        options: q.options || [],
+        answer: q.type === 'judge' ? q.answer : (q.type === 'choice' ? q.answer : (q.answer || []))
+      }))
+    },
+
+    // 独立错题重练：答对累计，连对 2 次移出错题本；答错计数归零。
+    // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记。
+    recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
+      if (!question || !question.id) return
+      if (!this.wrongReplayStreaks || typeof this.wrongReplayStreaks !== 'object') {
+        this.wrongReplayStreaks = {}
+      }
+      const previous = Number(this.wrongReplayStreaks[question.id] || 0)
+
+      if (isCorrect) {
+        const next = previous + 1
+        if (next >= 2) {
+          this.wrongQuestions = this.wrongQuestions.filter(q => q.id !== question.id)
+          delete this.wrongReplayStreaks[question.id]
+        } else {
+          this.wrongReplayStreaks[question.id] = next
+        }
+        this.correctCount++
+        this.combo++
+        if (this.combo > this.maxCombo) this.maxCombo = this.combo
+        this.score += calculateScore(this.combo, question.difficulty)
+      } else {
+        this.wrongReplayStreaks[question.id] = 0
+        this.wrongCount++
+        this.combo = 0
+      }
+
+      this.answers.push({
+        question: { ...question },
+        questionId: question.id,
+        userAnswer: userAnswer !== undefined ? userAnswer : null,
+        isCorrect,
+        timeSpent,
+        timestamp: Date.now()
+      })
+
+      this.saveToStorage()
+    },
+
+    // 每日一题：只更新本次会话内计数，不落盘、不写错题本、不计入用户总答题数
+    recordDailyAnswer(isCorrect, timeSpent, question, userAnswer) {
+      if (!question) return
+      if (isCorrect) {
+        this.correctCount++
+        this.combo++
+        if (this.combo > this.maxCombo) this.maxCombo = this.combo
+        this.score += calculateScore(this.combo, question.difficulty)
+      } else {
+        this.wrongCount++
+        this.combo = 0
+      }
+      this.answers.push({
+        question: { ...question },
+        questionId: question.id,
+        userAnswer: userAnswer !== undefined ? userAnswer : null,
+        isCorrect,
+        timeSpent,
+        timestamp: Date.now()
+      })
     },
 
     // ==================== 持久化 ====================
@@ -372,9 +625,13 @@ export const useGameStore = defineStore('game', {
         unlockedLevels: this.unlockedLevels,
         unlockedChapters: this.unlockedChapters,
         levelProgress: this.levelProgress,
+        levelSessions: this.levelSessions,
         answerHistory: this.answerHistory,
         questionStats: this.questionStats,
         wrongQuestions: this.wrongQuestions,
+        wrongReplayStreaks: this.wrongReplayStreaks,
+        challengeStars: this.challengeStars,
+        masteredQuestionIds: this.masteredQuestionIds,
         bookStudyRecords: this.bookStudyRecords,
         mistakeRecords: this.mistakeRecords,
         bookCheckInDates: this.bookCheckInDates,
@@ -389,6 +646,8 @@ export const useGameStore = defineStore('game', {
 
     loadFromStorage() {
       const saved = dataManager.loadGame()
+      // 老存档缺字段时补默认值；已掌握题目不再回填到错题本
+      const savedMasteredIds = Array.isArray(saved.masteredQuestionIds) ? saved.masteredQuestionIds : []
       const safeData = {
         achievements: saved.achievements || [],
         perfectRounds: saved.perfectRounds || 0,
@@ -399,14 +658,16 @@ export const useGameStore = defineStore('game', {
         wrongPracticeCorrect: saved.wrongPracticeCorrect || 0,
         perfectAccuracyRounds: saved.perfectAccuracyRounds || 0,
         fastRounds: saved.fastRounds || 0,
-        unlockedLevels: Array.isArray(saved.unlockedLevels)
-          ? saved.unlockedLevels
-          : ['1-1', 'L21-1', '41-1', 'L61-1', 'dao-1-1', 'dao-L14-1', 'geo-1-1', 'geo-L21-1', 'geo-41-1', 'geo-L61-1'],
+        unlockedLevels: mergeUnlockedLevels(saved.unlockedLevels),
         unlockedChapters: saved.unlockedChapters || [],
         levelProgress: saved.levelProgress || {},
+        levelSessions: (saved.levelSessions && typeof saved.levelSessions === 'object') ? saved.levelSessions : {},
         answerHistory: saved.answerHistory || [],
         questionStats: saved.questionStats || {},
-        wrongQuestions: saved.wrongQuestions || [],
+        wrongQuestions: (saved.wrongQuestions || []).filter(q => q && !savedMasteredIds.includes(q.id)),
+        wrongReplayStreaks: (saved.wrongReplayStreaks && typeof saved.wrongReplayStreaks === 'object') ? saved.wrongReplayStreaks : {},
+        challengeStars: (saved.challengeStars && typeof saved.challengeStars === 'object') ? saved.challengeStars : {},
+        masteredQuestionIds: savedMasteredIds,
         bookStudyRecords: saved.bookStudyRecords || [],
         mistakeRecords: saved.mistakeRecords || [],
         bookCheckInDates: saved.bookCheckInDates || [],

@@ -8,36 +8,6 @@
       }
     },
     {
-      "path": "pages/volume-select/volume-select",
-      "style": {
-        "navigationBarTitleText": "选择册别",
-        "navigationBarBackgroundColor": "#667eea",
-        "navigationBarTextStyle": "white"
-      }
-    },
-    {
-      "path": "pages/adventure-map/adventure-map",
-      "style": {
-        "navigationBarTitleText": "选择关卡",
-        "navigationBarBackgroundColor": "#667eea",
-        "navigationBarTextStyle": "white"
-      }
-    },
-    {
-      "path": "pages/game/game",
-      "style": {
-        "navigationBarTitleText": "答题挑战",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/result/result",
-      "style": {
-        "navigationBarTitleText": "挑战结果",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/profile/profile",
       "style": {
         "navigationBarTitleText": "个人中心",
@@ -52,13 +22,6 @@
       }
     },
     {
-      "path": "pages/cards/cards",
-      "style": {
-        "navigationBarTitleText": "知识图鉴",
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/event-detail/event-detail",
       "style": {
         "navigationBarTitleText": "事件详情",
@@ -69,34 +32,6 @@
       "path": "pages/geo-explore/geo-explore",
       "style": {
         "navigationBarTitleText": "地理探索图谱",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/book-select/book-select",
-      "style": {
-        "navigationBarTitleText": "知识词书",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/book-home/book-home",
-      "style": {
-        "navigationBarTitleText": "词书学习",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/book-study/book-study",
-      "style": {
-        "navigationBarTitleText": "词书学习",
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/book-rank/book-rank",
-      "style": {
-        "navigationBarTitleText": "学习排行榜",
         "navigationStyle": "custom"
       }
     }
@@ -126,5 +61,50 @@
         "selectedIconPath": "static/images/profile-active.png"
       }
     ]
+  },
+  "subPackages": [
+    {
+      "root": "packageQuiz",
+      "pages": [
+        {
+          "path": "volume-select/volume-select",
+          "style": {
+            "navigationBarTitleText": "选择册别",
+            "navigationBarBackgroundColor": "#667eea",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "adventure-map/adventure-map",
+          "style": {
+            "navigationBarTitleText": "选择关卡",
+            "navigationBarBackgroundColor": "#667eea",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "game/game",
+          "style": {
+            "navigationBarTitleText": "答题挑战",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "result/result",
+          "style": {
+            "navigationBarTitleText": "挑战结果",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": [
+        "packageQuiz"
+      ]
+    }
   }
 }

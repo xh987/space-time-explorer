@@ -139,7 +139,7 @@
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
 import { timelineEvents, getEventById, getUnlockProgress } from '../../utils/timelineData'
-import { chapterNames } from '../../utils/questionLoader'
+import { chapterNames } from '../../utils/questionConfig'
 import NavBar from '../../components/NavBar.vue'
 
 import { useNavBar } from '../../composables/useNavBar'

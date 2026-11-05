@@ -3,6 +3,17 @@
  * 包含：学科配置、册别配置、章节名称、关卡名称、单元分组
  */
 
+import {
+  biologyVolumeConfig,
+  biologyChapterNames,
+  biologyChapterLevelNames,
+  biologyUnitGroups,
+  chemistryVolumeConfig,
+  chemistryChapterNames,
+  chemistryChapterLevelNames,
+  chemistryUnitGroups
+} from './chapterConfigBioChem'
+
 // ==================== 学科配置 ====================
 
 export const subjects = {
@@ -26,6 +37,20 @@ export const subjects = {
     icon: '\uD83C\uDF0D',
     theme: '地球探险',
     color: '#1E88E5'
+  },
+  biology: {
+    id: 'biology',
+    name: '生物',
+    icon: '\uD83E\uDDEC',
+    theme: '生命科学探险',
+    color: '#00897B'
+  },
+  chemistry: {
+    id: 'chemistry',
+    name: '化学',
+    icon: '\u2697\uFE0F',
+    theme: '物质科学探险',
+    color: '#C62828'
   }
 }
 
@@ -63,6 +88,24 @@ export const volumeConfig = {
     icon: '📖',
     chapterRange: [61, 80],
     prefix: 'L'
+  },
+  grade9a: {
+    id: 'grade9a',
+    name: '九年级上册',
+    shortName: '九上',
+    color: '#8E44AD',
+    icon: '🌍',
+    chapterRange: [81, 101],
+    prefix: ''
+  },
+  grade9b: {
+    id: 'grade9b',
+    name: '九年级下册',
+    shortName: '九下',
+    color: '#6C3483',
+    icon: '🌐',
+    chapterRange: [102, 123],
+    prefix: 'L'
   }
 }
 
@@ -81,6 +124,34 @@ export const moralityVolumeConfig = {
     shortName: '七下',
     chapterRange: [14, 24],
     prefix: 'L'
+  },
+  grade8a: {
+    id: 'grade8a',
+    name: '八年级上册',
+    shortName: '八上',
+    chapterRange: [25, 36],
+    prefix: ''
+  },
+  grade8b: {
+    id: 'grade8b',
+    name: '八年级下册',
+    shortName: '八下',
+    chapterRange: [37, 50],
+    prefix: 'L'
+  },
+  grade9a: {
+    id: 'grade9a',
+    name: '九年级上册',
+    shortName: '九上',
+    chapterRange: [51, 58],
+    prefix: ''
+  },
+  grade9b: {
+    id: 'grade9b',
+    name: '九年级下册',
+    shortName: '九下',
+    chapterRange: [59, 65],
+    prefix: 'L'
   }
 }
 
@@ -90,14 +161,14 @@ export const geographyVolumeConfig = {
     id: 'upper',
     name: '七年级上册',
     shortName: '七上',
-    chapterRange: [1, 20],
+    chapterRange: [1, 17],
     prefix: ''
   },
   lower: {
     id: 'lower',
     name: '七年级下册',
     shortName: '七下',
-    chapterRange: [21, 40],
+    chapterRange: [18, 40],
     prefix: 'L'
   },
   grade8a: {
@@ -122,6 +193,8 @@ export const geographyVolumeConfig = {
 export function getVolumeConfig(subjectId) {
   if (subjectId === 'morality') return moralityVolumeConfig
   if (subjectId === 'geography') return geographyVolumeConfig
+  if (subjectId === 'biology') return biologyVolumeConfig
+  if (subjectId === 'chemistry') return chemistryVolumeConfig
   return volumeConfig
 }
 
@@ -211,7 +284,52 @@ export const historyChapterNames = {
   '第77课': '科学技术成就',
   '第78课': '文化体育事业',
   '第79课': '社会生活的变迁',
-  '第80课': '走向未来的中国'
+  '第80课': '走向未来的中国',
+  // ===== 九年级上册·世界历史（第81-101课）=====
+  '第81课': '古代埃及',
+  '第82课': '古代两河流域',
+  '第83课': '古代印度',
+  '第84课': '希腊城邦和亚历山大帝国',
+  '第85课': '罗马城邦和罗马帝国',
+  '第86课': '希腊罗马古典文化',
+  '第87课': '基督教的兴起和法兰克王国',
+  '第88课': '西欧庄园',
+  '第89课': '中世纪城市和大学的兴起',
+  '第90课': '拜占庭帝国和《查士丁尼法典》',
+  '第91课': '古代日本',
+  '第92课': '阿拉伯帝国',
+  '第93课': '西欧经济和社会的发展',
+  '第94课': '文艺复兴运动',
+  '第95课': '探寻新航路',
+  '第96课': '早期殖民掠夺',
+  '第97课': '君主立宪制的英国',
+  '第98课': '美国的独立',
+  '第99课': '法国大革命和拿破仑帝国',
+  '第100课': '第一次工业革命',
+  '第101课': '马克思主义的诞生和国际共产主义运动的兴起',
+  // ===== 九年级下册·世界历史（第102-123课）=====
+  '第102课': '殖民地人民的反抗斗争',
+  '第103课': '俄国的改革',
+  '第104课': '美国内战',
+  '第105课': '日本明治维新',
+  '第106课': '第二次工业革命',
+  '第107课': '工业化国家的社会变化',
+  '第108课': '近代科学与文化',
+  '第109课': '第一次世界大战',
+  '第110课': '列宁与十月革命',
+  '第111课': '《凡尔赛条约》和《九国公约》',
+  '第112课': '苏联的社会主义建设',
+  '第113课': '亚非拉民族民主运动的高涨',
+  '第114课': '罗斯福新政',
+  '第115课': '法西斯国家的侵略扩张',
+  '第116课': '第二次世界大战',
+  '第117课': '冷战',
+  '第118课': '二战后资本主义的新变化',
+  '第119课': '社会主义的发展与挫折',
+  '第120课': '亚非拉国家的新发展',
+  '第121课': '联合国与世界贸易组织',
+  '第122课': '冷战后的世界格局',
+  '第123课': '不断发展的现代社会'
 }
 
 export const moralityChapterNames = {
@@ -241,6 +359,52 @@ export const moralityChapterNames = {
   '第22课': '法律为我们护航',
   '第23课': '走近民法典',
   '第24课': '远离违法犯罪'
+,
+  // ===== 八年级上册·社会生活与法治（第25-36课）=====
+  '第25课': '丰富的社会生活',
+  '第26课': '在社会中健康成长',
+  '第27课': '共建网络美好家园',
+  '第28课': '遵守社会规则',
+  '第29课': '社会生活讲道德',
+  '第30课': '提升法治素养',
+  '第31课': '追求自由平等',
+  '第32课': '维护公平正义',
+  '第33课': '积极奉献社会',
+  '第34课': '国家利益至上',
+  '第35课': '军强才能国安',
+  '第36课': '树立总体国家安全观',
+  // ===== 八年级下册·宪法与国家机构（第37-50课）=====
+  '第37课': '治国安邦的总章程',
+  '第38课': '维护宪法权威',
+  '第39课': '公民的基本权利和义务',
+  '第40课': '依法行使权利和履行义务',
+  '第41课': '我国的政治制度',
+  '第42课': '我国的基本经济制度',
+  '第43课': '国家权力机关',
+  '第44课': '中华人民共和国主席',
+  '第45课': '国家行政机关',
+  '第46课': '中央军事委员会',
+  '第47课': '国家监察机关',
+  '第48课': '国家司法机关',
+  '第49课': '坚持全面依法治国',
+  '第50课': '以法治推进国家治理现代化',
+  // ===== 九年级上册·富强民主文明和谐（第51-58课）=====
+  '第51课': '踏上强国之路',
+  '第52课': '创新驱动发展',
+  '第53课': '追求民主价值',
+  '第54课': '建设法治中国',
+  '第55课': '守望精神家园',
+  '第56课': '建设美丽中国',
+  '第57课': '中华一家亲',
+  '第58课': '中国人 中国梦',
+  // ===== 九年级下册·世界与未来（第59-65课）=====
+  '第59课': '同住地球村',
+  '第60课': '构建人类命运共同体',
+  '第61课': '与世界紧相连',
+  '第62课': '与世界共发展',
+  '第63课': '少年的担当',
+  '第64课': '我的毕业季',
+  '第65课': '从这里出发' 
 }
 
 // ==================== 关卡名称 ====================
@@ -362,7 +526,7 @@ export const moralityChapterLevelNames = {
 }
 
 export const geographyChapterNames = {
-  // ===== 七年级上册 =====
+  // ===== 七年级上册·地球与世界地理（第1-17课）=====
   '第1课': '地球的宇宙环境',
   '第2课': '地球与地球仪',
   '第3课': '地球的运动',
@@ -380,24 +544,51 @@ export const geographyChapterNames = {
   '第15课': '城镇与乡村',
   '第16课': '多样的文化',
   '第17课': '发展中国家与发达国家',
-  // ===== 七年级下册（占位）=====
-  '第21课': '我们生活的大洲——亚洲',
-  '第22课': '我们邻近的地区和国家',
-  '第23课': '东半球其他的地区和国家',
-  '第24课': '西半球的国家',
-  '第25课': '极地地区',
-  // ===== 八年级上册（占位）=====
-  '第41课': '从世界看中国',
-  '第42课': '中国的自然环境',
-  '第43课': '中国的自然资源',
-  '第44课': '中国的经济发展',
-  // ===== 八年级下册（占位）=====
+  // ===== 七年级下册·世界区域地理（第18-25课）=====
+  '第18课': '东南亚',
+  '第19课': '印度',
+  '第20课': '俄罗斯',
+  '第21课': '中东',
+  '第22课': '欧洲西部',
+  '第23课': '撒哈拉以南非洲',
+  '第24课': '美国',
+  '第25课': '巴西',
+  '第26课': '亚洲·自然环境',
+  '第27课': '亚洲·人文环境',
+  '第28课': '日本',
+  '第29课': '澳大利亚',
+  '第30课': '极地地区',
+  // ===== 八年级上册·中国地理总论（第41-55课）=====
+  '第41课': '疆域',
+  '第42课': '人口',
+  '第43课': '民族',
+  '第44课': '地形',
+  '第45课': '气候',
+  '第46课': '河流与湖泊',
+  '第47课': '土地资源',
+  '第48课': '水资源',
+  '第49课': '矿产资源',
+  '第50课': '海洋资源',
+  '第51课': '农业',
+  '第52课': '工业',
+  '第53课': '交通运输',
+  '第54课': '自然灾害与防灾减灾',
+  '第55课': '环境保护与发展',
+  // ===== 八年级下册·中国地理分区（第61-74课）=====
   '第61课': '中国的地理差异',
-  '第62课': '北方地区',
-  '第63课': '南方地区',
-  '第64课': '西北地区',
-  '第65课': '青藏地区',
-  '第66课': '中国在世界中'
+  '第62课': '北方地区自然特征与农业',
+  '第63课': '东北三省',
+  '第64课': '黄土高原',
+  '第65课': '北京',
+  '第66课': '南方地区自然特征与农业',
+  '第67课': '长江三角洲地区',
+  '第68课': '香港和澳门',
+  '第69课': '台湾省',
+  '第70课': '西北地区自然特征与农业',
+  '第71课': '塔里木盆地',
+  '第72课': '青藏地区自然特征与农业',
+  '第73课': '三江源地区',
+  '第74课': '中国在世界中' 
 }
 
 export const geographyChapterLevelNames = {
@@ -418,7 +609,13 @@ export const geographyChapterLevelNames = {
   '第14课': ['人口增长', '人口分布', '人种世界'],
   '第15课': ['聚落形成', '城乡差异', '民居特色'],
   '第16课': ['语言世界', '宗教信仰', '文化多样'],
-  '第17课': ['发达国家', '国际合作', '经济全球化']
+  '第17课': ['发达国家', '国际合作', '经济全球化'],
+  // ===== 七年级下册 =====
+  '第21课': ['十字路口', '热带风光', '东南亚探秘'],
+  '第22课': ['南亚大国', '季风与农业', '印度崛起'],
+  '第23课': ['横跨亚欧', '西伯利亚', '俄罗斯挑战'],
+  '第24课': ['移民国家', '农业强国', '科技霸主'],
+  '第25课': ['雨林地球', '南美巨人', '巴西风情']
 }
 
 /**
@@ -427,6 +624,8 @@ export const geographyChapterLevelNames = {
 export function getChapterLevelNames(subjectId) {
   if (subjectId === 'morality') return moralityChapterLevelNames
   if (subjectId === 'geography') return geographyChapterLevelNames
+  if (subjectId === 'biology') return biologyChapterLevelNames
+  if (subjectId === 'chemistry') return chemistryChapterLevelNames
   return historyChapterLevelNames
 }
 
@@ -531,6 +730,73 @@ export const historyUnitGroups = [
     name: '第六单元 科技文化与社会生活',
     volume: 'grade8b',
     chapters: ['第77课', '第78课', '第79课', '第80课']
+  },
+  // ===== 九年级上册（世界历史）=====
+  {
+    name: '第一单元 古代亚非文明',
+    volume: 'grade9a',
+    chapters: ['第81课', '第82课', '第83课']
+  },
+  {
+    name: '第二单元 古代欧洲文明',
+    volume: 'grade9a',
+    chapters: ['第84课', '第85课', '第86课']
+  },
+  {
+    name: '第三单元 封建时代的欧洲',
+    volume: 'grade9a',
+    chapters: ['第87课', '第88课', '第89课', '第90课']
+  },
+  {
+    name: '第四单元 封建时代的亚洲国家',
+    volume: 'grade9a',
+    chapters: ['第91课', '第92课']
+  },
+  {
+    name: '第五单元 走向近代',
+    volume: 'grade9a',
+    chapters: ['第93课', '第94课', '第95课', '第96课']
+  },
+  {
+    name: '第六单元 资本主义制度的初步确立',
+    volume: 'grade9a',
+    chapters: ['第97课', '第98课', '第99课']
+  },
+  {
+    name: '第七单元 工业革命和国际共产主义运动的兴起',
+    volume: 'grade9a',
+    chapters: ['第100课', '第101课']
+  },
+  // ===== 九年级下册（世界历史）=====
+  {
+    name: '第一单元 殖民地人民的反抗与资本主义制度的扩展',
+    volume: 'grade9b',
+    chapters: ['第102课', '第103课', '第104课', '第105课']
+  },
+  {
+    name: '第二单元 第二次工业革命和近代科学文化',
+    volume: 'grade9b',
+    chapters: ['第106课', '第107课', '第108课']
+  },
+  {
+    name: '第三单元 第一次世界大战和战后初期的世界',
+    volume: 'grade9b',
+    chapters: ['第109课', '第110课', '第111课', '第112课', '第113课']
+  },
+  {
+    name: '第四单元 经济大危机和第二次世界大战',
+    volume: 'grade9b',
+    chapters: ['第114课', '第115课', '第116课']
+  },
+  {
+    name: '第五单元 二战后的世界变化',
+    volume: 'grade9b',
+    chapters: ['第117课', '第118课', '第119课', '第120课']
+  },
+  {
+    name: '第六单元 走向和平发展的世界',
+    volume: 'grade9b',
+    chapters: ['第121课', '第122课', '第123课']
   }
 ]
 
@@ -576,6 +842,90 @@ export const moralityUnitGroups = [
     name: '第四单元 生活在法治社会',
     volume: 'lower',
     chapters: ['第22课', '第23课', '第24课']
+  },
+  // ===== 八年级上册 =====
+  {
+    name: '第一单元 走进社会生活',
+    volume: 'grade8a',
+    chapters: ['第25课', '第26课', '第27课']
+  },
+  {
+    name: '第二单元 遵守社会规则',
+    volume: 'grade8a',
+    chapters: ['第28课', '第29课', '第30课']
+  },
+  {
+    name: '第三单元 勇担社会责任',
+    volume: 'grade8a',
+    chapters: ['第31课', '第32课', '第33课']
+  },
+  {
+    name: '第四单元 维护国家利益',
+    volume: 'grade8a',
+    chapters: ['第34课', '第35课', '第36课']
+  },
+  // ===== 八年级下册 =====
+  {
+    name: '第一单元 坚持宪法至上',
+    volume: 'grade8b',
+    chapters: ['第37课', '第38课']
+  },
+  {
+    name: '第二单元 理解权利义务',
+    volume: 'grade8b',
+    chapters: ['第39课', '第40课']
+  },
+  {
+    name: '第三单元 人民当家作主',
+    volume: 'grade8b',
+    chapters: ['第41课', '第42课']
+  },
+  {
+    name: '第四单元 国家机构',
+    volume: 'grade8b',
+    chapters: ['第43课', '第44课', '第45课', '第46课', '第47课', '第48课']
+  },
+  {
+    name: '第五单元 全面依法治国',
+    volume: 'grade8b',
+    chapters: ['第49课', '第50课']
+  },
+  // ===== 九年级上册 =====
+  {
+    name: '第一单元 富强与创新',
+    volume: 'grade9a',
+    chapters: ['第51课', '第52课']
+  },
+  {
+    name: '第二单元 民主与法治',
+    volume: 'grade9a',
+    chapters: ['第53课', '第54课']
+  },
+  {
+    name: '第三单元 文明与家园',
+    volume: 'grade9a',
+    chapters: ['第55课', '第56课']
+  },
+  {
+    name: '第四单元 和谐与梦想',
+    volume: 'grade9a',
+    chapters: ['第57课', '第58课']
+  },
+  // ===== 九年级下册 =====
+  {
+    name: '第一单元 我们共同的世界',
+    volume: 'grade9b',
+    chapters: ['第59课', '第60课']
+  },
+  {
+    name: '第二单元 世界舞台上的中国',
+    volume: 'grade9b',
+    chapters: ['第61课', '第62课']
+  },
+  {
+    name: '第三单元 走向未来的少年',
+    volume: 'grade9b',
+    chapters: ['第63课', '第64课', '第65课']
   }
 ]
 
@@ -598,23 +948,88 @@ export const geographyUnitGroups = [
     volume: 'upper',
     chapters: ['第4课', '第5课', '第6课', '第7课', '第8课', '第9课', '第10课', '第11课', '第12课', '第13课', '第14课', '第15课', '第16课', '第17课']
   },
-  // ===== 第四层级：中国地图（七年级下册）=====
+  // ===== 世界区域地理（七年级下册，第18-25课）=====
   {
-    name: '中国地图',
+    name: '东南亚与印度',
     volume: 'lower',
-    chapters: ['第21课', '第22课', '第23课', '第24课', '第25课']
+    chapters: ['第18课', '第19课']
   },
-  // ===== 第四层级：中国地图（八年级上册）=====
   {
-    name: '中国地图',
+    name: '俄罗斯与中东',
+    volume: 'lower',
+    chapters: ['第20课', '第21课']
+  },
+  {
+    name: '欧洲西部与撒哈拉以南非洲',
+    volume: 'lower',
+    chapters: ['第22课', '第23课']
+  },
+  {
+    name: '美国与巴西',
+    volume: 'lower',
+    chapters: ['第24课', '第25课']
+  },
+  {
+    name: '亚洲与极地',
+    volume: 'lower',
+    chapters: ['第26课', '第27课', '第28课', '第29课', '第30课']
+  },
+  // ===== 中国地理总论（八年级上册，第41-55课）=====
+  {
+    name: '从世界看中国',
     volume: 'grade8a',
-    chapters: ['第41课', '第42课', '第43课', '第44课']
+    chapters: ['第41课', '第42课', '第43课']
   },
-  // ===== 第四层级：中国地图（八年级下册）=====
   {
-    name: '中国地图',
+    name: '中国的自然环境',
+    volume: 'grade8a',
+    chapters: ['第44课', '第45课', '第46课']
+  },
+  {
+    name: '中国的自然资源',
+    volume: 'grade8a',
+    chapters: ['第47课', '第48课', '第49课', '第50课']
+  },
+  {
+    name: '中国的经济发展',
+    volume: 'grade8a',
+    chapters: ['第51课', '第52课', '第53课']
+  },
+  {
+    name: '自然灾害与环境保护',
+    volume: 'grade8a',
+    chapters: ['第54课', '第55课']
+  },
+  // ===== 中国地理分区（八年级下册，第61-74课）=====
+  {
+    name: '中国的地理差异',
     volume: 'grade8b',
-    chapters: ['第61课', '第62课', '第63课', '第64课', '第65课', '第66课']
+    chapters: ['第61课']
+  },
+  {
+    name: '北方地区',
+    volume: 'grade8b',
+    chapters: ['第62课', '第63课', '第64课', '第65课']
+  },
+  {
+    name: '南方地区',
+    volume: 'grade8b',
+    chapters: ['第66课', '第67课', '第68课', '第69课']
+  },
+  {
+    name: '西北地区',
+    volume: 'grade8b',
+    chapters: ['第70课', '第71课']
+  },
+  {
+    name: '青藏地区',
+    volume: 'grade8b',
+    chapters: ['第72课', '第73课']
+  },
+  {
+    name: '中国在世界中',
+    volume: 'grade8b',
+    chapters: ['第74课']
   }
 ]
 
@@ -624,6 +1039,8 @@ export const geographyUnitGroups = [
 export function getUnitGroups(subjectId) {
   if (subjectId === 'morality') return moralityUnitGroups
   if (subjectId === 'geography') return geographyUnitGroups
+  if (subjectId === 'biology') return biologyUnitGroups
+  if (subjectId === 'chemistry') return chemistryUnitGroups
   return historyUnitGroups
 }
 
@@ -633,6 +1050,8 @@ export function getUnitGroups(subjectId) {
 export function getChapterNames(subjectId) {
   if (subjectId === 'morality') return moralityChapterNames
   if (subjectId === 'geography') return geographyChapterNames
+  if (subjectId === 'biology') return biologyChapterNames
+  if (subjectId === 'chemistry') return chemistryChapterNames
   return historyChapterNames
 }
 

@@ -1,15 +1,17 @@
 {
   "name": "space-time-explorer-uniapp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "dev:h5": "uni",
-    "build:h5": "uni build",
+    "build:h5": "uni build && node scripts/attach-pwa.mjs",
     "dev:mp-weixin": "uni -p mp-weixin",
-    "build:mp-weixin": "uni build -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin && cp src/.wbapp_nfGTdHVKi6DFOH1qDxvGOC.privacy.json dist/build/mp-weixin/",
     "dev:app": "uni -p app",
     "build:app": "uni build -p app",
     "dev:app-android": "uni -p app-android",
-    "build:app-android": "uni build -p app-android"
+    "build:app-android": "uni build -p app-android",
+    "deploy:prepare": "npm run build:h5 && node scripts/prepare-deploy.mjs",
+    "deploy:serve": "node scripts/serve-site.cjs"
   },
   "dependencies": {
     "@dcloudio/uni-app": "3.0.0-4010520240507001",
@@ -17,14 +19,16 @@
     "@dcloudio/uni-components": "3.0.0-4010520240507001",
     "@dcloudio/uni-h5": "3.0.0-4010520240507001",
     "@dcloudio/uni-mp-weixin": "3.0.0-4010520240507001",
-    "vue": "^3.4.21",
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.ca27990.202610161713",
     "pinia": "^2.1.7",
-    "pinia-plugin-persistedstate": "^3.2.1"
+    "pinia-plugin-persistedstate": "^3.2.1",
+    "vue": "^3.4.21"
   },
   "devDependencies": {
     "@dcloudio/uni-automator": "3.0.0-4010520240507001",
     "@dcloudio/uni-cli-shared": "3.0.0-4010520240507001",
     "@dcloudio/vite-plugin-uni": "3.0.0-4010520240507001",
-    "vite": "^5.2.8"
+    "vite": "^5.2.8",
+    "vite-plugin-singlefile": "^2.3.3"
   }
 }

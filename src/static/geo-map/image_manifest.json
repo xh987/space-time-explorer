@@ -1,0 +1,1111 @@
+{
+  "version": 1,
+  "source": "reports/geo_map_pilot, reports/geo8a_u1, reports/geo8a_rest, reports/geo8b, reports/geo7b, reports/history_timeline_pilot",
+  "maxBytes": 153600,
+  "images": {
+    "geo-map/q01_climate_mediterranean.png": {
+      "bytes": 35101,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b9347e8509dcad2ee2e7ec12a6c7e7fd13114d7df5c9a71d342dbf866ce2e436"
+    },
+    "geo-map/q02_climate_oceanic.png": {
+      "bytes": 35882,
+      "width": 1000,
+      "height": 650,
+      "sha256": "57d4a4fe76ab881352f20af1d6eb5360d3d6fc4a61c3be8c92fd46b7a4e0f17b"
+    },
+    "geo-map/q03_climate_savanna.png": {
+      "bytes": 34397,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4d0a2e8c0e24bc5e9452aeef15741e28c910deb4ae3654e207f8782dcede740a"
+    },
+    "geo-map/q04_climate_continental.png": {
+      "bytes": 38089,
+      "width": 1000,
+      "height": 650,
+      "sha256": "2f3b218b63625e0eda4b3540ae988b250afd44bfdd6871b9a9fb74746170b72c"
+    },
+    "geo-map/q05_contour_landform.png": {
+      "bytes": 135509,
+      "width": 944,
+      "height": 755,
+      "sha256": "f7f622ccaa2d4b0f1654b380341aec19b78edcf80b411507a0429c7a77d2f68d"
+    },
+    "geo-map/q06_contour_height.png": {
+      "bytes": 134764,
+      "width": 944,
+      "height": 755,
+      "sha256": "11e8bd78a92f61bbcc2555226ec62399a87bbf24bde815afa12ae8750184ed7a"
+    },
+    "geo-map/q07_contour_camping.png": {
+      "bytes": 142192,
+      "width": 1000,
+      "height": 800,
+      "sha256": "38dc061700c2108eb21f5ed2fa2a99a04e1ed563842bb12cb49471c63cdd984b"
+    },
+    "geo-map/q08_contour_climbing.png": {
+      "bytes": 135754,
+      "width": 944,
+      "height": 755,
+      "sha256": "0c5daae56f2451b117f3921c7ad60ad3cda65970363cdbcb7caa445d73b72225"
+    },
+    "geo-map/q09_region_industry.png": {
+      "bytes": 41778,
+      "width": 1000,
+      "height": 650,
+      "sha256": "0baa878215fb299d7204c51c2dd1566b581289a5326e262a2e21748e971a4849"
+    },
+    "geo-map/q10_region_route.png": {
+      "bytes": 49884,
+      "width": 1000,
+      "height": 650,
+      "sha256": "e8eaf35ef3812c8fdf3917261699f1322d81c21e6947798f86edcd3249cbfd4e"
+    },
+    "geo-map/geo8a-41-01_seas.png": {
+      "bytes": 43182,
+      "width": 1000,
+      "height": 650,
+      "sha256": "44d6857f344d136a10e01965f60f2af29ba84eab2a2d9396b0e854a0df665f44"
+    },
+    "geo-map/geo8a-41-02_endpoints.png": {
+      "bytes": 42643,
+      "width": 1000,
+      "height": 650,
+      "sha256": "720c28d1d0d7cbbda8400100f8342a1a2750d1b07cddd5432366989ec289329c"
+    },
+    "geo-map/geo8a-42-01_population_growth.png": {
+      "bytes": 44120,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4c7e42102834efba3ec8092eaaa972324ef172609ee504149a33130c571a1af2"
+    },
+    "geo-map/geo8a-42-02_density_bars.png": {
+      "bytes": 34742,
+      "width": 1000,
+      "height": 650,
+      "sha256": "0993b43fcbbd7931ca0c50ec05e16b90c3bb04170c6c3538e9e3a9d19438a81e"
+    },
+    "geo-map/geo8a-43-01_ethnic_regions.png": {
+      "bytes": 52664,
+      "width": 1000,
+      "height": 650,
+      "sha256": "a0251aaebf05309962372d74c93545628c73d79a3eb4c5d9ff983d86c5d67b36"
+    },
+    "geo-map/geo8a-44-01_steps.png": {
+      "bytes": 64140,
+      "width": 1000,
+      "height": 650,
+      "sha256": "847ee0c470d24b4d24e68f22944a40fe1ced58bd9cf4835db0c4a959f7e33cc1"
+    },
+    "geo-map/geo8a-44-02_landform_bars.png": {
+      "bytes": 34188,
+      "width": 1000,
+      "height": 650,
+      "sha256": "aa61426a8742e49f8eeb801ae4e03485e3e1fb1925390eb5aeffc2386c4eaed3"
+    },
+    "geo-map/geo8a-44-03_profile.png": {
+      "bytes": 54107,
+      "width": 1000,
+      "height": 650,
+      "sha256": "180d0b10826e95e02c7d38469d4f2bcbca7175e3690dc16a4611f6350a679e7a"
+    },
+    "geo-map/geo8a-45-01_climate_bj.png": {
+      "bytes": 44859,
+      "width": 1000,
+      "height": 650,
+      "sha256": "394b4933803717c9e8701b7ab083e9d0d023fa3bdada07572105b7372f44a007"
+    },
+    "geo-map/geo8a-45-02_climate_gz.png": {
+      "bytes": 40944,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b7a1a06cb3e067a4c3323e9f1ad4aa1419b6c8a682b499e3c4de9a3b946a2ed5"
+    },
+    "geo-map/geo8a-45-03_precip_cities.png": {
+      "bytes": 32324,
+      "width": 1000,
+      "height": 650,
+      "sha256": "30493e0f3efd6d5c7b316b3ce48909b3d8907f280234c8a4aeefdc3d9c63a7ca"
+    },
+    "geo-map/geo8a-46-01_inland_flow.png": {
+      "bytes": 53713,
+      "width": 1000,
+      "height": 650,
+      "sha256": "a775e01a6bd12e45f61ecc270cbf07c06f05ffac13e51977f83a68e3fccd8caf"
+    },
+    "geo-map/geo8a-47-01_land_use_pie.png": {
+      "bytes": 35199,
+      "width": 1000,
+      "height": 650,
+      "sha256": "bacac11f24572fda556958e1319636dfdd410b47c8406d1437a61697b4005ef8"
+    },
+    "geo-map/geo8a-47-02_land_distribution.png": {
+      "bytes": 54414,
+      "width": 1000,
+      "height": 650,
+      "sha256": "86ce378fcae5e8275046888a6923abce291f713039faf03f3baf9fd5dc91d1c9"
+    },
+    "geo-map/geo8a-48-01_water_land.png": {
+      "bytes": 27006,
+      "width": 1000,
+      "height": 650,
+      "sha256": "19b316ac779b0a665159ed36c6810b6c590635634316cb69e99ecb99d922a24b"
+    },
+    "geo-map/geo8a-48-02_season.png": {
+      "bytes": 30185,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1d2ddaf854c215f2772a75f5f24ab577c4e77aa65a9b07127ceda031fa1d2248"
+    },
+    "geo-map/geo8a-49-01_minerals.png": {
+      "bytes": 48197,
+      "width": 1000,
+      "height": 650,
+      "sha256": "26a2f16e1f4bfe690532bbd7319d409b35a42694b958a616fa8df356ae915d2e"
+    },
+    "geo-map/geo8a-49-02_energy_stack.png": {
+      "bytes": 25481,
+      "width": 1000,
+      "height": 650,
+      "sha256": "eae6c7bf7e0313850d1948e1355f9df48d1d804777cb7a84140bd5c8fdf39b2a"
+    },
+    "geo-map/geo8a-50-01_ocean_res.png": {
+      "bytes": 40010,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4e4e972371e0867a01ee2e8cc3bc31815fddba82f7166cbe053e3131db9359e5"
+    },
+    "geo-map/geo8a-50-02_industry_bars.png": {
+      "bytes": 32872,
+      "width": 1000,
+      "height": 650,
+      "sha256": "fe26f80e349338e7d78fecf78a4bf5fc1a3d91bbe6a5104edef9c4086ffa137d"
+    },
+    "geo-map/geo8a-50-03_pollution_pie.png": {
+      "bytes": 35155,
+      "width": 1000,
+      "height": 650,
+      "sha256": "2a6fbe4a28d53c0f546edd88da09b8eb88fbbb8e3d8ad0e66d2e1ae76f3369b2"
+    },
+    "geo-map/geo8a-51-01_crops.png": {
+      "bytes": 48430,
+      "width": 1000,
+      "height": 650,
+      "sha256": "fe9df3768f2d0268c636168305471787595f857d9889e5961695284a802e6706"
+    },
+    "geo-map/geo8a-51-02_agri_bars.png": {
+      "bytes": 29834,
+      "width": 1000,
+      "height": 650,
+      "sha256": "96947591a796c8123a8bfd039cd897176891adb817566dc416b2a3ce8611d548"
+    },
+    "geo-map/geo8a-52-01_bases.png": {
+      "bytes": 47458,
+      "width": 1000,
+      "height": 650,
+      "sha256": "29ba032df3b20a7cb835dcd7c0670415ffb3d6f953ea32c8b5741594e07e3377"
+    },
+    "geo-map/geo8a-52-02_growth.png": {
+      "bytes": 34376,
+      "width": 1000,
+      "height": 650,
+      "sha256": "88930dec96d3ed1952ef7cc37ece283bff9fcc9891f24520fef6ce897d0cd859"
+    },
+    "geo-map/geo8a-53-01_railway.png": {
+      "bytes": 53047,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d20964f74f5970fe1c63dfd8254df73d4dc0299a23a23bf09b17c2e47f68861e"
+    },
+    "geo-map/geo8a-53-02_modes.png": {
+      "bytes": 29913,
+      "width": 1000,
+      "height": 650,
+      "sha256": "f08bae87a979fec7d85d71cb55f8b2b0e3fa9524fd1c4a4e8e5e04bb5d7b84a9"
+    },
+    "geo-map/geo8a-54-01_hazards.png": {
+      "bytes": 62491,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b52f58f48f7e538e399128dc60c245073c23729cf30e65eabc4482bff35755de"
+    },
+    "geo-map/geo8a-54-02_loss.png": {
+      "bytes": 37755,
+      "width": 1000,
+      "height": 650,
+      "sha256": "cf96361073e07fa3397f618b5ee33751cb8fbd10fd5774344aa4bbc259e2ec0f"
+    },
+    "geo-map/geo8a-55-01_air_quality.png": {
+      "bytes": 39596,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b5ffd8f26772b4ce9cff71ea576d762f73613e394d9a9dc715df935fdbf30e7e"
+    },
+    "geo-map/geo8b-61-01_regions.png": {
+      "bytes": 63482,
+      "width": 1000,
+      "height": 650,
+      "sha256": "df3db0210330bbfa0a31ccc6ee9520bc0aa10a1eba5f0fbf072d28250aa1f45b"
+    },
+    "geo-map/geo8b-61-02_area_bars.png": {
+      "bytes": 36855,
+      "width": 1000,
+      "height": 650,
+      "sha256": "a5489bed26a1570b8037e609aee09527305d657ddcf11331c20c6a2971354e91"
+    },
+    "geo-map/geo8b-62-01_landforms.png": {
+      "bytes": 48001,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4b88edc337d595ae8582fe233fa6c510b746271a96f90e50d992166c77764387"
+    },
+    "geo-map/geo8b-62-02_precip.png": {
+      "bytes": 31764,
+      "width": 1000,
+      "height": 650,
+      "sha256": "aa9af1b2f682d5d286105a9b30366722f0790db85a941d95afc0c6cb8cebaa4e"
+    },
+    "geo-map/geo8b-63-01_landforms.png": {
+      "bytes": 56521,
+      "width": 1000,
+      "height": 650,
+      "sha256": "6f4adc72d39f532111f04791eb2a17b072edd4bdfaa0cd310aa4d6b966a05253"
+    },
+    "geo-map/geo8b-63-02_grain.png": {
+      "bytes": 52878,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d955e368d5d3833bce06f959944c3d49bfb4f9b3bda6d12c1ba1f07c928968ca"
+    },
+    "geo-map/geo8b-64-01_plateaus.png": {
+      "bytes": 50167,
+      "width": 1000,
+      "height": 650,
+      "sha256": "9f4b199800e87322fb4f6d7a70efd4175f381cbefa1dd0757421c43321058270"
+    },
+    "geo-map/geo8b-64-02_measures.png": {
+      "bytes": 33284,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4be45d8ad463d507f15291e514245df9939f37896be1e230688cbd535fe30262"
+    },
+    "geo-map/geo8b-65-01_terrain.png": {
+      "bytes": 36343,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4cdcb723baba1beb4fa40a241a0d1766cae1c71373e6addb7406a16313a23aa1"
+    },
+    "geo-map/geo8b-66-01_landforms.png": {
+      "bytes": 50506,
+      "width": 1000,
+      "height": 650,
+      "sha256": "30aac35538d87431a6c8149015ba9826476bb5740b0dff4112ded3c0eae6e05b"
+    },
+    "geo-map/geo8b-66-02_climate_sh.png": {
+      "bytes": 44347,
+      "width": 1000,
+      "height": 650,
+      "sha256": "20081c88f7254ccf0bd94d5b736d577f8b8c84ea77751bbaf4b758e28779b07f"
+    },
+    "geo-map/geo8b-67-01_routes.png": {
+      "bytes": 47958,
+      "width": 1000,
+      "height": 650,
+      "sha256": "9806cc2d833b926fee7c826712a5485f670c273ac37cf21634588f10911085a7"
+    },
+    "geo-map/geo8b-67-02_industry.png": {
+      "bytes": 22170,
+      "width": 1000,
+      "height": 650,
+      "sha256": "f9e73ccbbd1291942bb1c6f08fcd4f613d5efffc6a6daef8cdbdf1e761802603"
+    },
+    "geo-map/geo8b-68-01_location.png": {
+      "bytes": 32471,
+      "width": 1000,
+      "height": 650,
+      "sha256": "e2bf35e57cfe4500c0ffea493b7488af2be1a923f4b1df38dc25e29278ade90b"
+    },
+    "geo-map/geo8b-68-02_industry_pie.png": {
+      "bytes": 32838,
+      "width": 1000,
+      "height": 650,
+      "sha256": "331326fb577903691d66f82aeba386a7c84704d5328abd27f17790c38a490370"
+    },
+    "geo-map/geo8b-69-01_terrain.png": {
+      "bytes": 35728,
+      "width": 1000,
+      "height": 650,
+      "sha256": "8d4fcf02dd61bc132ebf9fe8b16762784ee70bee6674999a956ec51ded64b300"
+    },
+    "geo-map/geo8b-69-02_exports.png": {
+      "bytes": 33619,
+      "width": 1000,
+      "height": 650,
+      "sha256": "3d91e20e416f4b324c2dc6c51bc387e211d01846c49476e15ea7c143d3fc655c"
+    },
+    "geo-map/geo8b-70-01_landforms.png": {
+      "bytes": 51276,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b8d4df95d3cdfb2ca475b6a802785f8f30ad15ed018a65b860067e506775bad2"
+    },
+    "geo-map/geo8b-70-02_precip_line.png": {
+      "bytes": 49153,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1a9ec1aa04aa487c30097889ce879a5d0a66968e37c8a7c9ae508f06954f31f7"
+    },
+    "geo-map/geo8b-71-01_oasis.png": {
+      "bytes": 44772,
+      "width": 1000,
+      "height": 650,
+      "sha256": "f70adb496cd10bcac6352e58746f1c5985bd16fe50530b4b588bb73ba6700534"
+    },
+    "geo-map/geo8b-71-02_energy_pie.png": {
+      "bytes": 33123,
+      "width": 1000,
+      "height": 650,
+      "sha256": "7ad4dc9aacccb02ab43f263d0a19cd185749d87d83bb8363c885d4bb58539b8a"
+    },
+    "geo-map/geo8b-72-01_landforms.png": {
+      "bytes": 43376,
+      "width": 1000,
+      "height": 650,
+      "sha256": "34db2b80dc6f18fe10bf7b829cc5db078db71702d0a2c28176e59f8e2aa9ee02"
+    },
+    "geo-map/geo8b-72-02_climate_ls.png": {
+      "bytes": 42158,
+      "width": 1000,
+      "height": 650,
+      "sha256": "bd3c92b0d059e0f4fe1a005dc45dd65e9cd95f06b61a13e781aea0496a3f9121"
+    },
+    "geo-map/geo8b-73-01_sources.png": {
+      "bytes": 40370,
+      "width": 1000,
+      "height": 650,
+      "sha256": "34d8428c746a4c2aeb06f09e8311d58058bae37899be918651b663f70ce2e21c"
+    },
+    "geo-map/geo8b-74-01_trade.png": {
+      "bytes": 51145,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4ec511b44954addca48913bc340edc6be17d6e7da322970438b59668738af8d1"
+    },
+    "geo-map/geo8b-74-02_world_share.png": {
+      "bytes": 34980,
+      "width": 1000,
+      "height": 650,
+      "sha256": "7eb29788cbfcc4598426457572dd975a89dff1a3f96866fe70fbbc88d823a67d"
+    },
+    "geo-map/geo7b-18-01_regions.png": {
+      "bytes": 46569,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d5a0c16a3a759cfc7b6303c72f49ab9d99b9618d3d2eefcc05087bcedc5f7054"
+    },
+    "geo-map/geo7b-18-02_climate.png": {
+      "bytes": 34210,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1e8e934fa4ed29f69a2c2841d1bff09d7b15206d806d3245ac253dc793306464"
+    },
+    "geo-map/geo7b-18-03_rice.png": {
+      "bytes": 32697,
+      "width": 1000,
+      "height": 650,
+      "sha256": "f3a6f6d3d30a408197e04fbbd56af5b97089e5ecce85995c5640e62b6cc11272"
+    },
+    "geo-map/geo7b-19-01_regions.png": {
+      "bytes": 47383,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b5c4ef9bdfd57084e0300e1d676380732208d34d43bf0238b6630de20a53efec"
+    },
+    "geo-map/geo7b-19-02_climate.png": {
+      "bytes": 34243,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d13065c35de397d509c005504b33e70f69e2d00e53ebfcddc9fdf36702f4b0a7"
+    },
+    "geo-map/geo7b-19-03_industry.png": {
+      "bytes": 27711,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b2d7b2eeb62d6d7bcd1700c92b6901b89f06b910b0c5aef043d2f530484dda90"
+    },
+    "geo-map/geo7b-20-01_regions.png": {
+      "bytes": 48704,
+      "width": 1000,
+      "height": 650,
+      "sha256": "cfbc4c8f2d864a036893ea87e022c0cb39e3bf27a8a3100c6626afb94412025a"
+    },
+    "geo-map/geo7b-20-02_climate.png": {
+      "bytes": 43072,
+      "width": 1000,
+      "height": 650,
+      "sha256": "0a4329a5ee0a6712200f66ebcc5964152dafa5eb9a9f2d5d1604910741f9736d"
+    },
+    "geo-map/geo7b-20-03_resources.png": {
+      "bytes": 33110,
+      "width": 1000,
+      "height": 650,
+      "sha256": "660c930b133cc466fb2510338030686bc2a41b338145ca54cf903f472b251d4e"
+    },
+    "geo-map/geo7b-21-01_regions.png": {
+      "bytes": 47637,
+      "width": 1000,
+      "height": 650,
+      "sha256": "69c1d68ca96e58f063dbdeb97aabee1e0688e7f6bbd6e3af2263274f81163d14"
+    },
+    "geo-map/geo7b-21-02_climate.png": {
+      "bytes": 38890,
+      "width": 1000,
+      "height": 650,
+      "sha256": "91d15435680a7dd27f9ad9ff7580718ec1596ac5672ae0d381e29d421f6755b8"
+    },
+    "geo-map/geo7b-21-03_oil.png": {
+      "bytes": 28561,
+      "width": 1000,
+      "height": 650,
+      "sha256": "667d442fa47c0719dddd31533d4c7c0882837b2174475ec8e76ccea76d6b6b61"
+    },
+    "geo-map/geo7b-22-01_regions.png": {
+      "bytes": 50536,
+      "width": 1000,
+      "height": 650,
+      "sha256": "335bb84e71e5236becec0c3f9cc2e26d48644f10fe1fdb757e20ae3f166e6ef9"
+    },
+    "geo-map/geo7b-22-02_climate.png": {
+      "bytes": 42352,
+      "width": 1000,
+      "height": 650,
+      "sha256": "a6210f3205f4fb2069cf9e598a0818a1962b7f07bcb82c3b103e056beabf01c5"
+    },
+    "geo-map/geo7b-22-03_sectors.png": {
+      "bytes": 30241,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b77d1bbd38ca2ced6bfbddaa51042f56c5bab5f86d481c7a522dafe8ec07bffe"
+    },
+    "geo-map/geo7b-23-01_regions.png": {
+      "bytes": 49490,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d5b9d0a4fc111f7b2c7d4b2ae7d215a1305b684a290c32dc973d8c1c0a2061da"
+    },
+    "geo-map/geo7b-23-02_climate.png": {
+      "bytes": 36365,
+      "width": 1000,
+      "height": 650,
+      "sha256": "37a69bd1c33196563cbffa84ced9bc3689c6cad28de89935f145cebac96eafc2"
+    },
+    "geo-map/geo7b-23-03_minerals.png": {
+      "bytes": 31884,
+      "width": 1000,
+      "height": 650,
+      "sha256": "0e80dffb63a90939a77cbf2ad65d394ed56f5baf80d6bec4e182087ee6a264e1"
+    },
+    "geo-map/geo7b-24-01_regions.png": {
+      "bytes": 49178,
+      "width": 1000,
+      "height": 650,
+      "sha256": "220b960da242d8d51ec2d8be919251b976cdcb4a8d4aae8f72a0a9fa07e19968"
+    },
+    "geo-map/geo7b-24-02_climate.png": {
+      "bytes": 44030,
+      "width": 1000,
+      "height": 650,
+      "sha256": "a962bd4e4036ba7b317573cafc4283061cb96b02e785275c1783753ea1a5ea3a"
+    },
+    "geo-map/geo7b-24-03_belts.png": {
+      "bytes": 33052,
+      "width": 1000,
+      "height": 650,
+      "sha256": "e02d6af785b4967a360a4f5c1f614f6e9134161c018121be822e6e811dd7ce13"
+    },
+    "geo-map/geo7b-25-01_regions.png": {
+      "bytes": 46758,
+      "width": 1000,
+      "height": 650,
+      "sha256": "855306adaa6077807fea9e57bd91069d39b8ec3ec016ce179e6cdd9e8300eaca"
+    },
+    "geo-map/geo7b-25-02_climate.png": {
+      "bytes": 35577,
+      "width": 1000,
+      "height": 650,
+      "sha256": "facc40adfdd7abac504b47c7df08ec029577f158f562adfbe3a0dbbb594604cb"
+    },
+    "geo-map/geo7b-25-03_exports.png": {
+      "bytes": 25362,
+      "width": 1000,
+      "height": 650,
+      "sha256": "618e947f5ab988069ba53112fb7dbd64ae6989e89f71c94576c9591aa67b2864"
+    },
+    "geo-map/history-timeline/hist-9b-116-01_wwii.png": {
+      "bytes": 64490,
+      "width": 1000,
+      "height": 650,
+      "sha256": "0008c5dd74769b12479e561baffce48bd777451fe9d536f6f429d765cb752fad"
+    },
+    "geo-map/history-timeline/hist-7a-19-01_beiwei.png": {
+      "bytes": 62948,
+      "width": 1200,
+      "height": 650,
+      "sha256": "dcce8f3edef8d0982ad2edd5fba59560d2112e906f303f2b7191dacb06606dca"
+    },
+    "geo-map/history-timeline/hist-8a-60-01_zhengmian.png": {
+      "bytes": 64990,
+      "width": 1200,
+      "height": 650,
+      "sha256": "038ac7e1cdf331e02d7f702ba51db515076372cb91e6f7e708bef6953ebe0022"
+    },
+    "geo-map/history-timeline/hist-9a-98-01_independence.png": {
+      "bytes": 61891,
+      "width": 1200,
+      "height": 650,
+      "sha256": "b12c402820928f2b6bb33313d464f749b235d3fe93427bb0609896093032a0fe"
+    },
+    "geo-map/history-timeline/hist-7a-16-01_sanguo.png": {
+      "bytes": 49915,
+      "width": 1000,
+      "height": 650,
+      "sha256": "17a3d6abe0e96a76cdff9cd7d20b2f2ab516eaeeb1979f75a5e5c4197f216aaa"
+    },
+    "geo-map/history-timeline/hist-7a-10-01_qinmo.png": {
+      "bytes": 49664,
+      "width": 1000,
+      "height": 650,
+      "sha256": "688db23f929d3eb4895f20e506488d9edec4b07c46bbc29cdf8dbf59839bfc5e"
+    },
+    "geo-map/history-timeline/hist-7a-13-01_donghan.png": {
+      "bytes": 46781,
+      "width": 1000,
+      "height": 650,
+      "sha256": "51057174d9da78350020730755f53d68f73d0589b64aebe7616d82fe12f77570"
+    },
+    "geo-map/history-timeline/hist-7b-35-01_mingwai.png": {
+      "bytes": 51089,
+      "width": 1200,
+      "height": 650,
+      "sha256": "5fbfbc1fe934febb0a0febc5041b8fdea44f47a6eb32e3d3065d05f5b2a58a6e"
+    },
+    "geo-map/history-timeline/hist-7b-29-01_liaosong.png": {
+      "bytes": 59734,
+      "width": 1200,
+      "height": 650,
+      "sha256": "ca02c3ef5b5bb9fef237dfab60ad3159ea449c85f8a13a35e3fcea614bee225e"
+    },
+    "geo-map/history-timeline/hist-7b-22-01_zhenguan.png": {
+      "bytes": 59056,
+      "width": 1000,
+      "height": 650,
+      "sha256": "71409b78526a575369661d39e820062f25b43691c15f9d34cd68b5e1ae86f764"
+    },
+    "geo-map/history-timeline/hist-8a-51-01_beiyang.png": {
+      "bytes": 65187,
+      "width": 1200,
+      "height": 650,
+      "sha256": "a7203388aad9b01fcebb1e61c58d63601499a8b4ea7f7ddd3a78cf641e73538f"
+    },
+    "geo-map/history-timeline/hist-8a-48-01_sunzhongshan.png": {
+      "bytes": 53245,
+      "width": 1000,
+      "height": 650,
+      "sha256": "55adab0536bc5e58755052128ba20475391bd76dd5016bc066df8f9a6d9f68c8"
+    },
+    "geo-map/history-timeline/hist-8a-52-01_xinwenhua.png": {
+      "bytes": 49636,
+      "width": 1000,
+      "height": 650,
+      "sha256": "a28cf334450733e1e41bd07464d0df79386488c2b88463a458889ebd3367bbb5"
+    },
+    "geo-map/history-timeline/hist-8b-74-01_gangtie.png": {
+      "bytes": 63518,
+      "width": 1200,
+      "height": 650,
+      "sha256": "ca03d16077ac910d59dd19dce24cceefdc734bff5be799be32acf9a3e9e2da2a"
+    },
+    "geo-map/history-timeline/hist-8b-66-01_jianxin.png": {
+      "bytes": 66904,
+      "width": 1200,
+      "height": 650,
+      "sha256": "84d6f894730962b0afa24567e8d6c4f4aadba95c8dfd00b3fa840916e6bc2c72"
+    },
+    "geo-map/history-timeline/hist-8b-75-01_waijiao.png": {
+      "bytes": 62358,
+      "width": 1200,
+      "height": 650,
+      "sha256": "005dfbc29a24ac3ec7632cbab6604e886f5140ab6ae8c2aa5d4cdd1f2a84bb04"
+    },
+    "geo-map/history-timeline/hist-9a-97-01_uk.png": {
+      "bytes": 54249,
+      "width": 1200,
+      "height": 650,
+      "sha256": "822aa05dcbd832116e1e777635357c8fd827c0536d0bfc12c406a6bd383fd3f8"
+    },
+    "geo-map/history-timeline/hist-9a-99-01_france.png": {
+      "bytes": 59020,
+      "width": 1000,
+      "height": 650,
+      "sha256": "12026c6408435fd1538b711dc7a49839da6a9aac74964b942ceabeea233e5197"
+    },
+    "geo-map/history-timeline/hist-9a-101-01_marx.png": {
+      "bytes": 43861,
+      "width": 1000,
+      "height": 650,
+      "sha256": "42eb6eea5ef40e952a6ca4280eebe55c994a8fb7b52840a6d85637eb6eced856"
+    },
+    "geo-map/history-timeline/hist-9b-121-01_un_wto.png": {
+      "bytes": 58928,
+      "width": 1200,
+      "height": 650,
+      "sha256": "1d2642d23ae735572f8204ff5c9dd5b56005e3fdd9751ff062be2c6f1e4e44fd"
+    },
+    "geo-map/history-timeline/hist-9b-117-01_coldwar.png": {
+      "bytes": 47921,
+      "width": 1000,
+      "height": 650,
+      "sha256": "cb9e079b599dbc46dd982155ac19f7f3bce2431092ec180949698f2c79d07d29"
+    },
+    "geo-map/history-timeline/hist-9b-120-01_afroasia.png": {
+      "bytes": 56145,
+      "width": 1000,
+      "height": 650,
+      "sha256": "5b91ab2b0bb82c5f4eed2b6e19ccfdb36924433a221e6fce0e18f49746c8fba5"
+    },
+    "geo-map/history-timeline/hist-7a-04-01_xiazhou.png": {
+      "bytes": 49768,
+      "width": 1000,
+      "height": 650,
+      "sha256": "c83745e983a6cb65bf9c3685003c70f489723faf6805d2e60a447c8d7fa2dbd4"
+    },
+    "geo-map/history-timeline/hist-7a-06-01_zhanguo.png": {
+      "bytes": 48840,
+      "width": 1000,
+      "height": 650,
+      "sha256": "3d5d6b23c49e09159a83a4d8d5442d8a1d9ae727096b3fb4c271b392464844d7"
+    },
+    "geo-map/history-timeline/hist-7a-09-01_qintongyi.png": {
+      "bytes": 47155,
+      "width": 1000,
+      "height": 650,
+      "sha256": "809f822be5e2b7c1ea98a4d2e798b33ed79d4752fe778de1f32cc32abb3d176d"
+    },
+    "geo-map/history-timeline/hist-7a-14-01_sichou.png": {
+      "bytes": 54467,
+      "width": 1000,
+      "height": 650,
+      "sha256": "abe3bd92c4fb516c75d808f97a7eb370151d470b1ad17222f87be8ace17ed191"
+    },
+    "geo-map/history-timeline/hist-7a-17-01_xijin.png": {
+      "bytes": 53490,
+      "width": 1000,
+      "height": 650,
+      "sha256": "473193d664bd99530a1107b7cca016a2ad0780a6cb3d3c7015c844a6e0512e68"
+    },
+    "geo-map/history-timeline/hist-7a-18-01_dongjin.png": {
+      "bytes": 50287,
+      "width": 1000,
+      "height": 650,
+      "sha256": "c71af77f8ed3ef6f94db59f7651433dff2094584cfc8dbe65f71491064c3f4d8"
+    },
+    "geo-map/history-timeline/hist-7b-21-01_sui.png": {
+      "bytes": 48715,
+      "width": 1000,
+      "height": 650,
+      "sha256": "e2a0070b1a1a6b53af1eafb754a8a7a62fca986a038a9f9e252261c904e9aba4"
+    },
+    "geo-map/history-timeline/hist-7b-24-01_anshi.png": {
+      "bytes": 59984,
+      "width": 1200,
+      "height": 650,
+      "sha256": "a401e5cd16da7d75554437d30a9e3f746c4442111592f68b10fa5c6add391793"
+    },
+    "geo-map/history-timeline/hist-7b-25-01_minzu.png": {
+      "bytes": 50999,
+      "width": 1000,
+      "height": 650,
+      "sha256": "024048bd7d9b7bfdd2a361a0165a2e79925c92bb9ff4db730ce277651c1c09c2"
+    },
+    "geo-map/history-timeline/hist-7b-30-01_yuan.png": {
+      "bytes": 46859,
+      "width": 1000,
+      "height": 650,
+      "sha256": "6c8c6168bda001ccd263eca944d88b108353b87870c1281e17639a6c94d14c24"
+    },
+    "geo-map/history-timeline/hist-7b-34-01_ming.png": {
+      "bytes": 62472,
+      "width": 1200,
+      "height": 650,
+      "sha256": "d10dada482288535ce13cca1a8898417bf5b32dba549bdcc2c79ba7dab7d70af"
+    },
+    "geo-map/history-timeline/hist-7b-36-01_mingqing.png": {
+      "bytes": 52264,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d9098fa7cf3a719cccb9b86c9d5d3f1ae6fe44be0c9bcddd83eecb495d7f8847"
+    },
+    "geo-map/history-timeline/hist-7b-37-01_bianjiang.png": {
+      "bytes": 54162,
+      "width": 1000,
+      "height": 650,
+      "sha256": "7820602468b39499f12efe62148b09f05aba451266a912b90a3d1ffa1d067fed"
+    },
+    "geo-map/history-timeline/hist-8a-41-01_yapian.png": {
+      "bytes": 47461,
+      "width": 1000,
+      "height": 650,
+      "sha256": "14d0d780f007d452b8756f4d3aebd66446c59bb72a68004b1db3187361082804"
+    },
+    "geo-map/history-timeline/hist-8a-42-01_yapian2.png": {
+      "bytes": 48658,
+      "width": 1000,
+      "height": 650,
+      "sha256": "6f5035beaf7164cad7ef555b7b6fe671d3503050014eb1ef87c12ae45246ff49"
+    },
+    "geo-map/history-timeline/hist-8a-43-01_taiping.png": {
+      "bytes": 49306,
+      "width": 1000,
+      "height": 650,
+      "sha256": "0669ba6985ec6f8ae66199ef6c25d82f7b6777744916e97e0e29c497fbcf80ec"
+    },
+    "geo-map/history-timeline/hist-8a-44-01_yangwu.png": {
+      "bytes": 47238,
+      "width": 1000,
+      "height": 650,
+      "sha256": "0463c508962a9c0eefc67fc35254af1016eb188db12e8f80b06d2895dd7e3c34"
+    },
+    "geo-map/history-timeline/hist-8a-49-01_xinhai.png": {
+      "bytes": 43217,
+      "width": 1000,
+      "height": 650,
+      "sha256": "058c887e8f0b9d22272eab1263451b155797b52cde8a2039087d1f2e54833a12"
+    },
+    "geo-map/history-timeline/hist-8a-50-01_minguo.png": {
+      "bytes": 44981,
+      "width": 1000,
+      "height": 650,
+      "sha256": "7b297689efd756280cdb4a63b1677c0da360a4b2ac475ace2885e0ceccd4867e"
+    },
+    "geo-map/history-timeline/hist-8a-53-01_wusi.png": {
+      "bytes": 48020,
+      "width": 1000,
+      "height": 650,
+      "sha256": "68788b5bd68e71b9d48b3eb366d3089c4af4ccadb3fa3b09aaa6d7a9a72a06b9"
+    },
+    "geo-map/history-timeline/hist-8a-54-01_dang.png": {
+      "bytes": 50402,
+      "width": 1000,
+      "height": 650,
+      "sha256": "c48507bbdca08e35af6de246903fc828d24c5bd4338d44a4c3222d1647568e0d"
+    },
+    "geo-map/history-timeline/hist-8a-55-01_beifa.png": {
+      "bytes": 45811,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d160f88c62d916ab4e43ff986dbacd128dd7ca6f4feaa4dc4b08a1a860e61b5f"
+    },
+    "geo-map/history-timeline/hist-8a-56-01_jinggang.png": {
+      "bytes": 51067,
+      "width": 1200,
+      "height": 650,
+      "sha256": "925ff6e621c8184aad8e960679ff2397f465389ca92354e6439da90c08d7a874"
+    },
+    "geo-map/history-timeline/hist-8a-57-01_changzheng.png": {
+      "bytes": 43767,
+      "width": 1000,
+      "height": 650,
+      "sha256": "f2bc85e70877829ae4ee0c19ddbdec0af97765b35c3b38ecc015193c5914f3e1"
+    },
+    "geo-map/history-timeline/hist-8a-58-01_kangzhan.png": {
+      "bytes": 50230,
+      "width": 1000,
+      "height": 650,
+      "sha256": "187af170e89fe83517686ebe4c79d6e8e84dd549af60eb794ef032f3821ac7b0"
+    },
+    "geo-map/history-timeline/hist-8a-59-01_quanminzu.png": {
+      "bytes": 49762,
+      "width": 1000,
+      "height": 650,
+      "sha256": "b074596d0436ae39b96acf4105dcf8658dc741aaaa71e32a92e997f581577270"
+    },
+    "geo-map/history-timeline/hist-8b-61-01_jianguo.png": {
+      "bytes": 47849,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1fc295024c8283c2be1120fa52d1991653788089d570fbb7fee5785e6f1650e1"
+    },
+    "geo-map/history-timeline/hist-8b-62-01_kangmei.png": {
+      "bytes": 47196,
+      "width": 1000,
+      "height": 650,
+      "sha256": "96918b2517f30a10043b172768b1d5a1a3ed59529c6d37446374589c8afdcd54"
+    },
+    "geo-map/history-timeline/hist-8b-63-01_tugai.png": {
+      "bytes": 43862,
+      "width": 1000,
+      "height": 650,
+      "sha256": "455233cc6217bac52a9d394697effcac791fa4de502b991b6abcda2ae1d44364"
+    },
+    "geo-map/history-timeline/hist-8b-64-01_gongye.png": {
+      "bytes": 49955,
+      "width": 1000,
+      "height": 650,
+      "sha256": "3714e13baa30fae65c771b96aba3cffd03bee2e76af399b20462969640fbe30b"
+    },
+    "geo-map/history-timeline/hist-8b-65-01_sanda.png": {
+      "bytes": 45493,
+      "width": 1000,
+      "height": 650,
+      "sha256": "29b6aec4fb1338deae6ae79b9aee0c5bb555280ce0057f2436369e684994b8d1"
+    },
+    "geo-map/history-timeline/hist-8b-67-01_zhuanzhe.png": {
+      "bytes": 48178,
+      "width": 1000,
+      "height": 650,
+      "sha256": "4797169c6cce1bd614fc290a84f9e55e4d57afc5e0f5ac0019101f688d0f33bc"
+    },
+    "geo-map/history-timeline/hist-8b-68-01_jingji.png": {
+      "bytes": 48400,
+      "width": 1000,
+      "height": 650,
+      "sha256": "561a7ee47abad8d57423cc58423dbcbbc8a139a9b9403cd9db542cc12f03493e"
+    },
+    "geo-map/history-timeline/hist-8b-69-01_kaifang.png": {
+      "bytes": 47349,
+      "width": 1000,
+      "height": 650,
+      "sha256": "93665b817c9bd7e5a74a5e2574747152753523ec0b6d5b39af9c78964d85b79e"
+    },
+    "geo-map/history-timeline/hist-8b-70-01_zhongte.png": {
+      "bytes": 45338,
+      "width": 1000,
+      "height": 650,
+      "sha256": "d96f66dc7570c0d50f19924bfcef92cb4d84fe4ad3cb4bd38daa22c7e2c7a89d"
+    },
+    "geo-map/history-timeline/hist-8b-71-01_zhongguomeng.png": {
+      "bytes": 42037,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1719bef76d735523a91145c608971e85602378c16cd15495261c8b235a2f75da"
+    },
+    "geo-map/history-timeline/hist-8b-72-01_minzu.png": {
+      "bytes": 43707,
+      "width": 1000,
+      "height": 650,
+      "sha256": "40f91b7a20c082e2306e842c97d6ad44658d5ff586c21b1af98a1f933406b70b"
+    },
+    "geo-map/history-timeline/hist-8b-73-01_huigui.png": {
+      "bytes": 46620,
+      "width": 1000,
+      "height": 650,
+      "sha256": "5a4b844629e77996e032c8e9908ac0fb02b0df2339b651cd1e28293e2d6ca307"
+    },
+    "geo-map/history-timeline/hist-8b-76-01_waijiao.png": {
+      "bytes": 49470,
+      "width": 1000,
+      "height": 650,
+      "sha256": "6973ec668e94ff8db6831fae0bbc4d66bec6c6f84f828a322e58f44e05de0158"
+    },
+    "geo-map/history-timeline/hist-8b-77-01_keji.png": {
+      "bytes": 56780,
+      "width": 1200,
+      "height": 650,
+      "sha256": "3398bffb5cce0aa00667ae28c5d2ebc0130d43b2794e1a149ad851810ec51a7d"
+    },
+    "geo-map/history-timeline/hist-8b-78-01_wenti.png": {
+      "bytes": 48941,
+      "width": 1000,
+      "height": 650,
+      "sha256": "28b3693bbb35367cb6d5bfded3e99de78852a546a5402708653e0feee7a3a496"
+    },
+    "geo-map/history-timeline/hist-8b-79-01_shenghuo.png": {
+      "bytes": 45850,
+      "width": 1000,
+      "height": 650,
+      "sha256": "2a1548d7227c53d68e80b0307b62050142415502f8f6df9781f9c0c7ec6289ae"
+    },
+    "geo-map/history-timeline/hist-8b-80-01_weilai.png": {
+      "bytes": 46031,
+      "width": 1000,
+      "height": 650,
+      "sha256": "2f4a0219a589eb05c566fd1a624c7e7285e5c41e4f2f7b55b3ae61619429ee3b"
+    },
+    "geo-map/history-timeline/hist-9a-95-01_xinhanglu.png": {
+      "bytes": 44400,
+      "width": 1000,
+      "height": 650,
+      "sha256": "2fe066beb2b8d6781733daa22880398a61a536086a94d1a76b1479fa029b9686"
+    },
+    "geo-map/history-timeline/hist-9a-96-01_zhibo.png": {
+      "bytes": 44789,
+      "width": 1000,
+      "height": 650,
+      "sha256": "9ec521b0a82d450222a9a35ee08ed6aa85c10d82ecdf87dccb369fc6e8f7f7d3"
+    },
+    "geo-map/history-timeline/hist-9a-100-01_gongye.png": {
+      "bytes": 49189,
+      "width": 1000,
+      "height": 650,
+      "sha256": "2a587c1658a4b3ba75adfe779f9b6a9110ab130ac517ccce5a918eee22412e03"
+    },
+    "geo-map/history-timeline/hist-9b-102-01_fankang.png": {
+      "bytes": 46837,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1458da8d150c457966effdc8e8712cf34f5e1c90fb358254005df0b9a5e4b65f"
+    },
+    "geo-map/history-timeline/hist-9b-104-01_neizhan.png": {
+      "bytes": 51127,
+      "width": 1000,
+      "height": 650,
+      "sha256": "96b829854a037d49fdc5b6c0ea7e0cce19bfa5fdec99bfb944e1d4bfbc3d1ef6"
+    },
+    "geo-map/history-timeline/hist-9b-105-01_mingzhi.png": {
+      "bytes": 45894,
+      "width": 1000,
+      "height": 650,
+      "sha256": "c5bc76f5e9e762fe56e370175bb899ce33b8ceb4565b2b0a8bdd04722f5ed86d"
+    },
+    "geo-map/history-timeline/hist-9b-109-01_yizhan.png": {
+      "bytes": 48643,
+      "width": 1000,
+      "height": 650,
+      "sha256": "78e13742348f0ba2c10c07310242b44ec0ee81e560c0a2272560a948bfeafd27"
+    },
+    "geo-map/history-timeline/hist-9b-110-01_shiyue.png": {
+      "bytes": 44141,
+      "width": 1000,
+      "height": 650,
+      "sha256": "113817332733662d057cf9517234ebc5f5e6f10ac952202ae9d30efb39bbde5f"
+    },
+    "geo-map/history-timeline/hist-9b-111-01_fanersai.png": {
+      "bytes": 45795,
+      "width": 1000,
+      "height": 650,
+      "sha256": "319fb0a92f5fe5a5af0a3ddf54a50aeeb3462c93bbb720b471aa964ea80c33e1"
+    },
+    "geo-map/history-timeline/hist-9b-112-01_sulian.png": {
+      "bytes": 71279,
+      "width": 1200,
+      "height": 650,
+      "sha256": "077a34ace93bb09440130cf5598e78803ed82c4ddc270e0c12da7bfeab0d0e9b"
+    },
+    "geo-map/history-timeline/hist-9b-113-01_minzu.png": {
+      "bytes": 49528,
+      "width": 1000,
+      "height": 650,
+      "sha256": "232da0fe14c849a0e837761376822b68200daabdd4fa454728ac2eadfc25d960"
+    },
+    "geo-map/history-timeline/hist-9b-114-01_xinzheng.png": {
+      "bytes": 45174,
+      "width": 1000,
+      "height": 650,
+      "sha256": "71b6fe0a03408b2e0738482ce035d8929ce4287c4d922cb40e9a3ddee590d05d"
+    },
+    "geo-map/history-timeline/hist-9b-115-01_faxisi.png": {
+      "bytes": 52641,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1997c35bb398781468c77228165df4f08d7965d5cfca9bf31691c0170d2c2b42"
+    },
+    "geo-map/history-timeline/hist-9b-118-01_zibenzhuyi.png": {
+      "bytes": 49978,
+      "width": 1000,
+      "height": 650,
+      "sha256": "c2e1e7a786b56967b1752c2992d7bfe814912870aea1bbe0b0a8489586f2bb00"
+    },
+    "geo-map/history-timeline/hist-9b-119-01_shehui.png": {
+      "bytes": 54925,
+      "width": 1000,
+      "height": 650,
+      "sha256": "852643a71217efe8220a6494fd49a84537a03752e74bdfaecbabc87d9192a021"
+    },
+    "geo-map/history-timeline/hist-9b-122-01_shijie.png": {
+      "bytes": 46210,
+      "width": 1000,
+      "height": 650,
+      "sha256": "604708a156cb20d61ede6c7685b1cb52a86b95e651d6426d2def63c0a33fa487"
+    },
+    "geo-map/geo7b-26-01_asia_terrain.png": {
+      "bytes": 46050,
+      "width": 1000,
+      "height": 650,
+      "sha256": "7ad5a4c785470fc084ff024e6b7b56ae1970b96bd619e8b1063ddd6aa1955c86"
+    },
+    "geo-map/geo7b-26-02_asia_climate.png": {
+      "bytes": 55672,
+      "width": 1000,
+      "height": 650,
+      "sha256": "c89acc9f0440b85b3784e3f7f8a25ed3799380d08d460578d017fb3a844fb974"
+    },
+    "geo-map/geo7b-26-03_asia_rivers.png": {
+      "bytes": 42339,
+      "width": 1000,
+      "height": 650,
+      "sha256": "938753afaa1f95f4c9d21dc0696f70885e09423979e00124d2569f4901a37ab4"
+    },
+    "geo-map/geo7b-27-01_asia_pop.png": {
+      "bytes": 32443,
+      "width": 1000,
+      "height": 650,
+      "sha256": "3857e1432748c7eb25af44ce72df55abbc9551e368a4c476466469873acbb97b"
+    },
+    "geo-map/geo7b-27-02_asia_econ.png": {
+      "bytes": 32946,
+      "width": 1000,
+      "height": 650,
+      "sha256": "57992e4026ae503690d95d7ae16da14d0db2b9259d8134a7182aaeb8c28dd29a"
+    },
+    "geo-map/geo7b-27-03_asia_regions.png": {
+      "bytes": 19639,
+      "width": 1000,
+      "height": 650,
+      "sha256": "3ddf2c0dc9029fc5c0887682dcf39fe702fa2c357e695c9f7e4988dbe360c29a"
+    },
+    "geo-map/geo7b-28-01_japan_location.png": {
+      "bytes": 36198,
+      "width": 1000,
+      "height": 650,
+      "sha256": "bc9778be789867ca1fb01cd69d9499b3da940d3a435862562aea392c2b9b83c7"
+    },
+    "geo-map/geo7b-28-03_japan_industry.png": {
+      "bytes": 32221,
+      "width": 1000,
+      "height": 650,
+      "sha256": "991209522bf5fe48a41c78eed2086199e342950a6ad43cd83f0a88b95e938fae"
+    },
+    "geo-map/geo7b-29-01_au_terrain.png": {
+      "bytes": 48075,
+      "width": 1000,
+      "height": 650,
+      "sha256": "cc3c0ab4c917bbd54b48b4fe12731eef7272b9544fad93fee38622c0f809efdb"
+    },
+    "geo-map/geo7b-29-02_au_sheep.png": {
+      "bytes": 38530,
+      "width": 1000,
+      "height": 650,
+      "sha256": "f2ccb8238a93737fb87635d6dd444e836534853937139ba605af2b24c474a609"
+    },
+    "geo-map/geo7b-30-01_polar_compare.png": {
+      "bytes": 55488,
+      "width": 1000,
+      "height": 650,
+      "sha256": "04f7abb343eebb32d6553d1489f898e34ef4246081d213c604f00e147387ae50"
+    },
+    "geo-map/geo7b-30-02_antarctic_stations.png": {
+      "bytes": 42237,
+      "width": 1000,
+      "height": 650,
+      "sha256": "f5eb2b0547761521f50cbd82f01f41e79d5439a7a7db5289f1663794476b769c"
+    },
+    "geo-map/geo7b-30-03_polar_climate.png": {
+      "bytes": 28172,
+      "width": 1000,
+      "height": 650,
+      "sha256": "1b834a3747b6f783ac73b13eee44428202cb6a12462cf5c74eddeedbf655ec1d"
+    }
+  }
+}

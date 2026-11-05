@@ -6,7 +6,55 @@
       var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(safe-area-inset-top)') || CSS.supports('top: constant(safe-area-inset-top)'))
       document.write('<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' + (coverSupport ? ', viewport-fit=cover' : '') + '" />')
     </script>
-    <title></title>
+    <title>时空印记</title>
+
+    <!-- PWA -->
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="时空印记" />
+    <meta name="application-name" content="时空印记" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <script>
+      // PWA 初始化。
+      //
+      // 关键点：托管平台对每个请求都要求分享码（cookie 或 ?sharecode=），而浏览器
+      // 拉取 manifest / 图标时可能不带 cookie，会拿到 403 导致「无法安装此应用」。
+      // 因此所有 PWA 资源地址都显式带上分享码，不依赖 cookie。
+      (function () {
+        var FALLBACK_SHARECODE = 'NIIFM7FMD2'
+        var m = /[?&]sharecode=([^&]+)/.exec(location.search)
+        var sc = m ? m[1] : FALLBACK_SHARECODE
+        var q = '?sharecode=' + encodeURIComponent(sc)
+
+        var head = document.head
+
+        function addLink(rel, href, extra) {
+          var l = document.createElement('link')
+          l.rel = rel
+          l.href = href
+          if (extra) for (var k in extra) l.setAttribute(k, extra[k])
+          head.appendChild(l)
+        }
+
+        addLink('manifest', './manifest.webmanifest' + q)
+        addLink('apple-touch-icon', './static/pwa/apple-touch-icon.png' + q, { sizes: '180x180' })
+        addLink('icon', './static/pwa/icon-192.png' + q, { type: 'image/png', sizes: '192x192' })
+
+        var secure = location.protocol === 'https:' ||
+          location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        if ('serviceWorker' in navigator && secure) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js' + q).catch(function (err) {
+              console.warn('[PWA] Service Worker 注册失败:', err)
+            })
+          })
+        }
+      })()
+    </script>
+
     <!--preload-links-->
     <!--app-context-->
   </head>

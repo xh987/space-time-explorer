@@ -41,7 +41,7 @@
             </text>
           </view>
           <view v-else class="knowledge-image-box">
-            <image class="knowledge-image" :src="currentPointImage" mode="aspectFill" lazy-load @error="onImageError" />
+            <image class="knowledge-image" :src="currentPointImage" mode="widthFix" lazy-load @error="onImageError" />
           </view>
 
           <!-- 核心要点区域 -->
@@ -103,6 +103,10 @@
             <text v-if="!isCorrect" class="result-answer">正确答案：{{ ['A', 'B', 'C', 'D'][currentQuestionCorrectIndex] }}</text>
             <view class="result-explanation-box">
               <text class="result-explanation-text">{{ currentQuestionExplanation }}</text>
+            </view>
+            <!-- 报错按钮 -->
+            <view class="report-error-btn" @tap="reportQuestionError">
+              <text class="report-error-text">⚠ 报告此题有误</text>
             </view>
           </view>
         </view>
@@ -175,6 +179,7 @@ import { ref, computed, onMounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { getBookKnowledgePoints, knowledgeBooks, MISTAKE_BOOK_ID } from '../../utils/knowledgeBook'
+import { isBookVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import { createStudyRecord, processReviewResult, getTodayTasks, getNewPoints, getTodayReviewPoints } from '../../utils/spacedRepetition'
 import { generateQuiz } from '../../utils/bookQuizGenerator'
 import { getKnowledgeImage } from '../../utils/knowledgeImages'
@@ -366,6 +371,19 @@ var canLearnMore = computed(function() {
 onLoad(function(query) {
   bookId.value = query.bookId || ''
   pageMode.value = query.mode || 'all'
+
+  // 生物、化学词书已关闭：明确提示并回退到词书选择页
+  if (bookId.value !== MISTAKE_BOOK_ID && !isBookVisible(bookId.value)) {
+    bookId.value = ''
+    uni.showModal({
+      title: '该学科暂未开放',
+      content: SUBJECT_UNAVAILABLE_TIP,
+      showCancel: false,
+      success: function() { uni.redirectTo({ url: '/pages/book-select/book-select' }) },
+      fail: function() { uni.redirectTo({ url: '/pages/book-select/book-select' }) }
+    })
+    return
+  }
 
   if (bookId.value === MISTAKE_BOOK_ID) {
     pageMode.value = 'mistake'
@@ -753,6 +771,50 @@ function selectAndSubmit(index) {
   if (showResult.value) return
   selectedOption.value = index
   submitAnswer()
+}
+
+// 报告题目错误
+function reportQuestionError() {
+  var q = currentQuestion.value
+  if (!q) {
+    uni.showToast({ title: '当前无题目', icon: 'none' })
+    return
+  }
+
+  var reports = []
+  try {
+    var stored = uni.getStorageSync('question_error_reports')
+    if (stored) reports = JSON.parse(stored)
+  } catch (e) {}
+
+  var report = {
+    time: new Date().toLocaleString(),
+    source: '知识印记',
+    quizId: q.id || '',
+    wordId: q.wordId || (currentPoint.value ? currentPoint.value.id : ''),
+    bookId: bookId.value,
+    chapter: currentPoint.value ? currentPoint.value.chapter : '',
+    term: currentPoint.value ? currentPoint.value.term : '',
+    question: q.question || '',
+    options: q.options || [],
+    correctIndex: q.correctIndex,
+    correctAnswer: q.correctAnswer || '',
+    explanation: q.explanation || '',
+    userSelected: selectedOption.value,
+    issue: '',
+    timestamp: Date.now()
+  }
+
+  uni.showActionSheet({
+    itemList: ['选项有重复', '正确答案有误', '题目表述不清', '解析有误', '其他问题'],
+    success: function(res) {
+      var issues = ['选项有重复', '正确答案有误', '题目表述不清', '解析有误', '其他问题']
+      report.issue = issues[res.tapIndex]
+      reports.push(report)
+      uni.setStorageSync('question_error_reports', JSON.stringify(reports))
+      uni.showToast({ title: '已记录，感谢反馈', icon: 'success' })
+    }
+  })
 }
 
 // 判断是否首次学习
@@ -1320,7 +1382,6 @@ var goBack = function() {
 /* 知识点配图 */
 .knowledge-image-box {
   width: 100%;
-  height: 320rpx;
   border-radius: 16rpx;
   overflow: hidden;
   margin-bottom: 20rpx;
@@ -1329,7 +1390,7 @@ var goBack = function() {
 
 .knowledge-image {
   width: 100%;
-  height: 100%;
+  display: block;
 }
 
 /* 文字记忆卡片 */
@@ -1689,6 +1750,22 @@ var goBack = function() {
   color: #6B7280;
   line-height: 1.6;
   white-space: pre-line;
+}
+
+.report-error-btn {
+  margin-top: 16rpx;
+  padding: 12rpx 24rpx;
+  background: #FEF3C7;
+  border: 1rpx solid #F59E0B;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-error-text {
+  font-size: 24rpx;
+  color: #92400E;
 }
 
 .test-actions {

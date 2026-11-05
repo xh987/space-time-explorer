@@ -164,13 +164,21 @@ function getQuizFromBank(targetPoint) {
   var quizzes = getQuizzesByWordId(wordId)
   if (quizzes.length === 0) return null
 
-  // 随机选一道（同一词条可能有多道题）
   var idx = Math.floor(Math.random() * quizzes.length)
   var q = quizzes[idx]
+
+  var correctAnswer = ''
+  if (q.options && q.correctIndex != null && q.correctIndex < q.options.length) {
+    correctAnswer = q.options[q.correctIndex]
+  } else if (q.correctAnswer) {
+    correctAnswer = q.correctAnswer
+  }
+
   return {
     question: q.question,
     options: q.options,
     correctIndex: q.correctIndex,
+    correctAnswer: correctAnswer,
     explanation: q.explanation || buildExplanation(targetPoint)
   }
 }
@@ -881,16 +889,47 @@ function generateTimeQuiz(targetPoint, allPoints) {
     options.push(distractors[j])
   }
 
-  // 确保有4个选项
-  while (options.length < 4) {
-    options.push('以上都不对')
+  // 如果不足4个，从同课所有词条中补充干扰项
+  if (options.length < 4) {
+    var sameChapterAll = []
+    for (var s = 0; s < allPoints.length; s++) {
+      var sp = allPoints[s]
+      if (sp.id !== targetPoint.id && sp.chapter === targetPoint.chapter) {
+        var spDef = sp.definition || ''
+        if (spDef && spDef !== correctAnswer && options.indexOf(spDef) === -1) {
+          sameChapterAll.push(spDef)
+        }
+      }
+    }
+    var extraOpts = shuffleArray(sameChapterAll)
+    for (var e = 0; e < extraOpts.length && options.length < 4; e++) {
+      options.push(extraOpts[e])
+    }
   }
+
+  // 如果仍不足4个，从其他课补充
+  if (options.length < 4) {
+    var otherChapterAll = []
+    for (var o = 0; o < allPoints.length; o++) {
+      var op = allPoints[o]
+      if (op.id !== targetPoint.id && op.chapter !== targetPoint.chapter) {
+        var opDef = op.definition || ''
+        if (opDef && opDef !== correctAnswer && options.indexOf(opDef) === -1) {
+          otherChapterAll.push(opDef)
+        }
+      }
+    }
+    var extraOther = shuffleArray(otherChapterAll)
+    for (var p = 0; p < extraOther.length && options.length < 4; p++) {
+      options.push(extraOther[p])
+    }
+  }
+
   options = options.slice(0, 4)
 
   // 打乱顺序
   var shuffled = shuffleArrayWithTracking(options)
 
-  // 找正确答案索引
   var correctIndex = -1
   for (var k = 0; k < shuffled.items.length; k++) {
     if (shuffled.items[k] === correctAnswer) {
@@ -900,13 +939,13 @@ function generateTimeQuiz(targetPoint, allPoints) {
   }
   if (correctIndex === -1) correctIndex = 0
 
-  // 构建问题
   var question = buildQuestion(coreConcept, attribute, correctAnswer, 'time')
 
   return {
     question: question,
     options: shuffled.items,
     correctIndex: correctIndex,
+    correctAnswer: correctAnswer,
     explanation: buildExplanation(targetPoint)
   }
 }
@@ -939,16 +978,38 @@ function generateLocationQuiz(targetPoint, allPoints) {
   }
   options = uniqueOptions
 
-  // 确保有4个选项
-  while (options.length < 4) {
-    options.push('以上都不对')
+  // 不足4个时从同课所有词条补充
+  if (options.length < 4) {
+    for (var s = 0; s < allPoints.length; s++) {
+      var sp = allPoints[s]
+      if (sp.id !== targetPoint.id && sp.chapter === targetPoint.chapter) {
+        var spDef = sp.definition || ''
+        if (spDef && spDef !== correctAnswer && options.indexOf(spDef) === -1) {
+          options.push(spDef)
+          if (options.length >= 4) break
+        }
+      }
+    }
   }
+
+  // 仍不足则从其他课补充
+  if (options.length < 4) {
+    for (var o = 0; o < allPoints.length; o++) {
+      var op = allPoints[o]
+      if (op.id !== targetPoint.id && op.chapter !== targetPoint.chapter) {
+        var opDef = op.definition || ''
+        if (opDef && opDef !== correctAnswer && options.indexOf(opDef) === -1) {
+          options.push(opDef)
+          if (options.length >= 4) break
+        }
+      }
+    }
+  }
+
   options = options.slice(0, 4)
 
-  // 打乱顺序
   var shuffled = shuffleArrayWithTracking(options)
 
-  // 找正确答案索引
   var correctIndex = -1
   for (var j = 0; j < shuffled.items.length; j++) {
     if (shuffled.items[j] === correctAnswer) {
@@ -958,13 +1019,13 @@ function generateLocationQuiz(targetPoint, allPoints) {
   }
   if (correctIndex === -1) correctIndex = 0
 
-  // 构建问题
   var question = buildQuestion(coreConcept, attribute, correctAnswer, 'location')
 
   return {
     question: question,
     options: shuffled.items,
     correctIndex: correctIndex,
+    correctAnswer: correctAnswer,
     explanation: buildExplanation(targetPoint)
   }
 }
@@ -979,6 +1040,8 @@ function getSubjectName(bookId) {
   if (bookId.indexOf('history') === 0) return '历史'
   if (bookId.indexOf('morality') === 0) return '道德与法治'
   if (bookId.indexOf('geography') === 0) return '地理'
+  if (bookId.indexOf('biology') === 0) return '生物'
+  if (bookId.indexOf('chemistry') === 0) return '化学'
   return '历史'
 }
 
@@ -987,12 +1050,10 @@ function generateConceptQuiz(targetPoint, allPoints) {
   var description = targetPoint.definition || ''
   var subjectName = getSubjectName(targetPoint.bookId)
 
-  // 找同课的其他概念作为干扰项
   var sameChapter = []
   for (var i = 0; i < allPoints.length; i++) {
     var p = allPoints[i]
     if (p.id !== targetPoint.id && p.chapter === targetPoint.chapter) {
-      // 优先选择同类型（概念/人物）的
       var pType = detectAttributeType(p)
       if (pType === ATTRIBUTE_TYPES.CONCEPT || pType === ATTRIBUTE_TYPES.PERSON || pType === ATTRIBUTE_TYPES.OTHER) {
         sameChapter.push(p)
@@ -1000,25 +1061,48 @@ function generateConceptQuiz(targetPoint, allPoints) {
     }
   }
 
-  // 打乱并取3个
   var shuffledDistractors = shuffleArray(sameChapter).slice(0, 3)
 
-  // 构建选项
   var options = [correctAnswer]
   for (var j = 0; j < shuffledDistractors.length; j++) {
-    options.push(shuffledDistractors[j].term || '')
+    var dTerm = shuffledDistractors[j].term || ''
+    if (dTerm && dTerm !== correctAnswer && options.indexOf(dTerm) === -1) {
+      options.push(dTerm)
+    }
   }
 
-  // 确保有4个选项
-  while (options.length < 4) {
-    options.push('以上都不对')
+  // 不足4个时从同课所有词条补充
+  if (options.length < 4) {
+    for (var s = 0; s < allPoints.length; s++) {
+      var sp = allPoints[s]
+      if (sp.id !== targetPoint.id && sp.chapter === targetPoint.chapter) {
+        var spTerm = sp.term || ''
+        if (spTerm && spTerm !== correctAnswer && options.indexOf(spTerm) === -1) {
+          options.push(spTerm)
+          if (options.length >= 4) break
+        }
+      }
+    }
   }
+
+  // 仍不足则从其他课补充
+  if (options.length < 4) {
+    for (var o = 0; o < allPoints.length; o++) {
+      var op = allPoints[o]
+      if (op.id !== targetPoint.id && op.chapter !== targetPoint.chapter) {
+        var opTerm = op.term || ''
+        if (opTerm && opTerm !== correctAnswer && options.indexOf(opTerm) === -1) {
+          options.push(opTerm)
+          if (options.length >= 4) break
+        }
+      }
+    }
+  }
+
   options = options.slice(0, 4)
 
-  // 打乱顺序
   var shuffled = shuffleArrayWithTracking(options)
 
-  // 找正确答案索引
   var correctIndex = -1
   for (var k = 0; k < shuffled.items.length; k++) {
     if (shuffled.items[k] === correctAnswer) {
@@ -1032,6 +1116,7 @@ function generateConceptQuiz(targetPoint, allPoints) {
     question: '以下描述对应的' + subjectName + '概念是？\n\n"' + description + '"',
     options: shuffled.items,
     correctIndex: correctIndex,
+    correctAnswer: correctAnswer,
     explanation: buildExplanation(targetPoint)
   }
 }
@@ -1087,9 +1172,20 @@ function generateGenericQuiz(targetPoint, allPoints, targetType) {
     options.push(distractors[m])
   }
 
-  while (options.length < 4) {
-    options.push('以上都不对')
+  // 不足4个时从其他课补充
+  if (options.length < 4) {
+    for (var oo = 0; oo < allPoints.length; oo++) {
+      var oop = allPoints[oo]
+      if (oop.id !== targetPoint.id && oop.chapter !== targetPoint.chapter) {
+        var oopDef = oop.definition || ''
+        if (oopDef && oopDef !== correctAnswer && options.indexOf(oopDef) === -1) {
+          options.push(oopDef)
+          if (options.length >= 4) break
+        }
+      }
+    }
   }
+
   options = options.slice(0, 4)
 
   var shuffled = shuffleArrayWithTracking(options)
@@ -1109,6 +1205,7 @@ function generateGenericQuiz(targetPoint, allPoints, targetType) {
     question: question,
     options: shuffled.items,
     correctIndex: correctIndex,
+    correctAnswer: correctAnswer,
     explanation: buildExplanation(targetPoint)
   }
 }

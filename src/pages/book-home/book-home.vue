@@ -143,6 +143,7 @@ import { ref, computed, onMounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { knowledgeBooks, getBookActualWordCount, getBookKnowledgePoints, getBookProgress as getBookProgressUtil, MISTAKE_BOOK_ID } from '../../utils/knowledgeBook'
+import { isBookVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import { getNewPoints, getTodayReviewPoints } from '../../utils/spacedRepetition'
 import { useNavBar } from '../../composables/useNavBar'
 
@@ -467,6 +468,19 @@ function confirmEditPlan() {
 // 页面加载
 onLoad(function(options) {
   bookId.value = options.bookId || ''
+
+  // 生物、化学词书已关闭：明确提示并回退到词书选择页
+  if (bookId.value && !isBookVisible(bookId.value)) {
+    bookId.value = ''
+    uni.showModal({
+      title: '该学科暂未开放',
+      content: SUBJECT_UNAVAILABLE_TIP,
+      showCancel: false,
+      success: function() { uni.redirectTo({ url: '/pages/book-select/book-select' }) },
+      fail: function() { uni.redirectTo({ url: '/pages/book-select/book-select' }) }
+    })
+    return
+  }
 
   // 检查是否需要重置今日数据
   if (bookId.value) {

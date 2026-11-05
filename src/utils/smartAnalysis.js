@@ -3,7 +3,9 @@
  * 分析用户答题数据，提供个性化推荐
  */
 
-import { chapterNames, unitGroups } from './questionLoader'
+import { chapterNames, unitGroups, getVolumeConfig, getChapterNames, parseLevelId } from './questionConfig'
+import { buildLevelId, buildChapterTag } from './levelUtils'
+import { isSubjectVisible } from './subjectVisibility'
 
 /**
  * 按章节统计答题数据（公共函数）
@@ -19,7 +21,7 @@ function getChapterStats(answers) {
     // 优先从 question.tags 提取章节标签，回退到 chapter 字段
     let chapterTag
     if (record.question?.tags) {
-      chapterTag = record.question.tags.find(t => t.startsWith('第') && t.includes('课'))
+      chapterTag = record.question.tags.find(t => t.startsWith('第') && (t.includes('课') || t.includes('节')))
     } else if (record.chapter) {
       chapterTag = record.chapter
     }
@@ -77,7 +79,7 @@ export function analyzeWeakPoints(wrongQuestions = []) {
 
     q.tags.forEach(tag => {
       // 跳过章节标签
-      if (tag.startsWith('第') && tag.includes('课')) return
+      if (tag.startsWith('第') && (tag.includes('课') || tag.includes('节'))) return
 
       if (!pointStats[tag]) {
         pointStats[tag] = { tag, count: 0 }
@@ -136,6 +138,138 @@ export function generateRecommendations(store) {
   }
 
   return recommendations
+}
+
+// ==================== 定向推荐（册 + 课 + 关） ====================
+
+// 题目标识前缀 -> 学科；题库 id 形如 ls-7a-1-1-q001 / md-8b-37-001 / geo-7a-17-q01
+const QUESTION_ID_SUBJECTS = {
+  ls: 'history',
+  wh: 'history',
+  md: 'morality',
+  geo: 'geography',
+  bio: 'biology',
+  chem: 'chemistry'
+}
+
+function parseQuestionChapter(question) {
+  const id = question && question.id
+  if (typeof id !== 'string') return null
+  const match = id.match(/^(ls|wh|md|geo|bio|chem)-(\d+[a-z]*)-(\d+)-/)
+  if (!match) return null
+  const subjectId = QUESTION_ID_SUBJECTS[match[1]]
+  const chapter = parseInt(match[3], 10)
+  if (!subjectId || !chapter) return null
+  // 历史题 id 带关卡号（ls-...-第N课-第M关-qXXX），其余学科不带，按第 1 关
+  let level = 1
+  if (match[1] === 'ls') {
+    const levelMatch = id.match(/^ls-\d+[a-z]*-(\d+)-(\d+)-q/)
+    if (levelMatch && levelMatch[1] === match[3]) level = parseInt(levelMatch[2], 10)
+  }
+  return { subjectId, chapter, level }
+}
+
+function getVolumeIdByChapter(subjectId, chapter) {
+  const config = getVolumeConfig(subjectId) || {}
+  for (const volume of Object.keys(config)) {
+    const range = config[volume] && config[volume].chapterRange
+    if (range && chapter >= range[0] && chapter <= range[1]) return volume
+  }
+  return ''
+}
+
+function buildRecommendTarget(subjectId, chapter, level, reason) {
+  if (!subjectId || !chapter || !level || level < 1) return null
+  // 生物、化学关闭时不生成推荐目标，避免首页出现未开放学科
+  if (!isSubjectVisible(subjectId)) return null
+  const volume = getVolumeIdByChapter(subjectId, chapter)
+  if (!volume) return null
+  const volumeConfig = getVolumeConfig(subjectId)[volume] || {}
+  const chapterTag = buildChapterTag(chapter, subjectId)
+  const chapterName = (getChapterNames(subjectId) || {})[chapterTag] || chapterTag
+  const volumeName = volumeConfig.shortName || volumeConfig.name || volume
+  const levelId = buildLevelId(chapter, level, subjectId)
+  return {
+    subject: subjectId,
+    volume,
+    volumeName,
+    chapter,
+    chapterTag,
+    chapterName,
+    level,
+    levelId,
+    reason,
+    desc: `${volumeName} · ${chapterTag} · 第${level}关`
+  }
+}
+
+// 错题记录：取最近一条可定位的错题，回到该课对应关卡
+function getWrongTarget(store) {
+  const wrongQuestions = Array.isArray(store.wrongQuestions) ? store.wrongQuestions : []
+  for (const question of wrongQuestions) {
+    const location = parseQuestionChapter(question)
+    if (!location) continue
+    const target = buildRecommendTarget(location.subjectId, location.chapter, location.level, 'wrong')
+    if (target) return target
+  }
+  return null
+}
+
+// 课次进度：优先未完成关；已完成则下一关；无下一关时回该关复习
+function getProgressTarget(store) {
+  const progress = store.levelProgress || {}
+  const ids = Object.keys(progress)
+  if (ids.length === 0) return null
+
+  ids.sort((a, b) => {
+    const timeA = progress[b].lastPlayed || progress[b].completedAt || 0
+    const timeB = progress[a].lastPlayed || progress[a].completedAt || 0
+    return timeA - timeB
+  })
+
+  for (const id of ids) {
+    const parsed = parseLevelId(id)
+    if (!parsed.chapter || !parsed.level) continue
+    const item = progress[id] || {}
+
+    if (!item.completed) {
+      return buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'resume')
+    }
+
+    const next = parsed.level < 3
+      ? buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level + 1, 'next')
+      : buildRecommendTarget(parsed.subjectId, parsed.chapter + 1, 1, 'next')
+
+    if (next && (store.unlockedLevels || []).includes(next.levelId)) return next
+    return buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'review')
+  }
+  return null
+}
+
+// 无错题、无进度：回到历史第一课第一关（默认解锁）
+function getDefaultTarget(store) {
+  const unlocked = Array.isArray(store.unlockedLevels) ? store.unlockedLevels : []
+  if (unlocked.includes('1-1') || unlocked.length === 0) {
+    return buildRecommendTarget('history', 1, 1, 'start')
+  }
+  for (const id of unlocked) {
+    const parsed = parseLevelId(id)
+    if (!parsed.chapter || !parsed.level) continue
+    const target = buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'start')
+    if (target) return target
+  }
+  return null
+}
+
+/**
+ * 生成可直达的推荐关卡（册 + 课 + 关三级）
+ * 来源只用现有数据：错题记录（已按已掌握名单过滤）-> 课次进度 -> 默认第一课
+ * @param {Object} store - Pinia store
+ * @returns {Object|null} 推荐目标；无法定位时返回 null，由页面显示空态
+ */
+export function recommendNextLevel(store) {
+  if (!store) return null
+  return getWrongTarget(store) || getProgressTarget(store) || getDefaultTarget(store)
 }
 
 /**

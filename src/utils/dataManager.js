@@ -7,7 +7,7 @@ import { storage } from './cloudbase'
 
 // ==================== 常量定义 ====================
 
-const STORAGE_KEYS = {
+export const STORAGE_KEYS = {
   META: 'ste_meta',
   USER: 'ste_user_profile',
   STUDY: 'ste_study_records',
@@ -16,6 +16,14 @@ const STORAGE_KEYS = {
 }
 
 const CURRENT_DATA_VERSION = 3
+
+// 分层数据保存钩子：由 cloudSync 注册，用于感知本地数据变更后触发云端同步。
+// 采用注册表而非直接 import，避免 dataManager -> cloudSync -> dataManager 循环依赖，
+// 同时保证小程序端打包不会引入云端 SDK。
+let _layerSavedHook = null
+export function setLayerSavedHook(fn) {
+  _layerSavedHook = typeof fn === 'function' ? fn : null
+}
 
 // 词书内容版本映射（每次更新词书时修改）
 const BOOK_CONTENT_VERSIONS = {
@@ -156,6 +164,13 @@ function saveLayer(key, data) {
     _updatedAt: Date.now()
   }
   storage.setItem(key, JSON.stringify(toSave))
+  if (_layerSavedHook) {
+    try {
+      _layerSavedHook(key)
+    } catch (e) {
+      console.warn('[DataManager] layer saved hook failed:', e)
+    }
+  }
 }
 
 // ==================== 词书版本管理 ====================

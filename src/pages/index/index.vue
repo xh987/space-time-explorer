@@ -41,45 +41,14 @@
         </view>
       </view>
 
-      <!-- 2. 知识印记主模块（始终解锁） -->
-      <view class="yinji-card" @tap="handleYinjiClick">
-        <view class="yinji-content">
-          <view class="yinji-left">
-            <text class="yinji-icon">📍</text>
-          </view>
-          <view class="yinji-right">
-            <view class="yj-today-label">{{ hasPlan ? '今日印记' : '知识印记' }}</view>
-            <view class="yj-count" v-if="hasPlan">
-              <text class="yj-learned">{{ todayLearnedCount }}</text>
-              <text class="yj-sep">/</text>
-              <text class="yj-total">{{ todayPlanCount }}</text>
-            </view>
-            <view class="yj-count" v-else>
-              <text class="yj-total">点击设置计划</text>
-            </view>
-            <view class="yj-unit" v-if="hasPlan">个知识点</view>
-          </view>
-        </view>
-        <view class="yj-bottom-bar" v-if="hasPlan">
-          <view class="yj-progress-track">
-            <view class="yj-progress-fill" :style="{ width: todayProgressPercent + '%' }"></view>
-          </view>
-          <text class="yj-streak-text" v-if="store.bookStreakDays > 0">连续 {{ store.bookStreakDays }} 天</text>
-        </view>
-      </view>
-
-      <!-- 3. 宫格功能区 -->
+      <!-- 2. 宫格功能区 -->
       <view class="grid-section">
         <!-- 第一行：探险模式 + 智能推荐 -->
         <view class="grid-row">
-          <view class="grid-item grid-item-adventure" :class="{ locked: !isAdventureUnlocked }" @tap="handleModuleClick('adventure')">
+          <view class="grid-item grid-item-adventure" @tap="handleModuleClick('adventure')">
             <text class="grid-icon">🗺️</text>
             <text class="grid-title">探险模式</text>
-            <!-- 锁定遮罩 -->
-            <view v-if="!isAdventureUnlocked" class="lock-overlay">
-              <text class="lock-icon">🔒</text>
-              <text class="lock-hint">{{ adventureUnlockHint }}</text>
-            </view>
+            <text class="grid-desc">{{ completedLevelCount }} 关已通关</text>
           </view>
           <view class="grid-item grid-item-recommend" :class="{ locked: !isRecommendUnlocked }" @tap="handleModuleClick('recommend')">
             <text class="grid-icon">🤖</text>
@@ -92,17 +61,8 @@
             </view>
           </view>
         </view>
-        <!-- 第二行：知识图鉴 + 历史时间轴 -->
+        <!-- 第二行：历史时间轴 + 地理探索 -->
         <view class="grid-row">
-          <view class="grid-item grid-item-knowledge" :class="{ locked: !isKnowledgeUnlocked }" @tap="handleModuleClick('knowledge')">
-            <text class="grid-icon">📜</text>
-            <text class="grid-title">知识图鉴</text>
-            <!-- 锁定遮罩 -->
-            <view v-if="!isKnowledgeUnlocked" class="lock-overlay">
-              <text class="lock-icon">🔒</text>
-              <text class="lock-hint">{{ knowledgeUnlockHint }}</text>
-            </view>
-          </view>
           <view class="grid-item grid-item-timeline" :class="{ locked: !isTimelineUnlocked }" @tap="handleModuleClick('timeline')">
             <text class="grid-icon">📅</text>
             <text class="grid-title">历史时间轴</text>
@@ -112,9 +72,6 @@
               <text class="lock-hint">{{ timelineUnlockHint }}</text>
             </view>
           </view>
-        </view>
-        <!-- 第三行：地理探索图谱 -->
-        <view class="grid-row">
           <view class="grid-item grid-item-geo" :class="{ locked: !isGeoUnlocked }" @tap="handleModuleClick('geo')">
             <text class="grid-icon">🌍</text>
             <text class="grid-title">地理探索图谱</text>
@@ -127,9 +84,75 @@
         </view>
       </view>
 
+      <!-- 每日一题（独立于关卡体系，不写星级/不解锁） -->
+      <view class="daily-card" :class="{ done: dailyState.completed }">
+        <view class="daily-row" @tap="handleDailyQuiz">
+          <text class="daily-icon">📆</text>
+          <view class="daily-body">
+            <text class="daily-title">每日一题</text>
+            <text class="daily-desc">历史 5 · 地理 3 · 道法 2</text>
+          </view>
+          <view class="daily-right">
+            <text class="daily-progress">{{ dailyState.completed ? '10/10' : (dailyState.answeredCount || 0) + '/' + DAILY_QUIZ_TOTAL }}</text>
+            <text class="daily-action">{{ dailyState.completed ? '明天再来' : '开始' }}</text>
+          </view>
+        </view>
+        <view class="daily-footer">
+          <text>连续 {{ dailyState.streakDays }} 天</text>
+          <text>最长 {{ dailyState.longestStreak }} 天</text>
+          <text>累计 {{ dailyState.completedDays }} 天</text>
+        </view>
+      </view>
+
       <!-- 4. 底部统计 -->
       <view class="stats-row">
         <text class="stats-text">已答题 {{ totalQuestions }} | 正确率 {{ correctRate }}% | 错题本 {{ store.wrongQuestions.length }}</text>
+      </view>
+
+      <!-- 调试按钮（角落） -->
+      <view class="debug-fab" @tap="toggleDebugMode">
+        <text class="debug-fab-text">{{ isDebugMode ? '🛠' : '🔧' }}</text>
+      </view>
+
+      <!-- 调试面板 -->
+      <view v-if="showDebugPanel" class="debug-panel">
+        <view class="debug-panel-header">
+          <text class="debug-panel-title">调试面板</text>
+          <text class="debug-close" @tap="showDebugPanel = false">✕</text>
+        </view>
+        <view class="debug-panel-body">
+          <view class="debug-status">
+            <text>调试模式：{{ isDebugMode ? '已开启' : '未开启' }}</text>
+          </view>
+
+          <!-- 报错记录区 -->
+          <view class="debug-section-title">报错记录 ({{ errorReports.length }} 条)</view>
+          <scroll-view scroll-y class="error-report-list" v-if="errorReports.length > 0">
+            <view class="error-report-item" v-for="(r, i) in errorReports" :key="i">
+              <text class="er-source">[{{ r.source }}] {{ r.issue }}</text>
+              <text class="er-term">{{ r.term || r.wordId }}</text>
+              <text class="er-question">{{ r.question ? r.question.substring(0, 50) : '' }}{{ r.question && r.question.length > 50 ? '...' : '' }}</text>
+              <text class="er-options">选项: {{ r.options.join(' | ') }}</text>
+              <text class="er-correct">正确: {{ r.correctAnswer || (r.options && r.options[r.correctIndex] || '') }}</text>
+            </view>
+          </scroll-view>
+          <text v-else class="er-empty">暂无报错记录</text>
+
+          <view class="debug-actions">
+            <view v-if="!isDebugMode" class="debug-btn debug-btn-primary" @tap="store.enterDebugMode()">
+              <text class="debug-btn-text-primary">解锁全部功能</text>
+            </view>
+            <view v-if="isDebugMode" class="debug-btn" @tap="store.exitDebugMode()">
+              <text class="debug-btn-text">关闭调试</text>
+            </view>
+            <view class="debug-btn" @tap="exportErrorReports" v-if="errorReports.length > 0">
+              <text class="debug-btn-text">复制报错到剪贴板</text>
+            </view>
+            <view class="debug-btn debug-btn-danger" @tap="clearErrorReports" v-if="errorReports.length > 0">
+              <text class="debug-btn-text">清空报错记录</text>
+            </view>
+          </view>
+        </view>
       </view>
     </template>
   </view>
@@ -137,19 +160,38 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
-import { knowledgeCards } from '../../utils/knowledgeCards'
+import { useUserStore } from '../../stores/user'
+import { getDailyQuizState, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
 import { getUnlockProgress } from '../../utils/timelineData'
 import { getUnlockProgress as getGeoUnlockProgress } from '../../utils/geoExploreData'
-import { generateRecommendations } from '../../utils/smartAnalysis'
+import { recommendNextLevel } from '../../utils/smartAnalysis'
 import { useNavBar } from '../../composables/useNavBar'
-import { getStudyStats } from '../../utils/spacedRepetition'
 
 const store = useGameStore()
+const userStore = useUserStore()
 const { statusBarHeight } = useNavBar()
 
 const isReady = ref(false)
 const loadError = ref(false)
+
+// ===== 每日一题（独立存储，与关卡体系隔离） =====
+const dailyState = ref(getDailyQuizState(store.getTodayStr()))
+
+function refreshDailyState() {
+  dailyState.value = getDailyQuizState(store.getTodayStr())
+}
+
+function handleDailyQuiz() {
+  if (dailyState.value.completed) {
+    uni.showToast({ title: '明天再来', icon: 'none' })
+    return
+  }
+  uni.navigateTo({ url: '/packageQuiz/game/game?mode=daily' })
+}
+
+onShow(refreshDailyState)
 
 // ===== 经验条 =====
 const expPercent = computed(() => {
@@ -159,54 +201,12 @@ const expPercent = computed(() => {
   return Math.min(Math.round((current / needed) * 100), 100)
 })
 
-// ===== 知识印记相关 =====
-const hasPlan = computed(() => {
-  var plans = store.bookPlans || {}
-  return Object.keys(plans).length > 0
-})
+// ===== 统计（读持久化的累计数据，不再依赖当前会话的 answers）=====
+const totalQuestions = computed(() => userStore.totalAnswered || 0)
 
-const firstPlan = computed(() => {
-  if (!hasPlan.value) return null
-  var plans = store.bookPlans || {}
-  var planKeys = Object.keys(plans)
-  return plans[planKeys[0]] || null
-})
+const correctRate = computed(() => userStore.accuracy || 0)
 
-const todayPlanCount = computed(() => {
-  if (!firstPlan.value) return 0
-  return firstPlan.value.dailyCount || 0
-})
-
-const todayLearnedCount = computed(() => {
-  if (!firstPlan.value) return 0
-  return firstPlan.value.todayCompleted || 0
-})
-
-const todayProgressPercent = computed(() => {
-  if (todayPlanCount.value === 0) return 0
-  return Math.min(Math.round((todayLearnedCount.value / todayPlanCount.value) * 100), 100)
-})
-
-const handleYinjiClick = () => {
-  if (hasPlan.value) {
-    var plans = store.bookPlans || {}
-    var planKeys = Object.keys(plans)
-    uni.navigateTo({ url: '/pages/book-home/book-home?bookId=' + planKeys[0] })
-  } else {
-    uni.navigateTo({ url: '/pages/book-select/book-select' })
-  }
-}
-
-// ===== 统计 =====
-const totalQuestions = computed(() => store.answers.length)
-
-const correctRate = computed(() => {
-  if (store.answers.length === 0) return 0
-  var correct = store.answers.filter(function(a) { return a.isCorrect }).length
-  return Math.round((correct / store.answers.length) * 100)
-})
-
-// ===== 模块解锁体系 =====
+// ===== 模块解锁体系（答题驱动） =====
 
 // 已完成的关卡数
 const completedLevelCount = computed(() => {
@@ -214,81 +214,88 @@ const completedLevelCount = computed(() => {
   return Object.keys(progress).filter(function(k) { return progress[k].completed }).length
 })
 
-// 已完成印记的词书数量（所有知识点都学完）
-const completedBookCount = computed(() => {
-  var records = store.bookStudyRecords || []
-  var plans = store.bookPlans || {}
-  var planKeys = Object.keys(plans)
-  var completed = 0
-
-  for (var i = 0; i < planKeys.length; i++) {
-    var bookId = planKeys[i]
-    var plan = plans[bookId]
-    if (!plan || !plan.totalPoints) continue
-    var learned = records.filter(function(r) { return r.bookId === bookId && r.status === 'mastered' }).length
-    if (learned >= plan.totalPoints) {
-      completed++
-    }
-  }
-  return completed
-})
-
 // 是否处于调试模式
 const isDebugMode = computed(() => store.isDebugMode)
+const showDebugPanel = ref(false)
+const errorReports = ref([])
 
-// 探险模式：完成任意一本词书印记
-const isAdventureUnlocked = computed(() => {
-  if (isDebugMode.value) return true
-  return completedBookCount.value >= 1
-})
+function toggleDebugMode() {
+  loadErrorReports()
+  showDebugPanel.value = true
+}
 
-const adventureUnlockHint = computed(() => {
-  if (completedBookCount.value === 0) {
-    return '完成一本词书印记解锁'
+function loadErrorReports() {
+  try {
+    var stored = uni.getStorageSync('question_error_reports')
+    if (stored) {
+      errorReports.value = JSON.parse(stored) || []
+    } else {
+      errorReports.value = []
+    }
+  } catch (e) {
+    errorReports.value = []
   }
-  return '即将解锁...'
-})
+}
 
-// 智能推荐：探险模式中通过3个关卡
+function exportErrorReports() {
+  if (errorReports.value.length === 0) {
+    uni.showToast({ title: '暂无报错记录', icon: 'none' })
+    return
+  }
+  var text = JSON.stringify(errorReports.value, null, 2)
+  uni.setClipboardData({
+    data: text,
+    success: function() {
+      uni.showToast({ title: '已复制' + errorReports.value.length + '条记录', icon: 'none' })
+    }
+  })
+}
+
+function clearErrorReports() {
+  uni.showModal({
+    title: '确认清空',
+    content: '将清空所有 ' + errorReports.value.length + ' 条报错记录',
+    success: function(res) {
+      if (res.confirm) {
+        uni.removeStorageSync('question_error_reports')
+        errorReports.value = []
+        uni.showToast({ title: '已清空', icon: 'none' })
+      }
+    }
+  })
+}
+
+// 探险模式：主线功能，默认解锁
+const isAdventureUnlocked = computed(() => true)
+
+// 智能推荐：答题10道解锁
 const isRecommendUnlocked = computed(() => {
   if (isDebugMode.value) return true
-  return completedLevelCount.value >= 3
+  return totalQuestions.value >= 10
 })
 
 const recommendUnlockHint = computed(() => {
-  var remaining = 3 - completedLevelCount.value
+  var remaining = 10 - totalQuestions.value
   if (remaining <= 0) return '即将解锁...'
-  return '通关' + remaining + '个关卡解锁'
+  return '答对' + remaining + '道题解锁'
 })
 
-// 知识图鉴：通过5个关卡
-const isKnowledgeUnlocked = computed(() => {
-  if (isDebugMode.value) return true
-  return completedLevelCount.value >= 5
-})
-
-const knowledgeUnlockHint = computed(() => {
-  var remaining = 5 - completedLevelCount.value
-  if (remaining <= 0) return '即将解锁...'
-  return '通关' + remaining + '个关卡解锁'
-})
-
-// 历史时间轴：通过8个关卡
+// 历史时间轴：答题30道解锁
 const isTimelineUnlocked = computed(() => {
   if (isDebugMode.value) return true
-  return completedLevelCount.value >= 8
+  return totalQuestions.value >= 30
 })
 
 const timelineUnlockHint = computed(() => {
-  var remaining = 8 - completedLevelCount.value
+  var remaining = 30 - totalQuestions.value
   if (remaining <= 0) return '即将解锁...'
-  return '通关' + remaining + '个关卡解锁'
+  return '答对' + remaining + '道题解锁'
 })
 
-// 地理探索图谱：通过8个关卡
+// 地理探索图谱：答题30道解锁
 const isGeoUnlocked = computed(() => {
   if (isDebugMode.value) return true
-  return completedLevelCount.value >= 8
+  return totalQuestions.value >= 30
 })
 
 const geoUnlockHint = computed(() => {
@@ -298,40 +305,46 @@ const geoUnlockHint = computed(() => {
 })
 
 // ===== 智能推荐 =====
-const recommendations = computed(() => generateRecommendations(store))
+// 推荐结果落到册、课、关三级；无可用目标时返回 null，由卡片显示空态
+const recommendTarget = computed(() => recommendNextLevel(store))
 
 const recommendDescText = computed(() => {
-  if (recommendations.value && recommendations.value.weakChapters && recommendations.value.weakChapters.length > 0) {
-    return recommendations.value.weakChapters.length + '个薄弱点'
-  }
-  return '暂无薄弱点'
+  return recommendTarget.value ? recommendTarget.value.desc : '暂无可推荐关卡'
 })
 
 // ===== 模块点击处理 =====
 function handleModuleClick(module) {
   switch (module) {
     case 'adventure':
-      if (!isAdventureUnlocked.value) {
-        showLockTip(adventureUnlockHint.value)
-        return
-      }
-      uni.navigateTo({ url: '/pages/volume-select/volume-select' })
+      uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
       break
-    case 'recommend':
+    case 'recommend': {
       if (!isRecommendUnlocked.value) {
         showLockTip(recommendUnlockHint.value)
         return
       }
-      var targetBookId = firstPlan.value ? firstPlan.value.bookId : 'history-7a'
-      uni.navigateTo({ url: '/pages/book-study/book-study?bookId=' + targetBookId + '&mode=smart' })
-      break
-    case 'knowledge':
-      if (!isKnowledgeUnlocked.value) {
-        showLockTip(knowledgeUnlockHint.value)
+      const target = recommendTarget.value
+      if (!target) {
+        uni.showModal({
+          title: '暂无可推荐关卡',
+          content: '当前没有可定位的关次，先去探险模式完成一关吧',
+          showCancel: false,
+          confirmText: '去探险',
+          success: function() {
+            uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
+          }
+        })
         return
       }
-      uni.navigateTo({ url: '/pages/cards/cards' })
+      // 复用现有 volume / chapter / levelId 参数，直达地图并进入该关
+      uni.navigateTo({
+        url: '/packageQuiz/adventure-map/adventure-map?subject=' + target.subject
+          + '&volume=' + target.volume
+          + '&chapter=' + encodeURIComponent(target.chapterTag)
+          + '&levelId=' + target.levelId
+      })
       break
+    }
     case 'timeline':
       if (!isTimelineUnlocked.value) {
         showLockTip(timelineUnlockHint.value)
@@ -449,75 +462,6 @@ onMounted(async () => {
   font-weight: bold;
 }
 
-/* ===== 2. 知识印记主模块 ===== */
-.yinji-card {
-  background: linear-gradient(135deg, #C41E3A, #8B0000);
-  border-radius: 32rpx;
-  padding: 40rpx 48rpx;
-  margin-bottom: 32rpx;
-  box-shadow: 0 8rpx 32rpx rgba(196, 30, 58, 0.35);
-  position: relative;
-  overflow: hidden;
-}
-.yinji-card::before {
-  content: '';
-  position: absolute;
-  top: -50%; right: -20%;
-  width: 300rpx; height: 300rpx;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
-  border-radius: 50%;
-}
-.yinji-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  z-index: 1;
-}
-.yinji-left { flex: 1; }
-.yinji-icon { font-size: 100rpx; line-height: 1; }
-.yinji-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  min-width: 120rpx;
-}
-.yj-today-label {
-  font-size: 32rpx;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 500;
-  margin-bottom: 8rpx;
-  letter-spacing: 4rpx;
-}
-.yj-count { display: flex; align-items: baseline; line-height: 1; }
-.yj-learned { font-size: 72rpx; font-weight: 900; color: #FFFFFF; }
-.yj-sep { font-size: 40rpx; color: rgba(255, 255, 255, 0.6); margin: 0 8rpx; }
-.yj-total { font-size: 40rpx; color: rgba(255, 255, 255, 0.7); font-weight: 500; }
-.yj-unit { font-size: 28rpx; color: rgba(255, 255, 255, 0.8); margin-top: 4rpx; }
-
-.yj-bottom-bar {
-  margin-top: 24rpx;
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-  position: relative;
-  z-index: 1;
-}
-.yj-progress-track {
-  flex: 1;
-  height: 8rpx;
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 4rpx;
-  overflow: hidden;
-}
-.yj-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #FFD700, #FFA500);
-  border-radius: 4rpx;
-  transition: width 0.3s ease;
-}
-.yj-streak-text { font-size: 22rpx; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
-
 /* ===== 3. 宫格功能区 ===== */
 .grid-section { margin-bottom: 32rpx; }
 
@@ -591,6 +535,47 @@ onMounted(async () => {
   line-height: 1.4;
 }
 
+/* ===== 每日一题 ===== */
+.daily-card {
+  margin-bottom: 32rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  border-left: 8rpx solid #F59E0B;
+}
+.daily-card.done { border-left-color: #10B981; }
+.daily-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.daily-icon { font-size: 48rpx; }
+.daily-body { flex: 1; display: flex; flex-direction: column; }
+.daily-title { font-size: 28rpx; font-weight: bold; color: #1F2937; }
+.daily-desc { font-size: 22rpx; color: #6B7280; margin-top: 4rpx; }
+.daily-right { display: flex; flex-direction: column; align-items: flex-end; }
+.daily-progress { font-size: 26rpx; font-weight: bold; color: #F59E0B; }
+.daily-action {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #FFFFFF;
+  background: #F59E0B;
+  border-radius: 20rpx;
+  padding: 4rpx 20rpx;
+}
+.daily-card.done .daily-progress { color: #10B981; }
+.daily-card.done .daily-action { background: #10B981; }
+.daily-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed #E5E7EB;
+  font-size: 22rpx;
+  color: #6B7280;
+}
+
 /* ===== 4. 底部统计 ===== */
 .stats-row {
   margin-top: 32rpx;
@@ -601,4 +586,72 @@ onMounted(async () => {
   box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
 }
 .stats-text { font-size: 24rpx; color: #6B7280; letter-spacing: 2rpx; }
+
+/* 调试按钮 */
+.debug-fab {
+  position: fixed;
+  right: 24rpx;
+  bottom: 120rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(102, 126, 234, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.debug-fab-text { font-size: 36rpx; }
+
+/* 调试面板 */
+.debug-panel {
+  position: fixed;
+  right: 24rpx;
+  bottom: 200rpx;
+  width: 480rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+  z-index: 101;
+  overflow: hidden;
+}
+.debug-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: #667eea;
+}
+.debug-panel-title { color: #FFFFFF; font-size: 28rpx; font-weight: bold; }
+.debug-close { color: #FFFFFF; font-size: 32rpx; }
+.debug-panel-body { padding: 24rpx; }
+.debug-status { margin-bottom: 20rpx; font-size: 26rpx; color: #333; }
+.debug-actions { display: flex; flex-direction: column; gap: 16rpx; }
+.debug-btn {
+  padding: 16rpx 24rpx;
+  background: #F3F4F6;
+  border-radius: 12rpx;
+  text-align: center;
+}
+.debug-btn-text { font-size: 26rpx; color: #374151; }
+.debug-btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.debug-btn-text-primary { font-size: 26rpx; color: #FFFFFF; font-weight: bold; }
+.debug-btn-danger { background: #FEE2E2; }
+.debug-section-title { font-size: 26rpx; color: #374151; font-weight: bold; margin: 20rpx 0 12rpx; }
+.error-report-list { max-height: 600rpx; }
+.error-report-item {
+  padding: 16rpx;
+  background: #F9FAFB;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+  border: 1rpx solid #E5E7EB;
+}
+.er-source { font-size: 22rpx; color: #DC2626; display: block; margin-bottom: 4rpx; }
+.er-term { font-size: 24rpx; color: #1F2937; font-weight: bold; display: block; margin-bottom: 4rpx; }
+.er-question { font-size: 22rpx; color: #4B5563; display: block; margin-bottom: 4rpx; }
+.er-options { font-size: 20rpx; color: #6B7280; display: block; }
+.er-correct { font-size: 22rpx; color: #059669; display: block; margin-top: 4rpx; }
+.er-empty { font-size: 24rpx; color: #9CA3AF; text-align: center; padding: 20rpx; }
 </style>

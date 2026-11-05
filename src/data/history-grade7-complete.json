@@ -15,7 +15,8 @@
     "tags": [
       "第1课",
       "考古发现"
-    ]
+    ],
+    "answerText": "考古发现"
   },
   {
     "id": "ls-7a-1-1-q002",
@@ -33,25 +34,27 @@
     "tags": [
       "第1课",
       "化石"
-    ]
+    ],
+    "answerText": "化石"
   },
   {
     "id": "ls-7a-1-1-q003",
     "type": "choice",
     "content": "我国境内目前已知最早的古人类是？",
     "options": [
+      "元谋人",
       "北京人",
       "山顶洞人",
-      "元谋人",
       "河姆渡人"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "元谋人距今约170万年，是我国境内目前已知最早的古人类，发现于云南元谋。",
     "difficulty": 1,
     "tags": [
       "第1课",
       "元谋人"
-    ]
+    ],
+    "answerText": "元谋人"
   },
   {
     "id": "ls-7a-1-1-q004",
@@ -69,43 +72,46 @@
     "tags": [
       "第1课",
       "人与动物区别"
-    ]
+    ],
+    "answerText": "能够制作和使用工具"
   },
   {
     "id": "ls-7a-1-1-q005",
     "type": "choice",
     "content": "下列关于北京人的说法，不正确的是？",
     "options": [
+      "使用磨制石器",
       "距今约70万-20万年",
       "属于直立人",
-      "使用磨制石器",
       "使用天然火"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "北京人使用的是打制石器，而非磨制石器。磨制石器是新石器时代的特征。",
     "difficulty": 2,
     "tags": [
       "第1课",
       "北京人"
-    ]
+    ],
+    "answerText": "使用磨制石器"
   },
   {
     "id": "ls-7a-2-1-q001",
     "type": "choice",
     "content": "原始农业起源的标志不包括以下哪项？",
     "options": [
+      "使用打制石器",
       "人工栽培作物",
       "制作陶器",
-      "使用打制石器",
       "饲养家畜"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "原始农业起源的标志是人工栽培作物、制作陶器和饲养家畜。使用打制石器是旧石器时代的特征，不是农业起源的标志。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
       "第2课",
       "原始农业"
-    ]
+    ],
+    "answerText": "使用打制石器"
   },
   {
     "id": "ls-7a-2-1-q002",
@@ -113,17 +119,18 @@
     "content": "河姆渡文化位于哪个流域？",
     "options": [
       "黄河流域",
-      "长江流域",
       "珠江流域",
-      "淮河流域"
+      "淮河流域",
+      "长江流域"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "河姆渡文化距今约7000年，位于长江中下游的浙江余姚，居民种植水稻，居住干栏式房屋。",
     "difficulty": 1,
     "tags": [
       "第2课",
       "河姆渡文化"
-    ]
+    ],
+    "answerText": "长江流域"
   },
   {
     "id": "ls-7a-2-1-q003",
@@ -131,18 +138,19 @@
     "content": "半坡遗址的居民主要种植的农作物是？",
     "options": [
       "水稻",
-      "粟和黍",
       "小麦",
+      "粟和黍",
       "玉米"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "半坡遗址位于黄河中游的陕西西安，属于仰韶文化，居民主要种植粟和黍。",
     "difficulty": 1,
     "tags": [
       "第2课",
       "仰韶文化",
       "半坡"
-    ]
+    ],
+    "answerText": "粟和黍"
   },
   {
     "id": "ls-7a-2-1-q004",
@@ -156,29 +164,31 @@
     ],
     "answer": 1,
     "explanation": "中华文明起源的特征是多元一体，各地的史前文化各具特色又相互交流，最终形成统一的中华文明。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第2课",
       "文明起源"
-    ]
+    ],
+    "answerText": "多元一体"
   },
   {
     "id": "ls-7a-3-1-q001",
     "type": "choice",
     "content": "旧石器时代的代表性古人类是？",
     "options": [
-      "河姆渡人和半坡人",
       "北京人和山顶洞人",
+      "河姆渡人和半坡人",
       "元谋人和大汶口人",
       "炎帝和黄帝"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "旧石器时代的代表是北京人和山顶洞人，他们使用打制石器，以采集渔猎为生。",
     "difficulty": 1,
     "tags": [
       "第3课",
       "旧石器时代"
-    ]
+    ],
+    "answerText": "北京人和山顶洞人"
   },
   {
     "id": "ls-7a-3-1-q002",
@@ -196,25 +206,27 @@
     "tags": [
       "第3课",
       "河姆渡遗址"
-    ]
+    ],
+    "answerText": "河姆渡遗址"
   },
   {
     "id": "ls-7a-3-1-q003",
     "type": "choice",
     "content": "人类进入文明社会的重要标志是？",
     "options": [
+      "私有制、阶级和国家的产生",
       "农业的出现",
       "城市的兴起",
-      "私有制、阶级和国家的产生",
       "文字的发明"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "人类进入文明社会的标志是私有制、阶级和国家的产生，这标志着原始社会的终结和文明社会的开始。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第3课",
       "文明社会标志"
-    ]
+    ],
+    "answerText": "私有制、阶级和国家的产生"
   },
   {
     "id": "ls-7a-3-1-q004",
@@ -228,11 +240,12 @@
     ],
     "answer": 1,
     "explanation": "新石器时代使用磨制石器，比旧石器时代的打制石器更加精细实用，同时伴随种植饲养和定居生活。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
       "第3课",
       "新石器时代"
-    ]
+    ],
+    "answerText": "使用磨制石器"
   },
   {
     "id": "ls-7a-3-1-q005",
@@ -240,18 +253,111 @@
     "content": "大汶口文化墓葬中随葬品差异明显，这说明了什么？",
     "options": [
       "当时人们崇尚厚葬",
-      "已出现贫富分化",
       "制陶技术发达",
-      "部落之间战争频繁"
+      "部落之间战争频繁",
+      "已出现贫富分化"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "大汶口文化墓葬随葬品差异说明当时已经出现贫富分化，这是社会发展到一定阶段的产物。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第3课",
       "大汶口文化",
       "贫富分化"
-    ]
+    ],
+    "answerText": "已出现贫富分化"
+  },
+  {
+    "id": "ls-7a-4-tl01",
+    "type": "choice",
+    "content": "图1中①所示王朝建立后，取代它的下一个王朝是",
+    "options": [
+      "商",
+      "西周",
+      "秦",
+      "西汉"
+    ],
+    "answer": 0,
+    "answerText": "商",
+    "explanation": "①是约前2070年禹建立的夏朝，汤灭夏建商，取代者即商。西周在商之后，秦与西汉更晚，三者都不与夏直接相接。",
+    "difficulty": 2,
+    "tags": [
+      "第4课",
+      "夏商更替"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-04-01_xiazhou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-4-tl02",
+    "type": "choice",
+    "content": "图1中②所示汤灭夏得以成功，主要原因是",
+    "options": [
+      "商军已装备铁制兵器",
+      "夏桀暴虐，失去民心",
+      "夏朝当时尚未建立",
+      "商得到匈奴骑兵支援"
+    ],
+    "answer": 1,
+    "answerText": "夏桀暴虐，失去民心",
+    "explanation": "②为约前1600年汤灭夏，夏桀残暴统治使民心尽失，商趁机起兵。当时尚无铁兵器，夏已立国四百余年，匈奴也尚未兴起。",
+    "difficulty": 3,
+    "tags": [
+      "第4课",
+      "商汤灭夏"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-04-01_xiazhou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-4-tl03",
+    "type": "choice",
+    "content": "图1中③所示更替与②相比，突出特点是",
+    "options": [
+      "由外族入侵直接完成",
+      "以禅让方式和平交接",
+      "一战决胜、纣王自焚",
+      "因自然灾害而崩溃"
+    ],
+    "answer": 2,
+    "answerText": "一战决胜、纣王自焚",
+    "explanation": "③为前1046年牧野之战，周武王一战击溃商军，纣王自焚而死。灭商的是周而非外族，过程也不是禅让，与自然灾害无关。",
+    "difficulty": 2,
+    "tags": [
+      "第4课",
+      "牧野之战"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-04-01_xiazhou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-4-tl04",
+    "type": "choice",
+    "content": "图1中④标注的年份可用于推断西周灭亡的直接原因，即",
+    "options": [
+      "诸侯争霸",
+      "国人暴动",
+      "商鞅变法",
+      "犬戎攻破镐京"
+    ],
+    "answer": 3,
+    "answerText": "犬戎攻破镐京",
+    "explanation": "④为前771年，犬戎攻破镐京、周幽王被杀，西周结束。诸侯争霸在春秋，国人暴动在前841年，商鞅变法在战国，均不对应这一年。",
+    "difficulty": 4,
+    "tags": [
+      "第4课",
+      "西周灭亡"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-04-01_xiazhou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-4-1-q001",
@@ -269,25 +375,27 @@
     "tags": [
       "第4课",
       "夏朝"
-    ]
+    ],
+    "answerText": "夏朝"
   },
   {
     "id": "ls-7a-4-1-q003",
     "type": "choice",
     "content": "西周实行的政治制度中，以血缘关系为纽带的是？",
     "options": [
+      "分封制",
       "禅让制",
       "世袭制",
-      "分封制",
       "郡县制"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "分封制以血缘关系为纽带，周王将土地和人民分封给宗亲和功臣，诸侯必须服从周王调遣。",
     "difficulty": 2,
     "tags": [
       "第4课",
       "分封制"
-    ]
+    ],
+    "answerText": "分封制"
   },
   {
     "id": "ls-7a-4-1-q004",
@@ -295,54 +403,57 @@
     "content": "牧野之战中，周武王击败了哪个朝代的军队？",
     "options": [
       "夏朝",
-      "商朝",
       "东周",
+      "商朝",
       "秦朝"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "公元前1046年，周武王通过牧野之战击败商朝军队，建立西周，定都镐京。",
     "difficulty": 2,
     "tags": [
       "第4课",
       "牧野之战",
       "西周"
-    ]
+    ],
+    "answerText": "商朝"
   },
   {
     "id": "ls-7a-4-1-q005",
     "type": "choice",
     "content": "夏、商、西周三朝灭亡的共同原因是？",
     "options": [
-      "外族入侵",
-      "国君残暴、政治腐败、失去民心",
-      "自然灾害",
-      "诸侯争霸"
+      "外族大规模入侵",
+      "自然灾害频发",
+      "诸侯争夺霸权",
+      "国君残暴、政治腐败、失去民心"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "夏桀、商纣、周幽王都是因为国君残暴、政治腐败、失去民心而导致王朝灭亡。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第4课",
       "王朝更替"
-    ]
+    ],
+    "answerText": "国君残暴、政治腐败、失去民心"
   },
   {
     "id": "ls-7a-5-1-q001",
     "type": "choice",
     "content": "春秋时期诸侯争霸的根本原因是？",
     "options": [
-      "周王室衰微",
       "铁制农具和牛耕出现，生产力提高",
-      "诸侯野心膨胀",
-      "外族入侵"
+      "周王室衰微，控制力下降",
+      "诸侯野心膨胀，争夺土地",
+      "周边外族不断入侵"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "春秋时期变化的根本原因是铁制农具和牛耕的出现，生产力提高，导致诸侯国实力变化，引发争霸战争。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第5课",
       "春秋时期"
-    ]
+    ],
+    "answerText": "铁制农具和牛耕出现，生产力提高"
   },
   {
     "id": "ls-7a-5-1-q003",
@@ -351,34 +462,36 @@
     "options": [
       "齐国",
       "楚国",
-      "秦国",
-      "燕国"
+      "燕国",
+      "秦国"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "战国七雄是齐、楚、秦、燕、赵、魏、韩。秦国位于最西边，这也为其后来统一六国提供了地理优势。",
     "difficulty": 1,
     "tags": [
       "第5课",
       "战国七雄"
-    ]
+    ],
+    "answerText": "秦国"
   },
   {
     "id": "ls-7a-5-1-q004",
     "type": "choice",
     "content": "商鞅变法的性质是？",
     "options": [
-      "奴隶主阶级改革",
       "地主阶级改革（封建性质）",
+      "奴隶主阶级改革",
       "农民阶级改革",
       "贵族阶级改革"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "商鞅变法是地主阶级的改革，具有封建性质，使秦国的综合国力大为增强，为后来统一六国奠定基础。",
     "difficulty": 2,
     "tags": [
       "第5课",
       "商鞅变法"
-    ]
+    ],
+    "answerText": "地主阶级改革（封建性质）"
   },
   {
     "id": "ls-7a-5-1-q005",
@@ -386,36 +499,39 @@
     "content": "都江堰是哪位人物主持修建的？",
     "options": [
       "大禹",
-      "李冰",
       "商鞅",
+      "李冰",
       "管仲"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "都江堰是公元前256年由秦国蜀郡太守李冰主持修建的，兼具防洪、灌溉和水运功能。",
     "difficulty": 1,
     "tags": [
       "第5课",
       "都江堰"
-    ]
+    ],
+    "answerText": "李冰"
   },
   {
     "id": "ls-7-choice-5",
     "type": "choice",
     "content": "百家争鸣出现的根本原因是什么？",
     "options": [
-      "诸侯争霸",
       "铁器牛耕推广，生产力大发展",
-      "文化繁荣",
-      "各国变法"
+      "诸侯争霸，战乱频繁",
+      "文化繁荣，士人活跃",
+      "各国变法，招揽人才"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "百家争鸣的根本原因是铁器牛耕的推广，促进了生产力的大发展，为社会变革和思想繁荣提供了物质基础。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
+      "第7课",
       "百家争鸣",
       "根本原因",
       "铁器牛耕"
-    ]
+    ],
+    "answerText": "铁器牛耕推广，生产力大发展"
   },
   {
     "id": "ls-8-choice-1",
@@ -423,75 +539,175 @@
     "content": "我国已发现的古代文字中年代最早、体系最完整的成熟文字是什么？",
     "options": [
       "金文",
-      "甲骨文",
       "小篆",
+      "甲骨文",
       "隶书"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "甲骨文是商朝时期的文字，已具备汉字的基本结构，是我国已发现的古代文字中年代最早、体系最完整的成熟文字。",
     "difficulty": 1,
     "tags": [
+      "第8课",
       "甲骨文",
       "商朝",
       "文字"
-    ]
+    ],
+    "answerText": "甲骨文"
   },
   {
     "id": "ls-8-choice-4",
     "type": "choice",
     "content": "世界上出土的最重的青铜器之一是哪件？",
     "options": [
-      "四羊方尊",
       "司母戊鼎",
+      "四羊方尊",
       "何尊",
       "毛公鼎"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "司母戊鼎（后母戊鼎）是商朝青铜器的代表作，是世界出土的最重的青铜器之一。",
     "difficulty": 1,
     "tags": [
+      "第8课",
       "司母戊鼎",
       "青铜器",
       "商朝"
-    ]
+    ],
+    "answerText": "司母戊鼎"
   },
   {
     "id": "ls-8-choice-5",
     "type": "choice",
     "content": "《诗经》和楚辞被称为什么？",
     "options": [
-      "我国古典诗歌两大源头",
       "我国最早的诗歌总集",
+      "我国古典诗歌两大源头",
       "先秦文学的代表",
       "儒家经典著作"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "《诗经》和楚辞是我国古典诗歌的两大源头。《诗经》是西周和春秋时期的诗歌，楚辞是战国时期楚国屈原创作的。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
+      "第8课",
       "诗经",
       "楚辞",
       "古典诗歌"
-    ]
+    ],
+    "answerText": "我国古典诗歌两大源头"
+  },
+  {
+    "id": "ls-7a-9-tl01",
+    "type": "choice",
+    "content": "图1中①所示灭韩之后，秦统一战争的进程是",
+    "options": [
+      "十年间依次灭掉其余五国",
+      "随即被楚国击败",
+      "转向经营西域",
+      "与齐国长期对峙"
+    ],
+    "answer": 0,
+    "answerText": "十年间依次灭掉其余五国",
+    "explanation": "①为前230年灭韩，此后秦依次灭赵、魏、楚、燕、齐，至前221年完成统一。秦未被楚击败，也未转向西域或与齐长期对峙。",
+    "difficulty": 2,
+    "tags": [
+      "第9课",
+      "秦灭六国"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-09-01_qintongyi.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-9-tl02",
+    "type": "choice",
+    "content": "图1中②所示统一能够完成的最重要条件是",
+    "options": [
+      "六国主动禅让",
+      "长期战争后秦国力远胜六国",
+      "得到匈奴军事援助",
+      "依靠分封诸侯"
+    ],
+    "answer": 1,
+    "answerText": "长期战争后秦国力远胜六国",
+    "explanation": "②为前221年秦灭六国，商鞅变法后秦实力持续领先是统一的根本条件。六国并未禅让，匈奴被秦打击，秦推行郡县而非分封。",
+    "difficulty": 2,
+    "tags": [
+      "第9课",
+      "秦统一"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-09-01_qintongyi.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-9-tl03",
+    "type": "choice",
+    "content": "图1中③所示工程与②相比，主要目的是",
+    "options": [
+      "加强思想控制",
+      "发展海外贸易",
+      "北御匈奴、巩固边疆",
+      "兴修水利灌溉"
+    ],
+    "answer": 2,
+    "answerText": "北御匈奴、巩固边疆",
+    "explanation": "③为前214年北击匈奴、修万里长城并统一岭南，目的在巩固北方边疆。加强思想控制属④，秦无海外贸易，水利灌溉指都江堰类工程。",
+    "difficulty": 4,
+    "tags": [
+      "第9课",
+      "秦巩固统一"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-09-01_qintongyi.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-9-tl04",
+    "type": "choice",
+    "content": "图1中④所标措施反映出秦朝在文化上",
+    "options": [
+      "鼓励百家争鸣",
+      "大力推广儒学",
+      "发展地方教育",
+      "压制不同思想"
+    ],
+    "answer": 3,
+    "answerText": "压制不同思想",
+    "explanation": "④为前213年焚书坑儒，秦焚毁书籍、坑杀儒生以压制异见。鼓励争鸣、推广儒学、发展教育都与焚书坑儒的实际做法相反。",
+    "difficulty": 3,
+    "tags": [
+      "第9课",
+      "焚书坑儒"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-09-01_qintongyi.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-9-choice-1",
     "type": "choice",
     "content": "秦灭六国的正确顺序是什么？",
     "options": [
-      "韩赵魏楚燕齐",
       "楚赵韩魏燕齐",
       "韩魏赵楚燕齐",
-      "赵韩魏楚燕齐"
+      "赵韩魏楚燕齐",
+      "韩赵魏楚燕齐"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "秦灭六国的顺序是韩、赵、魏、楚、燕、齐，从公元前230年到公元前221年，秦王嬴政陆续灭掉六国。",
     "difficulty": 2,
     "tags": [
+      "第9课",
       "秦灭六国",
       "顺序",
       "统一"
-    ]
+    ],
+    "answerText": "韩赵魏楚燕齐"
   },
   {
     "id": "ls-9-choice-2",
@@ -507,10 +723,12 @@
     "explanation": "秦朝在地方实行郡县制，由中央直接管辖地方，加强了中央集权。",
     "difficulty": 1,
     "tags": [
+      "第9课",
       "郡县制",
       "秦朝",
       "中央集权"
-    ]
+    ],
+    "answerText": "郡县制"
   },
   {
     "id": "ls-9-choice-3",
@@ -519,56 +737,154 @@
     "options": [
       "隶书",
       "楷书",
-      "小篆",
-      "甲骨文"
+      "甲骨文",
+      "小篆"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "秦朝统一文字为小篆，使全国文字有了统一的书写标准，有利于文化的传播和交流。",
     "difficulty": 1,
     "tags": [
+      "第9课",
       "小篆",
       "统一文字",
       "秦朝"
-    ]
+    ],
+    "answerText": "小篆"
   },
   {
     "id": "ls-9-choice-4",
     "type": "choice",
     "content": "秦朝开凿灵渠的主要目的是什么？",
     "options": [
-      "灌溉农田",
-      "运输粮食",
-      "沟通湘江和漓江，连接长江和珠江水系",
-      "防洪排涝"
+      "灌溉农田，发展农业",
+      "运输粮食，供应军队",
+      "沟通湘江漓江，连接长江珠江水系",
+      "防洪排涝，保护村庄"
     ],
     "answer": 2,
     "explanation": "灵渠沟通了湘江和漓江，连接了长江水系和珠江水系，便于秦朝向岭南地区运输兵员和物资。",
     "difficulty": 2,
     "tags": [
+      "第9课",
       "灵渠",
       "湘江",
       "漓江",
       "交通"
-    ]
+    ],
+    "answerText": "沟通湘江漓江，连接长江珠江水系"
   },
   {
     "id": "ls-9-choice-5",
     "type": "choice",
     "content": "秦朝的三公九卿制中，负责监察事务的是哪个官职？",
     "options": [
+      "御史大夫",
       "丞相",
       "太尉",
-      "御史大夫",
       "郡守"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "秦朝三公九卿制中，丞相负责行政，太尉负责军事，御史大夫负责监察。",
     "difficulty": 2,
     "tags": [
+      "第9课",
       "三公九卿",
       "御史大夫",
       "监察"
-    ]
+    ],
+    "answerText": "御史大夫"
+  },
+  {
+    "id": "ls-10-tl01",
+    "type": "choice",
+    "content": "图1中①所指的209年，领导起义的是",
+    "options": [
+      "陈胜、吴广",
+      "刘邦、项羽",
+      "张角",
+      "黄巢"
+    ],
+    "answer": 0,
+    "answerText": "陈胜、吴广",
+    "explanation": "图1中①位于209年节点，陈胜、吴广在大泽乡发动起义，这是中国历史上第一次大规模农民起义。",
+    "difficulty": 2,
+    "tags": [
+      "第10课",
+      "大泽乡起义"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-10-01_qinmo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-10-tl02",
+    "type": "choice",
+    "content": "图1中②所指的207年，在巨鹿之战中大败秦军主力的是",
+    "options": [
+      "陈胜",
+      "项羽",
+      "刘邦",
+      "章邯"
+    ],
+    "answer": 1,
+    "answerText": "项羽",
+    "explanation": "图1中②位于207年节点，项羽在巨鹿之战中破釜沉舟，击败秦军主力，秦朝统治摇摇欲坠。",
+    "difficulty": 2,
+    "tags": [
+      "第10课",
+      "巨鹿之战"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-10-01_qinmo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-10-tl03",
+    "type": "choice",
+    "content": "图1中③所指的年份，秦朝灭亡的直接原因是",
+    "options": [
+      "巨鹿之战后秦军主力被歼",
+      "项羽攻入咸阳",
+      "刘邦率军攻入咸阳",
+      "陈胜建立政权"
+    ],
+    "answer": 2,
+    "answerText": "刘邦率军攻入咸阳",
+    "explanation": "图1中③对应秦朝灭亡的节点，刘邦率军进逼咸阳，秦朝统治者投降，秦朝由此灭亡。",
+    "difficulty": 3,
+    "tags": [
+      "第10课",
+      "秦朝灭亡"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-10-01_qinmo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-10-tl04",
+    "type": "choice",
+    "content": "图1中④所指的202年建立西汉的是",
+    "options": [
+      "陈胜",
+      "项羽",
+      "刘秀",
+      "刘邦"
+    ],
+    "answer": 3,
+    "answerText": "刘邦",
+    "explanation": "图1中④位于202年节点，刘邦战胜项羽后称帝，建立汉朝，定都长安，史称西汉。",
+    "difficulty": 2,
+    "tags": [
+      "第10课",
+      "西汉建立"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-10-01_qinmo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-10-choice-1",
@@ -576,18 +892,20 @@
     "content": "中国历史上第一次农民大起义是什么？",
     "options": [
       "黄巾起义",
-      "陈胜吴广起义",
       "项羽刘邦起义",
+      "陈胜吴广起义",
       "李自成起义"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "公元前209年，陈胜、吴广在大泽乡发动起义，这是中国历史上第一次农民大起义。",
     "difficulty": 1,
     "tags": [
+      "第10课",
       "陈胜吴广",
       "大泽乡起义",
       "第一次农民起义"
-    ]
+    ],
+    "answerText": "陈胜吴广起义"
   },
   {
     "id": "ls-10-choice-2",
@@ -595,55 +913,61 @@
     "content": "陈胜吴广起义的直接原因是什么？",
     "options": [
       "秦朝赋税沉重",
-      "遇雨误期，按律当斩",
       "秦二世残暴统治",
-      "焚书坑儒"
+      "焚书坑儒",
+      "遇雨误期，按律当斩"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "陈胜吴广起义的直接原因是戍边途中遇雨误期，按秦律当被处斩。根本原因是秦的暴政。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
+      "第10课",
       "大泽乡起义",
       "直接原因",
       "遇雨误期"
-    ]
+    ],
+    "answerText": "遇雨误期，按律当斩"
   },
   {
     "id": "ls-10-choice-4",
     "type": "choice",
     "content": "秦朝灭亡于哪一年？",
     "options": [
+      "公元前207年",
       "公元前221年",
       "公元前209年",
-      "公元前207年",
       "公元前206年"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "公元前207年，秦朝灭亡。刘邦率军直抵咸阳，秦朝统治者投降，秦朝灭亡。",
     "difficulty": 2,
     "tags": [
+      "第10课",
       "秦朝灭亡",
       "公元前207年"
-    ]
+    ],
+    "answerText": "公元前207年"
   },
   {
     "id": "ls-10-choice-5",
     "type": "choice",
     "content": "对秦始皇的评价，正确的是？",
     "options": [
-      "功大于过",
       "过大于功",
+      "功大于过",
       "有功无过",
       "有过无功"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "秦始皇功大于过。功：统一六国，建立中央集权制度，统一货币、度量衡、文字，修筑长城和灵渠。过：焚书坑儒，实行暴政，劳民伤财。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
+      "第10课",
       "秦始皇",
       "评价",
       "功过"
-    ]
+    ],
+    "answerText": "功大于过"
   },
   {
     "id": "ls-11-choice-1",
@@ -651,18 +975,20 @@
     "content": "楚汉之争中，最终获胜并建立西汉的是谁？",
     "options": [
       "项羽",
-      "刘邦",
       "韩信",
+      "刘邦",
       "张良"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "楚汉之争中，刘邦在垓下决战中击败项羽，于公元前202年建立西汉，定都长安。",
     "difficulty": 1,
     "tags": [
+      "第11课",
       "刘邦",
       "西汉",
       "楚汉之争"
-    ]
+    ],
+    "answerText": "刘邦"
   },
   {
     "id": "ls-11-choice-2",
@@ -678,10 +1004,12 @@
     "explanation": "汉高祖实行休养生息政策，采取轻徭薄赋的措施，田租定为十五税一，减轻了农民的负担。",
     "difficulty": 2,
     "tags": [
+      "第11课",
       "汉高祖",
       "休养生息",
       "十五税一"
-    ]
+    ],
+    "answerText": "十五税一"
   },
   {
     "id": "ls-11-choice-5",
@@ -690,17 +1018,19 @@
     "options": [
       "公元前206年",
       "公元前209年",
-      "公元前202年",
-      "公元前207年"
+      "公元前207年",
+      "公元前202年"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "公元前202年，刘邦建立西汉，定都长安。刘邦就是汉高祖。",
     "difficulty": 1,
     "tags": [
+      "第11课",
       "西汉建立",
       "公元前202年",
       "刘邦"
-    ]
+    ],
+    "answerText": "公元前202年"
   },
   {
     "id": "ls-7a-12-q001",
@@ -708,37 +1038,39 @@
     "content": "汉武帝为削弱诸侯王势力，采纳了谁的建议颁布推恩令？",
     "options": [
       "李斯",
-      "主父偃",
       "董仲舒",
+      "主父偃",
       "张骞"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "汉武帝采纳主父偃的建议颁布推恩令，规定诸侯王可以将封地分给子弟建立侯国，由皇帝制定侯国名号。",
     "difficulty": 1,
     "tags": [
       "第12课",
       "汉武帝",
       "推恩令"
-    ]
+    ],
+    "answerText": "主父偃"
   },
   {
     "id": "ls-7a-12-q002",
     "type": "choice",
     "content": "汉武帝在思想方面采取了什么措施？",
     "options": [
-      "焚书坑儒",
       "尊崇儒术",
+      "焚书坑儒",
       "无为而治",
       "兼爱非攻"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "汉武帝接受董仲舒的建议，把儒家学说立为正统思想，使儒家忠君守礼的思想成为大一统政权的精神支柱。",
     "difficulty": 1,
     "tags": [
       "第12课",
       "汉武帝",
       "尊崇儒术"
-    ]
+    ],
+    "answerText": "尊崇儒术"
   },
   {
     "id": "ls-7a-12-q003",
@@ -746,18 +1078,19 @@
     "content": "汉武帝将铸币权收归中央，统一铸造的货币是？",
     "options": [
       "刀币",
-      "布币",
       "五铢钱",
+      "布币",
       "圆形方孔半两钱"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "汉武帝把铸币权收归中央，统一铸造五铢钱，改变了以往币制混乱的状况。",
     "difficulty": 2,
     "tags": [
       "第12课",
       "汉武帝",
       "五铢钱"
-    ]
+    ],
+    "answerText": "五铢钱"
   },
   {
     "id": "ls-7a-12-q004",
@@ -776,7 +1109,8 @@
       "第12课",
       "汉武帝",
       "刺史制度"
-    ]
+    ],
+    "answerText": "刺史制度"
   },
   {
     "id": "ls-7a-12-q005",
@@ -784,36 +1118,130 @@
     "content": "公元前119年，汉武帝派谁北击匈奴？",
     "options": [
       "蒙恬",
-      "卫青和霍去病",
       "张骞",
-      "李广"
+      "李广",
+      "卫青和霍去病"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "公元前119年，汉武帝派卫青、霍去病北击匈奴，经过漠北战役的沉重打击，匈奴再也无力与西汉对抗。",
     "difficulty": 2,
     "tags": [
       "第12课",
       "汉武帝",
       "漠北战役"
-    ]
+    ],
+    "answerText": "卫青和霍去病"
+  },
+  {
+    "id": "ls-7a-13-tl01",
+    "type": "choice",
+    "content": "图1中①所指的25年建立东汉的是",
+    "options": [
+      "刘秀",
+      "刘邦",
+      "刘备",
+      "刘彻"
+    ],
+    "answer": 0,
+    "answerText": "刘秀",
+    "explanation": "图1中①位于25年节点，刘秀称帝，定都洛阳，建立东汉，他就是汉光武帝。",
+    "difficulty": 2,
+    "tags": [
+      "第13课",
+      "东汉建立"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-13-01_donghan.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-13-tl02",
+    "type": "choice",
+    "content": "图1中②所指的184年爆发的起义是",
+    "options": [
+      "大泽乡起义",
+      "黄巾起义",
+      "绿林起义",
+      "赤眉起义"
+    ],
+    "answer": 1,
+    "answerText": "黄巾起义",
+    "explanation": "图1中②位于184年节点，张角领导黄巾起义，沉重打击了东汉的统治。",
+    "difficulty": 2,
+    "tags": [
+      "第13课",
+      "黄巾起义"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-13-01_donghan.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-13-tl03",
+    "type": "choice",
+    "content": "图1中③所指的189年率军进入洛阳的是",
+    "options": [
+      "张角",
+      "袁绍",
+      "董卓",
+      "曹操"
+    ],
+    "answer": 2,
+    "answerText": "董卓",
+    "explanation": "图1中③位于189年节点，董卓率军进入洛阳，控制朝政，东汉陷入军阀混战局面。",
+    "difficulty": 2,
+    "tags": [
+      "第13课",
+      "董卓专权"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-13-01_donghan.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-13-tl04",
+    "type": "choice",
+    "content": "图1中④所指的220年，东汉灭亡的标志是",
+    "options": [
+      "刘备称帝",
+      "孙权称帝",
+      "司马炎代魏",
+      "曹丕废汉献帝"
+    ],
+    "answer": 3,
+    "answerText": "曹丕废汉献帝",
+    "explanation": "图1中④位于220年节点，曹丕废掉汉献帝，自立为帝，国号魏，东汉至此灭亡。",
+    "difficulty": 3,
+    "tags": [
+      "第13课",
+      "东汉灭亡"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-13-01_donghan.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-13-q001",
     "type": "choice",
     "content": "东汉的建立者和建立时间是？",
     "options": [
-      "刘邦，公元前202年",
       "刘秀，公元25年",
+      "刘邦，公元前202年",
       "王莽，公元9年",
       "刘备，公元221年"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "公元25年，刘秀称帝，定都洛阳，史称东汉，刘秀就是光武帝。",
     "difficulty": 1,
     "tags": [
       "第13课",
       "东汉建立"
-    ]
+    ],
+    "answerText": "刘秀，公元25年"
   },
   {
     "id": "ls-7a-13-q002",
@@ -831,7 +1259,8 @@
     "tags": [
       "第13课",
       "水排"
-    ]
+    ],
+    "answerText": "水排"
   },
   {
     "id": "ls-7a-13-q003",
@@ -839,35 +1268,37 @@
     "content": "黄巾起义的领导者和口号是？",
     "options": [
       "陈胜吴广，王侯将相宁有种乎",
-      "张角，苍天已死黄天当立",
       "黄巢，天补平均",
-      "李自成，均田免赋"
+      "李自成，均田免赋",
+      "张角，苍天已死黄天当立"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "184年，张角创立太平道，发动起义，口号是苍天已死，黄天当立，岁在甲子，天下大吉。",
     "difficulty": 2,
     "tags": [
       "第13课",
       "黄巾起义"
-    ]
+    ],
+    "answerText": "张角，苍天已死黄天当立"
   },
   {
     "id": "ls-7a-13-q004",
     "type": "choice",
     "content": "东汉中后期政治局面出现的现象是？",
     "options": [
-      "藩镇割据",
       "外戚与宦官交替专权",
+      "藩镇割据",
       "八王之乱",
       "七国之乱"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "东汉中期后出现了外戚与宦官交替专权现象，导致政治腐朽不堪。",
     "difficulty": 2,
     "tags": [
       "第13课",
       "东汉政治"
-    ]
+    ],
+    "answerText": "外戚与宦官交替专权"
   },
   {
     "id": "ls-7a-13-q005",
@@ -885,25 +1316,119 @@
     "tags": [
       "第13课",
       "光武中兴"
-    ]
+    ],
+    "answerText": "实行盐铁专卖"
+  },
+  {
+    "id": "ls-7a-14-tl01",
+    "type": "choice",
+    "content": "按图1的时间顺序，①所示出使之后西汉才得以",
+    "options": [
+      "了解西域并逐步与西域通使",
+      "立即设置西域都护",
+      "彻底灭掉匈奴",
+      "把都城迁到长安"
+    ],
+    "answer": 0,
+    "answerText": "了解西域并逐步与西域通使",
+    "explanation": "①为前138年张骞首次出使，归来后汉朝才掌握西域情况并逐步通使。西域都护设于前60年，匈奴未被彻底灭掉，长安本已是都城。",
+    "difficulty": 2,
+    "tags": [
+      "第14课",
+      "张骞出使"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-14-01_sichou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-14-tl02",
+    "type": "choice",
+    "content": "图1中②所示张骞再次出使后，西汉与西域关系的变化是",
+    "options": [
+      "双方断绝往来",
+      "开始正式交往、使者往来不断",
+      "西域被并入郡县",
+      "匈奴重新控制西域"
+    ],
+    "answer": 1,
+    "answerText": "开始正式交往、使者往来不断",
+    "explanation": "②为前119年张骞第二次出使，此后汉与西域各国使者往来频繁。双方并未断交，西域尚未设郡县，匈奴对西域的控制也被削弱。",
+    "difficulty": 2,
+    "tags": [
+      "第14课",
+      "丝绸之路"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-14-01_sichou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-14-tl03",
+    "type": "choice",
+    "content": "图1中③所示机构与②相比，说明",
+    "options": [
+      "西域仍是敌国",
+      "汉朝仅派使者往来",
+      "中央对西域实行直接管辖",
+      "西域已经独立建国"
+    ],
+    "answer": 2,
+    "answerText": "中央对西域实行直接管辖",
+    "explanation": "③为前60年西汉设西域都护，西域正式归属中央政权管辖。西域不是敌国或独立政权，也不只是派使者往来。",
+    "difficulty": 4,
+    "tags": [
+      "第14课",
+      "西域都护"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-14-01_sichou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-14-tl04",
+    "type": "choice",
+    "content": "图1中④所示人物经营西域的主要成果是",
+    "options": [
+      "开辟通往美洲的新航路",
+      "建立统一的唐朝",
+      "把都城迁往洛阳",
+      "重新打通汉与西域的联系"
+    ],
+    "answer": 3,
+    "answerText": "重新打通汉与西域的联系",
+    "explanation": "④为73年班超出使西域，他重新打通并巩固了东汉与西域的联系。新航路、唐朝、迁都洛阳都与班超无关。",
+    "difficulty": 2,
+    "tags": [
+      "第14课",
+      "班超经营西域"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-14-01_sichou.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-14-q001",
     "type": "choice",
     "content": "张骞第一次出使西域的目的是？",
     "options": [
-      "加强与西域的联系",
       "联络大月氏夹击匈奴",
+      "加强与西域的联系",
       "开辟丝绸之路",
       "设置西域都护"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "张骞第一次出使西域的目的是联络大月氏夹击匈奴。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
       "第14课",
       "张骞出使西域"
-    ]
+    ],
+    "answerText": "联络大月氏夹击匈奴"
   },
   {
     "id": "ls-7a-14-q002",
@@ -917,29 +1442,31 @@
     ],
     "answer": 2,
     "explanation": "公元前60年，西汉设置西域都护，标志着西域正式归属中央政权。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第14课",
       "西域都护"
-    ]
+    ],
+    "answerText": "设置西域都护"
   },
   {
     "id": "ls-7a-14-q003",
     "type": "choice",
     "content": "陆上丝绸之路的起点是？",
     "options": [
-      "洛阳",
       "长安",
+      "洛阳",
       "咸阳",
       "开封"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "陆上丝绸之路从长安出发，经河西走廊、西域，通往中亚、西亚和欧洲。",
     "difficulty": 1,
     "tags": [
       "第14课",
       "丝绸之路"
-    ]
+    ],
+    "answerText": "长安"
   },
   {
     "id": "ls-7a-14-q004",
@@ -947,17 +1474,18 @@
     "content": "张骞第一次出使西域的时间是？",
     "options": [
       "公元前119年",
-      "公元前138年",
       "公元前60年",
-      "公元前206年"
+      "公元前206年",
+      "公元前138年"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "张骞第一次出使西域是在公元前138年。",
     "difficulty": 1,
     "tags": [
       "第14课",
       "张骞出使西域"
-    ]
+    ],
+    "answerText": "公元前138年"
   },
   {
     "id": "ls-7a-14-q005",
@@ -965,17 +1493,18 @@
     "content": "东汉时期派谁出使西域，使西域各国重新与汉朝建立联系？",
     "options": [
       "张骞",
-      "卫青",
       "班超",
+      "卫青",
       "甘英"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "东汉73年派班超出使西域，使西域各国重新与汉朝建立联系。",
     "difficulty": 2,
     "tags": [
       "第14课",
       "班超出使西域"
-    ]
+    ],
+    "answerText": "班超"
   },
   {
     "id": "ls-7a-15-q001",
@@ -993,25 +1522,27 @@
     "tags": [
       "第15课",
       "造纸术"
-    ]
+    ],
+    "answerText": "蔡伦"
   },
   {
     "id": "ls-7a-15-q002",
     "type": "choice",
     "content": "被后世尊为医圣的是？",
     "options": [
+      "张仲景",
       "华佗",
       "扁鹊",
-      "张仲景",
       "李时珍"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "张仲景写成《伤寒杂病论》，发展了治未病思想，被后世尊为医圣。",
     "difficulty": 1,
     "tags": [
       "第15课",
       "张仲景"
-    ]
+    ],
+    "answerText": "张仲景"
   },
   {
     "id": "ls-7a-15-q003",
@@ -1019,17 +1550,18 @@
     "content": "华佗发明的麻醉药剂是？",
     "options": [
       "金疮药",
-      "麻沸散",
       "五禽戏",
-      "伤寒杂病论"
+      "伤寒杂病论",
+      "麻沸散"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "华佗发明了麻沸散，是世界上最早的麻醉药剂。",
     "difficulty": 1,
     "tags": [
       "第15课",
       "华佗"
-    ]
+    ],
+    "answerText": "麻沸散"
   },
   {
     "id": "ls-7a-15-q004",
@@ -1037,53 +1569,148 @@
     "content": "我国第一部纪传体通史是？",
     "options": [
       "《汉书》",
-      "《史记》",
       "《春秋》",
+      "《史记》",
       "《资治通鉴》"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "《史记》是司马迁所著，记载了从黄帝到汉武帝时期的史事，是我国第一部纪传体通史。",
     "difficulty": 2,
     "tags": [
       "第15课",
       "史记"
-    ]
+    ],
+    "answerText": "《史记》"
   },
   {
     "id": "ls-7a-15-q005",
     "type": "choice",
     "content": "中国最早的佛教寺院之一是？",
     "options": [
-      "少林寺",
       "白马寺",
+      "少林寺",
       "灵隐寺",
       "法门寺"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "河南洛阳白马寺是中国最早的佛教寺院之一。",
     "difficulty": 2,
     "tags": [
       "第15课",
       "佛教"
-    ]
+    ],
+    "answerText": "白马寺"
+  },
+  {
+    "id": "ls-7a-16-tl01",
+    "type": "choice",
+    "content": "图1中①所指的200年，交战双方是",
+    "options": [
+      "曹操与袁绍",
+      "曹操与孙权",
+      "刘备与孙权",
+      "前秦与东晋"
+    ],
+    "answer": 0,
+    "answerText": "曹操与袁绍",
+    "explanation": "图1中①位于200年节点，曹操在官渡之战中以少胜多击败袁绍，为统一北方奠定基础。",
+    "difficulty": 2,
+    "tags": [
+      "第16课",
+      "官渡之战"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-16-01_sanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-16-tl02",
+    "type": "choice",
+    "content": "图1中②所指的208年，赤壁之战的历史影响是",
+    "options": [
+      "完成北方统一",
+      "奠定三国鼎立基础",
+      "导致西晋建立",
+      "促使蜀汉灭亡"
+    ],
+    "answer": 1,
+    "answerText": "奠定三国鼎立基础",
+    "explanation": "图1中②位于208年节点，孙刘联军在赤壁击败曹操，为后来三国鼎立局面的形成奠定基础。",
+    "difficulty": 2,
+    "tags": [
+      "第16课",
+      "赤壁之战"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-16-01_sanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-16-tl03",
+    "type": "choice",
+    "content": "图1中③所指的221年称帝建立蜀汉的是",
+    "options": [
+      "曹丕",
+      "孙权",
+      "刘备",
+      "刘璋"
+    ],
+    "answer": 2,
+    "answerText": "刘备",
+    "explanation": "图1中③位于221年节点，刘备在成都称帝，国号汉，史称蜀汉。",
+    "difficulty": 2,
+    "tags": [
+      "第16课",
+      "蜀汉建立"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-16-01_sanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-16-tl04",
+    "type": "choice",
+    "content": "图1中④所指的266年取代魏国建立西晋的是",
+    "options": [
+      "曹丕",
+      "孙权",
+      "司马昭",
+      "司马炎"
+    ],
+    "answer": 3,
+    "answerText": "司马炎",
+    "explanation": "图1中④位于266年节点，司马炎夺取魏国政权，建立西晋，他就是晋武帝。",
+    "difficulty": 2,
+    "tags": [
+      "第16课",
+      "西晋建立"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-16-01_sanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-16-q001",
     "type": "choice",
     "content": "官渡之战的交战双方和结果分别是？",
     "options": [
-      "曹操vs袁绍，曹操胜",
       "曹操vs孙刘联军，曹操败",
+      "曹操vs袁绍，曹操胜",
       "袁绍vs孙权，袁绍胜",
       "刘备vs曹操，刘备胜"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "200年官渡之战，曹操以少胜多击败袁绍，为统一北方打下基础。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
       "第16课",
       "官渡之战"
-    ]
+    ],
+    "answerText": "曹操vs袁绍，曹操胜"
   },
   {
     "id": "ls-7a-16-q002",
@@ -1091,35 +1718,37 @@
     "content": "赤壁之战中孙刘联军采用的战术特点是？",
     "options": [
       "围魏救赵",
-      "以少胜多",
       "声东击西",
+      "以少胜多",
       "诱敌深入"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "208年赤壁之战，孙刘联军以少胜多击败曹操，为三国鼎立局面的形成奠定了基础。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第16课",
       "赤壁之战"
-    ]
+    ],
+    "answerText": "以少胜多"
   },
   {
     "id": "ls-7a-16-q003",
     "type": "choice",
     "content": "三国鼎立局面最终形成的标志是？",
     "options": [
+      "吴国建立",
       "魏国建立",
       "蜀国建立",
-      "吴国建立",
       "西晋统一"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "229年孙权称帝建立吴国，标志着三国鼎立局面的最终形成。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第16课",
       "三国鼎立"
-    ]
+    ],
+    "answerText": "吴国建立"
   },
   {
     "id": "ls-7a-16-q004",
@@ -1137,43 +1766,138 @@
     "tags": [
       "第16课",
       "吴国"
-    ]
+    ],
+    "answerText": "吴"
   },
   {
     "id": "ls-7a-16-q005",
     "type": "choice",
     "content": "曹操属于哪个历史时期的人物？",
     "options": [
-      "东汉末期",
       "三国时期",
       "西晋时期",
-      "春秋时期"
+      "春秋时期",
+      "东汉末期"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "曹操属于东汉末期人物，他虽然奠定了曹魏的基础，但终其一生未称帝。",
     "difficulty": 2,
     "tags": [
       "第16课",
       "曹操"
-    ]
+    ],
+    "answerText": "东汉末期"
+  },
+  {
+    "id": "ls-7a-17-tl01",
+    "type": "choice",
+    "content": "按图1的时间顺序，①所示西晋建立后完成统一的步骤是",
+    "options": [
+      "魏先灭蜀，晋于280年灭吴",
+      "晋先灭吴，再灭蜀",
+      "西晋始终未能灭蜀",
+      "统一后立即迁都建康"
+    ],
+    "answer": 0,
+    "answerText": "魏先灭蜀，晋于280年灭吴",
+    "explanation": "①为266年司马炎建晋，此前263年魏已灭蜀，280年晋灭吴完成统一。灭吴与灭蜀的先后不可颠倒，西晋都城在洛阳而非建康。",
+    "difficulty": 2,
+    "tags": [
+      "第17课",
+      "西晋统一"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-17-01_xijin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-17-tl02",
+    "type": "choice",
+    "content": "图1中②所示统一局面很快结束，根本原因是",
+    "options": [
+      "北方外族突然入侵",
+      "八王之乱耗竭国力、内迁各族起兵",
+      "江南开发失败",
+      "废除郡县制"
+    ],
+    "answer": 1,
+    "answerText": "八王之乱耗竭国力、内迁各族起兵",
+    "explanation": "②为280年西晋灭吴统一，但八王之乱使国力枯竭，内迁各族趁机起兵，统一仅维持三十余年。外族并非突然入侵，与江南开发、郡县制无关。",
+    "difficulty": 2,
+    "tags": [
+      "第17课",
+      "八王之乱"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-17-01_xijin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-17-tl03",
+    "type": "choice",
+    "content": "图1中③所示内乱与②相比，最大特点是",
+    "options": [
+      "由外族入侵引起",
+      "发生在统一之前",
+      "宗室诸王争夺中央权力",
+      "直接导致西晋建立"
+    ],
+    "answer": 2,
+    "answerText": "宗室诸王争夺中央权力",
+    "explanation": "③为291年八王之乱，是西晋宗室诸王为争夺中央权力而混战。它由内乱而非外族入侵引起，发生在统一之后，更不导致西晋建立。",
+    "difficulty": 2,
+    "tags": [
+      "第17课",
+      "八王之乱"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-17-01_xijin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-17-tl04",
+    "type": "choice",
+    "content": "从图1中④的年份与标注可推断西晋灭亡的直接原因是",
+    "options": [
+      "大规模农民起义",
+      "江南士族叛乱",
+      "隋军南下灭晋",
+      "北方各族内迁后起兵反晋"
+    ],
+    "answer": 3,
+    "answerText": "北方各族内迁后起兵反晋",
+    "explanation": "④为316年匈奴等内迁各族起兵攻破长安，西晋灭亡。西晋亡于内迁各族而非农民起义或江南叛乱，隋军南下更在其后两百余年。",
+    "difficulty": 4,
+    "tags": [
+      "第17课",
+      "西晋灭亡"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-17-01_xijin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-17-q001",
     "type": "choice",
     "content": "西晋统一全国的时间是？",
     "options": [
+      "280年",
       "263年",
       "266年",
-      "280年",
       "316年"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "280年晋灭吴，统一全国。316年内迁匈奴人灭西晋。",
     "difficulty": 1,
     "tags": [
       "第17课",
       "西晋统一"
-    ]
+    ],
+    "answerText": "280年"
   },
   {
     "id": "ls-7a-17-q002",
@@ -1187,29 +1911,31 @@
     ],
     "answer": 1,
     "explanation": "八王之乱的目的是争夺中央政权。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
       "第17课",
       "八王之乱"
-    ]
+    ],
+    "answerText": "争夺中央政权"
   },
   {
     "id": "ls-7a-17-q003",
     "type": "choice",
     "content": "西晋迅速衰亡的原因不包括？",
     "options": [
+      "农民起义",
       "统治集团奢侈腐化",
       "八王之乱",
-      "农民起义",
       "残酷剥削压迫导致少数民族反抗"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "西晋衰亡原因：统治集团奢侈腐化、八王之乱削弱国力、残酷剥削压迫导致少数民族反抗。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第17课",
       "西晋衰亡"
-    ]
+    ],
+    "answerText": "农民起义"
   },
   {
     "id": "ls-7a-17-q004",
@@ -1217,17 +1943,18 @@
     "content": "八王之乱造成了什么严重后果？",
     "options": [
       "统一全国",
-      "第一次大规模人口迁徙",
       "经济繁荣",
-      "文化发展"
+      "文化发展",
+      "第一次大规模人口迁徙"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "八王之乱给北方社会造成巨大灾难，出现了我国古代历史上第一次大规模的人口迁徙。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第17课",
       "八王之乱"
-    ]
+    ],
+    "answerText": "第一次大规模人口迁徙"
   },
   {
     "id": "ls-7a-17-q005",
@@ -1235,53 +1962,148 @@
     "content": "西晋的建立者是谁？",
     "options": [
       "司马懿",
-      "司马昭",
       "司马炎",
+      "司马昭",
       "司马睿"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "266年司马炎废魏帝建立晋朝，史称西晋，司马炎即晋武帝。",
     "difficulty": 1,
     "tags": [
       "第17课",
       "西晋建立"
-    ]
+    ],
+    "answerText": "司马炎"
+  },
+  {
+    "id": "ls-7a-18-tl01",
+    "type": "choice",
+    "content": "图1中①所示东晋建立时，北方正处于",
+    "options": [
+      "十六国分裂割据",
+      "统一安定局面",
+      "南北朝对峙",
+      "唐朝鼎盛时期"
+    ],
+    "answer": 0,
+    "answerText": "十六国分裂割据",
+    "explanation": "①为317年司马睿建东晋，此时北方正陷于十六国分裂割据。北方并未统一，南北朝对峙尚未开始，唐朝更在其后。",
+    "difficulty": 2,
+    "tags": [
+      "第18课",
+      "东晋建立"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-18-01_dongjin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-18-tl02",
+    "type": "choice",
+    "content": "图1中②所示战役中东晋以少胜多，主要原因是",
+    "options": [
+      "东晋兵力远多于前秦",
+      "前秦内部民族矛盾尖锐、军心不稳",
+      "得到北魏军队支援",
+      "使用了火药武器"
+    ],
+    "answer": 1,
+    "answerText": "前秦内部民族矛盾尖锐、军心不稳",
+    "explanation": "②为383年淝水之战，前秦虽兵多但民族矛盾尖锐、军心不稳，被东晋击败。东晋兵力处于劣势，北魏尚未建立，火药远未用于战争。",
+    "difficulty": 2,
+    "tags": [
+      "第18课",
+      "淝水之战"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-18-01_dongjin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-18-tl03",
+    "type": "choice",
+    "content": "图1中③所示政权与①相比，突出特点是",
+    "options": [
+      "由外族入侵建立",
+      "因农民起义而崩溃",
+      "权臣受禅代晋、南朝开始",
+      "由北方政权册封"
+    ],
+    "answer": 2,
+    "answerText": "权臣受禅代晋、南朝开始",
+    "explanation": "③为420年刘裕受禅代晋建宋，南朝由此开始。它不是外族入侵或农民起义的结果，也不是北方政权册封。",
+    "difficulty": 2,
+    "tags": [
+      "第18课",
+      "南朝更替"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-18-01_dongjin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-18-tl04",
+    "type": "choice",
+    "content": "图1中④所示南朝末代政权建立，据此可推断南朝政权更替的特点是",
+    "options": [
+      "长期稳定统一",
+      "均由北朝册封",
+      "与北朝始终和平共处",
+      "更迭频繁且均都建康"
+    ],
+    "answer": 3,
+    "answerText": "更迭频繁且均都建康",
+    "explanation": "④为557年陈霸先建陈，上承宋、齐、梁，四朝相继更替、时间短促且都以建康为都。南朝并不长期稳定，也未受北朝册封或始终与北朝和平共处。",
+    "difficulty": 4,
+    "tags": [
+      "第18课",
+      "南朝"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-18-01_dongjin.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-18-q001",
     "type": "choice",
     "content": "江南地区开发的最主要原因是？",
     "options": [
-      "自然条件优越",
       "北方人的南迁",
+      "自然条件优越",
       "统治者重视",
       "南方社会安定"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "北方人的南迁，给江南地区输送了大量的劳动力，也带来了中原先进的生产工具和生产技术，是最主要的原因。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第18课",
       "江南开发"
-    ]
+    ],
+    "answerText": "北方人的南迁"
   },
   {
     "id": "ls-7a-18-q002",
     "type": "choice",
     "content": "南朝时期的经济中心和大都会是？",
     "options": [
-      "建康",
       "洛阳",
       "长安",
+      "建康",
       "成都"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "建康是南朝经济的中心和大都会。",
     "difficulty": 1,
     "tags": [
       "第18课",
       "建康"
-    ]
+    ],
+    "answerText": "建康"
   },
   {
     "id": "ls-7a-18-q003",
@@ -1289,35 +2111,37 @@
     "content": "江南地区开发的影响是？",
     "options": [
       "促进了北方经济发展",
-      "为经济重心南移奠定了基础",
       "导致了南北分裂",
-      "促进了民族交融"
+      "促进了民族交融",
+      "为经济重心南移奠定了基础"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "江南地区的开发促进了南方经济的发展，为经济重心的南移奠定了基础。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第18课",
       "江南开发"
-    ]
+    ],
+    "answerText": "为经济重心南移奠定了基础"
   },
   {
     "id": "ls-7a-18-q004",
     "type": "choice",
     "content": "江南地区农业发展的表现不包括？",
     "options": [
+      "发明了曲辕犁",
       "耕地面积增加",
       "兴修水利工程",
-      "发明了曲辕犁",
       "水稻产量提高"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "曲辕犁是唐朝发明的。江南农业发展表现为耕地增加、水利工程、技术改进、双季稻等。",
     "difficulty": 2,
     "tags": [
       "第18课",
       "江南农业"
-    ]
+    ],
+    "answerText": "发明了曲辕犁"
   },
   {
     "id": "ls-7a-18-q005",
@@ -1325,17 +2149,110 @@
     "content": "下列哪项不是江南开发的原因？",
     "options": [
       "自然条件优越",
-      "北方人南迁",
       "铁制农具普及",
+      "北方人南迁",
       "南方社会比较安定"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "铁制农具普及不是江南开发的特殊原因。主要原因包括自然条件优越、南方安定、北人南迁、统治者重视等。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第18课",
       "江南开发原因"
-    ]
+    ],
+    "answerText": "铁制农具普及"
+  },
+  {
+    "id": "ls-7a-19-tl01",
+    "type": "choice",
+    "content": "图1中①所指的383年节点发生的事件是",
+    "options": [
+      "淝水之战",
+      "赤壁之战",
+      "官渡之战",
+      "巨鹿之战"
+    ],
+    "answer": 0,
+    "answerText": "淝水之战",
+    "explanation": "图1中①位于383年节点，该年东晋在淝水之战中以少胜多击败前秦，前秦随后走向衰败。",
+    "difficulty": 2,
+    "tags": [
+      "第19课",
+      "淝水之战"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-19-01_beiwei.png",
+    "figureNo": "图1",
+    "imageWidth": 1200,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-19-tl02",
+    "type": "choice",
+    "content": "图1中②所指的439年，北魏完成的是",
+    "options": [
+      "统一全国",
+      "统一北方",
+      "迁都洛阳",
+      "分裂为东西魏"
+    ],
+    "answer": 1,
+    "answerText": "统一北方",
+    "explanation": "图1中②位于439年节点，北魏在这一年统一北方，结束了十六国以来的分裂局面。",
+    "difficulty": 2,
+    "tags": [
+      "第19课",
+      "北魏统一"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-19-01_beiwei.png",
+    "figureNo": "图1",
+    "imageWidth": 1200,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-19-tl03",
+    "type": "choice",
+    "content": "图1中③所指的494年，孝文帝采取的措施是",
+    "options": [
+      "统一北方",
+      "灭北齐",
+      "迁都洛阳",
+      "代北周"
+    ],
+    "answer": 2,
+    "answerText": "迁都洛阳",
+    "explanation": "图1中③位于494年节点，孝文帝把都城从平城迁到洛阳，用以推动北方民族的交融。",
+    "difficulty": 2,
+    "tags": [
+      "第19课",
+      "孝文帝改革"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-19-01_beiwei.png",
+    "figureNo": "图1",
+    "imageWidth": 1200,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-19-tl04",
+    "type": "choice",
+    "content": "图1中④所指的581年，取代北周建立隋朝的是",
+    "options": [
+      "孝文帝",
+      "周武帝",
+      "高洋",
+      "杨坚"
+    ],
+    "answer": 3,
+    "answerText": "杨坚",
+    "explanation": "图1中④位于581年节点，杨坚夺取北周政权建立隋朝，他就是隋文帝。",
+    "difficulty": 2,
+    "tags": [
+      "第19课",
+      "隋代北周"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-19-01_beiwei.png",
+    "figureNo": "图1",
+    "imageWidth": 1200,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-19-q001",
@@ -1353,7 +2270,8 @@
     "tags": [
       "第19课",
       "淝水之战"
-    ]
+    ],
+    "answerText": "前秦vs东晋"
   },
   {
     "id": "ls-7a-19-q002",
@@ -1361,17 +2279,18 @@
     "content": "北魏孝文帝改革的核心措施是？",
     "options": [
       "实行科举制",
-      "推行汉化措施",
       "实行均田制",
+      "推行汉化措施",
       "建立府兵制"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "孝文帝推行汉化措施：说汉语、穿汉服、改汉姓、通汉婚。",
     "difficulty": 1,
     "tags": [
       "第19课",
       "孝文帝改革"
-    ]
+    ],
+    "answerText": "推行汉化措施"
   },
   {
     "id": "ls-7a-19-q003",
@@ -1389,7 +2308,8 @@
     "tags": [
       "第19课",
       "北魏统一北方"
-    ]
+    ],
+    "answerText": "439年"
   },
   {
     "id": "ls-7a-19-q004",
@@ -1398,16 +2318,17 @@
     "options": [
       "439年",
       "471年",
-      "494年",
-      "500年"
+      "500年",
+      "494年"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "494年孝文帝迁都洛阳，并推行汉化措施。",
     "difficulty": 1,
     "tags": [
       "第19课",
       "孝文帝迁都"
-    ]
+    ],
+    "answerText": "494年"
   },
   {
     "id": "ls-7a-19-q005",
@@ -1415,17 +2336,18 @@
     "content": "下列哪个成语与淝水之战有关？",
     "options": [
       "破釜沉舟",
-      "草木皆兵",
       "围魏救赵",
+      "草木皆兵",
       "退避三舍"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "淝水之战相关成语：草木皆兵、风声鹤唳、投鞭断流、东山再起。",
     "difficulty": 2,
     "tags": [
       "第19课",
       "淝水之战"
-    ]
+    ],
+    "answerText": "草木皆兵"
   },
   {
     "id": "ls-7a-20-q001",
@@ -1443,7 +2365,8 @@
     "tags": [
       "第20课",
       "齐民要术"
-    ]
+    ],
+    "answerText": "《齐民要术》"
   },
   {
     "id": "ls-7a-20-q002",
@@ -1461,25 +2384,27 @@
     "tags": [
       "第20课",
       "祖冲之"
-    ]
+    ],
+    "answerText": "祖冲之"
   },
   {
     "id": "ls-7a-20-q003",
     "type": "choice",
     "content": "被称为书圣的是？",
     "options": [
-      "锺繇",
       "王羲之",
+      "锺繇",
       "颜真卿",
       "柳公权"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "东晋王羲之被称为书圣，代表作《兰亭集序》。",
     "difficulty": 1,
     "tags": [
       "第20课",
       "王羲之"
-    ]
+    ],
+    "answerText": "王羲之"
   },
   {
     "id": "ls-7a-20-q004",
@@ -1497,7 +2422,8 @@
     "tags": [
       "第20课",
       "水经注"
-    ]
+    ],
+    "answerText": "郦道元"
   },
   {
     "id": "ls-7a-20-q005",
@@ -1505,23 +2431,24 @@
     "content": "下列石窟中位于河南洛阳的是？",
     "options": [
       "云冈石窟",
-      "龙门石窟",
       "莫高窟",
-      "麦积山石窟"
+      "麦积山石窟",
+      "龙门石窟"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "山西大同云冈石窟和河南洛阳龙门石窟是这一时期著名的石窟艺术。",
     "difficulty": 2,
     "tags": [
       "第20课",
       "石窟"
-    ]
+    ],
+    "answerText": "龙门石窟"
   },
   {
     "id": "ls-7a-sup-1000",
     "type": "choice",
     "content": "研究古人类历史的重要证据是什么？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "化石是研究古人类历史和古环境变迁的重要证据。",
     "difficulty": 1,
     "tags": [
@@ -1530,10 +2457,11 @@
     ],
     "options": [
       "神话传说",
-      "化石",
       "历史文献",
-      "民间故事"
-    ]
+      "民间故事",
+      "化石"
+    ],
+    "answerText": "化石"
   },
   {
     "id": "ls-7a-sup-1001",
@@ -1551,14 +2479,15 @@
       "约170万年",
       "约3万年",
       "约6000年"
-    ]
+    ],
+    "answerText": "约170万年"
   },
   {
     "id": "ls-7a-sup-1002",
     "type": "choice",
     "content": "元谋人发现于我国的哪个省份？",
     "answer": 2,
-    "explanation": "元谋人发现于云南省元谋县。",
+    "explanation": "元谋人发现于云南省元谋县。北京、陕西、河南都有古人类活动遗址，但不是元谋人的发现地。",
     "difficulty": 1,
     "tags": [
       "第1课",
@@ -1569,13 +2498,14 @@
       "陕西",
       "云南",
       "河南"
-    ]
+    ],
+    "answerText": "云南"
   },
   {
     "id": "ls-7a-sup-1003",
     "type": "choice",
     "content": "人与动物的根本区别是什么？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "会不会制作和使用工具是人和动物的根本区别。",
     "difficulty": 2,
     "tags": [
@@ -1584,16 +2514,17 @@
     ],
     "options": [
       "直立行走",
-      "会使用火",
       "制作和使用工具",
+      "会使用火",
       "有语言能力"
-    ]
+    ],
+    "answerText": "制作和使用工具"
   },
   {
     "id": "ls-7a-sup-1004",
     "type": "choice",
     "content": "北京人生活在距今约多少年？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "北京人生活在距今约70万-20万年。",
     "difficulty": 1,
     "tags": [
@@ -1602,16 +2533,17 @@
     ],
     "options": [
       "约170万年",
-      "约70万-20万年",
       "约3万年",
-      "约6000年"
-    ]
+      "约6000年",
+      "约70万-20万年"
+    ],
+    "answerText": "约70万-20万年"
   },
   {
     "id": "ls-7a-sup-1005",
     "type": "choice",
     "content": "北京人的体质特征是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "北京人的头骨前额低平，眉骨粗大，保留了猿的某些特征。",
     "difficulty": 2,
     "tags": [
@@ -1619,11 +2551,12 @@
       "北京人"
     ],
     "options": [
-      "和现代人基本相同",
       "保留了猿的某些特征",
+      "和现代人基本相同",
       "完全像猿",
       "完全像现代人"
-    ]
+    ],
+    "answerText": "保留了猿的某些特征"
   },
   {
     "id": "ls-7a-sup-1006",
@@ -1641,13 +2574,14 @@
       "打制石器",
       "青铜器",
       "铁器"
-    ]
+    ],
+    "answerText": "打制石器"
   },
   {
     "id": "ls-7a-sup-1007",
     "type": "choice",
     "content": "山顶洞人掌握了哪些技术？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "山顶洞人已经掌握磨光和钻孔技术。",
     "difficulty": 2,
     "tags": [
@@ -1655,17 +2589,18 @@
       "山顶洞人"
     ],
     "options": [
-      "磨光和钻孔技术",
       "冶铁技术",
       "纺织技术",
-      "造纸技术"
-    ]
+      "造纸技术",
+      "磨光和钻孔技术"
+    ],
+    "answerText": "磨光和钻孔技术"
   },
   {
     "id": "ls-7a-sup-1008",
     "type": "choice",
     "content": "山顶洞人有什么审美意识的表现？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "山顶洞人有爱美意识，会佩戴装饰品。",
     "difficulty": 2,
     "tags": [
@@ -1673,17 +2608,18 @@
       "山顶洞人"
     ],
     "options": [
+      "佩戴装饰品",
       "建造房屋",
       "制作陶器",
-      "佩戴装饰品",
       "种植水稻"
-    ]
+    ],
+    "answerText": "佩戴装饰品"
   },
   {
     "id": "ls-7a-sup-1009",
     "type": "choice",
     "content": "周口店北京人遗址的地位是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "周口店北京人遗址是迄今所知世界上内涵最丰富、材料最齐全的直立人遗址之一。",
     "difficulty": 2,
     "tags": [
@@ -1692,10 +2628,11 @@
     ],
     "options": [
       "中国最早的古人类遗址",
-      "世界上内涵最丰富的直立人遗址之一",
       "最早的新石器时代遗址",
+      "世界上内涵最丰富的直立人遗址之一",
       "最大的青铜器遗址"
-    ]
+    ],
+    "answerText": "世界上内涵最丰富的直立人遗址之一"
   },
   {
     "id": "ls-7a-sup-1010",
@@ -1713,7 +2650,8 @@
       "北京人→元谋人→山顶洞人",
       "山顶洞人→北京人→元谋人",
       "元谋人→山顶洞人→北京人"
-    ]
+    ],
+    "answerText": "元谋人→北京人→山顶洞人"
   },
   {
     "id": "ls-7a-sup-1011",
@@ -1731,13 +2669,14 @@
       "生存环境恶劣，需要共同劳动",
       "宗教信仰",
       "政治制度要求"
-    ]
+    ],
+    "answerText": "生存环境恶劣，需要共同劳动"
   },
   {
     "id": "ls-7a-sup-1026",
     "type": "choice",
     "content": "原始农业起源的重要标志不包括什么？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "原始农业起源的标志是人工栽培农作物、制作陶器、饲养家畜，建造房屋是定居生活的表现。",
     "difficulty": 2,
     "tags": [
@@ -1745,11 +2684,12 @@
       "原始农业"
     ],
     "options": [
+      "建造房屋",
       "人工栽培农作物",
       "制作陶器",
-      "建造房屋",
       "饲养家畜"
-    ]
+    ],
+    "answerText": "建造房屋"
   },
   {
     "id": "ls-7a-sup-1027",
@@ -1767,7 +2707,8 @@
       "黍",
       "水稻",
       "小麦"
-    ]
+    ],
+    "answerText": "水稻"
   },
   {
     "id": "ls-7a-sup-1028",
@@ -1785,13 +2726,14 @@
       "干栏式",
       "窑洞",
       "蒙古包"
-    ]
+    ],
+    "answerText": "干栏式"
   },
   {
     "id": "ls-7a-sup-1029",
     "type": "choice",
     "content": "半坡人种植的农作物是什么？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "半坡人主要种植粟和黍，是我国最早种植粟的居民。",
     "difficulty": 1,
     "tags": [
@@ -1800,16 +2742,17 @@
     ],
     "options": [
       "水稻",
-      "粟和黍",
       "小麦",
-      "玉米"
-    ]
+      "甘薯",
+      "粟和黍"
+    ],
+    "answerText": "粟和黍"
   },
   {
     "id": "ls-7a-sup-1030",
     "type": "choice",
     "content": "半坡人居住的房屋是什么样式？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "半坡人住半地穴式房屋，这种建筑冬暖夏凉，适合北方寒冷环境。",
     "difficulty": 1,
     "tags": [
@@ -1817,17 +2760,18 @@
       "半坡"
     ],
     "options": [
-      "干栏式",
       "半地穴式",
+      "干栏式",
       "土楼",
       "四合院"
-    ]
+    ],
+    "answerText": "半地穴式"
   },
   {
     "id": "ls-7a-sup-1031",
     "type": "choice",
     "content": "人面鱼纹彩陶盆是哪个遗址出土的？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "人面鱼纹彩陶盆是半坡遗址出土的彩陶代表作。",
     "difficulty": 2,
     "tags": [
@@ -1836,16 +2780,17 @@
     ],
     "options": [
       "河姆渡遗址",
-      "半坡遗址",
       "大汶口遗址",
+      "半坡遗址",
       "良渚遗址"
-    ]
+    ],
+    "answerText": "半坡遗址"
   },
   {
     "id": "ls-7a-sup-1032",
     "type": "choice",
     "content": "大汶口文化墓葬随葬品差异说明了什么？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "大汶口文化墓葬随葬品差异说明当时已出现贫富差距，私有制产生。",
     "difficulty": 2,
     "tags": [
@@ -1854,16 +2799,17 @@
     ],
     "options": [
       "手工业发达",
-      "出现贫富差距",
       "农业技术进步",
-      "商业繁荣"
-    ]
+      "商业繁荣",
+      "出现贫富差距"
+    ],
+    "answerText": "出现贫富差距"
   },
   {
     "id": "ls-7a-sup-1033",
     "type": "choice",
     "content": "中华文明起源的特征是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "中华文明起源的特征是多元一体，多个源头最终融为一体。",
     "difficulty": 2,
     "tags": [
@@ -1871,17 +2817,18 @@
       "中华文明"
     ],
     "options": [
-      "单一源头",
       "多元一体",
+      "单一源头",
       "各自独立",
       "外来传入"
-    ]
+    ],
+    "answerText": "多元一体"
   },
   {
     "id": "ls-7a-sup-1034",
     "type": "choice",
     "content": "被尊为'人文初祖'的是谁？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "炎帝和黄帝被尊为人文初祖，海内外华人自称炎黄子孙。",
     "difficulty": 1,
     "tags": [
@@ -1890,10 +2837,11 @@
     ],
     "options": [
       "尧",
-      "舜",
       "炎帝和黄帝",
+      "舜",
       "禹"
-    ]
+    ],
+    "answerText": "炎帝和黄帝"
   },
   {
     "id": "ls-7a-sup-1035",
@@ -1911,13 +2859,14 @@
       "财富多少",
       "贤德才能",
       "武力强弱"
-    ]
+    ],
+    "answerText": "贤德才能"
   },
   {
     "id": "ls-7a-sup-1036",
     "type": "choice",
     "content": "河姆渡人和半坡人房屋样式不同的主要原因是？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "河姆渡人住干栏式（南方潮湿），半坡人住半地穴式（北方寒冷），主要是地理环境气候差异导致。",
     "difficulty": 3,
     "tags": [
@@ -1925,11 +2874,12 @@
       "对比分析"
     ],
     "options": [
-      "审美不同",
       "地理环境气候差异",
+      "审美不同",
       "技术水平差异",
       "文化传统不同"
-    ]
+    ],
+    "answerText": "地理环境气候差异"
   },
   {
     "id": "ls-7a-sup-1037",
@@ -1947,7 +2897,8 @@
       "原始农业促进了定居生活",
       "原始农业只种植一种作物",
       "原始农业不需要工具"
-    ]
+    ],
+    "answerText": "原始农业促进了定居生活"
   },
   {
     "id": "ls-7a-sup-1051",
@@ -1965,13 +2916,14 @@
       "陕西",
       "浙江",
       "山东"
-    ]
+    ],
+    "answerText": "浙江"
   },
   {
     "id": "ls-7a-sup-1052",
     "type": "choice",
     "content": "良渚古城距今约多少年？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "良渚古城距今约5300-4300年。",
     "difficulty": 1,
     "tags": [
@@ -1980,16 +2932,17 @@
     ],
     "options": [
       "约5000年",
-      "约5300-4300年",
       "约6000年",
-      "约4000年"
-    ]
+      "约4000年",
+      "约5300-4300年"
+    ],
+    "answerText": "约5300-4300年"
   },
   {
     "id": "ls-7a-sup-1053",
     "type": "choice",
     "content": "陶寺古城遗址位于哪个省份？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "陶寺古城遗址位于山西省襄汾县。",
     "difficulty": 1,
     "tags": [
@@ -1998,10 +2951,11 @@
     ],
     "options": [
       "浙江",
-      "山西",
       "河南",
+      "山西",
       "陕西"
-    ]
+    ],
+    "answerText": "山西"
   },
   {
     "id": "ls-7a-sup-1054",
@@ -2019,13 +2973,14 @@
       "距今约5000年长江下游地区已出现早期国家",
       "中国古代只有农业文明",
       "中华文明是外来传入的"
-    ]
+    ],
+    "answerText": "距今约5000年长江下游地区已出现早期国家"
   },
   {
     "id": "ls-7a-sup-1055",
     "type": "choice",
     "content": "陶寺古城的大型墓葬的特点是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "陶寺古城的大型墓葬随葬品来源十分广泛，反映各地文化因素汇聚中原。",
     "difficulty": 2,
     "tags": [
@@ -2033,17 +2988,18 @@
       "陶寺"
     ],
     "options": [
-      "随葬品极少",
       "随葬品来源十分广泛",
+      "随葬品极少",
       "没有随葬品",
       "只有陶器"
-    ]
+    ],
+    "answerText": "随葬品来源十分广泛"
   },
   {
     "id": "ls-7a-sup-1056",
     "type": "choice",
     "content": "远古传说与历史事实的关系是什么？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "传说可能蕴含着一定的历史信息，但需要考古证实。",
     "difficulty": 2,
     "tags": [
@@ -2052,16 +3008,17 @@
     ],
     "options": [
       "传说就是历史事实",
-      "传说完全不可信",
       "传说可能蕴含着一定的历史信息",
+      "传说完全不可信",
       "传说与历史无关"
-    ]
+    ],
+    "answerText": "传说可能蕴含着一定的历史信息"
   },
   {
     "id": "ls-7a-sup-1057",
     "type": "choice",
     "content": "阪泉之战的交战双方是谁？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "阪泉之战是炎帝与黄帝之间的战争，最终黄帝胜利。",
     "difficulty": 2,
     "tags": [
@@ -2070,16 +3027,17 @@
     ],
     "options": [
       "黄帝与蚩尤",
-      "炎帝与黄帝",
       "尧与舜",
-      "舜与禹"
-    ]
+      "舜与禹",
+      "炎帝与黄帝"
+    ],
+    "answerText": "炎帝与黄帝"
   },
   {
     "id": "ls-7a-sup-1058",
     "type": "choice",
     "content": "涿鹿之战的结果是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "涿鹿之战中，黄帝和炎帝部落联盟打败蚩尤，炎黄部落联盟逐渐形成为华夏族。",
     "difficulty": 2,
     "tags": [
@@ -2088,10 +3046,11 @@
     ],
     "options": [
       "炎帝胜利",
-      "黄帝和炎帝部落联盟胜利",
       "蚩尤胜利",
+      "黄帝和炎帝部落联盟胜利",
       "不分胜负"
-    ]
+    ],
+    "answerText": "黄帝和炎帝部落联盟胜利"
   },
   {
     "id": "ls-7a-sup-1070",
@@ -2109,13 +3068,14 @@
       "夏朝",
       "周朝",
       "秦朝"
-    ]
+    ],
+    "answerText": "夏朝"
   },
   {
     "id": "ls-7a-sup-1071",
     "type": "choice",
     "content": "夏朝的建立者是谁？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "约公元前2070年，禹建立夏朝。",
     "difficulty": 1,
     "tags": [
@@ -2123,17 +3083,18 @@
       "夏朝"
     ],
     "options": [
-      "启",
       "禹",
+      "启",
       "桀",
       "汤"
-    ]
+    ],
+    "answerText": "禹"
   },
   {
     "id": "ls-7a-sup-1072",
     "type": "choice",
     "content": "世袭制代替禅让制的标志是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "启继承禹的位置，标志着世袭制代替禅让制，家天下取代公天下。",
     "difficulty": 2,
     "tags": [
@@ -2142,16 +3103,17 @@
     ],
     "options": [
       "禹建立夏朝",
-      "启继承禹的位置",
       "桀灭亡夏朝",
+      "启继承禹的位置",
       "汤建立商朝"
-    ]
+    ],
+    "answerText": "启继承禹的位置"
   },
   {
     "id": "ls-7a-sup-1073",
     "type": "choice",
     "content": "商朝多次迁都，直到盘庚迁到哪里才稳定下来？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "盘庚迁都到殷（今河南安阳），此后商朝稳定下来，因此商朝又称殷朝。",
     "difficulty": 2,
     "tags": [
@@ -2159,17 +3121,18 @@
       "商朝"
     ],
     "options": [
-      "亳",
       "殷",
+      "亳",
       "镐京",
       "洛邑"
-    ]
+    ],
+    "answerText": "殷"
   },
   {
     "id": "ls-7a-sup-1074",
     "type": "choice",
     "content": "牧野之战发生在哪一年？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "公元前1046年，周武王伐纣，在牧野之战中击败商军，商朝灭亡。",
     "difficulty": 2,
     "tags": [
@@ -2178,16 +3141,17 @@
     ],
     "options": [
       "约公元前1600年",
-      "公元前1046年",
       "公元前770年",
+      "公元前1046年",
       "公元前221年"
-    ]
+    ],
+    "answerText": "公元前1046年"
   },
   {
     "id": "ls-7a-sup-1075",
     "type": "choice",
     "content": "西周实行分封制的主要目的是什么？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "西周实行分封制的目的是稳定政治形势，巩固统治。",
     "difficulty": 2,
     "tags": [
@@ -2196,10 +3160,11 @@
     ],
     "options": [
       "奖励功臣",
-      "扩大疆域",
       "稳定政治形势，巩固统治",
+      "扩大疆域",
       "发展经济"
-    ]
+    ],
+    "answerText": "稳定政治形势，巩固统治"
   },
   {
     "id": "ls-7a-sup-1076",
@@ -2217,7 +3182,8 @@
       "服从调兵",
       "镇守疆土",
       "任免官员"
-    ]
+    ],
+    "answerText": "任免官员"
   },
   {
     "id": "ls-7a-sup-1077",
@@ -2231,17 +3197,18 @@
       "灭亡原因"
     ],
     "options": [
-      "外族入侵",
-      "自然灾害",
+      "外族入侵，战乱不断",
+      "自然灾害频繁发生",
       "国君残暴、政治腐败、失去民心",
-      "经济衰退"
-    ]
+      "经济衰退，财政困难"
+    ],
+    "answerText": "国君残暴、政治腐败、失去民心"
   },
   {
     "id": "ls-7a-sup-1078",
     "type": "choice",
     "content": "西周的都城在哪里？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "西周的都城是镐京（今陕西西安）。",
     "difficulty": 1,
     "tags": [
@@ -2250,16 +3217,17 @@
     ],
     "options": [
       "阳城",
-      "亳",
       "镐京",
+      "亳",
       "洛邑"
-    ]
+    ],
+    "answerText": "镐京"
   },
   {
     "id": "ls-7a-sup-1079",
     "type": "choice",
     "content": "分封制的分封对象主要有哪些？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "分封制的主要对象是宗亲和功臣。",
     "difficulty": 2,
     "tags": [
@@ -2268,16 +3236,17 @@
     ],
     "options": [
       "平民",
-      "宗亲和功臣",
       "奴隶",
-      "外族人"
-    ]
+      "外族人",
+      "宗亲和功臣"
+    ],
+    "answerText": "宗亲和功臣"
   },
   {
     "id": "ls-7a-sup-1080",
     "type": "choice",
     "content": "夏商周三个朝代灭亡的教训是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "夏桀、商纣、周幽王都是暴君，导致朝代灭亡，教训是国君要勤政爱民。",
     "difficulty": 2,
     "tags": [
@@ -2285,35 +3254,37 @@
       "历史教训"
     ],
     "options": [
-      "要大力发展经济",
       "国君要勤政爱民，不能残暴",
+      "要大力发展经济",
       "要加强军事力量",
       "要频繁迁都"
-    ]
+    ],
+    "answerText": "国君要勤政爱民，不能残暴"
   },
   {
     "id": "ls-7a-sup-1095",
     "type": "choice",
     "content": "东周分为哪两个时期？",
-    "answer": 0,
-    "explanation": "东周分为春秋和战国两个时期。",
+    "answer": 1,
+    "explanation": "东周分为春秋和战国两个时期。西周在东周之前，夏、商更早，商和周也不属于东周分期。",
     "difficulty": 1,
     "tags": [
       "第5课",
       "东周分期"
     ],
     "options": [
-      "春秋和战国",
       "西周和东周",
+      "春秋和战国",
       "夏和商",
       "商和周"
-    ]
+    ],
+    "answerText": "春秋和战国"
   },
   {
     "id": "ls-7a-sup-1096",
     "type": "choice",
     "content": "春秋时期开始于哪一年？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "公元前770年，周平王东迁洛邑，史称东周，春秋时期开始。",
     "difficulty": 1,
     "tags": [
@@ -2321,17 +3292,18 @@
       "春秋开始"
     ],
     "options": [
-      "公元前771年",
       "公元前770年",
+      "公元前771年",
       "公元前476年",
       "公元前475年"
-    ]
+    ],
+    "answerText": "公元前770年"
   },
   {
     "id": "ls-7a-sup-1097",
     "type": "choice",
     "content": "春秋时期的主要特征是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "春秋时期的主要特征是王室衰微，诸侯争霸。",
     "difficulty": 2,
     "tags": [
@@ -2340,16 +3312,17 @@
     ],
     "options": [
       "统一稳定",
-      "王室衰微，诸侯争霸",
       "经济衰退",
+      "王室衰微，诸侯争霸",
       "文化落后"
-    ]
+    ],
+    "answerText": "王室衰微，诸侯争霸"
   },
   {
     "id": "ls-7a-sup-1098",
     "type": "choice",
     "content": "春秋时期最先称霸的是谁？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "齐桓公任用管仲改革，打着尊王攘夷旗号，成为春秋首霸。",
     "difficulty": 1,
     "tags": [
@@ -2358,16 +3331,17 @@
     ],
     "options": [
       "晋文公",
-      "楚庄王",
       "齐桓公",
+      "楚庄王",
       "秦穆公"
-    ]
+    ],
+    "answerText": "齐桓公"
   },
   {
     "id": "ls-7a-sup-1099",
     "type": "choice",
     "content": "齐桓公任用谁进行改革？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "齐桓公任用管仲进行改革，使齐国强大。",
     "difficulty": 1,
     "tags": [
@@ -2376,10 +3350,11 @@
     ],
     "options": [
       "商鞅",
-      "管仲",
       "李斯",
-      "吴起"
-    ]
+      "吴起",
+      "管仲"
+    ],
+    "answerText": "管仲"
   },
   {
     "id": "ls-7a-sup-1100",
@@ -2397,13 +3372,14 @@
       "尊王攘夷",
       "变法图强",
       "统一天下"
-    ]
+    ],
+    "answerText": "尊王攘夷"
   },
   {
     "id": "ls-7a-sup-1101",
     "type": "choice",
     "content": "晋文公通过哪场战役成为霸主？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "晋文公通过城濮之战打败楚国，成为中原霸主。",
     "difficulty": 2,
     "tags": [
@@ -2411,17 +3387,18 @@
       "晋文公"
     ],
     "options": [
-      "城濮之战",
       "桂陵之战",
       "马陵之战",
+      "城濮之战",
       "长平之战"
-    ]
+    ],
+    "answerText": "城濮之战"
   },
   {
     "id": "ls-7a-sup-1102",
     "type": "choice",
     "content": "春秋时期诸侯争霸的影响是什么？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "春秋时期诸侯争霸促进了局部统一和民族交融。",
     "difficulty": 3,
     "tags": [
@@ -2429,11 +3406,12 @@
       "争霸影响"
     ],
     "options": [
-      "促进了局部统一和民族交融",
       "导致文明倒退",
       "没有任何影响",
-      "使周王室更加强大"
-    ]
+      "使周王室更加强大",
+      "促进了局部统一和民族交融"
+    ],
+    "answerText": "促进了局部统一和民族交融"
   },
   {
     "id": "ls-7a-sup-1103",
@@ -2441,7 +3419,7 @@
     "content": "春秋时期农业生产力水平提高的重要标志是什么？",
     "answer": 0,
     "explanation": "春秋时期铁制农具和牛耕出现，是农业生产力水平提高的重要标志。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第5课",
       "生产力"
@@ -2451,13 +3429,14 @@
       "青铜器使用",
       "石器改进",
       "火耕水耨"
-    ]
+    ],
+    "answerText": "铁制农具和牛耕出现"
   },
   {
     "id": "ls-7a-sup-1104",
     "type": "choice",
     "content": "春秋时期分封制逐步瓦解的根本原因是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "生产力发展，诸侯国实力增强，导致分封制逐步瓦解。",
     "difficulty": 3,
     "tags": [
@@ -2465,17 +3444,110 @@
       "分封瓦解"
     ],
     "options": [
-      "周王室强大",
+      "周王室强大，控制有力",
+      "外族入侵，战争频繁",
       "生产力发展，诸侯国实力增强",
-      "外族入侵",
-      "自然灾害"
-    ]
+      "自然灾害频繁发生"
+    ],
+    "answerText": "生产力发展，诸侯国实力增强"
+  },
+  {
+    "id": "ls-7a-6-tl01",
+    "type": "choice",
+    "content": "图1中①所示战国开始后，最先通过变法强盛起来的是",
+    "options": [
+      "魏国",
+      "秦国",
+      "齐国",
+      "楚国"
+    ],
+    "answer": 0,
+    "answerText": "魏国",
+    "explanation": "①为前475年战国开端，魏国用李悝变法最早强盛。秦的商鞅变法在前356年，齐、楚的强盛也都晚于魏国。",
+    "difficulty": 2,
+    "tags": [
+      "第6课",
+      "战国变法"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-06-01_zhanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-6-tl02",
+    "type": "choice",
+    "content": "图1中②所示商鞅变法使秦国强大的根本原因是",
+    "options": [
+      "依靠长平之战取胜",
+      "奖励耕战、普遍推行县制",
+      "修建都江堰",
+      "与齐楚长期结盟"
+    ],
+    "answer": 1,
+    "answerText": "奖励耕战、普遍推行县制",
+    "explanation": "②为前356年商鞅变法，奖励耕织与军功、推行县制使秦国国力大增。长平之战、都江堰都是变法之后的事，结盟也不是变法内容。",
+    "difficulty": 3,
+    "tags": [
+      "第6课",
+      "商鞅变法"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-06-01_zhanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-6-tl03",
+    "type": "choice",
+    "content": "图1中③所示事件与②相比，最大不同是",
+    "options": [
+      "发生在战国之前",
+      "由秦国主动求和",
+      "属于大规模兼并战争",
+      "未改变力量对比"
+    ],
+    "answer": 2,
+    "answerText": "属于大规模兼并战争",
+    "explanation": "③为前260年长平之战，是秦赵之间的兼并战争而非改革。它发生在战国之中，秦为胜方未求和，此战后赵国元气大伤、力量对比剧变。",
+    "difficulty": 3,
+    "tags": [
+      "第6课",
+      "长平之战"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-06-01_zhanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
+  },
+  {
+    "id": "ls-7a-6-tl04",
+    "type": "choice",
+    "content": "从图1中④的标注可推断都江堰的主要功能是",
+    "options": [
+      "抵御匈奴南下",
+      "沟通长江与黄河",
+      "作为军事要塞",
+      "灌溉防洪、使成都平原富庶"
+    ],
+    "answer": 3,
+    "answerText": "灌溉防洪、使成都平原富庶",
+    "explanation": "④为前256年都江堰建成，它引岷江水灌溉防洪，使成都平原成为沃野。抵御匈奴、军事要塞属北方长城功能，都江堰也不沟通长江黄河。",
+    "difficulty": 3,
+    "tags": [
+      "第6课",
+      "都江堰"
+    ],
+    "image": "geo-map/history-timeline/hist-7a-06-01_zhanguo.png",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "ls-7a-sup-1115",
     "type": "choice",
     "content": "战国时期开始于哪一年？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "公元前475年，战国时期开始。",
     "difficulty": 1,
     "tags": [
@@ -2483,17 +3555,18 @@
       "战国开始"
     ],
     "options": [
+      "公元前475年",
       "公元前770年",
       "公元前476年",
-      "公元前475年",
       "公元前221年"
-    ]
+    ],
+    "answerText": "公元前475年"
   },
   {
     "id": "ls-7a-sup-1116",
     "type": "choice",
     "content": "战国七雄不包括哪个国家？",
-    "answer": 3,
+    "answer": 2,
     "explanation": "战国七雄是齐、楚、燕、韩、赵、魏、秦，不包括晋（晋国被韩赵魏三家瓜分）。",
     "difficulty": 1,
     "tags": [
@@ -2503,9 +3576,10 @@
     "options": [
       "齐",
       "楚",
-      "燕",
-      "晋"
-    ]
+      "晋",
+      "燕"
+    ],
+    "answerText": "晋"
   },
   {
     "id": "ls-7a-sup-1117",
@@ -2523,31 +3597,33 @@
       "韩、赵、魏",
       "秦、楚、齐",
       "赵、魏、楚"
-    ]
+    ],
+    "answerText": "韩、赵、魏"
   },
   {
     "id": "ls-7a-sup-1118",
     "type": "choice",
     "content": "战国时期战争的特点是什么？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "战国时期战争规模很大，参战兵力多，交战区域广，持续时间长，伤亡大。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第6课",
       "战争特点"
     ],
     "options": [
       "规模小，时间短",
-      "规模大，时间长，伤亡大",
       "没有战争",
-      "只打不杀"
-    ]
+      "只打不杀",
+      "规模大，时间长，伤亡大"
+    ],
+    "answerText": "规模大，时间长，伤亡大"
   },
   {
     "id": "ls-7a-sup-1119",
     "type": "choice",
     "content": "商鞅变法发生在哪个国家？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "商鞅变法发生在秦国，使秦国国力大增。",
     "difficulty": 1,
     "tags": [
@@ -2555,17 +3631,18 @@
       "商鞅变法"
     ],
     "options": [
+      "秦国",
       "齐国",
       "楚国",
-      "秦国",
       "赵国"
-    ]
+    ],
+    "answerText": "秦国"
   },
   {
     "id": "ls-7a-sup-1120",
     "type": "choice",
     "content": "商鞅变法开始于哪一年？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "公元前356年，秦孝公任用商鞅主持变法。",
     "difficulty": 2,
     "tags": [
@@ -2573,17 +3650,18 @@
       "商鞅变法"
     ],
     "options": [
-      "公元前356年",
       "公元前221年",
       "公元前475年",
-      "公元前770年"
-    ]
+      "公元前770年",
+      "公元前356年"
+    ],
+    "answerText": "公元前356年"
   },
   {
     "id": "ls-7a-sup-1121",
     "type": "choice",
     "content": "商鞅变法中奖励军功的措施是什么？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "商鞅变法奖励军功，对有军功者授予爵位并赏赐土地。",
     "difficulty": 2,
     "tags": [
@@ -2592,16 +3670,17 @@
     ],
     "options": [
       "废除井田制",
-      "奖励耕织",
       "按军功授爵",
+      "奖励耕织",
       "推行县制"
-    ]
+    ],
+    "answerText": "按军功授爵"
   },
   {
     "id": "ls-7a-sup-1122",
     "type": "choice",
     "content": "商鞅变法对土地制度的改革是什么？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "商鞅变法废除井田制，允许土地自由买卖。",
     "difficulty": 2,
     "tags": [
@@ -2609,11 +3688,12 @@
       "商鞅变法内容"
     ],
     "options": [
+      "恢复井田制的分配方式",
+      "土地全部收归国有",
       "废除土地国有，允许土地自由买卖",
-      "实行井田制",
-      "土地全部国有",
-      "禁止土地买卖"
-    ]
+      "严格禁止土地买卖"
+    ],
+    "answerText": "废除土地国有，允许土地自由买卖"
   },
   {
     "id": "ls-7a-sup-1123",
@@ -2631,13 +3711,14 @@
       "削弱国君权力",
       "增加贵族特权",
       "减少税收"
-    ]
+    ],
+    "answerText": "加强中央集权"
   },
   {
     "id": "ls-7a-sup-1124",
     "type": "choice",
     "content": "商鞅变法的历史作用是什么？",
-    "answer": 0,
+    "answer": 1,
     "explanation": "商鞅变法使秦国国力大增，提高了军队战斗力，为以后秦国统一全国奠定了基础。",
     "difficulty": 2,
     "tags": [
@@ -2645,11 +3726,12 @@
       "商鞅变法作用"
     ],
     "options": [
-      "使秦国国力大增，为统一全国奠定基础",
-      "使秦国衰落",
-      "没有影响",
-      "导致秦国分裂"
-    ]
+      "使秦国由盛转衰",
+      "使秦国国力大增，为统一奠基",
+      "对秦国没有影响",
+      "导致秦国分裂内乱"
+    ],
+    "answerText": "使秦国国力大增，为统一奠基"
   },
   {
     "id": "ls-7a-sup-1125",
@@ -2664,16 +3746,17 @@
     ],
     "options": [
       "富国强兵，在兼并战争中取胜",
-      "推翻周王室",
-      "消灭百姓",
-      "减少人口"
-    ]
+      "推翻周王室统治",
+      "消灭其他诸侯国",
+      "减少各国人口"
+    ],
+    "answerText": "富国强兵，在兼并战争中取胜"
   },
   {
     "id": "ls-7a-sup-1126",
     "type": "choice",
     "content": "都江堰是谁主持修建的？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "公元前256年，蜀郡郡守李冰主持修建都江堰。",
     "difficulty": 1,
     "tags": [
@@ -2682,10 +3765,11 @@
     ],
     "options": [
       "商鞅",
-      "李冰",
       "管仲",
-      "李斯"
-    ]
+      "李斯",
+      "李冰"
+    ],
+    "answerText": "李冰"
   },
   {
     "id": "ls-7a-sup-1127",
@@ -2703,31 +3787,33 @@
       "长江",
       "岷江",
       "珠江"
-    ]
+    ],
+    "answerText": "岷江"
   },
   {
     "id": "ls-7a-sup-1141",
     "type": "choice",
     "content": "百家争鸣局面出现的根本原因是什么？",
-    "answer": 0,
+    "answer": 1,
     "explanation": "战国时期旧的社会制度进一步瓦解，新的社会制度逐步确立，学术思想领域活跃，形成百家争鸣。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第7课",
       "百家争鸣背景"
     ],
     "options": [
-      "战国时期社会变革",
       "周王室支持",
+      "战国时期社会变革",
       "孔子提倡",
       "外族入侵"
-    ]
+    ],
+    "answerText": "战国时期社会变革"
   },
   {
     "id": "ls-7a-sup-1142",
     "type": "choice",
     "content": "儒家学派的创始人是谁？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "孔子是儒家学派的创始人，核心思想是仁。",
     "difficulty": 1,
     "tags": [
@@ -2735,17 +3821,18 @@
       "孔子"
     ],
     "options": [
-      "老子",
       "孔子",
+      "老子",
       "墨子",
       "韩非"
-    ]
+    ],
+    "answerText": "孔子"
   },
   {
     "id": "ls-7a-sup-1143",
     "type": "choice",
     "content": "孔子的核心思想是什么？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "孔子的核心思想是仁，主张仁者爱人。",
     "difficulty": 1,
     "tags": [
@@ -2753,17 +3840,18 @@
       "孔子思想"
     ],
     "options": [
-      "仁",
       "兼爱",
       "法治",
-      "无为"
-    ]
+      "无为",
+      "仁"
+    ],
+    "answerText": "仁"
   },
   {
     "id": "ls-7a-sup-1144",
     "type": "choice",
     "content": "孔子在政治上的主张是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "孔子在政治上主张为政以德，要求统治者爱惜民力、体察民意。",
     "difficulty": 2,
     "tags": [
@@ -2772,16 +3860,17 @@
     ],
     "options": [
       "无为而治",
-      "为政以德",
       "严刑峻法",
+      "为政以德",
       "兼爱非攻"
-    ]
+    ],
+    "answerText": "为政以德"
   },
   {
     "id": "ls-7a-sup-1145",
     "type": "choice",
     "content": "孔子的教育主张有哪些？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "孔子创办私学，主张有教无类，促进了教育在民间的发展。",
     "difficulty": 2,
     "tags": [
@@ -2789,11 +3878,12 @@
       "孔子教育"
     ],
     "options": [
-      "学在官府",
       "有教无类",
+      "学在官府",
       "贵族教育",
       "只教贵族"
-    ]
+    ],
+    "answerText": "有教无类"
   },
   {
     "id": "ls-7a-sup-1146",
@@ -2811,13 +3901,14 @@
       "孔子",
       "墨子",
       "孟子"
-    ]
+    ],
+    "answerText": "孔子"
   },
   {
     "id": "ls-7a-sup-1147",
     "type": "choice",
     "content": "道家学派的创始人是谁？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "老子是道家学派的创始人，主张无为而治。",
     "difficulty": 1,
     "tags": [
@@ -2826,17 +3917,18 @@
     ],
     "options": [
       "孔子",
-      "老子",
       "墨子",
-      "韩非"
-    ]
+      "老子",
+      "荀子"
+    ],
+    "answerText": "老子"
   },
   {
     "id": "ls-7a-sup-1148",
     "type": "choice",
     "content": "老子的主要思想主张是什么？",
-    "answer": 1,
-    "explanation": "老子主张无为而治，顺应自然。",
+    "answer": 3,
+    "explanation": "老子主张无为而治、顺应自然。仁是孔子的主张，兼爱是墨子的主张，法治是法家的主张。",
     "difficulty": 2,
     "tags": [
       "第7课",
@@ -2844,10 +3936,11 @@
     ],
     "options": [
       "仁",
-      "无为而治",
       "兼爱",
-      "法治"
-    ]
+      "法治",
+      "无为而治"
+    ],
+    "answerText": "无为而治"
   },
   {
     "id": "ls-7a-sup-1149",
@@ -2865,13 +3958,14 @@
       "《道德经》",
       "《墨子》",
       "《韩非子》"
-    ]
+    ],
+    "answerText": "《道德经》"
   },
   {
     "id": "ls-7a-sup-1150",
     "type": "choice",
     "content": "墨家学派的创始人是谁？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "墨子是墨家学派的创始人，主张兼爱非攻。",
     "difficulty": 1,
     "tags": [
@@ -2879,11 +3973,12 @@
       "墨子"
     ],
     "options": [
+      "墨子",
       "孔子",
       "老子",
-      "墨子",
-      "韩非"
-    ]
+      "庄子"
+    ],
+    "answerText": "墨子"
   },
   {
     "id": "ls-7a-sup-1151",
@@ -2901,7 +3996,8 @@
       "无为",
       "兼爱、非攻",
       "法治"
-    ]
+    ],
+    "answerText": "兼爱、非攻"
   },
   {
     "id": "ls-7a-sup-1152",
@@ -2917,15 +4013,16 @@
     "options": [
       "孔子",
       "老子",
-      "墨子",
+      "荀子",
       "韩非"
-    ]
+    ],
+    "answerText": "韩非"
   },
   {
     "id": "ls-7a-sup-1153",
     "type": "choice",
     "content": "韩非的主要主张是什么？",
-    "answer": 3,
+    "answer": 0,
     "explanation": "韩非反对空谈仁义，强调以法治国，树立君主权威，建立中央集权专制统治。",
     "difficulty": 2,
     "tags": [
@@ -2933,11 +4030,12 @@
       "韩非思想"
     ],
     "options": [
-      "仁政",
-      "无为而治",
-      "兼爱",
-      "以法治国，建立中央集权专制统治"
-    ]
+      "以法治国，建立中央集权",
+      "实行仁政，以德治国",
+      "无为而治，顺应自然",
+      "兼爱非攻，反对战争"
+    ],
+    "answerText": "以法治国，建立中央集权"
   },
   {
     "id": "ls-7a-sup-1154",
@@ -2954,14 +4052,15 @@
       "孔子",
       "孟子",
       "老子",
-      "墨子"
-    ]
+      "庄子"
+    ],
+    "answerText": "孟子"
   },
   {
     "id": "ls-7a-sup-1155",
     "type": "choice",
     "content": "孟子的主要主张是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "孟子主张实行仁政，提出民为贵，社稷次之，君为轻的思想。",
     "difficulty": 2,
     "tags": [
@@ -2969,17 +4068,18 @@
       "孟子思想"
     ],
     "options": [
-      "兼爱非攻",
       "仁政，民贵君轻",
+      "兼爱非攻",
       "无为而治",
       "以法治国"
-    ]
+    ],
+    "answerText": "仁政，民贵君轻"
   },
   {
     "id": "ls-7a-sup-1156",
     "type": "choice",
     "content": "百家争鸣中，哪家学说最受当时统治者欢迎？",
-    "answer": 3,
+    "answer": 2,
     "explanation": "法家强调以法治国，建立中央集权，最受当时统治者欢迎。",
     "difficulty": 3,
     "tags": [
@@ -2989,33 +4089,35 @@
     "options": [
       "儒家",
       "道家",
-      "墨家",
-      "法家"
-    ]
+      "法家",
+      "墨家"
+    ],
+    "answerText": "法家"
   },
   {
     "id": "ls-7a-sup-1157",
     "type": "choice",
     "content": "百家争鸣的历史意义是什么？",
-    "answer": 0,
+    "answer": 1,
     "explanation": "百家争鸣促进了思想文化的繁荣，成为我国古代第一次思想文化发展的高峰，为古代思想文化发展奠定了基础。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第7课",
       "百家争鸣意义"
     ],
     "options": [
-      "促进了思想文化繁荣，为古代思想文化发展奠定基础",
-      "阻碍了文化发展",
-      "没有影响",
-      "导致战争"
-    ]
+      "阻碍了思想文化发展",
+      "促进思想文化繁荣，奠定文化基础",
+      "对后世没有影响",
+      "导致长期战争动荡"
+    ],
+    "answerText": "促进思想文化繁荣，奠定文化基础"
   },
   {
     "id": "ls-7a-sup-1173",
     "type": "choice",
     "content": "夏商周时期已经掌握了什么技术？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "夏商周时期已经掌握了青铜铸造技术，青铜器种类丰富、数量众多、制作工艺高超。",
     "difficulty": 1,
     "tags": [
@@ -3023,11 +4125,12 @@
       "青铜器"
     ],
     "options": [
-      "冶铁",
       "青铜铸造",
+      "冶铁",
       "造纸",
       "印刷"
-    ]
+    ],
+    "answerText": "青铜铸造"
   },
   {
     "id": "ls-7a-sup-1174",
@@ -3045,13 +4148,14 @@
       "司母戊鼎（后母戊鼎）",
       "毛公鼎",
       "莲鹤方壶"
-    ]
+    ],
+    "answerText": "司母戊鼎（后母戊鼎）"
   },
   {
     "id": "ls-7a-sup-1175",
     "type": "choice",
     "content": "四羊方尊是哪个朝代的青铜器？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "四羊方尊是商朝晚期的青铜礼器，造型奇特，工艺精湛。",
     "difficulty": 2,
     "tags": [
@@ -3060,28 +4164,30 @@
     ],
     "options": [
       "夏朝",
-      "商朝",
       "西周",
+      "商朝",
       "春秋"
-    ]
+    ],
+    "answerText": "商朝"
   },
   {
     "id": "ls-7a-sup-1176",
     "type": "choice",
     "content": "甲骨文主要刻写在什么材料上？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "甲骨文是商周时期刻写在兽骨和龟甲上的文字。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
       "第8课",
       "甲骨文"
     ],
     "options": [
       "竹简",
-      "兽骨和龟甲",
       "纸张",
-      "丝绸"
-    ]
+      "丝绸",
+      "兽骨和龟甲"
+    ],
+    "answerText": "兽骨和龟甲"
   },
   {
     "id": "ls-7a-sup-1177",
@@ -3099,7 +4205,8 @@
       "祭祀、战争、农牧业等",
       "小说",
       "历史书"
-    ]
+    ],
+    "answerText": "祭祀、战争、农牧业等"
   },
   {
     "id": "ls-7a-sup-1178",
@@ -3113,17 +4220,18 @@
       "甲骨文"
     ],
     "options": [
-      "中国最早的文字",
-      "已经具备了汉字的基本结构，是汉字发展的重要阶段",
-      "只是符号",
-      "不是文字"
-    ]
+      "只是龟甲兽骨上的刻痕符号",
+      "已具备汉字基本结构，是重要发展阶段",
+      "只是一种装饰图案",
+      "与文字没有任何关系"
+    ],
+    "answerText": "已具备汉字基本结构，是重要发展阶段"
   },
   {
     "id": "ls-7a-sup-1179",
     "type": "choice",
     "content": "我国有文字可考的历史从哪个朝代开始？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "我国有文字可考的历史从商朝开始。",
     "difficulty": 1,
     "tags": [
@@ -3132,10 +4240,11 @@
     ],
     "options": [
       "夏朝",
-      "商朝",
       "西周",
-      "东周"
-    ]
+      "东周",
+      "商朝"
+    ],
+    "answerText": "商朝"
   },
   {
     "id": "ls-7a-sup-1180",
@@ -3153,7 +4262,8 @@
       "诗歌",
       "散文",
       "小说"
-    ]
+    ],
+    "answerText": "诗歌"
   },
   {
     "id": "ls-7a-sup-1181",
@@ -3171,13 +4281,14 @@
       "赋、比、兴",
       "诗、词、曲",
       "经、史、子"
-    ]
+    ],
+    "answerText": "风、雅、颂"
   },
   {
     "id": "ls-7a-sup-1182",
     "type": "choice",
     "content": "屈原创作的新体诗歌是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "屈原创作出新体诗歌楚辞，代表作是《离骚》。",
     "difficulty": 1,
     "tags": [
@@ -3186,16 +4297,17 @@
     ],
     "options": [
       "《诗经》",
-      "楚辞",
       "汉赋",
+      "楚辞",
       "唐诗"
-    ]
+    ],
+    "answerText": "楚辞"
   },
   {
     "id": "ls-7a-sup-1183",
     "type": "choice",
     "content": "《离骚》的作者是谁？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "《离骚》是屈原的代表作，是楚辞的典范。",
     "difficulty": 1,
     "tags": [
@@ -3204,16 +4316,17 @@
     ],
     "options": [
       "孔子",
-      "屈原",
       "李白",
-      "杜甫"
-    ]
+      "杜甫",
+      "屈原"
+    ],
+    "answerText": "屈原"
   },
   {
     "id": "ls-7a-sup-1184",
     "type": "choice",
     "content": "二十四节气是什么时候逐渐形成的？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "战国时期，人们已经把一年分为二十四节气。",
     "difficulty": 2,
     "tags": [
@@ -3222,16 +4335,17 @@
     ],
     "options": [
       "夏朝",
-      "商朝",
       "战国时期",
+      "商朝",
       "秦朝"
-    ]
+    ],
+    "answerText": "战国时期"
   },
   {
     "id": "ls-7a-sup-1196",
     "type": "choice",
     "content": "秦国完成统一大业是在哪一年？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "公元前221年，秦国完成统一大业，建立秦朝。",
     "difficulty": 1,
     "tags": [
@@ -3239,53 +4353,56 @@
       "秦统一"
     ],
     "options": [
-      "公元前230年",
       "公元前221年",
+      "公元前230年",
       "公元前210年",
       "公元前207年"
-    ]
+    ],
+    "answerText": "公元前221年"
   },
   {
     "id": "ls-7a-sup-1197",
     "type": "choice",
     "content": "秦朝的都城在哪里？",
-    "answer": 0,
-    "explanation": "秦朝定都咸阳。",
+    "answer": 1,
+    "explanation": "秦朝定都咸阳。长安是西汉都城，洛阳是东汉都城，镐京是西周都城。",
     "difficulty": 1,
     "tags": [
       "第9课",
       "秦朝"
     ],
     "options": [
-      "咸阳",
       "长安",
+      "咸阳",
       "洛阳",
       "镐京"
-    ]
+    ],
+    "answerText": "咸阳"
   },
   {
     "id": "ls-7a-sup-1198",
     "type": "choice",
     "content": "秦统一全国的意义是什么？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "秦的统一结束了春秋战国以来长期争战混乱的局面，建立起我国历史上第一个统一的多民族的封建国家。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第9课",
       "秦统一意义"
     ],
     "options": [
-      "结束了春秋战国以来长期争战混乱的局面",
-      "开始了分裂",
-      "没有影响",
-      "导致战争更多"
-    ]
+      "开始了长期分裂割据",
+      "对后世没有影响",
+      "导致战争更加频繁",
+      "结束了长期争战混乱的局面"
+    ],
+    "answerText": "结束了长期争战混乱的局面"
   },
   {
     "id": "ls-7a-sup-1199",
     "type": "choice",
     "content": "秦始皇创立了什么政治制度？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "秦始皇创立了大一统的中央集权制度。",
     "difficulty": 1,
     "tags": [
@@ -3293,11 +4410,12 @@
       "中央集权"
     ],
     "options": [
-      "分封制",
       "中央集权制度",
+      "分封制",
       "禅让制",
       "世袭制"
-    ]
+    ],
+    "answerText": "中央集权制度"
   },
   {
     "id": "ls-7a-sup-1200",
@@ -3315,13 +4433,14 @@
       "丞相",
       "御史大夫",
       "皇帝"
-    ]
+    ],
+    "answerText": "丞相"
   },
   {
     "id": "ls-7a-sup-1201",
     "type": "choice",
     "content": "秦朝在地方上实行什么制度？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "秦朝在地方上废除分封制，建立郡县制。",
     "difficulty": 1,
     "tags": [
@@ -3330,16 +4449,17 @@
     ],
     "options": [
       "分封制",
-      "郡县制",
       "禅让制",
+      "郡县制",
       "世袭制"
-    ]
+    ],
+    "answerText": "郡县制"
   },
   {
     "id": "ls-7a-sup-1202",
     "type": "choice",
     "content": "郡县制与分封制的主要区别是什么？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "郡县的长官都由皇帝直接任免，加强了中央对地方的控制。",
     "difficulty": 2,
     "tags": [
@@ -3347,17 +4467,18 @@
       "郡县制"
     ],
     "options": [
-      "郡县制下官员由皇帝直接任免",
       "分封制更好",
       "没有区别",
-      "郡县制是世袭的"
-    ]
+      "郡县制是世袭的",
+      "郡县制下官员由皇帝直接任免"
+    ],
+    "answerText": "郡县制下官员由皇帝直接任免"
   },
   {
     "id": "ls-7a-sup-1203",
     "type": "choice",
     "content": "秦始皇统一文字，以什么作为通用文字？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "秦始皇统一文字，制定笔画规整的小篆作为通用文字颁行全国。",
     "difficulty": 1,
     "tags": [
@@ -3365,11 +4486,12 @@
       "统一文字"
     ],
     "options": [
+      "小篆",
       "甲骨文",
       "金文",
-      "小篆",
       "隶书"
-    ]
+    ],
+    "answerText": "小篆"
   },
   {
     "id": "ls-7a-sup-1204",
@@ -3387,13 +4509,14 @@
       "布币",
       "圆形方孔半两钱",
       "五铢钱"
-    ]
+    ],
+    "answerText": "圆形方孔半两钱"
   },
   {
     "id": "ls-7a-sup-1205",
     "type": "choice",
     "content": "秦始皇统一度量衡，其中度是指什么？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "度是长度，量是容积，衡是重量。",
     "difficulty": 2,
     "tags": [
@@ -3402,34 +4525,36 @@
     ],
     "options": [
       "重量",
-      "容积",
       "长度",
+      "容积",
       "面积"
-    ]
+    ],
+    "answerText": "长度"
   },
   {
     "id": "ls-7a-sup-1206",
     "type": "choice",
     "content": "秦始皇修筑长城的目的是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "秦始皇派蒙恬北击匈奴，修筑长城抵御匈奴。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第9课",
       "长城"
     ],
     "options": [
-      "发展旅游",
       "抵御匈奴",
+      "发展旅游",
       "显示国力",
       "方便交通"
-    ]
+    ],
+    "answerText": "抵御匈奴"
   },
   {
     "id": "ls-7a-sup-1207",
     "type": "choice",
     "content": "秦朝开凿的灵渠沟通了哪两大水系？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "秦朝开凿灵渠，沟通了湘江和漓江，便利了南北的水运交通。",
     "difficulty": 2,
     "tags": [
@@ -3438,16 +4563,17 @@
     ],
     "options": [
       "黄河和长江",
-      "长江和珠江",
       "淮河和黄河",
-      "海河和黄河"
-    ]
+      "海河和黄河",
+      "长江和珠江"
+    ],
+    "answerText": "长江和珠江"
   },
   {
     "id": "ls-7a-sup-1221",
     "type": "choice",
     "content": "秦朝灭亡的根本原因是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "秦的暴政是秦朝灭亡的根本原因。",
     "difficulty": 2,
     "tags": [
@@ -3456,16 +4582,17 @@
     ],
     "options": [
       "外族入侵",
-      "秦的暴政",
       "自然灾害",
+      "秦的暴政",
       "经济落后"
-    ]
+    ],
+    "answerText": "秦的暴政"
   },
   {
     "id": "ls-7a-sup-1222",
     "type": "choice",
     "content": "秦朝暴政的表现不包括什么？",
-    "answer": 3,
+    "answer": 1,
     "explanation": "秦朝暴政表现为沉重的赋税、繁重的徭役和兵役、残酷的刑罚等。",
     "difficulty": 2,
     "tags": [
@@ -3474,16 +4601,17 @@
     ],
     "options": [
       "沉重的赋税",
+      "轻徭薄赋",
       "繁重的徭役和兵役",
-      "残酷的刑罚",
-      "轻徭薄赋"
-    ]
+      "残酷的刑罚"
+    ],
+    "answerText": "轻徭薄赋"
   },
   {
     "id": "ls-7a-sup-1223",
     "type": "choice",
     "content": "陈胜、吴广起义爆发于哪一年？",
-    "answer": 2,
+    "answer": 3,
     "explanation": "公元前209年，陈胜、吴广在大泽乡起义。",
     "difficulty": 1,
     "tags": [
@@ -3493,15 +4621,16 @@
     "options": [
       "公元前221年",
       "公元前210年",
-      "公元前209年",
-      "公元前207年"
-    ]
+      "公元前207年",
+      "公元前209年"
+    ],
+    "answerText": "公元前209年"
   },
   {
     "id": "ls-7a-sup-1224",
     "type": "choice",
     "content": "陈胜、吴广起义爆发的直接原因是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "陈胜、吴广等900多个农民被征发去渔阳戍守长城，遇雨误期，按律当斩，于是起义。",
     "difficulty": 2,
     "tags": [
@@ -3509,11 +4638,12 @@
       "起义原因"
     ],
     "options": [
-      "秦的暴政",
       "遇雨误期，按律当斩",
+      "秦的暴政",
       "想称王",
       "外族入侵"
-    ]
+    ],
+    "answerText": "遇雨误期，按律当斩"
   },
   {
     "id": "ls-7a-sup-1225",
@@ -3531,7 +4661,8 @@
       "楚国",
       "张楚",
       "汉朝"
-    ]
+    ],
+    "answerText": "张楚"
   },
   {
     "id": "ls-7a-sup-1226",
@@ -3545,11 +4676,12 @@
       "起义意义"
     ],
     "options": [
-      "推翻了秦朝",
-      "是中国历史上第一次农民大起义，沉重打击了秦朝统治",
-      "建立了汉朝",
-      "统一了全国"
-    ]
+      "直接推翻了秦朝的统治",
+      "中国历史上第一次农民大起义，打击秦朝",
+      "建立了新的统一王朝",
+      "完成了全国的统一"
+    ],
+    "answerText": "中国历史上第一次农民大起义，打击秦朝"
   },
   {
     "id": "ls-7a-sup-1227",
@@ -3567,13 +4699,14 @@
       "垓下之战",
       "长平之战",
       "城濮之战"
-    ]
+    ],
+    "answerText": "巨鹿之战"
   },
   {
     "id": "ls-7a-sup-1229",
     "type": "choice",
     "content": "楚汉之争的双方是谁？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "秦朝灭亡后，项羽和刘邦为争夺帝位展开战争，史称楚汉之争。",
     "difficulty": 1,
     "tags": [
@@ -3582,17 +4715,18 @@
     ],
     "options": [
       "陈胜和吴广",
-      "项羽和刘邦",
       "秦始皇和刘邦",
-      "项羽和秦始皇"
-    ]
+      "项羽和秦始皇",
+      "项羽和刘邦"
+    ],
+    "answerText": "项羽和刘邦"
   },
   {
     "id": "ls-7a-sup-1230",
     "type": "choice",
     "content": "楚汉之争的结果是什么？",
-    "answer": 1,
-    "explanation": "刘邦取得最终胜利，建立汉朝。",
+    "answer": 2,
+    "explanation": "楚汉之争中刘邦取得胜利，建立西汉。项羽兵败自刎，秦朝此前已灭亡，不存在复辟。",
     "difficulty": 1,
     "tags": [
       "第10课",
@@ -3600,16 +4734,17 @@
     ],
     "options": [
       "项羽胜利",
-      "刘邦胜利，建立汉朝",
       "两败俱伤",
+      "刘邦胜利，建立汉朝",
       "秦朝复辟"
-    ]
+    ],
+    "answerText": "刘邦胜利，建立汉朝"
   },
   {
     "id": "ls-7a-sup-1242",
     "type": "choice",
     "content": "西汉建立于哪一年？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "公元前202年，刘邦建立汉朝，史称西汉。",
     "difficulty": 1,
     "tags": [
@@ -3618,35 +4753,37 @@
     ],
     "options": [
       "公元前221年",
-      "公元前209年",
       "公元前202年",
+      "公元前209年",
       "公元前141年"
-    ]
+    ],
+    "answerText": "公元前202年"
   },
   {
     "id": "ls-7a-sup-1243",
     "type": "choice",
     "content": "西汉的建立者是谁？",
-    "answer": 2,
-    "explanation": "刘邦（汉高祖）建立西汉。",
+    "answer": 0,
+    "explanation": "刘邦（汉高祖）建立西汉。秦始皇建立秦朝，项羽是楚汉之争的一方，汉武帝是西汉中期的皇帝。",
     "difficulty": 1,
     "tags": [
       "第11课",
       "西汉建立"
     ],
     "options": [
+      "刘邦（汉高祖）",
       "秦始皇",
       "项羽",
-      "刘邦（汉高祖）",
       "汉武帝"
-    ]
+    ],
+    "answerText": "刘邦（汉高祖）"
   },
   {
     "id": "ls-7a-sup-1244",
     "type": "choice",
     "content": "西汉的都城在哪里？",
-    "answer": 1,
-    "explanation": "西汉定都长安。",
+    "answer": 3,
+    "explanation": "西汉定都长安。咸阳是秦朝都城，洛阳是东汉都城，镐京是西周都城。",
     "difficulty": 1,
     "tags": [
       "第11课",
@@ -3654,10 +4791,11 @@
     ],
     "options": [
       "咸阳",
-      "长安",
       "洛阳",
-      "镐京"
-    ]
+      "镐京",
+      "长安"
+    ],
+    "answerText": "长安"
   },
   {
     "id": "ls-7a-sup-1245",
@@ -3671,35 +4809,37 @@
       "汉初形势"
     ],
     "options": [
-      "如何加强皇权",
+      "如何加强中央皇权",
       "如何恢复和发展社会生产，巩固新王朝",
-      "如何对外扩张",
-      "如何消灭匈奴"
-    ]
+      "如何对外扩张领土",
+      "如何彻底消灭匈奴"
+    ],
+    "answerText": "如何恢复和发展社会生产，巩固新王朝"
   },
   {
     "id": "ls-7a-sup-1246",
     "type": "choice",
     "content": "汉初实行休养生息政策的根本原因是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "汉初吸取秦朝速亡的教训，为恢复和发展社会生产，实行休养生息政策。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第11课",
       "休养生息"
     ],
     "options": [
-      "皇帝仁慈",
       "秦亡教训，恢复生产的需要",
-      "大臣建议",
-      "外族压力"
-    ]
+      "皇帝个人性格仁慈",
+      "大臣的积极建议",
+      "外族压力的逼迫"
+    ],
+    "answerText": "秦亡教训，恢复生产的需要"
   },
   {
     "id": "ls-7a-sup-1247",
     "type": "choice",
     "content": "汉高祖休养生息政策的措施不包括什么？",
-    "answer": 3,
+    "answer": 2,
     "explanation": "汉高祖采取轻徭薄赋政策，减轻赋税，不是加重赋税。",
     "difficulty": 2,
     "tags": [
@@ -3709,9 +4849,10 @@
     "options": [
       "让士兵还乡务农",
       "释放奴婢为平民",
-      "轻徭薄赋",
-      "加重赋税"
-    ]
+      "加重赋税",
+      "轻徭薄赋"
+    ],
+    "answerText": "加重赋税"
   },
   {
     "id": "ls-7a-sup-1248",
@@ -3729,7 +4870,8 @@
       "汉文帝和汉景帝时期",
       "汉武帝时期",
       "东汉时期"
-    ]
+    ],
+    "answerText": "汉文帝和汉景帝时期"
   },
   {
     "id": "ls-7a-sup-1249",
@@ -3744,16 +4886,17 @@
     ],
     "options": [
       "政治清明，经济发展，国力增强",
-      "战争频繁",
-      "民不聊生",
-      "外族入侵"
-    ]
+      "战争频繁，社会动荡",
+      "民不聊生，经济凋敝",
+      "外族入侵，边境不宁"
+    ],
+    "answerText": "政治清明，经济发展，国力增强"
   },
   {
     "id": "ls-7a-sup-1250",
     "type": "choice",
     "content": "汉文帝和汉景帝重视什么产业？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "汉文帝和汉景帝注重农业生产，提倡以农为本。",
     "difficulty": 2,
     "tags": [
@@ -3762,16 +4905,17 @@
     ],
     "options": [
       "商业",
-      "农业",
       "手工业",
+      "农业",
       "服务业"
-    ]
+    ],
+    "answerText": "农业"
   },
   {
     "id": "ls-7a-sup-1251",
     "type": "choice",
     "content": "文景时期减轻赋税，把田赋降到多少？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "汉文帝进一步减轻赋税，把田赋降到三十税一。",
     "difficulty": 2,
     "tags": [
@@ -3779,18 +4923,19 @@
       "轻徭薄赋"
     ],
     "options": [
-      "三十税一",
       "十五税一",
       "十税一",
-      "五税一"
-    ]
+      "五税一",
+      "三十税一"
+    ],
+    "answerText": "三十税一"
   },
   {
     "id": "ls-7a-sup-1263",
     "type": "choice",
-    "content": "汉武帝即位后面临的主要问题是什么？",
+    "content": "汉武帝即位后面临的主要问题不包括",
     "answer": 3,
-    "explanation": "汉武帝即位后面临地方诸侯王势力强大、匈奴威胁、思想不统一等问题。",
+    "explanation": "汉武帝即位时面临诸侯王势力强大、匈奴威胁、思想不统一等问题，需要通过推恩令、军事反击和罢黜百家等措施解决。外戚宦官交替专权是东汉中后期的现象，不属于汉武帝时期。",
     "difficulty": 2,
     "tags": [
       "第12课",
@@ -3800,14 +4945,15 @@
       "地方诸侯王势力强大",
       "匈奴威胁",
       "思想不统一",
-      "以上都是"
-    ]
+      "外戚宦官交替把持朝政"
+    ],
+    "answerText": "外戚宦官交替把持朝政"
   },
   {
     "id": "ls-7a-sup-1264",
     "type": "choice",
     "content": "汉武帝采纳主父偃的什么建议来削弱诸侯王势力？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "汉武帝采纳主父偃的推恩建议，颁布推恩令削弱诸侯王势力。",
     "difficulty": 2,
     "tags": [
@@ -3815,11 +4961,12 @@
       "推恩令"
     ],
     "options": [
-      "废除诸侯",
       "推恩令",
+      "废除诸侯",
       "分封更多诸侯",
       "加强诸侯权力"
-    ]
+    ],
+    "answerText": "推恩令"
   },
   {
     "id": "ls-7a-sup-1265",
@@ -3827,23 +4974,24 @@
     "content": "推恩令的作用是什么？",
     "answer": 1,
     "explanation": "推恩令使诸侯王的封地和势力越来越小，加强了中央集权。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第12课",
       "推恩令作用"
     ],
     "options": [
-      "增加诸侯权力",
+      "增加诸侯王的权力",
       "削弱诸侯王势力，加强中央集权",
-      "分裂国家",
-      "没有作用"
-    ]
+      "导致国家分裂",
+      "对政局没有作用"
+    ],
+    "answerText": "削弱诸侯王势力，加强中央集权"
   },
   {
     "id": "ls-7a-sup-1266",
     "type": "choice",
     "content": "汉武帝建立什么制度来监视地方？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "汉武帝建立刺史制度，把全国划分为13个州部，每州部派刺史监视地方。",
     "difficulty": 2,
     "tags": [
@@ -3851,17 +4999,18 @@
       "刺史制度"
     ],
     "options": [
-      "丞相制度",
       "刺史制度",
+      "丞相制度",
       "郡县制度",
       "分封制度"
-    ]
+    ],
+    "answerText": "刺史制度"
   },
   {
     "id": "ls-7a-sup-1267",
     "type": "choice",
     "content": "汉武帝时期统一铸造什么货币？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "汉武帝把铸币权收归中央，统一铸造五铢钱。",
     "difficulty": 1,
     "tags": [
@@ -3870,28 +5019,30 @@
     ],
     "options": [
       "半两钱",
-      "五铢钱",
       "刀币",
-      "布币"
-    ]
+      "布币",
+      "五铢钱"
+    ],
+    "answerText": "五铢钱"
   },
   {
     "id": "ls-7a-sup-1268",
     "type": "choice",
     "content": "汉武帝实行盐铁官营的目的是什么？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "汉武帝实行盐铁官营，把盐铁经营权收归国有，增加国家财政收入。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第12课",
       "盐铁官营"
     ],
     "options": [
-      "增加国家财政收入",
       "方便百姓",
       "减少生产",
+      "增加国家财政收入",
       "削弱商人"
-    ]
+    ],
+    "answerText": "增加国家财政收入"
   },
   {
     "id": "ls-7a-sup-1269",
@@ -3909,13 +5060,14 @@
       "百家争鸣",
       "无为而治",
       "以法治国"
-    ]
+    ],
+    "answerText": "罢黜百家，独尊儒术"
   },
   {
     "id": "ls-7a-sup-1270",
     "type": "choice",
     "content": "汉武帝在长安兴办什么教育机构？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "汉武帝在长安兴办太学，以儒家经典为教材，培养儒学人才。",
     "difficulty": 2,
     "tags": [
@@ -3924,16 +5076,17 @@
     ],
     "options": [
       "私塾",
-      "太学",
       "书院",
-      "国子监"
-    ]
+      "国子监",
+      "太学"
+    ],
+    "answerText": "太学"
   },
   {
     "id": "ls-7a-sup-1271",
     "type": "choice",
     "content": "汉武帝派谁出击匈奴？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "汉武帝派卫青、霍去病出击匈奴。",
     "difficulty": 1,
     "tags": [
@@ -3942,10 +5095,11 @@
     ],
     "options": [
       "蒙恬",
-      "卫青、霍去病",
       "李斯",
+      "卫青、霍去病",
       "张骞"
-    ]
+    ],
+    "answerText": "卫青、霍去病"
   },
   {
     "id": "ls-7a-sup-1272",
@@ -3963,13 +5117,14 @@
       "公元前119年",
       "公元前100年",
       "公元前60年"
-    ]
+    ],
+    "answerText": "公元前119年"
   },
   {
     "id": "ls-7a-sup-1273",
     "type": "choice",
     "content": "汉武帝时期西汉国势的变化是什么？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "汉武帝从政治、思想、经济和军事等方面巩固了大一统局面，使西汉王朝进入鼎盛时期。",
     "difficulty": 2,
     "tags": [
@@ -3978,16 +5133,17 @@
     ],
     "options": [
       "开始衰落",
-      "强盛起来",
       "没有变化",
-      "被匈奴征服"
-    ]
+      "被匈奴征服",
+      "强盛起来"
+    ],
+    "answerText": "强盛起来"
   },
   {
     "id": "ls-7a-sup-1288",
     "type": "choice",
     "content": "东汉建立于哪一年？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "公元25年，刘秀称帝，定都洛阳，史称东汉。",
     "difficulty": 1,
     "tags": [
@@ -3996,35 +5152,37 @@
     ],
     "options": [
       "公元前202年",
-      "公元9年",
       "公元25年",
+      "公元9年",
       "公元220年"
-    ]
+    ],
+    "answerText": "公元25年"
   },
   {
     "id": "ls-7a-sup-1289",
     "type": "choice",
     "content": "东汉的建立者是谁？",
-    "answer": 2,
-    "explanation": "刘秀（光武帝）建立东汉。",
+    "answer": 0,
+    "explanation": "刘秀（光武帝）建立东汉。刘邦建立西汉，王莽篡汉建立新朝，刘备建立蜀汉。",
     "difficulty": 1,
     "tags": [
       "第13课",
       "东汉建立"
     ],
     "options": [
+      "刘秀（光武帝）",
       "刘邦",
       "王莽",
-      "刘秀（光武帝）",
       "刘备"
-    ]
+    ],
+    "answerText": "刘秀（光武帝）"
   },
   {
     "id": "ls-7a-sup-1290",
     "type": "choice",
     "content": "东汉的都城在哪里？",
-    "answer": 2,
-    "explanation": "东汉定都洛阳。",
+    "answer": 1,
+    "explanation": "东汉定都洛阳。长安是西汉都城，咸阳是秦朝都城，开封是北宋都城。",
     "difficulty": 1,
     "tags": [
       "第13课",
@@ -4032,17 +5190,18 @@
     ],
     "options": [
       "长安",
-      "咸阳",
       "洛阳",
+      "咸阳",
       "开封"
-    ]
+    ],
+    "answerText": "洛阳"
   },
   {
     "id": "ls-7a-sup-1291",
     "type": "choice",
-    "content": "光武帝为了巩固统治采取了哪些措施？",
-    "answer": 3,
-    "explanation": "光武帝多次下令释放奴婢，减轻农民负担，减轻刑法，巩固统治。",
+    "content": "光武帝为了巩固统治采取的措施不包括",
+    "answer": 2,
+    "explanation": "光武帝多次下令释放奴婢、减轻农民负担、减轻刑法，以恢复社会生产、巩固统治。他并未长期大规模对外用兵，这一项不属于其措施。",
     "difficulty": 2,
     "tags": [
       "第13课",
@@ -4051,15 +5210,16 @@
     "options": [
       "多次下令释放奴婢",
       "减轻农民负担",
-      "减轻刑法",
-      "以上都是"
-    ]
+      "长期大规模对外用兵",
+      "减轻刑法"
+    ],
+    "answerText": "长期大规模对外用兵"
   },
   {
     "id": "ls-7a-sup-1292",
     "type": "choice",
     "content": "光武中兴出现在哪个时期？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "光武帝统治后期，社会安定，经济恢复发展，史称光武中兴。",
     "difficulty": 2,
     "tags": [
@@ -4068,16 +5228,17 @@
     ],
     "options": [
       "西汉初期",
-      "东汉初期",
       "东汉末年",
-      "三国时期"
-    ]
+      "三国时期",
+      "东汉初期"
+    ],
+    "answerText": "东汉初期"
   },
   {
     "id": "ls-7a-sup-1293",
     "type": "choice",
     "content": "东汉中期以后出现什么局面？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "东汉中期以后，出现外戚宦官交替专权的局面。",
     "difficulty": 2,
     "tags": [
@@ -4085,17 +5246,18 @@
       "外戚宦官"
     ],
     "options": [
-      "外戚宦官交替专权",
       "政治清明",
       "经济繁荣",
+      "外戚宦官交替专权",
       "国力强盛"
-    ]
+    ],
+    "answerText": "外戚宦官交替专权"
   },
   {
     "id": "ls-7a-sup-1294",
     "type": "choice",
     "content": "黄巾起义爆发于哪一年？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "184年，张角创立太平道，发动黄巾起义。",
     "difficulty": 1,
     "tags": [
@@ -4104,16 +5266,17 @@
     ],
     "options": [
       "公元25年",
-      "公元88年",
       "公元184年",
+      "公元88年",
       "公元220年"
-    ]
+    ],
+    "answerText": "公元184年"
   },
   {
     "id": "ls-7a-sup-1295",
     "type": "choice",
     "content": "黄巾起义的领导者是谁？",
-    "answer": 2,
+    "answer": 3,
     "explanation": "张角创立太平道，发动黄巾起义。",
     "difficulty": 1,
     "tags": [
@@ -4123,27 +5286,29 @@
     "options": [
       "陈胜",
       "吴广",
-      "张角",
-      "项羽"
-    ]
+      "项羽",
+      "张角"
+    ],
+    "answerText": "张角"
   },
   {
     "id": "ls-7a-sup-1296",
     "type": "choice",
     "content": "黄巾起义的特点是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "黄巾起义是一场有组织、有准备的农民大起义。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第13课",
       "黄巾起义特点"
     ],
     "options": [
-      "规模小",
       "有组织、有准备",
+      "规模小",
       "没有准备",
       "只在一个地方"
-    ]
+    ],
+    "answerText": "有组织、有准备"
   },
   {
     "id": "ls-7a-sup-1297",
@@ -4151,23 +5316,24 @@
     "content": "黄巾起义的影响是什么？",
     "answer": 1,
     "explanation": "黄巾起义沉重打击了东汉统治，使其一蹶不振，名存实亡。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第13课",
       "黄巾起义影响"
     ],
     "options": [
-      "直接推翻东汉",
+      "直接推翻了东汉政权",
       "沉重打击东汉统治，使其名存实亡",
-      "没有影响",
+      "对东汉没有影响",
       "使东汉更加强大"
-    ]
+    ],
+    "answerText": "沉重打击东汉统治，使其名存实亡"
   },
   {
     "id": "ls-7a-sup-1309",
     "type": "choice",
     "content": "张骞第一次出使西域的目的是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "公元前138年，张骞第一次出使西域，目的是联络大月氏夹击匈奴。",
     "difficulty": 2,
     "tags": [
@@ -4175,17 +5341,18 @@
       "张骞通西域"
     ],
     "options": [
-      "经商",
       "联络大月氏夹击匈奴",
+      "经商",
       "旅游",
       "传播文化"
-    ]
+    ],
+    "answerText": "联络大月氏夹击匈奴"
   },
   {
     "id": "ls-7a-sup-1310",
     "type": "choice",
     "content": "张骞第一次出使西域是在哪一年？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "公元前138年，张骞第一次出使西域。",
     "difficulty": 1,
     "tags": [
@@ -4193,11 +5360,12 @@
       "张骞通西域"
     ],
     "options": [
-      "公元前138年",
       "公元前119年",
       "公元前60年",
-      "公元73年"
-    ]
+      "公元73年",
+      "公元前138年"
+    ],
+    "answerText": "公元前138年"
   },
   {
     "id": "ls-7a-sup-1311",
@@ -4214,14 +5382,15 @@
       "公元前138年",
       "公元前119年",
       "公元前60年",
-      "公元73年"
-    ]
+      "公元25年"
+    ],
+    "answerText": "公元前119年"
   },
   {
     "id": "ls-7a-sup-1312",
     "type": "choice",
     "content": "张骞通西域的历史意义是什么？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "张骞通西域促进了汉朝与西域的相互了解与往来。",
     "difficulty": 2,
     "tags": [
@@ -4229,17 +5398,18 @@
       "张骞意义"
     ],
     "options": [
+      "对汉朝没有影响",
+      "导致长期战争",
       "促进了汉朝与西域的相互了解与往来",
-      "没有影响",
-      "导致战争",
-      "阻碍交流"
-    ]
+      "阻碍东西方交流"
+    ],
+    "answerText": "促进了汉朝与西域的相互了解与往来"
   },
   {
     "id": "ls-7a-sup-1313",
     "type": "choice",
     "content": "丝绸之路的起点是哪里？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "商人们载着汉朝的丝绸等货物，从长安出发，经河西走廊运往中亚、西亚。",
     "difficulty": 1,
     "tags": [
@@ -4248,16 +5418,17 @@
     ],
     "options": [
       "洛阳",
-      "长安",
       "敦煌",
-      "兰州"
-    ]
+      "兰州",
+      "长安"
+    ],
+    "answerText": "长安"
   },
   {
     "id": "ls-7a-sup-1314",
     "type": "choice",
     "content": "丝绸之路的主要路线经过哪些地方？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "丝绸之路从长安出发，经河西走廊、西域运往中亚、西亚，再转运到欧洲。",
     "difficulty": 2,
     "tags": [
@@ -4265,17 +5436,18 @@
       "丝绸之路路线"
     ],
     "options": [
-      "长安→河西走廊→西域→中亚、西亚→欧洲",
       "长安→洛阳→南京→北京",
       "长安→成都→昆明→广州",
+      "长安→河西走廊→西域→中亚、西亚→欧洲",
       "长安→太原→北京→沈阳"
-    ]
+    ],
+    "answerText": "长安→河西走廊→西域→中亚、西亚→欧洲"
   },
   {
     "id": "ls-7a-sup-1315",
     "type": "choice",
     "content": "丝绸之路的名称由来是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "丝绸是主要贸易货物，因此这条道路被称为丝绸之路。",
     "difficulty": 2,
     "tags": [
@@ -4283,17 +5455,18 @@
       "丝绸之路"
     ],
     "options": [
-      "因为路上有很多丝绸",
       "因为丝绸是主要贸易货物",
+      "因为路上有很多丝绸",
       "因为路像丝绸",
       "因为丝绸产地"
-    ]
+    ],
+    "answerText": "因为丝绸是主要贸易货物"
   },
   {
     "id": "ls-7a-sup-1316",
     "type": "choice",
     "content": "丝绸之路的作用是什么？",
-    "answer": 0,
+    "answer": 1,
     "explanation": "丝绸之路是古代东西方往来的大动脉，促进了中国同其他国家和地区的贸易与文化交流。",
     "difficulty": 2,
     "tags": [
@@ -4301,11 +5474,12 @@
       "丝绸之路作用"
     ],
     "options": [
-      "是古代东西方往来的大动脉，促进贸易文化交流",
-      "只是军事通道",
-      "只是宗教传播通道",
-      "没有作用"
-    ]
+      "仅仅是军事运输通道",
+      "东西方往来的大动脉，促进交流",
+      "仅仅是宗教传播通道",
+      "没有任何实际作用"
+    ],
+    "answerText": "东西方往来的大动脉，促进交流"
   },
   {
     "id": "ls-7a-sup-1317",
@@ -4320,10 +5494,11 @@
     ],
     "options": [
       "公元前138年",
-      "公元前119年",
+      "公元前202年",
       "公元前60年",
       "公元73年"
-    ]
+    ],
+    "answerText": "公元前60年"
   },
   {
     "id": "ls-7a-sup-1318",
@@ -4341,13 +5516,14 @@
       "征收赋税",
       "只负责军事",
       "只负责贸易"
-    ]
+    ],
+    "answerText": "管理西域36国"
   },
   {
     "id": "ls-7a-sup-1319",
     "type": "choice",
     "content": "西域都护设置的意义是什么？",
-    "answer": 0,
+    "answer": 1,
     "explanation": "西域都护的设置，标志着西域正式归属中央政权。",
     "difficulty": 2,
     "tags": [
@@ -4355,18 +5531,19 @@
       "西域都护意义"
     ],
     "options": [
-      "标志着西域正式归属中央政权",
       "没有影响",
+      "标志着西域正式归属中央政权",
       "导致西域独立",
       "只是临时措施"
-    ]
+    ],
+    "answerText": "标志着西域正式归属中央政权"
   },
   {
     "id": "ls-7a-sup-1320",
     "type": "choice",
     "content": "班超出使西域是在哪个朝代？",
-    "answer": 1,
-    "explanation": "东汉明帝时，派班超出使西域。",
+    "answer": 3,
+    "explanation": "东汉明帝时派班超出使西域。西汉时出使西域的是张骞，秦朝和三国与班超无关。",
     "difficulty": 1,
     "tags": [
       "第14课",
@@ -4374,34 +5551,36 @@
     ],
     "options": [
       "西汉",
-      "东汉",
       "秦朝",
-      "三国"
-    ]
+      "三国",
+      "东汉"
+    ],
+    "answerText": "东汉"
   },
   {
     "id": "ls-7a-sup-1334",
     "type": "choice",
     "content": "纸问世前，古人把文字刻画、书写在什么材料上？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "纸问世前，古人把文字刻画、书写在甲骨和简帛上面，或铸刻在青铜器物上面。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
       "第15课",
       "书写材料"
     ],
     "options": [
       "纸张",
-      "甲骨、简帛",
       "塑料",
-      "金属"
-    ]
+      "金属",
+      "甲骨、简帛"
+    ],
+    "answerText": "甲骨、简帛"
   },
   {
     "id": "ls-7a-sup-1335",
     "type": "choice",
     "content": "西汉时期人们已经懂得了什么技术？",
-    "answer": 0,
+    "answer": 1,
     "explanation": "西汉时期，人们已经懂得了造纸的基本方法。",
     "difficulty": 1,
     "tags": [
@@ -4409,18 +5588,19 @@
       "造纸术"
     ],
     "options": [
-      "造纸",
       "印刷",
+      "造纸",
       "火药",
       "指南针"
-    ]
+    ],
+    "answerText": "造纸"
   },
   {
     "id": "ls-7a-sup-1336",
     "type": "choice",
     "content": "谁改进了造纸术？",
     "answer": 2,
-    "explanation": "东汉时，蔡伦改进造纸术。",
+    "explanation": "东汉蔡伦改进了造纸术。张仲景是医学家，华佗是外科名医，张角是黄巾起义领袖。",
     "difficulty": 1,
     "tags": [
       "第15课",
@@ -4431,14 +5611,15 @@
       "华佗",
       "蔡伦",
       "张角"
-    ]
+    ],
+    "answerText": "蔡伦"
   },
   {
     "id": "ls-7a-sup-1337",
     "type": "choice",
     "content": "蔡伦改进造纸术是在哪一年？",
     "answer": 1,
-    "explanation": "105年，蔡伦改进造纸术。",
+    "explanation": "公元105年蔡伦改进造纸术。公元前138年是张骞首次出使西域，公元184年是黄巾起义，公元220年曹丕称帝。",
     "difficulty": 1,
     "tags": [
       "第15课",
@@ -4449,31 +5630,33 @@
       "公元105年",
       "公元184年",
       "公元220年"
-    ]
+    ],
+    "answerText": "公元105年"
   },
   {
     "id": "ls-7a-sup-1338",
     "type": "choice",
     "content": "造纸术发明的意义是什么？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "造纸术的发明，是中国对世界文明的伟大贡献之一。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第15课",
       "造纸术意义"
     ],
     "options": [
-      "只是方便书写",
+      "只是方便了书写",
+      "对中国没有影响",
       "是中国对世界文明的伟大贡献之一",
-      "没有影响",
-      "只在中国使用"
-    ]
+      "只在中国境内使用"
+    ],
+    "answerText": "是中国对世界文明的伟大贡献之一"
   },
   {
     "id": "ls-7a-sup-1339",
     "type": "choice",
     "content": "张仲景的代表作是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "张仲景是中医临床理论体系的开创者，写成《伤寒杂病论》。",
     "difficulty": 1,
     "tags": [
@@ -4481,29 +5664,31 @@
       "张仲景"
     ],
     "options": [
-      "《黄帝内经》",
       "《伤寒杂病论》",
+      "《黄帝内经》",
       "《本草纲目》",
       "《千金方》"
-    ]
+    ],
+    "answerText": "《伤寒杂病论》"
   },
   {
     "id": "ls-7a-sup-1340",
     "type": "choice",
     "content": "张仲景被后世称为什么？",
-    "answer": 1,
-    "explanation": "张仲景被后世称为医圣。",
-    "difficulty": 1,
+    "answer": 3,
+    "explanation": "张仲景被后世称为医圣。神医常指华佗，药王指孙思邈，医仙并非张仲景的称号。",
+    "difficulty": 3,
     "tags": [
       "第15课",
       "张仲景"
     ],
     "options": [
       "神医",
-      "医圣",
       "药王",
-      "医仙"
-    ]
+      "医仙",
+      "医圣"
+    ],
+    "answerText": "医圣"
   },
   {
     "id": "ls-7a-sup-1341",
@@ -4521,13 +5706,14 @@
       "麻沸散",
       "《本草纲目》",
       "《千金方》"
-    ]
+    ],
+    "answerText": "麻沸散"
   },
   {
     "id": "ls-7a-sup-1342",
     "type": "choice",
     "content": "华佗创编了什么医学体操？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "华佗创编出了五禽戏，帮助人们强身健体。",
     "difficulty": 1,
     "tags": [
@@ -4536,16 +5722,17 @@
     ],
     "options": [
       "太极拳",
-      "五禽戏",
       "八段锦",
+      "五禽戏",
       "易筋经"
-    ]
+    ],
+    "answerText": "五禽戏"
   },
   {
     "id": "ls-7a-sup-1343",
     "type": "choice",
     "content": "《史记》的作者是谁？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "《史记》作者是西汉史学家司马迁。",
     "difficulty": 1,
     "tags": [
@@ -4554,16 +5741,17 @@
     ],
     "options": [
       "司马光",
-      "司马迁",
       "班固",
-      "范晔"
-    ]
+      "范晔",
+      "司马迁"
+    ],
+    "answerText": "司马迁"
   },
   {
     "id": "ls-7a-sup-1344",
     "type": "choice",
     "content": "《史记》的体例是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "《史记》是中国古代第一部纪传体通史。",
     "difficulty": 2,
     "tags": [
@@ -4571,17 +5759,18 @@
       "史记体例"
     ],
     "options": [
-      "编年体",
       "纪传体通史",
+      "编年体",
       "国别体",
       "纪事本末体"
-    ]
+    ],
+    "answerText": "纪传体通史"
   },
   {
     "id": "ls-7a-sup-1345",
     "type": "choice",
     "content": "《史记》记述了从何时到何时约3000年的史事？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "《史记》记述了从传说中的黄帝到汉武帝时的史事。",
     "difficulty": 2,
     "tags": [
@@ -4590,10 +5779,11 @@
     ],
     "options": [
       "夏朝到商朝",
-      "黄帝到汉武帝",
       "秦朝到汉朝",
-      "春秋到战国"
-    ]
+      "春秋到战国",
+      "黄帝到汉武帝"
+    ],
+    "answerText": "黄帝到汉武帝"
   },
   {
     "id": "ls-7a-sup-1346",
@@ -4611,25 +5801,27 @@
       "东汉",
       "秦朝",
       "三国"
-    ]
+    ],
+    "answerText": "东汉"
   },
   {
     "id": "ls-7a-sup-1347",
     "type": "choice",
-    "content": "佛教传入中国是在什么时候？",
-    "answer": 1,
-    "explanation": "张骞通西域后，佛教通过丝绸之路传入中国。",
+    "content": "佛教最早传入中国是在什么时候？",
+    "answer": 0,
+    "explanation": "佛教于西汉末年经丝绸之路传入中国，东汉初年已有传播。秦朝在汉之前，南北朝在汉之后，都不是最早传入的时间。",
     "difficulty": 2,
     "tags": [
       "第15课",
       "佛教"
     ],
     "options": [
-      "秦朝",
       "西汉",
+      "秦朝",
       "东汉",
-      "三国"
-    ]
+      "南北朝"
+    ],
+    "answerText": "西汉"
   },
   {
     "id": "ls-7a-sup-1361",
@@ -4647,14 +5839,15 @@
       "公元208年",
       "公元220年",
       "公元230年"
-    ]
+    ],
+    "answerText": "公元200年"
   },
   {
     "id": "ls-7a-sup-1362",
     "type": "choice",
     "content": "官渡之战的交战双方是谁？",
     "answer": 1,
-    "explanation": "官渡之战是曹操与袁绍的决战。",
+    "explanation": "官渡之战是曹操与袁绍的决战。孙权、刘备是赤壁之战中孙刘联军一方，不是官渡之战的交战双方。",
     "difficulty": 1,
     "tags": [
       "第16课",
@@ -4665,13 +5858,14 @@
       "曹操与袁绍",
       "刘备与曹操",
       "孙权与刘备"
-    ]
+    ],
+    "answerText": "曹操与袁绍"
   },
   {
     "id": "ls-7a-sup-1363",
     "type": "choice",
     "content": "官渡之战的结果是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "曹操采取声东击西、各个击破的战术，歼灭袁军主力，取得胜利。",
     "difficulty": 2,
     "tags": [
@@ -4679,17 +5873,18 @@
       "官渡之战"
     ],
     "options": [
-      "袁绍胜利",
       "曹操胜利",
+      "袁绍胜利",
       "两败俱伤",
       "不分胜负"
-    ]
+    ],
+    "answerText": "曹操胜利"
   },
   {
     "id": "ls-7a-sup-1364",
     "type": "choice",
     "content": "官渡之战的历史意义是什么？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "官渡之战为曹操日后统一北方打下基础。",
     "difficulty": 2,
     "tags": [
@@ -4697,17 +5892,18 @@
       "官渡之战意义"
     ],
     "options": [
-      "为曹操统一北方打下基础",
       "统一全国",
       "没有影响",
+      "为曹操统一北方打下基础",
       "导致分裂"
-    ]
+    ],
+    "answerText": "为曹操统一北方打下基础"
   },
   {
     "id": "ls-7a-sup-1365",
     "type": "choice",
     "content": "赤壁之战发生在哪一年？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "208年，曹操挥师南下，与孙刘联军在赤壁对峙。",
     "difficulty": 1,
     "tags": [
@@ -4716,10 +5912,11 @@
     ],
     "options": [
       "公元200年",
-      "公元208年",
       "公元220年",
-      "公元230年"
-    ]
+      "公元229年",
+      "公元208年"
+    ],
+    "answerText": "公元208年"
   },
   {
     "id": "ls-7a-sup-1366",
@@ -4737,31 +5934,33 @@
       "曹操与孙刘联军",
       "刘备与孙权",
       "曹操与刘备"
-    ]
+    ],
+    "answerText": "曹操与孙刘联军"
   },
   {
     "id": "ls-7a-sup-1367",
     "type": "choice",
     "content": "赤壁之战孙刘联军使用的战术是什么？",
-    "answer": 0,
-    "explanation": "孙刘联军用火攻，大败曹军。",
+    "answer": 2,
+    "explanation": "赤壁之战中孙刘联军采用火攻，烧毁曹军战船。水攻、伏击、围困都不是此战的主要战术。",
     "difficulty": 2,
     "tags": [
       "第16课",
       "赤壁之战"
     ],
     "options": [
-      "火攻",
       "水攻",
       "伏击",
+      "火攻",
       "围困"
-    ]
+    ],
+    "answerText": "火攻"
   },
   {
     "id": "ls-7a-sup-1368",
     "type": "choice",
     "content": "赤壁之战的历史意义是什么？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "赤壁之战为三国鼎立局面的形成奠定基础。",
     "difficulty": 2,
     "tags": [
@@ -4769,17 +5968,18 @@
       "赤壁之战意义"
     ],
     "options": [
-      "为三国鼎立局面的形成奠定基础",
-      "统一北方",
-      "没有影响",
-      "曹操统一全国"
-    ]
+      "统一了北方地区",
+      "对局势没有影响",
+      "使曹操统一全国",
+      "为三国鼎立局面的形成奠定基础"
+    ],
+    "answerText": "为三国鼎立局面的形成奠定基础"
   },
   {
     "id": "ls-7a-sup-1369",
     "type": "choice",
     "content": "魏国建立于哪一年？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "220年，曹丕废掉汉献帝，在洛阳称帝，国号魏。",
     "difficulty": 1,
     "tags": [
@@ -4788,16 +5988,17 @@
     ],
     "options": [
       "公元200年",
-      "公元208年",
       "公元220年",
+      "公元208年",
       "公元221年"
-    ]
+    ],
+    "answerText": "公元220年"
   },
   {
     "id": "ls-7a-sup-1370",
     "type": "choice",
     "content": "蜀国的建立者是谁？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "221年，刘备在成都称帝，国号汉，史称蜀汉。",
     "difficulty": 1,
     "tags": [
@@ -4805,17 +6006,18 @@
       "蜀国建立"
     ],
     "options": [
+      "刘备",
       "曹操",
       "曹丕",
-      "刘备",
       "孙权"
-    ]
+    ],
+    "answerText": "刘备"
   },
   {
     "id": "ls-7a-sup-1371",
     "type": "choice",
     "content": "吴国建立于哪一年？",
-    "answer": 3,
+    "answer": 1,
     "explanation": "229年，孙权称帝，吴国建立，定都建业。",
     "difficulty": 1,
     "tags": [
@@ -4824,16 +6026,17 @@
     ],
     "options": [
       "公元220年",
+      "公元229年",
       "公元221年",
-      "公元222年",
-      "公元229年"
-    ]
+      "公元222年"
+    ],
+    "answerText": "公元229年"
   },
   {
     "id": "ls-7a-sup-1372",
     "type": "choice",
     "content": "三国时期，谁派卫温率船队到达夷洲？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "230年，孙权派将军卫温率领万人船队到达夷洲，加强了大陆与台湾的联系。",
     "difficulty": 2,
     "tags": [
@@ -4841,11 +6044,12 @@
       "卫温访夷洲"
     ],
     "options": [
-      "曹操",
-      "刘备",
       "孙权",
+      "曹操",
+      "刘禅",
       "曹丕"
-    ]
+    ],
+    "answerText": "孙权"
   },
   {
     "id": "ls-7a-sup-1385",
@@ -4863,13 +6067,14 @@
       "公元226年",
       "公元266年",
       "公元280年"
-    ]
+    ],
+    "answerText": "公元266年"
   },
   {
     "id": "ls-7a-sup-1387",
     "type": "choice",
     "content": "西晋统一全国是在哪一年？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "280年，西晋灭吴，统一了全国。",
     "difficulty": 1,
     "tags": [
@@ -4878,10 +6083,11 @@
     ],
     "options": [
       "公元266年",
-      "公元280年",
       "公元316年",
-      "公元317年"
-    ]
+      "公元317年",
+      "公元280年"
+    ],
+    "answerText": "公元280年"
   },
   {
     "id": "ls-7a-sup-1388",
@@ -4899,13 +6105,14 @@
       "公元316年",
       "公元317年",
       "公元383年"
-    ]
+    ],
+    "answerText": "公元316年"
   },
   {
     "id": "ls-7a-sup-1389",
     "type": "choice",
     "content": "西晋统治腐朽的表现不包括什么？",
-    "answer": 3,
+    "answer": 2,
     "explanation": "西晋统治腐朽，皇帝昏庸，大臣腐败，没有轻徭薄赋。",
     "difficulty": 2,
     "tags": [
@@ -4915,15 +6122,16 @@
     "options": [
       "皇帝昏庸",
       "大臣腐败",
-      "八王之乱",
-      "轻徭薄赋"
-    ]
+      "轻徭薄赋",
+      "八王之乱"
+    ],
+    "answerText": "轻徭薄赋"
   },
   {
     "id": "ls-7a-sup-1390",
     "type": "choice",
     "content": "八王之乱发生在哪个朝代？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "晋惠帝时，手握重兵的八个封王为争夺中央政权，先后起兵，相互混战，史称八王之乱。",
     "difficulty": 1,
     "tags": [
@@ -4931,17 +6139,18 @@
       "八王之乱"
     ],
     "options": [
+      "西晋",
       "西汉",
       "东汉",
-      "西晋",
       "东晋"
-    ]
+    ],
+    "answerText": "西晋"
   },
   {
     "id": "ls-7a-sup-1391",
     "type": "choice",
     "content": "八王之乱的影响是什么？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "八王之乱历时十几年，西晋从此衰落。",
     "difficulty": 2,
     "tags": [
@@ -4949,17 +6158,18 @@
       "八王之乱影响"
     ],
     "options": [
-      "使西晋从此衰落",
       "促进经济发展",
       "加强中央集权",
-      "没有影响"
-    ]
+      "没有影响",
+      "使西晋从此衰落"
+    ],
+    "answerText": "使西晋从此衰落"
   },
   {
     "id": "ls-7a-sup-1392",
     "type": "choice",
     "content": "北方游牧民族内迁开始于什么时候？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "东汉、魏、晋时期，我国北方的游牧民族不断内迁。",
     "difficulty": 1,
     "tags": [
@@ -4968,10 +6178,11 @@
     ],
     "options": [
       "秦朝",
-      "东汉、魏、晋时期",
       "西晋",
+      "东汉、魏、晋时期",
       "东晋"
-    ]
+    ],
+    "answerText": "东汉、魏、晋时期"
   },
   {
     "id": "ls-7a-sup-1393",
@@ -4989,7 +6200,8 @@
       "汉、满、蒙、回、藏",
       "契丹、女真、党项",
       "突厥、回纥、吐蕃"
-    ]
+    ],
+    "answerText": "匈奴、鲜卑、羯、氐、羌"
   },
   {
     "id": "ls-7a-sup-1394",
@@ -5007,13 +6219,14 @@
       "十六国时期",
       "南北朝时期",
       "隋唐时期"
-    ]
+    ],
+    "answerText": "十六国时期"
   },
   {
     "id": "ls-7a-sup-1406",
     "type": "choice",
     "content": "东晋建立于哪一年？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "317年，司马睿重建晋王朝，以建康为都城，史称东晋。",
     "difficulty": 1,
     "tags": [
@@ -5022,17 +6235,18 @@
     ],
     "options": [
       "公元316年",
-      "公元317年",
       "公元383年",
+      "公元317年",
       "公元420年"
-    ]
+    ],
+    "answerText": "公元317年"
   },
   {
     "id": "ls-7a-sup-1407",
     "type": "choice",
     "content": "东晋的建立者是谁？",
     "answer": 1,
-    "explanation": "司马睿建立东晋。",
+    "explanation": "司马睿建立东晋。司马炎建立西晋，司马昭、司马懿是西晋建立前后的权臣。",
     "difficulty": 1,
     "tags": [
       "第18课",
@@ -5043,31 +6257,33 @@
       "司马睿",
       "司马昭",
       "司马懿"
-    ]
+    ],
+    "answerText": "司马睿"
   },
   {
     "id": "ls-7a-sup-1408",
     "type": "choice",
     "content": "东晋的都城在哪里？",
-    "answer": 2,
-    "explanation": "东晋定都建康（今南京）。",
+    "answer": 0,
+    "explanation": "东晋定都建康，即今天的南京。洛阳是东汉都城，长安是西汉都城，江陵是荆州重镇，都不是东晋都城。",
     "difficulty": 1,
     "tags": [
       "第18课",
       "东晋"
     ],
     "options": [
+      "建康",
       "洛阳",
       "长安",
-      "建康",
-      "成都"
-    ]
+      "江陵"
+    ],
+    "answerText": "建康"
   },
   {
     "id": "ls-7a-sup-1409",
     "type": "choice",
     "content": "淝水之战发生在哪一年？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "383年，前秦与东晋在淝水决战。",
     "difficulty": 1,
     "tags": [
@@ -5076,10 +6292,11 @@
     ],
     "options": [
       "公元317年",
-      "公元383年",
       "公元420年",
-      "公元589年"
-    ]
+      "公元589年",
+      "公元383年"
+    ],
+    "answerText": "公元383年"
   },
   {
     "id": "ls-7a-sup-1410",
@@ -5097,31 +6314,33 @@
       "东晋与前秦",
       "东晋与后赵",
       "西晋与后赵"
-    ]
+    ],
+    "answerText": "东晋与前秦"
   },
   {
     "id": "ls-7a-sup-1411",
     "type": "choice",
     "content": "淝水之战的结果是什么？",
-    "answer": 1,
-    "explanation": "晋军以少胜多，大败秦军。",
+    "answer": 0,
+    "explanation": "淝水之战中东晋以少胜多，大败前秦。前秦战败后迅速瓦解，双方并未两败俱伤或不分胜负。",
     "difficulty": 2,
     "tags": [
       "第18课",
       "淝水之战"
     ],
     "options": [
-      "前秦胜利",
       "东晋胜利",
+      "前秦胜利",
       "两败俱伤",
       "不分胜负"
-    ]
+    ],
+    "answerText": "东晋胜利"
   },
   {
     "id": "ls-7a-sup-1412",
     "type": "choice",
     "content": "淝水之战中出现了哪个著名成语？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "淝水之战中，秦军后退时阵脚大乱，晋军趁机出击，秦军大败，出现了草木皆兵的成语。",
     "difficulty": 2,
     "tags": [
@@ -5130,16 +6349,17 @@
     ],
     "options": [
       "破釜沉舟",
-      "草木皆兵",
       "卧薪尝胆",
+      "草木皆兵",
       "指鹿为马"
-    ]
+    ],
+    "answerText": "草木皆兵"
   },
   {
     "id": "ls-7a-sup-1413",
     "type": "choice",
     "content": "南朝包括哪些朝代？",
-    "answer": 0,
+    "answer": 3,
     "explanation": "420-589年，南方相继出现宋、齐、梁、陈四个王朝，都定都建康，历史上统称为南朝。",
     "difficulty": 1,
     "tags": [
@@ -5147,11 +6367,12 @@
       "南朝"
     ],
     "options": [
-      "宋、齐、梁、陈",
       "北魏、东魏、西魏",
       "北齐、北周",
-      "隋、唐"
-    ]
+      "隋、唐",
+      "宋、齐、梁、陈"
+    ],
+    "answerText": "宋、齐、梁、陈"
   },
   {
     "id": "ls-7a-sup-1414",
@@ -5165,17 +6386,18 @@
       "江南开发原因"
     ],
     "options": [
-      "北方战乱，北人南迁带来劳动力和先进技术",
-      "南方战乱",
-      "气候变坏",
-      "人口减少"
-    ]
+      "北方战乱，北人南迁带来劳动力与技术",
+      "南方战乱不断，社会动荡",
+      "气候变冷，自然条件恶化",
+      "人口锐减，劳动力不足"
+    ],
+    "answerText": "北方战乱，北人南迁带来劳动力与技术"
   },
   {
     "id": "ls-7a-sup-1415",
     "type": "choice",
     "content": "江南地区开发的表现不包括什么？",
-    "answer": 3,
+    "answer": 1,
     "explanation": "江南地区大量荒地被开垦，兴修水利，农业技术进步，不是人口减少。",
     "difficulty": 2,
     "tags": [
@@ -5184,16 +6406,17 @@
     ],
     "options": [
       "大量荒地被开垦",
+      "人口大量减少",
       "兴修水利",
-      "农业技术进步",
-      "人口大量减少"
-    ]
+      "农业技术进步"
+    ],
+    "answerText": "人口大量减少"
   },
   {
     "id": "ls-7a-sup-1426",
     "type": "choice",
     "content": "北魏建立于哪一年？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "4世纪后期，游牧在阴山地区的鲜卑族拓跋部迅速崛起，建立北魏。",
     "difficulty": 1,
     "tags": [
@@ -5201,17 +6424,18 @@
       "北魏建立"
     ],
     "options": [
+      "公元4世纪后期",
       "公元317年",
       "公元383年",
-      "公元4世纪后期",
       "公元534年"
-    ]
+    ],
+    "answerText": "公元4世纪后期"
   },
   {
     "id": "ls-7a-sup-1427",
     "type": "choice",
     "content": "北魏统一北方是在哪一年？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "439年，北魏统一北方，结束了十六国以来分裂割据的局面。",
     "difficulty": 1,
     "tags": [
@@ -5220,10 +6444,11 @@
     ],
     "options": [
       "公元383年",
-      "公元439年",
       "公元494年",
-      "公元534年"
-    ]
+      "公元534年",
+      "公元439年"
+    ],
+    "answerText": "公元439年"
   },
   {
     "id": "ls-7a-sup-1428",
@@ -5241,7 +6466,8 @@
       "洛阳",
       "平城",
       "建康"
-    ]
+    ],
+    "answerText": "洛阳"
   },
   {
     "id": "ls-7a-sup-1429",
@@ -5259,25 +6485,27 @@
       "穿汉服",
       "改汉姓",
       "保留鲜卑习俗"
-    ]
+    ],
+    "answerText": "保留鲜卑习俗"
   },
   {
     "id": "ls-7a-sup-1430",
     "type": "choice",
     "content": "北魏孝文帝改革的作用是什么？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "孝文帝改革促进了民族交融，也增强了北魏的实力。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第19课",
       "孝文帝改革作用"
     ],
     "options": [
-      "促进民族交融，增强北魏实力",
       "导致北魏灭亡",
       "没有影响",
+      "促进民族交融，增强北魏实力",
       "削弱国力"
-    ]
+    ],
+    "answerText": "促进民族交融，增强北魏实力"
   },
   {
     "id": "ls-7a-sup-1431",
@@ -5295,7 +6523,8 @@
       "完全分裂",
       "外族入侵",
       "经济衰退"
-    ]
+    ],
+    "answerText": "各民族的大交融"
   },
   {
     "id": "ls-7a-sup-1432",
@@ -5313,7 +6542,8 @@
       "北魏、东魏、西魏、北齐、北周",
       "西晋、东晋",
       "隋、唐"
-    ]
+    ],
+    "answerText": "北魏、东魏、西魏、北齐、北周"
   },
   {
     "id": "ls-7a-sup-1433",
@@ -5331,13 +6561,14 @@
       "公元494年",
       "公元534年",
       "公元589年"
-    ]
+    ],
+    "answerText": "公元534年"
   },
   {
     "id": "ls-7a-sup-1445",
     "type": "choice",
     "content": "祖冲之是哪个朝代的科学家？",
-    "answer": 2,
+    "answer": 0,
     "explanation": "祖冲之是南北朝时期的杰出科学家。",
     "difficulty": 1,
     "tags": [
@@ -5345,17 +6576,18 @@
       "祖冲之"
     ],
     "options": [
+      "南北朝",
       "东汉",
       "三国",
-      "南北朝",
       "隋朝"
-    ]
+    ],
+    "answerText": "南北朝"
   },
   {
     "id": "ls-7a-sup-1446",
     "type": "choice",
     "content": "祖冲之在数学上的主要成就是什么？",
-    "answer": 1,
+    "answer": 3,
     "explanation": "祖冲之运用刘徽的方法，把圆周率精确到小数点以后的第七位数字。",
     "difficulty": 2,
     "tags": [
@@ -5364,16 +6596,17 @@
     ],
     "options": [
       "发明造纸术",
-      "把圆周率精确到小数点后第七位",
       "写成《伤寒杂病论》",
-      "发明麻沸散"
-    ]
+      "发明麻沸散",
+      "把圆周率精确到小数点后第七位"
+    ],
+    "answerText": "把圆周率精确到小数点后第七位"
   },
   {
     "id": "ls-7a-sup-1447",
     "type": "choice",
     "content": "祖冲之计算的圆周率领先世界多少年？",
-    "answer": 2,
+    "answer": 1,
     "explanation": "祖冲之计算的圆周率领先世界近千年。",
     "difficulty": 2,
     "tags": [
@@ -5382,16 +6615,17 @@
     ],
     "options": [
       "约100年",
-      "约500年",
       "近千年",
+      "约500年",
       "约2000年"
-    ]
+    ],
+    "answerText": "近千年"
   },
   {
     "id": "ls-7a-sup-1448",
     "type": "choice",
     "content": "贾思勰的代表作是什么？",
-    "answer": 0,
+    "answer": 2,
     "explanation": "贾思勰撰写《齐民要术》，是我国现存最早的一部完整的农书。",
     "difficulty": 1,
     "tags": [
@@ -5399,17 +6633,18 @@
       "贾思勰"
     ],
     "options": [
-      "《齐民要术》",
       "《天工开物》",
       "《农政全书》",
+      "《齐民要术》",
       "《本草纲目》"
-    ]
+    ],
+    "answerText": "《齐民要术》"
   },
   {
     "id": "ls-7a-sup-1449",
     "type": "choice",
     "content": "《齐民要术》的地位是什么？",
-    "answer": 0,
+    "answer": 1,
     "explanation": "《齐民要术》是我国现存最早的一部完整的农书。",
     "difficulty": 1,
     "tags": [
@@ -5417,35 +6652,37 @@
       "齐民要术"
     ],
     "options": [
-      "我国现存最早的一部完整的农书",
       "第一部医学著作",
+      "我国现存最早的一部完整的农书",
       "第一部历史著作",
       "第一部诗歌总集"
-    ]
+    ],
+    "answerText": "我国现存最早的一部完整的农书"
   },
   {
     "id": "ls-7a-sup-1450",
     "type": "choice",
     "content": "王羲之被誉为什么？",
-    "answer": 1,
-    "explanation": "王羲之被誉为书圣。",
-    "difficulty": 1,
+    "answer": 3,
+    "explanation": "王羲之被后世誉为书圣。画圣指吴道子，诗圣指杜甫，医圣指张仲景。",
+    "difficulty": 3,
     "tags": [
       "第20课",
       "王羲之"
     ],
     "options": [
       "画圣",
-      "书圣",
       "诗圣",
-      "医圣"
-    ]
+      "医圣",
+      "书圣"
+    ],
+    "answerText": "书圣"
   },
   {
     "id": "ls-7a-sup-1451",
     "type": "choice",
     "content": "王羲之的代表作是什么？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "王羲之的代表作《兰亭集序》被称为天下第一行书。",
     "difficulty": 1,
     "tags": [
@@ -5453,18 +6690,19 @@
       "王羲之"
     ],
     "options": [
-      "《宣示表》",
       "《兰亭集序》",
+      "《宣示表》",
       "《女史箴图》",
       "《洛神赋图》"
-    ]
+    ],
+    "answerText": "《兰亭集序》"
   },
   {
     "id": "ls-7a-sup-1452",
     "type": "choice",
     "content": "顾恺之是哪个领域的艺术家？",
-    "answer": 1,
-    "explanation": "顾恺之是最著名的画家。",
+    "answer": 2,
+    "explanation": "顾恺之是东晋著名画家，代表作有《女史箴图》。书法、音乐、建筑不是他的主要领域。",
     "difficulty": 1,
     "tags": [
       "第20课",
@@ -5472,16 +6710,17 @@
     ],
     "options": [
       "书法",
-      "绘画",
       "音乐",
+      "绘画",
       "建筑"
-    ]
+    ],
+    "answerText": "绘画"
   },
   {
     "id": "ls-7a-sup-1453",
     "type": "choice",
     "content": "顾恺之的代表作有哪些？",
-    "answer": 1,
+    "answer": 0,
     "explanation": "顾恺之的代表作有《女史箴图》和《洛神赋图》。",
     "difficulty": 1,
     "tags": [
@@ -5489,17 +6728,18 @@
       "顾恺之"
     ],
     "options": [
-      "《兰亭集序》",
       "《女史箴图》和《洛神赋图》",
+      "《兰亭集序》",
       "《齐民要术》",
       "《水经注》"
-    ]
+    ],
+    "answerText": "《女史箴图》和《洛神赋图》"
   },
   {
     "id": "ls-7a-sup-1454",
     "type": "choice",
     "content": "《水经注》的作者是谁？",
-    "answer": 1,
+    "answer": 2,
     "explanation": "郦道元写成《水经注》，是一部综合性的地理学著作。",
     "difficulty": 1,
     "tags": [
@@ -5508,10 +6748,11 @@
     ],
     "options": [
       "贾思勰",
-      "郦道元",
       "祖冲之",
+      "郦道元",
       "顾恺之"
-    ]
+    ],
+    "answerText": "郦道元"
   },
   {
     "id": "ls-7a-sup-1455",
@@ -5529,61 +6770,66 @@
       "地理学著作",
       "历史著作",
       "医学著作"
-    ]
+    ],
+    "answerText": "地理学著作"
   },
   {
     "id": "ls-10-fill-2-c",
     "type": "choice",
     "content": "秦朝的暴政表现在征收沉重赋税、徭役兵役繁重、法律严苛刑罚残酷以及（  ）等方面。",
     "options": [
+      "焚书坑儒",
       "仁",
       "太学",
-      "焚书坑儒",
       "李广"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "秦朝暴政的主要表现包括：征收沉重赋税，徭役兵役繁重，法律严苛刑罚残酷，焚书坑儒，秦二世更加残暴。",
     "difficulty": 1,
     "tags": [
+      "第10课",
       "秦暴政",
       "焚书坑儒"
-    ]
+    ],
+    "answerText": "焚书坑儒"
   },
   {
     "id": "ls-7a-12-q008-c",
     "type": "choice",
     "content": "汉武帝时期兴办（  ），教授儒家经典，培养治国安邦的人才。",
     "options": [
+      "太学",
       "圆形方孔半两钱",
       "减少生产",
-      "布币",
-      "太学"
+      "布币"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "汉武帝兴办太学，以儒家经典为教材，培养治国安邦的人才。",
     "difficulty": 1,
     "tags": [
       "第12课",
       "太学"
-    ]
+    ],
+    "answerText": "太学"
   },
   {
     "id": "ls-7a-13-q008-c",
     "type": "choice",
     "content": "东汉为加强对地方的统治，改刺史为（  ），兼有军事、行政、经济等多种权力。",
     "options": [
+      "州牧",
       "合并郡县裁减官员",
       "开封",
-      "州牧",
       "长安"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "东汉改刺史为州牧，兼有军事、行政、经济等多种权力，加速了东汉王朝的瓦解。",
     "difficulty": 2,
     "tags": [
       "第13课",
       "州牧"
-    ]
+    ],
+    "answerText": "州牧"
   },
   {
     "id": "ls-7a-14-q008-c",
@@ -5591,17 +6837,18 @@
     "content": "公元前（  ）年，西汉设置西域都护，标志着西域正式归属中央政权。",
     "options": [
       "138",
-      "2070",
       "60",
+      "2070",
       "119"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "公元前60年，汉宣帝设置西域都护，标志着西域正式归属中央政权，新疆成为中国不可分割的一部分。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第14课",
       "西域都护"
-    ]
+    ],
+    "answerText": "60"
   },
   {
     "id": "ls-7a-15-q006-c",
@@ -5619,43 +6866,46 @@
     "tags": [
       "第15课",
       "张衡"
-    ]
+    ],
+    "answerText": "浑天仪"
   },
   {
     "id": "ls-7a-15-q007-c",
     "type": "choice",
     "content": "华佗创编了（  ），帮助人们强身健体。",
     "options": [
+      "五禽戏",
       "《千金方》",
       "范晔",
-      "五禽戏",
       "伤寒杂病论"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "华佗创编五禽戏，模仿虎、鹿、熊、猿、鸟的动作，帮助人们强身健体。",
     "difficulty": 1,
     "tags": [
       "第15课",
       "华佗"
-    ]
+    ],
+    "answerText": "五禽戏"
   },
   {
     "id": "ls-7a-15-q008-c",
     "type": "choice",
     "content": "佛教产生于古代（  ），两汉之际传入中国。",
     "options": [
-      "印度",
       "黄河和长江",
+      "印度",
       "天府之国",
       "郡县制度"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "佛教产生于古代印度，主张众生平等，两汉之际传入中国。",
     "difficulty": 1,
     "tags": [
       "第15课",
       "佛教"
-    ]
+    ],
+    "answerText": "印度"
   },
   {
     "id": "ls-7a-16-q008-c",
@@ -5664,34 +6914,36 @@
     "options": [
       "建业",
       "曹丕",
-      "伏击",
-      "草船借箭"
+      "草船借箭",
+      "伏击"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "赤壁之战相关的典故有草船借箭、火烧赤壁等。",
     "difficulty": 2,
     "tags": [
       "第16课",
       "赤壁之战"
-    ]
+    ],
+    "answerText": "草船借箭"
   },
   {
     "id": "ls-7a-17-q008-c",
     "type": "choice",
     "content": "氐人和羌人由西向东迁入（  ）地区。",
     "options": [
+      "关中",
       "洛阳",
       "江南",
-      "关中",
       "中原"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "氐人和羌人由西向东迁入关中地区。",
     "difficulty": 2,
     "tags": [
       "第17课",
       "少数民族内迁"
-    ]
+    ],
+    "answerText": "关中"
   },
   {
     "id": "ls-7a-18-q007-c",
@@ -5699,17 +6951,18 @@
     "content": "江南地区农业发展的表现之一是实行（  ），提高了粮食产量。",
     "options": [
       "宋、齐、梁、陈",
-      "双季稻",
       "北方",
+      "双季稻",
       "导致了南北分裂"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "江南农业实行多种经营，水稻产量提高（双季稻）。",
     "difficulty": 1,
     "tags": [
       "第18课",
       "江南农业"
-    ]
+    ],
+    "answerText": "双季稻"
   },
   {
     "id": "ls-7a-18-q008-c",
@@ -5727,7 +6980,8 @@
     "tags": [
       "第18课",
       "江南手工业"
-    ]
+    ],
+    "answerText": "缫丝"
   },
   {
     "id": "ls-7a-19-q007-c",
@@ -5741,65 +6995,69 @@
     ],
     "answer": 3,
     "explanation": "北方民族交融为隋唐时期统一多民族国家的发展奠定了基础。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第19课",
       "民族交融"
-    ]
+    ],
+    "answerText": "隋唐"
   },
   {
     "id": "ls-7a-20-q006-c",
     "type": "choice",
     "content": "王羲之的代表作是（  ），被称为天下第一行书。",
     "options": [
-      "兰亭集序",
       "《洛神赋图》",
       "齐民要术",
-      "写成《伤寒杂病论》"
+      "写成《伤寒杂病论》",
+      "兰亭集序"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "东晋王羲之的代表作《兰亭集序》被称为天下第一行书。",
     "difficulty": 1,
     "tags": [
       "第20课",
       "王羲之"
-    ]
+    ],
+    "answerText": "兰亭集序"
   },
   {
     "id": "ls-7a-sup-1013-c",
     "type": "choice",
     "content": "人类进化史上的里程碑是（  ）。",
     "options": [
-      "学会用火",
       "冶铁技术",
       "能够使用语言",
+      "学会用火",
       "打制石器"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "学会用火是人类进化史上的里程碑。",
     "difficulty": 2,
     "tags": [
       "第1课",
       "人类进化"
-    ]
+    ],
+    "answerText": "学会用火"
   },
   {
     "id": "ls-7a-sup-1063-c",
     "type": "choice",
     "content": "传说中炎帝教民（  ），制作生产工具，种植五谷和蔬菜。",
     "options": [
+      "开垦耕种",
       "没有随葬品",
       "制陶技术发达",
-      "学会用火",
-      "开垦耕种"
+      "学会用火"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "传说中炎帝教民开垦耕种，制作生产工具，种植五谷和蔬菜。",
     "difficulty": 2,
     "tags": [
       "第3课",
       "炎帝贡献"
-    ]
+    ],
+    "answerText": "开垦耕种"
   },
   {
     "id": "ls-7a-sup-1165-c",
@@ -5817,79 +7075,84 @@
     "tags": [
       "第7课",
       "百家争鸣意义"
-    ]
+    ],
+    "answerText": "一"
   },
   {
     "id": "ls-7a-sup-1190-c",
     "type": "choice",
     "content": "战国时期，人们已经把一年分为（  ）个节气。",
     "options": [
+      "二十四",
       "历史",
       "《诗经》",
-      "诗歌",
-      "二十四"
+      "诗歌"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "战国时期，人们已经把一年分为二十四节气。",
     "difficulty": 2,
     "tags": [
       "第8课",
       "历法"
-    ]
+    ],
+    "answerText": "二十四"
   },
   {
     "id": "ls-7a-sup-1233-c",
     "type": "choice",
     "content": "陈胜、吴广起义攻占陈县后，陈胜称王，建立了（  ）政权。",
     "options": [
-      "外族入侵",
+      "楚",
       "张楚",
-      "大泽乡起义",
-      "长平之战"
+      "大齐",
+      "秦"
     ],
     "answer": 1,
-    "explanation": "陈胜建立了张楚政权。",
+    "explanation": "陈胜攻占陈县后称王，建立张楚政权。楚、大齐都不是他建立的政权，秦是当时被推翻的王朝。",
     "difficulty": 2,
     "tags": [
       "第10课",
       "张楚"
-    ]
+    ],
+    "answerText": "张楚"
   },
   {
     "id": "ls-7a-sup-1253-c",
     "type": "choice",
     "content": "汉初吸取秦朝速亡的教训，为恢复和发展社会生产，实行（  ）政策。",
     "options": [
-      "休养生息",
       "外族压力",
+      "休养生息",
       "十五税一",
       "文景之治"
     ],
-    "answer": 0,
-    "explanation": "汉初实行休养生息政策。",
-    "difficulty": 1,
+    "answer": 1,
+    "explanation": "汉初吸取秦亡教训，实行休养生息政策。外族压力是背景而非政策，十五税一是具体税率，文景之治是结果。",
+    "difficulty": 3,
     "tags": [
       "第11课",
       "休养生息"
-    ]
+    ],
+    "answerText": "休养生息"
   },
   {
     "id": "ls-7a-sup-1257-c",
     "type": "choice",
     "content": "汉文帝进一步减轻赋税，把田赋降到（  ）。",
     "options": [
+      "三十税一",
       "战争频繁",
       "让士兵还乡务农",
-      "农业",
-      "三十税一"
+      "农业"
     ],
-    "answer": 3,
-    "explanation": "汉文帝把田赋降到三十税一。",
+    "answer": 0,
+    "explanation": "汉文帝把田赋降到三十税一。战争频繁是当时的社会背景，让士兵还乡务农是措施内容，农业是政策涉及的领域。",
     "difficulty": 2,
     "tags": [
       "第11课",
       "轻徭薄赋"
-    ]
+    ],
+    "answerText": "三十税一"
   },
   {
     "id": "ls-7a-sup-1281-c",
@@ -5897,17 +7160,18 @@
     "content": "汉武帝时期，西汉王朝开始进入一个（  ）时期。",
     "options": [
       "儒家",
-      "五铢钱",
       "鼎盛",
+      "五铢钱",
       "铸币"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "汉武帝从多方面巩固大一统，使西汉王朝进入鼎盛时期。",
     "difficulty": 2,
     "tags": [
       "第12课",
       "汉武帝影响"
-    ]
+    ],
+    "answerText": "鼎盛"
   },
   {
     "id": "ls-7a-sup-1300-c",
@@ -5916,16 +7180,17 @@
     "options": [
       "有准备",
       "使东汉更加强大",
-      "光武中兴",
-      "减轻农民负担"
+      "减轻农民负担",
+      "光武中兴"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "光武帝统治后期，史称光武中兴。",
     "difficulty": 1,
     "tags": [
       "第13课",
       "光武中兴"
-    ]
+    ],
+    "answerText": "光武中兴"
   },
   {
     "id": "ls-7a-sup-1324-c",
@@ -5938,30 +7203,32 @@
       "敦煌"
     ],
     "answer": 2,
-    "explanation": "这条道路被称为丝绸之路。",
+    "explanation": "这条沟通欧亚的陆上通道被称为丝绸之路。漆器是运输的商品之一，贸易是往来内容，敦煌是通道上的重要地点。",
     "difficulty": 1,
     "tags": [
       "第14课",
       "丝绸之路"
-    ]
+    ],
+    "answerText": "丝绸之路"
   },
   {
     "id": "ls-7a-sup-1327-c",
     "type": "choice",
     "content": "西域都护的设置，标志着西域正式（  ）中央政权。",
     "options": [
+      "归属",
       "只负责军事",
       "开辟丝绸之路",
-      "归属",
       "甘英"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "西域都护的设置，标志着西域正式归属中央政权。",
     "difficulty": 2,
     "tags": [
       "第14课",
       "西域都护意义"
-    ]
+    ],
+    "answerText": "归属"
   },
   {
     "id": "ls-7a-sup-1397-c",
@@ -5970,16 +7237,17 @@
     "options": [
       "氐族",
       "匈奴族",
-      "匈奴、鲜卑、羯、氐、羌",
-      "八王之乱"
+      "八王之乱",
+      "匈奴、鲜卑、羯、氐、羌"
     ],
-    "answer": 3,
-    "explanation": "八王之乱使西晋从此衰落。",
+    "answer": 2,
+    "explanation": "八个封王争夺中央政权、相互混战，史称八王之乱。氐族、匈奴族是内迁民族，五胡指匈奴、鲜卑、羯、氐、羌。",
     "difficulty": 1,
     "tags": [
       "第17课",
       "八王之乱"
-    ]
+    ],
+    "answerText": "八王之乱"
   },
   {
     "id": "ls-7a-sup-1400-c",
@@ -5988,16 +7256,17 @@
     "options": [
       "东汉、魏、晋时期",
       "汉、满、蒙、回、藏",
-      "十六国",
-      "农民起义"
+      "农民起义",
+      "十六国"
     ],
-    "answer": 2,
-    "explanation": "北方进入十六国时期。",
+    "answer": 3,
+    "explanation": "西晋灭亡后北方进入十六国时期。东汉、魏晋是朝代或时期统称，农民起义不是时期名称，五胡是民族合称。",
     "difficulty": 1,
     "tags": [
       "第17课",
       "十六国"
-    ]
+    ],
+    "answerText": "十六国"
   },
   {
     "id": "ls-7a-1-1-q009",
@@ -6010,7 +7279,8 @@
       "第1课",
       "北京人",
       "山顶洞人"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-1-1-q010",
@@ -6022,7 +7292,8 @@
     "tags": [
       "第1课",
       "早期人类分布"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-2-1-q009",
@@ -6035,7 +7306,8 @@
       "第2课",
       "旧石器时代",
       "新石器时代"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-2-1-q010",
@@ -6043,11 +7315,12 @@
     "content": "良渚古城的水利系统和碳化稻谷说明当时经济发展水平较低。",
     "answer": false,
     "explanation": "良渚古城水利系统和碳化稻谷反映的是较高的经济发展水平，说明当时已经有了较为发达的农业和工程技术。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第2课",
       "良渚古城"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-3-1-q009",
@@ -6059,7 +7332,8 @@
     "tags": [
       "第3课",
       "旧石器时代"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-3-1-q010",
@@ -6067,11 +7341,12 @@
     "content": "私有制、阶级和国家的产生是人类进入文明社会的标志。",
     "answer": true,
     "explanation": "私有制、阶级和国家的产生标志着原始社会的解体和文明社会的到来，是人类社会发展的重要里程碑。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第3课",
       "文明社会标志"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-4-1-q009",
@@ -6083,7 +7358,8 @@
     "tags": [
       "第4课",
       "分封制"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-4-1-q010",
@@ -6096,7 +7372,8 @@
       "第4课",
       "东周",
       "西周"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-5-1-q009",
@@ -6108,7 +7385,8 @@
     "tags": [
       "第5课",
       "战争性质"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-5-1-q010",
@@ -6120,7 +7398,8 @@
     "tags": [
       "第5课",
       "商鞅变法"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7-judge-1",
@@ -6130,10 +7409,12 @@
     "explanation": "韩非是战国时期法家代表人物，主张以法治国，树立君主权威，建立中央集权专制统治，其著作是《韩非子》。",
     "difficulty": 1,
     "tags": [
+      "第7课",
       "韩非",
       "法家",
       "以法治国"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7-judge-2",
@@ -6143,10 +7424,12 @@
     "explanation": "百家争鸣是中国古代第一次思想文化发展的高峰，不是第二次。它促进了思想和文化的繁荣。",
     "difficulty": 2,
     "tags": [
+      "第7课",
       "百家争鸣",
       "思想文化",
       "第一次高峰"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-8-judge-1",
@@ -6156,10 +7439,12 @@
     "explanation": "我国有文字可考的历史是从商朝开始的，因为甲骨文是商朝时期的文字，是已发现的年代最早、体系最完整的成熟文字。",
     "difficulty": 2,
     "tags": [
+      "第8课",
       "甲骨文",
       "文字可考",
       "商朝"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-8-judge-2",
@@ -6169,10 +7454,12 @@
     "explanation": "《黄帝内经》是一部重要的医学著作，是中医学的奠基之作，对后世中医学发展产生了深远影响。",
     "difficulty": 1,
     "tags": [
+      "第15课",
       "黄帝内经",
       "中医学",
       "奠基之作"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-9-judge-1",
@@ -6182,10 +7469,12 @@
     "explanation": "秦朝在地方实行的是郡县制，而不是分封制。郡县制由中央直接任命官员管理地方，加强了中央集权。",
     "difficulty": 1,
     "tags": [
+      "第9课",
       "郡县制",
       "分封制",
       "秦朝政治"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-9-judge-2",
@@ -6195,11 +7484,13 @@
     "explanation": "秦统一六国后，在南方统一岭南地区，设置了桂林、南海、象郡三郡，加强了南方地区的管理。",
     "difficulty": 2,
     "tags": [
+      "第9课",
       "岭南",
       "桂林",
       "南海",
       "象郡"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-10-judge-1",
@@ -6209,10 +7500,12 @@
     "explanation": "陈胜吴广起义建立了张楚政权，但最终失败了。秦朝最终是被项羽、刘邦等起义军推翻的。",
     "difficulty": 2,
     "tags": [
+      "第10课",
       "陈胜吴广",
       "起义失败",
       "秦朝灭亡"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-10-judge-2",
@@ -6220,12 +7513,14 @@
     "content": "秦末农民大起义的根本原因是秦的暴政。",
     "answer": true,
     "explanation": "秦末农民大起义的根本原因是秦的暴政，包括沉重的赋税、繁重的徭役兵役、严苛的法律和残酷的刑罚等。",
-    "difficulty": 1,
+    "difficulty": 3,
     "tags": [
+      "第10课",
       "秦暴政",
       "根本原因",
       "农民起义"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-11-judge-1",
@@ -6235,10 +7530,12 @@
     "explanation": "汉高祖实行休养生息政策，包括士兵还乡务农、释放奴婢、轻徭薄赋（十五税一），同时对匈奴采取和亲政策，以维持边境和平。",
     "difficulty": 1,
     "tags": [
+      "第11课",
       "汉高祖",
       "休养生息",
       "和亲"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-11-judge-2",
@@ -6248,10 +7545,12 @@
     "explanation": "楚汉之争不是农民起义战争，而是刘邦和项羽为争夺帝位而进行的战争。农民起义是陈胜吴广起义等。",
     "difficulty": 2,
     "tags": [
+      "第11课",
       "楚汉之争",
       "农民起义",
       "争夺帝位"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-12-q009",
@@ -6263,7 +7562,8 @@
     "tags": [
       "第12课",
       "察举制"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-12-q010",
@@ -6275,7 +7575,8 @@
     "tags": [
       "第12课",
       "盐铁官营"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-13-q009",
@@ -6287,7 +7588,8 @@
     "tags": [
       "第13课",
       "黄巾起义"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-13-q010",
@@ -6299,7 +7601,8 @@
     "tags": [
       "第13课",
       "光武中兴"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-14-q009",
@@ -6311,7 +7614,8 @@
     "tags": [
       "第14课",
       "丝绸之路"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-14-q010",
@@ -6323,7 +7627,8 @@
     "tags": [
       "第14课",
       "张骞出使西域"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-15-q009",
@@ -6335,7 +7640,8 @@
     "tags": [
       "第15课",
       "汉书"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-15-q010",
@@ -6347,7 +7653,8 @@
     "tags": [
       "第15课",
       "道教"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-16-q009",
@@ -6359,7 +7666,8 @@
     "tags": [
       "第16课",
       "三国鼎立"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-16-q010",
@@ -6372,7 +7680,8 @@
       "第16课",
       "官渡之战",
       "赤壁之战"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-17-q009",
@@ -6384,7 +7693,8 @@
     "tags": [
       "第17课",
       "八王之乱"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-17-q010",
@@ -6396,7 +7706,8 @@
     "tags": [
       "第17课",
       "少数民族内迁"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-18-q009",
@@ -6408,7 +7719,8 @@
     "tags": [
       "第18课",
       "经济重心南移"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-18-q010",
@@ -6420,7 +7732,8 @@
     "tags": [
       "第18课",
       "人口南迁"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-19-q009",
@@ -6432,7 +7745,8 @@
     "tags": [
       "第19课",
       "孝文帝改革"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-19-q010",
@@ -6444,7 +7758,8 @@
     "tags": [
       "第19课",
       "淝水之战"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-20-q009",
@@ -6456,7 +7771,8 @@
     "tags": [
       "第20课",
       "祖冲之"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-20-q010",
@@ -6468,19 +7784,8 @@
     "tags": [
       "第20课",
       "史记"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1020",
-    "type": "judge",
-    "content": "元谋人已经会制作工具和使用火。",
-    "answer": true,
-    "explanation": "元谋人会制作工具，知道使用火。",
-    "difficulty": 1,
-    "tags": [
-      "第1课",
-      "元谋人"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1021",
@@ -6492,19 +7797,8 @@
     "tags": [
       "第1课",
       "比较"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1022",
-    "type": "judge",
-    "content": "山顶洞人的模样和现代人基本相同。",
-    "answer": true,
-    "explanation": "山顶洞人属于晚期智人，模样和现代人基本相同。",
-    "difficulty": 1,
-    "tags": [
-      "第1课",
-      "山顶洞人"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1023",
@@ -6516,19 +7810,8 @@
     "tags": [
       "第1课",
       "用火"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1024",
-    "type": "judge",
-    "content": "化石是研究古人类历史的唯一证据。",
-    "answer": false,
-    "explanation": "化石是重要证据，但不是唯一证据，还有遗址、石器等。",
-    "difficulty": 2,
-    "tags": [
-      "第1课",
-      "研究方法"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1025",
@@ -6540,19 +7823,8 @@
     "tags": [
       "第1课",
       "分布特点"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1045",
-    "type": "judge",
-    "content": "农业的起源和发展促进了定居生活的出现。",
-    "answer": true,
-    "explanation": "农业的起源和发展促进了定居生活，提高了生产力。",
-    "difficulty": 1,
-    "tags": [
-      "第2课",
-      "农业意义"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1046",
@@ -6564,7 +7836,8 @@
     "tags": [
       "第2课",
       "对比"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1047",
@@ -6576,43 +7849,8 @@
     "tags": [
       "第2课",
       "文明格局"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1048",
-    "type": "judge",
-    "content": "禅让制是世袭制的一种形式。",
-    "answer": false,
-    "explanation": "禅让制是推举贤能之人，与世袭制不同。",
-    "difficulty": 2,
-    "tags": [
-      "第2课",
-      "禅让制"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1049",
-    "type": "judge",
-    "content": "炎帝和黄帝被尊为人文初祖。",
-    "answer": true,
-    "explanation": "炎帝和黄帝被尊为人文初祖，海内外华人自称炎黄子孙。",
-    "difficulty": 1,
-    "tags": [
-      "第2课",
-      "炎黄"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1050",
-    "type": "judge",
-    "content": "大汶口文化墓葬随葬品差异说明当时已出现私有制。",
-    "answer": true,
-    "explanation": "大汶口文化墓葬随葬品差异说明当时已出现贫富差距，私有制产生。",
-    "difficulty": 2,
-    "tags": [
-      "第2课",
-      "大汶口"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1065",
@@ -6624,7 +7862,8 @@
     "tags": [
       "第3课",
       "文明起源"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1066",
@@ -6636,19 +7875,8 @@
     "tags": [
       "第3课",
       "传说与史实"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1067",
-    "type": "judge",
-    "content": "阪泉之战中炎帝战胜了黄帝。",
-    "answer": false,
-    "explanation": "阪泉之战中黄帝战胜炎帝，之后炎黄部落联盟逐渐形成。",
-    "difficulty": 2,
-    "tags": [
-      "第3课",
-      "阪泉之战"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1068",
@@ -6660,19 +7888,8 @@
     "tags": [
       "第3课",
       "陶寺"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1069",
-    "type": "judge",
-    "content": "良渚古城位于黄河流域。",
-    "answer": false,
-    "explanation": "良渚古城位于浙江省余杭县，属于长江流域。",
-    "difficulty": 1,
-    "tags": [
-      "第3课",
-      "良渚"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1089",
@@ -6684,7 +7901,8 @@
     "tags": [
       "第4课",
       "世袭制"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1090",
@@ -6696,7 +7914,8 @@
     "tags": [
       "第4课",
       "分封制"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1091",
@@ -6708,19 +7927,8 @@
     "tags": [
       "第4课",
       "商朝"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1092",
-    "type": "judge",
-    "content": "夏商周三个朝代都因为国君残暴而灭亡。",
-    "answer": true,
-    "explanation": "夏桀、商纣、周幽王都是暴君，导致朝代灭亡。",
-    "difficulty": 2,
-    "tags": [
-      "第4课",
-      "灭亡原因"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1093",
@@ -6732,43 +7940,8 @@
     "tags": [
       "第4课",
       "牧野之战"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1094",
-    "type": "judge",
-    "content": "分封制只分封宗亲，不分封功臣。",
-    "answer": false,
-    "explanation": "分封制的主要对象是宗亲和功臣。",
-    "difficulty": 2,
-    "tags": [
-      "第4课",
-      "分封制"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1110",
-    "type": "judge",
-    "content": "春秋时期周王室衰微，诸侯争霸。",
-    "answer": true,
-    "explanation": "春秋时期周王室衰微，大的诸侯势力崛起，竞相称霸。",
-    "difficulty": 1,
-    "tags": [
-      "第5课",
-      "春秋特征"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1111",
-    "type": "judge",
-    "content": "齐桓公是春秋时期最先称霸的诸侯。",
-    "answer": true,
-    "explanation": "齐桓公任用管仲改革，打着尊王攘夷旗号，成为春秋首霸。",
-    "difficulty": 1,
-    "tags": [
-      "第5课",
-      "春秋首霸"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1112",
@@ -6780,43 +7953,8 @@
     "tags": [
       "第5课",
       "生产力"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1113",
-    "type": "judge",
-    "content": "春秋时期的争霸战争没有任何积极意义。",
-    "answer": false,
-    "explanation": "春秋时期诸侯争霸促进了局部统一和民族交融。",
-    "difficulty": 2,
-    "tags": [
-      "第5课",
-      "争霸影响"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1114",
-    "type": "judge",
-    "content": "春秋时期分封制逐步瓦解，周天子地位下降。",
-    "answer": true,
-    "explanation": "春秋时期周王室衰微，诸侯实际上取代了周天子的地位。",
-    "difficulty": 2,
-    "tags": [
-      "第5课",
-      "分封瓦解"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1135",
-    "type": "judge",
-    "content": "战国七雄包括齐、楚、燕、韩、赵、魏、秦。",
-    "answer": true,
-    "explanation": "战国七雄是齐、楚、燕、韩、赵、魏、秦。",
-    "difficulty": 1,
-    "tags": [
-      "第6课",
-      "战国七雄"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1136",
@@ -6828,7 +7966,8 @@
     "tags": [
       "第6课",
       "商鞅变法作用"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1137",
@@ -6840,19 +7979,8 @@
     "tags": [
       "第6课",
       "都江堰"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1138",
-    "type": "judge",
-    "content": "商鞅变法废除了贵族的世袭特权。",
-    "answer": true,
-    "explanation": "商鞅变法废除贵族的世袭特权，奖励军功。",
-    "difficulty": 2,
-    "tags": [
-      "第6课",
-      "商鞅变法内容"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1139",
@@ -6864,7 +7992,8 @@
     "tags": [
       "第6课",
       "战争特点"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1140",
@@ -6876,31 +8005,8 @@
     "tags": [
       "第6课",
       "商鞅变法经济"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1166",
-    "type": "judge",
-    "content": "孔子是儒家学派的创始人，核心思想是仁。",
-    "answer": true,
-    "explanation": "孔子是儒家学派创始人，核心思想是仁。",
-    "difficulty": 1,
-    "tags": [
-      "第7课",
-      "孔子"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1167",
-    "type": "judge",
-    "content": "老子主张无为而治，顺应自然。",
-    "answer": true,
-    "explanation": "老子是道家学派创始人，主张无为而治，顺应自然。",
-    "difficulty": 1,
-    "tags": [
-      "第7课",
-      "老子"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1168",
@@ -6912,19 +8018,8 @@
     "tags": [
       "第7课",
       "墨子"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1169",
-    "type": "judge",
-    "content": "韩非主张仁政，反对法治。",
-    "answer": false,
-    "explanation": "韩非强调以法治国，反对空谈仁义。",
-    "difficulty": 2,
-    "tags": [
-      "第7课",
-      "韩非"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1170",
@@ -6936,7 +8031,8 @@
     "tags": [
       "第7课",
       "百家争鸣意义"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1171",
@@ -6948,7 +8044,8 @@
     "tags": [
       "第7课",
       "孔子教育"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1172",
@@ -6960,7 +8057,8 @@
     "tags": [
       "第7课",
       "孟子"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1191",
@@ -6972,7 +8070,8 @@
     "tags": [
       "第8课",
       "甲骨文"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1192",
@@ -6984,43 +8083,21 @@
     "tags": [
       "第8课",
       "青铜器"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1193",
-    "type": "judge",
-    "content": "《诗经》是我国第一部诗歌总集。",
-    "answer": true,
-    "explanation": "《诗经》是我国第一部诗歌总集，收录了西周到春秋时期的诗歌。",
-    "difficulty": 1,
-    "tags": [
-      "第8课",
-      "诗经"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1194",
     "type": "judge",
     "content": "屈原是春秋时期鲁国人。",
     "answer": false,
-    "explanation": "屈原是战国时期楚国人。",
+    "explanation": "屈原是战国时期楚国人，不是春秋时期鲁国人；他投汨罗江殉国，作品有《离骚》。",
     "difficulty": 2,
     "tags": [
       "第8课",
       "屈原"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1195",
-    "type": "judge",
-    "content": "夏商周时期青铜器主要用于农业生产。",
-    "answer": false,
-    "explanation": "夏商周时期青铜器主要用于祭祀和军事，较少用于农业生产。",
-    "difficulty": 2,
-    "tags": [
-      "第8课",
-      "青铜器"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1216",
@@ -7032,19 +8109,8 @@
     "tags": [
       "第9课",
       "秦朝"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1217",
-    "type": "judge",
-    "content": "秦朝在地方上实行分封制。",
-    "answer": false,
-    "explanation": "秦朝在地方上废除分封制，建立郡县制。",
-    "difficulty": 1,
-    "tags": [
-      "第9课",
-      "郡县制"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1218",
@@ -7056,7 +8122,8 @@
     "tags": [
       "第9课",
       "统一文字"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1219",
@@ -7068,31 +8135,8 @@
     "tags": [
       "第9课",
       "郡县制"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1220",
-    "type": "judge",
-    "content": "秦始皇修筑长城是为了攻打匈奴。",
-    "answer": false,
-    "explanation": "秦始皇派蒙恬北击匈奴，修筑长城是为了抵御匈奴。",
-    "difficulty": 2,
-    "tags": [
-      "第9课",
-      "长城"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1237",
-    "type": "judge",
-    "content": "秦的暴政是秦朝灭亡的根本原因。",
-    "answer": true,
-    "explanation": "秦的暴政导致民不聊生，是秦朝灭亡的根本原因。",
-    "difficulty": 2,
-    "tags": [
-      "第10课",
-      "秦亡原因"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1238",
@@ -7104,19 +8148,8 @@
     "tags": [
       "第10课",
       "起义意义"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1239",
-    "type": "judge",
-    "content": "项羽在巨鹿之战中歼灭了秦军主力。",
-    "answer": true,
-    "explanation": "项羽在巨鹿之战中以少胜多，歼灭秦军主力。",
-    "difficulty": 2,
-    "tags": [
-      "第10课",
-      "巨鹿之战"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1240",
@@ -7128,7 +8161,8 @@
     "tags": [
       "第10课",
       "历史事实"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1241",
@@ -7140,19 +8174,8 @@
     "tags": [
       "第10课",
       "楚汉之争"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1258",
-    "type": "judge",
-    "content": "西汉是刘邦建立的，定都长安。",
-    "answer": true,
-    "explanation": "公元前202年，刘邦建立汉朝，定都长安，史称西汉。",
-    "difficulty": 1,
-    "tags": [
-      "第11课",
-      "西汉建立"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1259",
@@ -7164,7 +8187,8 @@
     "tags": [
       "第11课",
       "休养生息"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1260",
@@ -7176,67 +8200,8 @@
     "tags": [
       "第11课",
       "文景之治"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1261",
-    "type": "judge",
-    "content": "汉文帝把田赋降到十五税一。",
-    "answer": false,
-    "explanation": "汉文帝进一步减轻赋税，把田赋降到三十税一。",
-    "difficulty": 2,
-    "tags": [
-      "第11课",
-      "轻徭薄赋"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1262",
-    "type": "judge",
-    "content": "文景时期重视商业发展，轻视农业。",
-    "answer": false,
-    "explanation": "汉文帝和汉景帝注重农业生产，提倡以农为本。",
-    "difficulty": 2,
-    "tags": [
-      "第11课",
-      "文景政策"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1282",
-    "type": "judge",
-    "content": "汉武帝颁布推恩令是为了加强诸侯王的权力。",
-    "answer": false,
-    "explanation": "推恩令是为了削弱诸侯王势力，加强中央集权。",
-    "difficulty": 2,
-    "tags": [
-      "第12课",
-      "推恩令"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1283",
-    "type": "judge",
-    "content": "汉武帝把铸币权收归中央，统一铸造五铢钱。",
-    "answer": true,
-    "explanation": "汉武帝把铸币权收归中央，统一铸造五铢钱。",
-    "difficulty": 1,
-    "tags": [
-      "第12课",
-      "统一铸币"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1284",
-    "type": "judge",
-    "content": "汉武帝接受董仲舒的建议，实行罢黜百家，独尊儒术。",
-    "answer": true,
-    "explanation": "汉武帝接受董仲舒的建议，把儒家学说立为正统思想。",
-    "difficulty": 1,
-    "tags": [
-      "第12课",
-      "独尊儒术"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1285",
@@ -7248,19 +8213,8 @@
     "tags": [
       "第12课",
       "太学"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1286",
-    "type": "judge",
-    "content": "汉武帝派蒙恬北击匈奴。",
-    "answer": false,
-    "explanation": "汉武帝派卫青、霍去病出击匈奴，蒙恬是秦朝将领。",
-    "difficulty": 2,
-    "tags": [
-      "第12课",
-      "北击匈奴"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1287",
@@ -7272,7 +8226,8 @@
     "tags": [
       "第12课",
       "汉武帝影响"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1304",
@@ -7284,7 +8239,8 @@
     "tags": [
       "第13课",
       "东汉建立"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1305",
@@ -7296,7 +8252,8 @@
     "tags": [
       "第13课",
       "光武中兴"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1306",
@@ -7308,19 +8265,8 @@
     "tags": [
       "第13课",
       "外戚宦官"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1307",
-    "type": "judge",
-    "content": "黄巾起义是张角领导的。",
-    "answer": true,
-    "explanation": "184年，张角创立太平道，发动黄巾起义。",
-    "difficulty": 1,
-    "tags": [
-      "第13课",
-      "黄巾起义"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1308",
@@ -7332,7 +8278,8 @@
     "tags": [
       "第13课",
       "黄巾起义影响"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1329",
@@ -7344,7 +8291,8 @@
     "tags": [
       "第14课",
       "张骞通西域"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1330",
@@ -7356,7 +8304,8 @@
     "tags": [
       "第14课",
       "丝绸之路"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1331",
@@ -7368,7 +8317,8 @@
     "tags": [
       "第14课",
       "丝绸之路作用"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1332",
@@ -7380,31 +8330,8 @@
     "tags": [
       "第14课",
       "西域都护意义"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1333",
-    "type": "judge",
-    "content": "班超是西汉时期出使西域的。",
-    "answer": false,
-    "explanation": "班超是东汉时期出使西域的。",
-    "difficulty": 2,
-    "tags": [
-      "第14课",
-      "班超"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1355",
-    "type": "judge",
-    "content": "蔡伦改进了造纸术，不是发明造纸术。",
-    "answer": true,
-    "explanation": "西汉时期人们已经懂得造纸，东汉蔡伦改进造纸术。",
-    "difficulty": 2,
-    "tags": [
-      "第15课",
-      "造纸术"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1356",
@@ -7416,31 +8343,8 @@
     "tags": [
       "第15课",
       "张仲景"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1357",
-    "type": "judge",
-    "content": "华佗发明了麻沸散和五禽戏。",
-    "answer": true,
-    "explanation": "华佗发明麻沸散，创编出五禽戏。",
-    "difficulty": 1,
-    "tags": [
-      "第15课",
-      "华佗"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1358",
-    "type": "judge",
-    "content": "《史记》是中国古代第一部编年体通史。",
-    "answer": false,
-    "explanation": "《史记》是中国古代第一部纪传体通史，不是编年体。",
-    "difficulty": 2,
-    "tags": [
-      "第15课",
-      "史记体例"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1359",
@@ -7452,7 +8356,8 @@
     "tags": [
       "第15课",
       "佛教"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1360",
@@ -7464,19 +8369,8 @@
     "tags": [
       "第15课",
       "道教"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1380",
-    "type": "judge",
-    "content": "官渡之战为曹操统一北方打下基础。",
-    "answer": true,
-    "explanation": "官渡之战曹操取胜，为日后统一北方打下基础。",
-    "difficulty": 2,
-    "tags": [
-      "第16课",
-      "官渡之战意义"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1381",
@@ -7488,19 +8382,8 @@
     "tags": [
       "第16课",
       "赤壁之战意义"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1382",
-    "type": "judge",
-    "content": "魏国是曹操建立的。",
-    "answer": false,
-    "explanation": "魏国是曹丕建立的，曹操生前没有称帝。",
-    "difficulty": 2,
-    "tags": [
-      "第16课",
-      "魏国建立"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1383",
@@ -7512,7 +8395,8 @@
     "tags": [
       "第16课",
       "卫温访夷洲"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1384",
@@ -7524,7 +8408,8 @@
     "tags": [
       "第16课",
       "战役特点"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1401",
@@ -7536,19 +8421,8 @@
     "tags": [
       "第17课",
       "西晋建立"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1402",
-    "type": "judge",
-    "content": "280年，西晋统一全国。",
-    "answer": true,
-    "explanation": "280年，西晋灭吴，统一全国。",
-    "difficulty": 1,
-    "tags": [
-      "第17课",
-      "西晋统一"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1403",
@@ -7560,19 +8434,8 @@
     "tags": [
       "第17课",
       "八王之乱影响"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1404",
-    "type": "judge",
-    "content": "316年，西晋被内迁的鲜卑人灭掉。",
-    "answer": false,
-    "explanation": "316年，内迁的匈奴人灭掉西晋。",
-    "difficulty": 2,
-    "tags": [
-      "第17课",
-      "西晋灭亡"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1405",
@@ -7584,31 +8447,8 @@
     "tags": [
       "第17课",
       "民族内迁"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1421",
-    "type": "judge",
-    "content": "东晋是司马睿建立的，定都建康。",
-    "answer": true,
-    "explanation": "317年，司马睿建立东晋，定都建康。",
-    "difficulty": 1,
-    "tags": [
-      "第18课",
-      "东晋建立"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1422",
-    "type": "judge",
-    "content": "淝水之战中东晋以少胜多，大败前秦。",
-    "answer": true,
-    "explanation": "383年，晋军以少胜多，大败秦军。",
-    "difficulty": 1,
-    "tags": [
-      "第18课",
-      "淝水之战"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1423",
@@ -7620,7 +8460,8 @@
     "tags": [
       "第18课",
       "南朝"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1424",
@@ -7632,7 +8473,8 @@
     "tags": [
       "第18课",
       "江南开发原因"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1425",
@@ -7644,7 +8486,8 @@
     "tags": [
       "第18课",
       "江南开发影响"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1440",
@@ -7656,19 +8499,8 @@
     "tags": [
       "第19课",
       "北魏统一"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1441",
-    "type": "judge",
-    "content": "北魏孝文帝迁都洛阳。",
-    "answer": true,
-    "explanation": "494年，北魏孝文帝迁都洛阳。",
-    "difficulty": 1,
-    "tags": [
-      "第19课",
-      "孝文帝迁都"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1443",
@@ -7680,7 +8512,8 @@
     "tags": [
       "第19课",
       "民族交融"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1444",
@@ -7692,19 +8525,8 @@
     "tags": [
       "第19课",
       "孝文帝改革"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1461",
-    "type": "judge",
-    "content": "祖冲之把圆周率精确到小数点后第七位，领先世界近千年。",
-    "answer": true,
-    "explanation": "祖冲之把圆周率精确到小数点后第七位，领先世界近千年。",
-    "difficulty": 1,
-    "tags": [
-      "第20课",
-      "祖冲之"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-1462",
@@ -7716,7 +8538,8 @@
     "tags": [
       "第20课",
       "齐民要术"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-1463",
@@ -7728,31 +8551,8 @@
     "tags": [
       "第20课",
       "王羲之"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1464",
-    "type": "judge",
-    "content": "顾恺之是东晋最著名的书法家。",
-    "answer": false,
-    "explanation": "顾恺之是东晋最著名的画家，不是书法家。",
-    "difficulty": 2,
-    "tags": [
-      "第20课",
-      "顾恺之"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-1465",
-    "type": "judge",
-    "content": "《水经注》是一部综合性的地理学著作。",
-    "answer": true,
-    "explanation": "郦道元写成的《水经注》是一部综合性的地理学著作。",
-    "difficulty": 1,
-    "tags": [
-      "第20课",
-      "水经注"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-0012",
@@ -7760,18 +8560,19 @@
     "content": "元谋人距今约多少年？",
     "options": [
       "约70万年",
-      "约170万年",
       "约3万年",
-      "约6000年"
+      "约7000年",
+      "约170万年"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "元谋人距今约170万年，是我国境内目前已知最早的古人类。",
     "difficulty": 1,
     "tags": [
       "第1课",
       "年份",
       "元谋人"
-    ]
+    ],
+    "answerText": "约170万年"
   },
   {
     "id": "ls-7a-sup-0014",
@@ -7779,37 +8580,39 @@
     "content": "山顶洞人距今约多少年？",
     "options": [
       "约170万年",
-      "约70万年",
       "约3万年",
-      "约6000年"
+      "约70万年",
+      "约5000年"
     ],
-    "answer": 2,
-    "explanation": "山顶洞人距今约3万年。",
+    "answer": 1,
+    "explanation": "山顶洞人距今约3万年，属于旧石器时代晚期。约170万年是元谋人，约70万年是北京人，约5000年是大汶口文化，都与山顶洞人无关。",
     "difficulty": 1,
     "tags": [
       "第1课",
       "年份",
       "山顶洞人"
-    ]
+    ],
+    "answerText": "约3万年"
   },
   {
     "id": "ls-7a-sup-0015",
     "type": "choice",
     "content": "元谋人发现于我国哪个省份？",
     "options": [
+      "云南",
       "北京",
       "陕西",
-      "云南",
-      "河南"
+      "山东"
     ],
-    "answer": 2,
-    "explanation": "元谋人发现于云南省元谋县。",
+    "answer": 0,
+    "explanation": "元谋人发现于云南省元谋县。北京、陕西、山东虽也有古人类遗址，但不是元谋人的发现地。",
     "difficulty": 1,
     "tags": [
       "第1课",
       "地点",
       "元谋人"
-    ]
+    ],
+    "answerText": "云南"
   },
   {
     "id": "ls-7a-sup-0016",
@@ -7817,11 +8620,11 @@
     "content": "北京人和山顶洞人遗址位于哪里？",
     "options": [
       "云南元谋",
-      "北京周口店",
       "陕西西安",
+      "北京周口店",
       "浙江余姚"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "北京人和山顶洞人遗址都位于北京周口店。",
     "difficulty": 1,
     "tags": [
@@ -7829,7 +8632,8 @@
       "地点",
       "北京人",
       "山顶洞人"
-    ]
+    ],
+    "answerText": "北京周口店"
   },
   {
     "id": "ls-7a-sup-0017",
@@ -7838,19 +8642,20 @@
     "options": [
       "三者都使用磨制石器",
       "三者都会人工取火",
-      "三者都生活在旧石器时代",
-      "三者模样都与现代人基本相同"
+      "三者模样都与现代人基本相同",
+      "三者都生活在旧石器时代"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "元谋人、北京人、山顶洞人都使用打制石器，属于旧石器时代。北京人使用天然火，山顶洞人可能已知人工取火。只有山顶洞人模样与现代人基本相同。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第1课",
       "特征对比",
       "元谋人",
       "北京人",
       "山顶洞人"
-    ]
+    ],
+    "answerText": "三者都生活在旧石器时代"
   },
   {
     "id": "ls-7a-sup-0018",
@@ -7863,45 +8668,48 @@
       "第1课",
       "地点",
       "特征对比"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-0020",
     "type": "choice",
     "content": "半坡遗址位于哪个流域？",
     "options": [
-      "黄河流域",
       "长江流域",
       "珠江流域",
-      "辽河流域"
+      "辽河流域",
+      "黄河流域"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "半坡遗址位于黄河中游的陕西西安，属于黄河流域。",
     "difficulty": 1,
     "tags": [
       "第2课",
       "黄河流域",
       "半坡"
-    ]
+    ],
+    "answerText": "黄河流域"
   },
   {
     "id": "ls-7a-sup-0021",
     "type": "choice",
     "content": "河姆渡人主要种植的农作物是什么？",
     "options": [
+      "水稻",
       "粟",
       "黍",
-      "水稻",
-      "小麦"
+      "玉米"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "河姆渡人种植水稻，是我国最早种植水稻的居民之一。",
     "difficulty": 1,
     "tags": [
       "第2课",
       "水稻",
       "河姆渡"
-    ]
+    ],
+    "answerText": "水稻"
   },
   {
     "id": "ls-7a-sup-0022",
@@ -7909,18 +8717,19 @@
     "content": "半坡人主要种植的农作物是什么？",
     "options": [
       "水稻",
+      "大豆",
       "粟和黍",
-      "小麦",
       "玉米"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "半坡人主要种植粟和黍，是我国最早种植粟的居民。",
     "difficulty": 1,
     "tags": [
       "第2课",
       "粟",
       "半坡"
-    ]
+    ],
+    "answerText": "粟和黍"
   },
   {
     "id": "ls-7a-sup-0023",
@@ -7929,7 +8738,7 @@
     "options": [
       "半地穴式",
       "干栏式",
-      "窑洞",
+      "四合院",
       "蒙古包"
     ],
     "answer": 1,
@@ -7939,7 +8748,8 @@
       "第2课",
       "干栏式",
       "河姆渡"
-    ]
+    ],
+    "answerText": "干栏式"
   },
   {
     "id": "ls-7a-sup-0024",
@@ -7947,18 +8757,19 @@
     "content": "半坡人居住的房屋样式是什么？",
     "options": [
       "干栏式",
-      "半地穴式",
-      "土楼",
-      "四合院"
+      "窑洞",
+      "四合院",
+      "半地穴式"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "半坡人住半地穴式房屋，这种建筑冬暖夏凉，适合北方寒冷环境。",
     "difficulty": 1,
     "tags": [
       "第2课",
       "半地穴式",
       "半坡"
-    ]
+    ],
+    "answerText": "半地穴式"
   },
   {
     "id": "ls-7a-sup-0025",
@@ -7974,7 +8785,8 @@
       "干栏式",
       "半地穴式",
       "特征对比"
-    ]
+    ],
+    "answerText": "错误"
   },
   {
     "id": "ls-7a-sup-0027",
@@ -7982,17 +8794,18 @@
     "content": "传说中教民开垦耕种，制作生产工具，种植五谷和蔬菜的是谁？",
     "options": [
       "黄帝",
-      "炎帝",
       "尧",
-      "舜"
+      "舜",
+      "炎帝"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "传说中炎帝教民开垦耕种，制作生产工具，种植五谷和蔬菜。",
     "difficulty": 2,
     "tags": [
       "第3课",
       "炎帝"
-    ]
+    ],
+    "answerText": "炎帝"
   },
   {
     "id": "ls-7a-sup-0028",
@@ -8010,7 +8823,8 @@
     "tags": [
       "第3课",
       "禅让制"
-    ]
+    ],
+    "answerText": "禅让制"
   },
   {
     "id": "ls-7a-sup-0029",
@@ -8018,37 +8832,39 @@
     "content": "尧舜禹时期，采用什么方式推举部落联盟首领？",
     "options": [
       "战争",
-      "禅让",
       "世袭",
+      "禅让",
       "抽签"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "尧舜禹时期通过禅让制推举部落联盟首领。",
     "difficulty": 1,
     "tags": [
       "第3课",
       "禅让制",
       "尧舜禹"
-    ]
+    ],
+    "answerText": "禅让"
   },
   {
     "id": "ls-7a-sup-0030",
     "type": "choice",
     "content": "传说中治理洪水，三过家门而不入的是谁？",
     "options": [
+      "禹",
       "尧",
       "舜",
-      "禹",
       "鲧"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "大禹采用疏导的方法治理洪水，三过家门而不入。",
     "difficulty": 1,
     "tags": [
       "第3课",
       "大禹治水",
       "禹"
-    ]
+    ],
+    "answerText": "禹"
   },
   {
     "id": "ls-7a-sup-0032",
@@ -8056,11 +8872,11 @@
     "content": "夏朝建立于约公元前多少年？",
     "options": [
       "前1600年",
-      "前2070年",
       "前1046年",
+      "前2070年",
       "前770年"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "约公元前2070年，禹建立夏朝，这是我国历史上第一个王朝。",
     "difficulty": 2,
     "tags": [
@@ -8068,19 +8884,20 @@
       "年份",
       "夏朝",
       "禹"
-    ]
+    ],
+    "answerText": "前2070年"
   },
   {
     "id": "ls-7a-sup-0033",
     "type": "choice",
     "content": "商朝建立于约公元前多少年？",
     "options": [
-      "前2070年",
       "前1600年",
+      "前2070年",
       "前1046年",
       "前771年"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "约公元前1600年，商汤建立商朝。",
     "difficulty": 2,
     "tags": [
@@ -8088,7 +8905,8 @@
       "年份",
       "商朝",
       "商汤"
-    ]
+    ],
+    "answerText": "前1600年"
   },
   {
     "id": "ls-7a-sup-0034",
@@ -8096,11 +8914,11 @@
     "content": "西周建立于公元前多少年？",
     "options": [
       "前1600年",
-      "前1046年",
       "前771年",
-      "前770年"
+      "前770年",
+      "前1046年"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "公元前1046年，周武王伐纣，建立西周。",
     "difficulty": 2,
     "tags": [
@@ -8108,7 +8926,8 @@
       "年份",
       "西周",
       "周武王"
-    ]
+    ],
+    "answerText": "前1046年"
   },
   {
     "id": "ls-7a-sup-0035",
@@ -8127,40 +8946,28 @@
       "第4课",
       "世袭制",
       "启"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-0037",
-    "type": "judge",
-    "content": "夏朝的建立者是启。",
-    "answer": false,
-    "explanation": "夏朝的建立者是禹，启是禹的儿子，继承禹的位置。",
-    "difficulty": 2,
-    "tags": [
-      "第4课",
-      "夏朝",
-      "禹",
-      "启"
-    ]
+    ],
+    "answerText": "世袭制"
   },
   {
     "id": "ls-7a-sup-0038",
     "type": "choice",
     "content": "春秋时期最先称霸的诸侯是谁？",
     "options": [
+      "齐桓公",
       "晋文公",
       "楚庄王",
-      "齐桓公",
-      "秦穆公"
+      "郑庄公"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "齐桓公任用管仲改革，打着尊王攘夷旗号，成为春秋首霸。",
     "difficulty": 1,
     "tags": [
       "第5课",
       "齐桓公",
       "春秋首霸"
-    ]
+    ],
+    "answerText": "齐桓公"
   },
   {
     "id": "ls-7a-sup-0039",
@@ -8168,36 +8975,38 @@
     "content": "通过城濮之战成为中原霸主的是谁？",
     "options": [
       "齐桓公",
-      "晋文公",
       "楚庄王",
-      "秦穆公"
+      "越王勾践",
+      "晋文公"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "晋文公通过城濮之战打败楚国，成为中原霸主。",
     "difficulty": 2,
     "tags": [
       "第5课",
       "晋文公"
-    ]
+    ],
+    "answerText": "晋文公"
   },
   {
     "id": "ls-7a-sup-0040",
     "type": "choice",
     "content": "提出'尊王攘夷'口号的是哪位霸主？",
     "options": [
-      "齐桓公",
       "晋文公",
+      "齐桓公",
       "楚庄王",
       "宋襄公"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "齐桓公打着尊王攘夷的旗号，成为春秋首霸。",
     "difficulty": 2,
     "tags": [
       "第5课",
       "齐桓公",
       "尊王攘夷"
-    ]
+    ],
+    "answerText": "齐桓公"
   },
   {
     "id": "ls-7a-sup-0042",
@@ -8209,7 +9018,8 @@
     "tags": [
       "第5课",
       "楚庄王"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-0047",
@@ -8219,54 +9029,57 @@
       "儒家",
       "道家",
       "墨家",
-      "法家"
+      "兵家"
     ],
     "answer": 2,
-    "explanation": "墨子创立墨家，主张兼爱非攻。",
+    "explanation": "墨子创立墨家，主张「兼爱」「非攻」。儒家讲仁礼，道家讲无为，兵家讲用兵谋略，都与兼爱非攻不符。",
     "difficulty": 1,
     "tags": [
       "第7课",
       "墨家",
       "墨子"
-    ]
+    ],
+    "answerText": "墨家"
   },
   {
     "id": "ls-7a-sup-0048",
     "type": "choice",
     "content": "主张'无为而治'的是哪家学派？",
     "options": [
-      "儒家",
       "道家",
+      "儒家",
       "墨家",
-      "法家"
+      "阴阳家"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "老子创立道家，主张无为而治，顺应自然。",
     "difficulty": 1,
     "tags": [
       "第7课",
       "道家",
       "老子"
-    ]
+    ],
+    "answerText": "道家"
   },
   {
     "id": "ls-7a-sup-0049",
     "type": "choice",
     "content": "主张'仁政'，提出'民贵君轻'的是哪家学派？",
     "options": [
-      "儒家",
       "道家",
       "墨家",
-      "法家"
+      "纵横家",
+      "儒家"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "孟子是战国时期儒家的代表人物，主张仁政，提出民为贵，社稷次之，君为轻。",
     "difficulty": 2,
     "tags": [
       "第7课",
       "儒家",
       "孟子"
-    ]
+    ],
+    "answerText": "儒家"
   },
   {
     "id": "ls-7a-sup-0050",
@@ -8274,33 +9087,19 @@
     "content": "强调以法治国，建立中央集权的是哪家学派？",
     "options": [
       "儒家",
+      "法家",
       "道家",
-      "墨家",
-      "法家"
+      "名家"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "韩非是法家的集大成者，强调以法治国，建立中央集权专制统治。",
     "difficulty": 2,
     "tags": [
       "第7课",
       "法家",
       "韩非"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-0051",
-    "type": "judge",
-    "content": "孔子是道家学派的创始人。",
-    "answer": false,
-    "explanation": "孔子是儒家学派的创始人，老子是道家学派的创始人。",
-    "difficulty": 1,
-    "tags": [
-      "第7课",
-      "儒家",
-      "道家",
-      "孔子",
-      "老子"
-    ]
+    ],
+    "answerText": "法家"
   },
   {
     "id": "ls-7a-sup-0052",
@@ -8308,49 +9107,38 @@
     "content": "迄今世界上出土的最重的青铜器是什么？",
     "options": [
       "四羊方尊",
+      "青铜面具",
       "司母戊鼎（后母戊鼎）",
-      "毛公鼎",
       "莲鹤方壶"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "司母戊鼎（后母戊鼎）重达832.84千克，是迄今世界上出土的最重的青铜器。",
     "difficulty": 2,
     "tags": [
       "第8课",
       "司母戊鼎",
       "青铜器"
-    ]
-  },
-  {
-    "id": "ls-7a-sup-0055",
-    "type": "judge",
-    "content": "《诗经》和楚辞是我国古典诗歌的两大源头。",
-    "answer": true,
-    "explanation": "《诗经》和楚辞是我国古典诗歌的两大源头。",
-    "difficulty": 2,
-    "tags": [
-      "第8课",
-      "诗经",
-      "楚辞"
-    ]
+    ],
+    "answerText": "司母戊鼎（后母戊鼎）"
   },
   {
     "id": "ls-7a-sup-0056",
     "type": "choice",
     "content": "秦朝的建立者是谁？",
     "options": [
-      "秦始皇（嬴政）",
       "秦二世",
       "扶苏",
+      "秦始皇（嬴政）",
       "胡亥"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "公元前221年，秦王嬴政统一六国，建立秦朝，自称秦始皇。",
     "difficulty": 1,
     "tags": [
       "第9课",
       "秦始皇"
-    ]
+    ],
+    "answerText": "秦始皇（嬴政）"
   },
   {
     "id": "ls-7a-sup-0057",
@@ -8360,7 +9148,7 @@
       "丞相",
       "太尉",
       "御史大夫",
-      "皇帝"
+      "郡守"
     ],
     "answer": 1,
     "explanation": "秦朝中央设丞相、太尉、御史大夫，分别掌管行政、军事和监察事务。",
@@ -8369,7 +9157,8 @@
       "第9课",
       "三公九卿",
       "太尉"
-    ]
+    ],
+    "answerText": "太尉"
   },
   {
     "id": "ls-7a-sup-0059",
@@ -8382,7 +9171,8 @@
       "第9课",
       "秦始皇",
       "中央集权"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-0061",
@@ -8390,37 +9180,39 @@
     "content": "在巨鹿之战中歼灭秦军主力的是谁？",
     "options": [
       "刘邦",
-      "项羽",
       "陈胜",
-      "吴广"
+      "吴广",
+      "项羽"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "项羽在巨鹿之战中以少胜多，歼灭秦军主力。",
     "difficulty": 2,
     "tags": [
       "第10课",
       "项羽",
       "巨鹿之战"
-    ]
+    ],
+    "answerText": "项羽"
   },
   {
     "id": "ls-7a-sup-0062",
     "type": "choice",
     "content": "楚汉之争的最终胜利者是谁？",
     "options": [
-      "项羽",
       "刘邦",
+      "项羽",
       "韩信",
       "张良"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "楚汉之争中，刘邦取得最终胜利，建立汉朝。",
     "difficulty": 1,
     "tags": [
       "第10课",
       "刘邦",
       "楚汉之争"
-    ]
+    ],
+    "answerText": "刘邦"
   },
   {
     "id": "ls-7a-sup-0065",
@@ -8428,56 +9220,59 @@
     "content": "汉高祖实行休养生息政策，对农民征收的田租税率是多少？",
     "options": [
       "十分之一",
-      "十五税一",
       "三十税一",
-      "五十税一"
+      "五十税一",
+      "十五税一"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "汉高祖实行休养生息政策，采取轻徭薄赋的措施，田租定为十五税一。",
     "difficulty": 2,
     "tags": [
       "第11课",
       "十五税一",
       "休养生息"
-    ]
+    ],
+    "answerText": "十五税一"
   },
   {
     "id": "ls-7a-sup-0066",
     "type": "choice",
     "content": "汉文帝进一步减轻赋税，把田赋降到多少？",
     "options": [
-      "三十税一",
       "十五税一",
       "十税一",
-      "五税一"
+      "三十税一",
+      "二十税一"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "汉文帝进一步减轻赋税，把田赋降到三十税一。",
     "difficulty": 2,
     "tags": [
       "第11课",
       "三十税一",
       "文景之治"
-    ]
+    ],
+    "answerText": "三十税一"
   },
   {
     "id": "ls-7a-sup-0068",
     "type": "choice",
     "content": "汉武帝派谁北击匈奴？",
     "options": [
-      "蒙恬",
-      "卫青和霍去病",
+      "班超",
       "张骞",
+      "卫青和霍去病",
       "李广"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "公元前119年，汉武帝派卫青、霍去病北击匈奴，在漠北战役中大胜。",
     "difficulty": 1,
     "tags": [
       "第12课",
       "卫青霍去病",
       "北击匈奴"
-    ]
+    ],
+    "answerText": "卫青和霍去病"
   },
   {
     "id": "ls-7a-sup-0069",
@@ -8489,7 +9284,8 @@
     "tags": [
       "第12课",
       "卫青霍去病"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-0072",
@@ -8508,7 +9304,8 @@
       "第13课",
       "张角",
       "太平道"
-    ]
+    ],
+    "answerText": "太平道"
   },
   {
     "id": "ls-7a-sup-0074",
@@ -8516,18 +9313,19 @@
     "content": "陆上丝绸之路的起点是哪里？",
     "options": [
       "洛阳",
-      "长安",
       "咸阳",
-      "开封"
+      "建康",
+      "长安"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "陆上丝绸之路从长安出发，经河西走廊、西域，通往中亚、西亚和欧洲。",
     "difficulty": 1,
     "tags": [
       "第14课",
       "长安",
       "丝绸之路"
-    ]
+    ],
+    "answerText": "长安"
   },
   {
     "id": "ls-7a-sup-0077",
@@ -8536,36 +9334,38 @@
     "options": [
       "华佗",
       "扁鹊",
-      "张仲景",
-      "李时珍"
+      "孙思邈",
+      "张仲景"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "张仲景写成《伤寒杂病论》，被后世称为医圣。",
     "difficulty": 1,
     "tags": [
       "第15课",
       "医圣",
       "张仲景"
-    ]
+    ],
+    "answerText": "张仲景"
   },
   {
     "id": "ls-7a-sup-0078",
     "type": "choice",
     "content": "华佗发明的麻醉药剂是什么？",
     "options": [
-      "金疮药",
-      "麻沸散",
+      "针灸",
       "五禽戏",
+      "麻沸散",
       "伤寒杂病论"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "华佗发明了麻沸散，是世界上最早的麻醉药剂。",
     "difficulty": 1,
     "tags": [
       "第15课",
       "麻沸散",
       "华佗"
-    ]
+    ],
+    "answerText": "麻沸散"
   },
   {
     "id": "ls-7a-sup-0082",
@@ -8573,18 +9373,19 @@
     "content": "吴国的建立者是谁？",
     "options": [
       "曹操",
-      "刘备",
-      "孙权",
-      "曹丕"
+      "孙策",
+      "曹丕",
+      "孙权"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "229年，孙权称帝，吴国建立，定都建业。",
     "difficulty": 1,
     "tags": [
       "第16课",
       "孙权",
       "吴国建立"
-    ]
+    ],
+    "answerText": "孙权"
   },
   {
     "id": "ls-7a-sup-0084",
@@ -8596,7 +9397,8 @@
     "tags": [
       "第16课",
       "曹丕"
-    ]
+    ],
+    "answerText": "正确"
   },
   {
     "id": "ls-7a-sup-0086",
@@ -8615,26 +9417,28 @@
       "第17课",
       "匈奴",
       "西晋灭亡"
-    ]
+    ],
+    "answerText": "匈奴族"
   },
   {
     "id": "ls-7a-sup-0092",
     "type": "choice",
     "content": "北魏孝文帝改革的核心措施是什么？",
     "options": [
-      "实行科举制",
       "推行汉化措施",
+      "实行三省六部制",
       "实行均田制",
       "建立府兵制"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "孝文帝推行汉化措施：说汉语、穿汉服、改汉姓、通汉婚。",
     "difficulty": 1,
     "tags": [
       "第19课",
       "汉化改革",
       "孝文帝改革"
-    ]
+    ],
+    "answerText": "推行汉化措施"
   },
   {
     "id": "ls-7a-sup-0093",
@@ -8642,17 +9446,18 @@
     "content": "孝文帝迁都洛阳是在哪一年？",
     "options": [
       "439年",
-      "471年",
       "494年",
-      "500年"
+      "471年",
+      "495年"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "494年孝文帝迁都洛阳，并推行汉化措施。",
     "difficulty": 1,
     "tags": [
       "第19课",
       "迁都洛阳",
       "孝文帝"
-    ]
+    ],
+    "answerText": "494年"
   }
 ]

@@ -24,7 +24,7 @@
               <view class="filter-chip" :class="{ active: filters.subject === '' }" @tap="setFilter('subject', '')">
                 <text>全部</text>
               </view>
-              <view v-for="sub in bookCategories.subject" :key="sub.id" class="filter-chip"
+              <view v-for="sub in availableSubjects" :key="sub.id" class="filter-chip"
                 :class="{ active: filters.subject === sub.id }" @tap="setFilter('subject', sub.id)">
                 <text>{{ sub.icon }} {{ sub.name }}</text>
               </view>
@@ -185,6 +185,7 @@
 import { ref, computed } from 'vue'
 import { useGameStore } from '../../stores'
 import { knowledgeBooks, bookCategories, filterBooks, getRecommendedBooks, getBookProgress as getBookProgressUtil, getBookActualWordCount } from '../../utils/knowledgeBook'
+import { isSubjectVisible } from '../../utils/subjectVisibility'
 import { useNavBar } from '../../composables/useNavBar'
 
 const store = useGameStore()
@@ -202,18 +203,21 @@ const hasFilter = computed(() => {
   return filters.value.subject || filters.value.grade || filters.value.volume
 })
 
+// 可见学科（生物、化学关闭时隐藏筛选项）
+const availableSubjects = computed(() => bookCategories.subject.filter(sub => isSubjectVisible(sub.id)))
+
 // 筛选后的词书
 const filteredBooks = computed(() => {
   return filterBooks({
     subject: filters.value.subject || undefined,
     grade: filters.value.grade || undefined,
     volume: filters.value.volume || undefined
-  })
+  }).filter(book => isSubjectVisible(book.subject))
 })
 
 // 推荐词书
 const recommendedBooks = computed(() => {
-  return getRecommendedBooks('grade7')
+  return getRecommendedBooks('grade7').filter(book => isSubjectVisible(book.subject))
 })
 
 // 设置筛选条件

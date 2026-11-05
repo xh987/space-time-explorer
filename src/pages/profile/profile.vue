@@ -79,6 +79,62 @@
       </view>
     </view>
 
+    <!-- 账号同步（登录后跨设备同步答题数据） -->
+    <!-- #ifdef H5 || MP-WEIXIN -->
+    <view class="settings-card">
+      <text class="card-title">☁️ 账号同步</text>
+
+      <!-- 未登录：账号密码登录（账号由管理员发放，无注册入口） -->
+      <view v-if="!syncState.loggedIn" class="cloud-form">
+        <text class="cloud-hint">登录后答题记录、闯关进度会加密同步到云端，换设备登录同一账号即可恢复。不登录也能正常单机使用。本机首次登录某账号时以云端数据为准，原有本机数据会保留一份备份。</text>
+
+        <view class="field">
+          <text class="field-label">账号</text>
+          <input class="field-input" type="text" v-model="account" placeholder="向管理员领取账号" :disabled="submitting" />
+        </view>
+
+        <view class="field">
+          <text class="field-label">密码</text>
+          <input class="field-input" password v-model="password" placeholder="请输入密码" :disabled="submitting" />
+        </view>
+
+        <text v-if="formError" class="field-error">{{ formError }}</text>
+
+        <view class="cloud-submit" :class="{ disabled: submitting }" @tap="onSubmit">
+          <text class="cloud-submit-text">{{ submitting ? '登录中…' : '登录' }}</text>
+        </view>
+
+        <text class="cloud-footnote">账号由管理员统一发放，不支持自助注册。忘记密码请联系管理员重置。</text>
+      </view>
+
+      <!-- 已登录 -->
+      <view v-else class="cloud-logged">
+        <view class="cloud-status-row">
+          <text class="cloud-status-label">账号</text>
+          <text class="cloud-status-value">{{ syncState.user && syncState.user.account ? syncState.user.account : '已登录' }}</text>
+        </view>
+        <view class="cloud-status-row">
+          <text class="cloud-status-label">上次同步</text>
+          <text class="cloud-status-value">{{ lastSyncText }}</text>
+        </view>
+        <view class="cloud-status-row" v-if="syncState.pending.length > 0">
+          <text class="cloud-status-label">待同步</text>
+          <text class="cloud-status-value">{{ syncState.pending.length }} 项</text>
+        </view>
+        <view class="cloud-login-btns">
+          <view class="cloud-btn sync" @tap="onSyncNow">
+            <text class="cloud-btn-text">立即同步</text>
+          </view>
+          <view class="cloud-btn logout" @tap="onSignOut">
+            <text class="cloud-btn-text">退出登录</text>
+          </view>
+        </view>
+      </view>
+
+      <text v-if="syncState.lastError" class="cloud-error">{{ syncState.lastError }}</text>
+    </view>
+    <!-- #endif -->
+
     <!-- 数据管理 -->
     <view class="menu-section">
       <text class="section-title">💾 数据管理</text>
@@ -210,12 +266,12 @@
               <text class="stat-label">获得成就</text>
             </view>
             <view class="stat-card">
-              <text class="stat-num">{{ store.bookStudyRecords.length }}</text>
-              <text class="stat-label">已学知识点</text>
+              <text class="stat-num">{{ store.wrongQuestions.length }}</text>
+              <text class="stat-label">待攻克错题</text>
             </view>
             <view class="stat-card">
-              <text class="stat-num">{{ Object.keys(store.bookPlans).length }}</text>
-              <text class="stat-label">进行中的计划</text>
+              <text class="stat-num">{{ store.user.coins }}</text>
+              <text class="stat-label">金币总数</text>
             </view>
           </view>
           <view class="stats-detail">
@@ -236,7 +292,7 @@
       <view class="popup-bottom" @tap.stop>
         <view class="popup-header">
           <text class="popup-title">错题本 ({{ store.wrongQuestions.length }})</text>
-          <text class="practice-btn" @tap="startWrongPractice" v-if="store.wrongQuestions.length > 0">全部重练</text>
+          <text class="practice-btn" @tap="startWrongPractice()" v-if="store.wrongQuestions.length > 0">全部重练</text>
           <text class="close-btn" @tap="showWrongList = false">X</text>
         </view>
         <scroll-view scroll-y class="wrong-scroll">
@@ -244,18 +300,28 @@
             <text>还没有错题，继续保持！</text>
           </view>
           <view v-else>
-            <view
-              v-for="(question, index) in store.wrongQuestions"
-              :key="question.id || index"
-              class="wrong-item"
-            >
-              <view class="wrong-item-header">
-                <text class="wrong-type-tag" :class="question.type">{{ typeLabel(question.type) }}</text>
-                <text class="delete-btn" @tap="removeWrongQuestion(index)">X</text>
+            <view v-for="group in wrongGroups" :key="group.chapter" class="wrong-group">
+              <view class="wrong-group-header">
+                <text class="wrong-group-title">{{ group.chapter }} · {{ group.questions.length }} 题</text>
+                <text class="practice-btn" @tap="startWrongPractice(group)">重练本课</text>
               </view>
-              <text class="wrong-question">{{ question.content }}</text>
-              <text class="wrong-answer">正确答案: {{ formatAnswer(question) }}</text>
-              <text v-if="question.explanation" class="wrong-explanation">{{ question.explanation }}</text>
+              <view
+                v-for="(question, index) in group.questions"
+                :key="question.id || index"
+                class="wrong-item"
+              >
+                <view class="wrong-item-header">
+                  <text class="wrong-type-tag" :class="question.type">{{ typeLabel(question.type) }}</text>
+                  <text class="delete-btn" @tap="removeWrongQuestion(question.id)">X</text>
+                </view>
+                <text class="wrong-question">{{ question.content }}</text>
+                <text class="wrong-answer">正确答案: {{ formatAnswer(question) }}</text>
+                <text v-if="question.explanation" class="wrong-explanation">{{ question.explanation }}</text>
+                <view class="wrong-item-actions">
+                  <text class="streak-info">连对 {{ store.wrongReplayStreaks[question.id] || 0 }}/2</text>
+                  <text class="master-btn" @tap="markMastered(question)">✓ 已掌握</text>
+                </view>
+              </view>
             </view>
           </view>
         </scroll-view>
@@ -265,15 +331,35 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useGameStore } from '../../stores'
+import { useSettingsStore } from '../../stores/settings'
 import { useUserStore } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
-import { typeNames } from '../../utils/questionLoader'
+import { typeNames } from '../../utils/questionConfig'
+// #ifdef H5 || MP-WEIXIN
+import { getSyncState, onSyncStateChange, signIn, signOut, syncNow } from '../../utils/cloudSync'
+// #endif
 
 const store = useGameStore()
+const settingsStore = useSettingsStore()
 const userStore = useUserStore()
 const showWrongList = ref(false)
+
+// 错题按课次分组，供本课重练；同课次连续排列
+const wrongGroups = computed(() => {
+  const groups = []
+  const map = new Map()
+  store.wrongQuestions.forEach(q => {
+    const key = (q.tags && q.tags[0]) || '其他'
+    if (!map.has(key)) {
+      map.set(key, [])
+      groups.push(key)
+    }
+    map.get(key).push(q)
+  })
+  return groups.map(chapter => ({ chapter, questions: map.get(chapter) }))
+})
 
 // 设置
 const questionCount = ref(10)
@@ -288,11 +374,77 @@ const importText = ref('')
 // 统计
 const showStatsPanel = ref(false)
 
+// ==================== 账号同步（账号由管理员发放） ====================
+// #ifdef H5 || MP-WEIXIN
+const syncState = ref({ loggedIn: false, user: null, lastSyncAt: null, pending: [], lastError: null })
+let unsubscribeSync = null
+
+const account = ref('')
+const password = ref('')
+const formError = ref('')
+const submitting = ref(false)
+
+const lastSyncText = computed(() => {
+  if (!syncState.value.lastSyncAt) return '尚未同步'
+  const d = new Date(syncState.value.lastSyncAt)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`
+})
+
+const onSubmit = async () => {
+  if (submitting.value) return
+  formError.value = ''
+  if (!account.value) {
+    formError.value = '请填写账号'
+    return
+  }
+  if (!password.value) {
+    formError.value = '请填写密码'
+    return
+  }
+  submitting.value = true
+  const r = await signIn(account.value, password.value)
+  submitting.value = false
+
+  if (!r.success) {
+    formError.value = r.error || '登录失败'
+    return
+  }
+  password.value = ''
+  uni.showToast({ title: '登录成功', icon: 'success' })
+}
+
+const onSyncNow = async () => {
+  const r = await syncNow()
+  uni.showToast({ title: r.success ? '同步完成' : (r.error || '同步失败'), icon: 'none' })
+}
+
+const onSignOut = () => {
+  uni.showModal({
+    title: '退出登录',
+    content: '退出后将停止云端同步，本地数据仍可正常使用。确定退出吗？',
+    success: async (res) => {
+      if (res.confirm) await signOut()
+    }
+  })
+}
+// #endif
+
 onMounted(() => {
   questionCount.value = store.questionCount || 10
   difficulty.value = store.difficulty || 0
   questionType.value = store.questionType || ''
   useAdaptive.value = store.useAdaptive || false
+  // #ifdef H5 || MP-WEIXIN
+  syncState.value = getSyncState()
+  unsubscribeSync = onSyncStateChange((s) => { syncState.value = s })
+  // #endif
+})
+
+onUnmounted(() => {
+  // #ifdef H5 || MP-WEIXIN
+  if (unsubscribeSync) unsubscribeSync()
+  // #endif
 })
 
 const expPercent = computed(() => {
@@ -326,10 +478,12 @@ const last7Days = computed(() => {
 const typeLabel = (type) => typeNames[type] || type
 
 const saveSettings = () => {
-  store.questionCount = questionCount.value
-  store.difficulty = difficulty.value
-  store.questionType = questionType.value
-  store.useAdaptive = useAdaptive.value
+  settingsStore.updateSettings({
+    questionCount: questionCount.value,
+    difficulty: difficulty.value,
+    questionType: questionType.value,
+    useAdaptive: useAdaptive.value
+  })
 }
 
 const showWrongQuestions = () => { showWrongList.value = true }
@@ -349,7 +503,18 @@ const formatAnswer = (question) => {
   return '-'
 }
 
-const removeWrongQuestion = (index) => { store.wrongQuestions.splice(index, 1) }
+const removeWrongQuestion = (questionId) => {
+  store.wrongQuestions = store.wrongQuestions.filter(q => q.id !== questionId)
+  if (store.wrongReplayStreaks) delete store.wrongReplayStreaks[questionId]
+  store.saveToStorage()
+}
+
+// 标记已掌握：移出错题本并持久化，之后答错同一题会自动退出已掌握名单
+const markMastered = (question) => {
+  if (!question || !question.id) return
+  store.markQuestionMastered(question.id)
+  uni.showToast({ title: '已移出错题本', icon: 'success', duration: 1200 })
+}
 
 const clearWrongQuestions = () => {
   if (store.wrongQuestions.length === 0) return
@@ -357,16 +522,23 @@ const clearWrongQuestions = () => {
     title: '确认清除',
     content: '确定要清除全部错题记录吗？',
     success: (res) => {
-      if (res.confirm) store.wrongQuestions = []
+      if (res.confirm) {
+        store.wrongQuestions = []
+        store.wrongReplayStreaks = {}
+        store.saveToStorage()
+      }
     }
   })
 }
 
-const startWrongPractice = () => {
+const startWrongPractice = (group) => {
   if (store.wrongQuestions.length === 0) return
   showWrongList.value = false
   store.resetGame()
-  uni.navigateTo({ url: '/pages/game/game?mode=wrong' })
+  const chapterTag = group && group.chapter ? group.chapter : ''
+  const params = ['mode=wrong']
+  if (chapterTag) params.push('chapter=' + encodeURIComponent(chapterTag))
+  uni.navigateTo({ url: '/packageQuiz/game/game?' + params.join('&') })
 }
 
 // ==================== 数据管理 ====================
@@ -590,6 +762,9 @@ function exitDebugMode() {
 .close-btn { font-size: 32rpx; color: #999; padding: 8rpx; }
 .wrong-scroll { max-height: 60vh; padding: 24rpx; }
 .empty-state { text-align: center; padding: 80rpx 0; color: #999; font-size: 28rpx; }
+.wrong-group { margin-bottom: 20rpx; }
+.wrong-group-header { display: flex; justify-content: space-between; align-items: center; margin: 12rpx 0; }
+.wrong-group-title { font-size: 26rpx; color: #666; font-weight: bold; }
 .wrong-item { background: #f8f8f8; border-radius: 12rpx; padding: 24rpx; margin-bottom: 16rpx; }
 .wrong-item-header { display: flex; justify-content: space-between; margin-bottom: 12rpx; }
 .wrong-type-tag { font-size: 22rpx; padding: 4rpx 12rpx; border-radius: 8rpx; }
@@ -600,6 +775,12 @@ function exitDebugMode() {
 .wrong-question { font-size: 28rpx; color: #333; display: block; margin-bottom: 12rpx; line-height: 1.5; }
 .wrong-answer { font-size: 26rpx; color: #27ae60; display: block; margin-bottom: 8rpx; }
 .wrong-explanation { font-size: 24rpx; color: #999; display: block; line-height: 1.4; }
+.wrong-item-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 16rpx; }
+.streak-info { font-size: 24rpx; color: #999; }
+.master-btn {
+  font-size: 24rpx; color: #27ae60; padding: 6rpx 20rpx;
+  border: 1px solid #27ae60; border-radius: 20rpx;
+}
 
 /* 导入 */
 .import-content { padding: 24rpx; }
@@ -643,4 +824,54 @@ function exitDebugMode() {
 .debug-dialog-btn.cancel { background: #f0f0f0; color: #666; }
 .debug-dialog-btn.confirm { background: #667eea; color: white; }
 .debug-dialog-btn-text { font-size: 28rpx; }
+
+/* 云同步 */
+.cloud-login { display: flex; flex-direction: column; gap: 20rpx; }
+.cloud-hint { font-size: 24rpx; color: #999; line-height: 1.5; }
+.cloud-footnote { font-size: 22rpx; color: #aaa; line-height: 1.5; }
+.cloud-login-btns { display: flex; gap: 20rpx; }
+.cloud-btn { flex: 1; text-align: center; padding: 20rpx 0; border-radius: 12rpx; }
+.cloud-btn.wechat { background: #07c160; }
+.cloud-btn.phone { background: #667eea; }
+.cloud-btn.sync { background: #667eea; }
+.cloud-btn.logout { background: #f0f0f0; }
+.cloud-btn-text { font-size: 28rpx; color: white; }
+.cloud-btn.logout .cloud-btn-text { color: #666; }
+.cloud-logged { display: flex; flex-direction: column; gap: 16rpx; }
+.cloud-status-row { display: flex; justify-content: space-between; align-items: center; }
+.cloud-status-label { font-size: 26rpx; color: #999; }
+.cloud-status-value { font-size: 26rpx; color: #333; }
+.cloud-error { font-size: 24rpx; color: #e74c3c; margin-top: 12rpx; display: block; }
+
+/* 账号表单 */
+.cloud-form { display: flex; flex-direction: column; gap: 20rpx; }
+.field { display: flex; flex-direction: column; gap: 10rpx; }
+.field-label { font-size: 26rpx; color: #666; }
+.field-input {
+  border: 1rpx solid #e2e2e2;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+  box-sizing: border-box;
+  width: 100%;
+  height: 84rpx;
+  line-height: 44rpx;
+}
+.code-row { display: flex; gap: 16rpx; align-items: center; }
+.code-input { flex: 1; }
+.code-btn {
+  background: #667eea; padding: 20rpx 28rpx; border-radius: 12rpx;
+  min-width: 180rpx; text-align: center; flex-shrink: 0;
+}
+.code-btn.disabled { background: #c8cbe0; }
+.code-btn-text { font-size: 26rpx; color: white; }
+.field-error { font-size: 24rpx; color: #e74c3c; line-height: 1.4; }
+.cloud-submit {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12rpx; padding: 24rpx 0; text-align: center;
+}
+.cloud-submit.disabled { opacity: 0.6; }
+.cloud-submit-text { font-size: 30rpx; color: white; font-weight: 600; }
+.cloud-switch { font-size: 24rpx; color: #667eea; text-align: center; padding: 8rpx 0; }
 </style>
