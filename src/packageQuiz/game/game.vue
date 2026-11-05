@@ -12,6 +12,19 @@
       <!-- 占位元素，防止内容被导航栏遮挡 -->
       <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
+      <!-- 剧情引子：仅历史七上第 1 关，题目已加载但先显示卡片，可跳过 -->
+      <view v-if="showStoryOpen" class="story-overlay">
+        <view class="story-card">
+          <text class="story-label">📖 剧情引子</text>
+          <text class="story-chapter">{{ chapter }}</text>
+          <text class="story-text">{{ storyOpenText }}</text>
+          <view class="story-actions">
+            <button class="story-start-btn" @tap="dismissStoryOpen">开始答题</button>
+            <text class="story-skip-btn" @tap="dismissStoryOpen">跳过</text>
+          </view>
+        </view>
+      </view>
+
       <!-- 进度条 -->
       <view class="progress-section">
         <view class="progress-bar">
@@ -168,6 +181,7 @@ import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId } from '../quizKit/questionLoader'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz } from '../../utils/dailyQuiz'
+import { getStoryIntro } from '../../utils/storyIntro'
 import { getImageUrl } from '../../utils/questionConfig'
 import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
 import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_THRESHOLD } from '../../utils/constants'
@@ -205,6 +219,13 @@ const timerInterval = ref(null)
 const gameMode = ref('random')
 const questionStartTime = ref(Date.now())
 const fillAnswer = ref('')
+
+// 剧情引子（仅历史七上第 1 关）：每次进入都显示，跳过只关闭卡片
+const showStoryOpen = ref(false)
+const storyOpenText = ref('')
+const dismissStoryOpen = () => {
+  showStoryOpen.value = false
+}
 
 const comboLevels = [
   { min: 5, text: '太棒了!', emoji: '🔥', class: 'combo-fire' },
@@ -634,6 +655,15 @@ onMounted(() => {
       nextQuestion()
       return
     }
+    // 第 1 关先展示本课开场；题目已加载，关闭卡片后从第 1 题开始作答
+    const parsedLevel = levelId.value ? parseLevelId(levelId.value) : null
+    if (parsedLevel && parsedLevel.level === 1) {
+      const intro = getStoryIntro(subject.value, volume.value, chapter.value)
+      if (intro) {
+        storyOpenText.value = intro.open
+        showStoryOpen.value = true
+      }
+    }
   } else {
     // 限时挑战从冒险地图进入时，本关题目已由 startLevel 写入 store，直接复用，避免跨学科串题
     const useLevelSource = mode === 'speed' &&
@@ -907,6 +937,36 @@ onUnload(() => {
   color: white; border-radius: 24px; padding: 16px;
   font-size: 16px; font-weight: bold; border: none;
 }
+
+/* 剧情引子卡片 */
+.story-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; z-index: 9998;
+}
+.story-card {
+  width: 100%; max-width: 480px;
+  background: #fff; border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+  display: flex; flex-direction: column; gap: 10px;
+  animation: storyPop 0.35s ease;
+}
+@keyframes storyPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.story-label { font-size: 14px; font-weight: bold; color: #667eea; }
+.story-chapter { font-size: 13px; color: #999; }
+.story-text { font-size: 17px; color: #333; line-height: 1.8; margin: 6px 0 12px; }
+.story-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.story-start-btn {
+  flex: 1; background: linear-gradient(to right, #667eea, #764ba2);
+  color: #fff; border: none; border-radius: 24px;
+  padding: 12px; font-size: 16px; font-weight: bold;
+}
+.story-skip-btn { font-size: 14px; color: #999; padding: 8px 12px; }
 
 /* 限时倒计时 */
 .timer-section { padding: 8px 16px; background: white; }

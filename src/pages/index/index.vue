@@ -104,6 +104,26 @@
         </view>
       </view>
 
+      <!-- 抢答赛（三科混抽，独立于关卡体系） -->
+      <view class="daily-card sprint-card">
+        <view class="daily-row" @tap="handleSprint">
+          <text class="daily-icon">⚡</text>
+          <view class="daily-body">
+            <text class="daily-title">抢答赛</text>
+            <text class="daily-desc">历史 6 · 地理 5 · 道法 4 · 每题 10 秒</text>
+          </view>
+          <view class="daily-right">
+            <text class="daily-progress">最佳 {{ sprintBest.bestCorrect }} 题</text>
+            <text class="daily-action">开始</text>
+          </view>
+        </view>
+        <view class="daily-footer">
+          <text>15 题</text>
+          <text>最大连击 {{ sprintBest.bestCombo }}</text>
+          <text>{{ sprintBest.bestTime > 0 ? '最快 ' + sprintBest.bestTime.toFixed(1) + ' 秒' : '暂无记录' }}</text>
+        </view>
+      </view>
+
       <!-- 4. 底部统计 -->
       <view class="stats-row">
         <text class="stats-text">已答题 {{ totalQuestions }} | 正确率 {{ correctRate }}% | 错题本 {{ store.wrongQuestions.length }}</text>
@@ -164,6 +184,8 @@ import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { getDailyQuizState, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
+import { dataManager } from '../../utils/dataManager'
+import { normalizeSprintBest } from '../../utils/sprintQuiz'
 import { getUnlockProgress } from '../../utils/timelineData'
 import { getUnlockProgress as getGeoUnlockProgress } from '../../utils/geoExploreData'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
@@ -192,6 +214,26 @@ function handleDailyQuiz() {
 }
 
 onShow(refreshDailyState)
+
+// ===== 抢答赛（只读 sprintBest，不影响关卡存档） =====
+const sprintBest = ref({ bestCorrect: 0, bestCombo: 0, bestTime: 0 })
+
+function refreshSprintBest() {
+  try {
+    sprintBest.value = normalizeSprintBest((dataManager.loadGame() || {}).sprintBest)
+  } catch (e) {
+    sprintBest.value = { bestCorrect: 0, bestCombo: 0, bestTime: 0 }
+  }
+}
+
+function handleSprint() {
+  uni.navigateTo({ url: '/packageQuiz/sprint/sprint' })
+}
+
+onShow(() => {
+  refreshDailyState()
+  refreshSprintBest()
+})
 
 // ===== 经验条 =====
 const expPercent = computed(() => {
@@ -545,6 +587,8 @@ onMounted(async () => {
   border-left: 8rpx solid #F59E0B;
 }
 .daily-card.done { border-left-color: #10B981; }
+.sprint-card { border-left-color: #EA580C; }
+.sprint-card .daily-action { background: #EA580C; }
 .daily-row {
   display: flex;
   align-items: center;

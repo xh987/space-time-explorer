@@ -20,6 +20,18 @@
       </view>
     </view>
 
+    <!-- 当前称号（按最近打开的一册累计星数） -->
+    <view class="title-card">
+      <text class="card-title">🏅 当前称号</text>
+      <view class="title-main">
+        <text class="title-name">{{ volumeTitleState.title }}</text>
+        <view class="title-meta">
+          <text class="title-book">{{ volumeTitleState.label }}</text>
+          <text v-if="volumeTitleState.maxStars > 0" class="title-stars">{{ volumeTitleState.stars }}/{{ volumeTitleState.maxStars }} 星</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 资源统计 -->
     <view class="resources-card">
       <view class="resource-item">
@@ -158,6 +170,12 @@
     <!-- 功能菜单 -->
     <view class="menu-section">
       <text class="section-title">📚 学习功能</text>
+      <view class="menu-item" @tap="openKnowledgeAtlas">
+        <text class="menu-icon-text">📖</text>
+        <text class="menu-text">知识图鉴</text>
+        <text class="menu-badge atlas-badge">已收录 {{ atlasCollected }}/{{ ATLAS_TOTAL }}</text>
+        <text class="menu-arrow">></text>
+      </view>
       <view class="menu-item" @tap="showWrongQuestions">
         <text class="menu-icon-text">📇</text>
         <text class="menu-text">错题本</text>
@@ -332,11 +350,14 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useSettingsStore } from '../../stores/settings'
 import { useUserStore } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
+import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
+import { ATLAS_TOTAL, countAtlasCollected } from '../../utils/knowledgeAtlas'
 // #ifdef H5 || MP-WEIXIN
 import { getSyncState, onSyncStateChange, signIn, signOut, syncNow } from '../../utils/cloudSync'
 // #endif
@@ -345,6 +366,25 @@ const store = useGameStore()
 const settingsStore = useSettingsStore()
 const userStore = useUserStore()
 const showWrongList = ref(false)
+
+// 个人页称号：读最近打开册的快照；无记录时显示最基础一级
+const DEFAULT_TITLE = {
+  label: getVolumeLabel('history', 'upper'),
+  title: getVolumeTitle(0, 0),
+  stars: 0,
+  maxStars: 0
+}
+const volumeTitleState = ref(getLastVolumeTitle() || DEFAULT_TITLE)
+const refreshVolumeTitle = () => {
+  volumeTitleState.value = getLastVolumeTitle() || DEFAULT_TITLE
+}
+onShow(refreshVolumeTitle)
+
+// 知识图鉴：纯派生计数，不写存档
+const atlasCollected = computed(() => countAtlasCollected(store.levelProgress))
+const openKnowledgeAtlas = () => {
+  uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
+}
 
 // 错题按课次分组，供本课重练；同课次连续排列
 const wrongGroups = computed(() => {
@@ -697,6 +737,16 @@ function exitDebugMode() {
 .study-stats { margin-top: 24rpx; display: flex; justify-content: center; gap: 32rpx; }
 .stat-item { font-size: 26rpx; opacity: 0.85; }
 
+.title-card {
+  background: white; margin: 20rpx; padding: 32rpx;
+  border-radius: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.title-main { display: flex; align-items: center; justify-content: space-between; }
+.title-name { font-size: 44rpx; font-weight: bold; color: #667eea; }
+.title-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8rpx; }
+.title-book { font-size: 26rpx; color: #666; }
+.title-stars { font-size: 24rpx; color: #999; }
+
 .resources-card {
   display: flex; justify-content: space-around;
   background: white; margin: 20rpx; padding: 32rpx;
@@ -744,6 +794,7 @@ function exitDebugMode() {
   background: #e74c3c; color: white; font-size: 22rpx;
   padding: 4rpx 14rpx; border-radius: 20rpx; margin-right: 16rpx;
 }
+.atlas-badge { background: #667eea; }
 .menu-arrow { font-size: 28rpx; color: #ccc; }
 
 /* 弹窗 */

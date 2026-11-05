@@ -95,6 +95,22 @@
             "navigationBarTitleText": "挑战结果",
             "navigationStyle": "custom"
           }
+        },
+        {
+          "path": "knowledge-atlas/knowledge-atlas",
+          "style": {
+            "navigationBarTitleText": "知识图鉴",
+            "navigationBarBackgroundColor": "#667eea",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "sprint/sprint",
+          "style": {
+            "navigationBarTitleText": "抢答赛",
+            "navigationBarBackgroundColor": "#EA580C",
+            "navigationBarTextStyle": "white"
+          }
         }
       ]
     }

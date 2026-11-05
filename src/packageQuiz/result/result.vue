@@ -11,6 +11,12 @@
     <!-- 占位元素，防止内容被导航栏遮挡 -->
     <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
+    <!-- 剧情收束：本课 3 关全部通关后只显示一次 -->
+    <view v-if="storyCloseText" class="story-close-card">
+      <text class="story-close-label">📖 本课收束 · {{ chapter }}</text>
+      <text class="story-close-text">{{ storyCloseText }}</text>
+    </view>
+
     <!-- Boss关卡：获得卡片按钮页面 -->
     <view v-if="showBossReward && !showCardModal" class="get-card-section">
       <view class="boss-complete-animation">
@@ -203,6 +209,10 @@
       <!-- 关卡结算 -->
       <view v-if="gameMode === 'level'" class="level-result-section">
         <text class="level-result-title">关卡结算</text>
+        <view v-if="volumeTitleInfo" class="result-volume-title">
+          <text class="result-volume-title-name">{{ volumeTitleInfo.title }}</text>
+          <text class="result-volume-title-stars">{{ volumeTitleInfo.stars }}/{{ volumeTitleInfo.maxStars }} 星</text>
+        </view>
         <view class="level-result-stars">
           <text v-for="n in 3" :key="n" class="result-star" :class="{ active: levelStars >= n }">⭐</text>
         </view>
@@ -246,7 +256,9 @@ import { ref, computed, onMounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
-import { loadQuestionsBySubject, getLevelQuestions } from '../quizKit/questionLoader'
+import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
+import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
+import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
 import { getKnowledgeCard } from '../../utils/knowledgeCards'
 import { getCardIcon } from '../../utils/cardIcons'
@@ -273,6 +285,8 @@ const urlCorrectCount = ref(null)
 const urlTotalQuestions = ref(null)
 const urlScore = ref(null)
 const urlChallengeStars = ref(null)
+const volumeTitleInfo = ref(null)
+const storyCloseText = ref('')
 
 const answerRecords = computed(() => store.answers || [])
 
@@ -383,6 +397,75 @@ const formatCorrectAnswer = (question) => {
   }
   return '-'
 }
+
+// 结果页 volume 参数是题库 key（如 grade7a），换算回册配置 key 用于统计
+const mapLoaderToVolume = (subj, loaderVolume) => {
+  if (!loaderVolume) return ''
+  if (subj === 'morality') {
+    if (loaderVolume === 'morality7a') return 'upper'
+    if (loaderVolume === 'morality7b') return 'lower'
+    if (loaderVolume === 'morality8a') return 'grade8a'
+    if (loaderVolume === 'morality8b') return 'grade8b'
+    if (loaderVolume === 'morality9a') return 'grade9a'
+    if (loaderVolume === 'morality9b') return 'grade9b'
+    return loaderVolume
+  }
+  if (loaderVolume === 'grade7a') return 'upper'
+  if (loaderVolume === 'grade7b') return 'lower'
+  return loaderVolume
+}
+
+const loadVolumeTitleInfo = async () => {
+  if (gameMode.value !== 'level' || !volume.value) return
+  try {
+    const volumeKey = mapLoaderToVolume(subject.value, volume.value)
+    const data = await loadQuestionsByVolume(subject.value, volume.value)
+    const ids = []
+    getUnitGroups(subject.value)
+      .filter(u => u.volume === volumeKey)
+      .forEach(u => {
+        (u.chapters || []).forEach(tag => {
+          getChapterLevels(tag, Array.isArray(data) ? data : [], subject.value).forEach(l => {
+            if (l && l.id) ids.push(l.id)
+          })
+        })
+      })
+    if (ids.length === 0) return
+    const stars = ids.reduce((sum, id) => {
+      const p = store.levelProgress[id]
+      return sum + ((p && p.stars) || 0)
+    }, 0)
+    const maxStars = ids.length * 3
+    const title = getVolumeTitle(stars, maxStars)
+    volumeTitleInfo.value = { title, stars, maxStars }
+    saveLastVolumeTitle({
+      subject: subject.value,
+      volume: volumeKey,
+      label: getVolumeLabel(subject.value, volumeKey),
+      title,
+      stars,
+      maxStars
+    })
+  } catch (e) {
+    console.warn('[Result] 称号统计失败:', e)
+  }
+}
+
+onMounted(loadVolumeTitleInfo)
+
+// 收束：该课 3 关均 ≥1 星时展示一次；标记位独立存储，重复进入不再弹
+const loadStoryClose = () => {
+  if (gameMode.value !== 'level') return
+  const intro = getStoryIntro(subject.value, volume.value, chapter.value)
+  if (!intro) return
+  const chapterNum = levelId.value ? parseLevelId(levelId.value).chapter : 0
+  if (!isChapterStoryCompleted(store.levelProgress, chapterNum, subject.value)) return
+  if (hasSeenStoryClose(chapter.value, volume.value)) return
+  storyCloseText.value = intro.close
+  markStoryCloseSeen(chapter.value, volume.value)
+}
+
+onMounted(loadStoryClose)
 
 onLoad((options) => {
   gameMode.value = options?.mode || 'random'
@@ -1134,12 +1217,27 @@ const goHome = () => {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 .level-result-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 16px; display: block; }
+.result-volume-title { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+.result-volume-title-name { font-size: 16px; font-weight: bold; color: #667eea; }
+.result-volume-title-stars { font-size: 12px; color: #999; }
 .level-result-stars { font-size: 36px; margin-bottom: 12px; }
 .result-star { opacity: 0.2; }
 .result-star.active { opacity: 1; }
 .level-result-info { color: #666; font-size: 14px; margin-bottom: 12px; }
 .level-result-message { font-size: 16px; color: #333; font-weight: bold; display: block; }
 .level-result-tip { font-size: 13px; color: #e74c3c; display: block; margin-top: 6px; }
+
+/* 剧情收束卡片 */
+.story-close-card {
+  margin: 16px 20px 0;
+  background: #fff;
+  border-radius: 16px;
+  border-left: 4px solid #667eea;
+  padding: 16px 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.story-close-label { font-size: 14px; font-weight: bold; color: #667eea; display: block; margin-bottom: 8px; }
+.story-close-text { font-size: 15px; color: #333; line-height: 1.7; display: block; }
 
 /* 庆祝动画层 */
 .celebration-layer {

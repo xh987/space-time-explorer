@@ -21,6 +21,13 @@
       <!-- 探险进度概览 -->
       <view class="progress-overview">
         <view class="progress-card">
+          <view class="volume-title-row">
+            <view class="volume-title-left">
+              <text class="volume-title-label">称号</text>
+              <text class="volume-title-name">{{ volumeTitle }}</text>
+            </view>
+            <text class="volume-title-stars">{{ totalStars }}/{{ totalLevels * 3 }} 星</text>
+          </view>
           <text class="progress-title">探险进度</text>
           <view class="progress-stats">
             <view class="stat-item">
@@ -58,7 +65,13 @@
               v-for="chapterTag in unit.chapters"
               :key="chapterTag"
               class="chapter-card"
-              :class="{ locked: !isChapterUnlocked(chapterTag), empty: getChapterLevelsData(chapterTag).length === 0 }"
+              :class="{
+                locked: !isChapterUnlocked(chapterTag),
+                empty: getChapterLevelsData(chapterTag).length === 0,
+                'chapter-todo': getChapterLevelsData(chapterTag).length > 0 && !isChapterCleared(chapterTag),
+                'chapter-cleared': isChapterCleared(chapterTag),
+                'chapter-perfect': isChapterPerfect(chapterTag)
+              }"
             >
               <view class="chapter-header">
                 <text class="chapter-icon">📖</text>
@@ -66,6 +79,7 @@
                   <text class="chapter-tag">{{ chapterTag }}</text>
                   <text class="chapter-name">{{ chapterNames[chapterTag] || '' }}</text>
                 </view>
+                <text v-if="isChapterPerfect(chapterTag)" class="chapter-perfect-badge">🚩</text>
                 <text v-if="!isChapterUnlocked(chapterTag)" class="lock-icon">🔒</text>
               </view>
 
@@ -196,7 +210,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { onLoad, onUnload } from '@dcloudio/uni-app'
+import { onLoad, onShow, onUnload } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import {
@@ -213,6 +227,7 @@ import {
 } from '../quizKit/questionLoader'
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
 import { buildBossLevelQuestions } from '../../utils/levelUtils'
+import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 import {
@@ -342,6 +357,26 @@ const progressPercent = computed(() => {
   return Math.round((completedLevels.value / totalLevels.value) * 100)
 })
 
+// 称号按本册满星数（关数 × 3）比例划档；无进度为最基础一级
+const volumeTitle = computed(() => getVolumeTitle(totalStars.value, totalLevels.value * 3))
+
+const volumeTitleReady = ref(false)
+
+const persistVolumeTitle = () => {
+  if (!volumeTitleReady.value) return
+  saveLastVolumeTitle({
+    subject: currentSubject.value,
+    volume: currentVolume.value,
+    label: getVolumeLabel(currentSubject.value, currentVolume.value),
+    title: volumeTitle.value,
+    stars: totalStars.value,
+    maxStars: totalLevels.value * 3
+  })
+}
+
+// 从结算页返回时星数已更新，同步个人页称号快照
+onShow(persistVolumeTitle)
+
 // 方法
 const isChapterUnlocked = (chapterTag) => {
   return unlockedChapters.value.includes(chapterTag)
@@ -366,6 +401,17 @@ const getLevelStars = (levelId) => {
 
 const getChapterLevelsData = (chapterTag) => {
   return getChapterLevels(chapterTag, questions.value, currentSubject.value)
+}
+
+// 本课三关全部通关才点亮；三关全 3 星额外挂旗
+const isChapterCleared = (chapterTag) => {
+  const levels = getChapterLevelsData(chapterTag)
+  return levels.length > 0 && levels.every(l => isLevelCompleted(l.id))
+}
+
+const isChapterPerfect = (chapterTag) => {
+  const levels = getChapterLevelsData(chapterTag)
+  return levels.length > 0 && levels.every(l => getLevelStars(l.id) === 3)
 }
 
 const getChapterProgress = (chapterTag) => {
@@ -582,6 +628,9 @@ onMounted(async () => {
   // 按需加载对应册别的数据
   await loadData()
 
+  volumeTitleReady.value = true
+  persistVolumeTitle()
+
   // 推荐直达：带 levelId 时直接进入目标关卡，不再停留在章节列表
   if (openDeepLinkedLevel()) return
 
@@ -760,6 +809,37 @@ onUnload(() => {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
+.volume-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.volume-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-title-label {
+  font-size: 12px;
+  color: #999;
+}
+
+.volume-title-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.volume-title-stars {
+  font-size: 12px;
+  color: #999;
+}
+
 .progress-title {
   font-size: 18px;
   font-weight: bold;
@@ -840,6 +920,27 @@ onUnload(() => {
 .chapter-card.locked {
   opacity: 0.7;
   background: #f5f5f5;
+}
+
+/* 课卡点亮：未通关保持灰，全通关变亮，全 3 星加旗 */
+.chapter-card.chapter-todo {
+  background: #eceef2;
+  border: 2px solid transparent;
+}
+
+.chapter-card.chapter-cleared {
+  background: #ffffff;
+  border: 2px solid #34d399;
+  box-shadow: 0 6px 20px rgba(52, 211, 153, 0.25);
+}
+
+.chapter-card.chapter-perfect {
+  border-color: #f59e0b;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.3);
+}
+
+.chapter-perfect-badge {
+  font-size: 20px;
 }
 
 .chapter-header {

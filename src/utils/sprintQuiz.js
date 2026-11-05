@@ -1,0 +1,90 @@
+/**
+ * 抢答赛：按日期固定题序、最优成绩合并。
+ * 只读取题库与 sprintBest，不触碰星级/解锁等存档字段。
+ */
+
+export const SPRINT_TOTAL = 15
+export const SPRINT_SECONDS = 10
+export const SPRINT_SUBJECT_COUNTS = {
+  history: 6,
+  geography: 5,
+  morality: 4
+}
+
+export const DEFAULT_SPRINT_BEST = {
+  bestCorrect: 0,
+  bestCombo: 0,
+  bestTime: 0
+}
+
+function hashString(str) {
+  let h = 2166136261
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return h >>> 0
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0
+  return function () {
+    a += 0x6D2B79F5
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function seededShuffle(list, seed) {
+  const arr = [...(Array.isArray(list) ? list : [])]
+  const rand = mulberry32(hashString(String(seed)))
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1))
+    const t = arr[i]
+    arr[i] = arr[j]
+    arr[j] = t
+  }
+  return arr
+}
+
+/**
+ * 三科按 6/5/4 抽题，再用日期固定整体题序；同一天多次调用结果一致。
+ */
+export function buildSprintQuestions(pools, dateStr) {
+  const date = String(dateStr || '')
+  const picked = []
+  for (const subject of Object.keys(SPRINT_SUBJECT_COUNTS)) {
+    const count = SPRINT_SUBJECT_COUNTS[subject]
+    const pool = Array.isArray(pools && pools[subject]) ? pools[subject] : []
+    picked.push(...seededShuffle(pool, date + '|' + subject).slice(0, count))
+  }
+  return seededShuffle(picked, date + '|order')
+}
+
+export function normalizeSprintBest(raw) {
+  const value = raw && typeof raw === 'object' ? raw : {}
+  return {
+    bestCorrect: Number(value.bestCorrect) || 0,
+    bestCombo: Number(value.bestCombo) || 0,
+    bestTime: Number(value.bestTime) || 0
+  }
+}
+
+/**
+ * 取每项最优：正确数、最大连击取大，总用时取小；0 表示尚未有记录。
+ */
+export function mergeSprintBest(raw, result) {
+  const prev = normalizeSprintBest(raw)
+  const current = result && typeof result === 'object' ? result : {}
+  const correct = Number(current.correct) || 0
+  const combo = Number(current.maxCombo) || 0
+  const time = Number(current.totalTime) || 0
+  const prevTime = prev.bestTime > 0 ? prev.bestTime : time
+  return {
+    bestCorrect: Math.max(prev.bestCorrect, correct),
+    bestCombo: Math.max(prev.bestCombo, combo),
+    bestTime: prev.bestTime > 0 ? Math.min(prevTime, time) : time
+  }
+}
