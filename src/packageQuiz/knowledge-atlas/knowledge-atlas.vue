@@ -12,38 +12,46 @@
     </view>
 
     <view class="atlas-groups">
-      <view v-for="group in groups" :key="group.key" class="atlas-group">
-        <view class="group-header">
-          <text class="group-icon">{{ group.icon }}</text>
-          <text class="group-name">{{ group.name }}</text>
-          <text class="group-count">{{ group.collected }}/{{ group.chapters.length }}</text>
+      <view v-for="section in subjects" :key="section.id" class="atlas-subject">
+        <view class="subject-header">
+          <text class="subject-icon">{{ section.icon }}</text>
+          <text class="subject-name">{{ section.name }}</text>
+          <text class="subject-count">{{ section.collected }}/{{ section.total }}</text>
         </view>
 
-        <view class="atlas-grid">
-          <view
-            v-for="chapter in group.chapters"
-            :key="chapter.tag"
-            class="atlas-card"
-            :class="{ collected: chapter.collected }"
-            :style="chapter.collected ? { borderColor: group.color } : {}"
-            @tap="openChapter(group, chapter)"
-          >
-            <template v-if="chapter.collected">
-              <text class="card-tag">{{ chapter.tag }}</text>
-              <text class="card-name">{{ chapter.name }}</text>
-              <view class="card-stars">
-                <text
-                  v-for="n in 3"
-                  :key="n"
-                  class="card-star"
-                  :class="{ active: chapter.perfect >= n }"
-                >★</text>
-              </view>
-            </template>
-            <template v-else>
-              <text class="card-lock">🔒</text>
-              <text class="card-locked-text">未解锁</text>
-            </template>
+        <view v-for="group in section.volumes" :key="section.id + '-' + group.key" class="atlas-group">
+          <view class="group-header">
+            <text class="group-icon">{{ group.icon }}</text>
+            <text class="group-name">{{ group.name }}</text>
+            <text class="group-count">{{ group.collected }}/{{ group.chapters.length }}</text>
+          </view>
+
+          <view class="atlas-grid">
+            <view
+              v-for="chapter in group.chapters"
+              :key="chapter.tag"
+              class="atlas-card"
+              :class="{ collected: chapter.collected }"
+              :style="chapter.collected ? { borderColor: group.color } : {}"
+              @tap="openChapter(group, chapter)"
+            >
+              <template v-if="chapter.collected">
+                <text class="card-tag">{{ chapter.tag }}</text>
+                <text class="card-name">{{ chapter.name }}</text>
+                <view class="card-stars">
+                  <text
+                    v-for="n in 3"
+                    :key="n"
+                    class="card-star"
+                    :class="{ active: chapter.perfect >= n }"
+                  >★</text>
+                </view>
+              </template>
+              <template v-else>
+                <text class="card-lock">🔒</text>
+                <text class="card-locked-text">未解锁</text>
+              </template>
+            </view>
           </view>
         </view>
       </view>
@@ -92,7 +100,7 @@ import { getStoryIntro } from '../../utils/storyIntro'
 
 const store = useGameStore()
 
-const groups = computed(() => buildAtlasGroups(store.levelProgress))
+const subjects = computed(() => buildAtlasGroups(store.levelProgress))
 const collectedCount = computed(() => countAtlasCollected(store.levelProgress))
 
 const detail = ref(null)
@@ -102,7 +110,7 @@ const openChapter = (group, chapter) => {
     uni.showToast({ title: '通关后收录', icon: 'none' })
     return
   }
-  const story = getStoryIntro('history', group.key, chapter.tag)
+  const story = getStoryIntro(group.subject, group.key, chapter.tag)
   detail.value = {
     chapter,
     open: story ? story.open : '',
@@ -169,6 +177,33 @@ const closeDetail = () => {
 
 .atlas-groups {
   padding: 8rpx 24rpx 0;
+}
+
+.atlas-subject {
+  margin-top: 32rpx;
+}
+
+.subject-header {
+  display: flex;
+  align-items: center;
+  padding: 0 8rpx 4rpx;
+}
+
+.subject-icon {
+  font-size: 34rpx;
+  margin-right: 10rpx;
+}
+
+.subject-name {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.subject-count {
+  font-size: 24rpx;
+  color: #999999;
 }
 
 .atlas-group {

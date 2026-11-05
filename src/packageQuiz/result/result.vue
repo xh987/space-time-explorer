@@ -460,9 +460,9 @@ const loadStoryClose = () => {
   if (!intro) return
   const chapterNum = levelId.value ? parseLevelId(levelId.value).chapter : 0
   if (!isChapterStoryCompleted(store.levelProgress, chapterNum, subject.value)) return
-  if (hasSeenStoryClose(chapter.value, volume.value)) return
+  if (hasSeenStoryClose(chapter.value, volume.value, subject.value)) return
   storyCloseText.value = intro.close
-  markStoryCloseSeen(chapter.value, volume.value)
+  markStoryCloseSeen(chapter.value, volume.value, subject.value)
 }
 
 onMounted(loadStoryClose)
