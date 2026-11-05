@@ -491,7 +491,7 @@ onMounted(async () => {
 }
 .exp-progress {
   height: 100%;
-  background: linear-gradient(90deg, #C41E3A, #8B0000);
+  background: linear-gradient(90deg, #667EEA, #764BA2);
   border-radius: 18rpx;
   transition: width 0.3s ease;
 }
@@ -499,7 +499,7 @@ onMounted(async () => {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: #FFFFFF;
   font-weight: bold;
 }

@@ -102,13 +102,12 @@ const handleBack = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding: 0 12px;
 }
 
 .nav-back {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,6 +130,6 @@ const handleBack = () => {
 }
 
 .nav-placeholder {
-  width: 40px;
+  width: 44px;
 }
 </style>

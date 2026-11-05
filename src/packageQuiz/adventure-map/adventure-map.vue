@@ -123,7 +123,7 @@
                   <text class="level-count">{{ level.questionCount }}题</text>
                   <!-- 速通挑战按钮 -->
                   <view v-if="isLevelCompleted(level.id)" class="speed-btn" @tap.stop="startSpeedChallenge(level)">
-                    ⏱️
+                    ⏱️ 速通
                   </view>
                   <!-- 解锁动画覆盖层 -->
                   <view v-if="showUnlockAnimation && newlyUnlockedId === level.id" class="unlock-overlay">
@@ -913,7 +913,7 @@ onUnload(() => {
 .chapter-card {
   background: white;
   border-radius: 16px;
-  padding: 16px;
+  padding: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
@@ -930,12 +930,12 @@ onUnload(() => {
 
 .chapter-card.chapter-cleared {
   background: #ffffff;
-  border: 2px solid #34d399;
-  box-shadow: 0 6px 20px rgba(52, 211, 153, 0.25);
+  border: 2px solid #10B981;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
 }
 
 .chapter-card.chapter-perfect {
-  border-color: #f59e0b;
+  border-color: #F59E0B;
   box-shadow: 0 6px 22px rgba(245, 158, 11, 0.3);
 }
 
@@ -974,12 +974,14 @@ onUnload(() => {
 
 .lock-icon {
   font-size: 24px;
+  color: #9CA3AF;
+  filter: grayscale(1);
 }
 
 /* 关卡列表 */
 .levels-row {
   display: flex;
-  gap: 12px;
+  gap: 6px;
   margin-bottom: 12px;
 }
 
@@ -1041,25 +1043,38 @@ onUnload(() => {
 }
 
 .level-node.locked {
-  opacity: 0.85;
-  background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+  opacity: 1;
+  background: #E5E7EB;
 }
 
 .level-node.locked .level-name {
-  color: rgba(255, 255, 255, 0.9);
+  color: #6B7280;
 }
 
 .level-node.locked .level-count {
-  color: rgba(255, 255, 255, 0.7);
+  color: #6B7280;
+}
+
+.level-node.locked .level-icon {
+  filter: grayscale(1);
+  opacity: 0.7;
 }
 
 .level-node.locked .star {
-  opacity: 0.4;
+  opacity: 0.3;
 }
 
 .level-node.completed {
-  background: #d4edda;
-  border-color: #28a745;
+  background: #ECFDF5;
+  border-color: #10B981;
+}
+
+.level-node.completed .level-name {
+  color: #047857;
+}
+
+.level-node.completed .level-count {
+  color: #047857;
 }
 
 .level-node.in-progress {
@@ -1068,13 +1083,13 @@ onUnload(() => {
   animation: pulse 2s infinite;
 }
 
-.level-node.boss {
-  background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+.level-node.boss:not(.locked) {
+  background: #7C3AED;
   color: white;
 }
 
-.level-node.boss.completed {
-  background: linear-gradient(135deg, #28a745, #20c997);
+.level-node.boss.completed:not(.locked) {
+  background: linear-gradient(135deg, #10B981, #047857);
 }
 
 @keyframes pulse {
@@ -1089,7 +1104,7 @@ onUnload(() => {
 }
 
 .level-name {
-  font-size: 11px;
+  font-size: 12px;
   color: #666;
   margin-bottom: 4px;
   white-space: nowrap;
@@ -1098,12 +1113,12 @@ onUnload(() => {
   display: block;
 }
 
-.level-node.boss .level-name {
+.level-node.boss:not(.locked) .level-name {
   color: white;
 }
 
 .level-stars {
-  font-size: 10px;
+  font-size: 14px;
   margin-bottom: 2px;
 }
 
@@ -1116,12 +1131,12 @@ onUnload(() => {
 }
 
 .level-count {
-  font-size: 10px;
-  color: #999;
+  font-size: 12px;
+  color: #6B7280;
   display: block;
 }
 
-.level-node.boss .level-count {
+.level-node.boss:not(.locked) .level-count {
   color: rgba(255, 255, 255, 0.8);
 }
 
@@ -1203,14 +1218,17 @@ onUnload(() => {
   color: #666;
 }
 
-/* 速通挑战按钮 */
+/* 速通挑战按钮：并入关卡行，44px 文字按钮 */
 .speed-btn {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  font-size: 14px;
-  padding: 2px;
-  border-radius: 4px;
-  background: rgba(255, 107, 107, 0.2);
+  margin-top: 8px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border-radius: 8px;
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #374151;
 }
 </style>

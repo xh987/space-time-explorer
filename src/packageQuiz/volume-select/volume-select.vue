@@ -396,6 +396,7 @@ onMounted(async () => {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.9);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .subject-tab.active .subject-name {
@@ -434,10 +435,10 @@ onMounted(async () => {
 .volume-card {
   background: white;
   border-radius: 16px;
-  padding: 20px;
+  padding: 16px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   position: relative;
   transition: transform 0.2s;
@@ -511,6 +512,9 @@ onMounted(async () => {
   color: #333;
   display: block;
   margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .volume-desc {
@@ -525,11 +529,11 @@ onMounted(async () => {
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  min-width: 80px;
+  min-width: 64px;
 }
 
 .progress-bar-wrap {
-  width: 60px;
+  width: 52px;
   height: 6px;
   background: #e0e0e0;
   border-radius: 3px;
@@ -544,7 +548,7 @@ onMounted(async () => {
 }
 
 .progress-text {
-  font-size: 11px;
+  font-size: 12px;
   color: #999;
 }
 
@@ -553,7 +557,7 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 2px;
-  min-width: 40px;
+  min-width: 32px;
   justify-content: flex-end;
 }
 
@@ -570,12 +574,12 @@ onMounted(async () => {
 /* 当前标记 */
 .current-badge {
   position: absolute;
-  top: -8px;
-  right: 12px;
+  top: 8px;
+  right: 8px;
   background: linear-gradient(90deg, #ffd700, #ffaa00);
   color: white;
-  font-size: 10px;
-  padding: 2px 10px;
+  font-size: 12px;
+  padding: 2px 8px;
   border-radius: 10px;
   font-weight: bold;
 }

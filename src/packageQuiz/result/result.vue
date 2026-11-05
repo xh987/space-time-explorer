@@ -11,12 +11,6 @@
     <!-- 占位元素，防止内容被导航栏遮挡 -->
     <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
-    <!-- 剧情收束：本课 3 关全部通关后只显示一次 -->
-    <view v-if="storyCloseText" class="story-close-card">
-      <text class="story-close-label">📖 本课收束 · {{ chapter }}</text>
-      <text class="story-close-text">{{ storyCloseText }}</text>
-    </view>
-
     <!-- Boss关卡：获得卡片按钮页面 -->
     <view v-if="showBossReward && !showCardModal" class="get-card-section">
       <view class="boss-complete-animation">
@@ -138,6 +132,35 @@
         <text v-if="(store.maxCombo || 0) > 1" class="combo-info">最高连击: {{ store.maxCombo || 0 }}</text>
       </view>
 
+      <!-- 关卡结算：星级紧随分数（保持逐颗点亮） -->
+      <view v-if="gameMode === 'level'" class="level-result-section">
+        <text class="level-result-title">关卡结算</text>
+        <view v-if="volumeTitleInfo" class="result-volume-title">
+          <text class="result-volume-title-name">{{ volumeTitleInfo.title }}</text>
+          <text class="result-volume-title-stars">{{ volumeTitleInfo.stars }}/{{ volumeTitleInfo.maxStars }} 星</text>
+        </view>
+        <view class="level-result-stars">
+          <text v-for="n in 3" :key="n" class="result-star" :class="{ active: levelStars >= n }">⭐</text>
+        </view>
+        <view class="level-result-info">
+          <text>正确率: {{ accuracy }}%</text>
+        </view>
+        <text class="level-result-message">{{ levelResultMessage }}</text>
+        <text v-if="!isLevelPassed" class="level-result-tip">未达通关标准（正确率 ≥50%），下一关未解锁</text>
+      </view>
+
+      <!-- 挑战关结算：仅挑战模式展示，全对才是 3 星 -->
+      <view v-if="gameMode === 'challenge'" class="level-result-section">
+        <text class="level-result-title">挑战结算</text>
+        <view class="level-result-stars">
+          <text v-for="n in 3" :key="n" class="result-star" :class="{ active: challengeStars >= n }">⭐</text>
+        </view>
+        <view class="level-result-info">
+          <text>正确率: {{ accuracy }}%</text>
+        </view>
+        <text class="level-result-message">{{ challengeMessage }}</text>
+      </view>
+
       <!-- 经验奖励（错题重练与挑战关为独立练习，不展示奖励） -->
       <view v-if="gameMode !== 'wrong' && gameMode !== 'challenge'" class="reward-section">
         <text class="reward-title">获得奖励</text>
@@ -151,6 +174,12 @@
             <text class="reward-text">+{{ earnedCoins }} 金币</text>
           </view>
         </view>
+      </view>
+
+      <!-- 剧情收束：排在奖励之后，不占首屏 -->
+      <view v-if="storyCloseText" class="story-close-card">
+        <text class="story-close-label">📖 本课收束 · {{ chapter }}</text>
+        <text class="story-close-text">{{ storyCloseText }}</text>
       </view>
 
       <!-- 每题回顾 -->
@@ -204,35 +233,6 @@
             <text class="achievement-rarity" :style="{ color: rarityConfig[ach.rarity].color }">{{ rarityConfig[ach.rarity].name }}</text>
           </view>
         </view>
-      </view>
-
-      <!-- 关卡结算 -->
-      <view v-if="gameMode === 'level'" class="level-result-section">
-        <text class="level-result-title">关卡结算</text>
-        <view v-if="volumeTitleInfo" class="result-volume-title">
-          <text class="result-volume-title-name">{{ volumeTitleInfo.title }}</text>
-          <text class="result-volume-title-stars">{{ volumeTitleInfo.stars }}/{{ volumeTitleInfo.maxStars }} 星</text>
-        </view>
-        <view class="level-result-stars">
-          <text v-for="n in 3" :key="n" class="result-star" :class="{ active: levelStars >= n }">⭐</text>
-        </view>
-        <view class="level-result-info">
-          <text>正确率: {{ accuracy }}%</text>
-        </view>
-        <text class="level-result-message">{{ levelResultMessage }}</text>
-        <text v-if="!isLevelPassed" class="level-result-tip">未达通关标准（正确率 ≥50%），下一关未解锁</text>
-      </view>
-
-      <!-- 挑战关结算：仅挑战模式展示，全对才是 3 星 -->
-      <view v-if="gameMode === 'challenge'" class="level-result-section">
-        <text class="level-result-title">挑战结算</text>
-        <view class="level-result-stars">
-          <text v-for="n in 3" :key="n" class="result-star" :class="{ active: challengeStars >= n }">⭐</text>
-        </view>
-        <view class="level-result-info">
-          <text>正确率: {{ accuracy }}%</text>
-        </view>
-        <text class="level-result-message">{{ challengeMessage }}</text>
       </view>
 
       <!-- 操作按钮 -->
@@ -1161,10 +1161,10 @@ const goHome = () => {
 
 .reward-section { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
 .reward-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 16px; display: block; text-align: center; }
-.reward-items { display: flex; justify-content: center; gap: 32px; }
-.reward-item { display: flex; align-items: center; gap: 8px; padding: 12px 20px; background: #f8f9fa; border-radius: 12px; }
+.reward-items { display: flex; justify-content: center; gap: 12px; }
+.reward-item { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; gap: 6px; padding: 12px; background: #f8f9fa; border-radius: 12px; }
 .reward-icon { font-size: 24px; }
-.reward-text { font-size: 16px; font-weight: bold; color: #333; }
+.reward-text { font-size: 15px; font-weight: bold; color: #333; white-space: nowrap !important; word-break: keep-all; }
 
 .review-section { background: white; border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
 .review-title {

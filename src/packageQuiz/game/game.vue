@@ -1,5 +1,5 @@
 <template>
-  <view class="game">
+  <view class="game" :class="{ 'has-result': showResult }">
     <!-- 加载状态 -->
     <view v-if="loading" class="loading-section">
       <text class="loading-text">加载题库中...</text>
@@ -60,8 +60,8 @@
         +{{ scoreGain }}
       </view>
 
-      <!-- 题目区域 -->
-      <view class="question-section" v-if="currentQuestion && !showResult">
+      <!-- 题目区域：答题后保留题目与选项，仅禁用点击 -->
+      <view class="question-section" v-if="currentQuestion">
         <view class="question-meta">
           <text class="question-type" :class="currentQuestion.type">{{ typeLabel }}</text>
           <text v-if="currentQuestion.difficulty" class="question-difficulty" :class="'diff-' + currentQuestion.difficulty">
@@ -93,14 +93,15 @@
             :class="{
               'selected': selectedOption === index && !showResult,
               'correct': showResult && index === currentQuestion.answer,
-              'wrong': showResult && selectedOption === index && index !== currentQuestion.answer
+              'wrong': showResult && selectedOption === index && index !== currentQuestion.answer,
+              'dim': showResult && index !== currentQuestion.answer && selectedOption !== index
             }"
             @tap="selectOption(index)"
           >
             <text class="option-label">{{ ['A', 'B', 'C', 'D'][index] }}</text>
             <text class="option-text">{{ option }}</text>
-            <text v-if="showResult && index === currentQuestion.answer" class="option-icon correct-icon">✅</text>
-            <text v-if="showResult && selectedOption === index && index !== currentQuestion.answer" class="option-icon wrong-icon">❌</text>
+            <text v-if="showResult && index === currentQuestion.answer" class="option-icon correct-icon">✓</text>
+            <text v-if="showResult && selectedOption === index && index !== currentQuestion.answer" class="option-icon wrong-icon">✗</text>
           </view>
         </view>
 
@@ -111,24 +112,30 @@
             :class="{
               'selected': selectedOption === 0 && !showResult,
               'correct': showResult && currentQuestion.answer === true,
-              'wrong': showResult && selectedOption === 0 && currentQuestion.answer === false
+              'wrong': showResult && selectedOption === 0 && currentQuestion.answer === false,
+              'dim': showResult && selectedOption !== 0 && currentQuestion.answer !== true
             }"
             @tap="selectOption(0)"
           >
             <text class="judge-icon">✅</text>
             <text>正确</text>
+            <text v-if="showResult && currentQuestion.answer === true" class="judge-state correct">✓</text>
+            <text v-if="showResult && selectedOption === 0 && currentQuestion.answer === false" class="judge-state wrong">✗</text>
           </view>
           <view
             class="judge-option"
             :class="{
               'selected': selectedOption === 1 && !showResult,
               'correct': showResult && currentQuestion.answer === false,
-              'wrong': showResult && selectedOption === 1 && currentQuestion.answer === true
+              'wrong': showResult && selectedOption === 1 && currentQuestion.answer === true,
+              'dim': showResult && selectedOption !== 1 && currentQuestion.answer !== false
             }"
             @tap="selectOption(1)"
           >
             <text class="judge-icon">❌</text>
             <text>错误</text>
+            <text v-if="showResult && currentQuestion.answer === false" class="judge-state correct">✓</text>
+            <text v-if="showResult && selectedOption === 1 && currentQuestion.answer === true" class="judge-state wrong">✗</text>
           </view>
         </view>
 
@@ -138,19 +145,17 @@
             v-model="fillAnswer"
             class="fill-input"
             placeholder="请输入答案"
+            :disabled="showResult"
             @confirm="checkFillAnswer"
           />
-          <button class="submit-btn" @tap="checkFillAnswer">提交</button>
+          <button v-if="!showResult" class="submit-btn" @tap="checkFillAnswer">提交</button>
         </view>
       </view>
 
-      <!-- 结果反馈 -->
+      <!-- 结果反馈：解析位于选项下方 -->
       <view v-if="showResult" class="result-section">
-        <view class="result-icon-container">
-          <view class="result-icon" :class="{ correct: isCorrect, wrong: !isCorrect }">
-            <text v-if="isCorrect">✅</text>
-            <text v-else>❌</text>
-          </view>
+        <view class="result-line">
+          <text class="result-mark" :class="{ correct: isCorrect, wrong: !isCorrect }">{{ isCorrect ? '✓' : '✗' }}</text>
           <text class="result-text" :class="{ correct: isCorrect, wrong: !isCorrect }">
             {{ isCorrect ? '回答正确！' : '回答错误' }}
           </text>
@@ -162,12 +167,16 @@
           <text class="explanation-title">📖 解析</text>
           <text class="explanation-content">{{ currentQuestion.explanation }}</text>
         </view>
-        <view class="report-error-btn" @tap="reportQuestionError">
-          <text class="report-error-text">⚠ 报告此题有误</text>
-        </view>
+      </view>
+
+      <!-- 底部固定操作区 -->
+      <view v-if="showResult" class="answer-footer">
         <button class="next-btn" @tap="nextQuestion">
           {{ isLastQuestion ? '查看结果' : '下一题' }}
         </button>
+        <view class="report-error-btn" @tap="reportQuestionError">
+          <text class="report-error-text">报告此题有误</text>
+        </view>
       </view>
     </template>
   </view>
@@ -765,6 +774,7 @@ onUnload(() => {
   min-height: 100vh;
   background: #f5f5f5;
 }
+.game.has-result { padding-bottom: 150px; }
 
 .loading-section {
   display: flex; justify-content: center; align-items: center;
@@ -842,36 +852,44 @@ onUnload(() => {
   display: flex; align-items: center; padding: 16px;
   background: white; border-radius: 12px;
   border: 2px solid #e0e0e0;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
 }
 .option-item.selected { border-color: #667eea; background: #f0f3ff; }
-.option-item.correct { border-color: #2ecc71; background: #e8f8f5; }
-.option-item.wrong { border-color: #e74c3c; background: #fdedec; }
+.option-item.correct { border-color: #10B981; background: #ECFDF5; }
+.option-item.wrong { border-color: #EF4444; background: #FEF2F2; }
+.option-item.dim { opacity: 0.6; }
 .option-label {
   width: 32px; height: 32px; background: #f0f0f0;
   border-radius: 50%; display: flex; align-items: center;
   justify-content: center; font-weight: bold; margin-right: 12px;
   flex-shrink: 0; font-size: 14px;
 }
-.option-item.correct .option-label { background: #2ecc71; color: white; }
-.option-item.wrong .option-label { background: #e74c3c; color: white; }
+.option-item.correct .option-label { background: #10B981; color: white; }
+.option-item.wrong .option-label { background: #EF4444; color: white; }
 .option-text { flex: 1; font-size: 16px; }
-.option-icon { margin-left: 8px; flex-shrink: 0; font-size: 16px; }
-.correct-icon { color: #2ecc71; }
-.wrong-icon { color: #e74c3c; }
+.option-icon { margin-left: 8px; flex-shrink: 0; font-size: 16px; font-weight: bold; }
+.correct-icon { color: #047857; }
+.wrong-icon { color: #B91C1C; }
 
 /* 判断题 */
 .judge-section { display: flex; gap: 16px; }
 .judge-option {
+  position: relative;
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   gap: 12px; padding: 32px 16px;
   background: white; border-radius: 12px;
   border: 2px solid #e0e0e0; font-size: 18px; font-weight: bold; color: #333;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
 }
 .judge-option.selected { border-color: #667eea; background: #f0f3ff; }
-.judge-option.correct { border-color: #2ecc71; background: #e8f8f5; color: #2ecc71; }
-.judge-option.wrong { border-color: #e74c3c; background: #fdedec; color: #e74c3c; }
+.judge-option.correct { border-color: #10B981; background: #ECFDF5; color: #047857; }
+.judge-option.wrong { border-color: #EF4444; background: #FEF2F2; color: #B91C1C; }
+.judge-option.dim { opacity: 0.6; }
 .judge-icon { font-size: 28px; }
+.judge-state { position: absolute; top: 8px; right: 10px; font-size: 16px; font-weight: bold; }
+.judge-state.correct { color: #047857; }
+.judge-state.wrong { color: #B91C1C; }
 
 /* 填空题 */
 .fill-section {
@@ -901,41 +919,46 @@ onUnload(() => {
 }
 
 /* 结果反馈 */
-.result-section { padding: 20px; text-align: center; }
-.result-icon-container { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 16px; }
-.result-icon {
-  width: 80px; height: 80px; border-radius: 50%;
+.result-section { padding: 0 20px 8px; text-align: left; }
+.result-line { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.result-mark {
+  width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 40px; background: white;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-size: 14px; font-weight: bold; color: white; flex-shrink: 0;
 }
-.result-icon.correct { background: linear-gradient(135deg, #2ecc71, #27ae60); animation: correctPulse 0.6s ease; }
-.result-icon.wrong { background: linear-gradient(135deg, #e74c3c, #c0392b); animation: wrongShake 0.5s ease; }
-@keyframes correctPulse { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
-@keyframes wrongShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-10px); } 80% { transform: translateX(10px); } }
+.result-mark.correct { background: #10B981; }
+.result-mark.wrong { background: #EF4444; }
 .result-text { font-size: 18px; font-weight: bold; }
-.result-text.correct { color: #27ae60; }
-.result-text.wrong { color: #e74c3c; }
-.correct-answer { font-size: 16px; color: #2ecc71; margin-bottom: 16px; font-weight: bold; }
-.explanation { background: white; padding: 16px; border-radius: 12px; text-align: left; margin-bottom: 20px; }
+.result-text.correct { color: #047857; }
+.result-text.wrong { color: #B91C1C; }
+.correct-answer { font-size: 15px; color: #047857; margin-bottom: 12px; font-weight: bold; }
+.explanation { background: white; padding: 16px; border-radius: 12px; text-align: left; margin-bottom: 8px; }
 .explanation-title { font-weight: bold; color: #667eea; margin-bottom: 8px; font-size: 16px; display: block; }
 .explanation-content { color: #666; line-height: 1.6; font-size: 15px; display: block; }
 
 .report-error-btn {
-  margin: 12px 0 16px;
-  padding: 8px 16px;
-  background: #FEF3C7;
-  border: 1px solid #F59E0B;
+  margin: 8px 0 0;
+  height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff;
+  border: 1px solid #E5E7EB;
   border-radius: 8px;
-  text-align: center;
 }
-.report-error-text { font-size: 14px; color: #92400E; }
+.report-error-text { font-size: 13px; color: #6B7280; }
 
 .next-btn {
-  margin-top: 20px;
+  width: 100%; height: 52px;
   background: linear-gradient(to right, #667eea, #764ba2);
-  color: white; border-radius: 24px; padding: 16px;
+  color: white; border-radius: 24px; padding: 0 16px;
   font-size: 16px; font-weight: bold; border: none;
+}
+
+.answer-footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  background: #fff;
+  border-top: 1px solid #E5E7EB;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(17, 24, 39, 0.06);
 }
 
 /* 剧情引子卡片 */

@@ -732,7 +732,7 @@ function exitDebugMode() {
 .user-level { font-size: 32rpx; opacity: 0.9; display: block; margin-bottom: 40rpx; }
 .exp-section { max-width: 300rpx; margin: 0 auto; }
 .exp-bar { height: 20rpx; background: rgba(255,255,255,0.3); border-radius: 10rpx; overflow: hidden; margin-bottom: 16rpx; }
-.exp-fill { height: 100%; background: #2ecc71; border-radius: 10rpx; transition: width 0.3s ease; }
+.exp-fill { height: 100%; background: linear-gradient(90deg, #667EEA, #764BA2); border-radius: 10rpx; transition: width 0.3s ease; }
 .exp-text { font-size: 28rpx; opacity: 0.9; }
 .study-stats { margin-top: 24rpx; display: flex; justify-content: center; gap: 32rpx; }
 .stat-item { font-size: 26rpx; opacity: 0.85; }
