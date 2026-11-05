@@ -84,16 +84,22 @@
           <text>{{ currentQuestion.content }}</text>
         </view>
 
-        <!-- 题目配图（读图题）：点击全屏放大 -->
+        <!-- 题目配图（读图题）：点击全屏放大；加载失败时显示占位，题干仍可作答 -->
         <view v-if="questionImageUrl" class="question-figure">
           <image
+            v-if="!imageLoadFailed"
             class="question-image"
             :src="questionImageUrl"
             :mode="currentQuestion.imageWidth ? 'aspectFit' : 'widthFix'"
             :style="questionImageStyle"
             @tap="previewQuestionImage"
+            @error="handleImageError"
           />
-          <text class="figure-hint">点击图片可放大查看细节</text>
+          <view v-else class="image-error-placeholder">
+            <text class="image-error-icon">🖼️</text>
+            <text class="image-error-text">配图加载失败</text>
+          </view>
+          <text v-if="!imageLoadFailed" class="figure-hint">点击图片可放大查看细节</text>
         </view>
 
         <!-- 选择题选项 -->
@@ -227,6 +233,10 @@ const questions = ref([])
 const currentIndex = ref(0)
 const selectedOption = ref(null)
 const showResult = ref(false)
+// 防止「下一题」被连点重复前进/重复结算：每次提交新答案前保持锁定
+const actionInFlight = ref(false)
+// 配图加载失败时切换为占位，不再展示破图
+const imageLoadFailed = ref(false)
 const isCorrect = ref(false)
 // 本地 combo 用于 UI 动画（里程碑特效），store.combo 用于持久化
 const combo = ref(0)
@@ -309,15 +319,21 @@ const questionImageStyle = computed(() => {
 })
 
 const previewQuestionImage = () => {
-  if (!questionImageUrl.value) return
+  if (!questionImageUrl.value || imageLoadFailed.value) return
   uni.previewImage({
     urls: [questionImageUrl.value],
     current: questionImageUrl.value
   })
 }
 
+const handleImageError = () => {
+  imageLoadFailed.value = true
+}
+
 const selectOption = (index) => {
   if (showResult.value) return
+  // 重新作答：放行「下一题」，保证一题只推进一次
+  actionInFlight.value = false
   selectedOption.value = index
   checkAnswer()
 }
@@ -367,6 +383,9 @@ const checkAnswer = () => {
 }
 
 const checkFillAnswer = () => {
+  // 提交按钮与键盘确认可能先后触发，只允许计分一次
+  if (showResult.value) return
+  actionInFlight.value = false
   const question = currentQuestion.value
   const userAns = fillAnswer.value.trim()
   const correctAnswers = Array.isArray(question.answer) ? question.answer : [String(question.answer)]
@@ -428,7 +447,7 @@ const reportQuestionError = () => {
     quizId: q.id || '',
     bookId: subject.value || '',
     chapter: chapter.value || '',
-    question: q.question || '',
+    question: q.content || '',
     options: q.options || [],
     correctIndex: q.answer,
     correctAnswer: getCorrectAnswerText(),
@@ -451,6 +470,9 @@ const reportQuestionError = () => {
 }
 
 const nextQuestion = () => {
+  // 连点保护：结算跳转前同样生效，避免重复计星/重复跳页
+  if (actionInFlight.value) return
+  actionInFlight.value = true
   if (isLastQuestion.value) {
     // 每日一题：只记独立连签状态，不进结算、不写星级、不解锁
     if (gameMode.value === 'daily') {
@@ -510,6 +532,7 @@ const nextQuestion = () => {
     fillAnswer.value = ''
     showResult.value = false
     isCorrect.value = false
+    imageLoadFailed.value = false
     questionStartTime.value = Date.now()
   }
 }
@@ -861,6 +884,14 @@ onUnload(() => {
   border-radius: $r-8; background: $c-white; border: 1px solid $c-gray-200;
 }
 .figure-hint { font-size: $fs-12; color: $c-gray-500; display: block; margin-top: $sp-8; }
+/* 配图加载失败占位：保留题干与选项，不出现破图/白屏 */
+.image-error-placeholder {
+  width: 100%; max-width: 720px; min-height: 120px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: $sp-8; border-radius: $r-8; border: 1px dashed $c-gray-300; background: $c-gray-50;
+}
+.image-error-icon { font-size: 32px; }
+.image-error-text { font-size: $fs-14; color: $c-gray-500; }
 
 /* 选择题 */
 .options { display: flex; flex-direction: column; gap: $sp-12; }
