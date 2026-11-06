@@ -1,6 +1,6 @@
 {
   "name": "space-time-explorer-uniapp",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "scripts": {
     "dev:h5": "uni",
     "build:h5": "uni build && node scripts/attach-pwa.mjs",

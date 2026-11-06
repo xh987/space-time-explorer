@@ -1,19 +1,21 @@
 /**
- * 历史时间轴四册课轴数据
+ * 历史时间轴六册课轴数据
  *
  * 只做「接线」：把已有的事件数据（七上/七下 timelineData.js、
- * 八上 timelineDataGrade8Upper.js、八下 timelineDataGrade8Lower.js）
- * 与已有插图（static/geo-map/history-timeline/）按课号对齐，
- * 并给出每课真实第 1 关 levelId。不新增事件、不新增图片。
+ * 八上 timelineDataGrade8Upper.js、八下 timelineDataGrade8Lower.js、
+ * 九上/九下 timelineDataGrade9.js）与已有插图
+ * （static/geo-map/history-timeline/）按课号对齐，
+ * 并给出每课真实第 1 关 levelId。不新增图片。
  */
 
 import { timelineEvents } from './timelineData'
 import { timelineDataGrade8Upper } from './timelineDataGrade8Upper'
 import { timelineDataGrade8Lower } from './timelineDataGrade8Lower'
+import { timelineDataGrade9 } from './timelineDataGrade9'
 import { historyChapterNames } from './chapterConfig'
 import { buildLevelId } from './levelUtils'
 
-// 四册 1-80 课已存在的插图文件（每课 1 张，共 57 张）
+// 六册已存在的插图文件（每课 1 张，共 81 张）
 const TIMELINE_IMAGE_FILES = {
   4: 'hist-7a-04-01_xiazhou.png',
   6: 'hist-7a-06-01_zhanguo.png',
@@ -71,21 +73,48 @@ const TIMELINE_IMAGE_FILES = {
   77: 'hist-8b-77-01_keji.png',
   78: 'hist-8b-78-01_wenti.png',
   79: 'hist-8b-79-01_shenghuo.png',
-  80: 'hist-8b-80-01_weilai.png'
+  80: 'hist-8b-80-01_weilai.png',
+  95: 'hist-9a-95-01_xinhanglu.png',
+  96: 'hist-9a-96-01_zhibo.png',
+  97: 'hist-9a-97-01_uk.png',
+  98: 'hist-9a-98-01_independence.png',
+  99: 'hist-9a-99-01_france.png',
+  100: 'hist-9a-100-01_gongye.png',
+  101: 'hist-9a-101-01_marx.png',
+  102: 'hist-9b-102-01_fankang.png',
+  104: 'hist-9b-104-01_neizhan.png',
+  105: 'hist-9b-105-01_mingzhi.png',
+  109: 'hist-9b-109-01_yizhan.png',
+  110: 'hist-9b-110-01_shiyue.png',
+  111: 'hist-9b-111-01_fanersai.png',
+  112: 'hist-9b-112-01_sulian.png',
+  113: 'hist-9b-113-01_minzu.png',
+  114: 'hist-9b-114-01_xinzheng.png',
+  115: 'hist-9b-115-01_faxisi.png',
+  116: 'hist-9b-116-01_wwii.png',
+  117: 'hist-9b-117-01_coldwar.png',
+  118: 'hist-9b-118-01_zibenzhuyi.png',
+  119: 'hist-9b-119-01_shehui.png',
+  120: 'hist-9b-120-01_afroasia.png',
+  121: 'hist-9b-121-01_un_wto.png',
+  122: 'hist-9b-122-01_shijie.png'
 }
 
-// 四册事件数据合并：第 1-40 课在 timelineData.js，41-60 / 61-80 由八年级两份数据补齐
+// 六册事件数据合并：第 1-80 课沿用既有数据，81-123 由九年级数据补齐
 const ALL_TIMELINE_EVENTS = {
   ...timelineEvents,
   ...timelineDataGrade8Upper,
-  ...timelineDataGrade8Lower
+  ...timelineDataGrade8Lower,
+  ...timelineDataGrade9
 }
 
 const BOOK_CONFIGS = [
   { key: 'grade7a', name: '七年级上册', shortName: '七上', volume: 'upper', range: [1, 20] },
   { key: 'grade7b', name: '七年级下册', shortName: '七下', volume: 'lower', range: [21, 40] },
   { key: 'grade8a', name: '八年级上册', shortName: '八上', volume: 'grade8a', range: [41, 60] },
-  { key: 'grade8b', name: '八年级下册', shortName: '八下', volume: 'grade8b', range: [61, 80] }
+  { key: 'grade8b', name: '八年级下册', shortName: '八下', volume: 'grade8b', range: [61, 80] },
+  { key: 'grade9a', name: '九年级上册', shortName: '九上', volume: 'grade9a', range: [81, 101] },
+  { key: 'grade9b', name: '九年级下册', shortName: '九下', volume: 'grade9b', range: [102, 123] }
 ]
 
 function buildChapter(chapterNum) {

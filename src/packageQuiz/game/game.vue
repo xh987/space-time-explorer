@@ -222,11 +222,19 @@ import {
   calculateChallengeStars,
   CHALLENGE_MIN_QUESTIONS
 } from '../../utils/challengeConfig'
+import { isDifficultyPlayEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
 const userStore = useUserStore()
+
+// 关卡星级：开关关闭时严格沿用原正确率口径；打开后 2/3 星按难度加权判定，
+// 通关门槛（>=1 星）仍为未加权正确率 50%，解锁链不变。
+const resolveLevelStars = (total) => {
+  if (!isDifficultyPlayEnabled()) return calculateStars(store.correctCount, total)
+  return calculateDifficultyStars(store.answers, store.correctCount, total)
+}
 
 const loading = ref(true)
 const questions = ref([])
@@ -507,7 +515,7 @@ const nextQuestion = () => {
     }
     if ((gameMode.value === 'level' || gameMode.value === 'speed') && levelId.value) {
       const total = questions.value.length
-      const stars = calculateStars(store.correctCount, total)
+      const stars = resolveLevelStars(total)
       store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score)
     }
     // 挑战关：只记录自身最佳星级，不写关卡进度、不写星级到 levelProgress、不解锁
@@ -582,7 +590,7 @@ const volume = ref('')
 const finishSpeedByTimeout = () => {
   if (levelId.value) {
     const total = questions.value.length
-    const stars = calculateStars(store.correctCount, total)
+    const stars = resolveLevelStars(total)
     store.completeLevel(levelId.value, stars, store.score)
   }
   const params = ['mode=speed']

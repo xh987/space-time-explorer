@@ -7,7 +7,7 @@
     <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
     <view class="timeline-content">
-      <!-- 四册课轴切换 -->
+      <!-- 六册课轴切换 -->
       <view class="book-switcher">
         <view
           v-for="book in books"
@@ -49,7 +49,7 @@
         </view>
       </view>
 
-      <!-- 册轴：20 个课节点 -->
+      <!-- 册轴：20/20/20/20/21/22 个课节点 -->
       <view class="axis">
         <view
           v-for="(chapter, index) in currentBook.chapters"
@@ -87,7 +87,7 @@
                 <text class="detail-image-hint">点击放大</text>
               </view>
               <view v-else class="detail-no-image">
-                <text class="detail-no-image-text">本课暂无时间轴插图</text>
+                <text class="detail-no-image-text">暂无时间轴插图</text>
               </view>
 
               <view class="detail-events">
@@ -228,7 +228,7 @@ const goBack = () => {
   padding-bottom: 200rpx;
 }
 
-/* 四册切换 */
+/* 六册切换 */
 .book-switcher {
   display: flex;
   gap: 12rpx;

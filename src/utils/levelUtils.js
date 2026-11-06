@@ -4,6 +4,7 @@
  */
 
 import { getChapterLevelNames } from './chapterConfig'
+import { isDifficultyPlayEnabled, orderByDifficulty } from './difficultyPlayConfig'
 
 // ==================== 册别判断 ====================
 
@@ -203,7 +204,13 @@ export function getLevelQuestions(levelId, questions) {
 
   if (!levelConfig) return []
 
-  return chapterQuestions.slice(levelConfig.startIndex, levelConfig.endIndex)
+  // 难度分层玩法：按难度升序稳定重排后再切分，题量与关卡 ID 不变；
+  // 开关关闭时直接沿用题库原顺序，行为与接入前完全一致。
+  const orderedQuestions = isDifficultyPlayEnabled()
+    ? orderByDifficulty(chapterQuestions)
+    : chapterQuestions
+
+  return orderedQuestions.slice(levelConfig.startIndex, levelConfig.endIndex)
 }
 
 // ==================== 星级与解锁 ====================

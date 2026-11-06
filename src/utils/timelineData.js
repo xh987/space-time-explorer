@@ -3,7 +3,10 @@
  * 按课程组织，每个节点包含完整的历史事件信息
  * 七年级：中国古代史（第1-40课）
  * 八年级：中国近代史（第41-60课）
+ * 九年级：世界历史（第81-123课，见 timelineDataGrade9.js）
  */
+
+import { timelineDataGrade9 } from './timelineDataGrade9'
 
 export const timelineEvents = {
   // ===== 七年级：中国古代史 =====
@@ -2706,8 +2709,9 @@ export const timelineEvents = {
  */
 export function getAllTimelineEvents() {
   const allEvents = []
-  Object.keys(timelineEvents).forEach(chapter => {
-    timelineEvents[chapter].forEach(event => {
+  const mergedEvents = { ...timelineEvents, ...timelineDataGrade9 }
+  Object.keys(mergedEvents).forEach(chapter => {
+    mergedEvents[chapter].forEach(event => {
       allEvents.push(event)
     })
   })
@@ -2718,7 +2722,7 @@ export function getAllTimelineEvents() {
  * 获取指定章节的时间轴事件
  */
 export function getChapterTimeline(chapterTag) {
-  return timelineEvents[chapterTag] || []
+  return timelineEvents[chapterTag] || timelineDataGrade9[chapterTag] || []
 }
 
 /**

@@ -115,6 +115,8 @@
                     ></view>
                   </view>
                   <text class="level-count">{{ level.questionCount }}题</text>
+                  <!-- 难度分层：开关打开时标明本关面对的难度档 -->
+                  <text v-if="difficultyPlayOn" class="level-diff-band">{{ getLevelBandLabel(level) }}</text>
                   <!-- 速通挑战按钮 -->
                   <view v-if="isLevelCompleted(level.id)" class="speed-btn" @tap.stop="startSpeedChallenge(level)">
                     <view class="app-icon icon-timer speed-icon"></view>
@@ -130,14 +132,14 @@
 
               <!-- 挑战关：按题库数据动态开放，独立于原有三关，不参与解锁链 -->
               <view
-                v-if="getChallengeCount(chapterTag) >= CHALLENGE_MIN_QUESTIONS"
+                v-if="isChallengeEligible(chapterTag, questions)"
                 class="challenge-row"
                 @tap="startChallenge(chapterTag)"
               >
                 <text class="challenge-icon">🏆</text>
                 <view class="challenge-info">
                   <text class="challenge-name">挑战关</text>
-                  <text class="challenge-desc">仅难度3/4 · 全对3星</text>
+                  <text class="challenge-desc">{{ getChallengeDesc(chapterTag) }}</text>
                 </view>
                 <view class="challenge-stars">
                   <view
@@ -226,12 +228,36 @@ import {
   countChallengeQuestions,
   getChallengeQuestions,
   getChallengeKey,
+  isChallengeEligible,
+  getChallengeBandLabel,
   CHALLENGE_MIN_QUESTIONS
 } from '../../utils/challengeConfig'
+import {
+  isDifficultyPlayEnabled,
+  getDifficultyBandLabel
+} from '../../utils/difficultyPlayConfig'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
+
+// 难度分层玩法开关：关闭时页面与接入前完全一致（不显示难度档文案，挑战入口沿用旧门槛）
+const difficultyPlayOn = isDifficultyPlayEnabled()
+const levelBandCache = new Map()
+
+const getLevelBandLabel = (level) => {
+  const key = level.id + ':' + (questions.value.length || 0)
+  if (!levelBandCache.has(key)) {
+    levelBandCache.set(key, getDifficultyBandLabel(getLevelQuestions(level.id, questions.value)))
+  }
+  return levelBandCache.get(key)
+}
+
+// 挑战入口副标题：关闭开关时保持旧文案，打开后显示实际难度区间
+const getChallengeDesc = (chapterTag) => {
+  if (!difficultyPlayOn) return '仅难度3/4 · 全对3星'
+  return `${getChallengeBandLabel(chapterTag, questions.value)} · 全对3星`
+}
 
 // 当前学科和册别（从URL参数获取）
 const currentSubject = ref('history')
@@ -542,6 +568,7 @@ const loadData = async () => {
     volumeAvailability.value = getVolumeAvailability(currentSubject.value, volumeKey)
     const data = await loadQuestionsByVolume(currentSubject.value, volumeKey)
     questions.value = Array.isArray(data) ? data : []
+    levelBandCache.clear()
     const ids = []
     filteredUnitGroups.value.forEach(unit => {
       unit.chapters.forEach(tag => {
@@ -1168,6 +1195,17 @@ onUnload(() => {
   font-size: $fs-12;
   color: $c-gray-500;
   display: block;
+}
+
+/* 难度分层：本关面对的难度档 */
+.level-diff-band {
+  display: block;
+  font-size: $fs-12;
+  color: $c-brand;
+  opacity: 0.85;
+}
+.level-node.locked .level-diff-band {
+  color: $c-gray-600;
 }
 
 /* 高亮和解锁动画 */

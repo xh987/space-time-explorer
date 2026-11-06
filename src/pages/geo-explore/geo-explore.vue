@@ -130,8 +130,11 @@
               </view>
             </view>
 
-            <!-- 节点展开：代表图 + 进关 -->
+            <!-- 节点展开：导读 + 代表图 + 进关 -->
             <view v-if="expandedChapter === chapter.chapterTag" class="node-detail">
+              <view v-if="getChapterNote(chapter)" class="detail-note">
+                <text class="detail-note-text">{{ getChapterNote(chapter).text }}</text>
+              </view>
               <view v-if="chapter.image" class="detail-image" @tap="openPreview(chapter)">
                 <image class="detail-image-img" :src="getImageUrl(chapter.image)" mode="widthFix"></image>
                 <text class="detail-image-hint">点击放大</text>
@@ -165,6 +168,7 @@
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
 import { geoExploreBooks, geoExploreTotalChapters } from '../../utils/geoExploreChapterData'
+import { geoChapterNotes } from '../../utils/geoChapterNotes'
 import { geoHotspotMaps, getMapCoverage } from '../../utils/geoHotspotData'
 import { getImageUrl, getUnlockedChapters } from '../../utils/questionConfig'
 import NavBar from '../../components/NavBar.vue'
@@ -246,6 +250,9 @@ const switchBook = (key) => {
 const toggleChapter = (chapter) => {
   expandedChapter.value = expandedChapter.value === chapter.chapterTag ? null : chapter.chapterTag
 }
+
+// 课节点导读：内容与题 id 均来自独立数据文件
+const getChapterNote = (chapter) => geoChapterNotes[chapter.chapterTag] || null
 
 const previewImage = ref('')
 
@@ -695,6 +702,21 @@ const goBack = () => {
   border: 2rpx solid rgba(255, 255, 255, 0.15);
   border-radius: 20rpx;
   padding: 20rpx;
+}
+
+.detail-note {
+  margin-bottom: 16rpx;
+  padding: 18rpx 20rpx;
+  border-left: 6rpx solid #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border-radius: 12rpx;
+}
+
+.detail-note-text {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .detail-image {
