@@ -279,11 +279,38 @@ export const useGameStore = defineStore('game', {
       const userStore = useUserStore()
       userStore.recordAnswer(isCorrect)
 
-      // 关卡模式下保存续答快照（不额外写盘，复用本次保存）
-      if (this.currentLevelId && !this.currentLevelId.endsWith('-speed')) {
+      // 关卡/速通/挑战统一保存续答快照（不额外写盘，复用本次保存）
+      if (this.currentLevelId) {
         this.saveLevelSession(false)
       }
 
+      this.saveToStorage()
+    },
+
+    // 挑战关：只记录本局作答与计分，不进错题本、不改用户累计统计（totalAnswered/totalCorrect）。
+    // 挑战可反复进入，若计入累计统计会把「答对 N 道题」类解锁提前刷满。
+    // 每日一题、错题重练仍走各自原有口径，不受影响。
+    recordChallengeAnswer(isCorrect, timeSpent, question, userAnswer) {
+      if (!question) return
+      if (isCorrect) {
+        this.correctCount++
+        this.combo++
+        if (this.combo > this.maxCombo) this.maxCombo = this.combo
+        this.score += calculateScore(this.combo, question.difficulty)
+      } else {
+        this.wrongCount++
+        this.combo = 0
+      }
+      this.answers.push({
+        question: { ...question },
+        questionId: question.id,
+        userAnswer: userAnswer !== undefined ? userAnswer : null,
+        isCorrect,
+        timeSpent,
+        timestamp: Date.now()
+      })
+      // 挑战续答快照与关卡共用 levelSessions
+      if (this.currentLevelId) this.saveLevelSession(false)
       this.saveToStorage()
     },
 
@@ -359,10 +386,10 @@ export const useGameStore = defineStore('game', {
         ...(passed ? { completedAt: Date.now() } : {})
       }
 
-      // 本次结算后清空该关续答快照：失败则下次从第 1 题重新开始
-      if (this.levelSessions[cleanLevelId]) {
-        delete this.levelSessions[cleanLevelId]
-      }
+      // 本次结算后清空该关续答快照（含速通关带 -speed 的原始 key）：失败则下次从第 1 题重新开始
+      if (this.levelSessions[levelId]) delete this.levelSessions[levelId]
+      if (this.levelSessions[cleanLevelId]) delete this.levelSessions[cleanLevelId]
+      if (this.levelSessions[cleanLevelId + '-speed']) delete this.levelSessions[cleanLevelId + '-speed']
 
       // 未达标：不解锁任何关卡，直接保存并返回失败
       if (!passed) {
@@ -449,8 +476,8 @@ export const useGameStore = defineStore('game', {
 
     startLevel(levelId, questions) {
       this.currentLevelId = levelId
-      const isSpeed = levelId.endsWith('-speed')
-      const session = !isSpeed ? this.levelSessions[levelId] : null
+      // 普通关、速通（-speed）、挑战（challenge:...）共用同一套续答快照
+      const session = this.levelSessions[levelId]
       const currentIds = (questions || []).map(q => (q && q.id) || null)
       // 续答必须逐项比对题目 id：题库换题后题量可能不变，只比题量会把答案错位到新题上
       // 老快照没有 questionIds，无法保证一致，一律重建本关
@@ -492,7 +519,7 @@ export const useGameStore = defineStore('game', {
 
     // 保存当前关卡的续答快照；persist=false 时复用调用方随后的写盘
     saveLevelSession(persist = true) {
-      if (!this.currentLevelId || this.currentLevelId.endsWith('-speed')) return
+      if (!this.currentLevelId) return
       this.levelSessions[this.currentLevelId] = {
         answers: this.answers,
         score: this.score,

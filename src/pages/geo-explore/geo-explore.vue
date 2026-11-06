@@ -7,6 +7,56 @@
     <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
     <view class="geo-content">
+      <!-- 地图热点层：底图直接引用现有图片，圆点为 DOM 叠加 -->
+      <view class="map-section">
+        <view class="map-section-head">
+          <text class="map-section-title">🗺️ 地图热点</text>
+          <text class="map-section-sub">点热点直达该地第 1 关</text>
+        </view>
+
+        <scroll-view class="map-tabs" scroll-x :show-scrollbar="false">
+          <view
+            v-for="map in hotspotMaps"
+            :key="map.key"
+            class="map-tab"
+            :class="{ active: currentMap.key === map.key }"
+            @tap="switchMap(map.key)"
+          >
+            <text class="map-tab-name">{{ map.shortName }}</text>
+            <text class="map-tab-count">{{ map.hotspots.length }} 热点</text>
+          </view>
+        </scroll-view>
+
+        <view class="map-card">
+          <view class="map-canvas">
+            <image class="map-image" :src="getImageUrl(currentMap.image)" mode="scaleToFill"></image>
+            <view
+              v-for="hotspot in currentMap.hotspots"
+              :key="currentMap.key + '-' + hotspot.label"
+              class="hotspot"
+              :class="{ completed: isHotspotCompleted(hotspot), pressed: pressedHotspot === hotspot.label }"
+              :style="{ left: hotspot.x + '%', top: hotspot.y + '%' }"
+              @tap="enterHotspot(hotspot)"
+              @touchstart="pressedHotspot = hotspot.label"
+              @touchend="pressedHotspot = ''"
+              @touchcancel="pressedHotspot = ''"
+            >
+              <view class="hotspot-dot"></view>
+              <view class="hotspot-check">✓</view>
+              <text class="hotspot-label">{{ hotspot.label }}</text>
+            </view>
+          </view>
+          <view class="map-meta">
+            <text class="map-meta-name">{{ currentMap.name }}</text>
+            <text class="map-meta-desc">{{ currentMap.desc }}</text>
+          </view>
+          <view class="map-coverage">
+            <text class="map-coverage-label">该图覆盖</text>
+            <text class="map-coverage-text">{{ currentMapCoverage }}</text>
+          </view>
+        </view>
+      </view>
+
       <!-- 四册切换 -->
       <view class="book-switcher">
         <view
@@ -115,6 +165,7 @@
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
 import { geoExploreBooks, geoExploreTotalChapters } from '../../utils/geoExploreChapterData'
+import { geoHotspotMaps, getMapCoverage } from '../../utils/geoHotspotData'
 import { getImageUrl, getUnlockedChapters } from '../../utils/questionConfig'
 import NavBar from '../../components/NavBar.vue'
 import { useNavBar } from '../../composables/useNavBar'
@@ -131,6 +182,47 @@ const expandedChapter = ref(null)
 const currentBook = computed(() => {
   return books.find(book => book.key === currentBookKey.value) || books[0]
 })
+
+// 地图热点层：6 张底图共享同一套交互，底图不复制、不重画
+const hotspotMaps = geoHotspotMaps
+const currentMapKey = ref(hotspotMaps[0].key)
+const pressedHotspot = ref('')
+
+const currentMap = computed(() => {
+  return hotspotMaps.find(map => map.key === currentMapKey.value) || hotspotMaps[0]
+})
+
+const currentMapCoverage = computed(() => getMapCoverage(currentMap.value))
+
+const switchMap = (key) => {
+  currentMapKey.value = key
+  pressedHotspot.value = ''
+}
+
+// 完成态只看热点对应课的第 1 关，与页面进关目标一致
+const isHotspotCompleted = (hotspot) => {
+  const progress = store.levelProgress && store.levelProgress[hotspot.levelId]
+  return !!(progress && progress.completed)
+}
+
+const findBookByChapter = (chapter) => {
+  return books.find(book => chapter >= book.range[0] && chapter <= book.range[1])
+}
+
+// 热点直达该 levelId 的第 1 关；未解锁时落到对应册地图
+const enterHotspot = (hotspot) => {
+  pressedHotspot.value = ''
+  const book = findBookByChapter(hotspot.chapter)
+  if (!book) return
+  const baseUrl = '/packageQuiz/adventure-map/adventure-map?subject=geography&volume='
+    + book.volume + '&chapter=' + encodeURIComponent(hotspot.chapterTag)
+  if (isChapterUnlocked({ chapterTag: hotspot.chapterTag })) {
+    uni.navigateTo({ url: `${baseUrl}&levelId=${hotspot.levelId}` })
+  } else {
+    uni.showToast({ title: '该课第 1 关尚未解锁，已打开本册地图', icon: 'none' })
+    uni.navigateTo({ url: baseUrl })
+  }
+}
 
 // 已解锁章节：与探险地图同一判定口径
 const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels || []))
@@ -197,6 +289,197 @@ const goBack = () => {
 .geo-content {
   padding: 32rpx;
   padding-bottom: 200rpx;
+}
+
+/* 地图热点层 */
+.map-section {
+  margin-bottom: 36rpx;
+}
+
+.map-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.map-section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.map-section-sub {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.map-tabs {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+}
+
+.map-tab {
+  display: inline-block;
+  padding: 12rpx 22rpx;
+  margin-right: 12rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.map-tab.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.map-tab-name {
+  display: block;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.map-tab-count {
+  display: block;
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 4rpx;
+}
+
+.map-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.18);
+  border-radius: 24rpx;
+  padding: 14rpx;
+}
+
+.map-canvas {
+  position: relative;
+  width: 100%;
+  padding-top: 65%;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #e8e2d0;
+}
+
+.map-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 热点：DOM 圆点叠在底图上，热区 40px，视觉圆点 32px */
+.hotspot {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.hotspot-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.88);
+  border: 3rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hotspot:hover .hotspot-dot {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35);
+}
+
+.hotspot:active .hotspot-dot,
+.hotspot.pressed .hotspot-dot {
+  transform: scale(0.9);
+}
+
+/* 完成态：中性色 + 角标，与探险地图已通关章节一致 */
+.hotspot.completed .hotspot-dot {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.hotspot-check {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #475569;
+  color: white;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  display: none;
+}
+
+.hotspot.completed .hotspot-check {
+  display: block;
+}
+
+.hotspot-label {
+  position: absolute;
+  top: calc(50% + 21px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background: rgba(15, 23, 42, 0.72);
+  color: white;
+  font-size: 18rpx;
+  line-height: 24rpx;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.map-meta {
+  padding: 16rpx 8rpx 0;
+}
+
+.map-meta-name {
+  display: block;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.map-meta-desc {
+  display: block;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 4rpx;
+}
+
+.map-coverage {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 12rpx;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.map-coverage-label {
+  display: block;
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 4rpx;
+}
+
+.map-coverage-text {
+  display: block;
+  font-size: 22rpx;
+  color: #7dd3fc;
+  line-height: 32rpx;
 }
 
 /* 四册切换 */

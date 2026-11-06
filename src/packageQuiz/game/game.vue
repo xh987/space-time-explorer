@@ -202,7 +202,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { onLoad, onUnload, onHide } from '@dcloudio/uni-app'
+import { onLoad, onUnload, onHide, onShow } from '@dcloudio/uni-app'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
@@ -248,6 +248,8 @@ const milestoneEmoji = ref('')
 const timeLimit = ref(0)
 const timeRemaining = ref(0)
 const timerInterval = ref(null)
+// 速通倒计时是否因切后台而暂停：暂停期间不回前台不扣时间
+const timerPaused = ref(false)
 const gameMode = ref('random')
 const questionStartTime = ref(Date.now())
 const fillAnswer = ref('')
@@ -358,6 +360,9 @@ const checkAnswer = () => {
   } else if (gameMode.value === 'daily') {
     store.recordDailyAnswer(isCorrect.value, timeSpent, question, userAns)
     saveDailyProgress(store.getTodayStr(), userStore.userId, currentIndex.value + 1, store.correctCount)
+  } else if (gameMode.value === 'challenge') {
+    // 挑战关独立口径：不进错题本、不计入用户累计答题统计
+    store.recordChallengeAnswer(isCorrect.value, timeSpent, question, userAns)
   } else {
     store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
   }
@@ -397,6 +402,9 @@ const checkFillAnswer = () => {
   } else if (gameMode.value === 'daily') {
     store.recordDailyAnswer(isCorrect.value, timeSpent, question, userAns)
     saveDailyProgress(store.getTodayStr(), userStore.userId, currentIndex.value + 1, store.correctCount)
+  } else if (gameMode.value === 'challenge') {
+    // 挑战关独立口径：不进错题本、不计入用户累计答题统计
+    store.recordChallengeAnswer(isCorrect.value, timeSpent, question, userAns)
   } else {
     store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
   }
@@ -508,6 +516,8 @@ const nextQuestion = () => {
       : null
     if (challengeStars !== null) {
       store.setChallengeStars(getChallengeKey(subject.value, chapter.value), challengeStars)
+      // 挑战已结算：清掉续答快照，下次挑战从第 1 题开始
+      store.clearLevelSession(store.currentLevelId)
     }
     const params = []
     if (challengeStars !== null) params.push('stars=' + challengeStars)
@@ -557,7 +567,7 @@ const persistLevelProgress = () => {
 
 const goBack = () => {
   if (timerInterval.value) clearInterval(timerInterval.value)
-  persistLevelProgress()
+  persistModeSession()
   store.resetGame()
   uni.navigateBack()
 }
@@ -567,6 +577,74 @@ const levelId = ref(null)
 const chapter = ref('')
 const subject = ref('history')
 const volume = ref('')
+
+// ==================== 速通计时（切后台暂停） ====================
+const finishSpeedByTimeout = () => {
+  if (levelId.value) {
+    const total = questions.value.length
+    const stars = calculateStars(store.correctCount, total)
+    store.completeLevel(levelId.value, stars, store.score)
+  }
+  const params = ['mode=speed']
+  if (levelId.value) params.push('levelId=' + levelId.value)
+  if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
+  params.push('subject=' + subject.value)
+  if (volume.value) params.push('volume=' + volume.value)
+  params.push('correct=' + store.correctCount)
+  params.push('total=' + questions.value.length)
+  params.push('score=' + store.score)
+  const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
+  if (isBossLevel) params.push('isBoss=1')
+  uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
+}
+
+const startSpeedCountdown = () => {
+  if (gameMode.value !== 'speed' || timeLimit.value <= 0) return
+  if (timerInterval.value) clearInterval(timerInterval.value)
+  timerPaused.value = false
+  timerInterval.value = setInterval(() => {
+    timeRemaining.value--
+    if (timeRemaining.value <= 0) {
+      clearInterval(timerInterval.value)
+      timerInterval.value = null
+      finishSpeedByTimeout()
+    }
+  }, 1000)
+}
+
+// 切后台暂停：清掉定时器后不再扣秒
+const pauseSpeedCountdown = () => {
+  if (gameMode.value !== 'speed' || !timerInterval.value) return
+  clearInterval(timerInterval.value)
+  timerInterval.value = null
+  timerPaused.value = true
+}
+
+const resumeSpeedCountdown = () => {
+  if (gameMode.value !== 'speed' || !timerPaused.value) return
+  if (timeRemaining.value <= 0) return
+  startSpeedCountdown()
+}
+
+// H5 下浏览器切后台/回前台也走同一套暂停恢复
+const handleVisibilityChange = () => {
+  if (gameMode.value !== 'speed') return
+  if (typeof document !== 'undefined' && document.hidden) pauseSpeedCountdown()
+  else resumeSpeedCountdown()
+}
+
+// 速通/挑战续答落盘；普通关仍走 persistLevelProgress，行为不变
+const persistModeSession = () => {
+  if (gameMode.value === 'level') {
+    persistLevelProgress()
+    return
+  }
+  if ((gameMode.value === 'speed' || gameMode.value === 'challenge') && store.currentLevelId) {
+    if (store.answers.length >= questions.value.length) return
+    store.currentQuestionIndex = currentIndex.value
+    store.saveLevelSession()
+  }
+}
 
 // 用于保存 onLoad 中解析的参数，供 onMounted 使用
 const pageOptions = ref({})
@@ -604,6 +682,9 @@ onLoad((options) => {
 })
 
 onMounted(() => {
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+  }
   if (blockedBySubject.value) return
   const options = pageOptions.value
   const mode = gameMode.value
@@ -628,9 +709,11 @@ onMounted(() => {
         setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
         return
       }
-      store.resetGame()
-      store.startGame(challengeQuestionsData)
+      // 挑战续答：与关卡同一套 levelSessions + questionIds 逐项比对，杀进程后可接着答
+      store.startLevel('challenge:' + getChallengeKey(subject.value, ch), challengeQuestionsData)
       questions.value = [...challengeQuestionsData]
+      currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
+      combo.value = store.combo
       loading.value = false
     })
   } else if (mode === 'wrong') {
@@ -735,6 +818,9 @@ onMounted(() => {
 
       if (useLevelSource) {
         questions.value = [...loaded]
+        // startLevel 已按 levelSessions 恢复速通进度，不能再 startGame 清空
+        currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
+        combo.value = store.combo
       } else {
         questions.value = filterQuestions(baseQuestions, {
           chapter: ch || undefined,
@@ -743,39 +829,15 @@ onMounted(() => {
           count: count,
           shuffle: true
         })
+        store.startGame(questions.value, isAdaptive ? store.currentDifficulty : null)
       }
-      store.startGame(questions.value, isAdaptive ? store.currentDifficulty : null)
       loading.value = false
 
       // 限时模式
       if (mode === 'speed' && options.timeLimit) {
         timeLimit.value = parseInt(options.timeLimit)
         timeRemaining.value = timeLimit.value
-        timerInterval.value = setInterval(() => {
-          timeRemaining.value--
-          if (timeRemaining.value <= 0) {
-            clearInterval(timerInterval.value)
-            timerInterval.value = null
-            if (levelId.value) {
-              const lid = levelId.value
-              const total = questions.value.length
-              const stars = calculateStars(store.correctCount, total)
-              store.completeLevel(lid, stars, store.score)
-            }
-            const params = ['mode=speed']
-            if (levelId.value) params.push('levelId=' + levelId.value)
-            if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
-            params.push('subject=' + subject.value)
-            if (volume.value) params.push('volume=' + volume.value)
-            params.push('correct=' + store.correctCount)
-            params.push('total=' + questions.value.length)
-            params.push('score=' + store.score)
-            // 判断是否是boss关卡（第3关）
-            const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
-            if (isBossLevel) params.push('isBoss=1')
-            uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
-          }
-        }, 1000)
+        startSpeedCountdown()
       }
     }).catch(err => {
       console.error('[Game] 题库加载失败:', err)
@@ -790,14 +852,23 @@ onMounted(() => {
 
 onUnmounted(() => {
   if (timerInterval.value) clearInterval(timerInterval.value)
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', handleVisibilityChange)
+  }
 })
 
 onHide(() => {
-  persistLevelProgress()
+  // 切后台/离开页面：速通暂停倒计时（后台不扣时间），速通/挑战同步落盘续答
+  pauseSpeedCountdown()
+  persistModeSession()
+})
+
+onShow(() => {
+  resumeSpeedCountdown()
 })
 
 onUnload(() => {
-  persistLevelProgress()
+  persistModeSession()
   if (timerInterval.value) {
     clearInterval(timerInterval.value)
     timerInterval.value = null
