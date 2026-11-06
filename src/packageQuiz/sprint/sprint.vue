@@ -97,6 +97,7 @@
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
 import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
 import {
   buildSprintQuestions,
@@ -109,6 +110,7 @@ import { loadQuestionsBySubject } from '../quizKit/questionLoader'
 import { isSubjectVisible } from '../../utils/subjectVisibility'
 
 const store = useGameStore()
+const userStore = useUserStore()
 
 const state = ref('loading')
 const questions = ref([])
@@ -235,6 +237,9 @@ function finish() {
       next.bestTime !== prev.bestTime
     if (changed) {
       dataManager.saveGame({ ...saved, sprintBest: next })
+      // 新纪录奖励：仅刷新最佳成绩时发放，按“成绩是否变化”判定，不新增存档字段
+      userStore.addCoins(20)
+      uni.showToast({ title: '新纪录 +20 金币', icon: 'none' })
     }
   } catch (e) {
     best.value = normalizeSprintBest(null)

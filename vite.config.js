@@ -21,8 +21,9 @@ export default defineConfig({
     minify: 'terser',
     terserOptions: {
       compress: {
-        drop_console: false,
-        drop_debugger: true
+        drop_console: true,
+        drop_debugger: true,
+        passes: 2
       }
     },
     assetsInlineLimit: 100000000,

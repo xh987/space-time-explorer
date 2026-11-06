@@ -5,8 +5,6 @@
  */
 
 import { knowledgeCards } from './knowledgeCards'
-import { knowledgeCardsMorality } from './knowledgeCardsMorality'
-import { knowledgeCardsGeography } from './knowledgeCardsGeography'
 import { getChapterNames, getChapterLevelNames } from './chapterConfig'
 import { biologyBookEntries, chemistryBookEntries } from './chapterConfigBioChem'
 import { getWordsByBookId, getBookWordCount } from './knowledgeBookWords'
@@ -273,9 +271,7 @@ export const knowledgeBooks = [
 // ==================== 知识点数据映射 ====================
 
 const knowledgeCardMap = {
-  history: knowledgeCards,
-  morality: knowledgeCardsMorality,
-  geography: knowledgeCardsGeography
+  history: knowledgeCards
 }
 
 // ==================== 获取词书知识点（细分词条） ====================

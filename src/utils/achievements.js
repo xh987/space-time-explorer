@@ -3,6 +3,7 @@
  */
 
 import { getUnlockProgress } from './timelineData'
+import { countAtlasCollected } from './knowledgeAtlas'
 
 // 成就徽章列表
 export const achievements = [
@@ -183,6 +184,31 @@ export const achievements = [
     icon: '🏛️',
     rarity: 'epic',
     condition: (stats) => (stats.timelineUnlocked || 0) >= 73
+  },
+  // 图鉴收录里程碑（复用同一份收藏数据，不新增存档字段）
+  {
+    id: 'atlas_50',
+    name: '初具规模',
+    description: '图鉴收录 50 课',
+    icon: '📖',
+    rarity: 'common',
+    condition: (stats) => (stats.atlasCollected || 0) >= 50
+  },
+  {
+    id: 'atlas_150',
+    name: '博览群书',
+    description: '图鉴收录 150 课',
+    icon: '📚',
+    rarity: 'rare',
+    condition: (stats) => (stats.atlasCollected || 0) >= 150
+  },
+  {
+    id: 'atlas_247',
+    name: '图鉴大成',
+    description: '图鉴收录全部课程',
+    icon: '🌐',
+    rarity: 'legendary',
+    condition: (stats) => (stats.atlasCollected || 0) >= 247
   }
 ]
 
@@ -330,6 +356,18 @@ export function getAchievementProgress(achievementId, stats = {}) {
       current = Math.min(stats.perfectAccuracyRounds || 0, 1)
       target = 1
       break
+    case 'atlas_50':
+      current = Math.min(stats.atlasCollected || 0, 50)
+      target = 50
+      break
+    case 'atlas_150':
+      current = Math.min(stats.atlasCollected || 0, 150)
+      target = 150
+      break
+    case 'atlas_247':
+      current = Math.min(stats.atlasCollected || 0, 247)
+      target = 247
+      break
     default:
       current = 0
       target = 1
@@ -372,6 +410,7 @@ export function calculateStats(store) {
     perfectAccuracyRounds: store.perfectAccuracyRounds || 0,
     fastRounds: store.fastRounds || 0,
     levelProgress: store.levelProgress || {},
+    atlasCollected: countAtlasCollected(store.levelProgress || {}),
     timelineUnlocked: timelineProgress.unlocked,
     timelineTotal: timelineProgress.total
   }

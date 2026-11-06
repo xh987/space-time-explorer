@@ -134,6 +134,20 @@
         </view>
       </view>
 
+      <!-- 成就墙（只读个人成就，不写星级/不解锁） -->
+      <view class="daily-card">
+        <view class="daily-row" @tap="handleAchievements">
+          <text class="daily-icon">🏆</text>
+          <view class="daily-body">
+            <text class="daily-title">成就墙</text>
+            <text class="daily-desc">已解锁 {{ store.achievements.length }} 个成就</text>
+          </view>
+          <view class="daily-right">
+            <text class="daily-action">查看</text>
+          </view>
+        </view>
+      </view>
+
       <!-- 4. 底部统计 -->
       <view class="stats-row">
         <text class="stats-text">已答题 {{ totalQuestions }} | 正确率 {{ correctRate }}% | 错题本 {{ store.wrongQuestions.length }}</text>
@@ -243,6 +257,10 @@ function refreshSprintBest() {
 
 function handleSprint() {
   uni.navigateTo({ url: '/packageQuiz/sprint/sprint' })
+}
+
+function handleAchievements() {
+  uni.navigateTo({ url: '/packageQuiz/achievements/achievements' })
 }
 
 onShow(() => {

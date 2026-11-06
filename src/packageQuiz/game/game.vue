@@ -44,6 +44,11 @@
         <text class="progress-text">{{ currentIndex + 1 }} / {{ questions.length }}</text>
       </view>
 
+      <!-- Boss 关错题注入提示：只给数量，不给题目/答案 -->
+      <view v-if="gameMode === 'level' && bossInjectCount > 0" class="boss-tip">
+        <text class="boss-tip-text">🎯 本关已注入 {{ bossInjectCount }} 道你的错题</text>
+      </view>
+
       <!-- 限时倒计时 -->
       <view v-if="gameMode === 'speed' && questions.length > 0" class="timer-section">
         <view class="timer-bar" :class="{ warning: timeRemaining <= TIMER_WARNING_THRESHOLD, danger: timeRemaining <= TIMER_DANGER_THRESHOLD }">
@@ -206,7 +211,7 @@ import { onLoad, onUnload, onHide, onShow } from '@dcloudio/uni-app'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
-import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId } from '../quizKit/questionLoader'
+import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz } from '../../utils/dailyQuiz'
 import { getStoryIntro } from '../../utils/storyIntro'
 import { getImageUrl } from '../../utils/questionConfig'
@@ -264,6 +269,7 @@ const fillAnswer = ref('')
 
 // 剧情引子（仅历史七上第 1 关）：每次进入都显示，跳过只关闭卡片
 const showStoryOpen = ref(false)
+const bossInjectCount = ref(0)
 const storyOpenText = ref('')
 const dismissStoryOpen = () => {
   showStoryOpen.value = false
@@ -485,6 +491,35 @@ const reportQuestionError = () => {
   })
 }
 
+// 每日一题连签奖励：只在连续天数“恰好等于”里程碑时发放，天然幂等，不新增存档字段
+const DAILY_STREAK_COINS = { 3: 30, 7: 100, 14: 200 }
+const DAILY_STREAK_ACHIEVEMENTS = { 3: 'streak_3', 7: 'persistence' }
+
+function grantDailyStreakRewards(streakDays) {
+  const coins = DAILY_STREAK_COINS[streakDays] || 0
+  if (coins > 0) userStore.addCoins(coins)
+  const achievementId = DAILY_STREAK_ACHIEVEMENTS[streakDays]
+  if (achievementId && !store.achievements.includes(achievementId)) {
+    store.achievements.push(achievementId)
+    store.saveToStorage()
+  }
+  return coins > 0 ? '+' + coins + ' 金币' : ''
+}
+
+// 章节三关首次全通：同时兑现“地图点亮”和“图鉴收录”奖励，按 levelProgress 派生，不新增字段
+const CHAPTER_CLEAR_COINS = 30
+const ATLAS_COLLECT_COINS = 20
+
+function getChapterLevelIds(levelIdValue) {
+  const parsed = levelIdValue ? parseLevelId(levelIdValue) : null
+  if (!parsed) return []
+  return [1, 2, 3].map(n => buildLevelId(parsed.chapter, n, parsed.subjectId))
+}
+
+function isChapterClearedByStars(levelIds) {
+  return levelIds.length > 0 && levelIds.every(id => ((store.levelProgress[id] || {}).stars || 0) >= 1)
+}
+
 const nextQuestion = () => {
   // 连点保护：结算跳转前同样生效，避免重复计星/重复跳页
   if (actionInFlight.value) return
@@ -498,7 +533,8 @@ const nextQuestion = () => {
       }
       const dailyTotal = questions.value.length
       const dailyState = completeDailyQuiz(store.getTodayStr(), userStore.userId, dailyTotal, store.correctCount)
-      const content = '答对 ' + store.correctCount + '/' + dailyTotal + ' · 连续 ' + dailyState.streakDays + ' 天'
+      const dailyReward = grantDailyStreakRewards(dailyState.streakDays)
+      const content = '答对 ' + store.correctCount + '/' + dailyTotal + ' · 连续 ' + dailyState.streakDays + ' 天' + (dailyReward ? ' · ' + dailyReward : '')
       uni.showModal({
         title: '今日完成',
         content,
@@ -516,7 +552,16 @@ const nextQuestion = () => {
     if ((gameMode.value === 'level' || gameMode.value === 'speed') && levelId.value) {
       const total = questions.value.length
       const stars = resolveLevelStars(total)
+      const chapterIds = getChapterLevelIds(levelId.value)
+      const chapterWasCleared = isChapterClearedByStars(chapterIds)
       store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score)
+      if (!chapterWasCleared && isChapterClearedByStars(chapterIds)) {
+        userStore.addCoins(CHAPTER_CLEAR_COINS + ATLAS_COLLECT_COINS)
+        uni.showToast({
+          title: '章节点亮 +' + CHAPTER_CLEAR_COINS + ' · 图鉴收录 +' + ATLAS_COLLECT_COINS + ' 金币',
+          icon: 'none'
+        })
+      }
     }
     // 挑战关：只记录自身最佳星级，不写关卡进度、不写星级到 levelProgress、不解锁
     const challengeStars = gameMode.value === 'challenge'
@@ -777,6 +822,12 @@ onMounted(() => {
     })
   } else if (mode === 'level') {
     questions.value = [...store.questions]
+    // Boss 关错题注入提示：只统计题目数量，不暴露题目内容或答案
+    const bossParsed = levelId.value ? parseLevelId(levelId.value) : null
+    if (bossParsed && bossParsed.level === 3) {
+      const wrongIds = new Set((store.wrongQuestions || []).map(q => q.id))
+      bossInjectCount.value = questions.value.filter(q => wrongIds.has(q.id)).length
+    }
     if (questions.value.length === 0) {
       loading.value = false
       return
@@ -1136,4 +1187,17 @@ onUnload(() => {
 .timer-value { font-size: $fs-18; font-weight: bold; }
 .timer-text.warning { color: $c-warning-text; }
 .timer-text.danger { color: $c-error-text; }
+.boss-tip {
+  margin: 8px 16px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #f39c12;
+  border-radius: 6px;
+  background: rgba(243, 156, 18, 0.12);
+}
+
+.boss-tip-text {
+  font-size: 12px;
+  color: #b9770e;
+}
+
 </style>

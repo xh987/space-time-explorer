@@ -5,6 +5,27 @@
       <text class="atlas-hint">每课三关全部通关后自动收录</text>
     </view>
 
+    <view class="hall">
+      <view class="hall-head">
+        <text class="hall-title">收藏馆</text>
+        <text class="hall-percent">{{ hallPercent }}%</text>
+      </view>
+      <view class="hall-track">
+        <view class="hall-fill" :style="{ width: hallPercent + '%' }"></view>
+      </view>
+      <view class="hall-milestones">
+        <view
+          v-for="m in milestones"
+          :key="m.id"
+          class="hall-item"
+          :class="{ reached: m.reached }"
+        >
+          <text class="hall-item-num">{{ m.current }}/{{ m.target }}</text>
+          <text class="hall-item-label">{{ m.label }}</text>
+        </view>
+      </view>
+    </view>
+
     <view v-if="collectedCount === 0" class="atlas-empty-wrap">
       <EmptyState
         emoji="📭"
@@ -101,6 +122,13 @@ import EmptyState from '../../components/EmptyState.vue'
 
 const store = useGameStore()
 
+// 收藏馆里程碑：只读展示图鉴收录数据，不写存档字段
+const ATLAS_MILESTONES = [
+  { id: 'atlas_50', target: 50 },
+  { id: 'atlas_150', target: 150 },
+  { id: 'atlas_247', target: 247 }
+]
+
 // 已收录置顶：每组只渲染已收录卡，未收录折叠为一行计数
 const subjects = computed(() =>
   buildAtlasGroups(store.levelProgress).map(section => ({
@@ -118,6 +146,14 @@ const subjects = computed(() =>
   }))
 )
 const collectedCount = computed(() => countAtlasCollected(store.levelProgress))
+
+const hallPercent = computed(() => Math.round(collectedCount.value / ATLAS_TOTAL * 100))
+const milestones = computed(() => ATLAS_MILESTONES.map(m => ({
+  ...m,
+  current: Math.min(collectedCount.value, m.target),
+  reached: collectedCount.value >= m.target,
+  label: '收录'
+})))
 
 const detail = ref(null)
 
@@ -167,6 +203,82 @@ const closeDetail = () => {
   margin-top: $spr-8;
   font-size: $fsr-24;
   color: $c-white;
+}
+
+.hall {
+  margin: $spr-24 $spr-24 0;
+  padding: $spr-24;
+  background: $c-white;
+  border-radius: 16rpx;
+}
+
+.hall-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hall-title {
+  font-size: $fsr-28;
+  font-weight: bold;
+  color: #2d3436;
+}
+
+.hall-percent {
+  font-size: $fsr-24;
+  color: $c-brand;
+}
+
+.hall-track {
+  margin-top: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #eef0f4;
+  overflow: hidden;
+}
+
+.hall-fill {
+  height: 100%;
+  background: $c-brand;
+}
+
+.hall-milestones {
+  display: flex;
+  margin-top: $spr-16;
+}
+
+.hall-item {
+  flex: 1;
+  margin-right: 8rpx;
+  padding: 12rpx 0;
+  border-radius: 10rpx;
+  background: #f5f6fa;
+  text-align: center;
+}
+
+.hall-item:last-child {
+  margin-right: 0;
+}
+
+.hall-item.reached {
+  background: #e8f5e9;
+}
+
+.hall-item-num {
+  display: block;
+  font-size: 22rpx;
+  color: #636e72;
+}
+
+.hall-item.reached .hall-item-num {
+  color: #27ae60;
+}
+
+.hall-item-label {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #95a5a6;
 }
 
 .atlas-empty-wrap {
