@@ -2,7 +2,7 @@
  * cloudSync.js — 云端同步引擎（自建账号 + 端到端加密）
  *
  * 策略：离线优先。本地存储（dataManager）始终是第一数据源，
- * 未登录/断网均不影响使用；登录后按层与云端 sync_vault 表做整层 LWW 合并。
+ * 未登录/断网均不影响使用；登录后按层与云端 sync_vault 表做三方合并。
  *
  * 身份与存储：
  *   - 账号由管理员发放（app_account 表，前端只读，见 accountAuth.js），
@@ -11,15 +11,32 @@
  *     行内是 AES-GCM 密文，主键为 vault_key + layer。
  *   - 云端永远看不到明文，也无法用行内信息反推密码。
  *
- * 合并规则：本地 _updatedAt 与云端 updated_at 比较，较新一方覆盖。
- * 首次登录某账号时：云端有数据的层云端优先；云端为空的层不默认上传本机数据，
- * 只有本地层确实属于该账号、或匿名用户明确选择「并入本机进度」时才上传。
- * 本地四层按账号归属隔离，登出不清数据但换账号后读不到上一账号的层。
+ * 合并规则（v2，替代原「设备时钟 LWW」）：
+ *   - sync_vault 现有列只有 id / vault_key / layer / cipher / iv / updated_at（已实测），
+ *     没有 rev 列；updated_at 由客户端写入，不能当服务端时钟。因此把 rev 放进密文内：
+ *     每层带 _rev 与 _updatedAtByServer（写后回读的服务端时间，仅记录不判胜负）。
+ *   - 每次同步成功后在本地记录 base（云端已确认的内容）。推送时：
+ *       merged = mergeLayerPayload(base, local, cloud)，
+ *     冲突按内容合并，不再比较两端时钟；写入 rev = max(cloud.rev, base.rev) + 1。
+ *   - 写后回读校验：若回读 rev/内容不是自己写的，说明另一个标签或设备刚写过，
+ *     按回读内容再合并一次并重写（最多 4 轮）。双标签另用 BroadcastChannel 感知写入。
+ *
+ * 首绑 / 换号：
+ *   - 首次登录某账号时云端有数据的层云端优先；云端为空的层不默认上传本机数据，
+ *     只有本地层确实属于该账号、或匿名用户明确选择「并入本机进度」时才上传。
+ *   - 本地四层按账号归属隔离；非四层数据（每日一题 / 剧情收束 / ste_meta / 星星快照）
+ *     同样记录归属，换号时一起归档/回填，避免跨账号串数据。
  */
 
 import { cloud } from './cloudClient'
 import { storage } from './cloudbase'
-import { dataManager, setLayerSavedHook, STORAGE_KEYS } from './dataManager'
+import {
+  dataManager,
+  setLayerSavedHook,
+  setLayerBeforeSaveHook,
+  setLayerDirtyHook,
+  STORAGE_KEYS
+} from './dataManager'
 import { useUserStore } from '../stores/user'
 import { useGameStore } from '../stores/index'
 import { useSettingsStore } from '../stores/settings'
@@ -32,15 +49,35 @@ import {
   encryptPayload,
   decryptPayload
 } from './accountAuth'
+import {
+  mergeLayerPayload,
+  normalizeLayerPayload,
+  deepEqual,
+  contentHash,
+  DEFAULT_DAILY_QUIZ,
+  DEFAULT_APP_META,
+  DEFAULT_LAST_VOLUME,
+  normalizeDailyQuiz,
+  normalizeStoryCloses,
+  normalizeAppMeta,
+  normalizeLastVolume
+} from './layerMerge'
+import { normalizeSprintBest } from './sprintQuiz'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
 const BIND_KEY = 'ste_sync_bind_account'
 const OWNER_KEY = 'ste_local_owner'
 const LAST_ACCOUNT_KEY = 'ste_local_last_account'
 const LAYER_ARCHIVE_PREFIX = 'ste_layer_store_'
+const LAYER_META_PREFIX = 'ste_sync_layer_meta_v2_'
+const SYNC_CHANNEL = 'ste_cloud_sync_v1'
 const OWNER_ANONYMOUS = '__anonymous__'
 const TABLE = 'sync_vault'
-const PUSH_DEBOUNCE_MS = 10000
+const PUSH_DEBOUNCE_MS = 3000
+const POLL_INTERVAL_MS = 5 * 60 * 1000
+const MAX_PUSH_RETRIES = 5
+const FOREGROUND_MIN_INTERVAL_MS = 10000
+const MAX_WRITE_ROUNDS = 4
 
 const DEFAULT_SETTINGS = {
   questionCount: 10,
@@ -64,14 +101,31 @@ const LAYERS = [
   { key: STORAGE_KEYS.SETTINGS, layer: 'settings' }
 ]
 
+// 非四层数据：键名与对应模块保持一致（此处不 import 模块，避免启动期加载全部剧情 JSON）
+const EXTRA_BINDINGS = [
+  { key: 'ste_daily_quiz', layer: 'study', kind: 'daily' },
+  { key: 'ste_story_closes', layer: 'study', kind: 'story' },
+  { key: STORAGE_KEYS.META, layer: 'settings', kind: 'meta' },
+  { key: 'ste_last_volume', layer: 'user', kind: 'lastVolume' }
+]
+
 // ==================== 模块状态 ====================
 
 let syncState = loadSyncState()
 let initialized = false
 let applyingRemote = false   // 云端数据落地时抑制回推
 let pushTimer = null
+let reloadTimer = null
+let pollTimer = null
 let lastError = null
+let flushing = false
+let lastForegroundAt = 0
 const listeners = new Set()
+
+// 本标签页最近一次写入/看到的层内容，用于识别「存储已被其他标签改写」
+const tabWritten = {}
+const TAB_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+let channel = null
 
 function ensureCloud() {
   if (!cloud) {
@@ -89,13 +143,20 @@ function loadSyncState() {
       const parsed = JSON.parse(raw)
       return {
         lastSyncAt: parsed.lastSyncAt || {},
-        pending: Array.isArray(parsed.pending) ? parsed.pending : []
+        pending: Array.isArray(parsed.pending) ? parsed.pending : [],
+        attempts: parsed.attempts && typeof parsed.attempts === 'object' ? parsed.attempts : {},
+        stats: parsed.stats && typeof parsed.stats === 'object'
+          ? {
+              pushCycles: Number(parsed.stats.pushCycles) || 0,
+              lastPushAt: Number(parsed.stats.lastPushAt) || 0
+            }
+          : { pushCycles: 0, lastPushAt: 0 }
       }
     }
   } catch (e) {
     console.warn('[CloudSync] 同步状态读取失败', e)
   }
-  return { lastSyncAt: {}, pending: [] }
+  return { lastSyncAt: {}, pending: [], attempts: {}, stats: { pushCycles: 0, lastPushAt: 0 } }
 }
 
 function persistSyncState() {
@@ -110,11 +171,22 @@ export function onSyncStateChange(fn) {
 export function getSyncState() {
   const times = Object.values(syncState.lastSyncAt).filter(Boolean)
   const s = getSession()
+  const revs = {}
+  if (s) {
+    const meta = readOwnerMeta(s.account)
+    LAYERS.forEach(({ layer }) => {
+      const item = meta.layers[layer]
+      revs[layer] = item ? item.rev : 0
+    })
+  }
   return {
     loggedIn: isLoggedIn(),
     user: s ? { name: s.displayName, account: s.account } : null,
     lastSyncAt: times.length ? Math.max(...times) : null,
     pending: syncState.pending.slice(),
+    attempts: { ...syncState.attempts },
+    stats: { ...syncState.stats },
+    revs,
     lastError
   }
 }
@@ -126,7 +198,7 @@ function emitStateChange() {
   })
 }
 
-// ==================== 本地层读写 ====================
+// ==================== 本地层读写（四层 + 非四层字段） ====================
 
 function readLocalLayer(key) {
   const raw = storage.getItem(key)
@@ -140,21 +212,153 @@ function readLocalLayer(key) {
   }
 }
 
-function applyRemoteLayer(layerKey, payload) {
+function readExtraValue(binding) {
+  try {
+    const raw = storage.getItem(binding.key)
+    if (!raw) return null
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    return parsed && typeof parsed === 'object' ? parsed : null
+  } catch (e) {
+    return null
+  }
+}
+
+function writeExtraValue(binding, value) {
+  const normalized = normalizeExtra(binding.kind, value)
+  try {
+    if (binding.kind === 'meta') {
+      dataManager.saveMeta(normalized)
+    } else if (typeof uni !== 'undefined') {
+      uni.setStorageSync(binding.key, JSON.stringify(normalized))
+    }
+  } catch (e) {
+    console.warn('[CloudSync] 写入扩展字段失败', binding.key, e)
+  }
+  return normalized
+}
+
+function normalizeExtra(kind, value) {
+  if (kind === 'daily') return normalizeDailyQuiz(value)
+  if (kind === 'story') return normalizeStoryCloses(value)
+  if (kind === 'meta') return normalizeAppMeta(value)
+  return normalizeLastVolume(value)
+}
+
+function defaultExtra(kind) {
+  if (kind === 'daily') return { ...DEFAULT_DAILY_QUIZ }
+  if (kind === 'story') return {}
+  if (kind === 'meta') return { ...DEFAULT_APP_META }
+  return { ...DEFAULT_LAST_VOLUME }
+}
+
+function stripExtras(layer, payload) {
+  const data = { ...payload }
+  if (layer === 'user') delete data.lastVolume
+  if (layer === 'study') {
+    delete data.dailyQuiz
+    delete data.storyCloses
+  }
+  if (layer === 'settings') delete data.meta
+  return data
+}
+
+/**
+ * 快照：tabWritten 必须保存副本而不是引用。store 里的数组/对象会被原地修改（unshift、计数 +1），
+ * 若直接存引用，tabWritten 会跟着一起变，失去「上次写入内容」的意义。
+ */
+function snapshotPayload(value) {
+  if (!value || typeof value !== 'object') return value
+  try { return JSON.parse(JSON.stringify(value)) } catch (e) { return value }
+}
+
+/**
+ * 组装某层的完整 payload：四层数据 + 对应的非四层字段（缺失时补默认值）。
+ */
+function composeLocalPayload(entry) {
+  const local = readLocalLayer(entry.key)
+  const payload = { ...(local.payload || {}) }
+  EXTRA_BINDINGS.forEach((binding) => {
+    if (binding.layer !== entry.layer) return
+    const value = readExtraValue(binding)
+    if (binding.kind === 'daily') payload.dailyQuiz = value
+    if (binding.kind === 'story') payload.storyCloses = value
+    if (binding.kind === 'meta') payload.meta = value
+    if (binding.kind === 'lastVolume') payload.lastVolume = value
+  })
+  return {
+    updatedAt: local.updatedAt,
+    data: normalizeLayerPayload(entry.layer, payload)
+  }
+}
+
+/**
+ * 云端 payload 落地：四层写回原键，非四层字段写回各自键。
+ */
+function applyRemoteLayer(entry, payload) {
+  const normalized = normalizeLayerPayload(entry.layer, payload)
   applyingRemote = true
   try {
-    dataManager.saveLayer(layerKey, payload)
+    dataManager.saveLayer(entry.key, stripExtras(entry.layer, normalized))
+    EXTRA_BINDINGS.forEach((binding) => {
+      if (binding.layer !== entry.layer) return
+      let value
+      if (binding.kind === 'daily') value = normalized.dailyQuiz
+      if (binding.kind === 'story') value = normalized.storyCloses
+      if (binding.kind === 'meta') value = normalized.meta
+      if (binding.kind === 'lastVolume') value = normalized.lastVolume
+      writeExtraValue(binding, value)
+      recordStorageOwner(binding.key)
+    })
+    tabWritten[entry.key] = snapshotPayload(readLocalLayer(entry.key).payload)
   } finally {
     applyingRemote = false
   }
 }
 
+// ==================== 版本 / base 元数据（按账号隔离） ====================
+
+function metaStorageKey(owner) {
+  return `${LAYER_META_PREFIX}${encodeURIComponent(owner || OWNER_ANONYMOUS)}`
+}
+
+function readOwnerMeta(owner) {
+  try {
+    const raw = storage.getItem(metaStorageKey(owner))
+    if (!raw) return { layers: {} }
+    const parsed = JSON.parse(raw)
+    return parsed && parsed.layers ? { layers: { ...parsed.layers } } : { layers: {} }
+  } catch (e) {
+    return { layers: {} }
+  }
+}
+
+function writeOwnerMeta(owner, meta) {
+  try {
+    storage.setItem(metaStorageKey(owner), JSON.stringify(meta))
+  } catch (e) {
+    console.warn('[CloudSync] 同步版本写入失败（可能存储已满）', e)
+  }
+}
+
+function readLayerMeta(owner, layer) {
+  const meta = readOwnerMeta(owner)
+  const item = meta.layers[layer]
+  if (!item) return { rev: 0, base: null, updatedAtByServer: null, hash: '' }
+  return {
+    rev: Number(item.rev) || 0,
+    base: item.base || null,
+    updatedAtByServer: item.updatedAtByServer || null,
+    hash: item.hash || ''
+  }
+}
+
+function writeLayerMeta(owner, layer, value) {
+  const meta = readOwnerMeta(owner)
+  meta.layers[layer] = value
+  writeOwnerMeta(owner, meta)
+}
+
 // ==================== 首次绑定 / 本地备份 ====================
-//
-// 换机场景：新设备启动时本地会写入一份默认初始数据，其 _updatedAt 是「刚刚」，
-// 比云端的真实进度还新。若只按时间戳比较，登录后会把空白进度推上去覆盖云端。
-// 因此「本机首次登录某账号」时改为云端优先（cloud 有数据就落地，本地先备份）。
-// 备份只保留一份，避免占满本地存储。
 
 // storage 会把字符串按 JSON 包装，读出来可能带引号；统一解成纯字符串
 function readPlainString(key) {
@@ -191,13 +395,7 @@ function backupLocalLayer(key, payload) {
   }
 }
 
-// ==================== 本地层归属（账号隔离） ====================
-//
-// 本地四层数据同一时间只属于一个账号：
-//   - 写入时把账号记入 ste_local_owner（按存储键记录）；
-//   - 登出时清空归属标记但保留数据，并用 ste_local_last_account 记住数据来源；
-//   - 换账号登录时，归属不一致的层先归档到 ste_layer_store_<owner>_<key> 再清空，
-//     保证新账号既不读、也不会把上一账号的进度当成自己的初始数据推上云。
+// ==================== 本地归属（账号隔离） ====================
 
 function readOwnerMap() {
   try {
@@ -246,12 +444,16 @@ function layerOwner(key) {
   return readOwnerMap()[key] || defaultOwner()
 }
 
-function recordLayerOwner(key) {
+function recordStorageOwner(key) {
   const s = getSession()
   const owners = readOwnerMap()
   // 匿名写入沿用数据来源（登出后仍属于上一个账号），没有来源才记为匿名
   owners[key] = s ? s.account : (owners[key] || defaultOwner())
   writeOwnerMap(owners)
+}
+
+function recordLayerOwner(key) {
+  recordStorageOwner(key)
 }
 
 function archiveLiveLayer(owner, key) {
@@ -265,24 +467,26 @@ function archiveLiveLayer(owner, key) {
   }
 }
 
-// 登录后把本地层切到目标账号：异账号层归档并移出活动键，本账号旧存档回填，
-// 用户选择「并入本机进度」时再把匿名快照回填到活动键。
+// 登录后把本地层切到目标账号：异账号层/扩展字段归档并移出活动键，本账号旧存档回填。
 function switchLocalOwner(account, mergeLayers) {
   const owners = readOwnerMap()
   const archivedOwnerByLayer = {}
   const ownLayers = []
-  LAYERS.forEach(({ key, layer }) => {
+  const allKeys = [
+    ...LAYERS.map((entry) => ({ key: entry.key, layer: entry.layer })),
+    ...EXTRA_BINDINGS.map((binding) => ({ key: binding.key, layer: binding.layer }))
+  ]
+
+  allKeys.forEach(({ key, layer }) => {
     const owner = owners[key] || defaultOwner()
-    if (owner === account) {
-      ownLayers.push(layer)
-      return
-    }
+    if (owner === account) return
     if (storage.getItem(key) === null) return
     archiveLiveLayer(owner, key)
     archivedOwnerByLayer[layer] = owner
     storage.removeItem(key)
   })
-  LAYERS.forEach(({ key, layer }) => {
+
+  allKeys.forEach(({ key, layer }) => {
     if (mergeLayers && mergeLayers.has(layer)) {
       const source = archivedOwnerByLayer[layer] || OWNER_ANONYMOUS
       const snapshot = storage.getItem(archivedLayerKey(source, key))
@@ -291,14 +495,16 @@ function switchLocalOwner(account, mergeLayers) {
     }
     if (storage.getItem(key) !== null) return
     const archived = storage.getItem(archivedLayerKey(account, key))
-    if (archived !== null) {
-      storage.setItem(key, archived)
-      ownLayers.push(layer)
-    }
+    if (archived !== null) storage.setItem(key, archived)
   })
+
   const next = {}
-  LAYERS.forEach(({ key }) => {
-    if (storage.getItem(key) !== null) next[key] = account
+  allKeys.forEach(({ key }) => {
+    if (storage.getItem(key) === null) return
+    next[key] = account
+  })
+  LAYERS.forEach(({ key, layer }) => {
+    if (storage.getItem(key) !== null) ownLayers.push(layer)
   })
   writeOwnerMap(next)
   return ownLayers
@@ -374,16 +580,97 @@ function reloadLocalStores() {
     if (storage.getItem(STORAGE_KEYS.SETTINGS) !== null) settingsStore.loadFromStorage()
     else settingsStore.$patch(DEFAULT_SETTINGS)
   } catch (e) { /* store 未就绪 */ }
+  resetTabWritten()
+}
+
+function resetTabWritten() {
+  LAYERS.forEach(({ key }) => {
+    const local = readLocalLayer(key)
+    tabWritten[key] = snapshotPayload(local.payload)
+  })
+}
+
+// ==================== 同域双标签感知 ====================
+
+function initChannel() {
+  if (typeof BroadcastChannel === 'undefined') return
+  try {
+    channel = new BroadcastChannel(SYNC_CHANNEL)
+    channel.onmessage = (event) => {
+      const msg = event.data
+      if (!msg || msg.tabId === TAB_ID) return
+      if (msg.type === 'layer-saved') {
+        // 另一个标签写了本地存储：重新加载 store，避免本标签用旧内存状态整层覆盖
+        scheduleStoreReload()
+      } else if (msg.type === 'cloud-merged' && isLoggedIn()) {
+        // 另一个标签刚把合并结果推上云：本标签拉一次，跟上 rev
+        setTimeout(() => { syncLayer(msg.layer).catch(() => {}) }, 300)
+      }
+    }
+  } catch (e) {
+    channel = null
+  }
+}
+
+function broadcast(type, extra) {
+  if (!channel) return
+  try {
+    channel.postMessage({ type, tabId: TAB_ID, at: Date.now(), ...(extra || {}) })
+  } catch (e) { /* 忽略 */ }
+}
+
+function scheduleStoreReload() {
+  if (reloadTimer) clearTimeout(reloadTimer)
+  reloadTimer = setTimeout(() => {
+    reloadTimer = null
+    reloadLocalStores()
+  }, 200)
 }
 
 // ==================== 初始化 ====================
 
+/**
+ * 老存档就地补默认值：只补缺失字段，不覆盖已有内容，不产生任何云请求。
+ */
+function migrateLocalExtras() {
+  // 1) 抢答赛最佳成绩（游戏层内字段）：只在已有游戏层时补字段，
+  //    不凭空创建只有 sprintBest 的半截层，否则会形成残缺的云端 base。
+  try {
+    const game = dataManager.loadGame()
+    const hasGame = game && Object.keys(game).length > 0
+    if (hasGame && !game.sprintBest) {
+      dataManager.saveGame({ ...game, sprintBest: normalizeSprintBest(game.sprintBest) })
+    }
+  } catch (e) { /* 忽略 */ }
+
+  // 2) 每日一题
+  if (!readExtraValue(EXTRA_BINDINGS[0])) writeExtraValue(EXTRA_BINDINGS[0], defaultExtra('daily'))
+  // 3) 剧情收束
+  if (!readExtraValue(EXTRA_BINDINGS[1])) writeExtraValue(EXTRA_BINDINGS[1], defaultExtra('story'))
+  // 4) ste_meta（getMeta 会创建；这里补齐缺字段）
+  try {
+    const meta = normalizeAppMeta(dataManager.getMeta())
+    dataManager.saveMeta(meta)
+  } catch (e) { /* 忽略 */ }
+  // 5) 顶层星星快照
+  if (!readExtraValue(EXTRA_BINDINGS[3])) writeExtraValue(EXTRA_BINDINGS[3], defaultExtra('lastVolume'))
+}
+
 export async function initCloudSync() {
   if (initialized) return
   initialized = true
+
+  // 先做本地补字段（未登录也可用，0 云请求）
+  migrateLocalExtras()
   if (!ensureCloud()) return
 
   setLayerSavedHook(onLayerSaved)
+  setLayerBeforeSaveHook(onLayerBeforeSave)
+  setLayerDirtyHook(onLayerDirty)
+  initChannel()
+  bindLifecycle()
+  startPolling()
+  resetTabWritten()
 
   // 恢复上次登录（保存的是派生密钥，不是密码）
   const s = await restoreSession()
@@ -395,11 +682,6 @@ export async function initCloudSync() {
     // 启动后静默合并一次（拉取其他设备的新数据 / 补推本地未同步变更）
     setTimeout(() => { syncAllLayers() }, 1500)
   }
-
-  if (typeof window !== 'undefined') {
-    // 页面隐藏时尽量把待同步数据推上去（移动端切后台很常见）
-    window.addEventListener('pagehide', flushPending)
-  }
 }
 
 function onLayerSaved(key) {
@@ -407,13 +689,62 @@ function onLayerSaved(key) {
   if (!entry) return
   // 无论是否登录都记录归属：登出后匿名写入也不能把上一账号的层算成新账号的
   if (!applyingRemote) recordLayerOwner(key)
+  broadcast('layer-saved', { layer: entry.layer, key, remote: applyingRemote })
   if (applyingRemote || !isLoggedIn()) return
-  if (!syncState.pending.includes(entry.layer)) {
-    syncState.pending.push(entry.layer)
+  // 拉取云端后 reloadLocalStores 会触发 store 的自动保存（pinia 持久化插件），
+  // 这类写回内容与 base 完全一致；若仍标记待同步，会和推送形成每 10 秒一次的循环。
+  const s = getSession()
+  const meta = s ? readLayerMeta(s.account, entry.layer) : null
+  const current = readLocalLayer(key).payload
+  // base 是整层完整 payload（含扩展字段），四层存储里不含它们，比较前要先剥掉
+  if (meta && meta.base && deepEqual(current, stripExtras(entry.layer, meta.base))) return
+  markPending(entry.layer)
+}
+
+function onLayerDirty(layer) {
+  if (applyingRemote) return
+  // 扩展字段也记录归属，换号时才能随层一起归档
+  EXTRA_BINDINGS.forEach((binding) => {
+    if (binding.layer !== layer) return
+    if (storage.getItem(binding.key) !== null) recordStorageOwner(binding.key)
+  })
+  if (!isLoggedIn()) return
+  markPending(layer)
+}
+
+function markPending(layer) {
+  if (!syncState.pending.includes(layer)) {
+    syncState.pending.push(layer)
     persistSyncState()
   }
   emitStateChange()
   schedulePush()
+}
+
+/**
+ * 写前钩子：若共享 localStorage 里的层已被另一个标签改写，先把两边三方合并再落盘，
+ * 避免后写标签用旧内存状态整层覆盖先写标签。
+ */
+function onLayerBeforeSave(key, data, prev) {
+  const entry = LAYERS.find((l) => l.key === key)
+  if (!entry || applyingRemote || !prev) {
+    tabWritten[key] = snapshotPayload(data)
+    return data
+  }
+  const last = tabWritten[key]
+  if (last === undefined) {
+    tabWritten[key] = snapshotPayload(data)
+    return data
+  }
+  if (deepEqual(prev, last)) {
+    tabWritten[key] = snapshotPayload(data)
+    return data
+  }
+  // prev 是另一标签刚写入的内容，last 是本标签上次写/看到的内容（作为共同祖先）
+  const merged = stripExtras(entry.layer, mergeLayerPayload(entry.layer, last, data, prev))
+  tabWritten[key] = snapshotPayload(merged)
+  scheduleStoreReload()
+  return merged
 }
 
 function schedulePush() {
@@ -429,29 +760,56 @@ async function flushPending() {
   await pushPending()
 }
 
-// ==================== 推送 / 拉取 / 合并 ====================
+// ==================== 云端读写 ====================
 
-async function pushLayer(layer) {
-  const entry = LAYERS.find((l) => l.layer === layer)
-  const s = getSession()
-  if (!entry || !s) return false
+function packPayload(payload, rev, updatedAtByServer) {
+  return {
+    ...payload,
+    _rev: rev,
+    _updatedAtByServer: updatedAtByServer || null
+  }
+}
 
-  // 归属不是当前账号的层绝不上传，避免把别人的进度写成自己的初始数据
-  const owner = layerOwner(entry.key)
-  if (owner !== s.account) return false
+function unpackPayload(payload) {
+  const data = { ...(payload || {}) }
+  const rev = Number(data._rev) || 0
+  const updatedAtByServer = data._updatedAtByServer || null
+  delete data._rev
+  delete data._updatedAtByServer
+  return { rev, data, updatedAtByServer }
+}
 
-  const local = readLocalLayer(entry.key)
-  if (!local.payload) return true
+async function fetchCloudLayer(s, layer, fields = 'cipher,iv,updated_at') {
+  const { data, error } = await cloud.database
+    .from(TABLE)
+    .select(fields)
+    .eq('vault_key', s.vaultKey)
+    .eq('layer', layer)
+    .maybeSingle()
+  if (error) return { error }
+  if (!data) return { exists: false }
+  let unpacked
+  try {
+    unpacked = unpackPayload(await decryptPayload(data.cipher, data.iv))
+  } catch (e) {
+    return { exists: true, decryptError: true, updatedAt: data.updated_at }
+  }
+  return {
+    exists: true,
+    rev: unpacked.rev,
+    data: unpacked.data,
+    updatedAtByServer: data.updated_at,
+    updatedAt: data.updated_at
+  }
+}
 
+async function writeCloudLayer(s, layer, payload, rev) {
   let encrypted
   try {
-    encrypted = await encryptPayload(local.payload)
+    encrypted = await encryptPayload(packPayload(payload, rev))
   } catch (e) {
-    lastError = '本地数据加密失败，请重新登录后重试'
-    emitStateChange()
-    return false
+    return { ok: false, error: '本地数据加密失败，请重新登录后重试' }
   }
-
   const { error } = await cloud.database
     .from(TABLE)
     .upsert(
@@ -464,19 +822,221 @@ async function pushLayer(layer) {
       },
       { onConflict: 'vault_key,layer' }
     )
+  if (error) return { ok: false, error: describeError(error) }
+  return { ok: true }
+}
 
-  if (error) {
-    lastError = describeError(error)
+// ==================== 推送 / 拉取 / 合并 ====================
+
+/**
+ * 写后回读校验：另一个标签/设备在本次写入前后插进来的内容会被重新合并并重写。
+ *
+ * 注意：REST 读存在短时延迟，刚写入后可能读到上一 rev（表现为 rev 落后）。
+ * 旧逻辑把这当成冲突继续重写，导致同一层 rev 连续膨胀且最终仍报冲突失败。
+ * 现在：读落后 → 短暂延迟重读一次；仍落后就认定「本次写入已生效」，
+ * 因为其他写者只会写更高的 rev，不会写回低 rev。
+ */
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+async function writeWithVerify(s, entry, payload, startRev, roundBase) {
+  let data = payload
+  let base = roundBase
+  let rev = startRev
+  for (let round = 0; round < MAX_WRITE_ROUNDS; round++) {
+    const write = await writeCloudLayer(s, entry.layer, data, rev)
+    if (!write.ok) return { ok: false, error: write.error }
+    let read = await fetchCloudLayer(s, entry.layer)
+    if (read.error) return { ok: false, error: describeError(read.error) }
+    if (read.decryptError) return { ok: false, error: '云端数据无法解密，可能是密码已重置，请联系管理员' }
+
+    if (read.rev > rev) {
+      // 确有另一个写者写了更高版本：以刚读到的云端内容为新的 base，重新三方合并
+      data = mergeLayerPayload(entry.layer, base, data, read.data)
+      rev = read.rev + 1
+      base = read.data
+      continue
+    }
+
+    if (read.rev < rev) {
+      // 读落后：延迟后重读，仍落后则视为写入已生效，留给下一次同步用 rev 对比
+      await wait(400)
+      read = await fetchCloudLayer(s, entry.layer)
+      if (read.error) return { ok: false, error: describeError(read.error) }
+      if (read.exists && read.rev > rev) {
+        data = mergeLayerPayload(entry.layer, base, data, read.data)
+        rev = read.rev + 1
+        base = read.data
+        continue
+      }
+      return { ok: true, rev, data, updatedAtByServer: read.exists ? read.updatedAtByServer : null }
+    }
+
+    // 同 rev：内容一致即成功；不一致说明同版本被并发改写，按冲突再合并一次
+    if (contentHash(read.data) === contentHash(data)) {
+      return { ok: true, rev, data, updatedAtByServer: read.updatedAtByServer }
+    }
+    await wait(300)
+    read = await fetchCloudLayer(s, entry.layer)
+    if (read.error) return { ok: false, error: describeError(read.error) }
+    if (read.exists && read.rev === rev && contentHash(read.data) === contentHash(data)) {
+      return { ok: true, rev, data, updatedAtByServer: read.updatedAtByServer }
+    }
+    if (read.exists) {
+      data = mergeLayerPayload(entry.layer, base, data, read.data)
+      rev = Math.max(rev, read.rev) + 1
+      base = read.data
+    }
+  }
+  return { ok: false, error: '同步冲突重试失败，稍后自动重试', rev }
+}
+
+async function pushLayer(layer) {
+  const entry = LAYERS.find((l) => l.layer === layer)
+  const s = getSession()
+  if (!entry || !s) return false
+
+  // 归属不是当前账号的层绝不上传，避免把别人的进度写成自己的初始数据
+  const owner = layerOwner(entry.key)
+  if (owner !== s.account) return false
+
+  const local = composeLocalPayload(entry)
+  const meta = readLayerMeta(s.account, layer)
+  let merged
+  let cloud
+  try {
+    cloud = await fetchCloudLayer(s, layer)
+  } catch (e) {
+    lastError = '网络异常，稍后自动重试'
+    emitStateChange()
+    return false
+  }
+  if (cloud.error) {
+    lastError = describeError(cloud.error)
+    emitStateChange()
+    return false
+  }
+  if (cloud.decryptError) {
+    lastError = '云端数据无法解密，可能是密码已重置，请联系管理员'
     emitStateChange()
     return false
   }
 
-  syncState.pending = syncState.pending.filter((l) => l !== layer)
-  syncState.lastSyncAt[layer] = Date.now()
+  let roundBase = null
+  let startRev = meta.rev + 1
+  if (!cloud.exists) {
+    merged = local.data
+    startRev = Math.max(meta.rev, 0) + 1
+    roundBase = {}
+  } else {
+    const base = meta.base
+    startRev = Math.max(cloud.rev, meta.rev) + 1
+    roundBase = cloud.data
+    if (base) {
+      merged = mergeLayerPayload(layer, base, local.data, cloud.data)
+    } else {
+      // 老版本云端行没有 rev/base：只做一次时间戳兜底，随后全部改按 rev 合并
+      const localAt = local.updatedAt || 0
+      const cloudAt = new Date(cloud.updatedAt).getTime() || 0
+      merged = localAt > cloudAt ? local.data : cloud.data
+    }
+  }
+
+  if (cloud.exists && deepEqual(merged, cloud.data)) {
+    // 拉取云端期间本地可能又写了新数据：此时不能用旧的云端结果覆盖本地
+    const after0 = composeLocalPayload(entry)
+    if (!deepEqual(after0.data, local.data)) {
+      writeLayerMeta(s.account, layer, {
+        rev: Math.max(cloud.rev, meta.rev),
+        base: local.data,
+        updatedAtByServer: cloud.updatedAtByServer,
+        hash: contentHash(local.data)
+      })
+      markPending(layer)
+      return true
+    }
+    // 云端已包含全部内容，不需要写：只更新本地版本记录
+    writeLayerMeta(s.account, layer, {
+      rev: Math.max(cloud.rev, meta.rev),
+      base: cloud.data,
+      updatedAtByServer: cloud.updatedAtByServer,
+      hash: contentHash(cloud.data)
+    })
+    if (!deepEqual(local.data, cloud.data)) {
+      backupLocalLayer(entry.key, local.data)
+    }
+    applyRemoteLayer(entry, cloud.data)
+    // 云端内容已落到本地存储，必须同步刷新内存 store：否则下一次答题会用旧内存状态
+    // 覆盖刚拉下来的进度（跨设备时 BroadcastChannel 不可达，只能在本机刷新）
+    reloadLocalStores()
+    syncState.lastSyncAt[layer] = Date.now()
+    lastError = null
+    clearPending(layer, true)
+    return true
+  }
+
+  const result = await writeWithVerify(s, entry, merged, startRev, roundBase)
+  if (!result.ok) {
+    lastError = result.error
+    emitStateChange()
+    return false
+  }
+
   lastError = null
+  syncState.lastSyncAt[layer] = Date.now()
+  clearPending(layer, false)
+
+  // 写入期间本地又有新答题：本地没回写云端结果，base 只能推进到本次推送的快照
+  // （快照是本地与云端结果的共同祖先）；若写成云端结果，下一次合并会把本地新增算成负增量。
+  const after = composeLocalPayload(entry)
+  if (!deepEqual(after.data, local.data)) {
+    writeLayerMeta(s.account, layer, {
+      rev: result.rev,
+      base: local.data,
+      updatedAtByServer: result.updatedAtByServer,
+      hash: contentHash(local.data)
+    })
+    markPending(layer)
+    broadcast('cloud-merged', { layer })
+    return true
+  }
+
+  writeLayerMeta(s.account, layer, {
+    rev: result.rev,
+    base: result.data,
+    updatedAtByServer: result.updatedAtByServer,
+    hash: contentHash(result.data)
+  })
+  applyRemoteLayer(entry, result.data)
+  reloadLocalStores()
+  broadcast('cloud-merged', { layer })
+  return true
+}
+
+function clearPending(layer, persistOnly) {
+  syncState.pending = syncState.pending.filter((l) => l !== layer)
   persistSyncState()
   emitStateChange()
-  return true
+}
+
+async function adoptCloudLayer(s, entry, cloud) {
+  const local = composeLocalPayload(entry)
+  backupLocalLayer(entry.key, local.data)
+  applyRemoteLayer(entry, cloud.data)
+  writeLayerMeta(s.account, entry.layer, {
+    rev: Math.max(cloud.rev, 1),
+    base: cloud.data,
+    updatedAtByServer: cloud.updatedAtByServer,
+    hash: contentHash(cloud.data)
+  })
+  syncState.lastSyncAt[entry.layer] = Date.now()
+  syncState.pending = syncState.pending.filter((l) => l !== entry.layer)
+  lastError = null
+  persistSyncState()
+  // 拉取后立刻刷新内存 store：否则后续任何一次 store 保存都会用旧内存内容覆盖刚落地的新数据
+  reloadLocalStores()
+  emitStateChange()
 }
 
 async function syncLayer(layer, options = {}) {
@@ -489,68 +1049,175 @@ async function syncLayer(layer, options = {}) {
   const s = getSession()
   if (!entry || !s) return
 
-  const local = readLocalLayer(entry.key)
-
   // 用户在首绑时明确选择「并入本机进度」的层，直接以本地为准上传
   if (forcePushLayers && forcePushLayers.has(layer)) {
-    if (local.payload) await pushLayer(layer)
+    if (composeLocalPayload(entry).data) await pushLayer(layer)
     return
   }
 
-  const { data: row, error } = await cloud.database
-    .from(TABLE)
-    .select('cipher,iv,updated_at')
-    .eq('vault_key', s.vaultKey)
-    .eq('layer', layer)
-    .maybeSingle()
-
-  if (error) {
-    lastError = describeError(error)
+  let cloud
+  try {
+    cloud = await fetchCloudLayer(s, layer)
+  } catch (e) {
+    lastError = '网络异常，稍后自动重试'
+    emitStateChange()
+    return
+  }
+  if (cloud.error) {
+    lastError = describeError(cloud.error)
+    emitStateChange()
+    return
+  }
+  if (cloud.decryptError) {
+    lastError = '云端数据无法解密，可能是密码已重置，请联系管理员'
     emitStateChange()
     return
   }
 
-  if (!row) {
-    // 云端无该层数据：只有该层确实属于当前账号（或用户选了并入）才上传。
-    // 首绑且本地是匿名/他人数据时默认不推送，避免把本机进度写成新账号的初始数据。
+  if (!cloud.exists) {
     const canPush = typeof pushIfCloudMissing === 'function'
       ? pushIfCloudMissing(layer)
       : !!pushIfCloudMissing
-    if (local.payload && canPush) await pushLayer(layer)
+    if (canPush) {
+      await pushLayer(layer)
+    } else {
+      // 首绑且用户选择「从零开始」：云端暂无该层，本次不推送，但要把待同步标记清掉，
+      // 否则界面会一直显示「待同步」。之后产生真实进度时会走 pushLayer 正常上传。
+      const meta = readLayerMeta(s.account, layer)
+      if (!meta.base) {
+        writeLayerMeta(s.account, layer, {
+          rev: 0,
+          base: composeLocalPayload(entry).data,
+          updatedAtByServer: null,
+          hash: ''
+        })
+      }
+      syncState.lastSyncAt[layer] = Date.now()
+      clearPending(layer, true)
+    }
     return
   }
 
-  const cloudTs = new Date(row.updated_at).getTime()
-  if (preferCloud || cloudTs > local.updatedAt) {
-    // 云端较新（或本机首次绑定该账号）→ 解密后落地本地
-    let payload
-    try {
-      payload = await decryptPayload(row.cipher, row.iv)
-    } catch (e) {
-      lastError = '云端数据无法解密，可能是密码已重置，请联系管理员'
-      emitStateChange()
+  if (preferCloud) {
+    await adoptCloudLayer(s, entry, cloud)
+    return
+  }
+
+  const local = composeLocalPayload(entry)
+  const meta = readLayerMeta(s.account, layer)
+  const hasBase = !!meta.base
+  const localChanged = hasBase
+    ? !deepEqual(local.data, meta.base)
+    : (meta.rev > 0 ? !deepEqual(local.data, cloud.data) : null)
+  const cloudChanged = hasBase ? !deepEqual(cloud.data, meta.base) : true
+
+  if (hasBase) {
+    if (!localChanged) {
+      if (cloudChanged) await adoptCloudLayer(s, entry, cloud)
+      else {
+        writeLayerMeta(s.account, layer, {
+          rev: Math.max(cloud.rev, meta.rev),
+          base: cloud.data,
+          updatedAtByServer: cloud.updatedAtByServer,
+          hash: contentHash(cloud.data)
+        })
+        syncState.lastSyncAt[layer] = Date.now()
+        // 不要在这里清 pending：另一个标签可能刚写入共享存储（本标签读到的还是旧值），
+        // 交给 pushLayer 做一次「读-合并-写后校验」，它会自行清理。
+        if (syncState.pending.includes(layer)) schedulePush()
+      }
       return
     }
-    backupLocalLayer(entry.key, local.payload)
-    applyRemoteLayer(entry.key, payload)
-    syncState.lastSyncAt[layer] = cloudTs
-    syncState.pending = syncState.pending.filter((l) => l !== layer)
-    lastError = null
-    persistSyncState()
-    emitStateChange()
-  } else {
-    // 本地较新或一致 → 推送
+    // 本地有变更 → 交给 pushLayer（内部会与云端三方合并、写后校验）
     await pushLayer(layer)
+    return
   }
+
+  if (cloud.rev === 0 && meta.rev === 0) {
+    // 升级后的首次同步：云端旧行没有 rev，只做一次时间戳兜底
+    const localAt = local.updatedAt || 0
+    const cloudAt = new Date(cloud.updatedAt).getTime() || 0
+    if (localAt > cloudAt) await pushLayer(layer)
+    else await adoptCloudLayer(s, entry, cloud)
+    return
+  }
+  await pushLayer(layer)
+}
+
+function isOffline() {
+  return typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
 async function pushPending() {
-  if (!isLoggedIn() || syncState.pending.length === 0) return
+  if (!isLoggedIn() || syncState.pending.length === 0 || flushing) return
+  // 断网不发起请求：保持队列，等 online 事件按顺序补推
+  if (isOffline()) return
+  flushing = true
   const layers = syncState.pending.slice()
-  for (const layer of layers) {
-    if (!isLoggedIn()) break
-    await pushLayer(layer)
+  let attempted = 0
+  try {
+    for (const layer of layers) {
+      if (!isLoggedIn() || isOffline()) break
+      if (!syncState.pending.includes(layer)) continue
+      attempted++
+      const ok = await pushLayer(layer)
+      if (ok) {
+        delete syncState.attempts[layer]
+      } else {
+        const n = (syncState.attempts[layer] || 0) + 1
+        syncState.attempts[layer] = n
+        if (n >= MAX_PUSH_RETRIES) {
+          // 连续失败 5 次后放弃本轮补推，避免无限重试；本地数据不受影响，下次变更会重新入队
+          syncState.pending = syncState.pending.filter((l) => l !== layer)
+          delete syncState.attempts[layer]
+        }
+      }
+    }
+  } finally {
+    flushing = false
   }
+  if (attempted) {
+    syncState.stats.pushCycles += 1
+    syncState.stats.lastPushAt = Date.now()
+  }
+  persistSyncState()
+  emitStateChange()
+}
+
+/**
+ * 生命周期触发：切回前台做一次全量合并；切后台/退出页面把待同步队列推掉。
+ * 未登录时全部短路，不产生任何云请求。
+ */
+function bindLifecycle() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') foregroundSync()
+    else flushPending()
+  })
+  // pagehide 覆盖关闭标签页/切后台；Safari 优先用 pagehide 而非 unload
+  window.addEventListener('pagehide', () => { flushPending() })
+  // 断网恢复：按队列顺序补推（最多重试 5 次）
+  window.addEventListener('online', () => {
+    if (isLoggedIn()) flushPending()
+  })
+}
+
+function foregroundSync() {
+  if (!isLoggedIn() || !cloud) return
+  const now = Date.now()
+  // 前后台快速切换时避免重复全量拉取
+  if (now - lastForegroundAt < FOREGROUND_MIN_INTERVAL_MS) return
+  lastForegroundAt = now
+  syncAllLayers().catch(() => {})
+}
+
+function startPolling() {
+  if (pollTimer || typeof setInterval === 'undefined') return
+  pollTimer = setInterval(() => {
+    // 兜底轮询只看本地待同步队列：有变化才推，无变化 0 请求
+    if (!isLoggedIn() || syncState.pending.length === 0) return
+    pushPending().catch(() => {})
+  }, POLL_INTERVAL_MS)
 }
 
 async function syncAllLayers(options = {}) {
@@ -585,7 +1252,7 @@ function describeError(error) {
 
 /**
  * 账号密码登录。账号由管理员发放，无注册流程。
- * 成功后立即做一次全量合并：本地较新 → 上传，云端较新 → 落地。
+ * 成功后立即做一次全量合并：本地有变更 → 三方合并后上传，云端有变更 → 落地。
  */
 export async function signIn(account, password) {
   if (!ensureCloud()) return { success: false, error: lastError }
@@ -624,6 +1291,7 @@ export async function signIn(account, password) {
   writeLastAccount(target)
   // 上一账号的待推送队列不能带到新账号
   syncState.pending = []
+  syncState.attempts = {}
   persistSyncState()
   reloadLocalStores()
 
@@ -656,6 +1324,7 @@ export async function signOut() {
   // 换账号登录时按来源归档，保证不会把上一账号的层读成新账号的进度。
   clearOwnerMap()
   syncState.pending = []
+  syncState.attempts = {}
   lastError = null
   persistSyncState()
   emitStateChange()

@@ -20,6 +20,7 @@ import morality8b from '../data/story-intros/morality-8b.json'
 import morality9a from '../data/story-intros/morality-9a.json'
 import morality9b from '../data/story-intros/morality-9b.json'
 import { buildLevelId } from './levelUtils'
+import { notifyLayerDirty } from './dataManager'
 
 export const STORY_CLOSE_KEY = 'ste_story_closes'
 
@@ -102,6 +103,8 @@ export function markStoryCloseSeen(chapterTag, volume = 'upper', subjectId = DEF
   try {
     uni.setStorageSync(STORY_CLOSE_KEY, JSON.stringify(map))
   } catch (e) {}
+  // 剧情收束标记并入 study 层同步
+  notifyLayerDirty('study')
 }
 
 /**

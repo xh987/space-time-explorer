@@ -10,7 +10,9 @@
  * 用法（由 package.json 的 build:h5 自动调用）：
  *   node scripts/attach-pwa.mjs
  */
-import { copyFileSync, existsSync, readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -46,9 +48,46 @@ console.log(`[attach-pwa] ✓ 图标就位（${requiredIcons.length} 个）`)
 
 // 3. 校验 index.html 已注入 PWA 脚本与 meta
 const html = join(DIST, 'index.html')
-const htmlText = readFileSync(html, 'utf8')
+const htmlBuf = readFileSync(html)
+const htmlText = htmlBuf.toString('utf8')
 for (const needle of ['serviceWorker', 'manifest.webmanifest', 'apple-touch-icon', 'theme-color']) {
   if (!htmlText.includes(needle)) fail(`index.html 未包含 ${needle}，PWA 注入可能失败`)
 }
 console.log('[attach-pwa] ✓ index.html 已包含 PWA 注入')
+
+// 4. 生成版本号：index.html 内容哈希前 12 位。SW 用它判断是否需要整包更新，
+//    内容没变就不会重复下载；内容变了（哪怕一行）就会触发一次后台更新。
+//    同时合并分册清单：每册的文件名带内容哈希，改一册只换一册的 URL。
+const buildVersion = createHash('sha256').update(htmlBuf).digest('hex').slice(0, 12)
+const quizManifestPath = join(ROOT, 'src', 'static', 'quiz', 'manifest.json')
+if (!existsSync(quizManifestPath)) {
+  fail('缺少分册清单 src/static/quiz/manifest.json，请先执行 node scripts/build-quiz-assets.mjs')
+}
+const quizManifest = JSON.parse(readFileSync(quizManifestPath, 'utf8'))
+const swText = readFileSync(join(SRC_PWA, 'sw.js'), 'utf8')
+const swVersion = (/const VERSION\s*=\s*'([^']+)'/.exec(swText) || [])[1] || 'unknown'
+writeFileSync(
+  join(DIST, 'version.json'),
+  JSON.stringify({
+    version: buildVersion,
+    sw: swVersion,
+    generatedAt: new Date().toISOString(),
+    books: quizManifest.books
+  }),
+  'utf8'
+)
+console.log(`[attach-pwa] + version.json (${buildVersion}, sw ${swVersion}, ${Object.keys(quizManifest.books).length} 册)`)
+
+// 5. 预压缩产物：index.html.gz / index.html.br。
+//    宿主开启 gzip_static / brotli_static 时会直接下发，首屏从 4.28MB 降到约 1.06MB/0.79MB。
+//    宿主不认这两个文件时它们不会被引用，不影响现有访问；设 PRECOMPRESS=0 可关闭。
+if (process.env.PRECOMPRESS !== '0') {
+  const gz = gzipSync(htmlBuf, { level: 9 })
+  const br = brotliCompressSync(htmlBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
+  writeFileSync(join(DIST, 'index.html.gz'), gz)
+  writeFileSync(join(DIST, 'index.html.br'), br)
+  console.log(`[attach-pwa] + index.html.gz (${gz.length} B)`)
+  console.log(`[attach-pwa] + index.html.br (${br.length} B)`)
+}
+
 console.log(`[attach-pwa] 完成，产物：${DIST}`)

@@ -1,11 +1,18 @@
 <script>
 import { initCloudSync } from './utils/cloudSync'
+// #ifdef H5
+import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
+// #endif
 
 export default {
   onLaunch() {
     console.log('App Launch')
     // 云服务：恢复上次登录（本机保存的是派生密钥），并按需静默同步一次
     initCloudSync()
+    // #ifdef H5
+    // 首屏渲染后再预取「最近打开的册」，进关不等网络；失败静默，不影响启动
+    prefetchLastBook()
+    // #endif
     // 确保首次启动时正确跳转到首页
     const pages = getCurrentPages()
     if (pages.length === 0) {

@@ -78,7 +78,7 @@ import { ref, computed, onMounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import {
-  loadQuestionsByVolume,
+  loadVolumeChapterCounts,
   getUnitGroups,
   getChapterLevels,
   getVolumeConfig,
@@ -89,9 +89,19 @@ import { getVisibleSubjects, isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '.
 
 const store = useGameStore()
 
-// 题库数据
-const questions = ref([])
+// 各册「章节标签 → 题数」轻量统计（不再为算进度下载整册题库）
+const chapterCounts = ref({})
 const isLoading = ref(false)
+
+// 用计数复现最小题目结构，让 getChapterLevels 的关卡数与进度口径保持不变
+const questions = computed(() => {
+  const result = []
+  Object.keys(chapterCounts.value).forEach(tag => {
+    const count = chapterCounts.value[tag] || 0
+    for (let i = 0; i < count; i++) result.push({ tags: [tag] })
+  })
+  return result
+})
 
 // 当前学科
 const currentSubject = ref('history')
@@ -248,9 +258,8 @@ const volumes = computed(() => {
 const loadData = async () => {
   isLoading.value = true
   try {
-    // volume-select 页面需要加载当前学科的所有册别数据以计算进度
-    // 但为了减少加载量，我们只加载已解锁的册别
-    const allQuestions = []
+    // 选册页只为显示关卡数与进度：每册只取几十~几百字节的章节计数索引，
+    // 不再把当前学科所有整册题库下载下来。
     const volumeIds = currentSubject.value === 'morality'
       ? ['morality7a', 'morality7b', 'morality8a', 'morality8b', 'morality9a', 'morality9b']
       : (currentSubject.value === 'biology'
@@ -261,16 +270,20 @@ const loadData = async () => {
             ? ['grade7a', 'grade7b', 'grade8a', 'grade8b']
             : ['grade7a', 'grade7b', 'grade8a', 'grade8b', 'grade9a', 'grade9b'])))
 
-    for (const volId of volumeIds) {
-      const data = await loadQuestionsByVolume(currentSubject.value, volId)
-      if (Array.isArray(data)) {
-        allQuestions.push(...data)
-      }
-    }
-    questions.value = allQuestions
+    const countsList = await Promise.all(
+      volumeIds.map(volId => loadVolumeChapterCounts(currentSubject.value, volId))
+    )
+    const merged = {}
+    countsList.forEach(counts => {
+      if (!counts || typeof counts !== 'object') return
+      Object.keys(counts).forEach(tag => {
+        merged[tag] = (merged[tag] || 0) + (counts[tag] || 0)
+      })
+    })
+    chapterCounts.value = merged
   } catch (e) {
-    console.error('Failed to load questions:', e)
-    questions.value = []
+    console.error('Failed to load chapter counts:', e)
+    chapterCounts.value = {}
   } finally {
     isLoading.value = false
   }

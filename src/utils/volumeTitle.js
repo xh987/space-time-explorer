@@ -3,6 +3,7 @@
  * 档位按该册满星数（关数 × 3）的比例划分，不对某一册写死具体星数。
  */
 import { getVolumeConfig } from './questionConfig'
+import { notifyLayerDirty } from './dataManager'
 
 export const TITLE_TIERS = [
   { name: '宗师', minRatio: 0.9 },
@@ -46,6 +47,8 @@ export function saveLastVolumeTitle(data) {
   try {
     uni.setStorageSync(LAST_VOLUME_KEY, JSON.stringify(data || {}))
   } catch (e) {}
+  // 顶层星星快照并入 user 层同步
+  notifyLayerDirty('user')
 }
 
 export function getLastVolumeTitle() {

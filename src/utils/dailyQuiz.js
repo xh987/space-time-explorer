@@ -3,6 +3,8 @@
  * 只记录抽题与连签状态，不写星级、不解锁关卡、不改答题统计。
  */
 
+import { notifyLayerDirty } from './dataManager'
+
 export const DAILY_QUIZ_KEY = 'ste_daily_quiz'
 export const DAILY_QUIZ_TOTAL = 10
 export const DAILY_QUIZ_MIX = [
@@ -47,6 +49,8 @@ function writeState(state) {
   try {
     uni.setStorageSync(DAILY_QUIZ_KEY, JSON.stringify(state))
   } catch (e) {}
+  // 每日一题状态并入 study 层同步
+  notifyLayerDirty('study')
   return state
 }
 

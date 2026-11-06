@@ -1,84 +1,26 @@
 /**
- * 题库加载与筛选工具模块 - uni-app 版本
- * 支持多学科：历史（七至九年级）+ 道德与法治（七至九年级）+ 地理（七至八年级）
- * 注意：本模块含全量题库数据（数 MB），仅答题链路页面（小程序分包）应引用；
- * 轻量配置请用 questionConfig.js。
+ * 题库加载与筛选题工具模块 - uni-app 版本
+ * 支持多学科：历史、道德与法治、地理（生物/化学数据保留但默认隐藏）
+ *
+ * 题库本体不再随主包内联：
+ * - H5：由 quizAssetLoader 按册下载 static/quiz/<id>.<hash>.json
+ * - 小程序：由 quizStaticData 静态导入（条件编译，仅小程序构建包含）
+ * 轻量配置仍从 questionConfig.js 转发。
  */
 
-// ===== 静态导入 JSON 数据（APP + H5 环境直接打包）=====
-// ===== 静态导入题库数据（JS 模块形式，全平台通用）=====
-import historyGrade7Complete from '../quizData/history-grade7-complete.js'
-import historyGrade7Lower from '../quizData/history-grade7-lower.js'
-import historyGrade8Upper from '../quizData/history-grade8-upper.js'
-import historyGrade8Lower from '../quizData/history-grade8-lower.js'
-import moralityGrade7Upper from '../quizData/morality-grade7-upper.js'
-import moralityGrade7Lower from '../quizData/morality-grade7-lower.js'
-import moralityGrade8Upper from '../quizData/morality-grade8-upper.js'
-import moralityGrade8Lower from '../quizData/morality-grade8-lower.js'
-import moralityGrade9Upper from '../quizData/morality-grade9-upper.js'
-import moralityGrade9Lower from '../quizData/morality-grade9-lower.js'
-import geographyGrade7Upper from '../quizData/geography-grade7-upper.js'
-import geographyGrade7Lower from '../quizData/geography-grade7-lower.js'
-import geographyGrade8Upper from '../quizData/geography-grade8-upper.js'
-import geographyGrade8Lower from '../quizData/geography-grade8-lower.js'
-import worldHistoryGrade9Upper from '../quizData/world-history-grade9-upper.js'
-import worldHistoryGrade9Lower from '../quizData/world-history-grade9-lower.js'
-import biologyGrade7Upper from '../quizData/biology-grade7-upper.js'
-import biologyGrade7Lower from '../quizData/biology-grade7-lower.js'
-import biologyGrade8Lower from '../quizData/biology-grade8-lower.js'
-import biologyGrade9Upper from '../quizData/biology-grade9-upper.js'
-import biologyGrade9Lower from '../quizData/biology-grade9-lower.js'
-import chemistryGrade7Lower from '../quizData/chemistry-grade7-lower.js'
-import chemistryGrade8Upper from '../quizData/chemistry-grade8-upper.js'
-import chemistryGrade8Lower from '../quizData/chemistry-grade8-lower.js'
-import chemistryGrade9Upper from '../quizData/chemistry-grade9-upper.js'
+import { getBookEntry, getSubjectVolumes, getBookAvailability } from './quizBooks'
 
-const jsonDataMap = {
-  history: {
-    grade7a: historyGrade7Complete,
-    grade7b: historyGrade7Lower,
-    grade8a: historyGrade8Upper,
-    grade8b: historyGrade8Lower,
-    grade9a: worldHistoryGrade9Upper,
-    grade9b: worldHistoryGrade9Lower
-  },
-  morality: {
-    morality7a: moralityGrade7Upper,
-    morality7b: moralityGrade7Lower,
-    morality8a: moralityGrade8Upper,
-    morality8b: moralityGrade8Lower,
-    morality9a: moralityGrade9Upper,
-    morality9b: moralityGrade9Lower
-  },
-  geography: {
-    grade7a: geographyGrade7Upper,
-    grade7b: geographyGrade7Lower,
-    grade8a: geographyGrade8Upper,
-    grade8b: geographyGrade8Lower
-  },
-  biology: {
-    grade7a: biologyGrade7Upper,
-    grade7b: biologyGrade7Lower,
-    grade8b: biologyGrade8Lower,
-    grade9a: biologyGrade9Upper,
-    grade9b: biologyGrade9Lower
-  },
-  chemistry: {
-    grade7b: chemistryGrade7Lower,
-    grade8a: chemistryGrade8Upper,
-    grade8b: chemistryGrade8Lower,
-    grade9a: chemistryGrade9Upper
-  }
-}
-
-
+// #ifdef H5
+import { loadBookAsset, loadBookIndex } from './quizAssetLoader'
+// #endif
+// #ifndef H5
+import { loadStaticBook } from './quizStaticData'
+// #endif
 
 // ===== 轻量配置转发（保持既有 import 路径兼容） =====
-// 配置与工具函数已拆至 questionConfig.js（主包），此处整桥接，
-// 答题链路页面继续从 questionLoader import 即可。
 export * from '../../utils/questionConfig'
 
-// 题库缓存（按册别缓存）
+// 题库缓存（按册别缓存内存数组）
 const questionCache = {
   history: {},
   morality: {},
@@ -87,12 +29,22 @@ const questionCache = {
   chemistry: {}
 }
 
+async function readBook(subjectId, volume) {
+  // #ifdef H5
+  return loadBookAsset(subjectId, volume)
+  // #endif
+  // #ifndef H5
+  const entry = getBookEntry(subjectId, volume)
+  return entry ? loadStaticBook(entry.id) : []
+  // #endif
+}
+
 // ==================== 按册别加载题库 ====================
 
 /**
  * 加载指定册别的题目
- * @param {string} subjectId - 学科ID: 'history' | 'morality'
- * @param {string} volume - 册别: 'grade7a' | 'grade7b' | 'grade8a' | 'grade8b' | 'morality7a' | 'morality7b'
+ * @param {string} subjectId - 学科ID: 'history' | 'morality' | 'geography'
+ * @param {string} volume - 册别: 'grade7a' | 'grade7b' | ...
  */
 export async function loadQuestionsByVolume(subjectId, volume) {
   const cacheKey = `${subjectId}_${volume}`
@@ -102,21 +54,7 @@ export async function loadQuestionsByVolume(subjectId, volume) {
   }
 
   try {
-    let data = []
-
-    const rawData = jsonDataMap[subjectId]?.[volume]
-
-    if (!rawData) {
-      console.warn(`[questionLoader] 未找到数据: ${subjectId}/${volume}`)
-      return []
-    }
-
-    // 处理数据格式（可能是数组或包含 default 属性的对象）
-    const raw = Array.isArray(rawData) ? rawData : (rawData.default || [])
-
-    // 题库 tags 已是全局连续编号（七下 21–40、八下 61–80、九上 81–101、九下 102–123），
-    // 与 chapterConfig/volumeConfig 一致，不再做任何二次偏移。
-    data = raw
+    const data = await readBook(subjectId, volume)
 
     if (!questionCache[subjectId]) {
       questionCache[subjectId] = {}
@@ -130,19 +68,42 @@ export async function loadQuestionsByVolume(subjectId, volume) {
 }
 
 /**
+ * 只取「章节标签 → 题数」的轻量统计，供选册页显示进度。
+ * H5 拉取每册几百字节的索引文件；小程序题库已静态打包，直接从内存统计，不产生网络请求。
+ * @returns {Promise<Object>} 形如 { '第1课': 12 }
+ */
+export async function loadVolumeChapterCounts(subjectId, volume) {
+  // #ifdef H5
+  return loadBookIndex(subjectId, volume)
+  // #endif
+  // #ifndef H5
+  const data = await loadQuestionsByVolume(subjectId, volume)
+  const counts = {}
+  if (Array.isArray(data)) {
+    data.forEach(q => {
+      if (!Array.isArray(q.tags)) return
+      q.tags.forEach(tag => {
+        if (typeof tag === 'string' && /^第\d+课$/.test(tag)) {
+          counts[tag] = (counts[tag] || 0) + 1
+        }
+      })
+    })
+  }
+  return counts
+  // #endif
+}
+
+/**
  * 判断册别内容状态，供页面呈现空态，避免用「题目数=0」误判为加载失败
  * @returns {'ready'|'empty'|'missing'} ready=有题；empty=数据为空；missing=未注册该册
  */
 export function getVolumeAvailability(subjectId, volume) {
-  const rawData = jsonDataMap[subjectId]?.[volume]
-  if (!rawData) return 'missing'
-  const raw = Array.isArray(rawData) ? rawData : (rawData.default || [])
-  return raw.length > 0 ? 'ready' : 'empty'
+  return getBookAvailability(subjectId, volume)
 }
 
 /**
  * 加载指定学科的全部题目（按需加载该学科已挂载的所有册别）
- * @param {string} subjectId - 学科ID: 'history' | 'morality' | 'geography' | 'biology' | 'chemistry'
+ * @param {string} subjectId - 'history' | 'morality' | 'geography' | 'biology' | 'chemistry'
  */
 export async function loadQuestionsBySubject(subjectId) {
   if (questionCache[subjectId] && questionCache[subjectId]._all) {
@@ -151,10 +112,10 @@ export async function loadQuestionsBySubject(subjectId) {
 
   try {
     let allQuestions = []
-    const volumes = Object.keys(jsonDataMap[subjectId] || {})
+    const volumes = getSubjectVolumes(subjectId)
 
-    for (const volume of volumes) {
-      const volumeQuestions = await loadQuestionsByVolume(subjectId, volume)
+    for (const item of volumes) {
+      const volumeQuestions = await loadQuestionsByVolume(subjectId, item.volume)
       allQuestions = allQuestions.concat(volumeQuestions)
     }
 
@@ -237,4 +198,3 @@ function shuffleArray(array) {
   }
   return arr
 }
-

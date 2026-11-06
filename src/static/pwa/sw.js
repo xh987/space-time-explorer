@@ -1,25 +1,35 @@
 /* 时空印记 PWA Service Worker
  *
- * 策略：
- * - 导航请求：网络优先（3.5s 超时），失败/超时回退已缓存的应用外壳 —— 在线拿最新版，离线可秒开
+ * 策略（v13）：
+ * - 导航请求：缓存优先。先用已缓存的应用外壳秒开，再在后台用 version.json 检查新版本；
+ *   版本变化时后台更新外壳，下一次打开生效。离线时 version.json 拉取失败，直接用缓存。
+ * - 分册题库 static/quiz/<id>.<hash>.json：缓存优先（文件名带内容哈希，可长期缓存）
+ * - 版本清单 version.json：联网取最新（2s 超时），失败回缓存清单；新清单会清理过期分册
  * - 同源静态资源（图标等）：缓存优先，后台静默更新
  * - 跨域请求（云服务 API）：完全不拦截，避免污染缓存或破坏鉴权
  *
- * 应用是 viteSingleFile 单文件产物，整个应用就是 /index.html，
- * 因此只需要缓存这一份外壳即可实现全站离线。
+ * version.json 由 scripts/attach-pwa.mjs 在构建时生成：
+ * version = index.html 的 sha256 前 12 位，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v10'
+const VERSION = 'v14'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
-const SHELL_URL = './'
-// 只预缓存小体积资源；应用外壳（3.5MB 单文件 HTML）由首次导航请求写入缓存，
-// 避免安装阶段把同一份 HTML 重复下载一遍。
+const SHELL_KEY = './'
+const SHELL_VERSION_KEY = './__shell_version'
+const SHARECODE = self.location.search || ''
+const SHELL_URL = './' + SHARECODE
+const VERSION_URL = './version.json' + SHARECODE
+// 分册清单缓存键固定为站点根 version.json，页面与预取都按这个键命中
+const MANIFEST_KEY = new URL('version.json', self.registration.scope).href
+// 只预缓存小体积资源；应用外壳由首次导航写入缓存，避免安装阶段重复下载整包 HTML。
 const PRECACHE_URLS = [
-  './manifest.webmanifest',
-  './static/pwa/icon-192.png',
-  './static/pwa/icon-512.png',
-  './static/pwa/apple-touch-icon.png'
+  './manifest.webmanifest' + SHARECODE,
+  './static/pwa/icon-192.png' + SHARECODE,
+  './static/pwa/icon-512.png' + SHARECODE,
+  './static/pwa/apple-touch-icon.png' + SHARECODE
 ]
+
+let updating = false
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -35,6 +45,8 @@ self.addEventListener('install', (event) => {
           }
         })
       )
+      // 顺手记录当前版本；失败也不影响安装
+      await storeVersion(cache)
       await self.skipWaiting()
     })()
   )
@@ -44,11 +56,49 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys()
-      await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      const newCache = await caches.open(CACHE_NAME)
+      // 升级时保留旧外壳，避免已装用户在新 SW 生效后重复下载整包
+      for (const key of keys.filter((k) => k !== CACHE_NAME)) {
+        try {
+          const oldCache = await caches.open(key)
+          const shell = await oldCache.match(SHELL_KEY)
+          if (shell && !(await newCache.match(SHELL_KEY))) await newCache.put(SHELL_KEY, shell.clone())
+          const ver = await oldCache.match(SHELL_VERSION_KEY)
+          if (ver && !(await newCache.match(SHELL_VERSION_KEY))) await newCache.put(SHELL_VERSION_KEY, ver.clone())
+          const manifest = await oldCache.match(MANIFEST_KEY)
+          if (manifest && !(await newCache.match(MANIFEST_KEY))) await newCache.put(MANIFEST_KEY, manifest.clone())
+          // 已下载过的册跟着升级，避免升级后已预取的册失效
+          for (const req of await oldCache.keys()) {
+            if (req.url.indexOf('/static/quiz/') === -1) continue
+            const hit = await oldCache.match(req)
+            if (hit && !(await newCache.match(req))) await newCache.put(req, hit.clone())
+          }
+        } catch (e) {
+          /* 旧缓存读取失败不影响激活 */
+        }
+        await caches.delete(key)
+      }
       await self.clients.claim()
+      await warmShellCache()
     })()
   )
 })
+
+// 首次访问时导航发生在 SW 接管之前，外壳还没有进缓存；延迟补一份，
+// 保证「第一次正常访问 + 已预取本册」之后断网也能打开应用。
+async function warmShellCache() {
+  if (self.navigator && self.navigator.onLine === false) return
+  const cache = await caches.open(CACHE_NAME)
+  if (await cache.match(SHELL_KEY, { ignoreSearch: true })) return
+  await new Promise((resolve) => setTimeout(resolve, 6000))
+  if (self.navigator && self.navigator.onLine === false) return
+  try {
+    const res = await fetch(SHELL_URL, { cache: 'force-cache' })
+    if (res && res.ok) await cache.put(SHELL_KEY, res.clone())
+  } catch (e) {
+    /* 补缓存失败不影响正常使用，下次导航仍会尝试 */
+  }
+}
 
 self.addEventListener('fetch', (event) => {
   const req = event.request
@@ -65,7 +115,19 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return
 
   if (req.mode === 'navigate') {
-    event.respondWith(networkFirst(req))
+    event.respondWith(handleNavigate(event))
+    return
+  }
+
+  // 版本清单：联网时取最新（2s 超时），失败回缓存清单，保证离线也能按册加载
+  if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/static/quiz/manifest.json')) {
+    event.respondWith(handleManifest(req))
+    return
+  }
+
+  // 分册题库：文件名带内容哈希，可永久缓存
+  if (url.pathname.indexOf('/static/quiz/') !== -1) {
+    event.respondWith(cacheFirst(req))
     return
   }
 
@@ -77,10 +139,139 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(staleWhileRevalidate(req))
 })
 
-function fetchWithTimeout(req, ms) {
+async function handleNavigate(event) {
+  const cache = await caches.open(CACHE_NAME)
+  // 忽略 ?sharecode= 等查询参数：同一份外壳可服务所有带参数的导航链接，离线才能秒开
+  const cached = await cache.match(SHELL_KEY, { ignoreSearch: true })
+  if (cached) {
+    // 先返回缓存，后台检查版本；下载不阻塞首屏
+    event.waitUntil(checkForUpdate(cache))
+    return cached
+  }
+
+  try {
+    const res = await fetch(event.request, { cache: 'no-cache' })
+    if (res && res.ok) {
+      const put = cache.put(SHELL_KEY, res.clone()).catch(() => {})
+      event.waitUntil(Promise.all([put, storeVersion(cache)]))
+    }
+    return res
+  } catch (e) {
+    return offlinePage()
+  }
+}
+
+async function checkForUpdate(cache) {
+  if (updating) return
+  updating = true
+  try {
+    const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
+    if (!res || !res.ok) return
+    const text = await res.text()
+    const remote = parseVersion(text)
+    if (!remote) return
+    // 清单同步缓存一份，离线时按册加载仍能拿到文件名
+    await cache.put(MANIFEST_KEY, manifestResponse(text))
+    const localRes = await cache.match(SHELL_VERSION_KEY)
+    const local = localRes ? (await localRes.text()).trim() : ''
+    if (local === remote) {
+      await pruneQuizAssets(cache, text)
+      return
+    }
+
+    const shell = await fetch(SHELL_URL, { cache: 'no-cache' })
+    if (shell && shell.ok) {
+      await cache.put(SHELL_KEY, shell.clone())
+      await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
+    }
+    await pruneQuizAssets(cache, text)
+  } catch (e) {
+    /* 离线或网络失败：继续用缓存外壳 */
+  } finally {
+    updating = false
+  }
+}
+
+async function storeVersion(cache) {
+  try {
+    const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
+    if (!res || !res.ok) return
+    const text = await res.text()
+    const v = parseVersion(text)
+    if (v) await cache.put(SHELL_VERSION_KEY, versionResponse(v))
+    await cache.put(MANIFEST_KEY, manifestResponse(text))
+  } catch (e) {
+    /* 忽略：下次导航再补 */
+  }
+}
+
+async function handleManifest(req) {
+  const cache = await caches.open(CACHE_NAME)
+  const cached = await cache.match(MANIFEST_KEY)
+  // 已知离线：直接用缓存清单，避免每次白等超时
+  if (self.navigator && self.navigator.onLine === false) {
+    return cached || new Response('{}', { status: 504, headers: { 'Content-Type': 'application/json' } })
+  }
+  try {
+    const res = await fetchWithTimeout(MANIFEST_KEY, 2000, { cache: 'no-store' })
+    if (res && res.ok) {
+      await cache.put(MANIFEST_KEY, res.clone())
+      return res
+    }
+  } catch (e) {
+    /* 网络失败，回缓存 */
+  }
+  return cached || new Response('{}', { status: 504, headers: { 'Content-Type': 'application/json' } })
+}
+
+function parseVersion(text) {
+  const raw = (text || '').trim()
+  if (!raw) return ''
+  try {
+    const obj = JSON.parse(raw)
+    if (obj && typeof obj.version === 'string') return obj.version.trim()
+  } catch (e) {
+    /* 旧版纯文本版本号 */
+  }
+  return raw
+}
+
+function manifestResponse(text) {
+  return new Response(text, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
+}
+
+// 新清单生效后删除已不再引用的旧分册（文件名带哈希，URL 变化即为过期）
+async function pruneQuizAssets(cache, manifestText) {
+  try {
+    const data = JSON.parse(manifestText)
+    const keep = new Set()
+    const books = (data && data.books) || {}
+    for (const key of Object.keys(books)) {
+      if (books[key] && books[key].f) keep.add(books[key].f)
+    }
+    if (!keep.size) return
+    for (const req of await cache.keys()) {
+      if (req.url.indexOf('/static/quiz/') === -1) continue
+      const base = req.url.split('?')[0].split('/').pop()
+      if (!keep.has(base)) await cache.delete(req)
+    }
+  } catch (e) {
+    /* 清单异常时不动缓存 */
+  }
+}
+
+function versionResponse(v) {
+  return new Response(v, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+}
+
+function fetchWithTimeout(url, ms, options) {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('timeout')), ms)
-    fetch(req)
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => {
+      ctrl.abort()
+      reject(new Error('timeout'))
+    }, ms)
+    fetch(url, { ...(options || {}), signal: ctrl.signal })
       .then((res) => {
         clearTimeout(timer)
         resolve(res)
@@ -90,25 +281,6 @@ function fetchWithTimeout(req, ms) {
         reject(err)
       })
   })
-}
-
-async function networkFirst(req) {
-  const cache = await caches.open(CACHE_NAME)
-  try {
-    const res = await fetchWithTimeout(req, 3500)
-    if (res && res.ok) {
-      // 统一以 shell 键缓存，避免 ?sharecode= 之类查询参数产生多份副本
-      cache.put(SHELL_URL, res.clone()).catch(() => {})
-    }
-    return res
-  } catch (e) {
-    const cached = await cache.match(SHELL_URL)
-    if (cached) return cached
-    return new Response(
-      '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时空印记</title><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#0B1220;color:#E8EEF9;font-family:-apple-system,sans-serif"><div style="text-align:center"><div style="font-size:48px">📡</div><p>当前离线，请连接网络后重试</p></div></body>',
-      { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-    )
-  }
 }
 
 async function cacheFirst(req) {
@@ -136,4 +308,11 @@ async function staleWhileRevalidate(req) {
   if (hit) return hit
   const res = await network
   return res || new Response('', { status: 504, statusText: 'Offline' })
+}
+
+function offlinePage() {
+  return new Response(
+    '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时空印记</title><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#0B1220;color:#E8EEF9;font-family:-apple-system,sans-serif"><div style="text-align:center"><div style="font-size:48px">📡</div><p>当前离线，请连接网络后重试</p></div></body>',
+    { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+  )
 }

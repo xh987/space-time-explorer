@@ -12,6 +12,7 @@ import { calculateScore } from '../utils/scoreUtils'
 import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey } from '../utils/dailyQuiz'
+import { normalizeSprintBest } from '../utils/sprintQuiz'
 
 // 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
 const DEFAULT_UNLOCKED_LEVELS = [
@@ -82,6 +83,8 @@ export const useGameStore = defineStore('game', {
       bookLastCheckInDate: saved.bookLastCheckInDate || null,
       bookPlans: saved.bookPlans || {},
       bookStudySession: saved.bookStudySession || {},
+      // 抢答赛最佳成绩：老存档缺省为全 0，写入游戏层随云同步
+      sprintBest: normalizeSprintBest(saved.sprintBest),
 
       // 调试模式
       isDebugMode: saved.isDebugMode || false,
@@ -674,6 +677,7 @@ export const useGameStore = defineStore('game', {
         bookLastCheckInDate: this.bookLastCheckInDate,
         bookPlans: this.bookPlans,
         bookStudySession: this.bookStudySession,
+        sprintBest: this.sprintBest,
         isDebugMode: this.isDebugMode,
         debugDateOffset: this.debugDateOffset
       })
@@ -710,6 +714,7 @@ export const useGameStore = defineStore('game', {
         bookLastCheckInDate: saved.bookLastCheckInDate || null,
         bookPlans: saved.bookPlans || {},
         bookStudySession: saved.bookStudySession || {},
+        sprintBest: normalizeSprintBest(saved.sprintBest),
         isDebugMode: saved.isDebugMode || false,
         debugDateOffset: saved.debugDateOffset || 0
       }

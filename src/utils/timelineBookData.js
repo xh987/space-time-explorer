@@ -5,7 +5,7 @@
  * 八上 timelineDataGrade8Upper.js、八下 timelineDataGrade8Lower.js、
  * 九上/九下 timelineDataGrade9.js）与已有插图
  * （static/geo-map/history-timeline/）按课号对齐，
- * 并给出每课真实第 1 关 levelId。不新增图片。
+ * 并给出每课真实第 1 关 levelId。
  */
 
 import { timelineEvents } from './timelineData'
@@ -15,32 +15,55 @@ import { timelineDataGrade9 } from './timelineDataGrade9'
 import { historyChapterNames } from './chapterConfig'
 import { buildLevelId } from './levelUtils'
 
-// 六册已存在的插图文件（每课 1 张，共 81 张）
+// 六册插图文件（每课 1 张，共 123 张）
 const TIMELINE_IMAGE_FILES = {
+  1: 'hist-7a-01-01_yuanmou.png',
+  2: 'hist-7a-02-01_nongye.png',
+  3: 'hist-7a-03-01_yanhuang.png',
   4: 'hist-7a-04-01_xiazhou.png',
+  5: 'hist-7a-05-01_chunqiu.png',
   6: 'hist-7a-06-01_zhanguo.png',
+  7: 'hist-7a-07-01_baijia.png',
+  8: 'hist-7a-08-01_shangzhou.png',
   9: 'hist-7a-09-01_qintongyi.png',
   10: 'hist-7a-10-01_qinmo.png',
+  11: 'hist-7a-11-01_xihan.png',
+  12: 'hist-7a-12-01_datongyi.png',
   13: 'hist-7a-13-01_donghan.png',
   14: 'hist-7a-14-01_sichou.png',
+  15: 'hist-7a-15-01_qinhanwenhua.png',
   16: 'hist-7a-16-01_sanguo.png',
   17: 'hist-7a-17-01_xijin.png',
   18: 'hist-7a-18-01_dongjin.png',
   19: 'hist-7a-19-01_beiwei.png',
+  20: 'hist-7a-20-01_nanbeichao.png',
   21: 'hist-7b-21-01_sui.png',
   22: 'hist-7b-22-01_zhenguan.png',
+  23: 'hist-7b-23-01_kaiyuan.png',
   24: 'hist-7b-24-01_anshi.png',
   25: 'hist-7b-25-01_minzu.png',
+  26: 'hist-7b-26-01_zhongwai.png',
+  27: 'hist-7b-27-01_suitang.png',
+  28: 'hist-7b-28-01_beisong.png',
   29: 'hist-7b-29-01_liaosong.png',
   30: 'hist-7b-30-01_yuan.png',
+  31: 'hist-7b-31-01_songjingji.png',
+  32: 'hist-7b-32-01_songkeji.png',
+  33: 'hist-7b-33-01_songwaijiao.png',
   34: 'hist-7b-34-01_ming.png',
   35: 'hist-7b-35-01_mingwai.png',
   36: 'hist-7b-36-01_mingqing.png',
   37: 'hist-7b-37-01_bianjiang.png',
+  38: 'hist-7b-38-01_junjichu.png',
+  39: 'hist-7b-39-01_qingjingji.png',
+  40: 'hist-7b-40-01_mingqingwen.png',
   41: 'hist-8a-41-01_yapian.png',
   42: 'hist-8a-42-01_yapian2.png',
   43: 'hist-8a-43-01_taiping.png',
   44: 'hist-8a-44-01_yangwu.png',
+  45: 'hist-8a-45-01_jiawu.png',
+  46: 'hist-8a-46-01_wuxu.png',
+  47: 'hist-8a-47-01_yihetuan.png',
   48: 'hist-8a-48-01_sunzhongshan.png',
   49: 'hist-8a-49-01_xinhai.png',
   50: 'hist-8a-50-01_minguo.png',
@@ -74,6 +97,20 @@ const TIMELINE_IMAGE_FILES = {
   78: 'hist-8b-78-01_wenti.png',
   79: 'hist-8b-79-01_shenghuo.png',
   80: 'hist-8b-80-01_weilai.png',
+  81: 'hist-9a-81-01_egypt.png',
+  82: 'hist-9a-82-01_lianghe.png',
+  83: 'hist-9a-83-01_india.png',
+  84: 'hist-9a-84-01_greece.png',
+  85: 'hist-9a-85-01_rome.png',
+  86: 'hist-9a-86-01_greekroman.png',
+  87: 'hist-9a-87-01_frank.png',
+  88: 'hist-9a-88-01_manor.png',
+  89: 'hist-9a-89-01_medcity.png',
+  90: 'hist-9a-90-01_byzantium.png',
+  91: 'hist-9a-91-01_japan.png',
+  92: 'hist-9a-92-01_arab.png',
+  93: 'hist-9a-93-01_westeurope.png',
+  94: 'hist-9a-94-01_renaissance.png',
   95: 'hist-9a-95-01_xinhanglu.png',
   96: 'hist-9a-96-01_zhibo.png',
   97: 'hist-9a-97-01_uk.png',
@@ -82,8 +119,12 @@ const TIMELINE_IMAGE_FILES = {
   100: 'hist-9a-100-01_gongye.png',
   101: 'hist-9a-101-01_marx.png',
   102: 'hist-9b-102-01_fankang.png',
+  103: 'hist-9b-103-01_russia.png',
   104: 'hist-9b-104-01_neizhan.png',
   105: 'hist-9b-105-01_mingzhi.png',
+  106: 'hist-9b-106-01_dianqi.png',
+  107: 'hist-9b-107-01_gongyehua.png',
+  108: 'hist-9b-108-01_science.png',
   109: 'hist-9b-109-01_yizhan.png',
   110: 'hist-9b-110-01_shiyue.png',
   111: 'hist-9b-111-01_fanersai.png',
@@ -97,7 +138,8 @@ const TIMELINE_IMAGE_FILES = {
   119: 'hist-9b-119-01_shehui.png',
   120: 'hist-9b-120-01_afroasia.png',
   121: 'hist-9b-121-01_un_wto.png',
-  122: 'hist-9b-122-01_shijie.png'
+  122: 'hist-9b-122-01_shijie.png',
+  123: 'hist-9b-123-01_modern.png'
 }
 
 // 六册事件数据合并：第 1-80 课沿用既有数据，81-123 由九年级数据补齐

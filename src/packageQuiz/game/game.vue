@@ -956,6 +956,7 @@ onUnload(() => {
 .diff-1 { background: $c-success-bg; color: $c-success-text; }
 .diff-2 { background: $c-warning-bg; color: $c-warning-text; }
 .diff-3 { background: $c-error-bg; color: $c-error-text; }
+.diff-4 { background: $c-boss-bg; color: $c-boss; }
 .question-content { font-size: $fs-20; font-weight: bold; color: $c-gray-900; line-height: 1.6; margin-bottom: $sp-24; }
 .question-figure { margin-bottom: $sp-24; text-align: center; }
 .question-image {

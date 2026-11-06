@@ -1,0 +1,616 @@
+/**
+ * layerMerge.js — 同步层三方合并（base / local / remote）
+ *
+ * 背景：云同步原来是「整层 LWW」，用设备本地时钟比较，两端时间不准会互相覆盖；
+ * 两个标签页各自整层写回时，后写的也会覆盖先写的。这里改为：
+ *   - 每次成功同步后记录一份 base（上次云端确认过的内容）；
+ *   - 冲突时按内容做三方合并：merged = local + remote - base（按字段类型分别处理）；
+ *   - 版本号 rev 存在密文内（云端表没有 rev 列，见 cloudSync 注释），不依赖设备时钟。
+ *
+ * 合并规则按数据类型区分：
+ *   - 计数类（答题数、经验、金币、错题次数）：三方差值相加，兼容「花掉金币」这类减少；
+ *   - 单调集合（解锁关卡、已掌握题目、签到日期）：取并集；
+ *   - 星级/最佳成绩：取最优；
+ *   - 同 id 列表（答题历史、错题、词书记录）：按 id 合并，删除优先避免错题复活；
+ *   - 其余标量：本地相对 base 有改动就取本地，否则取远端。
+ */
+
+import { normalizeSprintBest } from './sprintQuiz'
+
+export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
+
+export const DEFAULT_DAILY_QUIZ = {
+  date: '',
+  questionIds: [],
+  answeredCount: 0,
+  correctCount: 0,
+  completed: false,
+  lastCompletedDate: null,
+  streakDays: 0,
+  longestStreak: 0,
+  completedDays: 0
+}
+
+export const DEFAULT_APP_META = {
+  dataVersion: 4,
+  createdAt: 0,
+  lastBackupAt: null,
+  bookVersions: {},
+  appVersion: '1.3.7'
+}
+
+export const DEFAULT_LAST_VOLUME = {
+  subject: 'history',
+  volume: 'upper',
+  label: '',
+  title: '入门',
+  stars: 0,
+  maxStars: 0
+}
+
+// ==================== 基础工具 ====================
+
+function isPlainObject(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value)
+}
+
+function toObject(value) {
+  return isPlainObject(value) ? value : {}
+}
+
+function toArray(value) {
+  return Array.isArray(value) ? value : []
+}
+
+function toNum(value, fallback = 0) {
+  const n = Number(value)
+  return Number.isFinite(n) ? n : fallback
+}
+
+// 稳定序列化：对象键排序，确保同一内容得到同一字符串（用于相等判断与哈希）
+function canonical(value) {
+  if (value === undefined || value === null) return 'null'
+  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']'
+  if (typeof value === 'object') {
+    return '{' + Object.keys(value).sort().map((k) => JSON.stringify(k) + ':' + canonical(value[k])).join(',') + '}'
+  }
+  return JSON.stringify(value)
+}
+
+export function deepEqual(a, b) {
+  return canonical(a) === canonical(b)
+}
+
+export function contentHash(value) {
+  const str = canonical(value)
+  let h = 2166136261
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return (h >>> 0).toString(16)
+}
+
+// 计数：base 缺失时退化为取大，避免把两端相同的存量当成两份相加
+function counter(base, local, remote) {
+  if (base === undefined || base === null) return Math.max(toNum(local), toNum(remote))
+  return Math.max(0, toNum(local) + toNum(remote) - toNum(base))
+}
+
+function maxNum(...values) {
+  return values.reduce((max, v) => Math.max(max, toNum(v)), 0)
+}
+
+function minPositive(...values) {
+  const positives = values.map((v) => toNum(v)).filter((v) => v > 0)
+  return positives.length ? Math.min(...positives) : 0
+}
+
+function pickLaterDate(...values) {
+  const list = values.filter((v) => typeof v === 'string' && v)
+  return list.length ? list.sort().pop() : null
+}
+
+function pickEarlierDate(...values) {
+  const list = values.filter((v) => typeof v === 'string' && v)
+  return list.length ? list.sort()[0] : null
+}
+
+// 本地相对 base 有改动就取本地，否则取远端
+function pickChanged(base, local, remote) {
+  return deepEqual(local, base) ? remote : local
+}
+
+function unionList(...lists) {
+  const out = []
+  const seen = new Set()
+  lists.forEach((list) => {
+    toArray(list).forEach((item) => {
+      const key = typeof item === 'string' ? item : canonical(item)
+      if (seen.has(key)) return
+      seen.add(key)
+      out.push(item)
+    })
+  })
+  return out
+}
+
+function mergeObjectMap(base, local, remote, mergeItem, options = {}) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const keys = new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])
+  const out = {}
+  keys.forEach((key) => {
+    const bv = b[key]
+    const lv = l[key]
+    const rv = r[key]
+    if (lv === undefined && rv === undefined) return
+    if (lv === undefined) {
+      // 本地删除：远端没变就按删除；变了则保留远端
+      if (rv === undefined) return
+      if (options.deletionWins) return
+      if (deepEqual(rv, bv)) return
+      out[key] = rv
+      return
+    }
+    if (rv === undefined) {
+      if (options.deletionWins) return
+      if (deepEqual(lv, bv)) return
+      out[key] = lv
+      return
+    }
+    out[key] = mergeItem(bv, lv, rv)
+  })
+  return out
+}
+
+function mergeListById(base, local, remote, mergeItem, options = {}) {
+  const idOf = options.idOf || ((item, index) => (item && (item.id || item.pointId)) || String(index))
+  const toMap = (list) => {
+    const map = new Map()
+    toArray(list).forEach((item, index) => {
+      if (!item) return
+      const id = idOf(item, index)
+      if (!id) return
+      map.set(id, item)
+    })
+    return map
+  }
+  const b = toMap(base)
+  const l = toMap(local)
+  const r = toMap(remote)
+  const ids = new Set([...b.keys(), ...l.keys(), ...r.keys()])
+  const out = []
+  ids.forEach((id) => {
+    const bv = b.get(id)
+    const lv = l.get(id)
+    const rv = r.get(id)
+    if (!lv && !rv) return
+    if (!lv) {
+      if (!rv) return
+      if (options.deletionWins) return
+      if (deepEqual(rv, bv)) return
+      out.push(rv)
+      return
+    }
+    if (!rv) {
+      if (options.deletionWins) return
+      if (deepEqual(lv, bv)) return
+      out.push(lv)
+      return
+    }
+    out.push(mergeItem(bv, lv, rv))
+  })
+  return options.sort ? out.sort(options.sort) : out
+}
+
+// ==================== 各字段默认值（老存档就地补全） ====================
+
+export function normalizeDailyQuiz(value) {
+  const v = toObject(value)
+  return {
+    date: typeof v.date === 'string' ? v.date : DEFAULT_DAILY_QUIZ.date,
+    questionIds: toArray(v.questionIds).slice(),
+    answeredCount: toNum(v.answeredCount),
+    correctCount: toNum(v.correctCount),
+    completed: !!v.completed,
+    lastCompletedDate: typeof v.lastCompletedDate === 'string' ? v.lastCompletedDate : null,
+    streakDays: toNum(v.streakDays),
+    longestStreak: toNum(v.longestStreak),
+    completedDays: toNum(v.completedDays)
+  }
+}
+
+export function normalizeStoryCloses(value) {
+  const v = toObject(value)
+  const out = {}
+  Object.keys(v).forEach((key) => {
+    if (v[key]) out[key] = true
+  })
+  return out
+}
+
+export function normalizeAppMeta(value) {
+  const v = toObject(value)
+  return {
+    dataVersion: toNum(v.dataVersion, DEFAULT_APP_META.dataVersion),
+    createdAt: toNum(v.createdAt),
+    lastBackupAt: toNum(v.lastBackupAt) || null,
+    bookVersions: toObject(v.bookVersions),
+    appVersion: typeof v.appVersion === 'string' ? v.appVersion : DEFAULT_APP_META.appVersion
+  }
+}
+
+export function normalizeLastVolume(value) {
+  const v = toObject(value)
+  return {
+    subject: typeof v.subject === 'string' ? v.subject : DEFAULT_LAST_VOLUME.subject,
+    volume: typeof v.volume === 'string' ? v.volume : DEFAULT_LAST_VOLUME.volume,
+    label: typeof v.label === 'string' ? v.label : DEFAULT_LAST_VOLUME.label,
+    title: typeof v.title === 'string' ? v.title : DEFAULT_LAST_VOLUME.title,
+    stars: toNum(v.stars),
+    maxStars: toNum(v.maxStars)
+  }
+}
+
+/**
+ * 按层补齐新增字段默认值：老数据没有这些字段时补默认值，不报错、不清空已有字段。
+ */
+export function normalizeLayerPayload(layer, payload) {
+  const data = toObject(payload)
+  if (layer === 'game') {
+    data.sprintBest = normalizeSprintBest(data.sprintBest)
+  }
+  if (layer === 'study') {
+    data.dailyQuiz = normalizeDailyQuiz(data.dailyQuiz)
+    data.storyCloses = normalizeStoryCloses(data.storyCloses)
+  }
+  if (layer === 'settings') {
+    data.meta = normalizeAppMeta(data.meta)
+  }
+  if (layer === 'user') {
+    data.lastVolume = normalizeLastVolume(data.lastVolume)
+  }
+  return data
+}
+
+// ==================== 字段级合并 ====================
+
+function mergeLevelProgress(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const lastPlayed = maxNum(b.lastPlayed, l.lastPlayed, r.lastPlayed)
+  const latest = toNum(l.lastPlayed) >= toNum(r.lastPlayed) ? l : r
+  return {
+    ...b,
+    ...r,
+    ...l,
+    stars: maxNum(b.stars, l.stars, r.stars),
+    bestScore: maxNum(b.bestScore, l.bestScore, r.bestScore),
+    completed: !!(b.completed || l.completed || r.completed),
+    completedAt: pickEarlierDate(b.completedAt, l.completedAt, r.completedAt),
+    lastPlayed,
+    // 续答位置跟随最近一次游玩的一端
+    currentIndex: latest.currentIndex !== undefined ? latest.currentIndex : (l.currentIndex !== undefined ? l.currentIndex : r.currentIndex)
+  }
+}
+
+function mergeQuestionStat(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  return {
+    count: counter(b.count, l.count, r.count),
+    correct: counter(b.correct, l.correct, r.correct),
+    lastAnswered: maxNum(b.lastAnswered, l.lastAnswered, r.lastAnswered)
+  }
+}
+
+function mergeAnswerRecord(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const newer = toNum(l.timestamp) >= toNum(r.timestamp) ? l : r
+  return { ...b, ...r, ...newer }
+}
+
+function mergeWrongQuestion(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const newer = toNum(l.lastWrongTime) >= toNum(r.lastWrongTime) ? l : r
+  return {
+    ...b,
+    ...r,
+    ...newer,
+    wrongCount: maxNum(b.wrongCount, l.wrongCount, r.wrongCount),
+    lastWrongTime: maxNum(b.lastWrongTime, l.lastWrongTime, r.lastWrongTime),
+    lastCorrectTime: maxNum(b.lastCorrectTime, l.lastCorrectTime, r.lastCorrectTime)
+  }
+}
+
+function mergeBookStudyRecord(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const newer = toNum(l.lastReviewDate) >= toNum(r.lastReviewDate) ? l : r
+  return {
+    ...b,
+    ...r,
+    ...newer,
+    reviewCount: counter(b.reviewCount, l.reviewCount, r.reviewCount),
+    correctCount: counter(b.correctCount, l.correctCount, r.correctCount),
+    wrongCount: counter(b.wrongCount, l.wrongCount, r.wrongCount)
+  }
+}
+
+function mergeMistakeRecord(base, local, remote) {
+  const l = toObject(local)
+  const r = toObject(remote)
+  return toNum(l.timestamp) >= toNum(r.timestamp) ? { ...l } : { ...r }
+}
+
+function mergeBookPlan(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const todayDate = pickLaterDate(b.todayDate, l.todayDate, r.todayDate)
+  const latest = toNum(l.updatedAt) >= toNum(r.updatedAt) ? l : r
+  return {
+    ...b,
+    ...r,
+    ...l,
+    learnedWords: counter(b.learnedWords, l.learnedWords, r.learnedWords),
+    todayDate,
+    // 当日计数跨天没有可比性，同一天取较大值
+    todayNewCompleted: maxNum(l.todayNewCompleted, r.todayNewCompleted),
+    todayReviewCompleted: maxNum(l.todayReviewCompleted, r.todayReviewCompleted),
+    todayCompleted: maxNum(l.todayCompleted, r.todayCompleted),
+    todayNewPoints: unionList(b.todayNewPoints, l.todayNewPoints, r.todayNewPoints),
+    updatedAt: maxNum(b.updatedAt, l.updatedAt, r.updatedAt),
+    contentVersion: latest.contentVersion || l.contentVersion || r.contentVersion || b.contentVersion
+  }
+}
+
+function mergeSession(base, local, remote) {
+  const l = toObject(local)
+  const r = toObject(remote)
+  return toNum(l.timestamp || l.updatedAt) >= toNum(r.timestamp || r.updatedAt) ? { ...l } : { ...r }
+}
+
+function mergeSprintBest(base, local, remote) {
+  const b = normalizeSprintBest(base)
+  const l = normalizeSprintBest(local)
+  const r = normalizeSprintBest(remote)
+  return {
+    bestCorrect: maxNum(b.bestCorrect, l.bestCorrect, r.bestCorrect),
+    bestCombo: maxNum(b.bestCombo, l.bestCombo, r.bestCombo),
+    bestTime: minPositive(b.bestTime, l.bestTime, r.bestTime)
+  }
+}
+
+function mergeDailyQuiz(base, local, remote) {
+  const b = normalizeDailyQuiz(base)
+  const l = normalizeDailyQuiz(local)
+  const r = normalizeDailyQuiz(remote)
+  const latestDate = pickLaterDate(b.date, l.date, r.date)
+  const cumulative = {
+    lastCompletedDate: pickLaterDate(b.lastCompletedDate, l.lastCompletedDate, r.lastCompletedDate),
+    streakDays: maxNum(b.streakDays, l.streakDays, r.streakDays),
+    longestStreak: maxNum(b.longestStreak, l.longestStreak, r.longestStreak),
+    completedDays: maxNum(b.completedDays, l.completedDays, r.completedDays)
+  }
+  if (!latestDate) {
+    return { ...DEFAULT_DAILY_QUIZ, ...cumulative }
+  }
+  // 只合并「最新一天」的做题状态；早于该日期的当天状态已过期，不参与
+  const sameDay = [l, r].filter((v) => v.date === latestDate)
+  if (sameDay.length === 1) {
+    const only = sameDay[0]
+    return {
+      date: latestDate,
+      questionIds: only.questionIds.slice(),
+      answeredCount: only.answeredCount,
+      correctCount: only.correctCount,
+      completed: only.completed,
+      ...cumulative
+    }
+  }
+  return {
+    date: latestDate,
+    questionIds: unionList(sameDay[0].questionIds, sameDay[1].questionIds),
+    answeredCount: Math.max(sameDay[0].answeredCount, sameDay[1].answeredCount),
+    correctCount: Math.max(sameDay[0].correctCount, sameDay[1].correctCount),
+    completed: sameDay[0].completed || sameDay[1].completed,
+    ...cumulative
+  }
+}
+
+function mergeAppMeta(base, local, remote) {
+  const b = normalizeAppMeta(base)
+  const l = normalizeAppMeta(local)
+  const r = normalizeAppMeta(remote)
+  return {
+    dataVersion: Math.max(b.dataVersion, l.dataVersion, r.dataVersion),
+    createdAt: pickEarlierDate(
+      b.createdAt ? String(b.createdAt) : null,
+      l.createdAt ? String(l.createdAt) : null,
+      r.createdAt ? String(r.createdAt) : null
+    ) ? Number(pickEarlierDate(
+      b.createdAt ? String(b.createdAt) : null,
+      l.createdAt ? String(l.createdAt) : null,
+      r.createdAt ? String(r.createdAt) : null
+    )) : 0,
+    lastBackupAt: maxNum(b.lastBackupAt, l.lastBackupAt, r.lastBackupAt) || null,
+    bookVersions: { ...b.bookVersions, ...r.bookVersions, ...l.bookVersions },
+    appVersion: pickChanged(b.appVersion, l.appVersion, r.appVersion)
+  }
+}
+
+function mergeLastVolume(base, local, remote) {
+  const b = normalizeLastVolume(base)
+  const l = normalizeLastVolume(local)
+  const r = normalizeLastVolume(remote)
+  const winner = l.stars >= r.stars ? l : r
+  return {
+    subject: winner.subject || b.subject,
+    volume: winner.volume || b.volume,
+    label: winner.label || b.label,
+    title: winner.title || b.title,
+    stars: maxNum(b.stars, l.stars, r.stars),
+    maxStars: maxNum(b.maxStars, l.maxStars, r.maxStars)
+  }
+}
+
+// ==================== 分层合并入口 ====================
+
+const SETTINGS_KEYS = [
+  'questionCount', 'difficulty', 'questionType', 'useAdaptive',
+  'dailyNewWords', 'dailyReviewWords', 'autoPlayAudio',
+  'theme', 'fontSize', 'showAnimation', 'reminderEnabled', 'reminderTime'
+]
+
+function mergeUser(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  return {
+    ...b,
+    ...r,
+    ...l,
+    userId: pickChanged(b.userId, l.userId, r.userId),
+    nickname: pickChanged(b.nickname, l.nickname, r.nickname),
+    avatar: pickChanged(b.avatar, l.avatar, r.avatar),
+    createdAt: toNum(pickEarlierDate(
+      b.createdAt ? String(b.createdAt) : null,
+      l.createdAt ? String(l.createdAt) : null,
+      r.createdAt ? String(r.createdAt) : null
+    ), toNum(l.createdAt)),
+    level: maxNum(b.level, l.level, r.level),
+    exp: counter(b.exp, l.exp, r.exp),
+    coins: counter(b.coins, l.coins, r.coins),
+    totalAnswered: counter(b.totalAnswered, l.totalAnswered, r.totalAnswered),
+    totalCorrect: counter(b.totalCorrect, l.totalCorrect, r.totalCorrect),
+    studyDays: maxNum(b.studyDays, l.studyDays, r.studyDays),
+    lastStudyDate: pickLaterDate(b.lastStudyDate, l.lastStudyDate, r.lastStudyDate),
+    lastVolume: mergeLastVolume(b.lastVolume, l.lastVolume, r.lastVolume)
+  }
+}
+
+function mergeGame(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const merged = {
+    ...b,
+    ...r,
+    ...l,
+    achievements: unionList(b.achievements, l.achievements, r.achievements),
+    perfectRounds: counter(b.perfectRounds, l.perfectRounds, r.perfectRounds),
+    completedChapters: unionList(b.completedChapters, l.completedChapters, r.completedChapters),
+    streakDays: maxNum(b.streakDays, l.streakDays, r.streakDays),
+    lastCheckInDate: pickLaterDate(b.lastCheckInDate, l.lastCheckInDate, r.lastCheckInDate),
+    checkInDates: unionList(b.checkInDates, l.checkInDates, r.checkInDates).sort(),
+    wrongPracticeCorrect: counter(b.wrongPracticeCorrect, l.wrongPracticeCorrect, r.wrongPracticeCorrect),
+    perfectAccuracyRounds: counter(b.perfectAccuracyRounds, l.perfectAccuracyRounds, r.perfectAccuracyRounds),
+    fastRounds: counter(b.fastRounds, l.fastRounds, r.fastRounds),
+    unlockedLevels: unionList(b.unlockedLevels, l.unlockedLevels, r.unlockedLevels),
+    unlockedChapters: unionList(b.unlockedChapters, l.unlockedChapters, r.unlockedChapters),
+    levelProgress: mergeObjectMap(b.levelProgress, l.levelProgress, r.levelProgress, mergeLevelProgress),
+    levelSessions: mergeObjectMap(b.levelSessions, l.levelSessions, r.levelSessions, mergeSession),
+    answerHistory: mergeListById(
+      b.answerHistory, l.answerHistory, r.answerHistory,
+      mergeAnswerRecord,
+      { sort: (x, y) => toNum(y.timestamp) - toNum(x.timestamp) }
+    ).slice(0, 500),
+    questionStats: mergeObjectMap(b.questionStats, l.questionStats, r.questionStats, mergeQuestionStat),
+    wrongQuestions: mergeListById(
+      b.wrongQuestions, l.wrongQuestions, r.wrongQuestions,
+      mergeWrongQuestion,
+      { deletionWins: true, sort: (x, y) => toNum(y.lastWrongTime) - toNum(x.lastWrongTime) }
+    ),
+    wrongReplayStreaks: mergeObjectMap(b.wrongReplayStreaks, l.wrongReplayStreaks, r.wrongReplayStreaks, (bv, lv, rv) => maxNum(bv, lv, rv)),
+    challengeStars: mergeObjectMap(b.challengeStars, l.challengeStars, r.challengeStars, (bv, lv, rv) => maxNum(bv, lv, rv)),
+    masteredQuestionIds: unionList(b.masteredQuestionIds, l.masteredQuestionIds, r.masteredQuestionIds),
+    bookStudyRecords: mergeListById(
+      b.bookStudyRecords, l.bookStudyRecords, r.bookStudyRecords,
+      mergeBookStudyRecord,
+      { idOf: (item) => item && (item.pointId || item.id) }
+    ),
+    mistakeRecords: mergeListById(
+      b.mistakeRecords, l.mistakeRecords, r.mistakeRecords,
+      mergeMistakeRecord,
+      { idOf: (item) => item && (item.id || item.pointId), deletionWins: true }
+    ).slice(0, 100),
+    bookCheckInDates: unionList(b.bookCheckInDates, l.bookCheckInDates, r.bookCheckInDates).sort(),
+    bookStreakDays: maxNum(b.bookStreakDays, l.bookStreakDays, r.bookStreakDays),
+    bookLastCheckInDate: pickLaterDate(b.bookLastCheckInDate, l.bookLastCheckInDate, r.bookLastCheckInDate),
+    bookPlans: mergeObjectMap(b.bookPlans, l.bookPlans, r.bookPlans, mergeBookPlan),
+    bookStudySession: mergeObjectMap(b.bookStudySession, l.bookStudySession, r.bookStudySession, mergeSession),
+    isDebugMode: pickChanged(b.isDebugMode, l.isDebugMode, r.isDebugMode),
+    debugDateOffset: pickChanged(b.debugDateOffset, l.debugDateOffset, r.debugDateOffset),
+    sprintBest: mergeSprintBest(b.sprintBest, l.sprintBest, r.sprintBest)
+  }
+  // 已掌握题目不允许再出现在错题本
+  const mastered = new Set(merged.masteredQuestionIds || [])
+  merged.wrongQuestions = merged.wrongQuestions.filter((item) => item && !mastered.has(item.id))
+  return merged
+}
+
+function mergeStudy(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  return {
+    ...b,
+    ...r,
+    ...l,
+    dailyQuiz: mergeDailyQuiz(b.dailyQuiz, l.dailyQuiz, r.dailyQuiz),
+    storyCloses: { ...toObject(b.storyCloses), ...toObject(r.storyCloses), ...toObject(l.storyCloses) }
+  }
+}
+
+function mergeSettings(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const merged = { ...b, ...r, ...l }
+  SETTINGS_KEYS.forEach((key) => {
+    merged[key] = pickChanged(b[key], l[key], r[key])
+  })
+  merged.meta = mergeAppMeta(b.meta, l.meta, r.meta)
+  return merged
+}
+
+const MERGERS = {
+  user: mergeUser,
+  game: mergeGame,
+  study: mergeStudy,
+  settings: mergeSettings
+}
+
+/**
+ * 三方合并某一层。base 为上次云端确认的内容（可为空）。
+ * 注意：不能因为 local === remote 就直接返回 local——两个标签各自从同一 base
+ * 各答 1 题时两端内容可能完全一样，计数应相加为 2；只有「云端未变 / 本地未变」才可短路。
+ */
+export function mergeLayerPayload(layer, base, local, remote) {
+  const merger = MERGERS[layer]
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  if (!merger) return pickChanged(b, l, r)
+  if (deepEqual(r, b)) return normalizeLayerPayload(layer, l)
+  if (deepEqual(l, b)) return normalizeLayerPayload(layer, r)
+  return normalizeLayerPayload(layer, merger(b, l, r))
+}
+
+export default {
+  LAYER_NAMES,
+  normalizeLayerPayload,
+  mergeLayerPayload,
+  deepEqual,
+  contentHash
+}

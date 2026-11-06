@@ -15,7 +15,7 @@ export const STORAGE_KEYS = {
   SETTINGS: 'ste_app_settings'
 }
 
-const CURRENT_DATA_VERSION = 3
+const CURRENT_DATA_VERSION = 4
 
 // 分层数据保存钩子：由 cloudSync 注册，用于感知本地数据变更后触发云端同步。
 // 采用注册表而非直接 import，避免 dataManager -> cloudSync -> dataManager 循环依赖，
@@ -23,6 +23,27 @@ const CURRENT_DATA_VERSION = 3
 let _layerSavedHook = null
 export function setLayerSavedHook(fn) {
   _layerSavedHook = typeof fn === 'function' ? fn : null
+}
+
+// 写前钩子：cloudSync 用于同域双标签的本地三方合并，避免后写标签整层覆盖先写标签。
+// 返回合并后的对象则以其写入，返回空则按原数据写入。
+let _layerBeforeSaveHook = null
+export function setLayerBeforeSaveHook(fn) {
+  _layerBeforeSaveHook = typeof fn === 'function' ? fn : null
+}
+
+// 非四层数据（每日一题、剧情收束、ste_meta、顶层星星快照）写入后同样需要触发同步
+let _layerDirtyHook = null
+export function setLayerDirtyHook(fn) {
+  _layerDirtyHook = typeof fn === 'function' ? fn : null
+}
+export function notifyLayerDirty(layer) {
+  if (!_layerDirtyHook) return
+  try {
+    _layerDirtyHook(layer)
+  } catch (e) {
+    console.warn('[DataManager] layer dirty hook failed:', e)
+  }
 }
 
 // 词书内容版本映射（每次更新词书时修改）
@@ -51,6 +72,9 @@ const migrations = {
     }
     return result
   },
+  // v3 -> v4: 新增同步字段（sprintBest / 每日一题 / 剧情收束 / ste_meta / 顶层 stars 快照）。
+  // 这些字段由对应模块按默认值就地补全，层内已有字段保持原样，避免老存档被清空。
+  3: (data) => ({ ...data }),
   // v2 -> v3: 增加词书版本管理
   2: (data) => {
     const result = { ...data }
@@ -128,6 +152,21 @@ function getMeta() {
 
 function saveMeta(meta) {
   storage.setItem(STORAGE_KEYS.META, JSON.stringify(meta))
+  notifyLayerDirty('settings')
+}
+
+// 读取层原始 payload（去掉内部字段），供写前合并判断「存储里的内容是否已被其他标签改写」
+function readLayerPayloadRaw(key) {
+  try {
+    const raw = storage.getItem(key)
+    if (!raw) return null
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object') return null
+    const { _dataVersion, _updatedAt, ...payload } = parsed
+    return payload
+  } catch (e) {
+    return null
+  }
 }
 
 // ==================== 分层数据加载/保存 ====================
@@ -158,8 +197,18 @@ function loadLayer(key, defaultValue = {}) {
  * 保存指定层级的数据
  */
 function saveLayer(key, data) {
+  let incoming = data
+  if (_layerBeforeSaveHook) {
+    try {
+      const prev = readLayerPayloadRaw(key)
+      const merged = _layerBeforeSaveHook(key, data, prev)
+      if (merged && typeof merged === 'object') incoming = merged
+    } catch (e) {
+      console.warn('[DataManager] layer before-save hook failed:', e)
+    }
+  }
   const toSave = {
-    ...data,
+    ...incoming,
     _dataVersion: CURRENT_DATA_VERSION,
     _updatedAt: Date.now()
   }
@@ -450,6 +499,8 @@ export const dataManager = {
   saveGame: (data) => saveLayer(STORAGE_KEYS.GAME, data),
   loadSettings: () => loadLayer(STORAGE_KEYS.SETTINGS, {}),
   saveSettings: (data) => saveLayer(STORAGE_KEYS.SETTINGS, data),
+  // 云端落盘时按层原样写回（内部会带上版本号/更新时间和写前合并）
+  saveLayer,
 
   // 词书版本
   checkBookUpdate,

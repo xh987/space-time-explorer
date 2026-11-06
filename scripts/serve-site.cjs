@@ -10,7 +10,7 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const ROOT = path.resolve(__dirname, '..', 'deploy-site')
+const ROOT = path.resolve(process.env.SITE_ROOT || path.join(__dirname, '..', 'deploy-site'))
 const PORT = Number(process.env.PORT) || 3000
 const HOST = '0.0.0.0'
 
@@ -49,14 +49,32 @@ function send(res, status, body, headers) {
   res.end(body)
 }
 
-function serveFile(res, filePath) {
+function precompressedPath(filePath, acceptEncoding) {
   const ext = path.extname(filePath).toLowerCase()
-  res.writeHead(200, {
+  if (!/^\.(html|js|css|json|webmanifest|txt)$/.test(ext)) return null
+  if (/\bbr\b/.test(acceptEncoding) && fs.existsSync(filePath + '.br')) {
+    return { path: filePath + '.br', encoding: 'br' }
+  }
+  if (/\bgzip\b/.test(acceptEncoding) && fs.existsSync(filePath + '.gz')) {
+    return { path: filePath + '.gz', encoding: 'gzip' }
+  }
+  return null
+}
+
+function serveFile(req, res, filePath) {
+  const ext = path.extname(filePath).toLowerCase()
+  const pre = precompressedPath(filePath, req.headers['accept-encoding'] || '')
+  const headers = {
     'Content-Type': MIME[ext] || 'application/octet-stream',
     'Cache-Control': cacheControl(filePath),
     'Service-Worker-Allowed': '/'
-  })
-  const stream = fs.createReadStream(filePath)
+  }
+  if (pre) {
+    headers['Content-Encoding'] = pre.encoding
+    headers['Vary'] = 'Accept-Encoding'
+  }
+  res.writeHead(200, headers)
+  const stream = fs.createReadStream(pre ? pre.path : filePath)
   stream.on('error', () => res.end())
   stream.pipe(res)
 }
@@ -77,15 +95,15 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(target, (err, stat) => {
-    if (!err && stat.isFile()) return serveFile(res, target)
+    if (!err && stat.isFile()) return serveFile(req, res, target)
     if (!err && stat.isDirectory()) {
       const idx = path.join(target, 'index.html')
-      if (fs.existsSync(idx)) return serveFile(res, idx)
+      if (fs.existsSync(idx)) return serveFile(req, res, idx)
     }
     if (path.extname(target)) return send(res, 404, 'Not Found')
     // 无扩展名路径回落到应用外壳（应用是单文件产物，hash 路由，路径恒为 /，此处仅兜底）
     const fallback = path.join(ROOT, 'index.html')
-    if (fs.existsSync(fallback)) return serveFile(res, fallback)
+    if (fs.existsSync(fallback)) return serveFile(req, res, fallback)
     return send(res, 404, 'Not Found')
   })
 })
