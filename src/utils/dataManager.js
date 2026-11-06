@@ -303,11 +303,26 @@ export function mergeBookRecords(oldRecords, newPoints, bookId) {
 
 // ==================== 数据备份/导出 ====================
 
+// 题目报错记录（闯关页写入，随备份一起导出/恢复）
+const QUESTION_ERROR_KEY = 'question_error_reports'
+
+function loadQuestionErrorReports() {
+  try {
+    const stored = uni.getStorageSync(QUESTION_ERROR_KEY)
+    if (!stored) return []
+    const list = typeof stored === 'string' ? JSON.parse(stored) : stored
+    return Array.isArray(list) ? list : []
+  } catch (e) {
+    return []
+  }
+}
+
 /**
  * 导出所有数据为 JSON 对象
  */
 export function exportAllData() {
   const meta = getMeta()
+  const errorReports = loadQuestionErrorReports()
   const exportData = {
     exportVersion: '1.0',
     exportTime: Date.now(),
@@ -316,7 +331,9 @@ export function exportAllData() {
     user: loadLayer(STORAGE_KEYS.USER, {}),
     study: loadLayer(STORAGE_KEYS.STUDY, {}),
     game: loadLayer(STORAGE_KEYS.GAME, {}),
-    settings: loadLayer(STORAGE_KEYS.SETTINGS, {})
+    settings: loadLayer(STORAGE_KEYS.SETTINGS, {}),
+    questionErrorReports: errorReports,
+    questionErrorReportCount: errorReports.length
   }
   return exportData
 }
@@ -385,6 +402,11 @@ export function importFromData(data, options = {}) {
       if (data.settings) saveLayer(STORAGE_KEYS.SETTINGS, data.settings)
     }
 
+    // 报错记录：老备份没有该字段时保持现状，不覆盖
+    if (Array.isArray(data.questionErrorReports) && data.questionErrorReports.length) {
+      uni.setStorageSync(QUESTION_ERROR_KEY, JSON.stringify(data.questionErrorReports))
+    }
+
     // 更新元数据
     const meta = getMeta()
     meta.lastBackupAt = Date.now()
@@ -448,6 +470,16 @@ function mergeImportData(importData) {
       }
     }
     saveLayer(key, merged)
+  }
+
+  // 报错记录按「时间戳+题目+问题类型」去重合并
+  if (Array.isArray(importData.questionErrorReports) && importData.questionErrorReports.length) {
+    const map = new Map()
+    for (const item of [...loadQuestionErrorReports(), ...importData.questionErrorReports]) {
+      const id = `${item.timestamp || 0}_${item.quizId || ''}_${item.issue || ''}`
+      if (!map.has(id)) map.set(id, item)
+    }
+    uni.setStorageSync(QUESTION_ERROR_KEY, JSON.stringify(Array.from(map.values())))
   }
 
   return { success: true, message: '数据合并成功' }

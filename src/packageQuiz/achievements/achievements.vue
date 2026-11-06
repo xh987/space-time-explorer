@@ -8,6 +8,11 @@
       </view>
     </view>
 
+    <view class="weekly-entry" @tap="goWeekly">
+      <text class="weekly-entry-label">周常任务</text>
+      <text class="weekly-entry-tip">每周一重置 · 完成任务领金币</text>
+    </view>
+
     <view class="tabs">
       <view
         v-for="tab in tabs"
@@ -62,6 +67,10 @@ const filter = ref('all')
 onShow(() => {
   stats.value = calculateStats(store)
 })
+
+const goWeekly = () => {
+  uni.navigateTo({ url: '/packageQuiz/weekly/weekly' })
+}
 
 const list = computed(() => achievements.map(item => {
   const unlocked = (store.achievements || []).includes(item.id)
@@ -141,6 +150,27 @@ const filtered = computed(() => {
   height: 100%;
   border-radius: 6rpx;
   background: #ffffff;
+}
+
+.weekly-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20rpx 24rpx 0;
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  background: #ffffff;
+}
+
+.weekly-entry-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #2d3436;
+}
+
+.weekly-entry-tip {
+  font-size: 22rpx;
+  color: #636e72;
 }
 
 .tabs {

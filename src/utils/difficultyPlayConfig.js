@@ -8,13 +8,16 @@
  *
  * 开关打开后：
  * - 关卡组成：本课题目按难度升序稳定排序后再按原题量切分，第 1 关最易、第 3 关最难；
- * - 星级：通关门槛（>=1 星）仍按未加权正确率 50%，解锁链不变；2/3 星按难度加权正确率判定；
- * - 挑战入口：高档题优先，不足 4 题时用档 2 补齐到 4（不补档 1，不造 0 分题），入口不再隐藏。
+ * - 挑战入口：高档题优先，不足 4 题时用档 2 补齐到 4（不补档 1，不造 0 分题），入口不再隐藏；
+ * - 星级：仍按未加权正确率判定，见下方独立的加权星级开关（默认关闭）。
  *
  * 运行时可用本地存储键 ste_difficulty_play 覆盖（'off' / 'on'），便于同一个包里对比实测。
  */
 
-export const DIFFICULTY_PLAY_ENABLED = false
+export const DIFFICULTY_PLAY_ENABLED = true
+
+// 加权星级独立开关：默认关闭，保证 756 关星级与启用前完全一致
+export const DIFFICULTY_WEIGHTED_STARS_ENABLED = false
 
 // 仅作为运行时对比验证用的覆盖键，不写入 ste_game_data
 export const DIFFICULTY_PLAY_OVERRIDE_KEY = 'ste_difficulty_play'
@@ -35,6 +38,11 @@ export function isDifficultyPlayEnabled() {
     // 非 uni 环境下按代码开关为准
   }
   return DIFFICULTY_PLAY_ENABLED
+}
+
+// 加权星级只在「难度分层开启 + 独立开关打开」时生效；任一关闭都回退原正确率口径
+export function isDifficultyWeightedStarsEnabled() {
+  return isDifficultyPlayEnabled() && DIFFICULTY_WEIGHTED_STARS_ENABLED
 }
 
 function difficultyOf(question) {

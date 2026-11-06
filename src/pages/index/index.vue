@@ -153,51 +153,6 @@
         <text class="stats-text">已答题 {{ totalQuestions }} | 正确率 {{ correctRate }}% | 错题本 {{ store.wrongQuestions.length }}</text>
       </view>
 
-      <!-- 调试按钮（角落，仅调试包显示） -->
-      <view v-if="isDevBuild" class="debug-fab" @tap="toggleDebugMode">
-        <text class="debug-fab-text">{{ isDebugMode ? '🛠' : '🔧' }}</text>
-      </view>
-
-      <!-- 调试面板 -->
-      <view v-if="showDebugPanel" class="debug-panel">
-        <view class="debug-panel-header">
-          <text class="debug-panel-title">调试面板</text>
-          <text class="debug-close" @tap="showDebugPanel = false">✕</text>
-        </view>
-        <view class="debug-panel-body">
-          <view class="debug-status">
-            <text>调试模式：{{ isDebugMode ? '已开启' : '未开启' }}</text>
-          </view>
-
-          <!-- 报错记录区 -->
-          <view class="debug-section-title">报错记录 ({{ errorReports.length }} 条)</view>
-          <scroll-view scroll-y class="error-report-list" v-if="errorReports.length > 0">
-            <view class="error-report-item" v-for="(r, i) in errorReports" :key="i">
-              <text class="er-source">[{{ r.source }}] {{ r.issue }}</text>
-              <text class="er-term">{{ r.term || r.wordId }}</text>
-              <text class="er-question">{{ r.question ? r.question.substring(0, 50) : '' }}{{ r.question && r.question.length > 50 ? '...' : '' }}</text>
-              <text class="er-options">选项: {{ r.options.join(' | ') }}</text>
-              <text class="er-correct">正确: {{ r.correctAnswer || (r.options && r.options[r.correctIndex] || '') }}</text>
-            </view>
-          </scroll-view>
-          <text v-else class="er-empty">暂无报错记录</text>
-
-          <view class="debug-actions">
-            <view v-if="!isDebugMode" class="debug-btn debug-btn-primary" @tap="store.enterDebugMode()">
-              <text class="debug-btn-text-primary">解锁全部功能</text>
-            </view>
-            <view v-if="isDebugMode" class="debug-btn" @tap="store.exitDebugMode()">
-              <text class="debug-btn-text">关闭调试</text>
-            </view>
-            <view class="debug-btn" @tap="exportErrorReports" v-if="errorReports.length > 0">
-              <text class="debug-btn-text">复制报错到剪贴板</text>
-            </view>
-            <view class="debug-btn debug-btn-danger" @tap="clearErrorReports" v-if="errorReports.length > 0">
-              <text class="debug-btn-text">清空报错记录</text>
-            </view>
-          </view>
-        </view>
-      </view>
     </template>
   </view>
 </template>
@@ -224,8 +179,6 @@ const { statusBarHeight } = useNavBar()
 
 const isReady = ref(false)
 const loadError = ref(false)
-// 调试扳手浮钮只在调试包显示，生产包隐藏
-const isDevBuild = process.env.NODE_ENV !== 'production'
 
 // ===== 每日一题（独立存储，与关卡体系隔离） =====
 const dailyState = ref(getDailyQuizState(store.getTodayStr()))
@@ -342,63 +295,11 @@ const completedLevelCount = computed(() => {
   return Object.keys(progress).filter(function(k) { return progress[k].completed }).length
 })
 
-// 是否处于调试模式
-const isDebugMode = computed(() => store.isDebugMode)
-const showDebugPanel = ref(false)
-const errorReports = ref([])
-
-function toggleDebugMode() {
-  loadErrorReports()
-  showDebugPanel.value = true
-}
-
-function loadErrorReports() {
-  try {
-    var stored = uni.getStorageSync('question_error_reports')
-    if (stored) {
-      errorReports.value = JSON.parse(stored) || []
-    } else {
-      errorReports.value = []
-    }
-  } catch (e) {
-    errorReports.value = []
-  }
-}
-
-function exportErrorReports() {
-  if (errorReports.value.length === 0) {
-    uni.showToast({ title: '暂无报错记录', icon: 'none' })
-    return
-  }
-  var text = JSON.stringify(errorReports.value, null, 2)
-  uni.setClipboardData({
-    data: text,
-    success: function() {
-      uni.showToast({ title: '已复制' + errorReports.value.length + '条记录', icon: 'none' })
-    }
-  })
-}
-
-function clearErrorReports() {
-  uni.showModal({
-    title: '确认清空',
-    content: '将清空所有 ' + errorReports.value.length + ' 条报错记录',
-    success: function(res) {
-      if (res.confirm) {
-        uni.removeStorageSync('question_error_reports')
-        errorReports.value = []
-        uni.showToast({ title: '已清空', icon: 'none' })
-      }
-    }
-  })
-}
-
 // 探险模式：主线功能，默认解锁
 const isAdventureUnlocked = computed(() => true)
 
 // 智能推荐：答题10道解锁
 const isRecommendUnlocked = computed(() => {
-  if (isDebugMode.value) return true
   return totalQuestions.value >= 10
 })
 
@@ -410,7 +311,6 @@ const recommendUnlockHint = computed(() => {
 
 // 历史时间轴：答题30道解锁
 const isTimelineUnlocked = computed(() => {
-  if (isDebugMode.value) return true
   return totalQuestions.value >= 30
 })
 
@@ -422,7 +322,6 @@ const timelineUnlockHint = computed(() => {
 
 // 地理探索图谱：答题30道解锁
 const isGeoUnlocked = computed(() => {
-  if (isDebugMode.value) return true
   return totalQuestions.value >= 30
 })
 
@@ -739,71 +638,4 @@ onMounted(async () => {
   box-shadow: $shadow-1;
 }
 .stats-text { font-size: $fsr-24; color: $c-gray-500; letter-spacing: 2rpx; }
-
-/* 调试按钮（仅调试包） */
-.debug-fab {
-  position: fixed;
-  right: $spr-24;
-  bottom: 120rpx;
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 50%;
-  background: $c-brand-soft;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-}
-.debug-fab-text { font-size: $fsr-36; }
-
-/* 调试面板 */
-.debug-panel {
-  position: fixed;
-  right: $spr-24;
-  bottom: 200rpx;
-  width: 480rpx;
-  background: $c-white;
-  border-radius: $rr-16;
-  box-shadow: $shadow-2;
-  z-index: 101;
-  overflow: hidden;
-}
-.debug-panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: $spr-16 $spr-24;
-  background: $c-brand;
-}
-.debug-panel-title { color: $c-white; font-size: $fsr-28; font-weight: bold; }
-.debug-close { color: $c-white; font-size: $fsr-32; }
-.debug-panel-body { padding: $spr-24; }
-.debug-status { margin-bottom: $spr-16; font-size: $fsr-28; color: $c-gray-900; }
-.debug-actions { display: flex; flex-direction: column; gap: $spr-16; }
-.debug-btn {
-  padding: $spr-16 $spr-24;
-  background: $c-gray-100;
-  border-radius: $rr-12;
-  text-align: center;
-}
-.debug-btn-text { font-size: $fsr-28; color: $c-gray-600; }
-.debug-btn-primary { background: $c-brand; }
-.debug-btn-primary:active { background: $c-brand-pressed; }
-.debug-btn-text-primary { font-size: $fsr-28; color: $c-white; font-weight: bold; }
-.debug-btn-danger { background: $c-error-bg; }
-.debug-section-title { font-size: $fsr-28; color: $c-gray-600; font-weight: bold; margin: $spr-16 0 $spr-24; }
-.error-report-list { max-height: 600rpx; }
-.error-report-item {
-  padding: $spr-16;
-  background: $c-gray-50;
-  border-radius: $rr-12;
-  margin-bottom: $spr-24;
-  border: 1rpx solid $c-gray-200;
-}
-.er-source { font-size: $fsr-24; color: $c-error-text; display: block; margin-bottom: $spr-8; }
-.er-term { font-size: $fsr-24; color: $c-gray-900; font-weight: bold; display: block; margin-bottom: $spr-8; }
-.er-question { font-size: $fsr-24; color: $c-gray-600; display: block; margin-bottom: $spr-8; }
-.er-options { font-size: $fsr-24; color: $c-gray-500; display: block; }
-.er-correct { font-size: $fsr-24; color: $c-success-text; display: block; margin-top: $spr-8; }
-.er-empty { font-size: $fsr-24; color: $c-gray-500; text-align: center; padding: $spr-40; }
 </style>

@@ -33,35 +33,11 @@
       "height": 755,
       "sha256": "f7f622ccaa2d4b0f1654b380341aec19b78edcf80b411507a0429c7a77d2f68d"
     },
-    "geo-map/q06_contour_height.png": {
-      "bytes": 134764,
-      "width": 944,
-      "height": 755,
-      "sha256": "11e8bd78a92f61bbcc2555226ec62399a87bbf24bde815afa12ae8750184ed7a"
-    },
-    "geo-map/q07_contour_camping.png": {
-      "bytes": 142192,
-      "width": 1000,
-      "height": 800,
-      "sha256": "38dc061700c2108eb21f5ed2fa2a99a04e1ed563842bb12cb49471c63cdd984b"
-    },
     "geo-map/q08_contour_climbing.png": {
       "bytes": 135754,
       "width": 944,
       "height": 755,
       "sha256": "0c5daae56f2451b117f3921c7ad60ad3cda65970363cdbcb7caa445d73b72225"
-    },
-    "geo-map/q09_region_industry.png": {
-      "bytes": 41778,
-      "width": 1000,
-      "height": 650,
-      "sha256": "0baa878215fb299d7204c51c2dd1566b581289a5326e262a2e21748e971a4849"
-    },
-    "geo-map/q10_region_route.png": {
-      "bytes": 49884,
-      "width": 1000,
-      "height": 650,
-      "sha256": "e8eaf35ef3812c8fdf3917261699f1322d81c21e6947798f86edcd3249cbfd4e"
     },
     "geo-map/geo8a-41-01_seas.png": {
       "bytes": 43182,

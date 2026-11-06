@@ -55,10 +55,58 @@ for (const needle of ['serviceWorker', 'manifest.webmanifest', 'apple-touch-icon
 }
 console.log('[attach-pwa] ✓ index.html 已包含 PWA 注入')
 
+// 3.5 清理未使用的 uni 内置样式
+//    页面导航均为自定义，或使用默认导航但未开启搜索框/阴影/角标；
+//    tabBar 无 midButton；也未使用原生 button 的 cover-view。
+//    只改构建产物里内联的 CSS，不改 node_modules，按选择器精确删除。
+const UNUSED_UNI_SELECTORS = [
+  '.uni-page-head-search',
+  '.uni-page-head-search-input',
+  '.uni-page-head-search-input .uni-input-input:disabled',
+  '.uni-page-head-search-placeholder',
+  '.uni-page-head-search-placeholder-right',
+  '.uni-page-head-search-placeholder-center',
+  '.uni-page-head-search-icon',
+  '.uni-page-head-btn-red-dot:after',
+  '.uni-page-head-btn-red-dot[badge-text]:after',
+  '.uni-page-head-btn-select svg',
+  '.uni-page-head-shadow',
+  '.uni-page-head-shadow:after',
+  '.uni-page-head-shadow-grey:after',
+  '.uni-page-head-shadow-blue:after',
+  '.uni-page-head-shadow-green:after',
+  '.uni-page-head-shadow-orange:after',
+  '.uni-page-head-shadow-red:after',
+  '.uni-page-head-shadow-yellow:after',
+  '.uni-tabbar__mid',
+  'uni-button[native] .uni-button-cover-view-wrapper',
+  'uni-button[native] .uni-button-cover-view-inner',
+  'uni-button[plain][native] .uni-button-cover-view-inner',
+  'uni-button[size=mini][native] .uni-button-cover-view-inner'
+]
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+let removedCount = 0
+let removedBytes = 0
+let trimmedText = htmlText
+for (const selector of UNUSED_UNI_SELECTORS) {
+  const re = new RegExp(`${escapeRegExp(selector)}\\{[^{}]*\\}`, 'g')
+  trimmedText = trimmedText.replace(re, (match) => {
+    removedCount++
+    removedBytes += Buffer.byteLength(match)
+    return ''
+  })
+}
+if (removedCount !== UNUSED_UNI_SELECTORS.length) {
+  fail(`uni 内置样式清理不完整：命中 ${removedCount}/${UNUSED_UNI_SELECTORS.length}`)
+}
+const trimmedBuf = Buffer.from(trimmedText, 'utf8')
+writeFileSync(html, trimmedBuf)
+console.log(`[attach-pwa] - ${removedCount} 条未用 uni 内置样式 (${Buffer.byteLength(htmlText) - Buffer.byteLength(trimmedText)} B)`)
+
 // 4. 生成版本号：index.html 内容哈希前 12 位。SW 用它判断是否需要整包更新，
 //    内容没变就不会重复下载；内容变了（哪怕一行）就会触发一次后台更新。
 //    同时合并分册清单：每册的文件名带内容哈希，改一册只换一册的 URL。
-const buildVersion = createHash('sha256').update(htmlBuf).digest('hex').slice(0, 12)
+const buildVersion = createHash('sha256').update(trimmedBuf).digest('hex').slice(0, 12)
 const quizManifestPath = join(ROOT, 'src', 'static', 'quiz', 'manifest.json')
 if (!existsSync(quizManifestPath)) {
   fail('缺少分册清单 src/static/quiz/manifest.json，请先执行 node scripts/build-quiz-assets.mjs')
@@ -82,8 +130,8 @@ console.log(`[attach-pwa] + version.json (${buildVersion}, sw ${swVersion}, ${Ob
 //    宿主开启 gzip_static / brotli_static 时会直接下发，首屏从 4.28MB 降到约 1.06MB/0.79MB。
 //    宿主不认这两个文件时它们不会被引用，不影响现有访问；设 PRECOMPRESS=0 可关闭。
 if (process.env.PRECOMPRESS !== '0') {
-  const gz = gzipSync(htmlBuf, { level: 9 })
-  const br = brotliCompressSync(htmlBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
+  const gz = gzipSync(trimmedBuf, { level: 9 })
+  const br = brotliCompressSync(trimmedBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
   writeFileSync(join(DIST, 'index.html.gz'), gz)
   writeFileSync(join(DIST, 'index.html.br'), br)
   console.log(`[attach-pwa] + index.html.gz (${gz.length} B)`)

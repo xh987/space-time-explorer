@@ -13,6 +13,7 @@ import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeSprintBest } from '../utils/sprintQuiz'
+import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
 
 // 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
 const DEFAULT_UNLOCKED_LEVELS = [
@@ -85,6 +86,9 @@ export const useGameStore = defineStore('game', {
       bookStudySession: saved.bookStudySession || {},
       // 抢答赛最佳成绩：老存档缺省为全 0，写入游戏层随云同步
       sprintBest: normalizeSprintBest(saved.sprintBest),
+      // 周常：本周周键与已领取任务；老存档缺省为空，进入周常页时补齐本周
+      weeklyKey: typeof saved.weeklyKey === 'string' ? saved.weeklyKey : '',
+      weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
 
       // 调试模式
       isDebugMode: saved.isDebugMode || false,
@@ -648,6 +652,28 @@ export const useGameStore = defineStore('game', {
       })
     },
 
+    // ==================== 周常 ====================
+
+    // 跨周判定：周键不同就清空领取记录；老存档首次进入补本周键
+    refreshWeekly() {
+      const key = getWeekKey()
+      if (this.weeklyKey === key) return false
+      this.weeklyKey = key
+      this.weeklyClaimed = []
+      this.saveToStorage()
+      return true
+    },
+
+    claimWeeklyTask(taskId) {
+      this.refreshWeekly()
+      const task = WEEKLY_TASKS.find((t) => t.id === taskId)
+      if (!task || this.weeklyClaimed.includes(taskId)) return false
+      this.weeklyClaimed.push(taskId)
+      useUserStore().addCoins(task.reward)
+      this.saveToStorage()
+      return true
+    },
+
     // ==================== 持久化 ====================
     saveToStorage() {
       dataManager.saveGame({
@@ -678,6 +704,8 @@ export const useGameStore = defineStore('game', {
         bookPlans: this.bookPlans,
         bookStudySession: this.bookStudySession,
         sprintBest: this.sprintBest,
+        weeklyKey: this.weeklyKey,
+        weeklyClaimed: this.weeklyClaimed,
         isDebugMode: this.isDebugMode,
         debugDateOffset: this.debugDateOffset
       })

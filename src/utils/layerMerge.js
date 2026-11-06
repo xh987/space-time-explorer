@@ -257,10 +257,16 @@ export function normalizeLastVolume(value) {
 /**
  * 按层补齐新增字段默认值：老数据没有这些字段时补默认值，不报错、不清空已有字段。
  */
+export function normalizeWeeklyClaimed(value) {
+  return toArray(value).filter((v) => typeof v === 'string')
+}
+
 export function normalizeLayerPayload(layer, payload) {
   const data = toObject(payload)
   if (layer === 'game') {
     data.sprintBest = normalizeSprintBest(data.sprintBest)
+    data.weeklyKey = typeof data.weeklyKey === 'string' ? data.weeklyKey : ''
+    data.weeklyClaimed = normalizeWeeklyClaimed(data.weeklyClaimed)
   }
   if (layer === 'study') {
     data.dailyQuiz = normalizeDailyQuiz(data.dailyQuiz)
@@ -503,6 +509,7 @@ function mergeGame(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
+  const mergedWeeklyKey = pickLaterDate(b.weeklyKey, l.weeklyKey, r.weeklyKey) || ''
   const merged = {
     ...b,
     ...r,
@@ -551,7 +558,14 @@ function mergeGame(base, local, remote) {
     bookStudySession: mergeObjectMap(b.bookStudySession, l.bookStudySession, r.bookStudySession, mergeSession),
     isDebugMode: pickChanged(b.isDebugMode, l.isDebugMode, r.isDebugMode),
     debugDateOffset: pickChanged(b.debugDateOffset, l.debugDateOffset, r.debugDateOffset),
-    sprintBest: mergeSprintBest(b.sprintBest, l.sprintBest, r.sprintBest)
+    sprintBest: mergeSprintBest(b.sprintBest, l.sprintBest, r.sprintBest),
+    weeklyKey: mergedWeeklyKey,
+    // 领取记录按周隔离：只合并与最终周键相同的那一端，跨周不串味
+    weeklyClaimed: unionList(
+      ...(mergedWeeklyKey
+        ? [b, l, r].filter((p) => typeof p.weeklyKey === 'string' && p.weeklyKey === mergedWeeklyKey).map((p) => p.weeklyClaimed)
+        : [b, l, r].map((p) => p.weeklyClaimed))
+    ).filter((v) => typeof v === 'string')
   }
   // 已掌握题目不允许再出现在错题本
   const mastered = new Set(merged.masteredQuestionIds || [])

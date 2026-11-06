@@ -206,7 +206,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { onLoad, onUnload, onHide, onShow } from '@dcloudio/uni-app'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import { useGameStore } from '../../stores'
@@ -227,17 +227,17 @@ import {
   calculateChallengeStars,
   CHALLENGE_MIN_QUESTIONS
 } from '../../utils/challengeConfig'
-import { isDifficultyPlayEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
+import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
 const userStore = useUserStore()
 
-// 关卡星级：开关关闭时严格沿用原正确率口径；打开后 2/3 星按难度加权判定，
-// 通关门槛（>=1 星）仍为未加权正确率 50%，解锁链不变。
+// 关卡星级：加权星级独立开关关闭时严格沿用原正确率口径；
+// 只有该开关打开才走难度加权，通关门槛（>=1 星）始终为未加权正确率 50%，解锁链不变。
 const resolveLevelStars = (total) => {
-  if (!isDifficultyPlayEnabled()) return calculateStars(store.correctCount, total)
+  if (!isDifficultyWeightedStarsEnabled()) return calculateStars(store.correctCount, total)
   return calculateDifficultyStars(store.answers, store.correctCount, total)
 }
 
@@ -346,6 +346,53 @@ const handleImageError = () => {
   imageLoadFailed.value = true
 }
 
+// 解析自动滚动：只在解析卡被底栏挡住时滚一次，已在视野内则不滚，避免每题都晃
+let autoScrolledIndex = -1
+const maybeScrollToExplanation = () => {
+  if (autoScrolledIndex === currentIndex.value) return
+  autoScrolledIndex = currentIndex.value
+  nextTick(() => {
+    setTimeout(() => {
+      // #ifdef H5
+      const exp = document.querySelector('.explanation')
+      const content = document.querySelector('.explanation-content')
+      const footer = document.querySelector('.answer-footer')
+      if (!exp || !footer) return
+      const contentTop = content ? content.getBoundingClientRect().top : exp.getBoundingClientRect().top
+      const visibleBottom = footer.getBoundingClientRect().top
+      // 只把正文首行送到底栏上沿之上：被挡多少滚多少，另留 16px 余量
+      const blocked = contentTop + 26 - visibleBottom
+      if (contentTop <= 0 || blocked <= 0) return
+      const currentScroll = window.scrollY || 0
+      const targetScroll = Math.round(currentScroll + blocked + 16)
+      if (targetScroll <= currentScroll) return
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' })
+      // #endif
+      // #ifndef H5
+      uni.createSelectorQuery()
+        .select('.explanation').boundingClientRect()
+        .select('.explanation-content').boundingClientRect()
+        .select('.answer-footer').boundingClientRect()
+        .selectViewport().scrollOffset()
+        .exec((res) => {
+          const exp = res && res[0]
+          const content = res && res[1]
+          const footer = res && res[2]
+          const viewport = res && res[3]
+          if (!exp || !footer || !viewport) return
+          const contentTop = content ? content.top : exp.top
+          const blocked = contentTop + 26 - footer.top
+          if (contentTop <= 0 || blocked <= 0) return
+          const currentScroll = viewport.scrollTop || 0
+          const targetScroll = Math.round(currentScroll + blocked + 16)
+          if (targetScroll <= currentScroll) return
+          uni.pageScrollTo({ scrollTop: targetScroll, duration: 260 })
+        })
+      // #endif
+    }, 160)
+  })
+}
+
 const selectOption = (index) => {
   if (showResult.value) return
   // 重新作答：放行「下一题」，保证一题只推进一次
@@ -399,6 +446,7 @@ const checkAnswer = () => {
   } else {
     combo.value = 0
   }
+  maybeScrollToExplanation()
 }
 
 const checkFillAnswer = () => {
@@ -441,6 +489,7 @@ const checkFillAnswer = () => {
   } else {
     combo.value = 0
   }
+  maybeScrollToExplanation()
 }
 
 const getCorrectAnswerText = () => {
@@ -1048,6 +1097,23 @@ onUnload(() => {
 .option-icon { margin-left: $sp-8; flex-shrink: 0; font-size: $fs-16; font-weight: bold; }
 .correct-icon { color: $c-success-text; }
 .wrong-icon { color: $c-error-text; }
+
+/* 答后压缩：选项已不可再点，压缩高度让解析更早露出；答题前的热区（68px）不受影响 */
+.has-result .question-section { padding-bottom: 10px; }
+.has-result .question-content,
+.has-result .question-figure { margin-bottom: 14px; }
+.has-result .options { gap: 8px; }
+.has-result .option-item { min-height: 36px; padding: 4px 10px; border-radius: 10px; }
+.has-result .option-label { width: 24px; height: 24px; margin-right: 8px; }
+.has-result .option-item.dim .option-text {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.has-result .judge-section { gap: 8px; }
+.has-result .judge-option {
+  flex-direction: row; gap: 6px;
+  min-height: 36px; padding: 4px 10px;
+}
+.has-result .judge-icon { font-size: 20px; }
 
 /* 判断题 */
 .judge-section { display: flex; gap: $sp-16; }

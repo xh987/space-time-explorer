@@ -192,49 +192,6 @@
         <text class="menu-text">清除错题本</text>
         <text class="menu-arrow">></text>
       </view>
-      <view class="menu-item" @tap="showDebugInput">
-        <text class="menu-icon-text">🔧</text>
-        <text class="menu-text">调试模式</text>
-        <text class="menu-arrow">></text>
-      </view>
-    </view>
-
-    <!-- 调试模式面板 -->
-    <view v-if="isDebugMode" class="debug-panel">
-      <text class="debug-panel-title">调试模式</text>
-      <view class="debug-row">
-        <text class="debug-label">当前日期：{{ debugDateStr }}</text>
-        <view class="btn-debug" @tap="advanceOneDay">
-          <text class="btn-debug-text">过一天</text>
-        </view>
-      </view>
-      <view class="debug-row">
-        <text class="debug-label">连续过天</text>
-        <view class="btn-debug" @tap="advanceSevenDays">
-          <text class="btn-debug-text">过七天</text>
-        </view>
-      </view>
-      <view class="debug-row">
-        <view class="btn-debug btn-debug-exit" @tap="exitDebugMode">
-          <text class="btn-debug-text">退出调试</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 调试密码输入弹窗 -->
-    <view v-if="showDebugDialog" class="debug-overlay" @tap="cancelDebug">
-      <view class="debug-dialog" @tap.stop>
-        <text class="debug-dialog-title">输入管理员密码</text>
-        <input class="debug-dialog-input" type="text" password placeholder="请输入密码" v-model="debugPassword" />
-        <view class="debug-dialog-btns">
-          <view class="debug-dialog-btn cancel" @tap="cancelDebug">
-            <text class="debug-dialog-btn-text">取消</text>
-          </view>
-          <view class="debug-dialog-btn confirm" @tap="verifyDebugPassword">
-            <text class="debug-dialog-btn-text">确认</text>
-          </view>
-        </view>
-      </view>
     </view>
 
     <!-- 数据导入弹窗 -->
@@ -635,89 +592,6 @@ const doImport = (merge) => {
 const showDataStats = () => {
   showStatsPanel.value = true
 }
-
-// ===== 调试模式 =====
-var DEBUG_PASSWORD = '123'
-var showDebugDialog = ref(false)
-var debugPassword = ref('')
-
-var isDebugMode = computed(function() {
-  return store.isDebugMode
-})
-
-var debugDateStr = computed(function() {
-  return store.getTodayStr()
-})
-
-function showDebugInput() {
-  if (isDebugMode.value) return
-  debugPassword.value = ''
-  showDebugDialog.value = true
-}
-
-function cancelDebug() {
-  showDebugDialog.value = false
-  debugPassword.value = ''
-}
-
-function verifyDebugPassword() {
-  if (debugPassword.value === DEBUG_PASSWORD) {
-    store.enterDebugMode()
-    showDebugDialog.value = false
-    debugPassword.value = ''
-    uni.showToast({ title: '已进入调试模式', icon: 'none' })
-  } else {
-    uni.showToast({ title: '密码错误', icon: 'none' })
-  }
-}
-
-function advanceOneDay() {
-  _advanceDays(1)
-}
-
-function advanceSevenDays() {
-  _advanceDays(7)
-}
-
-function _advanceDays(days) {
-  store.advanceDebugDays(days)
-
-  var plans = store.bookPlans || {}
-  var hasPlan = false
-  for (var bookId in plans) {
-    var plan = plans[bookId]
-    if (!plan) continue
-    hasPlan = true
-
-    var nextDateStr = store.getTodayStr()
-
-    if (plan.todayDate && plan.todayDate !== nextDateStr) {
-      if (plan.todayNewPoints && plan.todayNewPoints.length > 0) {
-        plan.yesterdayNewPoints = plan.todayNewPoints.slice()
-      } else {
-        plan.yesterdayNewPoints = []
-      }
-      plan.todayNewPoints = []
-    }
-
-    plan.todayDate = nextDateStr
-    plan.todayCompleted = 0
-    plan.todayNewCompleted = 0
-    plan.todayReviewCompleted = 0
-    plan.extraToday = 0
-  }
-  if (hasPlan) {
-    store.bookPlans = plans
-    store.saveToStorage()
-  }
-
-  uni.showToast({ title: '已过' + days + '天：' + debugDateStr.value, icon: 'none' })
-}
-
-function exitDebugMode() {
-  store.exitDebugMode()
-  uni.showToast({ title: '已退出调试模式', icon: 'none' })
-}
 </script>
 
 <style lang="scss" scoped>
@@ -860,24 +734,6 @@ function exitDebugMode() {
 .trend-fill { width: 40rpx; background: $grad-brand-diag; border-radius: $rr-16 $rr-16 0 0; min-height: 4rpx; }
 .trend-label { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
 
-/* 调试 */
-.debug-panel { background: $c-white; margin: $spr-40; padding: $spr-24; border-radius: $rr-32; }
-.debug-panel-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; margin-bottom: $spr-16; display: block; }
-.debug-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: $spr-16; }
-.debug-label { font-size: $fsr-28; color: $c-gray-500; }
-.btn-debug { background: $c-brand; color: $c-white; padding: $spr-24 $spr-48; border-radius: $rr-16; }
-.btn-debug-exit { background: $c-error-text; }
-.btn-debug-text { font-size: $fsr-28; }
-.debug-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9999; }
-.debug-dialog { background: $c-white; border-radius: $rr-32; padding: $spr-40; width: 80%; max-width: 500rpx; }
-.debug-dialog-title { font-size: $fsr-32; font-weight: bold; text-align: center; margin-bottom: $spr-24; display: block; }
-.debug-dialog-input { border: 1rpx solid $c-gray-300; border-radius: $rr-16; padding: $spr-16; font-size: $fsr-28; margin-bottom: $spr-24; }
-.debug-dialog-btns { display: flex; gap: $spr-24; }
-.debug-dialog-btn { flex: 1; text-align: center; padding: $spr-40; border-radius: $rr-16; }
-.debug-dialog-btn.cancel { background: $c-gray-100; color: $c-gray-500; }
-.debug-dialog-btn.confirm { background: $c-brand; color: $c-white; }
-.debug-dialog-btn-text { font-size: $fsr-28; }
-
 /* 云同步 */
 .cloud-login { display: flex; flex-direction: column; gap: $spr-40; }
 .cloud-hint { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
@@ -911,14 +767,6 @@ function exitDebugMode() {
   height: 84rpx;
   line-height: 44rpx;
 }
-.code-row { display: flex; gap: $spr-16; align-items: center; }
-.code-input { flex: 1; }
-.code-btn {
-  background: $c-brand; padding: $spr-40 $spr-48; border-radius: $rr-24;
-  min-width: 180rpx; text-align: center; flex-shrink: 0;
-}
-.code-btn.disabled { background: $c-gray-300; }
-.code-btn-text { font-size: $fsr-28; color: $c-white; }
 .field-error { font-size: $fsr-24; color: $c-error-text; line-height: 1.4; }
 .cloud-submit {
   background: $c-brand;
@@ -926,5 +774,4 @@ function exitDebugMode() {
 }
 .cloud-submit.disabled { opacity: 0.6; }
 .cloud-submit-text { font-size: $fsr-32; color: $c-white; font-weight: 600; }
-.cloud-switch { font-size: $fsr-24; color: $c-brand; text-align: center; padding: $spr-8 0; }
 </style>

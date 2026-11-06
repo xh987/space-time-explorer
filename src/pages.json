@@ -119,6 +119,14 @@
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
+        },
+        {
+          "path": "weekly/weekly",
+          "style": {
+            "navigationBarTitleText": "周常任务",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
         }
       ]
     }
