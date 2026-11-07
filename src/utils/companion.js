@@ -25,10 +25,10 @@ export const DECAY_MAX_DAYS = 5
 export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350]
 
 export const OUTFIT_GROUPS = [
-  { key: 'history:upper', outfitId: 'outfit-1', name: '学士装扮', short: '历史·七上', weight: 15 },
-  { key: 'history:lower', outfitId: 'outfit-2', name: '探险装扮', short: '历史·七下', weight: 15 },
-  { key: 'geography:upper', outfitId: 'outfit-3', name: '星夜装扮', short: '地理·七上', weight: 15 },
-  { key: 'morality:upper', outfitId: 'outfit-4', name: '春日装扮', short: '道法·七上', weight: 15 }
+  { key: 'history:upper', outfitId: 'outfit-1', name: '学士装扮', short: '历史·七上', weight: 15, price: 120 },
+  { key: 'history:lower', outfitId: 'outfit-2', name: '探险装扮', short: '历史·七下', weight: 15, price: 150 },
+  { key: 'geography:upper', outfitId: 'outfit-3', name: '星夜装扮', short: '地理·七上', weight: 15, price: 180 },
+  { key: 'morality:upper', outfitId: 'outfit-4', name: '春日装扮', short: '道法·七上', weight: 15, price: 200 }
 ]
 
 function pad2(n) {
@@ -382,6 +382,32 @@ export function setWearing(user, outfitId) {
   }
   u.companionOutfits.wearing = outfitId
   return { data: u, result: { ok: true } }
+}
+
+/**
+ * 装扮直购：复用已有 companionOutfits 字段（owned/wearing），不新增存档字段。
+ * 事务内以存储当前值为准，已拥有时只切换佩戴、不扣币。
+ */
+export function buyOutfit(user, outfitId) {
+  const u = normalizeCompanionFields(user)
+  const group = OUTFIT_GROUPS.find((g) => g.outfitId === outfitId)
+  if (!group) {
+    return { data: u, result: { ok: false, reason: 'invalid' } }
+  }
+  if (u.companionOutfits.owned.includes(outfitId)) {
+    if (u.companionOutfits.wearing === outfitId) {
+      return { data: u, result: { ok: false, reason: 'owned', cost: group.price } }
+    }
+    u.companionOutfits.wearing = outfitId
+    return { data: u, result: { ok: true, reason: 'worn', outfitId, cost: 0 } }
+  }
+  if ((Number(u.coins) || 0) < group.price) {
+    return { data: u, result: { ok: false, reason: 'poor', cost: group.price } }
+  }
+  u.coins = (Number(u.coins) || 0) - group.price
+  u.companionOutfits.owned = u.companionOutfits.owned.concat(outfitId)
+  u.companionOutfits.wearing = outfitId
+  return { data: u, result: { ok: true, reason: 'buy', outfitId, cost: group.price } }
 }
 
 export function unlockPassive(user, hasComboMaster, todayKey) {

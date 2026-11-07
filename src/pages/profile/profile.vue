@@ -100,6 +100,36 @@
         </view>
       </view>
       <text class="shop-tip">金币来自周常任务与连续签到，购买不重复扣费</text>
+
+      <view class="shop-divider"></view>
+      <view class="shop-sub-row">
+        <text class="shop-sub-title">伙伴装扮 · 直购即穿</text>
+        <text class="shop-sub-note">集卡也可免费解锁</text>
+      </view>
+      <view v-for="item in companionOutfits" :key="item.outfitId" class="shop-item">
+        <image class="shop-outfit-img" :src="outfitImage(item.outfitId)" mode="aspectFit" />
+        <view class="shop-info">
+          <text class="shop-name">{{ item.name }}</text>
+          <text class="shop-desc">{{ item.short }}</text>
+        </view>
+        <view
+          v-if="item.owned"
+          class="shop-btn"
+          :class="{ active: userStore.companionOutfits.wearing === item.outfitId }"
+          @tap="wearOutfit(item)"
+        >
+          <text class="shop-btn-text">{{ userStore.companionOutfits.wearing === item.outfitId ? '使用中' : '穿戴' }}</text>
+        </view>
+        <view
+          v-else
+          class="shop-btn"
+          :class="{ disabled: userStore.coins < item.price }"
+          @tap="buyOutfit(item)"
+        >
+          <text class="shop-btn-text">{{ item.price }} 金币</text>
+        </view>
+      </view>
+      <text class="shop-tip">购买后立即可穿，同一套不会重复扣费</text>
     </view>
 
     <!-- 答题设置 -->
@@ -542,6 +572,15 @@ const buy = (item) => {
 
 const equip = (id) => {
   userStore.equipBadge(id)
+}
+
+// 伙伴装扮直购：事务内判重扣费，买完直接穿上
+const buyOutfit = (item) => {
+  if (userStore.coins < item.price) return
+  const result = userStore.buyCompanionOutfit(item.outfitId)
+  if (result.ok && result.reason === 'buy') {
+    uni.showToast({ title: `已解锁 ${item.name}`, icon: 'none' })
+  }
 }
 
 // ==================== 学习伙伴 ====================
@@ -1031,6 +1070,11 @@ const showDataStats = () => {
 .shop-btn-text { font-size: $fsr-24; color: $c-white; }
 .shop-btn.active .shop-btn-text { color: $c-brand; }
 .shop-tip { display: block; margin-top: $spr-16; font-size: 22rpx; color: $c-gray-400; }
+.shop-divider { height: 1rpx; background: $c-gray-100; margin: $spr-24 0 $spr-16; }
+.shop-sub-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: $spr-8; }
+.shop-sub-title { font-size: $fsr-24; font-weight: bold; color: $c-gray-900; }
+.shop-sub-note { font-size: 22rpx; color: $c-gray-400; }
+.shop-outfit-img { width: 72rpx; height: 72rpx; margin-right: $spr-16; }
 
 /* 学习伙伴：入口卡 */
 .companion-card {

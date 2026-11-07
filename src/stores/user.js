@@ -13,6 +13,7 @@ import {
   settleCompanion as settleCompanionState,
   feedCompanion as feedCompanionState,
   outingCompanion as outingCompanionState,
+  buyOutfit as buyOutfitState,
   setWearing,
   unlockPassive
 } from '../utils/companion'
@@ -128,17 +129,42 @@ export const useUserStore = defineStore('user', {
       this.saveToStorage()
     },
 
-    // 购买徽章：同步判重，已拥有或余额不足直接返回，不扣币；成功后立即佩戴
+    // 购买徽章：事务写穿，多标签同时买同一款只扣一次；成功立即佩戴
     buyBadge(badgeId) {
       const item = COIN_BADGES.find((b) => b.id === badgeId)
       if (!item) return 'invalid'
-      if (this.ownedBadges.includes(badgeId)) return 'owned'
-      if (this.coins < item.price) return 'poor'
-      this.coins -= item.price
-      this.ownedBadges.push(badgeId)
-      this.activeBadge = badgeId
-      this.saveToStorage()
-      return 'ok'
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => {
+        const owned = Array.isArray(payload.ownedBadges)
+          ? payload.ownedBadges.filter((v) => typeof v === 'string')
+          : []
+        if (owned.includes(badgeId)) {
+          return { reason: 'nochange', result: { code: 'owned' } }
+        }
+        const coins = Number(payload.coins) || 0
+        if (coins < item.price) {
+          return { reason: 'nochange', result: { code: 'poor' } }
+        }
+        const nextOwned = owned.concat(badgeId)
+        return {
+          data: { ...payload, coins: coins - item.price, ownedBadges: nextOwned, activeBadge: badgeId },
+          result: { code: 'ok', coins: coins - item.price, ownedBadges: nextOwned, activeBadge: badgeId }
+        }
+      })
+      if (res.ok && res.result) {
+        this.coins = res.result.coins
+        this.ownedBadges = res.result.ownedBadges
+        this.activeBadge = res.result.activeBadge
+        return 'ok'
+      }
+      this._syncBadgeState(res.data)
+      return (res.result && res.result.code) || 'abort'
+    },
+
+    _syncBadgeState(data) {
+      if (!data) return
+      this.coins = Number(data.coins) || 0
+      this.ownedBadges = Array.isArray(data.ownedBadges) ? data.ownedBadges.filter((v) => typeof v === 'string') : []
+      this.activeBadge = typeof data.activeBadge === 'string' ? data.activeBadge : ''
     },
 
     // 切换佩戴：只允许已购徽章
@@ -224,6 +250,12 @@ export const useUserStore = defineStore('user', {
 
     wearCompanionOutfit(outfitId) {
       return this._companionTx((payload) => setWearing(payload, outfitId))
+    },
+
+    // 装扮直购：事务写穿，已拥有/余额不足不扣币，购买后立即穿上
+    buyCompanionOutfit(outfitId) {
+      const res = this._companionTx((payload) => buyOutfitState(payload, outfitId))
+      return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
     // 保存到存储
