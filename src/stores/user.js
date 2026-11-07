@@ -14,6 +14,7 @@ import {
   feedCompanion as feedCompanionState,
   outingCompanion as outingCompanionState,
   buyOutfit as buyOutfitState,
+  buyCardPack as buyCardPackState,
   setWearing,
   unlockPassive
 } from '../utils/companion'
@@ -255,6 +256,12 @@ export const useUserStore = defineStore('user', {
     // 装扮直购：事务写穿，已拥有/余额不足不扣币，购买后立即穿上
     buyCompanionOutfit(outfitId) {
       const res = this._companionTx((payload) => buyOutfitState(payload, outfitId))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 知识卡补充包：事务写穿，必得组内一张未拥有卡；组满或余额不足不扣币
+    buyCardPack(groupKey) {
+      const res = this._companionTx((payload) => buyCardPackState(payload, groupKey))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

@@ -410,6 +410,49 @@ export function buyOutfit(user, outfitId) {
   return { data: u, result: { ok: true, reason: 'buy', outfitId, cost: group.price } }
 }
 
+export const CARD_PACK_PRICE = 90
+
+/**
+ * 知识卡补充包：复用已有 companionCards.owned，不新增字段。
+ * 校验顺序固定：分组存在 → 组已集齐 → 余额 → 选未拥有卡 → 扣费写 owned。
+ */
+export function buyCardPack(user, groupKey, rand = Math.random) {
+  const u = normalizeCompanionFields(user)
+  const group = OUTFIT_GROUPS.find((g) => g.key === groupKey)
+  if (!group) {
+    return { data: u, result: { ok: false, reason: 'invalid', cost: CARD_PACK_PRICE } }
+  }
+  const groupCards = getGroupCards(groupKey)
+  const owned = u.companionCards.owned
+  const unowned = groupCards.filter((c) => !owned.includes(c.id))
+  if (!unowned.length) {
+    return { data: u, result: { ok: false, reason: 'complete', cost: CARD_PACK_PRICE } }
+  }
+  if ((Number(u.coins) || 0) < CARD_PACK_PRICE) {
+    return { data: u, result: { ok: false, reason: 'poor', cost: CARD_PACK_PRICE } }
+  }
+  const card = unowned[Math.floor(rand() * unowned.length)]
+  const beforeUnlocked = unlockedOutfits(u)
+  u.coins = (Number(u.coins) || 0) - CARD_PACK_PRICE
+  u.companionCards.owned = owned.concat(card.id)
+  const afterUnlocked = unlockedOutfits(u)
+  const newlyUnlockedOutfit = afterUnlocked.find((id) => !beforeUnlocked.includes(id)) || ''
+  return {
+    data: u,
+    result: {
+      ok: true,
+      reason: 'buy',
+      cost: CARD_PACK_PRICE,
+      group: groupKey,
+      cardId: card.id,
+      cardName: card.name,
+      ownedCount: groupCards.filter((c) => u.companionCards.owned.includes(c.id)).length,
+      totalCount: groupCards.length,
+      newlyUnlockedOutfit
+    }
+  }
+}
+
 export function unlockPassive(user, hasComboMaster, todayKey) {
   const u = normalizeCompanionFields(user)
   if (!hasComboMaster || u.companionPassive.unlocked) {

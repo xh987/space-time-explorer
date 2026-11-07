@@ -64,10 +64,12 @@ export function getImageUrl(path) {
   const p = String(path)
   if (/^(https?:|data:|blob:)/.test(p)) return p
   const clean = p.replace(/^\/?(static\/)?/, '')
+  // 地理底图已转无损 WebP，题库与清单仍保留 .png 路径，在此统一映射
+  const asset = clean.replace(/^geo-map\/(.+)\.png$/, 'geo-map/$1.webp')
   // #ifdef H5
-  return './static/' + clean
+  return './static/' + asset
   // #endif
   // #ifndef H5
-  return '/static/' + clean
+  return '/static/' + asset
   // #endif
 }

@@ -130,6 +130,23 @@
         </view>
       </view>
       <text class="shop-tip">购买后立即可穿，同一套不会重复扣费</text>
+
+      <view class="shop-divider"></view>
+      <view class="shop-sub-row">
+        <text class="shop-sub-title">知识卡补充包 · 必得未拥有</text>
+        <text class="shop-sub-note">{{ packPrice }} 金币 / 包</text>
+      </view>
+      <view v-for="item in packItems" :key="item.key" class="shop-item">
+        <text class="shop-icon">{{ item.icon }}</text>
+        <view class="shop-info">
+          <text class="shop-name">{{ item.short }} · {{ item.name }}</text>
+          <text class="shop-desc">已收集 {{ item.owned }}/{{ item.total }}{{ item.complete ? ' · 已集齐' : '' }}</text>
+        </view>
+        <view class="shop-btn" :class="{ disabled: item.complete || item.poor }" @tap="buyCardPack(item)">
+          <text class="shop-btn-text">{{ item.complete ? '已集齐' : item.poor ? '金币不足' : packPrice + ' 金币' }}</text>
+        </view>
+      </view>
+      <text class="shop-tip">每包必得本组一张未拥有卡，组内集齐后停售</text>
     </view>
 
     <!-- 答题设置 -->
@@ -521,6 +538,7 @@ import {
   OUTFIT_GROUPS,
   OUTING_COSTS,
   LEVEL_THRESHOLDS,
+  CARD_PACK_PRICE,
   groupProgress,
   getCardPool,
   moodLabel,
@@ -606,6 +624,38 @@ const companionOutfits = computed(() => OUTFIT_GROUPS.map((g) => ({
   ...g,
   owned: userStore.companionOutfits.owned.includes(g.outfitId)
 })))
+
+// 知识卡补充包：三态由数据派生（可买 / 余额不足 / 已集齐），点击交给 store 事务
+const packPrice = CARD_PACK_PRICE
+const PACK_ICONS = {
+  'history:upper': '📜',
+  'history:lower': '🧭',
+  'geography:upper': '🌍',
+  'morality:upper': '🌱'
+}
+const packItems = computed(() => OUTFIT_GROUPS.map((g) => {
+  const item = companionGroupState.value[g.key] || { owned: 0, total: 0 }
+  return {
+    key: g.key,
+    icon: PACK_ICONS[g.key] || '🎁',
+    name: g.name,
+    short: g.short,
+    owned: item.owned,
+    total: item.total,
+    complete: item.total > 0 && item.owned >= item.total,
+    poor: userStore.coins < CARD_PACK_PRICE
+  }
+}))
+const buyCardPack = (item) => {
+  if (item.complete || item.poor) return
+  const result = userStore.buyCardPack(item.key)
+  if (result.ok) {
+    const title = result.newlyUnlockedOutfit
+      ? `获得「${result.cardName}」，解锁装扮`
+      : `获得「${result.cardName}」 ${result.ownedCount}/${result.totalCount}`
+    uni.showToast({ title, icon: 'none' })
+  }
+}
 const companionOwnedCount = computed(() => userStore.companionCards.owned.length)
 const companionCardTotal = getCardPool().length
 const companionNextExp = computed(() => {
