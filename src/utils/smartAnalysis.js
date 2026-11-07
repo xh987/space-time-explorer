@@ -6,6 +6,7 @@
 import { chapterNames, unitGroups, getVolumeConfig, getChapterNames, parseLevelId } from './questionConfig'
 import { buildLevelId, buildChapterTag } from './levelUtils'
 import { isSubjectVisible } from './subjectVisibility'
+import { getLearnedChapterKeys } from './learnedScope'
 
 /**
  * 按章节统计答题数据（公共函数）
@@ -203,20 +204,21 @@ function buildRecommendTarget(subjectId, chapter, level, reason) {
   }
 }
 
-// 错题记录：取最近一条可定位的错题，回到该课对应关卡
-function getWrongTarget(store) {
+// 错题记录：取最近一条可定位、且落在已学范围内的错题
+function getWrongTarget(store, scope) {
   const wrongQuestions = Array.isArray(store.wrongQuestions) ? store.wrongQuestions : []
   for (const question of wrongQuestions) {
     const location = parseQuestionChapter(question)
     if (!location) continue
+    if (!scope.keys.has(`${location.subjectId}|${location.chapter}`)) continue
     const target = buildRecommendTarget(location.subjectId, location.chapter, location.level, 'wrong')
     if (target) return target
   }
   return null
 }
 
-// 课次进度：优先未完成关；已完成则下一关；无下一关时回该关复习
-function getProgressTarget(store) {
+// 课次进度：优先未完成关；已完成则同课下一关；同课无下一关且下一课已学时进下一课；否则回本关复习
+function getProgressTarget(store, scope) {
   const progress = store.levelProgress || {}
   const ids = Object.keys(progress)
   if (ids.length === 0) return null
@@ -230,16 +232,20 @@ function getProgressTarget(store) {
   for (const id of ids) {
     const parsed = parseLevelId(id)
     if (!parsed.chapter || !parsed.level) continue
+    if (!scope.keys.has(`${parsed.subjectId}|${parsed.chapter}`)) continue
     const item = progress[id] || {}
 
     if (!item.completed) {
       return buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'resume')
     }
 
-    const next = parsed.level < 3
-      ? buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level + 1, 'next')
-      : buildRecommendTarget(parsed.subjectId, parsed.chapter + 1, 1, 'next')
-
+    let next = null
+    if (parsed.level < 3) {
+      next = buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level + 1, 'next')
+    } else if (scope.keys.has(`${parsed.subjectId}|${parsed.chapter + 1}`)) {
+      // 只有「下一课」也在已学范围内时才跨课，避免把孩子推到没学过的内容
+      next = buildRecommendTarget(parsed.subjectId, parsed.chapter + 1, 1, 'next')
+    }
     if (next && (store.unlockedLevels || []).includes(next.levelId)) return next
     return buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'review')
   }
@@ -247,7 +253,8 @@ function getProgressTarget(store) {
 }
 
 // 无错题、无进度：回到历史第一课第一关（默认解锁）
-function getDefaultTarget(store) {
+function getDefaultTarget(store, forceHistoryFirst) {
+  if (forceHistoryFirst) return buildRecommendTarget('history', 1, 1, 'start')
   const unlocked = Array.isArray(store.unlockedLevels) ? store.unlockedLevels : []
   if (unlocked.includes('1-1') || unlocked.length === 0) {
     return buildRecommendTarget('history', 1, 1, 'start')
@@ -263,13 +270,18 @@ function getDefaultTarget(store) {
 
 /**
  * 生成可直达的推荐关卡（册 + 课 + 关三级）
- * 来源只用现有数据：错题记录（已按已掌握名单过滤）-> 课次进度 -> 默认第一课
+ * 只在已学范围内推荐：错题（限已学课）-> 课次进度（下一关/复习）-> 空范围回历史第一课
  * @param {Object} store - Pinia store
  * @returns {Object|null} 推荐目标；无法定位时返回 null，由页面显示空态
  */
 export function recommendNextLevel(store) {
   if (!store) return null
-  return getWrongTarget(store) || getProgressTarget(store) || getDefaultTarget(store)
+  const scope = { keys: getLearnedChapterKeys(store) }
+  if (scope.keys.size === 0) {
+    // 0 进度：固定回历史七上第 1 课，不遍历 unlockedLevels（默认解锁会指向未学册）
+    return getDefaultTarget(store, true)
+  }
+  return getWrongTarget(store, scope) || getProgressTarget(store, scope) || getDefaultTarget(store, false)
 }
 
 /**

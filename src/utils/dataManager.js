@@ -37,6 +37,13 @@ let _layerDirtyHook = null
 export function setLayerDirtyHook(fn) {
   _layerDirtyHook = typeof fn === 'function' ? fn : null
 }
+
+// 事务写穿后，把「本标签最后写入/看到的内容」同步给 cloudSync，
+// 避免下一次普通保存仍拿旧基线做三方合并，导致金币被重复扣减。
+let _layerBaselineHook = null
+export function setLayerBaselineHook(fn) {
+  _layerBaselineHook = typeof fn === 'function' ? fn : null
+}
 export function notifyLayerDirty(layer) {
   if (!_layerDirtyHook) return
   try {
@@ -220,6 +227,63 @@ function saveLayer(key, data) {
       console.warn('[DataManager] layer saved hook failed:', e)
     }
   }
+}
+
+// 原子事务：以 localStorage 当前内容为准做读-改-写，写前复核是否被其他标签改写，
+// 冲突则重读重算；成功后把结果同步给 cloudSync 作为本标签新基线。
+// updater(payload) 返回 { data, result } 表示要写入；返回 null/undefined 表示放弃写入。
+const KEY_TO_LAYER = {
+  [STORAGE_KEYS.USER]: 'user',
+  [STORAGE_KEYS.STUDY]: 'study',
+  [STORAGE_KEYS.GAME]: 'game',
+  [STORAGE_KEYS.SETTINGS]: 'settings'
+}
+
+export function transactLayer(key, updater) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const rawBefore = storage.getItem(key)
+    let payload = {}
+    try {
+      const parsed = typeof rawBefore === 'string' ? JSON.parse(rawBefore) : rawBefore
+      if (parsed && typeof parsed === 'object') {
+        const { _dataVersion, _updatedAt, ...rest } = parsed
+        payload = rest
+      }
+    } catch (e) {
+      payload = {}
+    }
+    const output = updater(payload)
+    if (!output || !output.data) {
+      // 放弃写入时也刷新本标签基线：本次事务已经读到共享存储的最新内容，
+      // 若仍拿旧基线做下一次普通保存，会把「别的标签已扣的金币」再算一遍差值。
+      if (_layerBaselineHook) {
+        try {
+          _layerBaselineHook(key, payload)
+        } catch (e) {
+          console.warn('[DataManager] layer baseline hook failed:', e)
+        }
+      }
+      return { ok: false, reason: (output && output.reason) || 'abort', data: payload, result: (output && output.result) || {} }
+    }
+    if (storage.getItem(key) !== rawBefore) continue
+    const toSave = {
+      ...output.data,
+      _dataVersion: CURRENT_DATA_VERSION,
+      _updatedAt: Date.now()
+    }
+    storage.setItem(key, JSON.stringify(toSave))
+    const readback = loadLayer(key, output.data)
+    if (_layerBaselineHook) {
+      try {
+        _layerBaselineHook(key, readback)
+      } catch (e) {
+        console.warn('[DataManager] layer baseline hook failed:', e)
+      }
+    }
+    notifyLayerDirty(KEY_TO_LAYER[key] || '')
+    return { ok: true, data: readback, result: output.result || {} }
+  }
+  return { ok: false, reason: 'conflict', data: {}, result: {} }
 }
 
 // ==================== 词书版本管理 ====================

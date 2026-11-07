@@ -196,7 +196,7 @@
 
     <!-- 加载失败：统一空态 -->
     <view v-else class="loading">
-      <EmptyState emoji="❌" title="加载失败" desc="网络或数据异常，请重新加载" action-text="重新加载" @action="retryLoad" />
+      <EmptyState image="/static/art/empty/load-error.webp" emoji="❌" title="加载失败" desc="网络或数据异常，请重新加载" action-text="重新加载" @action="retryLoad" />
     </view>
   </view>
 </template>
@@ -626,7 +626,7 @@ const openDeepLinkedLevel = () => {
 const pageOptions = ref({})
 const blockedBySubject = ref(false)
 
-// 生物、化学已关闭：明确提示并回退到选科页，避免白屏
+// 开关关闭的学科：明确提示并回退到选科页，避免白屏
 const blockClosedSubject = () => {
   blockedBySubject.value = true
   const back = () => uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
@@ -641,13 +641,8 @@ const blockClosedSubject = () => {
 
 onLoad((options) => {
   pageOptions.value = options || {}
-  const deepLevelId = options?.levelId || ''
 
   if (options?.subject && !isSubjectVisible(options.subject)) {
-    blockClosedSubject()
-    return
-  }
-  if (/^(bio|chem)-/.test(deepLevelId)) {
     blockClosedSubject()
     return
   }
@@ -766,6 +761,10 @@ onUnload(() => {
   color: $c-white;
   font-size: $fs-16;
   padding: 0 $sp-16;
+}
+
+.loading .empty-state-card {
+  width: 100%;
 }
 
 .loading-icon {

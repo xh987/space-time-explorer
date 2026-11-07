@@ -1,0 +1,443 @@
+/**
+ * 学习伙伴：本地日键状态机、喂养、出游、5 张成组解锁、被动回流。
+ * 日期只使用 YYYY-MM-DD 日键与纯日期序号，不使用 UTC 或毫秒时间戳相减。
+ */
+
+import { ATLAS_SUBJECTS } from './knowledgeAtlas'
+import {
+  DEFAULT_COMPANION,
+  normalizeCompanionMood,
+  normalizeCompanionCards,
+  normalizeCompanionOutfits,
+  normalizeCompanionExpedition,
+  normalizeCompanionPassive,
+  normalizeLayerPayload
+} from './layerMerge'
+
+export const FEED_COST = 30
+export const FEED_MOOD = 25
+export const FEED_EXP = 10
+export const FEED_MAX = 2
+export const OUTING_COSTS = [0, 40, 60, 100, 140]
+export const OUTING_MAX = 5
+export const DECAY_PER_DAY = 20
+export const DECAY_MAX_DAYS = 5
+export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350]
+
+export const OUTFIT_GROUPS = [
+  { key: 'history:upper', outfitId: 'outfit-1', name: '学士装扮', short: '历史·七上', weight: 15 },
+  { key: 'history:lower', outfitId: 'outfit-2', name: '探险装扮', short: '历史·七下', weight: 15 },
+  { key: 'geography:upper', outfitId: 'outfit-3', name: '星夜装扮', short: '地理·七上', weight: 15 },
+  { key: 'morality:upper', outfitId: 'outfit-4', name: '春日装扮', short: '道法·七上', weight: 15 }
+]
+
+function pad2(n) {
+  return n < 10 ? `0${n}` : `${n}`
+}
+
+function parseDateKey(key) {
+  if (typeof key !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return null
+  const [y, m, d] = key.split('-').map(Number)
+  if (m < 1 || m > 12 || d < 1 || d > 31) return null
+  return { y, m, d }
+}
+
+// Civil date -> serial，纯整数运算，不依赖 Date/UTC/时区
+function daysFromCivil(y, m, d) {
+  const yy = y - (m <= 2 ? 1 : 0)
+  const era = Math.floor(yy / 400)
+  const yoe = yy - era * 400
+  const doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1
+  const doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy
+  return era * 146097 + doe - 719468
+}
+
+export function dateSerial(key) {
+  const p = parseDateKey(key)
+  if (!p) return null
+  return daysFromCivil(p.y, p.m, p.d)
+}
+
+export function diffDays(fromKey, toKey) {
+  const a = dateSerial(fromKey)
+  const b = dateSerial(toKey)
+  if (a === null || b === null) return null
+  return b - a
+}
+
+export function levelForExp(exp) {
+  let level = 1
+  for (let i = 0; i < LEVEL_THRESHOLDS.length; i++) {
+    if (exp >= LEVEL_THRESHOLDS[i]) level = i + 1
+  }
+  return Math.min(5, level)
+}
+
+export function moodBand(value) {
+  if (value < 40) return 'low'
+  if (value >= 80) return 'happy'
+  return 'calm'
+}
+
+export function moodLabel(value) {
+  if (value < 40) return '有点低落'
+  if (value >= 80) return '心情很好'
+  return '状态平稳'
+}
+
+function clamp(n, min, max) {
+  return Math.min(max, Math.max(min, n))
+}
+
+function maxDate(a, b) {
+  if (!a) return b || ''
+  if (!b) return a
+  return a > b ? a : b
+}
+
+// 把 user 层里的 7 个字段补齐并返回副本，不直接改原对象
+export function normalizeCompanionFields(user) {
+  const u = { ...(user || {}) }
+  u.companionMood = normalizeCompanionMood(u.companionMood)
+  u.companionCards = normalizeCompanionCards(u.companionCards)
+  u.companionOutfits = normalizeCompanionOutfits(u.companionOutfits)
+  u.companionExpedition = normalizeCompanionExpedition(u.companionExpedition)
+  u.companionPassive = normalizeCompanionPassive(u.companionPassive)
+  u.companionLevel = clamp(Math.round(Number(u.companionLevel) || 1), 1, 5)
+  u.companionExp = Math.max(0, Number(u.companionExp) || 0)
+  return u
+}
+
+/**
+ * 结算本地日：前进则衰减并按日重置；回拨则当天按已用处理，不衰减、不重置。
+ * 返回 { user, rollback, dayDiff, decayed }
+ */
+export function settleCompanion(user, todayKey) {
+  const u = normalizeCompanionFields(user)
+  const mood = u.companionMood
+  const exp = u.companionExpedition
+  const lastValid = maxDate(mood.date, exp.date)
+  const rollback = !!lastValid && todayKey < lastValid
+  let dayDiff = 0
+  let decayed = 0
+
+  if (!mood.date) {
+    mood.date = todayKey
+  } else if (!rollback && todayKey > mood.date) {
+    dayDiff = Math.max(0, diffDays(mood.date, todayKey) || 1)
+    decayed = DECAY_PER_DAY * Math.min(dayDiff, DECAY_MAX_DAYS)
+    mood.value = Math.max(0, mood.value - decayed)
+    mood.date = todayKey
+    mood.feeds = 0
+  }
+
+  if (!exp.date) {
+    exp.date = todayKey
+  } else if (rollback) {
+    exp.freeUsed = Math.max(exp.freeUsed, 1)
+  } else if (todayKey > exp.date) {
+    exp.date = todayKey
+    exp.freeUsed = 0
+    exp.paidUsed = 0
+    exp.last = null
+  }
+
+  u.companionLevel = Math.max(u.companionLevel, levelForExp(u.companionExp))
+  return { user: u, rollback, dayDiff, decayed }
+}
+
+let CARD_POOL_CACHE = null
+
+export function getCardPool() {
+  if (CARD_POOL_CACHE) return CARD_POOL_CACHE
+  const pool = []
+  ATLAS_SUBJECTS.forEach((subject) => {
+    subject.volumes.forEach((volume) => {
+      const chapters = subject.chapters[volume.key] || []
+      chapters.forEach((chapter) => {
+        const name = (subject.names && subject.names[`第${chapter}课`]) || `第${chapter}课`
+        pool.push({
+          id: `${subject.id}:${volume.key}:${chapter}`,
+          subject: subject.id,
+          subjectName: subject.name,
+          volume: volume.key,
+          volumeName: volume.shortName,
+          group: `${subject.id}:${volume.key}`,
+          chapter,
+          name
+        })
+      })
+    })
+  })
+  CARD_POOL_CACHE = pool
+  return pool
+}
+
+export function getGroupCards(groupKey) {
+  return getCardPool().filter((card) => card.group === groupKey)
+}
+
+export function groupProgress(user) {
+  const owned = new Set(normalizeCompanionCards(user && user.companionCards).owned)
+  const groups = {}
+  getCardPool().forEach((card) => {
+    if (!groups[card.group]) {
+      groups[card.group] = { key: card.group, total: 0, owned: 0, cards: [] }
+    }
+    groups[card.group].total++
+    if (owned.has(card.id)) groups[card.group].owned++
+  })
+  OUTFIT_GROUPS.forEach((g) => {
+    if (!groups[g.key]) groups[g.key] = { key: g.key, total: 0, owned: 0, cards: [] }
+    groups[g.key].outfitId = g.outfitId
+    groups[g.key].name = g.name
+    groups[g.key].short = g.short
+    groups[g.key].weight = g.weight
+  })
+  return groups
+}
+
+export function unlockedOutfits(user) {
+  const cards = normalizeCompanionCards(user && user.companionCards)
+  return OUTFIT_GROUPS.filter((g) => getGroupCards(g.key).filter((c) => cards.owned.includes(c.id)).length >= 5).map((g) => g.outfitId)
+}
+
+function pickGroup(rand) {
+  const unlockWeight = OUTFIT_GROUPS.reduce((sum, g) => sum + g.weight, 0)
+  const total = 100
+  const roll = rand() * total
+  if (roll < unlockWeight) {
+    let acc = 0
+    for (const g of OUTFIT_GROUPS) {
+      acc += g.weight
+      if (roll < acc) return g.key
+    }
+    return OUTFIT_GROUPS[OUTFIT_GROUPS.length - 1].key
+  }
+  const rest = Object.keys(groupProgress({})).filter((key) => !OUTFIT_GROUPS.some((g) => g.key === key))
+  const idx = Math.floor(rand() * rest.length)
+  return rest[Math.min(rest.length - 1, idx)]
+}
+
+function pickCardFromGroup(groupKey, owned, rand) {
+  const cards = getGroupCards(groupKey)
+  if (!cards.length) return null
+  const unowned = cards.filter((c) => !owned.includes(c.id))
+  if (unowned.length && rand() < 0.75) {
+    return unowned[Math.floor(rand() * unowned.length)]
+  }
+  return cards[Math.floor(rand() * cards.length)]
+}
+
+function addExp(u, amount) {
+  u.companionExp += amount
+  u.companionLevel = Math.max(u.companionLevel, levelForExp(u.companionExp))
+}
+
+/**
+ * 喂养：expectedSlot 是点击时 UI 看到的 feeds+1。
+ * 事务内以 localStorage 当前值为准；若该槽已被其他标签占用，不扣币。
+ */
+export function feedCompanion(user, todayKey, expectedSlot) {
+  const u = settleCompanion(user, todayKey).user
+  const slot = Number(expectedSlot) || u.companionMood.feeds + 1
+  if (slot > FEED_MAX) {
+    return { data: u, result: { ok: false, reason: 'max' } }
+  }
+  if (u.companionMood.feeds >= slot) {
+    return { data: u, result: { ok: false, reason: 'duplicate' } }
+  }
+  if ((Number(u.coins) || 0) < FEED_COST) {
+    return { data: u, result: { ok: false, reason: 'poor' } }
+  }
+  u.coins = (Number(u.coins) || 0) - FEED_COST
+  u.companionMood.value = clamp(u.companionMood.value + FEED_MOOD, 0, 100)
+  u.companionMood.date = todayKey
+  u.companionMood.feeds = slot
+  addExp(u, FEED_EXP)
+  return {
+    data: u,
+    result: { ok: true, slot, cost: FEED_COST, mood: FEED_MOOD, exp: FEED_EXP }
+  }
+}
+
+/**
+ * 出游：expectedSlot 是点击时 UI 看到的已用次数+1。
+ * 双条件：当日已答题 + 今日已喂 >=1；回拨日免费次数按已用。
+ */
+export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random) {
+  const settled = settleCompanion(user, todayKey)
+  const u = settled.user
+  const used = u.companionExpedition.freeUsed + u.companionExpedition.paidUsed
+  const slot = Number(expectedSlot) || used + 1
+  if (slot > OUTING_MAX) {
+    return { data: u, result: { ok: false, reason: 'max' } }
+  }
+  if (settled.rollback && slot === 1) {
+    return { data: u, result: { ok: false, reason: 'rollback' } }
+  }
+  if (u.companionExpedition.freeUsed + u.companionExpedition.paidUsed >= slot) {
+    return { data: u, result: { ok: false, reason: 'duplicate' } }
+  }
+  if (u.lastStudyDate !== todayKey) {
+    return { data: u, result: { ok: false, reason: 'noStudy' } }
+  }
+  if (u.companionMood.feeds < 1) {
+    return { data: u, result: { ok: false, reason: 'noFeed' } }
+  }
+  const cost = OUTING_COSTS[slot - 1]
+  if ((Number(u.coins) || 0) < cost) {
+    return { data: u, result: { ok: false, reason: 'poor', cost } }
+  }
+
+  u.coins = (Number(u.coins) || 0) - cost
+  if (slot === 1) u.companionExpedition.freeUsed = 1
+  else u.companionExpedition.paidUsed += 1
+
+  const mood = u.companionMood.value
+  const cardRate = mood < 40 ? 0.4 : 0.7
+  const souvenirRate = mood < 40 ? 0.3 : 0.2
+  const roll = rand()
+  let outcome
+  let card = null
+  let isNew = false
+  let coinsGain = 0
+  let moodGain = 0
+  let expGain = 5
+  let outfitUnlocked = ''
+
+  if (roll < cardRate) {
+    const owned = u.companionCards.owned
+    const groupKey = pickGroup(rand)
+    card = pickCardFromGroup(groupKey, owned, rand)
+    if (card && !owned.includes(card.id)) {
+      u.companionCards.owned = owned.concat(card.id)
+      coinsGain = 0
+      moodGain = 0
+      expGain = 5 + 8
+      isNew = true
+      outcome = 'card'
+      // 同组累计 5 张不同卡：解锁对应装扮并落盘到 companionOutfits
+      const groupDef = OUTFIT_GROUPS.find((g) => g.key === card.group)
+      if (groupDef) {
+        const groupCards = getGroupCards(card.group)
+        const groupOwned = u.companionCards.owned.filter((id) => groupCards.some((c) => c.id === id))
+        if (groupOwned.length >= 5 && !u.companionOutfits.owned.includes(groupDef.outfitId)) {
+          u.companionOutfits.owned = u.companionOutfits.owned.concat(groupDef.outfitId)
+          if (!u.companionOutfits.wearing) u.companionOutfits.wearing = groupDef.outfitId
+          outfitUnlocked = groupDef.outfitId
+        }
+      }
+    } else if (card) {
+      u.companionCards.dup[card.id] = Math.min(99, (Number(u.companionCards.dup[card.id]) || 0) + 1)
+      coinsGain = 15
+      expGain = 5 + 2
+      outcome = 'dup'
+    } else {
+      coinsGain = 15
+      outcome = 'dup'
+    }
+  } else if (roll < cardRate + souvenirRate) {
+    coinsGain = 30
+    moodGain = 5
+    outcome = 'souvenir'
+  } else {
+    moodGain = 10
+    outcome = 'mood'
+  }
+
+  u.coins = (Number(u.coins) || 0) + coinsGain
+  u.companionMood.value = clamp(u.companionMood.value + moodGain, 0, 100)
+  addExp(u, expGain)
+
+  u.companionExpedition.seq = (Number(u.companionExpedition.seq) || 0) + 1
+  u.companionExpedition.last = {
+    id: card ? card.id : '',
+    result: outcome,
+    coins: coinsGain,
+    mood: moodGain
+  }
+
+  return {
+    data: u,
+    result: {
+      ok: true,
+      slot,
+      cost,
+      outcome,
+      card,
+      isNew,
+      outfitUnlocked,
+      coins: coinsGain,
+      mood: moodGain,
+      exp: expGain
+    }
+  }
+}
+
+export function setWearing(user, outfitId) {
+  const u = normalizeCompanionFields(user)
+  if (!u.companionOutfits.owned.includes(outfitId)) {
+    return { data: u, result: { ok: false, reason: 'locked' } }
+  }
+  u.companionOutfits.wearing = outfitId
+  return { data: u, result: { ok: true } }
+}
+
+export function unlockPassive(user, hasComboMaster, todayKey) {
+  const u = normalizeCompanionFields(user)
+  if (!hasComboMaster || u.companionPassive.unlocked) {
+    return { data: u, result: { ok: false } }
+  }
+  u.companionPassive = {
+    unlocked: true,
+    badgeId: 'combo_master',
+    unlockedDate: todayKey
+  }
+  return { data: u, result: { ok: true } }
+}
+
+export function passiveBonus(user) {
+  const u = normalizeCompanionFields(user)
+  if (!u.companionPassive.unlocked) return 0
+  if (u.companionMood.value < 60) return 0
+  return 0.1
+}
+
+export function pickCompanionFields(user) {
+  const u = normalizeCompanionFields(user)
+  return {
+    companionMood: u.companionMood,
+    companionLevel: u.companionLevel,
+    companionExp: u.companionExp,
+    companionCards: u.companionCards,
+    companionOutfits: u.companionOutfits,
+    companionExpedition: u.companionExpedition,
+    companionPassive: u.companionPassive
+  }
+}
+
+export function companionSnapshotEqual(a, b) {
+  const fa = normalizeCompanionFields(a)
+  const fb = normalizeCompanionFields(b)
+  const pick = (u) => ({
+    coins: Number(u.coins) || 0,
+    lastStudyDate: u.lastStudyDate || null,
+    companionMood: u.companionMood,
+    companionLevel: u.companionLevel,
+    companionExp: u.companionExp,
+    companionCards: u.companionCards,
+    companionOutfits: u.companionOutfits,
+    companionExpedition: u.companionExpedition,
+    companionPassive: u.companionPassive
+  })
+  return JSON.stringify(pick(fa)) === JSON.stringify(pick(fb))
+}
+
+export function companionDefaults() {
+  return JSON.parse(JSON.stringify(DEFAULT_COMPANION))
+}
+
+export function normalizeUserSnapshot(data) {
+  return normalizeLayerPayload('user', data)
+}

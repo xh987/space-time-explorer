@@ -130,7 +130,7 @@ let deadline = 0
 let locked = false
 let savedOnce = false
 
-const SUBJECT_LABELS = { history: '历史', geography: '地理', morality: '道法' }
+const SUBJECT_LABELS = { history: '历史', geography: '地理', morality: '道法', biology: '生物', chemistry: '化学' }
 
 const currentQuestion = computed(() => questions.value[index.value] || {})
 const currentSubjectLabel = computed(() => SUBJECT_LABELS[currentQuestion.value.__subject] || '')

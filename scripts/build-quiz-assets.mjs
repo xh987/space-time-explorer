@@ -62,7 +62,7 @@ for (const item of bookMap) {
   for (const q of raw) {
     if (!q || !Array.isArray(q.tags)) continue
     for (const tag of q.tags) {
-      if (typeof tag !== 'string' || !/^第\d+课$/.test(tag)) continue
+      if (typeof tag !== 'string' || !/^第\d+[课节]$/.test(tag)) continue
       counts[tag] = (counts[tag] || 0) + 1
     }
   }

@@ -28,7 +28,8 @@ export const DEFAULT_DAILY_QUIZ = {
   lastCompletedDate: null,
   streakDays: 0,
   longestStreak: 0,
-  completedDays: 0
+  completedDays: 0,
+  scopeKey: ''
 }
 
 export const DEFAULT_APP_META = {
@@ -46,6 +47,17 @@ export const DEFAULT_LAST_VOLUME = {
   title: '入门',
   stars: 0,
   maxStars: 0
+}
+
+// 学习伙伴：全部放 user 层，老存档缺省即为默认值
+export const DEFAULT_COMPANION = {
+  companionMood: { value: 60, date: '', feeds: 0 },
+  companionLevel: 1,
+  companionExp: 0,
+  companionCards: { owned: [], dup: {} },
+  companionOutfits: { owned: [], wearing: '' },
+  companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null },
+  companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' }
 }
 
 // ==================== 基础工具 ====================
@@ -218,7 +230,8 @@ export function normalizeDailyQuiz(value) {
     lastCompletedDate: typeof v.lastCompletedDate === 'string' ? v.lastCompletedDate : null,
     streakDays: toNum(v.streakDays),
     longestStreak: toNum(v.longestStreak),
-    completedDays: toNum(v.completedDays)
+    completedDays: toNum(v.completedDays),
+    scopeKey: typeof v.scopeKey === 'string' ? v.scopeKey : ''
   }
 }
 
@@ -261,6 +274,72 @@ export function normalizeWeeklyClaimed(value) {
   return toArray(value).filter((v) => typeof v === 'string')
 }
 
+// 金币商店：已购徽章 id 列表，老存档缺省为空数组
+export function normalizeOwnedBadges(value) {
+  return toArray(value).filter((v) => typeof v === 'string')
+}
+
+function clampInt(value, min, max, fallback) {
+  const n = Math.round(toNum(value, fallback))
+  return Math.min(max, Math.max(min, n))
+}
+
+export function normalizeCompanionMood(value) {
+  const v = toObject(value)
+  return {
+    value: clampInt(v.value, 0, 100, DEFAULT_COMPANION.companionMood.value),
+    date: typeof v.date === 'string' ? v.date : '',
+    feeds: clampInt(v.feeds, 0, 2, 0)
+  }
+}
+
+export function normalizeCompanionCards(value) {
+  const v = toObject(value)
+  const dup = {}
+  Object.keys(toObject(v.dup)).forEach((id) => {
+    dup[id] = clampInt(v.dup[id], 0, 99, 0)
+  })
+  // 排序保证同一组卡片无论合并顺序如何都得到相同数组，跨端深比较才能一致
+  return { owned: unionList(v.owned).sort(), dup }
+}
+
+export function normalizeCompanionOutfits(value) {
+  const v = toObject(value)
+  return {
+    owned: unionList(v.owned).sort(),
+    wearing: typeof v.wearing === 'string' ? v.wearing : ''
+  }
+}
+
+export function normalizeCompanionExpedition(value) {
+  const v = toObject(value)
+  let last = null
+  if (isPlainObject(v.last)) {
+    last = {
+      id: typeof v.last.id === 'string' ? v.last.id : '',
+      result: typeof v.last.result === 'string' ? v.last.result : '',
+      coins: clampInt(v.last.coins, 0, 999, 0),
+      mood: clampInt(v.last.mood, 0, 100, 0)
+    }
+  }
+  return {
+    date: typeof v.date === 'string' ? v.date : '',
+    freeUsed: clampInt(v.freeUsed, 0, 5, 0),
+    paidUsed: clampInt(v.paidUsed, 0, 4, 0),
+    seq: clampInt(v.seq, 0, 9999, 0),
+    last
+  }
+}
+
+export function normalizeCompanionPassive(value) {
+  const v = toObject(value)
+  return {
+    unlocked: v.unlocked === true,
+    badgeId: 'combo_master',
+    unlockedDate: typeof v.unlockedDate === 'string' ? v.unlockedDate : ''
+  }
+}
+
 export function normalizeLayerPayload(layer, payload) {
   const data = toObject(payload)
   if (layer === 'game') {
@@ -277,6 +356,15 @@ export function normalizeLayerPayload(layer, payload) {
   }
   if (layer === 'user') {
     data.lastVolume = normalizeLastVolume(data.lastVolume)
+    data.ownedBadges = normalizeOwnedBadges(data.ownedBadges)
+    data.activeBadge = typeof data.activeBadge === 'string' ? data.activeBadge : ''
+    data.companionMood = normalizeCompanionMood(data.companionMood)
+    data.companionLevel = clampInt(data.companionLevel, 1, 5, DEFAULT_COMPANION.companionLevel)
+    data.companionExp = Math.max(0, toNum(data.companionExp, 0))
+    data.companionCards = normalizeCompanionCards(data.companionCards)
+    data.companionOutfits = normalizeCompanionOutfits(data.companionOutfits)
+    data.companionExpedition = normalizeCompanionExpedition(data.companionExpedition)
+    data.companionPassive = normalizeCompanionPassive(data.companionPassive)
   }
   return data
 }
@@ -397,6 +485,22 @@ function mergeSprintBest(base, local, remote) {
   }
 }
 
+/**
+ * 同日两台设备的每日一题状态择一，避免题号并集变成 11–20 题。
+ * 优先级：题号完整(10 题) > 已完成 > 已答题数 > 答对数 > 本地。
+ */
+function pickDailySide(localSide, remoteSide) {
+  const l = localSide
+  const r = remoteSide
+  const lComplete = l.questionIds.length === 10
+  const rComplete = r.questionIds.length === 10
+  if (lComplete !== rComplete) return lComplete ? l : r
+  if (l.completed !== r.completed) return l.completed ? l : r
+  if (l.answeredCount !== r.answeredCount) return l.answeredCount > r.answeredCount ? l : r
+  if (l.correctCount !== r.correctCount) return l.correctCount > r.correctCount ? l : r
+  return l
+}
+
 function mergeDailyQuiz(base, local, remote) {
   const b = normalizeDailyQuiz(base)
   const l = normalizeDailyQuiz(local)
@@ -417,19 +521,23 @@ function mergeDailyQuiz(base, local, remote) {
     const only = sameDay[0]
     return {
       date: latestDate,
-      questionIds: only.questionIds.slice(),
+      questionIds: only.questionIds.slice(0, 10),
       answeredCount: only.answeredCount,
       correctCount: only.correctCount,
       completed: only.completed,
+      scopeKey: only.scopeKey || '',
       ...cumulative
     }
   }
+  const chosen = pickDailySide(sameDay[0], sameDay[1])
+  const other = chosen === sameDay[0] ? sameDay[1] : sameDay[0]
   return {
     date: latestDate,
-    questionIds: unionList(sameDay[0].questionIds, sameDay[1].questionIds),
-    answeredCount: Math.max(sameDay[0].answeredCount, sameDay[1].answeredCount),
-    correctCount: Math.max(sameDay[0].correctCount, sameDay[1].correctCount),
-    completed: sameDay[0].completed || sameDay[1].completed,
+    questionIds: chosen.questionIds.slice(0, 10),
+    answeredCount: chosen.answeredCount,
+    correctCount: chosen.correctCount,
+    completed: chosen.completed,
+    scopeKey: chosen.scopeKey || other.scopeKey || '',
     ...cumulative
   }
 }
@@ -478,6 +586,89 @@ const SETTINGS_KEYS = [
   'theme', 'fontSize', 'showAnimation', 'reminderEnabled', 'reminderTime'
 ]
 
+function mergeCompanionMood(base, local, remote) {
+  const b = normalizeCompanionMood(base)
+  const l = normalizeCompanionMood(local)
+  const r = normalizeCompanionMood(remote)
+  const date = pickLaterDate(b.date, l.date, r.date) || ''
+  const pick = l.date === date ? l : (r.date === date ? r : b)
+  if (l.date !== r.date) return { ...pick }
+  return {
+    ...pick,
+    value: maxNum(b.value, l.value, r.value),
+    feeds: maxNum(b.feeds, l.feeds, r.feeds),
+    date
+  }
+}
+
+function mergeCompanionCards(base, local, remote) {
+  const b = normalizeCompanionCards(base)
+  const l = normalizeCompanionCards(local)
+  const r = normalizeCompanionCards(remote)
+  const keys = new Set([...Object.keys(b.dup), ...Object.keys(l.dup), ...Object.keys(r.dup)])
+  const dup = {}
+  keys.forEach((id) => {
+    dup[id] = Math.min(99, counter(b.dup[id] || 0, l.dup[id] || 0, r.dup[id] || 0))
+  })
+  return {
+    owned: unionList(b.owned, l.owned, r.owned).sort(),
+    dup
+  }
+}
+
+function pickStableString(base, local, remote) {
+  const b = String(base || '')
+  const l = String(local || '')
+  const r = String(remote || '')
+  if (l === r) return l
+  if (l === b) return r
+  if (r === b) return l
+  return l < r ? l : r
+}
+
+function mergeCompanionOutfits(base, local, remote) {
+  const b = normalizeCompanionOutfits(base)
+  const l = normalizeCompanionOutfits(local)
+  const r = normalizeCompanionOutfits(remote)
+  return {
+    owned: unionList(b.owned, l.owned, r.owned).sort(),
+    wearing: pickStableString(b.wearing, l.wearing, r.wearing)
+  }
+}
+
+function mergeCompanionExpedition(base, local, remote) {
+  const b = normalizeCompanionExpedition(base)
+  const l = normalizeCompanionExpedition(local)
+  const r = normalizeCompanionExpedition(remote)
+  const date = pickLaterDate(b.date, l.date, r.date) || ''
+  const candidates = [l, r, b].filter((v) => v.date === date)
+  const pick = candidates[0] || b
+  if (l.date !== r.date) return { ...pick }
+  let last = pick.last
+  if (!l.last) last = r.last
+  else if (!r.last) last = l.last
+  else if (l.seq !== r.seq) last = l.seq > r.seq ? l.last : r.last
+  else last = canonical(l.last) <= canonical(r.last) ? l.last : r.last
+  return {
+    ...pick,
+    freeUsed: maxNum(b.freeUsed, l.freeUsed, r.freeUsed),
+    paidUsed: maxNum(b.paidUsed, l.paidUsed, r.paidUsed),
+    seq: maxNum(b.seq, l.seq, r.seq),
+    last: last || null
+  }
+}
+
+function mergeCompanionPassive(base, local, remote) {
+  const b = normalizeCompanionPassive(base)
+  const l = normalizeCompanionPassive(local)
+  const r = normalizeCompanionPassive(remote)
+  return {
+    unlocked: b.unlocked || l.unlocked || r.unlocked,
+    badgeId: 'combo_master',
+    unlockedDate: pickEarlierDate(b.unlockedDate, l.unlockedDate, r.unlockedDate) || ''
+  }
+}
+
 function mergeUser(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
@@ -501,7 +692,17 @@ function mergeUser(base, local, remote) {
     totalCorrect: counter(b.totalCorrect, l.totalCorrect, r.totalCorrect),
     studyDays: maxNum(b.studyDays, l.studyDays, r.studyDays),
     lastStudyDate: pickLaterDate(b.lastStudyDate, l.lastStudyDate, r.lastStudyDate),
-    lastVolume: mergeLastVolume(b.lastVolume, l.lastVolume, r.lastVolume)
+    lastVolume: mergeLastVolume(b.lastVolume, l.lastVolume, r.lastVolume),
+    // 已购徽章取并集（两端买不同徽章不互相覆盖）；佩戴项跟随最后改动的一端
+    ownedBadges: unionList(b.ownedBadges, l.ownedBadges, r.ownedBadges),
+    activeBadge: pickChanged(b.activeBadge, l.activeBadge, r.activeBadge) || '',
+    companionMood: mergeCompanionMood(b.companionMood, l.companionMood, r.companionMood),
+    companionLevel: maxNum(b.companionLevel, l.companionLevel, r.companionLevel) || 1,
+    companionExp: counter(b.companionExp, l.companionExp, r.companionExp),
+    companionCards: mergeCompanionCards(b.companionCards, l.companionCards, r.companionCards),
+    companionOutfits: mergeCompanionOutfits(b.companionOutfits, l.companionOutfits, r.companionOutfits),
+    companionExpedition: mergeCompanionExpedition(b.companionExpedition, l.companionExpedition, r.companionExpedition),
+    companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive)
   }
 }
 

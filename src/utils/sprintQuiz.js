@@ -6,9 +6,11 @@
 export const SPRINT_TOTAL = 15
 export const SPRINT_SECONDS = 10
 export const SPRINT_SUBJECT_COUNTS = {
-  history: 6,
-  geography: 5,
-  morality: 4
+  history: 7,
+  geography: 3,
+  morality: 2,
+  biology: 2,
+  chemistry: 1
 }
 
 export const DEFAULT_SPRINT_BEST = {
@@ -50,7 +52,7 @@ function seededShuffle(list, seed) {
 }
 
 /**
- * 三科按 6/5/4 抽题，再用日期固定整体题序；同一天多次调用结果一致。
+ * 五科按 7/3/2/2/1 抽题，再用日期固定整体题序；同一天多次调用结果一致。
  */
 export function buildSprintQuestions(pools, dateStr) {
   const date = String(dateStr || '')

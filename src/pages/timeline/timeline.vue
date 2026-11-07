@@ -87,6 +87,7 @@
                 <text class="detail-image-hint">点击放大</text>
               </view>
               <view v-else class="detail-no-image">
+                <image class="detail-no-image-art" src="/static/art/empty/no-timeline-images.webp" mode="widthFix"></image>
                 <text class="detail-no-image-text">暂无时间轴插图</text>
               </view>
 
@@ -471,6 +472,13 @@ const goBack = () => {
   border: 2rpx dashed rgba(255, 255, 255, 0.2);
   border-radius: 16rpx;
   text-align: center;
+}
+
+.detail-no-image-art {
+  width: 100%;
+  max-width: 480rpx;
+  margin: 0 auto 12rpx;
+  display: block;
 }
 
 .detail-no-image-text {

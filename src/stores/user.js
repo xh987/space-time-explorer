@@ -4,12 +4,29 @@
  */
 
 import { defineStore } from 'pinia'
-import { dataManager } from '../utils/dataManager'
+import { dataManager, transactLayer, STORAGE_KEYS } from '../utils/dataManager'
 import { getLocalDateKey } from '../utils/dailyQuiz'
+import {
+  pickCompanionFields,
+  normalizeCompanionFields,
+  companionSnapshotEqual,
+  settleCompanion as settleCompanionState,
+  feedCompanion as feedCompanionState,
+  outingCompanion as outingCompanionState,
+  setWearing,
+  unlockPassive
+} from '../utils/companion'
 
 function generateUserId() {
   return 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9)
 }
+
+// 金币商店商品：只卖装饰徽章，图标全部用 emoji，不引入图片
+export const COIN_BADGES = [
+  { id: 'badge_castle', icon: '🚀', name: '星际旅人', desc: '初入时空的旅者徽章', price: 80 },
+  { id: 'badge_scholar', icon: '🧠', name: '博学之士', desc: '读遍图鉴的学者徽章', price: 120 },
+  { id: 'badge_king', icon: '👑', name: '知识王者', desc: '站在知识顶点的徽章', price: 180 }
+]
 
 export const useUserStore = defineStore('user', {
   state: () => {
@@ -31,7 +48,14 @@ export const useUserStore = defineStore('user', {
       totalAnswered: saved.totalAnswered || 0,
       totalCorrect: saved.totalCorrect || 0,
       studyDays: saved.studyDays || 0,
-      lastStudyDate: saved.lastStudyDate || null
+      lastStudyDate: saved.lastStudyDate || null,
+
+      // 金币商店：已购买徽章与当前佩戴项，老存档缺省为空
+      ownedBadges: Array.isArray(saved.ownedBadges) ? saved.ownedBadges.filter((v) => typeof v === 'string') : [],
+      activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
+
+      // 学习伙伴：7 个字段，老存档由 layerMerge 默认值兜底
+      ...pickCompanionFields(saved)
     }
   },
 
@@ -104,6 +128,28 @@ export const useUserStore = defineStore('user', {
       this.saveToStorage()
     },
 
+    // 购买徽章：同步判重，已拥有或余额不足直接返回，不扣币；成功后立即佩戴
+    buyBadge(badgeId) {
+      const item = COIN_BADGES.find((b) => b.id === badgeId)
+      if (!item) return 'invalid'
+      if (this.ownedBadges.includes(badgeId)) return 'owned'
+      if (this.coins < item.price) return 'poor'
+      this.coins -= item.price
+      this.ownedBadges.push(badgeId)
+      this.activeBadge = badgeId
+      this.saveToStorage()
+      return 'ok'
+    },
+
+    // 切换佩戴：只允许已购徽章
+    equipBadge(badgeId) {
+      if (!this.ownedBadges.includes(badgeId)) return false
+      if (this.activeBadge === badgeId) return true
+      this.activeBadge = badgeId
+      this.saveToStorage()
+      return true
+    },
+
     // 更新用户信息
     updateProfile(profile) {
       if (profile.nickname !== undefined) this.nickname = profile.nickname
@@ -126,6 +172,60 @@ export const useUserStore = defineStore('user', {
       this.saveToStorage()
     },
 
+    // ==================== 学习伙伴 ====================
+    // 事务写入：读 localStorage 当前值 -> 改 -> 复核未变 -> 写穿；多标签不会重复扣币
+    _companionTx(updater) {
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => {
+        const out = updater(normalizeCompanionFields(payload))
+        if (!out || !out.data) return out
+        // 无变化时不写盘，但仍要把 updater 的 result 带回给调用方
+        if (companionSnapshotEqual(payload, out.data)) return { reason: 'nochange', result: out.result }
+        return out
+      })
+      if (res && res.data) this.applyCompanionData(res.data)
+      return res
+    },
+
+    applyCompanionData(data) {
+      if (!data) return
+      const u = normalizeCompanionFields(data)
+      this.coins = Number(u.coins) || 0
+      this.lastStudyDate = u.lastStudyDate || this.lastStudyDate
+      this.companionMood = u.companionMood
+      this.companionLevel = u.companionLevel
+      this.companionExp = u.companionExp
+      this.companionCards = u.companionCards
+      this.companionOutfits = u.companionOutfits
+      this.companionExpedition = u.companionExpedition
+      this.companionPassive = u.companionPassive
+    },
+
+    settleCompanion(todayKey, hasComboMaster) {
+      return this._companionTx((payload) => {
+        const settled = settleCompanionState(payload, todayKey)
+        let data = settled.user
+        if (hasComboMaster) data = unlockPassive(data, true, todayKey).data
+        return {
+          data,
+          result: { rollback: settled.rollback, dayDiff: settled.dayDiff, decayed: settled.decayed }
+        }
+      })
+    },
+
+    feedCompanion(todayKey) {
+      const expectedSlot = (this.companionMood.feeds || 0) + 1
+      return this._companionTx((payload) => feedCompanionState(payload, todayKey, expectedSlot))
+    },
+
+    companionOuting(todayKey) {
+      const used = (this.companionExpedition.freeUsed || 0) + (this.companionExpedition.paidUsed || 0)
+      return this._companionTx((payload) => outingCompanionState(payload, todayKey, used + 1))
+    },
+
+    wearCompanionOutfit(outfitId) {
+      return this._companionTx((payload) => setWearing(payload, outfitId))
+    },
+
     // 保存到存储
     saveToStorage() {
       dataManager.saveUser({
@@ -139,7 +239,16 @@ export const useUserStore = defineStore('user', {
         totalAnswered: this.totalAnswered,
         totalCorrect: this.totalCorrect,
         studyDays: this.studyDays,
-        lastStudyDate: this.lastStudyDate
+        lastStudyDate: this.lastStudyDate,
+        ownedBadges: this.ownedBadges.slice(),
+        activeBadge: this.activeBadge,
+        companionMood: this.companionMood,
+        companionLevel: this.companionLevel,
+        companionExp: this.companionExp,
+        companionCards: this.companionCards,
+        companionOutfits: this.companionOutfits,
+        companionExpedition: this.companionExpedition,
+        companionPassive: this.companionPassive
       })
     },
 
@@ -158,7 +267,10 @@ export const useUserStore = defineStore('user', {
         totalAnswered: saved.totalAnswered || 0,
         totalCorrect: saved.totalCorrect || 0,
         studyDays: saved.studyDays || 0,
-        lastStudyDate: saved.lastStudyDate || null
+        lastStudyDate: saved.lastStudyDate || null,
+        ownedBadges: Array.isArray(saved.ownedBadges) ? saved.ownedBadges.filter((v) => typeof v === 'string') : [],
+        activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
+        ...pickCompanionFields(saved)
       })
     },
 
@@ -174,6 +286,8 @@ export const useUserStore = defineStore('user', {
       this.totalCorrect = 0
       this.studyDays = 0
       this.lastStudyDate = null
+      this.ownedBadges = []
+      this.activeBadge = ''
       this.saveToStorage()
     }
   }

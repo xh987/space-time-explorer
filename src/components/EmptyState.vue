@@ -1,6 +1,9 @@
 <template>
   <view class="empty-state-card" :class="{ compact }">
-    <view class="empty-state-icon" :class="iconClass">
+    <view v-if="image" class="empty-state-art">
+      <image class="empty-state-art-img" :src="image" mode="widthFix"></image>
+    </view>
+    <view v-else class="empty-state-icon" :class="iconClass">
       <text v-if="!iconClass" class="empty-state-emoji">{{ emoji }}</text>
     </view>
     <text class="empty-state-title">{{ title }}</text>
@@ -17,6 +20,8 @@ const props = defineProps({
   icon: { type: String, default: '' },
   // 空态允许保留 emoji（庆祝/空态场景）
   emoji: { type: String, default: '📭' },
+  // 空态插画绝对路径（如 /static/art/empty/xxx.webp）；有值时替代图标
+  image: { type: String, default: '' },
   title: { type: String, default: '暂无内容' },
   desc: { type: String, default: '' },
   actionText: { type: String, default: '' },
@@ -50,6 +55,22 @@ const onAction = () => emit('action')
   height: 72px;
   color: #9CA3AF;
   margin-bottom: 12px;
+}
+
+.empty-state-art {
+  width: 100%;
+  max-width: 640rpx;
+  margin-bottom: 16px;
+}
+
+.empty-state-art-img {
+  width: 100%;
+  display: block;
+}
+
+.empty-state-card.compact .empty-state-art {
+  max-width: 420rpx;
+  margin-bottom: 10px;
 }
 
 .empty-state-emoji {

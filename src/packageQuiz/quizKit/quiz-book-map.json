@@ -16,12 +16,12 @@
   { "id": "geography-grade8-upper", "subject": "geography", "volume": "grade8a", "source": "geography-grade8-upper.json", "empty": false },
   { "id": "geography-grade8-lower", "subject": "geography", "volume": "grade8b", "source": "geography-grade8-lower.json", "empty": false },
   { "id": "biology-grade7-upper", "subject": "biology", "volume": "grade7a", "source": "biology-grade7-upper.json", "empty": false },
-  { "id": "biology-grade7-lower", "subject": "biology", "volume": "grade7b", "source": "biology-grade7-lower.json", "empty": true },
-  { "id": "biology-grade8-lower", "subject": "biology", "volume": "grade8b", "source": "biology-grade8-lower.json", "empty": true },
-  { "id": "biology-grade9-upper", "subject": "biology", "volume": "grade9a", "source": "biology-grade9-upper.json", "empty": true },
-  { "id": "biology-grade9-lower", "subject": "biology", "volume": "grade9b", "source": "biology-grade9-lower.json", "empty": true },
-  { "id": "chemistry-grade7-lower", "subject": "chemistry", "volume": "grade7b", "source": "chemistry-grade7-lower.json", "empty": true },
-  { "id": "chemistry-grade8-upper", "subject": "chemistry", "volume": "grade8a", "source": "chemistry-grade8-upper.json", "empty": true },
-  { "id": "chemistry-grade8-lower", "subject": "chemistry", "volume": "grade8b", "source": "chemistry-grade8-lower.json", "empty": true },
-  { "id": "chemistry-grade9-upper", "subject": "chemistry", "volume": "grade9a", "source": "chemistry-grade9-upper.json", "empty": true }
+  { "id": "biology-grade7-lower", "subject": "biology", "volume": "grade7b", "source": "biology-grade7-lower.json", "empty": false },
+  { "id": "biology-grade8-lower", "subject": "biology", "volume": "grade8b", "source": "biology-grade8-lower.json", "empty": false },
+  { "id": "biology-grade9-upper", "subject": "biology", "volume": "grade9a", "source": "biology-grade9-upper.json", "empty": false },
+  { "id": "biology-grade9-lower", "subject": "biology", "volume": "grade9b", "source": "biology-grade9-lower.json", "empty": false },
+  { "id": "chemistry-grade7-lower", "subject": "chemistry", "volume": "grade7b", "source": "chemistry-grade7-lower.json", "empty": false },
+  { "id": "chemistry-grade8-upper", "subject": "chemistry", "volume": "grade8a", "source": "chemistry-grade8-upper.json", "empty": false },
+  { "id": "chemistry-grade8-lower", "subject": "chemistry", "volume": "grade8b", "source": "chemistry-grade8-lower.json", "empty": false },
+  { "id": "chemistry-grade9-upper", "subject": "chemistry", "volume": "grade9a", "source": "chemistry-grade9-upper.json", "empty": false }
 ]

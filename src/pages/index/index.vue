@@ -9,6 +9,7 @@
     <!-- 错误提示（统一空态组件） -->
     <view v-else-if="loadError" class="error-screen">
       <EmptyState
+        image="/static/art/empty/load-error.webp"
         emoji="⚠️"
         title="加载出错"
         desc="请下拉刷新，或重新加载页面"
@@ -100,7 +101,7 @@
           <text class="daily-icon">📆</text>
           <view class="daily-body">
             <text class="daily-title">每日一题</text>
-            <text class="daily-desc">历史 5 · 地理 3 · 道法 2</text>
+            <text class="daily-desc">{{ dailyMixText }}</text>
           </view>
           <view class="daily-right">
             <text class="daily-progress">{{ dailyState.completed ? '10/10' : (dailyState.answeredCount || 0) + '/' + DAILY_QUIZ_TOTAL }}</text>
@@ -120,7 +121,7 @@
           <text class="daily-icon">⚡</text>
           <view class="daily-body">
             <text class="daily-title">抢答赛</text>
-            <text class="daily-desc">历史 6 · 地理 5 · 道法 4 · 每题 10 秒</text>
+            <text class="daily-desc">{{ sprintMixText }} · 每题 10 秒</text>
           </view>
           <view class="daily-right">
             <text class="daily-progress">最佳 {{ sprintBest.bestCorrect }} 题</text>
@@ -153,6 +154,19 @@
         <text class="stats-text">已答题 {{ totalQuestions }} | 正确率 {{ correctRate }}% | 错题本 {{ store.wrongQuestions.length }}</text>
       </view>
 
+      <!-- 暂无可推荐关卡：沿用推荐入口的空态提示，改为带插画的浮层 -->
+      <view v-if="recommendEmptyVisible" class="recommend-empty-mask" @tap="closeRecommendEmpty">
+        <view class="recommend-empty-panel" @tap.stop>
+          <EmptyState
+            image="/static/art/empty/no-recommend.webp"
+            title="暂无可推荐关卡"
+            desc="当前没有可定位的关次，先去探险模式完成一关吧"
+            action-text="去探险"
+            @action="goAdventureFromEmpty"
+          />
+        </view>
+      </view>
+
     </template>
   </view>
 </template>
@@ -165,9 +179,9 @@ import { useUserStore } from '../../stores/user'
 import EmptyState from '../../components/EmptyState.vue'
 import { getVolumeConfig, parseLevelId } from '../../utils/questionConfig'
 import { buildChapterTag } from '../../utils/levelUtils'
-import { getDailyQuizState, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
+import { getDailyQuizState, DAILY_QUIZ_TOTAL, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
 import { dataManager } from '../../utils/dataManager'
-import { normalizeSprintBest } from '../../utils/sprintQuiz'
+import { normalizeSprintBest, SPRINT_SUBJECT_COUNTS } from '../../utils/sprintQuiz'
 import { getUnlockProgress } from '../../utils/timelineData'
 import { getUnlockProgress as getGeoUnlockProgress } from '../../utils/geoExploreData'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
@@ -199,6 +213,12 @@ onShow(refreshDailyState)
 
 // ===== 抢答赛（只读 sprintBest，不影响关卡存档） =====
 const sprintBest = ref({ bestCorrect: 0, bestCombo: 0, bestTime: 0 })
+
+const SUBJECT_CN = { history: '历史', geography: '地理', morality: '道法', biology: '生物', chemistry: '化学' }
+const dailyMixText = DAILY_QUIZ_MIX.map(item => `${SUBJECT_CN[item.subject] || item.subject} ${item.count}`).join(' · ')
+const sprintMixText = Object.entries(SPRINT_SUBJECT_COUNTS)
+  .map(([id, count]) => `${SUBJECT_CN[id] || id} ${count}`)
+  .join(' · ')
 
 function refreshSprintBest() {
   try {
@@ -334,10 +354,20 @@ const geoUnlockHint = computed(() => {
 // ===== 智能推荐 =====
 // 推荐结果落到册、课、关三级；无可用目标时返回 null，由卡片显示空态
 const recommendTarget = computed(() => recommendNextLevel(store))
+const recommendEmptyVisible = ref(false)
 
 const recommendDescText = computed(() => {
   return recommendTarget.value ? recommendTarget.value.desc : '暂无可推荐关卡'
 })
+
+function closeRecommendEmpty() {
+  recommendEmptyVisible.value = false
+}
+
+function goAdventureFromEmpty() {
+  recommendEmptyVisible.value = false
+  uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
+}
 
 // ===== 模块点击处理 =====
 function handleModuleClick(module) {
@@ -352,15 +382,7 @@ function handleModuleClick(module) {
       }
       const target = recommendTarget.value
       if (!target) {
-        uni.showModal({
-          title: '暂无可推荐关卡',
-          content: '当前没有可定位的关次，先去探险模式完成一关吧',
-          showCancel: false,
-          confirmText: '去探险',
-          success: function() {
-            uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
-          }
-        })
+        recommendEmptyVisible.value = true
         return
       }
       // 复用现有 volume / chapter / levelId 参数，直达地图并进入该关
@@ -440,6 +462,10 @@ onMounted(async () => {
   justify-content: center;
   min-height: 100vh;
   padding: $spr-32;
+}
+
+.error-screen .empty-state-card {
+  width: 100%;
 }
 
 /* ===== 1. 顶部区域 ===== */
@@ -638,4 +664,27 @@ onMounted(async () => {
   box-shadow: $shadow-1;
 }
 .stats-text { font-size: $fsr-24; color: $c-gray-500; letter-spacing: 2rpx; }
+
+/* ===== 暂无可推荐关卡浮层 ===== */
+.recommend-empty-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40rpx;
+}
+
+.recommend-empty-panel {
+  width: 100%;
+  max-width: 640rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
 </style>

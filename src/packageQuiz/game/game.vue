@@ -28,6 +28,7 @@
       <!-- 0 题兜底：统一空态，杜绝 1/0 白屏 -->
       <view v-if="questions.length === 0" class="empty-wrap">
         <EmptyState
+          image="/static/art/empty/no-questions.webp"
           emoji="📭"
           title="本关暂无题目"
           desc="该关题库尚未覆盖，请返回选择其他关卡"
@@ -212,7 +213,8 @@ import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVi
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
-import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz } from '../../utils/dailyQuiz'
+import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
+import { buildScopedPools } from '../../utils/learnedScope'
 import { getStoryIntro } from '../../utils/storyIntro'
 import { getImageUrl } from '../../utils/questionConfig'
 import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
@@ -752,7 +754,7 @@ const persistModeSession = () => {
 const pageOptions = ref({})
 const blockedBySubject = ref(false)
 
-// 生物、化学已关闭：明确提示并回退到选科页，避免白屏
+// 开关关闭的学科：明确提示并回退到选科页，避免白屏
 const blockClosedSubject = () => {
   blockedBySubject.value = true
   const back = () => uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
@@ -768,9 +770,8 @@ const blockClosedSubject = () => {
 onLoad((options) => {
   pageOptions.value = options || {}
   const requestedSubject = options?.subject || 'history'
-  const requestedLevelId = options?.levelId || ''
 
-  if (!isSubjectVisible(requestedSubject) || /^(bio|chem)-/.test(requestedLevelId)) {
+  if (!isSubjectVisible(requestedSubject)) {
     blockClosedSubject()
     return
   }
@@ -835,15 +836,17 @@ onMounted(() => {
       setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
       return
     }
-    Promise.all([
-      loadQuestionsBySubject('history'),
-      loadQuestionsBySubject('geography'),
-      loadQuestionsBySubject('morality')
-    ]).then(([historyPool, geographyPool, moralityPool]) => {
-      const pools = { history: historyPool, geography: geographyPool, morality: moralityPool }
-      const ids = ensureDailyQuestionIds(today, userStore.userId, pools)
+    // 每日一题：加载全部学科池，抽题时按已学范围过滤并加权
+    const dailySubjects = DAILY_QUIZ_MIX.map(item => item.subject)
+    Promise.all(dailySubjects.map(id => loadQuestionsBySubject(id)))
+      .then(lists => {
+      const pools = {}
+      dailySubjects.forEach((id, i) => { pools[id] = lists[i] })
+      // 只从「已学范围」抽题；范围为空时由 learnedScope 回退到历史七上第 1 课
+      const scoped = buildScopedPools(store, pools)
+      const ids = ensureDailyQuestionIds(today, userStore.userId, scoped.pools, scoped.scopeKey)
       const byId = new Map()
-      ;[historyPool, geographyPool, moralityPool].forEach(list => {
+      lists.forEach(list => {
         (list || []).forEach(q => {
           if (q && q.id && !byId.has(q.id)) byId.set(q.id, q)
         })

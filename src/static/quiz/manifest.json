@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-06T13:18:38.433Z",
+  "generatedAt": "2026-11-07T02:18:21.323Z",
   "books": {
     "history-grade7-complete": {
       "f": "history-grade7-complete.df5bb16537.json",
@@ -146,85 +146,85 @@
       "ib": 208
     },
     "biology-grade7-upper": {
-      "f": "biology-grade7-upper.11ea046d4b.json",
-      "h": "11ea046d4b",
-      "b": 217780,
-      "gz": 21562,
-      "br": 18253,
-      "i": "biology-grade7-upper.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "biology-grade7-upper.cb94c9c159.json",
+      "h": "cb94c9c159",
+      "b": 41727,
+      "gz": 12291,
+      "br": 10565,
+      "i": "biology-grade7-upper.8c11958eb6.index.json",
+      "ib": 77
     },
     "biology-grade7-lower": {
-      "f": "biology-grade7-lower.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "biology-grade7-lower.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "biology-grade7-lower.51b249fac0.json",
+      "h": "51b249fac0",
+      "b": 29168,
+      "gz": 8208,
+      "br": 7051,
+      "i": "biology-grade7-lower.4e442f48cb.index.json",
+      "ib": 64
     },
     "biology-grade8-lower": {
-      "f": "biology-grade8-lower.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "biology-grade8-lower.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "biology-grade8-lower.d3f82a44b5.json",
+      "h": "d3f82a44b5",
+      "b": 30014,
+      "gz": 8430,
+      "br": 7290,
+      "i": "biology-grade8-lower.b2b415a363.index.json",
+      "ib": 68
     },
     "biology-grade9-upper": {
-      "f": "biology-grade9-upper.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "biology-grade9-upper.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "biology-grade9-upper.1761e7e8e0.json",
+      "h": "1761e7e8e0",
+      "b": 41802,
+      "gz": 11402,
+      "br": 9852,
+      "i": "biology-grade9-upper.bd96bd26de.index.json",
+      "ib": 96
     },
     "biology-grade9-lower": {
-      "f": "biology-grade9-lower.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "biology-grade9-lower.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "biology-grade9-lower.02c207e9c7.json",
+      "h": "02c207e9c7",
+      "b": 88988,
+      "gz": 24530,
+      "br": 21037,
+      "i": "biology-grade9-lower.cc90e0f5a7.index.json",
+      "ib": 208
     },
     "chemistry-grade7-lower": {
-      "f": "chemistry-grade7-lower.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "chemistry-grade7-lower.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "chemistry-grade7-lower.d2f657fed3.json",
+      "h": "d2f657fed3",
+      "b": 38168,
+      "gz": 9516,
+      "br": 8283,
+      "i": "chemistry-grade7-lower.110296c91b.index.json",
+      "ib": 90
     },
     "chemistry-grade8-upper": {
-      "f": "chemistry-grade8-upper.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "chemistry-grade8-upper.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "chemistry-grade8-upper.86c399f609.json",
+      "h": "86c399f609",
+      "b": 7588,
+      "gz": 2395,
+      "br": 2043,
+      "i": "chemistry-grade8-upper.f778356a5d.index.json",
+      "ib": 25
     },
     "chemistry-grade8-lower": {
-      "f": "chemistry-grade8-lower.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "chemistry-grade8-lower.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "chemistry-grade8-lower.143090a23c.json",
+      "h": "143090a23c",
+      "b": 32078,
+      "gz": 8672,
+      "br": 7555,
+      "i": "chemistry-grade8-lower.785ccf5ea0.index.json",
+      "ib": 80
     },
     "chemistry-grade9-upper": {
-      "f": "chemistry-grade9-upper.4f53cda18c.json",
-      "h": "4f53cda18c",
-      "b": 2,
-      "gz": 22,
-      "br": 6,
-      "i": "chemistry-grade9-upper.bb13ea0e4c.index.json",
-      "ib": 13
+      "f": "chemistry-grade9-upper.9ae33d8640.json",
+      "h": "9ae33d8640",
+      "b": 27353,
+      "gz": 6940,
+      "br": 6000,
+      "i": "chemistry-grade9-upper.d6487f02c2.index.json",
+      "ib": 68
     }
   }
 }

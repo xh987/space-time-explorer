@@ -35,6 +35,7 @@ import {
   setLayerSavedHook,
   setLayerBeforeSaveHook,
   setLayerDirtyHook,
+  setLayerBaselineHook,
   STORAGE_KEYS
 } from './dataManager'
 import { useUserStore } from '../stores/user'
@@ -667,6 +668,7 @@ export async function initCloudSync() {
   setLayerSavedHook(onLayerSaved)
   setLayerBeforeSaveHook(onLayerBeforeSave)
   setLayerDirtyHook(onLayerDirty)
+  setLayerBaselineHook(onLayerBaseline)
   initChannel()
   bindLifecycle()
   startPolling()
@@ -719,6 +721,14 @@ function markPending(layer) {
   }
   emitStateChange()
   schedulePush()
+}
+
+/**
+ * 事务写穿后的基线同步：transactLayer 直接写 localStorage 绕过了写前合并，
+ * 这里把本标签的 tabWritten 更新为刚写入的内容，后续普通保存才不会重复计算金币差值。
+ */
+function onLayerBaseline(key, data) {
+  tabWritten[key] = snapshotPayload(data)
 }
 
 /**

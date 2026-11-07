@@ -1,14 +1,13 @@
 /**
  * 学科可见性开关（2026-11-05）
- * 内部教学口径：生物、化学暂不开放；数据、配置、图片全部保留。
- * 需要恢复时，把对应学科改为 true 即可，无需改动其他代码。
+ * 生物、化学已正式开放；如需关闭，把对应学科改为 false 即可，无需改动其他代码。
  */
 export const SUBJECT_AVAILABILITY = {
-  biology: false,
-  chemistry: false
+  biology: true,
+  chemistry: true
 }
 
-export const SUBJECT_UNAVAILABLE_TIP = '生物、化学暂未开放，请选择历史、地理或道法'
+export const SUBJECT_UNAVAILABLE_TIP = '该学科暂未开放，请选择其他学科'
 
 export function isSubjectVisible(subjectId) {
   if (!subjectId) return true

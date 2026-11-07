@@ -29,6 +29,7 @@
           <text class="reward-text-large">+{{ earnedCoins }} 金币</text>
         </view>
       </view>
+      <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
 
       <view class="card-preview">
         <text class="card-hint">📜 发现知识卡片</text>
@@ -174,6 +175,7 @@
             <text class="reward-text">+{{ earnedCoins }} 金币</text>
           </view>
         </view>
+        <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
       </view>
 
       <!-- 剧情收束：排在奖励之后，不占首屏 -->
@@ -255,6 +257,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
+import { passiveBonus } from '../../utils/companion'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
@@ -268,6 +272,9 @@ import NavBar from '../../components/NavBar.vue'
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
+const userStore = useUserStore()
+// 学习伙伴被动「陪读专注」的额外金币，按本局基础金币的 10% 取整
+const companionBonus = ref(0)
 const showReview = ref(true)
 const newAchievements = ref([])
 const gameMode = ref('random')
@@ -501,8 +508,15 @@ onLoad((options) => {
 
   // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；错题重练与挑战关为独立练习，不发奖、不记统计
   if (store.answers.length > 0 && gameMode.value !== 'wrong' && gameMode.value !== 'challenge') {
+    // 学习伙伴：先按本地日结算衰减，再用结算后的心情判断被动是否生效
+    const todayKey = store.getTodayStr()
+    const hasComboMaster = store.achievements.includes('combo_master')
+    userStore.settleCompanion(todayKey, hasComboMaster)
+    const bonusRate = passiveBonus(userStore)
+    companionBonus.value = bonusRate > 0 ? Math.round(earnedCoins.value * bonusRate) : 0
+
     store.addExp(earnedExp.value)
-    store.addCoins(earnedCoins.value)
+    store.addCoins(earnedCoins.value + companionBonus.value)
 
     updateGameStats()
     checkNewAchievements()
@@ -1167,6 +1181,7 @@ const goHome = () => {
 .reward-item { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; gap: 6px; padding: $sp-12; background: $c-gray-50; border-radius: $r-12; }
 .reward-icon { width: 24px; height: 24px; color: $c-warning; }
 .reward-text { font-size: $fs-16; font-weight: bold; color: $c-gray-900; white-space: nowrap !important; word-break: keep-all; }
+.companion-bonus { display: block; margin-top: $sp-12; font-size: $fs-14; color: $c-brand; text-align: center; }
 
 .review-section { background: $c-white; border-radius: $r-16; overflow: hidden; margin-bottom: $sp-20; }
 .review-title {

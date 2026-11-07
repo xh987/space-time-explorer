@@ -83,7 +83,7 @@ export async function loadVolumeChapterCounts(subjectId, volume) {
     data.forEach(q => {
       if (!Array.isArray(q.tags)) return
       q.tags.forEach(tag => {
-        if (typeof tag === 'string' && /^第\d+课$/.test(tag)) {
+        if (typeof tag === 'string' && /^第\d+[课节]$/.test(tag)) {
           counts[tag] = (counts[tag] || 0) + 1
         }
       })

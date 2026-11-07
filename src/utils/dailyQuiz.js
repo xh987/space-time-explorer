@@ -7,11 +7,16 @@ import { notifyLayerDirty } from './dataManager'
 
 export const DAILY_QUIZ_KEY = 'ste_daily_quiz'
 export const DAILY_QUIZ_TOTAL = 10
+// 仅用于首页文案展示；实际抽题按已学范围池加权，不再使用固定配比
 export const DAILY_QUIZ_MIX = [
-  { subject: 'history', count: 5 },
-  { subject: 'geography', count: 3 },
-  { subject: 'morality', count: 2 }
+  { subject: 'history', count: 3 },
+  { subject: 'geography', count: 2 },
+  { subject: 'morality', count: 2 },
+  { subject: 'biology', count: 2 },
+  { subject: 'chemistry', count: 1 }
 ]
+
+const SUBJECT_ORDER = ['history', 'geography', 'morality', 'biology', 'chemistry']
 
 /**
  * 本地时区日期键：YYYY-MM-DD。
@@ -75,7 +80,8 @@ function normalize(state, today) {
     lastCompletedDate: s.lastCompletedDate || null,
     streakDays: Number(s.streakDays) || 0,
     longestStreak: Number(s.longestStreak) || 0,
-    completedDays: Number(s.completedDays) || 0
+    completedDays: Number(s.completedDays) || 0,
+    scopeKey: sameSet && typeof s.scopeKey === 'string' ? s.scopeKey : ''
   }
 }
 
@@ -118,15 +124,97 @@ function seededShuffle(array, seedStr) {
 }
 
 /**
- * 当天题库固定：同一日期 + 同一存档标识，抽到的题号与顺序不变。
+ * 已学范围池分配：先每科保底 1 题，剩余按各科池题量最大余数分配。
+ * 池题量不足以覆盖配额时按池上限截断，配额转给还有余量的学科。
+ * @param {Object} pools { [subject]: question[] }
+ * @returns {{ subject: string, quota: number }[]}
  */
-export function pickDailyQuestionIds(today, identity, pools) {
-  const seed = `${today}|${identity || 'local'}`
+function allocateQuota(pools) {
+  const subjects = Object.keys(pools || {})
+    .filter(subject => Array.isArray(pools[subject]) && pools[subject].length > 0)
+    .sort((a, b) => {
+      const ia = SUBJECT_ORDER.indexOf(a)
+      const ib = SUBJECT_ORDER.indexOf(b)
+      return (ia < 0 ? SUBJECT_ORDER.length : ia) - (ib < 0 ? SUBJECT_ORDER.length : ib)
+    })
+  if (subjects.length === 0) return []
+
+  const counts = {}
+  let total = 0
+  subjects.forEach(subject => {
+    counts[subject] = pools[subject].length
+    total += counts[subject]
+  })
+
+  const quota = {}
+  subjects.forEach(subject => { quota[subject] = 1 })
+  let remaining = DAILY_QUIZ_TOTAL - subjects.length
+
+  if (remaining > 0) {
+    const shares = subjects.map(subject => ({
+      subject,
+      share: remaining * counts[subject] / total
+    }))
+    let used = 0
+    shares.forEach(item => {
+      const base = Math.floor(item.share)
+      quota[item.subject] += base
+      used += base
+    })
+    let left = remaining - used
+    shares
+      .slice()
+      .sort((a, b) => (b.share - Math.floor(b.share)) - (a.share - Math.floor(a.share)))
+      .forEach(item => {
+        if (left <= 0) return
+        quota[item.subject] += 1
+        left -= 1
+      })
+    remaining = 0
+  }
+
+  // 截断超出池容量的配额，并把溢出转给仍有余量的学科
+  let excess = 0
+  subjects.forEach(subject => {
+    if (quota[subject] > counts[subject]) {
+      excess += quota[subject] - counts[subject]
+      quota[subject] = counts[subject]
+    }
+  })
+  while (excess > 0) {
+    let moved = false
+    for (let i = 0; i < subjects.length && excess > 0; i++) {
+      const subject = subjects[i]
+      if (quota[subject] < counts[subject]) {
+        quota[subject] += 1
+        excess -= 1
+        moved = true
+      }
+    }
+    if (!moved) break
+  }
+
+  return subjects.map(subject => ({ subject, quota: quota[subject] }))
+}
+
+/**
+ * 按已学范围池抽题：同一天 + 同一身份 + 同一范围指纹，结果固定。
+ * 池应由 learnedScope.buildScopedPools 过滤，不再读固定配比。
+ */
+export function pickDailyQuestionIds(today, identity, pools, scopeKey) {
+  const seed = `${today}|${identity || 'local'}|${scopeKey || ''}`
   const ids = []
-  DAILY_QUIZ_MIX.forEach(item => {
-    const source = Array.isArray(pools && pools[item.subject]) ? pools[item.subject] : []
-    const picked = seededShuffle(source, `${seed}|${item.subject}`).slice(0, item.count)
-    picked.forEach(q => { if (q && q.id) ids.push(q.id) })
+  const seen = new Set()
+  allocateQuota(pools).forEach(item => {
+    const source = Array.isArray(pools[item.subject]) ? pools[item.subject] : []
+    seededShuffle(source, `${seed}|${item.subject}`)
+      .slice(0, item.quota)
+      .forEach(q => {
+        if (q && q.id && !seen.has(q.id)) {
+          seen.add(q.id)
+          ids.push(q.id)
+        }
+      })
   })
   return ids
 }
@@ -137,11 +225,21 @@ export function getDailyQuizState(today) {
 
 /**
  * 读取或生成今日题号；已生成时直接复用，刷新页面不会换题。
+ * 中途学新册只更新 scopeKey，不重抽已落盘的题号。
  */
-export function ensureDailyQuestionIds(today, identity, pools) {
+export function ensureDailyQuestionIds(today, identity, pools, scopeKey) {
   const state = normalize(readState(), today)
-  if (state.questionIds.length === DAILY_QUIZ_TOTAL) return state.questionIds
-  state.questionIds = pickDailyQuestionIds(today, identity, pools)
+  const nextScopeKey = typeof scopeKey === 'string' ? scopeKey : ''
+  if (state.questionIds.length === DAILY_QUIZ_TOTAL) {
+    if (nextScopeKey && nextScopeKey !== state.scopeKey) {
+      // 老存档 / 当天中途换范围：保留已有题号，仅补范围指纹
+      state.scopeKey = nextScopeKey
+      writeState(state)
+    }
+    return state.questionIds
+  }
+  state.scopeKey = nextScopeKey
+  state.questionIds = pickDailyQuestionIds(today, identity, pools, state.scopeKey)
   writeState(state)
   return state.questionIds
 }

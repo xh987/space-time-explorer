@@ -27,7 +27,7 @@
         <text class="loading-text">正在加载{{ subjectNames[currentSubject] }}数据...</text>
       </view>
 
-      <!-- 册别网格 -->
+      <!-- 册别网格：竖版大卡，封面上半、册名与进度在下 -->
       <view v-else class="volumes-grid">
         <view
           v-for="volume in volumes"
@@ -36,37 +36,41 @@
           :class="{ locked: !volume.unlocked, current: volume.isCurrent, empty: volume.availability !== 'ready' }"
           @tap="selectVolume(volume)"
         >
-          <!-- 册别图标 -->
-          <view class="volume-icon-wrap">
-            <text class="volume-icon">{{ volume.icon }}</text>
+          <!-- 封面（固定 4:5 槽位，未加载时占位防跳动） -->
+          <view class="cover-frame">
+            <image
+              v-if="isCoverLoaded(volume)"
+              class="cover-img"
+              :src="coverSrc(volume)"
+              mode="aspectFill"
+            />
+            <view v-else class="cover-placeholder">
+              <text class="cover-placeholder-text">{{ volume.shortName }}</text>
+            </view>
+            <view class="cover-spine" :style="{ background: subjectColor }"></view>
             <view v-if="!volume.unlocked" class="volume-lock">
               <view class="app-icon icon-lock volume-lock-icon"></view>
             </view>
+            <view v-if="volume.isCurrent" class="current-badge">进行中</view>
           </view>
 
-          <!-- 册别信息 -->
+          <!-- 册别信息与进度 -->
           <view class="volume-info">
             <text class="volume-name">{{ volume.name }}</text>
             <text class="volume-desc">{{ volume.desc }}</text>
-          </view>
 
-          <!-- 进度信息（有题目时才显示，否则显式标注内容准备中） -->
-          <view v-if="volume.availability === 'ready'" class="volume-progress">
-            <view class="progress-bar-wrap">
-              <view class="progress-bar" :style="{ width: volume.progressPercent + '%' }"></view>
+            <view v-if="volume.availability === 'ready'" class="volume-progress">
+              <view class="progress-bar-wrap">
+                <view class="progress-bar" :style="{ width: volume.progressPercent + '%' }"></view>
+              </view>
+              <text class="progress-text">{{ volume.completedLevels }}/{{ volume.totalLevels }}关</text>
+              <view class="volume-stars">
+                <view class="app-icon icon-star star-icon"></view>
+                <text class="star-count">{{ volume.totalStars }}</text>
+              </view>
             </view>
-            <text class="progress-text">{{ volume.completedLevels }}/{{ volume.totalLevels }}关</text>
+            <text v-else class="volume-empty-label">内容准备中</text>
           </view>
-          <text v-else class="volume-empty-label">内容准备中</text>
-
-          <!-- 星星统计 -->
-          <view v-if="volume.availability === 'ready'" class="volume-stars">
-            <view class="app-icon icon-star star-icon"></view>
-            <text class="star-count">{{ volume.totalStars }}</text>
-          </view>
-
-          <!-- 当前标记 -->
-          <view v-if="volume.isCurrent" class="current-badge">进行中</view>
         </view>
       </view>
     </view>
@@ -74,8 +78,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { ref, reactive, computed, onMounted, nextTick } from 'vue'
+import { onLoad, onPageScroll } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import {
   loadVolumeChapterCounts,
@@ -92,6 +96,67 @@ const store = useGameStore()
 // 各册「章节标签 → 题数」轻量统计（不再为算进度下载整册题库）
 const chapterCounts = ref({})
 const isLoading = ref(false)
+
+// 封面：固定 4:5 槽位；进入页面只加载首屏可视的几张，滚动后再加载其余
+const SUBJECT_COLORS = {
+  history: '#B8452F',
+  geography: '#2E6B63',
+  biology: '#5C7A4E',
+  chemistry: '#44507A',
+  morality: '#8B5A3C'
+}
+const VOLUME_SUFFIX = {
+  upper: '7a',
+  lower: '7b',
+  grade8a: '8a',
+  grade8b: '8b',
+  grade9a: '9a',
+  grade9b: '9b'
+}
+const loadedCovers = reactive({})
+const cardTops = ref([])
+const scrollTop = ref(0)
+const subjectColor = computed(() => SUBJECT_COLORS[currentSubject.value] || '#B8452F')
+
+const coverSrc = (volume) =>
+  `/static/art/covers/${currentSubject.value}-${VOLUME_SUFFIX[volume.id]}.webp`
+
+const coverKey = (volume) => `${currentSubject.value}-${volume.id}`
+
+const isCoverLoaded = (volume) => !!loadedCovers[coverKey(volume)]
+
+const resetCovers = () => {
+  Object.keys(loadedCovers).forEach(key => delete loadedCovers[key])
+  cardTops.value = []
+}
+
+const revealVisibleCovers = () => {
+  const winHeight = uni.getSystemInfoSync().windowHeight || 667
+  const limit = scrollTop.value + winHeight + 180
+  const list = volumes.value
+  list.forEach((volume, index) => {
+    // 尺寸未测量到时，先保证首屏 4 张
+    const top = cardTops.value[index]
+    if (top == null) {
+      if (index < 4) loadedCovers[coverKey(volume)] = true
+      return
+    }
+    if (top <= limit) loadedCovers[coverKey(volume)] = true
+  })
+}
+
+const measureCards = () => {
+  nextTick(() => {
+    uni.createSelectorQuery()
+      .selectAll('.volume-card')
+      .boundingClientRect(rects => {
+        const list = rects || []
+        cardTops.value = list.map(rect => rect.top + scrollTop.value)
+        revealVisibleCovers()
+      })
+      .exec()
+  })
+}
 
 // 用计数复现最小题目结构，让 getChapterLevels 的关卡数与进度口径保持不变
 const questions = computed(() => {
@@ -115,7 +180,7 @@ const subjectNames = {
   chemistry: '化学'
 }
 
-// 可用学科（生物、化学通过 subjectVisibility 开关隐藏，数据保留）
+// 可用学科（受 subjectVisibility 学科开关控制）
 const availableSubjects = computed(() => getVisibleSubjects(Object.values(subjects)))
 
 // 当前学科的单元组
@@ -146,16 +211,16 @@ const volumeList = computed(() => {
       { id: 'upper', grade: '七年级', name: '七年级生物上册', shortName: '七上', icon: '📗', desc: '生命基本单位 → 植物动物 → 分类与多样性' },
       { id: 'lower', grade: '七年级', name: '七年级生物下册', shortName: '七下', icon: '📘', desc: '结构层次 → 动植物与微生物的生殖' },
       { id: 'grade8b', grade: '八年级', name: '八年级生物下册', shortName: '八下', icon: '📕', desc: '运动保健 → 消化循环 → 呼吸排泄' },
-      { id: 'grade9a', grade: '九年级', name: '九年级生物上册', shortName: '九上', icon: '�', desc: '神经激素调节 → 行为感应 → 起源进化与遗传' },
-      { id: 'grade9b', grade: '九年级', name: '九年级生物下册', shortName: '九下', icon: '�', desc: '演化与遗传 → 生态系统 → 人体健康' }
+      { id: 'grade9a', grade: '九年级', name: '九年级生物上册', shortName: '九上', icon: '📙', desc: '神经激素调节 → 行为感应 → 起源进化与遗传' },
+      { id: 'grade9b', grade: '九年级', name: '九年级生物下册', shortName: '九下', icon: '📒', desc: '演化与遗传 → 生态系统 → 人体健康' }
     ]
   }
   if (currentSubject.value === 'chemistry') {
     return [
       { id: 'lower', grade: '七年级', name: '七年级化学下册', shortName: '七下', icon: '📘', desc: '微观世界 → 分子原子 → 化学式与物质性质' },
-      { id: 'grade8a', grade: '八年级', name: '八年级化学上册', shortName: '八上', icon: '�', desc: '生活中的水溶液' },
+      { id: 'grade8a', grade: '八年级', name: '八年级化学上册', shortName: '八上', icon: '📙', desc: '生活中的水溶液' },
       { id: 'grade8b', grade: '八年级', name: '八年级化学下册', shortName: '八下', icon: '📕', desc: '空气成分 → 燃烧奥秘 → 质量守恒' },
-      { id: 'grade9a', grade: '九年级', name: '九年级化学上册', shortName: '九上', icon: '�', desc: '酸碱性 → 酸、碱、盐的性质与变化' }
+      { id: 'grade9a', grade: '九年级', name: '九年级化学上册', shortName: '九上', icon: '📒', desc: '酸碱性 → 酸、碱、盐的性质与变化' }
     ]
   }
   return [
@@ -297,7 +362,9 @@ const switchSubject = async (subjectId) => {
   }
   try {
     currentSubject.value = subjectId
+    resetCovers()
     await loadData()
+    measureCards()
   } catch (e) {
     console.error('Failed to switch subject:', e)
     uni.showToast({ title: '切换学科失败', icon: 'none' })
@@ -344,10 +411,16 @@ onMounted(async () => {
   if (!isSubjectVisible(currentSubject.value)) currentSubject.value = 'history'
   try {
     await loadData()
+    measureCards()
   } catch (e) {
     console.error('Failed to load data on mount:', e)
     uni.showToast({ title: '数据加载失败', icon: 'none' })
   }
+})
+
+onPageScroll((e) => {
+  scrollTop.value = e.scrollTop || 0
+  revealVisibleCovers()
 })
 </script>
 
@@ -383,17 +456,17 @@ onMounted(async () => {
 /* 学科切换标签 */
 .subject-tabs {
   display: flex;
-  gap: $sp-12;
+  gap: $sp-8;
   margin-bottom: $sp-20;
   justify-content: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .subject-tab {
   display: flex;
   align-items: center;
-  gap: $sp-8;
-  padding: $sp-12 $sp-20;
+  gap: $sp-4;
+  padding: $sp-8 $sp-12;
   background: transparent;
   border: 1px solid $c-white;
   border-radius: $r-pill;
@@ -442,22 +515,21 @@ onMounted(async () => {
   color: $c-white;
 }
 
-/* 册别网格 */
+/* 册别网格：两列竖版大卡 */
 .volumes-grid {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-16;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $sp-12;
 }
 
 .volume-card {
   background: $c-white;
   border-radius: $r-16;
-  padding: $sp-16;
-  display: flex;
-  align-items: center;
-  gap: $sp-12;
+  overflow: hidden;
   box-shadow: $shadow-2;
   position: relative;
+  display: flex;
+  flex-direction: column;
   transition: transform $motion-base;
 }
 
@@ -483,47 +555,71 @@ onMounted(async () => {
   background: $c-gray-50;
 }
 
-.volume-empty-label {
-  font-size: $fs-12;
-  color: $c-gray-500;
-  min-width: 80px;
-  text-align: right;
-}
-
 .volume-card.current {
-  border: 2px solid $c-warning;
+  box-shadow: 0 0 0 2px $c-warning, $shadow-2;
 }
 
-/* 图标 */
-.volume-icon-wrap {
+/* 封面槽位：固定 4:5，未加载时用占位撑住高度 */
+.cover-frame {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 100%;
+  padding-bottom: 125%;
+  background: #EDE6D8;
+  overflow: hidden;
+}
+
+.cover-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover-placeholder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: $grad-brand-diag;
-  border-radius: $r-12;
-  flex-shrink: 0;
+  background: #EDE6D8;
 }
 
-.volume-card.locked .volume-icon-wrap,
-.volume-card.empty .volume-icon-wrap {
-  background: $c-gray-300;
+.cover-placeholder-text {
+  font-size: $fs-14;
+  color: $c-gray-400;
+  letter-spacing: 2px;
 }
 
-.volume-icon {
-  font-size: 28px;
+.cover-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.volume-card.locked .cover-img {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.volume-card.empty .cover-img {
+  opacity: 0.75;
 }
 
 .volume-lock {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: $sp-8;
+  right: $sp-8;
   background: $c-white;
   border-radius: 50%;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -534,9 +630,12 @@ onMounted(async () => {
   color: $c-gray-400;
 }
 
-/* 信息 */
+/* 信息与进度 */
 .volume-info {
-  flex: 1;
+  padding: $sp-12;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
   min-width: 0;
 }
 
@@ -545,7 +644,6 @@ onMounted(async () => {
   font-weight: bold;
   color: $c-gray-900;
   display: block;
-  margin-bottom: $sp-4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -560,18 +658,22 @@ onMounted(async () => {
   text-overflow: ellipsis;
 }
 
-/* 进度 */
+.volume-empty-label {
+  font-size: $fs-12;
+  color: $c-gray-500;
+}
+
 .volume-progress {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: $sp-4;
-  min-width: 64px;
+  align-items: center;
+  gap: $sp-8;
+  margin-top: $sp-4;
 }
 
 .progress-bar-wrap {
-  width: 52px;
-  height: 6px;
+  flex: 1;
+  min-width: 36px;
+  height: 5px;
   background: $c-gray-200;
   border-radius: $r-6;
   overflow: hidden;
@@ -587,6 +689,7 @@ onMounted(async () => {
 .progress-text {
   font-size: $fs-12;
   color: $c-gray-500;
+  white-space: nowrap;
 }
 
 /* 星星 */
@@ -594,18 +697,17 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: $sp-4;
-  min-width: 32px;
-  justify-content: flex-end;
+  flex-shrink: 0;
 }
 
 .star-icon {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   color: $c-warning;
 }
 
 .star-count {
-  font-size: $fs-14;
+  font-size: $fs-12;
   color: $c-warning-text;
   font-weight: bold;
 }
@@ -614,7 +716,7 @@ onMounted(async () => {
 .current-badge {
   position: absolute;
   top: $sp-8;
-  right: $sp-8;
+  left: $sp-8;
   background: $c-warning-bg;
   color: $c-warning-text;
   font-size: $fs-12;
