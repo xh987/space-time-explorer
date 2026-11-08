@@ -303,13 +303,24 @@
       <text class="card-title">ℹ️ 关于</text>
       <view class="about-row">
         <text class="about-label">版本</text>
-        <text class="about-value">v{{ appVersion }}</text>
+        <text class="about-value" @tap="handleVersionTap">v{{ appVersion }}</text>
       </view>
       <view class="about-row">
         <text class="about-label">内容</text>
         <text class="about-value">知识卡 {{ ATLAS_TOTAL }} 张 · {{ packGroups.length }} 册</text>
       </view>
       <text class="about-tip">版本号随 package.json 在构建时自动写入</text>
+    </view>
+
+    <!-- 调试日期：仅通过版本号连点 7 次开启，不进入普通用户路径 -->
+    <view v-if="store.isDebugMode" class="settings-card debug-card">
+      <text class="card-title">🧪 调试日期</text>
+      <text class="debug-tip">当前生效日期 {{ debugToday }} · 偏移 {{ store.debugDateOffset }} 天</text>
+      <view class="debug-actions">
+        <view class="debug-btn" @tap="store.advanceDebugDays(-1)">-1 天</view>
+        <view class="debug-btn" @tap="store.advanceDebugDays(1)">+1 天</view>
+        <view class="debug-btn debug-btn-exit" @tap="store.exitDebugMode()">退出</view>
+      </view>
     </view>
 
     <!-- 数据导入弹窗 -->
@@ -564,7 +575,7 @@
                 <text class="wrong-answer">正确答案: {{ formatAnswer(question) }}</text>
                 <text v-if="question.explanation" class="wrong-explanation">{{ question.explanation }}</text>
                 <view class="wrong-item-actions">
-                  <text class="streak-info">连对 {{ store.wrongReplayStreaks[question.id] || 0 }}/2</text>
+                  <text class="streak-info">连对 {{ store.wrongReplayStreaks[question.id] || 0 }}/{{ WRONG_MASTER_STREAK }}</text>
                   <text class="master-btn" @tap="markMastered(question)">✓ 已掌握</text>
                 </view>
               </view>
@@ -584,6 +595,7 @@ import { useSettingsStore } from '../../stores/settings'
 import { useUserStore, COIN_BADGES } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
+import { WRONG_MASTER_STREAK } from '../../utils/constants'
 import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
 import { ATLAS_TOTAL, getAtlasProgress } from '../../utils/knowledgeAtlas'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
@@ -714,9 +726,36 @@ const packSize = CARD_PACK_SIZE
 const packGroups = getCardPackGroups()
 // 版本号由 vite define 注入（只含 version 字符串），发版只改三处，这里不手工维护
 const appVersion = __APP_VERSION__
+
+// 调试日期入口：版本号 1.5 秒内连点 7 次切换，普通用户路径不出现
+let versionTapCount = 0
+let versionTapTimer = null
+const debugToday = computed(() => (store.isDebugMode ? store.getTodayStr() : ''))
+const handleVersionTap = () => {
+  versionTapCount += 1
+  if (versionTapTimer) clearTimeout(versionTapTimer)
+  versionTapTimer = setTimeout(() => {
+    versionTapCount = 0
+    versionTapTimer = null
+  }, 1500)
+  if (versionTapCount < 7) return
+  versionTapCount = 0
+  clearTimeout(versionTapTimer)
+  versionTapTimer = null
+  if (store.isDebugMode) {
+    store.exitDebugMode()
+    uni.showToast({ title: '调试日期已关闭', icon: 'none' })
+  } else {
+    store.enterDebugMode()
+    uni.showToast({ title: '调试日期已开启', icon: 'none' })
+  }
+}
 const packItems = computed(() => packGroups.map((g) => {
   const item = companionGroupState.value[g.key] || { owned: 0, total: g.total }
-  const remaining = Math.max(0, item.total - item.owned)
+  // 分母只取静态分组总量，避免 groupProgress 重算期间出现瞬时异常值
+  const total = g.total
+  const owned = Math.min(Math.max(0, Number(item.owned) || 0), total)
+  const remaining = Math.max(0, total - owned)
   const price = cardPackPriceForCount(remaining)
   return {
     key: g.key,
@@ -724,11 +763,11 @@ const packItems = computed(() => packGroups.map((g) => {
     name: g.name,
     short: g.short,
     subject: g.subjectName,
-    owned: item.owned,
-    total: item.total,
+    owned,
+    total,
     remaining,
     price,
-    complete: item.total > 0 && remaining === 0,
+    complete: total > 0 && remaining === 0,
     poor: userStore.coins < price
   }
 }))
@@ -997,23 +1036,49 @@ const lastSyncText = computed(() => {
   return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`
 })
 
+const showFormError = (message) => {
+  formError.value = message
+  uni.showToast({ title: message, icon: 'none', duration: 2500 })
+}
+
+// 云请求抛出的异常（多见于登录后首轮合并失败）按类型给出可读原因
+const describeCloudError = (error) => {
+  const msg = (error && error.message) || String(error || '')
+  if (/network|fetch|Failed|timeout/i.test(msg)) return '网络异常，请检查网络后重试'
+  if (/crypto|subtle|HTTPS|不支持/i.test(msg)) return '当前环境不支持登录，请用 HTTPS 打开'
+  return msg || '操作失败，请稍后重试'
+}
+
 const onSubmit = async () => {
   if (submitting.value) return
   formError.value = ''
-  if (!account.value) {
-    formError.value = '请填写账号'
+  const acc = account.value.trim()
+  const pwd = String(password.value || '')
+  if (!acc) {
+    showFormError('请填写账号')
     return
   }
-  if (!password.value) {
-    formError.value = '请填写密码'
+  if (!pwd) {
+    showFormError('请填写密码')
     return
   }
   submitting.value = true
-  const r = await signIn(account.value, password.value)
-  submitting.value = false
-
-  if (!r.success) {
-    formError.value = r.error || '登录失败'
+  let result
+  try {
+    result = await signIn(acc, pwd)
+  } catch (e) {
+    console.error('[Profile] 登录异常', e)
+    const detail = describeCloudError(e)
+    // 账号已登录、仅首轮同步失败时不能误报「登录失败」
+    result = {
+      success: false,
+      error: getSyncState().loggedIn ? `已登录，但首次同步失败：${detail}` : detail
+    }
+  } finally {
+    submitting.value = false
+  }
+  if (!result.success) {
+    showFormError(result.error || '登录失败')
     return
   }
   password.value = ''
@@ -1021,7 +1086,13 @@ const onSubmit = async () => {
 }
 
 const onSyncNow = async () => {
-  const r = await syncNow()
+  let r
+  try {
+    r = await syncNow()
+  } catch (e) {
+    console.error('[Profile] 同步异常', e)
+    r = { success: false, error: describeCloudError(e) }
+  }
   uni.showToast({ title: r.success ? '同步完成' : (r.error || '同步失败'), icon: 'none' })
 }
 
@@ -1450,6 +1521,16 @@ const showDataStats = () => {
 .about-value { font-size: $fsr-28; color: $c-gray-900; font-weight: bold; }
 .about-tip { display: block; margin-top: $spr-16; font-size: $fsr-24; color: $c-gray-400; line-height: 1.5; }
 
+.debug-tip { display: block; margin-top: $spr-16; font-size: $fsr-24; color: $c-gray-500; }
+.debug-actions { display: flex; margin-top: $spr-16; }
+.debug-btn {
+  flex: 1; height: 72rpx; line-height: 72rpx; text-align: center;
+  margin-right: $spr-16; border-radius: 12rpx;
+  background: $c-gray-100; color: $c-gray-900; font-size: $fsr-24;
+}
+.debug-btn:last-child { margin-right: 0; }
+.debug-btn-exit { background: #FEE2E2; color: #B91C1C; }
+
 /* 弹窗 */
 .popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
 .popup-bottom {
@@ -1536,7 +1617,7 @@ const showDataStats = () => {
 .field-input {
   border: 1rpx solid $c-gray-200;
   border-radius: $rr-24;
-  padding: $spr-40 $spr-24;
+  padding: 0 $spr-24;
   font-size: $fsr-28;
   background: $c-gray-50;
   box-sizing: border-box;

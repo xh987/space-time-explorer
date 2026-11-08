@@ -78,6 +78,13 @@
             <text class="sprint-result-label">总用时</text>
           </view>
         </view>
+        <!-- 该模式不发经验，结算只展示本局金币；数值取自实际入账值 -->
+        <view class="sprint-coin-row">
+          <text class="sprint-coin-icon">🪙</text>
+          <text class="sprint-coin-label">本局金币</text>
+          <text class="sprint-coin-value">{{ roundCoins > 0 ? '+' + roundCoins : '0' }}</text>
+        </view>
+        <text v-if="roundCoins === 0" class="sprint-coin-hint">未刷新最佳成绩，本局不发金币</text>
         <view class="sprint-best-row">
           <text class="sprint-best-text">最佳 {{ best.bestCorrect }} 题 · 连击 {{ best.bestCombo }}</text>
         </view>
@@ -102,6 +109,7 @@ import { dataManager } from '../../utils/dataManager'
 import {
   buildSprintQuestions,
   normalizeSprintBest,
+  calcSprintCoins,
   DEFAULT_SPRINT_BEST,
   SPRINT_SECONDS
 } from '../../utils/sprintQuiz'
@@ -124,6 +132,8 @@ const correctCount = ref(0)
 const totalTime = ref(0)
 const remaining = ref(SPRINT_SECONDS)
 const best = ref({ ...DEFAULT_SPRINT_BEST })
+// 本局实际入账金币：结算页展示与 addCoins 使用同一个值
+const roundCoins = ref(0)
 
 let timerId = null
 let questionStart = 0
@@ -248,10 +258,11 @@ function finish() {
       totalTime: totalTime.value
     })
     best.value = next
-    if (changed) {
-      // 新纪录奖励：仅刷新最佳成绩时发放，按“成绩是否变化”判定，不新增存档字段
-      userStore.addCoins(20)
-      uni.showToast({ title: '新纪录 +20 金币', icon: 'none' })
+    // 奖励只在刷新纪录时产生；展示值与实际入账值同源，避免页面写死数字
+    roundCoins.value = calcSprintCoins(changed)
+    if (roundCoins.value > 0) {
+      userStore.addCoins(roundCoins.value)
+      uni.showToast({ title: `新纪录 +${roundCoins.value} 金币`, icon: 'none' })
     }
   } catch (e) {
     best.value = normalizeSprintBest(null)
@@ -282,6 +293,7 @@ async function load() {
     maxCombo.value = 0
     correctCount.value = 0
     totalTime.value = 0
+    roundCoins.value = 0
     savedOnce = false
     try {
       best.value = normalizeSprintBest((dataManager.loadGame() || {}).sprintBest)
@@ -302,6 +314,7 @@ function restart() {
   maxCombo.value = 0
   correctCount.value = 0
   totalTime.value = 0
+  roundCoins.value = 0
   savedOnce = false
   state.value = 'quiz'
   startQuestion()
@@ -467,6 +480,32 @@ load()
 }
 .sprint-result-value { font-size: $fsr-40; font-weight: bold; color: $c-brand; }
 .sprint-result-label { margin-top: $spr-8; font-size: $fsr-24; color: $c-gray-500; }
+
+.sprint-coin-row {
+  margin-top: $spr-24;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  background: $c-brand-soft;
+  border: 1rpx dashed $c-brand;
+  border-radius: $rr-16;
+  padding: 18rpx 0;
+}
+.sprint-coin-icon { font-size: $fsr-28; margin-right: $spr-8; }
+.sprint-coin-label { font-size: $fsr-24; color: $c-brand; }
+.sprint-coin-value {
+  margin-left: $spr-8;
+  font-size: $fsr-40;
+  font-weight: bold;
+  color: $c-brand;
+}
+.sprint-coin-hint {
+  display: block;
+  margin-top: $spr-8;
+  text-align: center;
+  font-size: $fsr-24;
+  color: $c-gray-500;
+}
 
 .sprint-best-row {
   margin-top: $spr-24;

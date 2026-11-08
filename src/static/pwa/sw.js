@@ -12,7 +12,7 @@
  * version = index.html 的 sha256 前 12 位，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v26'
+const VERSION = 'v27'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 const SHELL_KEY = './'
 const SHELL_VERSION_KEY = './__shell_version'
@@ -45,8 +45,11 @@ self.addEventListener('install', (event) => {
           }
         })
       )
-      // 顺手记录当前版本；失败也不影响安装
-      await storeVersion(cache)
+      // 顺手记录当前版本；失败也不影响安装。
+      // 已有外壳时不能只写版本号：外壳还是旧的，版本号却成了新的，
+      // 后续 checkForUpdate 会误判「已是最新」，页面永远停在旧外壳。
+      const hasShell = await cache.match(SHELL_KEY, { ignoreSearch: true })
+      await storeVersion(cache, !hasShell)
       await self.skipWaiting()
     })()
   )
@@ -139,6 +142,33 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(staleWhileRevalidate(req))
 })
 
+// 页面消息：SKIP_WAITING = 点更新时跳过等待；SYNC_SHELL = 先把新外壳写进缓存再回话，
+// 页面收到回话才刷新，避免刷新后仍是旧外壳。
+self.addEventListener('message', (event) => {
+  const data = event.data || {}
+  const port = event.ports && event.ports[0]
+  const reply = (msg) => {
+    if (port) port.postMessage(msg)
+  }
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting()
+    reply({ type: 'OK' })
+  } else if (data.type === 'SYNC_SHELL') {
+    event.waitUntil(
+      (async () => {
+        let result = { version: '', updated: false }
+        try {
+          const cache = await caches.open(CACHE_NAME)
+          result = await syncShell(cache)
+        } catch (e) {
+          /* 离线：直接回话，页面照常刷新，拿到的还是旧外壳 */
+        }
+        reply({ type: 'SHELL_READY', version: result.version })
+      })()
+    )
+  }
+})
+
 async function handleNavigate(event) {
   const cache = await caches.open(CACHE_NAME)
   // 忽略 ?sharecode= 等查询参数：同一份外壳可服务所有带参数的导航链接，离线才能秒开
@@ -165,26 +195,7 @@ async function checkForUpdate(cache) {
   if (updating) return
   updating = true
   try {
-    const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
-    if (!res || !res.ok) return
-    const text = await res.text()
-    const remote = parseVersion(text)
-    if (!remote) return
-    // 清单同步缓存一份，离线时按册加载仍能拿到文件名
-    await cache.put(MANIFEST_KEY, manifestResponse(text))
-    const localRes = await cache.match(SHELL_VERSION_KEY)
-    const local = localRes ? (await localRes.text()).trim() : ''
-    if (local === remote) {
-      await pruneQuizAssets(cache, text)
-      return
-    }
-
-    const shell = await fetch(SHELL_URL, { cache: 'no-cache' })
-    if (shell && shell.ok) {
-      await cache.put(SHELL_KEY, shell.clone())
-      await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
-    }
-    await pruneQuizAssets(cache, text)
+    await syncShell(cache)
   } catch (e) {
     /* 离线或网络失败：继续用缓存外壳 */
   } finally {
@@ -192,13 +203,41 @@ async function checkForUpdate(cache) {
   }
 }
 
-async function storeVersion(cache) {
+// 拉 version.json，与已缓存外壳比对；不等则下载新外壳。
+// 返回 { version: 线上版本, updated: 本次是否真的换了外壳 }。
+async function syncShell(cache) {
+  const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
+  if (!res || !res.ok) return { version: '', updated: false }
+  const text = await res.text()
+  const remote = parseVersion(text)
+  if (!remote) return { version: '', updated: false }
+  // 清单同步缓存一份，离线时按册加载仍能拿到文件名
+  await cache.put(MANIFEST_KEY, manifestResponse(text))
+  const localRes = await cache.match(SHELL_VERSION_KEY)
+  const local = localRes ? (await localRes.text()).trim() : ''
+  let updated = false
+  if (local !== remote) {
+    const shell = await fetch(SHELL_URL, { cache: 'no-cache' })
+    if (shell && shell.ok) {
+      // 外壳与版本号成对写入，保证「版本号新 = 外壳新」
+      await cache.put(SHELL_KEY, shell.clone())
+      await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
+      updated = true
+    }
+  }
+  await pruneQuizAssets(cache, text)
+  return { version: remote, updated }
+}
+
+// markShell=false 用于「缓存里已有旧外壳」的场景：此时只更新版本清单，
+// 不写版本号，避免出现「版本号是新的、外壳还是旧的」。
+async function storeVersion(cache, markShell = true) {
   try {
     const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
     if (!res || !res.ok) return
     const text = await res.text()
     const v = parseVersion(text)
-    if (v) await cache.put(SHELL_VERSION_KEY, versionResponse(v))
+    if (v && markShell) await cache.put(SHELL_VERSION_KEY, versionResponse(v))
     await cache.put(MANIFEST_KEY, manifestResponse(text))
   } catch (e) {
     /* 忽略：下次导航再补 */

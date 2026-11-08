@@ -5,12 +5,23 @@
 
 export const SPRINT_TOTAL = 15
 export const SPRINT_SECONDS = 10
+// 抢答赛不发经验；刷新任一最佳成绩时发固定金币。结算页展示与真正入账都调用 calcSprintCoins，保证同源。
+export const SPRINT_RECORD_COINS = 20
 export const SPRINT_SUBJECT_COUNTS = {
   history: 7,
   geography: 3,
   morality: 2,
   biology: 2,
   chemistry: 1
+}
+
+/**
+ * 本局金币：仅在刷新最佳成绩时发放固定金币，否则为 0。
+ * @param {boolean} bestChanged - 本次是否刷新了任一最佳成绩
+ * @returns {number}
+ */
+export function calcSprintCoins(bestChanged) {
+  return bestChanged ? SPRINT_RECORD_COINS : 0
 }
 
 export const DEFAULT_SPRINT_BEST = {

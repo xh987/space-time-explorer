@@ -50,6 +50,78 @@
             navigator.serviceWorker.register('./sw.js' + q).catch(function (err) {
               console.warn('[PWA] Service Worker 注册失败:', err)
             })
+            watchUpdate()
+          })
+        }
+
+        // 新版本提示：外壳版本由构建写入（attach-pwa 替换 __SHELL_VER__），
+        // 与线上 version.json 不一致才出现；刷新拿到新外壳后自然消失，
+        // 同一页面只出现一次。dev 环境占位未替换，直接跳过。
+        var SHELL_VER = '__SHELL_VER__'
+
+        function watchUpdate() {
+          if (!SHELL_VER || SHELL_VER.charAt(0) === '_') return
+          var shown = false
+          var lastCheck = 0
+
+          function check() {
+            if (shown) return
+            var now = Date.now()
+            if (now - lastCheck < 60000) return
+            lastCheck = now
+            var ctrl = window.AbortController ? new AbortController() : null
+            var opt = { cache: 'no-store' }
+            var timer
+            if (ctrl) {
+              opt.signal = ctrl.signal
+              timer = setTimeout(function () { ctrl.abort() }, 3000)
+            }
+            fetch('./version.json' + q, opt)
+              .then(function (r) { return r.ok ? r.json() : null })
+              .then(function (d) {
+                clearTimeout(timer)
+                if (d && d.version && d.version !== SHELL_VER) show()
+              })
+              .catch(function () { clearTimeout(timer) })
+          }
+
+          function show() {
+            if (shown) return
+            shown = true
+            var tip = document.createElement('div')
+            tip.id = 'pwa-tip'
+            tip.textContent = '有新版本，点此更新'
+            tip.style.cssText = 'position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;padding:8px 14px;border-radius:16px;background:#1E3A8A;color:#fff;font:13px/1.4 -apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;max-width:80vw'
+            tip.onclick = function () {
+              tip.textContent = '更新中…'
+              var done = false
+              var go = function () {
+                if (done) return
+                done = true
+                location.reload()
+              }
+              try {
+                var sw = navigator.serviceWorker
+                sw.getRegistration().then(function (reg) {
+                  if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' })
+                }).catch(function () {})
+                if (!sw.controller || !window.MessageChannel) { go(); return }
+                // 等 SW 把新外壳写进缓存后再刷新，避免刷新后还是旧界面
+                var ch = new MessageChannel()
+                ch.port1.onmessage = go
+                sw.controller.postMessage({ type: 'SYNC_SHELL' }, [ch.port2])
+                setTimeout(go, 4000)
+              } catch (e) {
+                go()
+              }
+            }
+            document.body.appendChild(tip)
+          }
+
+          setTimeout(check, 3000)
+          setInterval(check, 600000)
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) check()
           })
         }
       })()

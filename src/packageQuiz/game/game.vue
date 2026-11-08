@@ -210,9 +210,10 @@
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { onLoad, onUnload, onHide, onShow } from '@dcloudio/uni-app'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
+import { buildChapterTag } from '../../utils/levelUtils'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
-import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
+import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
 import { buildScopedPools } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
@@ -669,6 +670,8 @@ const nextQuestion = () => {
 // 关卡进度落盘：页内返回、切后台、直接关闭时都写入，保证地图能显示「未完成」且可续答
 const persistLevelProgress = () => {
   if (gameMode.value !== 'level' || !levelId.value) return
+  // 未作答不写关卡进度：只进关再退出不应产生 levelProgress / 续答快照
+  if (!store.answers.length) return
   // 已答完（含已跳转结算）不再重建快照，避免完成关被误标为进行中
   if (store.answers.length >= questions.value.length) return
   store.currentQuestionIndex = currentIndex.value
@@ -688,7 +691,16 @@ const goBack = () => {
   if (timerInterval.value) clearInterval(timerInterval.value)
   persistModeSession()
   store.resetGame()
-  uni.navigateBack()
+  uni.navigateBack({
+    // 深链直进时没有上一页，回退到本关所属地图，避免空态「返回」点了没反应
+    fail: () => {
+      const params = []
+      if (subject.value) params.push('subject=' + subject.value)
+      if (volume.value) params.push('volume=' + volume.value)
+      if (levelId.value) params.push('highlight=' + levelId.value)
+      uni.redirectTo({ url: '/packageQuiz/adventure-map/adventure-map?' + params.join('&') })
+    }
+  })
 }
 
 // 页面参数
@@ -768,6 +780,8 @@ const persistModeSession = () => {
 // 用于保存 onLoad 中解析的参数，供 onMounted 使用
 const pageOptions = ref({})
 const blockedBySubject = ref(false)
+// 深链章节参数与 levelId 不一致且已回落本课第 1 关
+const levelLinkCorrected = ref(false)
 
 // 开关关闭的学科：明确提示并回退到选科页，避免白屏
 const blockClosedSubject = () => {
@@ -797,6 +811,28 @@ onLoad((options) => {
   levelId.value = options?.levelId || null
   subject.value = requestedSubject
   volume.value = options?.volume || ''
+
+  // 深链兜底：levelId 为准校正学科与章节；chapter 与关卡不一致时回到该课第 1 关
+  const parsedLevel = levelId.value ? parseLevelId(levelId.value) : null
+  if (parsedLevel) {
+    if (!isSubjectVisible(parsedLevel.subjectId)) {
+      blockClosedSubject()
+      return
+    }
+    subject.value = parsedLevel.subjectId
+    const expectedChapter = buildChapterTag(parsedLevel.chapter, parsedLevel.subjectId)
+    if (!chapter.value) {
+      chapter.value = expectedChapter
+    } else if (chapter.value !== expectedChapter) {
+      chapter.value = expectedChapter
+      // 普通关卡统一回到本课第 1 关；速通保留原关卡号，只校正章节
+      if (mode === 'level') {
+        levelId.value = buildLevelId(parsedLevel.chapter, 1, parsedLevel.subjectId)
+        levelLinkCorrected.value = true
+      }
+      uni.showToast({ title: '章节参数不一致，已按关卡所属课程校正', icon: 'none' })
+    }
+  }
 })
 
 onMounted(async () => {
@@ -888,6 +924,20 @@ onMounted(async () => {
       uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
     })
   } else if (mode === 'level') {
+    // 深链直进无地图预载，或章节参数被校正：按关卡所属课程重新载题，避免静默空态
+    if (levelLinkCorrected.value || !Array.isArray(store.questions) || store.questions.length === 0) {
+      const parsedForLoad = levelId.value ? parseLevelId(levelId.value) : null
+      if (parsedForLoad) {
+        // 按学科整体载入再用关卡章节过滤，避免 volume 键（地图用 upper/lower、题库用 grade7a）不一致
+        const loaded = await loadQuestionsBySubject(subject.value)
+        const fallbackQuestions = loaded && loaded.length
+          ? getLevelQuestions(levelId.value, loaded)
+          : []
+        if (fallbackQuestions.length > 0) {
+          store.startLevel(levelId.value, fallbackQuestions)
+        }
+      }
+    }
     questions.value = [...store.questions]
     // Boss 关错题注入提示：只统计题目数量，不暴露题目内容或答案
     const bossParsed = levelId.value ? parseLevelId(levelId.value) : null
@@ -1162,7 +1212,8 @@ onUnload(() => {
   gap: $sp-16;
 }
 .fill-input {
-  padding: $sp-16;
+  height: 56px;
+  padding: 0 $sp-16;
   background: $c-white;
   border-radius: $r-12;
   border: 2px solid $c-gray-200;

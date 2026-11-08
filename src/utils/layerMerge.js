@@ -357,6 +357,9 @@ export function normalizeCompanionPassive(value) {
 export function normalizeLayerPayload(layer, payload) {
   const data = toObject(payload)
   if (layer === 'game') {
+    // 调试开关既不属于正式存档，也不进云端 payload；对端带来时直接丢弃
+    delete data.isDebugMode
+    delete data.debugDateOffset
     data.sprintBest = normalizeSprintBest(data.sprintBest)
     data.weeklyKey = typeof data.weeklyKey === 'string' ? data.weeklyKey : ''
     data.weeklyClaimed = normalizeWeeklyClaimed(data.weeklyClaimed)
@@ -789,8 +792,6 @@ function mergeGame(base, local, remote) {
     bookLastCheckInDate: pickLaterDate(b.bookLastCheckInDate, l.bookLastCheckInDate, r.bookLastCheckInDate),
     bookPlans: mergeObjectMap(b.bookPlans, l.bookPlans, r.bookPlans, mergeBookPlan),
     bookStudySession: mergeObjectMap(b.bookStudySession, l.bookStudySession, r.bookStudySession, mergeSession),
-    isDebugMode: pickChanged(b.isDebugMode, l.isDebugMode, r.isDebugMode),
-    debugDateOffset: pickChanged(b.debugDateOffset, l.debugDateOffset, r.debugDateOffset),
     sprintBest: mergeSprintBestLayers(b.sprintBest, l.sprintBest, r.sprintBest),
     weeklyKey: mergedWeeklyKey,
     // 领取记录按周隔离：只合并与最终周键相同的那一端，跨周不串味

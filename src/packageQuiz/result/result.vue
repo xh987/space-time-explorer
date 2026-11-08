@@ -273,6 +273,13 @@
         <button v-if="store.wrongQuestions.length > 0" class="btn-default" @tap="reviewWrong">
           错题重练
         </button>
+        <button
+          v-if="gameMode !== 'daily' && gameMode !== 'wrong' && gameMode !== 'random'"
+          class="btn-default"
+          @tap="goMap"
+        >
+          返回地图
+        </button>
         <button class="btn-default" @tap="goHome">
           返回首页
         </button>
@@ -856,6 +863,15 @@ const playAgain = async () => {
 const reviewWrong = () => {
   uni.redirectTo({
     url: '/packageQuiz/game/game?mode=wrong',
+    success: () => { store.resetGame() },
+    fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
+  })
+}
+
+const goMap = () => {
+  const targetLevelId = gameMode.value === 'daily' ? null : (levelId.value || null)
+  uni.redirectTo({
+    url: getMapUrl(targetLevelId),
     success: () => { store.resetGame() },
     fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
   })

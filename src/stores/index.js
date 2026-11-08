@@ -7,7 +7,7 @@ import { defineStore } from 'pinia'
 import { dataManager } from '../utils/dataManager'
 import { useUserStore } from './user'
 import { useSettingsStore } from './settings'
-import { MAX_ANSWER_HISTORY } from '../utils/constants'
+import { MAX_ANSWER_HISTORY, WRONG_MASTER_STREAK } from '../utils/constants'
 import { calculateScore } from '../utils/scoreUtils'
 import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
@@ -97,9 +97,9 @@ export const useGameStore = defineStore('game', {
       weeklyKey: typeof saved.weeklyKey === 'string' ? saved.weeklyKey : '',
       weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
 
-      // 调试模式
-      isDebugMode: saved.isDebugMode || false,
-      debugDateOffset: saved.debugDateOffset || 0
+      // 调试模式：仅本会话生效，不写入正式存档
+      isDebugMode: false,
+      debugDateOffset: 0
     }
   },
 
@@ -238,18 +238,31 @@ export const useGameStore = defineStore('game', {
           if (this.masteredQuestionIds.length) {
             this.masteredQuestionIds = this.masteredQuestionIds.filter(id => id !== question.id)
           }
+          // 答错即中断「连续答对」，与错题重练口径一致
+          if (this.wrongReplayStreaks) delete this.wrongReplayStreaks[question.id]
         }
       }
 
-      // 答对了，如果是错题本中的题，降低权重
+      // 答对了，且该题仍在错题本：累计连续答对次数，达到阈值才移出。
+      // 单次答对不再直接删除，避免关卡重打全对就把错题本整批清空。
       if (isCorrect && question) {
         const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
         if (existingIndex >= 0) {
+          if (!this.wrongReplayStreaks || typeof this.wrongReplayStreaks !== 'object') {
+            this.wrongReplayStreaks = {}
+          }
+          const next = Number(this.wrongReplayStreaks[question.id] || 0) + 1
           const wrongQ = this.wrongQuestions[existingIndex]
-          wrongQ.wrongCount = Math.max(0, (wrongQ.wrongCount || 1) - 1)
           wrongQ.lastCorrectTime = Date.now()
-          if (wrongQ.wrongCount === 0) {
+          if (next >= WRONG_MASTER_STREAK) {
             this.wrongQuestions.splice(existingIndex, 1)
+            delete this.wrongReplayStreaks[question.id]
+            // 记录已掌握，避免云同步时被其它端的旧错题列表合并回来
+            if (!this.masteredQuestionIds.includes(question.id)) {
+              this.masteredQuestionIds.push(question.id)
+            }
+          } else {
+            this.wrongReplayStreaks[question.id] = next
           }
         }
       }
@@ -654,8 +667,8 @@ export const useGameStore = defineStore('game', {
       }))
     },
 
-    // 独立错题重练：答对累计，连对 2 次移出错题本；答错计数归零。
-    // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记。
+    // 独立错题重练：答对累计，连续答对达到 WRONG_MASTER_STREAK 次移出错题本；答错计数归零。
+    // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记（阈值命中时补记已掌握）。
     recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return
       // 错题重练同样算今日学习，避免答过题却解锁不了出游
@@ -667,9 +680,12 @@ export const useGameStore = defineStore('game', {
 
       if (isCorrect) {
         const next = previous + 1
-        if (next >= 2) {
+        if (next >= WRONG_MASTER_STREAK) {
           this.wrongQuestions = this.wrongQuestions.filter(q => q.id !== question.id)
           delete this.wrongReplayStreaks[question.id]
+          if (!this.masteredQuestionIds.includes(question.id)) {
+            this.masteredQuestionIds.push(question.id)
+          }
         } else {
           this.wrongReplayStreaks[question.id] = next
         }
@@ -788,9 +804,7 @@ export const useGameStore = defineStore('game', {
         bookStudySession: this.bookStudySession,
         sprintBest: this.sprintBest,
         weeklyKey: this.weeklyKey,
-        weeklyClaimed: this.weeklyClaimed,
-        isDebugMode: this.isDebugMode,
-        debugDateOffset: this.debugDateOffset
+        weeklyClaimed: this.weeklyClaimed
       })
     },
 
@@ -826,9 +840,7 @@ export const useGameStore = defineStore('game', {
         bookLastCheckInDate: saved.bookLastCheckInDate || null,
         bookPlans: saved.bookPlans || {},
         bookStudySession: saved.bookStudySession || {},
-        sprintBest: normalizeSprintBest(saved.sprintBest),
-        isDebugMode: saved.isDebugMode || false,
-        debugDateOffset: saved.debugDateOffset || 0
+        sprintBest: normalizeSprintBest(saved.sprintBest)
       }
       // 直接赋值而不是 $patch：换账号后 levelProgress / challengeStars 等对象字段
       // 必须被整体替换，$patch 的深合并会把上一账号的键留在空对象里

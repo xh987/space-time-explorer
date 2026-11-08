@@ -284,13 +284,21 @@ if (missing.length) {
 }
 if (removedCount === 0) fail('uni 内置样式清理未命中任何规则')
 const trimmedBuf = Buffer.from(trimmedText, 'utf8')
-writeFileSync(html, trimmedBuf)
 console.log(`[attach-pwa] - ${hitSelectors.size} 条未用 uni 内置样式 (${Buffer.byteLength(htmlText) - Buffer.byteLength(trimmedText)} B)`)
 
 // 4. 生成版本号：index.html 内容哈希前 12 位。SW 用它判断是否需要整包更新，
 //    内容没变就不会重复下载；内容变了（哪怕一行）就会触发一次后台更新。
 //    同时合并分册清单：每册的文件名带内容哈希，改一册只换一册的 URL。
+//    版本号回填到页面里的 __SHELL_VER__：页面据此知道自己跑的是哪一版外壳，
+//    与 version.json 不一致时才提示「有新版本」。
+const VER_TOKEN = '__SHELL_VER__'
+if (!trimmedText.includes(VER_TOKEN)) {
+  fail(`index.html 缺少 ${VER_TOKEN} 占位，PWA 更新提示无法判断页面自身版本`)
+}
 const buildVersion = createHash('sha256').update(trimmedBuf).digest('hex').slice(0, 12)
+const finalBuf = Buffer.from(trimmedText.split(VER_TOKEN).join(buildVersion), 'utf8')
+writeFileSync(html, finalBuf)
+console.log(`[attach-pwa] ✓ 外壳版本 ${buildVersion} 已回填 index.html`)
 const quizManifestPath = join(ROOT, 'src', 'static', 'quiz', 'manifest.json')
 if (!existsSync(quizManifestPath)) {
   fail('缺少分册清单 src/static/quiz/manifest.json，请先执行 node scripts/build-quiz-assets.mjs')
@@ -314,8 +322,8 @@ console.log(`[attach-pwa] + version.json (${buildVersion}, sw ${swVersion}, ${Ob
 //    宿主开启 gzip_static / brotli_static 时会直接下发，首屏从 4.28MB 降到约 1.06MB/0.79MB。
 //    宿主不认这两个文件时它们不会被引用，不影响现有访问；设 PRECOMPRESS=0 可关闭。
 if (process.env.PRECOMPRESS !== '0') {
-  const gz = gzipSync(trimmedBuf, { level: 9 })
-  const br = brotliCompressSync(trimmedBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
+  const gz = gzipSync(finalBuf, { level: 9 })
+  const br = brotliCompressSync(finalBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
   writeFileSync(join(DIST, 'index.html.gz'), gz)
   writeFileSync(join(DIST, 'index.html.br'), br)
   console.log(`[attach-pwa] + index.html.gz (${gz.length} B)`)

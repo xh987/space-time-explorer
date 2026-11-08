@@ -18,6 +18,10 @@ export const EXP_INCREMENT = 5
 // 答题历史最大条数
 export const MAX_ANSWER_HISTORY = 500
 
+// 错题移出错题本的连续答对阈值：一次答对可能是蒙对，连续 2 次才视为掌握。
+// 错题本页面的「连对 x/2」、关卡重打与错题重练共用该口径。
+export const WRONG_MASTER_STREAK = 2
+
 // 本地存储防抖时间 (ms)
 export const STORAGE_DEBOUNCE_MS = 500
 export const CLOUD_SYNC_DEBOUNCE_MS = 3000
