@@ -12,8 +12,9 @@ import { calculateScore } from '../utils/scoreUtils'
 import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey } from '../utils/dailyQuiz'
-import { normalizeSprintBest } from '../utils/sprintQuiz'
+import { normalizeSprintBest, mergeSprintBest } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
+import { getAnswerRecordPolicy, isReplayLevelRun } from '../utils/levelReward'
 
 // 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
 const DEFAULT_UNLOCKED_LEVELS = [
@@ -51,6 +52,8 @@ export const useGameStore = defineStore('game', {
       currentLevelId: null,
       // 本局通关奖励档位（仅内存，不落盘）：结果页据此区分首次通关与重打
       lastLevelReward: null,
+      // 本局挑战奖励档位（仅内存，不落盘）：首次/升星全额，其余 20%
+      lastChallengeReward: null,
 
       // 持久化数据
       achievements: saved.achievements || [],
@@ -75,6 +78,8 @@ export const useGameStore = defineStore('game', {
       wrongReplayStreaks: (saved.wrongReplayStreaks && typeof saved.wrongReplayStreaks === 'object') ? saved.wrongReplayStreaks : {},
       // 挑战关最佳星级：subject:chapterTag -> stars，老存档缺省为空对象
       challengeStars: (saved.challengeStars && typeof saved.challengeStars === 'object') ? saved.challengeStars : {},
+      // 已读事件 id 集合：首次阅读发币与阅读类统计的唯一凭据，老存档缺省为空数组
+      readEvents: Array.isArray(saved.readEvents) ? saved.readEvents.filter(id => typeof id === 'string') : [],
       // 已掌握题目 id，老存档缺省为空数组
       masteredQuestionIds: savedMasteredIds,
 
@@ -260,9 +265,9 @@ export const useGameStore = defineStore('game', {
         timestamp: answeredAt
       })
 
-      // 添加到答题历史
-      const replayLevelKey = (this.currentLevelId || '').replace('-speed', '')
-      const isReplayRun = !!replayLevelKey && !!(this.levelProgress[replayLevelKey] || {}).completed
+      // 添加到答题历史：重打口径统一取自 levelReward
+      const isReplayRun = isReplayLevelRun(this.levelProgress, this.currentLevelId)
+      const answerPolicy = getAnswerRecordPolicy(isReplayRun)
       const historyEntry = {
         id: Date.now().toString(36) + '-' + Math.random().toString(36).substr(2, 9),
         questionId: question.id,
@@ -271,8 +276,8 @@ export const useGameStore = defineStore('game', {
         userAnswer: userAnswer !== undefined ? userAnswer : null,
         timeSpent,
         timestamp: answeredAt,
-        // 已通关关卡重打：答题不计入周常；老记录无此字段时按原逻辑统计
-        ...(isReplayRun ? { firstClear: false } : {})
+        // 已通关关卡重打：答题不计入周常；首次通关记录显式标记 true
+        firstClear: answerPolicy.weeklyEligible
       }
       this.answerHistory.unshift(historyEntry)
       if (this.answerHistory.length > MAX_ANSWER_HISTORY) {
@@ -289,9 +294,9 @@ export const useGameStore = defineStore('game', {
       }
       this.questionStats[question.id].lastAnswered = Date.now()
 
-      // 记录到用户统计
+      // 记录到用户统计（重打照常累计；日期键与出游门槛统一走 getTodayStr）
       const userStore = useUserStore()
-      userStore.recordAnswer(isCorrect)
+      if (answerPolicy.statsEligible) userStore.recordAnswer(isCorrect, this.getTodayStr())
 
       // 关卡/速通/挑战统一保存续答快照（不额外写盘，复用本次保存）
       if (this.currentLevelId) {
@@ -306,6 +311,8 @@ export const useGameStore = defineStore('game', {
     // 每日一题、错题重练仍走各自原有口径，不受影响。
     recordChallengeAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
+      // 挑战不累计 totalAnswered，但确实答过题：同步标记学习日，解锁当日出游
+      useUserStore().markStudyDay(this.getTodayStr())
       if (isCorrect) {
         this.correctCount++
         this.combo++
@@ -380,7 +387,9 @@ export const useGameStore = defineStore('game', {
       this.saveToStorage()
     },
 
-    completeLevel(levelId, stars, score) {
+    completeLevel(levelId, stars, score, correctCount, maxCombo) {
+      const runCorrect = Number(correctCount !== undefined ? correctCount : this.correctCount) || 0
+      const runCombo = Number(maxCombo !== undefined ? maxCombo : this.maxCombo) || 0
       let cleanLevelId = levelId
       if (cleanLevelId.endsWith('-speed')) {
         cleanLevelId = cleanLevelId.replace('-speed', '')
@@ -391,6 +400,9 @@ export const useGameStore = defineStore('game', {
       const prevStars = Number(existing.stars) || 0
       const newStars = Math.max(prevStars, stars)
       const newBestScore = Math.max(existing.bestScore || 0, score)
+      // 汇总口径统一为「历史最好」：score/correctCount/maxCombo 与 bestScore、stars 同向
+      const newBestCorrect = Math.max(existing.correctCount || 0, runCorrect)
+      const newBestCombo = Math.max(existing.maxCombo || 0, runCombo)
       // 通关标准：至少 1 星（正确率 ≥50%，与 calculateStars 一致）
       const passed = stars >= 1
       const firstClear = passed && !wasCompleted
@@ -403,11 +415,14 @@ export const useGameStore = defineStore('game', {
         stars: newStars,
         completed: wasCompleted || passed,
         bestScore: newBestScore,
+        score: newBestScore,
+        correctCount: newBestCorrect,
+        maxCombo: newBestCombo,
         ...(completedAt ? { completedAt } : {})
       }
 
       // 重打旧关：把本局答题历史标记为非首次通关，周常答题/答对不再重复推进
-      if (wasCompleted) {
+      if (!getAnswerRecordPolicy(wasCompleted).weeklyEligible) {
         const runKeys = new Set((this.answers || []).map((a) => `${a.questionId}|${a.timestamp}`))
         this.answerHistory.forEach((h) => {
           if (runKeys.has(`${h.questionId}|${h.timestamp}`)) h.firstClear = false
@@ -506,10 +521,27 @@ export const useGameStore = defineStore('game', {
     setChallengeStars(challengeKey, stars) {
       if (!challengeKey) return
       const previous = this.challengeStars[challengeKey] || 0
+      // 结果页据此发奖：首次通关或星级提升发全额，否则按 20%
+      this.lastChallengeReward = {
+        challengeKey,
+        previous,
+        stars,
+        firstClear: stars > 0 && previous === 0,
+        starImproved: stars > previous
+      }
       if (stars > previous) {
         this.challengeStars[challengeKey] = stars
         this.saveToStorage()
       }
+    },
+
+    // 首次阅读事件：写入已读集合并落盘，返回是否首次；老存档自动补空数组
+    markEventRead(eventId) {
+      if (!eventId || typeof eventId !== 'string') return false
+      if (this.readEvents.includes(eventId)) return false
+      this.readEvents.push(eventId)
+      this.saveToStorage()
+      return true
     },
 
     startLevel(levelId, questions) {
@@ -626,6 +658,8 @@ export const useGameStore = defineStore('game', {
     // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记。
     recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return
+      // 错题重练同样算今日学习，避免答过题却解锁不了出游
+      useUserStore().markStudyDay(this.getTodayStr())
       if (!this.wrongReplayStreaks || typeof this.wrongReplayStreaks !== 'object') {
         this.wrongReplayStreaks = {}
       }
@@ -683,6 +717,23 @@ export const useGameStore = defineStore('game', {
       })
     },
 
+    // 抢答赛成绩：先与磁盘中的历史最佳合并，再同步写回内存与存档。
+    // 只写 dataManager 而不更新 this.sprintBest 时，后续任意一次 saveToStorage 会把旧值覆盖回去。
+    updateSprintBest(result) {
+      const saved = dataManager.loadGame() || {}
+      const prev = normalizeSprintBest(saved.sprintBest)
+      const next = mergeSprintBest(prev, result)
+      this.sprintBest = next
+      this.saveToStorage()
+      return {
+        prev,
+        next,
+        changed: next.bestCorrect !== prev.bestCorrect ||
+          next.bestCombo !== prev.bestCombo ||
+          next.bestTime !== prev.bestTime
+      }
+    },
+
     // ==================== 周常 ====================
 
     // 跨周判定：周键不同就清空领取记录；老存档首次进入补本周键
@@ -726,6 +777,7 @@ export const useGameStore = defineStore('game', {
         wrongQuestions: this.wrongQuestions,
         wrongReplayStreaks: this.wrongReplayStreaks,
         challengeStars: this.challengeStars,
+        readEvents: this.readEvents,
         masteredQuestionIds: this.masteredQuestionIds,
         bookStudyRecords: this.bookStudyRecords,
         mistakeRecords: this.mistakeRecords,
@@ -765,6 +817,7 @@ export const useGameStore = defineStore('game', {
         wrongQuestions: (saved.wrongQuestions || []).filter(q => q && !savedMasteredIds.includes(q.id)),
         wrongReplayStreaks: (saved.wrongReplayStreaks && typeof saved.wrongReplayStreaks === 'object') ? saved.wrongReplayStreaks : {},
         challengeStars: (saved.challengeStars && typeof saved.challengeStars === 'object') ? saved.challengeStars : {},
+        readEvents: Array.isArray(saved.readEvents) ? saved.readEvents.filter(id => typeof id === 'string') : [],
         masteredQuestionIds: savedMasteredIds,
         bookStudyRecords: saved.bookStudyRecords || [],
         mistakeRecords: saved.mistakeRecords || [],

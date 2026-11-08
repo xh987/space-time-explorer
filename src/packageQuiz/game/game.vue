@@ -619,7 +619,7 @@ const nextQuestion = () => {
       levelResultStars = stars
       const chapterIds = getChapterLevelIds(levelId.value)
       const chapterWasCleared = isChapterClearedByStars(chapterIds)
-      store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score)
+      store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score, store.correctCount, store.maxCombo)
       if (!chapterWasCleared && isChapterClearedByStars(chapterIds)) {
         userStore.addCoins(CHAPTER_CLEAR_COINS + ATLAS_COLLECT_COINS)
         uni.showToast({

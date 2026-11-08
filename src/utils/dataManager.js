@@ -497,14 +497,15 @@ function mergeImportData(importData) {
     if (!data) continue
     const local = loadLayer(key, {})
     const merged = { ...local, ...data }
-    // 对于数组类型的数据，取并集
+    // 对于数组类型的数据，取并集；老存档缺 readEvents 时按空数组参与并集，避免导入记录被丢
     for (const [k, v] of Object.entries(data)) {
-      if (Array.isArray(v) && Array.isArray(local[k])) {
+      const localValue = k === 'readEvents' && !Array.isArray(local[k]) ? [] : local[k]
+      if (Array.isArray(v) && Array.isArray(localValue)) {
         // 根据类型选择合并策略
         if (k === 'wrongQuestions' || k === 'bookStudyRecords') {
           // 按ID去重合并
           const map = new Map()
-          for (const item of [...local[k], ...v]) {
+          for (const item of [...localValue, ...v]) {
             const id = item.id || item.pointId
             if (id) {
               const existing = map.get(id)
@@ -516,7 +517,7 @@ function mergeImportData(importData) {
           merged[k] = Array.from(map.values())
         } else if (k === 'answerHistory') {
           // 按时间合并，取最新的
-          const all = [...local[k], ...v]
+          const all = [...localValue, ...v]
           all.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
           const seen = new Set()
           merged[k] = []
@@ -529,7 +530,7 @@ function mergeImportData(importData) {
           }
         } else {
           // 简单取并集
-          merged[k] = [...new Set([...local[k], ...v])]
+          merged[k] = [...new Set([...localValue, ...v])]
         }
       }
     }
@@ -591,7 +592,12 @@ export const dataManager = {
   saveUser: (data) => saveLayer(STORAGE_KEYS.USER, data),
   loadStudy: () => loadLayer(STORAGE_KEYS.STUDY, {}),
   saveStudy: (data) => saveLayer(STORAGE_KEYS.STUDY, data),
-  loadGame: () => loadLayer(STORAGE_KEYS.GAME, {}),
+  // 老存档可能没有已读事件集合，读出时补默认空数组，保证调用方拿到稳定类型
+  loadGame: () => {
+    const data = loadLayer(STORAGE_KEYS.GAME, {})
+    if (!Array.isArray(data.readEvents)) data.readEvents = []
+    return data
+  },
   saveGame: (data) => saveLayer(STORAGE_KEYS.GAME, data),
   loadSettings: () => loadLayer(STORAGE_KEYS.SETTINGS, {}),
   saveSettings: (data) => saveLayer(STORAGE_KEYS.SETTINGS, data),

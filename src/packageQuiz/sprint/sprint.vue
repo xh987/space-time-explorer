@@ -101,7 +101,6 @@ import { useUserStore } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
 import {
   buildSprintQuestions,
-  mergeSprintBest,
   normalizeSprintBest,
   DEFAULT_SPRINT_BEST,
   SPRINT_SECONDS
@@ -242,19 +241,14 @@ function finish() {
     }
   } catch (e) {}
   try {
-    const saved = dataManager.loadGame() || {}
-    const prev = normalizeSprintBest(saved.sprintBest)
-    const next = mergeSprintBest(prev, {
+    // 统一走 store：更新内存 sprintBest 并落盘，避免后续任意一次存档把旧值写回
+    const { next, changed } = store.updateSprintBest({
       correct: correctCount.value,
       maxCombo: maxCombo.value,
       totalTime: totalTime.value
     })
     best.value = next
-    const changed = next.bestCorrect !== prev.bestCorrect ||
-      next.bestCombo !== prev.bestCombo ||
-      next.bestTime !== prev.bestTime
     if (changed) {
-      dataManager.saveGame({ ...saved, sprintBest: next })
       // 新纪录奖励：仅刷新最佳成绩时发放，按“成绩是否变化”判定，不新增存档字段
       userStore.addCoins(20)
       uni.showToast({ title: '新纪录 +20 金币', icon: 'none' })

@@ -165,7 +165,7 @@ const currentBook = computed(() => {
 })
 
 // 已解锁章节：与探险地图同一判定口径
-const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels || []))
+const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels || [], 'history'))
 
 const isChapterUnlocked = (chapter) => unlockedChapters.value.includes(chapter.chapterTag)
 

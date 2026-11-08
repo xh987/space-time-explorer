@@ -109,6 +109,22 @@ export function normalizeSprintBest(raw) {
 }
 
 /**
+ * 三方合并（写前钩子/云同步用）：正确数、最大连击取三方最大，最快用时取三方最小正数。
+ * 与 mergeSprintBest 的区别：后者是「旧成绩 + 本局结果」，不能直接用于 base/local/remote。
+ */
+export function mergeSprintBestLayers(base, local, remote) {
+  const b = normalizeSprintBest(base)
+  const l = normalizeSprintBest(local)
+  const r = normalizeSprintBest(remote)
+  const times = [b.bestTime, l.bestTime, r.bestTime].filter(t => t > 0)
+  return {
+    bestCorrect: Math.max(b.bestCorrect, l.bestCorrect, r.bestCorrect),
+    bestCombo: Math.max(b.bestCombo, l.bestCombo, r.bestCombo),
+    bestTime: times.length > 0 ? Math.min(...times) : 0
+  }
+}
+
+/**
  * 取每项最优：正确数、最大连击取大，总用时取小；0 表示尚未有记录。
  */
 export function mergeSprintBest(raw, result) {

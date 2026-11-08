@@ -223,11 +223,14 @@ export function calculateStars(correctCount, totalCount) {
   return 0
 }
 
-export function getUnlockedChapters(unlockedLevels) {
+// subjectId 传参时只统计该学科，避免「第1课」等标签跨学科串号
+export function getUnlockedChapters(unlockedLevels, subjectId = null) {
   const chapters = new Set()
-  unlockedLevels.forEach(levelId => {
-    const { chapter, subjectId } = parseLevelId(levelId)
-    chapters.add(buildChapterTag(chapter, subjectId))
+  ;(Array.isArray(unlockedLevels) ? unlockedLevels : []).forEach(levelId => {
+    const parsed = parseLevelId(levelId)
+    if (!parsed || !parsed.chapter) return
+    if (subjectId && parsed.subjectId !== subjectId) return
+    chapters.add(buildChapterTag(parsed.chapter, parsed.subjectId))
   })
   return Array.from(chapters)
 }

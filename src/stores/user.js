@@ -188,18 +188,29 @@ export const useUserStore = defineStore('user', {
     },
 
     // 记录答题统计
-    recordAnswer(isCorrect) {
+    recordAnswer(isCorrect, dateKey) {
       this.totalAnswered++
       if (isCorrect) this.totalCorrect++
 
-      // 记录学习日期（本地时区，避免 UTC 把凌晨算到前一天）
-      const today = getLocalDateKey()
+      // 学习日期与出游门槛共用同一个日期键，避免跨时区/调试偏移导致对不上
+      const today = dateKey || getLocalDateKey()
       if (this.lastStudyDate !== today) {
         this.studyDays++
         this.lastStudyDate = today
       }
 
       this.saveToStorage()
+    },
+
+    // 只标记学习日，不计入累计答题数：挑战/错题重练等独立口径路径也要解锁当日出游。
+    // dateKey 由调用方传入 store.getTodayStr()，与出游门槛使用同一套日期键。
+    markStudyDay(dateKey) {
+      const today = dateKey || getLocalDateKey()
+      if (this.lastStudyDate === today) return false
+      this.studyDays++
+      this.lastStudyDate = today
+      this.saveToStorage()
+      return true
     },
 
     // ==================== 学习伙伴 ====================

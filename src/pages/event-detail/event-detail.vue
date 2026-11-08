@@ -134,10 +134,16 @@
 import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { loadEventById } from '../../utils/timelineBookData'
+import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
+
+const gameStore = useGameStore()
+const userStore = useUserStore()
+const FIRST_READ_COINS = 20
 
 const eventId = ref('')
 const event = ref(null)
@@ -149,6 +155,12 @@ const loadEvent = async () => {
   loading.value = true
   event.value = await loadEventById(eventId.value)
   loading.value = false
+  if (!event.value) return
+  // 首次阅读：写已读集合 + 发币各一次；重复进入只读不重复发
+  if (gameStore.markEventRead(eventId.value)) {
+    userStore.addCoins(FIRST_READ_COINS)
+    uni.showToast({ title: `首次阅读 +${FIRST_READ_COINS} 金币`, icon: 'none' })
+  }
 }
 
 // 页面加载时获取参数

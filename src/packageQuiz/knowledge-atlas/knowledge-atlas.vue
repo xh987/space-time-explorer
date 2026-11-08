@@ -1,7 +1,7 @@
 <template>
   <view class="atlas-page">
     <view class="atlas-header">
-      <text class="atlas-count">已收录 {{ collectedCount }}/{{ ATLAS_TOTAL }}</text>
+      <text class="atlas-count">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }}</text>
       <text class="atlas-hint">每课三关全部通关后自动收录</text>
     </view>
 
@@ -127,7 +127,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useGameStore } from '../../stores'
-import { ATLAS_TOTAL, buildAtlasGroups, countAtlasCollected } from '../../utils/knowledgeAtlas'
+import { ATLAS_TOTAL, buildAtlasGroups, getAtlasProgress } from '../../utils/knowledgeAtlas'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
 import biochemPoints from '../../data/biochem-knowledge-points.json'
 import EmptyState from '../../components/EmptyState.vue'
@@ -138,7 +138,7 @@ const store = useGameStore()
 const ATLAS_MILESTONES = [
   { id: 'atlas_50', target: 50 },
   { id: 'atlas_150', target: 150 },
-  { id: 'atlas_247', target: 296 }
+  { id: 'atlas_247', target: ATLAS_TOTAL }
 ]
 
 // 已收录置顶：每组只渲染已收录卡，未收录折叠为一行计数
@@ -157,9 +157,10 @@ const subjects = computed(() =>
     })
   }))
 )
-const collectedCount = computed(() => countAtlasCollected(store.levelProgress))
+const atlasProgress = computed(() => getAtlasProgress(store.levelProgress))
+const collectedCount = computed(() => atlasProgress.value.collected)
 
-const hallPercent = computed(() => Math.round(collectedCount.value / ATLAS_TOTAL * 100))
+const hallPercent = computed(() => atlasProgress.value.percent)
 const milestones = computed(() => ATLAS_MILESTONES.map(m => ({
   ...m,
   current: Math.min(collectedCount.value, m.target),

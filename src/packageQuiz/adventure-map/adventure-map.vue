@@ -38,7 +38,7 @@
               <text class="stat-label">总星星</text>
             </view>
             <view class="stat-item">
-              <text class="stat-value">{{ unlockedChapters.length }}</text>
+              <text class="stat-value">{{ unlockedChapterCount }}</text>
               <text class="stat-label">已解锁章节</text>
             </view>
           </view>
@@ -330,7 +330,18 @@ const pageTitle = computed(() => {
 
 // 计算属性
 const unlockedChapters = computed(() => {
-  return getUnlockedChapters(store.unlockedLevels)
+  return getUnlockedChapters(store.unlockedLevels, currentSubject.value)
+})
+
+// 顶部计数只统计当前册在屏章节，和章节卡同一判定口径
+const unlockedChapterCount = computed(() => {
+  let count = 0
+  filteredUnitGroups.value.forEach(unit => {
+    unit.chapters.forEach(chapterTag => {
+      if (unlockedChapters.value.includes(chapterTag)) count++
+    })
+  })
+  return count
 })
 
 const totalLevels = computed(() => {
@@ -476,6 +487,11 @@ const startChallenge = (chapterTag) => {
   const challengeQuestionsData = getChallengeQuestions(chapterTag, questions.value)
   // 入口只在题量达标时渲染，这里静默防御，不弹提示
   if (challengeQuestionsData.length < CHALLENGE_MIN_QUESTIONS) return
+  // 门槛：本课三关全部通关后才允许挑战
+  if (!isChapterCleared(chapterTag)) {
+    uni.showToast({ title: '通关本课三关后解锁挑战', icon: 'none' })
+    return
+  }
   store.resetGame()
   store.startGame(challengeQuestionsData)
   uni.navigateTo({

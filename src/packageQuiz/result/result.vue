@@ -184,8 +184,8 @@
         <text class="level-result-message">{{ challengeMessage }}</text>
       </view>
 
-      <!-- 经验奖励（错题重练与挑战关为独立练习，不展示奖励） -->
-      <view v-if="gameMode !== 'wrong' && gameMode !== 'challenge'" class="reward-section">
+      <!-- 经验奖励（错题重练为独立练习，不展示奖励；挑战关按同一档位结算） -->
+      <view v-if="gameMode !== 'wrong'" class="reward-section">
         <text class="reward-title">获得奖励</text>
         <view class="reward-items">
           <view class="reward-item">
@@ -287,7 +287,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { passiveBonus } from '../../utils/companion'
-import { resolveLevelCoinRate } from '../../utils/levelReward'
+import { getSettlementPolicy } from '../../utils/levelReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
@@ -396,8 +396,13 @@ const knowledgeCard = computed(() => {
   return getKnowledgeCard(chapter.value)
 })
 
-// 金币档位：首次通关或星级提升发全额，普通重打（含速通）按 20%
-const levelCoinRate = computed(() => resolveLevelCoinRate(store.lastLevelReward, gameMode.value, levelId.value))
+// 重打结算口径统一取自 levelReward：
+// 金币按 20%、经验照给、周常不计、总答题数与正确率照加
+const settlementPolicy = computed(() => {
+  const info = gameMode.value === 'challenge' ? store.lastChallengeReward : store.lastLevelReward
+  return getSettlementPolicy(gameMode.value, info, levelId.value)
+})
+const levelCoinRate = computed(() => settlementPolicy.value.coinRate)
 // 每日一题按题量折算，不与关卡 5+5×答对 同一口径：
 // 每题 2 经验 + 答对额外 5 经验，每题 1 金币 + 答对额外 2 金币
 // 10 题全错 = 20 经验 / 10 金币，全对 = 70 经验 / 30 金币
@@ -407,10 +412,10 @@ const DAILY_PER_QUESTION_COINS = 1
 const DAILY_PER_CORRECT_COINS = 2
 const dailyTotalCount = computed(() => safeCorrectCount.value + safeWrongCount.value)
 const earnedExp = computed(() => {
-  if (gameMode.value === 'daily') {
-    return dailyTotalCount.value * DAILY_PER_QUESTION_EXP + safeCorrectCount.value * DAILY_PER_CORRECT_EXP
-  }
-  return 10 + safeCorrectCount.value * 10
+  const base = gameMode.value === 'daily'
+    ? dailyTotalCount.value * DAILY_PER_QUESTION_EXP + safeCorrectCount.value * DAILY_PER_CORRECT_EXP
+    : 10 + safeCorrectCount.value * 10
+  return Math.round(base * settlementPolicy.value.expRate)
 })
 const earnedCoins = computed(() => {
   if (gameMode.value === 'daily') {
@@ -577,25 +582,31 @@ onLoad((options) => {
     return
   }
 
-  // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；错题重练与挑战关为独立练习，不发奖、不记统计
-  if (store.answers.length > 0 && gameMode.value !== 'wrong' && gameMode.value !== 'challenge') {
-    // 学习伙伴：先按本地日结算衰减，再用结算后的心情判断被动是否生效
-    const todayKey = store.getTodayStr()
-    const hasComboMaster = store.achievements.includes('combo_master')
-    userStore.settleCompanion(todayKey, hasComboMaster)
-    const bonusRate = passiveBonus(userStore)
-    companionBonus.value = bonusRate > 0 ? Math.round(earnedCoins.value * bonusRate) : 0
+  // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；错题重练不发奖
+  if (store.answers.length > 0 && gameMode.value !== 'wrong') {
+    const isChallenge = gameMode.value === 'challenge'
+    if (!isChallenge) {
+      // 学习伙伴：先按本地日结算衰减，再用结算后的心情判断被动是否生效
+      const todayKey = store.getTodayStr()
+      const hasComboMaster = store.achievements.includes('combo_master')
+      userStore.settleCompanion(todayKey, hasComboMaster)
+      const bonusRate = passiveBonus(userStore)
+      companionBonus.value = bonusRate > 0 ? Math.round(earnedCoins.value * bonusRate) : 0
 
-    // 伙伴成长：每关 +5，每答对 +1（每日答题不额外算关卡）
-    const levelExp = (gameMode.value === 'level' || gameMode.value === 'speed') ? 5 : 0
-    const companionExpGain = levelExp + safeCorrectCount.value
-    if (companionExpGain > 0) userStore.gainCompanionExp(companionExpGain)
+      // 伙伴成长：每关 +5，每答对 +1（每日答题不额外算关卡）
+      const levelExp = (gameMode.value === 'level' || gameMode.value === 'speed') ? 5 : 0
+      const companionExpGain = levelExp + safeCorrectCount.value
+      if (companionExpGain > 0) userStore.gainCompanionExp(companionExpGain)
+    }
 
+    // 挑战关沿用关卡档位：10 + 10×答对经验、5 + 5×答对金币，重打按 20%
     store.addExp(earnedExp.value)
     store.addCoins(earnedCoins.value + companionBonus.value)
 
-    updateGameStats()
-    checkNewAchievements()
+    if (!isChallenge) {
+      updateGameStats()
+      checkNewAchievements()
+    }
   }
 
   // 触发庆祝动画：三星或正确率 >= 90%（错题重练与挑战关不触发）

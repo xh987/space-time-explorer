@@ -3,7 +3,7 @@
  */
 
 import { getUnlockProgress } from './timelineMeta'
-import { countAtlasCollected } from './knowledgeAtlas'
+import { ATLAS_TOTAL, countAtlasCollected } from './knowledgeAtlas'
 
 // 成就徽章列表
 export const achievements = [
@@ -208,7 +208,7 @@ export const achievements = [
     description: '图鉴收录全部课程',
     icon: '🌐',
     rarity: 'legendary',
-    condition: (stats) => (stats.atlasCollected || 0) >= 296
+    condition: (stats) => (stats.atlasCollected || 0) >= ATLAS_TOTAL
   }
 ]
 
@@ -365,8 +365,8 @@ export function getAchievementProgress(achievementId, stats = {}) {
       target = 150
       break
     case 'atlas_247':
-      current = Math.min(stats.atlasCollected || 0, 296)
-      target = 296
+      current = Math.min(stats.atlasCollected || 0, ATLAS_TOTAL)
+      target = ATLAS_TOTAL
       break
     default:
       current = 0

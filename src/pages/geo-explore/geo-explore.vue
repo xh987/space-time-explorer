@@ -171,7 +171,7 @@ import { useGameStore } from '../../stores'
 import { geoExploreBooks, geoExploreTotalChapters } from '../../utils/geoExploreChapterData'
 import { loadGeoChapterNotes } from '../../utils/geoChapterNotes'
 import { geoHotspotMaps, getMapCoverage } from '../../utils/geoHotspotData'
-import { getImageUrl, getUnlockedChapters } from '../../utils/questionConfig'
+import { getImageUrl, getUnlockedChapters, parseLevelId } from '../../utils/questionConfig'
 import NavBar from '../../components/NavBar.vue'
 import { useNavBar } from '../../composables/useNavBar'
 
@@ -214,25 +214,56 @@ const findBookByChapter = (chapter) => {
   return books.find(book => chapter >= book.range[0] && chapter <= book.range[1])
 }
 
-// 热点直达该 levelId 的第 1 关；未解锁时落到对应册地图
-const enterHotspot = (hotspot) => {
-  pressedHotspot.value = ''
-  const book = findBookByChapter(hotspot.chapter)
-  if (!book) return
-  const baseUrl = '/packageQuiz/adventure-map/adventure-map?subject=geography&volume='
-    + book.volume + '&chapter=' + encodeURIComponent(hotspot.chapterTag)
-  if (isChapterUnlocked({ chapterTag: hotspot.chapterTag })) {
-    uni.navigateTo({ url: `${baseUrl}&levelId=${hotspot.levelId}` })
-  } else {
-    uni.showToast({ title: '该课第 1 关尚未解锁，已打开本册地图', icon: 'none' })
-    uni.navigateTo({ url: baseUrl })
-  }
-}
-
 // 已解锁章节：与探险地图同一判定口径
-const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels || []))
+const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels || [], 'geography'))
 
 const isChapterUnlocked = (chapter) => unlockedChapters.value.includes(chapter.chapterTag)
+
+// 章节进度门槛：第 1 课、本课已有答题记录、或上一课已通关，才算真正可进入
+const isGeographyChapterId = (id, chapterNum) => {
+  const parsed = parseLevelId(id)
+  return !!(parsed && parsed.subjectId === 'geography' && parsed.chapter === chapterNum)
+}
+
+const hasChapterProgress = (chapterNum) => {
+  const progress = store.levelProgress || {}
+  return Object.keys(progress).some(id => isGeographyChapterId(id, chapterNum))
+}
+
+const isPrevChapterCleared = (chapterNum) => {
+  const progress = store.levelProgress || {}
+  return Object.keys(progress).some(id => {
+    if (!isGeographyChapterId(id, chapterNum - 1)) return false
+    const parsed = parseLevelId(id)
+    // 上一课最后一关通关，才视为整课通过
+    return !!(parsed && parsed.level === 3 && progress[id] && progress[id].completed)
+  })
+}
+
+const canEnterChapter = (chapter) => {
+  const chapterNum = Number(chapter.chapterNum || chapter.chapter) || 0
+  if (chapterNum <= 1) return true
+  return hasChapterProgress(chapterNum) || isPrevChapterCleared(chapterNum)
+}
+
+// 热点直达该 levelId 的第 1 关；解锁与进度门槛不满足时只提示，不跳转
+const enterHotspot = (hotspot) => {
+  pressedHotspot.value = ''
+  const unlocked = isChapterUnlocked({ chapterTag: hotspot.chapterTag })
+    && (store.unlockedLevels || []).includes(hotspot.levelId)
+    && canEnterChapter({ chapterNum: hotspot.chapter })
+  if (!unlocked) {
+    uni.showToast({ title: '该课尚未解锁，请先完成上一课', icon: 'none' })
+    return
+  }
+  const book = findBookByChapter(hotspot.chapter)
+  if (!book) return
+  uni.navigateTo({
+    url: '/packageQuiz/adventure-map/adventure-map?subject=geography&volume='
+      + book.volume + '&chapter=' + encodeURIComponent(hotspot.chapterTag)
+      + '&levelId=' + hotspot.levelId
+  })
+}
 
 const unlockedChapterCount = computed(() => {
   return currentBook.value.chapters.filter(chapter => isChapterUnlocked(chapter)).length
@@ -270,16 +301,17 @@ const closePreview = () => {
   previewImage.value = ''
 }
 
-// 节点直达该课真实第 1 关；未解锁时落到本册地图
+// 节点直达该课真实第 1 关；解锁与进度门槛不满足时只提示，不跳转
 const enterChapter = (chapter) => {
-  const baseUrl = '/packageQuiz/adventure-map/adventure-map?subject=geography&volume='
-    + currentBook.value.volume + '&chapter=' + encodeURIComponent(chapter.chapterTag)
-  if (isChapterUnlocked(chapter)) {
-    uni.navigateTo({ url: `${baseUrl}&levelId=${chapter.levelId}` })
-  } else {
-    uni.showToast({ title: '第 1 关尚未解锁，已打开本册地图', icon: 'none' })
-    uni.navigateTo({ url: baseUrl })
+  if (!isChapterUnlocked(chapter) || !canEnterChapter(chapter)) {
+    uni.showToast({ title: '该课尚未解锁，请先完成上一课', icon: 'none' })
+    return
   }
+  uni.navigateTo({
+    url: '/packageQuiz/adventure-map/adventure-map?subject=geography&volume='
+      + currentBook.value.volume + '&chapter=' + encodeURIComponent(chapter.chapterTag)
+      + '&levelId=' + chapter.levelId
+  })
 }
 
 const goBack = () => {

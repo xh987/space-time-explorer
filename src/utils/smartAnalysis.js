@@ -252,6 +252,55 @@ function getProgressTarget(store, scope) {
   return null
 }
 
+function getLastPlayedSubject(progress) {
+  let subjectId = ''
+  let latest = -1
+  Object.keys(progress || {}).forEach(id => {
+    const parsed = parseLevelId(id)
+    if (!parsed.chapter || !parsed.level) return
+    const item = progress[id] || {}
+    const time = Math.max(Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+    if (time > latest) {
+      latest = time
+      subjectId = parsed.subjectId
+    }
+  })
+  return subjectId
+}
+
+/**
+ * 最近游玩学科内，按课次/关卡升序找第一个已解锁但未通关的关卡。
+ * 全部通关时返回 null，由调用方给出明确兜底。
+ */
+export function findNextIncompleteLevel(store) {
+  if (!store) return null
+  const progress = store.levelProgress || {}
+  const unlocked = Array.isArray(store.unlockedLevels) ? store.unlockedLevels : []
+  const subjectId = getLastPlayedSubject(progress) || 'history'
+  const candidates = []
+  unlocked.forEach(id => {
+    const parsed = parseLevelId(id)
+    if (!parsed.chapter || !parsed.level) return
+    if (parsed.subjectId !== subjectId) return
+    const item = progress[id] || {}
+    if (item.completed) return
+    candidates.push(parsed)
+  })
+  candidates.sort((a, b) => a.chapter - b.chapter || a.level - b.level)
+  const next = candidates[0]
+  if (!next) return null
+  return buildRecommendTarget(subjectId, next.chapter, next.level, 'next')
+}
+
+// 全部通关兜底：回到该学科第 1 课第 1 关复习，文案显式标注
+function getAllClearTarget(store) {
+  const progress = store.levelProgress || {}
+  const subjectId = getLastPlayedSubject(progress) || 'history'
+  const target = buildRecommendTarget(subjectId, 1, 1, 'all-clear')
+  if (!target) return null
+  return { ...target, desc: '全部通关 · 复习第 1 课' }
+}
+
 // 无错题、无进度：回到历史第一课第一关（默认解锁）
 function getDefaultTarget(store, forceHistoryFirst) {
   if (forceHistoryFirst) return buildRecommendTarget('history', 1, 1, 'start')
@@ -276,6 +325,10 @@ function getDefaultTarget(store, forceHistoryFirst) {
  */
 export function recommendNextLevel(store) {
   if (!store) return null
+  const next = findNextIncompleteLevel(store)
+  if (next) return next
+  const allClear = getAllClearTarget(store)
+  if (allClear) return allClear
   const scope = { keys: getLearnedChapterKeys(store) }
   if (scope.keys.size === 0) {
     // 0 进度：固定回历史七上第 1 课，不遍历 unlockedLevels（默认解锁会指向未学册）

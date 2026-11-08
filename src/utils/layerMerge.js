@@ -15,7 +15,7 @@
  *   - 其余标量：本地相对 base 有改动就取本地，否则取远端。
  */
 
-import { normalizeSprintBest } from './sprintQuiz'
+import { normalizeSprintBest, mergeSprintBestLayers } from './sprintQuiz'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -313,6 +313,8 @@ export function normalizeCompanionOutfits(value) {
     wearing = ''
   }
   if (!wearingCharacter.startsWith('char-')) wearingCharacter = ''
+  // 各槽只接受各自合法前缀，脏数据清空而不是写回
+  if (!wearing.startsWith('outfit-')) wearing = ''
   return {
     owned: unionList(v.owned).sort(),
     wearing,
@@ -358,6 +360,8 @@ export function normalizeLayerPayload(layer, payload) {
     data.sprintBest = normalizeSprintBest(data.sprintBest)
     data.weeklyKey = typeof data.weeklyKey === 'string' ? data.weeklyKey : ''
     data.weeklyClaimed = normalizeWeeklyClaimed(data.weeklyClaimed)
+    // 已读事件：老存档补空数组，排序保证跨端合并后深比较一致
+    data.readEvents = unionList(data.readEvents).filter(v => typeof v === 'string').sort()
   }
   if (layer === 'study') {
     data.dailyQuiz = normalizeDailyQuiz(data.dailyQuiz)
@@ -395,6 +399,9 @@ function mergeLevelProgress(base, local, remote) {
     ...l,
     stars: maxNum(b.stars, l.stars, r.stars),
     bestScore: maxNum(b.bestScore, l.bestScore, r.bestScore),
+    score: maxNum(b.score, l.score, r.score),
+    correctCount: maxNum(b.correctCount, l.correctCount, r.correctCount),
+    maxCombo: maxNum(b.maxCombo, l.maxCombo, r.maxCombo),
     completed: !!(b.completed || l.completed || r.completed),
     completedAt: pickEarlierDate(b.completedAt, l.completedAt, r.completedAt),
     lastPlayed,
@@ -638,13 +645,24 @@ function pickStableString(base, local, remote) {
   return l < r ? l : r
 }
 
+function pickCharacterSlot(local, remote) {
+  const l = String(local || '')
+  const r = String(remote || '')
+  if (l === r) return l
+  if (!l) return r
+  if (!r) return l
+  // 两端都有且不同：保留本端，避免远端随机覆盖
+  return l
+}
+
 function mergeCompanionOutfits(base, local, remote) {
   const b = normalizeCompanionOutfits(base)
   const l = normalizeCompanionOutfits(local)
   const r = normalizeCompanionOutfits(remote)
   return {
     owned: unionList(b.owned, l.owned, r.owned).sort(),
-    wearing: pickStableString(b.wearing, l.wearing, r.wearing)
+    wearing: pickStableString(b.wearing, l.wearing, r.wearing),
+    wearingCharacter: pickCharacterSlot(l.wearingCharacter, r.wearingCharacter)
   }
 }
 
@@ -753,6 +771,8 @@ function mergeGame(base, local, remote) {
     ),
     wrongReplayStreaks: mergeObjectMap(b.wrongReplayStreaks, l.wrongReplayStreaks, r.wrongReplayStreaks, (bv, lv, rv) => maxNum(bv, lv, rv)),
     challengeStars: mergeObjectMap(b.challengeStars, l.challengeStars, r.challengeStars, (bv, lv, rv) => maxNum(bv, lv, rv)),
+    // 已读事件只增不减：三方并集，避免多端把已读记录覆盖丢失
+    readEvents: unionList(b.readEvents, l.readEvents, r.readEvents).filter(v => typeof v === 'string'),
     masteredQuestionIds: unionList(b.masteredQuestionIds, l.masteredQuestionIds, r.masteredQuestionIds),
     bookStudyRecords: mergeListById(
       b.bookStudyRecords, l.bookStudyRecords, r.bookStudyRecords,
@@ -771,7 +791,7 @@ function mergeGame(base, local, remote) {
     bookStudySession: mergeObjectMap(b.bookStudySession, l.bookStudySession, r.bookStudySession, mergeSession),
     isDebugMode: pickChanged(b.isDebugMode, l.isDebugMode, r.isDebugMode),
     debugDateOffset: pickChanged(b.debugDateOffset, l.debugDateOffset, r.debugDateOffset),
-    sprintBest: mergeSprintBest(b.sprintBest, l.sprintBest, r.sprintBest),
+    sprintBest: mergeSprintBestLayers(b.sprintBest, l.sprintBest, r.sprintBest),
     weeklyKey: mergedWeeklyKey,
     // 领取记录按周隔离：只合并与最终周键相同的那一端，跨周不串味
     weeklyClaimed: unionList(

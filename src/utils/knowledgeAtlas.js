@@ -1,6 +1,8 @@
 /**
  * 知识图鉴：历史 123 课 + 地理 59 课 + 道法 65 课 + 生物 33 节 + 化学 16 节。
  * 只读 levelProgress，不写入任何存档字段；文案在分包页面按需加载。
+ * 与知识卡收集（companionCards.owned）共用同一套 296 课骨架，但状态互不写入：
+ * 图鉴看「三关全部通关」，买卡只增加卡片 owned，不会改变图鉴收录数。
  */
 
 import { historyChapterNames, geographyChapterNames, moralityChapterNames } from './chapterConfig'
@@ -154,6 +156,19 @@ export function countAtlasCollected(levelProgress) {
     })
   })
   return count
+}
+
+/**
+ * 图鉴进度唯一口径：图鉴页、个人页入口、成就墙都调用这里。
+ * 分母固定为 ATLAS_TOTAL（296 课），分子为三关全部通关的课数。
+ */
+export function getAtlasProgress(levelProgress) {
+  const collected = countAtlasCollected(levelProgress)
+  return {
+    collected,
+    total: ATLAS_TOTAL,
+    percent: ATLAS_TOTAL > 0 ? Math.round((collected / ATLAS_TOTAL) * 100) : 0
+  }
 }
 
 /**

@@ -4,10 +4,11 @@
  */
 
 import { notifyLayerDirty } from './dataManager'
+import { getLearnedChapters } from './learnedScope'
 
 export const DAILY_QUIZ_KEY = 'ste_daily_quiz'
 export const DAILY_QUIZ_TOTAL = 10
-// 仅用于首页文案展示；实际抽题按已学范围池加权，不再使用固定配比
+// 目标配比：已学范围池足够时按此抽取；某学科覆盖不到时由其他已学学科补足
 export const DAILY_QUIZ_MIX = [
   { subject: 'history', count: 3 },
   { subject: 'geography', count: 2 },
@@ -17,6 +18,7 @@ export const DAILY_QUIZ_MIX = [
 ]
 
 const SUBJECT_ORDER = ['history', 'geography', 'morality', 'biology', 'chemistry']
+const FALLBACK_SUBJECT = 'history'
 
 /**
  * 本地时区日期键：YYYY-MM-DD。
@@ -123,71 +125,49 @@ function seededShuffle(array, seedStr) {
   return arr
 }
 
+function orderSubjects(subjects) {
+  return subjects.slice().sort((a, b) => {
+    const ia = SUBJECT_ORDER.indexOf(a)
+    const ib = SUBJECT_ORDER.indexOf(b)
+    return (ia < 0 ? SUBJECT_ORDER.length : ia) - (ib < 0 ? SUBJECT_ORDER.length : ib)
+  })
+}
+
+function targetQuotaFor(subject) {
+  const item = DAILY_QUIZ_MIX.find(mixItem => mixItem.subject === subject)
+  return item ? item.count : 1
+}
+
 /**
- * 已学范围池分配：先每科保底 1 题，剩余按各科池题量最大余数分配。
- * 池题量不足以覆盖配额时按池上限截断，配额转给还有余量的学科。
+ * 已学范围池分配：先按 3/2/2/2/1 配比给配额，池量不足则截断；
+ * 缺额按学科顺序轮转补给「仍有题量」的学科。
+ * 只会从传入池里抽题，未学学科不会出现。
  * @param {Object} pools { [subject]: question[] }
  * @returns {{ subject: string, quota: number }[]}
  */
 function allocateQuota(pools) {
-  const subjects = Object.keys(pools || {})
-    .filter(subject => Array.isArray(pools[subject]) && pools[subject].length > 0)
-    .sort((a, b) => {
-      const ia = SUBJECT_ORDER.indexOf(a)
-      const ib = SUBJECT_ORDER.indexOf(b)
-      return (ia < 0 ? SUBJECT_ORDER.length : ia) - (ib < 0 ? SUBJECT_ORDER.length : ib)
-    })
+  const subjects = orderSubjects(Object.keys(pools || {})
+    .filter(subject => Array.isArray(pools[subject]) && pools[subject].length > 0))
   if (subjects.length === 0) return []
 
-  const counts = {}
-  let total = 0
-  subjects.forEach(subject => {
-    counts[subject] = pools[subject].length
-    total += counts[subject]
-  })
+  const capacity = {}
+  subjects.forEach(subject => { capacity[subject] = pools[subject].length })
 
   const quota = {}
-  subjects.forEach(subject => { quota[subject] = 1 })
-  let remaining = DAILY_QUIZ_TOTAL - subjects.length
-
-  if (remaining > 0) {
-    const shares = subjects.map(subject => ({
-      subject,
-      share: remaining * counts[subject] / total
-    }))
-    let used = 0
-    shares.forEach(item => {
-      const base = Math.floor(item.share)
-      quota[item.subject] += base
-      used += base
-    })
-    let left = remaining - used
-    shares
-      .slice()
-      .sort((a, b) => (b.share - Math.floor(b.share)) - (a.share - Math.floor(a.share)))
-      .forEach(item => {
-        if (left <= 0) return
-        quota[item.subject] += 1
-        left -= 1
-      })
-    remaining = 0
-  }
-
-  // 截断超出池容量的配额，并把溢出转给仍有余量的学科
-  let excess = 0
+  let assigned = 0
   subjects.forEach(subject => {
-    if (quota[subject] > counts[subject]) {
-      excess += quota[subject] - counts[subject]
-      quota[subject] = counts[subject]
-    }
+    quota[subject] = Math.min(targetQuotaFor(subject), capacity[subject])
+    assigned += quota[subject]
   })
-  while (excess > 0) {
+
+  let remaining = DAILY_QUIZ_TOTAL - assigned
+  while (remaining > 0) {
     let moved = false
-    for (let i = 0; i < subjects.length && excess > 0; i++) {
+    for (let i = 0; i < subjects.length && remaining > 0; i++) {
       const subject = subjects[i]
-      if (quota[subject] < counts[subject]) {
+      if (quota[subject] < capacity[subject]) {
         quota[subject] += 1
-        excess -= 1
+        remaining -= 1
         moved = true
       }
     }
@@ -195,6 +175,92 @@ function allocateQuota(pools) {
   }
 
   return subjects.map(subject => ({ subject, quota: quota[subject] }))
+}
+
+/**
+ * 展示用配额：只按「已学范围里有哪些学科」估算，不考虑池题量上限。
+ * 单学科时直接补满 10 题；多学科时按配比 + 轮转补足。
+ */
+function planQuotaForSubjects(subjectList) {
+  const subjects = uniqueSubjects(subjectList)
+  if (subjects.length === 0) return []
+  const quota = {}
+  let assigned = 0
+  subjects.forEach(subject => {
+    quota[subject] = targetQuotaFor(subject)
+    assigned += quota[subject]
+  })
+  let remaining = DAILY_QUIZ_TOTAL - assigned
+  let index = 0
+  while (remaining > 0) {
+    quota[subjects[index % subjects.length]] += 1
+    remaining -= 1
+    index += 1
+  }
+  return subjects.map(subject => ({ subject, quota: quota[subject] }))
+}
+
+function uniqueSubjects(subjects) {
+  const seen = new Set()
+  const list = []
+  ;(subjects || []).forEach(subject => {
+    if (!subject || seen.has(subject)) return
+    if (SUBJECT_ORDER.indexOf(subject) < 0) return
+    seen.add(subject)
+    list.push(subject)
+  })
+  return orderSubjects(list)
+}
+
+const QUESTION_SUBJECT_PREFIX = [
+  { prefix: 'ls-', subject: 'history' },
+  { prefix: 'geo-', subject: 'geography' },
+  { prefix: 'md-', subject: 'morality' },
+  { prefix: 'bio-', subject: 'biology' },
+  { prefix: 'chem-', subject: 'chemistry' },
+  { prefix: 'ch-', subject: 'chemistry' }
+]
+
+export function getQuestionSubjectById(questionId) {
+  const id = String(questionId || '')
+  const matched = QUESTION_SUBJECT_PREFIX.find(item => id.startsWith(item.prefix))
+  return matched ? matched.subject : ''
+}
+
+/**
+ * 统计今日已落盘题号的实际学科构成。
+ */
+export function getDailySubjectCounts(questionIds) {
+  const counts = {}
+  ;(questionIds || []).forEach(id => {
+    const subject = getQuestionSubjectById(id)
+    if (!subject) return
+    counts[subject] = (counts[subject] || 0) + 1
+  })
+  return orderSubjects(Object.keys(counts)).map(subject => ({ subject, count: counts[subject] }))
+}
+
+/**
+ * 每日一题标签用构成：优先用今日已生成题号的实际学科；
+ * 今日尚未生成或仍含未学学科（老存档）时，按已学范围返回计划构成。
+ * 未学学科永远不出现。
+ */
+export function getDailyComposition(store, today) {
+  const state = getDailyQuizState(today)
+  const learnedSubjects = uniqueSubjects(getLearnedChapters(store).map(item => item.subject))
+  const learnedSet = new Set(learnedSubjects)
+  const fallbackSubjects = learnedSubjects.length > 0 ? learnedSubjects : [FALLBACK_SUBJECT]
+
+  const actual = getDailySubjectCounts(state.questionIds)
+  const onlyLearned = actual.every(item => learnedSet.has(item.subject))
+  if (onlyLearned && actual.length > 0) {
+    return { actual: true, subjects: actual }
+  }
+
+  return {
+    actual: false,
+    subjects: planQuotaForSubjects(fallbackSubjects).map(item => ({ subject: item.subject, count: item.quota }))
+  }
 }
 
 /**
@@ -230,7 +296,15 @@ export function getDailyQuizState(today) {
 export function ensureDailyQuestionIds(today, identity, pools, scopeKey) {
   const state = normalize(readState(), today)
   const nextScopeKey = typeof scopeKey === 'string' ? scopeKey : ''
-  if (state.questionIds.length === DAILY_QUIZ_TOTAL) {
+  const allowedIds = new Set()
+  Object.keys(pools || {}).forEach(subject => {
+    (Array.isArray(pools[subject]) ? pools[subject] : []).forEach(q => {
+      if (q && q.id) allowedIds.add(q.id)
+    })
+  })
+  const hasOutOfScope = state.questionIds.some(id => !allowedIds.has(id))
+
+  if (state.questionIds.length === DAILY_QUIZ_TOTAL && !hasOutOfScope) {
     if (nextScopeKey && nextScopeKey !== state.scopeKey) {
       // 老存档 / 当天中途换范围：保留已有题号，仅补范围指纹
       state.scopeKey = nextScopeKey
@@ -238,6 +312,7 @@ export function ensureDailyQuestionIds(today, identity, pools, scopeKey) {
     }
     return state.questionIds
   }
+  // 老存档含未学范围题号：整组重抽，保证不把未学题拉进来
   state.scopeKey = nextScopeKey
   state.questionIds = pickDailyQuestionIds(today, identity, pools, state.scopeKey)
   writeState(state)

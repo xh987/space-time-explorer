@@ -135,6 +135,20 @@
         </view>
       </view>
 
+      <!-- 周常任务（入口前置，页面复用成就墙顶部入口） -->
+      <view class="daily-card">
+        <view class="daily-row" @tap="handleWeeklyTasks">
+          <text class="daily-icon">🎯</text>
+          <view class="daily-body">
+            <text class="daily-title">周常任务</text>
+            <text class="daily-desc">本周已完成 {{ weeklyDone }}/{{ weeklyTotal }} 项 · 最高 300 金币</text>
+          </view>
+          <view class="daily-right">
+            <text class="daily-action">查看</text>
+          </view>
+        </view>
+      </view>
+
       <!-- 成就墙（只读个人成就，不写星级/不解锁） -->
       <view class="daily-card">
         <view class="daily-row" @tap="handleAchievements">
@@ -177,9 +191,9 @@ import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import EmptyState from '../../components/EmptyState.vue'
-import { getVolumeConfig, parseLevelId } from '../../utils/questionConfig'
-import { buildChapterTag } from '../../utils/levelUtils'
-import { getDailyQuizState, DAILY_QUIZ_TOTAL, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
+import { getSubjectLabel } from '../../utils/volumeTitle'
+import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
+import { buildWeeklyList } from '../../utils/weeklyTasks'
 import { dataManager } from '../../utils/dataManager'
 import { normalizeSprintBest, SPRINT_SUBJECT_COUNTS } from '../../utils/sprintQuiz'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
@@ -213,7 +227,24 @@ onShow(refreshDailyState)
 const sprintBest = ref({ bestCorrect: 0, bestCombo: 0, bestTime: 0 })
 
 const SUBJECT_CN = { history: '历史', geography: '地理', morality: '道法', biology: '生物', chemistry: '化学' }
-const dailyMixText = DAILY_QUIZ_MIX.map(item => `${SUBJECT_CN[item.subject] || item.subject} ${item.count}`).join(' · ')
+// 标签只展示今日实际构成：已学范围覆盖不到的学科不出现，也不承诺固定 5 科配比
+const dailyMixText = computed(() => {
+  // 依赖 dailyState：题号落盘/刷新后标签同步更新
+  const composition = getDailyComposition(store, dailyState.value.date || store.getTodayStr())
+  const text = composition.subjects
+    .map(item => `${SUBJECT_CN[item.subject] || item.subject} ${item.count}`)
+    .join(' · ')
+  return text || '按已学范围抽题'
+})
+
+// ===== 周常任务（入口前置，进度与周常页同源） =====
+const weeklySummary = computed(() => buildWeeklyList(store))
+const weeklyDone = computed(() => weeklySummary.value.tasks.filter(t => t.done).length)
+const weeklyTotal = computed(() => weeklySummary.value.tasks.length)
+
+function handleWeeklyTasks() {
+  uni.navigateTo({ url: '/packageQuiz/weekly/weekly' })
+}
 const sprintMixText = Object.entries(SPRINT_SUBJECT_COUNTS)
   .map(([id, count]) => `${SUBJECT_CN[id] || id} ${count}`)
   .join(' · ')
@@ -247,39 +278,16 @@ const expPercent = computed(() => {
   return Math.min(Math.round((current / needed) * 100), 100)
 })
 
-// ===== 首屏主行动：最近未通关的课 =====
-const continueTarget = computed(() => {
-  const progress = store.levelProgress || {}
-  for (const id of Object.keys(progress)) {
-    const parsed = parseLevelId(id)
-    if (!parsed.chapter || !parsed.level) continue
-    const item = progress[id] || {}
-    if (item.completed) continue
-    const volumes = getVolumeConfig(parsed.subjectId) || {}
-    let volume = ''
-    Object.keys(volumes).some(function(v) {
-      const range = volumes[v] && volumes[v].chapterRange
-      if (range && parsed.chapter >= range[0] && parsed.chapter <= range[1]) {
-        volume = v
-        return true
-      }
-      return false
-    })
-    if (!volume) continue
-    return {
-      subject: parsed.subjectId,
-      volume: volume,
-      chapter: parsed.chapter,
-      chapterTag: buildChapterTag(parsed.chapter, parsed.subjectId),
-      levelId: id.replace(/-speed$/, '')
-    }
-  }
-  return null
-})
+// ===== 首屏主行动：与智能推荐共用「下一未通关」口径 =====
+const recommendTarget = computed(() => recommendNextLevel(store))
+const continueTarget = recommendTarget
 
 const continueLabel = computed(() => {
   const t = continueTarget.value
-  return t ? '继续第 ' + t.chapter + ' 课' : '开始第 1 课'
+  if (!t) return '开始第 1 课'
+  if (t.reason === 'all-clear') return '全部通关 · 复习第 1 课'
+  const prefix = t.subject === 'history' ? '' : getSubjectLabel(t.subject)
+  return '继续' + prefix + t.chapterTag
 })
 
 function handleContinue() {
@@ -288,7 +296,10 @@ function handleContinue() {
     + '&volume=' + (t ? t.volume : 'upper')
     + '&chapter=' + encodeURIComponent(t ? t.chapterTag : '第1课')
     + '&levelId=' + (t ? t.levelId : '1-1')
-  uni.navigateTo({ url: url })
+  uni.navigateTo({
+    url: url,
+    fail: () => uni.showToast({ title: '暂时无法打开关卡', icon: 'none' })
+  })
 }
 
 function reloadPage() {
@@ -351,7 +362,6 @@ const geoUnlockHint = computed(() => {
 
 // ===== 智能推荐 =====
 // 推荐结果落到册、课、关三级；无可用目标时返回 null，由卡片显示空态
-const recommendTarget = computed(() => recommendNextLevel(store))
 const recommendEmptyVisible = ref(false)
 
 const recommendDescText = computed(() => {
@@ -388,7 +398,8 @@ function handleModuleClick(module) {
         url: '/packageQuiz/adventure-map/adventure-map?subject=' + target.subject
           + '&volume=' + target.volume
           + '&chapter=' + encodeURIComponent(target.chapterTag)
-          + '&levelId=' + target.levelId
+          + '&levelId=' + target.levelId,
+        fail: () => uni.showToast({ title: '暂时无法打开关卡', icon: 'none' })
       })
       break
     }

@@ -268,10 +268,16 @@
     <!-- 功能菜单 -->
     <view class="menu-section">
       <text class="section-title">📚 学习功能</text>
+      <view class="menu-item" @tap="openWeeklyTasks">
+        <text class="menu-icon-text">🎯</text>
+        <text class="menu-text">周常任务</text>
+        <text class="menu-badge atlas-badge">本周 {{ weeklyDone }}/{{ weeklyTotal }}</text>
+        <text class="menu-arrow">></text>
+      </view>
       <view class="menu-item" @tap="openKnowledgeAtlas">
         <view class="app-icon icon-atlas menu-icon-text"></view>
         <text class="menu-text">知识图鉴</text>
-        <text class="menu-badge atlas-badge">已收录 {{ atlasCollected }}/{{ ATLAS_TOTAL }}</text>
+        <text class="menu-badge atlas-badge">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }}</text>
         <text class="menu-arrow">></text>
       </view>
       <view class="menu-item" @tap="showWrongQuestions">
@@ -445,7 +451,7 @@
             <view class="companion-section-head">
               <view class="companion-section-label">
                 <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
-                <text class="companion-section-title">知识卡片 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
+                <text class="companion-section-title">知识卡片收集 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
               </view>
               <text class="companion-section-sub">重复卡转 20 金币</text>
             </view>
@@ -579,7 +585,8 @@ import { useUserStore, COIN_BADGES } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
 import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
-import { ATLAS_TOTAL, countAtlasCollected } from '../../utils/knowledgeAtlas'
+import { ATLAS_TOTAL, getAtlasProgress } from '../../utils/knowledgeAtlas'
+import { buildWeeklyList } from '../../utils/weeklyTasks'
 import {
   OUTFIT_GROUPS,
   COMPANION_CHARACTERS,
@@ -621,10 +628,18 @@ onShow(() => {
   captureSettle(userStore.settleCompanion(store.getTodayStr(), store.achievements.includes('combo_master')))
 })
 
-// 知识图鉴：纯派生计数，不写存档
-const atlasCollected = computed(() => countAtlasCollected(store.levelProgress))
+// 知识图鉴：与图鉴页、成就墙共用 getAtlasProgress 一套口径
+const atlasProgress = computed(() => getAtlasProgress(store.levelProgress))
 const openKnowledgeAtlas = () => {
   uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
+}
+
+// 周常任务：入口前置到个人页，进度按自然周派生
+const weeklySummary = computed(() => buildWeeklyList(store))
+const weeklyDone = computed(() => weeklySummary.value.tasks.filter(t => t.done).length)
+const weeklyTotal = computed(() => weeklySummary.value.tasks.length)
+const openWeeklyTasks = () => {
+  uni.navigateTo({ url: '/packageQuiz/weekly/weekly' })
 }
 
 // 金币商店：商品固定 3 款，购买幂等（已拥有直接返回，不重复扣币）
