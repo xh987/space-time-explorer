@@ -18,8 +18,11 @@ export const FEED_COST = 30
 export const FEED_MOOD = 25
 export const FEED_EXP = 10
 export const FEED_MAX = 2
-export const OUTING_COSTS = [0, 40, 60, 100, 140]
+export const OUTING_COSTS = [0, 20, 40, 60, 80]
 export const OUTING_MAX = 5
+export const DUP_COINS = 20
+export const SOUVENIR_COINS = 30
+export const GUARANTEE_PAID = 3
 export const DECAY_PER_DAY = 20
 export const DECAY_MAX_DAYS = 5
 export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350]
@@ -186,6 +189,34 @@ export function getGroupCards(groupKey) {
   return getCardPool().filter((card) => card.group === groupKey)
 }
 
+/**
+ * 知识卡补充包分组：按「学科:册」覆盖全部章节组，共 25 组 / 296 张。
+ * 与 OUTFIT_GROUPS（集 5 张解锁装扮）分开，装扮解锁仍只认那 4 组。
+ */
+let PACK_GROUPS_CACHE = null
+export function getCardPackGroups() {
+  if (PACK_GROUPS_CACHE) return PACK_GROUPS_CACHE
+  const groups = []
+  ATLAS_SUBJECTS.forEach((subject) => {
+    subject.volumes.forEach((volume) => {
+      const key = `${subject.id}:${volume.key}`
+      const total = getGroupCards(key).length
+      if (!total) return
+      groups.push({
+        key,
+        subject: subject.id,
+        subjectName: subject.name,
+        name: volume.name,
+        short: `${subject.name}·${volume.shortName}`,
+        icon: volume.icon || subject.icon,
+        total
+      })
+    })
+  })
+  PACK_GROUPS_CACHE = groups
+  return groups
+}
+
 export function groupProgress(user) {
   const owned = new Set(normalizeCompanionCards(user && user.companionCards).owned)
   const groups = {}
@@ -236,6 +267,12 @@ function pickCardFromGroup(groupKey, owned, rand) {
     return unowned[Math.floor(rand() * unowned.length)]
   }
   return cards[Math.floor(rand() * cards.length)]
+}
+
+function pickUnownedFromGroup(groupKey, owned, rand = Math.random) {
+  const unowned = getGroupCards(groupKey).filter((c) => !owned.includes(c.id))
+  if (!unowned.length) return null
+  return unowned[Math.floor(rand() * unowned.length)]
 }
 
 function addExp(u, amount) {
@@ -318,57 +355,93 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   if (slot === 1) u.companionExpedition.freeUsed = 1
   else u.companionExpedition.paidUsed += 1
 
+  const owned = u.companionCards.owned
+  const paid = slot > 1
+  // 付费出游计入保底；免费次数不计
+  if (paid) {
+    u.companionExpedition.pity = Math.min(GUARANTEE_PAID, (Number(u.companionExpedition.pity) || 0) + 1)
+  }
+  const targetKey = u.companionExpedition.targetGroup
+  const targetUnowned = targetKey ? getGroupCards(targetKey).filter((c) => !owned.includes(c.id)) : []
+  // 第 3 次付费出游：优先出当前定向组的未拥有卡；定向组已集齐则回退到首个未集齐组
+  let card = null
+  let guaranteed = false
+  if (paid && u.companionExpedition.pity >= GUARANTEE_PAID) {
+    const fallbackKey = targetUnowned.length
+      ? targetKey
+      : (getCardPackGroups().find((g) => getGroupCards(g.key).some((c) => !owned.includes(c.id))) || {}).key
+    if (fallbackKey) {
+      const guaranteedCard = pickUnownedFromGroup(fallbackKey, owned, rand)
+      if (guaranteedCard) {
+        card = guaranteedCard
+        guaranteed = true
+      }
+    }
+  }
+
   const mood = u.companionMood.value
   // Lv2：出游出卡率 +5%（心情低 0.40→0.45，正常 0.70→0.75）
   const cardRate = Math.min(1, (mood < 40 ? 0.4 : 0.7) + (u.companionLevel >= 2 ? 0.05 : 0))
   const souvenirRate = mood < 40 ? 0.3 : 0.2
-  const roll = rand()
   let outcome
-  let card = null
   let isNew = false
   let coinsGain = 0
   let moodGain = 0
   let expGain = 5
   let outfitUnlocked = ''
 
-  if (roll < cardRate) {
-    const owned = u.companionCards.owned
-    const groupKey = pickGroup(rand)
-    card = pickCardFromGroup(groupKey, owned, rand)
-    if (card && !owned.includes(card.id)) {
-      u.companionCards.owned = owned.concat(card.id)
-      coinsGain = 0
-      moodGain = 0
-      expGain = 5 + 8
-      isNew = true
-      outcome = 'card'
-      // 同组累计 5 张不同卡：解锁对应装扮并落盘到 companionOutfits
-      const groupDef = OUTFIT_GROUPS.find((g) => g.key === card.group)
-      if (groupDef) {
-        const groupCards = getGroupCards(card.group)
-        const groupOwned = u.companionCards.owned.filter((id) => groupCards.some((c) => c.id === id))
-        if (groupOwned.length >= 5 && !u.companionOutfits.owned.includes(groupDef.outfitId)) {
-          u.companionOutfits.owned = u.companionOutfits.owned.concat(groupDef.outfitId)
-          if (!u.companionOutfits.wearing) u.companionOutfits.wearing = groupDef.outfitId
-          outfitUnlocked = groupDef.outfitId
-        }
+  if (!guaranteed) {
+    const roll = rand()
+    if (roll < cardRate) {
+      const groupKey = pickGroup(rand)
+      card = pickCardFromGroup(groupKey, owned, rand)
+      if (card && !owned.includes(card.id)) {
+        // 自然出到的定向组新卡也算保底达成，计数归零
+        if (card.group === targetKey) u.companionExpedition.pity = 0
+      } else if (card) {
+        u.companionCards.dup[card.id] = Math.min(99, (Number(u.companionCards.dup[card.id]) || 0) + 1)
+        coinsGain = DUP_COINS
+        expGain = 5 + 2
+        outcome = 'dup'
+      } else {
+        coinsGain = DUP_COINS
+        expGain = 5 + 2
+        outcome = 'dup'
       }
-    } else if (card) {
-      u.companionCards.dup[card.id] = Math.min(99, (Number(u.companionCards.dup[card.id]) || 0) + 1)
-      coinsGain = 15
-      expGain = 5 + 2
-      outcome = 'dup'
+    } else if (roll < cardRate + souvenirRate) {
+      coinsGain = SOUVENIR_COINS
+      moodGain = 5
+      outcome = 'souvenir'
     } else {
-      coinsGain = 15
-      outcome = 'dup'
+      moodGain = 10
+      outcome = 'mood'
     }
-  } else if (roll < cardRate + souvenirRate) {
-    coinsGain = 30
-    moodGain = 5
-    outcome = 'souvenir'
-  } else {
-    moodGain = 10
-    outcome = 'mood'
+  }
+
+  if (card && !owned.includes(card.id)) {
+    u.companionCards.owned = owned.concat(card.id)
+    coinsGain = 0
+    moodGain = 0
+    expGain = 5 + 8
+    isNew = true
+    outcome = 'card'
+    if (guaranteed) u.companionExpedition.pity = 0
+    // 同组累计 5 张不同卡：解锁对应装扮并落盘到 companionOutfits
+    const groupDef = OUTFIT_GROUPS.find((g) => g.key === card.group)
+    if (groupDef) {
+      const groupCards = getGroupCards(card.group)
+      const groupOwned = u.companionCards.owned.filter((id) => groupCards.some((c) => c.id === id))
+      if (groupOwned.length >= 5 && !u.companionOutfits.owned.includes(groupDef.outfitId)) {
+        u.companionOutfits.owned = u.companionOutfits.owned.concat(groupDef.outfitId)
+        if (!u.companionOutfits.wearing) u.companionOutfits.wearing = groupDef.outfitId
+        outfitUnlocked = groupDef.outfitId
+      }
+    }
+  } else if (guaranteed) {
+    // 理论上不会发生：保底卡已过滤未拥有
+    coinsGain = DUP_COINS
+    expGain = 5 + 2
+    outcome = 'dup'
   }
 
   u.coins = (Number(u.coins) || 0) + coinsGain
@@ -392,6 +465,8 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       outcome,
       card,
       isNew,
+      guaranteed,
+      pity: u.companionExpedition.pity,
       outfitUnlocked,
       coins: coinsGain,
       mood: moodGain,
@@ -402,11 +477,26 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
 
 export function setWearing(user, outfitId) {
   const u = normalizeCompanionFields(user)
-  if (!u.companionOutfits.owned.includes(outfitId)) {
+  const group = OUTFIT_GROUPS.find((g) => g.outfitId === outfitId)
+  if (!group || !u.companionOutfits.owned.includes(outfitId)) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
   u.companionOutfits.wearing = outfitId
   return { data: u, result: { ok: true } }
+}
+
+/**
+ * 出游保底定向组：只写 companionExpedition.targetGroup，空字符串表示不指定。
+ * 组键沿用卡池的「学科:册」，老存档缺省即空串。
+ */
+export function setExpeditionTarget(user, groupKey) {
+  const u = normalizeCompanionFields(user)
+  const key = typeof groupKey === 'string' ? groupKey : ''
+  if (key && !getCardPackGroups().some((g) => g.key === key)) {
+    return { data: u, result: { ok: false, reason: 'invalid' } }
+  }
+  u.companionExpedition.targetGroup = key
+  return { data: u, result: { ok: true, targetGroup: key } }
 }
 
 /**
@@ -446,10 +536,10 @@ export function buyCharacter(user, characterId) {
     return { data: u, result: { ok: false, reason: 'invalid' } }
   }
   if (u.companionOutfits.owned.includes(characterId)) {
-    if (u.companionOutfits.wearing === characterId) {
+    if (u.companionOutfits.wearingCharacter === characterId) {
       return { data: u, result: { ok: false, reason: 'owned', cost: character.price } }
     }
-    u.companionOutfits.wearing = characterId
+    u.companionOutfits.wearingCharacter = characterId
     return { data: u, result: { ok: true, reason: 'worn', characterId, cost: 0 } }
   }
   if ((Number(u.coins) || 0) < character.price) {
@@ -457,7 +547,7 @@ export function buyCharacter(user, characterId) {
   }
   u.coins = (Number(u.coins) || 0) - character.price
   u.companionOutfits.owned = u.companionOutfits.owned.concat(characterId)
-  u.companionOutfits.wearing = characterId
+  u.companionOutfits.wearingCharacter = characterId
   return {
     data: u,
     result: { ok: true, reason: 'buy', characterId, cost: character.price }
@@ -480,7 +570,7 @@ export function cardPackPriceForCount(count) {
  */
 export function buyCardPack(user, groupKey, rand = Math.random) {
   const u = normalizeCompanionFields(user)
-  const group = OUTFIT_GROUPS.find((g) => g.key === groupKey)
+  const group = getCardPackGroups().find((g) => g.key === groupKey)
   if (!group) {
     return { data: u, result: { ok: false, reason: 'invalid', cost: CARD_PACK_PRICE } }
   }
@@ -552,7 +642,7 @@ export function companionCoinBonus(user) {
     percent = u.companionLevel >= 5 ? 20 : 10
   }
   if (u.companionLevel >= 3) percent += 5
-  const wornCharacter = COMPANION_CHARACTERS.find((c) => c.id === u.companionOutfits.wearing)
+  const wornCharacter = COMPANION_CHARACTERS.find((c) => c.id === u.companionOutfits.wearingCharacter)
   if (wornCharacter) percent += Math.round((wornCharacter.coinBonus || 0) * 100)
   return Math.min(percent, 30) / 100
 }

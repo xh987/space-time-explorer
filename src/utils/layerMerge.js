@@ -55,8 +55,8 @@ export const DEFAULT_COMPANION = {
   companionLevel: 1,
   companionExp: 0,
   companionCards: { owned: [], dup: {} },
-  companionOutfits: { owned: [], wearing: '' },
-  companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null },
+  companionOutfits: { owned: [], wearing: '', wearingCharacter: '' },
+  companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' }
 }
 
@@ -305,9 +305,18 @@ export function normalizeCompanionCards(value) {
 
 export function normalizeCompanionOutfits(value) {
   const v = toObject(value)
+  let wearing = typeof v.wearing === 'string' ? v.wearing : ''
+  let wearingCharacter = typeof v.wearingCharacter === 'string' ? v.wearingCharacter : ''
+  // 老存档兼容：旧版角色与装扮共用一个 wearing，char-* 迁到角色槽并清空装扮槽
+  if (wearing.startsWith('char-')) {
+    if (!wearingCharacter) wearingCharacter = wearing
+    wearing = ''
+  }
+  if (!wearingCharacter.startsWith('char-')) wearingCharacter = ''
   return {
     owned: unionList(v.owned).sort(),
-    wearing: typeof v.wearing === 'string' ? v.wearing : ''
+    wearing,
+    wearingCharacter
   }
 }
 
@@ -327,7 +336,10 @@ export function normalizeCompanionExpedition(value) {
     freeUsed: clampInt(v.freeUsed, 0, 5, 0),
     paidUsed: clampInt(v.paidUsed, 0, 4, 0),
     seq: clampInt(v.seq, 0, 9999, 0),
-    last
+    last,
+    // 新增两字段：老存档缺省为 “未定向” 与 0 计数，不影响既有合并语义
+    targetGroup: typeof v.targetGroup === 'string' ? v.targetGroup : '',
+    pity: clampInt(v.pity, 0, 3, 0)
   }
 }
 

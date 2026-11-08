@@ -146,7 +146,7 @@
           <text class="shop-btn-text">{{ item.complete ? '已集齐' : item.poor ? '金币不足' : item.price + ' 金币' }}</text>
         </view>
       </view>
-      <text class="shop-tip">每包必得本组最多 3 张未拥有卡，组内集齐后停售</text>
+      <text class="shop-tip">覆盖全部 25 组 / 296 张；每包必得本组最多 3 张未拥有卡，尾包按张计费</text>
     </view>
 
     <!-- 答题设置 -->
@@ -417,7 +417,14 @@
           </view>
 
           <view class="companion-tip">
-            <text>当日答题并喂食后才能出游；免费 1 次，付费最多 4 次。</text>
+            <text>当日答题并喂食后才能出游；免费 1 次，付费 4 次共 200 金币（20/40/60/80）。</text>
+          </view>
+          <view class="companion-target">
+            <text class="companion-target-label">保底定向</text>
+            <picker class="companion-target-picker" :range="targetLabels" :value="targetIndex" @change="onTargetChange">
+              <text class="companion-target-value">{{ targetGroupItem.short }} · {{ targetGroupItem.name }} ▾</text>
+            </picker>
+            <text class="companion-target-pity">{{ pityLeft > 0 ? '再 ' + pityLeft + ' 次付费必出' : '下次付费必出' }}</text>
           </view>
 
           <view class="companion-section">
@@ -426,7 +433,7 @@
                 <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
                 <text class="companion-section-title">知识卡片 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
               </view>
-              <text class="companion-section-sub">重复卡转 15 金币</text>
+              <text class="companion-section-sub">重复卡转 20 金币</text>
             </view>
             <view class="companion-groups">
               <view v-for="group in companionUnlockGroups" :key="group.key" class="companion-group">
@@ -468,7 +475,7 @@
                 <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
                 <text class="companion-section-title">伙伴角色</text>
               </view>
-              <text class="companion-section-sub">直购解锁 · 与装扮二选一</text>
+              <text class="companion-section-sub">直购解锁 · 与装扮分槽，可同时生效</text>
             </view>
             <view class="companion-outfits">
               <view
@@ -569,6 +576,7 @@ import {
   cardPackPriceForCount,
   groupProgress,
   getCardPool,
+  getCardPackGroups,
   moodLabel,
   passiveBonus
 } from '../../utils/companion'
@@ -664,31 +672,27 @@ const companionOutfits = computed(() => OUTFIT_GROUPS.map((g) => ({
   ...g,
   owned: userStore.companionOutfits.owned.includes(g.outfitId)
 })))
-// 新增角色：与装扮共用 owned/wearing，佩戴槽唯一，后选覆盖先选
+// 新增角色：独立角色槽 wearingCharacter，与装扮槽 wearing 同时生效
 const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
   ...c,
   owned: userStore.companionOutfits.owned.includes(c.id),
-  wearing: userStore.companionOutfits.wearing === c.id
+  wearing: userStore.companionOutfits.wearingCharacter === c.id
 })))
 
-// 知识卡补充包：三态由数据派生（可买 / 余额不足 / 已集齐），点击交给 store 事务
+// 知识卡补充包：覆盖全部 25 个章节组 / 296 张，三态由数据派生
 const packPrice = CARD_PACK_PRICE
 const packSize = CARD_PACK_SIZE
-const PACK_ICONS = {
-  'history:upper': '📜',
-  'history:lower': '🧭',
-  'geography:upper': '🌍',
-  'morality:upper': '🌱'
-}
-const packItems = computed(() => OUTFIT_GROUPS.map((g) => {
-  const item = companionGroupState.value[g.key] || { owned: 0, total: 0 }
+const packGroups = getCardPackGroups()
+const packItems = computed(() => packGroups.map((g) => {
+  const item = companionGroupState.value[g.key] || { owned: 0, total: g.total }
   const remaining = Math.max(0, item.total - item.owned)
   const price = cardPackPriceForCount(remaining)
   return {
     key: g.key,
-    icon: PACK_ICONS[g.key] || '🎁',
+    icon: g.icon,
     name: g.name,
     short: g.short,
+    subject: g.subjectName,
     owned: item.owned,
     total: item.total,
     remaining,
@@ -697,6 +701,23 @@ const packItems = computed(() => OUTFIT_GROUPS.map((g) => {
     poor: userStore.coins < price
   }
 }))
+// 出游保底定向组：原生 picker 选择，写入 companionExpedition.targetGroup
+const targetGroups = getCardPackGroups()
+const targetLabels = targetGroups.map((g) => `${g.short} · ${g.name}`)
+const targetIndex = computed(() => {
+  const key = userStore.companionExpedition.targetGroup
+  const idx = targetGroups.findIndex((g) => g.key === key)
+  return idx < 0 ? 0 : idx
+})
+const targetGroupItem = computed(() => targetGroups[targetIndex.value])
+const pityLeft = computed(() => {
+  const pity = Number(userStore.companionExpedition.pity) || 0
+  return Math.max(0, 3 - pity)
+})
+const onTargetChange = (e) => {
+  const index = Number(e.detail.value) || 0
+  userStore.setExpeditionTarget(targetGroups[index].key)
+}
 const buyCardPack = (item) => {
   if (item.complete) return
   if (item.poor) {
@@ -756,18 +777,19 @@ const coinBonusPercent = computed(() => Math.round(passiveBonus(userStore) * 100
 const outfitImage = (id) => `/static/companion/${id}.webp`
 const characterImage = (image) => `/static/companion/${image}.webp`
 const wornOutfitId = computed(() => userStore.companionOutfits.wearing || '')
+const wornCharacterId = computed(() => userStore.companionOutfits.wearingCharacter || '')
 const wornOutfitName = computed(() => {
   const group = OUTFIT_GROUPS.find((g) => g.outfitId === wornOutfitId.value)
+  const character = COMPANION_CHARACTERS.find((c) => c.id === wornCharacterId.value)
+  if (group && character) return `${group.name} · ${character.name}`
   if (group) return group.name
-  const character = COMPANION_CHARACTERS.find((c) => c.id === wornOutfitId.value)
   return character ? character.name : ''
 })
-// 立绘只按唯一 wearing 取值：装扮走 outfit-N，角色走 guide-*，不会同时生效
+// 展示规则：装扮优先，无装扮回落角色，都没有用默认头像
 const companionHeroSrc = computed(() => {
-  const id = wornOutfitId.value
-  if (!id) return '/static/companion/guide-full.webp'
-  const character = COMPANION_CHARACTERS.find((c) => c.id === id)
-  return character ? characterImage(character.image) : outfitImage(id)
+  if (wornOutfitId.value) return outfitImage(wornOutfitId.value)
+  const character = COMPANION_CHARACTERS.find((c) => c.id === wornCharacterId.value)
+  return character ? characterImage(character.image) : '/static/companion/guide-full.webp'
 })
 // 跨天结算只发生一次，打开弹层时把结果讲给用户
 const decayNotice = ref('')
@@ -792,6 +814,10 @@ const openCompanion = () => {
   if (pendingDecay) {
     decayNotice.value = `离开 ${pendingDecay.dayDiff} 天，心情 -${pendingDecay.decayed}（每天 -20，最多 5 天），今日次数已重置`
     pendingDecay = null
+  }
+  // 首次打开且未指定定向组：默认第一组，保证保底目标明确
+  if (!userStore.companionExpedition.targetGroup) {
+    userStore.setExpeditionTarget(targetGroups[0].key)
   }
   showCompanion.value = true
 }
@@ -853,7 +879,7 @@ const doOuting = () => {
     title = `集齐 5 张，解锁${outfit ? outfit.name : '新装扮'}`
   } else if (result.outcome === 'card') {
     const progress = result.card ? groupProgress(userStore)[result.card.group] : null
-    title = `带回「${result.card ? result.card.name : '知识卡'}」`
+    title = `${result.guaranteed ? '保底' : ''}带回「${result.card ? result.card.name : '知识卡'}」`
     if (progress) title += ` · 该组 ${Math.min(progress.owned, 5)}/5`
     title += ` · 经验 +${result.exp}`
   } else if (result.outcome === 'dup') {
@@ -880,7 +906,7 @@ const wearOutfit = (item) => {
 const pickCharacter = (item) => {
   if (item.owned) {
     if (item.wearing) return
-    userStore.wearCompanionOutfit(item.id)
+    userStore.buyCompanionCharacter(item.id)
     uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
     return
   }
@@ -1303,6 +1329,12 @@ const showDataStats = () => {
 .companion-action-sub { font-size: 22rpx; color: $c-gray-500; margin-top: 4rpx; }
 .companion-tip { margin-top: $spr-16; }
 .companion-tip text { font-size: 22rpx; color: $c-gray-400; line-height: 1.5; }
+
+.companion-target { display: flex; align-items: center; gap: 12rpx; margin-top: $spr-16; padding: $spr-16; background: $c-gray-50; border-radius: $spr-16; }
+.companion-target-label { font-size: 22rpx; color: $c-gray-500; }
+.companion-target-picker { flex: 1; }
+.companion-target-value { font-size: 24rpx; color: $c-gray-900; font-weight: bold; }
+.companion-target-pity { font-size: 22rpx; color: $c-warning-text; }
 
 .companion-section { margin-top: $spr-40; }
 .companion-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: $spr-16; }

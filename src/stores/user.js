@@ -18,6 +18,7 @@ import {
   buyCardPack as buyCardPackState,
   gainCompanionExp as gainCompanionExpState,
   setWearing,
+  setExpeditionTarget as setExpeditionTargetState,
   unlockPassive
 } from '../utils/companion'
 
@@ -253,6 +254,12 @@ export const useUserStore = defineStore('user', {
 
     wearCompanionOutfit(outfitId) {
       return this._companionTx((payload) => setWearing(payload, outfitId))
+    },
+
+    // 出游保底定向组：只写 companionExpedition.targetGroup，空串表示不指定
+    setExpeditionTarget(groupKey) {
+      const res = this._companionTx((payload) => setExpeditionTargetState(payload, groupKey))
+      return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
     // 装扮直购：事务写穿，已拥有/余额不足不扣币，购买后立即穿上
