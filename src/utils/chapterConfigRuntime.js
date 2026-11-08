@@ -4,20 +4,24 @@
  * H5：数据外置到 static/config/chapter-extra.json，启动后预取并写入缓存；
  * 小程序：由条件编译静态导入包内数据，行为与改造前一致。
  */
-export const chapterLevelNamesCache = {
+import { reactive } from 'vue'
+
+// 必须响应式：H5 数据在首屏渲染之后才落地，computed 若先读到空缓存会一直沿用旧值。
+// 深度响应式保证 applyChapterExtra 的就地写入（Object.assign / length 重置 / push）能触发重算。
+export const chapterLevelNamesCache = reactive({
   history: {},
   morality: {},
   geography: {},
   biology: {},
   chemistry: {}
-}
+})
 
-export const subjectUnitGroupsCache = {
+export const subjectUnitGroupsCache = reactive({
   morality: [],
   geography: [],
   biology: [],
   chemistry: []
-}
+})
 
 function applyChapterExtra(data) {
   if (!data) return
