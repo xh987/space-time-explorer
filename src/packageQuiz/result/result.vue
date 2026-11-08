@@ -106,6 +106,27 @@
           </view>
         </view>
 
+        <view v-else-if="cardsLoading" class="knowledge-card-display">
+          <!-- 卡片按需加载：骨架占位，避免弹窗先空后填 -->
+          <view class="knowledge-card-paper card-skeleton">
+            <view class="skeleton-line skeleton-title"></view>
+            <view class="skeleton-line skeleton-short"></view>
+            <view class="skeleton-line"></view>
+            <view class="skeleton-line"></view>
+            <view class="skeleton-line skeleton-short"></view>
+            <text class="skeleton-hint">知识卡片加载中…</text>
+          </view>
+        </view>
+
+        <view v-else class="knowledge-card-display">
+          <!-- 离线/坏数据或本课无卡：明确文案兜底，不留空框 -->
+          <view class="knowledge-card-paper card-unavailable">
+            <text class="card-unavailable-icon">{{ cardsLoadFailed ? '📡' : '📭' }}</text>
+            <text class="card-unavailable-text">{{ cardsLoadFailed ? '知识卡片暂不可用' : '本课暂无知识卡片' }}</text>
+            <text class="card-unavailable-hint">{{ cardsLoadFailed ? '网络恢复后可回到本课重看' : '通关收录后可在此查看' }}</text>
+          </view>
+        </view>
+
         <!-- 操作按钮 -->
         <view class="card-modal-actions">
           <button class="btn-share-card" open-type="share" @tap="onShare">
@@ -180,7 +201,12 @@
       <text v-if="levelCoinRate < 1" class="companion-bonus">重打奖励按 20% 结算</text>
       </view>
 
-      <!-- 剧情收束：排在奖励之后，不占首屏 -->
+      <!-- 剧情收束：排在奖励之后，不占首屏；按册懒取，加载中先挂骨架 -->
+      <view v-if="storyCloseLoading" class="story-close-card story-close-skeleton">
+        <view class="skeleton-line skeleton-label"></view>
+        <view class="skeleton-line"></view>
+        <view class="skeleton-line skeleton-short"></view>
+      </view>
       <view v-if="storyCloseText" class="story-close-card">
         <text class="story-close-label">📖 本课收束 · {{ chapter }}</text>
         <text class="story-close-text">{{ storyCloseText }}</text>
@@ -265,9 +291,9 @@ import { resolveLevelCoinRate } from '../../utils/levelReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
-import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted } from '../../utils/storyIntro'
+import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
-import { getKnowledgeCard } from '../../utils/knowledgeCards'
+import { getKnowledgeCard, loadKnowledgeCards } from '../../utils/knowledgeCards'
 import { getCardIcon } from '../../utils/cardIcons'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
@@ -297,6 +323,9 @@ const urlScore = ref(null)
 const urlChallengeStars = ref(null)
 const volumeTitleInfo = ref(null)
 const storyCloseText = ref('')
+const storyCloseLoading = ref(false)
+const cardsLoading = ref(true)
+const cardsLoadFailed = ref(false)
 
 const answerRecords = computed(() => store.answers || [])
 
@@ -488,18 +517,33 @@ const loadVolumeTitleInfo = async () => {
 onMounted(loadVolumeTitleInfo)
 
 // 收束：该课 3 关均 ≥1 星时展示一次；标记位独立存储，重复进入不再弹
-const loadStoryClose = () => {
+const loadStoryClose = async () => {
   if (gameMode.value !== 'level') return
-  const intro = getStoryIntro(subject.value, volume.value, chapter.value)
-  if (!intro || !intro.close) return
   const chapterNum = levelId.value ? parseLevelId(levelId.value).chapter : 0
   if (!isChapterStoryCompleted(store.levelProgress, chapterNum, subject.value)) return
   if (hasSeenStoryClose(chapter.value, volume.value, subject.value)) return
-  storyCloseText.value = intro.close
-  markStoryCloseSeen(chapter.value, volume.value, subject.value)
+  // 资格成立才按册拉取文案：加载期间先挂骨架，取不到（离线/坏数据）则整卡撤掉
+  storyCloseLoading.value = true
+  try {
+    await loadStoryBook(subject.value, volume.value)
+    const intro = getStoryIntro(subject.value, volume.value, chapter.value)
+    if (!intro || !intro.close) return
+    storyCloseText.value = intro.close
+    markStoryCloseSeen(chapter.value, volume.value, subject.value)
+  } finally {
+    storyCloseLoading.value = false
+  }
 }
 
 onMounted(loadStoryClose)
+
+// 知识卡片按需拉取：数据未到位时用骨架占位，失败则显示不可用文案，不留空框
+onMounted(() => {
+  loadKnowledgeCards().then((okFlag) => {
+    cardsLoadFailed.value = !okFlag
+    cardsLoading.value = false
+  })
+})
 
 onLoad((options) => {
   gameMode.value = options?.mode || 'random'
@@ -1292,6 +1336,32 @@ const goHome = () => {
 }
 .story-close-label { font-size: $fs-14; font-weight: bold; color: $c-brand; display: block; margin-bottom: $sp-8; }
 .story-close-text { font-size: $fs-16; color: $c-gray-900; line-height: 1.7; display: block; }
+
+/* 懒加载占位：收束卡片骨架 / 知识卡片骨架 / 离线兜底 */
+.story-close-skeleton { min-height: 84px; }
+.skeleton-line {
+  height: 14px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #eef0f4 25%, #f7f8fa 37%, #eef0f4 63%);
+  background-size: 400% 100%;
+  animation: skeletonShimmer 1.4s ease infinite;
+}
+.skeleton-line:last-child { margin-bottom: 0; }
+.skeleton-short { width: 60%; }
+.skeleton-label { width: 45%; height: 13px; }
+.card-skeleton { justify-content: flex-start; }
+.card-skeleton .skeleton-title { width: 55%; height: 22px; }
+.card-skeleton .skeleton-line { height: 16px; }
+.skeleton-hint { display: block; margin-top: 16px; font-size: 13px; color: $c-gray-500; text-align: center; }
+.card-unavailable { justify-content: center; align-items: center; }
+.card-unavailable-icon { font-size: 40px; line-height: 1; }
+.card-unavailable-text { margin-top: 12px; font-size: 16px; font-weight: bold; color: $c-gray-900; }
+.card-unavailable-hint { margin-top: 6px; font-size: 13px; color: $c-gray-500; }
+@keyframes skeletonShimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
 /* 庆祝动画层 */
 .celebration-layer {

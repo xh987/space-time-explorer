@@ -99,7 +99,7 @@
 
         <view class="detail-block">
           <text class="detail-label">开场</text>
-          <text class="detail-text">{{ detail.open }}</text>
+          <text class="detail-text">{{ detail.open || '暂无引子' }}</text>
         </view>
 
         <view v-if="detail.close" class="detail-block">
@@ -128,7 +128,7 @@
 import { ref, computed } from 'vue'
 import { useGameStore } from '../../stores'
 import { ATLAS_TOTAL, buildAtlasGroups, countAtlasCollected } from '../../utils/knowledgeAtlas'
-import { getStoryIntro } from '../../utils/storyIntro'
+import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
 import biochemPoints from '../../data/biochem-knowledge-points.json'
 import EmptyState from '../../components/EmptyState.vue'
 
@@ -168,14 +168,19 @@ const milestones = computed(() => ATLAS_MILESTONES.map(m => ({
 })))
 
 const detail = ref(null)
+let detailToken = 0
 
-const openChapter = (group, chapter) => {
+const openChapter = async (group, chapter) => {
   if (!chapter.collected) {
     uni.showToast({ title: '通关后收录', icon: 'none' })
     return
   }
-  const story = getStoryIntro(group.subject, group.key, chapter.tag)
+  // 引子按册懒取；等待期间不留半截弹窗，取不到时按无剧情展示
+  const token = ++detailToken
   const subjectPoints = biochemPoints[group.subject] || {}
+  await loadStoryBook(group.subject, group.key)
+  if (token !== detailToken) return
+  const story = getStoryIntro(group.subject, group.key, chapter.tag)
   detail.value = {
     chapter,
     points: subjectPoints[chapter.tag] || [],
@@ -189,6 +194,7 @@ const toastLocked = () => {
 }
 
 const closeDetail = () => {
+  detailToken++
   detail.value = null
 }
 </script>

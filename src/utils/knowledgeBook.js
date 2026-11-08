@@ -4,7 +4,7 @@
  * 参考百词斩词书模式，支持按学科、年级、版本筛选
  */
 
-import { knowledgeCards } from './knowledgeCards'
+import { getKnowledgeCard } from './knowledgeCards'
 import { getChapterNames, getChapterLevelNames } from './chapterConfig'
 import { biologyBookEntries, chemistryBookEntries } from './chapterConfigBioChem'
 import { getWordsByBookId, getBookWordCount } from './knowledgeBookWords'
@@ -268,12 +268,6 @@ export const knowledgeBooks = [
   ...chemistryBookEntries
 ]
 
-// ==================== 知识点数据映射 ====================
-
-const knowledgeCardMap = {
-  history: knowledgeCards
-}
-
 // ==================== 获取词书知识点（细分词条） ====================
 
 export function getBookKnowledgePoints(bookId) {
@@ -302,15 +296,12 @@ export function getBookKnowledgePoints(bookId) {
     })
   }
 
-  // 回退到旧的知识图卡数据（兼容尚未细分的词书）
-  if (!book) return []
-
-  var cards = knowledgeCardMap[book.subject]
-  if (!cards) return []
+  // 回退到旧的知识图卡数据（兼容尚未细分的词书）；只有历史有整表卡片
+  if (!book || book.subject !== 'history') return []
 
   var points = []
   book.chapters.forEach(function(chapter, index) {
-    var card = cards[chapter]
+    var card = getKnowledgeCard(chapter)
     if (card) {
       points.push({
         id: bookId + '-' + chapter,

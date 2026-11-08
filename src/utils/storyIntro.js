@@ -3,6 +3,7 @@
  * 文案按册独立存放，不写入题库 JSON；收束标记单独存储，不改动游戏存档字段。
  */
 
+// #ifndef H5
 import history7a from '../data/story-intros/history-7a.json'
 import history7b from '../data/story-intros/history-7b.json'
 import history8a from '../data/story-intros/history-8a.json'
@@ -28,47 +29,118 @@ import chemistry7b from '../data/story-intros/chemistry-7b.json'
 import chemistry8a from '../data/story-intros/chemistry-8a.json'
 import chemistry8b from '../data/story-intros/chemistry-8b.json'
 import chemistry9a from '../data/story-intros/chemistry-9a.json'
+// #endif
+
 import { buildLevelId } from './levelUtils'
 import { notifyLayerDirty } from './dataManager'
 
 export const STORY_CLOSE_KEY = 'ste_story_closes'
 
-// 学科 → 册配置 key（地图页传入的 volume）→ 文案文件与收束标记前缀
+// #ifndef H5
+const STORY_BOOK_DATA = {
+  'history-7a': history7a,
+  'history-7b': history7b,
+  'history-8a': history8a,
+  'history-8b': history8b,
+  'history-9a': history9a,
+  'history-9b': history9b,
+  'geography-7a': geography7a,
+  'geography-7b': geography7b,
+  'geography-8a': geography8a,
+  'geography-8b': geography8b,
+  'morality-7a': morality7a,
+  'morality-7b': morality7b,
+  'morality-8a': morality8a,
+  'morality-8b': morality8b,
+  'morality-9a': morality9a,
+  'morality-9b': morality9b,
+  'biology-7a': biology7a,
+  'biology-7b': biology7b,
+  'biology-8b': biology8b,
+  'biology-9a': biology9a,
+  'biology-9b': biology9b,
+  'chemistry-7b': chemistry7b,
+  'chemistry-8a': chemistry8a,
+  'chemistry-8b': chemistry8b,
+  'chemistry-9a': chemistry9a
+}
+
+// 小程序端数据在包内，永远即时可用
+export function loadStoryBook(subjectId, volume) {
+  const book = resolveBook(subjectId, volume)
+  return Promise.resolve(book ? (STORY_BOOK_DATA[book.key] || null) : null)
+}
+// #endif
+
+// #ifdef H5
+const STORY_BOOK_DATA = {}
+const storyBookLoading = {}
+
+/**
+ * H5 端按册懒取剧情引子，避免 25 册文案进首屏外壳。
+ * 失败（离线 / 404 / 坏数据）返回 null，调用方按无剧情处理，不抛错。
+ */
+export function loadStoryBook(subjectId, volume) {
+  const book = resolveBook(subjectId, volume)
+  if (!book) return Promise.resolve(null)
+  if (STORY_BOOK_DATA[book.key]) return Promise.resolve(STORY_BOOK_DATA[book.key])
+  if (!storyBookLoading[book.key]) {
+    storyBookLoading[book.key] = fetch('./static/story-intros/' + book.key + '.json', { cache: 'default' })
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status)
+        return res.json()
+      })
+      .then((data) => {
+        if (!data || typeof data !== 'object') throw new Error('bad story data')
+        STORY_BOOK_DATA[book.key] = data
+        return data
+      })
+      .catch((err) => {
+        storyBookLoading[book.key] = null
+        console.warn('[storyIntro] 引子加载失败，按无剧情处理：', err && err.message)
+        return null
+      })
+  }
+  return storyBookLoading[book.key]
+}
+// #endif
+
+// 学科 → 册配置 key（地图页传入的 volume）
 const STORY_BOOKS = {
   history: {
-    upper: { key: 'history-7a', data: history7a },
-    lower: { key: 'history-7b', data: history7b },
-    grade8a: { key: 'history-8a', data: history8a },
-    grade8b: { key: 'history-8b', data: history8b },
-    grade9a: { key: 'history-9a', data: history9a },
-    grade9b: { key: 'history-9b', data: history9b }
+    upper: { key: 'history-7a' },
+    lower: { key: 'history-7b' },
+    grade8a: { key: 'history-8a' },
+    grade8b: { key: 'history-8b' },
+    grade9a: { key: 'history-9a' },
+    grade9b: { key: 'history-9b' }
   },
   geography: {
-    upper: { key: 'geography-7a', data: geography7a },
-    lower: { key: 'geography-7b', data: geography7b },
-    grade8a: { key: 'geography-8a', data: geography8a },
-    grade8b: { key: 'geography-8b', data: geography8b }
+    upper: { key: 'geography-7a' },
+    lower: { key: 'geography-7b' },
+    grade8a: { key: 'geography-8a' },
+    grade8b: { key: 'geography-8b' }
   },
   morality: {
-    upper: { key: 'morality-7a', data: morality7a },
-    lower: { key: 'morality-7b', data: morality7b },
-    grade8a: { key: 'morality-8a', data: morality8a },
-    grade8b: { key: 'morality-8b', data: morality8b },
-    grade9a: { key: 'morality-9a', data: morality9a },
-    grade9b: { key: 'morality-9b', data: morality9b }
+    upper: { key: 'morality-7a' },
+    lower: { key: 'morality-7b' },
+    grade8a: { key: 'morality-8a' },
+    grade8b: { key: 'morality-8b' },
+    grade9a: { key: 'morality-9a' },
+    grade9b: { key: 'morality-9b' }
   },
   biology: {
-    upper: { key: 'biology-7a', data: biology7a },
-    lower: { key: 'biology-7b', data: biology7b },
-    grade8b: { key: 'biology-8b', data: biology8b },
-    grade9a: { key: 'biology-9a', data: biology9a },
-    grade9b: { key: 'biology-9b', data: biology9b }
+    upper: { key: 'biology-7a' },
+    lower: { key: 'biology-7b' },
+    grade8b: { key: 'biology-8b' },
+    grade9a: { key: 'biology-9a' },
+    grade9b: { key: 'biology-9b' }
   },
   chemistry: {
-    lower: { key: 'chemistry-7b', data: chemistry7b },
-    grade8a: { key: 'chemistry-8a', data: chemistry8a },
-    grade8b: { key: 'chemistry-8b', data: chemistry8b },
-    grade9a: { key: 'chemistry-9a', data: chemistry9a }
+    lower: { key: 'chemistry-7b' },
+    grade8a: { key: 'chemistry-8a' },
+    grade8b: { key: 'chemistry-8b' },
+    grade9a: { key: 'chemistry-9a' }
   }
 }
 
@@ -104,7 +176,9 @@ function readClosedMap() {
 export function getStoryIntro(subjectId, volume, chapterTag) {
   const book = resolveBook(subjectId, volume)
   if (!book || !chapterTag) return null
-  const item = book.data[chapterTag]
+  const data = STORY_BOOK_DATA[book.key]
+  if (!data) return null
+  const item = data[chapterTag]
   if (!item || !item.open) return null
   return item
 }

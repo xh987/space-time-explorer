@@ -215,7 +215,7 @@ import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
 import { buildScopedPools } from '../../utils/learnedScope'
-import { getStoryIntro } from '../../utils/storyIntro'
+import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
 import { getImageUrl } from '../../utils/questionConfig'
 import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
 import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_THRESHOLD } from '../../utils/constants'
@@ -799,7 +799,7 @@ onLoad((options) => {
   volume.value = options?.volume || ''
 })
 
-onMounted(() => {
+onMounted(async () => {
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', handleVisibilityChange)
   }
@@ -902,22 +902,24 @@ onMounted(() => {
     // 续答：同步 store 中恢复的题号与连击
     currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
     combo.value = store.combo
-    loading.value = false
     // 末题已答但未进结算：直接结算，避免重答末题重复计分
     if (store.answers.length >= questions.value.length) {
+      loading.value = false
       currentIndex.value = questions.value.length - 1
       nextQuestion()
       return
     }
-    // 第 1 关先展示本课开场；题目已加载，关闭卡片后从第 1 题开始作答
+    // 第 1 关先展示本课开场；引子按册懒取，取到前保持 loading，避免开场卡闪空
     const parsedLevel = levelId.value ? parseLevelId(levelId.value) : null
     if (parsedLevel && parsedLevel.level === 1) {
+      await loadStoryBook(subject.value, volume.value)
       const intro = getStoryIntro(subject.value, volume.value, chapter.value)
       if (intro) {
         storyOpenText.value = intro.open
         showStoryOpen.value = true
       }
     }
+    loading.value = false
   } else {
     // 限时挑战从冒险地图进入时，本关题目已由 startLevel 写入 store，直接复用，避免跨学科串题
     const useLevelSource = mode === 'speed' &&

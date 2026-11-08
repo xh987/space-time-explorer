@@ -4,6 +4,9 @@
  * 包含七年级上册（第1-20课）、七年级下册（第21-40课）、八年级上册（第41-60课）
  */
 
+import { reactive } from 'vue'
+
+// #ifndef H5
 import { knowledgeCardsGrade7Lower } from './knowledgeCardsGrade7Lower'
 
 // 将下册卡片映射为第21-40课
@@ -15,6 +18,9 @@ Object.keys(knowledgeCardsGrade7Lower).forEach(key => {
     lowerCardsMapped[newKey] = knowledgeCardsGrade7Lower[key]
   }
 })
+// #endif
+
+// #ifndef H5
 
 export const knowledgeCards = {
   '第1课': {
@@ -309,3 +315,43 @@ export const knowledgeCards = {
 export function getKnowledgeCard(chapterTag) {
   return knowledgeCards[chapterTag] || lowerCardsMapped[chapterTag] || null;
 }
+
+// 小程序端数据在包内，永远即时可用
+export function loadKnowledgeCards() {
+  return Promise.resolve(true)
+}
+// #endif
+
+// #ifdef H5
+const loadedCards = reactive({})
+let cardsPromise = null
+
+/**
+ * H5 端按需拉取知识卡片，避免整表进首屏外壳。
+ * 失败（离线 / 404 / 坏数据）返回 false，页面按无卡片处理，不抛错。
+ */
+export function loadKnowledgeCards() {
+  if (!cardsPromise) {
+    cardsPromise = fetch('./static/cards/knowledge-cards.json', { cache: 'default' })
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status)
+        return res.json()
+      })
+      .then((data) => {
+        if (!data || typeof data !== 'object') throw new Error('bad cards data')
+        Object.assign(loadedCards, data)
+        return true
+      })
+      .catch((err) => {
+        cardsPromise = null
+        console.warn('[knowledgeCards] 卡片加载失败，按无卡片处理：', err && err.message)
+        return false
+      })
+  }
+  return cardsPromise
+}
+
+export function getKnowledgeCard(chapterTag) {
+  return loadedCards[chapterTag] || null
+}
+// #endif
