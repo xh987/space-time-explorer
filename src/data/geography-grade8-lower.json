@@ -17,7 +17,7 @@
       "地理差异显著",
       "应用"
     ],
-    "image": "geo-map/geo8b-61-01_regions.png",
+    "image": "geo-map/geo8b-61-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "西北地区"
@@ -40,7 +40,7 @@
       "地理差异显著",
       "分析"
     ],
-    "image": "geo-map/geo8b-61-02_area_bars.png",
+    "image": "geo-map/geo8b-61-02_area_bars.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "南方地区"
@@ -425,7 +425,7 @@
       "北方地区",
       "应用"
     ],
-    "image": "geo-map/geo8b-62-01_landforms.png",
+    "image": "geo-map/geo8b-62-01_landforms.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "东北平原"
@@ -448,7 +448,7 @@
       "北方地区",
       "分析"
     ],
-    "image": "geo-map/geo8b-62-02_precip.png",
+    "image": "geo-map/geo8b-62-02_precip.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "济南"
@@ -833,7 +833,7 @@
       "东北三省",
       "应用"
     ],
-    "image": "geo-map/geo8b-63-01_landforms.png",
+    "image": "geo-map/geo8b-63-01_landforms.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "东北平原"
@@ -856,7 +856,7 @@
       "东北三省",
       "分析"
     ],
-    "image": "geo-map/geo8b-63-02_grain.png",
+    "image": "geo-map/geo8b-63-02_grain.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "上升"
@@ -1241,7 +1241,7 @@
       "黄土高原",
       "应用"
     ],
-    "image": "geo-map/geo8b-64-01_plateaus.png",
+    "image": "geo-map/geo8b-64-01_plateaus.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "黄土高原"
@@ -1264,7 +1264,7 @@
       "黄土高原",
       "分析"
     ],
-    "image": "geo-map/geo8b-64-02_measures.png",
+    "image": "geo-map/geo8b-64-02_measures.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "退耕还林还草"
@@ -1649,7 +1649,7 @@
       "北京",
       "分析"
     ],
-    "image": "geo-map/geo8b-65-01_terrain.png",
+    "image": "geo-map/geo8b-65-01_terrain.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "山地"
@@ -2054,7 +2054,7 @@
       "南方地区",
       "应用"
     ],
-    "image": "geo-map/geo8b-66-01_landforms.png",
+    "image": "geo-map/geo8b-66-01_landforms.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "四川盆地"
@@ -2077,7 +2077,7 @@
       "南方地区",
       "分析"
     ],
-    "image": "geo-map/geo8b-66-02_climate_sh.png",
+    "image": "geo-map/geo8b-66-02_climate_sh.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "6月"
@@ -2462,7 +2462,7 @@
       "长江三角洲地区",
       "应用"
     ],
-    "image": "geo-map/geo8b-67-01_routes.png",
+    "image": "geo-map/geo8b-67-01_routes.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "沪杭线"
@@ -2485,7 +2485,7 @@
       "长江三角洲地区",
       "分析"
     ],
-    "image": "geo-map/geo8b-67-02_industry.png",
+    "image": "geo-map/geo8b-67-02_industry.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "第三产业"
@@ -2870,7 +2870,7 @@
       "香港和澳门",
       "应用"
     ],
-    "image": "geo-map/geo8b-68-01_location.png",
+    "image": "geo-map/geo8b-68-01_location.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "西南"
@@ -2893,7 +2893,7 @@
       "香港和澳门",
       "分析"
     ],
-    "image": "geo-map/geo8b-68-02_industry_pie.png",
+    "image": "geo-map/geo8b-68-02_industry_pie.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "贸易物流"
@@ -3278,7 +3278,7 @@
       "台湾省",
       "应用"
     ],
-    "image": "geo-map/geo8b-69-01_terrain.png",
+    "image": "geo-map/geo8b-69-01_terrain.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "西部平原"
@@ -3301,7 +3301,7 @@
       "台湾省",
       "分析"
     ],
-    "image": "geo-map/geo8b-69-02_exports.png",
+    "image": "geo-map/geo8b-69-02_exports.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "电子零组件"
@@ -3686,7 +3686,7 @@
       "西北地区",
       "应用"
     ],
-    "image": "geo-map/geo8b-70-01_landforms.png",
+    "image": "geo-map/geo8b-70-01_landforms.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "塔里木盆地"
@@ -3709,7 +3709,7 @@
       "西北地区",
       "分析"
     ],
-    "image": "geo-map/geo8b-70-02_precip_line.png",
+    "image": "geo-map/geo8b-70-02_precip_line.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "下降"
@@ -4094,7 +4094,7 @@
       "塔里木盆地",
       "应用"
     ],
-    "image": "geo-map/geo8b-71-01_oasis.png",
+    "image": "geo-map/geo8b-71-01_oasis.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "绿洲"
@@ -4117,7 +4117,7 @@
       "塔里木盆地",
       "分析"
     ],
-    "image": "geo-map/geo8b-71-02_energy_pie.png",
+    "image": "geo-map/geo8b-71-02_energy_pie.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "石油"
@@ -4502,7 +4502,7 @@
       "青藏地区",
       "应用"
     ],
-    "image": "geo-map/geo8b-72-01_landforms.png",
+    "image": "geo-map/geo8b-72-01_landforms.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "雅鲁藏布江谷地"
@@ -4525,7 +4525,7 @@
       "青藏地区",
       "分析"
     ],
-    "image": "geo-map/geo8b-72-02_climate_ls.png",
+    "image": "geo-map/geo8b-72-02_climate_ls.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "18℃"
@@ -4910,7 +4910,7 @@
       "三江源地区",
       "分析"
     ],
-    "image": "geo-map/geo8b-73-01_sources.png",
+    "image": "geo-map/geo8b-73-01_sources.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "长江源区"
@@ -5315,7 +5315,7 @@
       "中国在世界中",
       "应用"
     ],
-    "image": "geo-map/geo8b-74-01_trade.png",
+    "image": "geo-map/geo8b-74-01_trade.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "上升"
@@ -5338,7 +5338,7 @@
       "中国在世界中",
       "分析"
     ],
-    "image": "geo-map/geo8b-74-02_world_share.png",
+    "image": "geo-map/geo8b-74-02_world_share.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "制造业增加值"

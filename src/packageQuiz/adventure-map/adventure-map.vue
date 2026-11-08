@@ -219,6 +219,7 @@ import {
   buildLevelId
 } from '../quizKit/questionLoader'
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
+import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 import { buildBossLevelQuestions } from '../../utils/levelUtils'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { useNavBar } from '../../composables/useNavBar'
@@ -662,6 +663,7 @@ onMounted(async () => {
   if (blockedBySubject.value) return
   const options = pageOptions.value
 
+  await preloadChapterConfig()
   // 按需加载对应册别的数据
   await loadData()
 

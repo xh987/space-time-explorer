@@ -1,12 +1,13 @@
 /**
- * 知识图鉴：历史 123 课 + 地理 59 课 + 道法 65 课的派生视图。
+ * 知识图鉴：历史 123 课 + 地理 59 课 + 道法 65 课 + 生物 33 节 + 化学 16 节。
  * 只读 levelProgress，不写入任何存档字段；文案在分包页面按需加载。
  */
 
 import { historyChapterNames, geographyChapterNames, moralityChapterNames } from './chapterConfig'
-import { buildLevelId } from './levelUtils'
+import { biologyChapterNames, chemistryChapterNames } from './chapterConfigBioChem'
+import { buildLevelId, buildChapterTag } from './levelUtils'
 
-export const ATLAS_TOTAL = 247
+export const ATLAS_TOTAL = 296
 
 function range(start, end) {
   const list = []
@@ -80,6 +81,46 @@ export const ATLAS_SUBJECTS = [
       grade9b: range(59, 65)
     },
     names: moralityChapterNames
+  },
+  {
+    id: 'biology',
+    name: '生物',
+    color: '#00897B',
+    icon: '🧬',
+    volumes: [
+      { key: 'upper', name: '七年级上册', shortName: '七上', color: '#00897B', icon: '🧬' },
+      { key: 'lower', name: '七年级下册', shortName: '七下', color: '#00897B', icon: '🧬' },
+      { key: 'grade8b', name: '八年级下册', shortName: '八下', color: '#00897B', icon: '🧬' },
+      { key: 'grade9a', name: '九年级上册', shortName: '九上', color: '#00897B', icon: '🧬' },
+      { key: 'grade9b', name: '九年级下册', shortName: '九下', color: '#00897B', icon: '🧬' }
+    ],
+    chapters: {
+      upper: range(1, 5),
+      lower: range(6, 9),
+      grade8b: range(10, 13),
+      grade9a: range(14, 19),
+      grade9b: range(20, 33)
+    },
+    names: biologyChapterNames
+  },
+  {
+    id: 'chemistry',
+    name: '化学',
+    color: '#C62828',
+    icon: '⚗️',
+    volumes: [
+      { key: 'lower', name: '七年级下册', shortName: '七下', color: '#C62828', icon: '⚗️' },
+      { key: 'grade8a', name: '八年级上册', shortName: '八上', color: '#C62828', icon: '⚗️' },
+      { key: 'grade8b', name: '八年级下册', shortName: '八下', color: '#C62828', icon: '⚗️' },
+      { key: 'grade9a', name: '九年级上册', shortName: '九上', color: '#C62828', icon: '⚗️' }
+    ],
+    chapters: {
+      lower: range(1, 6),
+      grade8a: range(7, 7),
+      grade8b: range(8, 12),
+      grade9a: range(13, 16)
+    },
+    names: chemistryChapterNames
   }
 ]
 
@@ -122,7 +163,7 @@ export function buildAtlasGroups(levelProgress) {
   return ATLAS_SUBJECTS.map(subject => {
     const volumes = subject.volumes.map(volume => {
       const chapters = subject.chapters[volume.key].map(num => {
-        const tag = `第${num}课`
+        const tag = buildChapterTag(num, subject.id)
         const stars = getChapterStars(levelProgress, num, subject.id)
         return {
           num,

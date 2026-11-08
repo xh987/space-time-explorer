@@ -8,12 +8,15 @@
  * 并给出每课真实第 1 关 levelId。
  */
 
+import { historyChapterNames } from './chapterConfig'
+import { buildLevelId } from './levelUtils'
+import { timelineEventCounts } from './timelineMeta'
+// #ifndef H5
 import { timelineEvents } from './timelineData'
 import { timelineDataGrade8Upper } from './timelineDataGrade8Upper'
 import { timelineDataGrade8Lower } from './timelineDataGrade8Lower'
 import { timelineDataGrade9 } from './timelineDataGrade9'
-import { historyChapterNames } from './chapterConfig'
-import { buildLevelId } from './levelUtils'
+// #endif
 
 // 六册插图文件（每课 1 张，共 123 张）
 const TIMELINE_IMAGE_FILES = {
@@ -142,32 +145,39 @@ const TIMELINE_IMAGE_FILES = {
   123: 'hist-9b-123-01_modern.png'
 }
 
-// 六册事件数据合并：第 1-80 课沿用既有数据，81-123 由九年级数据补齐
+// 小程序：六册事件数据在包内，直接静态合并
+// #ifndef H5
 const ALL_TIMELINE_EVENTS = {
   ...timelineEvents,
   ...timelineDataGrade8Upper,
   ...timelineDataGrade8Lower,
   ...timelineDataGrade9
 }
+// #endif
 
 const BOOK_CONFIGS = [
-  { key: 'grade7a', name: '七年级上册', shortName: '七上', volume: 'upper', range: [1, 20] },
-  { key: 'grade7b', name: '七年级下册', shortName: '七下', volume: 'lower', range: [21, 40] },
-  { key: 'grade8a', name: '八年级上册', shortName: '八上', volume: 'grade8a', range: [41, 60] },
-  { key: 'grade8b', name: '八年级下册', shortName: '八下', volume: 'grade8b', range: [61, 80] },
-  { key: 'grade9a', name: '九年级上册', shortName: '九上', volume: 'grade9a', range: [81, 101] },
-  { key: 'grade9b', name: '九年级下册', shortName: '九下', volume: 'grade9b', range: [102, 123] }
+  { key: 'grade7a', name: '七年级上册', shortName: '七上', volume: 'upper', range: [1, 20], assetFile: 'history-grade7a.json' },
+  { key: 'grade7b', name: '七年级下册', shortName: '七下', volume: 'lower', range: [21, 40], assetFile: 'history-grade7b.json' },
+  { key: 'grade8a', name: '八年级上册', shortName: '八上', volume: 'grade8a', range: [41, 60], assetFile: 'history-grade8a.json' },
+  { key: 'grade8b', name: '八年级下册', shortName: '八下', volume: 'grade8b', range: [61, 80], assetFile: 'history-grade8b.json' },
+  { key: 'grade9a', name: '九年级上册', shortName: '九上', volume: 'grade9a', range: [81, 101], assetFile: 'history-grade9a.json' },
+  { key: 'grade9b', name: '九年级下册', shortName: '九下', volume: 'grade9b', range: [102, 123], assetFile: 'history-grade9b.json' }
 ]
 
 function buildChapter(chapterNum) {
   const chapterTag = `第${chapterNum}课`
-  const events = ALL_TIMELINE_EVENTS[chapterTag] || []
   const imageFile = TIMELINE_IMAGE_FILES[chapterNum]
+  // #ifndef H5
+  const events = ALL_TIMELINE_EVENTS[chapterTag] || []
+  // #endif
+  // #ifdef H5
+  const events = []
+  // #endif
   return {
     chapterTag,
     chapterNum,
     name: historyChapterNames[chapterTag] || '',
-    eventCount: events.length,
+    eventCount: timelineEventCounts[chapterNum] || 0,
     events,
     // 真实第 1 关 id（下册自动带 L 前缀）
     levelId: buildLevelId(chapterNum, 1, 'history'),
@@ -194,3 +204,53 @@ export const historyTimelineBookMap = historyTimelineBooks.reduce((map, book) =>
   map[book.key] = book
   return map
 }, {})
+
+/**
+ * 按册读取事件：H5 走 static/timeline 外置 JSON，小程序直接用包内数据。
+ * 返回「课号 → 事件数组」对象；失败时返回空对象，交给页面走空态。
+ */
+const BOOK_EVENT_CACHE = new Map()
+
+export async function loadBookEvents(bookKey) {
+  const book = historyTimelineBookMap[bookKey]
+  if (!book) return {}
+  if (BOOK_EVENT_CACHE.has(bookKey)) return BOOK_EVENT_CACHE.get(bookKey)
+
+  // #ifndef H5
+  const local = {}
+  book.chapters.forEach((chapter) => {
+    local[chapter.chapterTag] = chapter.events || []
+  })
+  BOOK_EVENT_CACHE.set(bookKey, local)
+  return local
+  // #endif
+
+  // #ifdef H5
+  try {
+    const res = await fetch(`./static/timeline/${book.assetFile}`, { cache: 'default' })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const data = await res.json()
+    BOOK_EVENT_CACHE.set(bookKey, data)
+    return data
+  } catch (err) {
+    console.warn('[timeline] 本册事件加载失败：', err && err.message)
+    return {}
+  }
+  // #endif
+}
+
+/**
+ * 按事件 id 读取单条事件；id 前缀（ls-7a/7b/8a/8b/9a/9b）决定所属册。
+ */
+export async function loadEventById(eventId) {
+  const match = /^ls-(7a|7b|8a|8b|9a|9b)-/.exec(String(eventId || ''))
+  if (!match) return null
+  const bookKey = `grade${match[1]}`
+  const data = await loadBookEvents(bookKey)
+  const chapters = Object.keys(data)
+  for (const chapterTag of chapters) {
+    const hit = (data[chapterTag] || []).find(event => event.id === eventId)
+    if (hit) return hit
+  }
+  return null
+}

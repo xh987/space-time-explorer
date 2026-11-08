@@ -19,6 +19,15 @@ import morality8a from '../data/story-intros/morality-8a.json'
 import morality8b from '../data/story-intros/morality-8b.json'
 import morality9a from '../data/story-intros/morality-9a.json'
 import morality9b from '../data/story-intros/morality-9b.json'
+import biology7a from '../data/story-intros/biology-7a.json'
+import biology7b from '../data/story-intros/biology-7b.json'
+import biology8b from '../data/story-intros/biology-8b.json'
+import biology9a from '../data/story-intros/biology-9a.json'
+import biology9b from '../data/story-intros/biology-9b.json'
+import chemistry7b from '../data/story-intros/chemistry-7b.json'
+import chemistry8a from '../data/story-intros/chemistry-8a.json'
+import chemistry8b from '../data/story-intros/chemistry-8b.json'
+import chemistry9a from '../data/story-intros/chemistry-9a.json'
 import { buildLevelId } from './levelUtils'
 import { notifyLayerDirty } from './dataManager'
 
@@ -47,6 +56,19 @@ const STORY_BOOKS = {
     grade8b: { key: 'morality-8b', data: morality8b },
     grade9a: { key: 'morality-9a', data: morality9a },
     grade9b: { key: 'morality-9b', data: morality9b }
+  },
+  biology: {
+    upper: { key: 'biology-7a', data: biology7a },
+    lower: { key: 'biology-7b', data: biology7b },
+    grade8b: { key: 'biology-8b', data: biology8b },
+    grade9a: { key: 'biology-9a', data: biology9a },
+    grade9b: { key: 'biology-9b', data: biology9b }
+  },
+  chemistry: {
+    lower: { key: 'chemistry-7b', data: chemistry7b },
+    grade8a: { key: 'chemistry-8a', data: chemistry8a },
+    grade8b: { key: 'chemistry-8b', data: chemistry8b },
+    grade9a: { key: 'chemistry-9a', data: chemistry9a }
   }
 }
 
@@ -77,12 +99,13 @@ function readClosedMap() {
 
 /**
  * 按学科与册别取该课文案；无对应册或无该课次时返回 null，页面按无剧情处理。
+ * 生物 / 化学只提供开场引子，close 缺省时由调用方按无收束处理。
  */
 export function getStoryIntro(subjectId, volume, chapterTag) {
   const book = resolveBook(subjectId, volume)
   if (!book || !chapterTag) return null
   const item = book.data[chapterTag]
-  if (!item || !item.open || !item.close) return null
+  if (!item || !item.open) return null
   return item
 }
 

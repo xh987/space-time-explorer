@@ -322,6 +322,10 @@ const accuracy = computed(() => {
 
 const levelStars = computed(() => {
   if (gameMode.value !== 'level') return 0
+  // 难度加权星级开启后，以 game.vue 结算并落盘的星级为准，避免结算页与关卡地图不一致
+  if (typeof urlChallengeStars.value === 'number' && !isNaN(urlChallengeStars.value)) {
+    return Math.max(0, Math.min(3, urlChallengeStars.value))
+  }
   const total = safeCorrectCount.value + safeWrongCount.value
   if (total === 0) return 0
   const acc = safeCorrectCount.value / total
@@ -464,7 +468,7 @@ onMounted(loadVolumeTitleInfo)
 const loadStoryClose = () => {
   if (gameMode.value !== 'level') return
   const intro = getStoryIntro(subject.value, volume.value, chapter.value)
-  if (!intro) return
+  if (!intro || !intro.close) return
   const chapterNum = levelId.value ? parseLevelId(levelId.value).chapter : 0
   if (!isChapterStoryCompleted(store.levelProgress, chapterNum, subject.value)) return
   if (hasSeenStoryClose(chapter.value, volume.value, subject.value)) return

@@ -86,12 +86,23 @@
           <text class="detail-close" @tap="closeDetail">×</text>
         </view>
 
+        <view v-if="detail.points.length" class="detail-block">
+          <text class="detail-label">考点 · {{ detail.points.length }}</text>
+          <view class="detail-points">
+            <text
+              v-for="(point, index) in detail.points"
+              :key="point"
+              class="detail-point"
+            >{{ index + 1 }}. {{ point }}</text>
+          </view>
+        </view>
+
         <view class="detail-block">
           <text class="detail-label">开场</text>
           <text class="detail-text">{{ detail.open }}</text>
         </view>
 
-        <view class="detail-block">
+        <view v-if="detail.close" class="detail-block">
           <text class="detail-label">收束</text>
           <text class="detail-text">{{ detail.close }}</text>
         </view>
@@ -118,6 +129,7 @@ import { ref, computed } from 'vue'
 import { useGameStore } from '../../stores'
 import { ATLAS_TOTAL, buildAtlasGroups, countAtlasCollected } from '../../utils/knowledgeAtlas'
 import { getStoryIntro } from '../../utils/storyIntro'
+import biochemPoints from '../../data/biochem-knowledge-points.json'
 import EmptyState from '../../components/EmptyState.vue'
 
 const store = useGameStore()
@@ -163,8 +175,10 @@ const openChapter = (group, chapter) => {
     return
   }
   const story = getStoryIntro(group.subject, group.key, chapter.tag)
+  const subjectPoints = biochemPoints[group.subject] || {}
   detail.value = {
     chapter,
+    points: subjectPoints[chapter.tag] || [],
     open: story ? story.open : '',
     close: story ? story.close : ''
   }
@@ -496,6 +510,17 @@ const closeDetail = () => {
   font-size: $fsr-28;
   color: $c-gray-600;
   line-height: 1.6;
+}
+
+.detail-points {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-point {
+  font-size: $fsr-28;
+  color: $c-gray-600;
+  line-height: 1.8;
 }
 
 .detail-stars {

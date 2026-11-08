@@ -90,6 +90,7 @@ import {
   subjects
 } from '../quizKit/questionLoader'
 import { getVisibleSubjects, isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
+import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 
 const store = useGameStore()
 
@@ -410,6 +411,7 @@ onLoad((options) => {
 onMounted(async () => {
   if (!isSubjectVisible(currentSubject.value)) currentSubject.value = 'history'
   try {
+    await preloadChapterConfig()
     await loadData()
     measureCards()
   } catch (e) {

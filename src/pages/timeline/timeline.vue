@@ -93,7 +93,7 @@
 
               <view class="detail-events">
                 <view
-                  v-for="event in chapter.events"
+                  v-for="event in chapterEvents(chapter)"
                   :key="event.id"
                   class="detail-event"
                   @tap="viewEventDetail(event, chapter)"
@@ -133,7 +133,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
-import { historyTimelineBooks } from '../../utils/timelineBookData'
+import { historyTimelineBooks, loadBookEvents } from '../../utils/timelineBookData'
 import { getImageUrl, getUnlockedChapters } from '../../utils/questionConfig'
 import NavBar from '../../components/NavBar.vue'
 
@@ -146,6 +146,19 @@ const { navBarPlaceholderHeight } = useNavBar()
 const books = historyTimelineBooks
 const currentBookKey = ref(books[0].key)
 const expandedChapter = ref(null)
+const bookEvents = ref({})
+
+const chapterEvents = (chapter) => {
+  return bookEvents.value[currentBookKey.value]?.[chapter.chapterTag] || []
+}
+
+const ensureBookEvents = async (key) => {
+  if (bookEvents.value[key]) return
+  const data = await loadBookEvents(key)
+  bookEvents.value = { ...bookEvents.value, [key]: data }
+}
+
+ensureBookEvents(currentBookKey.value)
 
 const currentBook = computed(() => {
   return books.find(book => book.key === currentBookKey.value) || books[0]
@@ -168,10 +181,12 @@ const chapterProgress = computed(() => {
 const switchBook = (key) => {
   currentBookKey.value = key
   expandedChapter.value = null
+  ensureBookEvents(key)
 }
 
 const toggleChapter = (chapter) => {
   expandedChapter.value = expandedChapter.value === chapter.chapterTag ? null : chapter.chapterTag
+  if (expandedChapter.value) ensureBookEvents(currentBookKey.value)
 }
 
 const previewImage = ref('')

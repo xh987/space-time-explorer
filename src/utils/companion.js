@@ -31,6 +31,12 @@ export const OUTFIT_GROUPS = [
   { key: 'morality:upper', outfitId: 'outfit-4', name: '春日装扮', short: '道法·七上', weight: 15, price: 200 }
 ]
 
+// 新增角色立绘：复用 companionOutfits 的 owned/wearing，与装扮共用同一个佩戴槽
+export const COMPANION_CHARACTERS = [
+  { id: 'char-sage', name: '学者', short: '学者立绘', price: 220, image: 'guide-sage' },
+  { id: 'char-scout', name: '侦察', short: '侦察立绘', price: 240, image: 'guide-scout' }
+]
+
 function pad2(n) {
   return n < 10 ? `0${n}` : `${n}`
 }
@@ -408,6 +414,35 @@ export function buyOutfit(user, outfitId) {
   u.companionOutfits.owned = u.companionOutfits.owned.concat(outfitId)
   u.companionOutfits.wearing = outfitId
   return { data: u, result: { ok: true, reason: 'buy', outfitId, cost: group.price } }
+}
+
+/**
+ * 角色立绘直购：复用 companionOutfits（owned/wearing），不新增存档字段。
+ * 与装扮共用唯一佩戴槽，购买即穿上，最后一次选择生效。
+ */
+export function buyCharacter(user, characterId) {
+  const u = normalizeCompanionFields(user)
+  const character = COMPANION_CHARACTERS.find((c) => c.id === characterId)
+  if (!character) {
+    return { data: u, result: { ok: false, reason: 'invalid' } }
+  }
+  if (u.companionOutfits.owned.includes(characterId)) {
+    if (u.companionOutfits.wearing === characterId) {
+      return { data: u, result: { ok: false, reason: 'owned', cost: character.price } }
+    }
+    u.companionOutfits.wearing = characterId
+    return { data: u, result: { ok: true, reason: 'worn', characterId, cost: 0 } }
+  }
+  if ((Number(u.coins) || 0) < character.price) {
+    return { data: u, result: { ok: false, reason: 'poor', cost: character.price } }
+  }
+  u.coins = (Number(u.coins) || 0) - character.price
+  u.companionOutfits.owned = u.companionOutfits.owned.concat(characterId)
+  u.companionOutfits.wearing = characterId
+  return {
+    data: u,
+    result: { ok: true, reason: 'buy', characterId, cost: character.price }
+  }
 }
 
 export const CARD_PACK_PRICE = 90

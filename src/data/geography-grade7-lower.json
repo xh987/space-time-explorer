@@ -18,7 +18,7 @@
       "东南亚",
       "应用"
     ],
-    "image": "geo-map/geo7b-18-01_regions.png",
+    "image": "geo-map/geo7b-18-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -41,7 +41,7 @@
       "东南亚",
       "分析"
     ],
-    "image": "geo-map/geo7b-18-02_climate.png",
+    "image": "geo-map/geo7b-18-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -64,7 +64,7 @@
       "东南亚",
       "应用"
     ],
-    "image": "geo-map/geo7b-18-03_rice.png",
+    "image": "geo-map/geo7b-18-03_rice.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -489,7 +489,7 @@
       "印度",
       "应用"
     ],
-    "image": "geo-map/geo7b-19-01_regions.png",
+    "image": "geo-map/geo7b-19-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -512,7 +512,7 @@
       "印度",
       "分析"
     ],
-    "image": "geo-map/geo7b-19-02_climate.png",
+    "image": "geo-map/geo7b-19-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -535,7 +535,7 @@
       "印度",
       "应用"
     ],
-    "image": "geo-map/geo7b-19-03_industry.png",
+    "image": "geo-map/geo7b-19-03_industry.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -960,7 +960,7 @@
       "俄罗斯",
       "应用"
     ],
-    "image": "geo-map/geo7b-20-01_regions.png",
+    "image": "geo-map/geo7b-20-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -983,7 +983,7 @@
       "俄罗斯",
       "分析"
     ],
-    "image": "geo-map/geo7b-20-02_climate.png",
+    "image": "geo-map/geo7b-20-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -1006,7 +1006,7 @@
       "俄罗斯",
       "应用"
     ],
-    "image": "geo-map/geo7b-20-03_resources.png",
+    "image": "geo-map/geo7b-20-03_resources.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -1431,7 +1431,7 @@
       "中东",
       "应用"
     ],
-    "image": "geo-map/geo7b-21-01_regions.png",
+    "image": "geo-map/geo7b-21-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -1454,7 +1454,7 @@
       "中东",
       "分析"
     ],
-    "image": "geo-map/geo7b-21-02_climate.png",
+    "image": "geo-map/geo7b-21-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -1477,7 +1477,7 @@
       "中东",
       "应用"
     ],
-    "image": "geo-map/geo7b-21-03_oil.png",
+    "image": "geo-map/geo7b-21-03_oil.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -1902,7 +1902,7 @@
       "欧洲西部",
       "应用"
     ],
-    "image": "geo-map/geo7b-22-01_regions.png",
+    "image": "geo-map/geo7b-22-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -1925,7 +1925,7 @@
       "欧洲西部",
       "分析"
     ],
-    "image": "geo-map/geo7b-22-02_climate.png",
+    "image": "geo-map/geo7b-22-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -1948,7 +1948,7 @@
       "欧洲西部",
       "应用"
     ],
-    "image": "geo-map/geo7b-22-03_sectors.png",
+    "image": "geo-map/geo7b-22-03_sectors.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -2373,7 +2373,7 @@
       "撒哈拉以南非洲",
       "应用"
     ],
-    "image": "geo-map/geo7b-23-01_regions.png",
+    "image": "geo-map/geo7b-23-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -2396,7 +2396,7 @@
       "撒哈拉以南非洲",
       "分析"
     ],
-    "image": "geo-map/geo7b-23-02_climate.png",
+    "image": "geo-map/geo7b-23-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -2419,7 +2419,7 @@
       "撒哈拉以南非洲",
       "应用"
     ],
-    "image": "geo-map/geo7b-23-03_minerals.png",
+    "image": "geo-map/geo7b-23-03_minerals.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -2844,7 +2844,7 @@
       "美国",
       "应用"
     ],
-    "image": "geo-map/geo7b-24-01_regions.png",
+    "image": "geo-map/geo7b-24-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -2867,7 +2867,7 @@
       "美国",
       "分析"
     ],
-    "image": "geo-map/geo7b-24-02_climate.png",
+    "image": "geo-map/geo7b-24-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -2890,7 +2890,7 @@
       "美国",
       "应用"
     ],
-    "image": "geo-map/geo7b-24-03_belts.png",
+    "image": "geo-map/geo7b-24-03_belts.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -3315,7 +3315,7 @@
       "巴西",
       "应用"
     ],
-    "image": "geo-map/geo7b-25-01_regions.png",
+    "image": "geo-map/geo7b-25-01_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -3338,7 +3338,7 @@
       "巴西",
       "分析"
     ],
-    "image": "geo-map/geo7b-25-02_climate.png",
+    "image": "geo-map/geo7b-25-02_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -3361,7 +3361,7 @@
       "巴西",
       "应用"
     ],
-    "image": "geo-map/geo7b-25-03_exports.png",
+    "image": "geo-map/geo7b-25-03_exports.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -3786,7 +3786,7 @@
       "亚洲·自然环境",
       "应用"
     ],
-    "image": "geo-map/geo7b-26-01_asia_terrain.png",
+    "image": "geo-map/geo7b-26-01_asia_terrain.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -3809,7 +3809,7 @@
       "亚洲·自然环境",
       "分析"
     ],
-    "image": "geo-map/geo7b-26-02_asia_climate.png",
+    "image": "geo-map/geo7b-26-02_asia_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -3832,7 +3832,7 @@
       "亚洲·自然环境",
       "应用"
     ],
-    "image": "geo-map/geo7b-26-03_asia_rivers.png",
+    "image": "geo-map/geo7b-26-03_asia_rivers.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -4257,7 +4257,7 @@
       "亚洲·人文环境",
       "应用"
     ],
-    "image": "geo-map/geo7b-27-01_asia_pop.png",
+    "image": "geo-map/geo7b-27-01_asia_pop.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -4280,7 +4280,7 @@
       "亚洲·人文环境",
       "分析"
     ],
-    "image": "geo-map/geo7b-27-02_asia_econ.png",
+    "image": "geo-map/geo7b-27-02_asia_econ.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -4303,7 +4303,7 @@
       "亚洲·人文环境",
       "应用"
     ],
-    "image": "geo-map/geo7b-27-03_asia_regions.png",
+    "image": "geo-map/geo7b-27-03_asia_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -4728,7 +4728,7 @@
       "日本",
       "应用"
     ],
-    "image": "geo-map/geo7b-28-01_japan_location.png",
+    "image": "geo-map/geo7b-28-01_japan_location.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -4751,7 +4751,7 @@
       "日本",
       "分析"
     ],
-    "image": "geo-map/q02_climate_oceanic.png",
+    "image": "geo-map/q02_climate_oceanic.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -4774,7 +4774,7 @@
       "日本",
       "应用"
     ],
-    "image": "geo-map/geo7b-28-03_japan_industry.png",
+    "image": "geo-map/geo7b-28-03_japan_industry.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -5199,7 +5199,7 @@
       "澳大利亚",
       "应用"
     ],
-    "image": "geo-map/geo7b-29-01_au_terrain.png",
+    "image": "geo-map/geo7b-29-01_au_terrain.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -5222,7 +5222,7 @@
       "澳大利亚",
       "应用"
     ],
-    "image": "geo-map/geo7b-29-02_au_sheep.png",
+    "image": "geo-map/geo7b-29-02_au_sheep.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -5245,7 +5245,7 @@
       "澳大利亚",
       "分析"
     ],
-    "image": "geo-map/q03_climate_savanna.png",
+    "image": "geo-map/q03_climate_savanna.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -5670,7 +5670,7 @@
       "极地地区",
       "应用"
     ],
-    "image": "geo-map/geo7b-30-01_polar_compare.png",
+    "image": "geo-map/geo7b-30-01_polar_compare.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -5693,7 +5693,7 @@
       "极地地区",
       "应用"
     ],
-    "image": "geo-map/geo7b-30-02_antarctic_stations.png",
+    "image": "geo-map/geo7b-30-02_antarctic_stations.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -5716,7 +5716,7 @@
       "极地地区",
       "分析"
     ],
-    "image": "geo-map/geo7b-30-03_polar_climate.png",
+    "image": "geo-map/geo7b-30-03_polar_climate.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },

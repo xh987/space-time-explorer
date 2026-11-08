@@ -1,5 +1,6 @@
 <script>
 import { initCloudSync } from './utils/cloudSync'
+import { preloadChapterConfig } from './utils/chapterConfigRuntime'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 // #endif
@@ -13,6 +14,8 @@ export default {
     // 首屏渲染后再预取「最近打开的册」，进关不等网络；失败静默，不影响启动
     prefetchLastBook()
     // #endif
+    // 关卡名/单元组为答题链路数据，启动后异步预取，首屏不依赖
+    preloadChapterConfig()
     // 确保首次启动时正确跳转到首页
     const pages = getCurrentPages()
     if (pages.length === 0) {

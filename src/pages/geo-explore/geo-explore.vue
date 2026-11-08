@@ -169,7 +169,7 @@
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
 import { geoExploreBooks, geoExploreTotalChapters } from '../../utils/geoExploreChapterData'
-import { geoChapterNotes } from '../../utils/geoChapterNotes'
+import { loadGeoChapterNotes } from '../../utils/geoChapterNotes'
 import { geoHotspotMaps, getMapCoverage } from '../../utils/geoHotspotData'
 import { getImageUrl, getUnlockedChapters } from '../../utils/questionConfig'
 import NavBar from '../../components/NavBar.vue'
@@ -248,12 +248,16 @@ const switchBook = (key) => {
   expandedChapter.value = null
 }
 
-const toggleChapter = (chapter) => {
+const chapterNotes = ref({})
+
+const toggleChapter = async (chapter) => {
   expandedChapter.value = expandedChapter.value === chapter.chapterTag ? null : chapter.chapterTag
+  if (!expandedChapter.value) return
+  chapterNotes.value = await loadGeoChapterNotes()
 }
 
-// 课节点导读：内容与题 id 均来自独立数据文件
-const getChapterNote = (chapter) => geoChapterNotes[chapter.chapterTag] || null
+// 课节点导读：内容与题 id 均来自独立数据文件，展开时按需加载
+const getChapterNote = (chapter) => chapterNotes.value[chapter.chapterTag] || null
 
 const previewImage = ref('')
 

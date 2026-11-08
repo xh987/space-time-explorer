@@ -122,7 +122,7 @@
     <!-- 加载中或事件不存在 -->
     <view v-else class="empty-state">
       <text class="empty-icon">📭</text>
-      <text class="empty-text">事件不存在或已删除</text>
+      <text class="empty-text">{{ loading ? '事件加载中…' : '事件不存在或已删除' }}</text>
       <view class="back-btn default" @tap="goBack">
         <text class="btn-text">返回</text>
       </view>
@@ -131,25 +131,30 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
-import { getEventById } from '../../utils/timelineData'
+import { loadEventById } from '../../utils/timelineBookData'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const eventId = ref('')
+const event = ref(null)
+const loading = ref(false)
 
-// 获取事件数据
-const event = computed(() => {
-  if (!eventId.value) return null
-  return getEventById(eventId.value)
-})
+// 事件详情已外置：按 id 前缀加载所属册，再取单条
+const loadEvent = async () => {
+  if (!eventId.value) return
+  loading.value = true
+  event.value = await loadEventById(eventId.value)
+  loading.value = false
+}
 
 // 页面加载时获取参数
 onLoad((options) => {
   eventId.value = options?.id || ''
+  loadEvent()
 })
 
 // 颜色加深函数

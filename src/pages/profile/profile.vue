@@ -380,7 +380,7 @@
           </view>
           <view class="companion-hero-wrap">
             <image class="companion-hero" :src="companionHeroSrc" mode="aspectFit" />
-            <text v-if="wornOutfitName" class="companion-hero-tag">当前装扮 · {{ wornOutfitName }}</text>
+            <text v-if="wornOutfitName" class="companion-hero-tag">当前形象 · {{ wornOutfitName }}</text>
           </view>
           <view class="companion-bars">
             <view class="companion-bar-row">
@@ -465,6 +465,30 @@
           <view class="companion-section">
             <view class="companion-section-head">
               <view class="companion-section-label">
+                <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
+                <text class="companion-section-title">伙伴角色</text>
+              </view>
+              <text class="companion-section-sub">直购解锁 · 与装扮二选一</text>
+            </view>
+            <view class="companion-outfits">
+              <view
+                v-for="item in companionCharacters"
+                :key="item.id"
+                class="companion-outfit"
+                :class="{ locked: !item.owned, active: item.wearing }"
+                @tap="pickCharacter(item)"
+              >
+                <image class="companion-outfit-img" :src="characterImage(item.image)" mode="aspectFit" />
+                <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
+                <text class="companion-outfit-name">{{ item.name }}</text>
+                <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中' : '点击穿戴') : item.price + ' 金币' }}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="companion-section">
+            <view class="companion-section-head">
+              <view class="companion-section-label">
                 <image class="companion-section-icon" src="/static/companion/icon-passive.webp" mode="aspectFit" />
                 <text class="companion-section-title">被动 · 陪读专注</text>
               </view>
@@ -536,6 +560,7 @@ import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/
 import { ATLAS_TOTAL, countAtlasCollected } from '../../utils/knowledgeAtlas'
 import {
   OUTFIT_GROUPS,
+  COMPANION_CHARACTERS,
   OUTING_COSTS,
   LEVEL_THRESHOLDS,
   CARD_PACK_PRICE,
@@ -624,6 +649,12 @@ const companionOutfits = computed(() => OUTFIT_GROUPS.map((g) => ({
   ...g,
   owned: userStore.companionOutfits.owned.includes(g.outfitId)
 })))
+// 新增角色：与装扮共用 owned/wearing，佩戴槽唯一，后选覆盖先选
+const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
+  ...c,
+  owned: userStore.companionOutfits.owned.includes(c.id),
+  wearing: userStore.companionOutfits.wearing === c.id
+})))
 
 // 知识卡补充包：三态由数据派生（可买 / 余额不足 / 已集齐），点击交给 store 事务
 const packPrice = CARD_PACK_PRICE
@@ -696,13 +727,21 @@ const outingSubText = computed(() => {
 })
 const passiveActive = computed(() => passiveBonus(userStore) > 0)
 const outfitImage = (id) => `/static/companion/${id}.webp`
+const characterImage = (image) => `/static/companion/${image}.webp`
 const wornOutfitId = computed(() => userStore.companionOutfits.wearing || '')
 const wornOutfitName = computed(() => {
   const group = OUTFIT_GROUPS.find((g) => g.outfitId === wornOutfitId.value)
-  return group ? group.name : ''
+  if (group) return group.name
+  const character = COMPANION_CHARACTERS.find((c) => c.id === wornOutfitId.value)
+  return character ? character.name : ''
 })
-// 穿上装扮后立绘跟着换，能直接看出变化
-const companionHeroSrc = computed(() => (wornOutfitId.value ? outfitImage(wornOutfitId.value) : '/static/companion/guide-full.webp'))
+// 立绘只按唯一 wearing 取值：装扮走 outfit-N，角色走 guide-*，不会同时生效
+const companionHeroSrc = computed(() => {
+  const id = wornOutfitId.value
+  if (!id) return '/static/companion/guide-full.webp'
+  const character = COMPANION_CHARACTERS.find((c) => c.id === id)
+  return character ? characterImage(character.image) : outfitImage(id)
+})
 // 跨天结算只发生一次，打开弹层时把结果讲给用户
 const decayNotice = ref('')
 let pendingDecay = null
@@ -808,6 +847,24 @@ const wearOutfit = (item) => {
   }
   userStore.wearCompanionOutfit(item.outfitId)
   uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+}
+
+// 伙伴角色：未拥有先直购，已拥有则切换佩戴；与装扮共用同一槽位
+const pickCharacter = (item) => {
+  if (item.owned) {
+    if (item.wearing) return
+    userStore.wearCompanionOutfit(item.id)
+    uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+    return
+  }
+  if (userStore.coins < item.price) {
+    uni.showToast({ title: `金币不足 · 差 ${item.price - userStore.coins}`, icon: 'none' })
+    return
+  }
+  const result = userStore.buyCompanionCharacter(item.id)
+  if (result.ok && result.reason === 'buy') {
+    uni.showToast({ title: `已解锁 ${item.name}`, icon: 'none' })
+  }
 }
 
 // 错题按课次分组，供本课重练；同课次连续排列

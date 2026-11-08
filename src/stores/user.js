@@ -14,6 +14,7 @@ import {
   feedCompanion as feedCompanionState,
   outingCompanion as outingCompanionState,
   buyOutfit as buyOutfitState,
+  buyCharacter as buyCharacterState,
   buyCardPack as buyCardPackState,
   setWearing,
   unlockPassive
@@ -256,6 +257,12 @@ export const useUserStore = defineStore('user', {
     // 装扮直购：事务写穿，已拥有/余额不足不扣币，购买后立即穿上
     buyCompanionOutfit(outfitId) {
       const res = this._companionTx((payload) => buyOutfitState(payload, outfitId))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 角色立绘直购：事务写穿，已拥有只切换佩戴；与装扮共用一个 wearing 槽
+    buyCompanionCharacter(characterId) {
+      const res = this._companionTx((payload) => buyCharacterState(payload, characterId))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

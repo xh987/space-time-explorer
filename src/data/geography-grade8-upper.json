@@ -17,7 +17,7 @@
       "疆域",
       "应用"
     ],
-    "image": "geo-map/geo8a-41-01_seas.png",
+    "image": "geo-map/geo8a-41-01_seas.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "渤海"
@@ -40,7 +40,7 @@
       "疆域",
       "分析"
     ],
-    "image": "geo-map/geo8a-41-02_endpoints.png",
+    "image": "geo-map/geo8a-41-02_endpoints.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "②③"
@@ -485,7 +485,7 @@
       "人口",
       "应用"
     ],
-    "image": "geo-map/geo8a-42-01_population_growth.png",
+    "image": "geo-map/geo8a-42-01_population_growth.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "1500万"
@@ -508,7 +508,7 @@
       "人口",
       "分析"
     ],
-    "image": "geo-map/geo8a-42-02_density_bars.png",
+    "image": "geo-map/geo8a-42-02_density_bars.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "气候干旱，水源不足"
@@ -933,7 +933,7 @@
       "民族",
       "应用"
     ],
-    "image": "geo-map/geo8a-43-01_ethnic_regions.png",
+    "image": "geo-map/geo8a-43-01_ethnic_regions.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "壮族"
@@ -1338,7 +1338,7 @@
       "地形和地势",
       "应用"
     ],
-    "image": "geo-map/geo8a-44-01_steps.png",
+    "image": "geo-map/geo8a-44-01_steps.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "第一级阶梯"
@@ -1361,7 +1361,7 @@
       "地形和地势",
       "应用"
     ],
-    "image": "geo-map/geo8a-44-02_landform_bars.png",
+    "image": "geo-map/geo8a-44-02_landform_bars.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "山地"
@@ -1384,7 +1384,7 @@
       "地形和地势",
       "分析"
     ],
-    "image": "geo-map/geo8a-44-03_profile.png",
+    "image": "geo-map/geo8a-44-03_profile.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "4450米"
@@ -1809,7 +1809,7 @@
       "气候",
       "应用"
     ],
-    "image": "geo-map/geo8a-45-01_climate_bj.png",
+    "image": "geo-map/geo8a-45-01_climate_bj.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "7月"
@@ -1832,7 +1832,7 @@
       "气候",
       "分析"
     ],
-    "image": "geo-map/geo8a-45-02_climate_gz.png",
+    "image": "geo-map/geo8a-45-02_climate_gz.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "15℃"
@@ -1855,7 +1855,7 @@
       "气候",
       "应用"
     ],
-    "image": "geo-map/geo8a-45-03_precip_cities.png",
+    "image": "geo-map/geo8a-45-03_precip_cities.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "乌鲁木齐"
@@ -2280,7 +2280,7 @@
       "河流和湖泊",
       "应用"
     ],
-    "image": "geo-map/geo8a-46-01_inland_flow.png",
+    "image": "geo-map/geo8a-46-01_inland_flow.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "内流区"
@@ -2685,7 +2685,7 @@
       "土地资源",
       "应用"
     ],
-    "image": "geo-map/geo8a-47-01_land_use_pie.png",
+    "image": "geo-map/geo8a-47-01_land_use_pie.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "草地"
@@ -2708,7 +2708,7 @@
       "土地资源",
       "分析"
     ],
-    "image": "geo-map/geo8a-47-02_land_distribution.png",
+    "image": "geo-map/geo8a-47-02_land_distribution.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "耕地"
@@ -3093,7 +3093,7 @@
       "水资源",
       "应用"
     ],
-    "image": "geo-map/geo8a-48-01_water_land.png",
+    "image": "geo-map/geo8a-48-01_water_land.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "北方"
@@ -3116,7 +3116,7 @@
       "水资源",
       "应用"
     ],
-    "image": "geo-map/geo8a-48-02_season.png",
+    "image": "geo-map/geo8a-48-02_season.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "夏季"
@@ -3501,7 +3501,7 @@
       "矿产资源",
       "应用"
     ],
-    "image": "geo-map/geo8a-49-01_minerals.png",
+    "image": "geo-map/geo8a-49-01_minerals.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "大同煤矿"
@@ -3524,7 +3524,7 @@
       "矿产资源",
       "分析"
     ],
-    "image": "geo-map/geo8a-49-02_energy_stack.png",
+    "image": "geo-map/geo8a-49-02_energy_stack.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "煤炭"
@@ -3909,7 +3909,7 @@
       "海洋资源",
       "应用"
     ],
-    "image": "geo-map/geo8a-50-01_ocean_res.png",
+    "image": "geo-map/geo8a-50-01_ocean_res.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "海盐"
@@ -3932,7 +3932,7 @@
       "海洋资源",
       "分析"
     ],
-    "image": "geo-map/geo8a-50-02_industry_bars.png",
+    "image": "geo-map/geo8a-50-02_industry_bars.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "滨海旅游业"
@@ -3955,7 +3955,7 @@
       "海洋资源",
       "应用"
     ],
-    "image": "geo-map/geo8a-50-03_pollution_pie.png",
+    "image": "geo-map/geo8a-50-03_pollution_pie.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "陆源排污"
@@ -4320,7 +4320,7 @@
       "农业",
       "应用"
     ],
-    "image": "geo-map/geo8a-51-01_crops.png",
+    "image": "geo-map/geo8a-51-01_crops.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "小麦"
@@ -4343,7 +4343,7 @@
       "农业",
       "应用"
     ],
-    "image": "geo-map/geo8a-51-02_agri_bars.png",
+    "image": "geo-map/geo8a-51-02_agri_bars.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "种植业"
@@ -4728,7 +4728,7 @@
       "工业",
       "应用"
     ],
-    "image": "geo-map/geo8a-52-01_bases.png",
+    "image": "geo-map/geo8a-52-01_bases.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "辽中南工业基地"
@@ -4751,7 +4751,7 @@
       "工业",
       "分析"
     ],
-    "image": "geo-map/geo8a-52-02_growth.png",
+    "image": "geo-map/geo8a-52-02_growth.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "电子工业"
@@ -5136,7 +5136,7 @@
       "交通运输业",
       "应用"
     ],
-    "image": "geo-map/geo8a-53-01_railway.png",
+    "image": "geo-map/geo8a-53-01_railway.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "京广线"
@@ -5159,7 +5159,7 @@
       "交通运输业",
       "应用"
     ],
-    "image": "geo-map/geo8a-53-02_modes.png",
+    "image": "geo-map/geo8a-53-02_modes.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "公路"
@@ -5544,7 +5544,7 @@
       "自然灾害",
       "应用"
     ],
-    "image": "geo-map/geo8a-54-01_hazards.png",
+    "image": "geo-map/geo8a-54-01_hazards.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "地震灾害"
@@ -5567,7 +5567,7 @@
       "自然灾害",
       "分析"
     ],
-    "image": "geo-map/geo8a-54-02_loss.png",
+    "image": "geo-map/geo8a-54-02_loss.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "洪涝灾害"
@@ -5952,7 +5952,7 @@
       "环境保护",
       "应用"
     ],
-    "image": "geo-map/geo8a-55-01_air_quality.png",
+    "image": "geo-map/geo8a-55-01_air_quality.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
     "answerText": "上升"

@@ -12,7 +12,7 @@
       <!-- 占位元素，防止内容被导航栏遮挡 -->
       <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
-      <!-- 剧情引子：仅历史七上第 1 关，题目已加载但先显示卡片，可跳过 -->
+      <!-- 剧情引子：本课第 1 关展示，题目已加载但先显示卡片，可跳过 -->
       <view v-if="showStoryOpen" class="story-overlay">
         <view class="story-card">
           <text class="story-label">📖 剧情引子</text>
@@ -269,7 +269,7 @@ const gameMode = ref('random')
 const questionStartTime = ref(Date.now())
 const fillAnswer = ref('')
 
-// 剧情引子（仅历史七上第 1 关）：每次进入都显示，跳过只关闭卡片
+// 剧情引子（本课第 1 关）：每次进入都显示，跳过只关闭卡片
 const showStoryOpen = ref(false)
 const bossInjectCount = ref(0)
 const storyOpenText = ref('')
@@ -600,9 +600,11 @@ const nextQuestion = () => {
       clearInterval(timerInterval.value)
       timerInterval.value = null
     }
+    let levelResultStars = null
     if ((gameMode.value === 'level' || gameMode.value === 'speed') && levelId.value) {
       const total = questions.value.length
       const stars = resolveLevelStars(total)
+      levelResultStars = stars
       const chapterIds = getChapterLevelIds(levelId.value)
       const chapterWasCleared = isChapterClearedByStars(chapterIds)
       store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score)
@@ -624,7 +626,8 @@ const nextQuestion = () => {
       store.clearLevelSession(store.currentLevelId)
     }
     const params = []
-    if (challengeStars !== null) params.push('stars=' + challengeStars)
+    const starsForResult = challengeStars !== null ? challengeStars : levelResultStars
+    if (starsForResult !== null) params.push('stars=' + starsForResult)
     params.push('mode=' + gameMode.value)
     if (levelId.value) params.push('levelId=' + levelId.value)
     if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))

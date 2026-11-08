@@ -2934,7 +2934,7 @@
       "世界的气候",
       "读图"
     ],
-    "image": "geo-map/q01_climate_mediterranean.png",
+    "image": "geo-map/q01_climate_mediterranean.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -2957,7 +2957,7 @@
       "世界的气候",
       "读图"
     ],
-    "image": "geo-map/q04_climate_continental.png",
+    "image": "geo-map/q04_climate_continental.webp",
     "imageWidth": 1000,
     "imageHeight": 650
   },
@@ -3342,7 +3342,7 @@
       "地形图的判读",
       "读图"
     ],
-    "image": "geo-map/q05_contour_landform.png",
+    "image": "geo-map/q05_contour_landform.webp",
     "imageWidth": 944,
     "imageHeight": 755
   },
@@ -3365,7 +3365,7 @@
       "地形图的判读",
       "读图"
     ],
-    "image": "geo-map/q08_contour_climbing.png",
+    "image": "geo-map/q08_contour_climbing.webp",
     "imageWidth": 944,
     "imageHeight": 755
   },

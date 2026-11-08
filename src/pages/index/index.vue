@@ -182,8 +182,6 @@ import { buildChapterTag } from '../../utils/levelUtils'
 import { getDailyQuizState, DAILY_QUIZ_TOTAL, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
 import { dataManager } from '../../utils/dataManager'
 import { normalizeSprintBest, SPRINT_SUBJECT_COUNTS } from '../../utils/sprintQuiz'
-import { getUnlockProgress } from '../../utils/timelineData'
-import { getUnlockProgress as getGeoUnlockProgress } from '../../utils/geoExploreData'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
 import { useNavBar } from '../../composables/useNavBar'
 

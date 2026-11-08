@@ -2,7 +2,7 @@
  * 成就系统定义
  */
 
-import { getUnlockProgress } from './timelineData'
+import { getUnlockProgress } from './timelineMeta'
 import { countAtlasCollected } from './knowledgeAtlas'
 
 // 成就徽章列表

@@ -9,15 +9,16 @@
  * 开关打开后：
  * - 关卡组成：本课题目按难度升序稳定排序后再按原题量切分，第 1 关最易、第 3 关最难；
  * - 挑战入口：高档题优先，不足 4 题时用档 2 补齐到 4（不补档 1，不造 0 分题），入口不再隐藏；
- * - 星级：仍按未加权正确率判定，见下方独立的加权星级开关（默认关闭）。
+ * - 星级：按难度加权（档位权重 1/2/3/4）判定 2/3 星，通关门槛仍按未加权 50%。
  *
  * 运行时可用本地存储键 ste_difficulty_play 覆盖（'off' / 'on'），便于同一个包里对比实测。
  */
 
 export const DIFFICULTY_PLAY_ENABLED = true
 
-// 加权星级独立开关：默认关闭，保证 756 关星级与启用前完全一致
-export const DIFFICULTY_WEIGHTED_STARS_ENABLED = false
+// 加权星级独立开关：按难度权重（1/2/3/4）判定 2/3 星；
+// 已存星级在 completeLevel 中取 max（新星级, 旧星级），规则调整不会让老存档掉星
+export const DIFFICULTY_WEIGHTED_STARS_ENABLED = true
 
 // 仅作为运行时对比验证用的覆盖键，不写入 ste_game_data
 export const DIFFICULTY_PLAY_OVERRIDE_KEY = 'ste_difficulty_play'

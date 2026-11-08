@@ -15,7 +15,7 @@ const MAP_DEFINITIONS = [
     key: 'asia-regions',
     name: '亚洲地理分区',
     shortName: '亚洲分区',
-    image: 'geo-map/geo7b-27-03_asia_regions.png',
+    image: 'geo-map/geo7b-27-03_asia_regions.webp',
     desc: '六个地理分区，点分区看对应区域课',
     points: [
       ['北亚', 49.5, 23.6, 20],
@@ -30,7 +30,7 @@ const MAP_DEFINITIONS = [
     key: 'japan',
     name: '日本位置与领土组成',
     shortName: '日本位置',
-    image: 'geo-map/geo7b-28-01_japan_location.png',
+    image: 'geo-map/geo7b-28-01_japan_location.webp',
     desc: '四大岛、周边海域与板块位置',
     points: [
       ['北海道', 65.8, 26.5, 28],
@@ -48,7 +48,7 @@ const MAP_DEFINITIONS = [
     key: 'railway',
     name: '我国部分铁路干线',
     shortName: '铁路干线',
-    image: 'geo-map/geo8a-53-01_railway.png',
+    image: 'geo-map/geo8a-53-01_railway.webp',
     desc: '京广、京沪、陇海线主要枢纽',
     points: [
       ['北京', 69.0, 27.2, 65],
@@ -62,7 +62,7 @@ const MAP_DEFINITIONS = [
     key: 'antarctic',
     name: '南极地区科考站',
     shortName: '南极科考',
-    image: 'geo-map/geo7b-30-02_antarctic_stations.png',
+    image: 'geo-map/geo7b-30-02_antarctic_stations.webp',
     desc: '中山、泰山、昆仑、长城四站',
     points: [
       ['中山站', 42.7, 28.9, 30],
@@ -75,7 +75,7 @@ const MAP_DEFINITIONS = [
     key: 'china-regions',
     name: '我国四大地理区域',
     shortName: '四大区域',
-    image: 'geo-map/geo8b-61-01_regions.png',
+    image: 'geo-map/geo8b-61-01_regions.webp',
     desc: '北方、南方、西北、青藏四区',
     points: [
       ['西北地区', 33.5, 40.8, 70],
@@ -88,7 +88,7 @@ const MAP_DEFINITIONS = [
     key: 'northeast',
     name: '东北三省地形',
     shortName: '东北三省',
-    image: 'geo-map/geo8b-63-01_landforms.png',
+    image: 'geo-map/geo8b-63-01_landforms.webp',
     desc: '大兴安岭、小兴安岭、长白山与东北平原',
     points: [
       ['大兴安岭', 37.2, 43.0, 63],
