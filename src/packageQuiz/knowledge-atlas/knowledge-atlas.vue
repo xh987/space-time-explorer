@@ -138,7 +138,7 @@ const store = useGameStore()
 const ATLAS_MILESTONES = [
   { id: 'atlas_50', target: 50 },
   { id: 'atlas_150', target: 150 },
-  { id: 'atlas_247', target: 247 }
+  { id: 'atlas_247', target: 296 }
 ]
 
 // 已收录置顶：每组只渲染已收录卡，未收录折叠为一行计数

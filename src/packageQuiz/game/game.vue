@@ -421,7 +421,8 @@ const checkAnswer = () => {
   if (gameMode.value === 'wrong') {
     store.recordWrongReplayAnswer(isCorrect.value, timeSpent, question, userAns)
   } else if (gameMode.value === 'daily') {
-    store.recordDailyAnswer(isCorrect.value, timeSpent, question, userAns)
+    // 每日一题走主循环同一套答题函数：写入答题历史/统计/错题本，结算页才能正常发奖
+    store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
     saveDailyProgress(store.getTodayStr(), userStore.userId, currentIndex.value + 1, store.correctCount)
   } else if (gameMode.value === 'challenge') {
     // 挑战关独立口径：不进错题本、不计入用户累计答题统计
@@ -464,7 +465,8 @@ const checkFillAnswer = () => {
   if (gameMode.value === 'wrong') {
     store.recordWrongReplayAnswer(isCorrect.value, timeSpent, question, userAns)
   } else if (gameMode.value === 'daily') {
-    store.recordDailyAnswer(isCorrect.value, timeSpent, question, userAns)
+    // 每日一题走主循环同一套答题函数：写入答题历史/统计/错题本，结算页才能正常发奖
+    store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
     saveDailyProgress(store.getTodayStr(), userStore.userId, currentIndex.value + 1, store.correctCount)
   } else if (gameMode.value === 'challenge') {
     // 挑战关独立口径：不进错题本、不计入用户累计答题统计
@@ -542,12 +544,22 @@ const reportQuestionError = () => {
   })
 }
 
-// 每日一题连签奖励：只在连续天数“恰好等于”里程碑时发放，天然幂等，不新增存档字段
+// 每日一题连签奖励：里程碑按天发放；超过 14 天后不再归零，
+// 每满 7 天给一次大额奖励，其余每天给基础奖励，保证连签不断档。
 const DAILY_STREAK_COINS = { 3: 30, 7: 100, 14: 200 }
+const DAILY_STREAK_BONUS_COINS = 100
+const DAILY_STREAK_DAILY_COINS = 10
 const DAILY_STREAK_ACHIEVEMENTS = { 3: 'streak_3', 7: 'persistence' }
 
+function getDailyStreakCoins(streakDays) {
+  const days = Number(streakDays) || 0
+  if (DAILY_STREAK_COINS[days]) return DAILY_STREAK_COINS[days]
+  if (days > 14) return days % 7 === 0 ? DAILY_STREAK_BONUS_COINS : DAILY_STREAK_DAILY_COINS
+  return 0
+}
+
 function grantDailyStreakRewards(streakDays) {
-  const coins = DAILY_STREAK_COINS[streakDays] || 0
+  const coins = getDailyStreakCoins(streakDays)
   if (coins > 0) userStore.addCoins(coins)
   const achievementId = DAILY_STREAK_ACHIEVEMENTS[streakDays]
   if (achievementId && !store.achievements.includes(achievementId)) {
@@ -576,7 +588,7 @@ const nextQuestion = () => {
   if (actionInFlight.value) return
   actionInFlight.value = true
   if (isLastQuestion.value) {
-    // 每日一题：只记独立连签状态，不进结算、不写星级、不解锁
+    // 每日一题：独立连签状态照旧落盘，随后进入正常结算链路（金币/经验由结果页发放）
     if (gameMode.value === 'daily') {
       if (timerInterval.value) {
         clearInterval(timerInterval.value)
@@ -584,14 +596,14 @@ const nextQuestion = () => {
       }
       const dailyTotal = questions.value.length
       const dailyState = completeDailyQuiz(store.getTodayStr(), userStore.userId, dailyTotal, store.correctCount)
-      const dailyReward = grantDailyStreakRewards(dailyState.streakDays)
-      const content = '答对 ' + store.correctCount + '/' + dailyTotal + ' · 连续 ' + dailyState.streakDays + ' 天' + (dailyReward ? ' · ' + dailyReward : '')
-      uni.showModal({
-        title: '今日完成',
-        content,
-        showCancel: false,
-        confirmText: '回首页',
-        success: () => uni.navigateBack(),
+      grantDailyStreakRewards(dailyState.streakDays)
+      const dailyParams = []
+      dailyParams.push('mode=daily')
+      dailyParams.push('correct=' + store.correctCount)
+      dailyParams.push('total=' + dailyTotal)
+      dailyParams.push('score=' + store.score)
+      uni.redirectTo({
+        url: '/packageQuiz/result/result?' + dailyParams.join('&'),
         fail: () => uni.navigateBack()
       })
       return

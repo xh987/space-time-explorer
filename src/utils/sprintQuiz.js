@@ -53,15 +53,49 @@ function seededShuffle(list, seed) {
 
 /**
  * 五科按 7/3/2/2/1 抽题，再用日期固定整体题序；同一天多次调用结果一致。
+ * 传入的 pools 应为已学范围过滤后的池：某科没有已学章节时，
+ * 先按该科配比抽题，缺少的名额再从其余有题的学科补足，尽量保持 15 题总量。
  */
 export function buildSprintQuestions(pools, dateStr) {
   const date = String(dateStr || '')
-  const picked = []
-  for (const subject of Object.keys(SPRINT_SUBJECT_COUNTS)) {
-    const count = SPRINT_SUBJECT_COUNTS[subject]
+  const subjectOrder = Object.keys(SPRINT_SUBJECT_COUNTS)
+  const shuffled = {}
+  subjectOrder.forEach(subject => {
     const pool = Array.isArray(pools && pools[subject]) ? pools[subject] : []
-    picked.push(...seededShuffle(pool, date + '|' + subject).slice(0, count))
+    shuffled[subject] = seededShuffle(pool, date + '|' + subject)
+  })
+
+  const picked = []
+  const pickedIds = new Set()
+  const take = (subject) => {
+    while (shuffled[subject].length > 0) {
+      const q = shuffled[subject].shift()
+      if (!q) continue
+      if (q.id && pickedIds.has(q.id)) continue
+      if (q.id) pickedIds.add(q.id)
+      picked.push(q)
+      return true
+    }
+    return false
   }
+
+  // 第一轮：按固定配比优先抽取
+  subjectOrder.forEach(subject => {
+    const count = SPRINT_SUBJECT_COUNTS[subject]
+    for (let i = 0; i < count; i++) {
+      if (!take(subject)) break
+    }
+  })
+
+  // 第二轮：缺额从仍有题目的学科补足，避免已学范围较窄时题量骤减
+  while (picked.length < SPRINT_TOTAL) {
+    let moved = false
+    for (let i = 0; i < subjectOrder.length && picked.length < SPRINT_TOTAL; i++) {
+      if (take(subjectOrder[i])) moved = true
+    }
+    if (!moved) break
+  }
+
   return seededShuffle(picked, date + '|order')
 }
 

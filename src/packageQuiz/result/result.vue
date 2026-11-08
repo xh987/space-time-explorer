@@ -30,6 +30,7 @@
         </view>
       </view>
       <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
+      <text v-if="levelCoinRate < 1" class="companion-bonus">重打奖励按 20% 结算</text>
 
       <view class="card-preview">
         <text class="card-hint">📜 发现知识卡片</text>
@@ -176,6 +177,7 @@
           </view>
         </view>
         <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
+      <text v-if="levelCoinRate < 1" class="companion-bonus">重打奖励按 20% 结算</text>
       </view>
 
       <!-- 剧情收束：排在奖励之后，不占首屏 -->
@@ -240,7 +242,7 @@
       <!-- 操作按钮 -->
       <view class="action-buttons">
         <button class="btn-primary" @tap="onPrimaryAction">
-          {{ gameMode === 'level' ? (isLevelPassed ? '继续闯关' : '再来一次') : (gameMode === 'challenge' ? '再挑战一次' : '再玩一次') }}
+          {{ gameMode === 'level' ? (isLevelPassed ? '继续闯关' : '再来一次') : (gameMode === 'challenge' ? '再挑战一次' : (gameMode === 'daily' ? '返回首页' : '再玩一次')) }}
         </button>
         <button v-if="store.wrongQuestions.length > 0" class="btn-default" @tap="reviewWrong">
           错题重练
@@ -259,6 +261,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { passiveBonus } from '../../utils/companion'
+import { resolveLevelCoinRate } from '../../utils/levelReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
@@ -364,8 +367,28 @@ const knowledgeCard = computed(() => {
   return getKnowledgeCard(chapter.value)
 })
 
-const earnedExp = computed(() => 10 + safeCorrectCount.value * 10)
-const earnedCoins = computed(() => 5 + safeCorrectCount.value * 5)
+// 金币档位：首次通关或星级提升发全额，普通重打（含速通）按 20%
+const levelCoinRate = computed(() => resolveLevelCoinRate(store.lastLevelReward, gameMode.value, levelId.value))
+// 每日一题按题量折算，不与关卡 5+5×答对 同一口径：
+// 每题 2 经验 + 答对额外 5 经验，每题 1 金币 + 答对额外 2 金币
+// 10 题全错 = 20 经验 / 10 金币，全对 = 70 经验 / 30 金币
+const DAILY_PER_QUESTION_EXP = 2
+const DAILY_PER_CORRECT_EXP = 5
+const DAILY_PER_QUESTION_COINS = 1
+const DAILY_PER_CORRECT_COINS = 2
+const dailyTotalCount = computed(() => safeCorrectCount.value + safeWrongCount.value)
+const earnedExp = computed(() => {
+  if (gameMode.value === 'daily') {
+    return dailyTotalCount.value * DAILY_PER_QUESTION_EXP + safeCorrectCount.value * DAILY_PER_CORRECT_EXP
+  }
+  return 10 + safeCorrectCount.value * 10
+})
+const earnedCoins = computed(() => {
+  if (gameMode.value === 'daily') {
+    return dailyTotalCount.value * DAILY_PER_QUESTION_COINS + safeCorrectCount.value * DAILY_PER_CORRECT_COINS
+  }
+  return Math.round((5 + safeCorrectCount.value * 5) * levelCoinRate.value)
+})
 
 // 安全获取得分：优先使用 URL 参数，回退到 store
 const safeScore = computed(() => {
@@ -519,6 +542,11 @@ onLoad((options) => {
     const bonusRate = passiveBonus(userStore)
     companionBonus.value = bonusRate > 0 ? Math.round(earnedCoins.value * bonusRate) : 0
 
+    // 伙伴成长：每关 +5，每答对 +1（每日答题不额外算关卡）
+    const levelExp = (gameMode.value === 'level' || gameMode.value === 'speed') ? 5 : 0
+    const companionExpGain = levelExp + safeCorrectCount.value
+    if (companionExpGain > 0) userStore.gainCompanionExp(companionExpGain)
+
     store.addExp(earnedExp.value)
     store.addCoins(earnedCoins.value + companionBonus.value)
 
@@ -563,7 +591,7 @@ const updateGameStats = () => {
       store.lastCheckInDate = today
       if (!store.checkInDates) store.checkInDates = []
       if (!store.checkInDates.includes(today)) store.checkInDates.push(today)
-      if (store.streakDays >= 7) store.addCoins(100)
+      // 连签金币由 game.vue 的每日一题分支统一发放，这里只维护签到天数，避免重复发币
     }
   }
 
@@ -689,6 +717,11 @@ const retryLevel = () => {
 }
 
 const onPrimaryAction = () => {
+  // 每日一题当天只能完成一次，结算后直接回首页，不再进入「再玩一次」
+  if (gameMode.value === 'daily') {
+    goHome()
+    return
+  }
   if (gameMode.value === 'level' && !isLevelPassed.value) {
     retryLevel()
     return

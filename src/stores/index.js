@@ -49,6 +49,8 @@ export const useGameStore = defineStore('game', {
       maxCombo: 0,
       answers: [],
       currentLevelId: null,
+      // 本局通关奖励档位（仅内存，不落盘）：结果页据此区分首次通关与重打
+      lastLevelReward: null,
 
       // 持久化数据
       achievements: saved.achievements || [],
@@ -248,16 +250,19 @@ export const useGameStore = defineStore('game', {
       }
 
       // 保存答题记录
+      const answeredAt = Date.now()
       this.answers.push({
         question: question ? { ...question } : null,
         questionId: question ? question.id : null,
         userAnswer: userAnswer !== undefined ? userAnswer : null,
         isCorrect,
         timeSpent,
-        timestamp: Date.now()
+        timestamp: answeredAt
       })
 
       // 添加到答题历史
+      const replayLevelKey = (this.currentLevelId || '').replace('-speed', '')
+      const isReplayRun = !!replayLevelKey && !!(this.levelProgress[replayLevelKey] || {}).completed
       const historyEntry = {
         id: Date.now().toString(36) + '-' + Math.random().toString(36).substr(2, 9),
         questionId: question.id,
@@ -265,7 +270,9 @@ export const useGameStore = defineStore('game', {
         isCorrect,
         userAnswer: userAnswer !== undefined ? userAnswer : null,
         timeSpent,
-        timestamp: Date.now()
+        timestamp: answeredAt,
+        // 已通关关卡重打：答题不计入周常；老记录无此字段时按原逻辑统计
+        ...(isReplayRun ? { firstClear: false } : {})
       }
       this.answerHistory.unshift(historyEntry)
       if (this.answerHistory.length > MAX_ANSWER_HISTORY) {
@@ -380,17 +387,41 @@ export const useGameStore = defineStore('game', {
       }
 
       const existing = this.levelProgress[cleanLevelId] || {}
-      const newStars = Math.max(existing.stars || 0, stars)
+      const wasCompleted = !!existing.completed
+      const prevStars = Number(existing.stars) || 0
+      const newStars = Math.max(prevStars, stars)
       const newBestScore = Math.max(existing.bestScore || 0, score)
       // 通关标准：至少 1 星（正确率 ≥50%，与 calculateStars 一致）
       const passed = stars >= 1
+      const firstClear = passed && !wasCompleted
+      const starImproved = passed && stars > prevStars
 
+      // completedAt 只在首次通关时写入，重打不覆盖，周常以它作为首次通关时间
+      const completedAt = existing.completedAt || (firstClear ? Date.now() : undefined)
       this.levelProgress[cleanLevelId] = {
         ...existing,
         stars: newStars,
-        completed: existing.completed || passed,
+        completed: wasCompleted || passed,
         bestScore: newBestScore,
-        ...(passed ? { completedAt: Date.now() } : {})
+        ...(completedAt ? { completedAt } : {})
+      }
+
+      // 重打旧关：把本局答题历史标记为非首次通关，周常答题/答对不再重复推进
+      if (wasCompleted) {
+        const runKeys = new Set((this.answers || []).map((a) => `${a.questionId}|${a.timestamp}`))
+        this.answerHistory.forEach((h) => {
+          if (runKeys.has(`${h.questionId}|${h.timestamp}`)) h.firstClear = false
+        })
+      }
+
+      // 结算奖励档位：首次通关或星级提升发全额，其余重打按 20%
+      this.lastLevelReward = {
+        levelId: cleanLevelId,
+        passed,
+        firstClear,
+        starImproved,
+        stars: newStars,
+        at: Date.now()
       }
 
       // 本次结算后清空该关续答快照（含速通关带 -speed 的原始 key）：失败则下次从第 1 题重新开始

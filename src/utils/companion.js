@@ -32,9 +32,10 @@ export const OUTFIT_GROUPS = [
 ]
 
 // 新增角色立绘：复用 companionOutfits 的 owned/wearing，与装扮共用同一个佩戴槽
+// 480/520 高于装扮 120-200，佩戴后各提供 +5% 金币被动
 export const COMPANION_CHARACTERS = [
-  { id: 'char-sage', name: '学者', short: '学者立绘', price: 220, image: 'guide-sage' },
-  { id: 'char-scout', name: '侦察', short: '侦察立绘', price: 240, image: 'guide-scout' }
+  { id: 'char-sage', name: '学者', short: '学者立绘', price: 480, image: 'guide-sage', coinBonus: 0.05 },
+  { id: 'char-scout', name: '侦察', short: '侦察立绘', price: 520, image: 'guide-scout', coinBonus: 0.05 }
 ]
 
 function pad2(n) {
@@ -131,7 +132,9 @@ export function settleCompanion(user, todayKey) {
     mood.date = todayKey
   } else if (!rollback && todayKey > mood.date) {
     dayDiff = Math.max(0, diffDays(mood.date, todayKey) || 1)
-    decayed = DECAY_PER_DAY * Math.min(dayDiff, DECAY_MAX_DAYS)
+    // Lv4：每日心情衰减减少 5（20 → 15）
+    const decayPerDay = u.companionLevel >= 4 ? DECAY_PER_DAY - 5 : DECAY_PER_DAY
+    decayed = decayPerDay * Math.min(dayDiff, DECAY_MAX_DAYS)
     mood.value = Math.max(0, mood.value - decayed)
     mood.date = todayKey
     mood.feeds = 0
@@ -241,6 +244,21 @@ function addExp(u, amount) {
 }
 
 /**
+ * 答题成长：每关 +5、每答对 +1，由结果页按实际局结算一次。
+ * 只改 companionExp / companionLevel 两个已有字段。
+ */
+export function gainCompanionExp(user, amount) {
+  const u = normalizeCompanionFields(user)
+  const gain = Math.max(0, Math.round(Number(amount) || 0))
+  const beforeLevel = u.companionLevel
+  addExp(u, gain)
+  return {
+    data: u,
+    result: { ok: true, gain, levelUp: u.companionLevel > beforeLevel, level: u.companionLevel }
+  }
+}
+
+/**
  * 喂养：expectedSlot 是点击时 UI 看到的 feeds+1。
  * 事务内以 localStorage 当前值为准；若该槽已被其他标签占用，不扣币。
  */
@@ -301,7 +319,8 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   else u.companionExpedition.paidUsed += 1
 
   const mood = u.companionMood.value
-  const cardRate = mood < 40 ? 0.4 : 0.7
+  // Lv2：出游出卡率 +5%（心情低 0.40→0.45，正常 0.70→0.75）
+  const cardRate = Math.min(1, (mood < 40 ? 0.4 : 0.7) + (u.companionLevel >= 2 ? 0.05 : 0))
   const souvenirRate = mood < 40 ? 0.3 : 0.2
   const roll = rand()
   let outcome
@@ -445,11 +464,19 @@ export function buyCharacter(user, characterId) {
   }
 }
 
-export const CARD_PACK_PRICE = 90
+// 卡包 90 金币 / 3 张，单张 30；组内不足 3 张时只按实际张数收费
+export const CARD_PACK_SIZE = 3
+export const CARD_PACK_CARD_PRICE = 30
+export const CARD_PACK_PRICE = CARD_PACK_SIZE * CARD_PACK_CARD_PRICE
+
+export function cardPackPriceForCount(count) {
+  return Math.max(0, Math.min(CARD_PACK_SIZE, Number(count) || 0)) * CARD_PACK_CARD_PRICE
+}
 
 /**
  * 知识卡补充包：复用已有 companionCards.owned，不新增字段。
  * 校验顺序固定：分组存在 → 组已集齐 → 余额 → 选未拥有卡 → 扣费写 owned。
+ * 一次最多出 3 张互不重复的组内未拥有卡；尾包按实际张数计费。
  */
 export function buyCardPack(user, groupKey, rand = Math.random) {
   const u = normalizeCompanionFields(user)
@@ -463,13 +490,20 @@ export function buyCardPack(user, groupKey, rand = Math.random) {
   if (!unowned.length) {
     return { data: u, result: { ok: false, reason: 'complete', cost: CARD_PACK_PRICE } }
   }
-  if ((Number(u.coins) || 0) < CARD_PACK_PRICE) {
-    return { data: u, result: { ok: false, reason: 'poor', cost: CARD_PACK_PRICE } }
+  const takeCount = Math.min(CARD_PACK_SIZE, unowned.length)
+  const cost = cardPackPriceForCount(takeCount)
+  if ((Number(u.coins) || 0) < cost) {
+    return { data: u, result: { ok: false, reason: 'poor', cost } }
   }
-  const card = unowned[Math.floor(rand() * unowned.length)]
   const beforeUnlocked = unlockedOutfits(u)
-  u.coins = (Number(u.coins) || 0) - CARD_PACK_PRICE
-  u.companionCards.owned = owned.concat(card.id)
+  const picked = []
+  const pool = unowned.slice()
+  for (let i = 0; i < takeCount; i++) {
+    const idx = Math.min(pool.length - 1, Math.floor(rand() * pool.length))
+    picked.push(pool.splice(idx, 1)[0])
+  }
+  u.coins = (Number(u.coins) || 0) - cost
+  u.companionCards.owned = owned.concat(picked.map((c) => c.id))
   const afterUnlocked = unlockedOutfits(u)
   const newlyUnlockedOutfit = afterUnlocked.find((id) => !beforeUnlocked.includes(id)) || ''
   return {
@@ -477,10 +511,13 @@ export function buyCardPack(user, groupKey, rand = Math.random) {
     result: {
       ok: true,
       reason: 'buy',
-      cost: CARD_PACK_PRICE,
+      cost,
+      count: takeCount,
       group: groupKey,
-      cardId: card.id,
-      cardName: card.name,
+      cardId: picked[0].id,
+      cardName: picked[0].name,
+      cardIds: picked.map((c) => c.id),
+      cardNames: picked.map((c) => c.name),
       ownedCount: groupCards.filter((c) => u.companionCards.owned.includes(c.id)).length,
       totalCount: groupCards.length,
       newlyUnlockedOutfit
@@ -501,11 +538,27 @@ export function unlockPassive(user, hasComboMaster, todayKey) {
   return { data: u, result: { ok: true } }
 }
 
-export function passiveBonus(user) {
+/**
+ * 金币被动汇总（按来源各计一次，不重复）：
+ * - 陪读专注：Lv5 前 10%，Lv5 起 20%（需已解锁且心情 ≥60）
+ * - Lv3：+5%
+ * - 当前佩戴角色：+5%（只算佩戴的那一个）
+ * 上限 30%，避免未来来源叠加失控。
+ */
+export function companionCoinBonus(user) {
   const u = normalizeCompanionFields(user)
-  if (!u.companionPassive.unlocked) return 0
-  if (u.companionMood.value < 60) return 0
-  return 0.1
+  let percent = 0
+  if (u.companionPassive.unlocked && u.companionMood.value >= 60) {
+    percent = u.companionLevel >= 5 ? 20 : 10
+  }
+  if (u.companionLevel >= 3) percent += 5
+  const wornCharacter = COMPANION_CHARACTERS.find((c) => c.id === u.companionOutfits.wearing)
+  if (wornCharacter) percent += Math.round((wornCharacter.coinBonus || 0) * 100)
+  return Math.min(percent, 30) / 100
+}
+
+export function passiveBonus(user) {
+  return companionCoinBonus(user)
 }
 
 export function pickCompanionFields(user) {

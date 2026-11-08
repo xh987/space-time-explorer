@@ -1,14 +1,16 @@
 /**
  * 周常任务：按自然周（本地时区周一为界）派生进度，不新增统计字段。
- * 进度来源：answerHistory 的答题时间、levelProgress 的 completedAt / stars。
+ * 进度来源：answerHistory 的答题时间、levelProgress 的首次通关 completedAt / stars。
+ * 旧关重打：completedAt 只写一次；本局答题记录标记 firstClear=false，不重复推进周常。
  */
 import { getLocalDateKey } from './dailyQuiz'
 
+// 总计 300/周：45 + 65 + 90 + 100，难度越高占比越大
 export const WEEKLY_TASKS = [
-  { id: 'weekly_answer_30', title: '本周答题 30 道', desc: '任意模式累计作答', stat: 'answered', target: 30, reward: 30 },
-  { id: 'weekly_correct_20', title: '本周答对 20 道', desc: '任意模式累计答对', stat: 'correct', target: 20, reward: 40 },
-  { id: 'weekly_level_3', title: '本周通关 3 关', desc: '任意关卡达到通关标准', stat: 'levels', target: 3, reward: 50 },
-  { id: 'weekly_star_6', title: '本周累计 6 星', desc: '本周通关关卡星数合计', stat: 'stars', target: 6, reward: 60 }
+  { id: 'weekly_answer_30', title: '本周答题 30 道', desc: '任意模式累计作答', stat: 'answered', target: 30, reward: 45 },
+  { id: 'weekly_correct_20', title: '本周答对 20 道', desc: '任意模式累计答对', stat: 'correct', target: 20, reward: 65 },
+  { id: 'weekly_level_3', title: '本周通关 3 关', desc: '任意关卡达到通关标准', stat: 'levels', target: 3, reward: 90 },
+  { id: 'weekly_star_6', title: '本周累计 6 星', desc: '本周通关关卡星数合计', stat: 'stars', target: 6, reward: 100 }
 ]
 
 // 周一起算；用本地年月日构造，避免 UTC 偏移把周一算成周日
@@ -41,7 +43,7 @@ export function formatWeekRange(bounds) {
 export function getWeeklyStats(store, now = new Date()) {
   const bounds = getWeekBounds(now)
   const answers = (store.answerHistory || []).filter(
-    (a) => a && typeof a.timestamp === 'number' && a.timestamp >= bounds.start && a.timestamp < bounds.end
+    (a) => a && a.firstClear !== false && typeof a.timestamp === 'number' && a.timestamp >= bounds.start && a.timestamp < bounds.end
   )
   const levels = Object.values(store.levelProgress || {}).filter(
     (p) => p && p.completed && typeof p.completedAt === 'number' && p.completedAt >= bounds.start && p.completedAt < bounds.end

@@ -16,6 +16,7 @@ import {
   buyOutfit as buyOutfitState,
   buyCharacter as buyCharacterState,
   buyCardPack as buyCardPackState,
+  gainCompanionExp as gainCompanionExpState,
   setWearing,
   unlockPassive
 } from '../utils/companion'
@@ -269,6 +270,12 @@ export const useUserStore = defineStore('user', {
     // 知识卡补充包：事务写穿，必得组内一张未拥有卡；组满或余额不足不扣币
     buyCardPack(groupKey) {
       const res = this._companionTx((payload) => buyCardPackState(payload, groupKey))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 答题成长：每关 +5、每答对 +1，结果页结算一次
+    gainCompanionExp(amount) {
+      const res = this._companionTx((payload) => gainCompanionExpState(payload, amount))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

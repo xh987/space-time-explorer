@@ -208,7 +208,7 @@ export const achievements = [
     description: '图鉴收录全部课程',
     icon: '🌐',
     rarity: 'legendary',
-    condition: (stats) => (stats.atlasCollected || 0) >= 247
+    condition: (stats) => (stats.atlasCollected || 0) >= 296
   }
 ]
 
@@ -365,8 +365,8 @@ export function getAchievementProgress(achievementId, stats = {}) {
       target = 150
       break
     case 'atlas_247':
-      current = Math.min(stats.atlasCollected || 0, 247)
-      target = 247
+      current = Math.min(stats.atlasCollected || 0, 296)
+      target = 296
       break
     default:
       current = 0

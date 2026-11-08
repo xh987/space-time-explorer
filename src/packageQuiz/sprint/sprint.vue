@@ -108,6 +108,8 @@ import {
 } from '../../utils/sprintQuiz'
 import { loadQuestionsBySubject } from '../quizKit/questionLoader'
 import { isSubjectVisible } from '../../utils/subjectVisibility'
+import { buildScopedPools } from '../../utils/learnedScope'
+import { calculateStats, checkAchievements } from '../../utils/achievements'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -197,6 +199,11 @@ function submit(answerIndex) {
   const isCorrect = answerIndex !== null && answerIndex === correctIndex.value
   selectedIndex.value = answerIndex === null ? -2 : answerIndex
   feedback.value = isCorrect ? 'correct' : 'wrong'
+  // 接回主循环同一套答题函数：写入 answerHistory（周常/成就）与错题本、用户累计统计
+  const userAnswer = answerIndex === null
+    ? null
+    : (q.type === 'judge' ? answerIndex === 0 : answerIndex)
+  store.answerQuestion(isCorrect, elapsed, q, userAnswer)
   if (isCorrect) {
     correctCount.value += 1
     combo.value += 1
@@ -223,6 +230,17 @@ function finish() {
   state.value = 'result'
   if (savedOnce) return
   savedOnce = true
+  // 与结果页同一套成就检查：15 题已写入 answerHistory，这里补一次解锁判定
+  try {
+    const stats = calculateStats(store)
+    const unlocked = checkAchievements(store.achievements, stats)
+    if (unlocked.length > 0) {
+      unlocked.forEach(ach => {
+        if (!store.achievements.includes(ach.id)) store.achievements.push(ach.id)
+      })
+      store.saveToStorage()
+    }
+  } catch (e) {}
   try {
     const saved = dataManager.loadGame() || {}
     const prev = normalizeSprintBest(saved.sprintBest)
@@ -255,11 +273,15 @@ async function load() {
       const list = await loadQuestionsBySubject(id)
       pools[id] = (Array.isArray(list) ? list : []).map(q => ({ ...q, __subject: id }))
     }))
-    const list = buildSprintQuestions(pools, store.getTodayStr())
+    // 与每日一题同一套已学范围口径：只抽已学章节；范围为空由 learnedScope 兜底
+    const scoped = buildScopedPools(store, pools)
+    const list = buildSprintQuestions(scoped.pools, store.getTodayStr())
     if (list.length === 0) {
       state.value = 'error'
       return
     }
+    // 清掉上一轮会话计数，15 题逐题写入主循环统计
+    store.resetGame()
     questions.value = list
     index.value = 0
     combo.value = 0

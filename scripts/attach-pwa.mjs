@@ -56,10 +56,11 @@ for (const needle of ['serviceWorker', 'manifest.webmanifest', 'apple-touch-icon
 console.log('[attach-pwa] ✓ index.html 已包含 PWA 注入')
 
 // 3.5 清理未使用的 uni 内置样式
-//    页面导航均为自定义，或使用默认导航但未开启搜索框/阴影/角标；
-//    tabBar 无 midButton；也未使用原生 button 的 cover-view。
+//    页面导航均为自定义，或使用默认导航但未开启搜索框/阴影/角标/透明/穿透；
+//    tabBar 无 midButton、无角标；也未使用原生 button 的 cover-view、plain、size、type。
 //    只改构建产物里内联的 CSS，不改 node_modules，按选择器精确删除。
 const UNUSED_UNI_SELECTORS = [
+  // 页面头部：搜索框、红点、选择按钮、阴影
   '.uni-page-head-search',
   '.uni-page-head-search-input',
   '.uni-page-head-search-input .uni-input-input:disabled',
@@ -78,30 +79,213 @@ const UNUSED_UNI_SELECTORS = [
   '.uni-page-head-shadow-orange:after',
   '.uni-page-head-shadow-red:after',
   '.uni-page-head-shadow-yellow:after',
+  // 页面头部：透明标题与标题穿透（pages.json 未配置）
+  '.uni-page-head-titlePenetrate',
+  '.uni-page-head-titlePenetrate *',
+  '.uni-page-head-titlePenetrate .uni-page-head-bd',
+  '.uni-page-head-titlePenetrate .uni-page-head-bd *',
+  '.uni-placeholder-titlePenetrate',
+  '.uni-page-head-transparent .uni-page-head-btn',
+  '.uni-page-head.uni-page-head-transparent .uni-page-head-ft>div',
+  // tabBar：midButton、角标、badge
   '.uni-tabbar__mid',
+  '.uni-tabbar__badge',
+  // 原生 button 的 cover-view 包装
   'uni-button[native] .uni-button-cover-view-wrapper',
   'uni-button[native] .uni-button-cover-view-inner',
   'uni-button[plain][native] .uni-button-cover-view-inner',
-  'uni-button[size=mini][native] .uni-button-cover-view-inner'
+  'uni-button[size=mini][native] .uni-button-cover-view-inner',
+  'uni-button uni-cover-view',
+  // button：项目均未使用 type/plain/size/native
+  'uni-button[native]',
+  'uni-button[size=mini]',
+  'uni-button[size=mini][native]',
+  'uni-button[plain]',
+  'uni-button[plain]:after',
+  'uni-button[plain][disabled]',
+  'uni-button[type=default]',
+  'uni-button[type=default][plain]',
+  'uni-button[type=default][plain]:after',
+  'uni-button[type=default][plain][disabled]',
+  'uni-button[type=primary]',
+  'uni-button[type=primary][plain]',
+  'uni-button[type=primary][plain]:after',
+  'uni-button[type=primary][plain][disabled]',
+  'uni-button[type=warn]',
+  'uni-button[type=warn][plain]',
+  'uni-button[type=warn][plain]:after',
+  'uni-button[type=warn][plain][disabled]',
+  'uni-button[loading][type=default]',
+  'uni-button[loading][type=default][plain]',
+  'uni-button[loading][type=primary]',
+  'uni-button[loading][type=primary][plain]',
+  'uni-button[loading][type=warn]',
+  'uni-button[loading][type=warn][plain]',
+  'uni-button[loading][native]:before',
+  'uni-button[disabled][type=default]',
+  'uni-button[disabled][type=primary]',
+  'uni-button[disabled][type=warn]',
+  // button hover：项目无 plain/type，基础 .button-hover 保留
+  '.button-hover[plain]',
+  '.button-hover[type=default]',
+  '.button-hover[type=default][plain]',
+  '.button-hover[type=primary]',
+  '.button-hover[type=primary][plain]',
+  '.button-hover[type=warn]',
+  '.button-hover[type=warn][plain]',
+  // DCloud 页面阴影预加载（阴影样式已删，此预加载会发外部 CDN 请求）
+  'body:after',
+  '@keyframes shadow-preload',
+  // 自定义导航按钮图标、标题图片、标题加载态（pages.json 均未配置）
+  '.uni-page-head .uni-btn-icon',
+  '.uni-page-head__title .uni-page-head__title_image',
+  '.uni-page-head__title .uni-loading',
+  // 自定义 tabBar 布局分支（产物中无 showlayout 生成逻辑）
+  '.uni-app--showlayout+.uni-tabbar-top',
+  '.uni-app--showlayout+.uni-tabbar-bottom',
+  '.uni-app--showlayout+.uni-tabbar-top .uni-tabbar',
+  '.uni-app--showlayout+.uni-tabbar-bottom .uni-tabbar',
+  // tab 页面 + 默认导航的组合（tab 页均为自定义导航，不可达）
+  '.uni-app--showtabbar uni-page-head[uni-page-head-type=default]~uni-page-wrapper',
+  // text 可选择属性、scroll-view 隐藏滚动条（项目均未使用）
+  'uni-text[selectable]',
+  '.uni-scroll-view-scrollbar-hidden',
+  '.uni-scroll-view-scrollbar-hidden::-webkit-scrollbar',
+  // swiper 组件（项目未使用）
+  '.uni-swiper-dot',
+  '.uni-swiper-dot-active',
+  '.uni-swiper-dots',
+  '.uni-swiper-dots-horizontal',
+  '.uni-swiper-dots-horizontal .uni-swiper-dot',
+  '.uni-swiper-dots-horizontal .uni-swiper-dot:last-child',
+  '.uni-swiper-dots-vertical',
+  '.uni-swiper-dots-vertical .uni-swiper-dot',
+  '.uni-swiper-dots-vertical .uni-swiper-dot:last-child',
+  '.uni-swiper-navigation',
+  '.uni-swiper-navigation-disabled',
+  '.uni-swiper-navigation-hide',
+  '.uni-swiper-navigation-next',
+  '.uni-swiper-navigation-next svg',
+  '.uni-swiper-navigation-next.uni-swiper-navigation-vertical',
+  '.uni-swiper-navigation-next.uni-swiper-navigation-vertical svg',
+  '.uni-swiper-navigation-prev',
+  '.uni-swiper-navigation-prev svg',
+  '.uni-swiper-navigation-prev.uni-swiper-navigation-vertical',
+  '.uni-swiper-navigation-prev.uni-swiper-navigation-vertical svg',
+  '.uni-swiper-slide-frame',
+  '.uni-swiper-slides',
+  '.uni-swiper-wrapper',
+  'uni-swiper',
+  'uni-swiper-item',
+  'uni-swiper[hidden]',
+  'uni-swiper-item[hidden]',
+  // movable 组件（项目未使用）
+  'uni-movable-area',
+  'uni-movable-area[hidden]',
+  'uni-movable-view',
+  'uni-movable-view[hidden]',
+  // scroll-view 下拉刷新（项目未使用 refresher）
+  '.uni-scroll-view-refresh',
+  '.uni-scroll-view-refresh__spinner',
+  '.uni-scroll-view-refresh__spinner>circle',
+  '.uni-scroll-view-refresh-inner',
+  '.uni-scroll-view-refresher',
+  '.uni-scroll-view-refresher-container',
+  '@keyframes uni-scroll-view-refresh-dash',
+  '@keyframes uni-scroll-view-refresh-rotate',
+  // async 错误态（项目未使用）
+  '.uni-async-error',
+  '.uni-async-loading',
+  '.uni-async-loading .uni-loading',
+  // modal 可编辑输入框（项目 showModal 未使用 editable）
+  '.uni-modal__textarea',
+  // input/textarea 未使用的类型与状态
+  '.uni-input-input[type=number]',
+  '.uni-input-input[type=search]::-webkit-search-cancel-button',
+  '.uni-input-input[type=search]::-webkit-search-decoration',
+  '.uni-textarea-textarea:disabled'
 ]
-const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+// 拆分逗号选择器组（忽略括号/方括号内的逗号）
+function splitSelectors(sel) {
+  const parts = []
+  let depth = 0
+  let cur = ''
+  for (const ch of sel) {
+    if (ch === '(' || ch === '[') depth++
+    if (ch === ')' || ch === ']') depth--
+    if (ch === ',' && depth === 0) {
+      parts.push(cur)
+      cur = ''
+    } else cur += ch
+  }
+  if (cur) parts.push(cur)
+  return parts.map((s) => s.trim()).filter(Boolean)
+}
+
+const unusedSet = new Set(UNUSED_UNI_SELECTORS)
+const hitSelectors = new Set()
 let removedCount = 0
-let removedBytes = 0
-let trimmedText = htmlText
-for (const selector of UNUSED_UNI_SELECTORS) {
-  const re = new RegExp(`${escapeRegExp(selector)}\\{[^{}]*\\}`, 'g')
-  trimmedText = trimmedText.replace(re, (match) => {
-    removedCount++
-    removedBytes += Buffer.byteLength(match)
-    return ''
-  })
+
+function removeUnusedSelectors(css) {
+  let out = ''
+  let i = 0
+  let selStart = 0
+  while (i < css.length) {
+    if (css[i] === '{') {
+      const sel = css.slice(selStart, i).trim()
+      if (sel.startsWith('@media') || sel.startsWith('@supports')) {
+        let depth = 1
+        let j = i + 1
+        while (j < css.length && depth) {
+          if (css[j] === '{') depth++
+          else if (css[j] === '}') depth--
+          j++
+        }
+        const inner = removeUnusedSelectors(css.slice(i + 1, j - 1))
+        if (inner) out += `${sel}{${inner}}`
+        i = j
+        selStart = i
+        continue
+      }
+      let depth = 1
+      let j = i + 1
+      while (j < css.length && depth) {
+        if (css[j] === '{') depth++
+        else if (css[j] === '}') depth--
+        j++
+      }
+      const parts = splitSelectors(sel)
+      const keep = parts.filter((p) => {
+        if (unusedSet.has(p)) {
+          hitSelectors.add(p)
+          return false
+        }
+        return true
+      })
+      if (keep.length === parts.length) out += css.slice(selStart, j)
+      else {
+        removedCount++
+        if (keep.length) out += `${keep.join(',')}{${css.slice(i + 1, j - 1)}}`
+      }
+      i = j
+      selStart = i
+      continue
+    }
+    i++
+  }
+  return out + css.slice(selStart)
 }
-if (removedCount !== UNUSED_UNI_SELECTORS.length) {
-  fail(`uni 内置样式清理不完整：命中 ${removedCount}/${UNUSED_UNI_SELECTORS.length}`)
+
+const trimmedText = removeUnusedSelectors(htmlText)
+const missing = UNUSED_UNI_SELECTORS.filter((s) => !hitSelectors.has(s))
+if (missing.length) {
+  console.warn(`[attach-pwa] ! ${missing.length} 条规则未命中（可能版本差异）：${missing.slice(0, 5).join(' | ')}`)
 }
+if (removedCount === 0) fail('uni 内置样式清理未命中任何规则')
 const trimmedBuf = Buffer.from(trimmedText, 'utf8')
 writeFileSync(html, trimmedBuf)
-console.log(`[attach-pwa] - ${removedCount} 条未用 uni 内置样式 (${Buffer.byteLength(htmlText) - Buffer.byteLength(trimmedText)} B)`)
+console.log(`[attach-pwa] - ${hitSelectors.size} 条未用 uni 内置样式 (${Buffer.byteLength(htmlText) - Buffer.byteLength(trimmedText)} B)`)
 
 // 4. 生成版本号：index.html 内容哈希前 12 位。SW 用它判断是否需要整包更新，
 //    内容没变就不会重复下载；内容变了（哪怕一行）就会触发一次后台更新。

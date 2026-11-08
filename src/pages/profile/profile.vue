@@ -134,7 +134,7 @@
       <view class="shop-divider"></view>
       <view class="shop-sub-row">
         <text class="shop-sub-title">知识卡补充包 · 必得未拥有</text>
-        <text class="shop-sub-note">{{ packPrice }} 金币 / 包</text>
+        <text class="shop-sub-note">{{ packPrice }} 金币 / {{ packSize }} 张</text>
       </view>
       <view v-for="item in packItems" :key="item.key" class="shop-item">
         <text class="shop-icon">{{ item.icon }}</text>
@@ -143,10 +143,10 @@
           <text class="shop-desc">已收集 {{ item.owned }}/{{ item.total }}{{ item.complete ? ' · 已集齐' : '' }}</text>
         </view>
         <view class="shop-btn" :class="{ disabled: item.complete || item.poor }" @tap="buyCardPack(item)">
-          <text class="shop-btn-text">{{ item.complete ? '已集齐' : item.poor ? '金币不足' : packPrice + ' 金币' }}</text>
+          <text class="shop-btn-text">{{ item.complete ? '已集齐' : item.poor ? '金币不足' : item.price + ' 金币' }}</text>
         </view>
       </view>
-      <text class="shop-tip">每包必得本组一张未拥有卡，组内集齐后停售</text>
+      <text class="shop-tip">每包必得本组最多 3 张未拥有卡，组内集齐后停售</text>
     </view>
 
     <!-- 答题设置 -->
@@ -481,7 +481,7 @@
                 <image class="companion-outfit-img" :src="characterImage(item.image)" mode="aspectFit" />
                 <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
                 <text class="companion-outfit-name">{{ item.name }}</text>
-                <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中' : '点击穿戴') : item.price + ' 金币' }}</text>
+                <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中 · 金币+5%' : '点击穿戴 · 金币+5%') : item.price + ' 金币 · 金币+5%' }}</text>
               </view>
             </view>
           </view>
@@ -494,7 +494,8 @@
               </view>
               <text class="companion-section-sub">{{ passiveActive ? '生效中' : (userStore.companionPassive.unlocked ? '心情不足' : '未解锁') }}</text>
             </view>
-            <text class="companion-passive">解锁徽章「连击大师」后，心情 ≥60 时每局答题金币 +10%。不影响星级与正确率。</text>
+            <text class="companion-passive">徽章「连击大师」+ 心情 ≥60：金币 +10%，Lv5 提升至 +20%；Lv3 +5%，佩戴角色 +5%，当前合计 +{{ coinBonusPercent }}%。</text>
+            <text class="companion-passive">Lv2 出游出卡率 +5% · Lv4 心情日衰减 20→15 · 每关 +5、每答对 +1 伙伴经验。</text>
           </view>
 
           <view v-if="userStore.companionExpedition.last" class="companion-last">
@@ -564,6 +565,8 @@ import {
   OUTING_COSTS,
   LEVEL_THRESHOLDS,
   CARD_PACK_PRICE,
+  CARD_PACK_SIZE,
+  cardPackPriceForCount,
   groupProgress,
   getCardPool,
   moodLabel,
@@ -607,10 +610,18 @@ const shopItems = COIN_BADGES
 const activeBadgeItem = computed(() => COIN_BADGES.find((b) => b.id === userStore.activeBadge) || null)
 const isOwned = (id) => userStore.ownedBadges.includes(id)
 
+const poorToast = (price) => {
+  uni.showToast({ title: `金币不足 · 差 ${price - userStore.coins}`, icon: 'none' })
+}
+
 const buy = (item) => {
-  if (userStore.coins < item.price) return
+  if (userStore.coins < item.price) {
+    poorToast(item.price)
+    return
+  }
   const result = userStore.buyBadge(item.id)
   if (result === 'ok') uni.showToast({ title: `已获得 ${item.name}`, icon: 'none' })
+  if (result === 'poor') poorToast(item.price)
 }
 
 const equip = (id) => {
@@ -619,11 +630,15 @@ const equip = (id) => {
 
 // 伙伴装扮直购：事务内判重扣费，买完直接穿上
 const buyOutfit = (item) => {
-  if (userStore.coins < item.price) return
+  if (userStore.coins < item.price) {
+    poorToast(item.price)
+    return
+  }
   const result = userStore.buyCompanionOutfit(item.outfitId)
   if (result.ok && result.reason === 'buy') {
     uni.showToast({ title: `已解锁 ${item.name}`, icon: 'none' })
   }
+  if (result.reason === 'poor') poorToast(item.price)
 }
 
 // ==================== 学习伙伴 ====================
@@ -658,6 +673,7 @@ const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
 
 // 知识卡补充包：三态由数据派生（可买 / 余额不足 / 已集齐），点击交给 store 事务
 const packPrice = CARD_PACK_PRICE
+const packSize = CARD_PACK_SIZE
 const PACK_ICONS = {
   'history:upper': '📜',
   'history:lower': '🧭',
@@ -666,6 +682,8 @@ const PACK_ICONS = {
 }
 const packItems = computed(() => OUTFIT_GROUPS.map((g) => {
   const item = companionGroupState.value[g.key] || { owned: 0, total: 0 }
+  const remaining = Math.max(0, item.total - item.owned)
+  const price = cardPackPriceForCount(remaining)
   return {
     key: g.key,
     icon: PACK_ICONS[g.key] || '🎁',
@@ -673,19 +691,27 @@ const packItems = computed(() => OUTFIT_GROUPS.map((g) => {
     short: g.short,
     owned: item.owned,
     total: item.total,
-    complete: item.total > 0 && item.owned >= item.total,
-    poor: userStore.coins < CARD_PACK_PRICE
+    remaining,
+    price,
+    complete: item.total > 0 && remaining === 0,
+    poor: userStore.coins < price
   }
 }))
 const buyCardPack = (item) => {
-  if (item.complete || item.poor) return
+  if (item.complete) return
+  if (item.poor) {
+    poorToast(item.price)
+    return
+  }
   const result = userStore.buyCardPack(item.key)
   if (result.ok) {
+    const got = result.cardNames.join('、')
     const title = result.newlyUnlockedOutfit
-      ? `获得「${result.cardName}」，解锁装扮`
-      : `获得「${result.cardName}」 ${result.ownedCount}/${result.totalCount}`
+      ? `获得「${got}」，解锁装扮`
+      : `获得「${got}」 ${result.ownedCount}/${result.totalCount}`
     uni.showToast({ title, icon: 'none' })
   }
+  if (result.reason === 'poor') poorToast(item.price)
 }
 const companionOwnedCount = computed(() => userStore.companionCards.owned.length)
 const companionCardTotal = getCardPool().length
@@ -725,7 +751,8 @@ const outingSubText = computed(() => {
   if (userStore.companionMood.feeds < 1) return '先喂一次饼干'
   return `金币不足 · 差 ${nextOutingCost.value - userStore.coins}`
 })
-const passiveActive = computed(() => passiveBonus(userStore) > 0)
+const passiveActive = computed(() => userStore.companionPassive.unlocked && userStore.companionMood.value >= 60)
+const coinBonusPercent = computed(() => Math.round(passiveBonus(userStore) * 100))
 const outfitImage = (id) => `/static/companion/${id}.webp`
 const characterImage = (image) => `/static/companion/${image}.webp`
 const wornOutfitId = computed(() => userStore.companionOutfits.wearing || '')
@@ -858,13 +885,14 @@ const pickCharacter = (item) => {
     return
   }
   if (userStore.coins < item.price) {
-    uni.showToast({ title: `金币不足 · 差 ${item.price - userStore.coins}`, icon: 'none' })
+    poorToast(item.price)
     return
   }
   const result = userStore.buyCompanionCharacter(item.id)
   if (result.ok && result.reason === 'buy') {
     uni.showToast({ title: `已解锁 ${item.name}`, icon: 'none' })
   }
+  if (result.reason === 'poor') poorToast(item.price)
 }
 
 // 错题按课次分组，供本课重练；同课次连续排列
