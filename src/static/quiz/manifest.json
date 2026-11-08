@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-08T09:01:13.087Z",
+  "generatedAt": "2026-11-08T09:48:35.377Z",
   "books": {
     "history-grade7-complete": {
       "f": "history-grade7-complete.2a8defb9fb.json",
@@ -74,21 +74,21 @@
       "ib": 166
     },
     "morality-grade8-upper": {
-      "f": "morality-grade8-upper.bec1aa0341.json",
-      "h": "bec1aa0341",
-      "b": 150507,
-      "gz": 44165,
-      "br": 37032,
-      "i": "morality-grade8-upper.2ffed522ab.index.json",
+      "f": "morality-grade8-upper.a9f3fb6c55.json",
+      "h": "a9f3fb6c55",
+      "b": 163263,
+      "gz": 47464,
+      "br": 39158,
+      "i": "morality-grade8-upper.31a3de6984.index.json",
       "ib": 180
     },
     "morality-grade8-lower": {
-      "f": "morality-grade8-lower.92d72f49b2.json",
-      "h": "92d72f49b2",
-      "b": 145703,
-      "gz": 31432,
-      "br": 26154,
-      "i": "morality-grade8-lower.c84891633e.index.json",
+      "f": "morality-grade8-lower.979d1689c6.json",
+      "h": "979d1689c6",
+      "b": 180652,
+      "gz": 39105,
+      "br": 30988,
+      "i": "morality-grade8-lower.0482471514.index.json",
       "ib": 208
     },
     "morality-grade9-upper": {

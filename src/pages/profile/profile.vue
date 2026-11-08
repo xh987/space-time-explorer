@@ -292,6 +292,20 @@
       </view>
     </view>
 
+    <!-- 关于：版本号构建期取自 package.json -->
+    <view class="settings-card about-card">
+      <text class="card-title">ℹ️ 关于</text>
+      <view class="about-row">
+        <text class="about-label">版本</text>
+        <text class="about-value">v{{ appVersion }}</text>
+      </view>
+      <view class="about-row">
+        <text class="about-label">内容</text>
+        <text class="about-value">知识卡 {{ ATLAS_TOTAL }} 张 · {{ packGroups.length }} 册</text>
+      </view>
+      <text class="about-tip">版本号随 package.json 在构建时自动写入</text>
+    </view>
+
     <!-- 数据导入弹窗 -->
     <view v-if="showImportPanel" class="popup-mask" @tap="showImportPanel = false">
       <view class="popup-bottom" @tap.stop>
@@ -683,6 +697,8 @@ const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
 const packPrice = CARD_PACK_PRICE
 const packSize = CARD_PACK_SIZE
 const packGroups = getCardPackGroups()
+// 版本号由 vite define 注入（只含 version 字符串），发版只改三处，这里不手工维护
+const appVersion = __APP_VERSION__
 const packItems = computed(() => packGroups.map((g) => {
   const item = companionGroupState.value[g.key] || { owned: 0, total: g.total }
   const remaining = Math.max(0, item.total - item.owned)
@@ -1409,6 +1425,15 @@ const showDataStats = () => {
 }
 .atlas-badge { background: $c-brand; }
 .menu-arrow { font-size: $fsr-28; color: $c-gray-300; }
+
+.about-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: $spr-16 0; border-bottom: 1rpx solid $c-gray-100;
+}
+.about-row:last-of-type { border-bottom: none; }
+.about-label { font-size: $fsr-28; color: $c-gray-500; }
+.about-value { font-size: $fsr-28; color: $c-gray-900; font-weight: bold; }
+.about-tip { display: block; margin-top: $spr-16; font-size: $fsr-24; color: $c-gray-400; line-height: 1.5; }
 
 /* 弹窗 */
 .popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
