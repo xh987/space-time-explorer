@@ -12,7 +12,7 @@
  * version = index.html 的 sha256 前 12 位，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v27'
+const VERSION = 'v28'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 const SHELL_KEY = './'
 const SHELL_VERSION_KEY = './__shell_version'

@@ -194,6 +194,14 @@
     <view class="settings-card">
       <text class="card-title">☁️ 账号同步</text>
 
+      <!-- 本机学习日期晚于今天：给出可见提示与修正入口 -->
+      <view v-if="futureStudyDate" class="date-warning">
+        <text class="date-warning-text">本机学习日期 {{ userStore.lastStudyDate }} 晚于今天 {{ realTodayKey }}，可能是调试日期偏移遗留，会影响学习天数与出游判定。</text>
+        <view class="date-warning-btn" :class="{ disabled: fixingDate }" @tap="onFixStudyDate">
+          <text class="date-warning-btn-text">{{ fixingDate ? '修正中…' : '修正为今天' }}</text>
+        </view>
+      </view>
+
       <!-- 未登录：账号密码登录（账号由管理员发放，无注册入口） -->
       <view v-if="!syncState.loggedIn" class="cloud-form">
         <text class="cloud-hint">登录后答题记录、闯关进度会加密同步到云端，换设备登录同一账号即可恢复。不登录也能正常单机使用。本机首次登录某账号时以云端数据为准，原有本机数据会保留一份备份。</text>
@@ -599,6 +607,7 @@ import { WRONG_MASTER_STREAK } from '../../utils/constants'
 import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
 import { ATLAS_TOTAL, getAtlasProgress } from '../../utils/knowledgeAtlas'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
+import { getLocalDateKey } from '../../utils/dailyQuiz'
 import {
   OUTFIT_GROUPS,
   COMPANION_CHARACTERS,
@@ -1028,6 +1037,14 @@ const account = ref('')
 const password = ref('')
 const formError = ref('')
 const submitting = ref(false)
+const fixingDate = ref(false)
+
+// 防误触：只有本机存档日期确实晚于真实今天时才提示与提供入口
+const realTodayKey = computed(() => getLocalDateKey())
+const futureStudyDate = computed(() => {
+  const d = userStore.lastStudyDate
+  return typeof d === 'string' && d > realTodayKey.value
+})
 
 const lastSyncText = computed(() => {
   if (!syncState.value.lastSyncAt) return '尚未同步'
@@ -1065,7 +1082,19 @@ const onSubmit = async () => {
   submitting.value = true
   let result
   try {
-    result = await signIn(acc, pwd)
+    result = await signIn(acc, pwd, {
+      // 首绑云端有数据时先确认，取消回到未登录态
+      confirmAdopt: ({ layers }) => new Promise((resolve) => {
+        uni.showModal({
+          title: '云端已有进度',
+          content: `云端 ${layers.length} 层进度会覆盖本机对应数据，本机数据会自动备份。是否继续？`,
+          confirmText: '继续覆盖',
+          cancelText: '取消',
+          success: (res) => resolve(!!res.confirm),
+          fail: () => resolve(false)
+        })
+      })
+    })
   } catch (e) {
     console.error('[Profile] 登录异常', e)
     const detail = describeCloudError(e)
@@ -1078,11 +1107,37 @@ const onSubmit = async () => {
     submitting.value = false
   }
   if (!result.success) {
+    if (result.cancelled) {
+      uni.showToast({ title: '已取消，本机数据未变更', icon: 'none' })
+      return
+    }
     showFormError(result.error || '登录失败')
     return
   }
   password.value = ''
   uni.showToast({ title: '登录成功', icon: 'success' })
+}
+
+const onFixStudyDate = async () => {
+  if (fixingDate.value) return
+  fixingDate.value = true
+  try {
+    userStore.lastStudyDate = realTodayKey.value
+    userStore.saveToStorage()
+    if (syncState.value.loggedIn) {
+      const r = await syncNow()
+      if (!r.success) {
+        uni.showToast({ title: r.error || '学习日期已修正，同步未完成', icon: 'none' })
+        return
+      }
+    }
+    uni.showToast({ title: '学习日期已修正为今天', icon: 'none' })
+  } catch (e) {
+    console.error('[Profile] 修正学习日期失败', e)
+    uni.showToast({ title: describeCloudError(e), icon: 'none' })
+  } finally {
+    fixingDate.value = false
+  }
 }
 
 const onSyncNow = async () => {
@@ -1609,6 +1664,12 @@ const showDataStats = () => {
 .cloud-status-label { font-size: $fsr-28; color: $c-gray-500; }
 .cloud-status-value { font-size: $fsr-28; color: $c-gray-900; }
 .cloud-error { font-size: $fsr-24; color: $c-error-text; margin-top: $spr-24; display: block; }
+/* 学习日期晚于今天的提示与修正入口 */
+.date-warning { display: flex; flex-direction: column; gap: $spr-16; margin-top: $spr-24; padding: $spr-24; border: 1rpx solid $c-gray-200; border-radius: $rr-24; background: $c-gray-50; }
+.date-warning-text { font-size: $fsr-24; color: $c-gray-900; line-height: 1.5; }
+.date-warning-btn { align-self: flex-start; padding: $spr-16 $spr-40; border-radius: $rr-24; background: $c-brand; }
+.date-warning-btn.disabled { opacity: 0.6; }
+.date-warning-btn-text { font-size: $fsr-28; color: $c-white; }
 
 /* 账号表单 */
 .cloud-form { display: flex; flex-direction: column; gap: $spr-40; }

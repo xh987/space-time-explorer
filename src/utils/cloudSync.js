@@ -1264,7 +1264,7 @@ function describeError(error) {
  * 账号密码登录。账号由管理员发放，无注册流程。
  * 成功后立即做一次全量合并：本地有变更 → 三方合并后上传，云端有变更 → 落地。
  */
-export async function signIn(account, password) {
+export async function signIn(account, password, options = {}) {
   if (!ensureCloud()) return { success: false, error: lastError }
 
   const r = await loginWithAccount(account, password)
@@ -1279,6 +1279,36 @@ export async function signIn(account, password) {
   const target = r.session.account
   // 本机首次登录该账号 → 云端优先，避免新设备上的空白初始数据覆盖云端进度
   const firstBind = readBoundAccount() !== target
+
+  // 首绑且云端已有数据：整层覆盖本机前必须先确认；取消则退出会话，不写云、不动本地
+  if (firstBind) {
+    let states = {}
+    try {
+      states = await inspectCloudLayers(LAYERS.map((item) => item.layer))
+    } catch (e) {
+      states = {}
+    }
+    const overwriteLayers = LAYERS
+      .map((item) => item.layer)
+      .filter((layer) => states[layer] === 'present' || states[layer] === 'empty')
+    if (overwriteLayers.length) {
+      let confirmed = false
+      if (typeof options.confirmAdopt === 'function') {
+        try {
+          confirmed = !!(await options.confirmAdopt({ layers: overwriteLayers }))
+        } catch (e) {
+          confirmed = false
+        }
+      }
+      if (!confirmed) {
+        signOutAccount()
+        lastError = null
+        emitStateChange()
+        return { success: false, cancelled: true }
+      }
+    }
+  }
+
   const scan = scanLocalLayers(target)
   let mergeLayers = null
 
