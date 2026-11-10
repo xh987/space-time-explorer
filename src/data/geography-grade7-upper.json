@@ -5263,8 +5263,8 @@
       "读图"
     ],
     "image": "geo-map/q05_contour_landform.webp",
-    "imageWidth": 944,
-    "imageHeight": 755
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "geo-7a-5-q02",
@@ -5286,8 +5286,8 @@
       "读图"
     ],
     "image": "geo-map/q08_contour_climbing.webp",
-    "imageWidth": 944,
-    "imageHeight": 755
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "geo-7a-5-q03",

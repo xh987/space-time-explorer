@@ -4,520 +4,520 @@
   "maxBytes": 153600,
   "images": {
     "geo-map/q01_climate_mediterranean.webp": {
-      "bytes": 11524,
+      "bytes": 27472,
       "width": 1000,
       "height": 650,
-      "sha256": "693a7024f905998a920748e5b5d3f5bdd2965e0f6984932f97ee3e450364b488"
+      "sha256": "86d8a78a0b3f78b22e097170ef1cc49b510f80ce55555ea719ce77ea0c5d232a"
     },
     "geo-map/q02_climate_oceanic.webp": {
-      "bytes": 11886,
+      "bytes": 27796,
       "width": 1000,
       "height": 650,
-      "sha256": "7cd783b55b9aae8bfb7a39b5be015e21b4e8437aa4e3360d0ed8032356ecfd1b"
+      "sha256": "de975783d93f08a55312d2228b9d790866975771bdf7c3878ba654436f0a29ac"
     },
     "geo-map/q03_climate_savanna.webp": {
-      "bytes": 11126,
+      "bytes": 26904,
       "width": 1000,
       "height": 650,
-      "sha256": "e848be1e55fcf53af61baf7473925c2f207ab410ca0153fdf89bdf4b49e5b00c"
+      "sha256": "7a0e8c9802bfc925a20daae048a9d9c04745eaf360147060266db299b6750713"
     },
     "geo-map/q04_climate_continental.webp": {
-      "bytes": 12426,
+      "bytes": 27714,
       "width": 1000,
       "height": 650,
-      "sha256": "18dade04a09c4326e59915419b6bee556dcf91e35ea68377d88b995ea9cce1db"
+      "sha256": "38e91e24fb9e13b184e0646ea5df000ee68b663dcb74ec22591442816c8b0e35"
     },
     "geo-map/q05_contour_landform.webp": {
-      "bytes": 57034,
-      "width": 944,
-      "height": 755,
-      "sha256": "2f42de3770e7392550db3751229f297d8953565f92a21e4b5d8def754650a072"
+      "bytes": 43044,
+      "width": 1000,
+      "height": 650,
+      "sha256": "47c8b30c77291ef9065189529158e305480f3c09ff9bf51a489b8d42f0ba2103"
     },
     "geo-map/q08_contour_climbing.webp": {
-      "bytes": 57054,
-      "width": 944,
-      "height": 755,
-      "sha256": "7cef212cd3cb1d2d0fb5e147c45074140d1d4f07c1a02925e7b24418abf48d8d"
+      "bytes": 45278,
+      "width": 1000,
+      "height": 650,
+      "sha256": "558f6dbb91cdb2834309b01a671ec0e013faa961e170248563c4dc562da9f501"
     },
     "geo-map/geo8a-41-01_seas.webp": {
-      "bytes": 17460,
+      "bytes": 24448,
       "width": 1000,
       "height": 650,
-      "sha256": "43a0cb58aa6c426726e8a74eb16633cd885ae74d2560b91502a324131783e23c"
+      "sha256": "374ff1cb4ac7fd5cb799ed0d787cedaffcea689206df9718f35fc27f7f755411"
     },
     "geo-map/geo8a-41-02_endpoints.webp": {
-      "bytes": 16694,
+      "bytes": 24924,
       "width": 1000,
       "height": 650,
-      "sha256": "6cb136c0812610589ed724d0c6bb2686a27bf5e1160ea775b7cc8097a9da6eb2"
+      "sha256": "f2100d152e497c856d2c94820486b7631071ce5138bda9aa236d0a41a2f0f5f9"
     },
     "geo-map/geo8a-42-01_population_growth.webp": {
-      "bytes": 14250,
+      "bytes": 24250,
       "width": 1000,
       "height": 650,
-      "sha256": "1114937bceb3c77c9a2e528feac2ac67452a550d012e08e273ebc53d4d2cee75"
+      "sha256": "6114f4f6e1d29fbb5a7e77efe67347e1f81e82887e445d4a46fc1dc9d7522968"
     },
     "geo-map/geo8a-42-02_density_bars.webp": {
-      "bytes": 9156,
+      "bytes": 21296,
       "width": 1000,
       "height": 650,
-      "sha256": "f4f52f1751515aa284080496ca2c1814dba0404dd7a84b5fd58abcff459b99d4"
+      "sha256": "f25b1b710b926e08c13607a320fadfbf980cd9cfb180b79b24c0c6c2da8f8ace"
     },
     "geo-map/geo8a-43-01_ethnic_regions.webp": {
-      "bytes": 23252,
+      "bytes": 26918,
       "width": 1000,
       "height": 650,
-      "sha256": "19ccdd08dc9cc8629b8262c2b279adee5dafe667b09a1bae26f6ad77a923ee5d"
+      "sha256": "575af60cb088367728b7770139a958a9456ad94d4c84a88c22f5414e984834cd"
     },
     "geo-map/geo8a-44-01_steps.webp": {
-      "bytes": 30686,
+      "bytes": 44380,
       "width": 1000,
       "height": 650,
-      "sha256": "5c4a5c3f637f44a402641a4d31833a37456c2f33165ed185f553ef753904e677"
+      "sha256": "c15257e483e5dfe57cd591492a710fc3dbfae3db35b42b1048a6221fe46cf2ec"
     },
     "geo-map/geo8a-44-02_landform_bars.webp": {
-      "bytes": 9024,
+      "bytes": 21724,
       "width": 1000,
       "height": 650,
-      "sha256": "e2dcf79e8847e7a641f782a5fb08332c9898d96d3af489c2bc435221bd9eb19e"
+      "sha256": "afa27fea11f9468e7c942399bf6aed7463e4586598592cd1c1620ca6c7640f0a"
     },
     "geo-map/geo8a-44-03_profile.webp": {
-      "bytes": 18344,
+      "bytes": 27212,
       "width": 1000,
       "height": 650,
-      "sha256": "373bb04aef3d8af21ff2ec4b6ef4e480dcb71a3ea7a0f97e841181e41e087d7a"
+      "sha256": "fd260d6f329d626b6512fc92a9710c6e2c39a3669398e332f25a1dfed3ad18f9"
     },
     "geo-map/geo8a-45-01_climate_bj.webp": {
-      "bytes": 14600,
+      "bytes": 26364,
       "width": 1000,
       "height": 650,
-      "sha256": "970d5c2c0832eb7d9b6c5f627c4af9372a66a86561ae0f1682471bff71efea4c"
+      "sha256": "a22ca88f91160ab13e4fb0ad7a15843a0eca8f42d8100256b5f3e0e12b2ac800"
     },
     "geo-map/geo8a-45-02_climate_gz.webp": {
-      "bytes": 13240,
+      "bytes": 25762,
       "width": 1000,
       "height": 650,
-      "sha256": "5ead5297bb7da8a47fd3bb65bfb8a054ca6327327612f56e201e6ae7ee30938d"
+      "sha256": "2b1fade3d387a65de5727423337a6d60b3aab778654983d65f1c4c45a314a2cc"
     },
     "geo-map/geo8a-45-03_precip_cities.webp": {
-      "bytes": 8042,
+      "bytes": 19828,
       "width": 1000,
       "height": 650,
-      "sha256": "79b7b717a7ed9f45a6061030c998daa25a9fe0027e74e1f2ae044c4f42a61687"
+      "sha256": "3fc608c19da739e7c9383b9b3059a6ad240275e65ca16029c644d42ef6e14668"
     },
     "geo-map/geo8a-46-01_inland_flow.webp": {
-      "bytes": 25144,
+      "bytes": 35924,
       "width": 1000,
       "height": 650,
-      "sha256": "4270ee55afec2e114156e527cbf353bad369b7f22aa3eaf144d1353f2cfe6733"
+      "sha256": "f97fbafc8138867f4c8e9375169f3de8525b1d0abc249fdc85910b6a52b2f576"
     },
     "geo-map/geo8a-47-01_land_use_pie.webp": {
-      "bytes": 15080,
+      "bytes": 26552,
       "width": 1000,
       "height": 650,
-      "sha256": "c0c0701b23421120ac30780472f92858b1275e7da4bf287af5a2920c0a55b003"
+      "sha256": "de7f4519d16df3979c3598e4d129c513ea4c5ba5e9a094dc72e545f202460e14"
     },
     "geo-map/geo8a-47-02_land_distribution.webp": {
-      "bytes": 23934,
+      "bytes": 34010,
       "width": 1000,
       "height": 650,
-      "sha256": "7f4babab197e06281b30497036395e7a0b6a817a51cd3e38972b5f6abd2eaf42"
+      "sha256": "840e973ff239bf79a32240db6b94c0fcf2b8e21b40ee94606c7396a9fcab1671"
     },
     "geo-map/geo8a-48-01_water_land.webp": {
-      "bytes": 7510,
+      "bytes": 19276,
       "width": 1000,
       "height": 650,
-      "sha256": "4c9b9331ff111baefd975517716c7f6e90cad44afdbe514696e126792090f323"
+      "sha256": "57b9c059a86c611a8295a8c5849c4d7548099872b13797f2c91c7632f01a72de"
     },
     "geo-map/geo8a-48-02_season.webp": {
-      "bytes": 7792,
+      "bytes": 19270,
       "width": 1000,
       "height": 650,
-      "sha256": "8a1b2ec3cd322b8fd802843725e4719a84f6360d29bd6fc5a333f73fc7ed1ac0"
+      "sha256": "67138f3d0fb2cff75f0286d637e938d009a3a8acabc2053a010d36ad7a3b2402"
     },
     "geo-map/geo8a-49-01_minerals.webp": {
-      "bytes": 19694,
+      "bytes": 31532,
       "width": 1000,
       "height": 650,
-      "sha256": "511a2c17b5bc92ad0360e8f7de9e8ff0188902f25b4394f248564c1b357c371f"
+      "sha256": "4bf2889114cbd006eefb171b1f20b683f5a402fe3b34bc56d9024aa31a7066a1"
     },
     "geo-map/geo8a-49-02_energy_stack.webp": {
-      "bytes": 8422,
+      "bytes": 25936,
       "width": 1000,
       "height": 650,
-      "sha256": "df1dee27ed33cb71c3eb196b4a426d8ae64a856f29258c2a8bb0d0aec54f76cd"
+      "sha256": "fc0d2b6186aec3058b1a0ddd37c15675b0083e120d3b5e79b87489da7d6126d5"
     },
     "geo-map/geo8a-50-01_ocean_res.webp": {
-      "bytes": 15448,
+      "bytes": 23514,
       "width": 1000,
       "height": 650,
-      "sha256": "16b7e571c65196f4d9c8198793f561065b189d048fb4a3c461253cc111cd0684"
+      "sha256": "34becdfa3933f93c65f8dad0cd51de999ed51b5f56ee7b869c2a37ce53232642"
     },
     "geo-map/geo8a-50-02_industry_bars.webp": {
-      "bytes": 8960,
+      "bytes": 22796,
       "width": 1000,
       "height": 650,
-      "sha256": "15410ec37f245d51fd30312f80459d5cf7ded91ff8bc839170e80d7e0f118846"
+      "sha256": "f186fa91bb75fdcd18ec68e9b1ce45c9c544f0e95e50e30cfa9f1590b79df9ef"
     },
     "geo-map/geo8a-50-03_pollution_pie.webp": {
-      "bytes": 15730,
+      "bytes": 28730,
       "width": 1000,
       "height": 650,
-      "sha256": "029c6e9769c249d7851e00f456d90bd92e0e07c8d7da6bd8138eeef58131eb47"
+      "sha256": "666b6be0f806d067e017222a0c1a1c4d82ffbdefc1bcd0d574206e5dbdb3bfc0"
     },
     "geo-map/geo8a-51-01_crops.webp": {
-      "bytes": 21290,
+      "bytes": 30696,
       "width": 1000,
       "height": 650,
-      "sha256": "3e293306bb1a644c0cc1b9b82fed54837e7a1f57372945d858fafd4ad5394608"
+      "sha256": "a5232b8e65a2daf6d3057f3a27bec9156c4f9753d6084ef556f951f3cc5930fd"
     },
     "geo-map/geo8a-51-02_agri_bars.webp": {
-      "bytes": 7930,
+      "bytes": 19906,
       "width": 1000,
       "height": 650,
-      "sha256": "defa6358035b364f0e65246412e94b8c577a5f0dba5424978fe11a5575c3f29f"
+      "sha256": "970e5c6d29d0e199ff3e2d158915b6c7fa5bef4e143155a26c9e4405480bab55"
     },
     "geo-map/geo8a-52-01_bases.webp": {
-      "bytes": 18924,
+      "bytes": 29706,
       "width": 1000,
       "height": 650,
-      "sha256": "7890e0be489e4c555683a2d7d5a76892e658407b84dc4a2118410384afe53ebd"
+      "sha256": "a9c4069565815c8380a02f5e3fa9424c0128a125645319e0ff6ae0a3bf421fcb"
     },
     "geo-map/geo8a-52-02_growth.webp": {
-      "bytes": 9582,
+      "bytes": 26484,
       "width": 1000,
       "height": 650,
-      "sha256": "acfa8a5921db2ccebbdf6b3d07cbb3c5d88a0b8a28d89d63f0718c1c3d085478"
+      "sha256": "ced939574c796d96919cfb90be97d29cea4b8323458f5f6d80f187aa6a1ad04a"
     },
     "geo-map/geo8a-53-01_railway.webp": {
-      "bytes": 22418,
+      "bytes": 34922,
       "width": 1000,
       "height": 650,
-      "sha256": "64fa4c58540987369bc12fef7553378d372a30694c368507f3096ff4bcd90715"
+      "sha256": "eaa445f667327912a7f83b35fefa61fea380437a1fc012516e8dbe5759bf0586"
     },
     "geo-map/geo8a-53-02_modes.webp": {
-      "bytes": 8506,
+      "bytes": 21912,
       "width": 1000,
       "height": 650,
-      "sha256": "17b7967f635bfc7c6db283a27ebc3a56d22efc67a58cb0ad6f63c852187bc752"
+      "sha256": "ad6082658553dec83e6876bde0d48ff4022a56c125b9c832747cb0e031162cc2"
     },
     "geo-map/geo8a-54-01_hazards.webp": {
-      "bytes": 28628,
+      "bytes": 39788,
       "width": 1000,
       "height": 650,
-      "sha256": "9dc84d42776d393c85eab895cd91353c01aea32d19529e614ea4667a411fe282"
+      "sha256": "fb1506fb47e7f26fcfb2b07895d04eaaeaa77bb93c055292affadb8a9c8c77ce"
     },
     "geo-map/geo8a-54-02_loss.webp": {
-      "bytes": 10656,
+      "bytes": 23838,
       "width": 1000,
       "height": 650,
-      "sha256": "4ba23dc653bd2b6aea4145a235167aefc68804e1186cac6283c8c4408be31e94"
+      "sha256": "f81b11b262d33328c104dd73ee79be8ad973bacc1a57c35e696c1c8949992493"
     },
     "geo-map/geo8a-55-01_air_quality.webp": {
-      "bytes": 11752,
+      "bytes": 25530,
       "width": 1000,
       "height": 650,
-      "sha256": "187b3eb959c895fe4afd8edcce944f1a056875a44ab871dc8cf434a9a933b9b8"
+      "sha256": "d69bfc4d8dfb199f07b369fc8d51f48b4b102accc333577d39f43f5872e54dac"
     },
     "geo-map/geo8b-61-01_regions.webp": {
-      "bytes": 30030,
+      "bytes": 41046,
       "width": 1000,
       "height": 650,
-      "sha256": "6a3e7f9e28914c4eb33521036de190ab148ede720776308da4093bfd1bea55f4"
+      "sha256": "83bf5d83e074852f36444c1b73471d7c6bd1605f1ee38ceca8d59d3e0590cace"
     },
     "geo-map/geo8b-61-02_area_bars.webp": {
-      "bytes": 10350,
+      "bytes": 28534,
       "width": 1000,
       "height": 650,
-      "sha256": "d79080a4c51b183ff3588cfc74b0a81e60268b9c70617a98662f92563ade51ae"
+      "sha256": "dee2d8a94f28103566067c7a974446f8f7ee6f01dbe155a01ec5f876ba0701e7"
     },
     "geo-map/geo8b-62-01_landforms.webp": {
-      "bytes": 20934,
+      "bytes": 30524,
       "width": 1000,
       "height": 650,
-      "sha256": "65eea4ec8cf8517e74fbc46e5a352506eac501dce350d9901f40e5ca8fb2dafd"
+      "sha256": "f4d7ef69b135cc92e50c5850968f693e5ca4749aa01848c8fa39c3d3302cb23d"
     },
     "geo-map/geo8b-62-02_precip.webp": {
-      "bytes": 8338,
+      "bytes": 19826,
       "width": 1000,
       "height": 650,
-      "sha256": "9d503b9270ea2976ec100ef2c3fc3f94223620efe83f4f2a63a66ae668dc8d65"
+      "sha256": "deda82200bd7b2cfa5d8abd90c1296314cb388ad2a5b990934638797426418d6"
     },
     "geo-map/geo8b-63-01_landforms.webp": {
-      "bytes": 26104,
+      "bytes": 34758,
       "width": 1000,
       "height": 650,
-      "sha256": "d617c35ab7532d3431c40f13d2520bc7e04b460947356233ff4bb9c32d9fe876"
+      "sha256": "d7b57dca454ec6218f519be4ae225cf46fbc2a9a972323cb45f8623f90226e33"
     },
     "geo-map/geo8b-63-02_grain.webp": {
-      "bytes": 16318,
+      "bytes": 30522,
       "width": 1000,
       "height": 650,
-      "sha256": "b1efa8370f254ecd02d286505f0f770a055432e2b92dce0d2e477bc506ffb4cc"
+      "sha256": "37d2564f584c5a5d62c4dc777ba4af1d18afdc3dfa480b5c7df9490fe8f5cf18"
     },
     "geo-map/geo8b-64-01_plateaus.webp": {
-      "bytes": 22386,
+      "bytes": 31986,
       "width": 1000,
       "height": 650,
-      "sha256": "a6a5127451add4c94fa917c2d2c2a803364da8f0bfdc5201bc7582d603ffcbd8"
+      "sha256": "1b5567c0d677bd13d66afdd27f0d0f3b2a0d51deb3c0b36350886bffda62ba15"
     },
     "geo-map/geo8b-64-02_measures.webp": {
-      "bytes": 9386,
+      "bytes": 24506,
       "width": 1000,
       "height": 650,
-      "sha256": "ad34c256fa8de38668552e25039b8c87b3304478db301ea93e8fa87708920c53"
+      "sha256": "3186b4e28673a44f4c3324d863a175ac7c9d9547644da2c758bb3ff74122c37e"
     },
     "geo-map/geo8b-65-01_terrain.webp": {
-      "bytes": 16724,
+      "bytes": 21440,
       "width": 1000,
       "height": 650,
-      "sha256": "926eb6ed9d8ece413027f8f96b8721d5fddd3fb6cb277042819989206684a393"
+      "sha256": "beab97d8b15fe5be21c98ad51e525806dc79ec4d9c0d2769307cb6caafb697b9"
     },
     "geo-map/geo8b-66-01_landforms.webp": {
-      "bytes": 22760,
+      "bytes": 31706,
       "width": 1000,
       "height": 650,
-      "sha256": "d6a2334aaccd94140e4a0f1a00c4fe18fdc02766a8b7210bf4e9b649d2c63858"
+      "sha256": "188ce6320736016029c1d7bb67bc983e7d22171a626090f49ec0edf5e271b57a"
     },
     "geo-map/geo8b-66-02_climate_sh.webp": {
-      "bytes": 14248,
+      "bytes": 24820,
       "width": 1000,
       "height": 650,
-      "sha256": "c1cf248e6e9546328da25af4667eba1de88043e3e5c8d0e340c9bc3b89e62e50"
+      "sha256": "decd302c6d31863daae6fc5f252307b1072f2f205aa60c6c9285355cf8facfda"
     },
     "geo-map/geo8b-67-01_routes.webp": {
-      "bytes": 20168,
+      "bytes": 25156,
       "width": 1000,
       "height": 650,
-      "sha256": "3da8249ea6436410df32d1748828c0b3504b17d85a8e27497467609d6f9eb301"
+      "sha256": "2601da886f615adf4a52ba1834cd6fd4ed3214be930f49a343a5c156d9ebd2d9"
     },
     "geo-map/geo8b-67-02_industry.webp": {
-      "bytes": 7520,
+      "bytes": 21822,
       "width": 1000,
       "height": 650,
-      "sha256": "ff00c27edd62ed6c45253f9de764bbea3b9f2ea846b997cfffbf0f7f1dc81554"
+      "sha256": "368537609de7ac498becb7a7a22330712127a3cf159cdc609056a6e70889072d"
     },
     "geo-map/geo8b-68-01_location.webp": {
-      "bytes": 12808,
+      "bytes": 24484,
       "width": 1000,
       "height": 650,
-      "sha256": "4015aec87a74e93f45be25e04ff15fbcec146edf47d663e91f4744d1a6b39370"
+      "sha256": "8ea744aee1f09d8752c587ba5ab81ea96e2b278f4a028e42b863e271fc5b2878"
     },
     "geo-map/geo8b-68-02_industry_pie.webp": {
-      "bytes": 14018,
+      "bytes": 28896,
       "width": 1000,
       "height": 650,
-      "sha256": "33eb711624c0946bcf6392e16803f441a7697128ca77e6dee50f81cc7f081d74"
+      "sha256": "96361c52433e2b8b0a7bce31cf854eb332b17f711b08d07dcc380971dba42832"
     },
     "geo-map/geo8b-69-01_terrain.webp": {
-      "bytes": 16276,
+      "bytes": 22010,
       "width": 1000,
       "height": 650,
-      "sha256": "eaec3df9bae1d7411c0b6cea2464df8e8aacafc76b03368569fbde78b556e9a7"
+      "sha256": "4427659bd34a15522e673e9a2b05e86345574e3c72e6af703d49531da85743e5"
     },
     "geo-map/geo8b-69-02_exports.webp": {
-      "bytes": 8814,
+      "bytes": 22226,
       "width": 1000,
       "height": 650,
-      "sha256": "70ba900b481f86386cf9d1f129f9ee62a0550fb4e448032ff780bdb8efd75317"
+      "sha256": "824e94793330f21bfd95085b1485052ff7a0cd5fdfb26df4c3566a18532e7273"
     },
     "geo-map/geo8b-70-01_landforms.webp": {
-      "bytes": 23150,
+      "bytes": 32520,
       "width": 1000,
       "height": 650,
-      "sha256": "2b169e2a883e42ea000fe6a52e2512b4afc290ed3093a3d6049b86be45655fa7"
+      "sha256": "403af2df51da8064251640e7d98ad32bf781636b460d001e6126143b05b7d902"
     },
     "geo-map/geo8b-70-02_precip_line.webp": {
-      "bytes": 14708,
+      "bytes": 20066,
       "width": 1000,
       "height": 650,
-      "sha256": "ff7df4233d2e6ec5d2ae5204fe0e84a619afa2e7608423be3ed732e639528100"
+      "sha256": "23a873ec7d665cd8f337c813bd9fe7c70acaa7169b29bfbad7ce59d70db64a4a"
     },
     "geo-map/geo8b-71-01_oasis.webp": {
-      "bytes": 19388,
+      "bytes": 24048,
       "width": 1000,
       "height": 650,
-      "sha256": "1a766a5bfb36fcdde0b86141c0caf3283c7a0655f559429fa39272cd6032f76b"
+      "sha256": "cf48298d04aadc98f6c32b67d85e06531ebfee0a8d14ba809fcdf8e8843df3d0"
     },
     "geo-map/geo8b-71-02_energy_pie.webp": {
-      "bytes": 13862,
+      "bytes": 27860,
       "width": 1000,
       "height": 650,
-      "sha256": "6a6f93d56599de3ae6bad80c4f6b3cc75360411ba2976bb453916c34b0f4d99c"
+      "sha256": "d9f6ce040c312b8a37517d86d099d5376e977c7d3bd76c891f68a6eac3c7fc44"
     },
     "geo-map/geo8b-72-01_landforms.webp": {
-      "bytes": 21188,
+      "bytes": 29890,
       "width": 1000,
       "height": 650,
-      "sha256": "159e7867b10a9c729a5906c1925f9ab31888342736689af838c0c46a88dc83b5"
+      "sha256": "42d3c4ab403cbb41f54c2543f28debab017f6f4e6e1a83dcda946df1f49fb0f8"
     },
     "geo-map/geo8b-72-02_climate_ls.webp": {
-      "bytes": 13360,
+      "bytes": 25178,
       "width": 1000,
       "height": 650,
-      "sha256": "bacc931e9d5e484e0e50ff524b691dffb21508d66362a1adb0da5906d733c189"
+      "sha256": "f8fd81ce3ba728bc12f8cfd649f3211829a2c9b6bf007698d5d08ef88e7066f1"
     },
     "geo-map/geo8b-73-01_sources.webp": {
-      "bytes": 18274,
+      "bytes": 25772,
       "width": 1000,
       "height": 650,
-      "sha256": "19180c9f39b0261ae3e958355f051204a04acbe4b83aec9e13204f986b3d7b90"
+      "sha256": "fea828c39a1b05e80c385d63c9bde113ccee5d91b54febdfc1e0891282070bd1"
     },
     "geo-map/geo8b-74-01_trade.webp": {
-      "bytes": 16386,
+      "bytes": 27986,
       "width": 1000,
       "height": 650,
-      "sha256": "6702a6491e1b9408f09b7a7844a9961f40a573a4a27e5ea1d49c4883fc7a306d"
+      "sha256": "569784c7e6a636dd39d698697aed499f5bffd2d9cfe98eb6e36dd3fee4a1f5b6"
     },
     "geo-map/geo8b-74-02_world_share.webp": {
-      "bytes": 9530,
+      "bytes": 22578,
       "width": 1000,
       "height": 650,
-      "sha256": "41ecfa2bfe323ee52af2890184bdf6d5885351fb09588dd17af5b25fa5eef624"
+      "sha256": "4579d93532f3fca31c6de81be79ac524263f7cce03eb8d795d05719efd9fbce5"
     },
     "geo-map/geo7b-18-01_regions.webp": {
-      "bytes": 21722,
+      "bytes": 31258,
       "width": 1000,
       "height": 650,
-      "sha256": "f45c67e7eb3267ca4c4420c67fda8dbfb7829fc855a63f154804ffc0164bc6e2"
+      "sha256": "c5bc8af25036d31c80d98a4d8c52986812c896eafa8bcbfaa7a59515d270df86"
     },
     "geo-map/geo7b-18-02_climate.webp": {
-      "bytes": 10026,
+      "bytes": 24808,
       "width": 1000,
       "height": 650,
-      "sha256": "e008e3f425c250b2d6920f9ea82ea793013641d0439eac03470f482f63026b10"
+      "sha256": "2bbc820233f8512e147e58fef661856f6b9228a09e6b968fd821f77372c33af7"
     },
     "geo-map/geo7b-18-03_rice.webp": {
-      "bytes": 8820,
+      "bytes": 20458,
       "width": 1000,
       "height": 650,
-      "sha256": "18d88210ead7d66d2444c00fd5fa0237e9ae0a4ae1ce3c363581b16d163ade73"
+      "sha256": "93b88d435a449b35736093af58674b93b76cc320fd5168d679abbf6cf47c6b16"
     },
     "geo-map/geo7b-19-01_regions.webp": {
-      "bytes": 21970,
+      "bytes": 30310,
       "width": 1000,
       "height": 650,
-      "sha256": "3e34c0dab784db5b491dfd11d6557b803c6d049207a5292443b52d3ee31fa8ba"
+      "sha256": "fedc88981ec2f866b5b43b3194924625bd57e35db4a7db92760047cb39bdf27c"
     },
     "geo-map/geo7b-19-02_climate.webp": {
-      "bytes": 10882,
+      "bytes": 24980,
       "width": 1000,
       "height": 650,
-      "sha256": "a8eb6715b6798a31882e255b32ad00e932830320d368a7673654602b04823992"
+      "sha256": "025c27971f3485e041e132bbb44be88867889c12c4eb9478684da6c56c2b44eb"
     },
     "geo-map/geo7b-19-03_industry.webp": {
-      "bytes": 7134,
+      "bytes": 16938,
       "width": 1000,
       "height": 650,
-      "sha256": "313f9dcb11bb275e940509c463eed9823c70b527ee67a768da46d32f56f5f3cf"
+      "sha256": "3db77add436e9384c9fbfb49fea04246f805d27fbc410499a62e357ed14cd381"
     },
     "geo-map/geo7b-20-01_regions.webp": {
-      "bytes": 23662,
+      "bytes": 33528,
       "width": 1000,
       "height": 650,
-      "sha256": "6a412704f035cee3372804e020cb481264c06fcfd918f6d6a7fe216f24c65b32"
+      "sha256": "59ed1d8d64b0442e3afff6c359d1cf9adf26a0131df31a113abf350bd7250495"
     },
     "geo-map/geo7b-20-02_climate.webp": {
-      "bytes": 14788,
+      "bytes": 27272,
       "width": 1000,
       "height": 650,
-      "sha256": "8d415d32500c5a632cadbb2a3b527831a1e89ebbdc85f0cff15faf3450be9d6a"
+      "sha256": "dd87e4b606e9fbadec8a0bdf94e65c0d9227c5fa3f0961bdd5f7e6ebfd2ed0be"
     },
     "geo-map/geo7b-20-03_resources.webp": {
-      "bytes": 8920,
+      "bytes": 22140,
       "width": 1000,
       "height": 650,
-      "sha256": "57392fbd1a7bc70032037413d789f566f9c337604d772e6bffa46493e206f7bd"
+      "sha256": "63aef556dba060fb4a8c048b6674b8c01a2a71a82aa90f9ea181f776654d5128"
     },
     "geo-map/geo7b-21-01_regions.webp": {
-      "bytes": 21794,
+      "bytes": 30608,
       "width": 1000,
       "height": 650,
-      "sha256": "fbef56652c1e87e8785cffa80ba858ce5c1a06975256ecaf9ad0a7c2f890df87"
+      "sha256": "b3a76351c6d7b6531a22e840c5a64e3957ceb5e9aea4e14a5c7b3b33dcf4a849"
     },
     "geo-map/geo7b-21-02_climate.webp": {
-      "bytes": 13136,
+      "bytes": 25190,
       "width": 1000,
       "height": 650,
-      "sha256": "c76f4c697222a0fc377442b092b74bb187a1b6e8f2ec79bbea57f672afd0a46b"
+      "sha256": "2d8c17027dd4d0478804d282d996cd4293bc6e1947758fe358ebd9eca2ec5a5f"
     },
     "geo-map/geo7b-21-03_oil.webp": {
-      "bytes": 7784,
+      "bytes": 19548,
       "width": 1000,
       "height": 650,
-      "sha256": "8e47a28aea37fa4e6ba5b903b22af174ac64a16de2a6f29919f12940b0be26a7"
+      "sha256": "9085c70e13f41d92386e28ea357a83558ffbf79a64399e0fb34897363c90ec46"
     },
     "geo-map/geo7b-22-01_regions.webp": {
-      "bytes": 23490,
+      "bytes": 34390,
       "width": 1000,
       "height": 650,
-      "sha256": "b1878961fd978cc22c84542ec2765b549b5b951e825d87040b0bbefdeac6757b"
+      "sha256": "067d004f05118f3329f24b36eb836edbb2e1606d0ef6c5c76c9fe2c9e3f4ae20"
     },
     "geo-map/geo7b-22-02_climate.webp": {
-      "bytes": 13318,
+      "bytes": 24310,
       "width": 1000,
       "height": 650,
-      "sha256": "7b0e98821e50d78115d6c6194b76bd0e52183c53cd62a8777a829f53347fe9df"
+      "sha256": "fe45cdaf309bd0f3cd7014ff296204392befdbcbc485258425742ba56f1c2580"
     },
     "geo-map/geo7b-22-03_sectors.webp": {
-      "bytes": 13368,
+      "bytes": 21930,
       "width": 1000,
       "height": 650,
-      "sha256": "5450e386685cc872b59590ff82ba091795906b161b1477f97e6c5e3272775017"
+      "sha256": "e819442ea4e61cfe1924c5a885e40e3f52af8ecb4cecacdb590114515610f95d"
     },
     "geo-map/geo7b-23-01_regions.webp": {
-      "bytes": 23146,
+      "bytes": 34168,
       "width": 1000,
       "height": 650,
-      "sha256": "4b591f2fbdb02d6fb6cf130a6fa06eed7748117982badc64d99dd3af4a41ac8a"
+      "sha256": "1374014320e36cf55e08b04838e2203ba969cdbac537172c77333b80beb520c6"
     },
     "geo-map/geo7b-23-02_climate.webp": {
-      "bytes": 11880,
+      "bytes": 23358,
       "width": 1000,
       "height": 650,
-      "sha256": "d475e4115123b8d9b10928d30be7a6c99b59aaf02954913727b5a4abf2a85a7c"
+      "sha256": "29e68066ec603712b72a560207b401abdb6201f739c31eaaed1cc056bbf06dda"
     },
     "geo-map/geo7b-23-03_minerals.webp": {
-      "bytes": 8734,
+      "bytes": 22550,
       "width": 1000,
       "height": 650,
-      "sha256": "55d273fcac23b3670e28645a3970292f1134d2eba7af82c2e7aa89f15c7c5d50"
+      "sha256": "487271614727f228cab14c33dd61588c4085942aba4e51a17d775f69f073c4ea"
     },
     "geo-map/geo7b-24-01_regions.webp": {
-      "bytes": 22718,
+      "bytes": 33658,
       "width": 1000,
       "height": 650,
-      "sha256": "b96b52b219a8a7c728c02843cf071dba5a375d2ffe273db014a62871eb62b10f"
+      "sha256": "0a1dac922a5652477fe0b4a64acda41e8fb3eb5131c403a0d4fee2e1769c44e5"
     },
     "geo-map/geo7b-24-02_climate.webp": {
-      "bytes": 14814,
+      "bytes": 26254,
       "width": 1000,
       "height": 650,
-      "sha256": "f8b77acec59d86e0806ec8ff51d406a0a8f7ad2ba16b29faf0dfa43e717e82aa"
+      "sha256": "1c6f4ca8f57a6e6d815a1ab5ffc06c3d13fa1a31999877ae64ebbaa8240a41cf"
     },
     "geo-map/geo7b-24-03_belts.webp": {
-      "bytes": 8590,
+      "bytes": 20810,
       "width": 1000,
       "height": 650,
-      "sha256": "dc2c167a6b423d8402e75100d113f22ac5d03325ac2910a95532979b02a76c2f"
+      "sha256": "edd872750095c7d94d77da68198cf6c8dc3d4e22dd64e585e174fe3da97f7a17"
     },
     "geo-map/geo7b-25-01_regions.webp": {
-      "bytes": 22352,
+      "bytes": 30280,
       "width": 1000,
       "height": 650,
-      "sha256": "303926e91ef3cc629049d4af3809802b6eaf4267d45fda6428e29835e520b21b"
+      "sha256": "75378d2f7f6186507281c1a19e36ab24c399ff0d9a23b35c61927c808bc6c3f4"
     },
     "geo-map/geo7b-25-02_climate.webp": {
-      "bytes": 10280,
+      "bytes": 23264,
       "width": 1000,
       "height": 650,
-      "sha256": "d79d7bfa1148d55defe98d82d7aa9f7737d1879384f1bf44ae8aa3936e575809"
+      "sha256": "6f201affe2ae4052553dbae99e1ed4ce0f8ba422ce42871c9cb0512b48696e5e"
     },
     "geo-map/geo7b-25-03_exports.webp": {
-      "bytes": 6954,
+      "bytes": 18914,
       "width": 1000,
       "height": 650,
-      "sha256": "5b6dd0e721ff004df76ade2257b28128fac9096eae36f92447e099eaf89f4376"
+      "sha256": "8c393137b47694760175c2f25616b5523e9b7f6cd0ca0b8aa9d894bd911c938c"
     },
     "geo-map/history-timeline/hist-9b-116-01_wwii.webp": {
       "bytes": 21124,
@@ -1006,82 +1006,82 @@
       "sha256": "852e5e443ed1873934957b3dced511dffa9ff2c2ed8567931eb08dd326ad0b52"
     },
     "geo-map/geo7b-26-01_asia_terrain.webp": {
-      "bytes": 18728,
+      "bytes": 28044,
       "width": 1000,
       "height": 650,
-      "sha256": "5b8ecb9ad0730817f9cdaa076a46fa41c27f69bb1f4fcda0eed85ce4bc25c95c"
+      "sha256": "d9d539bca91a49924b81f03418c5113b47c8501cb8a91090afb0e0694440dff7"
     },
     "geo-map/geo7b-26-02_asia_climate.webp": {
-      "bytes": 18820,
+      "bytes": 30146,
       "width": 1000,
       "height": 650,
-      "sha256": "0a418c9e62de85fcc9d8fc6f27ca6dbab8219fd48d3f19fb30a8c14853d76b30"
+      "sha256": "d4297e7a65c87899fe8ba70276aff75262cdaa67c0276c6dab2dfa53af140e66"
     },
     "geo-map/geo7b-26-03_asia_rivers.webp": {
-      "bytes": 18280,
+      "bytes": 31212,
       "width": 1000,
       "height": 650,
-      "sha256": "6101bb3d547297a32db1fb8e0d7fd14fd748aa15839f7ff8348b8578ec7721c3"
+      "sha256": "ecc6445e3b1091ac3a4f8bb087c84a6d4ac03843645974a6ecb0faf75d7feeaf"
     },
     "geo-map/geo7b-27-01_asia_pop.webp": {
-      "bytes": 10722,
+      "bytes": 19962,
       "width": 1000,
       "height": 650,
-      "sha256": "92fd756fb8aef91d956d898f52e60c4cd1f7d92fba28178c39a33f3211aa627f"
+      "sha256": "81d65ee94894a6493878767f8a084bac2d95b95aeed5a21a9d923a1749eb8b14"
     },
     "geo-map/geo7b-27-02_asia_econ.webp": {
-      "bytes": 9938,
+      "bytes": 24430,
       "width": 1000,
       "height": 650,
-      "sha256": "975fff201ad9620fbc99b29f52cde1aae05b0b7bfbb04f5516bd5ec27540904c"
+      "sha256": "a19b3b1863ff9a24a2af4175344bcb0aa0bc152cb76bdbfebad2f87ac865cf62"
     },
     "geo-map/geo7b-27-03_asia_regions.webp": {
-      "bytes": 8064,
+      "bytes": 12030,
       "width": 1000,
       "height": 650,
-      "sha256": "85d50e484eb6e00cb66e5a123ed2e45c278e1a287a2c6d36f13d57b8351b8cf6"
+      "sha256": "82bb50c2c613c9d6bd23c0d9a152e9effa80661ae67f1eb4260ad17b494f3f10"
     },
     "geo-map/geo7b-28-01_japan_location.webp": {
-      "bytes": 16108,
+      "bytes": 27128,
       "width": 1000,
       "height": 650,
-      "sha256": "5ad717f3ecbd990ed9b7eee078e6792b4ae471bd74f144b2bedea1c28f1ee650"
+      "sha256": "62f024d6eada174a2f492a4345fa56d83c56e0984d7da71f2ac1fce568058478"
     },
     "geo-map/geo7b-28-03_japan_industry.webp": {
-      "bytes": 14626,
+      "bytes": 23024,
       "width": 1000,
       "height": 650,
-      "sha256": "d50222e08a8c1492f5ac27e5a6c8da3fc47bb3567900bada73a8b5b49e1c0626"
+      "sha256": "c618df5db7f654965857b26591322e4d0dec6a696a9dd27c4733dcaac355df86"
     },
     "geo-map/geo7b-29-01_au_terrain.webp": {
-      "bytes": 19510,
+      "bytes": 27604,
       "width": 1000,
       "height": 650,
-      "sha256": "74007cd14ae9d4179766a0bc59e61947b171f4ac0b64bc07dc21bfa93e06e099"
+      "sha256": "94d987f6fd90a4cfd54b66926f1375b4c01af544de08410a6aadf15f70cfdb03"
     },
     "geo-map/geo7b-29-02_au_sheep.webp": {
-      "bytes": 17840,
+      "bytes": 27224,
       "width": 1000,
       "height": 650,
-      "sha256": "6e92f284c8ee43dd7e87a8e3cf98922538162bda9d463518a2731e3d3d4ea1be"
+      "sha256": "3ae4539020c0bbcf13009b864606f9585ad9883a6e06dcf1d9376bc60661d8fc"
     },
     "geo-map/geo7b-30-01_polar_compare.webp": {
-      "bytes": 22702,
+      "bytes": 29026,
       "width": 1000,
       "height": 650,
-      "sha256": "ce129a97093f087bec74926efc04b24687f66be8aee0a6f9e6dd97cd3152719e"
+      "sha256": "0877a78544bdb641fbc820dd1292d211758dbdcdb92cde8233719000ce1a7204"
     },
     "geo-map/geo7b-30-02_antarctic_stations.webp": {
-      "bytes": 18046,
+      "bytes": 29466,
       "width": 1000,
       "height": 650,
-      "sha256": "12804174bf579e8d858f39e9fb2153fe3b6f4a4d2773eb1287a7cf5492af625a"
+      "sha256": "77ce7d96938167e53f9d41f1dbfa110729989e036afeb030bf05a6cd231ac242"
     },
     "geo-map/geo7b-30-03_polar_climate.webp": {
-      "bytes": 8900,
+      "bytes": 19486,
       "width": 1000,
       "height": 650,
-      "sha256": "0f38e6d0b30cf05c0554a1abab6b3d297e9a328c64846ad7d77e4c322dc45803"
+      "sha256": "a2d3222e87e0713a75b9e8dec756b941da83e73f19c0d355342c8f20f21c7735"
     }
   }
 }

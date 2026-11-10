@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-10T06:14:47.430Z",
+  "generatedAt": "2026-11-10T07:18:13.944Z",
   "books": {
     "history-grade7-complete": {
       "f": "history-grade7-complete.c0cde530d7.json",
@@ -110,11 +110,11 @@
       "ib": 110
     },
     "geography-grade7-upper": {
-      "f": "geography-grade7-upper.32eb3e6916.json",
-      "h": "32eb3e6916",
-      "b": 287414,
-      "gz": 71195,
-      "br": 59469,
+      "f": "geography-grade7-upper.4ae7043ba4.json",
+      "h": "4ae7043ba4",
+      "b": 287416,
+      "gz": 71181,
+      "br": 59494,
       "i": "geography-grade7-upper.db236328c3.index.json",
       "ib": 241
     },
