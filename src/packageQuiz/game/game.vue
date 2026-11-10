@@ -101,11 +101,12 @@
             @tap="previewQuestionImage"
             @error="handleImageError"
           />
+          <text v-if="!imageLoadFailed" class="figure-zoom" @tap="previewQuestionImage">⤢ 放大</text>
           <view v-else class="image-error-placeholder">
             <text class="image-error-icon">🖼️</text>
             <text class="image-error-text">配图加载失败</text>
           </view>
-          <text v-if="!imageLoadFailed" class="figure-hint">点击图片可放大查看细节</text>
+          <text v-if="!imageLoadFailed" class="figure-hint">图内文字较小，点击图片可全屏放大查看</text>
         </view>
 
         <!-- 选择题选项 -->
@@ -1128,12 +1129,24 @@ onUnload(() => {
 .diff-3 { background: $c-error-bg; color: $c-error-text; }
 .diff-4 { background: $c-boss-bg; color: $c-boss; }
 .question-content { font-size: $fs-20; font-weight: bold; color: $c-gray-900; line-height: 1.6; margin-bottom: $sp-24; }
-.question-figure { margin-bottom: $sp-24; text-align: center; }
+.question-figure { position: relative; max-width: 720px; margin: 0 auto $sp-24; text-align: center; }
+/* 图版框：用 box-shadow 画三重边，不占布局，避免与内联宽高打架 */
 .question-image {
   width: 100%; max-width: 720px; margin: 0 auto; display: block;
-  border-radius: $r-8; background: $c-white; border: 1px solid $c-gray-200;
+  border-radius: 10px; background: #fffdf8;
+  box-shadow:
+    0 0 0 3px #e6dcc9,
+    0 0 0 4px rgba(35, 34, 31, 0.22),
+    0 6px 18px rgba(35, 34, 31, 0.12);
 }
-.figure-hint { font-size: $fs-12; color: $c-gray-500; display: block; margin-top: $sp-8; }
+.figure-zoom {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(35, 34, 31, 0.72); color: #fffdf8;
+  font-size: 12px; line-height: 1.4;
+  box-shadow: 0 2px 8px rgba(35, 34, 31, 0.28);
+}
+.figure-hint { font-size: $fs-12; color: $c-gray-600; display: block; margin-top: $sp-8; }
 /* 配图加载失败占位：保留题干与选项，不出现破图/白屏 */
 .image-error-placeholder {
   width: 100%; max-width: 720px; min-height: 120px; margin: 0 auto;

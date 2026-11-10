@@ -29,7 +29,7 @@
 
         <view class="map-card">
           <view class="map-canvas">
-            <image class="map-image" :src="getImageUrl(currentMap.image)" mode="scaleToFill"></image>
+            <image class="map-image" :src="getImageUrl(currentMap.image)" mode="aspectFit"></image>
             <view
               v-for="hotspot in currentMap.hotspots"
               :key="currentMap.key + '-' + hotspot.label"
@@ -404,7 +404,10 @@ const goBack = () => {
   padding-top: 65%;
   border-radius: 16rpx;
   overflow: hidden;
-  background: #e8e2d0;
+  background: #f5f2ee;
+  box-shadow:
+    inset 0 0 0 3rpx rgba(245, 242, 238, 0.75),
+    inset 0 0 44rpx rgba(35, 34, 31, 0.26);
 }
 
 .map-image {
@@ -413,6 +416,32 @@ const goBack = () => {
   top: 0;
   width: 100%;
   height: 100%;
+}
+
+/* 图版角标：不参与点击，只做“装裱”观感 */
+.map-canvas::before,
+.map-canvas::after {
+  content: '';
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  border: 3rpx solid rgba(192, 149, 60, 0.9);
+  z-index: 3;
+  pointer-events: none;
+}
+.map-canvas::before {
+  left: 10rpx;
+  top: 10rpx;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 8rpx 0 0 0;
+}
+.map-canvas::after {
+  right: 10rpx;
+  bottom: 10rpx;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 8rpx 0;
 }
 
 /* 热点：DOM 圆点叠在底图上，热区 40px，视觉圆点 32px */

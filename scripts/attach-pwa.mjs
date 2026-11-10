@@ -283,7 +283,17 @@ if (missing.length) {
   console.warn(`[attach-pwa] ! ${missing.length} 条规则未命中（可能版本差异）：${missing.slice(0, 5).join(' | ')}`)
 }
 if (removedCount === 0) fail('uni 内置样式清理未命中任何规则')
-const trimmedBuf = Buffer.from(trimmedText, 'utf8')
+// uni.previewImage 的 H5 预览层在运行时才创建 swiper 结构，模板里没有 <swiper>，
+// 上面的清理会把这些「未使用」的布局类删掉，导致预览层高度塌成 0、点开图片整屏空白。
+// 预览只需要 swiper 的三条布局规则，这里按最小集合回填，避免把整套 swiper/movable 样式带回首屏。
+const PREVIEW_LAYOUT_CSS =
+  '.uni-swiper-wrapper{overflow:hidden;position:relative;width:100%;height:100%}' +
+  '.uni-swiper-slides{position:absolute;left:0;top:0;right:0;bottom:0}' +
+  '.uni-swiper-slide-frame{position:absolute;left:0;top:0;width:100%;height:100%}'
+const previewPatched = trimmedText.includes('</head>')
+  ? trimmedText.replace('</head>', `<style>${PREVIEW_LAYOUT_CSS}</style></head>`)
+  : trimmedText
+const trimmedBuf = Buffer.from(previewPatched, 'utf8')
 console.log(`[attach-pwa] - ${hitSelectors.size} 条未用 uni 内置样式 (${Buffer.byteLength(htmlText) - Buffer.byteLength(trimmedText)} B)`)
 
 // 4. 生成版本号：index.html 内容哈希前 12 位。SW 用它判断是否需要整包更新，
@@ -292,11 +302,11 @@ console.log(`[attach-pwa] - ${hitSelectors.size} 条未用 uni 内置样式 (${B
 //    版本号回填到页面里的 __SHELL_VER__：页面据此知道自己跑的是哪一版外壳，
 //    与 version.json 不一致时才提示「有新版本」。
 const VER_TOKEN = '__SHELL_VER__'
-if (!trimmedText.includes(VER_TOKEN)) {
+if (!previewPatched.includes(VER_TOKEN)) {
   fail(`index.html 缺少 ${VER_TOKEN} 占位，PWA 更新提示无法判断页面自身版本`)
 }
 const buildVersion = createHash('sha256').update(trimmedBuf).digest('hex').slice(0, 12)
-const finalBuf = Buffer.from(trimmedText.split(VER_TOKEN).join(buildVersion), 'utf8')
+const finalBuf = Buffer.from(previewPatched.split(VER_TOKEN).join(buildVersion), 'utf8')
 writeFileSync(html, finalBuf)
 console.log(`[attach-pwa] ✓ 外壳版本 ${buildVersion} 已回填 index.html`)
 const quizManifestPath = join(ROOT, 'src', 'static', 'quiz', 'manifest.json')

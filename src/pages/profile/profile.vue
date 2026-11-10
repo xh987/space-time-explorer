@@ -107,7 +107,9 @@
         <text class="shop-sub-note">集卡也可免费解锁</text>
       </view>
       <view v-for="item in companionOutfits" :key="item.outfitId" class="shop-item">
-        <image class="shop-outfit-img" :src="outfitImage(item.outfitId)" mode="aspectFit" />
+        <view class="shop-outfit-thumb">
+          <image class="shop-outfit-img" :src="outfitImage(item.outfitId)" mode="widthFix" />
+        </view>
         <view class="shop-info">
           <text class="shop-name">{{ item.name }}</text>
           <text class="shop-desc">{{ item.short }}</text>
@@ -500,7 +502,9 @@
                 :class="{ locked: !item.owned, active: userStore.companionOutfits.wearing === item.outfitId }"
                 @tap="wearOutfit(item)"
               >
-                <image class="companion-outfit-img" :src="outfitImage(item.outfitId)" mode="aspectFit" />
+                <view class="companion-outfit-thumb">
+                  <image class="companion-outfit-img" :src="outfitImage(item.outfitId)" mode="widthFix" />
+                </view>
                 <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
                 <text class="companion-outfit-name">{{ item.name }}</text>
                 <text class="companion-outfit-state">{{ item.owned ? (userStore.companionOutfits.wearing === item.outfitId ? '使用中' : '点击穿戴') : '未解锁' }}</text>
@@ -524,7 +528,9 @@
                 :class="{ locked: !item.owned, active: item.wearing }"
                 @tap="pickCharacter(item)"
               >
-                <image class="companion-outfit-img" :src="characterImage(item.image)" mode="aspectFit" />
+                <view class="companion-outfit-thumb">
+                  <image class="companion-outfit-img" :src="characterImage(item.image)" mode="widthFix" />
+                </view>
                 <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
                 <text class="companion-outfit-name">{{ item.name }}</text>
                 <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中 · 金币+5%' : '点击穿戴 · 金币+5%') : item.price + ' 金币 · 金币+5%' }}</text>
@@ -1392,7 +1398,13 @@ const showDataStats = () => {
 .shop-sub-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: $spr-8; }
 .shop-sub-title { font-size: $fsr-24; font-weight: bold; color: $c-gray-900; }
 .shop-sub-note { font-size: 22rpx; color: $c-gray-400; }
-.shop-outfit-img { width: 72rpx; height: 72rpx; margin-right: $spr-16; }
+.shop-outfit-thumb {
+  width: 96rpx; height: 116rpx; margin-right: $spr-16; flex: none;
+  border-radius: $rr-16; overflow: hidden;
+  background: radial-gradient(140% 90% at 50% 0%, #fffdf8 0%, #f2ece1 70%, #e6dcc9 100%);
+  box-shadow: inset 0 0 0 1rpx rgba(35, 34, 31, 0.10);
+}
+.shop-outfit-img { width: 100%; display: block; }
 
 /* 学习伙伴：入口卡 */
 .companion-card {
@@ -1434,7 +1446,11 @@ const showDataStats = () => {
 .companion-name { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; display: block; }
 .companion-sub { font-size: $fsr-24; color: $c-gray-500; display: block; margin-top: 4rpx; }
 .companion-sub2 { font-size: $fsr-24; color: $c-warning-text; display: block; margin-top: 4rpx; }
-.companion-mood-face { width: 64rpx; height: 64rpx; margin-right: $spr-8; }
+.companion-mood-face {
+  width: 76rpx; height: 76rpx; margin-right: $spr-8;
+  border-radius: 50%; background: $c-brand-soft;
+  box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.08);
+}
 .companion-close { font-size: $fsr-32; color: $c-gray-400; padding: $spr-8 $spr-16; }
 .companion-scroll { flex: 1; height: 68vh; padding: $spr-24 $spr-32 $spr-64; box-sizing: border-box; }
 
@@ -1445,8 +1461,13 @@ const showDataStats = () => {
 }
 .companion-notice-text { flex: 1; font-size: 22rpx; color: $c-brand; line-height: 1.5; }
 .companion-notice-close { font-size: 22rpx; color: $c-gray-400; padding: 0 $spr-8; }
-.companion-hero-wrap { position: relative; margin-bottom: $spr-24; }
-.companion-hero { width: 100%; height: 420rpx; display: block; }
+.companion-hero-wrap {
+  position: relative; margin-bottom: $spr-24;
+  padding-top: 100%; border-radius: $rr-24; overflow: hidden;
+  background: radial-gradient(130% 95% at 50% 12%, #fffdf8 0%, #f5f2ee 55%, #e6dcc9 100%);
+  box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.08);
+}
+.companion-hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 .companion-hero-tag {
   position: absolute; right: $spr-16; bottom: $spr-16;
   background: rgba(0, 0, 0, 0.55); color: $c-white;
@@ -1519,7 +1540,13 @@ const showDataStats = () => {
 }
 .companion-outfit.locked { opacity: 0.45; }
 .companion-outfit.active { border-color: $c-brand; background: $c-brand-soft; }
-.companion-outfit-img { width: 96rpx; height: 96rpx; }
+.companion-outfit-thumb {
+  width: 100%; height: 148rpx; overflow: hidden;
+  border-radius: $rr-16;
+  background: radial-gradient(140% 90% at 50% 0%, #fffdf8 0%, #f2ece1 70%, #e6dcc9 100%);
+  box-shadow: inset 0 0 0 1rpx rgba(35, 34, 31, 0.10);
+}
+.companion-outfit-img { width: 100%; display: block; }
 .companion-outfit-name { font-size: 22rpx; color: $c-gray-900; margin-top: $spr-8; }
 .companion-outfit-state { font-size: 20rpx; color: $c-gray-500; margin-top: 4rpx; }
 .companion-passive { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
