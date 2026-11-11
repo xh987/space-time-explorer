@@ -12,7 +12,7 @@
  * version = index.html 的 sha256 前 12 位，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v32'
+const VERSION = 'v33'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 const SHELL_KEY = './'
 const SHELL_VERSION_KEY = './__shell_version'
@@ -45,11 +45,10 @@ self.addEventListener('install', (event) => {
           }
         })
       )
-      // 顺手记录当前版本；失败也不影响安装。
-      // 已有外壳时不能只写版本号：外壳还是旧的，版本号却成了新的，
-      // 后续 checkForUpdate 会误判「已是最新」，页面永远停在旧外壳。
-      const hasShell = await cache.match(SHELL_KEY, { ignoreSearch: true })
-      await storeVersion(cache, !hasShell)
+      // 安装阶段新缓存里必然还没有外壳，只同步版本清单，绝不写 SHELL_VERSION_KEY。
+      // 曾经在这里按「缓存里有没有外壳」决定要不要写版本号，但查的是刚建好的空缓存，
+      // 结果每次升级都写成「版本号新、外壳旧」，后续 checkForUpdate 永远误判为最新。
+      await storeVersion(cache, false)
       await self.skipWaiting()
     })()
   )
@@ -64,10 +63,17 @@ self.addEventListener('activate', (event) => {
       for (const key of keys.filter((k) => k !== CACHE_NAME)) {
         try {
           const oldCache = await caches.open(key)
+          // 外壳与版本号必须成对搬运，而且以旧外壳里真实写入的 SHELL_VER 为准。
+          // 旧缓存已经是「外壳旧、版本号新」时整对丢弃，交给 syncShell/warmShellCache 重下，
+          // 这样自锁态也能在本次激活后自愈。
           const shell = await oldCache.match(SHELL_KEY)
-          if (shell && !(await newCache.match(SHELL_KEY))) await newCache.put(SHELL_KEY, shell.clone())
           const ver = await oldCache.match(SHELL_VERSION_KEY)
-          if (ver && !(await newCache.match(SHELL_VERSION_KEY))) await newCache.put(SHELL_VERSION_KEY, ver.clone())
+          const shellVer = shell ? await shellVersionOf(shell.clone()) : ''
+          const verText = ver ? (await ver.text()).trim() : ''
+          if (shell && shellVer && shellVer === verText) {
+            await newCache.put(SHELL_KEY, shell.clone())
+            await newCache.put(SHELL_VERSION_KEY, versionResponse(shellVer))
+          }
           const manifest = await oldCache.match(MANIFEST_KEY)
           if (manifest && !(await newCache.match(MANIFEST_KEY))) await newCache.put(MANIFEST_KEY, manifest.clone())
           // 已下载过的册跟着升级，避免升级后已预取的册失效
@@ -92,12 +98,18 @@ self.addEventListener('activate', (event) => {
 async function warmShellCache() {
   if (self.navigator && self.navigator.onLine === false) return
   const cache = await caches.open(CACHE_NAME)
-  if (await cache.match(SHELL_KEY, { ignoreSearch: true })) return
+  // 外壳可用 = 存在且与版本号一致；「外壳旧、版本号新」不算可用，需要重下
+  if (await isShellUsable(cache)) return
   await new Promise((resolve) => setTimeout(resolve, 6000))
   if (self.navigator && self.navigator.onLine === false) return
   try {
-    const res = await fetch(SHELL_URL, { cache: 'force-cache' })
-    if (res && res.ok) await cache.put(SHELL_KEY, res.clone())
+    const res = await fetch(SHELL_URL, { cache: 'no-cache' })
+    if (!res || !res.ok) return
+    const ver = await shellVersionOf(res.clone())
+    // 外壳与版本号成对写入，缺一不写
+    if (!ver) return
+    await cache.put(SHELL_KEY, res.clone())
+    await cache.put(SHELL_VERSION_KEY, versionResponse(ver))
   } catch (e) {
     /* 补缓存失败不影响正常使用，下次导航仍会尝试 */
   }
@@ -203,7 +215,8 @@ async function checkForUpdate(cache) {
   }
 }
 
-// 拉 version.json，与已缓存外壳比对；不等则下载新外壳。
+// 拉 version.json，与**缓存外壳里真实写入的 SHELL_VER** 比对；不等则下载新外壳。
+// 不再只信任 __shell_version：只要出现「版本号新、外壳旧」，它就永远判「已是最新」。
 // 返回 { version: 线上版本, updated: 本次是否真的换了外壳 }。
 async function syncShell(cache) {
   const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
@@ -213,23 +226,60 @@ async function syncShell(cache) {
   if (!remote) return { version: '', updated: false }
   // 清单同步缓存一份，离线时按册加载仍能拿到文件名
   await cache.put(MANIFEST_KEY, manifestResponse(text))
-  const localRes = await cache.match(SHELL_VERSION_KEY)
-  const local = localRes ? (await localRes.text()).trim() : ''
+  const local = await readCachedShellVersion(cache)
   let updated = false
   if (local !== remote) {
     const shell = await fetch(SHELL_URL, { cache: 'no-cache' })
     if (shell && shell.ok) {
-      // 外壳与版本号成对写入，保证「版本号新 = 外壳新」
-      await cache.put(SHELL_KEY, shell.clone())
-      await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
-      updated = true
+      const fetchedVer = await shellVersionOf(shell.clone())
+      // 下到的整包确实是目标版本才落盘；旧内容/半截内容一律不写，下次导航重试
+      if (!fetchedVer || fetchedVer === remote) {
+        await cache.put(SHELL_KEY, shell.clone())
+        await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
+        updated = true
+      }
     }
+  } else {
+    // 外壳已是最新，顺手校正版本号，避免残留旧值
+    await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
   }
   await pruneQuizAssets(cache, text)
   return { version: remote, updated }
 }
 
-// markShell=false 用于「缓存里已有旧外壳」的场景：此时只更新版本清单，
+// 缓存里的外壳是否可用：必须存在，且外壳内写的 SHELL_VER 与版本号一致。
+async function isShellUsable(cache) {
+  const shell = await cache.match(SHELL_KEY, { ignoreSearch: true })
+  if (!shell) return false
+  const shellVer = await shellVersionOf(shell)
+  if (!shellVer) return true
+  const verRes = await cache.match(SHELL_VERSION_KEY)
+  const verText = verRes ? (await verRes.text()).trim() : ''
+  return !verText || verText === shellVer
+}
+
+async function readCachedShellVersion(cache) {
+  const shell = await cache.match(SHELL_KEY, { ignoreSearch: true })
+  if (!shell) return ''
+  return shellVersionOf(shell)
+}
+
+async function shellVersionOf(response) {
+  try {
+    return parseShellVersion(await response.text())
+  } catch (e) {
+    return ''
+  }
+}
+
+// 外壳里构建时写入的版本标记；dev 未替换的占位符按「没有」处理
+function parseShellVersion(html) {
+  const m = /SHELL_VER\s*=\s*['"]([^'"]+)['"]/.exec(html || '')
+  const v = m ? m[1].trim() : ''
+  return v.charAt(0) === '_' ? '' : v
+}
+
+// markShell=false 用于「还没有写入外壳」的场景（install）：此时只更新版本清单，
 // 不写版本号，避免出现「版本号是新的、外壳还是旧的」。
 async function storeVersion(cache, markShell = true) {
   try {

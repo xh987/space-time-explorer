@@ -95,25 +95,55 @@
             tip.onclick = function () {
               tip.textContent = '更新中…'
               var done = false
-              var go = function () {
+              var reloadNow = function () {
                 if (done) return
                 done = true
                 location.reload()
               }
+              // 兜底：清空所有 caches + 注销 SW，再带 ?r= 强刷。
+              // 用于「外壳旧、版本号新」的自锁态：普通 reload 只会拿到同一份旧外壳。
+              var hardReset = function () {
+                if (done) return
+                done = true
+                var jobs = []
+                try {
+                  if (window.caches) jobs.push(caches.keys().then(function (keys) {
+                    return Promise.all(keys.map(function (k) { return caches.delete(k) }))
+                  }))
+                } catch (e) {}
+                try {
+                  if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+                    return Promise.all(regs.map(function (r) { return r.unregister() }))
+                  }))
+                } catch (e) {}
+                Promise.all(jobs).catch(function () {}).then(function () {
+                  var u = location.href
+                  try {
+                    var p = new URL(location.href)
+                    p.searchParams.set('r', String(Date.now()))
+                    u = p.toString()
+                  } catch (e) {}
+                  location.replace(u)
+                })
+              }
+              var timer = setTimeout(hardReset, 4000)
               try {
                 var sw = navigator.serviceWorker
                 sw.getRegistration().then(function (reg) {
                   if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' })
                 }).catch(function () {})
-                if (!sw.controller || !window.MessageChannel) { go(); return }
+                if (!sw.controller || !window.MessageChannel) { clearTimeout(timer); reloadNow(); return }
                 // 等 SW 把新外壳写进缓存后再刷新，避免刷新后还是旧界面
                 var ch = new MessageChannel()
-                ch.port1.onmessage = go
+                ch.port1.onmessage = function (ev) {
+                  clearTimeout(timer)
+                  var v = (ev && ev.data && ev.data.version) || ''
+                  // 回话里的版本仍等于当前外壳 = 外壳没换掉，走硬重置
+                  if (!v || v === SHELL_VER) hardReset()
+                  else reloadNow()
+                }
                 sw.controller.postMessage({ type: 'SYNC_SHELL' }, [ch.port2])
-                setTimeout(go, 4000)
-              } catch (e) {
-                go()
-              }
+              } catch (e) { clearTimeout(timer); hardReset() }
             }
             document.body.appendChild(tip)
           }

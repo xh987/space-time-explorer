@@ -16,7 +16,11 @@ if (!existsSync(join(SRC, 'index.html'))) {
 
 rmSync(DEST, { recursive: true, force: true })
 mkdirSync(DEST, { recursive: true })
-cpSync(SRC, DEST, { recursive: true })
+// macOS 的 .DS_Store 不进发布产物
+cpSync(SRC, DEST, {
+  recursive: true,
+  filter: (src) => !src.endsWith('/.DS_Store') && src !== '.DS_Store'
+})
 
 const entries = readdirSync(DEST)
 console.log(`[prepare-deploy] 已同步 ${entries.length} 项 -> ${DEST}`)
