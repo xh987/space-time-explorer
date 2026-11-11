@@ -215,8 +215,9 @@ import { buildChapterTag } from '../../utils/levelUtils'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
+import { getLoaderVolume } from '../quizKit/quizPrefetch'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
-import { buildScopedPools } from '../../utils/learnedScope'
+import { buildScopedPools, getChapterVolume } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
 import { getImageUrl } from '../../utils/questionConfig'
 import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
@@ -925,12 +926,16 @@ onMounted(async () => {
       uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
     })
   } else if (mode === 'level') {
-    // 深链直进无地图预载，或章节参数被校正：按关卡所属课程重新载题，避免静默空态
+    // 深链直进无地图预载，或章节参数被校正：只按关卡所属册重新载题，避免静默空态
     if (levelLinkCorrected.value || !Array.isArray(store.questions) || store.questions.length === 0) {
       const parsedForLoad = levelId.value ? parseLevelId(levelId.value) : null
       if (parsedForLoad) {
-        // 按学科整体载入再用关卡章节过滤，避免 volume 键（地图用 upper/lower、题库用 grade7a）不一致
-        const loaded = await loadQuestionsBySubject(subject.value)
+        // 章节号 → 册别（getChapterVolume），再按现有映射换算成题库册 key；只取这一册，不再整科拉取
+        const volumeKey = getChapterVolume(parsedForLoad.subjectId, parsedForLoad.chapter) || volume.value
+        const loaderVolume = getLoaderVolume(parsedForLoad.subjectId, volumeKey)
+        const loaded = loaderVolume
+          ? await loadQuestionsByVolume(parsedForLoad.subjectId, loaderVolume)
+          : []
         const fallbackQuestions = loaded && loaded.length
           ? getLevelQuestions(levelId.value, loaded)
           : []
@@ -1087,20 +1092,28 @@ onUnload(() => {
 }
 .progress-text { font-size: $fs-14; color: $c-gray-500; min-width: 50px; text-align: right; }
 
-/* 连击里程碑 */
+/* 连击里程碑：顶部横条，pointer-events 穿透，层级低于底部操作区 */
 .combo-milestone {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  top: calc(var(--status-bar-height, 0px) + 52px);
+  left: $sp-20; right: $sp-20;
   display: flex; align-items: center; justify-content: center;
-  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: $r-12;
+  background: rgba(24, 24, 30, 0.9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  z-index: 850;
+  animation: milestone-drop 200ms ease-out;
 }
-.milestone-content { text-align: center; color: $c-white; animation: milestone-bounce 0.5s ease; }
-.milestone-emoji { font-size: 80px; display: block; margin-bottom: $sp-16; animation: emoji-spin 0.6s ease; }
-.milestone-text { font-size: $fs-32; font-weight: bold; display: block; margin-bottom: $sp-8; }
-.milestone-combo { font-size: $fs-24; color: $c-warning; display: block; }
+.milestone-content { display: flex; align-items: center; gap: $sp-8; color: $c-white; animation: milestone-bounce 0.5s ease; }
+.milestone-emoji { font-size: 24px; line-height: 1; animation: emoji-spin 0.6s ease; }
+.milestone-text { font-size: $fs-16; font-weight: bold; }
+.milestone-combo { font-size: $fs-14; color: $c-warning; }
 
-@keyframes milestone-bounce { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
-@keyframes emoji-spin { 0% { transform: rotate(-180deg) scale(0); } 100% { transform: rotate(0) scale(1); } }
+@keyframes milestone-drop { 0% { transform: translateY(-12px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes milestone-bounce { 0% { transform: scale(0.8); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes emoji-spin { 0% { transform: rotate(-90deg) scale(0.6); } 100% { transform: rotate(0) scale(1); } }
 
 /* 得分飘字 */
 .score-float {
@@ -1180,6 +1193,30 @@ onUnload(() => {
 .option-icon { margin-left: $sp-8; flex-shrink: 0; font-size: $fs-16; font-weight: bold; }
 .correct-icon { color: $c-success-text; }
 .wrong-icon { color: $c-error-text; }
+
+/* 判定瞬间：正确项轻微缩放、错误项轻微抖动，✓/✗ 弹入；180ms 内结束，不影响后续点击 */
+.option-item.correct,
+.judge-option.correct { animation: judge-pop 180ms ease-out; }
+.option-item.wrong,
+.judge-option.wrong { animation: judge-shake 180ms ease-out; }
+.option-icon,
+.judge-state { animation: mark-pop 180ms ease-out; }
+@keyframes judge-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+@keyframes judge-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+@keyframes mark-pop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
 
 /* 答后压缩：选项已不可再点，压缩高度让解析更早露出；答题前的热区（68px）不受影响 */
 .has-result .question-section { padding-bottom: 10px; }
@@ -1350,4 +1387,33 @@ onUnload(() => {
   color: #b9770e;
 }
 
+/* 系统开启减少动效：判定反馈与连击横条直接呈现最终状态 */
+@media (prefers-reduced-motion: reduce) {
+  .option-item.correct,
+  .option-item.wrong,
+  .judge-option.correct,
+  .judge-option.wrong,
+  .option-icon,
+  .judge-state,
+  .combo-milestone,
+  .milestone-content,
+  .milestone-emoji {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .combo-milestone {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="packageQuiz/game/game"]) { animation: page-fade-in 150ms ease-out; }
+}
 </style>

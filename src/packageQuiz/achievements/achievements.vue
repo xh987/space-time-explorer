@@ -51,6 +51,7 @@
         </view>
       </view>
     </view>
+    <AchievementUnlock :queue="achievementQueue" />
   </view>
 </template>
 
@@ -58,14 +59,24 @@
 import { ref, computed } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
-import { achievements, calculateStats, getAchievementProgress, rarityConfig } from '../../utils/achievements'
+import { achievements, calculateStats, getAchievementProgress, rarityConfig, checkAchievements } from '../../utils/achievements'
+import AchievementUnlock from '../../components/AchievementUnlock.vue'
 
 const store = useGameStore()
 const stats = ref(calculateStats(store))
 const filter = ref('all')
+const achievementQueue = ref([])
 
 onShow(() => {
   stats.value = calculateStats(store)
+  // 成就墙兜底入口：非结算路径新增的可解锁成就，同样逐个提示
+  const unlocked = checkAchievements(store.achievements, stats.value)
+  if (unlocked.length) {
+    unlocked.forEach(ach => {
+      if (!store.achievements.includes(ach.id)) store.achievements.push(ach.id)
+    })
+    achievementQueue.value = unlocked.map(ach => ach.id)
+  }
 })
 
 const goWeekly = () => {
@@ -310,5 +321,14 @@ const filtered = computed(() => {
 
 .state.done {
   color: #27ae60;
+}
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="packageQuiz/achievements/achievements"]) { animation: page-fade-in 150ms ease-out; }
 }
 </style>

@@ -8,6 +8,7 @@ import {
   DEFAULT_COMPANION,
   normalizeCompanionMood,
   normalizeCompanionCards,
+  normalizeCompanionCardSets,
   normalizeCompanionOutfits,
   normalizeCompanionExpedition,
   normalizeCompanionPassive,
@@ -26,6 +27,9 @@ export const GUARANTEE_PAID = 3
 export const DECAY_PER_DAY = 20
 export const DECAY_MAX_DAYS = 5
 export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350]
+
+// 知识卡成套奖励：每组集齐一次性 100 金币，25 组上限 2500，低于装扮 120 的最低档
+export const CARD_SET_REWARD_COINS = 100
 
 export const OUTFIT_GROUPS = [
   { key: 'history:upper', outfitId: 'outfit-1', name: '学士装扮', short: '历史·七上', weight: 15, price: 120 },
@@ -110,6 +114,7 @@ export function normalizeCompanionFields(user) {
   const u = { ...(user || {}) }
   u.companionMood = normalizeCompanionMood(u.companionMood)
   u.companionCards = normalizeCompanionCards(u.companionCards)
+  u.companionCardSets = normalizeCompanionCardSets(u.companionCardSets)
   u.companionOutfits = normalizeCompanionOutfits(u.companionOutfits)
   u.companionExpedition = normalizeCompanionExpedition(u.companionExpedition)
   u.companionPassive = normalizeCompanionPassive(u.companionPassive)
@@ -237,6 +242,99 @@ export function groupProgress(user) {
   return groups
 }
 
+/**
+ * 知识卡成套状态：按「学科:册」给出每组 owned/total、是否集齐、是否已领奖。
+ * next 为差得最少的一组，用于「差 N 张成套」提示。
+ */
+export function getCardSetStatus(user) {
+  const u = normalizeCompanionFields(user)
+  const ownedSet = new Set(u.companionCards.owned)
+  const claimedSet = new Set(u.companionCardSets.claimed)
+  const groups = getCardPackGroups().map((g) => {
+    const cards = getGroupCards(g.key)
+    let owned = 0
+    cards.forEach((card) => {
+      if (ownedSet.has(card.id)) owned++
+    })
+    const total = cards.length
+    return {
+      key: g.key,
+      short: g.short,
+      name: g.name,
+      icon: g.icon,
+      subject: g.subject,
+      subjectName: g.subjectName,
+      total,
+      owned,
+      remaining: Math.max(0, total - owned),
+      complete: total > 0 && owned >= total,
+      claimed: claimedSet.has(g.key)
+    }
+  })
+  const next = groups
+    .filter((g) => !g.complete)
+    .sort((a, b) => a.remaining - b.remaining || b.owned - a.owned || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))[0] || null
+  return {
+    groups,
+    next,
+    totalGroups: groups.length,
+    totalCards: groups.reduce((sum, g) => sum + g.total, 0),
+    ownedCards: groups.reduce((sum, g) => sum + g.owned, 0),
+    completedCount: groups.filter((g) => g.complete).length,
+    claimedCount: groups.filter((g) => g.claimed).length
+  }
+}
+
+// 老存档首次进入：把当前已集齐的组标为已领，只写记录不补发金币
+function seedCardSets(u) {
+  if (u.companionCardSets.seeded) return []
+  const completed = getCardSetStatus(u).groups.filter((g) => g.complete).map((g) => g.key)
+  const claimed = new Set(u.companionCardSets.claimed)
+  const added = completed.filter((key) => !claimed.has(key))
+  added.forEach((key) => claimed.add(key))
+  u.companionCardSets.claimed = Array.from(claimed).sort()
+  u.companionCardSets.seeded = true
+  return added
+}
+
+// 集齐发奖：只给「当前已集齐且未领」的组发一次，组键写入 claimed 后不再重复
+function grantCardSetRewards(u) {
+  const status = getCardSetStatus(u)
+  const claimed = new Set(u.companionCardSets.claimed)
+  const groups = []
+  status.groups.forEach((g) => {
+    if (!g.complete || claimed.has(g.key)) return
+    claimed.add(g.key)
+    groups.push({ key: g.key, short: g.short, name: g.name, coins: CARD_SET_REWARD_COINS })
+  })
+  if (!groups.length) return { groups, coins: 0 }
+  const coins = groups.length * CARD_SET_REWARD_COINS
+  u.companionCardSets.claimed = Array.from(claimed).sort()
+  u.companionCardSets.seeded = true
+  u.coins = (Number(u.coins) || 0) + coins
+  return { groups, coins }
+}
+
+/**
+ * 成套结算入口：先补种子记录（老存档不补发），再把未领的已集齐组一次性发奖。
+ * 页面 onShow 与卡包/出游事务都会走这里，claimed 保证只发一次。
+ */
+export function settleCardSetRewards(user) {
+  const u = normalizeCompanionFields(user)
+  const seededGroups = seedCardSets(u)
+  const reward = grantCardSetRewards(u)
+  return {
+    data: u,
+    result: {
+      ok: true,
+      seeded: seededGroups.length,
+      seededGroups,
+      groups: reward.groups,
+      coins: reward.coins
+    }
+  }
+}
+
 export function unlockedOutfits(user) {
   const cards = normalizeCompanionCards(user && user.companionCards)
   return OUTFIT_GROUPS.filter((g) => getGroupCards(g.key).filter((c) => cards.owned.includes(c.id)).length >= 5).map((g) => g.outfitId)
@@ -329,6 +427,7 @@ export function feedCompanion(user, todayKey, expectedSlot) {
 export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random) {
   const settled = settleCompanion(user, todayKey)
   const u = settled.user
+  seedCardSets(u)
   const used = u.companionExpedition.freeUsed + u.companionExpedition.paidUsed
   const slot = Number(expectedSlot) || used + 1
   if (slot > OUTING_MAX) {
@@ -448,6 +547,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   u.companionMood.value = clamp(u.companionMood.value + moodGain, 0, 100)
   addExp(u, expGain)
 
+  const setReward = grantCardSetRewards(u)
   u.companionExpedition.seq = (Number(u.companionExpedition.seq) || 0) + 1
   u.companionExpedition.last = {
     id: card ? card.id : '',
@@ -468,6 +568,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       guaranteed,
       pity: u.companionExpedition.pity,
       outfitUnlocked,
+      setReward,
       coins: coinsGain,
       mood: moodGain,
       exp: expGain
@@ -564,12 +665,13 @@ export function cardPackPriceForCount(count) {
 }
 
 /**
- * 知识卡补充包：复用已有 companionCards.owned，不新增字段。
- * 校验顺序固定：分组存在 → 组已集齐 → 余额 → 选未拥有卡 → 扣费写 owned。
+ * 知识卡补充包：复用已有 companionCards.owned，成套记录写入 companionCardSets。
+ * 校验顺序固定：分组存在 → 组已集齐 → 余额 → 选未拥有卡 → 扣费写 owned → 集齐发奖。
  * 一次最多出 3 张互不重复的组内未拥有卡；尾包按实际张数计费。
  */
 export function buyCardPack(user, groupKey, rand = Math.random) {
   const u = normalizeCompanionFields(user)
+  seedCardSets(u)
   const group = getCardPackGroups().find((g) => g.key === groupKey)
   if (!group) {
     return { data: u, result: { ok: false, reason: 'invalid', cost: CARD_PACK_PRICE } }
@@ -596,6 +698,8 @@ export function buyCardPack(user, groupKey, rand = Math.random) {
   u.companionCards.owned = owned.concat(picked.map((c) => c.id))
   const afterUnlocked = unlockedOutfits(u)
   const newlyUnlockedOutfit = afterUnlocked.find((id) => !beforeUnlocked.includes(id)) || ''
+  const setReward = grantCardSetRewards(u)
+  const ownedCount = groupCards.filter((c) => u.companionCards.owned.includes(c.id)).length
   return {
     data: u,
     result: {
@@ -608,9 +712,11 @@ export function buyCardPack(user, groupKey, rand = Math.random) {
       cardName: picked[0].name,
       cardIds: picked.map((c) => c.id),
       cardNames: picked.map((c) => c.name),
-      ownedCount: groupCards.filter((c) => u.companionCards.owned.includes(c.id)).length,
+      ownedCount,
       totalCount: groupCards.length,
-      newlyUnlockedOutfit
+      remaining: Math.max(0, groupCards.length - ownedCount),
+      newlyUnlockedOutfit,
+      setReward
     }
   }
 }
@@ -658,6 +764,7 @@ export function pickCompanionFields(user) {
     companionLevel: u.companionLevel,
     companionExp: u.companionExp,
     companionCards: u.companionCards,
+    companionCardSets: u.companionCardSets,
     companionOutfits: u.companionOutfits,
     companionExpedition: u.companionExpedition,
     companionPassive: u.companionPassive
@@ -674,6 +781,7 @@ export function companionSnapshotEqual(a, b) {
     companionLevel: u.companionLevel,
     companionExp: u.companionExp,
     companionCards: u.companionCards,
+    companionCardSets: u.companionCardSets,
     companionOutfits: u.companionOutfits,
     companionExpedition: u.companionExpedition,
     companionPassive: u.companionPassive

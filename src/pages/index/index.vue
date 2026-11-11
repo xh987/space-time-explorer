@@ -576,7 +576,6 @@ onMounted(async () => {
   box-shadow: $shadow-1;
   position: relative;
   overflow: hidden;
-  transition: transform $motion-base ease;
 }
 
 /* 锁定状态：中性灰，红色只留答错 */

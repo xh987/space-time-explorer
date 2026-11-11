@@ -124,7 +124,11 @@
 
     <!-- 插图放大遮罩 -->
     <view v-if="previewImage" class="preview-mask" @tap="closePreview">
-      <image class="preview-image" :src="getImageUrl(previewImage)" mode="aspectFit"></image>
+      <image v-if="!previewError" class="preview-image" :src="getImageUrl(previewImage)" mode="aspectFit" @error="onPreviewError"></image>
+      <view v-else class="preview-error">
+        <text class="preview-error-title">离线暂无此图</text>
+        <text class="preview-error-desc">联网后可重新查看</text>
+      </view>
       <text class="preview-tip">点击任意位置关闭</text>
     </view>
   </view>
@@ -190,14 +194,22 @@ const toggleChapter = (chapter) => {
 }
 
 const previewImage = ref('')
+const previewError = ref(false)
 
 const openPreview = (chapter) => {
   if (!chapter.image) return
+  previewError.value = false
   previewImage.value = chapter.image
 }
 
 const closePreview = () => {
   previewImage.value = ''
+  previewError.value = false
+}
+
+// 图片未缓存且断网时给出提示，避免只剩空白遮罩
+const onPreviewError = () => {
+  previewError.value = true
 }
 
 // 事件详情沿用原有解锁口径：本课解锁后才能查看
@@ -610,5 +622,34 @@ const goBack = () => {
   font-size: 24rpx;
   color: rgba(255, 255, 255, 0.6);
   margin-top: 24rpx;
+}
+
+.preview-error {
+  width: 100%;
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-error-title {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.preview-error-desc {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 16rpx;
+}
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="pages/timeline/timeline"]) { animation: page-fade-in 150ms ease-out; }
 }
 </style>

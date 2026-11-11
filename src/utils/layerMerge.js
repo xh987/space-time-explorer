@@ -16,6 +16,7 @@
  */
 
 import { normalizeSprintBest, mergeSprintBestLayers } from './sprintQuiz'
+import { listCompletedCardGroups } from './knowledgeAtlas'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -55,6 +56,8 @@ export const DEFAULT_COMPANION = {
   companionLevel: 1,
   companionExp: 0,
   companionCards: { owned: [], dup: {} },
+  // 知识卡成套奖励：claimed 记录已发奖的组键，seeded 表示老存档已完成反推，只发一次
+  companionCardSets: { claimed: [], seeded: false },
   companionOutfits: { owned: [], wearing: '', wearingCharacter: '' },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' }
@@ -303,6 +306,15 @@ export function normalizeCompanionCards(value) {
   return { owned: unionList(v.owned).sort(), dup }
 }
 
+// 知识卡成套奖励记录：claimed 为单调集合，seeded 只由 false 变 true
+export function normalizeCompanionCardSets(value) {
+  const v = toObject(value)
+  return {
+    claimed: unionList(v.claimed).filter((key) => typeof key === 'string').sort(),
+    seeded: v.seeded === true
+  }
+}
+
 export function normalizeCompanionOutfits(value) {
   const v = toObject(value)
   let wearing = typeof v.wearing === 'string' ? v.wearing : ''
@@ -381,6 +393,7 @@ export function normalizeLayerPayload(layer, payload) {
     data.companionLevel = clampInt(data.companionLevel, 1, 5, DEFAULT_COMPANION.companionLevel)
     data.companionExp = Math.max(0, toNum(data.companionExp, 0))
     data.companionCards = normalizeCompanionCards(data.companionCards)
+    data.companionCardSets = normalizeCompanionCardSets(data.companionCardSets)
     data.companionOutfits = normalizeCompanionOutfits(data.companionOutfits)
     data.companionExpedition = normalizeCompanionExpedition(data.companionExpedition)
     data.companionPassive = normalizeCompanionPassive(data.companionPassive)
@@ -638,6 +651,26 @@ function mergeCompanionCards(base, local, remote) {
   }
 }
 
+/**
+ * 成套奖励记录三方合并：claimed 取并集，seeded 任一为 true 即 true。
+ * 任一端尚未 seed（老存档首次同步）时，按合并后的 owned 反推已集齐组并直接标为已领，
+ * 避免升级后把历史收藏当作新集齐重复发金币。
+ */
+function mergeCompanionCardSets(base, local, remote, mergedOwned) {
+  const b = normalizeCompanionCardSets(base)
+  const l = normalizeCompanionCardSets(local)
+  const r = normalizeCompanionCardSets(remote)
+  const allSeeded = b.seeded && l.seeded && r.seeded
+  let claimed = unionList(b.claimed, l.claimed, r.claimed)
+  if (!allSeeded) {
+    claimed = unionList(claimed, listCompletedCardGroups(mergedOwned))
+  }
+  return {
+    claimed: claimed.filter((key) => typeof key === 'string').sort(),
+    seeded: allSeeded || b.seeded || l.seeded || r.seeded || claimed.length > 0
+  }
+}
+
 function pickStableString(base, local, remote) {
   const b = String(base || '')
   const l = String(local || '')
@@ -706,6 +739,7 @@ function mergeUser(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
+  const companionCards = mergeCompanionCards(b.companionCards, l.companionCards, r.companionCards)
   return {
     ...b,
     ...r,
@@ -732,7 +766,13 @@ function mergeUser(base, local, remote) {
     companionMood: mergeCompanionMood(b.companionMood, l.companionMood, r.companionMood),
     companionLevel: maxNum(b.companionLevel, l.companionLevel, r.companionLevel) || 1,
     companionExp: counter(b.companionExp, l.companionExp, r.companionExp),
-    companionCards: mergeCompanionCards(b.companionCards, l.companionCards, r.companionCards),
+    companionCards,
+    companionCardSets: mergeCompanionCardSets(
+      b.companionCardSets,
+      l.companionCardSets,
+      r.companionCardSets,
+      companionCards.owned
+    ),
     companionOutfits: mergeCompanionOutfits(b.companionOutfits, l.companionOutfits, r.companionOutfits),
     companionExpedition: mergeCompanionExpedition(b.companionExpedition, l.companionExpedition, r.companionExpedition),
     companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive)

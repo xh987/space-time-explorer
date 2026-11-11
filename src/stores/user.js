@@ -16,6 +16,7 @@ import {
   buyOutfit as buyOutfitState,
   buyCharacter as buyCharacterState,
   buyCardPack as buyCardPackState,
+  settleCardSetRewards as settleCardSetRewardsState,
   gainCompanionExp as gainCompanionExpState,
   setWearing,
   setExpeditionTarget as setExpeditionTargetState,
@@ -236,6 +237,7 @@ export const useUserStore = defineStore('user', {
       this.companionLevel = u.companionLevel
       this.companionExp = u.companionExp
       this.companionCards = u.companionCards
+      this.companionCardSets = u.companionCardSets
       this.companionOutfits = u.companionOutfits
       this.companionExpedition = u.companionExpedition
       this.companionPassive = u.companionPassive
@@ -291,6 +293,12 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
+    // 知识卡成套结算：老存档只补记录不补发，新集齐组一次性发 100 金币
+    settleCardSets() {
+      const res = this._companionTx((payload) => settleCardSetRewardsState(payload))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
     // 答题成长：每关 +5、每答对 +1，结果页结算一次
     gainCompanionExp(amount) {
       const res = this._companionTx((payload) => gainCompanionExpState(payload, amount))
@@ -317,6 +325,7 @@ export const useUserStore = defineStore('user', {
         companionLevel: this.companionLevel,
         companionExp: this.companionExp,
         companionCards: this.companionCards,
+        companionCardSets: this.companionCardSets,
         companionOutfits: this.companionOutfits,
         companionExpedition: this.companionExpedition,
         companionPassive: this.companionPassive

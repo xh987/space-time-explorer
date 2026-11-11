@@ -5,7 +5,7 @@
       <text class="atlas-hint">每课三关全部通关后自动收录</text>
     </view>
 
-    <view class="hall">
+    <view class="hall" :class="{ 'hall-full': fullCelebrating }">
       <view class="hall-head">
         <text class="hall-title">收藏馆</text>
         <text class="hall-percent">{{ hallPercent }}%</text>
@@ -24,6 +24,34 @@
           <text class="hall-item-label">{{ m.label }}</text>
         </view>
       </view>
+    </view>
+
+    <!-- 知识卡成套目标：按「学科:册」25 组展示收集分母，集齐发一次性奖励 -->
+    <view class="cardset">
+      <view class="cardset-head">
+        <text class="cardset-title">🎴 知识卡收集</text>
+        <text class="cardset-summary">已集齐 {{ cardSets.completedCount }}/{{ cardSets.totalGroups }} 组 · {{ cardSets.ownedCards }}/{{ cardSets.totalCards }} 张</text>
+      </view>
+      <view class="cardset-hint-row">
+        <text v-if="cardSets.next" class="cardset-next">最接近成套：{{ cardSets.next.short }} 差 {{ cardSets.next.remaining }} 张</text>
+        <text v-else class="cardset-next">全部 {{ cardSets.totalGroups }} 组已集齐</text>
+        <view class="cardset-btn" @tap="goCardPacks">
+          <text class="cardset-btn-text">去开卡包</text>
+        </view>
+      </view>
+      <view class="cardset-grid">
+        <view
+          v-for="g in cardSets.groups"
+          :key="g.key"
+          class="cardset-item"
+          :class="{ done: g.complete }"
+        >
+          <text class="cardset-name">{{ g.short }}</text>
+          <text class="cardset-count">{{ g.owned }}/{{ g.total }}</text>
+          <text class="cardset-badge">{{ g.complete ? '已集齐' : '差 ' + g.remaining }}</text>
+        </view>
+      </view>
+      <text class="cardset-tip">每组集齐一次性 +{{ cardSetReward }} 金币，只发一次；旧存档历史收藏标记为已领</text>
     </view>
 
     <view v-if="collectedCount === 0" class="atlas-empty-wrap">
@@ -126,13 +154,38 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
 import { ATLAS_TOTAL, buildAtlasGroups, getAtlasProgress } from '../../utils/knowledgeAtlas'
+import { CARD_SET_REWARD_COINS, getCardSetStatus } from '../../utils/companion'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
 import biochemPoints from '../../data/biochem-knowledge-points.json'
 import EmptyState from '../../components/EmptyState.vue'
 
 const store = useGameStore()
+const userStore = useUserStore()
+// 集齐庆祝只播一次：独立 UI 标记，不写入存档、不影响成套发放
+const FULL_ATLAS_KEY = 'atlas_full_celebrated_v1'
+const fullCelebrating = ref(false)
+
+// 知识卡成套：分组分母来自卡池，老存档在 onShow 时只补记录不补发
+const cardSets = computed(() => getCardSetStatus(userStore))
+const cardSetReward = CARD_SET_REWARD_COINS
+onShow(() => {
+  const res = userStore.settleCardSets()
+  if (res && res.coins > 0) {
+    uni.showToast({ title: `知识卡成套奖励 +${res.coins} 金币`, icon: 'none' })
+  }
+  // 收录集齐：与 100% 共用 getAtlasProgress 的 complete 判定，首次达成只庆祝一次
+  if (getAtlasProgress(store.levelProgress).complete && !uni.getStorageSync(FULL_ATLAS_KEY)) {
+    uni.setStorageSync(FULL_ATLAS_KEY, 1)
+    fullCelebrating.value = true
+  }
+})
+const goCardPacks = () => {
+  uni.switchTab({ url: '/pages/profile/profile' })
+}
 
 // 收藏馆里程碑：只读展示图鉴收录数据，不写存档字段
 const ATLAS_MILESTONES = [
@@ -304,6 +357,110 @@ const closeDetail = () => {
 
 .atlas-empty-wrap {
   padding: $spr-24 $spr-24 0;
+}
+
+/* 知识卡成套目标 */
+.cardset {
+  margin: $spr-24 $spr-24 0;
+  padding: $spr-24;
+  background: $c-white;
+  border-radius: 16rpx;
+}
+
+.cardset-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardset-title {
+  font-size: $fsr-28;
+  font-weight: bold;
+  color: #2d3436;
+}
+
+.cardset-summary {
+  font-size: 22rpx;
+  color: $c-brand;
+}
+
+.cardset-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  padding: 12rpx $spr-16;
+  border-radius: 10rpx;
+  background: $c-brand-soft;
+}
+
+.cardset-next {
+  flex: 1;
+  font-size: $fsr-24;
+  color: $c-brand;
+}
+
+.cardset-btn {
+  margin-left: $spr-16;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: $c-brand;
+}
+
+.cardset-btn-text {
+  font-size: 22rpx;
+  color: $c-white;
+}
+
+.cardset-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: $spr-16;
+}
+
+.cardset-item {
+  width: 50%;
+  padding: 10rpx 8rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.cardset-name {
+  flex: 1;
+  font-size: 24rpx;
+  color: #636e72;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cardset-count {
+  font-size: 22rpx;
+  color: #95a5a6;
+  margin-right: 8rpx;
+}
+
+.cardset-badge {
+  font-size: 20rpx;
+  color: #95a5a6;
+}
+
+.cardset-item.done .cardset-name,
+.cardset-item.done .cardset-count,
+.cardset-item.done .cardset-badge {
+  color: #27ae60;
+}
+
+.cardset-item.done .cardset-badge {
+  font-weight: bold;
+}
+
+.cardset-tip {
+  display: block;
+  margin-top: $spr-16;
+  font-size: 20rpx;
+  color: #95a5a6;
 }
 
 .atlas-groups {
@@ -540,5 +697,48 @@ const closeDetail = () => {
   margin-left: $spr-16;
   font-size: $fsr-28;
   color: $c-gray-500;
+}
+
+/* 收录集齐：首次达成时播放一次，仅 3 个里程碑错峰，不做列表级延迟 */
+.hall-full .hall-fill { animation: hall-glow 800ms ease-out; }
+.hall-full .hall-item.reached { animation: hall-item-pop 200ms ease-out both; }
+.hall-full .hall-item.reached:nth-child(2) { animation-delay: 80ms; }
+.hall-full .hall-item.reached:nth-child(3) { animation-delay: 160ms; }
+@keyframes hall-glow {
+  0% { box-shadow: 0 0 0 0 rgba(90, 103, 216, 0); }
+  40% { box-shadow: 0 0 12rpx 4rpx rgba(90, 103, 216, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(90, 103, 216, 0); }
+}
+@keyframes hall-item-pop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* 首屏前 6 张卡入场：第一学科、第一册前 6 张，无逐项延迟 */
+.atlas-subject:first-child .atlas-group:nth-child(2) .atlas-card:nth-child(-n+6) {
+  animation: atlas-card-in 200ms ease-out both;
+}
+@keyframes atlas-card-in {
+  0% { transform: translateY(6px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* 系统开启减少动效：直接呈现终态 */
+@media (prefers-reduced-motion: reduce) {
+  .hall-full .hall-fill,
+  .hall-full .hall-item.reached,
+  .atlas-subject:first-child .atlas-group:nth-child(2) .atlas-card:nth-child(-n+6) {
+    animation: none !important;
+  }
+}
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="packageQuiz/knowledge-atlas/knowledge-atlas"]) { animation: page-fade-in 150ms ease-out; }
 }
 </style>

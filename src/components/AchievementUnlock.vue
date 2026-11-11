@@ -1,94 +1,50 @@
+<!-- 成就解锁：队列驱动，逐个展示；浮层不遮挡底栏，点击按钮进入下一个 -->
 <template>
-  <view v-if="visible" class="achievement-modal" @tap="onMaskTap">
-    <view class="achievement-content" @tap.stop>
-      <!-- 光效背景 -->
+  <view v-if="visible" class="achievement-overlay">
+    <view class="achievement-card">
       <view class="glow-bg" :style="{ background: glowColor }"></view>
-
-      <!-- 成就图标 -->
+      <view class="queue-tip" v-if="total > 1">{{ index }} / {{ total }}</view>
       <view class="icon-wrapper" :style="{ borderColor: rarityColor }">
         <text class="achievement-icon">{{ achievement.icon }}</text>
       </view>
-
-      <!-- 成就信息 -->
-      <text class="unlock-title">🎉 成就解锁</text>
+      <text class="unlock-title">成就解锁</text>
       <text class="achievement-name">{{ achievement.name }}</text>
       <text class="achievement-desc">{{ achievement.description }}</text>
-      <text class="rarity-badge" :style="{ background: rarityBg, color: rarityColor }">
-        {{ rarityName }}
-      </text>
-
-      <!-- 统计信息 -->
-      <view class="stats-row">
-        <view class="stat-box">
-          <text class="stat-num">{{ totalAchievements }}</text>
-          <text class="stat-label">已获得成就</text>
-        </view>
-        <view class="stat-divider"></view>
-        <view class="stat-box">
-          <text class="stat-num">{{ achievements.length }}</text>
-          <text class="stat-label">总成就数</text>
-        </view>
-      </view>
-
-      <!-- 操作按钮 -->
-      <view class="action-btns">
-        <view class="btn-share" @tap="onShare">
-          <text class="btn-icon">📤</text>
-          <text class="btn-text">分享成就</text>
-        </view>
-        <view class="btn-continue" @tap="onClose">
-          <text class="btn-text">继续探索</text>
-        </view>
-      </view>
+      <text class="rarity-badge" :style="{ background: rarityBg, color: rarityColor }">{{ rarityName }}</text>
+      <button class="continue-btn" @tap="onClose">{{ pendingCount > 0 ? '下一个' : '继续探索' }}</button>
     </view>
-
-    <!-- Canvas（隐藏，用于生成分享图片） -->
-    <canvas
-      canvas-id="achievementShareCanvas"
-      id="achievementShareCanvas"
-      style="position: fixed; left: -9999px; top: -9999px; width: 750px; height: 1000px;"
-    ></canvas>
   </view>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch, onUnmounted } from 'vue'
 import { achievements as allAchievements, rarityConfig } from '../utils/achievements'
-import { showShareActionSheet } from '../utils/shareHelper'
 
 const props = defineProps({
-  visible: { type: Boolean, default: false },
-  achievementId: { type: String, default: '' },
-  achievements: { type: Array, default: () => [] },
-  nickname: { type: String, default: '时空探险家' },
-  level: { type: Number, default: 1 },
-  accuracy: { type: Number, default: 0 }
+  // 待展示成就 id 列表，按传入顺序逐个播放
+  queue: { type: Array, default: () => [] },
+  // 更高优先级的浮层（升级提示）显示期间暂停
+  paused: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['close'])
+const emit = defineEmits(['done'])
+
+const pending = ref([])
+const currentId = ref('')
+const index = ref(0)
+const total = ref(0)
+const visible = ref(false)
+const shown = new Set()
+let nextTimer = 0
 
 const achievement = computed(() => {
-  return allAchievements.find(a => a.id === props.achievementId) || {
-    id: '',
-    name: '未知成就',
-    description: '',
-    icon: '❓',
-    rarity: 'common'
+  return allAchievements.find(a => a.id === currentId.value) || {
+    id: '', name: '未知成就', description: '', icon: '❓', rarity: 'common'
   }
 })
-
-const rarityColor = computed(() => {
-  return rarityConfig[achievement.value.rarity]?.color || '#95a5a6'
-})
-
-const rarityBg = computed(() => {
-  return rarityConfig[achievement.value.rarity]?.bg || '#ecf0f1'
-})
-
-const rarityName = computed(() => {
-  return rarityConfig[achievement.value.rarity]?.name || '普通'
-})
-
+const rarityColor = computed(() => rarityConfig[achievement.value.rarity]?.color || '#95a5a6')
+const rarityBg = computed(() => rarityConfig[achievement.value.rarity]?.bg || '#ecf0f1')
+const rarityName = computed(() => rarityConfig[achievement.value.rarity]?.name || '普通')
 const glowColor = computed(() => {
   const colors = {
     common: 'radial-gradient(circle, rgba(149,165,166,0.3) 0%, transparent 70%)',
@@ -98,193 +54,129 @@ const glowColor = computed(() => {
   }
   return colors[achievement.value.rarity] || colors.common
 })
+const pendingCount = computed(() => pending.value.length)
 
-const totalAchievements = computed(() => {
-  return props.achievements.length
+const tryStart = () => {
+  if (props.paused || visible.value || !pending.value.length) return
+  currentId.value = pending.value.shift()
+  index.value = total.value - pending.value.length
+  visible.value = true
+}
+
+const onClose = () => {
+  visible.value = false
+  if (pending.value.length) {
+    nextTimer = setTimeout(tryStart, 120)
+  } else {
+    emit('done')
+  }
+}
+
+watch(() => props.queue, (list) => {
+  const fresh = (list || []).filter(id => id && !shown.has(id))
+  if (!fresh.length) return
+  fresh.forEach(id => shown.add(id))
+  pending.value = fresh
+  total.value = fresh.length
+  index.value = 0
+  tryStart()
+}, { immediate: true })
+
+watch(() => props.paused, (paused) => {
+  if (!paused) tryStart()
 })
 
-function onMaskTap() {
-  // 点击蒙层不关闭，防止误触
-}
-
-function onClose() {
-  emit('close')
-}
-
-async function onShare() {
-  await showShareActionSheet({
-    nickname: props.nickname,
-    achievementName: achievement.value.name,
-    achievementDesc: achievement.value.description,
-    achievementIcon: achievement.value.icon,
-    rarity: achievement.value.rarity,
-    level: props.level,
-    totalAchievements: totalAchievements.value,
-    accuracy: props.accuracy
-  })
-}
+onUnmounted(() => {
+  if (nextTimer) {
+    clearTimeout(nextTimer)
+    nextTimer = 0
+  }
+})
 </script>
 
 <style scoped>
-.achievement-modal {
+/* 层级与升级提示一致：低于底栏 900，浮层本身不接收点击，卡片位于上半屏 */
+.achievement-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
+  z-index: 850;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  z-index: 10000;
-  animation: fadeIn 0.3s ease;
+  padding-top: 14vh;
+  pointer-events: none;
 }
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.achievement-content {
+.achievement-card {
   position: relative;
-  width: 80%;
-  max-width: 600rpx;
+  width: 600rpx;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   border-radius: 32rpx;
-  padding: 60rpx 40rpx;
+  padding: 48rpx 40rpx;
   text-align: center;
   border: 2rpx solid rgba(255,255,255,0.1);
-  animation: slideUp 0.4s ease;
+  overflow: hidden;
+  pointer-events: auto;
+  animation: ach-pop 260ms ease-out both;
 }
-
-@keyframes slideUp {
-  from { transform: translateY(50rpx); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+.queue-tip {
+  position: absolute; top: 16rpx; right: 24rpx;
+  font-size: 22rpx; color: rgba(255,255,255,0.6);
 }
-
 .glow-bg {
-  position: absolute;
-  top: 50%; left: 50%;
+  position: absolute; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 400rpx; height: 400rpx;
   border-radius: 50%;
   pointer-events: none;
+  animation: ach-glow 1200ms ease-out both;
 }
-
 .icon-wrapper {
   position: relative;
   width: 160rpx; height: 160rpx;
-  margin: 0 auto 32rpx;
+  margin: 0 auto 28rpx;
   border-radius: 50%;
   border: 4rpx solid;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   background: rgba(255,255,255,0.05);
-  animation: pulse 2s infinite;
 }
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.achievement-icon {
-  font-size: 80rpx;
-}
-
+.achievement-icon { font-size: 80rpx; }
 .unlock-title {
-  font-size: 32rpx;
-  color: #f39c12;
-  display: block;
-  margin-bottom: 16rpx;
+  font-size: 30rpx; color: #f39c12;
+  display: block; margin-bottom: 14rpx; position: relative;
 }
-
 .achievement-name {
-  font-size: 44rpx;
-  font-weight: bold;
-  color: #ffffff;
-  display: block;
-  margin-bottom: 12rpx;
+  font-size: 42rpx; font-weight: bold; color: #ffffff;
+  display: block; margin-bottom: 12rpx; position: relative;
 }
-
 .achievement-desc {
-  font-size: 26rpx;
-  color: #aaaaaa;
-  display: block;
-  margin-bottom: 16rpx;
+  font-size: 25rpx; color: #aaaaaa;
+  display: block; margin-bottom: 18rpx; position: relative;
 }
-
 .rarity-badge {
   display: inline-block;
   padding: 8rpx 24rpx;
   border-radius: 24rpx;
-  font-size: 24rpx;
-  margin-bottom: 32rpx;
+  font-size: 23rpx;
+  margin-bottom: 30rpx;
+  position: relative;
 }
-
-.stats-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 40rpx;
-}
-
-.stat-box {
-  flex: 1;
-  text-align: center;
-}
-
-.stat-num {
-  font-size: 40rpx;
-  font-weight: bold;
-  color: #ffffff;
-  display: block;
-}
-
-.stat-label {
-  font-size: 22rpx;
-  color: #888888;
-  margin-top: 8rpx;
-  display: block;
-}
-
-.stat-divider {
-  width: 2rpx;
-  height: 60rpx;
-  background: rgba(255,255,255,0.2);
-}
-
-.action-btns {
-  display: flex;
-  gap: 20rpx;
-}
-
-.btn-share {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12rpx;
+.continue-btn {
+  width: 100%; padding: 20rpx;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 24rpx;
-  border-radius: 16rpx;
+  color: #ffffff; border-radius: 16rpx;
+  font-size: 28rpx; font-weight: bold; border: none;
+  position: relative;
 }
-
-.btn-continue {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,0.1);
-  padding: 24rpx;
-  border-radius: 16rpx;
-  border: 2rpx solid rgba(255,255,255,0.2);
+@keyframes ach-pop {
+  0% { transform: scale(0.94); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
-
-.btn-icon {
-  font-size: 32rpx;
+@keyframes ach-glow {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  40% { opacity: 1; }
+  100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
 }
-
-.btn-text {
-  font-size: 28rpx;
-  color: #ffffff;
+@media (prefers-reduced-motion: reduce) {
+  .achievement-card, .glow-bg { animation: none !important; }
 }
 </style>

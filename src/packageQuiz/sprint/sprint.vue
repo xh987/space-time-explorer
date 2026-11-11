@@ -536,4 +536,13 @@ load()
 }
 .sprint-btn-text { font-size: $fsr-28; color: $c-white; font-weight: bold; }
 .sprint-btn-text.ghost { color: $c-brand; }
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="packageQuiz/sprint/sprint"]) { animation: page-fade-in 150ms ease-out; }
+}
 </style>

@@ -413,7 +413,7 @@
     ],
     "answer": 1,
     "explanation": "鸦片战争后，中国开始沦为半殖民地半封建社会，帝国主义和中华民族的矛盾、封建主义和人民大众的矛盾成为中国社会的两大主要矛盾，其中帝国主义和中华民族的矛盾是最主要的矛盾。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第41课",
       "鸦片战争",
@@ -568,7 +568,7 @@
     ],
     "answer": 3,
     "explanation": "鸦片战争前只有广州一处对外通商，战后开放了广州、厦门、福州、宁波、上海五口，从南方扩展到东南沿海，侵略势力由南向北延伸。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第41课",
       "鸦片战争",
@@ -2337,7 +2337,7 @@
     ],
     "answer": 0,
     "explanation": "'凡天下田，天下人同耕'反映了农民阶级要求废除封建土地所有制、获得土地的强烈愿望，是农民反封建斗争的思想结晶。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第43课",
       "天朝田亩制度",
@@ -3569,7 +3569,7 @@
     ],
     "answer": 1,
     "explanation": "《马关条约》新增'允许日本在通商口岸开设工厂'的条款，列强利用这一条款，纷纷在中国开设工厂，直接剥削中国廉价的劳动力和原料，严重阻碍了中国民族资本主义的发展。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第45课",
       "马关条约",
@@ -5921,7 +5921,7 @@
     ],
     "answer": 2,
     "explanation": "三民主义的'完整'主要体现在它提出了民族革命（民族主义）、政治革命（民权主义）、社会革命（民生主义）三方面的目标，是一个比较系统的资产阶级革命纲领。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第48课",
       "三民主义",
@@ -6116,7 +6116,7 @@
     ],
     "answer": 2,
     "explanation": "同盟会成立后，革命党人发动的一系列武装起义虽然都失败了，但动摇了清朝的统治，鼓舞了人民的革命斗志，为辛亥革命的爆发准备了条件。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第48课",
       "武装起义",
@@ -7813,7 +7813,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-51-01_beiyang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -7836,7 +7836,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-51-01_beiyang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -7859,7 +7859,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-51-01_beiyang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -7882,7 +7882,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-51-01_beiyang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -9169,7 +9169,7 @@
     ],
     "answer": 0,
     "explanation": "1917年俄国十月革命后，李大钊等先进知识分子开始在中国传播马克思主义，新文化运动的方向从宣传资产阶级民主科学转向宣传马克思主义。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第52课",
       "新文化运动",
@@ -9881,7 +9881,7 @@
     ],
     "answer": 1,
     "explanation": "五四运动中工人阶级登上政治舞台，革命领导力量开始转变，不是资产阶级开始领导；其余三项均为“开端”的依据。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第53课",
       "五四运动",
@@ -10051,7 +10051,7 @@
     ],
     "answer": 0,
     "explanation": "五四运动中，学生运动是先锋，率先发起抗议；6月5日后工人阶级举行大罢工，成为运动的主力，推动了运动的发展。两者相互配合，共同推动运动取得初步胜利。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第53课",
       "五四运动",
@@ -10823,7 +10823,7 @@
     ],
     "answer": 2,
     "explanation": "中共坚持武装斗争，不走议会道路；以实现共产主义为最终目标、代表最广大人民利益、以马克思主义为指导三项均体现根本区别。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第54课",
       "中共成立",
@@ -11225,7 +11225,7 @@
     ],
     "answer": 0,
     "explanation": "北伐战争虽然取得了巨大胜利，但由于蒋介石于1927年发动四一二反革命政变，汪精卫随后发动七一五反革命政变，国共合作彻底破裂，大革命（国民革命运动）最终失败。",
-    "difficulty": 2,
+    "difficulty": 3,
     "tags": [
       "第55课",
       "北伐战争",
@@ -11848,7 +11848,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-56-01_jinggang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -11871,7 +11871,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-56-01_jinggang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -11894,7 +11894,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-56-01_jinggang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -11917,7 +11917,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-56-01_jinggang.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -13109,7 +13109,7 @@
     ],
     "answer": 0,
     "explanation": "长征完全胜利是1936年三大主力会师；纠正左倾错误、确立毛泽东领导、挽救党红军中国革命三项均成立。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第57课",
       "遵义会议",
@@ -13304,7 +13304,7 @@
     ],
     "answer": 3,
     "explanation": "遵义会议确立了毛泽东在党中央的领导地位，标志着中国共产党从幼稚走向成熟，挽救了党、挽救了红军、挽救了中国革命；但它只是长征途中的转折点，中国革命的最终胜利在抗日战争、解放战争之后，故该项错误。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第57课",
       "遵义会议",
@@ -14151,7 +14151,7 @@
     ],
     "answer": 3,
     "explanation": "统一战线1937年正式建立，一二九是推动而非建立；促进救亡高潮、宣传主张、推动国民党内抗日派增长三项均成立。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第58课",
       "一二九运动",
@@ -14443,7 +14443,7 @@
     ],
     "answer": 0,
     "explanation": "全民族抗战与局部抗战最大的区别在于：全民族抗战是国共实现第二次合作，建立了抗日民族统一战线，全国各族人民、各党派、各阶层共同参与的抗战；而局部抗战时期，主要是东北等局部地区的军民自发进行的抗日斗争。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第59课",
       "全民族抗战",
@@ -14888,7 +14888,7 @@
     ],
     "answer": 1,
     "explanation": "七七事变标志中国进入全民族抗战的新阶段，国共两党实现第二次合作，抗日民族统一战线正式形成。抗战完全胜利是1945年的事，不可能在事变发生时取得，故该项错误。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第59课",
       "七七事变",
@@ -15031,7 +15031,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-60-01_zhengmian.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -15054,7 +15054,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-60-01_zhengmian.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -15077,7 +15077,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-60-01_zhengmian.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -15100,7 +15100,7 @@
     ],
     "image": "geo-map/history-timeline/hist-8a-60-01_zhengmian.webp",
     "figureNo": "图1",
-    "imageWidth": 1200,
+    "imageWidth": 1000,
     "imageHeight": 650
   },
   {
@@ -15505,7 +15505,7 @@
     ],
     "answer": 1,
     "explanation": "台儿庄战役中国军队获胜，并非全军覆没；歼敌一万余人、打破不可战胜神话、鼓舞抗战信心三项均成立。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第60课",
       "台儿庄战役",
@@ -15700,7 +15700,7 @@
     ],
     "answer": 1,
     "explanation": "台儿庄战役胜利鼓舞了全国人民的抗战信心，打破了日军不可战胜的神话，提高了中国的国际地位。抗日战争进入相持阶段是1938年10月广州、武汉失守之后，不是台儿庄战役（1938年3—4月）的影响，故该项错误。",
-    "difficulty": 2,
+    "difficulty": 4,
     "tags": [
       "第60课",
       "台儿庄战役",

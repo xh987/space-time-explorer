@@ -172,4 +172,13 @@ const claim = (task) => {
   font-size: 22rpx;
   color: $c-gray-400;
 }
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="packageQuiz/weekly/weekly"]) { animation: page-fade-in 150ms ease-out; }
+}
 </style>

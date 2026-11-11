@@ -23,6 +23,16 @@ const FULL_POLICY = {
   statsEligible: true
 }
 
+// 错题重练：金币与重打同口径（20%），经验照给全额；
+// 不写关卡进度/星级，isReplay 保持 false，题量与正确率照常累计
+const WRONG_RETRY_POLICY = {
+  isReplay: false,
+  coinRate: REPLAY_COIN_RATE,
+  expRate: REPLAY_EXP_RATE,
+  weeklyEligible: true,
+  statsEligible: true
+}
+
 /**
  * 关卡是否已在本次进入前通关（速通关带 -speed 后缀）。
  * 用于逐题写入答题记录时判定周常归属。
@@ -54,7 +64,9 @@ export function getAnswerRecordPolicy(isReplay) {
  * @returns {{ isReplay: boolean, coinRate: number, expRate: number, weeklyEligible: boolean, statsEligible: boolean }}
  */
 export function getSettlementPolicy(mode, info, levelId) {
-  if (mode === 'daily' || mode === 'wrong' || mode === 'random') return { ...FULL_POLICY }
+  // 错题重练：金币与重打同口径（20%），经验全额
+  if (mode === 'wrong') return { ...WRONG_RETRY_POLICY }
+  if (mode === 'daily' || mode === 'random') return { ...FULL_POLICY }
 
   if (mode === 'challenge') {
     const isReplay = !(info && info.starImproved)

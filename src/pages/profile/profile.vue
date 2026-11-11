@@ -138,17 +138,21 @@
         <text class="shop-sub-title">知识卡补充包 · 必得未拥有</text>
         <text class="shop-sub-note">{{ packPrice }} 金币 / {{ packSize }} 张</text>
       </view>
+      <view v-if="cardSetNext" class="shop-set-hint">
+        <text class="shop-set-hint-text">🎯 最接近成套：{{ cardSetNext.short }} 差 {{ cardSetNext.remaining }} 张</text>
+        <text class="shop-set-hint-note">已集齐 {{ cardSetStatus.completedCount }}/{{ cardSetStatus.totalGroups }} 组 · 每组一次性 +{{ cardSetReward }} 金币</text>
+      </view>
       <view v-for="item in packItems" :key="item.key" class="shop-item">
         <text class="shop-icon">{{ item.icon }}</text>
         <view class="shop-info">
           <text class="shop-name">{{ item.short }} · {{ item.name }}</text>
-          <text class="shop-desc">已收集 {{ item.owned }}/{{ item.total }}{{ item.complete ? ' · 已集齐' : '' }}</text>
+          <text class="shop-desc">已收集 {{ item.owned }}/{{ item.total }}{{ item.complete ? ' · 已集齐 · 奖励已领' : ' · 差 ' + item.remaining + ' 张成套' }}</text>
         </view>
         <view class="shop-btn" :class="{ disabled: item.complete || item.poor }" @tap="buyCardPack(item)">
           <text class="shop-btn-text">{{ item.complete ? '已集齐' : item.poor ? '金币不足' : item.price + ' 金币' }}</text>
         </view>
       </view>
-      <text class="shop-tip">覆盖全部 25 组 / 296 张；每包必得本组最多 3 张未拥有卡，尾包按张计费</text>
+      <text class="shop-tip">覆盖全部 25 组 / 296 张；每包必得本组最多 3 张未拥有卡，尾包按张计费；集齐一组一次性奖励 {{ cardSetReward }} 金币，每组只发一次</text>
     </view>
 
     <!-- 答题设置 -->
@@ -201,6 +205,20 @@
         <text class="date-warning-text">本机学习日期 {{ userStore.lastStudyDate }} 晚于今天 {{ realTodayKey }}，可能是调试日期偏移遗留，会影响学习天数与出游判定。</text>
         <view class="date-warning-btn" :class="{ disabled: fixingDate }" @tap="onFixStudyDate">
           <text class="date-warning-btn-text">{{ fixingDate ? '修正中…' : '修正为今天' }}</text>
+        </view>
+      </view>
+
+      <!-- 存档损坏：降级界面也要能从这里恢复 -->
+      <view v-if="storageDamaged" class="date-warning">
+        <text class="date-warning-text">本机存档存在无法解析的内容，已按空数据处理。若有历史备份，建议用下方入口恢复。</text>
+      </view>
+
+      <!-- 本机备份：只读概况 + 恢复入口（仅在备份属于当前账号时给出） -->
+      <view v-if="backupInfo.hasBackup" class="backup-panel">
+        <text class="backup-line">最近备份 {{ backupTimeText }} · {{ backupInfo.layers }} 层 · {{ backupInfo.bytes }} 字节</text>
+        <text class="backup-note">{{ backupNote }}</text>
+        <view v-if="backupInfo.restorable" class="date-warning-btn" :class="{ disabled: restoring }" @tap="onRestoreBackup">
+          <text class="date-warning-btn-text">{{ restoring ? '恢复中…' : '从备份恢复' }}</text>
         </view>
       </view>
 
@@ -411,7 +429,7 @@
             <text class="companion-sub">Lv.{{ userStore.companionLevel }} {{ companionLevelTitle }} · {{ companionMoodText }}</text>
             <text class="companion-sub2">金币 {{ userStore.coins }}</text>
           </view>
-          <image class="companion-mood-face" :src="companionMoodFace" mode="aspectFit" />
+          <image class="companion-mood-face" :key="companionMoodFace" :src="companionMoodFace" mode="aspectFit" />
           <text class="companion-close" @tap="closeCompanion">✕</text>
         </view>
         <scroll-view scroll-y class="companion-scroll">
@@ -420,7 +438,7 @@
             <text class="companion-notice-close" @tap="decayNotice = ''">✕</text>
           </view>
           <view class="companion-hero-wrap">
-            <image class="companion-hero" :src="companionHeroSrc" mode="aspectFit" />
+            <image class="companion-hero" :key="companionHeroSrc" :src="companionHeroSrc" mode="aspectFit" />
             <text v-if="wornOutfitName" class="companion-hero-tag">当前形象 · {{ wornOutfitName }}</text>
           </view>
           <view class="companion-bars">
@@ -621,16 +639,18 @@ import {
   LEVEL_THRESHOLDS,
   CARD_PACK_PRICE,
   CARD_PACK_SIZE,
+  CARD_SET_REWARD_COINS,
   cardPackPriceForCount,
   groupProgress,
   getCardPool,
   getCardPackGroups,
+  getCardSetStatus,
   moodLabel,
   passiveBonus
 } from '../../utils/companion'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
-import { getSyncState, onSyncStateChange, signIn, signOut, syncNow } from '../../utils/cloudSync'
+import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate, getBackupInfo, restoreFromBackup, hasDamagedStorage } from '../../utils/cloudSync'
 // #endif
 
 const store = useGameStore()
@@ -651,8 +671,15 @@ const refreshVolumeTitle = () => {
 }
 onShow(() => {
   refreshVolumeTitle()
+  // 备份概况与损坏检测每次进入都重算：备份可能由登录覆盖写入
+  refreshBackupState()
   // 进入个人页即按本地日结算：跨天衰减与每日次数重置，入口卡显示的是当天状态
   captureSettle(userStore.settleCompanion(store.getTodayStr(), store.achievements.includes('combo_master')))
+  // 知识卡成套结算：老存档只补记录不补发，新集齐组统一在事务里发奖
+  const cardSetSettle = userStore.settleCardSets()
+  if (cardSetSettle && cardSetSettle.coins > 0) {
+    uni.showToast({ title: `知识卡成套奖励 +${cardSetSettle.coins} 金币`, icon: 'none' })
+  }
 })
 
 // 知识图鉴：与图鉴页、成就墙共用 getAtlasProgress 一套口径
@@ -786,6 +813,10 @@ const packItems = computed(() => packGroups.map((g) => {
     poor: userStore.coins < price
   }
 }))
+// 成套目标：按「学科:册」25 组统计，next 为差得最少的一组，用于「差 N 张」提示
+const cardSetStatus = computed(() => getCardSetStatus(userStore))
+const cardSetNext = computed(() => cardSetStatus.value.next)
+const cardSetReward = CARD_SET_REWARD_COINS
 // 出游保底定向组：原生 picker 选择，写入 companionExpedition.targetGroup
 const targetGroups = getCardPackGroups()
 const targetLabels = targetGroups.map((g) => `${g.short} · ${g.name}`)
@@ -812,9 +843,17 @@ const buyCardPack = (item) => {
   const result = userStore.buyCardPack(item.key)
   if (result.ok) {
     const got = result.cardNames.join('、')
-    const title = result.newlyUnlockedOutfit
-      ? `获得「${got}」，解锁装扮`
-      : `获得「${got}」 ${result.ownedCount}/${result.totalCount}`
+    const setCoins = (result.setReward && result.setReward.coins) || 0
+    let title
+    if (setCoins > 0) {
+      title = `集齐「${item.short}」 · +${setCoins} 金币${result.newlyUnlockedOutfit ? ' · 解锁装扮' : ''}`
+    } else {
+      title = result.newlyUnlockedOutfit
+        ? `获得「${got}」，解锁装扮`
+        : `获得「${got}」 ${result.ownedCount}/${result.totalCount}`
+      const nextSet = cardSetStatus.value.next
+      if (nextSet) title += ` · ${nextSet.short} 差 ${nextSet.remaining} 张成套`
+    }
     uni.showToast({ title, icon: 'none' })
   }
   if (result.reason === 'poor') poorToast(item.price)
@@ -975,6 +1014,8 @@ const doOuting = () => {
     title = `心情 +${result.mood}`
   }
   if (userStore.companionLevel > beforeLevel) title += ` · 升到 Lv.${userStore.companionLevel}`
+  const setCoins = (result.setReward && result.setReward.coins) || 0
+  if (setCoins > 0) title += ` · 集齐成套 +${setCoins} 金币`
   uni.showToast({ title, icon: 'none' })
 }
 
@@ -1052,6 +1093,31 @@ const futureStudyDate = computed(() => {
   return typeof d === 'string' && d > realTodayKey.value
 })
 
+// 本机备份概况与恢复
+const backupInfo = ref(getBackupInfo())
+const storageDamaged = ref(hasDamagedStorage())
+const restoring = ref(false)
+
+const backupTimeText = computed(() => {
+  const at = backupInfo.value.at
+  if (!at) return '时间未知'
+  const d = new Date(at)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`
+})
+const backupNote = computed(() => {
+  if (backupInfo.value.restorable) {
+    return '备份是首次登录覆盖本机前自动留下的。恢复只还原本机存档，不改账号绑定、不写云端；恢复前会先把当前存档另存一份回退点。'
+  }
+  if (backupInfo.value.reason === 'foreign') return '该备份属于其他账号，跨账号恢复没有意义，已不提供入口。'
+  return '该备份无法确认归属账号，登录状态下不提供恢复入口。'
+})
+
+const refreshBackupState = () => {
+  backupInfo.value = getBackupInfo()
+  storageDamaged.value = hasDamagedStorage()
+}
+
 const lastSyncText = computed(() => {
   if (!syncState.value.lastSyncAt) return '尚未同步'
   const d = new Date(syncState.value.lastSyncAt)
@@ -1128,14 +1194,15 @@ const onFixStudyDate = async () => {
   if (fixingDate.value) return
   fixingDate.value = true
   try {
-    userStore.lastStudyDate = realTodayKey.value
-    userStore.saveToStorage()
-    if (syncState.value.loggedIn) {
-      const r = await syncNow()
-      if (!r.success) {
-        uni.showToast({ title: r.error || '学习日期已修正，同步未完成', icon: 'none' })
-        return
-      }
+    // 定向覆盖：只改 lastStudyDate，绕过三方合并
+    const r = await overwriteStudyDate(realTodayKey.value)
+    if (!r.success) {
+      uni.showToast({ title: r.error || '修正失败，已恢复原状', icon: 'none' })
+      return
+    }
+    if (!r.changed) {
+      uni.showToast({ title: '学习日期正常，无需修正', icon: 'none' })
+      return
     }
     uni.showToast({ title: '学习日期已修正为今天', icon: 'none' })
   } catch (e) {
@@ -1144,6 +1211,57 @@ const onFixStudyDate = async () => {
   } finally {
     fixingDate.value = false
   }
+}
+
+const onRestoreBackup = () => {
+  if (restoring.value || !backupInfo.value.restorable) return
+  uni.showModal({
+    title: '从备份恢复',
+    content: `将用 ${backupInfo.value.layers} 层备份覆盖本机当前存档。恢复前会先把当前存档另存为回退点；只恢复存档数据，不改账号绑定，也不会写云端。是否继续？`,
+    confirmText: '继续恢复',
+    cancelText: '取消',
+    success: (res) => {
+      if (!res.confirm) return
+      restoring.value = true
+      let r
+      try {
+        r = restoreFromBackup()
+      } catch (e) {
+        console.error('[Profile] 备份恢复异常', e)
+        r = { success: false, error: describeCloudError(e) }
+      }
+      restoring.value = false
+      refreshBackupState()
+      if (!r.success) {
+        uni.showToast({ title: r.error || '恢复失败', icon: 'none' })
+        return
+      }
+      if (!syncState.value.loggedIn) {
+        uni.showToast({ title: '已从备份恢复', icon: 'success' })
+        return
+      }
+      // 云端是否同步由用户决定：默认不动云端
+      uni.showModal({
+        title: '已恢复',
+        content: '本机存档已恢复。是否现在把恢复后的进度同步到云端？',
+        confirmText: '立即同步',
+        cancelText: '稍后',
+        success: async (r2) => {
+          if (!r2.confirm) {
+            uni.showToast({ title: '已恢复，未同步云端', icon: 'none' })
+            return
+          }
+          let sr
+          try {
+            sr = await syncNow()
+          } catch (e) {
+            sr = { success: false, error: describeCloudError(e) }
+          }
+          uni.showToast({ title: sr.success ? '已同步到云端' : (sr.error || '同步失败'), icon: 'none' })
+        }
+      })
+    }
+  })
 }
 
 const onSyncNow = async () => {
@@ -1175,6 +1293,7 @@ onMounted(() => {
   useAdaptive.value = store.useAdaptive || false
   // #ifdef H5 || MP-WEIXIN
   syncState.value = getSyncState()
+  refreshBackupState()
   unsubscribeSync = onSyncStateChange((s) => { syncState.value = s })
   // #endif
 })
@@ -1398,6 +1517,13 @@ const showDataStats = () => {
 .shop-sub-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: $spr-8; }
 .shop-sub-title { font-size: $fsr-24; font-weight: bold; color: $c-gray-900; }
 .shop-sub-note { font-size: 22rpx; color: $c-gray-400; }
+.shop-set-hint {
+  display: flex; flex-direction: column;
+  padding: $spr-16 $spr-24; margin-bottom: $spr-8;
+  background: $c-brand-soft; border-radius: $rr-16;
+}
+.shop-set-hint-text { font-size: $fsr-24; font-weight: bold; color: $c-brand; }
+.shop-set-hint-note { font-size: 22rpx; color: $c-gray-500; margin-top: 4rpx; }
 .shop-outfit-thumb {
   width: 96rpx; height: 116rpx; margin-right: $spr-16; flex: none;
   border-radius: $rr-16; overflow: hidden;
@@ -1450,6 +1576,7 @@ const showDataStats = () => {
   width: 76rpx; height: 76rpx; margin-right: $spr-8;
   border-radius: 50%; background: $c-brand-soft;
   box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.08);
+  animation: companion-face-fade 200ms ease-out;
 }
 .companion-close { font-size: $fsr-32; color: $c-gray-400; padding: $spr-8 $spr-16; }
 .companion-scroll { flex: 1; height: 68vh; padding: $spr-24 $spr-32 $spr-64; box-sizing: border-box; }
@@ -1467,7 +1594,11 @@ const showDataStats = () => {
   background: radial-gradient(130% 95% at 50% 12%, #fffdf8 0%, #f5f2ee 55%, #e6dcc9 100%);
   box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.08);
 }
-.companion-hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.companion-hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; animation: companion-face-fade 220ms ease-out; }
+@keyframes companion-face-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
 .companion-hero-tag {
   position: absolute; right: $spr-16; bottom: $spr-16;
   background: rgba(0, 0, 0, 0.55); color: $c-white;
@@ -1697,6 +1828,10 @@ const showDataStats = () => {
 .date-warning-btn { align-self: flex-start; padding: $spr-16 $spr-40; border-radius: $rr-24; background: $c-brand; }
 .date-warning-btn.disabled { opacity: 0.6; }
 .date-warning-btn-text { font-size: $fsr-28; color: $c-white; }
+/* 本机备份概况与恢复入口 */
+.backup-panel { display: flex; flex-direction: column; gap: $spr-16; margin-top: $spr-24; padding: $spr-24; border: 1rpx solid $c-gray-200; border-radius: $rr-24; background: $c-white; }
+.backup-line { font-size: $fsr-24; color: $c-gray-900; }
+.backup-note { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 
 /* 账号表单 */
 .cloud-form { display: flex; flex-direction: column; gap: $spr-40; }
@@ -1720,4 +1855,22 @@ const showDataStats = () => {
 }
 .cloud-submit.disabled { opacity: 0.6; }
 .cloud-submit-text { font-size: $fsr-32; color: $c-white; font-weight: 600; }
+
+/* 系统开启减少动效：表情与换装直接呈现终态 */
+@media (prefers-reduced-motion: reduce) {
+  .companion-mood-face,
+  .companion-hero {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="pages/profile/profile"]) { animation: page-fade-in 150ms ease-out; }
+}
 </style>

@@ -1,8 +1,9 @@
 /**
  * 知识图鉴：历史 123 课 + 地理 59 课 + 道法 65 课 + 生物 33 节 + 化学 16 节。
  * 只读 levelProgress，不写入任何存档字段；文案在分包页面按需加载。
- * 与知识卡收集（companionCards.owned）共用同一套 296 课骨架，但状态互不写入：
+ * 与知识卡收集（companionCards.owned）共用同一套 296 课骨架，但两种进度互不写入：
  * 图鉴看「三关全部通关」，买卡只增加卡片 owned，不会改变图鉴收录数。
+ * 本文件另提供 listCompletedCardGroups，仅用于老存档成套记录反推。
  */
 
 import { historyChapterNames, geographyChapterNames, moralityChapterNames } from './chapterConfig'
@@ -126,6 +127,38 @@ export const ATLAS_SUBJECTS = [
   }
 ]
 
+/**
+ * 知识卡收集分组：按「学科:册」给出键与总张数，共 25 组 / 296 张。
+ * 与 companion.getCardPackGroups 同源（都来自 ATLAS_SUBJECTS），
+ * 供存档合并时在无集齐记录的老存档上反推成套状态。
+ */
+export function listCardCollectionGroups() {
+  const groups = []
+  ATLAS_SUBJECTS.forEach(subject => {
+    subject.volumes.forEach(volume => {
+      const chapters = subject.chapters[volume.key] || []
+      if (!chapters.length) return
+      groups.push({ key: `${subject.id}:${volume.key}`, total: chapters.length })
+    })
+  })
+  return groups
+}
+
+// 已拥有的卡 id 形如 subject:volume:chapter，按组前缀计数判断是否集齐
+export function listCompletedCardGroups(owned) {
+  const ids = Array.isArray(owned) ? owned : []
+  return listCardCollectionGroups()
+    .filter(group => {
+      const prefix = group.key + ':'
+      let count = 0
+      ids.forEach(id => {
+        if (typeof id === 'string' && id.startsWith(prefix)) count++
+      })
+      return group.total > 0 && count >= group.total
+    })
+    .map(group => group.key)
+}
+
 function readLevelStars(progress, chapterNum, level, subjectId) {
   const item = progress[buildLevelId(chapterNum, level, subjectId)]
   return Number((item && item.stars) || 0)
@@ -164,10 +197,13 @@ export function countAtlasCollected(levelProgress) {
  */
 export function getAtlasProgress(levelProgress) {
   const collected = countAtlasCollected(levelProgress)
+  // 集齐与 100% 共用同一判定：未满一律向下取整，避免 295/296 显示成 100%
+  const complete = ATLAS_TOTAL > 0 && collected >= ATLAS_TOTAL
   return {
     collected,
     total: ATLAS_TOTAL,
-    percent: ATLAS_TOTAL > 0 ? Math.round((collected / ATLAS_TOTAL) * 100) : 0
+    complete,
+    percent: ATLAS_TOTAL > 0 ? (complete ? 100 : Math.floor((collected / ATLAS_TOTAL) * 100)) : 0
   }
 }
 

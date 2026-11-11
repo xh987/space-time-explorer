@@ -21,9 +21,15 @@ const DEFAULT_VOLUME = { subject: 'history', volume: 'grade7a' }
 
 const memory = new Map()
 const indexMemory = new Map()
+// 同一册的并发请求合并：预取与正式加载同时发生时只发一次网络请求
+const inflight = new Map()
+const indexInflight = new Map()
+// 启动后是否有页面（非预取）主动取过册/索引：有则说明本次是深链进关或快速进页，启动预取让位
+let pageActivity = 0
 let manifest = null
 let manifestLoading = null
 let offlinePrompted = false
+let lastBookPrefetchScheduled = false
 
 class QuizAssetError extends Error {
   constructor(code, message) {
@@ -116,20 +122,19 @@ function notifyUnavailable(err) {
   }
 }
 
-async function fetchBook(subject, volume) {
-  const entry = getBookEntry(subject, volume)
-  if (!entry) throw new QuizAssetError('missing', `未注册的册别：${subject}/${volume}`)
-  if (entry.empty) return []
-  if (memory.has(entry.id)) return memory.get(entry.id)
-
+async function downloadBook(entry, controller) {
   const data = await getManifest()
   const item = data.books[entry.id]
   if (!item || !item.f) throw new QuizAssetError('missing-asset', `清单中没有该册：${entry.id}`)
 
   let res
   try {
-    res = await fetch(ASSET_BASE + item.f, { cache: 'default' })
+    res = await fetch(ASSET_BASE + item.f, {
+      cache: 'default',
+      signal: controller ? controller.signal : undefined
+    })
   } catch (e) {
+    if (e && e.name === 'AbortError') throw new QuizAssetError('aborted', '题库预取已取消')
     throw new QuizAssetError('offline', '题库下载失败（离线或网络错误）')
   }
   if (!res.ok) {
@@ -145,8 +150,36 @@ async function fetchBook(subject, volume) {
   if (!Array.isArray(arr)) throw new QuizAssetError('bad-data', '题库文件结构异常')
 
   memory.set(entry.id, arr)
-  writeStorage(LAST_VOLUME_KEY, { subject, volume })
+  writeStorage(LAST_VOLUME_KEY, { subject: entry.subject, volume: entry.volume })
   return arr
+}
+
+/**
+ * 取册（带并发合并）
+ * @param {boolean} prefetch - 预取请求；被正式加载复用后即转正，取消时不再中断
+ */
+function fetchBook(subject, volume, prefetch = false) {
+  const entry = getBookEntry(subject, volume)
+  if (!entry) return Promise.reject(new QuizAssetError('missing', `未注册的册别：${subject}/${volume}`))
+  if (entry.empty) return Promise.resolve([])
+  if (memory.has(entry.id)) return Promise.resolve(memory.get(entry.id))
+  if (!prefetch) pageActivity++
+
+  const running = inflight.get(entry.id)
+  if (running) {
+    if (!prefetch) running.userRequested = true
+    return running.promise
+  }
+
+  const controller = typeof AbortController === 'function' ? new AbortController() : null
+  const task = { controller, userRequested: !prefetch }
+  task.promise = downloadBook(entry, controller)
+  inflight.set(entry.id, task)
+  const clear = () => {
+    if (inflight.get(entry.id) === task) inflight.delete(entry.id)
+  }
+  task.promise.then(clear, clear)
+  return task.promise
 }
 
 /**
@@ -160,6 +193,7 @@ export async function loadBookAsset(subject, volume) {
       console.warn('[quizAssetLoader]', err.message)
       return []
     }
+    if (err && err.code === 'aborted') return []
     console.warn('[quizAssetLoader] 题库不可用：', err && err.message)
     notifyUnavailable(err)
     return []
@@ -167,37 +201,87 @@ export async function loadBookAsset(subject, volume) {
 }
 
 /**
+ * 预取单册题库：失败静默，不弹窗、不影响正式加载。
+ * 返回的 cancel 只中断「没有正式加载复用」的预取请求，避免误伤正在等待的页面。
+ */
+export function prefetchBookAsset(subject, volume) {
+  const entry = getBookEntry(subject, volume)
+  if (!IS_H5 || !entry || entry.empty || memory.has(entry.id)) {
+    return { promise: Promise.resolve([]), cancel() {} }
+  }
+  const promise = fetchBook(subject, volume, true).catch(() => [])
+  return {
+    promise,
+    cancel() {
+      const task = inflight.get(entry.id)
+      if (task && !task.userRequested && task.controller) task.controller.abort()
+    }
+  }
+}
+
+/**
  * 轻量章节索引导航：只含「章节标签 → 题数」，供选册页算进度。
  * 几百字节，避免为了显示进度把整科所有册都下载下来。
  */
-export async function loadBookIndex(subject, volume) {
+export async function loadBookIndex(subject, volume, { silent = false } = {}) {
   const entry = getBookEntry(subject, volume)
   if (!entry || entry.empty) return {}
   if (indexMemory.has(entry.id)) return indexMemory.get(entry.id)
+  if (!silent) pageActivity++
+
+  // 同一册索引并发只发一次，避免启动预取与页面取数互相重复
+  const running = indexInflight.get(entry.id)
+  if (running) return running
+
+  const task = (async () => {
+    try {
+      const data = await getManifest()
+      const item = data.books[entry.id]
+      if (!item || !item.i) return {}
+      const res = await fetch(ASSET_BASE + item.i, { cache: 'default' })
+      if (!res.ok) throw new QuizAssetError('offline', `册索引下载失败：HTTP ${res.status}`)
+      const obj = await res.json()
+      const counts = (obj && obj.counts) || {}
+      indexMemory.set(entry.id, counts)
+      return counts
+    } catch (err) {
+      if (!silent && err && err.code !== 'missing') notifyUnavailable(err)
+      return {}
+    }
+  })()
+  indexInflight.set(entry.id, task)
+  const clear = () => {
+    if (indexInflight.get(entry.id) === task) indexInflight.delete(entry.id)
+  }
+  task.then(clear, clear)
+  return task
+}
+
+// 当前是否停在直接进关的页面（深链 game/sprint）：这类冷启动只取目标册，不做启动预取
+function isDirectLevelEntry() {
   try {
-    const data = await getManifest()
-    const item = data.books[entry.id]
-    if (!item || !item.i) return {}
-    const res = await fetch(ASSET_BASE + item.i, { cache: 'default' })
-    if (!res.ok) throw new QuizAssetError('offline', `册索引下载失败：HTTP ${res.status}`)
-    const obj = await res.json()
-    const counts = (obj && obj.counts) || {}
-    indexMemory.set(entry.id, counts)
-    return counts
-  } catch (err) {
-    if (err && err.code !== 'missing') notifyUnavailable(err)
-    return {}
+    const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
+    const current = pages && pages.length ? pages[pages.length - 1] : null
+    const route = (current && (current.route || (current.$page && current.$page.fullPath))) || ''
+    return route.indexOf('packageQuiz/game/game') !== -1 || route.indexOf('packageQuiz/sprint/sprint') !== -1
+  } catch (e) {
+    return false
   }
 }
 
 /** 启动后预取最近打开的册，不阻塞首屏；失败静默（离线时由用户实际进入本册时提示） */
 export function prefetchLastBook() {
   if (!IS_H5) return
+  if (lastBookPrefetchScheduled) return
+  lastBookPrefetchScheduled = true
   const saved = readStorage(LAST_VOLUME_KEY)
   const target = saved && saved.subject && saved.volume ? saved : DEFAULT_VOLUME
   const run = () => {
-    loadBookIndex(target.subject, target.volume).catch(() => {})
-    fetchBook(target.subject, target.volume).catch(() => {})
+    // 深链进关 / 页面已在按需取册时让位：只加载目标册，不再顺带拉上次的册
+    if (isDirectLevelEntry()) return
+    if (pageActivity > 0 || memory.size > 0 || inflight.size > 0 || indexInflight.size > 0) return
+    loadBookIndex(target.subject, target.volume, { silent: true })
+    prefetchBookAsset(target.subject, target.volume)
   }
   if (typeof requestIdleCallback === 'function') {
     setTimeout(() => requestIdleCallback(run, { timeout: 2000 }), 800)

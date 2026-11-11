@@ -22,11 +22,11 @@
       <view class="reward-preview">
         <view class="reward-item-large">
           <view class="app-icon icon-exp reward-icon-large"></view>
-          <text class="reward-text-large">+{{ earnedExp }} 经验</text>
+          <text class="reward-text-large">+{{ displayExp }} 经验</text>
         </view>
         <view class="reward-item-large">
           <view class="app-icon icon-coin reward-icon-large"></view>
-          <text class="reward-text-large">+{{ earnedCoins }} 金币</text>
+          <text class="reward-text-large">+{{ displayCoins }} 金币</text>
         </view>
       </view>
       <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
@@ -58,7 +58,7 @@
 
         <!-- 知识卡片展示 -->
         <view v-if="knowledgeCard" class="knowledge-card-display">
-          <view class="knowledge-card-paper">
+          <view class="knowledge-card-paper card-flip-in">
             <!-- 卡片头部 -->
             <view class="card-paper-header">
               <view class="card-paper-icon">
@@ -163,7 +163,7 @@
           <text class="result-volume-title-stars">{{ volumeTitleInfo.stars }}/{{ volumeTitleInfo.maxStars }} 星</text>
         </view>
         <view class="level-result-stars">
-          <view v-for="n in 3" :key="n" class="app-icon icon-star result-star" :class="{ active: levelStars >= n }"></view>
+          <view v-for="n in 3" :key="n" class="app-icon icon-star result-star" :class="{ active: levelStars >= n }" :style="{ animationDelay: ((n - 1) * 100) + 'ms' }"></view>
         </view>
         <view class="level-result-info">
           <text>正确率: {{ accuracy }}%</text>
@@ -176,7 +176,7 @@
       <view v-if="gameMode === 'challenge'" class="level-result-section">
         <text class="level-result-title">挑战结算</text>
         <view class="level-result-stars">
-          <view v-for="n in 3" :key="n" class="app-icon icon-star result-star" :class="{ active: challengeStars >= n }"></view>
+          <view v-for="n in 3" :key="n" class="app-icon icon-star result-star" :class="{ active: challengeStars >= n }" :style="{ animationDelay: ((n - 1) * 100) + 'ms' }"></view>
         </view>
         <view class="level-result-info">
           <text>正确率: {{ accuracy }}%</text>
@@ -184,21 +184,21 @@
         <text class="level-result-message">{{ challengeMessage }}</text>
       </view>
 
-      <!-- 经验奖励（错题重练为独立练习，不展示奖励；挑战关按同一档位结算） -->
-      <view v-if="gameMode !== 'wrong'" class="reward-section">
+      <!-- 经验奖励（错题重练与挑战关同样展示：经验全额、金币按重打 20% 结算） -->
+      <view class="reward-section">
         <text class="reward-title">获得奖励</text>
         <view class="reward-items">
           <view class="reward-item">
             <view class="app-icon icon-exp reward-icon"></view>
-            <text class="reward-text">+{{ earnedExp }} 经验</text>
+            <text class="reward-text">+{{ displayExp }} 经验</text>
           </view>
           <view class="reward-item">
             <view class="app-icon icon-coin reward-icon"></view>
-            <text class="reward-text">+{{ earnedCoins }} 金币</text>
+            <text class="reward-text">+{{ displayCoins }} 金币</text>
           </view>
         </view>
         <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
-      <text v-if="levelCoinRate < 1" class="companion-bonus">重打奖励按 20% 结算</text>
+      <text v-if="levelCoinRate < 1" class="companion-bonus">{{ gameMode === 'wrong' ? '错题重练按 20% 结算' : '重打奖励按 20% 结算' }}</text>
       </view>
 
       <!-- 剧情收束：排在奖励之后，不占首屏；按册懒取，加载中先挂骨架 -->
@@ -285,11 +285,21 @@
         </button>
       </view>
     </view>
+    <LevelUp
+      :visible="showLevelUp"
+      :new-level="levelUpLevel"
+      :coins-reward="0"
+      @close="showLevelUp = false"
+    />
+    <AchievementUnlock
+      :queue="newAchievementIds"
+      :paused="levelUpPending || showLevelUp"
+    />
   </view>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
@@ -297,6 +307,7 @@ import { passiveBonus } from '../../utils/companion'
 import { getSettlementPolicy } from '../../utils/levelReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
+import { prefetchNextLevelBook } from '../quizKit/quizPrefetch'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
@@ -304,6 +315,8 @@ import { getKnowledgeCard, loadKnowledgeCards } from '../../utils/knowledgeCards
 import { getCardIcon } from '../../utils/cardIcons'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
+import LevelUp from '../../components/LevelUp.vue'
+import AchievementUnlock from '../../components/AchievementUnlock.vue'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
@@ -311,6 +324,11 @@ const store = useGameStore()
 const userStore = useUserStore()
 // 学习伙伴被动「陪读专注」的额外金币，按本局基础金币的 10% 取整
 const companionBonus = ref(0)
+// 结算数字滚动：只播一次；系统减少动效时直接呈现终值
+const displayExp = ref(0)
+const displayCoins = ref(0)
+let rewardCountStarted = false
+let rewardRafId = 0
 const showReview = ref(true)
 const newAchievements = ref([])
 const gameMode = ref('random')
@@ -319,6 +337,14 @@ const chapter = ref('')
 const subject = ref('history')
 const volume = ref('')
 const showCelebration = ref(false)
+// 升级提示：同一等级只弹一次，重复进入结算页不重播
+const showLevelUp = ref(false)
+const levelUpLevel = ref(1)
+const LEVEL_UP_SEEN_KEY = 'level_up_seen_v1'
+let levelUpTimer = 0
+// 升级提示待出场期间，成就提示暂停，保证两者不重叠
+const levelUpPending = ref(false)
+const newAchievementIds = computed(() => newAchievements.value.map(a => a.id))
 const isBossLevel = ref(false)
 const showCardModal = ref(false)
 const cardViewed = ref(false)
@@ -430,6 +456,38 @@ const earnedCoins = computed(() => {
   }
   return Math.round((5 + safeCorrectCount.value * 5) * levelCoinRate.value)
 })
+
+const prefersReducedMotion = () => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+// 金币/经验 600ms 自增：由 onMounted 触发一次，重复渲染不重播
+const startRewardCountUp = () => {
+  const expTarget = earnedExp.value
+  const coinTarget = earnedCoins.value
+  if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+    displayExp.value = expTarget
+    displayCoins.value = coinTarget
+    return
+  }
+  const duration = 600
+  const startTime = Date.now()
+  const step = () => {
+    const progress = Math.min(1, (Date.now() - startTime) / duration)
+    const eased = 1 - Math.pow(1 - progress, 3)
+    displayExp.value = Math.round(expTarget * eased)
+    displayCoins.value = Math.round(coinTarget * eased)
+    if (progress < 1) {
+      rewardRafId = requestAnimationFrame(step)
+    } else {
+      rewardRafId = 0
+      displayExp.value = expTarget
+      displayCoins.value = coinTarget
+    }
+  }
+  rewardRafId = requestAnimationFrame(step)
+}
 
 // 安全获取得分：优先使用 URL 参数，回退到 store
 const safeScore = computed(() => {
@@ -557,6 +615,35 @@ onMounted(() => {
   })
 })
 
+// 结算页出现即预取下一关所属册：玩家点「继续闯关」时目标册已在内存里
+let nextBookPrefetch = null
+onMounted(() => {
+  if (gameMode.value !== 'level') return
+  nextBookPrefetch = prefetchNextLevelBook(store)
+})
+// 结算数字只滚一次：首次挂载后启动，重复渲染不重播
+onMounted(() => {
+  if (rewardCountStarted) return
+  rewardCountStarted = true
+  nextTick(startRewardCountUp)
+})
+
+// 快速离开结算页时中断未完成的预取，命中缓存或已完成的请求不受影响
+onUnmounted(() => {
+  if (levelUpTimer) {
+    clearTimeout(levelUpTimer)
+    levelUpTimer = 0
+  }
+  if (rewardRafId) {
+    cancelAnimationFrame(rewardRafId)
+    rewardRafId = 0
+  }
+  if (nextBookPrefetch) {
+    nextBookPrefetch.cancel()
+    nextBookPrefetch = null
+  }
+})
+
 onLoad((options) => {
   gameMode.value = options?.mode || 'random'
   levelId.value = options?.levelId || null
@@ -589,10 +676,12 @@ onLoad((options) => {
     return
   }
 
-  // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；错题重练不发奖
-  if (store.answers.length > 0 && gameMode.value !== 'wrong') {
+  // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；
+  // 错题重练同样发奖：经验全额、金币按重打 20%，但不加伙伴被动、不重复累加统计
+  if (store.answers.length > 0) {
     const isChallenge = gameMode.value === 'challenge'
-    if (!isChallenge) {
+    const isWrongRetry = gameMode.value === 'wrong'
+    if (!isChallenge && !isWrongRetry) {
       // 学习伙伴：先按本地日结算衰减，再用结算后的心情判断被动是否生效
       const todayKey = store.getTodayStr()
       const hasComboMaster = store.achievements.includes('combo_master')
@@ -607,10 +696,27 @@ onLoad((options) => {
     }
 
     // 挑战关沿用关卡档位：10 + 10×答对经验、5 + 5×答对金币，重打按 20%
-    store.addExp(earnedExp.value)
+    const levelBefore = userStore.level
+    const expResult = store.addExp(earnedExp.value)
     store.addCoins(earnedCoins.value + companionBonus.value)
 
-    if (!isChallenge) {
+    // 发奖后等级变化：仅升级时弹一次，按等级去重，重复进入不重播
+    if (expResult && expResult.leveledUp) {
+      let seenLevel = Number(uni.getStorageSync(LEVEL_UP_SEEN_KEY) || 0)
+      // 存档重置后等级低于记录值，视为新进度，重新允许提示
+      if (levelBefore < seenLevel) seenLevel = levelBefore
+      if (expResult.newLevel > seenLevel) {
+        uni.setStorageSync(LEVEL_UP_SEEN_KEY, expResult.newLevel)
+        levelUpLevel.value = expResult.newLevel
+        levelUpPending.value = true
+        levelUpTimer = setTimeout(() => {
+          levelUpPending.value = false
+          showLevelUp.value = true
+        }, 500)
+      }
+    }
+
+    if (!isChallenge && !isWrongRetry) {
       updateGameStats()
       checkNewAchievements()
     }
@@ -619,7 +725,7 @@ onLoad((options) => {
   // 触发庆祝动画：三星或正确率 >= 90%（错题重练与挑战关不触发）
   if (gameMode.value !== 'wrong' && gameMode.value !== 'challenge' && (levelStars.value >= 3 || accuracy.value >= 90)) {
     showCelebration.value = true
-    setTimeout(() => { showCelebration.value = false }, 3000)
+    setTimeout(() => { showCelebration.value = false }, 1200)
   }
 
   // 配置分享
@@ -1095,6 +1201,14 @@ const goHome = () => {
   border: 2rpx solid $c-gray-200;
 }
 
+/* 卡片揭开：横向展开 + 轻微回弹，单次 320ms；不改变布局高度 */
+.card-flip-in { transform-origin: center 40%; animation: card-unfold 320ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+@keyframes card-unfold {
+  0% { transform: scaleX(0.55) scaleY(0.94); opacity: 0; }
+  65% { transform: scaleX(1.03) scaleY(1.01); opacity: 1; }
+  100% { transform: scaleX(1) scaleY(1); opacity: 1; }
+}
+
 /* 卡片头部 */
 .card-paper-header {
   display: flex;
@@ -1286,7 +1400,12 @@ const goHome = () => {
 .reward-section { background: $c-white; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
 .reward-title { font-size: $fs-18; font-weight: bold; color: $c-gray-900; margin-bottom: $sp-16; display: block; text-align: center; }
 .reward-items { display: flex; justify-content: center; gap: $sp-12; }
-.reward-item { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; gap: 6px; padding: $sp-12; background: $c-gray-50; border-radius: $r-12; }
+.reward-item { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; gap: 6px; padding: $sp-12; background: $c-gray-50; border-radius: $r-12; animation: reward-rise 200ms ease-out both; }
+.reward-item:nth-child(2) { animation-delay: 80ms; }
+@keyframes reward-rise {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
 .reward-icon { width: 24px; height: 24px; color: $c-warning; }
 .reward-text { font-size: $fs-16; font-weight: bold; color: $c-gray-900; white-space: nowrap !important; word-break: keep-all; }
 .companion-bonus { display: block; margin-top: $sp-12; font-size: $fs-14; color: $c-brand; text-align: center; }
@@ -1347,7 +1466,12 @@ const goHome = () => {
 .result-volume-title-stars { font-size: $fs-12; color: $c-gray-500; }
 .level-result-stars { display: flex; align-items: center; justify-content: center; gap: $sp-8; margin-bottom: $sp-12; }
 .result-star { width: 32px; height: 32px; color: $c-gray-300; }
-.result-star.active { color: $c-warning; }
+.result-star.active { color: $c-warning; animation: star-pop 200ms ease-out both; }
+@keyframes star-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
 .level-result-info { color: $c-gray-500; font-size: $fs-14; margin-bottom: $sp-12; }
 .level-result-message { font-size: $fs-16; color: $c-gray-900; font-weight: bold; display: block; }
 .level-result-tip { font-size: $fs-14; color: $c-error-text; display: block; margin-top: 6px; }
@@ -1398,13 +1522,13 @@ const goHome = () => {
 .star-burst {
   position: absolute;
   font-size: 32px;
-  animation: starFly 2s ease-out forwards;
+  animation: starFly 900ms ease-out forwards;
 }
-.star-1 { top: 20%; left: 10%; animation-delay: 0s; }
-.star-2 { top: 10%; left: 50%; animation-delay: 0.2s; }
-.star-3 { top: 30%; left: 80%; animation-delay: 0.4s; }
-.star-4 { top: 50%; left: 20%; animation-delay: 0.6s; }
-.star-5 { top: 40%; left: 70%; animation-delay: 0.8s; }
+.star-1 { top: 20%; left: 10%; animation-delay: 0ms; }
+.star-2 { top: 10%; left: 50%; animation-delay: 70ms; }
+.star-3 { top: 30%; left: 80%; animation-delay: 140ms; }
+.star-4 { top: 50%; left: 20%; animation-delay: 210ms; }
+.star-5 { top: 40%; left: 70%; animation-delay: 280ms; }
 
 @keyframes starFly {
   0% { transform: scale(0) rotate(0deg); opacity: 1; }
@@ -1424,4 +1548,29 @@ const goHome = () => {
   font-size: $fs-16; font-weight: bold; border: 1px solid $c-brand; margin-bottom: $sp-12;
 }
 .btn-default:active { background: $c-brand-soft; }
+
+/* 系统开启减少动效：P1 动效全部退化为直接呈现终态，庆祝层不展示 */
+@media (prefers-reduced-motion: reduce) {
+  .result-star.active,
+  .reward-item,
+  .card-flip-in,
+  .card-reveal-animation,
+  .star-burst {
+    animation: none !important;
+  }
+  .result-star.active { opacity: 1 !important; transform: none !important; }
+  .reward-item { opacity: 1 !important; transform: none !important; }
+  .card-flip-in { opacity: 1 !important; transform: none !important; }
+  .celebration-layer { display: none !important; }
+}
+
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="packageQuiz/result/result"]) { animation: page-fade-in 150ms ease-out; }
+}
 </style>

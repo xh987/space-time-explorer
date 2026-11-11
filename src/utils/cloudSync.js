@@ -64,12 +64,15 @@ import {
   normalizeLastVolume
 } from './layerMerge'
 import { normalizeSprintBest } from './sprintQuiz'
+import { getLocalDateKey } from './dailyQuiz'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
 const BIND_KEY = 'ste_sync_bind_account'
 const OWNER_KEY = 'ste_local_owner'
 const LAST_ACCOUNT_KEY = 'ste_local_last_account'
 const LAYER_ARCHIVE_PREFIX = 'ste_layer_store_'
+const BACKUP_PREFIX = 'ste_layer_backup_'
+const RESTORE_SAFETY_PREFIX = 'ste_layer_restore_safety_'
 const LAYER_META_PREFIX = 'ste_sync_layer_meta_v2_'
 const SYNC_CHANNEL = 'ste_cloud_sync_v1'
 const OWNER_ANONYMOUS = '__anonymous__'
@@ -390,10 +393,131 @@ function writeBoundAccount(account) {
 function backupLocalLayer(key, payload) {
   if (!payload) return
   try {
-    storage.setItem(`ste_layer_backup_${key}`, JSON.stringify({ at: Date.now(), payload }))
+    // owner 用于恢复时判断备份是否属于当前账号，避免跨账号回填
+    storage.setItem(`${BACKUP_PREFIX}${key}`, JSON.stringify({
+      at: Date.now(),
+      owner: layerOwner(key),
+      payload
+    }))
   } catch (e) {
     console.warn('[CloudSync] 本地备份失败（可能存储已满）', e)
   }
+}
+
+// ==================== 本机备份的展示与恢复 ====================
+
+function byteSize(str) {
+  try {
+    return new TextEncoder().encode(str).length
+  } catch (e) {
+    return String(str).length * 2
+  }
+}
+
+function readLayerBackup(key) {
+  try {
+    const raw = storage.getItem(`${BACKUP_PREFIX}${key}`)
+    if (!raw) return null
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object' || !parsed.payload) return null
+    return {
+      at: Number(parsed.at) || 0,
+      owner: parsed.owner || null,
+      payload: parsed.payload,
+      bytes: byteSize(raw)
+    }
+  } catch (e) {
+    return null
+  }
+}
+
+/**
+ * 备份概况：最近备份时间、层数、总字节。
+ * restorable 为 false 表示备份属于其他账号（或来源不明且当前已登录），不给恢复入口。
+ */
+export function getBackupInfo() {
+  const items = []
+  LAYERS.forEach((entry) => {
+    const b = readLayerBackup(entry.key)
+    if (b) items.push({ layer: entry.layer, ...b })
+  })
+  if (!items.length) {
+    return { hasBackup: false, at: 0, layers: 0, bytes: 0, restorable: false, reason: 'none' }
+  }
+  const currentOwner = layerOwner(STORAGE_KEYS.USER)
+  const foreign = items.filter((i) => i.owner && i.owner !== currentOwner)
+  const unknown = items.filter((i) => !i.owner)
+  const loggedIn = !!getSession()
+  const restorable = foreign.length === 0 && (!loggedIn || unknown.length === 0)
+  return {
+    hasBackup: true,
+    at: Math.max(...items.map((i) => i.at)),
+    layers: items.length,
+    bytes: items.reduce((n, i) => n + i.bytes, 0),
+    restorable,
+    reason: foreign.length ? 'foreign' : (unknown.length && loggedIn ? 'unknown-owner' : '')
+  }
+}
+
+/** 存档损坏检测：四层中任意一层存在但无法解析 */
+export function hasDamagedStorage() {
+  return LAYERS.some(({ key }) => {
+    const raw = storage.getItem(key)
+    if (!raw) return false
+    try {
+      const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+      return !parsed || typeof parsed !== 'object'
+    } catch (e) {
+      return true
+    }
+  })
+}
+
+/**
+ * 从本机备份恢复四层存档。
+ * 顺序：先把当前存档另存为回退点（独立前缀，不覆盖原备份）→ 再逐层恢复。
+ * 只写本机存储：不改账号绑定、不写云端；恢复后的层会从待推送队列移出，
+ * 是否同步由调用方询问用户。
+ */
+export function restoreFromBackup() {
+  const info = getBackupInfo()
+  if (!info.hasBackup) return { success: false, error: '本机没有可用的备份' }
+  if (!info.restorable) return { success: false, error: '备份属于其他账号，已禁止跨账号恢复' }
+
+  const safety = []
+  LAYERS.forEach((entry) => {
+    const current = composeLocalPayload(entry)
+    if (!current.data || !Object.keys(current.data).length) return
+    try {
+      storage.setItem(`${RESTORE_SAFETY_PREFIX}${entry.key}`, JSON.stringify({
+        at: Date.now(),
+        owner: layerOwner(entry.key),
+        payload: current.data
+      }))
+      safety.push(entry.layer)
+    } catch (e) {
+      console.warn('[CloudSync] 恢复前回退点写入失败', entry.layer, e)
+    }
+  })
+
+  const restored = []
+  LAYERS.forEach((entry) => {
+    const backup = readLayerBackup(entry.key)
+    if (!backup) return
+    try {
+      applyRemoteLayer(entry, backup.payload)
+      restored.push(entry.layer)
+    } catch (e) {
+      console.warn('[CloudSync] 备份恢复失败', entry.layer, e)
+    }
+  })
+  if (!restored.length) return { success: false, error: '备份内容无法解析，未做任何修改' }
+
+  syncState.pending = syncState.pending.filter((l) => !restored.includes(l))
+  persistSyncState()
+  reloadLocalStores()
+  emitStateChange()
+  return { success: true, restored, safety, at: info.at, bytes: info.bytes }
 }
 
 // ==================== 本地归属（账号隔离） ====================
@@ -1247,6 +1371,167 @@ export async function syncNow() {
   }
   await syncAllLayers()
   return { success: !lastError, error: lastError }
+}
+
+/**
+ * 定向覆盖「最近学习日」：绕过三方合并，只把 user 层这一字段写成目标日期。
+ * 用于修正调试日期偏移留下的未来日期（合并取较晚值会把它永久保留）。
+ *
+ * 顺序：先改本地 → 再写云。云写失败则把本地回滚为原值，避免两端不一致。
+ * 云端重写时若遇到更高 rev 的并发写入，只对最新内容重打这一个字段的补丁，
+ * 不做任何字段合并。
+ */
+export async function overwriteStudyDate(dateKey) {
+  const today = getLocalDateKey()
+  const target = typeof dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateKey) ? dateKey : today
+  if (target > today) return { success: false, error: '修正日期不能晚于今天' }
+
+  const entry = LAYERS.find((l) => l.layer === 'user')
+  const rawLocal = readLocalLayer(entry.key)
+  const originalLocal = { ...(rawLocal.payload || {}) }
+  const localBefore = typeof originalLocal.lastStudyDate === 'string' ? originalLocal.lastStudyDate : null
+  const localDirty = !!(localBefore && localBefore > today)
+
+  const s = getSession()
+  if (!s) {
+    // 未登录：只改本地，不产生任何网络请求
+    if (!localDirty) return { success: true, changed: false }
+    try {
+      dataManager.saveLayer(entry.key, stripExtras('user', { ...originalLocal, lastStudyDate: target }))
+    } catch (e) {
+      return { success: false, error: '本机存储写入失败，未做任何修改' }
+    }
+    reloadLocalStores()
+    emitStateChange()
+    return { success: true, changed: true, mode: 'local' }
+  }
+
+  let cloud
+  try {
+    cloud = await fetchCloudLayer(s, 'user')
+  } catch (e) {
+    return { success: false, error: '网络异常，未修改任何数据' }
+  }
+  if (cloud.error) return { success: false, error: describeError(cloud.error) }
+  if (cloud.decryptError) return { success: false, error: '云端数据无法解密，可能是密码已重置，请联系管理员' }
+
+  const cloudBefore = cloud.exists && typeof cloud.data.lastStudyDate === 'string'
+    ? cloud.data.lastStudyDate
+    : null
+  const cloudDirty = !!(cloudBefore && cloudBefore > today)
+  if (!cloudDirty && !localDirty) return { success: true, changed: false }
+
+  // 云端合法时以云端日期为准，避免把「今天」写成并未发生的学习日
+  const localTarget = cloudDirty || !cloudBefore ? target : cloudBefore
+
+  // 先改本地：失败则整体不进行，云端保持原样
+  let localWritten = false
+  if (localDirty && localBefore !== localTarget) {
+    try {
+      dataManager.saveLayer(entry.key, stripExtras('user', { ...originalLocal, lastStudyDate: localTarget }))
+      localWritten = true
+    } catch (e) {
+      return { success: false, error: '本机存储写入失败，未做任何修改' }
+    }
+  }
+
+  // 云端没有该层或该字段本就合法：本地修正后交给普通推送即可
+  if (!cloudDirty) {
+    if (localWritten) {
+      markPending('user')
+      reloadLocalStores()
+      emitStateChange()
+    }
+    return { success: true, changed: localWritten, mode: 'local' }
+  }
+
+  // 暂停该层的普通推送，避免防抖队列与本次覆盖互相覆盖
+  const wasPending = syncState.pending.includes('user')
+  syncState.pending = syncState.pending.filter((l) => l !== 'user')
+  persistSyncState()
+
+  let data = { ...cloud.data, lastStudyDate: target }
+  let rev = Math.max(cloud.rev, 0) + 1
+  let ok = false
+  let finalData = null
+  let finalRev = 0
+  let failure = null
+
+  for (let round = 0; round < MAX_WRITE_ROUNDS; round++) {
+    const write = await writeCloudLayer(s, 'user', data, rev)
+    if (!write.ok) { failure = write.error; break }
+    let read = await fetchCloudLayer(s, 'user')
+    if (read.error) { failure = describeError(read.error); break }
+    if (read.decryptError) { failure = '云端数据无法解密，可能是密码已重置，请联系管理员'; break }
+
+    if (read.exists && read.rev > rev) {
+      data = { ...read.data, lastStudyDate: target }
+      rev = read.rev + 1
+      continue
+    }
+    if (!read.exists || read.rev < rev) {
+      // 读落后：延迟重读，仍落后视为写入生效（其他写者只会写更高 rev）
+      await wait(400)
+      read = await fetchCloudLayer(s, 'user')
+      if (read.error) { failure = describeError(read.error); break }
+      if (read.exists && read.rev > rev) {
+        data = { ...read.data, lastStudyDate: target }
+        rev = read.rev + 1
+        continue
+      }
+      ok = true
+      finalData = data
+      finalRev = rev
+      break
+    }
+    if (read.data.lastStudyDate === target) {
+      ok = true
+      finalData = read.data
+      finalRev = rev
+      break
+    }
+    await wait(300)
+    read = await fetchCloudLayer(s, 'user')
+    if (read.error) { failure = describeError(read.error); break }
+    if (read.exists && read.rev === rev && read.data.lastStudyDate === target) {
+      ok = true
+      finalData = read.data
+      finalRev = rev
+      break
+    }
+    if (read.exists) {
+      data = { ...read.data, lastStudyDate: target }
+      rev = Math.max(rev, read.rev) + 1
+    }
+  }
+
+  if (!ok) {
+    // 云端未确认成功 → 本地回滚，恢复原值与待推送状态
+    if (localWritten) {
+      try { dataManager.saveLayer(entry.key, stripExtras('user', originalLocal)) } catch (e) { /* 尽力回滚 */ }
+    }
+    if (wasPending) {
+      syncState.pending = Array.from(new Set([...syncState.pending, 'user']))
+      persistSyncState()
+    }
+    reloadLocalStores()
+    emitStateChange()
+    return { success: false, error: failure || '定向覆盖未确认，已恢复原状' }
+  }
+
+  writeLayerMeta(s.account, 'user', {
+    rev: finalRev,
+    base: finalData,
+    updatedAtByServer: cloud.updatedAtByServer,
+    hash: contentHash(finalData)
+  })
+  syncState.lastSyncAt.user = Date.now()
+  syncState.pending = syncState.pending.filter((l) => l !== 'user')
+  persistSyncState()
+  lastError = null
+  reloadLocalStores()
+  emitStateChange()
+  return { success: true, changed: true, mode: 'cloud', rev: finalRev }
 }
 
 function describeError(error) {

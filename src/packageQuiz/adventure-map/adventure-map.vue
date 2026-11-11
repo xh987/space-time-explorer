@@ -218,6 +218,7 @@ import {
   parseLevelId,
   buildLevelId
 } from '../quizKit/questionLoader'
+import { scheduleNextLevelPrefetch } from '../quizKit/quizPrefetch'
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
 import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 import { buildBossLevelQuestions } from '../../utils/levelUtils'
@@ -278,6 +279,8 @@ const showUnlockAnimation = ref(false)
 // setTimeout 引用，用于清理
 const unlockTimer = ref(null)
 const highlightTimer = ref(null)
+// 下一关题库预取的取消函数：页面卸载时必须调用，避免快速离开后继续占带宽
+let cancelNextPrefetch = null
 
 // 当前学科的单元组
 const unitGroups = computed(() => getUnitGroups(currentSubject.value))
@@ -686,6 +689,9 @@ onMounted(async () => {
   volumeTitleReady.value = true
   persistVolumeTitle()
 
+  // 地图页空闲时预取下一关所属册，减少首次进册等待
+  cancelNextPrefetch = scheduleNextLevelPrefetch(store)
+
   // 推荐直达：带 levelId 时直接进入目标关卡，不再停留在章节列表
   if (openDeepLinkedLevel()) return
 
@@ -749,6 +755,10 @@ onMounted(async () => {
 })
 
 onUnload(() => {
+  if (cancelNextPrefetch) {
+    cancelNextPrefetch()
+    cancelNextPrefetch = null
+  }
   if (unlockTimer.value) {
     clearTimeout(unlockTimer.value)
     unlockTimer.value = null
@@ -1327,5 +1337,14 @@ onUnload(() => {
 .speed-text {
   font-size: $fs-12;
   color: $c-gray-600;
+}
+
+</style>
+
+<style>
+/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
+  :global(uni-page[data-page="packageQuiz/adventure-map/adventure-map"]) { animation: page-fade-in 150ms ease-out; }
 }
 </style>
