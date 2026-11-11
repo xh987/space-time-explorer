@@ -1,8 +1,8 @@
 <template>
   <view class="atlas-page">
     <view class="atlas-header">
-      <text class="atlas-count">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }}</text>
-      <text class="atlas-hint">每课三关全部通关后自动收录</text>
+      <text class="atlas-count">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }} 课</text>
+      <text class="atlas-hint">全学科 25 册共 {{ atlasProgress.total }} 课 · 每课三关全部通关后收录</text>
     </view>
 
     <view class="hall" :class="{ 'hall-full': fullCelebrating }">
@@ -26,32 +26,34 @@
       </view>
     </view>
 
-    <!-- 知识卡成套目标：按「学科:册」25 组展示收集分母，集齐发一次性奖励 -->
+    <!-- 知识卡：答题自动解锁，按「学科:册」25 组展示分母，不再提供购买入口 -->
     <view class="cardset">
       <view class="cardset-head">
         <text class="cardset-title">🎴 知识卡收集</text>
-        <text class="cardset-summary">已集齐 {{ cardSets.completedCount }}/{{ cardSets.totalGroups }} 组 · {{ cardSets.ownedCards }}/{{ cardSets.totalCards }} 张</text>
+        <text class="cardset-summary">已解锁 {{ cardSets.ownedCards }}/{{ cardSets.totalCards }} 张 · 已集齐 {{ cardSets.completedCount }}/{{ cardSets.totalGroups }} 组</text>
       </view>
-      <view class="cardset-hint-row">
-        <text v-if="cardSets.next" class="cardset-next">最接近成套：{{ cardSets.next.short }} 差 {{ cardSets.next.remaining }} 张</text>
-        <text v-else class="cardset-next">全部 {{ cardSets.totalGroups }} 组已集齐</text>
-        <view class="cardset-btn" @tap="goCardPacks">
-          <text class="cardset-btn-text">去开卡包</text>
-        </view>
-      </view>
+      <text class="cardset-rule">答题自动解锁：首次答对 · 三关通关 · 三关满星 · 全册通关 · 连击/周常/错题/打卡/收录里程碑</text>
       <view class="cardset-grid">
         <view
-          v-for="g in cardSets.groups"
+          v-for="g in visibleCardGroups"
           :key="g.key"
           class="cardset-item"
           :class="{ done: g.complete }"
         >
           <text class="cardset-name">{{ g.short }}</text>
-          <text class="cardset-count">{{ g.owned }}/{{ g.total }}</text>
+          <text class="cardset-count">{{ g.owned }}/{{ g.total }} 张</text>
           <text class="cardset-badge">{{ g.complete ? '已集齐' : '差 ' + g.remaining }}</text>
+          <text v-if="!g.complete && g.nextHint" class="cardset-next-line">下一张：{{ g.nextHint }}</text>
         </view>
       </view>
-      <text class="cardset-tip">每组集齐一次性 +{{ cardSetReward }} 金币，只发一次；旧存档历史收藏标记为已领</text>
+      <view
+        v-if="!showAllCardSets && cardSets.groups.length > 8"
+        class="all-link"
+        @tap="showAllCardSets = true"
+      >
+        <text>查看全部 {{ cardSets.groups.length }} 册</text>
+      </view>
+      <text class="cardset-tip">每册集齐一次性 +{{ cardSetReward }} 金币，只发一次；已领奖不补发、不回收</text>
     </view>
 
     <view v-if="collectedCount === 0" class="atlas-empty-wrap">
@@ -67,14 +69,14 @@
         <view class="subject-header">
           <text class="subject-icon">{{ section.icon }}</text>
           <text class="subject-name">{{ section.name }}</text>
-          <text class="subject-count">{{ section.collected }}/{{ section.total }}</text>
+          <text class="subject-count">{{ section.collected }}/{{ section.total }} 课</text>
         </view>
 
         <view v-for="group in section.volumes" :key="section.id + '-' + group.key" class="atlas-group">
           <view class="group-header">
             <text class="group-icon">{{ group.icon }}</text>
             <text class="group-name">{{ group.name }}</text>
-            <text class="group-count">{{ group.collected }}/{{ group.chapters.length }}</text>
+            <text class="group-count">{{ group.collected }}/{{ group.chapters.length }} 课</text>
           </view>
 
           <view class="atlas-grid">
@@ -99,7 +101,7 @@
 
             <view v-if="group.lockedCount > 0" class="atlas-locked-row" @tap="toastLocked">
               <view class="app-icon icon-lock locked-icon"></view>
-              <text class="locked-text">未收录 · {{ group.lockedCount }} 张</text>
+              <text class="locked-text">未收录 · {{ group.lockedCount }} 课</text>
             </view>
           </view>
         </view>
@@ -111,7 +113,7 @@
         <view class="detail-head">
           <text class="detail-tag">{{ detail.chapter.tag }}</text>
           <text class="detail-name">{{ detail.chapter.name }}</text>
-          <text class="detail-close" @tap="closeDetail">×</text>
+          <text class="detail-close" @tap="closeDetail">✕</text>
         </view>
 
         <view v-if="detail.points.length" class="detail-block">
@@ -159,6 +161,7 @@ import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { ATLAS_TOTAL, buildAtlasGroups, getAtlasProgress } from '../../utils/knowledgeAtlas'
 import { CARD_SET_REWARD_COINS, getCardSetStatus } from '../../utils/companion'
+import { buildCardUnlockState, unlockCardsFromProgress } from '../../utils/cardUnlock'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
 import biochemPoints from '../../data/biochem-knowledge-points.json'
 import EmptyState from '../../components/EmptyState.vue'
@@ -169,13 +172,35 @@ const userStore = useUserStore()
 const FULL_ATLAS_KEY = 'atlas_full_celebrated_v1'
 const fullCelebrating = ref(false)
 
-// 知识卡成套：分组分母来自卡池，老存档在 onShow 时只补记录不补发
-const cardSets = computed(() => getCardSetStatus(userStore))
+// 知识卡：分组分母来自卡池；每组补一条「下一张」解锁条件，解锁由答题进度派生
+const cardUnlockState = computed(() => buildCardUnlockState(store))
+const cardSets = computed(() => {
+  const status = getCardSetStatus(userStore)
+  const nextMap = {}
+  cardUnlockState.value.cards.forEach((card) => {
+    if (card.unlock.done || nextMap[card.group]) return
+    nextMap[card.group] = card.unlock.shortText
+  })
+  return {
+    ...status,
+    groups: status.groups.map((g) => ({ ...g, nextHint: nextMap[g.key] || '' }))
+  }
+})
 const cardSetReward = CARD_SET_REWARD_COINS
+// 25 册默认只展开 8 册，其余收口，避免首屏被整张卡池占满
+const showAllCardSets = ref(false)
+const visibleCardGroups = computed(() =>
+  showAllCardSets.value ? cardSets.value.groups : cardSets.value.groups.slice(0, 8)
+)
 onShow(() => {
   const res = userStore.settleCardSets()
-  if (res && res.coins > 0) {
-    uni.showToast({ title: `知识卡成套奖励 +${res.coins} 金币`, icon: 'none' })
+  const cardUnlock = unlockCardsFromProgress(store, userStore)
+  const setCoins = ((res && res.coins) || 0) +
+    ((cardUnlock && cardUnlock.setReward && cardUnlock.setReward.coins) || 0)
+  if (setCoins > 0) {
+    uni.showToast({ title: `知识卡集齐 +${setCoins} 金币`, icon: 'none' })
+  } else if (cardUnlock && cardUnlock.count > 0) {
+    uni.showToast({ title: `答题解锁 ${cardUnlock.count} 张知识卡`, icon: 'none' })
   }
   // 收录集齐：与 100% 共用 getAtlasProgress 的 complete 判定，首次达成只庆祝一次
   if (getAtlasProgress(store.levelProgress).complete && !uni.getStorageSync(FULL_ATLAS_KEY)) {
@@ -183,9 +208,6 @@ onShow(() => {
     fullCelebrating.value = true
   }
 })
-const goCardPacks = () => {
-  uni.switchTab({ url: '/pages/profile/profile' })
-}
 
 // 收藏馆里程碑：只读展示图鉴收录数据，不写存档字段
 const ATLAS_MILESTONES = [
@@ -318,48 +340,48 @@ const closeDetail = () => {
 
 .hall-milestones {
   display: flex;
-  margin-top: $spr-16;
+  gap: 8rpx;
+  margin-top: 12rpx;
 }
 
 .hall-item {
   flex: 1;
-  margin-right: 8rpx;
-  padding: 12rpx 0;
-  border-radius: 10rpx;
-  background: #f5f6fa;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 8rpx 6rpx;
+  border-radius: $rr-pill;
+  background: $c-surface-2;
   text-align: center;
 }
 
-.hall-item:last-child {
-  margin-right: 0;
-}
-
 .hall-item.reached {
-  background: #e8f5e9;
+  background: $c-green-soft;
 }
 
 .hall-item-num {
-  display: block;
   font-size: 22rpx;
-  color: #636e72;
+  font-weight: bold;
+  color: $c-ink-2;
+  font-variant-numeric: tabular-nums;
 }
 
 .hall-item.reached .hall-item-num {
-  color: #27ae60;
+  color: $c-success-text;
 }
 
 .hall-item-label {
-  display: block;
-  margin-top: 4rpx;
+  margin-top: 0;
   font-size: 20rpx;
-  color: #95a5a6;
+  color: $c-ink-3;
 }
 
 .atlas-empty-wrap {
   padding: $spr-24 $spr-24 0;
 }
 
-/* 知识卡成套目标 */
+/* 知识卡收集 */
 .cardset {
   margin: $spr-24 $spr-24 0;
   padding: $spr-24;
@@ -384,32 +406,15 @@ const closeDetail = () => {
   color: $c-brand;
 }
 
-.cardset-hint-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.cardset-rule {
+  display: block;
   margin-top: 12rpx;
   padding: 12rpx $spr-16;
   border-radius: 10rpx;
   background: $c-brand-soft;
-}
-
-.cardset-next {
-  flex: 1;
-  font-size: $fsr-24;
-  color: $c-brand;
-}
-
-.cardset-btn {
-  margin-left: $spr-16;
-  padding: 8rpx 20rpx;
-  border-radius: 999rpx;
-  background: $c-brand;
-}
-
-.cardset-btn-text {
   font-size: 22rpx;
-  color: $c-white;
+  line-height: 1.5;
+  color: $c-brand;
 }
 
 .cardset-grid {
@@ -424,6 +429,17 @@ const closeDetail = () => {
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.cardset-next-line {
+  width: 100%;
+  margin-top: 2rpx;
+  font-size: 18rpx;
+  color: #b2bec3;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .cardset-name {
@@ -461,6 +477,19 @@ const closeDetail = () => {
   margin-top: $spr-16;
   font-size: 20rpx;
   color: #95a5a6;
+}
+
+/* 25 册默认只放 8 册，其余收口 */
+.all-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14rpx;
+  padding: 18rpx;
+  border-radius: 12rpx;
+  background: $c-surface-2;
+  font-size: 22rpx;
+  color: $c-ink-2;
 }
 
 .atlas-groups {
@@ -653,9 +682,10 @@ const closeDetail = () => {
 }
 
 .detail-close {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
   font-size: $fsr-36;
   color: $c-gray-500;
-  padding: 0 8rpx;
 }
 
 .detail-block {

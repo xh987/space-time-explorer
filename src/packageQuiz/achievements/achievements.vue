@@ -3,6 +3,7 @@
     <view class="hero">
       <text class="hero-title">成就墙</text>
       <text class="hero-sub">已获得 {{ unlockedCount }} / {{ totalCount }}</text>
+      <text class="hero-series">系列集齐 {{ completedSeriesCount }} / {{ seriesStats.length }}</text>
       <view class="hero-bar">
         <view class="hero-fill" :style="{ width: overallPercent + '%' }"></view>
       </view>
@@ -13,44 +14,119 @@
       <text class="weekly-entry-tip">每周一重置 · 完成任务领金币</text>
     </view>
 
-    <view class="tabs">
-      <view
-        v-for="tab in tabs"
-        :key="tab.key"
-        class="tab"
-        :class="{ active: filter === tab.key }"
-        @tap="filter = tab.key"
-      >
-        <text class="tab-label">{{ tab.label }}</text>
-        <text class="tab-count">{{ tab.count }}</text>
+    <scroll-view class="series-rail" scroll-x :show-scrollbar="false">
+      <view class="rail-inner">
+        <view
+          class="series-chip"
+          :class="{ active: activeSeries === 'overview' }"
+          @tap="selectSeries('overview')"
+        >
+          <text class="chip-icon">🗂️</text>
+          <text class="chip-name">系列总览</text>
+          <text class="chip-count">{{ unlockedCount }}/{{ totalCount }}</text>
+        </view>
+        <view
+          v-for="s in seriesStats"
+          :key="s.key"
+          class="series-chip"
+          :class="{ active: activeSeries === s.key }"
+          @tap="selectSeries(s.key)"
+        >
+          <text class="chip-icon">{{ s.icon }}</text>
+          <text class="chip-name">{{ s.name }}</text>
+          <text class="chip-count">{{ s.unlocked }}/{{ s.total }}</text>
+        </view>
       </view>
-    </view>
+    </scroll-view>
 
-    <view class="grid">
-      <view
-        v-for="item in filtered"
-        :key="item.id"
-        class="tile"
-        :class="{ locked: !item.unlocked }"
-      >
-        <view class="badge" :style="{ background: item.rarityBg, borderColor: item.rarityColor }">
-          <text class="badge-icon">{{ item.icon }}</text>
-        </view>
-        <text class="name">{{ item.name }}</text>
-        <text class="tag" :style="{ color: item.rarityColor, background: item.rarityBg }">{{ item.rarityName }}</text>
-        <text class="desc">{{ item.description }}</text>
-        <view class="track">
-          <view
-            class="fill"
-            :style="{ width: item.percent + '%', background: item.unlocked ? '#5A67D8' : item.rarityColor }"
-          ></view>
-        </view>
-        <view class="foot">
-          <text class="num">{{ item.current }}/{{ item.target }}</text>
-          <text class="state" :class="{ done: item.unlocked }">{{ item.stateText }}</text>
+    <template v-if="activeSeries === 'overview'">
+      <view class="overview-head">
+        <text class="overview-title">系列总览</text>
+        <text class="overview-sub">共 {{ seriesStats.length }} 个系列 · 点卡片查看该系列全部成就</text>
+      </view>
+      <view class="series-grid">
+        <view
+          v-for="s in seriesStats"
+          :key="s.key"
+          class="series-card"
+          :class="{ done: s.unlocked === s.total }"
+          @tap="selectSeries(s.key)"
+        >
+          <view class="series-top">
+            <text class="series-icon">{{ s.icon }}</text>
+            <text class="series-name">{{ s.name }}</text>
+            <text class="series-count">{{ s.unlocked }}/{{ s.total }}</text>
+          </view>
+          <text v-if="s.next" class="series-next">
+            下一档 {{ s.next.name }} · {{ s.next.detail || (s.next.current + '/' + s.next.target) }}
+          </text>
+          <text v-else class="series-next">全部点亮</text>
+          <view class="track">
+            <view class="fill" :style="{ width: s.percent + '%' }"></view>
+          </view>
         </view>
       </view>
-    </view>
+    </template>
+
+    <template v-else>
+      <view class="detail-head">
+        <view class="detail-title-row">
+          <text class="detail-icon">{{ activeSeriesInfo.icon }}</text>
+          <text class="detail-name">{{ activeSeriesInfo.name }}</text>
+          <text class="detail-count">{{ activeSeriesInfo.unlocked }}/{{ activeSeriesInfo.total }}</text>
+        </view>
+        <text class="detail-desc">{{ activeSeriesInfo.desc }}</text>
+        <view class="track">
+          <view class="fill" :style="{ width: activeSeriesInfo.percent + '%' }"></view>
+        </view>
+      </view>
+
+      <view class="filters">
+        <view
+          v-for="f in statusFilters"
+          :key="f.key"
+          class="filter"
+          :class="{ active: statusFilter === f.key }"
+          @tap="statusFilter = f.key"
+        >
+          <text class="filter-label">{{ f.label }}</text>
+          <text class="filter-count">{{ f.count }}</text>
+        </view>
+      </view>
+
+      <view v-if="seriesItems.length === 0" class="grid-empty">
+        <EmptyState compact :title="emptyCopy.title" :desc="emptyCopy.desc" />
+      </view>
+
+      <view v-else class="grid">
+        <view
+          v-for="item in seriesItems"
+          :key="item.id"
+          class="tile"
+          :class="{ locked: !item.unlocked }"
+        >
+          <view class="badge" :style="{ background: item.unlocked ? item.rarityBg : '#f4f5f7', borderColor: item.unlocked ? item.rarityColor : '#dcdde1' }">
+            <text class="badge-icon" :style="{ opacity: item.unlocked ? 1 : 0.35 }">{{ item.icon }}</text>
+            <text v-if="!item.unlocked" class="lock">🔒</text>
+          </view>
+          <text class="name">{{ item.name }}</text>
+          <text class="tag" :style="{ color: item.rarityColor, background: item.rarityBg }">{{ item.rarityName }}</text>
+          <text class="desc">{{ item.description }}</text>
+          <text v-if="item.detail" class="detail">{{ item.detail }}</text>
+          <view class="track">
+            <view
+              class="fill"
+              :style="{ width: item.percent + '%', background: item.unlocked ? '#5A67D8' : item.rarityColor }"
+            ></view>
+          </view>
+          <view class="foot">
+            <text class="num">{{ item.current }}/{{ item.target }}</text>
+            <text class="state" :class="{ done: item.unlocked }">{{ item.stateText }}</text>
+          </view>
+        </view>
+      </view>
+    </template>
+
     <AchievementUnlock :queue="achievementQueue" />
   </view>
 </template>
@@ -59,22 +135,34 @@
 import { ref, computed } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
-import { achievements, calculateStats, getAchievementProgress, rarityConfig, checkAchievements } from '../../utils/achievements'
+import {
+  ACHIEVEMENT_SERIES,
+  achievements,
+  calculateStats,
+  getAchievementProgress,
+  rarityConfig,
+  checkAchievements
+} from '../../utils/achievements'
 import AchievementUnlock from '../../components/AchievementUnlock.vue'
+import EmptyState from '../../components/EmptyState.vue'
 
 const store = useGameStore()
 const stats = ref(calculateStats(store))
-const filter = ref('all')
+const activeSeries = ref('overview')
+const statusFilter = ref('all')
 const achievementQueue = ref([])
 
 onShow(() => {
   stats.value = calculateStats(store)
-  // 成就墙兜底入口：非结算路径新增的可解锁成就，同样逐个提示
+  // 成就墙兜底入口：非结算路径新增的可解锁成就，同样逐个提示；超过 3 条由浮层汇总
   const unlocked = checkAchievements(store.achievements, stats.value)
   if (unlocked.length) {
     unlocked.forEach(ach => {
       if (!store.achievements.includes(ach.id)) store.achievements.push(ach.id)
     })
+    store.saveToStorage()
+    // 成就收集系列依赖解锁数量，补完后再算一次统计，保证级联解锁的进度同步
+    stats.value = calculateStats(store)
     achievementQueue.value = unlocked.map(ach => ach.id)
   }
 })
@@ -83,19 +171,27 @@ const goWeekly = () => {
   uni.navigateTo({ url: '/packageQuiz/weekly/weekly' })
 }
 
+const selectSeries = (key) => {
+  activeSeries.value = key
+  statusFilter.value = 'all'
+}
+
 const list = computed(() => achievements.map(item => {
   const unlocked = (store.achievements || []).includes(item.id)
-  const progress = getAchievementProgress(item.id, stats.value)
+  const progress = getAchievementProgress(item.id, stats.value) || { current: 0, target: 1, percentage: 0, detail: '' }
   const rarity = rarityConfig[item.rarity] || rarityConfig.common
   const percent = unlocked ? 100 : progress.percentage
   return {
     id: item.id,
+    series: item.series,
+    seriesName: item.seriesName,
     name: item.name,
     description: item.description,
     icon: item.icon,
     unlocked,
     current: unlocked ? progress.target : progress.current,
     target: progress.target,
+    detail: unlocked ? '' : progress.detail,
     percent,
     stateText: unlocked ? '已获得' : (percent >= 100 ? '可解锁' : (percent > 0 ? '进行中' : '未获得')),
     rarityName: rarity.name,
@@ -104,36 +200,71 @@ const list = computed(() => achievements.map(item => {
   }
 }))
 
+const seriesStats = computed(() => ACHIEVEMENT_SERIES.map((series) => {
+  const items = list.value.filter(item => item.series === series.key)
+  const unlocked = items.filter(item => item.unlocked).length
+  const total = items.length
+  const next = items
+    .filter(item => !item.unlocked)
+    .sort((a, b) => b.percent - a.percent)[0] || null
+  return {
+    key: series.key,
+    name: series.name,
+    icon: series.icon,
+    desc: series.desc,
+    total,
+    unlocked,
+    percent: total ? Math.round(unlocked / total * 100) : 0,
+    next
+  }
+}))
+
 const totalCount = computed(() => achievements.length)
 const unlockedCount = computed(() => list.value.filter(item => item.unlocked).length)
 const overallPercent = computed(() => totalCount.value ? Math.round(unlockedCount.value / totalCount.value * 100) : 0)
+const completedSeriesCount = computed(() => seriesStats.value.filter(s => s.unlocked === s.total).length)
 
-const tabs = computed(() => [
-  { key: 'all', label: '全部', count: totalCount.value },
-  { key: 'unlocked', label: '已获得', count: unlockedCount.value },
-  { key: 'locked', label: '未获得', count: totalCount.value - unlockedCount.value },
-  { key: 'progress', label: '进行中', count: list.value.filter(item => !item.unlocked && item.percent > 0).length }
-])
+const activeSeriesInfo = computed(() => {
+  return seriesStats.value.find(s => s.key === activeSeries.value) || seriesStats.value[0]
+})
 
-const filtered = computed(() => {
-  if (filter.value === 'unlocked') return list.value.filter(item => item.unlocked)
-  if (filter.value === 'locked') return list.value.filter(item => !item.unlocked)
-  if (filter.value === 'progress') return list.value.filter(item => !item.unlocked && item.percent > 0)
-  return list.value
+const seriesItems = computed(() => {
+  if (!activeSeriesInfo.value) return []
+  const items = list.value.filter(item => item.series === activeSeriesInfo.value.key)
+  if (statusFilter.value === 'unlocked') return items.filter(item => item.unlocked)
+  if (statusFilter.value === 'locked') return items.filter(item => !item.unlocked)
+  return items
+})
+
+const statusFilters = computed(() => {
+  if (!activeSeriesInfo.value) return []
+  const items = list.value.filter(item => item.series === activeSeriesInfo.value.key)
+  return [
+    { key: 'all', label: '全部', count: items.length },
+    { key: 'unlocked', label: '已获得', count: items.filter(item => item.unlocked).length },
+    { key: 'locked', label: '未获得', count: items.filter(item => !item.unlocked).length }
+  ]
+})
+
+// 空态文案跟随当前筛选，避免筛选结果为 0 时整屏白块
+const emptyCopy = computed(() => {
+  if (statusFilter.value === 'unlocked') return { title: '本系列还没有已获得的成就', desc: '完成目标即可点亮' }
+  if (statusFilter.value === 'locked') return { title: '本系列成就已全部点亮', desc: '去看看其他系列吧' }
+  return { title: '暂无成就数据', desc: '完成答题任务后即可查看成就' }
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .page {
   min-height: 100vh;
-  background: #f5f6fa;
+  background: $c-bg;
   padding-bottom: 24rpx;
 }
 
 .hero {
   padding: 36rpx 32rpx 28rpx;
-  background: linear-gradient(135deg, #5A67D8 0%, #7f8ce8 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, $c-brand 0%, #7f8ce8 100%);
+  color: $c-white;
 }
 
 .hero-title {
@@ -149,6 +280,13 @@ const filtered = computed(() => {
   opacity: 0.9;
 }
 
+.hero-series {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
 .hero-bar {
   margin-top: 20rpx;
   height: 12rpx;
@@ -160,7 +298,7 @@ const filtered = computed(() => {
 .hero-fill {
   height: 100%;
   border-radius: 6rpx;
-  background: #ffffff;
+  background: $c-white;
 }
 
 .weekly-entry {
@@ -170,61 +308,240 @@ const filtered = computed(() => {
   margin: 20rpx 24rpx 0;
   padding: 20rpx 24rpx;
   border-radius: 12rpx;
-  background: #ffffff;
+  background: $c-white;
 }
 
 .weekly-entry-label {
   font-size: 28rpx;
   font-weight: bold;
-  color: #2d3436;
+  color: $c-gray-900;
 }
 
 .weekly-entry-tip {
   font-size: 22rpx;
-  color: #636e72;
+  color: $c-gray-500;
 }
 
-.tabs {
+.series-rail {
+  width: 100%;
+  margin-top: 16rpx;
+  white-space: nowrap;
+}
+
+.rail-inner {
+  display: inline-flex;
+  padding: 0 24rpx 4rpx;
+}
+
+.series-chip {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  height: 60rpx;
+  margin-right: 12rpx;
+  padding: 0 20rpx;
+  border-radius: $rr-pill;
+  background: $c-surface;
+  border: 2rpx solid transparent;
+  box-shadow: $shadow-near;
+  box-sizing: border-box;
+}
+
+.series-chip.active {
+  background: $c-brand;
+  border-color: $c-brand;
+  box-shadow: none;
+}
+
+.series-chip.active .chip-name,
+.series-chip.active .chip-count {
+  color: $c-white;
+}
+
+.chip-icon {
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.chip-name {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: $c-ink;
+  white-space: nowrap;
+}
+
+.chip-count {
+  font-size: 22rpx;
+  color: $c-ink-4;
+  white-space: nowrap;
+}
+
+.overview-head {
   display: flex;
+  flex-direction: column;
   padding: 20rpx 24rpx 4rpx;
 }
 
-.tab {
+.overview-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: $c-gray-900;
+}
+
+.overview-sub {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: $c-gray-500;
+}
+
+.series-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 12rpx 24rpx;
+}
+
+.series-card {
+  width: 48.5%;
+  margin-bottom: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: $rr-card;
+  background: $c-surface;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-card.done {
+  background: $c-green-soft;
+  box-shadow: none;
+}
+
+.series-top {
+  display: flex;
+  align-items: center;
+}
+
+.series-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.series-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: $c-ink;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.series-count {
+  margin-left: auto;
+  padding-left: 8rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+  color: $c-ink-3;
+  flex: none;
+}
+
+.series-card.done .series-name,
+.series-card.done .series-count,
+.series-card.done .series-next {
+  color: $c-success-text;
+}
+
+.series-next {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: $c-brand;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.series-card .fill { background: $c-brand; }
+.series-card.done .fill { background: $c-green; }
+
+.detail-head {
+  margin: 16rpx 24rpx 0;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: $c-white;
+}
+
+.detail-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.detail-icon {
+  font-size: 36rpx;
+  margin-right: 10rpx;
+}
+
+.detail-name {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: $c-gray-900;
+}
+
+.detail-count {
+  font-size: 24rpx;
+  color: $c-gray-400;
+}
+
+.detail-desc {
+  display: block;
+  margin-top: 8rpx;
+  margin-bottom: 12rpx;
+  font-size: 22rpx;
+  color: $c-gray-500;
+}
+
+.filters {
+  display: flex;
+  padding: 16rpx 24rpx 4rpx;
+}
+
+.filter {
   flex: 1;
   margin-right: 10rpx;
-  padding: 12rpx 0;
+  padding: 10rpx 0;
   border-radius: 12rpx;
-  background: #ffffff;
+  background: $c-white;
   text-align: center;
 }
 
-.tab:last-child {
+.filter:last-child {
   margin-right: 0;
 }
 
-.tab.active {
-  background: #5A67D8;
+.filter.active {
+  background: $c-brand;
 }
 
-.tab-label {
+.filter-label,
+.filter-count {
   display: block;
   font-size: 22rpx;
-  color: #636e72;
+  color: $c-gray-500;
 }
 
-.tab.active .tab-label {
-  color: #ffffff;
+.filter-count {
+  margin-top: 2rpx;
+  color: $c-gray-400;
 }
 
-.tab-count {
-  display: block;
-  margin-top: 4rpx;
-  font-size: 20rpx;
-  color: #95a5a6;
+.filter.active .filter-label,
+.filter.active .filter-count {
+  color: $c-white;
 }
 
-.tab.active .tab-count {
-  color: rgba(255, 255, 255, 0.85);
+.grid-empty {
+  padding: 16rpx 24rpx;
 }
 
 .grid {
@@ -239,7 +556,7 @@ const filtered = computed(() => {
   margin-bottom: 16rpx;
   padding: 20rpx;
   border-radius: 16rpx;
-  background: #ffffff;
+  background: $c-white;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
@@ -247,10 +564,11 @@ const filtered = computed(() => {
 }
 
 .tile.locked {
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 .badge {
+  position: relative;
   width: 96rpx;
   height: 96rpx;
   border-radius: 50%;
@@ -264,11 +582,18 @@ const filtered = computed(() => {
   font-size: 44rpx;
 }
 
+.lock {
+  position: absolute;
+  right: -6rpx;
+  bottom: -6rpx;
+  font-size: 22rpx;
+}
+
 .name {
   margin-top: 12rpx;
   font-size: 26rpx;
   font-weight: bold;
-  color: #2d3436;
+  color: $c-gray-900;
   text-align: center;
 }
 
@@ -283,22 +608,29 @@ const filtered = computed(() => {
   margin-top: 8rpx;
   min-height: 56rpx;
   font-size: 20rpx;
-  color: #636e72;
+  color: $c-gray-500;
+  text-align: center;
+}
+
+.detail {
+  margin-top: 2rpx;
+  font-size: 19rpx;
+  color: $c-gray-400;
   text-align: center;
 }
 
 .track {
   width: 100%;
   height: 8rpx;
-  margin-top: 8rpx;
-  border-radius: 4rpx;
-  background: #eef0f4;
+  margin-top: 10rpx;
+  border-radius: $rr-pill;
+  background: $c-surface-3;
   overflow: hidden;
 }
 
 .fill {
   height: 100%;
-  border-radius: 4rpx;
+  border-radius: $rr-pill;
 }
 
 .foot {
@@ -311,12 +643,12 @@ const filtered = computed(() => {
 
 .num {
   font-size: 20rpx;
-  color: #95a5a6;
+  color: $c-gray-400;
 }
 
 .state {
   font-size: 20rpx;
-  color: #95a5a6;
+  color: $c-gray-400;
 }
 
 .state.done {

@@ -15,6 +15,10 @@
 
     <view v-else-if="state === 'quiz'" class="sprint-quiz">
       <view class="sprint-top">
+        <view class="sprint-nav-back" @tap="confirmExit">
+          <text class="sprint-nav-arrow">‹</text>
+          <text class="sprint-nav-text">退出</text>
+        </view>
         <view class="sprint-meta">
           <text class="sprint-progress">{{ index + 1 }}/{{ questions.length }}</text>
           <text class="sprint-subject">{{ currentSubjectLabel }}</text>
@@ -56,9 +60,12 @@
         </view>
       </view>
 
-      <text v-if="feedback" class="sprint-feedback" :class="feedback">
-        {{ feedback === 'correct' ? '答对' : (selectedIndex === -2 ? '超时' : '答错') }}
-      </text>
+      <!-- 反馈行常驻占位：只切换文字与颜色，不推动选项区 -->
+      <view class="sprint-feedback-row">
+        <text v-if="feedback" class="sprint-feedback" :class="feedback">
+          {{ feedback === 'correct' ? '答对' : (selectedIndex === -2 ? '超时' : '答错') }}
+        </text>
+      </view>
     </view>
 
     <view v-else-if="state === 'result'" class="sprint-result">
@@ -103,6 +110,7 @@
 
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
@@ -117,6 +125,7 @@ import { loadQuestionsBySubject } from '../quizKit/questionLoader'
 import { isSubjectVisible } from '../../utils/subjectVisibility'
 import { buildScopedPools } from '../../utils/learnedScope'
 import { calculateStats, checkAchievements } from '../../utils/achievements'
+import { unlockCardsFromProgress } from '../../utils/cardUnlock'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -140,6 +149,8 @@ let questionStart = 0
 let deadline = 0
 let locked = false
 let savedOnce = false
+// 退出确认中：避免连点弹出多个 modal
+let exitConfirming = false
 
 const SUBJECT_LABELS = { history: '历史', geography: '地理', morality: '道法', biology: '生物', chemistry: '化学' }
 
@@ -267,6 +278,13 @@ function finish() {
   } catch (e) {
     best.value = normalizeSprintBest(null)
   }
+  // 知识卡答题解锁：速通答题同样写 answerHistory，按最新 sprintBest 判定连击里程碑
+  try {
+    const cardUnlock = unlockCardsFromProgress(store, userStore)
+    if (cardUnlock && cardUnlock.count > 0 && roundCoins.value === 0) {
+      uni.showToast({ title: `解锁知识卡 ×${cardUnlock.count}`, icon: 'none' })
+    }
+  } catch (e) {}
 }
 
 async function load() {
@@ -320,12 +338,43 @@ function restart() {
   startQuestion()
 }
 
+// 答题中退出：二次确认后回首页，避免误触系统返回直接丢掉整局
+function confirmExit() {
+  if (exitConfirming) return
+  exitConfirming = true
+  uni.showModal({
+    title: '退出本局？',
+    content: '退出后本局成绩不结算，已答题目的记录仍会保留。',
+    confirmText: '退出',
+    cancelText: '继续答题',
+    success: (res) => {
+      if (!res.confirm) return
+      clearTimer()
+      store.resetGame()
+      uni.switchTab({
+        url: '/pages/index/index',
+        fail: () => uni.reLaunch({ url: '/pages/index/index' })
+      })
+    },
+    complete: () => {
+      exitConfirming = false
+    }
+  })
+}
+
 function backHome() {
   uni.navigateBack({
     delta: 1,
     fail: () => uni.reLaunch({ url: '/pages/index/index' })
   })
 }
+
+// 从已滚动的页面（如滚到底的结算页）直接切进来时，window 会保留上一页的滚动位置，
+// 顶部行被原生页头盖住、退出按钮点不到；进入本页先把滚动归零。
+// 不走「顶部行固定到 44px 页头下」：页头高度随平台与状态栏变化，硬编码偏移更易错。
+onLoad(() => {
+  uni.pageScrollTo({ scrollTop: 0, duration: 0 })
+})
 
 onUnmounted(clearTimer)
 load()
@@ -351,6 +400,23 @@ load()
 .sprint-state-text { margin-top: $spr-16; font-size: $fsr-28; color: $c-gray-500; }
 
 .sprint-quiz { display: flex; flex-direction: column; }
+
+/* 顶部退出入口：并入信息行，不额外占一行高度 */
+.sprint-nav-back {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-right: $spr-16;
+  color: $c-gray-500;
+}
+.sprint-nav-back:active { opacity: 0.6; }
+.sprint-nav-arrow {
+  font-size: $fsr-40;
+  line-height: 1;
+  margin-right: 4rpx;
+  color: $c-gray-900;
+}
+.sprint-nav-text { font-size: $fsr-24; }
 
 .sprint-top {
   display: flex;
@@ -439,11 +505,15 @@ load()
 }
 .sprint-option-text { flex: 1; font-size: $fsr-28; color: $c-gray-900; line-height: 1.5; }
 
-.sprint-feedback {
+/* 反馈行固定 28px：无论有无反馈都占位，避免出现时把上方内容顶动 */
+.sprint-feedback-row {
   margin-top: 6rpx;
-  text-align: center;
-  font-size: $fsr-28;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+.sprint-feedback { font-size: $fsr-28; }
 .sprint-feedback.correct { color: $c-success-text; }
 .sprint-feedback.wrong { color: $c-error-text; }
 

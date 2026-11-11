@@ -36,16 +36,18 @@
           :class="{ locked: !volume.unlocked, current: volume.isCurrent, empty: volume.availability !== 'ready' }"
           @tap="selectVolume(volume)"
         >
-          <!-- 封面（固定 4:5 槽位，未加载时占位防跳动） -->
+          <!-- 封面（固定 4:5 槽位，未加载时占位防跳动；加载失败重试一次，仍失败保留占位） -->
           <view class="cover-frame">
             <image
-              v-if="isCoverLoaded(volume)"
+              v-if="isCoverLoaded(volume) && !hasCoverError(volume)"
               class="cover-img"
               :src="coverSrc(volume)"
               mode="aspectFill"
+              @error="handleCoverError(volume)"
             />
             <view v-else class="cover-placeholder">
               <text class="cover-placeholder-text">{{ volume.shortName }}</text>
+              <text v-if="hasCoverError(volume)" class="cover-error-text">封面加载失败</text>
             </view>
             <view class="cover-spine" :style="{ background: subjectColor }"></view>
             <view v-if="!volume.unlocked" class="volume-lock">
@@ -119,15 +121,35 @@ const cardTops = ref([])
 const scrollTop = ref(0)
 const subjectColor = computed(() => SUBJECT_COLORS[currentSubject.value] || '#B8452F')
 
-const coverSrc = (volume) =>
-  `/static/art/covers/${currentSubject.value}-${VOLUME_SUFFIX[volume.id]}.webp`
-
 const coverKey = (volume) => `${currentSubject.value}-${volume.id}`
+
+// 封面失败态：首次失败自动重试一次（带 retry 参数绕过缓存），仍失败则保留占位、不影响进册
+const coverRetry = reactive({})
+const coverErrors = reactive({})
+
+const coverSrc = (volume) => {
+  const base = `/static/art/covers/${currentSubject.value}-${VOLUME_SUFFIX[volume.id]}.webp`
+  const retry = coverRetry[coverKey(volume)]
+  return retry ? `${base}?retry=${retry}` : base
+}
 
 const isCoverLoaded = (volume) => !!loadedCovers[coverKey(volume)]
 
+const hasCoverError = (volume) => !!coverErrors[coverKey(volume)]
+
+const handleCoverError = (volume) => {
+  const key = coverKey(volume)
+  if (!coverRetry[key]) {
+    coverRetry[key] = Date.now()
+    return
+  }
+  coverErrors[key] = true
+}
+
 const resetCovers = () => {
   Object.keys(loadedCovers).forEach(key => delete loadedCovers[key])
+  Object.keys(coverRetry).forEach(key => delete coverRetry[key])
+  Object.keys(coverErrors).forEach(key => delete coverErrors[key])
   cardTops.value = []
 }
 
@@ -586,8 +608,10 @@ onPageScroll((e) => {
   right: 0;
   bottom: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: $sp-4;
   background: #EDE6D8;
 }
 
@@ -595,6 +619,12 @@ onPageScroll((e) => {
   font-size: $fs-14;
   color: $c-gray-400;
   letter-spacing: 2px;
+}
+
+/* 重试一次仍失败：占位保留，进册不受影响 */
+.cover-error-text {
+  font-size: $fs-12;
+  color: $c-gray-400;
 }
 
 .cover-spine {

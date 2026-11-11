@@ -15,9 +15,10 @@ import {
   outingCompanion as outingCompanionState,
   buyOutfit as buyOutfitState,
   buyCharacter as buyCharacterState,
-  buyCardPack as buyCardPackState,
+  unlockKnowledgeCards as unlockKnowledgeCardsState,
   settleCardSetRewards as settleCardSetRewardsState,
   gainCompanionExp as gainCompanionExpState,
+  moodAfterAnswer,
   setWearing,
   setExpeditionTarget as setExpeditionTargetState,
   unlockPassive
@@ -287,10 +288,10 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 知识卡补充包：事务写穿，必得组内一张未拥有卡；组满或余额不足不扣币
-    buyCardPack(groupKey) {
-      const res = this._companionTx((payload) => buyCardPackState(payload, groupKey))
-      return (res && res.result) || { ok: false, reason: 'abort' }
+    // 答题解锁知识卡：只追加未拥有的卡，不扣金币；grantSets=false 时只补记录不发奖
+    unlockKnowledgeCards(cardIds, grantSets = true) {
+      const res = this._companionTx((payload) => unlockKnowledgeCardsState(payload, cardIds, grantSets))
+      return (res && res.result) || { ok: false, count: 0, added: [], newlyUnlockedOutfits: [], setReward: { groups: [], coins: 0 } }
     },
 
     // 知识卡成套结算：老存档只补记录不补发，新集齐组一次性发 100 金币
@@ -303,6 +304,20 @@ export const useUserStore = defineStore('user', {
     gainCompanionExp(amount) {
       const res = this._companionTx((payload) => gainCompanionExpState(payload, amount))
       return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 答题回补心情：答对 +1、封顶 60；答错不变。逐题调用，无变化不写盘
+    applyAnswerMood(isCorrect) {
+      const res = this._companionTx((payload) => {
+        const u = normalizeCompanionFields(payload)
+        const next = moodAfterAnswer(u.companionMood.value, isCorrect)
+        if (next === u.companionMood.value) {
+          return { reason: 'nochange', result: { ok: true, changed: false, mood: next } }
+        }
+        u.companionMood = { ...u.companionMood, value: next }
+        return { data: u, result: { ok: true, changed: true, mood: next } }
+      })
+      return (res && res.result) || { ok: false, changed: false, reason: 'abort' }
     },
 
     // 保存到存储

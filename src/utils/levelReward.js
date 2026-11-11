@@ -24,13 +24,13 @@ const FULL_POLICY = {
 }
 
 // 错题重练：金币与重打同口径（20%），经验照给全额；
-// 不写关卡进度/星级，isReplay 保持 false，题量与正确率照常累计
+// 发奖但不计统计：不写答题历史/题目统计/用户累计，只维护错题本连对与学习日
 const WRONG_RETRY_POLICY = {
   isReplay: false,
   coinRate: REPLAY_COIN_RATE,
   expRate: REPLAY_EXP_RATE,
-  weeklyEligible: true,
-  statsEligible: true
+  weeklyEligible: false,
+  statsEligible: false
 }
 
 /**
@@ -86,6 +86,39 @@ export function getSettlementPolicy(mode, info, levelId) {
     ...getAnswerRecordPolicy(isReplay),
     coinRate: isReplay ? REPLAY_COIN_RATE : 1,
     expRate: REPLAY_EXP_RATE
+  }
+}
+
+// 每日一题逐题奖励口径（与 result.vue 结算公式一致）
+export const DAILY_PER_QUESTION_EXP = 2
+export const DAILY_PER_CORRECT_EXP = 5
+export const DAILY_PER_QUESTION_COINS = 1
+export const DAILY_PER_CORRECT_COINS = 2
+
+/**
+ * 中途退出时按「已答题目」计算的累计应得奖励。
+ * 与结算页同公式：关卡/速通/随机/错题重练 = 10 + 10×答对经验、5 + 5×答对金币；
+ * 每日一题按逐题口径折算。关卡类金币先按重打 20% 发，通关结算时补齐差额。
+ * @param {string} mode level | speed | challenge | daily | wrong | random
+ * @param {number} answered 本局已答题数（含续答前已答）
+ * @param {number} correct 本局已答对题数
+ */
+export function calcMidwayReward(mode, answered, correct) {
+  const total = Math.max(0, Number(answered) || 0)
+  // 答对数不得超过已答题数：续答/快照异常时也不让正确数抬高奖励
+  const right = Math.min(Math.max(0, Number(correct) || 0), total)
+  // 挑战关不写累计统计，中途也不发奖，完成时统一结算
+  if (total <= 0 || mode === 'challenge') return { exp: 0, coins: 0 }
+  if (mode === 'daily') {
+    return {
+      exp: total * DAILY_PER_QUESTION_EXP + right * DAILY_PER_CORRECT_EXP,
+      coins: total * DAILY_PER_QUESTION_COINS + right * DAILY_PER_CORRECT_COINS
+    }
+  }
+  const coinRate = (mode === 'level' || mode === 'speed' || mode === 'wrong') ? REPLAY_COIN_RATE : 1
+  return {
+    exp: 10 + right * 10,
+    coins: Math.round((5 + right * 5) * coinRate)
   }
 }
 

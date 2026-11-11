@@ -44,7 +44,7 @@
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#2563EB",
+    "selectedColor": "#5A67D8",
     "borderStyle": "black",
     "backgroundColor": "#ffffff",
     "list": [
@@ -107,7 +107,7 @@
         {
           "path": "achievements/achievements",
           "style": {
-            "navigationBarTitleText": "成就墙",
+            "navigationBarTitleText": "",
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }

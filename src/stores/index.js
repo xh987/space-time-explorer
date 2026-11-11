@@ -7,14 +7,14 @@ import { defineStore } from 'pinia'
 import { dataManager } from '../utils/dataManager'
 import { useUserStore } from './user'
 import { useSettingsStore } from './settings'
-import { MAX_ANSWER_HISTORY, WRONG_MASTER_STREAK } from '../utils/constants'
+import { MAX_ANSWER_HISTORY, WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../utils/constants'
 import { calculateScore } from '../utils/scoreUtils'
 import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeSprintBest, mergeSprintBest } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
-import { getAnswerRecordPolicy, isReplayLevelRun } from '../utils/levelReward'
+import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
 
 // 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
 const DEFAULT_UNLOCKED_LEVELS = [
@@ -57,6 +57,10 @@ export const useGameStore = defineStore('game', {
 
       // 持久化数据
       achievements: saved.achievements || [],
+      // 已发放奖励的成就 id 账本；老存档没有该字段时初始化为当前已解锁集合，只补标不补发
+      achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
+        ? saved.achievementRewardPaid.filter(id => typeof id === 'string')
+        : (Array.isArray(saved.achievements) ? saved.achievements.filter(id => typeof id === 'string') : []),
       perfectRounds: saved.perfectRounds || 0,
       completedChapters: saved.completedChapters || [],
       streakDays: saved.streakDays || 0,
@@ -442,6 +446,10 @@ export const useGameStore = defineStore('game', {
         })
       }
 
+      // 中途退出已按已答题先发过的奖励：结算只补差额，避免同一批题目发两次。
+      // 先于快照清理读取，快照删除后金额仍随本局结算口径传到结果页。
+      const paidMidway = this.takeMidwayReward([levelId, cleanLevelId, cleanLevelId + '-speed'], false)
+
       // 结算奖励档位：首次通关或星级提升发全额，其余重打按 20%
       this.lastLevelReward = {
         levelId: cleanLevelId,
@@ -449,6 +457,8 @@ export const useGameStore = defineStore('game', {
         firstClear,
         starImproved,
         stars: newStars,
+        paidExp: paidMidway.exp,
+        paidCoins: paidMidway.coins,
         at: Date.now()
       }
 
@@ -625,6 +635,69 @@ export const useGameStore = defineStore('game', {
       }
     },
 
+    // ==================== 中途退出结算 ====================
+    // 已发奖励按「本局累计应得」暂存在 levelSessions 的 reward: 键中（随现有合并逻辑同步），
+    // 结算页只补差额。写入是覆盖而非累加，重复退出不会把同一批题目算两次。
+    peekMidwayReward(runKey, dateKey = '') {
+      if (!runKey) return { exp: 0, coins: 0 }
+      const entry = this.levelSessions['reward:' + runKey]
+      if (!entry) return { exp: 0, coins: 0 }
+      if (dateKey && entry.date !== dateKey) return { exp: 0, coins: 0 }
+      return { exp: Number(entry.exp) || 0, coins: Number(entry.coins) || 0 }
+    },
+
+    setMidwayReward(runKey, exp, coins, dateKey = '') {
+      if (!runKey) return
+      this.levelSessions['reward:' + runKey] = {
+        exp: Math.max(0, Number(exp) || 0),
+        coins: Math.max(0, Number(coins) || 0),
+        ...(dateKey ? { date: dateKey } : {}),
+        updatedAt: Date.now()
+      }
+      this.saveToStorage()
+    },
+
+    // 结算时取走并清账：支持同一关卡的不同快照键（普通 / 速通 / 带后缀）
+    takeMidwayReward(keys, persist = true) {
+      const list = Array.isArray(keys) ? keys : [keys]
+      let exp = 0
+      let coins = 0
+      let changed = false
+      list.filter(Boolean).forEach((key) => {
+        const id = 'reward:' + key
+        const entry = this.levelSessions[id]
+        if (!entry) return
+        exp += Number(entry.exp) || 0
+        coins += Number(entry.coins) || 0
+        delete this.levelSessions[id]
+        changed = true
+      })
+      if (changed && persist) this.saveToStorage()
+      return { exp, coins }
+    },
+
+    // 中途退出按已答题发奖：只发相对本局已发累计的差额，返回本次实际入账
+    settleMidwayRun(mode, answered, correct, runKey = '', dateKey = '') {
+      const due = calcMidwayReward(mode, answered, correct)
+      const paid = this.peekMidwayReward(runKey, dateKey)
+      const gainExp = Math.max(0, due.exp - paid.exp)
+      const gainCoins = Math.max(0, due.coins - paid.coins)
+      if (gainExp > 0) this.addExp(gainExp)
+      if (gainCoins > 0) this.addCoins(gainCoins)
+      if (runKey) this.setMidwayReward(runKey, due.exp, due.coins, dateKey)
+      return { exp: gainExp, coins: gainCoins, due }
+    },
+
+    // 每日一题跨天不结转：日期不符的旧记录直接丢弃
+    takeDailyMidwayReward(dateKey) {
+      const entry = this.levelSessions['reward:daily']
+      if (!entry) return { exp: 0, coins: 0 }
+      delete this.levelSessions['reward:daily']
+      this.saveToStorage()
+      if (entry.date !== dateKey) return { exp: 0, coins: 0 }
+      return { exp: Number(entry.exp) || 0, coins: Number(entry.coins) || 0 }
+    },
+
     saveLevelProgress() {
       if (this.currentLevelId) {
         this.updateLevelProgress(this.currentLevelId, {
@@ -644,8 +717,21 @@ export const useGameStore = defineStore('game', {
       this.saveToStorage()
     },
 
+    // 手动清空错题本：整批记为已掌握，避免云同步/合并导入把旧错题又合并回来
+    clearWrongQuestions() {
+      if (!Array.isArray(this.wrongQuestions) || this.wrongQuestions.length === 0) return
+      this.wrongQuestions.forEach(q => {
+        if (q && q.id && !this.masteredQuestionIds.includes(q.id)) {
+          this.masteredQuestionIds.push(q.id)
+        }
+      })
+      this.wrongQuestions = []
+      this.wrongReplayStreaks = {}
+      this.saveToStorage()
+    },
+
     // 按课次分组抽取错题，供独立重练；同一课次连续排列，单次最多 limit 题
-    getWrongReplayQuestions(chapterTag = '', limit = 10) {
+    getWrongReplayQuestions(chapterTag = '', limit = WRONG_RETRY_LIMIT) {
       const filtered = this.wrongQuestions.filter(q =>
         q && q.id && (!chapterTag || (q.tags || []).includes(chapterTag))
       )
@@ -776,6 +862,7 @@ export const useGameStore = defineStore('game', {
     saveToStorage() {
       dataManager.saveGame({
         achievements: this.achievements,
+        achievementRewardPaid: this.achievementRewardPaid,
         perfectRounds: this.perfectRounds,
         completedChapters: this.completedChapters,
         streakDays: this.streakDays,
@@ -814,6 +901,9 @@ export const useGameStore = defineStore('game', {
       const savedMasteredIds = Array.isArray(saved.masteredQuestionIds) ? saved.masteredQuestionIds : []
       const safeData = {
         achievements: saved.achievements || [],
+        achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
+          ? saved.achievementRewardPaid.filter(id => typeof id === 'string')
+          : (Array.isArray(saved.achievements) ? saved.achievements.filter(id => typeof id === 'string') : []),
         perfectRounds: saved.perfectRounds || 0,
         completedChapters: saved.completedChapters || [],
         streakDays: saved.streakDays || 0,

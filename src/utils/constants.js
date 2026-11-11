@@ -22,6 +22,9 @@ export const MAX_ANSWER_HISTORY = 500
 // 错题本页面的「连对 x/2」、关卡重打与错题重练共用该口径。
 export const WRONG_MASTER_STREAK = 2
 
+// 单次错题重练的题量上限：与错题本页面的入口文案共用，避免按钮写「全部」实际只练 10 题。
+export const WRONG_RETRY_LIMIT = 10
+
 // 本地存储防抖时间 (ms)
 export const STORAGE_DEBOUNCE_MS = 500
 export const CLOUD_SYNC_DEBOUNCE_MS = 3000

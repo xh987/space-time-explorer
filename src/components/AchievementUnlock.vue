@@ -1,17 +1,29 @@
-<!-- 成就解锁：队列驱动，逐个展示；浮层不遮挡底栏，点击按钮进入下一个 -->
+<!-- 成就解锁：超过 3 条先出汇总卡，逐条最多展示 3 张代表成就（稀有度优先），避免刷屏 -->
 <template>
   <view v-if="visible" class="achievement-overlay">
     <view class="achievement-card">
-      <view class="glow-bg" :style="{ background: glowColor }"></view>
-      <view class="queue-tip" v-if="total > 1">{{ index }} / {{ total }}</view>
-      <view class="icon-wrapper" :style="{ borderColor: rarityColor }">
+      <view v-if="!summaryMode" class="glow-bg" :style="{ background: glowColor }"></view>
+      <text v-if="summaryMode" class="summary-icon">🏆</text>
+      <view v-else class="icon-wrapper" :style="{ borderColor: rarityColor }">
         <text class="achievement-icon">{{ achievement.icon }}</text>
       </view>
       <text class="unlock-title">成就解锁</text>
-      <text class="achievement-name">{{ achievement.name }}</text>
-      <text class="achievement-desc">{{ achievement.description }}</text>
-      <text class="rarity-badge" :style="{ background: rarityBg, color: rarityColor }">{{ rarityName }}</text>
-      <button class="continue-btn" @tap="onClose">{{ pendingCount > 0 ? '下一个' : '继续探索' }}</button>
+      <template v-if="summaryMode">
+        <text class="achievement-name">本次解锁 {{ summaryCount }} 个成就</text>
+        <text v-if="summaryCount > detailTotal" class="summary-sub">
+          仅展示 {{ detailTotal }} 个代表成就，完整列表见成就墙
+        </text>
+      </template>
+      <template v-else>
+        <view class="queue-tip" v-if="detailTotal > 1">{{ index }} / {{ detailTotal }}</view>
+        <text class="achievement-name">{{ achievement.name }}</text>
+        <text class="achievement-desc">{{ achievement.description }}</text>
+        <text class="rarity-badge" :style="{ background: rarityBg, color: rarityColor }">{{ rarityName }}</text>
+      </template>
+      <button class="continue-btn" @tap="next">
+        {{ summaryMode ? (detailTotal > 0 ? '逐个查看' : '继续探索') : (pendingCount > 0 ? '下一个' : '继续探索') }}
+      </button>
+      <button v-if="summaryMode" class="skip-btn" @tap="skipAll">一次带过</button>
     </view>
   </view>
 </template>
@@ -33,9 +45,28 @@ const pending = ref([])
 const currentId = ref('')
 const index = ref(0)
 const total = ref(0)
+const detailTotal = ref(0)
 const visible = ref(false)
+const summaryMode = ref(false)
+const summaryCount = ref(0)
 const shown = new Set()
+let summaryShown = false
 let nextTimer = 0
+let advanceTimer = 0
+
+const CARD_MS = 2800
+const SUMMARY_MS = 3000
+const GAP_MS = 120
+// 大批量解锁时最多逐条展示 3 张，避免上百条成就排队刷屏
+const MAX_DETAIL = 3
+const RARITY_RANK = { common: 0, rare: 1, epic: 2, legendary: 3 }
+
+const clearAdvance = () => {
+  if (advanceTimer) {
+    clearTimeout(advanceTimer)
+    advanceTimer = 0
+  }
+}
 
 const achievement = computed(() => {
   return allAchievements.find(a => a.id === currentId.value) || {
@@ -56,37 +87,84 @@ const glowColor = computed(() => {
 })
 const pendingCount = computed(() => pending.value.length)
 
+const schedule = (ms) => {
+  clearAdvance()
+  advanceTimer = setTimeout(next, ms)
+}
+
 const tryStart = () => {
   if (props.paused || visible.value || !pending.value.length) return
   currentId.value = pending.value.shift()
-  index.value = total.value - pending.value.length
+  index.value = detailTotal.value - pending.value.length
+  summaryMode.value = false
   visible.value = true
+  schedule(CARD_MS)
 }
 
-const onClose = () => {
+// 超过 3 条先给汇总卡；逐条阶段只挑稀有度最高的 3 条展示
+const begin = () => {
+  if (props.paused || visible.value || !pending.value.length) return
+  if (total.value > 3) {
+    summaryShown = true
+    summaryMode.value = true
+    summaryCount.value = total.value
+    visible.value = true
+    schedule(SUMMARY_MS)
+  } else {
+    tryStart()
+  }
+}
+
+// 自动与手动共用：当前卡消失后进入下一张，队列为空则收尾移除浮层
+const next = () => {
+  clearAdvance()
   visible.value = false
+  summaryMode.value = false
   if (pending.value.length) {
-    nextTimer = setTimeout(tryStart, 120)
+    nextTimer = setTimeout(tryStart, GAP_MS)
   } else {
     emit('done')
   }
+}
+
+// 汇总卡上的「一次带过」：直接清空队列并收尾
+const skipAll = () => {
+  clearAdvance()
+  if (nextTimer) {
+    clearTimeout(nextTimer)
+    nextTimer = 0
+  }
+  pending.value = []
+  visible.value = false
+  summaryMode.value = false
+  emit('done')
 }
 
 watch(() => props.queue, (list) => {
   const fresh = (list || []).filter(id => id && !shown.has(id))
   if (!fresh.length) return
   fresh.forEach(id => shown.add(id))
-  pending.value = fresh
+  // 稀有度高的优先展示；展示数量封顶 3 条，其余只在汇总卡里计数
+  const ranked = fresh.slice().sort((a, b) => {
+    const rankA = RARITY_RANK[(allAchievements.find(x => x.id === a) || {}).rarity] || 0
+    const rankB = RARITY_RANK[(allAchievements.find(x => x.id === b) || {}).rarity] || 0
+    return rankB - rankA
+  })
   total.value = fresh.length
+  detailTotal.value = Math.min(total.value, MAX_DETAIL)
+  pending.value = ranked.slice(0, detailTotal.value)
   index.value = 0
-  tryStart()
+  summaryShown = false
+  begin()
 }, { immediate: true })
 
 watch(() => props.paused, (paused) => {
-  if (!paused) tryStart()
+  // 汇总卡已经出过就不再重复，恢复后直接续播逐条卡
+  if (!paused) summaryShown ? tryStart() : begin()
 })
 
 onUnmounted(() => {
+  clearAdvance()
   if (nextTimer) {
     clearTimeout(nextTimer)
     nextTimer = 0
@@ -140,6 +218,12 @@ onUnmounted(() => {
   background: rgba(255,255,255,0.05);
 }
 .achievement-icon { font-size: 80rpx; }
+.summary-icon {
+  display: block;
+  margin-bottom: 18rpx;
+  font-size: 84rpx;
+  position: relative;
+}
 .unlock-title {
   font-size: 30rpx; color: #f39c12;
   display: block; margin-bottom: 14rpx; position: relative;
@@ -147,6 +231,10 @@ onUnmounted(() => {
 .achievement-name {
   font-size: 42rpx; font-weight: bold; color: #ffffff;
   display: block; margin-bottom: 12rpx; position: relative;
+}
+.summary-sub {
+  font-size: 22rpx; color: #aaaaaa;
+  display: block; margin-bottom: 24rpx; position: relative;
 }
 .achievement-desc {
   font-size: 25rpx; color: #aaaaaa;
@@ -165,6 +253,13 @@ onUnmounted(() => {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: #ffffff; border-radius: 16rpx;
   font-size: 28rpx; font-weight: bold; border: none;
+  position: relative;
+}
+.skip-btn {
+  width: 100%; margin-top: 14rpx; padding: 16rpx;
+  background: transparent; color: rgba(255,255,255,0.65);
+  border: 2rpx solid rgba(255,255,255,0.2); border-radius: 16rpx;
+  font-size: 25rpx;
   position: relative;
 }
 @keyframes ach-pop {

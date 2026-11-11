@@ -15,10 +15,14 @@ import {
   normalizeLayerPayload
 } from './layerMerge'
 
-export const FEED_COST = 30
+// 喂养改为每天 1 次、10 金币：金币收支回到正向，心情主要由答题回补
+export const FEED_COST = 10
 export const FEED_MOOD = 25
 export const FEED_EXP = 10
-export const FEED_MAX = 2
+export const FEED_MAX = 1
+// 答题回补：每答对 +1，封顶 60（只回到“平稳”，到不了喂食的 80+）
+export const ANSWER_MOOD_GAIN = 1
+export const ANSWER_MOOD_CAP = 60
 export const OUTING_COSTS = [0, 20, 40, 60, 80]
 export const OUTING_MAX = 5
 export const DUP_COINS = 20
@@ -79,6 +83,26 @@ export function diffDays(fromKey, toKey) {
   return b - a
 }
 
+/**
+ * 连续学习状态（纯函数，不读写存档）：
+ * - gap：今天 - 上次学习日的天数；从未学过为 null
+ * - todayStudied：今天是否已学
+ * - broken：上次学习日早于昨天（gap >= 2），即断签
+ * - streak：外部传入的连续天数，默认 0
+ * 注意：markStudyDay 之后调用时 gap 恒为 0、broken 恒为 false，
+ * 要判断“今天补签”请在 markStudyDay 之前取状态。
+ */
+export function streakState(user, todayKey, streakDays = 0) {
+  const last = (user && user.lastStudyDate) || ''
+  const gap = last ? diffDays(last, todayKey) : null
+  return {
+    gap,
+    todayStudied: gap === 0,
+    broken: gap !== null && gap >= 2,
+    streak: Math.max(0, Math.round(Number(streakDays) || 0))
+  }
+}
+
 export function levelForExp(exp) {
   let level = 1
   for (let i = 0; i < LEVEL_THRESHOLDS.length; i++) {
@@ -97,6 +121,29 @@ export function moodLabel(value) {
   if (value < 40) return '有点低落'
   if (value >= 80) return '心情很好'
   return '状态平稳'
+}
+
+/**
+ * 心情 -> 立绘档位，供答题/首页挂件选图。
+ * 比 moodBand 多一档 tired（<20），0-100 之外的输入先夹紧。
+ */
+export function companionFace(value) {
+  const raw = Number(value)
+  const v = Number.isFinite(raw) ? clamp(Math.round(raw), 0, 100) : 60
+  if (v < 20) return 'tired'
+  if (v < 40) return 'low'
+  if (v >= 80) return 'happy'
+  return 'calm'
+}
+
+/**
+ * 答题回补心情：答对 +1，封顶 60；答错不扣，避免答题受挫再叠一层惩罚。
+ * 只做数值计算，不读写存档，由 store 的 applyAnswerMood 落盘。
+ */
+export function moodAfterAnswer(mood, isCorrect) {
+  const current = clamp(Math.round(Number(mood) || 0), 0, 100)
+  if (!isCorrect) return current
+  return Math.min(ANSWER_MOOD_CAP, current + ANSWER_MOOD_GAIN)
 }
 
 function clamp(n, min, max) {
@@ -195,7 +242,7 @@ export function getGroupCards(groupKey) {
 }
 
 /**
- * 知识卡补充包分组：按「学科:册」覆盖全部章节组，共 25 组 / 296 张。
+ * 知识卡分组：按「学科:册」覆盖全部章节组，共 25 组 / 296 张。
  * 与 OUTFIT_GROUPS（集 5 张解锁装扮）分开，装扮解锁仍只认那 4 组。
  */
 let PACK_GROUPS_CACHE = null
@@ -315,9 +362,53 @@ function grantCardSetRewards(u) {
   return { groups, coins }
 }
 
+// 只补记录不发奖：老存档首次补卡后把已集齐组标记为已领，避免之后反向补发
+function markCardSetsClaimed(u) {
+  const completed = getCardSetStatus(u).groups.filter((g) => g.complete).map((g) => g.key)
+  const claimed = new Set(u.companionCardSets.claimed)
+  completed.forEach((key) => claimed.add(key))
+  u.companionCardSets.claimed = Array.from(claimed).sort()
+  u.companionCardSets.seeded = true
+}
+
+/**
+ * 答题解锁知识卡：只追加未拥有的卡，不扣金币；已拥有的卡保持原样。
+ * grantSets=false 用于老存档首次补卡：只补记录，不补发成套金币。
+ */
+export function unlockKnowledgeCards(user, cardIds, grantSets = true) {
+  const u = normalizeCompanionFields(user)
+  seedCardSets(u)
+  const owned = u.companionCards.owned.slice()
+  const ownedSet = new Set(owned)
+  const valid = new Set(getCardPool().map((card) => card.id))
+  const added = []
+  ;(Array.isArray(cardIds) ? cardIds : []).forEach((id) => {
+    if (typeof id !== 'string' || !valid.has(id) || ownedSet.has(id)) return
+    ownedSet.add(id)
+    owned.push(id)
+    added.push(id)
+  })
+  if (!added.length) {
+    return {
+      data: u,
+      result: { ok: true, count: 0, added: [], newlyUnlockedOutfits: [], setReward: { groups: [], coins: 0 } }
+    }
+  }
+  const beforeUnlocked = unlockedOutfits(u)
+  u.companionCards.owned = owned
+  const newlyUnlockedOutfits = unlockedOutfits(u).filter((id) => !beforeUnlocked.includes(id))
+  let setReward = { groups: [], coins: 0 }
+  if (grantSets) {
+    setReward = grantCardSetRewards(u)
+  } else {
+    markCardSetsClaimed(u)
+  }
+  return { data: u, result: { ok: true, count: added.length, added, newlyUnlockedOutfits, setReward } }
+}
+
 /**
  * 成套结算入口：先补种子记录（老存档不补发），再把未领的已集齐组一次性发奖。
- * 页面 onShow 与卡包/出游事务都会走这里，claimed 保证只发一次。
+ * 页面 onShow 与出游/解锁事务都会走这里，claimed 保证只发一次。
  */
 export function settleCardSetRewards(user) {
   const u = normalizeCompanionFields(user)
@@ -655,72 +746,6 @@ export function buyCharacter(user, characterId) {
   }
 }
 
-// 卡包 90 金币 / 3 张，单张 30；组内不足 3 张时只按实际张数收费
-export const CARD_PACK_SIZE = 3
-export const CARD_PACK_CARD_PRICE = 30
-export const CARD_PACK_PRICE = CARD_PACK_SIZE * CARD_PACK_CARD_PRICE
-
-export function cardPackPriceForCount(count) {
-  return Math.max(0, Math.min(CARD_PACK_SIZE, Number(count) || 0)) * CARD_PACK_CARD_PRICE
-}
-
-/**
- * 知识卡补充包：复用已有 companionCards.owned，成套记录写入 companionCardSets。
- * 校验顺序固定：分组存在 → 组已集齐 → 余额 → 选未拥有卡 → 扣费写 owned → 集齐发奖。
- * 一次最多出 3 张互不重复的组内未拥有卡；尾包按实际张数计费。
- */
-export function buyCardPack(user, groupKey, rand = Math.random) {
-  const u = normalizeCompanionFields(user)
-  seedCardSets(u)
-  const group = getCardPackGroups().find((g) => g.key === groupKey)
-  if (!group) {
-    return { data: u, result: { ok: false, reason: 'invalid', cost: CARD_PACK_PRICE } }
-  }
-  const groupCards = getGroupCards(groupKey)
-  const owned = u.companionCards.owned
-  const unowned = groupCards.filter((c) => !owned.includes(c.id))
-  if (!unowned.length) {
-    return { data: u, result: { ok: false, reason: 'complete', cost: CARD_PACK_PRICE } }
-  }
-  const takeCount = Math.min(CARD_PACK_SIZE, unowned.length)
-  const cost = cardPackPriceForCount(takeCount)
-  if ((Number(u.coins) || 0) < cost) {
-    return { data: u, result: { ok: false, reason: 'poor', cost } }
-  }
-  const beforeUnlocked = unlockedOutfits(u)
-  const picked = []
-  const pool = unowned.slice()
-  for (let i = 0; i < takeCount; i++) {
-    const idx = Math.min(pool.length - 1, Math.floor(rand() * pool.length))
-    picked.push(pool.splice(idx, 1)[0])
-  }
-  u.coins = (Number(u.coins) || 0) - cost
-  u.companionCards.owned = owned.concat(picked.map((c) => c.id))
-  const afterUnlocked = unlockedOutfits(u)
-  const newlyUnlockedOutfit = afterUnlocked.find((id) => !beforeUnlocked.includes(id)) || ''
-  const setReward = grantCardSetRewards(u)
-  const ownedCount = groupCards.filter((c) => u.companionCards.owned.includes(c.id)).length
-  return {
-    data: u,
-    result: {
-      ok: true,
-      reason: 'buy',
-      cost,
-      count: takeCount,
-      group: groupKey,
-      cardId: picked[0].id,
-      cardName: picked[0].name,
-      cardIds: picked.map((c) => c.id),
-      cardNames: picked.map((c) => c.name),
-      ownedCount,
-      totalCount: groupCards.length,
-      remaining: Math.max(0, groupCards.length - ownedCount),
-      newlyUnlockedOutfit,
-      setReward
-    }
-  }
-}
-
 export function unlockPassive(user, hasComboMaster, todayKey) {
   const u = normalizeCompanionFields(user)
   if (!hasComboMaster || u.companionPassive.unlocked) {
@@ -736,7 +761,7 @@ export function unlockPassive(user, hasComboMaster, todayKey) {
 
 /**
  * 金币被动汇总（按来源各计一次，不重复）：
- * - 陪读专注：Lv5 前 10%，Lv5 起 20%（需已解锁且心情 ≥60）
+ * - 陪读专注：Lv5 前 10%，Lv5 起 20%（只需解锁徽章，不再要求心情/喂养）
  * - Lv3：+5%
  * - 当前佩戴角色：+5%（只算佩戴的那一个）
  * 上限 30%，避免未来来源叠加失控。
@@ -744,7 +769,7 @@ export function unlockPassive(user, hasComboMaster, todayKey) {
 export function companionCoinBonus(user) {
   const u = normalizeCompanionFields(user)
   let percent = 0
-  if (u.companionPassive.unlocked && u.companionMood.value >= 60) {
+  if (u.companionPassive.unlocked) {
     percent = u.companionLevel >= 5 ? 20 : 10
   }
   if (u.companionLevel >= 3) percent += 5

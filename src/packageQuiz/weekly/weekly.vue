@@ -160,10 +160,16 @@ const claim = (task) => {
 }
 
 .btn {
-  padding: 8rpx 28rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  padding: 0 32rpx;
   border-radius: 999rpx;
   background: $c-brand;
   color: $c-white;
+  font-size: $fsr-28;
+  font-weight: bold;
 }
 
 .tip {

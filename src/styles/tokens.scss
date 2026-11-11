@@ -115,3 +115,36 @@ $shadow-2: 0 8rpx 32rpx rgba(17, 24, 39, 0.12);
 $motion-fast: 120ms;
 $motion-base: 200ms;
 $motion-slow: 320ms;
+
+/* ===== v3 UI 规范（只加不删，旧 token 保持不动） ===== */
+/* 三层底色：页底 / 白卡 / 卡内块 */
+$c-page: #F4F5FA;
+$c-surface: #FFFFFF;
+$c-surface-2: #F7F8FC;
+$c-surface-3: #EFF1F8;
+$c-line: #ECEEF5;
+
+/* 文字三级 */
+$c-ink: #171A23;
+$c-ink-2: #596074;
+$c-ink-3: #8C92A4;
+$c-ink-4: #AEB3C2;
+
+/* 金棕（金币 / 奖励） */
+$c-gold: #F0A31A;
+$c-gold-soft: #FFF6E4;
+$c-gold-ink: #9A6A12;
+
+/* 卡片阴影：近影 + 远影收敛成一级组合 */
+$shadow-near: 0 1px 2px rgba(17, 24, 39, 0.04);
+$shadow-far: 0 6px 20px rgba(17, 24, 39, 0.055);
+$shadow-card: $shadow-near, $shadow-far;
+
+/* 卡片圆角统一 12px */
+$rr-card: 24rpx;
+
+/* 答后状态底色（v3 原型：绿/红浅底 + 同色描边） */
+$c-green: #17A34A;
+$c-green-soft: #EBF7EF;
+$c-red: #E5484D;
+$c-red-soft: #FDEDEE;

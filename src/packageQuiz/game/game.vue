@@ -7,7 +7,7 @@
 
     <template v-else>
       <!-- 导航栏组件 -->
-      <NavBar :title="gameTitle" @back="goBack" />
+      <NavBar :title="gameTitle" @back="requestExit" />
 
       <!-- 占位元素，防止内容被导航栏遮挡 -->
       <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
@@ -33,7 +33,7 @@
           title="本关暂无题目"
           desc="该关题库尚未覆盖，请返回选择其他关卡"
           action-text="返回"
-          @action="goBack"
+          @action="requestExit"
         />
       </view>
 
@@ -43,6 +43,9 @@
           <view class="progress-fill" :style="{ width: progress + '%' }"></view>
         </view>
         <text class="progress-text">{{ currentIndex + 1 }} / {{ questions.length }}</text>
+        <CompanionMascot ref="mascotRef" :mood="companionMood" :combo="combo" />
+        <!-- 开场台词：1.5 秒自动消失，绝对定位不挤占答题区 -->
+        <view v-if="companionLineText" class="companion-line">{{ companionLineText }}</view>
       </view>
 
       <!-- Boss 关错题注入提示：只给数量，不给题目/答案 -->
@@ -188,6 +191,8 @@
         <view v-if="!isCorrect" class="correct-answer">
           正确答案: {{ getCorrectAnswerText() }}
         </view>
+        <!-- 答错反馈：解析区上方，1.2 秒自动消失 -->
+        <view v-if="wrongTipText" class="companion-wrong-tip">{{ wrongTipText }}</view>
         <view class="explanation" v-if="currentQuestion.explanation">
           <text class="explanation-title">📖 解析</text>
           <text class="explanation-content">{{ currentQuestion.explanation }}</text>
@@ -208,8 +213,8 @@
 </template>
 
 <script setup>
-import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
-import { onLoad, onUnload, onHide, onShow } from '@dcloudio/uni-app'
+import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
+import { onLoad, onUnload, onHide, onShow, onBackPress } from '@dcloudio/uni-app'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import { buildChapterTag } from '../../utils/levelUtils'
 import { useGameStore } from '../../stores'
@@ -221,10 +226,12 @@ import { buildScopedPools, getChapterVolume } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
 import { getImageUrl } from '../../utils/questionConfig'
 import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
-import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_THRESHOLD } from '../../utils/constants'
+import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_THRESHOLD, WRONG_RETRY_LIMIT } from '../../utils/constants'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 import ComboDisplay from '../../components/ComboDisplay.vue'
+import CompanionMascot from '../../components/CompanionMascot.vue'
+import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
 import {
   getChallengeQuestions,
@@ -233,6 +240,7 @@ import {
   CHALLENGE_MIN_QUESTIONS
 } from '../../utils/challengeConfig'
 import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
+import { calcMidwayReward } from '../../utils/levelReward'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
@@ -253,6 +261,14 @@ const selectedOption = ref(null)
 const showResult = ref(false)
 // 防止「下一题」被连点重复前进/重复结算：每次提交新答案前保持锁定
 const actionInFlight = ref(false)
+// 中途退出：确认框只开一个、奖励只结算一次；已跳结算页后不再拦返回
+const exitConfirmOpen = ref(false)
+const exitSettled = ref(false)
+const hasNavigatedToResult = ref(false)
+// 每日一题续答时，本局之前已在其它会话答过的题数；其它模式由快照直接恢复 answers，基数为 0
+const resumeAnsweredBase = ref(0)
+// 随机/错题重练没有续答快照：给本局一个稳定发奖账本键，同一局反复退出只发差额
+const midwayRunKey = ref('')
 // 配图加载失败时切换为占位，不再展示破图
 const imageLoadFailed = ref(false)
 const isCorrect = ref(false)
@@ -279,6 +295,108 @@ const storyOpenText = ref('')
 const dismissStoryOpen = () => {
   showStoryOpen.value = false
 }
+
+// ===== 学习伙伴：进度行挂件 / 开场台词 / 答错反馈 =====
+const mascotRef = ref(null)
+const companionLineText = ref('')
+const wrongTipText = ref('')
+let companionLineTimer = null
+let wrongTipTimer = null
+// 每次进关只开场一次，剧情引子关闭后再触发
+let companionOpened = false
+
+const companionMood = computed(() => userStore.companionMood.value)
+
+const companionLineFor = (scene, salt = 0) => pickCompanionLine({
+  scene,
+  mood: userStore.companionMood.value,
+  level: userStore.companionLevel,
+  combo: combo.value,
+  dayKey: store.getTodayStr(),
+  salt
+})
+
+const showCompanionLine = (text, duration) => {
+  if (!text) return
+  companionLineText.value = text
+  if (companionLineTimer) clearTimeout(companionLineTimer)
+  companionLineTimer = setTimeout(() => {
+    companionLineText.value = ''
+    companionLineTimer = null
+  }, duration)
+}
+
+const openCompanionLine = () => {
+  if (companionOpened || !questions.value.length) return
+  companionOpened = true
+  showCompanionLine(companionLineFor('start').text, 1500)
+}
+
+// 剧情引子/加载结束后各触发一次；已触发过则忽略
+watch([loading, showStoryOpen, () => questions.value.length], () => {
+  if (!loading.value && !showStoryOpen.value && questions.value.length > 0) openCompanionLine()
+})
+
+const clearWrongTip = () => {
+  if (wrongTipTimer) clearTimeout(wrongTipTimer)
+  wrongTipTimer = null
+  wrongTipText.value = ''
+}
+
+const showWrongTip = () => {
+  if (wrongTipTimer) clearTimeout(wrongTipTimer)
+  wrongTipText.value = companionLineFor('wrong', currentIndex.value).text
+  wrongTipTimer = setTimeout(() => {
+    wrongTipText.value = ''
+    wrongTipTimer = null
+  }, 1200)
+}
+
+// 答题后统一反馈：答对按连对档位升级表现，答错低头 + 解析区上方短提示
+const afterAnswerFeedback = () => {
+  clearStuck()
+  if (isCorrect.value) {
+    userStore.applyAnswerMood(true)
+    const c = combo.value
+    let type = 'correct'
+    if (c >= 20) type = 'combo20'
+    else if (c >= 10) type = 'combo10'
+    else if (c >= 5 && c % 5 === 0) type = 'combo5'
+    if (mascotRef.value) mascotRef.value.react(type)
+    // 连对里程碑补一句伙伴台词，与全屏里程碑并存
+    if (c === 5 || c === 10 || c === 20) {
+      showCompanionLine(companionLineFor('combo', currentIndex.value).text, 1800)
+    }
+  } else {
+    if (mascotRef.value) mascotRef.value.react('wrong')
+    showWrongTip()
+  }
+}
+
+// 卡住：20 秒未作答，伙伴轻抬头 + 琥珀环脉冲 + 一句安抚，不弹窗、不挡选项
+const STUCK_MS = 20000
+let stuckTimer = null
+
+const clearStuck = () => {
+  if (stuckTimer) clearTimeout(stuckTimer)
+  stuckTimer = null
+}
+
+const armStuck = () => {
+  clearStuck()
+  if (loading.value || showResult.value || !questions.value.length) return
+  stuckTimer = setTimeout(() => {
+    stuckTimer = null
+    if (showResult.value) return
+    if (mascotRef.value) mascotRef.value.react('stuck')
+    showCompanionLine(companionLineFor('stuck', currentIndex.value).text, 1800)
+  }, STUCK_MS)
+}
+
+watch([loading, showResult, currentIndex, () => questions.value.length], () => {
+  if (loading.value || showResult.value || !questions.value.length) clearStuck()
+  else armStuck()
+})
 
 const comboLevels = [
   { min: 5, text: '太棒了!', emoji: '🔥', class: 'combo-fire' },
@@ -351,11 +469,26 @@ const handleImageError = () => {
   imageLoadFailed.value = true
 }
 
+// 系统「减弱动态效果」：解析不做淡入（CSS 已关），自动滚动也改成瞬时就位
+const prefersReducedMotion = () => {
+  // #ifdef H5
+  try {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  } catch (e) {
+    return false
+  }
+  // #endif
+  // #ifndef H5
+  return false
+  // #endif
+}
+
 // 解析自动滚动：只在解析卡被底栏挡住时滚一次，已在视野内则不滚，避免每题都晃
 let autoScrolledIndex = -1
 const maybeScrollToExplanation = () => {
   if (autoScrolledIndex === currentIndex.value) return
   autoScrolledIndex = currentIndex.value
+  const reduced = prefersReducedMotion()
   nextTick(() => {
     setTimeout(() => {
       // #ifdef H5
@@ -363,15 +496,16 @@ const maybeScrollToExplanation = () => {
       const content = document.querySelector('.explanation-content')
       const footer = document.querySelector('.answer-footer')
       if (!exp || !footer) return
-      const contentTop = content ? content.getBoundingClientRect().top : exp.getBoundingClientRect().top
+      const rect = content ? content.getBoundingClientRect() : exp.getBoundingClientRect()
       const visibleBottom = footer.getBoundingClientRect().top
-      // 只把正文首行送到底栏上沿之上：被挡多少滚多少，另留 16px 余量
-      const blocked = contentTop + 26 - visibleBottom
-      if (contentTop <= 0 || blocked <= 0) return
       const currentScroll = window.scrollY || 0
-      const targetScroll = Math.round(currentScroll + blocked + 16)
-      if (targetScroll <= currentScroll) return
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' })
+      // 优先把解析正文整段送到底栏上沿之上；整段高于可视区时改为贴导航栏下沿对齐
+      let delta = rect.bottom + 16 - visibleBottom
+      if (delta <= 0) return
+      const topLimit = rect.top - 96
+      if (delta > topLimit) delta = topLimit
+      if (delta <= 0) return
+      window.scrollTo({ top: Math.round(currentScroll + delta), behavior: reduced ? 'auto' : 'smooth' })
       // #endif
       // #ifndef H5
       uni.createSelectorQuery()
@@ -385,16 +519,17 @@ const maybeScrollToExplanation = () => {
           const footer = res && res[2]
           const viewport = res && res[3]
           if (!exp || !footer || !viewport) return
-          const contentTop = content ? content.top : exp.top
-          const blocked = contentTop + 26 - footer.top
-          if (contentTop <= 0 || blocked <= 0) return
+          const rect = content || exp
           const currentScroll = viewport.scrollTop || 0
-          const targetScroll = Math.round(currentScroll + blocked + 16)
-          if (targetScroll <= currentScroll) return
-          uni.pageScrollTo({ scrollTop: targetScroll, duration: 260 })
+          let delta = rect.bottom + 16 - footer.top
+          if (delta <= 0) return
+          const topLimit = rect.top - 96
+          if (delta > topLimit) delta = topLimit
+          if (delta <= 0) return
+          uni.pageScrollTo({ scrollTop: Math.round(currentScroll + delta), duration: reduced ? 0 : 260 })
         })
       // #endif
-    }, 160)
+    }, reduced ? 0 : 160)
   })
 }
 
@@ -452,6 +587,7 @@ const checkAnswer = () => {
   } else {
     combo.value = 0
   }
+  afterAnswerFeedback()
   maybeScrollToExplanation()
 }
 
@@ -496,6 +632,7 @@ const checkFillAnswer = () => {
   } else {
     combo.value = 0
   }
+  afterAnswerFeedback()
   maybeScrollToExplanation()
 }
 
@@ -590,6 +727,8 @@ const nextQuestion = () => {
   // 连点保护：结算跳转前同样生效，避免重复计星/重复跳页
   if (actionInFlight.value) return
   actionInFlight.value = true
+  clearWrongTip()
+  clearStuck()
   if (isLastQuestion.value) {
     // 每日一题：独立连签状态照旧落盘，随后进入正常结算链路（金币/经验由结果页发放）
     if (gameMode.value === 'daily') {
@@ -605,9 +744,15 @@ const nextQuestion = () => {
       dailyParams.push('correct=' + store.correctCount)
       dailyParams.push('total=' + dailyTotal)
       dailyParams.push('score=' + store.score)
+      hasNavigatedToResult.value = true
       uni.redirectTo({
         url: '/packageQuiz/result/result?' + dailyParams.join('&'),
-        fail: () => uni.navigateBack()
+        fail: () => {
+          // 未进结算页：撤销跳转标记，按已答题兜底结算后再退回
+          hasNavigatedToResult.value = false
+          settleMidwayReward()
+          uni.navigateBack()
+        }
       })
       return
     }
@@ -654,6 +799,7 @@ const nextQuestion = () => {
     // 判断是否是boss关卡（第3关）
     const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
     if (isBossLevel) params.push('isBoss=1')
+    hasNavigatedToResult.value = true
     uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
   } else {
     currentIndex.value++
@@ -689,7 +835,43 @@ const persistLevelProgress = () => {
   })
 }
 
-const goBack = () => {
+// ==================== 中途退出：确认 + 按已答题先发奖励 ====================
+// 与结算页同一公式（result.vue 的 earnedExp / earnedCoins）：
+// 关卡/速通/随机/错题重练 = 10 + 10×答对 经验、5 + 5×答对 金币（关卡类金币按重打 20% 先发，结算补齐）；
+// 每日一题 = 每题 2 经验 + 答对 5 经验、每题 1 金币 + 答对 2 金币。
+const answeredTotal = () => Math.min(questions.value.length, resumeAnsweredBase.value + store.answers.length)
+
+const computeMidwayReward = () => calcMidwayReward(gameMode.value, answeredTotal(), store.correctCount)
+
+// 按「本局累计应得」记账：重复退出只发差额，结算页只补差额，避免同一批题目发两次
+const settleMidwayReward = () => {
+  if (exitSettled.value || hasNavigatedToResult.value) return
+  exitSettled.value = true
+  if (answeredTotal() <= 0) return
+  // 挑战关不进错题本、不计累计统计，中途也不发奖，完成时统一结算
+  if (gameMode.value === 'challenge') return
+  const mode = gameMode.value
+  const runKey = (mode === 'level' || mode === 'speed')
+    ? (store.currentLevelId || levelId.value || '')
+    : (mode === 'daily' ? 'daily' : midwayRunKey.value)
+  const dateKey = mode === 'daily' ? store.getTodayStr() : ''
+  store.settleMidwayRun(mode, answeredTotal(), store.correctCount, runKey, dateKey)
+  // 随机/错题重练没有结算页补差，发完即清账本，避免 levelSessions 长期堆积
+  if (mode === 'wrong' || mode === 'random') store.takeMidwayReward(runKey)
+}
+
+const buildExitContent = (answered, total) => {
+  if (gameMode.value === 'challenge') {
+    return `已答 ${answered} 题（共 ${total} 题），退出后进度保留，下次可从下一题继续；挑战关中途退出不发放奖励。`
+  }
+  const { exp, coins } = computeMidwayReward()
+  if (gameMode.value === 'random' || gameMode.value === 'wrong') {
+    return `已答 ${answered} 题（共 ${total} 题），退出将按已答题发放 +${exp} 经验、+${coins} 金币；本次练习不保留进度。`
+  }
+  return `已答 ${answered} 题（共 ${total} 题），退出将先按已答题发放 +${exp} 经验、+${coins} 金币，进度已保存，下次可从下一题继续；整局结算时补齐差额。`
+}
+
+const leaveGame = () => {
   if (timerInterval.value) clearInterval(timerInterval.value)
   persistModeSession()
   store.resetGame()
@@ -705,6 +887,34 @@ const goBack = () => {
   })
 }
 
+const requestExit = () => {
+  if (hasNavigatedToResult.value || exitConfirmOpen.value || exitSettled.value) return
+  const total = questions.value.length
+  const answered = answeredTotal()
+  // 未作答或已答满：不弹确认；已答满但未看结果同样先按已答题结算，避免白答
+  if (answered <= 0 || answered >= total) {
+    settleMidwayReward()
+    leaveGame()
+    return
+  }
+  exitConfirmOpen.value = true
+  uni.showModal({
+    title: '确定退出答题？',
+    content: buildExitContent(answered, total),
+    confirmText: '退出',
+    cancelText: '继续答题',
+    success: (res) => {
+      exitConfirmOpen.value = false
+      if (!res.confirm) return
+      settleMidwayReward()
+      leaveGame()
+    },
+    fail: () => {
+      exitConfirmOpen.value = false
+    }
+  })
+}
+
 // 页面参数
 const levelId = ref(null)
 const chapter = ref('')
@@ -716,7 +926,8 @@ const finishSpeedByTimeout = () => {
   if (levelId.value) {
     const total = questions.value.length
     const stars = resolveLevelStars(total)
-    store.completeLevel(levelId.value, stars, store.score)
+    // 中途超时也要带正确数/连击，否则 completeLevel 内 Math.max(0, undefined) 会把进度写成 NaN
+    store.completeLevel(levelId.value, stars, store.score, store.correctCount, store.maxCombo)
   }
   const params = ['mode=speed']
   if (levelId.value) params.push('levelId=' + levelId.value)
@@ -728,6 +939,7 @@ const finishSpeedByTimeout = () => {
   params.push('score=' + store.score)
   const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
   if (isBossLevel) params.push('isBoss=1')
+  hasNavigatedToResult.value = true
   uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
 }
 
@@ -809,6 +1021,10 @@ onLoad((options) => {
 
   const mode = options?.mode || 'random'
   gameMode.value = mode
+  // 随机/错题重练没有结算页补差，给本局一个稳定 runKey，重复退出只发差额
+  if (mode === 'wrong' || mode === 'random') {
+    midwayRunKey.value = mode + ':' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8)
+  }
   chapter.value = decodeURIComponent(options?.chapter || '')
   levelId.value = options?.levelId || null
   subject.value = requestedSubject
@@ -870,15 +1086,24 @@ onMounted(async () => {
       questions.value = [...challengeQuestionsData]
       currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
       combo.value = store.combo
+      // 末题已答但未进结算：直接结算，避免重答末题重复计分
+      if (store.answers.length >= questions.value.length) {
+        loading.value = false
+        currentIndex.value = questions.value.length - 1
+        nextQuestion()
+        return
+      }
       loading.value = false
     })
   } else if (mode === 'wrong') {
-    questions.value = store.getWrongReplayQuestions(ch, 10)
+    questions.value = store.getWrongReplayQuestions(ch, WRONG_RETRY_LIMIT)
     if (questions.value.length === 0) {
       uni.showToast({ title: '暂无错题记录', icon: 'none' })
       setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
       return
     }
+    // 与常规入口一致：重练是独立一局，清掉上一局残留的 answers/计分，避免中途退出按旧题重复发奖
+    store.resetGame()
     loading.value = false
   } else if (mode === 'daily') {
     const today = store.getTodayStr()
@@ -916,6 +1141,8 @@ onMounted(async () => {
       // 中途退出后从下一道未答题继续，今日题号与顺序不变
       const resumeIndex = Math.min(Math.max(dailyState.answeredCount, 0), dailyQuestions.length - 1)
       currentIndex.value = resumeIndex
+      // 续答时本局已答题数 = 之前已答 + 本次会话新答，中途退出结算按合计口径
+      resumeAnsweredBase.value = resumeIndex
       store.currentQuestionIndex = resumeIndex
       store.correctCount = Math.min(Math.max(dailyState.correctCount, 0), resumeIndex)
       store.score = 0
@@ -1005,6 +1232,13 @@ onMounted(async () => {
         // startLevel 已按 levelSessions 恢复速通进度，不能再 startGame 清空
         currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
         combo.value = store.combo
+        // 末题已答但未进结算：直接结算，避免重答末题重复计分
+        if (store.answers.length >= questions.value.length) {
+          loading.value = false
+          currentIndex.value = questions.value.length - 1
+          nextQuestion()
+          return
+        }
       } else {
         questions.value = filterQuestions(baseQuestions, {
           chapter: ch || undefined,
@@ -1036,6 +1270,9 @@ onMounted(async () => {
 
 onUnmounted(() => {
   if (timerInterval.value) clearInterval(timerInterval.value)
+  if (companionLineTimer) clearTimeout(companionLineTimer)
+  if (wrongTipTimer) clearTimeout(wrongTipTimer)
+  clearStuck()
   if (typeof document !== 'undefined') {
     document.removeEventListener('visibilitychange', handleVisibilityChange)
   }
@@ -1051,8 +1288,22 @@ onShow(() => {
   resumeSpeedCountdown()
 })
 
+// 系统返回（App/H5）：与页内返回共用同一确认；已跳结算页或已结算则直接放行
+onBackPress(() => {
+  if (hasNavigatedToResult.value || exitSettled.value) return false
+  const answered = answeredTotal()
+  if (answered <= 0 || answered >= questions.value.length) {
+    settleMidwayReward()
+    return false
+  }
+  requestExit()
+  return true
+})
+
 onUnload(() => {
   persistModeSession()
+  // 兜底：小程序侧系统返回/强制关闭无法弹确认，也按已答题结算，避免统计写了奖励没发
+  settleMidwayReward()
   if (timerInterval.value) {
     clearInterval(timerInterval.value)
     timerInterval.value = null
@@ -1078,6 +1329,7 @@ onUnload(() => {
 
 /* 进度条 */
 .progress-section {
+  position: relative;
   padding: $sp-16; background: $c-white;
   display: flex; align-items: center; gap: $sp-12;
 }
@@ -1091,6 +1343,33 @@ onUnload(() => {
   border-radius: $r-6; transition: width $motion-slow ease;
 }
 .progress-text { font-size: $fs-14; color: $c-gray-500; min-width: 50px; text-align: right; }
+
+/* 伙伴开场台词：绝对定位覆盖，不挤动答题区，穿透点击。
+   底边停在题型徽标上方，避免压住「选择/判断/难度」一行 */
+.companion-line {
+  position: absolute;
+  left: $sp-16;
+  right: $sp-16;
+  top: calc(100% - 18px);
+  padding: 6px 10px;
+  background: rgba(24, 24, 30, 0.9);
+  color: $c-white;
+  font-size: $fs-12;
+  line-height: 1.5;
+  border-radius: $r-8;
+  pointer-events: none;
+  z-index: 6;
+}
+/* 答错反馈：解析区上方 */
+.companion-wrong-tip {
+  margin-top: $sp-8;
+  padding: 6px 10px;
+  background: $c-error-bg;
+  color: $c-error-text;
+  font-size: $fs-12;
+  line-height: 1.5;
+  border-radius: $r-8;
+}
 
 /* 连击里程碑：顶部横条，pointer-events 穿透，层级低于底部操作区 */
 .combo-milestone {
@@ -1152,6 +1431,9 @@ onUnload(() => {
     0 0 0 4px rgba(35, 34, 31, 0.22),
     0 6px 18px rgba(35, 34, 31, 0.12);
 }
+/* uni-app 的 <image> 编译成 uni-image 宿主 + 内层 img，object-fit 只有落在内层 img 上才生效；
+   答后限高 132px 时保持原比例、框内居中留白，避免纵向压扁 */
+.question-image :deep(img) { object-fit: contain; }
 .figure-zoom {
   position: absolute; top: 10px; right: 10px; z-index: 2;
   padding: 4px 10px; border-radius: 999px;
@@ -1174,12 +1456,12 @@ onUnload(() => {
 .option-item {
   display: flex; align-items: center; padding: $sp-16;
   background: $c-white; border-radius: $r-12;
-  border: 2px solid $c-gray-200;
+  border: 1px solid $c-gray-200;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
 .option-item.selected { border-color: $c-brand; background: $c-brand-soft; }
-.option-item.correct { border-color: $c-success; background: $c-success-bg; }
-.option-item.wrong { border-color: $c-error; background: $c-error-bg; }
+.option-item.correct { border-color: $c-green; background: $c-green-soft; }
+.option-item.wrong { border-color: $c-red; background: $c-red-soft; }
 .option-item.dim { opacity: 0.6; }
 .option-label {
   width: 32px; height: 32px; background: $c-gray-100;
@@ -1187,8 +1469,8 @@ onUnload(() => {
   justify-content: center; font-weight: bold; margin-right: $sp-12;
   flex-shrink: 0; font-size: $fs-14;
 }
-.option-item.correct .option-label { background: $c-success; color: $c-white; }
-.option-item.wrong .option-label { background: $c-error; color: $c-white; }
+.option-item.correct .option-label { background: $c-green; color: $c-white; }
+.option-item.wrong .option-label { background: $c-red; color: $c-white; }
 .option-text { flex: 1; font-size: $fs-16; color: $c-gray-900; }
 .option-icon { margin-left: $sp-8; flex-shrink: 0; font-size: $fs-16; font-weight: bold; }
 .correct-icon { color: $c-success-text; }
@@ -1218,20 +1500,23 @@ onUnload(() => {
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* 答后压缩：选项已不可再点，压缩高度让解析更早露出；答题前的热区（68px）不受影响 */
+/* 答后压缩：只收配图与间距，选项仍保持 ≥44px 可点高度，避免误触与字挤 */
 .has-result .question-section { padding-bottom: 10px; }
 .has-result .question-content,
 .has-result .question-figure { margin-bottom: 14px; }
+/* 带图题答后收图：图仍可点开放大，但不再把解析顶到首屏之外 */
+.has-result .question-image { max-height: 132px; }
+.has-result .figure-hint { margin-top: 4px; }
 .has-result .options { gap: 8px; }
-.has-result .option-item { min-height: 36px; padding: 4px 10px; border-radius: 10px; }
-.has-result .option-label { width: 24px; height: 24px; margin-right: 8px; }
+.has-result .option-item { min-height: 44px; padding: 8px 12px; border-radius: 10px; }
+.has-result .option-label { width: 26px; height: 26px; margin-right: 10px; }
 .has-result .option-item.dim .option-text {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .has-result .judge-section { gap: 8px; }
 .has-result .judge-option {
   flex-direction: row; gap: 6px;
-  min-height: 36px; padding: 4px 10px;
+  min-height: 44px; padding: 8px 12px;
 }
 .has-result .judge-icon { font-size: 20px; }
 
@@ -1243,17 +1528,17 @@ onUnload(() => {
   align-items: center; justify-content: center;
   gap: $sp-12; padding: $sp-32 $sp-16;
   background: $c-white; border-radius: $r-12;
-  border: 2px solid $c-gray-200; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
+  border: 1px solid $c-gray-200; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
 .judge-option.selected { border-color: $c-brand; background: $c-brand-soft; }
-.judge-option.correct { border-color: $c-success; background: $c-success-bg; color: $c-success-text; }
-.judge-option.wrong { border-color: $c-error; background: $c-error-bg; color: $c-error-text; }
+.judge-option.correct { border-color: $c-green; background: $c-green-soft; color: $c-green; }
+.judge-option.wrong { border-color: $c-red; background: $c-red-soft; color: $c-red; }
 .judge-option.dim { opacity: 0.6; }
 .judge-icon { font-size: 28px; }
 .judge-state { position: absolute; top: $sp-8; right: 10px; font-size: $fs-16; font-weight: bold; }
-.judge-state.correct { color: $c-success-text; }
-.judge-state.wrong { color: $c-error-text; }
+.judge-state.correct { color: $c-green; }
+.judge-state.wrong { color: $c-red; }
 
 /* 填空题 */
 .fill-section {
@@ -1286,6 +1571,14 @@ onUnload(() => {
 
 /* 结果反馈 */
 .result-section { padding: 0 $sp-20 $sp-8; text-align: left; }
+/* 解析区淡入：仅在允许动效时播放；减弱动效下不做动画，直接显示 */
+@media (prefers-reduced-motion: no-preference) {
+  .result-section { animation: result-fade-in $motion-base ease-out both; }
+}
+@keyframes result-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .result-line { display: flex; align-items: center; gap: $sp-8; margin-bottom: $sp-12; }
 .result-mark {
   width: 24px; height: 24px; border-radius: 50%;

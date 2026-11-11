@@ -26,7 +26,8 @@
       <view class="top-section">
         <view class="user-header">
           <view class="avatar">
-            <text class="avatar-icon">👤</text>
+            <view class="avatar-head"></view>
+            <view class="avatar-body"></view>
           </view>
           <view class="user-info">
             <view class="nickname">{{ store.user.nickname }}</view>
@@ -35,15 +36,53 @@
           <view class="resources">
             <view class="resource-item">
               <view class="app-icon icon-coin resource-icon"></view>
-              <text>{{ store.user.coins }}</text>
+              <text class="resource-num">{{ store.user.coins }}</text>
+              <text class="resource-unit">金币</text>
             </view>
           </view>
         </view>
 
-        <!-- 经验条 -->
-        <view class="exp-bar">
-          <view class="exp-progress" :style="{ width: expPercent + '%' }"></view>
+        <!-- 经验条：文字移到条外，条内只放进度 -->
+        <view class="exp-row">
+          <view class="exp-bar">
+            <view class="exp-progress" :style="{ width: expPercent + '%' }"></view>
+          </view>
           <text class="exp-text">EXP: {{ store.user.exp - store.expAtCurrentLevel(store.user.level) }}/{{ store.expNeededForNextLevel(store.user.level) }}</text>
+        </view>
+      </view>
+
+      <!-- 学习伙伴：断签提醒 / 连续天数，当天答题后自动消失 -->
+      <view v-if="showBreakBanner" class="companion-banner is-broken" @tap="handleContinue">
+        <image
+          class="companion-banner-img"
+          :class="{ 'is-poked': poked }"
+          src="/static/companion/guide-tired.webp"
+          mode="aspectFit"
+          @tap.stop="pokeCompanion"
+        />
+        <view class="companion-banner-body">
+          <text class="companion-banner-title">昨天没等到你</text>
+          <text class="companion-banner-desc">{{ pokeText || '伙伴在门口等了一天，今天补上吧' }}</text>
+        </view>
+        <text class="companion-banner-action">去复习</text>
+      </view>
+      <view v-else-if="showStreakStrip" class="companion-banner is-streak">
+        <image
+          class="companion-banner-img"
+          :class="{ 'is-poked': poked }"
+          :src="companionFaceSrc"
+          mode="aspectFit"
+          @tap.stop="pokeCompanion"
+        />
+        <view class="companion-banner-body">
+          <text class="companion-banner-title">连续 {{ companionStreak.streak }} 天 · 默契 Lv.{{ userStore.companionLevel }}</text>
+          <text class="companion-banner-desc">{{ pokeText || '今天再答一组，伙伴还能再升一点' }}</text>
+          <view class="companion-banner-meta">
+            <text class="companion-level-dots">{{ companionLevelDots }}</text>
+            <view class="companion-week">
+              <view v-for="(on, i) in weekActive" :key="i" class="companion-week-dot" :class="{ on }"></view>
+            </view>
+          </view>
         </view>
       </view>
 
@@ -52,19 +91,23 @@
         <text class="continue-cta-text">{{ continueLabel }}</text>
       </view>
 
-      <!-- 2. 宫格功能区（次级入口：白底描边） -->
+      <!-- 2. 宫格功能区（次级入口：白底描边，横向紧凑排布） -->
       <view class="grid-section">
         <!-- 第一行：探险模式 + 智能推荐 -->
         <view class="grid-row">
           <view class="grid-item grid-item-adventure" @tap="handleModuleClick('adventure')">
             <text class="grid-icon">🗺️</text>
-            <text class="grid-title">探险模式</text>
-            <text class="grid-desc">{{ completedLevelCount }} 关已通关</text>
+            <view class="grid-body">
+              <text class="grid-title">探险模式</text>
+              <text class="grid-desc">{{ completedLevelCount }} 关已通关</text>
+            </view>
           </view>
           <view class="grid-item grid-item-recommend" :class="{ locked: !isRecommendUnlocked }" @tap="handleModuleClick('recommend')">
             <text class="grid-icon">🤖</text>
-            <text class="grid-title">智能推荐</text>
-            <text class="grid-desc" v-if="isRecommendUnlocked">{{ recommendDescText }}</text>
+            <view class="grid-body">
+              <text class="grid-title">智能推荐</text>
+              <text class="grid-desc" v-if="isRecommendUnlocked">{{ recommendDescText }}</text>
+            </view>
             <!-- 锁定遮罩 -->
             <view v-if="!isRecommendUnlocked" class="lock-overlay">
               <view class="app-icon icon-lock lock-icon"></view>
@@ -76,7 +119,9 @@
         <view class="grid-row">
           <view class="grid-item grid-item-timeline" :class="{ locked: !isTimelineUnlocked }" @tap="handleModuleClick('timeline')">
             <text class="grid-icon">📅</text>
-            <text class="grid-title">历史时间轴</text>
+            <view class="grid-body">
+              <text class="grid-title">历史时间轴</text>
+            </view>
             <!-- 锁定遮罩 -->
             <view v-if="!isTimelineUnlocked" class="lock-overlay">
               <view class="app-icon icon-lock lock-icon"></view>
@@ -85,7 +130,9 @@
           </view>
           <view class="grid-item grid-item-geo" :class="{ locked: !isGeoUnlocked }" @tap="handleModuleClick('geo')">
             <text class="grid-icon">🌍</text>
-            <text class="grid-title">地理探索图谱</text>
+            <view class="grid-body">
+              <text class="grid-title">地理探索图谱</text>
+            </view>
             <!-- 锁定遮罩 -->
             <view v-if="!isGeoUnlocked" class="lock-overlay">
               <view class="app-icon icon-lock lock-icon"></view>
@@ -95,78 +142,64 @@
         </view>
       </view>
 
-      <!-- 每日一题（独立于关卡体系，不写星级/不解锁） -->
-      <view class="daily-card" :class="{ done: dailyState.completed }">
-        <view class="daily-row" @tap="handleDailyQuiz">
-          <text class="daily-icon">📆</text>
-          <view class="daily-body">
-            <text class="daily-title">每日一题</text>
-            <text class="daily-desc">{{ dailyMixText }}</text>
-          </view>
-          <view class="daily-right">
-            <text class="daily-progress">{{ dailyState.completed ? '10/10' : (dailyState.answeredCount || 0) + '/' + DAILY_QUIZ_TOTAL }}</text>
-            <text class="daily-action">{{ dailyState.completed ? '明天再来' : '开始' }}</text>
-          </view>
+      <!-- 每日任务：每日一题 / 抢答赛 / 周常 收拢为一组（入口与跳转不变） -->
+      <view class="task-group">
+        <view class="task-group-head">
+          <text class="task-group-title">每日任务</text>
+          <text class="task-group-sub">每日 00:00 刷新</text>
         </view>
-        <view class="daily-footer">
-          <text>连续 {{ dailyState.streakDays }} 天</text>
-          <text>最长 {{ dailyState.longestStreak }} 天</text>
-          <text>累计 {{ dailyState.completedDays }} 天</text>
-        </view>
-      </view>
 
-      <!-- 抢答赛（三科混抽，独立于关卡体系） -->
-      <view class="daily-card sprint-card">
-        <view class="daily-row" @tap="handleSprint">
-          <text class="daily-icon">⚡</text>
-          <view class="daily-body">
-            <text class="daily-title">抢答赛</text>
-            <text class="daily-desc">{{ sprintMixText }} · 每题 10 秒</text>
+        <!-- 每日一题（独立于关卡体系，不写星级/不解锁） -->
+        <view class="task-item" :class="{ done: dailyState.completed }" @tap="handleDailyQuiz">
+          <text class="task-icon">📆</text>
+          <view class="task-body">
+            <text class="task-title">每日一题</text>
+            <text class="task-desc">{{ dailyMixText }}</text>
+            <text class="task-meta">连续 {{ dailyState.streakDays }} 天 · 最长 {{ dailyState.longestStreak }} 天 · 累计 {{ dailyState.completedDays }} 天</text>
           </view>
-          <view class="daily-right">
-            <text class="daily-progress">最佳 {{ sprintBest.bestCorrect }} 题</text>
-            <text class="daily-action">开始</text>
+          <view class="task-right">
+            <text class="task-progress">{{ (dailyState.completed ? DAILY_QUIZ_TOTAL : (dailyState.answeredCount || 0)) + '/' + DAILY_QUIZ_TOTAL }}</text>
+            <text class="task-action">{{ dailyState.completed ? '明天再来' : '开始' }}</text>
           </view>
         </view>
-        <view class="daily-footer">
-          <text>15 题</text>
-          <text>最大连击 {{ sprintBest.bestCombo }}</text>
-          <text>{{ sprintBest.bestTime > 0 ? '最快 ' + sprintBest.bestTime.toFixed(1) + ' 秒' : '暂无记录' }}</text>
-        </view>
-      </view>
 
-      <!-- 周常任务（入口前置，页面复用成就墙顶部入口） -->
-      <view class="daily-card">
-        <view class="daily-row" @tap="handleWeeklyTasks">
-          <text class="daily-icon">🎯</text>
-          <view class="daily-body">
-            <text class="daily-title">周常任务</text>
-            <text class="daily-desc">本周已完成 {{ weeklyDone }}/{{ weeklyTotal }} 项 · 最高 300 金币</text>
+        <!-- 抢答赛（三科混抽，独立于关卡体系） -->
+        <view class="task-item" @tap="handleSprint">
+          <text class="task-icon">⚡</text>
+          <view class="task-body">
+            <text class="task-title">抢答赛</text>
+            <text class="task-desc">{{ sprintMixText }} · 每题 10 秒</text>
+            <text class="task-meta">15 题 · 最大连击 {{ sprintBest.bestCombo }} · {{ sprintBest.bestTime > 0 ? '最快 ' + sprintBest.bestTime.toFixed(1) + ' 秒' : '暂无记录' }}</text>
           </view>
-          <view class="daily-right">
-            <text class="daily-action">查看</text>
+          <view class="task-right">
+            <text class="task-progress">最佳 {{ sprintBest.bestCorrect }} 题</text>
+            <text class="task-action">开始</text>
+          </view>
+        </view>
+
+        <!-- 周常任务（入口前置，页面复用成就墙顶部入口） -->
+        <view class="task-item" @tap="handleWeeklyTasks">
+          <text class="task-icon">🎯</text>
+          <view class="task-body">
+            <text class="task-title">周常任务</text>
+            <text class="task-desc">本周已完成 {{ weeklyDone }}/{{ weeklyTotal }} 项 · 最高 300 金币</text>
+            <text class="task-meta">每周一 00:00 重置</text>
+          </view>
+          <view class="task-right">
+            <text class="task-action">查看</text>
           </view>
         </view>
       </view>
 
-      <!-- 成就墙（只读个人成就，不写星级/不解锁） -->
-      <view class="daily-card">
-        <view class="daily-row" @tap="handleAchievements">
-          <text class="daily-icon">🏆</text>
-          <view class="daily-body">
-            <text class="daily-title">成就墙</text>
-            <text class="daily-desc">已解锁 {{ store.achievements.length }} 个成就</text>
-          </view>
-          <view class="daily-right">
-            <text class="daily-action">查看</text>
-          </view>
-        </view>
+      <!-- 成就墙：降为二级入口，单行文本链（只读个人成就，入口与跳转不变） -->
+      <view class="secondary-row" @tap="handleAchievements">
+        <text class="secondary-icon">🏆</text>
+        <text class="secondary-title">成就墙</text>
+        <text class="secondary-desc">已解锁 {{ store.achievements.length }}/{{ achievementTotal }} 个成就</text>
+        <text class="secondary-arrow">›</text>
       </view>
 
-      <!-- 4. 底部统计 -->
-      <view class="stats-row">
-        <text class="stats-text">已答题 {{ totalQuestions }} | 正确率 {{ correctRate }}% | 错题本 {{ store.wrongQuestions.length }}</text>
-      </view>
+      <!-- 4. 底部统计已移除：数字信息收进个人页资源摘要，首页不再重复 -->
 
       <!-- 暂无可推荐关卡：沿用推荐入口的空态提示，改为带插画的浮层 -->
       <view v-if="recommendEmptyVisible" class="recommend-empty-mask" @tap="closeRecommendEmpty">
@@ -186,14 +219,17 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
+import { streakState, companionFace } from '../../utils/companion'
+import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
 import { getSubjectLabel } from '../../utils/volumeTitle'
 import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
+import { achievements as achievementList } from '../../utils/achievements'
 import { dataManager } from '../../utils/dataManager'
 import { normalizeSprintBest, SPRINT_SUBJECT_COUNTS } from '../../utils/sprintQuiz'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
@@ -201,6 +237,8 @@ import { useNavBar } from '../../composables/useNavBar'
 
 const store = useGameStore()
 const userStore = useUserStore()
+// 成就总数：入口显示「已解锁 n/总数」，不再只给分子
+const achievementTotal = achievementList.length
 const { statusBarHeight } = useNavBar()
 
 const isReady = ref(false)
@@ -276,6 +314,59 @@ const expPercent = computed(() => {
   const base = store.expAtCurrentLevel(store.user.level)
   const current = store.user.exp - base
   return Math.min(Math.round((current / needed) * 100), 100)
+})
+
+// ===== 学习伙伴：断签判断与连续天数 =====
+// broken = 上次学习日早于昨天；今天答过题后 lastStudyDate 变今天，横幅自动消失
+const companionStreak = computed(() => streakState(store.user, store.getTodayStr(), store.streakDays || 0))
+const showBreakBanner = computed(() => companionStreak.value.broken)
+const showStreakStrip = computed(() => !companionStreak.value.broken && companionStreak.value.streak >= 3)
+const companionFaceSrc = computed(() => `/static/companion/guide-${companionFace(userStore.companionMood.value)}.webp`)
+// 默契等级 5 点；最近 7 天学习点读既有答题历史，不新增存档字段
+const companionLevelDots = computed(() => {
+  const level = Math.max(0, Math.min(5, userStore.companionLevel || 0))
+  return '●'.repeat(level) + '○'.repeat(5 - level)
+})
+const weekActive = computed(() => {
+  const active = new Set()
+  for (const item of store.answerHistory || []) {
+    const t = Number(item && item.timestamp)
+    if (!t) continue
+    const d = new Date(t)
+    active.add(`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`)
+  }
+  const days = []
+  const now = new Date()
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)
+    days.push(active.has(`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`))
+  }
+  return days
+})
+
+// 点伙伴：跳一下 + 副文案换一句台词 2.2 秒，不触发跳转
+const pokeText = ref('')
+const poked = ref(false)
+let pokeTimer = null
+const pokeCompanion = () => {
+  pokeText.value = pickCompanionLine({
+    scene: 'streak',
+    resumed: !showBreakBanner.value,
+    mood: userStore.companionMood.value,
+    level: userStore.companionLevel,
+    dayKey: store.getTodayStr(),
+    salt: Math.floor(Date.now() / 1000) % 8
+  }).text
+  poked.value = true
+  if (pokeTimer) clearTimeout(pokeTimer)
+  pokeTimer = setTimeout(() => {
+    pokeText.value = ''
+    poked.value = false
+    pokeTimer = null
+  }, 2200)
+}
+onUnmounted(() => {
+  if (pokeTimer) clearTimeout(pokeTimer)
 })
 
 // ===== 首屏主行动：与智能推荐共用「下一未通关」口径 =====
@@ -440,7 +531,7 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .home {
   min-height: 100vh;
-  background: $c-bg-warm;
+  background: $c-page;
   padding: 0 $spr-32 $spr-64;
 }
 
@@ -448,7 +539,7 @@ onMounted(async () => {
 .loading-screen {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: $c-bg-warm;
+  background: $c-page;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -477,40 +568,84 @@ onMounted(async () => {
   width: 100%;
 }
 
-/* ===== 1. 顶部区域 ===== */
-.top-section { padding-top: $spr-16; margin-bottom: $spr-16; }
+/* ===== 1. 顶部区域（压缩：小头像、单行信息、细经验条） ===== */
+.top-section { padding-top: $spr-8; margin-bottom: $spr-8; }
 
 .user-header {
   display: flex;
   align-items: center;
-  background: $c-white;
-  border-radius: $rr-24;
-  padding: $spr-16 $spr-24;
-  margin-bottom: $spr-16;
-  box-shadow: $shadow-1;
+  background: $c-surface;
+  border-radius: $rr-card;
+  padding: 12rpx $spr-24;
+  margin-bottom: $spr-8;
+  box-shadow: $shadow-card;
 }
 
-.avatar { margin-right: $spr-16; }
-.avatar-icon { font-size: $fsr-48; }
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: $spr-16;
+  border-radius: 50%;
+  background: $c-brand-soft;
+  overflow: hidden;
+}
+
+.avatar-head {
+  position: absolute;
+  top: 12rpx;
+  left: 50%;
+  width: 22rpx;
+  height: 22rpx;
+  margin-left: -11rpx;
+  border-radius: 50%;
+  background: $c-brand;
+}
+
+.avatar-body {
+  position: absolute;
+  bottom: 8rpx;
+  left: 50%;
+  width: 40rpx;
+  height: 22rpx;
+  margin-left: -20rpx;
+  border-radius: 20rpx 20rpx 4rpx 4rpx;
+  background: $c-brand;
+}
 
 .user-info { flex: 1; min-width: 0; }
-.nickname { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; }
-.level { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
+.nickname { font-size: $fsr-28; line-height: 1.25; font-weight: bold; color: $c-gray-900; }
+.level { font-size: 22rpx; line-height: 1.25; color: $c-gray-500; margin-top: 2rpx; }
 
 .resources { display: flex; align-items: center; }
 .resource-item {
   display: flex;
-  align-items: center;
-  gap: $spr-8;
-  font-size: $fsr-28;
-  font-weight: bold;
-  color: $c-warning-text;
+  align-items: baseline;
+  gap: 4rpx;
+  color: $c-gold-ink;
 }
-.resource-icon { width: 28rpx; height: 28rpx; }
+.resource-icon { width: 28rpx; height: 28rpx; align-self: center; }
+/* 大数字 + 小单位 */
+.resource-num {
+  font-size: $fsr-40;
+  line-height: 1.1;
+  font-weight: bold;
+  color: $c-ink;
+  font-variant-numeric: tabular-nums;
+}
+.resource-unit {
+  font-size: 20rpx;
+  line-height: 1.2;
+  font-weight: normal;
+  color: $c-ink-3;
+}
 
+.exp-row { display: flex; align-items: center; gap: 12rpx; }
 .exp-bar {
   position: relative;
-  height: 36rpx;
+  flex: 1;
+  height: 24rpx;
   background: $c-track-warm;
   border-radius: $rr-pill;
   overflow: hidden;
@@ -522,37 +657,135 @@ onMounted(async () => {
   transition: width $motion-slow ease;
 }
 .exp-text {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: $fsr-24;
-  color: $c-white;
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: $c-gray-600;
   font-weight: bold;
   white-space: nowrap;
 }
 
-/* ===== 首屏主行动按钮（52px） ===== */
+/* ===== 学习伙伴横幅：断签提醒 / 连续天数 ===== */
+.companion-banner {
+  display: flex;
+  align-items: center;
+  gap: $spr-16;
+  padding: $spr-24;
+  margin-bottom: $spr-16;
+  border-radius: $rr-card;
+  background: $c-surface;
+  box-shadow: $shadow-card;
+}
+.companion-banner.is-broken {
+  background: $c-warning-bg;
+}
+.companion-banner-img {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+  animation: companion-breathe 3s ease-in-out infinite;
+}
+.companion-banner-img.is-poked {
+  animation: companion-poke 420ms ease-out;
+}
+.companion-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: $spr-16;
+  margin-top: $spr-8;
+}
+.companion-level-dots {
+  font-size: $fsr-24;
+  letter-spacing: 2rpx;
+  color: $c-brand;
+}
+.companion-week {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+.companion-week-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: $c-gray-200;
+}
+.companion-week-dot.on {
+  background: $c-brand;
+}
+@keyframes companion-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+@keyframes companion-poke {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-8rpx) scale(1.12);
+  }
+  70% {
+    transform: translateY(0) scale(0.98);
+  }
+}
+.companion-banner-body {
+  display: flex;
+  flex-direction: column;
+  gap: $spr-8;
+  flex: 1;
+  min-width: 0;
+}
+.companion-banner-title {
+  font-size: $fsr-28;
+  font-weight: bold;
+  color: $c-gray-900;
+}
+.companion-banner-desc {
+  font-size: $fsr-24;
+  color: $c-gray-500;
+}
+.companion-banner-action {
+  font-size: $fsr-24;
+  font-weight: bold;
+  color: $c-brand;
+  flex-shrink: 0;
+}
+
+/* 系统开启减少动效：头像与点击反馈直接呈现终态 */
+@media (prefers-reduced-motion: reduce) {
+  .companion-banner-img,
+  .companion-banner-img.is-poked {
+    animation: none !important;
+  }
+}
+
+/* ===== 首屏主行动按钮（44px，由 52px 压缩） ===== */
 .continue-cta {
-  height: $btnr-lg;
-  border-radius: $rr-24;
+  height: $btnr-md;
+  border-radius: $rr-card;
   background: $c-brand;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: $spr-24;
-  box-shadow: $shadow-2;
+  margin-bottom: $spr-16;
+  box-shadow: $shadow-card;
   transition: background $motion-fast ease;
 }
 .continue-cta:active { background: $c-brand-pressed; }
 .continue-cta-text {
-  font-size: $fsr-32;
+  font-size: $fsr-28;
   font-weight: bold;
   color: $c-white;
   white-space: nowrap;
 }
 
-/* ===== 3. 宫格功能区（次级：白底描边） ===== */
-.grid-section { margin-bottom: $spr-32; }
+/* ===== 3. 宫格功能区（横向紧凑卡，2×2 首屏完整） ===== */
+.grid-section { margin-bottom: $spr-24; }
 
 .grid-row {
   display: grid;
@@ -563,31 +796,30 @@ onMounted(async () => {
 .grid-row:last-child { margin-bottom: 0; }
 
 .grid-item {
-  border-radius: $rr-24;
-  padding: $spr-32 $spr-16;
-  text-align: center;
-  min-height: 220rpx;
+  border-radius: $rr-card;
+  padding: $spr-16;
+  text-align: left;
+  min-height: 120rpx;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  background: $c-white;
-  border: 2rpx solid $c-gray-200;
-  box-shadow: $shadow-1;
+  justify-content: flex-start;
+  background: $c-surface;
+  box-shadow: $shadow-card;
   position: relative;
   overflow: hidden;
 }
 
-/* 锁定状态：中性灰，红色只留答错 */
+/* 锁定状态：退到卡内块层级，红色只留答错 */
 .grid-item.locked {
-  background: $c-gray-100;
-  border-color: $c-gray-200;
+  background: $c-surface-2;
   box-shadow: none;
 }
 
-.grid-icon { font-size: $fsr-48; display: block; margin-bottom: $spr-24; }
-.grid-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; display: block; margin-bottom: $spr-8; }
-.grid-desc { font-size: $fsr-24; color: $c-gray-500; display: block; line-height: 1.4; }
+.grid-icon { font-size: 40rpx; line-height: 1.2; margin-right: $spr-16; flex-shrink: 0; }
+.grid-body { flex: 1; min-width: 0; }
+.grid-title { font-size: 26rpx; line-height: 1.3; font-weight: bold; color: $c-gray-900; display: block; }
+.grid-desc { font-size: 22rpx; line-height: 1.3; color: $c-gray-500; display: block; margin-top: 4rpx; }
 
 /* 锁定遮罩 */
 .lock-overlay {
@@ -598,80 +830,91 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: $spr-24;
+  gap: $spr-8;
   border-radius: $rr-24;
   z-index: 2;
-  padding: 0 $spr-16;
+  padding: 0 $spr-8;
 }
 
 .lock-icon {
-  width: 44rpx;
-  height: 44rpx;
+  width: 36rpx;
+  height: 36rpx;
   color: $c-gray-400;
 }
 
 .lock-hint {
-  font-size: $fsr-24;
+  font-size: 22rpx;
   color: $c-gray-600;
   font-weight: 500;
-  padding: 0 $spr-16;
   text-align: center;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
-/* ===== 每日一题 / 抢答赛 ===== */
-.daily-card {
-  margin-bottom: $spr-32;
-  background: $c-white;
-  border-radius: $rr-24;
-  padding: $spr-24;
-  box-shadow: $shadow-1;
-  border-left: 8rpx solid $c-brand;
+/* ===== 每日任务：每日一题 / 抢答赛 / 周常 合并组 ===== */
+.task-group {
+  margin-bottom: $spr-24;
+  padding-bottom: $spr-8;
+  background: $c-surface;
+  border-radius: $rr-card;
+  box-shadow: $shadow-card;
+  overflow: hidden;
 }
-.daily-card.done { border-left-color: $c-success; }
-.sprint-card { border-left-color: $c-brand; }
-.daily-row {
+
+.task-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: $spr-16 $spr-24 $spr-8;
+}
+.task-group-title { font-size: $fsr-28; font-weight: bold; color: $c-ink; }
+.task-group-sub { font-size: 22rpx; color: $c-ink-3; }
+
+.task-item {
   display: flex;
   align-items: center;
   gap: $spr-16;
+  margin: 0 $spr-16 $spr-8;
+  padding: 12rpx $spr-24;
+  background: $c-surface-2;
+  border-radius: $rr-16;
 }
-.daily-icon { font-size: $fsr-48; color: $c-brand; }
-.daily-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.daily-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
-.daily-desc { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
-.daily-right { display: flex; flex-direction: column; align-items: flex-end; }
-.daily-progress { font-size: $fsr-28; font-weight: bold; color: $c-brand; }
-.daily-action {
+.task-item:last-child { margin-bottom: 0; }
+.task-icon { font-size: $fsr-36; line-height: 1.2; color: $c-brand; flex-shrink: 0; }
+.task-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.task-title { font-size: $fsr-28; line-height: 1.3; font-weight: bold; color: $c-ink; }
+.task-desc { font-size: 22rpx; line-height: 1.3; color: $c-ink-3; margin-top: 4rpx; }
+.task-meta { font-size: 20rpx; line-height: 1.3; color: $c-ink-4; margin-top: 4rpx; }
+.task-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+.task-progress { font-size: $fsr-28; font-weight: bold; color: $c-brand; }
+.task-action {
   margin-top: $spr-8;
-  font-size: $fsr-24;
+  font-size: 22rpx;
   color: $c-white;
   background: $c-brand;
   border-radius: $rr-pill;
   padding: 4rpx $spr-24;
   white-space: nowrap;
 }
-.daily-card.done .daily-progress { color: $c-success-text; }
-.daily-card.done .daily-action { background: $c-success; }
-.daily-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: $spr-16;
-  padding-top: $spr-16;
-  border-top: 1rpx dashed $c-gray-200;
-  font-size: $fsr-24;
-  color: $c-gray-500;
-}
+.task-item.done .task-progress { color: $c-success-text; }
+.task-item.done .task-action { background: $c-success; }
 
-/* ===== 4. 底部统计 ===== */
-.stats-row {
-  margin-top: $spr-32;
-  text-align: center;
-  background: $c-white;
-  border-radius: $rr-24;
-  padding: $spr-24;
-  box-shadow: $shadow-1;
+/* ===== 成就墙：二级入口，单行文本链 ===== */
+.secondary-row {
+  display: flex;
+  align-items: center;
+  gap: $spr-8;
+  margin-bottom: $spr-24;
+  padding: 12rpx $spr-24;
+  background: $c-surface;
+  border-radius: $rr-card;
+  box-shadow: $shadow-card;
 }
-.stats-text { font-size: $fsr-24; color: $c-gray-500; letter-spacing: 2rpx; }
+.secondary-icon { font-size: $fsr-24; line-height: 1.2; }
+.secondary-title { font-size: 24rpx; color: $c-ink-2; font-weight: 500; }
+.secondary-desc { flex: 1; font-size: 22rpx; color: $c-ink-3; }
+.secondary-arrow { font-size: $fsr-32; line-height: 1; color: $c-ink-4; }
+
+/* ===== 底部统计样式已随模板移除 ===== */
 
 /* ===== 暂无可推荐关卡浮层 ===== */
 .recommend-empty-mask {

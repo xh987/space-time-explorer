@@ -30,6 +30,8 @@
         <view class="map-card">
           <view class="map-canvas">
             <image class="map-image" :src="getImageUrl(currentMap.image)" mode="aspectFit"></image>
+            <view class="map-corner map-corner-tr"></view>
+            <view class="map-corner map-corner-bl"></view>
             <view
               v-for="hotspot in currentMap.hotspots"
               :key="currentMap.key + '-' + hotspot.label"
@@ -78,15 +80,15 @@
           <view class="progress-stats">
             <view class="stat-item">
               <text class="stat-value">{{ currentBook.chapterCount }}</text>
-              <text class="stat-label">本册课程</text>
+              <text class="stat-label">本册课时</text>
             </view>
             <view class="stat-item">
               <text class="stat-value">{{ totalChapterCount }}</text>
-              <text class="stat-label">总课程</text>
+              <text class="stat-label">地理四册</text>
             </view>
             <view class="stat-item">
               <text class="stat-value">{{ currentBook.imageChapterCount }}</text>
-              <text class="stat-label">有图课程</text>
+              <text class="stat-label">有图题课时</text>
             </view>
             <view class="stat-item">
               <text class="stat-value">{{ unlockedChapterCount }}</text>
@@ -96,6 +98,7 @@
           <view class="progress-bar">
             <view class="progress-fill" :style="{ width: chapterProgress + '%' }"></view>
           </view>
+          <text class="progress-caption">地理四册共 {{ totalChapterCount }} 课，其中 {{ imageChapterCount }} 课有图题</text>
         </view>
       </view>
 
@@ -147,7 +150,6 @@
               <view class="detail-enter" @tap="enterChapter(chapter)">
                 <view class="detail-enter-left">
                   <text class="detail-enter-text">{{ isChapterUnlocked(chapter) ? '进入第 1 关' : '查看本课关卡' }}</text>
-                  <text class="detail-enter-sub">关卡 ID：{{ chapter.levelId }}</text>
                 </view>
                 <text class="detail-enter-arrow">→</text>
               </view>
@@ -172,7 +174,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
-import { geoExploreBooks, geoExploreTotalChapters } from '../../utils/geoExploreChapterData'
+import { geoExploreBooks, geoExploreTotalChapters, geoExploreImageChapterCount } from '../../utils/geoExploreChapterData'
 import { loadGeoChapterNotes } from '../../utils/geoChapterNotes'
 import { geoHotspotMaps, getMapCoverage } from '../../utils/geoHotspotData'
 import { getImageUrl, getUnlockedChapters, parseLevelId } from '../../utils/questionConfig'
@@ -185,6 +187,8 @@ const { navBarPlaceholderHeight } = useNavBar()
 
 const books = geoExploreBooks
 const totalChapterCount = geoExploreTotalChapters
+// 有图题课时（四册合计）：与图鉴的「全学科课数」是两个不同口径，展示时带单位区分
+const imageChapterCount = geoExploreImageChapterCount
 const currentBookKey = ref(books[0].key)
 const expandedChapter = ref(null)
 
@@ -377,6 +381,7 @@ const goBack = () => {
 
 .map-tab {
   display: inline-block;
+  min-height: 88rpx;
   padding: 12rpx 22rpx;
   margin-right: 12rpx;
   border-radius: 16rpx;
@@ -398,7 +403,7 @@ const goBack = () => {
 
 .map-tab-count {
   display: block;
-  font-size: 18rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.55);
   margin-top: 4rpx;
 }
@@ -456,11 +461,35 @@ const goBack = () => {
   border-radius: 0 0 8rpx 0;
 }
 
-/* 热点：DOM 圆点叠在底图上，热区 40px，视觉圆点 32px */
+/* 补齐右上、左下两角：token 与左上/右下及时间轴图卡同源 */
+.map-corner {
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  border: 3rpx solid rgba(192, 149, 60, 0.9);
+  z-index: 3;
+  pointer-events: none;
+}
+.map-corner-tr {
+  right: 10rpx;
+  top: 10rpx;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 8rpx 0 0;
+}
+.map-corner-bl {
+  left: 10rpx;
+  bottom: 10rpx;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 8rpx;
+}
+
+/* 热点：DOM 圆点叠在底图上，热区 44px，视觉圆点 32px */
 .hotspot {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
@@ -661,6 +690,14 @@ const goBack = () => {
   transition: width 0.3s ease;
 }
 
+.progress-caption {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 20rpx;
+  opacity: 0.7;
+  text-align: center;
+}
+
 /* 探索轴 */
 .axis-node {
   display: flex;
@@ -857,13 +894,6 @@ const goBack = () => {
   font-size: 26rpx;
   font-weight: bold;
   color: white;
-}
-
-.detail-enter-sub {
-  display: block;
-  font-size: 20rpx;
-  color: rgba(255, 255, 255, 0.75);
-  margin-top: 4rpx;
 }
 
 .detail-enter-arrow {

@@ -82,16 +82,29 @@
 
             <!-- 节点展开：课内插图 + 事件 + 进关 -->
             <view v-if="expandedChapter === chapter.chapterTag" class="node-detail">
-              <view v-if="chapter.image" class="detail-image" @tap="openPreview(chapter)">
-                <image class="detail-image-img" :src="getImageUrl(chapter.image)" mode="widthFix"></image>
-                <text class="detail-image-hint">点击放大</text>
+              <view v-if="chapter.image" class="detail-figure" @tap="openPreview(chapter)">
+                <view class="detail-canvas">
+                  <image class="detail-canvas-img" :src="getImageUrl(chapter.image)" mode="aspectFit"></image>
+                  <view class="figure-corner corner-tl"></view>
+                  <view class="figure-corner corner-tr"></view>
+                  <view class="figure-corner corner-bl"></view>
+                  <view class="figure-corner corner-br"></view>
+                </view>
+                <view class="detail-caption">
+                  <text class="detail-caption-tag">第{{ chapter.chapterNum }}课</text>
+                  <text class="detail-caption-name">{{ chapter.name }}</text>
+                  <text class="detail-image-hint">点击放大</text>
+                </view>
               </view>
               <view v-else class="detail-no-image">
                 <image class="detail-no-image-art" src="/static/art/empty/no-timeline-images.webp" mode="widthFix"></image>
                 <text class="detail-no-image-text">暂无时间轴插图</text>
               </view>
 
-              <view class="detail-events">
+              <view v-if="bookEventError[currentBookKey]" class="detail-events-error" @tap="retryBookEvents(currentBookKey)">
+                <text class="detail-events-error-text">{{ bookEventError[currentBookKey] }}，点击重试</text>
+              </view>
+              <view v-else class="detail-events">
                 <view
                   v-for="event in chapterEvents(chapter)"
                   :key="event.id"
@@ -112,7 +125,6 @@
               <view class="detail-enter" @tap="enterChapter(chapter)">
                 <view class="detail-enter-left">
                   <text class="detail-enter-text">{{ isChapterUnlocked(chapter) ? '进入第 1 关' : '查看本课关卡' }}</text>
-                  <text class="detail-enter-sub">关卡 ID：{{ chapter.levelId }}</text>
                 </view>
                 <text class="detail-enter-arrow">→</text>
               </view>
@@ -151,6 +163,7 @@ const books = historyTimelineBooks
 const currentBookKey = ref(books[0].key)
 const expandedChapter = ref(null)
 const bookEvents = ref({})
+const bookEventError = ref({})
 
 const chapterEvents = (chapter) => {
   return bookEvents.value[currentBookKey.value]?.[chapter.chapterTag] || []
@@ -159,7 +172,18 @@ const chapterEvents = (chapter) => {
 const ensureBookEvents = async (key) => {
   if (bookEvents.value[key]) return
   const data = await loadBookEvents(key)
+  // 加载失败时数据层返回空对象：转为可重试的失败态，避免展开只见空白
+  if (!data || Object.keys(data).length === 0) {
+    bookEventError.value = { ...bookEventError.value, [key]: '本册事件加载失败' }
+    return
+  }
+  bookEventError.value = { ...bookEventError.value, [key]: '' }
   bookEvents.value = { ...bookEvents.value, [key]: data }
+}
+
+const retryBookEvents = (key) => {
+  bookEventError.value = { ...bookEventError.value, [key]: '' }
+  ensureBookEvents(key)
 }
 
 ensureBookEvents(currentBookKey.value)
@@ -286,7 +310,7 @@ const goBack = () => {
 
 .book-tab-desc {
   display: block;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.55);
   margin-top: 4rpx;
 }
@@ -471,27 +495,99 @@ const goBack = () => {
   padding: 20rpx;
 }
 
-.detail-image {
-  position: relative;
+/* 时间轴图卡：与地理 .map-canvas 同一档 token（65% 画布 / 3rpx 内描边 / 44rpx 暗角 / 赭金角标） */
+.detail-figure {
   border-radius: 16rpx;
-  overflow: hidden;
-  background: #0b1220;
 }
 
-.detail-image-img {
+.detail-canvas {
+  position: relative;
   width: 100%;
-  display: block;
+  padding-top: 65%;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f5f2ee;
+  box-shadow:
+    inset 0 0 0 3rpx rgba(245, 242, 238, 0.75),
+    inset 0 0 44rpx rgba(35, 34, 31, 0.26);
+}
+
+.detail-canvas-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 四角装裱角标：不参与点击，只做框景 */
+.figure-corner {
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  border: 3rpx solid rgba(192, 149, 60, 0.9);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.corner-tl {
+  left: 10rpx;
+  top: 10rpx;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 8rpx 0 0 0;
+}
+
+.corner-tr {
+  right: 10rpx;
+  top: 10rpx;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 8rpx 0 0;
+}
+
+.corner-bl {
+  left: 10rpx;
+  bottom: 10rpx;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 8rpx;
+}
+
+.corner-br {
+  right: 10rpx;
+  bottom: 10rpx;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 8rpx 0;
+}
+
+.detail-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+  padding: 14rpx 4rpx 0;
+}
+
+.detail-caption-tag {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+
+.detail-caption-name {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .detail-image-hint {
-  position: absolute;
-  right: 16rpx;
-  bottom: 16rpx;
-  background: rgba(0, 0, 0, 0.6);
-  color: white;
+  margin-left: auto;
+  flex-shrink: 0;
   font-size: 20rpx;
-  padding: 6rpx 16rpx;
-  border-radius: 20rpx;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .detail-no-image {
@@ -515,6 +611,24 @@ const goBack = () => {
 
 .detail-events {
   margin-top: 16rpx;
+}
+
+/* 本册事件加载失败：给可点击重试的行，避免展开空白 */
+.detail-events-error {
+  margin-top: 16rpx;
+  min-height: 88rpx;
+  padding: 0 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed rgba(255, 255, 255, 0.25);
+  border-radius: 16rpx;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.detail-events-error-text {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .detail-event {
@@ -583,13 +697,6 @@ const goBack = () => {
   font-size: 26rpx;
   font-weight: bold;
   color: white;
-}
-
-.detail-enter-sub {
-  display: block;
-  font-size: 20rpx;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 4rpx;
 }
 
 .detail-enter-arrow {
