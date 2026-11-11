@@ -1,5 +1,11 @@
 <template>
-  <view class="card-face" :class="'tpl-' + detail.template">
+  <view
+    class="card-face"
+    :class="['tpl-' + detail.template, { 'cf-set': !!set }]"
+    :style="set ? { '--set-accent': set.accent } : null"
+  >
+    <!-- 套卡角标：只在卡面出现，列表课格不加 -->
+    <text v-if="set" class="cf-set-badge">套</text>
     <!-- 卡头：课号标签位 + 收录状态 -->
     <view class="cf-top">
       <text class="cf-tag">{{ card.chapterTag }}</text>
@@ -302,7 +308,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { getCardDetail } from '@/utils/cardContent'
+import { getCardDetail, cardContentVersion } from '@/utils/cardContent'
 import { getCardPool } from '@/utils/companion'
 
 let cardNameMap = null
@@ -321,13 +327,18 @@ const props = defineProps({
   card: { type: Object, required: true },
   content: { type: Object, default: () => ({ points: [], conclusion: '', filePitfalls: [], pitfalls: [], wrongCount: 0 }) },
   gold: { type: Boolean, default: false },
+  set: { type: Object, default: null },
   stars: { type: Number, default: 0 },
   mastery: { type: Object, default: null },
   highlightId: { type: String, default: '' },
   expanded: { type: Boolean, default: false }
 })
 
-const detail = computed(() => getCardDetail(props.card))
+const detail = computed(() => {
+  // 依赖分片加载版本：异步内容到位后卡面自动补齐
+  cardContentVersion.value
+  return getCardDetail(props.card)
+})
 const core = computed(() => (props.content.points && props.content.points.length ? props.content.points[0] : null))
 const morePoints = computed(() => (props.content.points || []).slice(1))
 const relatedNames = computed(() => resolveRelated(detail.value.related))
@@ -343,11 +354,32 @@ const starText = computed(() => {
   --accent: #5a67d8;
   --accent-soft: #eef0ff;
   --accent-ink: #39406b;
+  position: relative;
   background: #fff;
   border-radius: 24rpx;
   padding: 24rpx;
   box-sizing: border-box;
   color: #2d3436;
+}
+/* 卡套：外框 + 角标；金卡背是底、卡套是框，可共存 */
+.cf-set {
+  box-shadow: 0 0 0 3rpx var(--set-accent);
+}
+.cf-set-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 40rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 0 24rpx 0 12rpx;
+  background: var(--set-accent);
+  color: #fff;
+  font-size: 18rpx;
+  line-height: 1.3;
+  text-align: center;
+}
+.cf-set .cf-state {
+  margin-right: 40rpx;
 }
 .tpl-world {
   --accent: #b4762a;

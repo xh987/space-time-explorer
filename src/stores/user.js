@@ -7,6 +7,7 @@ import { defineStore } from 'pinia'
 import { dataManager, transactLayer, STORAGE_KEYS } from '../utils/dataManager'
 import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeCardReview } from '../utils/layerMerge'
+import { isCardTitleUnlocked } from '../utils/cardTitle'
 import {
   pickCompanionFields,
   normalizeCompanionFields,
@@ -61,6 +62,8 @@ export const useUserStore = defineStore('user', {
       // 金币商店：已购买徽章与当前佩戴项，老存档缺省为空
       ownedBadges: Array.isArray(saved.ownedBadges) ? saved.ownedBadges.filter((v) => typeof v === 'string') : [],
       activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
+      // 收藏称号佩戴槽：最多 1 个，空串表示未佩戴（回落到星数称号）
+      activeCardTitle: typeof saved.activeCardTitle === 'string' ? saved.activeCardTitle : '',
 
       // 学习伙伴：7 个字段，老存档由 layerMerge 默认值兜底
       ...pickCompanionFields(saved),
@@ -182,6 +185,16 @@ export const useUserStore = defineStore('user', {
       if (!this.ownedBadges.includes(badgeId)) return false
       if (this.activeBadge === badgeId) return true
       this.activeBadge = badgeId
+      this.saveToStorage()
+      return true
+    },
+
+    // 佩戴收藏称号：最多 1 个，传空串取消；只允许已集齐的册/学科
+    equipCardTitle(titleId) {
+      const id = typeof titleId === 'string' ? titleId : ''
+      if (id && !isCardTitleUnlocked(id, this.companionCards.owned)) return false
+      if (this.activeCardTitle === id) return true
+      this.activeCardTitle = id
       this.saveToStorage()
       return true
     },
@@ -352,6 +365,7 @@ export const useUserStore = defineStore('user', {
         lastStudyDate: this.lastStudyDate,
         ownedBadges: this.ownedBadges.slice(),
         activeBadge: this.activeBadge,
+        activeCardTitle: this.activeCardTitle,
         companionMood: this.companionMood,
         companionLevel: this.companionLevel,
         companionExp: this.companionExp,
@@ -382,6 +396,7 @@ export const useUserStore = defineStore('user', {
         lastStudyDate: saved.lastStudyDate || null,
         ownedBadges: Array.isArray(saved.ownedBadges) ? saved.ownedBadges.filter((v) => typeof v === 'string') : [],
         activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
+        activeCardTitle: typeof saved.activeCardTitle === 'string' ? saved.activeCardTitle : '',
         ...pickCompanionFields(saved)
       })
     },
@@ -400,6 +415,7 @@ export const useUserStore = defineStore('user', {
       this.lastStudyDate = null
       this.ownedBadges = []
       this.activeBadge = ''
+      this.activeCardTitle = ''
       this.saveToStorage()
     }
   }

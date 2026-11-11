@@ -4,7 +4,6 @@
  * 参考百词斩词书模式，支持按学科、年级、版本筛选
  */
 
-import { getKnowledgeCard } from './knowledgeCards'
 import { getChapterNames, getChapterLevelNames } from './chapterConfig'
 import { biologyBookEntries, chemistryBookEntries } from './chapterConfigBioChem'
 import { getWordsByBookId, getBookWordCount } from './knowledgeBookWords'
@@ -296,29 +295,8 @@ export function getBookKnowledgePoints(bookId) {
     })
   }
 
-  // 回退到旧的知识图卡数据（兼容尚未细分的词书）；只有历史有整表卡片
-  if (!book || book.subject !== 'history') return []
-
-  var points = []
-  book.chapters.forEach(function(chapter, index) {
-    var card = getKnowledgeCard(chapter)
-    if (card) {
-      points.push({
-        id: bookId + '-' + chapter,
-        bookId: bookId,
-        chapter: chapter,
-        title: card.title,
-        period: card.period,
-        keyPoints: card.keyPoints,
-        summary: card.summary,
-        order: index + 1,
-        difficulty: 1,
-        subject: subject
-      })
-    }
-  })
-
-  return points
+  // 没有细分词条就不产出知识点；不再回退旧卡片数据
+  return []
 }
 
 // ==================== 获取词书实际词数（细分词条数） ====================

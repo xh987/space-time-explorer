@@ -19,14 +19,51 @@
       </view>
     </view>
 
-    <!-- 当前称号（按最近打开的一册累计星数） -->
-    <view class="title-card">
-      <text class="card-title">🏅 当前称号</text>
+    <!-- 当前称号：收藏称号为主，星数称号在次行；点击切换佩戴 -->
+    <view class="title-card" @tap="openTitleSheet">
+      <view class="title-head">
+        <text class="card-title">🏅 当前称号</text>
+        <text class="title-switch">切换 ›</text>
+      </view>
       <view class="title-main">
-        <text class="title-name">{{ volumeTitleState.title }}</text>
+        <view class="title-name-row">
+          <text class="title-name">{{ displayTitleName }}</text>
+          <text v-if="equippedTitle" class="title-flag">收藏</text>
+        </view>
         <view class="title-meta">
           <text class="title-book">{{ volumeTitleState.label }}</text>
-          <text v-if="volumeTitleState.maxStars > 0" class="title-stars">{{ volumeTitleState.stars }}/{{ volumeTitleState.maxStars }} 星</text>
+          <text v-if="volumeTitleState.maxStars > 0" class="title-stars">{{ volumeTitleState.title }} · {{ volumeTitleState.stars }}/{{ volumeTitleState.maxStars }} 星</text>
+          <text v-else class="title-stars">{{ volumeTitleState.title }}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 称号半屏：30 枚两列，已获得可佩戴，未获得只提示 -->
+    <view v-if="titleSheetOpen" class="title-mask" @tap="closeTitleSheet">
+      <view class="title-sheet" @tap.stop>
+        <view class="title-sheet-head">
+          <text class="title-sheet-title">🏅 收藏称号</text>
+          <text class="title-sheet-meta">已获得 {{ titleState.unlockedTitles }}/{{ titleState.totalTitles }}</text>
+          <text class="title-sheet-close" @tap="closeTitleSheet">✕</text>
+        </view>
+        <text class="title-sheet-tip">集齐一册全部课卡获得册称号；集齐一个学科全部册获得学科称号。再点已佩戴项可取消。</text>
+        <view class="title-sheet-scroll">
+          <view v-for="row in titleState.bySubject" :key="row.subject" class="ts-group">
+            <text class="ts-group-title">{{ row.icon }} {{ row.subjectName }}</text>
+            <view class="ts-grid">
+              <view
+                v-for="item in [row.title, ...row.volumes.map(v => titleState.titlesById[v.titleId]).filter(Boolean)]"
+                :key="item.id"
+                class="ts-item"
+                :class="{ on: item.complete, equipped: userStore.activeCardTitle === item.id }"
+                :style="item.complete ? { '--ts-accent': item.accent, '--ts-tint': item.tint } : null"
+                @tap="pickTitle(item)"
+              >
+                <text class="ts-name">{{ item.short }}</text>
+                <text class="ts-state">{{ item.complete ? (userStore.activeCardTitle === item.id ? '佩戴中' : '已获得') : '差 ' + item.remaining + ' 张' }}</text>
+              </view>
+            </view>
+          </view>
         </view>
       </view>
     </view>
@@ -678,6 +715,7 @@ import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
 import { WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../../utils/constants'
 import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
+import { buildCardTitleState } from '../../utils/cardTitle'
 import { ATLAS_TOTAL, getAtlasProgress } from '../../utils/knowledgeAtlas'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
 import { getLocalDateKey } from '../../utils/dailyQuiz'
@@ -715,6 +753,29 @@ const DEFAULT_TITLE = {
 const volumeTitleState = ref(getLastVolumeTitle() || DEFAULT_TITLE)
 const refreshVolumeTitle = () => {
   volumeTitleState.value = getLastVolumeTitle() || DEFAULT_TITLE
+}
+
+// 收藏称号：25 册 + 5 学科，只读 owned；佩戴最多 1 个，空串回落到星数称号
+const titleSheetOpen = ref(false)
+const titleState = computed(() => buildCardTitleState(userStore.companionCards.owned))
+const equippedTitle = computed(() => {
+  const id = userStore.activeCardTitle
+  if (!id) return null
+  const item = titleState.value.titlesById[id]
+  return item && item.complete ? item : null
+})
+const displayTitleName = computed(() => (equippedTitle.value ? equippedTitle.value.name : volumeTitleState.value.title))
+const openTitleSheet = () => { titleSheetOpen.value = true }
+const closeTitleSheet = () => { titleSheetOpen.value = false }
+const pickTitle = (item) => {
+  if (!item) return
+  if (!item.complete) {
+    uni.showToast({ title: `集齐 ${item.remaining} 张后获得`, icon: 'none' })
+    return
+  }
+  const same = userStore.activeCardTitle === item.id
+  userStore.equipCardTitle(same ? '' : item.id)
+  uni.showToast({ title: same ? '已取消佩戴' : `已佩戴「${item.name}」`, icon: 'none' })
 }
 onShow(() => {
   refreshVolumeTitle()
@@ -1530,11 +1591,57 @@ const showDataStats = () => {
   background: $c-surface; margin: $spr-40; padding: $spr-32;
   border-radius: $rr-card; box-shadow: $shadow-card;
 }
+.title-head { display: flex; align-items: center; justify-content: space-between; }
+.title-switch { font-size: 22rpx; color: $c-ink-3; }
 .title-main { display: flex; align-items: center; justify-content: space-between; }
+.title-name-row { display: flex; align-items: center; gap: 8rpx; min-width: 0; }
+.title-flag {
+  font-size: 20rpx; color: $c-gold-ink; background: $c-gold-soft;
+  border-radius: 8rpx; padding: 2rpx 10rpx; flex: none;
+}
 .title-name { font-size: $fsr-40; font-weight: bold; color: $c-brand; }
 .title-meta { display: flex; flex-direction: column; align-items: flex-end; gap: $spr-8; }
 .title-book { font-size: $fsr-28; color: $c-ink-3; }
 .title-stars { font-size: $fsr-24; color: $c-ink-3; }
+
+/* 称号半屏：30 枚两列，内部滚动 */
+.title-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45); z-index: 1000;
+  display: flex; align-items: flex-end;
+}
+.title-sheet {
+  width: 100%; max-height: 70vh; background: $c-white;
+  border-radius: $rr-32 $rr-32 0 0; display: flex; flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.title-sheet-head { display: flex; align-items: center; padding: $spr-24 $spr-32 8rpx; }
+.title-sheet-title { flex: 1; font-size: $fsr-32; font-weight: bold; color: $c-gray-900; }
+.title-sheet-meta { font-size: $fsr-24; color: $c-ink-3; margin-right: $spr-16; }
+.title-sheet-close {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; font-size: $fsr-32; color: $c-gray-400;
+}
+.title-sheet-tip { padding: 0 $spr-32 $spr-16; font-size: 22rpx; line-height: 1.5; color: $c-ink-3; }
+.title-sheet-scroll {
+  flex: 1 1 auto; min-height: 0; height: 52vh;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 0 $spr-24 $spr-24; box-sizing: border-box;
+}
+.ts-group { margin-bottom: $spr-16; }
+.ts-group-title { display: block; font-size: 24rpx; font-weight: 600; color: $c-ink; margin: 8rpx 8rpx 10rpx; }
+.ts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; }
+.ts-item {
+  min-height: 44px; box-sizing: border-box; padding: 10rpx 16rpx;
+  border: 1rpx solid $c-gray-200; border-radius: $rr-16; background: $c-surface-2;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.ts-item.on { border-color: var(--ts-accent); background: var(--ts-tint); }
+.ts-item.equipped { box-shadow: inset 0 0 0 2rpx var(--ts-accent); }
+.ts-name { font-size: 24rpx; font-weight: 600; color: $c-ink; line-height: 1.3; }
+.ts-item:not(.on) .ts-name { color: $c-gray-400; }
+.ts-state { font-size: 20rpx; color: $c-ink-3; margin-top: 4rpx; }
+.ts-item.on .ts-state { color: var(--ts-accent); }
 
 /* 资源卡：一行摘要，大数字 + 小单位 */
 .resources-card {

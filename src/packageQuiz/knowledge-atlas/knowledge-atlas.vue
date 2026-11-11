@@ -11,6 +11,23 @@
       <text class="hero-tip">通关本课第 3 关收一张卡，点开就能复习</text>
     </view>
 
+    <!-- 限时小卷入口：与图鉴同层，1 步打开组卷半屏 -->
+    <view class="exam-entry" @click="openExamSheet">
+      <text class="exam-entry-icon">📝</text>
+      <view class="exam-entry-main">
+        <text class="exam-entry-title">限时小卷</text>
+        <text class="exam-entry-sub">20 题 · 10 分钟 · 一次出分</text>
+      </view>
+      <text class="exam-entry-arrow">›</text>
+    </view>
+
+    <!-- 视图切换：图鉴 / 掌握度 -->
+    <view class="view-switch">
+      <view class="vs-item" :class="{ on: view === 'atlas' }" @click="switchView('atlas')">图鉴</view>
+      <view class="vs-item" :class="{ on: view === 'mastery' }" @click="switchView('mastery')">掌握度</view>
+    </view>
+
+    <template v-if="view === 'atlas'">
     <!-- 最近学习：答完课顺路翻卡 -->
     <view v-if="recent.length" class="sec">
       <view class="sec-head">
@@ -38,17 +55,21 @@
         <text class="sec-chev">{{ opened[g.id] ? '收起' : '展开' }}</text>
       </view>
       <view v-if="opened[g.id]" class="subjects">
-        <view v-for="v in g.volumes" :key="v.key" class="vol">
+        <view v-for="v in g.volumes" :key="v.key" class="vol"
+          :style="v.set && v.set.complete ? { '--set-accent': v.set.accent, '--set-tint': v.set.tint } : null">
           <view class="vol-head">
             <text class="vol-name">{{ v.name }}</text>
             <text class="vol-count">{{ v.done }}/{{ v.total }}</text>
+            <text v-if="v.set" class="vol-set" :class="{ on: v.set.complete }">
+              {{ v.set.complete ? '套 · 已集齐' : '套 · 差 ' + v.set.remaining + ' 张' }}
+            </text>
           </view>
           <view class="chips">
             <view
               v-for="c in v.cards"
               :key="c.id"
               class="chip"
-              :class="{ on: c.unlock.done, gold: isGold(c) }"
+              :class="{ on: c.unlock.done, gold: isGold(c), set: v.set && v.set.complete && !isGold(c) }"
               @click="openCard(c)"
             >
               <text class="chip-name">{{ c.name }}</text>
@@ -82,6 +103,84 @@
       </view>
     </view>
 
+    </template>
+
+    <!-- 掌握度视图：学科 → 册 → 热力网格 -->
+    <view v-else class="mastery">
+      <view class="m-tabs">
+        <view
+          v-for="s in masterySubjects"
+          :key="s.id"
+          class="m-tab"
+          :class="{ on: s.id === masterySubject }"
+          @click="selectSubject(s.id)"
+        >{{ s.name }}</view>
+      </view>
+      <view class="m-tabs m-vol-tabs">
+        <view
+          v-for="v in masteryVolumes"
+          :key="v.key"
+          class="m-tab m-vol-tab"
+          :class="{ on: v.key === masteryVolume }"
+          @click="masteryVolume = v.key"
+        >{{ v.shortName }}</view>
+      </view>
+
+      <view class="m-summary">
+        <text class="m-sum-total">{{ volumeSummary.total }} 课</text>
+        <text class="m-sum-item s-solid">扎实 {{ volumeSummary.solid }}</text>
+        <text class="m-sum-item s-fair">一般 {{ volumeSummary.fair }}</text>
+        <text class="m-sum-item s-weak">薄弱 {{ volumeSummary.weak }}</text>
+        <text class="m-sum-item s-untrained">未练 {{ volumeSummary.untrained }}</text>
+      </view>
+
+      <view class="m-grid">
+        <view
+          v-for="c in volumeCells"
+          :key="c.id"
+          class="m-cell"
+          :class="'g-' + c.m.grade"
+          @click="openLesson(c)"
+        >
+          <text class="m-num">{{ c.chapter }}</text>
+          <text v-if="c.m.dueN" class="m-due">{{ c.m.dueN }}</text>
+        </view>
+      </view>
+
+      <view class="m-legend">
+        <view v-for="g in gradeLegend" :key="g.key" class="m-lg">
+          <text class="m-lg-dot" :class="'g-' + g.key"></text>
+          <text class="m-lg-text">{{ g.label }}</text>
+        </view>
+        <text class="m-lg-tip">点课号看本课卡与错题</text>
+      </view>
+    </view>
+
+    <!-- 课详情（小半屏）：两个落点 -->
+    <view v-if="lessonCard" class="mask" @click="closeLesson">
+      <view class="sheet lesson-sheet" @click.stop>
+        <view class="sheet-bar"></view>
+        <text class="sheet-close" @click="closeLesson">关闭</text>
+        <view class="ls-head">
+          <text class="ls-title">{{ lessonCard.name }}</text>
+          <text class="ls-grade" :class="'g-' + lessonMastery.grade">{{ lessonMastery.label }}</text>
+        </view>
+        <text class="ls-meta">{{ lessonCard.volumeName }} · 第 {{ lessonCard.chapter }} 课</text>
+        <view class="ls-stats">
+          <text class="ls-stat">正确率 {{ lessonAccuracy }}</text>
+          <text class="ls-stat">答题 {{ lessonMastery.attempts }} 次</text>
+          <text class="ls-stat">在队错题 {{ lessonMastery.dueN }}</text>
+        </view>
+        <view v-if="lessonMastery.avgTier != null" class="ls-tier">错题平均档位 {{ lessonMastery.avgTier.toFixed(1) }} / 3</view>
+        <view class="ls-actions">
+          <button class="ls-btn ghost" @click="goCardFromLesson">本课知识卡</button>
+          <button class="ls-btn" :class="{ off: !lessonMastery.dueToday }" @click="goWrongFromLesson">
+            {{ lessonMastery.dueToday ? '错题复习 · 今日到期 ' + lessonMastery.dueToday : '本课错题 · 今日无到期' }}
+          </button>
+        </view>
+      </view>
+    </view>
+
     <!-- 卡面详情（半屏）；未解锁只显示课名与解锁条件 -->
     <view v-if="active" class="mask" @click="closeSheet">
       <view class="sheet" @click.stop>
@@ -106,6 +205,7 @@
               :card="active"
               :content="content"
               :gold="activeGold"
+              :set="activeSet"
               :stars="challengeStars(active)"
               :mastery="mastery"
               :highlight-id="highlightId"
@@ -122,6 +222,52 @@
         </template>
       </view>
     </view>
+    <!-- 限时小卷组卷半屏：学科 → 按册/按学科 → 开始 -->
+    <view v-if="examSheetOpen" class="mask" @click="closeExamSheet">
+      <view class="sheet exam-sheet" @click.stop>
+        <view class="sheet-bar"></view>
+        <text class="sheet-close" @click="closeExamSheet">关闭</text>
+        <text class="exam-sheet-title">限时小卷</text>
+        <text class="exam-sheet-sub">20 题 · 10 分钟 · 交卷一次性出分</text>
+
+        <view v-if="examResume" class="exam-resume" @click="resumeExam">
+          <text class="exam-resume-text">继续上次 · 剩 {{ formatExamTime(examResume.remaining) }}</text>
+          <text class="exam-resume-arrow">›</text>
+        </view>
+
+        <text class="exam-field-label">学科</text>
+        <view class="exam-chips">
+          <view
+            v-for="s in ATLAS_SUBJECTS"
+            :key="s.id"
+            class="exam-chip"
+            :class="{ on: examSubject === s.id }"
+            @click="selectExamSubject(s.id)"
+          >{{ s.name }}</view>
+        </view>
+
+        <text class="exam-field-label">范围</text>
+        <view class="exam-chips">
+          <view class="exam-chip" :class="{ on: examScope === 'volume' }" @click="examScope = 'volume'">按册</view>
+          <view class="exam-chip" :class="{ on: examScope === 'subject' }" @click="examScope = 'subject'">按学科</view>
+        </view>
+
+        <template v-if="examScope === 'volume'">
+          <text class="exam-field-label">册</text>
+          <view class="exam-chips">
+            <view
+              v-for="v in examVolumes"
+              :key="v.key"
+              class="exam-chip"
+              :class="{ on: examVolume === v.key }"
+              @click="examVolume = v.key"
+            >{{ v.shortName }}</view>
+          </view>
+        </template>
+
+        <button class="exam-start-btn" @click="startExam">开始 · 20 题 / 10 分钟</button>
+      </view>
+    </view>
   </view>
 </template>
 
@@ -131,6 +277,9 @@ import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '@/stores'
 import { useUserStore } from '@/stores/user'
 import { ATLAS_SUBJECTS } from '@/utils/knowledgeAtlas'
+import { MASTERY_GRADES, buildLessonMastery, summarizeLessons } from '@/utils/masteryHeat'
+import { parseExamSessionId, formatExamTime, EXAM_SECONDS } from '@/utils/examPaper'
+import { buildCardTitleState } from '@/utils/cardTitle'
 import { buildLevelId } from '@/utils/levelUtils'
 import { getChallengeKey } from '@/utils/challengeConfig'
 import { buildCardUnlockState, unlockCardsFromProgress } from '@/utils/cardUnlock'
@@ -138,6 +287,7 @@ import {
   buildCardContent,
   getMastery,
   hasCardMore,
+  loadCardContent,
   loadCardConclusion,
   loadChapterTotals,
   totalOf
@@ -155,7 +305,159 @@ const totals = ref({})
 const highlightId = ref('')
 const sheetExpanded = ref(false)
 
+// 掌握度视图
+const view = ref('atlas')
+const masterySubject = ref('history')
+const masteryVolume = ref('upper')
+const lessonCard = ref(null)
+const gradeLabel = {}
+MASTERY_GRADES.forEach((g) => { gradeLabel[g.key] = g.label })
+const EMPTY_MASTERY = { attempts: 0, correct: 0, acc: 0, dueN: 0, dueToday: 0, avgTier: null, grade: 'untrained', label: '未练' }
+
+// 限时小卷：组卷半屏与续做入口
+const examSheetOpen = ref(false)
+const examSubject = ref('history')
+const examVolume = ref('upper')
+const examScope = ref('volume')
+const examResume = ref(null)
+const pageSubject = ref('history')
+const pageVolume = ref('')
+const examVolumes = computed(() => {
+  const subject = ATLAS_SUBJECTS.find((item) => item.id === examSubject.value)
+  return subject ? subject.volumes : []
+})
+
+function selectExamSubject(id) {
+  if (id === examSubject.value) return
+  examSubject.value = id
+  const subject = ATLAS_SUBJECTS.find((item) => item.id === id)
+  examVolume.value = subject && subject.volumes.length ? subject.volumes[0].key : 'upper'
+}
+
+// 找最近一份未交卷、未超时的小卷快照；有则显示「继续上次」
+function findExamResume() {
+  const sessions = store.levelSessions || {}
+  let best = null
+  Object.keys(sessions).forEach((key) => {
+    if (key.indexOf('exam:') !== 0) return
+    const session = sessions[key]
+    if (!session || !Array.isArray(session.questionIds) || !Array.isArray(session.answers)) return
+    if (session.answers.length >= session.questionIds.length) return
+    if (!session.startedAt) return
+    const remaining = EXAM_SECONDS - Math.floor((Date.now() - session.startedAt) / 1000)
+    if (remaining <= 0) return
+    const parsed = parseExamSessionId(key)
+    if (!parsed) return
+    if (!best || (session.updatedAt || 0) > best.updatedAt) {
+      best = { ...parsed, remaining, updatedAt: session.updatedAt || 0 }
+    }
+  })
+  return best
+}
+
+function openExamSheet() {
+  const first = recent.value[0]
+  examSubject.value = first ? first.subject : pageSubject.value
+  examVolume.value = first ? first.volume : (pageVolume.value || 'upper')
+  examScope.value = 'volume'
+  examResume.value = findExamResume()
+  examSheetOpen.value = true
+}
+
+function closeExamSheet() {
+  examSheetOpen.value = false
+}
+
+function goExam(subjectId, scope, volumeKey) {
+  const params = ['mode=exam', 'subject=' + subjectId, 'scope=' + scope]
+  if (volumeKey) params.push('volume=' + volumeKey)
+  closeExamSheet()
+  uni.navigateTo({ url: '/packageQuiz/game/game?' + params.join('&') })
+}
+
+function resumeExam() {
+  if (!examResume.value) return
+  const r = examResume.value
+  goExam(r.subject, r.scope, r.volume || examVolume.value)
+}
+
+function startExam() {
+  goExam(examSubject.value, examScope.value, examVolume.value)
+}
+
+const masteryMap = computed(() => buildLessonMastery(store, store.getTodayStr()))
+const masterySubjects = computed(() => ATLAS_SUBJECTS)
+const masteryVolumes = computed(() => {
+  const subject = ATLAS_SUBJECTS.find((item) => item.id === masterySubject.value)
+  return subject ? subject.volumes : []
+})
+const volumeCards = computed(() => state.value.cards
+  .filter((card) => card.subject === masterySubject.value && card.volume === masteryVolume.value)
+  .sort((a, b) => a.chapter - b.chapter))
+const volumeCells = computed(() => volumeCards.value.map((card) => ({ ...card, m: masteryOf(card) })))
+const volumeSummary = computed(() => summarizeLessons(volumeCards.value, masteryMap.value))
+const gradeLegend = MASTERY_GRADES
+const lessonMastery = computed(() => (lessonCard.value ? masteryOf(lessonCard.value) : EMPTY_MASTERY))
+const lessonAccuracy = computed(() => {
+  const m = lessonMastery.value
+  return m.attempts ? Math.round(m.acc * 100) + '%' : '—'
+})
+
+function masteryOf(card) {
+  const item = masteryMap.value[card.id]
+  if (!item) return EMPTY_MASTERY
+  return { ...item, label: gradeLabel[item.grade] }
+}
+
+function switchView(next) {
+  view.value = next
+  if (next === 'mastery') applyMasteryDefaults()
+}
+
+function selectSubject(id) {
+  if (id === masterySubject.value) return
+  masterySubject.value = id
+  loadCardContent(id)
+  const subject = ATLAS_SUBJECTS.find((item) => item.id === id)
+  masteryVolume.value = subject && subject.volumes.length ? subject.volumes[0].key : 'upper'
+}
+
+function applyMasteryDefaults() {
+  const first = recent.value[0]
+  if (first) {
+    masterySubject.value = first.subject
+    masteryVolume.value = first.volume
+  }
+}
+
+function openLesson(card) {
+  lessonCard.value = card
+}
+
+function closeLesson() {
+  lessonCard.value = null
+}
+
+function goCardFromLesson() {
+  const card = lessonCard.value
+  closeLesson()
+  if (card) openCard(card)
+}
+
+function goWrongFromLesson() {
+  const card = lessonCard.value
+  if (!card) return
+  if (!lessonMastery.value.dueToday) {
+    uni.showToast({ title: '本课今日无到期错题', icon: 'none' })
+    return
+  }
+  closeLesson()
+  uni.navigateTo({ url: `/packageQuiz/game/game?mode=review&subject=${card.subject}&volume=${card.volume}&chapter=${card.chapter}` })
+}
+
 const state = computed(() => buildCardUnlockState(store))
+// 套卡状态：只读 owned，25 册 + 5 学科，老存档实时补显示
+const titleState = computed(() => buildCardTitleState(userStore.companionCards.owned))
 const percent = computed(() => (state.value.total ? Math.round((state.value.unlocked / state.value.total) * 100) : 0))
 
 const milestones = [
@@ -184,7 +486,10 @@ const groups = computed(() => {
     return {
       ...g,
       icon: s.icon,
-      volumes: s.volumes.filter((v) => g.volumes[v.key]).map((v) => g.volumes[v.key])
+      volumes: s.volumes.filter((v) => g.volumes[v.key]).map((v) => ({
+        ...g.volumes[v.key],
+        set: titleState.value.groups[`${s.id}:${v.key}`] || null
+      }))
     }
   })
 })
@@ -253,6 +558,12 @@ function isGold(card) {
 }
 
 const activeGold = computed(() => (active.value ? isGold(active.value) : false))
+// 卡套：本课所属册已集齐时给卡面加外框与「套」角标
+const activeSet = computed(() => {
+  if (!active.value) return null
+  const group = titleState.value.groups[`${active.value.subject}:${active.value.volume}`]
+  return group && group.complete ? group : null
+})
 const content = computed(() => activeContent.value)
 const activeHasMore = computed(() => (active.value ? hasCardMore(active.value, content.value) : false))
 const mastery = computed(() => {
@@ -268,6 +579,10 @@ async function openCard(card) {
   active.value = card
   highlightId.value = ''
   sheetExpanded.value = false
+  activeContent.value = buildCardContent(card, store.wrongQuestions)
+  // 卡面正文按学科懒取：已缓存则立即返回；失败保持空内容走既有空态
+  await loadCardContent(card.subject)
+  if (!active.value || active.value.id !== card.id) return
   activeContent.value = buildCardContent(card, store.wrongQuestions)
   if (!card.unlock.done) return
   userStore.recordCardView(card.id)
@@ -310,6 +625,10 @@ function goChallenge(card) {
 }
 
 onLoad((options) => {
+  if (options && options.subject) pageSubject.value = options.subject
+  if (options && options.volume) pageVolume.value = options.volume
+  // 进图鉴才取当前学科分片；会话内已取过则直接命中缓存
+  loadCardContent(pageSubject.value)
   if (options && options.subject && options.volume && options.chapter) {
     const id = `${options.subject}:${options.volume}:${Number(options.chapter)}`
     const card = cardIndex.value[id]
@@ -504,6 +823,15 @@ loadChapterTotals().then((map) => {
   font-size: 20rpx;
   color: #a0aec0;
 }
+.vol-set {
+  margin-left: auto;
+  font-size: 18rpx;
+  color: #a0aec0;
+}
+.vol-set.on {
+  color: var(--set-accent, #5a67d8);
+  font-weight: 600;
+}
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -525,6 +853,12 @@ loadChapterTotals().then((map) => {
 .chip.gold {
   background: linear-gradient(140deg, #fff8e1 0%, #fde68a 100%);
   border-color: #e6b84d;
+}
+/* 套卡：只用描边 + 底色，不加角标；金卡保持金底不叠框 */
+.chip.set {
+  background: var(--set-tint, #f2f4fb);
+  border-color: var(--set-accent, #c7d2fe);
+  box-shadow: inset 0 0 0 1rpx var(--set-accent, #c7d2fe);
 }
 .chip-name {
   display: block;
@@ -774,5 +1108,331 @@ loadChapterTotals().then((map) => {
 }
 .review-btn::after {
   border: none;
+}
+
+/* 限时小卷入口条：88rpx（44px）高，位于 hero 与视图切换之间 */
+.exam-entry {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  height: 88rpx;
+  margin-top: 24rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  background: #eef2ff;
+  border: 1rpx solid #c7d7f5;
+  border-radius: 20rpx;
+}
+.exam-entry-icon { font-size: 30rpx; }
+.exam-entry-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.exam-entry-title { font-size: 26rpx; font-weight: 700; color: #1e3a8a; line-height: 34rpx; }
+.exam-entry-sub { font-size: 20rpx; color: #5a6b8c; line-height: 26rpx; }
+.exam-entry-arrow { font-size: 30rpx; color: #7d93b8; }
+
+/* 限时小卷组卷半屏 */
+.exam-sheet { padding-bottom: calc(32rpx + env(safe-area-inset-bottom)); }
+.exam-sheet-title { font-size: 34rpx; font-weight: 700; color: #1a202c; }
+.exam-sheet-sub { font-size: 22rpx; color: #718096; margin-top: 6rpx; }
+.exam-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 0 20rpx;
+  height: 76rpx;
+  border-radius: 16rpx;
+  background: #fff8e6;
+  border: 1rpx solid #f3d68a;
+}
+.exam-resume-text { font-size: 24rpx; font-weight: 600; color: #7a4b00; }
+.exam-resume-arrow { font-size: 28rpx; color: #c08a2a; }
+.exam-field-label {
+  display: block;
+  font-size: 22rpx;
+  color: #718096;
+  margin: 24rpx 0 12rpx;
+}
+.exam-chips { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.exam-chip {
+  padding: 0 22rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 999rpx;
+  background: #f1f4fa;
+  color: #4a5568;
+  font-size: 24rpx;
+}
+.exam-chip.on { background: #1e3a8a; color: #fff; font-weight: 600; }
+.exam-start-btn {
+  margin-top: 32rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 999rpx;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.exam-start-btn::after { border: none; }
+
+.view-switch {
+  display: flex;
+  margin-top: 24rpx;
+  background: #e9edf5;
+  border-radius: 999rpx;
+  padding: 6rpx;
+}
+.vs-item {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  line-height: 56rpx;
+  border-radius: 999rpx;
+  color: #5a6478;
+}
+.vs-item.on {
+  background: #fff;
+  color: #1e3a8a;
+  font-weight: 700;
+  box-shadow: 0 2rpx 8rpx rgba(26, 32, 44, 0.08);
+}
+
+/* 掌握度：学科/册切换 */
+.mastery {
+  margin-top: 20rpx;
+}
+.m-tabs {
+  display: flex;
+  gap: 8rpx;
+}
+.m-tab {
+  flex: 1;
+  text-align: center;
+  font-size: 23rpx;
+  line-height: 52rpx;
+  border-radius: 12rpx;
+  background: #eef1f7;
+  color: #5a6478;
+}
+.m-tab.on {
+  background: #1e3a8a;
+  color: #fff;
+  font-weight: 700;
+}
+.m-vol-tabs {
+  margin-top: 10rpx;
+}
+.m-vol-tab {
+  font-size: 21rpx;
+  line-height: 46rpx;
+  background: transparent;
+  border: 1rpx solid #e2e8f0;
+}
+.m-vol-tab.on {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #1e3a8a;
+}
+
+/* 摘要 */
+.m-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 16rpx;
+  font-size: 21rpx;
+  color: #8c92a4;
+}
+.m-sum-total {
+  font-weight: 700;
+  color: #4a5568;
+}
+.m-sum-item {
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+}
+.m-sum-item.s-solid {
+  background: #e7f6ef;
+  color: #2e9e6b;
+}
+.m-sum-item.s-fair {
+  background: #fdf3df;
+  color: #b7791f;
+}
+.m-sum-item.s-weak {
+  background: #fdecec;
+  color: #e5484d;
+}
+.m-sum-item.s-untrained {
+  background: #eef1f6;
+  color: #8c92a4;
+}
+
+/* 热力网格：6 列，课多只纵向滚 */
+.m-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+.m-cell {
+  position: relative;
+  width: calc((100% - 60rpx) / 6);
+  height: 88rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-num {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+.m-due {
+  position: absolute;
+  top: 4rpx;
+  right: 6rpx;
+  font-size: 17rpx;
+  line-height: 1;
+  padding: 2rpx 5rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.9);
+  color: #e5484d;
+  font-weight: 700;
+}
+.g-weak {
+  background: #e5484d;
+  color: #fff;
+}
+.g-fair {
+  background: #e8a317;
+  color: #fff;
+}
+.g-solid {
+  background: #2e9e6b;
+  color: #fff;
+}
+.g-untrained {
+  background: #e3e6ec;
+  color: #9aa1b2;
+}
+
+/* 图例 */
+.m-legend {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 18rpx;
+  padding: 0 4rpx;
+}
+.m-lg {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+.m-lg-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 4rpx;
+}
+.m-lg-text {
+  font-size: 20rpx;
+  color: #718096;
+}
+.m-lg-tip {
+  margin-left: auto;
+  font-size: 19rpx;
+  color: #b0b7c3;
+}
+
+/* 课详情小半屏 */
+.lesson-sheet {
+  max-height: 46vh;
+}
+.ls-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding-right: 80rpx;
+}
+.ls-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a202c;
+  line-height: 1.35;
+}
+.ls-grade {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+}
+.ls-grade.g-weak {
+  background: #fdecec;
+  color: #e5484d;
+}
+.ls-grade.g-fair {
+  background: #fdf3df;
+  color: #b7791f;
+}
+.ls-grade.g-solid {
+  background: #e7f6ef;
+  color: #2e9e6b;
+}
+.ls-grade.g-untrained {
+  background: #eef1f6;
+  color: #8c92a4;
+}
+.ls-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #8c92a4;
+}
+.ls-stats {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+.ls-stat {
+  flex: 1;
+  text-align: center;
+  background: #f5f7fb;
+  border-radius: 12rpx;
+  padding: 12rpx 6rpx;
+  font-size: 21rpx;
+  color: #4a5568;
+}
+.ls-tier {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #a0aec0;
+}
+.ls-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+.ls-btn {
+  flex: 1;
+  margin: 0;
+  font-size: 23rpx;
+  line-height: 76rpx;
+  height: 76rpx;
+  border-radius: 999rpx;
+  background: #1e3a8a;
+  color: #fff;
+}
+.ls-btn::after {
+  border: none;
+}
+.ls-btn.ghost {
+  background: #eef2ff;
+  color: #1e3a8a;
+}
+.ls-btn.off {
+  background: #eef1f6;
+  color: #a0aec0;
 }
 </style>

@@ -4,6 +4,7 @@
  */
 
 import { storage } from './cloudbase'
+import { mergeReviewQueue } from './reviewQueue'
 
 // ==================== 常量定义 ====================
 
@@ -532,6 +533,9 @@ function mergeImportData(importData) {
           // 简单取并集
           merged[k] = [...new Set([...localValue, ...v])]
         }
+      } else if (k === 'reviewQueue' && v && typeof v === 'object') {
+        // 间隔重复队列按题键合并，避免备份导入覆盖本地排程
+        merged[k] = mergeReviewQueue({}, local[k], v)
       }
     }
     saveLayer(key, merged)

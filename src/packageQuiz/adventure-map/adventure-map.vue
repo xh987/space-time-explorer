@@ -45,12 +45,22 @@
           <view class="progress-bar">
             <view class="progress-fill" :style="{ width: progressPercent + '%' }"></view>
           </view>
-          <!-- 本册知识图鉴：主循环内固定入口 -->
-          <view class="map-atlas-link" @tap="openVolumeAtlas">
-            <text class="map-atlas-icon">🎴</text>
-            <text class="map-atlas-text">本册知识图鉴</text>
-            <text class="map-atlas-sub">已收录 {{ volumeAtlasOwned }}/{{ volumeChapterCount }} 张</text>
-            <text class="map-atlas-arrow">›</text>
+          <!-- 本册知识图鉴 / 本册小卷：并排两个可点区，各自 44px 高 -->
+          <view class="map-quick-links">
+            <view class="map-quick-link" @tap="openVolumeAtlas">
+              <text class="map-quick-icon">🎴</text>
+              <view class="map-quick-main">
+                <text class="map-quick-text">本册知识图鉴</text>
+                <text class="map-quick-sub">已收录 {{ volumeAtlasOwned }}/{{ volumeChapterCount }} 张</text>
+              </view>
+            </view>
+            <view class="map-quick-link map-quick-exam" @tap="openVolumeExam">
+              <text class="map-quick-icon">📝</text>
+              <view class="map-quick-main">
+                <text class="map-quick-text map-exam-text">本册小卷</text>
+                <text class="map-quick-sub map-exam-sub">20 题 · 10 分钟</text>
+              </view>
+            </view>
           </view>
         </view>
       </view>
@@ -265,6 +275,13 @@ const volumeChapterCount = computed(() => Math.round((totalLevels.value || 0) / 
 function openVolumeAtlas() {
   uni.navigateTo({
     url: `/packageQuiz/knowledge-atlas/knowledge-atlas?subject=${currentSubject.value}&volume=${currentVolume.value}`
+  })
+}
+
+// 本册小卷：1 步直达限时卷，卷面按本册所有有题课组卷
+function openVolumeExam() {
+  uni.navigateTo({
+    url: `/packageQuiz/game/game?mode=exam&subject=${currentSubject.value}&scope=volume&volume=${currentVolume.value}`
   })
 }
 
@@ -936,20 +953,31 @@ onUnload(() => {
 }
 
 /* 本册知识图鉴：主循环固定入口，进度卡内一行 */
-.map-atlas-link {
+.map-quick-links {
   display: flex;
-  align-items: center;
   gap: $sp-8;
   margin-top: $sp-16;
-  padding: $sp-12 $sp-16;
+}
+.map-quick-link {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
   border-radius: $r-12;
   background: #FFF8E6;
   border: 1px solid #F3D68A;
+  box-sizing: border-box;
 }
-.map-atlas-icon { font-size: $fs-16; }
-.map-atlas-text { font-size: $fs-14; font-weight: bold; color: #7A4B00; }
-.map-atlas-sub { flex: 1; font-size: $fs-12; color: #9A6B12; }
-.map-atlas-arrow { font-size: $fs-16; color: #C08A2A; }
+.map-quick-icon { font-size: $fs-16; }
+.map-quick-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.map-quick-text { font-size: $fs-14; font-weight: bold; color: #7A4B00; }
+.map-quick-sub { font-size: 11px; color: #9A6B12; margin-top: 1px; }
+.map-quick-exam { background: #EAF2FF; border-color: #B7D0F5; }
+.map-exam-text { color: #1D4ED8; }
+.map-exam-sub { color: #3B6FD4; }
 
 /* 章节列表 */
 .unit-section {

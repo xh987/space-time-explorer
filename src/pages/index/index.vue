@@ -159,17 +159,23 @@
           <text class="task-group-sub">每日 00:00 刷新</text>
         </view>
 
-        <!-- 每日一题（独立于关卡体系，不写星级/不解锁） -->
-        <view class="task-item" :class="{ done: dailyState.completed }" @tap="handleDailyQuiz">
-          <text class="task-icon">📆</text>
-          <view class="task-body">
-            <text class="task-title">每日一题</text>
-            <text class="task-desc">{{ dailyMixText }}</text>
-            <text class="task-meta">连续 {{ dailyState.streakDays }} 天 · 最长 {{ dailyState.longestStreak }} 天 · 累计 {{ dailyState.completedDays }} 天</text>
+        <!-- 每日一题（独立于关卡体系，不写星级/不解锁）；到期题在卡内第二行入口 -->
+        <view class="task-item task-item-daily" :class="{ done: dailyState.completed }" @tap="handleDailyQuiz">
+          <view class="task-main">
+            <text class="task-icon">📆</text>
+            <view class="task-body">
+              <text class="task-title">每日一题</text>
+              <text class="task-desc">{{ dailyMixText }}</text>
+              <text class="task-meta">连续 {{ dailyState.streakDays }} 天 · 最长 {{ dailyState.longestStreak }} 天 · 累计 {{ dailyState.completedDays }} 天</text>
+            </view>
+            <view class="task-right">
+              <text class="task-progress">{{ (dailyState.completed ? DAILY_QUIZ_TOTAL : (dailyState.answeredCount || 0)) + '/' + DAILY_QUIZ_TOTAL }}</text>
+              <text class="task-action">{{ dailyState.completed ? '明天再来' : '开始' }}</text>
+            </view>
           </view>
-          <view class="task-right">
-            <text class="task-progress">{{ (dailyState.completed ? DAILY_QUIZ_TOTAL : (dailyState.answeredCount || 0)) + '/' + DAILY_QUIZ_TOTAL }}</text>
-            <text class="task-action">{{ dailyState.completed ? '明天再来' : '开始' }}</text>
+          <view v-if="reviewDueCount > 0" class="review-entry" @tap.stop="handleReview">
+            <text class="review-entry-text">🔁 今日复习 {{ reviewDueCount }} 题</text>
+            <text class="review-entry-action">去复习 ›</text>
           </view>
         </view>
 
@@ -238,6 +244,7 @@ import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
 import { getSubjectLabel } from '../../utils/volumeTitle'
 import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
+import { getDueReviewCount } from '../../utils/reviewQueue'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
 import { achievements as achievementList } from '../../utils/achievements'
 import { dataManager } from '../../utils/dataManager'
@@ -278,6 +285,13 @@ function handleDailyQuiz() {
     return
   }
   uni.navigateTo({ url: '/packageQuiz/game/game?mode=daily' })
+}
+
+// 间隔重复：只读本地队列，有到期题时在每日一题卡内显示第二行
+const reviewDueCount = computed(() => getDueReviewCount(store.reviewQueue, store.getTodayStr()))
+
+function handleReview() {
+  uni.navigateTo({ url: '/packageQuiz/game/game?mode=review' })
 }
 
 onShow(refreshDailyState)
@@ -929,6 +943,19 @@ onMounted(async () => {
   border-radius: $rr-16;
 }
 .task-item:last-child { margin-bottom: 0; }
+/* 每日一题卡：主行 + 到期复习第二行（仅到期数 > 0 时出现） */
+.task-item-daily { flex-direction: column; align-items: stretch; gap: 0; }
+.task-main { display: flex; align-items: center; gap: $spr-16; }
+.review-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6rpx;
+  padding-top: 6rpx;
+  border-top: 1rpx solid $c-line;
+}
+.review-entry-text { font-size: 22rpx; line-height: 1.3; color: $c-ink-2; }
+.review-entry-action { font-size: 22rpx; line-height: 1.3; color: $c-brand; font-weight: bold; }
 .task-icon { font-size: $fsr-36; line-height: 1.2; color: $c-brand; flex-shrink: 0; }
 .task-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .task-title { font-size: $fsr-28; line-height: 1.3; font-weight: bold; color: $c-ink; }

@@ -15,6 +15,7 @@ import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeSprintBest, mergeSprintBest } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
 import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
+import { normalizeReviewQueue, applyReviewAnswer } from '../utils/reviewQueue'
 
 // 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
 const DEFAULT_UNLOCKED_LEVELS = [
@@ -100,6 +101,8 @@ export const useGameStore = defineStore('game', {
       // 周常：本周周键与已领取任务；老存档缺省为空，进入周常页时补齐本周
       weeklyKey: typeof saved.weeklyKey === 'string' ? saved.weeklyKey : '',
       weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
+      // 间隔重复队列：老存档缺字段时补空队列，不迁移已有进度
+      reviewQueue: normalizeReviewQueue(saved.reviewQueue),
 
       // 调试模式：仅本会话生效，不写入正式存档
       isDebugMode: false,
@@ -311,6 +314,11 @@ export const useGameStore = defineStore('game', {
       }
       this.questionStats[question.id].lastAnswered = Date.now()
 
+      // 间隔重复：首次作答入队，之后按对错升降档；与本次作答共用一次写盘
+      this.reviewQueue = applyReviewAnswer(
+        this.reviewQueue, question, isCorrect, this.getTodayStr()
+      ).queue
+
       // 记录到用户统计（重打照常累计；日期键与出游门槛统一走 getTodayStr）
       const userStore = useUserStore()
       if (answerPolicy.statsEligible) userStore.recordAnswer(isCorrect, this.getTodayStr())
@@ -348,6 +356,80 @@ export const useGameStore = defineStore('game', {
         timestamp: Date.now()
       })
       // 挑战续答快照与关卡共用 levelSessions
+      if (this.currentLevelId) this.saveLevelSession(false)
+      // 挑战同样算一次真实作答：参与间隔重复排程
+      this.reviewQueue = applyReviewAnswer(
+        this.reviewQueue, question, isCorrect, this.getTodayStr()
+      ).queue
+      this.saveToStorage()
+    },
+
+    // 限时小卷：只记答题统计与错题，不发金币经验、不计连击。
+    // 错题入间隔重复队列；答对不新建队、未答不调用（未答不入队）。
+    recordExamAnswer(isCorrect, timeSpent, question, userAnswer) {
+      if (!question) return
+      if (isCorrect) {
+        this.correctCount++
+      } else {
+        this.wrongCount++
+      }
+
+      const answeredAt = Date.now()
+      this.answers.push({
+        question: { ...question },
+        questionId: question.id,
+        userAnswer: userAnswer !== undefined ? userAnswer : null,
+        isCorrect,
+        timeSpent,
+        timestamp: answeredAt
+      })
+
+      this.answerHistory.unshift({
+        id: Date.now().toString(36) + '-' + Math.random().toString(36).substr(2, 9),
+        questionId: question.id,
+        chapter: question.tags?.[0] || 'unknown',
+        isCorrect,
+        userAnswer: userAnswer !== undefined ? userAnswer : null,
+        timeSpent,
+        timestamp: answeredAt,
+        firstClear: false
+      })
+      if (this.answerHistory.length > MAX_ANSWER_HISTORY) {
+        this.answerHistory = this.answerHistory.slice(0, MAX_ANSWER_HISTORY)
+      }
+
+      if (!this.questionStats[question.id]) {
+        this.questionStats[question.id] = { count: 0, correct: 0, lastAnswered: null }
+      }
+      this.questionStats[question.id].count++
+      if (isCorrect) this.questionStats[question.id].correct++
+      this.questionStats[question.id].lastAnswered = answeredAt
+
+      if (!isCorrect) {
+        const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
+        if (existingIndex >= 0) {
+          const wrongQ = this.wrongQuestions[existingIndex]
+          wrongQ.wrongCount = (wrongQ.wrongCount || 1) + 1
+          wrongQ.lastWrongTime = answeredAt
+          this.wrongQuestions.splice(existingIndex, 1)
+          this.wrongQuestions.unshift(wrongQ)
+        } else {
+          this.wrongQuestions.unshift({
+            ...question,
+            wrongCount: 1,
+            firstWrongTime: answeredAt,
+            lastWrongTime: answeredAt
+          })
+        }
+        if (this.masteredQuestionIds.length) {
+          this.masteredQuestionIds = this.masteredQuestionIds.filter(id => id !== question.id)
+        }
+        if (this.wrongReplayStreaks) delete this.wrongReplayStreaks[question.id]
+        this.reviewQueue = applyReviewAnswer(
+          this.reviewQueue, question, false, this.getTodayStr()
+        ).queue
+      }
+
       if (this.currentLevelId) this.saveLevelSession(false)
       this.saveToStorage()
     },
@@ -610,9 +692,22 @@ export const useGameStore = defineStore('game', {
       }
     },
 
+    // 限时小卷：卷面与 startedAt 落快照；续做沿用首进时间，不重抽题
+    startExamSession(levelId, questions, startedAt) {
+      this.startLevel(levelId, questions)
+      const session = this.levelSessions[levelId] || {}
+      if (!session.startedAt) {
+        session.startedAt = Number(startedAt) || Date.now()
+      }
+      this.levelSessions[levelId] = session
+      this.saveLevelSession()
+      return session.startedAt
+    },
+
     // 保存当前关卡的续答快照；persist=false 时复用调用方随后的写盘
     saveLevelSession(persist = true) {
       if (!this.currentLevelId) return
+      const prev = this.levelSessions[this.currentLevelId]
       this.levelSessions[this.currentLevelId] = {
         answers: this.answers,
         score: this.score,
@@ -623,6 +718,7 @@ export const useGameStore = defineStore('game', {
         currentIndex: this.currentQuestionIndex,
         totalQuestions: this.questions.length,
         questionIds: this.questions.map(q => (q && q.id) || null),
+        ...(prev && prev.startedAt ? { startedAt: prev.startedAt } : {}),
         updatedAt: Date.now()
       }
       if (persist) this.saveToStorage()
@@ -794,6 +890,11 @@ export const useGameStore = defineStore('game', {
         timestamp: Date.now()
       })
 
+      // 错题重练也是一次真实作答：按对错推进间隔重复排程
+      this.reviewQueue = applyReviewAnswer(
+        this.reviewQueue, question, isCorrect, this.getTodayStr()
+      ).queue
+
       this.saveToStorage()
     },
 
@@ -891,7 +992,8 @@ export const useGameStore = defineStore('game', {
         bookStudySession: this.bookStudySession,
         sprintBest: this.sprintBest,
         weeklyKey: this.weeklyKey,
-        weeklyClaimed: this.weeklyClaimed
+        weeklyClaimed: this.weeklyClaimed,
+        reviewQueue: this.reviewQueue
       })
     },
 
@@ -930,7 +1032,8 @@ export const useGameStore = defineStore('game', {
         bookLastCheckInDate: saved.bookLastCheckInDate || null,
         bookPlans: saved.bookPlans || {},
         bookStudySession: saved.bookStudySession || {},
-        sprintBest: normalizeSprintBest(saved.sprintBest)
+        sprintBest: normalizeSprintBest(saved.sprintBest),
+        reviewQueue: normalizeReviewQueue(saved.reviewQueue)
       }
       // 直接赋值而不是 $patch：换账号后 levelProgress / challengeStars 等对象字段
       // 必须被整体替换，$patch 的深合并会把上一账号的键留在空对象里

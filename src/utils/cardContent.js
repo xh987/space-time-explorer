@@ -1,8 +1,9 @@
 /**
  * 知识卡内容与复习状态。
  *
- * 卡面正文按学科分片，落在 src/data/knowledge-card-contents/。
- * 一个学科可以拆成多个文件（如历史 history.json + history-grade9.json），
+ * 卡面正文按学科分片，落在 src/static/cards/，运行时按学科 fetch，
+ * 不进主包；会话内按学科缓存，失败时保持空内容，页面走既有空态。
+ * 一个学科可以拆成多个文件（历史 history.json + history-grade9.json），
  * 统一按卡片自己的 key 聚合；文件名不参与学科判断。
  * 世界史不是独立学科，它就是历史 subject 下的九上/九下两册，卡 id 形如 history:grade9a:81。
  *
@@ -34,26 +35,19 @@
  * 3. 老结构：{ "subject": "history", "volume": "upper", "cards": { "第1课": {...} } }
  * 文件未就位时返回空对象，页面显示空态，不生成任何占位文案。
  */
+import { ref } from 'vue'
 import { getStoryIntro, loadStoryBook } from './storyIntro'
 import { buildChapterTag } from './levelUtils'
 
-const CONTENT_MODULES = import.meta.glob('../data/knowledge-card-contents/*.json', { eager: true })
-
-const FILE_ORDER = [
-  'history.json',
-  'history-grade9.json',
-  'biology.json',
-  'chemistry.json',
-  'geography.json',
-  'politics.json',
-  'morality.json'
-]
-
-function fileRank(path) {
-  const name = path.split('/').pop()
-  const index = FILE_ORDER.indexOf(name)
-  return index === -1 ? FILE_ORDER.length : index
+// 学科 → 运行时分片；历史拆两个文件（七-八年级 / 九上九下），共 6 个文件
+const SHARD_FILES = {
+  history: ['history.json', 'history-grade9.json'],
+  geography: ['geography.json'],
+  morality: ['politics.json'],
+  biology: ['biology.json'],
+  chemistry: ['chemistry.json']
 }
+const SHARD_BASE = './static/cards/'
 
 /**
  * 分片可以按学科拆成多个文件，统一按卡片自己的 key 聚合。
@@ -98,15 +92,43 @@ function mergeContentFile(target, mod) {
   })
 }
 
-const CARD_CONTENT = (() => {
-  const merged = {}
-  Object.keys(CONTENT_MODULES)
-    .sort((a, b) => fileRank(a) - fileRank(b))
-    .forEach((path) => mergeContentFile(merged, CONTENT_MODULES[path]))
-  return merged
-})()
+const CARD_CONTENT = {}
+const loadedSubjects = new Set()
+const loadingSubjects = new Map()
 
-export const hasCardContentFile = Object.keys(CARD_CONTENT).length > 0
+// 异步写入后递增，供卡面 computed 重新取数
+export const cardContentVersion = ref(0)
+
+/** 该学科分片是否已在本会话取到（失败不算就绪，可再次触发） */
+export function isCardContentReady(subject) {
+  return loadedSubjects.has(subject)
+}
+
+/**
+ * 按学科懒取分片：同一学科并发只发一次请求，成功后会话内缓存。
+ * 失败返回 false，不抛错、不写占位内容，页面走既有空态。
+ */
+export function loadCardContent(subject) {
+  const key = typeof subject === 'string' ? subject : ''
+  const files = SHARD_FILES[key]
+  if (!files || !files.length) return Promise.resolve(false)
+  if (loadedSubjects.has(key)) return Promise.resolve(true)
+  if (loadingSubjects.has(key)) return loadingSubjects.get(key)
+  const task = Promise.all(files.map(async (name) => {
+    const res = await fetch(`${SHARD_BASE}${name}`, { cache: 'no-cache' })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return res.json()
+  })).then((list) => {
+    list.forEach((data) => mergeContentFile(CARD_CONTENT, data))
+    loadedSubjects.add(key)
+    cardContentVersion.value++
+    return true
+  }).catch(() => false).finally(() => {
+    loadingSubjects.delete(key)
+  })
+  loadingSubjects.set(key, task)
+  return task
+}
 
 // 题目 id 前缀：历史 7-8 年级 ls-、9 年级 wh-，其余按学科
 const SUBJECT_PREFIX = { morality: 'md-', geography: 'geo-', biology: 'bio-', chemistry: 'chem-' }

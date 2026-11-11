@@ -16,6 +16,7 @@
  */
 
 import { normalizeSprintBest, mergeSprintBestLayers } from './sprintQuiz'
+import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
 import { ATLAS_SUBJECTS, listCompletedCardGroups } from './knowledgeAtlas'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
@@ -405,6 +406,8 @@ export function normalizeLayerPayload(layer, payload) {
     delete data.isDebugMode
     delete data.debugDateOffset
     data.sprintBest = normalizeSprintBest(data.sprintBest)
+    // 间隔重复队列：老存档补空队列，非法条目在归一化时丢弃
+    data.reviewQueue = normalizeReviewQueue(data.reviewQueue)
     data.weeklyKey = typeof data.weeklyKey === 'string' ? data.weeklyKey : ''
     data.weeklyClaimed = normalizeWeeklyClaimed(data.weeklyClaimed)
     // 已读事件：老存档补空数组，排序保证跨端合并后深比较一致
@@ -421,6 +424,7 @@ export function normalizeLayerPayload(layer, payload) {
     data.lastVolume = normalizeLastVolume(data.lastVolume)
     data.ownedBadges = normalizeOwnedBadges(data.ownedBadges)
     data.activeBadge = typeof data.activeBadge === 'string' ? data.activeBadge : ''
+    data.activeCardTitle = typeof data.activeCardTitle === 'string' ? data.activeCardTitle : ''
     data.companionMood = normalizeCompanionMood(data.companionMood)
     data.companionLevel = clampInt(data.companionLevel, 1, 5, DEFAULT_COMPANION.companionLevel)
     data.companionExp = Math.max(0, toNum(data.companionExp, 0))
@@ -817,6 +821,7 @@ function mergeUser(base, local, remote) {
     // 已购徽章取并集（两端买不同徽章不互相覆盖）；佩戴项跟随最后改动的一端
     ownedBadges: unionList(b.ownedBadges, l.ownedBadges, r.ownedBadges),
     activeBadge: pickChanged(b.activeBadge, l.activeBadge, r.activeBadge) || '',
+    activeCardTitle: pickChanged(b.activeCardTitle, l.activeCardTitle, r.activeCardTitle) || '',
     companionMood: mergeCompanionMood(b.companionMood, l.companionMood, r.companionMood),
     companionLevel: maxNum(b.companionLevel, l.companionLevel, r.companionLevel) || 1,
     companionExp: counter(b.companionExp, l.companionExp, r.companionExp),
@@ -888,6 +893,8 @@ function mergeGame(base, local, remote) {
     bookPlans: mergeObjectMap(b.bookPlans, l.bookPlans, r.bookPlans, mergeBookPlan),
     bookStudySession: mergeObjectMap(b.bookStudySession, l.bookStudySession, r.bookStudySession, mergeSession),
     sprintBest: mergeSprintBestLayers(b.sprintBest, l.sprintBest, r.sprintBest),
+    // 间隔重复：按题键并集，同键取最近作答的一条（毕业后再答会产生更新的时间，自然复活）
+    reviewQueue: mergeReviewQueue(b.reviewQueue, l.reviewQueue, r.reviewQueue),
     weeklyKey: mergedWeeklyKey,
     // 领取记录按周隔离：只合并与最终周键相同的那一端，跨周不串味
     weeklyClaimed: unionList(

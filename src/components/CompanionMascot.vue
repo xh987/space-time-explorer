@@ -4,14 +4,7 @@
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
     <image class="mascot-avatar" :src="faceSrc" mode="aspectFit" />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
-    <view v-else-if="starCount > 0" class="mascot-stars">
-      <text
-        v-for="n in starCount"
-        :key="n"
-        class="mascot-float mascot-star"
-        :style="{ animationDelay: (n - 1) * 90 + 'ms', left: (n - 1) * 9 - 9 + 'px' }"
-      >✨</text>
-    </view>
+    <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
 </template>
 
@@ -42,7 +35,7 @@ const RING_MAP = {
   combo20: 'combo20',
   stuck: 'stuck'
 }
-const STAR_MAP = { combo5: 1, combo10: 2, combo20: 3 }
+const BADGE_TIER = { combo5: 5, combo10: 10, combo20: 20 }
 const IDLE_DELAY = 8000
 const IDLE_MS = 1800
 
@@ -53,13 +46,22 @@ let idleTimer = null
 let idleOffTimer = null
 
 const ringType = computed(() => RING_MAP[reaction.value] || '')
-const starCount = computed(() => STAR_MAP[reaction.value] || 0)
+const badgeSrc = computed(() => {
+  const tier = BADGE_TIER[reaction.value]
+  return tier ? `/static/companion/combo-badge-${tier}.webp` : ''
+})
 const face = computed(() => {
   if (reaction.value === 'wrong' || reaction.value === 'soothe') return 'low'
   if (reaction.value === 'combo20') return 'happy'
   return companionFace(props.mood)
 })
-const faceSrc = computed(() => `/static/companion/guide-${face.value}.webp`)
+// 三态用独立表情图；其余沿用原挂件头像
+const faceSrc = computed(() => {
+  if (reaction.value === 'correct') return '/static/companion/face-correct.webp'
+  if (reaction.value === 'wrong' || reaction.value === 'soothe') return '/static/companion/face-soothe.webp'
+  if (reaction.value === 'stuck') return '/static/companion/face-stuck.webp'
+  return `/static/companion/guide-${face.value}.webp`
+})
 const mascotClass = computed(() => ({
   'is-wrong': reaction.value === 'wrong',
   'is-soothe': reaction.value === 'soothe',
@@ -217,20 +219,15 @@ defineExpose({ react })
   font-weight: bold;
   animation: mascot-rise 300ms ease-out forwards;
 }
-.mascot-stars {
+.mascot-badge {
   position: absolute;
   left: 50%;
   bottom: 100%;
-  width: 0;
-  height: 0;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 2px;
+  transform: translateX(-50%);
   pointer-events: none;
-}
-.mascot-stars .mascot-star {
-  left: -6px;
-  animation: mascot-pop 600ms ease-out forwards;
-}
-.mascot-star {
-  color: #f0a92a;
   animation: mascot-pop 600ms ease-out forwards;
 }
 
@@ -388,7 +385,7 @@ defineExpose({ react })
     display: none;
   }
   .mascot-heart,
-  .mascot-star {
+  .mascot-badge {
     animation: none !important;
     opacity: 1;
   }

@@ -2,6 +2,7 @@
   <view class="result-page">
     <!-- 庆祝动画层 -->
     <view v-if="showCelebration" class="celebration-layer">
+      <image class="settle-confetti" src="/static/companion/settle-confetti.webp" mode="aspectFit" />
       <view class="star-burst" v-for="n in 5" :key="n" :class="'star-' + n">⭐</view>
     </view>
 
@@ -89,9 +90,10 @@
                     </view>
                     <text class="point-content">{{ point }}</text>
                   </view>
-                  <!-- 考点数据未到位：只给空态，不编造内容 -->
+                  <!-- 考点未就位：给空态与原地重试，不写需要用户额外操作的话 -->
                   <view v-if="!knowledgeCard.keyPoints.length" class="card-paper-empty">
-                    <text>本课考点整理中，稍后补齐</text>
+                    <text>{{ cardContentWaiting ? '知识卡加载中…' : (cardContentMissing ? '本课考点暂未取到' : '本课考点整理中') }}</text>
+                    <button v-if="cardContentMissing && !cardContentWaiting" class="card-retry-btn" @tap="retryCardContent">重试</button>
                   </view>
                 </view>
               </view>
@@ -110,24 +112,12 @@
           </view>
         </view>
 
-        <view v-else-if="cardsLoading" class="knowledge-card-display">
-          <!-- 卡片按需加载：骨架占位，避免弹窗先空后填 -->
-          <view class="knowledge-card-paper card-skeleton">
-            <view class="skeleton-line skeleton-title"></view>
-            <view class="skeleton-line skeleton-short"></view>
-            <view class="skeleton-line"></view>
-            <view class="skeleton-line"></view>
-            <view class="skeleton-line skeleton-short"></view>
-            <text class="skeleton-hint">知识卡片加载中…</text>
-          </view>
-        </view>
-
         <view v-else class="knowledge-card-display">
-          <!-- 离线/坏数据或本课无卡：明确文案兜底，不留空框 -->
+          <!-- 本课没有对应卡：只说明没有，不引导额外操作 -->
           <view class="knowledge-card-paper card-unavailable">
-            <text class="card-unavailable-icon">{{ cardsLoadFailed ? '📡' : '📭' }}</text>
-            <text class="card-unavailable-text">{{ cardsLoadFailed ? '知识卡片暂不可用' : '本课暂无知识卡片' }}</text>
-            <text class="card-unavailable-hint">{{ cardsLoadFailed ? '网络恢复后可回到本课重看' : '通关收录后可在此查看' }}</text>
+            <text class="card-unavailable-icon">📭</text>
+            <text class="card-unavailable-text">本课暂无知识卡片</text>
+            <text class="card-unavailable-hint">通关收录后可在此查看</text>
           </view>
         </view>
 
@@ -147,6 +137,29 @@
 
     <!-- 普通结算页面 -->
     <view v-if="!showBossReward || cardViewed" class="result-content">
+      <!-- 限时小卷：一屏给分数、正确率、用时、未答与最薄弱课 -->
+      <template v-if="isExam">
+        <view class="score-card exam-score-card">
+          <text class="score-title">限时小卷</text>
+          <text class="score-value" :class="{ 'score-low': examScore < 60 }">{{ examScore }}</text>
+          <text class="score-full-mark">满分 100</text>
+          <view class="score-detail">
+            <text>正确率 {{ safeCorrectCount }}/{{ examTotal }}（{{ accuracy }}%）</text>
+            <text>用时 {{ examTimeUsedText }} / 10:00</text>
+            <text>未答 {{ examUnanswered }}</text>
+          </view>
+        </view>
+
+        <view v-if="examWeakLessons.length" class="exam-weak-card">
+          <text class="exam-weak-title">最薄弱</text>
+          <view v-for="item in examWeakLessons" :key="item.key" class="exam-weak-row">
+            <text class="exam-weak-name">{{ formatExamLesson(item.key) }}</text>
+            <text class="exam-weak-score">{{ item.correct }}/{{ item.attempts }}</text>
+          </view>
+        </view>
+      </template>
+
+      <template v-if="!isExam">
       <!-- 得分卡片：关卡星级并入蓝底卡，不再单开一张「关卡结算」 -->
       <view class="score-card">
         <text class="score-title">本次得分</text>
@@ -231,6 +244,7 @@
         <text class="story-close-label">📖 本课收束 · {{ chapter }}</text>
         <text class="story-close-text">{{ storyCloseText }}</text>
       </view>
+      </template>
 
       <!-- 每题回顾 -->
       <view class="review-section">
@@ -266,7 +280,7 @@
       </view>
 
       <!-- 成就解锁：默认收起，避免长列表把主操作压下首屏 -->
-      <view v-if="newAchievements.length > 0" class="achievement-section">
+      <view v-if="!isExam && newAchievements.length > 0" class="achievement-section">
         <view class="achievement-title" @tap="showAchievements = !showAchievements">
           <text class="achievement-title-text">🏆 解锁新成就</text>
           <text class="achievement-count">{{ newAchievements.length }}</text>
@@ -293,7 +307,7 @@
       </view>
 
       <!-- 本课知识卡：答完顺路翻卡，不再只在个人页深处 -->
-      <view v-if="currentCard && gameMode !== 'daily' && gameMode !== 'wrong'" class="card-entry" @tap="openChapterCard">
+      <view v-if="!isExam && currentCard && gameMode !== 'daily' && gameMode !== 'wrong'" class="card-entry" @tap="openChapterCard">
         <text class="card-entry-icon">📖</text>
         <view class="card-entry-main">
           <text class="card-entry-title">查看本课知识卡</text>
@@ -307,13 +321,13 @@
       <!-- 主操作吸底：不随回顾/成就内容下沉；次级操作留在页末 -->
       <view class="action-primary-bar">
         <button class="btn-primary" @tap="onPrimaryAction">
-          {{ gameMode === 'level' ? (isLevelPassed ? '继续闯关' : '再来一次') : (gameMode === 'challenge' ? '再挑战一次' : (gameMode === 'daily' ? '返回首页' : '再玩一次')) }}
+          {{ isExam ? '再来一卷' : (gameMode === 'level' ? (isLevelPassed ? '继续闯关' : '再来一次') : (gameMode === 'challenge' ? '再挑战一次' : (gameMode === 'daily' ? '返回首页' : '再玩一次'))) }}
         </button>
       </view>
 
       <!-- 次级操作 -->
       <view class="action-buttons">
-        <button v-if="store.wrongQuestions.length > 0" class="btn-default" @tap="reviewWrong">
+        <button v-if="!isExam && store.wrongQuestions.length > 0" class="btn-default" @tap="reviewWrong">
           错题重练
         </button>
         <button
@@ -323,7 +337,7 @@
         >
           返回地图
         </button>
-        <button class="btn-default" @tap="goHome">
+        <button v-if="!isExam" class="btn-default" @tap="goHome">
           返回首页
         </button>
       </view>
@@ -342,7 +356,7 @@
 </template>
 
 <script setup>
-import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
@@ -355,10 +369,11 @@ import { prefetchNextLevelBook, getConfigVolume } from '../quizKit/quizPrefetch'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
-import { getKnowledgeCard, loadKnowledgeCards } from '../../utils/knowledgeCards'
 import { unlockCardsFromProgress, buildCardUnlockState } from '../../utils/cardUnlock'
-import { buildCardContent } from '../../utils/cardContent'
+import { buildCardContent, loadCardContent, cardContentVersion, isCardContentReady } from '../../utils/cardContent'
 import { buildChapterTag } from '../../utils/levelUtils'
+import { buildExamWeakLessons, formatExamTime } from '../../utils/examPaper'
+import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
 import { getCardIcon } from '../../utils/cardIcons'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
@@ -427,13 +442,45 @@ const urlCorrectCount = ref(null)
 const urlTotalQuestions = ref(null)
 const urlScore = ref(null)
 const urlChallengeStars = ref(null)
+// 限时小卷：用时、未答数、组卷范围（再来一卷沿用）
+const examTimeUsed = ref(0)
+const examUnanswered = ref(0)
+const examScope = ref('volume')
 const volumeTitleInfo = ref(null)
 const storyCloseText = ref('')
 const storyCloseLoading = ref(false)
-const cardsLoading = ref(true)
-const cardsLoadFailed = ref(false)
+// 知识卡正文：未就绪时弹窗最多等 600ms，超时按空态出，可在卡内重试
+const cardContentWaiting = ref(false)
+const cardContentMissing = ref(false)
+const CARD_READY_WAIT_MS = 600
 
 const answerRecords = computed(() => store.answers || [])
+
+// ==================== 限时小卷 ====================
+const isExam = computed(() => gameMode.value === 'exam')
+const examTotal = computed(() => (
+  typeof urlTotalQuestions.value === 'number' && !isNaN(urlTotalQuestions.value)
+    ? urlTotalQuestions.value
+    : answerRecords.value.length + examUnanswered.value
+))
+const examScore = computed(() => {
+  const raw = (typeof urlScore.value === 'number' && !isNaN(urlScore.value))
+    ? urlScore.value
+    : safeCorrectCount.value * 5
+  return Math.max(0, Math.min(100, raw))
+})
+const examTimeUsedText = computed(() => formatExamTime(examTimeUsed.value))
+// 薄弱课只统计本卷答题数 ≥2 的课，按本卷正确率升序取前 3
+const examWeakLessons = computed(() => (isExam.value ? buildExamWeakLessons(answerRecords.value, 3) : []))
+const formatExamLesson = (key) => {
+  const parts = String(key || '').split(':')
+  const subjectId = parts[0] || subject.value
+  const chapterNum = Number(parts[2]) || 0
+  const meta = ATLAS_SUBJECTS.find(item => item.id === subjectId)
+  const tag = buildChapterTag(chapterNum, subjectId)
+  const name = (meta && meta.names && meta.names[tag]) || ''
+  return tag + (name ? ' ' + name : '')
+}
 
 // 安全获取正确数：优先使用 URL 参数，回退到 store；一律截断到总题数，避免超量值线性抬高经验
 const safeCorrectCount = computed(() => {
@@ -503,6 +550,8 @@ const showBossReward = computed(() => isBossLevel.value && isLevelPassed.value)
 const knowledgeCard = computed(() => {
   const card = currentCard.value
   if (!card) return null
+  // 依赖分片加载版本：异步内容到位后自动补齐
+  cardContentVersion.value
   // 卡面正文优先取知识卡数据文件；文件未就位时不编内容，留空走空态
   const content = buildCardContent(card, store.wrongQuestions)
   if (content.hasFile) {
@@ -514,9 +563,7 @@ const knowledgeCard = computed(() => {
       source: 'card'
     }
   }
-  // 数据文件缺该课时回落既有卡片文案（历史课已有内容），避免空卡
-  const legacy = chapter.value ? getKnowledgeCard(chapter.value) : null
-  if (legacy) return { ...legacy, source: 'legacy' }
+  // 只有新分片一个内容源：未就位时留空，由弹窗给空态与重试
   return {
     title: card.name,
     period: `${card.volumeName} · ${card.chapterTag}`,
@@ -537,6 +584,11 @@ const currentCard = computed(() => {
   const volumeKey = getConfigVolume(subject.value, volume.value)
   return (volumeKey && matched.find(c => c.volume === volumeKey)) || matched[0]
 })
+
+// 结果页知识卡：按学科懒取正文，失败保持空态
+watch(currentCard, (card) => {
+  if (card) loadCardContent(card.subject)
+}, { immediate: true })
 
 // 答完一课顺路翻卡：直接打开本课卡面，图鉴页再按 subject/volume/chapter 定位
 const openChapterCard = () => {
@@ -727,14 +779,6 @@ const loadStoryClose = async () => {
 
 onMounted(loadStoryClose)
 
-// 知识卡片按需拉取：数据未到位时用骨架占位，失败则显示不可用文案，不留空框
-onMounted(() => {
-  loadKnowledgeCards().then((okFlag) => {
-    cardsLoadFailed.value = !okFlag
-    cardsLoading.value = false
-  })
-})
-
 // 结算页出现即预取下一关所属册：玩家点「继续闯关」时目标册已在内存里
 let nextBookPrefetch = null
 onMounted(() => {
@@ -781,6 +825,13 @@ onLoad((options) => {
   if (!isNaN(parsedScore)) urlScore.value = parsedScore
   const parsedChallengeStars = parseInt(options?.stars)
   if (!isNaN(parsedChallengeStars)) urlChallengeStars.value = parsedChallengeStars
+  if (gameMode.value === 'exam') {
+    const parsedTimeUsed = parseInt(options?.timeUsed)
+    const parsedUnanswered = parseInt(options?.unanswered)
+    if (!isNaN(parsedTimeUsed)) examTimeUsed.value = parsedTimeUsed
+    if (!isNaN(parsedUnanswered)) examUnanswered.value = parsedUnanswered
+    examScope.value = options?.scope === 'subject' ? 'subject' : 'volume'
+  }
 
   console.log('[Result] Page params:', { mode: gameMode.value, levelId: levelId.value, chapter: chapter.value, isBoss: isBossLevel.value })
   console.log('[Result] Knowledge card:', knowledgeCard.value)
@@ -798,7 +849,8 @@ onLoad((options) => {
 
   // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；
   // 错题重练同样发奖：经验全额、金币按重打 20%，但不加伙伴被动、不重复累加统计
-  if (store.answers.length > 0) {
+  // 限时小卷不发奖、不计成就，只留成绩与逐题回看
+  if (store.answers.length > 0 && gameMode.value !== 'exam') {
     const isChallenge = gameMode.value === 'challenge'
     const isWrongRetry = gameMode.value === 'wrong'
     // 中途退出已先发过的部分从本局应得里扣掉，避免同一批题目发两次
@@ -877,7 +929,7 @@ onLoad((options) => {
   }
 
   // 触发庆祝动画：三星或正确率 >= 90%（错题重练与挑战关不触发）
-  if (gameMode.value !== 'wrong' && gameMode.value !== 'challenge' && (levelStars.value >= 3 || accuracy.value >= 90)) {
+  if (gameMode.value !== 'wrong' && gameMode.value !== 'challenge' && gameMode.value !== 'exam' && (levelStars.value >= 3 || accuracy.value >= 90)) {
     showCelebration.value = true
     setTimeout(() => { showCelebration.value = false }, 1200)
   }
@@ -954,9 +1006,34 @@ const checkNewAchievements = () => {
 // 注意：成就检查仅在结果页触发。如果用户中途退出（不进入结果页），
 // 成就会在下次进入结果页时触发（因为成就基于累计数据），所以实际上不会丢失。
 
-// 显示知识卡片
-const showKnowledgeCard = () => {
+// 打开知识卡：正文未就绪时最多等 600ms，避免先出旧内容/空壳再跳变
+const showKnowledgeCard = async () => {
+  const card = currentCard.value
+  cardContentMissing.value = false
+  if (card && !isCardContentReady(card.subject)) {
+    cardContentWaiting.value = true
+    await Promise.race([
+      loadCardContent(card.subject),
+      new Promise((resolve) => setTimeout(resolve, CARD_READY_WAIT_MS))
+    ])
+    cardContentWaiting.value = false
+    cardContentMissing.value = !isCardContentReady(card.subject)
+  }
   showCardModal.value = true
+}
+
+// 卡内重试：用户主动点击，给足加载时间，仍失败则保持空态
+const retryCardContent = async () => {
+  const card = currentCard.value
+  if (!card) return
+  cardContentMissing.value = false
+  cardContentWaiting.value = true
+  await Promise.race([
+    loadCardContent(card.subject),
+    new Promise((resolve) => setTimeout(resolve, 6000))
+  ])
+  cardContentWaiting.value = false
+  cardContentMissing.value = !isCardContentReady(card.subject)
 }
 
 // 关闭卡片弹窗
@@ -1039,6 +1116,16 @@ const retryLevel = () => {
 }
 
 const onPrimaryAction = () => {
+  // 小卷再来一卷：旧卷已在交卷时清快照，这里按同范围重新组卷
+  if (gameMode.value === 'exam') {
+    const params = ['mode=exam', 'subject=' + subject.value, 'scope=' + examScope.value]
+    if (volume.value) params.push('volume=' + volume.value)
+    uni.redirectTo({
+      url: '/packageQuiz/game/game?' + params.join('&'),
+      fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
+    })
+    return
+  }
   // 每日一题当天只能完成一次，结算后直接回首页，不再进入「再玩一次」
   if (gameMode.value === 'daily') {
     goHome()
@@ -1485,6 +1572,20 @@ const goHome = () => {
   border-radius: $rr-16;
   font-size: $fsr-28;
   color: $c-gray-500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spr-16;
+}
+.card-retry-btn {
+  min-height: 36px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: $c-brand;
+  color: #fff;
+  font-size: 13px;
+  line-height: 36px;
 }
 
 /* 知识总结 */
@@ -1559,6 +1660,17 @@ const goHome = () => {
 .score-value { font-size: 64px; font-weight: bold; line-height: 1.06; display: block; }
 .score-detail { display: flex; justify-content: center; gap: $sp-8; font-size: $fs-12; color: rgba(255, 255, 255, 0.86); }
 .combo-info { margin-top: 6px; font-size: $fs-12; color: #FFD166; display: block; }
+/* 限时小卷：分数 + 满分 + 用时/未答，一屏内看完 */
+.score-full-mark { display: block; font-size: $fs-12; color: rgba(255, 255, 255, 0.7); margin-top: 2px; }
+.score-value.score-low { color: #FFD166; }
+.exam-weak-card {
+  background: $c-white; border-radius: $r-16; padding: 14px $sp-16;
+  margin-bottom: $sp-16; box-shadow: $shadow-card;
+}
+.exam-weak-title { display: block; font-size: $fs-14; font-weight: 600; color: $c-gray-900; margin-bottom: 6px; }
+.exam-weak-row { display: flex; align-items: center; justify-content: space-between; gap: $sp-8; padding: 6px 0; font-size: $fs-14; }
+.exam-weak-name { color: $c-gray-600; }
+.exam-weak-score { color: $c-error-text; font-weight: 600; }
 
 .reward-section { background: $c-white; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
 .reward-title { font-size: $fs-18; font-weight: bold; color: $c-gray-900; margin-bottom: $sp-16; display: block; text-align: center; }
@@ -1756,6 +1868,23 @@ const goHome = () => {
 .star-3 { top: 30%; left: 80%; animation-delay: 140ms; }
 .star-4 { top: 50%; left: 20%; animation-delay: 210ms; }
 .star-5 { top: 40%; left: 70%; animation-delay: 280ms; }
+
+/* 结算礼花：顶部居中，只在庆祝层出现，随层一起消失 */
+.settle-confetti {
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  width: 320px;
+  height: 120px;
+  pointer-events: none;
+  animation: confetti-in 900ms ease-out forwards;
+}
+
+@keyframes confetti-in {
+  0% { opacity: 0; transform: translate(-50%, -10px) scale(0.92); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 8px) scale(1); }
+}
 
 @keyframes starFly {
   0% { transform: scale(0) rotate(0deg); opacity: 1; }

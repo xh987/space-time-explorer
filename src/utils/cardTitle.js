@@ -1,0 +1,179 @@
+/**
+ * 知识卡套与收藏称号（纯函数，不读存档、不发奖励）。
+ *
+ * 一套 = 一册全部课卡：25 册套 + 5 学科套 = 30 枚称号。
+ * 判定只读 companionCards.owned（subject:volume:chapter），
+ * 老存档按现有卡实时补显示，不新增解锁字段、不补发金币。
+ */
+import { ATLAS_SUBJECTS } from './knowledgeAtlas'
+
+// 学科主色/浅底：25 册套共用这 5 组，不为每册单写皮肤
+export const CARD_SET_SKINS = {
+  history: { accent: '#8B4513', tint: '#F8EFE6' },
+  geography: { accent: '#1E88E5', tint: '#EAF3FD' },
+  morality: { accent: '#2E7D32', tint: '#EAF4EA' },
+  biology: { accent: '#00897B', tint: '#E6F5F2' },
+  chemistry: { accent: '#C62828', tint: '#FBECEC' }
+}
+
+const SUBJECT_TITLE_SUFFIX = '藏书家'
+const VOLUME_TITLE_SUFFIX = '藏家'
+
+function buildTitles() {
+  const titles = []
+  ATLAS_SUBJECTS.forEach((subject) => {
+    const skin = CARD_SET_SKINS[subject.id] || CARD_SET_SKINS.history
+    titles.push({
+      id: `set:${subject.id}`,
+      kind: 'subject',
+      subject: subject.id,
+      subjectName: subject.name,
+      volume: '',
+      name: `${subject.name} ${SUBJECT_TITLE_SUFFIX}`,
+      short: subject.name,
+      icon: subject.icon,
+      accent: skin.accent,
+      tint: skin.tint
+    })
+    subject.volumes.forEach((volume) => {
+      const total = (subject.chapters[volume.key] || []).length
+      if (!total) return
+      titles.push({
+        id: `set:${subject.id}:${volume.key}`,
+        kind: 'volume',
+        subject: subject.id,
+        subjectName: subject.name,
+        volume: volume.key,
+        volumeName: volume.name,
+        name: `${subject.name}·${volume.shortName} ${VOLUME_TITLE_SUFFIX}`,
+        short: `${subject.name}·${volume.shortName}`,
+        icon: volume.icon || subject.icon,
+        accent: skin.accent,
+        tint: skin.tint
+      })
+    })
+  })
+  return titles
+}
+
+const CARD_TITLES = buildTitles()
+const CARD_TITLE_MAP = new Map(CARD_TITLES.map((item) => [item.id, item]))
+
+export const CARD_TITLE_TOTAL = CARD_TITLES.length
+
+export function listCardTitles() {
+  return CARD_TITLES.slice()
+}
+
+export function getCardTitle(id) {
+  return CARD_TITLE_MAP.get(id) || null
+}
+
+/**
+ * 套卡状态：按「学科:册」给出 owned/total、是否集齐、还差几张。
+ * groups 供图鉴册头与课格套框使用，bySubject 供称号半屏分组。
+ */
+export function buildCardTitleState(owned) {
+  const ownedSet = new Set(Array.isArray(owned) ? owned.filter((id) => typeof id === 'string') : [])
+  const groups = {}
+  const bySubject = []
+
+  ATLAS_SUBJECTS.forEach((subject) => {
+    const skin = CARD_SET_SKINS[subject.id] || CARD_SET_SKINS.history
+    const title = getCardTitle(`set:${subject.id}`)
+    const volumes = []
+    let subjectOwned = 0
+    let subjectTotal = 0
+    let allComplete = true
+
+    subject.volumes.forEach((volume) => {
+      const chapters = subject.chapters[volume.key] || []
+      if (!chapters.length) return
+      let ownedCount = 0
+      chapters.forEach((num) => {
+        if (ownedSet.has(`${subject.id}:${volume.key}:${num}`)) ownedCount++
+      })
+      const total = chapters.length
+      const complete = ownedCount >= total
+      const group = {
+        key: `${subject.id}:${volume.key}`,
+        subject: subject.id,
+        subjectName: subject.name,
+        volume: volume.key,
+        volumeName: volume.name,
+        short: `${subject.name}·${volume.shortName}`,
+        total,
+        owned: ownedCount,
+        remaining: Math.max(0, total - ownedCount),
+        complete,
+        accent: skin.accent,
+        tint: skin.tint,
+        titleId: `set:${subject.id}:${volume.key}`
+      }
+      groups[group.key] = group
+      volumes.push(group)
+      subjectOwned += ownedCount
+      subjectTotal += total
+      if (!complete) allComplete = false
+    })
+
+    bySubject.push({
+      subject: subject.id,
+      subjectName: subject.name,
+      icon: subject.icon,
+      accent: skin.accent,
+      title: {
+        ...(title || {}),
+        total: subjectTotal,
+        owned: subjectOwned,
+        remaining: Math.max(0, subjectTotal - subjectOwned),
+        complete: subjectTotal > 0 && allComplete
+      },
+      volumes
+    })
+  })
+
+  const titles = []
+  const titlesById = {}
+  bySubject.forEach((row) => {
+    titles.push(row.title)
+    titlesById[row.title.id] = row.title
+    row.volumes.forEach((volume) => {
+      const base = getCardTitle(volume.titleId)
+      if (!base) return
+      const title = {
+        ...base,
+        total: volume.total,
+        owned: volume.owned,
+        remaining: volume.remaining,
+        complete: volume.complete
+      }
+      titles.push(title)
+      titlesById[title.id] = title
+    })
+  })
+
+  return {
+    groups,
+    bySubject,
+    titles,
+    titlesById,
+    totalTitles: CARD_TITLE_TOTAL,
+    unlockedTitles: bySubject.reduce(
+      (sum, item) => sum + (item.title.complete ? 1 : 0) + item.volumes.filter((v) => v.complete).length,
+      0
+    )
+  }
+}
+
+export function isCardTitleUnlocked(id, owned) {
+  const title = getCardTitle(id)
+  if (!title) return false
+  const state = buildCardTitleState(owned)
+  if (title.kind === 'subject') {
+    const row = state.bySubject.find((item) => item.subject === title.subject)
+    return !!(row && row.title.complete)
+  }
+  const group = state.groups[`${title.subject}:${title.volume}`]
+  return !!(group && group.complete)
+}
