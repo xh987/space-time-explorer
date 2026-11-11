@@ -4,6 +4,7 @@
  */
 
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
+import { buildChapterTag } from './levelUtils'
 import {
   DEFAULT_COMPANION,
   normalizeCompanionMood,
@@ -31,9 +32,6 @@ export const GUARANTEE_PAID = 3
 export const DECAY_PER_DAY = 20
 export const DECAY_MAX_DAYS = 5
 export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350]
-
-// 知识卡成套奖励：每组集齐一次性 100 金币，25 组上限 2500，低于装扮 120 的最低档
-export const CARD_SET_REWARD_COINS = 100
 
 export const OUTFIT_GROUPS = [
   { key: 'history:upper', outfitId: 'outfit-1', name: '学士装扮', short: '历史·七上', weight: 15, price: 120 },
@@ -219,13 +217,16 @@ export function getCardPool() {
     subject.volumes.forEach((volume) => {
       const chapters = subject.chapters[volume.key] || []
       chapters.forEach((chapter) => {
-        const name = (subject.names && subject.names[`第${chapter}课`]) || `第${chapter}课`
+        // 生物/化学的名称键是「第N节」，统一走 buildChapterTag，避免 49 张卡名 fallback 成「第N课」
+        const chapterTag = buildChapterTag(chapter, subject.id)
+        const name = (subject.names && subject.names[chapterTag]) || chapterTag
         pool.push({
           id: `${subject.id}:${volume.key}:${chapter}`,
           subject: subject.id,
           subjectName: subject.name,
           volume: volume.key,
-          volumeName: volume.shortName,
+          volumeName: volume.name,
+          volumeShort: volume.shortName,
           group: `${subject.id}:${volume.key}`,
           chapter,
           name
@@ -344,25 +345,7 @@ function seedCardSets(u) {
   return added
 }
 
-// 集齐发奖：只给「当前已集齐且未领」的组发一次，组键写入 claimed 后不再重复
-function grantCardSetRewards(u) {
-  const status = getCardSetStatus(u)
-  const claimed = new Set(u.companionCardSets.claimed)
-  const groups = []
-  status.groups.forEach((g) => {
-    if (!g.complete || claimed.has(g.key)) return
-    claimed.add(g.key)
-    groups.push({ key: g.key, short: g.short, name: g.name, coins: CARD_SET_REWARD_COINS })
-  })
-  if (!groups.length) return { groups, coins: 0 }
-  const coins = groups.length * CARD_SET_REWARD_COINS
-  u.companionCardSets.claimed = Array.from(claimed).sort()
-  u.companionCardSets.seeded = true
-  u.coins = (Number(u.coins) || 0) + coins
-  return { groups, coins }
-}
-
-// 只补记录不发奖：老存档首次补卡后把已集齐组标记为已领，避免之后反向补发
+// 集齐只记录 claimed，不再发放金币；老存档首次进入只补记录
 function markCardSetsClaimed(u) {
   const completed = getCardSetStatus(u).groups.filter((g) => g.complete).map((g) => g.key)
   const claimed = new Set(u.companionCardSets.claimed)
@@ -372,10 +355,9 @@ function markCardSetsClaimed(u) {
 }
 
 /**
- * 答题解锁知识卡：只追加未拥有的卡，不扣金币；已拥有的卡保持原样。
- * grantSets=false 用于老存档首次补卡：只补记录，不补发成套金币。
+ * 答题解锁知识卡：只追加未拥有的卡，不扣金币。
  */
-export function unlockKnowledgeCards(user, cardIds, grantSets = true) {
+export function unlockKnowledgeCards(user, cardIds) {
   const u = normalizeCompanionFields(user)
   seedCardSets(u)
   const owned = u.companionCards.owned.slice()
@@ -391,37 +373,30 @@ export function unlockKnowledgeCards(user, cardIds, grantSets = true) {
   if (!added.length) {
     return {
       data: u,
-      result: { ok: true, count: 0, added: [], newlyUnlockedOutfits: [], setReward: { groups: [], coins: 0 } }
+      result: { ok: true, count: 0, added: [], newlyUnlockedOutfits: [] }
     }
   }
   const beforeUnlocked = unlockedOutfits(u)
   u.companionCards.owned = owned
   const newlyUnlockedOutfits = unlockedOutfits(u).filter((id) => !beforeUnlocked.includes(id))
-  let setReward = { groups: [], coins: 0 }
-  if (grantSets) {
-    setReward = grantCardSetRewards(u)
-  } else {
-    markCardSetsClaimed(u)
-  }
-  return { data: u, result: { ok: true, count: added.length, added, newlyUnlockedOutfits, setReward } }
+  markCardSetsClaimed(u)
+  return { data: u, result: { ok: true, count: added.length, added, newlyUnlockedOutfits } }
 }
 
 /**
- * 成套结算入口：先补种子记录（老存档不补发），再把未领的已集齐组一次性发奖。
- * 页面 onShow 与出游/解锁事务都会走这里，claimed 保证只发一次。
+ * 成套结算入口：只补记录，不发奖。
+ * 页面 onShow 与出游/解锁事务都会走这里，claimed 保证只写一次。
  */
 export function settleCardSetRewards(user) {
   const u = normalizeCompanionFields(user)
   const seededGroups = seedCardSets(u)
-  const reward = grantCardSetRewards(u)
+  markCardSetsClaimed(u)
   return {
     data: u,
     result: {
       ok: true,
       seeded: seededGroups.length,
-      seededGroups,
-      groups: reward.groups,
-      coins: reward.coins
+      seededGroups
     }
   }
 }
@@ -638,7 +613,6 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   u.companionMood.value = clamp(u.companionMood.value + moodGain, 0, 100)
   addExp(u, expGain)
 
-  const setReward = grantCardSetRewards(u)
   u.companionExpedition.seq = (Number(u.companionExpedition.seq) || 0) + 1
   u.companionExpedition.last = {
     id: card ? card.id : '',
@@ -659,7 +633,6 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       guaranteed,
       pity: u.companionExpedition.pity,
       outfitUnlocked,
-      setReward,
       coins: coinsGain,
       mood: moodGain,
       exp: expGain

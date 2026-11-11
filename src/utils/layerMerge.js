@@ -16,7 +16,7 @@
  */
 
 import { normalizeSprintBest, mergeSprintBestLayers } from './sprintQuiz'
-import { listCompletedCardGroups } from './knowledgeAtlas'
+import { ATLAS_SUBJECTS, listCompletedCardGroups } from './knowledgeAtlas'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -56,12 +56,26 @@ export const DEFAULT_COMPANION = {
   companionLevel: 1,
   companionExp: 0,
   companionCards: { owned: [], dup: {} },
-  // 知识卡成套奖励：claimed 记录已发奖的组键，seeded 表示老存档已完成反推，只发一次
+  // 知识卡成套记录：claimed 记录已集齐的组键（不再发金币），seeded 表示老存档已完成反推
   companionCardSets: { claimed: [], seeded: false },
   companionOutfits: { owned: [], wearing: '', wearingCharacter: '' },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
-  companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' }
+  companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' },
+  // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只记阅读，掌握状态另行推导
+  cardReview: {}
 }
+
+// 卡池 id 白名单（与 getCardPool 同口径），未知 id 在归一化与合并时丢弃
+const CARD_ID_SET = new Set()
+ATLAS_SUBJECTS.forEach((subject) => {
+  subject.volumes.forEach((volume) => {
+    (subject.chapters[volume.key] || []).forEach((chapter) => {
+      CARD_ID_SET.add(`${subject.id}:${volume.key}:${chapter}`)
+    })
+  })
+})
+
+const CARD_REVIEW_LIMIT = 296
 
 // ==================== 基础工具 ====================
 
@@ -366,6 +380,24 @@ export function normalizeCompanionPassive(value) {
   }
 }
 
+// 知识卡复习记录：白名单过滤 + 夹紧 + 按最近阅读保留 296 条
+export function normalizeCardReview(value) {
+  const src = toObject(value)
+  const out = {}
+  for (const id of Object.keys(src)) {
+    if (!CARD_ID_SET.has(id)) continue
+    const item = toObject(src[id])
+    const views = clampInt(item.views, 0, 999, 0)
+    const lastAt = Math.max(0, toNum(item.lastAt, 0))
+    if (!views && !lastAt) continue
+    out[id] = { views, lastAt }
+  }
+  const trimmed = Object.entries(out)
+    .sort((a, b) => b[1].lastAt - a[1].lastAt)
+    .slice(0, CARD_REVIEW_LIMIT)
+  return Object.fromEntries(trimmed)
+}
+
 export function normalizeLayerPayload(layer, payload) {
   const data = toObject(payload)
   if (layer === 'game') {
@@ -397,6 +429,7 @@ export function normalizeLayerPayload(layer, payload) {
     data.companionOutfits = normalizeCompanionOutfits(data.companionOutfits)
     data.companionExpedition = normalizeCompanionExpedition(data.companionExpedition)
     data.companionPassive = normalizeCompanionPassive(data.companionPassive)
+    data.cardReview = normalizeCardReview(data.cardReview)
   }
   return data
 }
@@ -652,9 +685,8 @@ function mergeCompanionCards(base, local, remote) {
 }
 
 /**
- * 成套奖励记录三方合并：claimed 取并集，seeded 任一为 true 即 true。
- * 任一端尚未 seed（老存档首次同步）时，按合并后的 owned 反推已集齐组并直接标为已领，
- * 避免升级后把历史收藏当作新集齐重复发金币。
+ * 成套记录三方合并：claimed 取并集，seeded 任一为 true 即 true。
+ * 任一端尚未 seed（老存档首次同步）时，按合并后的 owned 反推已集齐组并直接标为已领。
  */
 function mergeCompanionCardSets(base, local, remote, mergedOwned) {
   const b = normalizeCompanionCardSets(base)
@@ -735,6 +767,28 @@ function mergeCompanionPassive(base, local, remote) {
   }
 }
 
+function mergeCardReview(base, local, remote) {
+  const b = normalizeCardReview(base)
+  const l = normalizeCardReview(local)
+  const r = normalizeCardReview(remote)
+  const ids = new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])
+  const out = {}
+  ids.forEach((id) => {
+    if (!CARD_ID_SET.has(id)) return
+    const bv = b[id] || {}
+    const lv = l[id] || {}
+    const rv = r[id] || {}
+    const views = counter(bv.views, lv.views, rv.views)
+    const lastAt = maxNum(bv.lastAt, lv.lastAt, rv.lastAt)
+    if (!views && !lastAt) return
+    out[id] = { views: clampInt(views, 0, 999, 0), lastAt }
+  })
+  const trimmed = Object.entries(out)
+    .sort((a, b2) => b2[1].lastAt - a[1].lastAt)
+    .slice(0, CARD_REVIEW_LIMIT)
+  return Object.fromEntries(trimmed)
+}
+
 function mergeUser(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
@@ -775,7 +829,8 @@ function mergeUser(base, local, remote) {
     ),
     companionOutfits: mergeCompanionOutfits(b.companionOutfits, l.companionOutfits, r.companionOutfits),
     companionExpedition: mergeCompanionExpedition(b.companionExpedition, l.companionExpedition, r.companionExpedition),
-    companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive)
+    companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive),
+    cardReview: mergeCardReview(b.cardReview, l.cardReview, r.cardReview)
   }
 }
 

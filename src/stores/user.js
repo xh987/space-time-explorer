@@ -6,6 +6,7 @@
 import { defineStore } from 'pinia'
 import { dataManager, transactLayer, STORAGE_KEYS } from '../utils/dataManager'
 import { getLocalDateKey } from '../utils/dailyQuiz'
+import { normalizeCardReview } from '../utils/layerMerge'
 import {
   pickCompanionFields,
   normalizeCompanionFields,
@@ -62,7 +63,10 @@ export const useUserStore = defineStore('user', {
       activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
 
       // 学习伙伴：7 个字段，老存档由 layerMerge 默认值兜底
-      ...pickCompanionFields(saved)
+      ...pickCompanionFields(saved),
+
+      // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只在翻看卡面时累加
+      cardReview: normalizeCardReview(saved.cardReview)
     }
   },
 
@@ -288,16 +292,28 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 答题解锁知识卡：只追加未拥有的卡，不扣金币；grantSets=false 时只补记录不发奖
-    unlockKnowledgeCards(cardIds, grantSets = true) {
-      const res = this._companionTx((payload) => unlockKnowledgeCardsState(payload, cardIds, grantSets))
-      return (res && res.result) || { ok: false, count: 0, added: [], newlyUnlockedOutfits: [], setReward: { groups: [], coins: 0 } }
+    // 答题解锁知识卡：只追加未拥有的卡，不扣金币
+    unlockKnowledgeCards(cardIds) {
+      const res = this._companionTx((payload) => unlockKnowledgeCardsState(payload, cardIds))
+      return (res && res.result) || { ok: false, count: 0, added: [], newlyUnlockedOutfits: [] }
     },
 
-    // 知识卡成套结算：老存档只补记录不补发，新集齐组一次性发 100 金币
+    // 知识卡成套记录：只补 claimed，不发金币
     settleCardSets() {
       const res = this._companionTx((payload) => settleCardSetRewardsState(payload))
       return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 记录一次卡面阅读：同一天同一张卡最多 +1，避免反复进出刷数
+    recordCardView(cardId) {
+      if (!cardId) return { ok: false, views: 0 }
+      const now = Date.now()
+      const prev = this.cardReview && this.cardReview[cardId] ? this.cardReview[cardId] : { views: 0, lastAt: 0 }
+      const sameDay = prev.lastAt > 0 && new Date(prev.lastAt).toDateString() === new Date(now).toDateString()
+      const views = sameDay ? prev.views : Math.min(999, (prev.views || 0) + 1)
+      this.cardReview = { ...this.cardReview, [cardId]: { views, lastAt: now } }
+      this.saveToStorage()
+      return { ok: true, views }
     },
 
     // 答题成长：每关 +5、每答对 +1，结果页结算一次
@@ -343,7 +359,8 @@ export const useUserStore = defineStore('user', {
         companionCardSets: this.companionCardSets,
         companionOutfits: this.companionOutfits,
         companionExpedition: this.companionExpedition,
-        companionPassive: this.companionPassive
+        companionPassive: this.companionPassive,
+        cardReview: this.cardReview
       })
     },
 

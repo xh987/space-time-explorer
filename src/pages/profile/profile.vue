@@ -722,14 +722,10 @@ onShow(() => {
   refreshBackupState()
   // 进入个人页即按本地日结算：跨天衰减与每日次数重置，入口卡显示的是当天状态
   captureSettle(userStore.settleCompanion(store.getTodayStr(), store.achievements.includes('combo_master')))
-  // 知识卡答题解锁：老存档首次只补卡不补发成套金币，之后按答题记录同步解锁
-  const cardSetSettle = userStore.settleCardSets()
+  // 知识卡答题解锁：只补卡与成套记录，不发金币
+  userStore.settleCardSets()
   const cardUnlock = unlockCardsFromProgress(store, userStore)
-  const setCoins = ((cardSetSettle && cardSetSettle.coins) || 0) +
-    ((cardUnlock && cardUnlock.setReward && cardUnlock.setReward.coins) || 0)
-  if (setCoins > 0) {
-    uni.showToast({ title: `知识卡集齐 +${setCoins} 金币`, icon: 'none' })
-  } else if (cardUnlock && cardUnlock.count > 0) {
+  if (cardUnlock && cardUnlock.count > 0) {
     uni.showToast({ title: `答题解锁 ${cardUnlock.count} 张知识卡`, icon: 'none' })
   }
 })
@@ -1046,8 +1042,6 @@ const doOuting = () => {
     title = `心情 +${result.mood}`
   }
   if (userStore.companionLevel > beforeLevel) title += ` · 升到 Lv.${userStore.companionLevel}`
-  const setCoins = (result.setReward && result.setReward.coins) || 0
-  if (setCoins > 0) title += ` · 集齐成套 +${setCoins} 金币`
   uni.showToast({ title, icon: 'none' })
 }
 

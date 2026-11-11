@@ -45,6 +45,13 @@
           <view class="progress-bar">
             <view class="progress-fill" :style="{ width: progressPercent + '%' }"></view>
           </view>
+          <!-- 本册知识图鉴：主循环内固定入口 -->
+          <view class="map-atlas-link" @tap="openVolumeAtlas">
+            <text class="map-atlas-icon">🎴</text>
+            <text class="map-atlas-text">本册知识图鉴</text>
+            <text class="map-atlas-sub">已收录 {{ volumeAtlasOwned }}/{{ volumeChapterCount }} 张</text>
+            <text class="map-atlas-arrow">›</text>
+          </view>
         </view>
       </view>
 
@@ -150,6 +157,8 @@
                   ></view>
                 </view>
                 <text class="challenge-count">{{ getChallengeCount(chapterTag) }}题</text>
+                <!-- 挑战全对：本课卡面换金色卡背（图鉴可见） -->
+                <text v-if="getChallengeStars(chapterTag) >= 3" class="challenge-gold">金卡背</text>
               </view>
 
               <!-- 章节进度 -->
@@ -205,6 +214,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { onLoad, onShow, onUnload } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import {
   loadQuestionsByVolume,
@@ -242,6 +252,21 @@ import {
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
+const userStore = useUserStore()
+
+// 本册知识图鉴：已收录张数按卡片 id 前缀统计
+const volumeAtlasOwned = computed(() => {
+  const owned = (userStore.companionCards && userStore.companionCards.owned) || []
+  const prefix = `${currentSubject.value}:${currentVolume.value}:`
+  return owned.filter(id => typeof id === 'string' && id.indexOf(prefix) === 0).length
+})
+const volumeChapterCount = computed(() => Math.round((totalLevels.value || 0) / 3))
+
+function openVolumeAtlas() {
+  uni.navigateTo({
+    url: `/packageQuiz/knowledge-atlas/knowledge-atlas?subject=${currentSubject.value}&volume=${currentVolume.value}`
+  })
+}
 
 // 难度分层玩法开关：关闭时页面与接入前完全一致（不显示难度档文案，挑战入口沿用旧门槛）
 const difficultyPlayOn = isDifficultyPlayEnabled()
@@ -910,6 +935,22 @@ onUnload(() => {
   transition: width $motion-slow ease;
 }
 
+/* 本册知识图鉴：主循环固定入口，进度卡内一行 */
+.map-atlas-link {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  margin-top: $sp-16;
+  padding: $sp-12 $sp-16;
+  border-radius: $r-12;
+  background: #FFF8E6;
+  border: 1px solid #F3D68A;
+}
+.map-atlas-icon { font-size: $fs-16; }
+.map-atlas-text { font-size: $fs-14; font-weight: bold; color: #7A4B00; }
+.map-atlas-sub { flex: 1; font-size: $fs-12; color: #9A6B12; }
+.map-atlas-arrow { font-size: $fs-16; color: #C08A2A; }
+
 /* 章节列表 */
 .unit-section {
   margin-bottom: $sp-24;
@@ -1103,6 +1144,16 @@ onUnload(() => {
 .challenge-count {
   font-size: $fs-12;
   color: $c-warning-text;
+}
+
+/* 挑战 3 星：卡面换金色卡背，挑战入口同步给出可见标记 */
+.challenge-gold {
+  padding: 1px 6px;
+  border-radius: $r-8;
+  font-size: $fs-12;
+  font-weight: bold;
+  color: #7A4B00;
+  background: linear-gradient(135deg, #FFE7A3 0%, #F5C64F 100%);
 }
 
 .level-node {

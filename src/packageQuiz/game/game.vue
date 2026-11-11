@@ -197,6 +197,11 @@
           <text class="explanation-title">📖 解析</text>
           <text class="explanation-content">{{ currentQuestion.explanation }}</text>
         </view>
+        <!-- 答错顺路复习：一次点击开本课卡，半屏不打断本局 -->
+        <view v-if="!isCorrect && cardSheetCard" class="card-lookup" @tap="openCardSheet">
+          <text class="card-lookup-text">📖 看本课知识卡</text>
+          <text class="card-lookup-hint">已定位到本课易错点 ›</text>
+        </view>
       </view>
 
       <!-- 底部固定操作区 -->
@@ -206,6 +211,65 @@
         </button>
         <view class="report-error-btn" @tap="reportQuestionError">
           <text class="report-error-text">报告此题有误</text>
+        </view>
+      </view>
+
+      <!-- 半屏知识卡：答错后原地复习，关闭即回到本题 -->
+      <view v-if="cardSheetOpen && cardSheetCard" class="card-sheet-overlay" @tap="closeCardSheet">
+        <view class="card-sheet" @tap.stop>
+          <view class="card-sheet-head">
+            <text class="card-sheet-title">{{ cardSheetCard.name }}</text>
+            <text class="card-sheet-period">{{ cardSheetCard.volumeName }} · {{ cardSheetCard.chapterTag }}</text>
+            <text class="card-sheet-badge">第 3 关 · BOSS</text>
+            <text class="card-sheet-close" @tap="closeCardSheet">✕</text>
+          </view>
+
+          <scroll-view class="card-sheet-body" scroll-y>
+            <!-- 未解锁：只显示课名和解锁条件，正文不外露 -->
+            <view v-if="!cardSheetCard.unlock.done" class="card-sheet-gate">
+              <text class="card-sheet-gate-icon">🔒</text>
+              <text class="card-sheet-gate-text">通过本课第 3 关后收录</text>
+              <text class="card-sheet-gate-progress">已通关 {{ cardSheetCard.unlock.current }}/3 关</text>
+            </view>
+            <template v-else>
+              <view class="card-sheet-section">
+                <text class="card-sheet-label">📌 核心考点</text>
+                <view v-if="cardSheetContent && cardSheetContent.points.length" class="card-sheet-points">
+                  <view v-for="(point, i) in cardSheetContent.points" :key="i" class="card-sheet-point">
+                    <text class="card-sheet-point-title">{{ point.title }}</text>
+                    <text v-if="point.detail" class="card-sheet-point-detail">{{ point.detail }}</text>
+                  </view>
+                </view>
+                <text v-else class="card-sheet-empty">本课考点整理中，稍后补齐</text>
+              </view>
+
+              <view class="card-sheet-section">
+                <text class="card-sheet-label">⚠️ 易错点</text>
+                <view v-if="cardSheetContent && cardSheetContent.pitfalls.length" class="card-sheet-pits">
+                  <view
+                    v-for="pit in cardSheetContent.pitfalls"
+                    :key="pit.id"
+                    class="card-sheet-pit"
+                    :class="{ 'is-current': currentQuestion && pit.id === currentQuestion.id }"
+                  >
+                    <text class="card-sheet-pit-q">{{ pit.question }}</text>
+                    <text v-if="pit.answerText" class="card-sheet-pit-a">正确答案：{{ pit.answerText }}</text>
+                  </view>
+                </view>
+                <text v-else class="card-sheet-empty">本课暂无未掌握错题</text>
+              </view>
+
+              <view v-if="cardSheetContent && cardSheetContent.tip" class="card-sheet-section">
+                <text class="card-sheet-label">💡 易错提示</text>
+                <text class="card-sheet-tip">{{ cardSheetContent.tip }}</text>
+              </view>
+            </template>
+          </scroll-view>
+
+          <view class="card-sheet-actions">
+            <button class="card-sheet-btn ghost" @tap="goFullAtlas">完整卡面</button>
+            <button class="card-sheet-btn" @tap="closeCardSheet">继续答题</button>
+          </view>
         </view>
       </view>
     </template>
@@ -220,7 +284,7 @@ import { buildChapterTag } from '../../utils/levelUtils'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
-import { getLoaderVolume } from '../quizKit/quizPrefetch'
+import { getLoaderVolume, getConfigVolume } from '../quizKit/quizPrefetch'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX } from '../../utils/dailyQuiz'
 import { buildScopedPools, getChapterVolume } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
@@ -241,6 +305,8 @@ import {
 } from '../../utils/challengeConfig'
 import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
 import { calcMidwayReward } from '../../utils/levelReward'
+import { buildCardUnlockState } from '../../utils/cardUnlock'
+import { buildCardContent } from '../../utils/cardContent'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
@@ -921,6 +987,45 @@ const chapter = ref('')
 const subject = ref('history')
 const volume = ref('')
 
+// ==================== 本课知识卡（答错原地复习） ====================
+const cardSheetOpen = ref(false)
+// 本课卡：按学科 + 课次标签定位；volume 可能是题库 key 或册配置 key，先归一
+const cardSheetCard = computed(() => {
+  if (!chapter.value) return null
+  const matched = buildCardUnlockState(store).cards
+    .filter(c => c.subject === subject.value && c.chapterTag === chapter.value)
+  if (!matched.length) return null
+  const volumeKey = getConfigVolume(subject.value, volume.value)
+  return (volumeKey && matched.find(c => c.volume === volumeKey)) || matched[0]
+})
+// 考点/易错点全部来自数据文件与个人错题，文件未到位时为空数组
+const cardSheetContent = computed(() => (cardSheetCard.value
+  ? buildCardContent(cardSheetCard.value, store.wrongQuestions)
+  : null))
+
+const openCardSheet = () => {
+  const card = cardSheetCard.value
+  if (!card) return
+  // 只有解锁后才记录阅读，未解锁翻看门控页不计次数
+  if (card.unlock.done) userStore.recordCardView(card.id)
+  cardSheetOpen.value = true
+}
+
+const closeCardSheet = () => {
+  cardSheetOpen.value = false
+}
+
+// 半屏不够看时再进完整图鉴；带 qid 让图鉴高亮当前错题
+const goFullAtlas = () => {
+  const card = cardSheetCard.value
+  if (!card) return
+  cardSheetOpen.value = false
+  const qid = currentQuestion.value && currentQuestion.value.id ? '&qid=' + currentQuestion.value.id : ''
+  uni.navigateTo({
+    url: `/packageQuiz/knowledge-atlas/knowledge-atlas?subject=${card.subject}&volume=${card.volume}&chapter=${card.chapter}${qid}`
+  })
+}
+
 // ==================== 速通计时（切后台暂停） ====================
 const finishSpeedByTimeout = () => {
   if (levelId.value) {
@@ -1594,6 +1699,80 @@ onUnload(() => {
 .explanation { background: $c-white; padding: $sp-16; border-radius: $r-12; text-align: left; margin-bottom: $sp-8; }
 .explanation-title { font-weight: bold; color: $c-brand; margin-bottom: $sp-8; font-size: $fs-16; display: block; }
 .explanation-content { color: $c-gray-600; line-height: 1.6; font-size: $fs-16; display: block; }
+
+/* 答错入口：紧随解析，一次点击开本课卡 */
+.card-lookup {
+  margin-top: $sp-8;
+  height: 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 $sp-16;
+  background: $c-brand-soft;
+  border-radius: $r-12;
+}
+.card-lookup-text { font-size: $fs-14; font-weight: bold; color: $c-brand; }
+.card-lookup-hint { font-size: $fs-12; color: $c-gray-500; }
+
+/* 半屏卡面：只盖下半屏，不挡当前题与解析 */
+.card-sheet-overlay {
+  position: fixed; left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex; align-items: flex-end;
+  z-index: 9999;
+}
+.card-sheet {
+  width: 100%;
+  max-height: 68vh;
+  display: flex; flex-direction: column;
+  background: $c-white;
+  border-radius: $r-20 $r-20 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.card-sheet-head {
+  position: relative;
+  padding: $sp-20 $sp-20 $sp-12;
+  border-bottom: 1px solid $c-gray-200;
+}
+.card-sheet-title { display: block; font-size: $fs-18; font-weight: bold; color: $c-gray-900; padding-right: 32px; }
+.card-sheet-period { display: block; margin-top: $sp-4; font-size: $fs-12; color: $c-gray-500; }
+.card-sheet-badge {
+  display: inline-block; margin-top: $sp-8;
+  padding: 2px $sp-8; border-radius: $r-8;
+  font-size: $fs-12; color: $c-brand; background: $c-brand-soft;
+}
+.card-sheet-close {
+  position: absolute; top: $sp-16; right: $sp-16;
+  width: 32px; height: 32px; line-height: 32px; text-align: center;
+  color: $c-gray-500; font-size: $fs-16;
+}
+.card-sheet-body { flex: 1; min-height: 0; padding: $sp-16 $sp-20; }
+.card-sheet-section { margin-bottom: $sp-16; }
+.card-sheet-label { display: block; font-size: $fs-14; font-weight: bold; color: $c-gray-900; margin-bottom: $sp-8; }
+.card-sheet-points { display: flex; flex-direction: column; gap: $sp-8; }
+.card-sheet-point { padding: $sp-12; background: $c-gray-50; border-radius: $r-12; }
+.card-sheet-point-title { display: block; font-size: $fs-14; font-weight: bold; color: $c-gray-900; }
+.card-sheet-point-detail { display: block; margin-top: $sp-4; font-size: $fs-12; color: $c-gray-600; line-height: 1.5; }
+.card-sheet-pits { display: flex; flex-direction: column; gap: $sp-8; }
+.card-sheet-pit { padding: $sp-12; background: $c-gray-50; border-radius: $r-12; border-left: 3px solid transparent; }
+.card-sheet-pit.is-current { border-left-color: $c-warning; background: #FFFBEB; }
+.card-sheet-pit-q { display: block; font-size: $fs-12; color: $c-gray-900; line-height: 1.5; }
+.card-sheet-pit-a { display: block; margin-top: $sp-4; font-size: $fs-12; color: $c-success-text; }
+.card-sheet-tip { display: block; font-size: $fs-12; color: $c-gray-600; line-height: 1.6; }
+.card-sheet-empty { display: block; font-size: $fs-12; color: $c-gray-500; }
+.card-sheet-gate { display: flex; flex-direction: column; align-items: center; gap: $sp-8; padding: $sp-24 0; }
+.card-sheet-gate-icon { font-size: 32px; }
+.card-sheet-gate-text { font-size: $fs-14; font-weight: bold; color: $c-gray-900; }
+.card-sheet-gate-progress { font-size: $fs-12; color: $c-gray-500; }
+.card-sheet-actions {
+  display: flex; gap: $sp-12;
+  padding: $sp-12 $sp-20 $sp-16;
+  border-top: 1px solid $c-gray-200;
+}
+.card-sheet-btn {
+  flex: 1; height: 44px; line-height: 44px;
+  background: $c-brand; color: $c-white;
+  border-radius: $r-12; font-size: $fs-14; font-weight: bold; border: none;
+}
+.card-sheet-btn.ghost { background: $c-white; color: $c-brand; border: 1px solid $c-brand; }
 
 .report-error-btn {
   margin: $sp-8 0 0;

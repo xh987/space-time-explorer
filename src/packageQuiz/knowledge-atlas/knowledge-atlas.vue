@@ -1,774 +1,778 @@
 <template>
-  <view class="atlas-page">
-    <view class="atlas-header">
-      <text class="atlas-count">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }} 课</text>
-      <text class="atlas-hint">全学科 25 册共 {{ atlasProgress.total }} 课 · 每课三关全部通关后收录</text>
+  <view class="page">
+    <!-- 顶部：收录概览（副信息，不再是目的） -->
+    <view class="hero">
+      <view class="hero-row">
+        <text class="hero-num">{{ state.unlocked }}</text>
+        <text class="hero-total">/{{ state.total }}</text>
+        <text class="hero-label">已收录知识卡</text>
+      </view>
+      <view class="hero-bar"><view class="hero-bar-in" :style="{ width: percent + '%' }"></view></view>
+      <text class="hero-tip">通关本课第 3 关收一张卡，点开就能复习</text>
     </view>
 
-    <view class="hall" :class="{ 'hall-full': fullCelebrating }">
-      <view class="hall-head">
-        <text class="hall-title">收藏馆</text>
-        <text class="hall-percent">{{ hallPercent }}%</text>
+    <!-- 最近学习：答完课顺路翻卡 -->
+    <view v-if="recent.length" class="sec">
+      <view class="sec-head">
+        <text class="sec-title">最近学习</text>
+        <text class="sec-sub">继续上一课</text>
       </view>
-      <view class="hall-track">
-        <view class="hall-fill" :style="{ width: hallPercent + '%' }"></view>
-      </view>
-      <view class="hall-milestones">
-        <view
-          v-for="m in milestones"
-          :key="m.id"
-          class="hall-item"
-          :class="{ reached: m.reached }"
-        >
-          <text class="hall-item-num">{{ m.current }}/{{ m.target }}</text>
-          <text class="hall-item-label">{{ m.label }}</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 知识卡：答题自动解锁，按「学科:册」25 组展示分母，不再提供购买入口 -->
-    <view class="cardset">
-      <view class="cardset-head">
-        <text class="cardset-title">🎴 知识卡收集</text>
-        <text class="cardset-summary">已解锁 {{ cardSets.ownedCards }}/{{ cardSets.totalCards }} 张 · 已集齐 {{ cardSets.completedCount }}/{{ cardSets.totalGroups }} 组</text>
-      </view>
-      <text class="cardset-rule">答题自动解锁：首次答对 · 三关通关 · 三关满星 · 全册通关 · 连击/周常/错题/打卡/收录里程碑</text>
-      <view class="cardset-grid">
-        <view
-          v-for="g in visibleCardGroups"
-          :key="g.key"
-          class="cardset-item"
-          :class="{ done: g.complete }"
-        >
-          <text class="cardset-name">{{ g.short }}</text>
-          <text class="cardset-count">{{ g.owned }}/{{ g.total }} 张</text>
-          <text class="cardset-badge">{{ g.complete ? '已集齐' : '差 ' + g.remaining }}</text>
-          <text v-if="!g.complete && g.nextHint" class="cardset-next-line">下一张：{{ g.nextHint }}</text>
-        </view>
-      </view>
-      <view
-        v-if="!showAllCardSets && cardSets.groups.length > 8"
-        class="all-link"
-        @tap="showAllCardSets = true"
-      >
-        <text>查看全部 {{ cardSets.groups.length }} 册</text>
-      </view>
-      <text class="cardset-tip">每册集齐一次性 +{{ cardSetReward }} 金币，只发一次；已领奖不补发、不回收</text>
-    </view>
-
-    <view v-if="collectedCount === 0" class="atlas-empty-wrap">
-      <EmptyState
-        emoji="📭"
-        title="还没有收录内容"
-        desc="每课三关全部通关后自动收录"
-      />
-    </view>
-
-    <view v-else class="atlas-groups">
-      <view v-for="section in subjects" :key="section.id" class="atlas-subject">
-        <view class="subject-header">
-          <text class="subject-icon">{{ section.icon }}</text>
-          <text class="subject-name">{{ section.name }}</text>
-          <text class="subject-count">{{ section.collected }}/{{ section.total }} 课</text>
-        </view>
-
-        <view v-for="group in section.volumes" :key="section.id + '-' + group.key" class="atlas-group">
-          <view class="group-header">
-            <text class="group-icon">{{ group.icon }}</text>
-            <text class="group-name">{{ group.name }}</text>
-            <text class="group-count">{{ group.collected }}/{{ group.chapters.length }} 课</text>
+      <view class="recent-row">
+        <view v-for="c in recent" :key="c.id" class="recent" @click="openCard(c)">
+          <view class="recent-top">
+            <text class="recent-vol">{{ c.volumeName }}</text>
+            <text class="recent-mastery" :class="'m-' + c.mastery.key">{{ c.mastery.text }}</text>
           </view>
+          <text class="recent-name">{{ c.name }}</text>
+          <text class="recent-state">{{ c.unlock.done ? '已收录' : '通过第 3 关后收录' }}</text>
+        </view>
+      </view>
+    </view>
 
-          <view class="atlas-grid">
+    <!-- 按学科浏览 -->
+    <view v-for="g in groups" :key="g.id" class="sec">
+      <view class="sec-head" @click="toggleSubject(g.id)">
+        <text class="sec-icon">{{ g.icon }}</text>
+        <text class="sec-title">{{ g.name }}</text>
+        <text class="sec-count">{{ g.done }}/{{ g.total }}</text>
+        <text class="sec-chev">{{ opened[g.id] ? '收起' : '展开' }}</text>
+      </view>
+      <view v-if="opened[g.id]" class="subjects">
+        <view v-for="v in g.volumes" :key="v.key" class="vol">
+          <view class="vol-head">
+            <text class="vol-name">{{ v.name }}</text>
+            <text class="vol-count">{{ v.done }}/{{ v.total }}</text>
+          </view>
+          <view class="chips">
             <view
-              v-for="chapter in group.collectedChapters"
-              :key="chapter.tag"
-              class="atlas-card collected"
-              :style="{ borderColor: group.color }"
-              @tap="openChapter(group, chapter)"
+              v-for="c in v.cards"
+              :key="c.id"
+              class="chip"
+              :class="{ on: c.unlock.done, gold: isGold(c) }"
+              @click="openCard(c)"
             >
-              <text class="card-tag">{{ chapter.tag }}</text>
-              <text class="card-name">{{ chapter.name }}</text>
-              <view class="card-stars">
-                <view
-                  v-for="n in 3"
-                  :key="n"
-                  class="app-icon icon-star card-star"
-                  :class="{ active: chapter.perfect >= n }"
-                ></view>
-              </view>
-            </view>
-
-            <view v-if="group.lockedCount > 0" class="atlas-locked-row" @tap="toastLocked">
-              <view class="app-icon icon-lock locked-icon"></view>
-              <text class="locked-text">未收录 · {{ group.lockedCount }} 课</text>
+              <text class="chip-name">{{ c.name }}</text>
+              <text v-if="c.unlock.done" class="chip-state">已收录</text>
+              <text v-else class="chip-lock">🔒 第 3 关</text>
             </view>
           </view>
         </view>
       </view>
     </view>
 
-    <view v-if="detail" class="atlas-mask" @tap="closeDetail">
-      <view class="atlas-detail" @tap.stop>
-        <view class="detail-head">
-          <text class="detail-tag">{{ detail.chapter.tag }}</text>
-          <text class="detail-name">{{ detail.chapter.name }}</text>
-          <text class="detail-close" @tap="closeDetail">✕</text>
+    <!-- 页脚：收集进度（折叠，不再是主信息） -->
+    <view class="footer">
+      <view class="footer-head" @click="showProgress = !showProgress">
+        <text class="footer-title">收集进度</text>
+        <text class="footer-num">{{ state.unlocked }}/{{ state.total }}</text>
+        <text class="footer-chev">{{ showProgress ? '收起' : '展开' }}</text>
+      </view>
+      <view v-if="showProgress" class="footer-body">
+        <view v-for="m in milestones" :key="m.at" class="milestone" :class="{ done: state.unlocked >= m.at }">
+          <text class="milestone-dot"></text>
+          <text class="milestone-text">{{ m.text }}</text>
         </view>
-
-        <view v-if="detail.points.length" class="detail-block">
-          <text class="detail-label">考点 · {{ detail.points.length }}</text>
-          <view class="detail-points">
-            <text
-              v-for="(point, index) in detail.points"
-              :key="point"
-              class="detail-point"
-            >{{ index + 1 }}. {{ point }}</text>
+        <view class="footer-books">
+          <view v-for="b in bookProgress" :key="b.key" class="book">
+            <text class="book-name">{{ b.name }}</text>
+            <view class="book-bar"><view class="book-bar-in" :style="{ width: b.pct + '%' }"></view></view>
+            <text class="book-num">{{ b.done }}/{{ b.total }}</text>
           </view>
         </view>
+      </view>
+    </view>
 
-        <view class="detail-block">
-          <text class="detail-label">开场</text>
-          <text class="detail-text">{{ detail.open || '暂无引子' }}</text>
-        </view>
+    <!-- 卡面详情（半屏）；未解锁只显示课名与解锁条件 -->
+    <view v-if="active" class="mask" @click="closeSheet">
+      <view class="sheet" @click.stop>
+        <view class="sheet-bar"></view>
+        <text class="sheet-close" @click="closeSheet">关闭</text>
 
-        <view v-if="detail.close" class="detail-block">
-          <text class="detail-label">收束</text>
-          <text class="detail-text">{{ detail.close }}</text>
-        </view>
-
-        <view class="detail-block">
-          <text class="detail-label">星数</text>
-          <view class="detail-stars">
-            <view
-              v-for="n in 3"
-              :key="n"
-              class="app-icon icon-star card-star detail-star"
-              :class="{ active: detail.chapter.perfect >= n }"
-            ></view>
-            <text class="detail-star-text">{{ detail.chapter.totalStars }}/{{ detail.chapter.max }} 星</text>
+        <!-- 门控：未通关只给课名 + 条件 -->
+        <view v-if="!active.unlock.done" class="gate">
+          <text class="gate-lock">🔒</text>
+          <text class="gate-name">{{ active.name }}</text>
+          <text class="gate-cond">通过本课第 3 关后收录</text>
+          <view class="gate-progress">
+            <view v-for="n in 3" :key="n" class="gate-dot" :class="{ on: active.unlock.current >= n }"></view>
           </view>
+          <text class="gate-count">已通关 {{ active.unlock.current }}/3 关</text>
+          <button class="gate-btn" @click="goChallenge(active)">去闯第 3 关</button>
         </view>
+
+        <template v-else>
+          <view class="sheet-body">
+            <CardFace
+              :card="active"
+              :content="content"
+              :gold="activeGold"
+              :stars="challengeStars(active)"
+              :mastery="mastery"
+              :highlight-id="highlightId"
+              :expanded="sheetExpanded"
+            />
+          </view>
+          <view class="sheet-foot">
+            <view v-if="activeHasMore" class="sheet-toggle" @click="toggleSheet">
+              <text class="sheet-toggle-text">{{ sheetExpanded ? '收起细节' : '展开更多 · 关键信息与线索' }}</text>
+              <text class="sheet-toggle-ico" :class="{ open: sheetExpanded }">›</text>
+            </view>
+            <button class="review-btn" @click="goReview(active)">去复习本课</button>
+          </view>
+        </template>
       </view>
     </view>
   </view>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { onShow } from '@dcloudio/uni-app'
-import { useGameStore } from '../../stores'
-import { useUserStore } from '../../stores/user'
-import { ATLAS_TOTAL, buildAtlasGroups, getAtlasProgress } from '../../utils/knowledgeAtlas'
-import { CARD_SET_REWARD_COINS, getCardSetStatus } from '../../utils/companion'
-import { buildCardUnlockState, unlockCardsFromProgress } from '../../utils/cardUnlock'
-import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
-import biochemPoints from '../../data/biochem-knowledge-points.json'
-import EmptyState from '../../components/EmptyState.vue'
+import { computed, nextTick, ref } from 'vue'
+import { onLoad, onShow } from '@dcloudio/uni-app'
+import { useGameStore } from '@/stores'
+import { useUserStore } from '@/stores/user'
+import { ATLAS_SUBJECTS } from '@/utils/knowledgeAtlas'
+import { buildLevelId } from '@/utils/levelUtils'
+import { getChallengeKey } from '@/utils/challengeConfig'
+import { buildCardUnlockState, unlockCardsFromProgress } from '@/utils/cardUnlock'
+import {
+  buildCardContent,
+  getMastery,
+  hasCardMore,
+  loadCardConclusion,
+  loadChapterTotals,
+  totalOf
+} from '@/utils/cardContent'
+import CardFace from './card-face.vue'
 
 const store = useGameStore()
 const userStore = useUserStore()
-// 集齐庆祝只播一次：独立 UI 标记，不写入存档、不影响成套发放
-const FULL_ATLAS_KEY = 'atlas_full_celebrated_v1'
-const fullCelebrating = ref(false)
 
-// 知识卡：分组分母来自卡池；每组补一条「下一张」解锁条件，解锁由答题进度派生
-const cardUnlockState = computed(() => buildCardUnlockState(store))
-const cardSets = computed(() => {
-  const status = getCardSetStatus(userStore)
-  const nextMap = {}
-  cardUnlockState.value.cards.forEach((card) => {
-    if (card.unlock.done || nextMap[card.group]) return
-    nextMap[card.group] = card.unlock.shortText
-  })
-  return {
-    ...status,
-    groups: status.groups.map((g) => ({ ...g, nextHint: nextMap[g.key] || '' }))
-  }
-})
-const cardSetReward = CARD_SET_REWARD_COINS
-// 25 册默认只展开 8 册，其余收口，避免首屏被整张卡池占满
-const showAllCardSets = ref(false)
-const visibleCardGroups = computed(() =>
-  showAllCardSets.value ? cardSets.value.groups : cardSets.value.groups.slice(0, 8)
-)
-onShow(() => {
-  const res = userStore.settleCardSets()
-  const cardUnlock = unlockCardsFromProgress(store, userStore)
-  const setCoins = ((res && res.coins) || 0) +
-    ((cardUnlock && cardUnlock.setReward && cardUnlock.setReward.coins) || 0)
-  if (setCoins > 0) {
-    uni.showToast({ title: `知识卡集齐 +${setCoins} 金币`, icon: 'none' })
-  } else if (cardUnlock && cardUnlock.count > 0) {
-    uni.showToast({ title: `答题解锁 ${cardUnlock.count} 张知识卡`, icon: 'none' })
-  }
-  // 收录集齐：与 100% 共用 getAtlasProgress 的 complete 判定，首次达成只庆祝一次
-  if (getAtlasProgress(store.levelProgress).complete && !uni.getStorageSync(FULL_ATLAS_KEY)) {
-    uni.setStorageSync(FULL_ATLAS_KEY, 1)
-    fullCelebrating.value = true
-  }
-})
+const showProgress = ref(false)
+const opened = ref({ history: true })
+const active = ref(null)
+const activeContent = ref({ points: [], conclusion: '', tip: '', filePitfalls: [], pitfalls: [], wrongCount: 0 })
+const totals = ref({})
+const highlightId = ref('')
+const sheetExpanded = ref(false)
 
-// 收藏馆里程碑：只读展示图鉴收录数据，不写存档字段
-const ATLAS_MILESTONES = [
-  { id: 'atlas_50', target: 50 },
-  { id: 'atlas_150', target: 150 },
-  { id: 'atlas_247', target: ATLAS_TOTAL }
+const state = computed(() => buildCardUnlockState(store))
+const percent = computed(() => (state.value.total ? Math.round((state.value.unlocked / state.value.total) * 100) : 0))
+
+const milestones = [
+  { at: 50, text: '收录 50 张 · 初具规模' },
+  { at: 150, text: '收录 150 张 · 半壁江山' },
+  { at: 247, text: '收录 247 张 · 博古通今' }
 ]
 
-// 已收录置顶：每组只渲染已收录卡，未收录折叠为一行计数
-const subjects = computed(() =>
-  buildAtlasGroups(store.levelProgress).map(section => ({
-    ...section,
-    volumes: section.volumes.map(group => {
-      const collectedChapters = group.chapters
-        .filter(chapter => chapter.collected)
-        .sort((a, b) => a.num - b.num)
-      return {
-        ...group,
-        collectedChapters,
-        lockedCount: group.chapters.length - collectedChapters.length
-      }
-    })
-  }))
+const groups = computed(() => {
+  const byId = {}
+  state.value.cards.forEach((card) => {
+    if (!byId[card.subject]) {
+      byId[card.subject] = { id: card.subject, name: card.subjectName, icon: '', total: 0, done: 0, volumes: {} }
+    }
+    const g = byId[card.subject]
+    if (!g.volumes[card.volume]) g.volumes[card.volume] = { key: card.volume, name: card.volumeName, total: 0, done: 0, cards: [] }
+    const v = g.volumes[card.volume]
+    v.cards.push(card)
+    v.total++
+    if (card.unlock.done) v.done++
+    g.total++
+    if (card.unlock.done) g.done++
+  })
+  return ATLAS_SUBJECTS.filter((s) => byId[s.id]).map((s) => {
+    const g = byId[s.id]
+    return {
+      ...g,
+      icon: s.icon,
+      volumes: s.volumes.filter((v) => g.volumes[v.key]).map((v) => g.volumes[v.key])
+    }
+  })
+})
+
+const bookProgress = computed(() =>
+  groups.value.flatMap((g) =>
+    g.volumes.map((v) => ({
+      key: `${g.id}:${v.key}`,
+      name: `${g.name}·${v.name}`,
+      done: v.done,
+      total: v.total,
+      pct: v.total ? Math.round((v.done / v.total) * 100) : 0
+    }))
+  )
 )
-const atlasProgress = computed(() => getAtlasProgress(store.levelProgress))
-const collectedCount = computed(() => atlasProgress.value.collected)
 
-const hallPercent = computed(() => atlasProgress.value.percent)
-const milestones = computed(() => ATLAS_MILESTONES.map(m => ({
-  ...m,
-  current: Math.min(collectedCount.value, m.target),
-  reached: collectedCount.value >= m.target,
-  label: '收录'
-})))
+const cardIndex = computed(() => {
+  const map = {}
+  state.value.cards.forEach((card) => { map[card.id] = card })
+  return map
+})
 
-const detail = ref(null)
-let detailToken = 0
-
-const openChapter = async (group, chapter) => {
-  if (!chapter.collected) {
-    uni.showToast({ title: '通关后收录', icon: 'none' })
-    return
+// 最近学习：从答题历史倒推，最多 3 课
+const recent = computed(() => {
+  const history = Array.isArray(store.answerHistory) ? store.answerHistory : []
+  const out = []
+  const seen = new Set()
+  for (let i = 0; i < history.length && out.length < 3; i++) {
+    const hit = resolveCard(history[i])
+    if (!hit || seen.has(hit.id)) continue
+    seen.add(hit.id)
+    const card = cardIndex.value[hit.id]
+    if (!card) continue
+    out.push(withMastery(card))
   }
-  // 引子按册懒取；等待期间不留半截弹窗，取不到时按无剧情展示
-  const token = ++detailToken
-  const subjectPoints = biochemPoints[group.subject] || {}
-  await loadStoryBook(group.subject, group.key)
-  if (token !== detailToken) return
-  const story = getStoryIntro(group.subject, group.key, chapter.tag)
-  detail.value = {
-    chapter,
-    points: subjectPoints[chapter.tag] || [],
-    open: story ? story.open : '',
-    close: story ? story.close : ''
+  return out
+})
+
+function resolveCard(item) {
+  if (!item || typeof item.questionId !== 'string') return null
+  const m = /^(ls|wh|md|geo|bio|chem)-(\d[ab])-(\d+)-/.exec(item.questionId)
+  if (!m) return null
+  const subject = { ls: 'history', wh: 'history', md: 'morality', geo: 'geography', bio: 'biology', chem: 'chemistry' }[m[1]]
+  const volume = { '7a': 'upper', '7b': 'lower', '8a': 'grade8a', '8b': 'grade8b', '9a': 'grade9a', '9b': 'grade9b' }[m[2]]
+  return subject && volume ? { id: `${subject}:${volume}:${Number(m[3])}` } : null
+}
+
+function withMastery(card) {
+  const view = userStore.cardReview && userStore.cardReview[card.id]
+  const wrongCount = buildCardContent(card, store.wrongQuestions).wrongCount
+  const mastery = getMastery(card, {
+    views: view ? view.views : 0,
+    wrongCount,
+    questionStats: store.questionStats,
+    total: totalOf(totals.value, card)
+  })
+  return { ...card, mastery }
+}
+
+function challengeStars(card) {
+  return Number(store.challengeStars[getChallengeKey(card.subject, card.chapterTag)]) || 0
+}
+
+function isGold(card) {
+  return card.unlock.done && challengeStars(card) >= 3
+}
+
+const activeGold = computed(() => (active.value ? isGold(active.value) : false))
+const content = computed(() => activeContent.value)
+const activeHasMore = computed(() => (active.value ? hasCardMore(active.value, content.value) : false))
+const mastery = computed(() => {
+  if (!active.value) return { key: 'locked', text: '未解锁' }
+  return withMastery(active.value).mastery
+})
+
+function toggleSubject(id) {
+  opened.value = { ...opened.value, [id]: !opened.value[id] }
+}
+
+async function openCard(card) {
+  active.value = card
+  highlightId.value = ''
+  sheetExpanded.value = false
+  activeContent.value = buildCardContent(card, store.wrongQuestions)
+  if (!card.unlock.done) return
+  userStore.recordCardView(card.id)
+  const conclusion = await loadCardConclusion(card)
+  if (active.value && active.value.id === card.id) {
+    activeContent.value = { ...activeContent.value, conclusion }
   }
 }
 
-const toastLocked = () => {
-  uni.showToast({ title: '通关后收录', icon: 'none' })
+function closeSheet() {
+  active.value = null
+  highlightId.value = ''
+  sheetExpanded.value = false
 }
 
-const closeDetail = () => {
-  detailToken++
-  detail.value = null
+function toggleSheet() {
+  sheetExpanded.value = !sheetExpanded.value
+  nextTick(() => {
+    if (typeof document === 'undefined') return
+    const body = document.querySelector('.sheet-body')
+    if (!body) return
+    if (!sheetExpanded.value) {
+      body.scrollTop = 0
+      return
+    }
+    const more = body.querySelector('.cf-more')
+    if (!more) return
+    body.scrollTop += more.getBoundingClientRect().top - body.getBoundingClientRect().top
+  })
 }
+
+function goReview(card) {
+  const levelId = buildLevelId(card.chapter, 1, card.subject)
+  uni.navigateTo({ url: `/packageQuiz/adventure-map/adventure-map?subject=${card.subject}&volume=${card.volume}&highlight=${levelId}` })
+}
+
+function goChallenge(card) {
+  const levelId = buildLevelId(card.chapter, 3, card.subject)
+  uni.navigateTo({ url: `/packageQuiz/adventure-map/adventure-map?subject=${card.subject}&volume=${card.volume}&highlight=${levelId}` })
+}
+
+onLoad((options) => {
+  if (options && options.subject && options.volume && options.chapter) {
+    const id = `${options.subject}:${options.volume}:${Number(options.chapter)}`
+    const card = cardIndex.value[id]
+    if (card) {
+      openCard(card)
+      if (options.qid) highlightId.value = options.qid
+    }
+  } else if (options && options.subject) {
+    // 从时间轴/关卡地图进来：直接展开对应学科，避免落在默认历史册
+    opened.value = { [options.subject]: true }
+  }
+})
+
+onShow(() => {
+  unlockCardsFromProgress(store, userStore)
+})
+
+loadChapterTotals().then((map) => {
+  totals.value = map
+})
 </script>
 
-<style lang="scss" scoped>
-.atlas-page {
+<style scoped>
+.page {
   min-height: 100vh;
-  background: $c-bg;
-  padding-bottom: $spr-40;
+  background: #f5f6fa;
+  padding: 24rpx 24rpx 60rpx;
+  box-sizing: border-box;
 }
 
-.atlas-header {
-  background: $c-brand;
-  padding: $spr-32 $spr-32 $spr-40;
-  display: flex;
-  flex-direction: column;
+/* 顶部概览 */
+.hero {
+  background: linear-gradient(135deg, #eef2ff 0%, #ffffff 70%);
+  border-radius: 24rpx;
+  padding: 28rpx 28rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(30, 58, 138, 0.06);
 }
-
-.atlas-count {
-  font-size: $fsr-32;
-  font-weight: bold;
-  color: $c-white;
-}
-
-.atlas-hint {
-  margin-top: $spr-8;
-  font-size: $fsr-24;
-  color: $c-white;
-}
-
-.hall {
-  margin: $spr-24 $spr-24 0;
-  padding: $spr-24;
-  background: $c-white;
-  border-radius: 16rpx;
-}
-
-.hall-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.hall-title {
-  font-size: $fsr-28;
-  font-weight: bold;
-  color: #2d3436;
-}
-
-.hall-percent {
-  font-size: $fsr-24;
-  color: $c-brand;
-}
-
-.hall-track {
-  margin-top: 12rpx;
-  height: 12rpx;
-  border-radius: 6rpx;
-  background: #eef0f4;
-  overflow: hidden;
-}
-
-.hall-fill {
-  height: 100%;
-  background: $c-brand;
-}
-
-.hall-milestones {
-  display: flex;
-  gap: 8rpx;
-  margin-top: 12rpx;
-}
-
-.hall-item {
-  flex: 1;
+.hero-row {
   display: flex;
   align-items: baseline;
-  justify-content: center;
-  gap: 4rpx;
-  padding: 8rpx 6rpx;
-  border-radius: $rr-pill;
-  background: $c-surface-2;
-  text-align: center;
 }
-
-.hall-item.reached {
-  background: $c-green-soft;
+.hero-num {
+  font-size: 56rpx;
+  line-height: 1;
+  font-weight: 800;
+  color: #1e3a8a;
 }
-
-.hall-item-num {
+.hero-total {
+  font-size: 26rpx;
+  color: #8c92a4;
+  margin-left: 4rpx;
+}
+.hero-label {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: #4a5568;
+}
+.hero-bar {
+  margin-top: 18rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.hero-bar-in {
+  height: 100%;
+  border-radius: 4rpx;
+  background: #1e3a8a;
+  transition: width 0.3s ease;
+}
+.hero-tip {
+  display: block;
+  margin-top: 14rpx;
   font-size: 22rpx;
-  font-weight: bold;
-  color: $c-ink-2;
-  font-variant-numeric: tabular-nums;
+  color: #8c92a4;
 }
 
-.hall-item.reached .hall-item-num {
-  color: $c-success-text;
+/* 通用分区 */
+.sec {
+  margin-top: 28rpx;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  padding: 4rpx 4rpx 16rpx;
+}
+.sec-icon {
+  font-size: 30rpx;
+  margin-right: 10rpx;
+}
+.sec-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a202c;
+}
+.sec-sub {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #8c92a4;
+}
+.sec-count {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: #5a67d8;
+}
+.sec-chev {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #8c92a4;
 }
 
-.hall-item-label {
-  margin-top: 0;
-  font-size: 20rpx;
-  color: $c-ink-3;
+/* 最近学习 */
+.recent-row {
+  display: flex;
+  gap: 16rpx;
 }
-
-.atlas-empty-wrap {
-  padding: $spr-24 $spr-24 0;
+.recent {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(26, 32, 44, 0.05);
+  min-width: 0;
 }
-
-/* 知识卡收集 */
-.cardset {
-  margin: $spr-24 $spr-24 0;
-  padding: $spr-24;
-  background: $c-white;
-  border-radius: 16rpx;
-}
-
-.cardset-head {
+.recent-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-
-.cardset-title {
-  font-size: $fsr-28;
-  font-weight: bold;
-  color: #2d3436;
+.recent-vol {
+  font-size: 20rpx;
+  color: #8c92a4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-
-.cardset-summary {
-  font-size: 22rpx;
-  color: $c-brand;
+.recent-mastery {
+  font-size: 19rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 999rpx;
+  background: #f1f5f9;
+  color: #64748b;
+  flex-shrink: 0;
 }
-
-.cardset-rule {
+.recent-mastery.m-mastered {
+  background: #e6fffa;
+  color: #0f766e;
+}
+.recent-mastery.m-reviewing {
+  background: #fff7ed;
+  color: #c2410c;
+}
+.recent-name {
   display: block;
   margin-top: 12rpx;
-  padding: 12rpx $spr-16;
-  border-radius: 10rpx;
-  background: $c-brand-soft;
-  font-size: 22rpx;
-  line-height: 1.5;
-  color: $c-brand;
-}
-
-.cardset-grid {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: $spr-16;
-}
-
-.cardset-item {
-  width: 50%;
-  padding: 10rpx 8rpx;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.cardset-next-line {
-  width: 100%;
-  margin-top: 2rpx;
-  font-size: 18rpx;
-  color: #b2bec3;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.cardset-name {
-  flex: 1;
-  font-size: 24rpx;
-  color: #636e72;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.cardset-count {
-  font-size: 22rpx;
-  color: #95a5a6;
-  margin-right: 8rpx;
-}
-
-.cardset-badge {
-  font-size: 20rpx;
-  color: #95a5a6;
-}
-
-.cardset-item.done .cardset-name,
-.cardset-item.done .cardset-count,
-.cardset-item.done .cardset-badge {
-  color: #27ae60;
-}
-
-.cardset-item.done .cardset-badge {
-  font-weight: bold;
-}
-
-.cardset-tip {
-  display: block;
-  margin-top: $spr-16;
-  font-size: 20rpx;
-  color: #95a5a6;
-}
-
-/* 25 册默认只放 8 册，其余收口 */
-.all-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 14rpx;
-  padding: 18rpx;
-  border-radius: 12rpx;
-  background: $c-surface-2;
-  font-size: 22rpx;
-  color: $c-ink-2;
-}
-
-.atlas-groups {
-  padding: 8rpx $spr-24 0;
-}
-
-.atlas-subject {
-  margin-top: $spr-32;
-}
-
-.subject-header {
-  display: flex;
-  align-items: center;
-  padding: 0 8rpx $spr-8;
-}
-
-.subject-icon {
-  font-size: 34rpx;
-  margin-right: 10rpx;
-}
-
-.subject-name {
-  flex: 1;
-  font-size: $fsr-32;
-  font-weight: bold;
-  color: $c-gray-900;
-}
-
-.subject-count {
-  font-size: $fsr-24;
-  color: $c-gray-500;
-}
-
-.atlas-group {
-  margin-top: $spr-24;
-  background: $c-white;
-  border-radius: $rr-16;
-  padding: $spr-24 $spr-24;
-  box-shadow: $shadow-1;
-}
-
-.group-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: $spr-24;
-}
-
-.group-icon {
-  font-size: $fsr-32;
-  margin-right: 10rpx;
-}
-
-.group-name {
-  flex: 1;
-  font-size: $fsr-28;
-  font-weight: bold;
-  color: $c-gray-900;
-}
-
-.group-count {
-  font-size: $fsr-24;
-  color: $c-gray-500;
-}
-
-/* 3 列改 2 列：卡高 ≥104px（208rpx @390） */
-.atlas-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $spr-16;
-}
-
-.atlas-card {
-  min-height: 208rpx;
-  border-radius: $rr-12;
-  background: $c-white;
-  border: 2rpx solid $c-gray-200;
-  padding: $spr-16 $spr-16;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-.atlas-card.collected {
-  background: $c-white;
-}
-
-.card-tag {
   font-size: 26rpx;
-  color: $c-gray-500;
-}
-
-.card-name {
-  margin-top: 6rpx;
-  font-size: $fsr-28;
-  color: $c-gray-900;
-  text-align: center;
+  font-weight: 600;
+  color: #1a202c;
   line-height: 1.35;
+  height: 70rpx;
+  overflow: hidden;
+}
+.recent-state {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #8c92a4;
 }
 
-.card-stars {
-  margin-top: 10rpx;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: $spr-8;
+/* 按学科 / 课卡 */
+.subjects {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 8rpx 20rpx 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(26, 32, 44, 0.05);
 }
-
-.card-star {
-  width: 28rpx;
-  height: 28rpx;
-  color: $c-gray-300;
+.vol {
+  padding-top: 16rpx;
 }
-
-.card-star.active {
-  color: $c-warning;
-}
-
-.detail-star {
-  width: 40rpx;
-  height: 40rpx;
-}
-
-.atlas-locked-row {
-  grid-column: 1 / -1;
-  height: 88rpx;
-  border-radius: $rr-12;
-  background: $c-gray-50;
-  border: 2rpx dashed $c-gray-200;
+.vol-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: $spr-8;
+  padding-bottom: 12rpx;
+}
+.vol-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #4a5568;
+}
+.vol-count {
+  margin-left: 10rpx;
+  font-size: 20rpx;
+  color: #a0aec0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.chip {
+  width: calc((100% - 36rpx) / 4);
+  box-sizing: border-box;
+  border-radius: 14rpx;
+  padding: 12rpx 8rpx;
+  background: #f7f8fc;
+  border: 1rpx solid #edf0f7;
+  text-align: center;
+}
+.chip.on {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+.chip.gold {
+  background: linear-gradient(140deg, #fff8e1 0%, #fde68a 100%);
+  border-color: #e6b84d;
+}
+.chip-name {
+  display: block;
+  font-size: 21rpx;
+  color: #2d3748;
+  line-height: 1.3;
+  height: 56rpx;
+  overflow: hidden;
+}
+.chip.on .chip-name {
+  color: #1e3a8a;
+  font-weight: 600;
+}
+.chip-state {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  color: #5a67d8;
+}
+.chip-lock {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  color: #b0b7c3;
 }
 
-.locked-icon {
-  width: 28rpx;
-  height: 28rpx;
-  color: $c-gray-400;
+/* 页脚进度 */
+.footer {
+  margin-top: 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  box-shadow: 0 2rpx 10rpx rgba(26, 32, 44, 0.05);
+}
+.footer-head {
+  display: flex;
+  align-items: center;
+}
+.footer-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #4a5568;
+}
+.footer-num {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #8c92a4;
+}
+.footer-chev {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #8c92a4;
+}
+.footer-body {
+  margin-top: 18rpx;
+}
+.milestone {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+.milestone-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #e2e8f0;
+  margin-right: 12rpx;
+}
+.milestone.done .milestone-dot {
+  background: #d69e2e;
+}
+.milestone-text {
+  font-size: 22rpx;
+  color: #a0aec0;
+}
+.milestone.done .milestone-text {
+  color: #b7791f;
+}
+.footer-books {
+  margin-top: 12rpx;
+}
+.book {
+  display: flex;
+  align-items: center;
+  padding: 6rpx 0;
+}
+.book-name {
+  width: 210rpx;
+  font-size: 20rpx;
+  color: #718096;
+}
+.book-bar {
+  flex: 1;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: #edf0f7;
+  overflow: hidden;
+  margin: 0 12rpx;
+}
+.book-bar-in {
+  height: 100%;
+  background: #a5b4fc;
+}
+.book-num {
+  width: 76rpx;
+  text-align: right;
+  font-size: 20rpx;
+  color: #a0aec0;
 }
 
-.locked-text {
-  font-size: $fsr-24;
-  color: $c-gray-500;
-}
-
-.atlas-mask {
+/* 半屏卡面 */
+.mask {
   position: fixed;
-  top: 0;
   left: 0;
+  top: 0;
   right: 0;
   bottom: 0;
-  background: rgba(17, 24, 39, 0.5);
+  background: rgba(15, 23, 42, 0.42);
+  z-index: 200;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
+  align-items: flex-end;
 }
-
-.atlas-detail {
-  width: 620rpx;
-  max-height: 80vh;
-  overflow-y: auto;
-  background: $c-white;
-  border-radius: $rr-16;
-  padding: $spr-32;
+.sheet {
+  position: relative;
+  width: 100%;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 12rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
-}
-
-.detail-head {
-  display: flex;
-  align-items: flex-start;
-  padding-bottom: $spr-24;
-  border-bottom: 1rpx solid $c-gray-100;
-}
-
-.detail-tag {
-  font-size: $fsr-24;
-  color: $c-gray-500;
-  margin-right: $spr-16;
-  margin-top: 6rpx;
-}
-
-.detail-name {
-  flex: 1;
-  font-size: $fsr-32;
-  font-weight: bold;
-  color: $c-gray-900;
-}
-
-.detail-close {
-  display: flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px;
-  font-size: $fsr-36;
-  color: $c-gray-500;
-}
-
-.detail-block {
-  margin-top: $spr-24;
-}
-
-.detail-label {
-  display: block;
-  font-size: $fsr-28;
-  font-weight: bold;
-  color: $c-brand;
-  margin-bottom: $spr-8;
-}
-
-.detail-text {
-  font-size: $fsr-28;
-  color: $c-gray-600;
-  line-height: 1.6;
-}
-
-.detail-points {
   display: flex;
   flex-direction: column;
 }
-
-.detail-point {
-  font-size: $fsr-28;
-  color: $c-gray-600;
-  line-height: 1.8;
+.sheet-bar {
+  width: 64rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #e2e8f0;
+  margin: 4rpx auto 18rpx;
+}
+.sheet-close {
+  position: absolute;
+  top: 14rpx;
+  right: 24rpx;
+  z-index: 2;
+  font-size: 22rpx;
+  color: #8c92a4;
+  padding: 8rpx 10rpx;
 }
 
-.detail-stars {
+/* 门控态 */
+.gate {
+  padding: 30rpx 8rpx 20rpx;
+  text-align: center;
+}
+.gate-lock {
+  font-size: 54rpx;
+}
+.gate-name {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2d3748;
+}
+.gate-cond {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8c92a4;
+}
+.gate-progress {
+  display: flex;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+.gate-dot {
+  width: 40rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  background: #e2e8f0;
+}
+.gate-dot.on {
+  background: #5a67d8;
+}
+.gate-count {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  color: #a0aec0;
+}
+.gate-btn {
+  margin-top: 26rpx;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 999rpx;
+  line-height: 76rpx;
+  height: 76rpx;
+}
+.gate-btn::after {
+  border: none;
+}
+
+/* 卡面正文 */
+.sheet-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 72vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.sheet-foot {
+  padding-top: 10rpx;
+}
+.sheet-toggle {
   display: flex;
   align-items: center;
-  gap: $spr-8;
+  padding: 10rpx 4rpx 14rpx;
 }
-
-.detail-star-text {
-  margin-left: $spr-16;
-  font-size: $fsr-28;
-  color: $c-gray-500;
+.sheet-toggle-text {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #5a67d8;
 }
-
-/* 收录集齐：首次达成时播放一次，仅 3 个里程碑错峰，不做列表级延迟 */
-.hall-full .hall-fill { animation: hall-glow 800ms ease-out; }
-.hall-full .hall-item.reached { animation: hall-item-pop 200ms ease-out both; }
-.hall-full .hall-item.reached:nth-child(2) { animation-delay: 80ms; }
-.hall-full .hall-item.reached:nth-child(3) { animation-delay: 160ms; }
-@keyframes hall-glow {
-  0% { box-shadow: 0 0 0 0 rgba(90, 103, 216, 0); }
-  40% { box-shadow: 0 0 12rpx 4rpx rgba(90, 103, 216, 0.35); }
-  100% { box-shadow: 0 0 0 0 rgba(90, 103, 216, 0); }
+.sheet-toggle-ico {
+  margin-left: auto;
+  font-size: 30rpx;
+  line-height: 1;
+  color: #5a67d8;
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
 }
-@keyframes hall-item-pop {
-  0% { transform: scale(0.92); }
-  60% { transform: scale(1.04); }
-  100% { transform: scale(1); }
+.sheet-toggle-ico.open {
+  transform: rotate(-90deg);
 }
-
-/* 首屏前 6 张卡入场：第一学科、第一册前 6 张，无逐项延迟 */
-.atlas-subject:first-child .atlas-group:nth-child(2) .atlas-card:nth-child(-n+6) {
-  animation: atlas-card-in 200ms ease-out both;
+.review-btn {
+  margin: 0;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 999rpx;
+  line-height: 82rpx;
+  height: 82rpx;
 }
-@keyframes atlas-card-in {
-  0% { transform: translateY(6px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-/* 系统开启减少动效：直接呈现终态 */
-@media (prefers-reduced-motion: reduce) {
-  .hall-full .hall-fill,
-  .hall-full .hall-item.reached,
-  .atlas-subject:first-child .atlas-group:nth-child(2) .atlas-card:nth-child(-n+6) {
-    animation: none !important;
-  }
-}
-
-</style>
-
-<style>
-/* H5 页面转场：仅本页生效，opacity 不影响布局与 fixed 定位 */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes page-fade-in { from { opacity: 0.88; } to { opacity: 1; } }
-  :global(uni-page[data-page="packageQuiz/knowledge-atlas/knowledge-atlas"]) { animation: page-fade-in 150ms ease-out; }
+.review-btn::after {
+  border: none;
 }
 </style>

@@ -35,6 +35,23 @@ export function getLoaderVolume(subject, volume) {
   return (map && map[volume]) || volume
 }
 
+// 反向表：题库 key -> 册配置 key；知识卡按册配置 key 建 id，跨页定位时用它归一
+const LOADER_VOLUME_TO_CONFIG = (() => {
+  const inverse = {}
+  Object.keys(CONFIG_VOLUME_TO_LOADER).forEach((subject) => {
+    const map = CONFIG_VOLUME_TO_LOADER[subject]
+    Object.keys(map).forEach((key) => {
+      inverse[`${subject}:${map[key]}`] = key
+    })
+  })
+  return inverse
+})()
+
+export function getConfigVolume(subject, volume) {
+  if (!volume) return ''
+  return LOADER_VOLUME_TO_CONFIG[`${subject}:${volume}`] || volume
+}
+
 /**
  * 预取指定关卡的所属册
  * @returns {{promise: Promise, cancel: Function}|null} 无法定位目标时返回 null

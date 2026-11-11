@@ -91,6 +91,16 @@
         <text class="continue-cta-text">{{ continueLabel }}</text>
       </view>
 
+      <!-- 知识图鉴：收集与复习的固定入口，首页首屏可见 -->
+      <view class="atlas-entry" @tap="openAtlas">
+        <text class="atlas-entry-icon">🎴</text>
+        <view class="atlas-entry-body">
+          <text class="atlas-entry-title">知识图鉴</text>
+          <text class="atlas-entry-desc">已收录 {{ atlasOwnedCount }}/{{ ATLAS_TOTAL }} 张 · 通关第 3 关得卡，点开复习考点</text>
+        </view>
+        <text class="atlas-entry-arrow">›</text>
+      </view>
+
       <!-- 2. 宫格功能区（次级入口：白底描边，横向紧凑排布） -->
       <view class="grid-section">
         <!-- 第一行：探险模式 + 智能推荐 -->
@@ -234,12 +244,23 @@ import { dataManager } from '../../utils/dataManager'
 import { normalizeSprintBest, SPRINT_SUBJECT_COUNTS } from '../../utils/sprintQuiz'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
 import { useNavBar } from '../../composables/useNavBar'
+import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
+import { unlockCardsFromProgress } from '../../utils/cardUnlock'
 
 const store = useGameStore()
 const userStore = useUserStore()
 // 成就总数：入口显示「已解锁 n/总数」，不再只给分子
 const achievementTotal = achievementList.length
 const { statusBarHeight } = useNavBar()
+
+// 知识图鉴：收集进度取知识卡集合，与图鉴页口径一致
+const atlasOwnedCount = computed(() => (userStore.companionCards && userStore.companionCards.owned
+  ? userStore.companionCards.owned.length
+  : 0))
+
+function openAtlas() {
+  uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
+}
 
 const isReady = ref(false)
 const loadError = ref(false)
@@ -306,6 +327,8 @@ function handleAchievements() {
 onShow(() => {
   refreshDailyState()
   refreshSprintBest()
+  // 首页卡片数按通关进度对齐，避免老存档/跨页进入时显示 0
+  unlockCardsFromProgress(store, userStore)
 })
 
 // ===== 经验条 =====
@@ -777,6 +800,33 @@ onMounted(async () => {
   transition: background $motion-fast ease;
 }
 .continue-cta:active { background: $c-brand-pressed; }
+
+/* 知识图鉴固定入口：与主按钮同宽，浅金底与普通宫格区分 */
+.atlas-entry {
+  display: flex;
+  align-items: center;
+  gap: $spr-16;
+  padding: $spr-16 $spr-24;
+  margin-bottom: $spr-16;
+  border-radius: $rr-card;
+  background: linear-gradient(135deg, #FFF8E6 0%, #FFEFC7 100%);
+  box-shadow: $shadow-card;
+}
+.atlas-entry-icon { font-size: 40rpx; }
+.atlas-entry-body { flex: 1; min-width: 0; }
+.atlas-entry-title {
+  display: block;
+  font-size: $fsr-32;
+  font-weight: bold;
+  color: #7A4B00;
+}
+.atlas-entry-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: $fsr-24;
+  color: #9A6B12;
+}
+.atlas-entry-arrow { font-size: 40rpx; color: #C08A2A; }
 .continue-cta-text {
   font-size: $fsr-28;
   font-weight: bold;

@@ -89,11 +89,15 @@
                     </view>
                     <text class="point-content">{{ point }}</text>
                   </view>
+                  <!-- 考点数据未到位：只给空态，不编造内容 -->
+                  <view v-if="!knowledgeCard.keyPoints.length" class="card-paper-empty">
+                    <text>本课考点整理中，稍后补齐</text>
+                  </view>
                 </view>
               </view>
 
               <!-- 知识总结 -->
-              <view class="card-paper-section">
+              <view v-if="knowledgeCard.summary" class="card-paper-section">
                 <view class="card-paper-section-title">
                   <text class="section-title-icon">💡</text>
                   <text>知识总结</text>
@@ -190,8 +194,7 @@
           </view>
         </view>
         <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
-        <text v-if="unlockedCardCount > 0" class="companion-bonus">🎴 答题解锁知识卡 ×{{ unlockedCardCount }}</text>
-        <text v-if="unlockedSetCoins > 0" class="companion-bonus">🎴 知识卡集齐 +{{ unlockedSetCoins }} 金币</text>
+        <text v-if="unlockedCardCount > 0" class="companion-bonus" @tap="openChapterCard">🎴 《{{ currentCard ? currentCard.name : chapter }}》知识卡已收录，点开复习</text>
         <text v-if="levelCoinRate < 1" class="companion-bonus">{{ gameMode === 'wrong' ? '错题重练按 20% 结算' : '重打奖励按 20% 结算' }}</text>
       </view>
 
@@ -289,6 +292,18 @@
         </view>
       </view>
 
+      <!-- 本课知识卡：答完顺路翻卡，不再只在个人页深处 -->
+      <view v-if="currentCard && gameMode !== 'daily' && gameMode !== 'wrong'" class="card-entry" @tap="openChapterCard">
+        <text class="card-entry-icon">📖</text>
+        <view class="card-entry-main">
+          <text class="card-entry-title">查看本课知识卡</text>
+          <text class="card-entry-sub">
+            {{ currentCard.unlock.done ? currentCard.name + ' · 核心考点与易错点' : '通过第 3 关后可见卡面' }}
+          </text>
+        </view>
+        <text class="card-entry-arrow">›</text>
+      </view>
+
       <!-- 主操作吸底：不随回顾/成就内容下沉；次级操作留在页末 -->
       <view class="action-primary-bar">
         <button class="btn-primary" @tap="onPrimaryAction">
@@ -336,12 +351,14 @@ import { pickCompanionLine } from '../../utils/companionLines'
 import { getSettlementPolicy, DAILY_PER_QUESTION_EXP, DAILY_PER_CORRECT_EXP, DAILY_PER_QUESTION_COINS, DAILY_PER_CORRECT_COINS } from '../../utils/levelReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
-import { prefetchNextLevelBook } from '../quizKit/quizPrefetch'
+import { prefetchNextLevelBook, getConfigVolume } from '../quizKit/quizPrefetch'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
 import { getKnowledgeCard, loadKnowledgeCards } from '../../utils/knowledgeCards'
-import { unlockCardsFromProgress } from '../../utils/cardUnlock'
+import { unlockCardsFromProgress, buildCardUnlockState } from '../../utils/cardUnlock'
+import { buildCardContent } from '../../utils/cardContent'
+import { buildChapterTag } from '../../utils/levelUtils'
 import { getCardIcon } from '../../utils/cardIcons'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
@@ -374,9 +391,8 @@ const companionSettleWord = computed(() => pickCompanionLine({
   dayKey: store.getTodayStr(),
   salt: 0
 }).text)
-// 本局答题进度新解锁的知识卡数量与集齐金币，展示在奖励区
+// 本局答题进度新解锁的知识卡数量，展示在奖励区
 const unlockedCardCount = ref(0)
-const unlockedSetCoins = ref(0)
 // 结算数字滚动：只播一次；系统减少动效时直接呈现终值
 const displayExp = ref(0)
 const displayCoins = ref(0)
@@ -485,9 +501,51 @@ const isLevelPassed = computed(() => gameMode.value === 'level' && levelStars.va
 const showBossReward = computed(() => isBossLevel.value && isLevelPassed.value)
 
 const knowledgeCard = computed(() => {
-  if (!chapter.value) return null
-  return getKnowledgeCard(chapter.value)
+  const card = currentCard.value
+  if (!card) return null
+  // 卡面正文优先取知识卡数据文件；文件未就位时不编内容，留空走空态
+  const content = buildCardContent(card, store.wrongQuestions)
+  if (content.hasFile) {
+    return {
+      title: card.name,
+      period: `${card.volumeName} · ${card.chapterTag}`,
+      keyPoints: content.points.map(p => p.title),
+      summary: content.conclusion,
+      source: 'card'
+    }
+  }
+  // 数据文件缺该课时回落既有卡片文案（历史课已有内容），避免空卡
+  const legacy = chapter.value ? getKnowledgeCard(chapter.value) : null
+  if (legacy) return { ...legacy, source: 'legacy' }
+  return {
+    title: card.name,
+    period: `${card.volumeName} · ${card.chapterTag}`,
+    keyPoints: [],
+    summary: '',
+    source: 'none'
+  }
 })
+
+// 本课知识卡：按学科 + 课次标签定位；有册参数时优先同册，避免跨册同课次错配
+const cardState = computed(() => buildCardUnlockState(store))
+const currentCard = computed(() => {
+  const tag = chapter.value || (levelId.value ? buildChapterTag(parseLevelId(levelId.value).chapter, subject.value) : '')
+  if (!tag) return null
+  const matched = cardState.value.cards.filter(c => c.subject === subject.value && c.chapterTag === tag)
+  if (!matched.length) return null
+  // 结果页 volume 是题库 key（grade7a / morality8a），卡片 id 用册配置 key，先归一
+  const volumeKey = getConfigVolume(subject.value, volume.value)
+  return (volumeKey && matched.find(c => c.volume === volumeKey)) || matched[0]
+})
+
+// 答完一课顺路翻卡：直接打开本课卡面，图鉴页再按 subject/volume/chapter 定位
+const openChapterCard = () => {
+  const card = currentCard.value
+  if (!card) return
+  uni.navigateTo({
+    url: `/packageQuiz/knowledge-atlas/knowledge-atlas?subject=${card.subject}&volume=${card.volume}&chapter=${card.chapter}`
+  })
+}
 
 // 重打结算口径统一取自 levelReward：
 // 金币按 20%、经验照给、周常不计、总答题数与正确率照加
@@ -810,7 +868,6 @@ onLoad((options) => {
     const cardUnlock = unlockCardsFromProgress(store, userStore)
     if (cardUnlock && cardUnlock.count > 0) {
       unlockedCardCount.value = cardUnlock.count
-      unlockedSetCoins.value = (cardUnlock.setReward && cardUnlock.setReward.coins) || 0
     }
 
     // 成就检查放在解锁之后，卡量类成就（收集 10/30/…）当轮即可判定
@@ -1422,6 +1479,14 @@ const goHome = () => {
   line-height: 1.5;
 }
 
+.card-paper-empty {
+  padding: $spr-16 $spr-24;
+  background: $c-gray-50;
+  border-radius: $rr-16;
+  font-size: $fsr-28;
+  color: $c-gray-500;
+}
+
 /* 知识总结 */
 .card-paper-summary {
   background: #FFFBEB; /* 总结框专用浅底（比 $c-warning-bg 更浅，仅此一处） */
@@ -1507,6 +1572,23 @@ const goHome = () => {
 .reward-icon { width: 24px; height: 24px; color: $c-warning; }
 .reward-text { font-size: $fs-16; font-weight: bold; color: $c-gray-900; white-space: nowrap !important; word-break: keep-all; }
 .companion-bonus { display: block; margin-top: $sp-12; font-size: $fs-14; color: $c-brand; text-align: center; }
+
+/* 本课知识卡入口：答完顺路翻卡，未解锁只提示第 3 关 */
+.card-entry {
+  display: flex; align-items: center; gap: $sp-12;
+  background: $c-white; border-radius: $r-16;
+  padding: $sp-16; margin-bottom: $sp-20;
+  box-shadow: $shadow-card;
+}
+.card-entry-icon { font-size: 28px; }
+.card-entry-main { flex: 1; min-width: 0; }
+.card-entry-title { display: block; font-size: $fs-16; font-weight: bold; color: $c-gray-900; }
+.card-entry-sub {
+  display: block; margin-top: $sp-4;
+  font-size: $fs-14; color: $c-gray-500;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.card-entry-arrow { font-size: $fs-18; color: $c-gray-500; }
 
 /* 伙伴结算卡：排在奖励之后 */
 .companion-settle-card {

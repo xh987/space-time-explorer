@@ -21,6 +21,14 @@
         </view>
       </view>
 
+      <!-- 知识图鉴：时间轴旁固定入口，直达本册知识卡 -->
+      <view class="atlas-link" @tap="openBookAtlas">
+        <text class="atlas-link-icon">🎴</text>
+        <text class="atlas-link-text">知识图鉴</text>
+        <text class="atlas-link-sub">本册已收录 {{ bookAtlasOwned }}/{{ currentBook.chapterCount }} 张</text>
+        <text class="atlas-link-arrow">›</text>
+      </view>
+
       <!-- 本册概览 -->
       <view class="progress-overview">
         <view class="progress-card">
@@ -149,13 +157,16 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
 import { historyTimelineBooks, loadBookEvents } from '../../utils/timelineBookData'
 import { getImageUrl, getUnlockedChapters } from '../../utils/questionConfig'
+import { getConfigVolume } from '../../packageQuiz/quizKit/quizPrefetch'
 import NavBar from '../../components/NavBar.vue'
 
 import { useNavBar } from '../../composables/useNavBar'
 
 const store = useGameStore()
+const userStore = useUserStore()
 
 const { navBarPlaceholderHeight } = useNavBar()
 
@@ -191,6 +202,19 @@ ensureBookEvents(currentBookKey.value)
 const currentBook = computed(() => {
   return books.find(book => book.key === currentBookKey.value) || books[0]
 })
+
+// 本册已收录知识卡：册配置 key 与图鉴 id 对齐后按前缀计数
+const bookAtlasVolume = computed(() => getConfigVolume('history', currentBook.value.key))
+const bookAtlasOwned = computed(() => {
+  const owned = (userStore.companionCards && userStore.companionCards.owned) || []
+  const prefix = `history:${bookAtlasVolume.value}:`
+  return owned.filter(id => typeof id === 'string' && id.indexOf(prefix) === 0).length
+})
+
+function openBookAtlas() {
+  const volume = bookAtlasVolume.value
+  uni.navigateTo({ url: `/packageQuiz/knowledge-atlas/knowledge-atlas?subject=history&volume=${volume}` })
+}
 
 // 已解锁章节：与探险地图同一判定口径
 const unlockedChapters = computed(() => getUnlockedChapters(store.unlockedLevels || [], 'history'))
@@ -319,6 +343,22 @@ const goBack = () => {
 .progress-overview {
   margin-bottom: 32rpx;
 }
+
+/* 知识图鉴入口：时间轴内固定一行，深底上提亮 */
+.atlas-link {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 214, 120, 0.14);
+  border: 2rpx solid rgba(255, 214, 120, 0.35);
+}
+.atlas-link-icon { font-size: 32rpx; }
+.atlas-link-text { font-size: 28rpx; font-weight: bold; color: #FFD678; }
+.atlas-link-sub { flex: 1; font-size: 24rpx; color: rgba(255, 255, 255, 0.75); }
+.atlas-link-arrow { font-size: 32rpx; color: #FFD678; }
 
 .progress-card {
   background: rgba(255, 255, 255, 0.1);
