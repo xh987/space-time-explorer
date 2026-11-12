@@ -6,6 +6,8 @@
  * 点半屏速览时再按册取，9,351 题不进首屏。
  */
 
+import { parseQuestionLesson } from './masteryHeat'
+
 const INDEX_URL = './static/search/kp-index.json'
 
 const SUBJECT_NAMES = {
@@ -212,11 +214,19 @@ export function getLessonQuestions(idx, subject, chapter) {
     .sort((a, b) => (a.qid < b.qid ? -1 : a.qid > b.qid ? 1 : 0))
 }
 
-/** 从题号解析课号与题号前缀（如 ls-7a-1-1-q001 → { prefix: 'ls-7a', chapter: 1 }） */
-export function parseQuestionId(qid) {
+/**
+ * 从题号解析课号与题号前缀（如 ls-7a-1-1-q001 → { prefix: 'ls-7a', chapter: 1 }）。
+ * 第三段非数字的旧题号（ls-7-choice-5）走 masteryHeat 同一套标签回退。
+ */
+export function parseQuestionId(qid, tags) {
   const parts = String(qid || '').split('-')
   if (parts.length < 3) return null
   const prefix = `${parts[0]}-${parts[1]}`
+  const lesson = parseQuestionLesson(qid, tags)
+  if (lesson) {
+    const [subject, volume, chapter] = lesson.split(':')
+    return { prefix, subject, volume, chapter: Number(chapter) }
+  }
   const chapter = /^\d+$/.test(parts[2]) ? Number(parts[2]) : 0
   return { prefix, chapter }
 }

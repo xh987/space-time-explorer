@@ -21,10 +21,17 @@
         </view>
       </view>
 
+      <!-- 索引失败：区分未下载 / 加载失败，避免把「没下载」显示成 0 进度 -->
+      <view v-if="!isLoading && indexState" class="index-tip">
+        <text class="index-tip-text">{{ indexState === 'not-downloaded' ? '本学科还有 ' + indexFailedCount + ' 册索引未下载，进度暂不可用' : '本学科还有 ' + indexFailedCount + ' 册索引加载失败，进度暂不可用' }}</text>
+        <text class="index-tip-action" @tap="handleIndexAction">{{ indexState === 'not-downloaded' ? '去下载' : '重试' }}</text>
+      </view>
+
       <!-- 加载中 -->
       <view v-if="isLoading" class="loading-state">
         <text class="loading-icon">⏳</text>
         <text class="loading-text">正在加载{{ subjectNames[currentSubject] }}数据...</text>
+        <text class="loading-sub">未保存到本机的册索引会同时下载</text>
       </view>
 
       <!-- 册别网格：竖版大卡，封面上半、册名与进度在下 -->
@@ -61,7 +68,7 @@
             <text class="volume-name">{{ volume.name }}</text>
             <text class="volume-desc">{{ volume.desc }}</text>
 
-            <view v-if="volume.availability === 'ready'" class="volume-progress">
+            <view v-if="volume.availability === 'ready' && !volume.indexMissing" class="volume-progress">
               <view class="progress-bar-wrap">
                 <view class="progress-bar" :style="{ width: volume.progressPercent + '%' }"></view>
               </view>
@@ -71,6 +78,7 @@
                 <text class="star-count">{{ volume.totalStars }}</text>
               </view>
             </view>
+            <text v-else-if="volume.indexMissing" class="volume-empty-label">进度未下载</text>
             <text v-else class="volume-empty-label">内容准备中</text>
           </view>
         </view>
@@ -85,6 +93,7 @@ import { onLoad, onPageScroll } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import {
   loadVolumeChapterCounts,
+  getVolumeIndexError,
   getUnitGroups,
   getChapterLevels,
   getVolumeConfig,
@@ -101,6 +110,9 @@ const sprintMode = ref(false)
 // 各册「章节标签 → 题数」轻量统计（不再为算进度下载整册题库）
 const chapterCounts = ref({})
 const isLoading = ref(false)
+// 索引加载状态：'' = 正常；not-downloaded = 离线且未下载；failed = 联网加载失败
+const indexState = ref('')
+const indexFailedCount = ref(0)
 
 // 封面：固定 4:5 槽位；进入页面只加载首屏可视的几张，滚动后再加载其余
 const SUBJECT_COLORS = {
@@ -298,10 +310,10 @@ const volumes = computed(() => {
     const chapters = units.flatMap(u => u.chapters)
 
     // 题库内容状态：ready=有题；empty=数据为空；missing=未注册
-    const availability = getVolumeAvailability(
-      currentSubject.value,
-      mapVolumeToLoader(currentSubject.value, vol.id)
-    )
+    const loaderKey = mapVolumeToLoader(currentSubject.value, vol.id)
+    const availability = getVolumeAvailability(currentSubject.value, loaderKey)
+    // 索引没下载/加载失败时，进度显示「进度未下载」而不是 0/0
+    const indexMissing = !!getVolumeIndexError(currentSubject.value, loaderKey)
 
     // 计算关卡数
     let totalLevels = 0
@@ -334,6 +346,7 @@ const volumes = computed(() => {
     return {
       ...vol,
       availability,
+      indexMissing,
       totalLevels,
       completedLevels,
       totalStars,
@@ -371,12 +384,26 @@ const loadData = async () => {
       })
     })
     chapterCounts.value = merged
+    // 索引没拿到时给出可点入口，而不是把进度显示成 0/0
+    const failed = volumeIds.filter(id => getVolumeIndexError(currentSubject.value, id))
+    indexFailedCount.value = failed.length
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+    indexState.value = failed.length ? (offline ? 'not-downloaded' : 'failed') : ''
   } catch (e) {
     console.error('Failed to load chapter counts:', e)
     chapterCounts.value = {}
+    indexState.value = 'failed'
   } finally {
     isLoading.value = false
   }
+}
+
+function handleIndexAction() {
+  if (indexState.value === 'not-downloaded') {
+    uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
+    return
+  }
+  loadData()
 }
 
 // 切换学科
@@ -504,6 +531,8 @@ onPageScroll((e) => {
   display: flex;
   align-items: center;
   gap: $sp-4;
+  min-height: 88rpx;
+  box-sizing: border-box;
   padding: $sp-8 $sp-12;
   background: transparent;
   border: 1px solid $c-white;
@@ -551,6 +580,38 @@ onPageScroll((e) => {
 .loading-text {
   font-size: $fs-16;
   color: $c-white;
+}
+
+.loading-sub {
+  margin-top: $sp-8;
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+/* 索引未下载 / 加载失败提示：可点击去下载或重试 */
+.index-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-12;
+  margin-bottom: $sp-12;
+  padding: 10px $sp-12;
+  border-radius: $rr-12;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.index-tip-text {
+  flex: 1;
+  font-size: 12px;
+  color: $c-white;
+}
+
+.index-tip-action {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: $c-white;
+  text-decoration: underline;
 }
 
 /* 册别网格：两列竖版大卡 */

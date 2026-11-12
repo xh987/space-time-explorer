@@ -270,7 +270,7 @@ import { readSprintVolume, sprintVolumeKey, sprintVolumeLabel as getSprintVolume
 import { recommendNextLevel } from '../../utils/smartAnalysis'
 import { useNavBar } from '../../composables/useNavBar'
 import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
-import { unlockCardsFromProgress } from '../../utils/cardUnlock'
+import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -278,10 +278,8 @@ const userStore = useUserStore()
 const achievementTotal = achievementList.length
 const { statusBarHeight } = useNavBar()
 
-// 知识图鉴：收集进度取知识卡集合，与图鉴页口径一致
-const atlasOwnedCount = computed(() => (userStore.companionCards && userStore.companionCards.owned
-  ? userStore.companionCards.owned.length
-  : 0))
+// 知识图鉴：收集进度按实际拥有计数，与图鉴页、个人页同一口径
+const atlasOwnedCount = computed(() => countOwnedCards(userStore.companionCards && userStore.companionCards.owned))
 
 function openAtlas() {
   uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
@@ -686,7 +684,7 @@ onMounted(async () => {
 
 .user-info { flex: 1; min-width: 0; }
 .nickname { font-size: $fsr-28; line-height: 1.25; font-weight: bold; color: $c-gray-900; }
-.level { font-size: 22rpx; line-height: 1.25; color: $c-gray-500; margin-top: 2rpx; }
+.level { font-size: 24rpx; line-height: 1.25; color: $c-gray-500; margin-top: 2rpx; }
 
 .resources { display: flex; align-items: center; }
 .resource-item {
@@ -705,7 +703,7 @@ onMounted(async () => {
   font-variant-numeric: tabular-nums;
 }
 .resource-unit {
-  font-size: 20rpx;
+  font-size: 24rpx;
   line-height: 1.2;
   font-weight: normal;
   color: $c-ink-3;
@@ -728,7 +726,7 @@ onMounted(async () => {
 }
 .exp-text {
   flex-shrink: 0;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: $c-gray-600;
   font-weight: bold;
   white-space: nowrap;
@@ -916,7 +914,7 @@ onMounted(async () => {
 .grid-icon { font-size: 40rpx; line-height: 1.2; margin-right: $spr-16; flex-shrink: 0; }
 .grid-body { flex: 1; min-width: 0; }
 .grid-title { font-size: 26rpx; line-height: 1.3; font-weight: bold; color: $c-gray-900; display: block; }
-.grid-desc { font-size: 22rpx; line-height: 1.3; color: $c-gray-500; display: block; margin-top: 4rpx; }
+.grid-desc { font-size: 24rpx; line-height: 1.3; color: $c-gray-500; display: block; margin-top: 4rpx; }
 
 /* 锁定遮罩 */
 .lock-overlay {
@@ -940,7 +938,7 @@ onMounted(async () => {
 }
 
 .lock-hint {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-gray-600;
   font-weight: 500;
   text-align: center;
@@ -964,7 +962,7 @@ onMounted(async () => {
   padding: $spr-16 $spr-24 $spr-8;
 }
 .task-group-title { font-size: $fsr-28; font-weight: bold; color: $c-ink; }
-.task-group-sub { font-size: 22rpx; color: $c-ink-3; }
+.task-group-sub { font-size: 24rpx; color: $c-ink-3; }
 
 .task-item {
   display: flex;
@@ -983,38 +981,53 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 88rpx;
+  box-sizing: border-box;
   margin-top: 6rpx;
   padding-top: 6rpx;
   border-top: 1rpx solid $c-line;
 }
-.review-entry-text { font-size: 22rpx; line-height: 1.3; color: $c-ink-2; }
-.review-entry-action { font-size: 22rpx; line-height: 1.3; color: $c-brand; font-weight: bold; }
-/* 今日计划：三格 20px + 6px 间距 = 26px，不新增卡片 */
-.plan-strip { display: flex; align-items: center; gap: 12rpx; height: 40rpx; margin-top: 12rpx; }
+.review-entry-text { font-size: 24rpx; line-height: 1.3; color: $c-ink-2; }
+.review-entry-action { font-size: 24rpx; line-height: 1.3; color: $c-brand; font-weight: bold; }
+/* 今日计划：三格视觉 20px，热区 44px；热区=元素盒，不用负偏移外扩，不与上下行重叠 */
+.plan-strip { display: flex; align-items: center; gap: 12rpx; height: 88rpx; margin-top: 12rpx; }
 .plan-cell {
+  position: relative;
+  z-index: 0;
   display: flex;
   align-items: center;
-  height: 40rpx;
+  height: 88rpx;
   padding: 0 16rpx;
+  font-size: 24rpx;
+  color: $c-ink-4;
+}
+/* 视觉胶囊画在 ::before 上，上下各留 12px 透明带仍属于本格热区 */
+.plan-cell::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 12px;
+  bottom: 12px;
   border: 1rpx solid $c-line;
   border-radius: 20rpx;
   background: var(--c-surface);
-  font-size: 20rpx;
-  color: $c-ink-4;
 }
-.plan-cell.on { border-color: var(--c-success); background: var(--c-success-bg); color: var(--c-success-text); }
-.plan-mark { margin-right: 6rpx; font-size: 20rpx; }
-.plan-streak { margin-left: auto; font-size: 20rpx; color: var(--c-warning-text); }
+.plan-cell.on { color: var(--c-success-text); }
+.plan-cell.on::before { border-color: var(--c-success); background: var(--c-success-bg); }
+.plan-mark { margin-right: 6rpx; font-size: 24rpx; }
+.plan-streak { margin-left: auto; font-size: 24rpx; color: var(--c-warning-text); }
 .task-icon { font-size: $fsr-36; line-height: 1.2; color: $c-brand; flex-shrink: 0; }
 .task-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .task-title { font-size: $fsr-28; line-height: 1.3; font-weight: bold; color: $c-ink; }
-.task-desc { font-size: 22rpx; line-height: 1.3; color: $c-ink-3; margin-top: 4rpx; }
-.task-meta { font-size: 20rpx; line-height: 1.3; color: $c-ink-4; margin-top: 4rpx; }
+.task-desc { font-size: 24rpx; line-height: 1.3; color: $c-ink-3; margin-top: 4rpx; }
+.task-meta { font-size: 24rpx; line-height: 1.3; color: $c-ink-4; margin-top: 4rpx; }
 .task-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
 .task-progress { font-size: $fsr-28; font-weight: bold; color: $c-brand; }
 .task-action {
   margin-top: $spr-8;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-white;
   background: $c-brand;
   border-radius: $rr-pill;
@@ -1029,6 +1042,8 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: $spr-8;
+  min-height: 88rpx;
+  box-sizing: border-box;
   margin-bottom: $spr-24;
   padding: 12rpx $spr-24;
   background: $c-surface;
@@ -1037,7 +1052,7 @@ onMounted(async () => {
 }
 .secondary-icon { font-size: $fsr-24; line-height: 1.2; }
 .secondary-title { font-size: 24rpx; color: $c-ink-2; font-weight: 500; }
-.secondary-desc { flex: 1; font-size: 22rpx; color: $c-ink-3; }
+.secondary-desc { flex: 1; font-size: 24rpx; color: $c-ink-3; }
 .secondary-arrow { font-size: $fsr-32; line-height: 1; color: $c-ink-4; }
 
 /* ===== 底部统计样式已随模板移除 ===== */

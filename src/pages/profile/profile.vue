@@ -164,48 +164,6 @@
       <text class="shop-entry-arrow">›</text>
     </view>
 
-    <!-- 答题设置：折成一行，默认收起 -->
-    <view class="settings-card">
-      <view class="card-collapse-head" @tap="showQuizSettings = !showQuizSettings">
-        <text class="card-title card-title-inline">⚙️ 答题设置</text>
-        <text class="collapse-arrow" :class="{ open: showQuizSettings }">›</text>
-      </view>
-      <view v-if="showQuizSettings" class="settings-list">
-        <view class="setting-item">
-          <text class="setting-label">每轮题数</text>
-          <view class="radio-group">
-            <text class="radio-item" :class="{ active: questionCount === 5 }" @tap="questionCount = 5; saveSettings()">5题</text>
-            <text class="radio-item" :class="{ active: questionCount === 10 }" @tap="questionCount = 10; saveSettings()">10题</text>
-            <text class="radio-item" :class="{ active: questionCount === 15 }" @tap="questionCount = 15; saveSettings()">15题</text>
-            <text class="radio-item" :class="{ active: questionCount === 20 }" @tap="questionCount = 20; saveSettings()">20题</text>
-          </view>
-        </view>
-        <view class="setting-item">
-          <text class="setting-label">题目难度</text>
-          <view class="radio-group">
-            <text class="radio-item" :class="{ active: difficulty === 0 }" @tap="difficulty = 0; saveSettings()">全部</text>
-            <text class="radio-item" :class="{ active: difficulty === 1 }" @tap="difficulty = 1; saveSettings()">简单</text>
-            <text class="radio-item" :class="{ active: difficulty === 2 }" @tap="difficulty = 2; saveSettings()">中等</text>
-            <text class="radio-item" :class="{ active: difficulty === 3 }" @tap="difficulty = 3; saveSettings()">困难</text>
-          </view>
-        </view>
-        <view class="setting-item">
-          <text class="setting-label">题目类型</text>
-          <view class="radio-group">
-            <text class="radio-item" :class="{ active: questionType === '' }" @tap="questionType = ''; saveSettings()">全部</text>
-            <text class="radio-item" :class="{ active: questionType === 'choice' }" @tap="questionType = 'choice'; saveSettings()">选择</text>
-            <text class="radio-item" :class="{ active: questionType === 'judge' }" @tap="questionType = 'judge'; saveSettings()">判断</text>
-          </view>
-        </view>
-        <view class="setting-item">
-          <view class="checkbox-row" @tap="useAdaptive = !useAdaptive; saveSettings()">
-            <text class="checkbox-icon" :class="{ checked: useAdaptive }">{{ useAdaptive ? '✅' : '⬜' }}</text>
-            <text class="checkbox-text">启用自适应难度</text>
-          </view>
-          <text class="setting-hint">根据答题表现自动调整</text>
-        </view>
-      </view>
-    </view>
 
     <!-- 账号同步（登录后跨设备同步答题数据）：主列表层 -->
     <!-- #ifdef H5 || MP-WEIXIN -->
@@ -222,7 +180,7 @@
 
       <!-- 存档损坏：降级界面也要能从这里恢复 -->
       <view v-if="storageDamaged" class="date-warning">
-        <text class="date-warning-text">本机存档存在无法解析的内容，已按空数据处理。若有历史备份，建议用下方入口恢复。</text>
+        <text class="date-warning-text">本机存档存在无法解析的内容，原始内容已备份且本次不会覆盖。若有历史备份，建议用下方入口恢复。</text>
       </view>
 
       <!-- 本机备份：只读概况 + 恢复入口（仅在备份属于当前账号时给出） -->
@@ -327,6 +285,11 @@
         <text class="menu-text">数据统计</text>
         <text class="menu-arrow">›</text>
       </view>
+      <view class="menu-item" @tap="toggleReportSwitch">
+        <text class="menu-icon-text">📡</text>
+        <text class="menu-text">学习数据上报 · {{ reportEnabled ? '已开启' : '已关闭' }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
     </view>
 
     <!-- 关于：版本号构建期取自 package.json -->
@@ -409,6 +372,24 @@
               <text class="stat-num">{{ store.user.coins }}</text>
               <text class="stat-label">金币总数</text>
             </view>
+          </view>
+          <view v-if="store.isDebugMode" class="stats-detail">
+            <text class="detail-title">🩺 验证指标</text>
+            <view class="metrics-row">
+              <view v-for="m in metricsCards" :key="m.label" class="metric-card">
+                <text class="metric-value">{{ m.value }}</text>
+                <text class="metric-label">{{ m.label }}</text>
+                <text class="metric-hint">{{ m.hint }}</text>
+              </view>
+            </view>
+            <text v-if="metricsSnapshot.derivedDays > 0" class="metrics-derived">
+              含 {{ metricsSnapshot.derivedDays }} 天由旧存档回算（派生），导出时单独标注
+            </text>
+            <text class="metrics-copy" @tap="copyMetrics">复制指标 JSON</text>
+            <text class="metrics-copy snapshot-btn" @tap="generateSnapshot">{{ snapshotBusy ? '生成中…' : '生成周报快照' }}</text>
+            <text v-if="snapshotMeta" class="metrics-last">
+              上次快照 {{ snapshotTimeText }} · gzip {{ snapshotSizeText }} · 用时 {{ snapshotMeta.tookMs }} ms
+            </text>
           </view>
           <view class="stats-detail">
             <text class="detail-title">📈 答题趋势（最近7天）</text>
@@ -718,6 +699,15 @@
         <text v-if="store.wrongQuestions.length > 0" class="wrong-rule-tip">
           连对 {{ WRONG_MASTER_STREAK }} 次自动移出，答错重新计数；也可手动移除或点「已掌握」
         </text>
+        <view v-if="causeDistribution.items.length > 0" class="cause-dist">
+          <text class="cause-dist-title">错因分布 · 单类满 {{ causeDistribution.min }} 题才显示</text>
+          <view class="cause-dist-row">
+            <view v-for="it in causeDistribution.items" :key="it.cause" class="cause-dist-item">
+              <text class="cause-dist-label">{{ it.label }}</text>
+              <text class="cause-dist-num">{{ it.count }} · {{ it.percent }}%</text>
+            </view>
+          </view>
+        </view>
         <scroll-view scroll-y class="wrong-scroll">
           <view v-if="store.wrongQuestions.length === 0" class="empty-state">
             <EmptyState compact image="/static/art/empty/no-wrong-questions.webp" emoji="📭" title="还没有错题" desc="继续保持，答对更多题目" />
@@ -745,6 +735,11 @@
                 <view class="wrong-item-actions">
                   <text class="streak-info">连对 {{ store.wrongReplayStreaks[question.id] || 0 }}/{{ WRONG_MASTER_STREAK }}</text>
                   <text class="master-btn" @tap="markMastered(question)">✓ 已掌握</text>
+                </view>
+                <view class="wrong-cause-row">
+                  <text class="wrong-cause-label" :class="{ dim: causeResult(question).cause === 'insufficient' }">{{ causeText(question) }}</text>
+                  <text class="wrong-cause-alt" @tap="cycleCauseExit(question)">换一种</text>
+                  <text class="wrong-cause-exit" @tap="runCauseExit(question)">{{ causeExitLabel(question) }}</text>
                 </view>
               </view>
             </view>
@@ -785,7 +780,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, reactive, onMounted, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useSettingsStore } from '../../stores/settings'
@@ -797,7 +792,7 @@ import { WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../../utils/constants'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
 import { buildCardTitleState } from '../../utils/cardTitle'
-import { ATLAS_TOTAL, getAtlasProgress } from '../../utils/knowledgeAtlas'
+import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
 import { buildWeeklyList, getWeekStudyDays } from '../../utils/weeklyTasks'
 import { getLocalDateKey } from '../../utils/dailyQuiz'
 import {
@@ -813,9 +808,16 @@ import {
   moodLabel,
   passiveBonus
 } from '../../utils/companion'
-import { unlockCardsFromProgress } from '../../utils/cardUnlock'
+import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
 import { questionBelongsToCard } from '../../utils/cardContent'
+import { getWrongCause, buildCauseContext, getCauseDistribution, CAUSE_META } from '../../utils/wrongCause'
+import { getMetricsSummary, buildMetricsExport, formatSec, METRICS_RULES } from '../../utils/metrics'
+import { applyReportSwitch } from '../../utils/uploadQueue'
+import { isReportEnabled } from '../../utils/collectionConfig'
+import { generateWeeklySnapshot, readLastSnapshotMeta } from '../../utils/weeklySnapshot'
+import { recordEvent } from '../../utils/eventLog'
+import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildChapterTag } from '../../utils/levelUtils'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
@@ -870,6 +872,7 @@ const pickTitle = (item) => {
 }
 onShow(() => {
   refreshVolumeTitle()
+  reportEnabled.value = isReportEnabled()
   // 备份概况与损坏检测每次进入都重算：备份可能由登录覆盖写入
   refreshBackupState()
   // 进入个人页即按本地日结算：跨天衰减与每日次数重置，入口卡显示的是当天状态
@@ -882,8 +885,11 @@ onShow(() => {
   }
 })
 
-// 知识图鉴：与图鉴页、成就墙共用 getAtlasProgress 一套口径
-const atlasProgress = computed(() => getAtlasProgress(store.levelProgress))
+// 知识图鉴：已收录按实际拥有计数，与首页、图鉴页同一口径
+const atlasProgress = computed(() => ({
+  collected: countOwnedCards(userStore.companionCards && userStore.companionCards.owned),
+  total: ATLAS_TOTAL
+}))
 const openKnowledgeAtlas = () => {
   uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
 }
@@ -970,6 +976,25 @@ onMounted(async () => {
 
 // 周报口径的学习天数：答题历史日期 ∪ 签到日期 ∪ 最近学习日（冲刺只写最近学习日）
 const reportDays = computed(() => getWeekStudyDays(store, userStore.lastStudyDate))
+
+// 学习数据上报：状态即时反映，关闭时停表并清空队列
+const reportEnabled = ref(isReportEnabled())
+const toggleReportSwitch = () => {
+  const enabled = reportEnabled.value
+  uni.showModal({
+    title: '学习数据上报',
+    content: '按天汇总答题数与学习时长，写入本机账号绑定的数据表。不含姓名、笔记与题目原文。',
+    confirmText: enabled ? '关闭上报' : '开启上报',
+    cancelText: '取消',
+    success: (res) => {
+      if (!res.confirm) return
+      const next = !enabled
+      applyReportSwitch(next)
+      reportEnabled.value = next
+      uni.showToast({ title: next ? '已开启上报' : '已关闭上报', icon: 'none' })
+    }
+  })
+}
 
 // 金币商店：商品固定 3 款，购买幂等（已拥有直接返回，不重复扣币）
 const shopItems = COIN_BADGES
@@ -1324,6 +1349,67 @@ const wrongGroups = computed(() => {
   }
   return groups
 })
+
+// 错因：实时算、不落盘；出口可手动切换，切换本身不写任何数据
+const causeContext = computed(() => buildCauseContext(store))
+const causeOverride = reactive({})
+const EXIT_LABELS = { card: '回卡面', 'same-type': '同类型再练', review: '加入复习', 'lower-level': '降一档重做' }
+const EXIT_CYCLE = ['card', 'same-type', 'review', 'lower-level']
+const causeResult = (q) => {
+  const base = getWrongCause(q, causeContext.value)
+  const exit = causeOverride[q.id] || base.exit
+  return { ...base, exit }
+}
+const causeText = (q) => {
+  const r = causeResult(q)
+  if (r.cause === 'insufficient') return '样本不足'
+  return '可能：' + CAUSE_META[r.cause].label
+}
+const causeExitLabel = (q) => EXIT_LABELS[causeResult(q).exit] || '再练一次'
+const cycleCauseExit = (q) => {
+  const r = causeResult(q)
+  const i = EXIT_CYCLE.indexOf(r.exit)
+  causeOverride[q.id] = EXIT_CYCLE[(i + 1) % EXIT_CYCLE.length]
+}
+const lessonOf = (q) => {
+  const st = store.questionStats[q.id]
+  const key = (st && st.lesson) || parseQuestionLesson(q.id, q.tags)
+  if (!key) return null
+  const parts = key.split(':')
+  if (parts.length < 3) return null
+  return { subject: parts[0], volume: parts[1], chapter: Number(parts[2]) }
+}
+const runCauseExit = (q) => {
+  const r = causeResult(q)
+  const lesson = lessonOf(q)
+  recordEvent('profile', 'cause-' + r.exit)
+  if (r.exit === 'review' || !lesson) {
+    if (!lesson && r.exit !== 'review') {
+      uni.showToast({ title: '找不到所属课', icon: 'none' })
+      return
+    }
+    const ok = store.pushReviewToday(q, store.getTodayStr())
+    uni.showToast({ title: ok ? '已加入复习队列' : '加入失败', icon: ok ? 'success' : 'none' })
+    return
+  }
+  // 图鉴按数字课号定位；答题页按章节标签（第N课/第N节）筛题，两者口径不同
+  const atlasScope = 'subject=' + lesson.subject + '&volume=' + lesson.volume + '&chapter=' + lesson.chapter
+  const gameScope = 'subject=' + lesson.subject + '&volume=' + lesson.volume + '&chapter=' + buildChapterTag(lesson.chapter, lesson.subject)
+  if (r.exit === 'card') {
+    uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas?' + atlasScope })
+    return
+  }
+  if (r.exit === 'same-type') {
+    const type = q.type ? '&type=' + q.type : ''
+    uni.navigateTo({ url: '/packageQuiz/game/game?mode=random&from=cause&' + gameScope + type + '&count=1' })
+    return
+  }
+  if (r.exit === 'lower-level') {
+    const d = Math.max(1, (Number(q.difficulty) || 2) - 1)
+    uni.navigateTo({ url: '/packageQuiz/game/game?mode=random&from=cause&' + gameScope + '&difficulty=' + d + '&count=5' })
+  }
+}
+const causeDistribution = computed(() => getCauseDistribution(store))
 
 // 设置
 const questionCount = ref(10)
@@ -1736,7 +1822,91 @@ const doImport = (merge) => {
 }
 
 const showDataStats = () => {
+  metricsSnapshot.value = getMetricsSummary(store)
+  recordEvent('profile', 'stats')
   showStatsPanel.value = true
+}
+// 验证指标：打开统计时取一次快照（计时数据不参与响应式，避免每秒重算）
+const metricsSnapshot = ref(getMetricsSummary(store))
+const metricsCards = computed(() => {
+  const s = metricsSnapshot.value
+  const minReturn = METRICS_RULES.minSample
+  const minRepeat = METRICS_RULES.minRepeatSample
+  return [
+    {
+      label: '次日回访率',
+      value: s.nextDayRate === null ? '—' : s.nextDayRate + '%',
+      hint: s.visitDays >= minReturn ? s.visitDays + ' 个访问日' : '样本少 · 需满 ' + minReturn + ' 个访问日'
+    },
+    {
+      label: '今日前台时长',
+      value: formatSec(s.activeToday),
+      hint: '累计 ' + formatSec(s.activeTotal)
+    },
+    {
+      label: '错题重犯率',
+      value: s.repeatRate === null ? '—' : s.repeatRate + '%',
+      hint: s.wrongTotal >= minRepeat ? s.repeatTotal + '/' + s.wrongTotal + ' 道错过 2 次以上' : '样本少 · 错题 ' + s.wrongTotal + ' 题，需满 ' + minRepeat + ' 题'
+    }
+  ]
+})
+const copyMetrics = () => {
+  recordEvent('profile', 'metrics')
+  const data = JSON.stringify(buildMetricsExport(store), null, 2)
+  if (typeof uni.setClipboardData !== 'function') {
+    uni.showToast({ title: '当前端不支持剪贴板', icon: 'none' })
+    return
+  }
+  uni.setClipboardData({
+    data,
+    success: () => uni.showToast({ title: '指标 JSON 已复制', icon: 'none' }),
+    fail: () => uni.showToast({ title: '复制失败', icon: 'none' })
+  })
+}
+
+// 周报快照：生成 → 复制剪贴板 → 本地留最近一份；不上传、不下载文件
+const snapshotMeta = ref(readLastSnapshotMeta())
+const snapshotBusy = ref(false)
+const snapshotTimeText = computed(() => {
+  if (!snapshotMeta.value) return ''
+  const d = new Date(snapshotMeta.value.at)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`
+})
+const snapshotSizeText = computed(() => {
+  const m = snapshotMeta.value
+  if (!m) return ''
+  const bytes = m.gzipBytes === null || m.gzipBytes === undefined ? m.bytes : m.gzipBytes
+  return (bytes / 1024).toFixed(1) + ' KB'
+})
+const generateSnapshot = async () => {
+  if (snapshotBusy.value) return
+  snapshotBusy.value = true
+  recordEvent('profile', 'snapshot')
+  try {
+    const result = await generateWeeklySnapshot({
+      store,
+      userStore,
+      appVersion,
+      theme: userStore.themeMode
+    })
+    snapshotMeta.value = readLastSnapshotMeta()
+    const bytes = result.gzipBytes === null || result.gzipBytes === undefined ? result.bytes : result.gzipBytes
+    const sizeText = (bytes / 1024).toFixed(1) + ' KB'
+    if (typeof uni.setClipboardData !== 'function') {
+      uni.showToast({ title: '已留本地快照 · ' + sizeText, icon: 'none' })
+      return
+    }
+    uni.setClipboardData({
+      data: result.json,
+      success: () => uni.showToast({ title: '快照已复制 · ' + sizeText, icon: 'none' }),
+      fail: () => uni.showToast({ title: '复制失败 · 已留本地', icon: 'none' })
+    })
+  } catch (e) {
+    uni.showToast({ title: '快照生成失败', icon: 'none' })
+  } finally {
+    snapshotBusy.value = false
+  }
 }
 </script>
 
@@ -1791,11 +1961,11 @@ const showDataStats = () => {
   border-radius: $rr-card; box-shadow: $shadow-card;
 }
 .title-head { display: flex; align-items: center; justify-content: space-between; }
-.title-switch { font-size: 22rpx; color: $c-ink-3; }
+.title-switch { font-size: 24rpx; color: $c-ink-3; }
 .title-main { display: flex; align-items: center; justify-content: space-between; }
 .title-name-row { display: flex; align-items: center; gap: 8rpx; min-width: 0; }
 .title-flag {
-  font-size: 20rpx; color: $c-gold-ink; background: $c-gold-soft;
+  font-size: 24rpx; color: $c-gold-ink; background: $c-gold-soft;
   border-radius: 8rpx; padding: 2rpx 10rpx; flex: none;
 }
 .title-name { font-size: $fsr-40; font-weight: bold; color: $c-brand; }
@@ -1821,7 +1991,7 @@ const showDataStats = () => {
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; font-size: $fsr-32; color: $c-gray-400;
 }
-.title-sheet-tip { padding: 0 $spr-32 $spr-16; font-size: 22rpx; line-height: 1.5; color: $c-ink-3; }
+.title-sheet-tip { padding: 0 $spr-32 $spr-16; font-size: 24rpx; line-height: 1.5; color: $c-ink-3; }
 .title-sheet-scroll {
   flex: 1 1 auto; min-height: 0; height: 52vh;
   overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
@@ -1839,7 +2009,7 @@ const showDataStats = () => {
 .ts-item.equipped { box-shadow: inset 0 0 0 2rpx var(--ts-accent); }
 .ts-name { font-size: 24rpx; font-weight: 600; color: $c-ink; line-height: 1.3; }
 .ts-item:not(.on) .ts-name { color: $c-gray-400; }
-.ts-state { font-size: 20rpx; color: $c-ink-3; margin-top: 4rpx; }
+.ts-state { font-size: 24rpx; color: $c-ink-3; margin-top: 4rpx; }
 .ts-item.on .ts-state { color: var(--ts-accent); }
 
 /* 资源卡：一行摘要，大数字 + 小单位 */
@@ -1855,7 +2025,7 @@ const showDataStats = () => {
   font-size: $fsr-40; font-weight: bold; color: $c-ink;
   font-variant-numeric: tabular-nums; line-height: 1.1;
 }
-.resource-label { font-size: 22rpx; color: $c-ink-3; }
+.resource-label { font-size: 24rpx; color: $c-ink-3; }
 .resource-divider { width: 1rpx; height: 32rpx; background: $c-line; }
 
 /* 金币商店：个人页入口卡 */
@@ -1867,7 +2037,7 @@ const showDataStats = () => {
 .shop-entry-icon { font-size: $fsr-48; margin-right: $spr-24; }
 .shop-entry-info { flex: 1; min-width: 0; }
 .shop-entry-title { margin-bottom: $spr-8; }
-.shop-entry-sub { display: block; font-size: 22rpx; color: $c-gray-500; line-height: 1.45; }
+.shop-entry-sub { display: block; font-size: 24rpx; color: $c-gray-500; line-height: 1.45; }
 .shop-entry-coins { flex: none; margin-left: $spr-16; font-size: $fsr-24; color: $c-warning-text; }
 .shop-entry-arrow { flex: none; margin-left: $spr-16; font-size: $fsr-32; color: $c-gray-400; }
 
@@ -1897,7 +2067,7 @@ const showDataStats = () => {
 .shop-group { padding: 4rpx 0 8rpx; }
 .shop-group-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8rpx; }
 .shop-group-title { font-size: 26rpx; font-weight: bold; color: $c-ink; }
-.shop-group-meta { font-size: 22rpx; color: $c-ink-3; }
+.shop-group-meta { font-size: 24rpx; color: $c-ink-3; }
 
 /* 商品行：图标 + 名称副题 + 价格 + 按钮，横向排布 */
 .shop-list { display: flex; flex-direction: column; gap: $spr-8; }
@@ -1915,7 +2085,7 @@ const showDataStats = () => {
 .shop-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rpx; }
 .shop-row-name { font-size: 26rpx; font-weight: bold; color: $c-ink; line-height: 1.25; }
 .shop-row-sub {
-  font-size: 22rpx; color: $c-ink-3; line-height: 1.25;
+  font-size: 24rpx; color: $c-ink-3; line-height: 1.25;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .shop-row-price { display: flex; align-items: baseline; gap: 2rpx; flex: none; }
@@ -1923,15 +2093,15 @@ const showDataStats = () => {
   font-size: 28rpx; font-weight: bold; color: $c-gold-ink;
   font-variant-numeric: tabular-nums; line-height: 1.2;
 }
-.shop-row-price-unit { font-size: 20rpx; color: $c-gold-ink; line-height: 1.2; }
+.shop-row-price-unit { font-size: 24rpx; color: $c-gold-ink; line-height: 1.2; }
 /* 金币不足：价格仍可读，只降到次级灰，与禁用态按钮区分 */
 .shop-row-price.poor .shop-row-price-num,
 .shop-row-price.poor .shop-row-price-unit { color: $c-gray-500; }
-.shop-row-owned { flex: none; font-size: 20rpx; color: $c-ink-3; }
+.shop-row-owned { flex: none; font-size: 24rpx; color: $c-ink-3; }
 
 .shop-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 34px; min-width: 108rpx; padding: 0 16rpx; border-radius: $rr-pill;
+  min-height: 44px; min-width: 108rpx; padding: 0 16rpx; border-radius: $rr-pill;
   background: $c-gold-soft; flex: none; box-sizing: border-box;
 }
 .shop-btn.active { background: $c-gray-100; }
@@ -2004,11 +2174,11 @@ const showDataStats = () => {
   background: $c-brand-soft; border-radius: $rr-24; padding: $spr-16 $spr-24;
   margin-bottom: $spr-24;
 }
-.companion-notice-text { flex: 1; font-size: 22rpx; color: $c-brand; line-height: 1.5; }
+.companion-notice-text { flex: 1; font-size: 24rpx; color: $c-brand; line-height: 1.5; }
 .companion-notice-close {
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
-  font-size: 22rpx; color: $c-gray-400;
+  font-size: 24rpx; color: $c-gray-400;
 }
 .companion-hero-wrap {
   position: relative; margin-bottom: $spr-24;
@@ -2032,7 +2202,7 @@ const showDataStats = () => {
 .companion-hero-status {
   position: absolute; left: $spr-16; bottom: $spr-16;
   background: rgba(0, 0, 0, 0.55); color: $c-white;
-  font-size: 22rpx; padding: 6rpx $spr-16; border-radius: $rr-pill;
+  font-size: 24rpx; padding: 6rpx $spr-16; border-radius: $rr-pill;
 }
 @keyframes companion-hero-poke {
   0%, 100% { transform: translateY(0) scale(1); }
@@ -2050,7 +2220,7 @@ const showDataStats = () => {
 }
 .companion-exp-hint {
   display: block; margin-top: $spr-8;
-  font-size: 22rpx; color: $c-gray-500;
+  font-size: 24rpx; color: $c-gray-500;
 }
 @keyframes companion-face-fade {
   0% { opacity: 0; }
@@ -2059,14 +2229,14 @@ const showDataStats = () => {
 .companion-hero-tag {
   position: absolute; right: $spr-16; bottom: $spr-16;
   background: rgba(0, 0, 0, 0.55); color: $c-white;
-  font-size: 22rpx; padding: 6rpx $spr-16; border-radius: $rr-pill;
+  font-size: 24rpx; padding: 6rpx $spr-16; border-radius: $rr-pill;
 }
 .companion-bars { display: flex; flex-direction: column; gap: $spr-16; margin-bottom: $spr-16; }
 .companion-warning {
   background: $c-warning-bg; border-radius: $rr-16; padding: $spr-16 $spr-24;
   margin-bottom: $spr-24;
 }
-.companion-warning text { font-size: 22rpx; color: $c-warning-text; line-height: 1.5; }
+.companion-warning text { font-size: 24rpx; color: $c-warning-text; line-height: 1.5; }
 .companion-bar-row { display: flex; align-items: center; gap: $spr-16; }
 .companion-bar-icon { width: 32rpx; height: 32rpx; }
 .companion-bar-label { font-size: $fsr-24; color: $c-gray-500; width: 56rpx; }
@@ -2092,29 +2262,29 @@ const showDataStats = () => {
 .companion-action.disabled { opacity: 0.5; }
 .companion-action-icon { width: 56rpx; height: 56rpx; margin-bottom: $spr-8; }
 .companion-action-title { font-size: $fsr-28; font-weight: bold; color: $c-brand; }
-.companion-action-sub { font-size: 22rpx; color: $c-gray-500; margin-top: 4rpx; }
+.companion-action-sub { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
 .companion-tip { margin-top: $spr-16; }
-.companion-tip text { font-size: 22rpx; color: $c-gray-400; line-height: 1.5; }
+.companion-tip text { font-size: 24rpx; color: $c-gray-400; line-height: 1.5; }
 
 .companion-target { display: flex; align-items: center; gap: 12rpx; margin-top: $spr-16; padding: $spr-16; background: $c-gray-50; border-radius: $spr-16; }
-.companion-target-label { font-size: 22rpx; color: $c-gray-500; }
+.companion-target-label { font-size: 24rpx; color: $c-gray-500; }
 .companion-target-picker { flex: 1; }
 .companion-target-value { font-size: 24rpx; color: $c-gray-900; font-weight: bold; }
-.companion-target-pity { font-size: 22rpx; color: $c-warning-text; }
+.companion-target-pity { font-size: 24rpx; color: $c-warning-text; }
 
 .companion-section { margin-top: $spr-40; }
 .companion-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: $spr-16; }
 .companion-section-label { display: flex; align-items: center; gap: $spr-8; }
 .companion-section-icon { width: 36rpx; height: 36rpx; }
 .companion-section-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
-.companion-section-sub { font-size: 22rpx; color: $c-gray-400; }
+.companion-section-sub { font-size: 24rpx; color: $c-gray-400; }
 .companion-groups { display: flex; flex-direction: column; gap: $spr-16; }
 .companion-group { display: flex; align-items: center; gap: $spr-16; }
 .companion-group-name { font-size: $fsr-24; color: $c-gray-600; width: 140rpx; }
 .companion-group-bar { flex: 1; height: 12rpx; background: $c-gray-100; border-radius: $rr-pill; overflow: hidden; }
 .companion-group-fill { height: 100%; background: $c-brand; border-radius: $rr-pill; }
-.companion-group-count { font-size: 22rpx; color: $c-gray-500; width: 48rpx; text-align: right; }
-.companion-group-state { font-size: 22rpx; color: $c-gray-400; width: 72rpx; text-align: right; }
+.companion-group-count { font-size: 24rpx; color: $c-gray-500; width: 48rpx; text-align: right; }
+.companion-group-state { font-size: 24rpx; color: $c-gray-400; width: 72rpx; text-align: right; }
 
 .companion-outfits { display: grid; grid-template-columns: repeat(4, 1fr); gap: $spr-16; }
 .companion-outfit {
@@ -2135,8 +2305,8 @@ const showDataStats = () => {
   box-shadow: inset 0 0 0 1rpx rgba(35, 34, 31, 0.10);
 }
 .companion-outfit-img { width: 100%; display: block; }
-.companion-outfit-name { font-size: 22rpx; color: $c-gray-900; margin-top: $spr-8; }
-.companion-outfit-state { font-size: 20rpx; color: $c-gray-500; margin-top: 4rpx; }
+.companion-outfit-name { font-size: 24rpx; color: $c-gray-900; margin-top: $spr-8; }
+.companion-outfit-state { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
 .companion-passive { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; }
 .companion-last-title { font-size: $fsr-24; color: $c-gray-500; display: block; margin-bottom: 4rpx; }
@@ -2245,7 +2415,11 @@ const showDataStats = () => {
   border-bottom: 1rpx solid $c-gray-100;
 }
 .popup-title { flex: 1; font-size: $fsr-32; font-weight: bold; color: $c-gray-900; }
-.practice-btn { color: $c-brand; font-size: $fsr-28; margin-right: $spr-24; }
+.practice-btn {
+  display: inline-flex; align-items: center;
+  min-height: 44px; margin: -12px $spr-24 -12px 0;
+  color: $c-brand; font-size: $fsr-28;
+}
 .wrong-rule-tip {
   display: block;
   padding: $spr-16 $spr-32 0;
@@ -2279,7 +2453,7 @@ const showDataStats = () => {
 .note-item { padding: 20rpx; margin-bottom: $spr-16; background: $c-gray-50; border-radius: $rr-24; }
 .note-item-head { display: flex; align-items: center; }
 .note-item-name { flex: 1; min-width: 0; font-size: $fsr-28; font-weight: bold; color: $c-gray-900; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.note-item-time { margin-left: $spr-16; font-size: 22rpx; color: $c-gray-400; }
+.note-item-time { margin-left: $spr-16; font-size: 24rpx; color: $c-gray-400; }
 .note-item-text {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   margin-top: $spr-8; font-size: 26rpx; line-height: 1.45; color: $c-gray-600; overflow: hidden;
@@ -2299,15 +2473,48 @@ const showDataStats = () => {
 .wrong-type-tag.choice { background: $c-brand-soft; color: $c-brand; }
 .wrong-type-tag.judge { background: $c-warning-bg; color: $c-warning-text; }
 .wrong-type-tag.fill { background: $c-success-bg; color: $c-success-text; }
-.delete-btn { color: $c-error-text; font-size: $fsr-28; padding: 4rpx 12rpx; }
+.delete-btn {
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin: -12px -9px -12px 0; box-sizing: border-box;
+  color: $c-error-text; font-size: $fsr-28;
+}
 .wrong-question { font-size: $fsr-28; color: $c-gray-900; display: block; margin-bottom: $spr-24; line-height: 1.5; }
 .wrong-answer { font-size: $fsr-28; color: $c-success-text; display: block; margin-bottom: $spr-8; }
 .wrong-explanation { font-size: $fsr-24; color: $c-gray-500; display: block; line-height: 1.4; }
 .wrong-item-actions { display: flex; justify-content: space-between; align-items: center; margin-top: $spr-16; }
 .streak-info { font-size: $fsr-24; color: $c-gray-500; }
 .master-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; margin: -11px 0; box-sizing: border-box;
   font-size: $fsr-24; color: $c-success-text; padding: 6rpx $spr-40;
   border: 1px solid $c-success-text; border-radius: $rr-pill;
+}
+/* 错因分布：单类样本满 5 才显示，未满时整块不渲染 */
+.cause-dist {
+  margin: $spr-16 $spr-32 0; padding: $spr-16 $spr-24;
+  background: $c-brand-soft; border-radius: $rr-24;
+}
+.cause-dist-title { display: block; font-size: $fsr-24; color: $c-gray-500; line-height: 1.4; }
+.cause-dist-row { display: flex; flex-wrap: wrap; margin-top: $spr-8; }
+.cause-dist-item { display: flex; align-items: baseline; margin-right: $spr-24; }
+.cause-dist-label { font-size: $fsr-24; font-weight: bold; color: $c-brand; }
+.cause-dist-num { margin-left: $spr-8; font-size: $fsr-24; color: $c-gray-600; }
+/* 错因行：结论在左，出口在右；两个点击区都 ≥44px 高 */
+.wrong-cause-row {
+  display: flex; align-items: center;
+  margin-top: $spr-8; padding-top: $spr-8;
+  border-top: 1rpx solid $c-gray-100;
+}
+.wrong-cause-label { flex: 1; min-width: 0; font-size: $fsr-24; color: $c-gray-600; }
+.wrong-cause-label.dim { color: $c-gray-400; }
+.wrong-cause-alt {
+  min-height: 44px; line-height: 44px; padding: 0 $spr-16;
+  font-size: $fsr-24; color: $c-gray-500;
+}
+.wrong-cause-exit {
+  min-height: 44px; line-height: 44px; padding: 0 $spr-24;
+  font-size: $fsr-24; font-weight: bold; color: $c-brand;
 }
 
 /* 导入 */
@@ -2334,6 +2541,20 @@ const showDataStats = () => {
 .trend-bar { display: flex; flex-direction: column; align-items: center; flex: 1; }
 .trend-fill { width: 40rpx; background: $grad-brand-diag; border-radius: $rr-16 $rr-16 0 0; min-height: 4rpx; }
 .trend-label { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
+/* 验证指标：三项并排，数值为主；导出只走剪贴板，不做文件下载 */
+.metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: $spr-16; }
+.metric-card { background: $c-brand-soft; border-radius: $rr-24; padding: $spr-16; text-align: center; }
+.metric-value { display: block; font-size: $fsr-32; font-weight: bold; color: $c-brand; line-height: 1.2; }
+.metric-label { display: block; margin-top: $spr-8; font-size: $fsr-24; color: $c-gray-900; }
+.metric-hint { display: block; margin-top: 4rpx; font-size: 24rpx; color: $c-gray-500; line-height: 1.3; }
+.metrics-derived { display: block; margin-top: $spr-16; font-size: 24rpx; color: $c-gray-500; line-height: 1.4; }
+.metrics-copy {
+  display: block; margin-top: $spr-16; padding: $spr-24 0;
+  text-align: center; font-size: $fsr-28; font-weight: bold; color: $c-brand;
+  border: 1px solid $c-brand; border-radius: $rr-pill;
+}
+.snapshot-btn { background: $c-brand-soft; }
+.metrics-last { display: block; margin-top: $spr-16; font-size: 24rpx; color: $c-gray-500; text-align: center; }
 
 /* 云同步 */
 .cloud-login { display: flex; flex-direction: column; gap: $spr-40; }

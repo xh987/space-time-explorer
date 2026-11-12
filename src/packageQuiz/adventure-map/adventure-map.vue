@@ -6,16 +6,33 @@
     <!-- 占位元素，防止内容被导航栏遮挡 -->
     <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
 
-    <!-- 加载中状态 -->
+    <!-- 加载中状态（未缓存时同时下载本册题库） -->
     <view v-if="isLoading" class="loading">
       <text class="loading-icon">⏳</text>
       <text class="loading-text">正在加载{{ pageTitle }}...</text>
+      <text class="loading-sub">未保存到本机的册会同时下载</text>
     </view>
 
     <view class="map-content" v-else-if="filteredUnitGroups.length > 0 || placeholderChapters.length > 0">
-      <!-- 整册无题：统一空态，结构照常展示 -->
+      <!-- 整册无题：按原因区分未下载 / 下载失败 / 内容准备中 -->
       <view v-if="questions.length === 0" class="volume-empty-banner">
-        <EmptyState emoji="🚧" title="本册内容准备中" desc="题目正在补充，关卡暂不可进入" />
+        <EmptyState
+          v-if="emptyKind === 'not-downloaded'"
+          emoji="📥"
+          title="本册未下载"
+          desc="当前网络不可用，这一册还没有保存到本机"
+          action-text="去下载"
+          @action="goOfflineBooks"
+        />
+        <EmptyState
+          v-else-if="emptyKind === 'failed'"
+          emoji="⚠️"
+          title="题库下载失败"
+          desc="网络异常或题库文件损坏，请重试"
+          action-text="重试"
+          @action="retryLoad"
+        />
+        <EmptyState v-else emoji="🚧" title="本册内容准备中" desc="题目正在补充，关卡暂不可进入" />
       </view>
       <!-- 探险进度概览 -->
       <view class="progress-overview">
@@ -244,6 +261,7 @@ import { useUserStore } from '../../stores/user'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import {
   loadQuestionsByVolume,
+  getVolumeLoadError,
   getChapterNames,
   getUnitGroups,
   getChapterLevels,
@@ -254,7 +272,7 @@ import {
   parseLevelId,
   buildLevelId
 } from '../quizKit/questionLoader'
-import { scheduleNextLevelPrefetch } from '../quizKit/quizPrefetch'
+import { scheduleNextLevelPrefetch, getLoaderVolume, isMapVolume } from '../quizKit/quizPrefetch'
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
 import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 import { buildBossLevelQuestions } from '../../utils/levelUtils'
@@ -326,6 +344,8 @@ const currentVolume = ref('upper')
 // 数据
 const questions = ref([])
 const isLoading = ref(false)
+// 0 题时的原因：'' = 题目确实在补充；not-downloaded = 离线且未下载；failed = 联网下载失败
+const emptyKind = ref('')
 // 册别内容状态：ready=有题；empty=题库为空；missing=未注册
 const volumeAvailability = ref('ready')
 
@@ -609,7 +629,7 @@ const startChallenge = (chapterTag) => {
     url: '/packageQuiz/game/game?mode=challenge' +
       '&chapter=' + encodeURIComponent(chapterTag) +
       '&subject=' + currentSubject.value +
-      '&volume=' + mapVolumeToLoader(currentSubject.value, currentVolume.value)
+      '&volume=' + getLoaderVolume(currentSubject.value, currentVolume.value)
   })
 }
 
@@ -652,50 +672,25 @@ const startSpeedChallenge = (level) => {
 }
 
 const goBack = () => {
-  // 从探险地图返回册别选择页
-  uni.navigateBack({ delta: 1 })
+  // 从探险地图返回册别选择页；深链直进没有上一页时兜底跳选册页
+  uni.navigateBack({
+    delta: 1,
+    fail: () => uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
+  })
 }
 
-// 册别到 volume 参数的映射
-const mapVolumeToLoader = (subject, volume) => {
-  if (subject === 'morality') {
-    if (volume === 'upper') return 'morality7a'
-    if (volume === 'lower') return 'morality7b'
-    if (volume === 'grade8a') return 'morality8a'
-    if (volume === 'grade8b') return 'morality8b'
-    if (volume === 'grade9a') return 'morality9a'
-    if (volume === 'grade9b') return 'morality9b'
-    return volume
-  }
-  if (subject === 'geography') {
-    if (volume === 'upper') return 'grade7a'
-    if (volume === 'lower') return 'grade7b'
-    if (volume === 'grade8a') return 'grade8a'
-    if (volume === 'grade8b') return 'grade8b'
-    return volume
-  }
-  // 生物 / 化学：volume 与 loader key 基本一致（upper/lower -> grade7a/grade7b）
-  if (subject === 'biology' || subject === 'chemistry') {
-    if (volume === 'upper') return 'grade7a'
-    if (volume === 'lower') return 'grade7b'
-    return volume
-  }
-  // history
-  if (volume === 'upper') return 'grade7a'
-  if (volume === 'lower') return 'grade7b'
-  if (volume === 'grade8a') return 'grade8a'
-  if (volume === 'grade8b') return 'grade8b'
-  return volume
-}
+// 册配置 key -> 题库资源 key 统一走 quizPrefetch，避免本页再维护一份映射
 
 // 加载数据
 const loadData = async () => {
   isLoading.value = true
   try {
-    const volumeKey = mapVolumeToLoader(currentSubject.value, currentVolume.value)
+    const volumeKey = getLoaderVolume(currentSubject.value, currentVolume.value)
     volumeAvailability.value = getVolumeAvailability(currentSubject.value, volumeKey)
-    const data = await loadQuestionsByVolume(currentSubject.value, volumeKey)
+    // silent：本页自带空态入口，不再弹全局「本册尚未缓存」对话框
+    const data = await loadQuestionsByVolume(currentSubject.value, volumeKey, { silent: true })
     questions.value = Array.isArray(data) ? data : []
+    emptyKind.value = questions.value.length > 0 ? '' : describeEmptyKind(currentSubject.value, volumeKey)
     levelBandCache.clear()
     const ids = []
     filteredUnitGroups.value.forEach(unit => {
@@ -714,6 +709,18 @@ const loadData = async () => {
 
 const retryLoad = () => {
   loadData()
+}
+
+// 区分「离线未下载」和「联网下载失败」：错误码缺失时按在线状态判断
+const describeEmptyKind = (subjectId, volumeKey) => {
+  const err = getVolumeLoadError(subjectId, volumeKey)
+  if (!err) return ''
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+  return offline ? 'not-downloaded' : 'failed'
+}
+
+const goOfflineBooks = () => {
+  uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
 }
 
 // 推荐直达：URL 带 levelId 时，加载完当前册题库后直接进入该关
@@ -781,7 +788,7 @@ onLoad((options) => {
   }
 
   // 获取册别参数，默认七上
-  if (options?.volume && ['upper', 'lower', 'grade8a', 'grade8b', 'grade9a', 'grade9b'].includes(options.volume)) {
+  if (options?.volume && isMapVolume(options.volume)) {
     currentVolume.value = options.volume
   }
 })
@@ -914,6 +921,11 @@ onUnload(() => {
   margin-bottom: $sp-20;
 }
 
+.loading-sub {
+  font-size: 12px;
+  opacity: 0.72;
+}
+
 /* 整册无题 / 整册无配置：统一空态容器 */
 .volume-empty-banner {
   margin-bottom: $sp-16;
@@ -1040,7 +1052,7 @@ onUnload(() => {
 .map-quick-icon { font-size: $fs-16; }
 .map-quick-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .map-quick-text { font-size: $fs-14; font-weight: bold; color: var(--c-paper-ink); }
-.map-quick-sub { font-size: 11px; color: var(--c-paper-ink-2); margin-top: 1px; }
+.map-quick-sub { font-size: 12px; color: var(--c-paper-ink-2); margin-top: 1px; }
 .map-quick-exam { background: var(--c-brand-soft); border-color: var(--c-line); }
 .map-exam-text { color: var(--c-brand); }
 .map-exam-sub { color: var(--c-brand); }
@@ -1457,6 +1469,8 @@ onUnload(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 44px;
+  box-sizing: border-box;
   margin: $sp-8 0 $sp-4;
   font-size: $fs-12;
   color: $c-gray-500;

@@ -22,22 +22,48 @@ export function getBossClearedCardIds(levelProgress) {
     .map((card) => card.id)
 }
 
-/** 296 张卡的当前解锁状态；byType 保留给口径统计。 */
-export function buildCardUnlockState(store) {
+/**
+ * 实际拥有的卡：只认 companionCards.owned（含答题解锁与伙伴出游白得卡），
+ * 只保留仍在卡池里的 id 并去重，保证首页/图鉴/个人页三处数字一致。
+ */
+export function getOwnedCardIds(owned) {
+  const valid = new Set(getCardPool().map((card) => card.id))
+  const seen = new Set()
+  ;(Array.isArray(owned) ? owned : []).forEach((id) => {
+    if (typeof id === 'string' && valid.has(id)) seen.add(id)
+  })
+  return Array.from(seen)
+}
+
+export function countOwnedCards(owned) {
+  return getOwnedCardIds(owned).length
+}
+
+/**
+ * 296 张卡的当前状态。
+ * 传入 owned 时以「实际拥有」为唯一口径（图鉴页、首页、个人页）；
+ * 不传时按 BOSS 通关计算，保留给解锁入口与每日计划判断。
+ */
+export function buildCardUnlockState(store, owned) {
   const levelProgress = (store && store.levelProgress) || {}
+  const ownedSet = Array.isArray(owned) ? new Set(getOwnedCardIds(owned)) : null
   const cards = getCardPool().map((card) => {
-    const done = isBossCleared(levelProgress, card.chapter, card.subject)
+    const bossDone = isBossCleared(levelProgress, card.chapter, card.subject)
+    const done = ownedSet ? ownedSet.has(card.id) : bossDone
     const cleared = getChapterStars(levelProgress, card.chapter, card.subject).levelStars.filter((n) => n >= 1).length
     return {
       ...card,
       chapterTag: buildChapterTag(card.chapter, card.subject),
       unlock: {
         type: 'boss',
-        current: done ? 3 : cleared,
+        current: bossDone ? 3 : cleared,
         target: 3,
         done,
+        bossDone,
         shortText: done ? '已收录' : '通过第 3 关后收录',
-        text: done ? '本课第 3 关已通关，卡面已解锁' : '通过第 3 关后收录'
+        text: done
+          ? (bossDone ? '本课第 3 关已通关，卡面已解锁' : '已拥有该知识卡')
+          : '通过第 3 关后收录'
       }
     }
   })

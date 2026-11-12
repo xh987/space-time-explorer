@@ -401,7 +401,7 @@ const starText = computed(() => {
   border-radius: 0 24rpx 0 12rpx;
   background: var(--set-accent);
   color: #fff;
-  font-size: 18rpx;
+  font-size: 24rpx;
   line-height: 1.3;
   text-align: center;
 }
@@ -439,7 +439,7 @@ const starText = computed(() => {
   align-items: center;
 }
 .cf-tag {
-  font-size: 22rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--accent);
   background: var(--accent-soft);
@@ -449,7 +449,7 @@ const starText = computed(() => {
 }
 .cf-vol {
   margin-left: 8rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .cf-state {
@@ -457,7 +457,7 @@ const starText = computed(() => {
   display: flex;
   align-items: center;
   gap: 6rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .cf-stars {
@@ -484,14 +484,14 @@ const starText = computed(() => {
 .cf-era {
   display: block;
   margin-top: 4rpx;
-  font-size: 23rpx;
+  font-size: 24rpx;
   line-height: 1.45;
   color: var(--c-ink-3);
 }
 .cf-note-count {
   display: block;
   margin-top: 4rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: var(--c-gold-ink);
 }
 
@@ -500,7 +500,7 @@ const starText = computed(() => {
   position: absolute;
   right: 0;
   top: -6rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   line-height: 1.5;
   color: var(--c-gold-ink);
   background: var(--c-gold-soft);
@@ -511,20 +511,40 @@ const starText = computed(() => {
   color: #ffffff;
   background: var(--c-gold);
 }
+/* 视觉标签不变，透明热区外扩到 44×44 */
+.cf-note-btn::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: -15px;
+  bottom: -15px;
+}
 .cf-note-dot {
   color: #e0a83a;
-  font-size: 16rpx;
+  font-size: 24rpx;
 }
 .cf-wi-note,
 .cf-point-note {
+  position: relative;
   align-self: flex-start;
   margin-left: 8rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   line-height: 1.5;
   color: var(--c-gold-ink);
   background: var(--c-gold-soft);
   border-radius: 8rpx;
   padding: 0 8rpx;
+}
+/* 行内「记」：标签视觉不变，透明热区外扩到 44×44 */
+.cf-wi-note::after,
+.cf-point-note::after {
+  content: '';
+  position: absolute;
+  left: -13px;
+  right: -13px;
+  top: -15px;
+  bottom: -15px;
 }
 .cf-wi-note.on,
 .cf-point-note.on {
@@ -549,7 +569,7 @@ const starText = computed(() => {
   display: flex;
   align-items: center;
   gap: 10rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.05em;
@@ -610,7 +630,7 @@ const starText = computed(() => {
 }
 .cf-wi-label {
   flex: 0 0 auto;
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--c-error-text);
   line-height: 1.7;
@@ -637,14 +657,14 @@ const starText = computed(() => {
 }
 .cf-empty-title {
   display: block;
-  font-size: 23rpx;
+  font-size: 24rpx;
   font-weight: 600;
   color: var(--c-ink-3);
 }
 .cf-empty-text {
   display: block;
   margin-top: 6rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
   line-height: 1.5;
 }
@@ -665,7 +685,7 @@ const starText = computed(() => {
 }
 .cf-fact-label {
   flex: 0 0 64rpx;
-  font-size: 23rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .cf-fact-value {
@@ -719,13 +739,13 @@ const starText = computed(() => {
 }
 .cf-rail-time {
   flex: 0 0 auto;
-  font-size: 23rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .cf-rail-detail {
   display: block;
   margin-top: 2rpx;
-  font-size: 23rpx;
+  font-size: 24rpx;
   line-height: 1.45;
   color: var(--c-ink-2);
 }
@@ -745,13 +765,13 @@ const starText = computed(() => {
 }
 .cf-pair-title {
   display: block;
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--accent);
   margin-bottom: 2rpx;
 }
 .cf-pair-text {
-  font-size: 23rpx;
+  font-size: 24rpx;
   line-height: 1.45;
   color: var(--c-ink-2);
 }
@@ -772,14 +792,14 @@ const starText = computed(() => {
 }
 .cf-step-no {
   display: block;
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--accent);
 }
 .cf-step-text {
   display: block;
   margin-top: 2rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-2);
   line-height: 1.35;
 }
@@ -797,12 +817,12 @@ const starText = computed(() => {
   align-items: baseline;
 }
 .cf-formula-label {
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--accent);
 }
 .cf-formula-text {
-  font-size: 23rpx;
+  font-size: 24rpx;
   line-height: 1.5;
   color: var(--c-ink-2);
   letter-spacing: 0.02em;
@@ -819,12 +839,12 @@ const starText = computed(() => {
 }
 .cf-safe-label {
   flex: 0 0 auto;
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--c-warning-text);
 }
 .cf-safe-text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.45;
   color: var(--c-ink-2);
 }
@@ -845,7 +865,7 @@ const starText = computed(() => {
   position: absolute;
   left: 16rpx;
   bottom: 10rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: #255e66;
   background: rgba(255, 255, 255, 0.82);
   border-radius: 8rpx;
@@ -860,7 +880,7 @@ const starText = computed(() => {
   margin-top: 8rpx;
 }
 .cf-chip {
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.4;
   color: var(--accent);
   background: var(--accent-soft);
@@ -888,7 +908,7 @@ const starText = computed(() => {
 }
 .cf-judge-mark {
   flex: 0 0 auto;
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 700;
   color: var(--c-success-text);
   line-height: 1.7;
@@ -898,7 +918,7 @@ const starText = computed(() => {
 }
 .cf-judge-text {
   flex: 1;
-  font-size: 23rpx;
+  font-size: 24rpx;
   line-height: 1.45;
   color: var(--c-ink-2);
 }
@@ -921,7 +941,7 @@ const starText = computed(() => {
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 19rpx;
+  font-size: 24rpx;
   font-weight: 700;
   margin-right: 12rpx;
 }
@@ -938,7 +958,7 @@ const starText = computed(() => {
 .cf-point-detail {
   display: block;
   margin-top: 4rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.5;
   color: var(--c-ink-3);
 }
@@ -955,12 +975,12 @@ const starText = computed(() => {
 }
 .cf-extra-label {
   flex: 0 0 64rpx;
-  font-size: 23rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .cf-extra-value {
   flex: 1;
-  font-size: 23rpx;
+  font-size: 24rpx;
   color: var(--c-ink-2);
 }
 
@@ -983,13 +1003,13 @@ const starText = computed(() => {
 .cf-pitfall-a {
   display: block;
   margin-top: 4rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-success-text);
 }
 .cf-pitfall-e {
   display: block;
   margin-top: 4rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   line-height: 1.5;
   color: var(--c-ink-3);
 }
@@ -1012,7 +1032,7 @@ const starText = computed(() => {
 .cf-stat-label {
   display: block;
   margin-top: 2rpx;
-  font-size: 19rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 

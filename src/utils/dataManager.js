@@ -3,8 +3,49 @@
  * 负责：数据分层存储、版本管理、迁移、备份导出
  */
 
-import { storage } from './cloudbase'
+import { storage, getRawItem, quarantineRaw, consumeStorageDamageNotice as consumeRawDamageNotice, QUARANTINE_PREFIX } from './cloudbase'
 import { mergeReviewQueue } from './reviewQueue'
+
+// 本会话内已确认损坏的层：原文未变前一律不写回，避免空档覆盖用户进度
+const damagedLayers = new Map()
+// 四层存档的损坏提示：只报告会影响进度的层，非层键的损坏不打扰用户
+let layerDamageNotice = null
+
+/** 取走一次四层存档损坏提示；取走后不再重复返回 */
+export function consumeStorageDamageNotice() {
+  const notice = layerDamageNotice
+  layerDamageNotice = null
+  // 清掉底层非层键留下的待提示，避免下次误弹
+  consumeRawDamageNotice()
+  return notice
+}
+
+function rawStillDamaged(key) {
+  const corrupt = damagedLayers.get(key)
+  if (corrupt === undefined) return false
+  if (getRawItem(key) === corrupt) return true
+  // 原文已被外部修复/恢复，解除只读
+  damagedLayers.delete(key)
+  return false
+}
+
+export function isLayerDamaged(key) {
+  return rawStillDamaged(key)
+}
+
+export function clearLayerDamage(key) {
+  damagedLayers.delete(key)
+}
+
+function markLayerDamaged(key, reason) {
+  const rawItem = getRawItem(key)
+  if (rawItem === null || rawItem === undefined || rawItem === '') return
+  quarantineRaw(key, rawItem, reason)
+  damagedLayers.set(key, rawItem)
+  if (!layerDamageNotice) {
+    layerDamageNotice = { key, backupKey: `${QUARANTINE_PREFIX}${key}`, reason, at: Date.now() }
+  }
+}
 
 // ==================== 常量定义 ====================
 
@@ -179,24 +220,81 @@ function readLayerPayloadRaw(key) {
 
 // ==================== 分层数据加载/保存 ====================
 
+// 字段类型兜底：存档被外部改坏时不抛错，数组降级为空数组并丢弃非对象条目
+function safeArray(value) {
+  if (!Array.isArray(value)) return []
+  return value.filter(item => item && typeof item === 'object' && !Array.isArray(item))
+}
+
+function safePlainObject(value) {
+  return (value && typeof value === 'object' && !Array.isArray(value)) ? value : {}
+}
+
+function safeNumber(value, fallback = 0) {
+  const num = Number(value)
+  return Number.isFinite(num) ? num : fallback
+}
+
+// 数值字段一律先转数值再参与运算，避免 "100" + 20 变成字符串拼接
+const NUMERIC_USER_FIELDS = ['level', 'exp', 'coins', 'totalAnswered', 'totalCorrect', 'studyDays']
+
+function normalizeUserData(data) {
+  const user = safePlainObject(data)
+  NUMERIC_USER_FIELDS.forEach((key) => {
+    user[key] = safeNumber(user[key], key === 'level' ? 1 : 0)
+  })
+  return user
+}
+
+function normalizeGameData(data) {
+  const game = safePlainObject(data)
+  game.answerHistory = safeArray(game.answerHistory)
+  game.wrongQuestions = safeArray(game.wrongQuestions)
+  game.questionStats = Object.fromEntries(
+    Object.entries(safePlainObject(game.questionStats)).filter(([, v]) => v && typeof v === 'object' && !Array.isArray(v))
+  )
+  game.readEvents = Array.isArray(game.readEvents) ? game.readEvents.filter(id => typeof id === 'string') : []
+  return game
+}
+
+
 /**
  * 加载指定层级的数据
  */
 function loadLayer(key, defaultValue = {}) {
+  // 已确认损坏且原文未变：继续按空档返回给界面，但绝不触发写回
+  if (rawStillDamaged(key)) return defaultValue
+  const rawItem = getRawItem(key)
+  if (!rawItem) return defaultValue
+  let raw = null
   try {
-    const raw = storage.getItem(key)
-    if (raw) {
-      const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
-      const version = parsed._dataVersion || 1
-      if (version < CURRENT_DATA_VERSION) {
-        return migrateData(parsed, version)
-      }
-      // 删除内部字段后返回
-      const { _dataVersion, _updatedAt, ...data } = parsed
-      return data
+    raw = storage.getItem(key)
+  } catch (e) {
+    raw = null
+  }
+  if (!raw) {
+    // 存储里有原文但读不出来：隔离证据，保持原文不动
+    console.warn(`[DataManager] ${key} 无法解析，已隔离原文并跳过覆盖`)
+    markLayerDamaged(key, 'parse')
+    return defaultValue
+  }
+  try {
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      console.warn(`[DataManager] ${key} 结构异常，已隔离原文并跳过覆盖`)
+      markLayerDamaged(key, 'shape')
+      return defaultValue
     }
+    const version = parsed._dataVersion || 1
+    if (version < CURRENT_DATA_VERSION) {
+      return migrateData(parsed, version)
+    }
+    // 删除内部字段后返回
+    const { _dataVersion, _updatedAt, ...data } = parsed
+    return data
   } catch (e) {
     console.warn(`[DataManager] Failed to load ${key}:`, e)
+    markLayerDamaged(key, 'parse')
   }
   return defaultValue
 }
@@ -204,7 +302,16 @@ function loadLayer(key, defaultValue = {}) {
 /**
  * 保存指定层级的数据
  */
-function saveLayer(key, data) {
+function saveLayer(key, data, options = {}) {
+  // 损坏层默认只读：原文未变前不写回，保证证据与原始进度不被空档覆盖。
+  // 只有用户显式恢复/导入（force）才解除只读。
+  if (rawStillDamaged(key)) {
+    if (!options.force) {
+      console.warn(`[DataManager] ${key} 存档损坏，保留原文并跳过本次写入`)
+      return false
+    }
+    clearLayerDamage(key)
+  }
   let incoming = data
   if (_layerBeforeSaveHook) {
     try {
@@ -228,6 +335,7 @@ function saveLayer(key, data) {
       console.warn('[DataManager] layer saved hook failed:', e)
     }
   }
+  return true
 }
 
 // 原子事务：以 localStorage 当前内容为准做读-改-写，写前复核是否被其他标签改写，
@@ -241,6 +349,10 @@ const KEY_TO_LAYER = {
 }
 
 export function transactLayer(key, updater) {
+  // 损坏层不参与事务写，避免读空后把原文覆盖掉
+  if (rawStillDamaged(key)) {
+    return { ok: false, reason: 'damaged', data: {}, result: {} }
+  }
   for (let attempt = 0; attempt < 4; attempt++) {
     const rawBefore = storage.getItem(key)
     let payload = {}
@@ -460,11 +572,11 @@ export function importFromData(data, options = {}) {
       // 合并模式：保留本地数据，导入数据补充
       return mergeImportData(data)
     } else {
-      // 覆盖模式：完全替换
-      if (data.user) saveLayer(STORAGE_KEYS.USER, data.user)
-      if (data.study) saveLayer(STORAGE_KEYS.STUDY, data.study)
-      if (data.game) saveLayer(STORAGE_KEYS.GAME, data.game)
-      if (data.settings) saveLayer(STORAGE_KEYS.SETTINGS, data.settings)
+      // 覆盖模式：完全替换（用户显式导入，允许写回损坏层）
+      if (data.user) saveLayer(STORAGE_KEYS.USER, data.user, { force: true })
+      if (data.study) saveLayer(STORAGE_KEYS.STUDY, data.study, { force: true })
+      if (data.game) saveLayer(STORAGE_KEYS.GAME, data.game, { force: true })
+      if (data.settings) saveLayer(STORAGE_KEYS.SETTINGS, data.settings, { force: true })
     }
 
     // 报错记录：老备份没有该字段时保持现状，不覆盖
@@ -538,7 +650,7 @@ function mergeImportData(importData) {
         merged[k] = mergeReviewQueue({}, local[k], v)
       }
     }
-    saveLayer(key, merged)
+    saveLayer(key, merged, { force: true })
   }
 
   // 报错记录按「时间戳+题目+问题类型」去重合并
@@ -592,16 +704,13 @@ export const dataManager = {
   saveMeta,
 
   // 分层数据
-  loadUser: () => loadLayer(STORAGE_KEYS.USER, {}),
+  loadUser: () => normalizeUserData(loadLayer(STORAGE_KEYS.USER, {})),
   saveUser: (data) => saveLayer(STORAGE_KEYS.USER, data),
   loadStudy: () => loadLayer(STORAGE_KEYS.STUDY, {}),
   saveStudy: (data) => saveLayer(STORAGE_KEYS.STUDY, data),
-  // 老存档可能没有已读事件集合，读出时补默认空数组，保证调用方拿到稳定类型
-  loadGame: () => {
-    const data = loadLayer(STORAGE_KEYS.GAME, {})
-    if (!Array.isArray(data.readEvents)) data.readEvents = []
-    return data
-  },
+  // 老存档可能没有已读事件集合，读出时补默认空数组，保证调用方拿到稳定类型；
+  // 历史/错题/题统计被写坏时按空数组或丢弃坏条目降级，不阻断启动与答题
+  loadGame: () => normalizeGameData(loadLayer(STORAGE_KEYS.GAME, {})),
   saveGame: (data) => saveLayer(STORAGE_KEYS.GAME, data),
   loadSettings: () => loadLayer(STORAGE_KEYS.SETTINGS, {}),
   saveSettings: (data) => saveLayer(STORAGE_KEYS.SETTINGS, data),
@@ -621,6 +730,11 @@ export const dataManager = {
 
   // 清理
   cleanupOldData,
+
+  // 存档损坏
+  isLayerDamaged,
+  clearLayerDamage,
+  consumeStorageDamageNotice,
 
   // 常量
   CURRENT_DATA_VERSION,

@@ -331,23 +331,54 @@ function manifestResponse(text) {
   return new Response(text, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
 }
 
-// 新清单生效后删除已不再引用的旧分册（文件名带哈希，URL 变化即为过期）
+// 新清单生效后删除已不再引用的旧分册（文件名带哈希，URL 变化即为过期）。
+// 先迁移再删：旧哈希文件的内容按册搬到新文件名下，已下载的册在升级后仍可离线打开；
+// 迁移失败（或找不到对应新文件）时保留旧文件，不做删除。
 async function pruneQuizAssets(cache, manifestText) {
   try {
     const data = JSON.parse(manifestText)
     const keep = new Set()
     const books = (data && data.books) || {}
+    const entries = []
     for (const key of Object.keys(books)) {
-      if (books[key] && books[key].f) keep.add(books[key].f)
+      const book = books[key] || {}
+      if (book.f) keep.add(book.f)
+      // 索引文件与分册文件成对使用，两者都要保留
+      if (book.i) keep.add(book.i)
+      entries.push({ volumeId: key, file: book.f || '', index: book.i || '' })
     }
     if (!keep.size) return
     for (const req of await cache.keys()) {
       if (req.url.indexOf('/static/quiz/') === -1) continue
       const base = req.url.split('?')[0].split('/').pop()
-      if (!keep.has(base)) await cache.delete(req)
+      if (keep.has(base)) continue
+      const migrated = await migrateQuizFile(cache, req, base, entries)
+      if (migrated === 'failed') continue
+      await cache.delete(req)
     }
   } catch (e) {
     /* 清单异常时不动缓存 */
+  }
+}
+
+// 把旧哈希分册/索引的内容写到同册的新文件名下。
+// 返回 migrated（已迁移/目标已存在）、unknown（清单里没有这一册，可删）、failed（迁移失败，保留旧文件）
+async function migrateQuizFile(cache, req, base, entries) {
+  const isIndex = /\.index\.json$/.test(base)
+  const target = entries.find((item) => {
+    const newName = isIndex ? item.index : item.file
+    return newName && newName !== base && base.indexOf(item.volumeId + '.') === 0
+  })
+  if (!target) return 'unknown'
+  const targetUrl = new URL(isIndex ? target.index : target.file, req.url).href
+  try {
+    if (await cache.match(targetUrl)) return 'migrated'
+    const hit = await cache.match(req)
+    if (!hit) return 'failed'
+    await cache.put(targetUrl, hit.clone())
+    return 'migrated'
+  } catch (e) {
+    return 'failed'
   }
 }
 

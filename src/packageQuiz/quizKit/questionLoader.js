@@ -11,7 +11,7 @@
 import { getBookEntry, getSubjectVolumes, getBookAvailability } from './quizBooks'
 
 // #ifdef H5
-import { loadBookAsset, loadBookIndex } from './quizAssetLoader'
+import { loadBookAsset, loadBookIndex, getBookAssetError, getBookIndexError } from './quizAssetLoader'
 // #endif
 // #ifndef H5
 import { loadStaticBook } from './quizStaticData'
@@ -29,13 +29,32 @@ const questionCache = {
   chemistry: {}
 }
 
-async function readBook(subjectId, volume) {
+async function readBook(subjectId, volume, options = {}) {
   // #ifdef H5
-  return loadBookAsset(subjectId, volume)
+  return loadBookAsset(subjectId, volume, options)
   // #endif
   // #ifndef H5
   const entry = getBookEntry(subjectId, volume)
   return entry ? loadStaticBook(entry.id) : []
+  // #endif
+}
+
+// 页面空态需要区分原因时用：silent 关掉全局弹窗，由页面自己给下载/重试入口
+export function getVolumeLoadError(subjectId, volume) {
+  // #ifdef H5
+  return getBookAssetError(subjectId, volume)
+  // #endif
+  // #ifndef H5
+  return null
+  // #endif
+}
+
+export function getVolumeIndexError(subjectId, volume) {
+  // #ifdef H5
+  return getBookIndexError(subjectId, volume)
+  // #endif
+  // #ifndef H5
+  return null
   // #endif
 }
 
@@ -46,7 +65,7 @@ async function readBook(subjectId, volume) {
  * @param {string} subjectId - 学科ID: 'history' | 'morality' | 'geography'
  * @param {string} volume - 册别: 'grade7a' | 'grade7b' | ...
  */
-export async function loadQuestionsByVolume(subjectId, volume) {
+export async function loadQuestionsByVolume(subjectId, volume, options = {}) {
   const cacheKey = `${subjectId}_${volume}`
 
   if (questionCache[subjectId] && questionCache[subjectId][volume]) {
@@ -54,13 +73,14 @@ export async function loadQuestionsByVolume(subjectId, volume) {
   }
 
   try {
-    const data = await readBook(subjectId, volume)
+    const data = await readBook(subjectId, volume, options)
 
-    if (!questionCache[subjectId]) {
-      questionCache[subjectId] = {}
+    // 空数组代表下载失败或内容为空：不写缓存，保证「重试」会真正重新请求
+    if (Array.isArray(data) && data.length > 0) {
+      if (!questionCache[subjectId]) questionCache[subjectId] = {}
+      questionCache[subjectId][volume] = data
     }
-    questionCache[subjectId][volume] = data
-    return data
+    return Array.isArray(data) ? data : []
   } catch (error) {
     console.error(`加载 ${subjectId} ${volume} 题库失败:`, error)
     return []

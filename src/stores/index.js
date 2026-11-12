@@ -15,10 +15,12 @@ import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
 import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
-import { normalizeReviewQueue, applyReviewAnswer, applyRetryAnswer } from '../utils/reviewQueue'
+import { normalizeReviewQueue, applyReviewAnswer, applyRetryAnswer, makeReviewKey } from '../utils/reviewQueue'
 import { parseQuestionLesson } from '../utils/masteryHeat'
 import { getCardPool } from '../utils/companion'
 import { questionBelongsToCard } from '../utils/cardContent'
+import { recordAnswerMetric } from '../utils/metrics'
+import { recordEvent } from '../utils/eventLog'
 
 const MAX_EXAM_HISTORY = 200
 
@@ -236,6 +238,8 @@ export const useGameStore = defineStore('game', {
         console.warn('answerQuestion: question is null, skipping')
         return
       }
+      recordAnswerMetric(isCorrect)
+      recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
 
       if (isCorrect) {
         this.correctCount++
@@ -337,6 +341,9 @@ export const useGameStore = defineStore('game', {
       this.questionStats[question.id].count++
       if (isCorrect) {
         this.questionStats[question.id].correct++
+        this.questionStats[question.id].lastCorrectAt = Date.now()
+      } else {
+        this.questionStats[question.id].lastWrongAt = Date.now()
       }
       this.questionStats[question.id].lastAnswered = Date.now()
 
@@ -362,6 +369,8 @@ export const useGameStore = defineStore('game', {
     // 每日一题、错题重练仍走各自原有口径，不受影响。
     recordChallengeAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
+      recordAnswerMetric(isCorrect)
+      recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 挑战不累计 totalAnswered，但确实答过题：同步标记学习日，解锁当日出游
       useUserStore().markStudyDay(this.getTodayStr())
       if (isCorrect) {
@@ -394,6 +403,8 @@ export const useGameStore = defineStore('game', {
     // 答对也按关卡口径推进队列；作答明细不逐题写 answerHistory，结算时落卷级汇总。
     recordExamAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
+      recordAnswerMetric(isCorrect)
+      recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       if (isCorrect) {
         this.correctCount++
       } else {
@@ -417,7 +428,12 @@ export const useGameStore = defineStore('game', {
         this.questionStats[question.id].lesson = lessonKey
       }
       this.questionStats[question.id].count++
-      if (isCorrect) this.questionStats[question.id].correct++
+      if (isCorrect) {
+        this.questionStats[question.id].correct++
+        this.questionStats[question.id].lastCorrectAt = answeredAt
+      } else {
+        this.questionStats[question.id].lastWrongAt = answeredAt
+      }
       this.questionStats[question.id].lastAnswered = answeredAt
 
       if (!isCorrect) {
@@ -449,6 +465,25 @@ export const useGameStore = defineStore('game', {
 
       if (this.currentLevelId) this.saveLevelSession(false)
       this.saveToStorage()
+    },
+
+    // 错因出口：把单题直接放进复习队列并今天到期（不改变任何统计口径）
+    pushReviewToday(question, todayStr) {
+      if (!question || !question.id) return false
+      const key = makeReviewKey(question)
+      if (!key) return false
+      const queue = normalizeReviewQueue(this.reviewQueue)
+      queue.items[key] = {
+        q: question.id,
+        b: 0,
+        d: todayStr || this.getTodayStr(),
+        p: 0,
+        t: Date.now(),
+        g: 0
+      }
+      this.reviewQueue = queue
+      this.saveToStorage()
+      return true
     },
 
     // 限时小卷/错题重练结算：只落一条卷级汇总（日期、题数、正确数），不逐题写 answerHistory
@@ -762,6 +797,7 @@ export const useGameStore = defineStore('game', {
         totalQuestions: this.questions.length,
         questionIds: this.questions.map(q => (q && q.id) || null),
         ...(prev && prev.startedAt ? { startedAt: prev.startedAt } : {}),
+        ...(prev && prev.speedRemaining ? { speedRemaining: prev.speedRemaining } : {}),
         updatedAt: Date.now()
       }
       if (persist) this.saveToStorage()
@@ -904,6 +940,8 @@ export const useGameStore = defineStore('game', {
     // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记（阈值命中时补记已掌握）。
     recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return
+      recordAnswerMetric(isCorrect)
+      recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 错题重练同样算今日学习，避免答过题却解锁不了出游
       useUserStore().markStudyDay(this.getTodayStr())
       if (!this.wrongReplayStreaks || typeof this.wrongReplayStreaks !== 'object') {
@@ -991,6 +1029,8 @@ export const useGameStore = defineStore('game', {
     // 口径：计今日学习日与累计答题数；不计周常、不发奖励、不写关卡快照。
     recordRetryAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return { graduated: false }
+      recordAnswerMetric(isCorrect)
+      recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       const today = this.getTodayStr()
       useUserStore().recordAnswer(isCorrect, today)
 
@@ -1020,7 +1060,12 @@ export const useGameStore = defineStore('game', {
         this.questionStats[question.id].lesson = retryLessonKey
       }
       this.questionStats[question.id].count++
-      if (isCorrect) this.questionStats[question.id].correct++
+      if (isCorrect) {
+        this.questionStats[question.id].correct++
+        this.questionStats[question.id].lastCorrectAt = answeredAt
+      } else {
+        this.questionStats[question.id].lastWrongAt = answeredAt
+      }
       this.questionStats[question.id].lastAnswered = answeredAt
 
       // 错题本连对计数与错题本页面同口径：答错清零并回本，答对累计到阈值移出

@@ -370,7 +370,7 @@ const goBack = () => {
 }
 
 .map-section-sub {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.55);
 }
 
@@ -532,7 +532,7 @@ const goBack = () => {
   border-radius: 50%;
   background: #475569;
   color: white;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 16px;
   text-align: center;
   display: none;
@@ -551,7 +551,7 @@ const goBack = () => {
   border-radius: 8rpx;
   background: rgba(15, 23, 42, 0.72);
   color: white;
-  font-size: 18rpx;
+  font-size: 24rpx;
   line-height: 24rpx;
   white-space: nowrap;
   pointer-events: none;
@@ -570,7 +570,7 @@ const goBack = () => {
 
 .map-meta-desc {
   display: block;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.55);
   margin-top: 4rpx;
 }
@@ -584,14 +584,14 @@ const goBack = () => {
 
 .map-coverage-label {
   display: block;
-  font-size: 18rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.5);
   margin-bottom: 4rpx;
 }
 
 .map-coverage-text {
   display: block;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #7dd3fc;
   line-height: 32rpx;
 }
@@ -626,7 +626,7 @@ const goBack = () => {
 
 .book-tab-desc {
   display: block;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.55);
   margin-top: 4rpx;
 }
@@ -670,7 +670,7 @@ const goBack = () => {
 }
 
 .stat-label {
-  font-size: 20rpx;
+  font-size: 24rpx;
   opacity: 0.7;
   margin-top: 6rpx;
   display: block;
@@ -693,7 +693,7 @@ const goBack = () => {
 .progress-caption {
   display: block;
   margin-top: 14rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   opacity: 0.7;
   text-align: center;
 }
@@ -790,7 +790,7 @@ const goBack = () => {
   display: flex;
   align-items: center;
   gap: 16rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
 }
 
 .node-image-badge {
@@ -852,7 +852,7 @@ const goBack = () => {
   bottom: 16rpx;
   background: rgba(0, 0, 0, 0.6);
   color: white;
-  font-size: 20rpx;
+  font-size: 24rpx;
   padding: 6rpx 16rpx;
   border-radius: 20rpx;
 }
@@ -872,7 +872,7 @@ const goBack = () => {
 }
 
 .detail-no-image-text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.45);
 }
 

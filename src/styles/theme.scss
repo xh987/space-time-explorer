@@ -52,7 +52,7 @@ html[data-theme='light'] {
   --c-ink: #171a23;
   --c-ink-2: #596074;
   --c-ink-3: #656c7e;
-  --c-ink-4: #7f8798;
+  --c-ink-4: #666e7e;
   /* 深蓝文字（图鉴 / 检索的强调字），深色下换成浅蓝 */
   --c-brand-ink: #1e3a8a;
   /* 品牌色小字（链接 / 计数），深色下提亮 */
@@ -177,6 +177,11 @@ uni-page-body,
 body {
   background-color: var(--c-page);
   color: var(--c-ink);
+}
+
+/* 底部 tab 文案：框架内置 10px，提到 12px 与全站字号下限一致 */
+uni-tabbar .uni-tabbar__label {
+  font-size: 12px !important;
 }
 
 html[data-theme='dark'] uni-tabbar .uni-tabbar {

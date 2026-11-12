@@ -30,6 +30,28 @@ let manifest = null
 let manifestLoading = null
 let offlinePrompted = false
 let lastBookPrefetchScheduled = false
+// 最近一次加载失败原因：页面据此区分「未下载 / 下载失败」，而不是把空数组一律当内容缺失
+const bookError = new Map()
+const indexError = new Map()
+
+function noteAssetError(map, id, err) {
+  map.set(id, {
+    code: (err && err.code) || 'offline',
+    message: (err && err.message) || '',
+    at: Date.now()
+  })
+}
+
+export function getBookAssetError(subject, volume) {
+  const entry = getBookEntry(subject, volume)
+  if (!entry) return { code: 'missing', message: '未注册的册别', at: Date.now() }
+  return bookError.get(entry.id) || null
+}
+
+export function getBookIndexError(subject, volume) {
+  const entry = getBookEntry(subject, volume)
+  return entry ? (indexError.get(entry.id) || null) : null
+}
 
 class QuizAssetError extends Error {
   constructor(code, message) {
@@ -173,7 +195,16 @@ function fetchBook(subject, volume, prefetch = false) {
 
   const controller = typeof AbortController === 'function' ? new AbortController() : null
   const task = { controller, userRequested: !prefetch }
-  task.promise = downloadBook(entry, controller)
+  task.promise = downloadBook(entry, controller).then(
+    (arr) => {
+      bookError.delete(entry.id)
+      return arr
+    },
+    (err) => {
+      noteAssetError(bookError, entry.id, err)
+      throw err
+    }
+  )
   inflight.set(entry.id, task)
   const clear = () => {
     if (inflight.get(entry.id) === task) inflight.delete(entry.id)
@@ -185,7 +216,7 @@ function fetchBook(subject, volume, prefetch = false) {
 /**
  * 按册加载题库；失败时提示用户并返回空数组，保证页面走既有空态而不是白屏/报错
  */
-export async function loadBookAsset(subject, volume) {
+export async function loadBookAsset(subject, volume, options = {}) {
   try {
     return await fetchBook(subject, volume)
   } catch (err) {
@@ -195,7 +226,8 @@ export async function loadBookAsset(subject, volume) {
     }
     if (err && err.code === 'aborted') return []
     console.warn('[quizAssetLoader] 题库不可用：', err && err.message)
-    notifyUnavailable(err)
+    // 页面自带下载/重试入口时传 silent，避免同一问题既弹窗又出空态
+    if (!options.silent) notifyUnavailable(err)
     return []
   }
 }
@@ -237,14 +269,19 @@ export async function loadBookIndex(subject, volume, { silent = false } = {}) {
     try {
       const data = await getManifest()
       const item = data.books[entry.id]
-      if (!item || !item.i) return {}
+      if (!item || !item.i) {
+        noteAssetError(indexError, entry.id, new QuizAssetError('missing-asset', `清单中没有该册索引：${entry.id}`))
+        return {}
+      }
       const res = await fetch(ASSET_BASE + item.i, { cache: 'default' })
       if (!res.ok) throw new QuizAssetError('offline', `册索引下载失败：HTTP ${res.status}`)
       const obj = await res.json()
       const counts = (obj && obj.counts) || {}
       indexMemory.set(entry.id, counts)
+      indexError.delete(entry.id)
       return counts
     } catch (err) {
+      noteAssetError(indexError, entry.id, err)
       if (!silent && err && err.code !== 'missing') notifyUnavailable(err)
       return {}
     }

@@ -63,7 +63,7 @@ export function getWeeklyStats(store, now = new Date()) {
 }
 
 // 日期键归一化：checkInDates 历史写入的是 toDateString()，须先转 YYYY-MM-DD 再比
-function toDayKey(value) {
+export function toDayKey(value) {
   if (typeof value === 'number' && Number.isFinite(value)) return getLocalDateKey(value)
   if (typeof value !== 'string' || !value) return ''
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value

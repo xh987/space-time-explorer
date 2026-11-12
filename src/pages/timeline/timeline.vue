@@ -394,7 +394,7 @@ const goBack = () => {
 }
 
 .stat-label {
-  font-size: 20rpx;
+  font-size: 24rpx;
   opacity: 0.7;
   margin-top: 6rpx;
   display: block;
@@ -506,7 +506,7 @@ const goBack = () => {
   display: flex;
   align-items: center;
   gap: 16rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
 }
 
 .node-events {
@@ -610,13 +610,13 @@ const goBack = () => {
 }
 
 .detail-caption-tag {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.55);
   flex-shrink: 0;
 }
 
 .detail-caption-name {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.75);
   overflow: hidden;
   white-space: nowrap;
@@ -626,7 +626,7 @@ const goBack = () => {
 .detail-image-hint {
   margin-left: auto;
   flex-shrink: 0;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -645,7 +645,7 @@ const goBack = () => {
 }
 
 .detail-no-image-text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.45);
 }
 
@@ -667,7 +667,7 @@ const goBack = () => {
 }
 
 .detail-events-error-text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -690,7 +690,7 @@ const goBack = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22rpx;
+  font-size: 24rpx;
   flex-shrink: 0;
 }
 
@@ -701,7 +701,7 @@ const goBack = () => {
 
 .detail-event-date {
   display: block;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: gold;
 }
 

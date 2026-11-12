@@ -236,9 +236,11 @@ function loadFallback(idx) {
 function resolveAnchor(idx) {
   const history = Array.isArray(store.answerHistory) ? store.answerHistory : []
   for (const item of history) {
-    const parsed = parseQuestionId(item && item.questionId)
+    const parsed = parseQuestionId(item && item.questionId, item && item.chapter ? [item.chapter] : undefined)
     if (!parsed || !parsed.chapter) continue
-    const lesson = idx.lessons.find((l) => l.prefix === parsed.prefix && l.chapter === parsed.chapter)
+    const lesson = parsed.subject
+      ? idx.lessons.find((l) => l.subject === parsed.subject && l.chapter === parsed.chapter)
+      : idx.lessons.find((l) => l.prefix === parsed.prefix && l.chapter === parsed.chapter)
     if (lesson) return { subject: lesson.subject, chapter: lesson.chapter }
   }
   if (entry.subject) {
@@ -447,7 +449,7 @@ function retry() {
 }
 .sec-count {
   margin-left: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .kp-row {
@@ -471,16 +473,26 @@ function retry() {
 }
 .kp-meta {
   margin-top: 8rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .kp-card {
+  position: relative;
   padding: 10rpx 20rpx;
   margin-right: 16rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-brand);
   background: var(--c-brand-soft);
   border-radius: 24rpx;
+}
+/* 课卡 chip 视觉不变，透明热区补到 44×44 */
+.kp-card::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -11px;
+  bottom: -11px;
 }
 .kp-arrow,
 .q-arrow {
@@ -508,13 +520,13 @@ function retry() {
 }
 .q-meta {
   margin-top: 8rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .more {
   display: block;
   padding: 12rpx 4rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .chips {
@@ -536,11 +548,15 @@ function retry() {
 }
 .chip-count {
   margin-left: 10rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .lesson-back {
-  padding: 24rpx 4rpx 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 4rpx;
   font-size: 24rpx;
   color: var(--c-brand);
 }
@@ -616,6 +632,14 @@ function retry() {
   position: absolute;
   right: 32rpx;
   top: 24rpx;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -16px -16px 0 0;
+  padding: 0;
+  box-sizing: border-box;
   font-size: 24rpx;
   color: var(--c-ink-4);
 }
@@ -628,7 +652,7 @@ function retry() {
 }
 .pv-id {
   margin-left: 12rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .pv-body {
@@ -687,7 +711,7 @@ function retry() {
   flex-shrink: 0;
   padding: 4rpx 14rpx;
   margin-right: 14rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-success-text);
   background: var(--c-success-bg);
   border-radius: 12rpx;

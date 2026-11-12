@@ -93,7 +93,7 @@ const close = () => { emit('close') }
 }
 
 .level-up-label {
-  font-size: 20rpx; color: #ffd700; font-weight: bold;
+  font-size: 12px; color: #ffd700; font-weight: bold;
   letter-spacing: 4rpx; margin-bottom: 16rpx; display: block; position: relative;
 }
 .level-up-number {
@@ -102,16 +102,18 @@ const close = () => { emit('close') }
   margin-bottom: 16rpx; display: block; position: relative;
 }
 .level-up-message {
-  font-size: 18rpx; color: rgba(255,255,255,0.8);
+  font-size: 12px; color: rgba(255,255,255,0.8);
   margin-bottom: 24rpx; display: block; position: relative;
 }
 .level-up-rewards { margin-bottom: 24rpx; position: relative; }
 .reward-item { display: flex; align-items: center; justify-content: center; gap: 8rpx; }
 .reward-icon { width: 24rpx; height: 24rpx; color: #ffd700; }
-.reward-text { font-size: 16rpx; color: #ffd700; font-weight: bold; }
+.reward-text { font-size: 12px; color: #ffd700; font-weight: bold; }
 .level-up-btn {
-  width: 100%; padding: 16rpx; background: linear-gradient(135deg, #ffd700, #ffaa00);
-  color: #1a1a2e; border-radius: 24rpx; font-size: 16rpx; font-weight: bold; border: none;
+  width: 100%; min-height: 44px; padding: 0 16px; background: linear-gradient(135deg, #ffd700, #ffaa00);
+  display: flex; align-items: center; justify-content: center;
+  color: #1a1a2e; border-radius: 24rpx; font-size: 14px; font-weight: bold; border: none;
+  box-sizing: border-box;
   position: relative;
 }
 

@@ -36,6 +36,7 @@ import {
   setLayerBeforeSaveHook,
   setLayerDirtyHook,
   setLayerBaselineHook,
+  isLayerDamaged,
   STORAGE_KEYS
 } from './dataManager'
 import { useUserStore } from '../stores/user'
@@ -111,6 +112,17 @@ const EXTRA_BINDINGS = [
   { key: 'ste_story_closes', layer: 'study', kind: 'story' },
   { key: STORAGE_KEYS.META, layer: 'settings', kind: 'meta' },
   { key: 'ste_last_volume', layer: 'user', kind: 'lastVolume' }
+]
+
+// 设备级数据（含个人痕迹）：不参与云同步，只在本机按账号归属归档，
+// 避免换号后上一账号的指标、快照与上报队列残缺。
+// 首次绑定账号且没有该账号副本时，把匿名副本迁给该账号；之后各账号各留一份。
+const DEVICE_SCOPED_KEYS = [
+  'ste_metrics_v1',
+  'ste_events_v1',
+  'ste_weekly_snapshot_v1',
+  'ste_upload_queue_v1',
+  'ste_upload_cursor_v1'
 ]
 
 // ==================== 模块状态 ====================
@@ -302,7 +314,8 @@ function applyRemoteLayer(entry, payload) {
   const normalized = normalizeLayerPayload(entry.layer, payload)
   applyingRemote = true
   try {
-    dataManager.saveLayer(entry.key, stripExtras(entry.layer, normalized))
+    // 云端落地/备份恢复属于显式覆盖，允许写回被判损坏的层
+    dataManager.saveLayer(entry.key, stripExtras(entry.layer, normalized), { force: true })
     EXTRA_BINDINGS.forEach((binding) => {
       if (binding.layer !== entry.layer) return
       let value
@@ -462,6 +475,7 @@ export function getBackupInfo() {
 /** 存档损坏检测：四层中任意一层存在但无法解析 */
 export function hasDamagedStorage() {
   return LAYERS.some(({ key }) => {
+    if (isLayerDamaged(key)) return true
     const raw = storage.getItem(key)
     if (!raw) return false
     try {
@@ -599,7 +613,8 @@ function switchLocalOwner(account, mergeLayers) {
   const ownLayers = []
   const allKeys = [
     ...LAYERS.map((entry) => ({ key: entry.key, layer: entry.layer })),
-    ...EXTRA_BINDINGS.map((binding) => ({ key: binding.key, layer: binding.layer }))
+    ...EXTRA_BINDINGS.map((binding) => ({ key: binding.key, layer: binding.layer })),
+    ...DEVICE_SCOPED_KEYS.map((key) => ({ key, layer: 'device' }))
   ]
 
   allKeys.forEach(({ key, layer }) => {
@@ -620,7 +635,18 @@ function switchLocalOwner(account, mergeLayers) {
     }
     if (storage.getItem(key) !== null) return
     const archived = storage.getItem(archivedLayerKey(account, key))
-    if (archived !== null) storage.setItem(key, archived)
+    if (archived !== null) {
+      storage.setItem(key, archived)
+      return
+    }
+    // 设备级键没有该账号副本时，把匿名副本迁过来（首次绑定不丢本周指标/快照）
+    if (layer === 'device') {
+      const anonymous = storage.getItem(archivedLayerKey(OWNER_ANONYMOUS, key))
+      if (anonymous !== null) {
+        storage.setItem(key, anonymous)
+        archiveLiveLayer(account, key)
+      }
+    }
   })
 
   const next = {}

@@ -198,7 +198,7 @@ onUnmounted(() => {
 }
 .queue-tip {
   position: absolute; top: 16rpx; right: 24rpx;
-  font-size: 22rpx; color: rgba(255,255,255,0.6);
+  font-size: 24rpx; color: rgba(255,255,255,0.6);
 }
 .glow-bg {
   position: absolute; top: 50%; left: 50%;
@@ -233,7 +233,7 @@ onUnmounted(() => {
   display: block; margin-bottom: 12rpx; position: relative;
 }
 .summary-sub {
-  font-size: 22rpx; color: #aaaaaa;
+  font-size: 24rpx; color: #aaaaaa;
   display: block; margin-bottom: 24rpx; position: relative;
 }
 .achievement-desc {
@@ -244,7 +244,7 @@ onUnmounted(() => {
   display: inline-block;
   padding: 8rpx 24rpx;
   border-radius: 24rpx;
-  font-size: 23rpx;
+  font-size: 24rpx;
   margin-bottom: 30rpx;
   position: relative;
 }

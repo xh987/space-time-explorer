@@ -32,6 +32,12 @@ function generateUserId() {
   return 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9)
 }
 
+// 数值兜底：写坏的字符串/空值先转数值再运算，避免出现字符串拼接
+function toNum(value, fallback = 0) {
+  const num = Number(value)
+  return Number.isFinite(num) ? num : fallback
+}
+
 // 金币商店商品：只卖装饰徽章，图标全部用 emoji，不引入图片
 export const COIN_BADGES = [
   { id: 'badge_castle', icon: '🚀', name: '星际旅人', desc: '初入时空的旅者徽章', price: 80 },
@@ -149,7 +155,7 @@ export const useUserStore = defineStore('user', {
 
     // 添加金币
     addCoins(amount) {
-      this.coins += amount
+      this.coins = toNum(this.coins) + toNum(amount)
       this.saveToStorage()
     },
 
@@ -219,13 +225,13 @@ export const useUserStore = defineStore('user', {
 
     // 记录答题统计
     recordAnswer(isCorrect, dateKey) {
-      this.totalAnswered++
-      if (isCorrect) this.totalCorrect++
+      this.totalAnswered = toNum(this.totalAnswered) + 1
+      if (isCorrect) this.totalCorrect = toNum(this.totalCorrect) + 1
 
       // 学习日期与出游门槛共用同一个日期键，避免跨时区/调试偏移导致对不上
       const today = dateKey || getLocalDateKey()
       if (this.lastStudyDate !== today) {
-        this.studyDays++
+        this.studyDays = toNum(this.studyDays) + 1
         this.lastStudyDate = today
       }
 
@@ -237,7 +243,7 @@ export const useUserStore = defineStore('user', {
     markStudyDay(dateKey) {
       const today = dateKey || getLocalDateKey()
       if (this.lastStudyDate === today) return false
-      this.studyDays++
+      this.studyDays = toNum(this.studyDays) + 1
       this.lastStudyDate = today
       this.saveToStorage()
       return true

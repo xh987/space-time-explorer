@@ -13,7 +13,7 @@ import { findNextIncompleteLevel } from '../../utils/smartAnalysis'
 import { getBookEntry } from './quizBooks'
 import { prefetchBookAsset } from './quizAssetLoader'
 
-// 册别配置 key -> 题库资源 key（与探险地图页的 mapVolumeToLoader 口径一致）
+// 册别配置 key -> 题库资源 key（地图页传参、结算页回跳共用这一份映射）
 const CONFIG_VOLUME_TO_LOADER = {
   history: { upper: 'grade7a', lower: 'grade7b' },
   morality: {
@@ -50,6 +50,13 @@ const LOADER_VOLUME_TO_CONFIG = (() => {
 export function getConfigVolume(subject, volume) {
   if (!volume) return ''
   return LOADER_VOLUME_TO_CONFIG[`${subject}:${volume}`] || volume
+}
+
+// 地图页认可的册配置 key：地图页白名单与结算页返回地图共用这一份
+export const MAP_VOLUME_KEYS = ['upper', 'lower', 'grade8a', 'grade8b', 'grade9a', 'grade9b']
+
+export function isMapVolume(volume) {
+  return MAP_VOLUME_KEYS.includes(volume)
 }
 
 /**

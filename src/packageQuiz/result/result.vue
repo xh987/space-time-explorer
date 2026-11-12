@@ -377,7 +377,7 @@ import { pickCompanionLine } from '../../utils/companionLines'
 import { getSettlementPolicy, DAILY_PER_QUESTION_EXP, DAILY_PER_CORRECT_EXP, DAILY_PER_QUESTION_COINS, DAILY_PER_CORRECT_COINS } from '../../utils/levelReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
-import { prefetchNextLevelBook, getConfigVolume } from '../quizKit/quizPrefetch'
+import { prefetchNextLevelBook, getConfigVolume, isMapVolume } from '../quizKit/quizPrefetch'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
@@ -431,6 +431,10 @@ const showReview = ref(false)
 const showAchievements = ref(false)
 const newAchievements = ref([])
 const gameMode = ref('random')
+// 完成分支传入的已答题数：续答时优先用它，避免对错相加减出不足 10
+const answeredParam = ref(0)
+// 错因出口练习：金币按重打 20%，经验全额
+const fromCause = ref(false)
 const levelId = ref(null)
 const chapter = ref('')
 const subject = ref('history')
@@ -624,7 +628,7 @@ const settlementPolicy = computed(() => {
   const info = gameMode.value === 'challenge' ? store.lastChallengeReward : store.lastLevelReward
   return getSettlementPolicy(gameMode.value, info, levelId.value)
 })
-const levelCoinRate = computed(() => settlementPolicy.value.coinRate)
+const levelCoinRate = computed(() => (fromCause.value ? 0.2 : settlementPolicy.value.coinRate))
 // 每日一题按题量折算，不与关卡 5+5×答对 同一口径：
 // 每题 2 经验 + 答对额外 5 经验，每题 1 金币 + 答对额外 2 金币
 // 10 题全错 = 20 经验 / 10 金币，全对 = 70 经验 / 30 金币
@@ -845,6 +849,8 @@ onLoad((options) => {
   resetScroll()
   scrollResetTimer = setTimeout(resetScroll, 150)
   gameMode.value = options?.mode || 'random'
+  answeredParam.value = Number(options?.answered) || 0
+  fromCause.value = options?.from === 'cause'
   levelId.value = options?.levelId || null
   chapter.value = decodeURIComponent(options?.chapter || '')
   subject.value = options?.subject || 'history'
@@ -994,7 +1000,8 @@ onLoad((options) => {
 })
 
 const updateGameStats = () => {
-  const total = store.correctCount + store.wrongCount
+  // 已答题数以完成分支传入值为准；旧存档缺 wrongCount 时也不会把 10 题算成 9 题
+  const total = answeredParam.value || (store.correctCount + store.wrongCount)
 
   if (gameMode.value === 'daily' && total >= 10) {
     // 连签只保留一个入口：今天签过就 no-op，与每日计划全亮共用
@@ -1084,7 +1091,8 @@ const getMapUrl = (highlightId) => {
   const params = []
   params.push('subject=' + subject.value)
 
-  let mapVolume = volume.value
+  // volume 可能是题库资源 key（如挑战关传入 grade7a），先归一成地图认的册配置 key
+  let mapVolume = getConfigVolume(subject.value, volume.value)
   if (!mapVolume && highlightId) {
     // 兼容旧链接：仅在没有 volume 参数时才按章节号兜底推断
     const parsed = parseLevelId(highlightId)
@@ -1097,7 +1105,7 @@ const getMapUrl = (highlightId) => {
       mapVolume = 'lower'
     }
   }
-  if (!mapVolume) mapVolume = 'upper'
+  if (!isMapVolume(mapVolume)) mapVolume = 'upper'
 
   params.push('volume=' + mapVolume)
   if (highlightId) params.push('highlight=' + highlightId)
@@ -1544,7 +1552,7 @@ const goHome = () => {
 }
 
 .card-paper-period text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-gray-500;
 }
 
@@ -1608,7 +1616,7 @@ const goHome = () => {
 }
 
 .point-badge text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   font-weight: bold;
   color: $c-white;
 }
@@ -1841,6 +1849,7 @@ const goHome = () => {
 .achievement-section { background: $c-surface; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
 .achievement-title {
   display: flex; align-items: center; gap: $sp-8;
+  min-height: 44px; padding: 16px 20px; margin: 0 -20px; box-sizing: border-box;
   font-size: $fs-18; font-weight: bold; color: $c-gray-900;
 }
 .achievement-title-text { flex: 1; }

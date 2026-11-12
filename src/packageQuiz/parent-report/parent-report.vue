@@ -4,10 +4,10 @@
       <text class="head-title">学习周报</text>
       <text class="head-range">{{ rangeText }}</text>
 
-      <template v-if="answered < 5">
+      <template v-if="answered === 0">
         <view class="empty">
-          <text class="empty-title">{{ answered ? '本周答题 ' + answered + ' 道' : '本周还没有答题记录' }}</text>
-          <text class="empty-sub">{{ answered ? '再练 ' + (5 - answered) + ' 道就有周报了' : '练 5 道就能生成这份周报' }}</text>
+          <text class="empty-title">本周还没有答题记录</text>
+          <text class="empty-sub">答一道题就能生成这份周报</text>
           <button class="btn" @click="goPractice">去练一关</button>
         </view>
       </template>
@@ -59,12 +59,13 @@ import { computed } from 'vue'
 import { useGameStore } from '@/stores'
 import { useUserStore } from '@/stores/user'
 import { getCardPool } from '@/utils/companion'
-import { getWeekBounds, getWeekStudyDays } from '@/utils/weeklyTasks'
+import { getWeekBounds, toDayKey } from '@/utils/weeklyTasks'
+import { getMergedDayStats, getMetricsDays } from '@/utils/metrics'
+import { getLocalDateKey } from '@/utils/dailyQuiz'
 import { buildLevelId } from '@/utils/levelUtils'
+import { buildLessonMastery } from '@/utils/masteryHeat'
 
 const DAY = 86400000
-const VOLUME_BY_CODE = { '7a': 'upper', '7b': 'lower', '8a': 'grade8a', '8b': 'grade8b', '9a': 'grade9a', '9b': 'grade9b' }
-const SUBJECT_BY_PREFIX = { ls: 'history', wh: 'history', md: 'morality', geo: 'geography', bio: 'biology', chem: 'chemistry' }
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -81,34 +82,43 @@ function inRange(timestamp, start, end) {
   return typeof timestamp === 'number' && timestamp >= start && timestamp < end
 }
 
-const weekAnswers = (store.answerHistory || []).filter((item) => item && inRange(item.timestamp, bounds.start, bounds.end))
+// 按日计数：答题数/正确数读 ste_metrics_v1 的日汇总，metrics 缺失的日期用 answerHistory 补齐，
+// 不再回算最多 500 条的逐题历史，也不会因为只有今天几条记录就少算成 1 天
+const metricDays = getMetricsDays()
 
-// 小卷/重练卷按卷级汇总计入答题数：答题数 = 逐题条数 + 小卷题数
-function examTotals(start, end) {
-  return (store.examHistory || []).filter((e) => e && inRange(e.timestamp, start, end))
-    .reduce((acc, e) => {
-      acc.total += Number(e.total) || 0
-      acc.correct += Number(e.correct) || 0
-      return acc
-    }, { total: 0, correct: 0 })
+function rangeStats(start, end) {
+  return getMergedDayStats(start, end, metricDays, store.answerHistory)
 }
-const weekExam = examTotals(bounds.start, bounds.end)
 
-const answered = weekAnswers.length + weekExam.total
-const correct = weekAnswers.filter((item) => item.isCorrect).length + weekExam.correct
-const days = getWeekStudyDays(store, userStore.lastStudyDate, now)
+const weekStats = rangeStats(bounds.start, bounds.end)
+const answered = weekStats.answered
+const correct = weekStats.correct
+
+// 学习天数：有答题记录的日期 ∪ 签到日期 ∪ 最近学习日
+const days = (() => {
+  const startKey = getLocalDateKey(bounds.start)
+  const endKey = getLocalDateKey(bounds.end - 1)
+  const set = new Set()
+  ;(weekStats.keys || []).forEach((key) => {
+    if (key >= startKey && key <= endKey) set.add(key)
+  })
+  const lastKeys = Array.isArray(userStore.lastStudyDate) ? userStore.lastStudyDate : [userStore.lastStudyDate]
+  ;((store && store.checkInDates) || []).concat(lastKeys).forEach((value) => {
+    const key = toDayKey(value)
+    if (key && key >= startKey && key <= endKey) set.add(key)
+  })
+  return Math.min(7, set.size)
+})()
+
 const rate = answered ? Math.round((correct / answered) * 100) : 0
 
 // 上周对照：本周进行中只比上周同期（周一至同一星期几）
 const lastBounds = getWeekBounds(new Date(now.getTime() - 7 * DAY))
 const compareStart = lastBounds.start
 const compareEnd = lastBounds.start + elapsedDays * DAY
-const lastAnswers = (store.answerHistory || []).filter((item) => item && inRange(item.timestamp, compareStart, compareEnd))
-const lastExam = examTotals(compareStart, compareEnd)
-const lastAnswered = lastAnswers.length + lastExam.total
-const lastRate = lastAnswered
-  ? Math.round(((lastAnswers.filter((item) => item.isCorrect).length + lastExam.correct) / lastAnswered) * 100)
-  : 0
+const lastStats = rangeStats(compareStart, compareEnd)
+const lastAnswered = lastStats.answered
+const lastRate = lastAnswered ? Math.round((lastStats.correct / lastAnswered) * 100) : 0
 
 const compareText = (() => {
   if (!lastAnswered) return '上周无记录'
@@ -127,35 +137,23 @@ const addedCards = Object.keys(store.levelProgress || {}).filter((id) => {
 
 // 最薄弱课：累计口径，只取作答 ≥3 题的课
 const weak = (() => {
-  const rows = {}
-  Object.keys(store.questionStats || {}).forEach((qid) => {
-    const item = store.questionStats[qid]
-    if (!item || !item.count) return
-    const parts = qid.split('-')
-    const subject = SUBJECT_BY_PREFIX[parts[0]]
-    const volume = VOLUME_BY_CODE[parts[1]]
-    const chapter = Number(parts[2])
-    if (!subject || !volume || !chapter || !poolMap[`${subject}:${volume}:${chapter}`]) return
-    const key = `${subject}:${volume}:${chapter}`
-    if (!rows[key]) rows[key] = { count: 0, correct: 0 }
-    rows[key].count += Number(item.count) || 0
-    rows[key].correct += Number(item.correct) || 0
-  })
-  return Object.keys(rows)
+  // 与掌握度热力同一套题号解析（含 ls-7-choice-5 这类靠标签补课号的旧题）
+  const mastery = buildLessonMastery(store, '')
+  return Object.keys(mastery)
+    .filter((key) => poolMap[key] && mastery[key].attempts >= 3)
     .map((key) => {
-      const row = rows[key]
+      const row = mastery[key]
       const card = poolMap[key]
       return {
         id: key,
         card,
         name: card.name,
         volumeName: card.volumeName,
-        count: row.count,
-        percent: row.count ? Math.round((row.correct / row.count) * 100) : 0,
-        wrong: row.count - row.correct
+        count: row.attempts,
+        percent: row.attempts ? Math.round((row.correct / row.attempts) * 100) : 0,
+        wrong: row.attempts - row.correct
       }
     })
-    .filter((row) => row.count >= 3)
     .sort((a, b) => a.percent - b.percent || b.wrong - a.wrong)
     .slice(0, 3)
 })()
@@ -241,7 +239,7 @@ function goPractice() {
 }
 .stat-label {
   margin-top: 6rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .compare {
@@ -277,11 +275,11 @@ function goPractice() {
 }
 .weak-meta {
   margin-top: 4rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .weak-go {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-brand-text);
   padding: 8rpx 18rpx;
   background: var(--c-brand-soft);

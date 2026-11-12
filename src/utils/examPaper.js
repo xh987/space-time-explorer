@@ -6,7 +6,7 @@
  * - 已练课 15 + 未练课 5；已练每课保底 1 题，余量按答题次数少的课轮转；
  * - 未练课每课最多 1 题，按课号等距抽；
  * - 单课上限 max(4, ceil(20 ÷ 课数))，课数 ≤5 时保证整卷覆盖全部课；
- * - 题型基线 选择 13 / 判断 4 / 填空 3，题池不足时并入选择；
+ * - 题型基线 选择 13 / 判断 4 / 填空 3，按本卷实际可用量动态分配，某题型为 0 时名额让给其他题型；
  * - 题 id 唯一，再按归一化题干去重。
  */
 import { parseQuestionLesson } from './masteryHeat'
@@ -190,20 +190,30 @@ export function buildExamPaper(pool, options = {}) {
     }
   }
 
-  // 4. 题型配额：选择 13 / 判断 4 / 填空 3，不足时并入选择
-  const poolByType = { choice: 0, judge: 0, fill: 0 }
-  unique.forEach((q) => {
-    if (poolByType[q.type] !== undefined) poolByType[q.type]++
+  // 4. 题型配额：基线 13/4/3，按本卷各课实际题型可用量动态分配
+  //    先算入卷课在各自题量上限内能供多少题，题型为 0 的课不占名额
+  const typeCapacity = { choice: 0, judge: 0, fill: 0 }
+  Object.keys(counts).forEach((key) => {
+    ;['choice', 'judge', 'fill'].forEach((type) => {
+      const n = byLesson[key].filter((q) => q.type === type).length
+      typeCapacity[type] += Math.min(counts[key], n)
+    })
   })
   const quotas = { choice: 0, judge: 0, fill: 0 }
-  quotas.judge = Math.min(4, poolByType.judge, target)
-  quotas.fill = Math.min(3, poolByType.fill, Math.max(0, target - quotas.judge))
-  quotas.choice = Math.max(0, target - quotas.judge - quotas.fill)
-  if (quotas.choice > poolByType.choice) {
-    const deficit = quotas.choice - poolByType.choice
-    quotas.choice = poolByType.choice
-    quotas.judge = Math.min(poolByType.judge, quotas.judge + deficit)
-    quotas.fill = Math.min(poolByType.fill, Math.max(0, target - quotas.choice - quotas.judge))
+  quotas.judge = Math.min(4, typeCapacity.judge, target)
+  quotas.fill = Math.min(3, typeCapacity.fill, Math.max(0, target - quotas.judge))
+  quotas.choice = Math.min(Math.max(0, target - quotas.judge - quotas.fill), typeCapacity.choice)
+  // 选择不够时把缺口让给判断/填空，仍有缺口再由后面的兜底补满
+  let quotaGap = target - quotas.judge - quotas.fill - quotas.choice
+  if (quotaGap > 0) {
+    const addJudge = Math.min(quotaGap, typeCapacity.judge - quotas.judge)
+    quotas.judge += addJudge
+    quotaGap -= addJudge
+  }
+  if (quotaGap > 0) {
+    const addFill = Math.min(quotaGap, typeCapacity.fill - quotas.fill)
+    quotas.fill += addFill
+    quotaGap -= addFill
   }
 
   // 5. 把题量落到槽位，再按题型取题
@@ -241,12 +251,19 @@ export function buildExamPaper(pool, options = {}) {
     return false
   }
 
+  // 本课没有该题型时，从其他入卷课借一道，保证配额落在卷面上
+  const takeAny = (type) => {
+    for (const key of lessonKeys) {
+      if (takeFrom(key, type)) return true
+    }
+    return false
+  }
   ;['fill', 'judge'].forEach((type) => {
     let need = quotas[type]
     for (const slot of slots) {
       if (need <= 0) break
       if (slot.type) continue
-      if (takeFrom(slot.lesson, type)) {
+      if (takeFrom(slot.lesson, type) || takeAny(type)) {
         slot.type = type
         need--
       }

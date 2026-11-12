@@ -1,11 +1,48 @@
 <script>
 import { initCloudSync } from './utils/cloudSync'
+import { consumeStorageDamageNotice } from './utils/dataManager'
 import { preloadChapterConfig } from './utils/chapterConfigRuntime'
 import { applyTheme } from './utils/theme'
 import { useUserStore } from './stores/user'
+import { useGameStore } from './stores'
+import { initMetrics, onAppShow, onAppHide } from './utils/metrics'
+import { recordEvent } from './utils/eventLog'
+import { initUploadQueue, onAppForeground, onAppBackground, applyReportSwitch } from './utils/uploadQueue'
+import { hasSeenReportNotice, markReportNoticeSeen, isReportEnabled } from './utils/collectionConfig'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 // #endif
+
+// 首次进入：说明用途，默认开启；选「关闭上报」立即停写停发并清空队列
+function showReportConsent() {
+  markReportNoticeSeen()
+  uni.showModal({
+    title: '学习数据上报',
+    content: '按天汇总答题数与学习时长，写入本应用的统计数据表，供按周查看学习情况。不含姓名、笔记与题目原文，默认开启，可随时关闭。',
+    confirmText: '保持开启',
+    cancelText: '关闭上报',
+    success: (res) => {
+      if (res.cancel) applyReportSwitch(false)
+    }
+  })
+}
+
+// 后续入口：任意页面 uni.$emit('ste:report-settings') 即可打开开关
+function showReportSettings() {
+  const enabled = isReportEnabled()
+  uni.showModal({
+    title: '学习数据上报',
+    content: '按天汇总答题数与学习时长，写入本应用的统计数据表。不含姓名、笔记与题目原文。',
+    confirmText: enabled ? '关闭上报' : '开启上报',
+    cancelText: '取消',
+    success: (res) => {
+      if (!res.confirm) return
+      const next = !enabled
+      applyReportSwitch(next)
+      uni.showToast({ title: next ? '已开启上报' : '已关闭上报', icon: 'none' })
+    }
+  })
+}
 
 export default {
   onLaunch() {
@@ -18,12 +55,44 @@ export default {
     }
     // 云服务：恢复上次登录（本机保存的是派生密钥），并按需静默同步一次
     initCloudSync()
+    // 存档损坏：本次启动只提示一次，说明原文已旁路备份、不会被空档覆盖
+    const damage = consumeStorageDamageNotice()
+    if (damage) {
+      setTimeout(() => {
+        uni.showModal({
+          title: '本机存档损坏',
+          content: `检测到本地存档无法读取，原始内容已备份到本机（${damage.backupKey}），本次不会覆盖它。请到「个人页 → 数据备份」尝试恢复。`,
+          showCancel: false
+        })
+      }, 0)
+    }
     // #ifdef H5
     // 首屏渲染后再预取「最近打开的册」，进关不等网络；失败静默，不影响启动
     prefetchLastBook()
     // #endif
     // 关卡名/单元组为答题链路数据，启动后异步预取，首屏不依赖
     preloadChapterConfig()
+    // 最小验证埋点：旧存档回算近似日数据（标派生），新数据由前台计时与答题计数累加
+    try {
+      initMetrics(useGameStore())
+    } catch (e) {
+      console.warn('[metrics] init failed:', e)
+    }
+    // 增量上报队列：仅初始化与生命周期挂载；开关关闭时只停不发
+    try {
+      initUploadQueue({ store: useGameStore(), userStore: useUserStore(), appVersion: __APP_VERSION__ })
+    } catch (e) {
+      console.warn('[upload] init failed:', e)
+    }
+    // 上报开关：首次进入说明用途（默认开启）；之后可用全局事件打开设置
+    try {
+      if (!hasSeenReportNotice()) {
+        setTimeout(showReportConsent, 600)
+      }
+      uni.$on('ste:report-settings', showReportSettings)
+    } catch (e) {
+      /* 弹窗失败不影响启动 */
+    }
     // 确保首次启动时正确跳转到首页
     const pages = getCurrentPages()
     if (pages.length === 0) {
@@ -32,9 +101,15 @@ export default {
   },
   onShow() {
     console.log('App Show')
+    onAppShow()
+    recordEvent('app', 'show')
+    onAppForeground()
   },
   onHide() {
     console.log('App Hide')
+    onAppHide()
+    recordEvent('app', 'hide')
+    onAppBackground()
   }
 }
 </script>

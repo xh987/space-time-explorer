@@ -38,7 +38,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onLoad, onBackPress } from '@dcloudio/uni-app'
 import { getCardPool } from '@/utils/companion'
 
 const GRAPH_URL = './static/graph/atlas-graph.json'
@@ -61,6 +61,17 @@ const rev = ref({})
 const loading = ref(true)
 const centerId = ref('')
 const stack = ref([])
+
+// 深链直进且页内栈为空时，系统返回兜底到选册页
+onBackPress(() => {
+  if (stack.value.length) {
+    back()
+    return true
+  }
+  if (getCurrentPages().length > 1) return false
+  uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
+  return true
+})
 
 const center = computed(() => poolMap[centerId.value] || null)
 
@@ -147,7 +158,13 @@ function focusOn(id) {
 }
 
 function back() {
-  if (!stack.value.length) return
+  // 深链直进且页内栈为空：回退到选册页，避免点了没反应
+  if (!stack.value.length) {
+    uni.navigateBack({
+      fail: () => uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
+    })
+    return
+  }
   const list = stack.value.slice()
   centerId.value = list.pop()
   stack.value = list
@@ -193,6 +210,12 @@ onLoad((options) => {
   margin-bottom: 8rpx;
 }
 .nav-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding-left: 8rpx;
+  margin-left: -8rpx;
   font-size: 26rpx;
   color: var(--c-brand);
 }
@@ -205,7 +228,7 @@ onLoad((options) => {
   box-shadow: 0 4rpx 16rpx rgba(30, 58, 138, 0.08);
 }
 .hero-sub {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .hero-name {
@@ -216,7 +239,7 @@ onLoad((options) => {
 }
 .hero-hint {
   margin-top: 8rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .sec {
@@ -233,13 +256,13 @@ onLoad((options) => {
 }
 .sec-count {
   margin-left: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .sec-note {
   display: block;
   margin-top: 6rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .row {
@@ -262,7 +285,7 @@ onLoad((options) => {
 }
 .row-meta {
   margin-top: 8rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .row-arrow {

@@ -550,14 +550,16 @@ function mergeLevelProgress(base, local, remote) {
 }
 
 function mergeQuestionStat(base, local, remote) {
+  const hasBase = !!base
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
   const newer = toNum(l.lastAnswered) >= toNum(r.lastAnswered) ? l : r
   const lesson = newer.lesson || l.lesson || r.lesson || b.lesson || ''
   const stat = {
-    count: counter(b.count, l.count, r.count),
-    correct: counter(b.correct, l.correct, r.correct),
+    // base 缺该题键 = 两端都是首答，应相加；有 base 时按两端增量相加
+    count: hasBase ? counter(b.count, l.count, r.count) : toNum(l.count) + toNum(r.count),
+    correct: hasBase ? counter(b.correct, l.correct, r.correct) : toNum(l.correct) + toNum(r.correct),
     lastAnswered: maxNum(b.lastAnswered, l.lastAnswered, r.lastAnswered)
   }
   if (lesson) stat.lesson = lesson
@@ -581,6 +583,7 @@ function mergeAnswerRecord(base, local, remote) {
 }
 
 function mergeWrongQuestion(base, local, remote) {
+  const hasBase = !!base
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
@@ -589,7 +592,8 @@ function mergeWrongQuestion(base, local, remote) {
     ...b,
     ...r,
     ...newer,
-    wrongCount: maxNum(b.wrongCount, l.wrongCount, r.wrongCount),
+    // base 缺该题 = 两端各错 1 次，应相加；有 base 时按两端增量相加
+    wrongCount: hasBase ? counter(b.wrongCount, l.wrongCount, r.wrongCount) : toNum(l.wrongCount) + toNum(r.wrongCount),
     lastWrongTime: maxNum(b.lastWrongTime, l.lastWrongTime, r.lastWrongTime),
     lastCorrectTime: maxNum(b.lastCorrectTime, l.lastCorrectTime, r.lastCorrectTime)
   }
@@ -701,12 +705,14 @@ function mergeDailyQuiz(base, local, remote) {
   }
   const chosen = pickDailySide(sameDay[0], sameDay[1])
   const other = chosen === sameDay[0] ? sameDay[1] : sameDay[0]
+  // 同一天两端都答过：已答/答对取较大值，任一端完成即算完成，避免续答进度被较小一端覆盖
+  const answeredCount = Math.max(sameDay[0].answeredCount, sameDay[1].answeredCount)
   return {
     date: latestDate,
     questionIds: chosen.questionIds.slice(0, 10),
-    answeredCount: chosen.answeredCount,
-    correctCount: chosen.correctCount,
-    completed: chosen.completed,
+    answeredCount,
+    correctCount: Math.min(Math.max(sameDay[0].correctCount, sameDay[1].correctCount), answeredCount),
+    completed: sameDay[0].completed || sameDay[1].completed,
     scopeKey: chosen.scopeKey || other.scopeKey || '',
     ...cumulative
   }
@@ -755,6 +761,18 @@ const SETTINGS_KEYS = [
   'dailyNewWords', 'dailyReviewWords', 'autoPlayAudio',
   'theme', 'fontSize', 'showAnimation', 'reminderEnabled', 'reminderTime'
 ]
+
+function localTodayKey() {
+  const d = new Date()
+  const p = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
+function clampToLocalToday(dateStr) {
+  if (typeof dateStr !== 'string' || !dateStr) return ''
+  const today = localTodayKey()
+  return dateStr > today ? today : dateStr
+}
 
 function mergeCompanionMood(base, local, remote) {
   const b = normalizeCompanionMood(base)
@@ -958,7 +976,8 @@ function mergeUser(base, local, remote) {
     totalAnswered: counter(b.totalAnswered, l.totalAnswered, r.totalAnswered),
     totalCorrect: counter(b.totalCorrect, l.totalCorrect, r.totalCorrect),
     studyDays: maxNum(b.studyDays, l.studyDays, r.studyDays),
-    lastStudyDate: pickLaterDate(b.lastStudyDate, l.lastStudyDate, r.lastStudyDate),
+    // 未来日期会让连签/出游判定卡死：合并时压到今天
+    lastStudyDate: clampToLocalToday(pickLaterDate(b.lastStudyDate, l.lastStudyDate, r.lastStudyDate)),
     lastVolume: mergeLastVolume(b.lastVolume, l.lastVolume, r.lastVolume),
     // 已购徽章取并集（两端买不同徽章不互相覆盖）；佩戴项跟随最后改动的一端
     ownedBadges: unionList(b.ownedBadges, l.ownedBadges, r.ownedBadges),
@@ -988,6 +1007,15 @@ function mergeGame(base, local, remote) {
   const l = toObject(local)
   const r = toObject(remote)
   const mergedWeeklyKey = pickLaterDate(b.weeklyKey, l.weeklyKey, r.weeklyKey) || ''
+  // 错题删除不无条件优先：一端删了、另一端在 base 之后又答错，以更新的错答为准。
+  // 只有另一端自 base 起没再改动过，才认这次删除（例如已掌握移出错题本）。
+  const mergedWrongQuestions = mergeListById(
+    b.wrongQuestions, l.wrongQuestions, r.wrongQuestions,
+    mergeWrongQuestion,
+    { sort: (x, y) => toNum(y.lastWrongTime) - toNum(x.lastWrongTime) }
+  )
+  // 已掌握与错题互斥：仍留在错题本里的题，不能同时算已掌握
+  const mergedWrongIds = new Set(mergedWrongQuestions.map((item) => item && item.id).filter(Boolean))
   const merged = {
     ...b,
     ...r,
@@ -1012,11 +1040,7 @@ function mergeGame(base, local, remote) {
       { sort: (x, y) => toNum(y.timestamp) - toNum(x.timestamp) }
     ).slice(0, 500),
     questionStats: mergeObjectMap(b.questionStats, l.questionStats, r.questionStats, mergeQuestionStat),
-    wrongQuestions: mergeListById(
-      b.wrongQuestions, l.wrongQuestions, r.wrongQuestions,
-      mergeWrongQuestion,
-      { deletionWins: true, sort: (x, y) => toNum(y.lastWrongTime) - toNum(x.lastWrongTime) }
-    ),
+    wrongQuestions: mergedWrongQuestions,
     wrongReplayStreaks: mergeObjectMap(b.wrongReplayStreaks, l.wrongReplayStreaks, r.wrongReplayStreaks, (bv, lv, rv, key) => {
       // 连对计数跟随最近一次作答的一端；同一时刻取较小值，避免把已清零的连对复活
       const lt = toNum((toObject(l.questionStats)[key] || {}).lastAnswered)
@@ -1028,7 +1052,8 @@ function mergeGame(base, local, remote) {
     challengeStars: mergeObjectMap(b.challengeStars, l.challengeStars, r.challengeStars, (bv, lv, rv) => maxNum(bv, lv, rv)),
     // 已读事件只增不减：三方并集，避免多端把已读记录覆盖丢失
     readEvents: unionList(b.readEvents, l.readEvents, r.readEvents).filter(v => typeof v === 'string'),
-    masteredQuestionIds: unionList(b.masteredQuestionIds, l.masteredQuestionIds, r.masteredQuestionIds),
+    masteredQuestionIds: unionList(b.masteredQuestionIds, l.masteredQuestionIds, r.masteredQuestionIds)
+      .filter((id) => !mergedWrongIds.has(id)),
     bookStudyRecords: mergeListById(
       b.bookStudyRecords, l.bookStudyRecords, r.bookStudyRecords,
       mergeBookStudyRecord,
@@ -1108,10 +1133,16 @@ export function mergeLayerPayload(layer, base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
-  if (!merger) return pickChanged(b, l, r)
-  if (deepEqual(r, b)) return normalizeLayerPayload(layer, l)
-  if (deepEqual(l, b)) return normalizeLayerPayload(layer, r)
-  return normalizeLayerPayload(layer, merger(b, l, r))
+  let out
+  if (!merger) out = pickChanged(b, l, r)
+  else if (deepEqual(r, b)) out = normalizeLayerPayload(layer, l)
+  else if (deepEqual(l, b)) out = normalizeLayerPayload(layer, r)
+  else out = normalizeLayerPayload(layer, merger(b, l, r))
+  // 单端未改时也会走「直接取另一端」，未来日期必须在这里再压一次
+  if (layer === 'user' && out && out.lastStudyDate) {
+    out.lastStudyDate = clampToLocalToday(out.lastStudyDate)
+  }
+  return out
 }
 
 export default {

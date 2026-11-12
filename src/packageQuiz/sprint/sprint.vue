@@ -134,7 +134,7 @@
 
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
-import { onLoad, onShow } from '@dcloudio/uni-app'
+import { onLoad, onShow, onBackPress } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import {
@@ -414,6 +414,13 @@ function restart() {
   startQuestion()
 }
 
+// 系统返回与页内「退出」同一口径：答题中先二次确认，不直接丢整局
+onBackPress(() => {
+  if (state.value !== 'quiz') return false
+  confirmExit()
+  return true
+})
+
 // 答题中退出：二次确认后回首页，避免误触系统返回直接丢掉整局
 function confirmExit() {
   if (exitConfirming) return
@@ -491,7 +498,7 @@ onUnmounted(clearTimer)
 .sprint-nav-back {
   display: flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   padding-right: $spr-16;
   color: $c-gray-500;
 }

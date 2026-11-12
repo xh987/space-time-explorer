@@ -91,15 +91,15 @@ const onWechatLoginH5 = () => {
   padding: 40rpx 32rpx; text-align: center;
 }
 .dialog-title { font-size: 24rpx; font-weight: bold; color: #333; margin-bottom: 12rpx; display: block; }
-.dialog-desc { font-size: 14rpx; color: #999; margin-bottom: 32rpx; display: block; }
+.dialog-desc { font-size: 24rpx; color: #999; margin-bottom: 32rpx; display: block; }
 .btn-wechat {
   display: flex; align-items: center; justify-content: center; gap: 8rpx;
   width: 100%; padding: 20rpx; background: #07c160; color: white;
-  border-radius: 24rpx; font-size: 16rpx; font-weight: bold; border: none; margin-bottom: 16rpx;
+  border-radius: 24rpx; font-size: 24rpx; font-weight: bold; border: none; margin-bottom: 16rpx;
 }
-.btn-icon { font-size: 20rpx; }
+.btn-icon { font-size: 24rpx; }
 .btn-skip {
   width: 100%; padding: 16rpx; background: transparent; color: #999;
-  border-radius: 24rpx; font-size: 14rpx; border: none;
+  border-radius: 24rpx; font-size: 24rpx; border: none;
 }
 </style>

@@ -1,8 +1,9 @@
 <template>
   <view class="game" :class="{ 'has-result': showResult }">
-    <!-- 加载状态 -->
+    <!-- 加载状态（未缓存时同时下载本册题库） -->
     <view v-if="loading" class="loading-section">
       <text class="loading-text">加载题库中...</text>
+      <text class="loading-sub">未保存到本机的册会同时下载</text>
     </view>
 
     <template v-else>
@@ -25,9 +26,26 @@
         </view>
       </view>
 
-      <!-- 0 题兜底：统一空态，杜绝 1/0 白屏 -->
+      <!-- 0 题兜底：按原因区分未下载 / 下载失败 / 内容准备中，杜绝 1/0 白屏 -->
       <view v-if="questions.length === 0" class="empty-wrap">
         <EmptyState
+          v-if="emptyKind === 'not-downloaded'"
+          emoji="📥"
+          title="本册未下载"
+          desc="当前网络不可用，这一册还没有保存到本机"
+          action-text="去下载"
+          @action="goOfflineBooks"
+        />
+        <EmptyState
+          v-else-if="emptyKind === 'failed'"
+          emoji="⚠️"
+          title="题库下载失败"
+          desc="网络异常或题库文件损坏，请重试"
+          action-text="重试"
+          @action="retryLoad"
+        />
+        <EmptyState
+          v-else
           image="/static/art/empty/no-questions.webp"
           emoji="📭"
           title="本关暂无题目"
@@ -301,7 +319,7 @@ import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVi
 import { buildChapterTag } from '../../utils/levelUtils'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
-import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
+import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, getVolumeLoadError, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getLoaderVolume, getConfigVolume } from '../quizKit/quizPrefetch'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX, getQuestionSubjectById } from '../../utils/dailyQuiz'
 import { getDueReviewItems, REVIEW_SESSION_LIMIT, RETRY_SIZE, RETRY_MIN_SIZE, RETRY_SECONDS, RETRY_SESSION_KEY } from '../../utils/reviewQueue'
@@ -343,6 +361,8 @@ const resolveLevelStars = (total) => {
 
 const loading = ref(true)
 const questions = ref([])
+// 0 题原因：'' = 题库确实没有这一关；not-downloaded = 离线未下载；failed = 联网下载失败
+const emptyKind = ref('')
 const currentIndex = ref(0)
 const selectedOption = ref(null)
 const showResult = ref(false)
@@ -1052,6 +1072,7 @@ const nextQuestion = () => {
       dailyParams.push('mode=daily')
       dailyParams.push('correct=' + store.correctCount)
       dailyParams.push('total=' + dailyTotal)
+      dailyParams.push('answered=' + answeredTotal())
       dailyParams.push('score=' + store.score)
       hasNavigatedToResult.value = true
       uni.redirectTo({
@@ -1099,11 +1120,13 @@ const nextQuestion = () => {
     if (starsForResult !== null) params.push('stars=' + starsForResult)
     params.push('mode=' + gameMode.value)
     if (levelId.value) params.push('levelId=' + levelId.value)
+    if (fromCause.value) params.push('from=cause')
     if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
     params.push('subject=' + subject.value)
     if (volume.value) params.push('volume=' + volume.value)
     params.push('correct=' + store.correctCount)
     params.push('total=' + questions.value.length)
+    params.push('answered=' + answeredTotal())
     params.push('score=' + store.score)
     // 判断是否是boss关卡（第3关）
     const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
@@ -1150,7 +1173,7 @@ const persistLevelProgress = () => {
 // 每日一题 = 每题 2 经验 + 答对 5 经验、每题 1 金币 + 答对 2 金币。
 const answeredTotal = () => Math.min(questions.value.length, resumeAnsweredBase.value + store.answers.length)
 
-const computeMidwayReward = () => calcMidwayReward(gameMode.value, answeredTotal(), store.correctCount)
+const computeMidwayReward = () => calcMidwayReward(fromCause.value ? 'wrong' : gameMode.value, answeredTotal(), store.correctCount)
 
 // 按「本局累计应得」记账：重复退出只发差额，结算页只补差额，避免同一批题目发两次
 const settleMidwayReward = () => {
@@ -1224,10 +1247,14 @@ const requestExit = () => {
   }
   const total = questions.value.length
   const answered = answeredTotal()
-  // 未作答或已答满：不弹确认；已答满但未看结果同样先按已答题结算，避免白答
-  if (answered <= 0 || answered >= total) {
+  // 未作答：直接退出。已答满但没看结果：复用完成分支补结算，避免丢掉星级与连签
+  if (answered <= 0) {
     settleMidwayReward()
     leaveGame()
+    return
+  }
+  if (answered >= total) {
+    nextQuestion()
     return
   }
   exitConfirmOpen.value = true
@@ -1375,12 +1402,17 @@ const persistModeSession = () => {
   if ((gameMode.value === 'speed' || gameMode.value === 'challenge') && store.currentLevelId) {
     if (store.answers.length >= questions.value.length) return
     store.currentQuestionIndex = currentIndex.value
+    if (gameMode.value === 'speed' && store.levelSessions[store.currentLevelId]) {
+      store.levelSessions[store.currentLevelId].speedRemaining = timeRemaining.value
+    }
     store.saveLevelSession()
   }
 }
 
 // 用于保存 onLoad 中解析的参数，供 onMounted 使用
 const pageOptions = ref({})
+// 错因出口练习：金币与错题重练同口径 20%，经验全额
+const fromCause = computed(() => pageOptions.value.from === 'cause')
 const blockedBySubject = ref(false)
 // 深链章节参数与 levelId 不一致且已回落本课第 1 关
 const levelLinkCorrected = ref(false)
@@ -1441,6 +1473,27 @@ onLoad((options) => {
   }
 })
 
+// 0 题原因：区分「离线未下载」与「联网下载失败」，两者都给可点入口
+function describeEmptyKind(subjectId, volumeKey) {
+  if (!volumeKey) return ''
+  const err = getVolumeLoadError(subjectId, volumeKey)
+  if (!err) return ''
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+  return offline ? 'not-downloaded' : 'failed'
+}
+
+function goOfflineBooks() {
+  uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
+}
+
+function retryLoad() {
+  if (typeof location !== 'undefined' && typeof location.reload === 'function') {
+    location.reload()
+    return
+  }
+  uni.navigateBack({ fail: () => uni.reLaunch({ url: '/pages/index/index' }) })
+}
+
 onMounted(async () => {
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', handleVisibilityChange)
@@ -1496,6 +1549,7 @@ onMounted(async () => {
       ? await loadQuestionsBySubject(subject.value)
       : await loadQuestionsByVolume(subject.value, loaderVolume)
     if (!Array.isArray(pool) || pool.length === 0) {
+      emptyKind.value = describeEmptyKind(subject.value, loaderVolume)
       loading.value = false
       uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
       return
@@ -1706,29 +1760,39 @@ onMounted(async () => {
       store.startGame(dailyQuestions)
       questions.value = [...dailyQuestions]
       // 中途退出后从下一道未答题继续，今日题号与顺序不变
-      const resumeIndex = Math.min(Math.max(dailyState.answeredCount, 0), dailyQuestions.length - 1)
+      const answeredBefore = Math.min(Math.max(dailyState.answeredCount, 0), dailyQuestions.length)
+      const resumeIndex = Math.min(answeredBefore, dailyQuestions.length - 1)
       currentIndex.value = resumeIndex
       // 续答时本局已答题数 = 之前已答 + 本次会话新答，中途退出结算按合计口径
-      resumeAnsweredBase.value = resumeIndex
+      resumeAnsweredBase.value = answeredBefore
       store.currentQuestionIndex = resumeIndex
       store.correctCount = Math.min(Math.max(dailyState.correctCount, 0), resumeIndex)
+      // 已答错数必须恢复，否则结算按「答对+本次答错」判满 10 题，连签与连续天数会漏记
+      store.wrongCount = Math.max(answeredBefore - store.correctCount, 0)
       store.score = 0
       loading.value = false
+      // 10 题已全部答完但没走到结果页：直接补走完成分支，避免重答最后一题
+      if (answeredBefore >= dailyQuestions.length) {
+        setTimeout(() => nextQuestion(), 0)
+      }
     }).catch(err => {
       console.error('[Daily] 题库加载失败:', err)
       loading.value = false
       uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
     })
   } else if (mode === 'level') {
+    const parsedForLoad = levelId.value ? parseLevelId(levelId.value) : null
+    const loadSubject = parsedForLoad ? parsedForLoad.subjectId : subject.value
+    const loadVolumeKey = parsedForLoad
+      ? (getChapterVolume(parsedForLoad.subjectId, parsedForLoad.chapter) || volume.value)
+      : volume.value
+    const loaderVolume = getLoaderVolume(loadSubject, loadVolumeKey)
     // 深链直进无地图预载，或章节参数被校正：只按关卡所属册重新载题，避免静默空态
     if (levelLinkCorrected.value || !Array.isArray(store.questions) || store.questions.length === 0) {
-      const parsedForLoad = levelId.value ? parseLevelId(levelId.value) : null
       if (parsedForLoad) {
         // 章节号 → 册别（getChapterVolume），再按现有映射换算成题库册 key；只取这一册，不再整科拉取
-        const volumeKey = getChapterVolume(parsedForLoad.subjectId, parsedForLoad.chapter) || volume.value
-        const loaderVolume = getLoaderVolume(parsedForLoad.subjectId, volumeKey)
         const loaded = loaderVolume
-          ? await loadQuestionsByVolume(parsedForLoad.subjectId, loaderVolume)
+          ? await loadQuestionsByVolume(parsedForLoad.subjectId, loaderVolume, { silent: true })
           : []
         const fallbackQuestions = loaded && loaded.length
           ? getLevelQuestions(levelId.value, loaded)
@@ -1739,6 +1803,7 @@ onMounted(async () => {
       }
     }
     questions.value = [...store.questions]
+    emptyKind.value = questions.value.length === 0 ? describeEmptyKind(loadSubject, loaderVolume) : ''
     // Boss 关错题注入提示：只统计题目数量，不暴露题目内容或答案
     const bossParsed = levelId.value ? parseLevelId(levelId.value) : null
     if (bossParsed && bossParsed.level === 3) {
@@ -1784,6 +1849,7 @@ onMounted(async () => {
 
     questionSource.then(loaded => {
       if (loaded.length === 0) {
+        emptyKind.value = describeEmptyKind(subject.value, getLoaderVolume(subject.value, volume.value))
         uni.showToast({ title: '题库加载失败', icon: 'none' })
         loading.value = false
         return
@@ -1822,7 +1888,9 @@ onMounted(async () => {
       // 限时模式
       if (mode === 'speed' && options.timeLimit) {
         timeLimit.value = parseInt(options.timeLimit)
-        timeRemaining.value = timeLimit.value
+        // 续答沿用上次剩余秒数，避免中途退出后计时重置
+        const savedRemain = Number((store.levelSessions[store.currentLevelId] || {}).speedRemaining)
+        timeRemaining.value = savedRemain > 0 ? Math.min(savedRemain, timeLimit.value) : timeLimit.value
         startSpeedCountdown()
       }
     }).catch(err => {
@@ -1869,9 +1937,14 @@ onBackPress(() => {
     return true
   }
   const answered = answeredTotal()
-  if (answered <= 0 || answered >= questions.value.length) {
+  if (answered <= 0) {
     settleMidwayReward()
     return false
+  }
+  // 末题已答但未点查看结果：阻止返回并补走完成分支，保证星级与连签落盘
+  if (answered >= questions.value.length) {
+    nextQuestion()
+    return true
   }
   requestExit()
   return true
@@ -1900,6 +1973,7 @@ onUnload(() => {
   min-height: 100vh; flex-direction: column; gap: $sp-16;
 }
 .loading-text { color: $c-gray-500; font-size: $fs-16; }
+.loading-sub { display: block; margin-top: 8px; color: $c-gray-500; font-size: 12px; opacity: 0.72; }
 
 /* 0 题兜底 */
 .empty-wrap { padding: 48px $sp-16; }
@@ -2252,7 +2326,8 @@ onUnload(() => {
 }
 .card-sheet-close {
   position: absolute; top: $sp-16; right: $sp-16;
-  width: 32px; height: 32px; line-height: 32px; text-align: center;
+  width: 44px; height: 44px; line-height: 44px; text-align: center;
+  margin: -6px -6px 0 0;
   color: $c-gray-500; font-size: $fs-16;
 }
 .card-sheet-body { flex: 1; min-height: 0; padding: $sp-16 $sp-20; }

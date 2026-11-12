@@ -1,5 +1,19 @@
 <template>
   <view class="page">
+    <template v-if="loading">
+      <view class="state">
+        <text class="state-title">正在读取本机离线清单…</text>
+        <text class="state-desc">首次进入需要几秒，请稍候</text>
+      </view>
+    </template>
+    <template v-else-if="loadError">
+      <view class="state">
+        <text class="state-title">离线清单读取失败</text>
+        <text class="state-desc">题库清单未就绪，暂时无法判断哪些册已可离线</text>
+        <view class="retry" @tap="refresh">重新加载</view>
+      </view>
+    </template>
+    <template v-else>
     <view class="sum">已可离线 {{ offlineCount }} 册 · 占用 {{ usedText }}</view>
     <view class="tip">已可离线的册断网也能刷题；知识卡按学科保存，同科册共用一份，删完该科的册才释放。保存只占本机空间，可随时删除。</view>
 
@@ -16,6 +30,7 @@
         <text v-else class="action primary" @tap="save(row)">保存到本机</text>
       </view>
     </view>
+    </template>
   </view>
 </template>
 
@@ -45,6 +60,8 @@ const manifest = ref(null)
 const cached = ref({})
 const cardState = ref({})
 const busy = ref({})
+const loading = ref(true)
+const loadError = ref(false)
 
 const volumeName = (v) => {
   const m = /(\d)([ab])$/.exec(v)
@@ -161,21 +178,28 @@ async function refreshCards(cache, quizCached) {
 }
 
 async function refresh() {
+  loading.value = true
+  loadError.value = false
   try {
     const data = await getManifest()
     manifest.value = data.books || {}
-  } catch (e) {
-    manifest.value = {}
-  }
-  const next = {}
-  for (const s of SUBJECTS) {
-    for (const entry of getSubjectVolumes(s.id)) {
-      const item = manifest.value && manifest.value[entry.id]
-      if (item && item.f) next[entry.id] = await isCached(item.f)
+    if (!manifest.value || !Object.keys(manifest.value).length) throw new Error('empty manifest')
+    const next = {}
+    for (const s of SUBJECTS) {
+      for (const entry of getSubjectVolumes(s.id)) {
+        const item = manifest.value && manifest.value[entry.id]
+        if (item && item.f) next[entry.id] = await isCached(item.f)
+      }
     }
+    cached.value = next
+    await refreshCards(await swCache(), next)
+  } catch (e) {
+    // 清单没读到就不渲染 25 册，避免把「未就绪」显示成「全部仅在线」的假空态
+    loadError.value = true
+    manifest.value = null
+  } finally {
+    loading.value = false
   }
-  cached.value = next
-  await refreshCards(await swCache(), next)
 }
 
 onMounted(refresh)
@@ -262,7 +286,7 @@ async function remove(row) {
 }
 .tip {
   margin-top: 10rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.5;
   color: var(--c-ink-3);
 }
@@ -294,12 +318,18 @@ async function remove(row) {
 }
 .row-meta {
   margin-top: 4rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88rpx;
+  min-height: 88rpx;
+  box-sizing: border-box;
   padding: 8rpx 20rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-brand);
   background: var(--c-brand-soft);
   border-radius: 20rpx;
@@ -309,7 +339,39 @@ async function remove(row) {
   background: var(--c-brand);
 }
 .tag {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
+}
+.state {
+  margin-top: 160rpx;
+  padding: 0 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.state-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.state-desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: var(--c-ink-3);
+  text-align: center;
+}
+.retry {
+  min-width: 88rpx;
+  min-height: 88rpx;
+  margin-top: 36rpx;
+  padding: 0 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #ffffff;
+  background: var(--c-brand);
+  border-radius: 44rpx;
 }
 </style>

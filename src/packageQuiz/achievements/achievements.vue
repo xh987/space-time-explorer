@@ -283,7 +283,7 @@ const emptyCopy = computed(() => {
 .hero-series {
   display: block;
   margin-top: 4rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   opacity: 0.8;
 }
 
@@ -318,7 +318,7 @@ const emptyCopy = computed(() => {
 }
 
 .weekly-entry-tip {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-gray-500;
 }
 
@@ -338,7 +338,7 @@ const emptyCopy = computed(() => {
   flex-direction: row;
   align-items: center;
   gap: 8rpx;
-  height: 60rpx;
+  height: 88rpx;
   margin-right: 12rpx;
   padding: 0 20rpx;
   border-radius: $rr-pill;
@@ -372,7 +372,7 @@ const emptyCopy = computed(() => {
 }
 
 .chip-count {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-ink-4;
   white-space: nowrap;
 }
@@ -391,7 +391,7 @@ const emptyCopy = computed(() => {
 
 .overview-sub {
   margin-top: 4rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: $c-gray-500;
 }
 
@@ -440,7 +440,7 @@ const emptyCopy = computed(() => {
 .series-count {
   margin-left: auto;
   padding-left: 8rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   font-weight: bold;
   color: $c-ink-3;
   flex: none;
@@ -454,7 +454,7 @@ const emptyCopy = computed(() => {
 
 .series-next {
   margin-top: 6rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-brand;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -497,7 +497,7 @@ const emptyCopy = computed(() => {
   display: block;
   margin-top: 8rpx;
   margin-bottom: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-gray-500;
 }
 
@@ -526,7 +526,7 @@ const emptyCopy = computed(() => {
 .filter-label,
 .filter-count {
   display: block;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-gray-500;
 }
 
@@ -586,7 +586,7 @@ const emptyCopy = computed(() => {
   position: absolute;
   right: -6rpx;
   bottom: -6rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .name {
@@ -601,20 +601,20 @@ const emptyCopy = computed(() => {
   margin-top: 6rpx;
   padding: 2rpx 10rpx;
   border-radius: 8rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
 }
 
 .desc {
   margin-top: 8rpx;
   min-height: 56rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: $c-gray-500;
   text-align: center;
 }
 
 .detail {
   margin-top: 2rpx;
-  font-size: 19rpx;
+  font-size: 24rpx;
   color: $c-gray-400;
   text-align: center;
 }
@@ -642,12 +642,12 @@ const emptyCopy = computed(() => {
 }
 
 .num {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: $c-gray-400;
 }
 
 .state {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: $c-gray-400;
 }
 

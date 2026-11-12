@@ -175,7 +175,7 @@ const claim = (task) => {
 .tip {
   display: block;
   text-align: center;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-gray-400;
 }
 

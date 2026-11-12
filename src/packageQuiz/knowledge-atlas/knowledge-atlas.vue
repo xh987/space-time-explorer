@@ -309,7 +309,7 @@
 
 <script setup>
 import { computed, nextTick, ref } from 'vue'
-import { onLoad, onShow } from '@dcloudio/uni-app'
+import { onLoad, onShow, onBackPress } from '@dcloudio/uni-app'
 import { useGameStore } from '@/stores'
 import { useUserStore } from '@/stores/user'
 import { ATLAS_SUBJECTS } from '@/utils/knowledgeAtlas'
@@ -334,6 +334,13 @@ import CardFace from './card-face.vue'
 
 const store = useGameStore()
 const userStore = useUserStore()
+
+// 深链直进图鉴时没有上一页，系统返回兜底到选册页
+onBackPress(() => {
+  if (getCurrentPages().length > 1) return false
+  uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
+  return true
+})
 
 const showProgress = ref(false)
 const opened = ref({ history: true })
@@ -507,7 +514,8 @@ function goWrongFromLesson() {
   uni.navigateTo({ url: `/packageQuiz/game/game?mode=review&subject=${card.subject}&volume=${card.volume}&chapter=${card.chapter}` })
 }
 
-const state = computed(() => buildCardUnlockState(store))
+// 已收录口径 = 实际拥有（companionCards.owned），与首页、个人页共用
+const state = computed(() => buildCardUnlockState(store, userStore.companionCards.owned))
 // 套卡状态：只读 owned，25 册 + 5 学科，老存档实时补显示
 const titleState = computed(() => buildCardTitleState(userStore.companionCards.owned))
 const percent = computed(() => (state.value.total ? Math.round((state.value.unlocked / state.value.total) * 100) : 0))
@@ -856,7 +864,7 @@ loadChapterTotals().then((map) => {
 .hero-tip {
   display: block;
   margin-top: 14rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 
@@ -882,7 +890,7 @@ loadChapterTotals().then((map) => {
 }
 .sec-sub {
   margin-left: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .sec-count {
@@ -892,7 +900,7 @@ loadChapterTotals().then((map) => {
 }
 .sec-chev {
   margin-left: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 
@@ -915,14 +923,14 @@ loadChapterTotals().then((map) => {
   justify-content: space-between;
 }
 .recent-vol {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .recent-mastery {
-  font-size: 19rpx;
+  font-size: 24rpx;
   padding: 4rpx 10rpx;
   border-radius: 999rpx;
   background: var(--c-surface-3);
@@ -950,7 +958,7 @@ loadChapterTotals().then((map) => {
 .recent-state {
   display: block;
   margin-top: 8rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 
@@ -976,12 +984,12 @@ loadChapterTotals().then((map) => {
 }
 .vol-count {
   margin-left: 10rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .vol-set {
   margin-left: auto;
-  font-size: 18rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .vol-set.on {
@@ -1018,7 +1026,7 @@ loadChapterTotals().then((map) => {
 }
 .chip-name {
   display: block;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: var(--c-ink);
   line-height: 1.3;
   height: 56rpx;
@@ -1028,16 +1036,24 @@ loadChapterTotals().then((map) => {
   color: var(--c-brand-ink);
   font-weight: 600;
 }
+/* 套卡 chip 恒为数据里的浅色 tint，深色主题不换底，卡名必须用深字保证对比度 */
+.chip.set .chip-name,
+.chip.set .chip-state {
+  color: #2a2f3a;
+}
+.chip.set .chip-name {
+  font-weight: 600;
+}
 .chip-state {
   display: block;
   margin-top: 4rpx;
-  font-size: 18rpx;
+  font-size: 24rpx;
   color: var(--c-brand-text);
 }
 .chip-lock {
   display: block;
   margin-top: 4rpx;
-  font-size: 18rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 
@@ -1066,12 +1082,12 @@ loadChapterTotals().then((map) => {
 }
 .footer-num {
   margin-left: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .footer-chev {
   margin-left: auto;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .footer-body {
@@ -1093,7 +1109,7 @@ loadChapterTotals().then((map) => {
   background: var(--c-warning);
 }
 .milestone-text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .milestone.done .milestone-text {
@@ -1109,7 +1125,7 @@ loadChapterTotals().then((map) => {
 }
 .book-name {
   width: 210rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .book-bar {
@@ -1127,7 +1143,7 @@ loadChapterTotals().then((map) => {
 .book-num {
   width: 76rpx;
   text-align: right;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 
@@ -1166,9 +1182,16 @@ loadChapterTotals().then((map) => {
   top: 14rpx;
   right: 24rpx;
   z-index: 2;
-  font-size: 22rpx;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -12px -14px 0 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 24rpx;
   color: var(--c-ink-3);
-  padding: 8rpx 10rpx;
 }
 
 /* 门控态 */
@@ -1210,7 +1233,7 @@ loadChapterTotals().then((map) => {
 .gate-count {
   display: block;
   margin-top: 12rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .gate-btn {
@@ -1250,7 +1273,7 @@ loadChapterTotals().then((map) => {
   border-radius: 16rpx;
 }
 .sheet-toggle-text {
-  font-size: 23rpx;
+  font-size: 24rpx;
   font-weight: 600;
   color: var(--c-brand-text);
 }
@@ -1305,13 +1328,13 @@ loadChapterTotals().then((map) => {
 .exam-entry-icon { font-size: 30rpx; }
 .exam-entry-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .exam-entry-title { font-size: 26rpx; font-weight: 700; color: var(--c-brand-ink); line-height: 34rpx; }
-.exam-entry-sub { font-size: 20rpx; color: var(--c-ink-3); line-height: 26rpx; }
+.exam-entry-sub { font-size: 24rpx; color: var(--c-ink-3); line-height: 26rpx; }
 .exam-entry-arrow { font-size: 30rpx; color: var(--c-ink-4); }
 
 /* 限时小卷组卷半屏 */
 .exam-sheet { padding-bottom: calc(32rpx + env(safe-area-inset-bottom)); }
 .exam-sheet-title { font-size: 34rpx; font-weight: 700; color: var(--c-ink); }
-.exam-sheet-sub { font-size: 22rpx; color: var(--c-ink-3); margin-top: 6rpx; }
+.exam-sheet-sub { font-size: 24rpx; color: var(--c-ink-3); margin-top: 6rpx; }
 .exam-resume {
   display: flex;
   align-items: center;
@@ -1327,15 +1350,15 @@ loadChapterTotals().then((map) => {
 .exam-resume-arrow { font-size: 28rpx; color: var(--c-paper-arrow); }
 .exam-field-label {
   display: block;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
   margin: 24rpx 0 12rpx;
 }
 .exam-chips { display: flex; flex-wrap: wrap; gap: 12rpx; }
 .exam-chip {
   padding: 0 22rpx;
-  height: 60rpx;
-  line-height: 60rpx;
+  height: 88rpx;
+  line-height: 88rpx;
   border-radius: 999rpx;
   background: var(--c-surface-3);
   color: var(--c-ink-2);
@@ -1359,13 +1382,14 @@ loadChapterTotals().then((map) => {
   margin-top: 24rpx;
   background: var(--c-surface-3);
   border-radius: 999rpx;
-  padding: 6rpx;
+  padding: 4rpx;
 }
 .vs-item {
   flex: 1;
   text-align: center;
+  min-height: 88rpx;
   font-size: 24rpx;
-  line-height: 56rpx;
+  line-height: 88rpx;
   border-radius: 999rpx;
   color: var(--c-ink-3);
 }
@@ -1387,8 +1411,9 @@ loadChapterTotals().then((map) => {
 .m-tab {
   flex: 1;
   text-align: center;
-  font-size: 23rpx;
-  line-height: 52rpx;
+  min-height: 88rpx;
+  font-size: 24rpx;
+  line-height: 88rpx;
   border-radius: 12rpx;
   background: var(--c-surface-3);
   color: var(--c-ink-3);
@@ -1402,8 +1427,9 @@ loadChapterTotals().then((map) => {
   margin-top: 10rpx;
 }
 .m-vol-tab {
-  font-size: 21rpx;
-  line-height: 46rpx;
+  min-height: 88rpx;
+  font-size: 24rpx;
+  line-height: 88rpx;
   background: transparent;
   border: 1rpx solid var(--c-line);
 }
@@ -1420,7 +1446,7 @@ loadChapterTotals().then((map) => {
   flex-wrap: wrap;
   gap: 10rpx;
   margin-top: 16rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .m-sum-total {
@@ -1472,7 +1498,7 @@ loadChapterTotals().then((map) => {
   position: absolute;
   top: 4rpx;
   right: 6rpx;
-  font-size: 17rpx;
+  font-size: 24rpx;
   line-height: 1;
   padding: 2rpx 5rpx;
   border-radius: 999rpx;
@@ -1516,12 +1542,12 @@ loadChapterTotals().then((map) => {
   border-radius: 4rpx;
 }
 .m-lg-text {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .m-lg-tip {
   margin-left: auto;
-  font-size: 19rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 
@@ -1543,7 +1569,7 @@ loadChapterTotals().then((map) => {
 }
 .ls-grade {
   flex-shrink: 0;
-  font-size: 20rpx;
+  font-size: 24rpx;
   padding: 4rpx 12rpx;
   border-radius: 999rpx;
 }
@@ -1566,7 +1592,7 @@ loadChapterTotals().then((map) => {
 .ls-meta {
   display: block;
   margin-top: 8rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: var(--c-ink-3);
 }
 .ls-stats {
@@ -1580,12 +1606,12 @@ loadChapterTotals().then((map) => {
   background: var(--c-surface-2);
   border-radius: 12rpx;
   padding: 12rpx 6rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: var(--c-ink-2);
 }
 .ls-tier {
   margin-top: 10rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .ls-actions {
@@ -1596,7 +1622,7 @@ loadChapterTotals().then((map) => {
 .ls-btn {
   flex: 1;
   margin: 0;
-  font-size: 23rpx;
+  font-size: 24rpx;
   line-height: 76rpx;
   height: 76rpx;
   border-radius: 999rpx;
@@ -1667,7 +1693,7 @@ loadChapterTotals().then((map) => {
   margin-top: 16rpx;
 }
 .note-len {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: var(--c-ink-4);
 }
 .note-del {
