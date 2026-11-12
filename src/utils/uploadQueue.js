@@ -10,7 +10,7 @@ import { getMetricsDays } from './metrics'
 import { getLocalDateKey } from './dailyQuiz'
 import { countAtlasCollected } from './knowledgeAtlas'
 import { resolveIdentity } from './identity'
-import { COLLECT_TABLE, COLLECT_TOKEN, UPLOAD_RULES, isReportEnabled, setReportEnabled } from './collectionConfig'
+import { getCollectTable, getCollectToken, UPLOAD_RULES, isReportEnabled, setReportEnabled } from './collectionConfig'
 
 export { UPLOAD_RULES }
 
@@ -110,7 +110,6 @@ function buildPack(trigger, identity) {
     app: String(ctx.appVersion || ''),
     did: (identity && identity.did) || '',
     uid: (identity && identity.uid) || null,
-    token: COLLECT_TOKEN,
     day: { d: day.key, ...delta },
     intensity: {
       a7: sumRecent(days, 'answered'),
@@ -142,47 +141,127 @@ function enqueue(pack, state) {
   return state
 }
 
-// 同源 SDK 写入：只写不读；error 为空且响应形态符合预期即成功
+// 失败退避：token 被拒 24 小时；通道未就绪 1 小时；其余按正常周期
+const RETRY_KEY = 'ste_upload_retry_v1'
+const RETRY_COOLDOWN = { token: 24 * 60 * 60 * 1000, notReady: 60 * 60 * 1000 }
+
+function readRetry() {
+  try {
+    const raw = storage.getItem(RETRY_KEY)
+    if (!raw) return {}
+    const data = typeof raw === 'string' ? JSON.parse(raw) : raw
+    return data && typeof data === 'object' ? data : {}
+  } catch (e) {
+    return {}
+  }
+}
+
+function tokenFingerprint(token) {
+  const text = String(token || '')
+  let hash = 2166136261
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0')
+}
+
+function setRetry(kind, code) {
+  try {
+    storage.setItem(RETRY_KEY, {
+      kind,
+      code: String(code || ''),
+      until: Date.now() + RETRY_COOLDOWN[kind],
+      at: Date.now(),
+      tf: tokenFingerprint(getCollectToken())
+    })
+  } catch (e) {
+    /* 忽略 */
+  }
+}
+
+function clearRetry() {
+  try {
+    storage.removeItem(RETRY_KEY)
+  } catch (e) {
+    /* 忽略 */
+  }
+}
+
+export function getUploadRetryState() {
+  return readRetry()
+}
+
+// 退避中且 token 未变才拦截；token 变了立即清退避，允许马上重试一次
+function cooldownBlocks() {
+  const retry = readRetry()
+  if (!retry.until || Date.now() >= retry.until) return false
+  const fingerprint = tokenFingerprint(getCollectToken())
+  if (retry.tf && retry.tf !== fingerprint) {
+    clearRetry()
+    return false
+  }
+  return true
+}
+
+function classifyError(error) {
+  const raw = String((error && error.code) || '') + ' ' + String((error && error.message) || '')
+  if (raw.indexOf('28000') >= 0) return 'token'
+  if (raw.indexOf('PGRST202') >= 0 || raw.indexOf('PGRST205') >= 0) return 'notReady'
+  return 'normal'
+}
+
+// 同源 SDK 调 RPC 写入：只写不读；无 error 且返回 id 与包一致才算成功
 async function writePack(pack) {
-  if (!COLLECT_TOKEN) return false
+  const token = getCollectToken()
+  if (!token) return { ok: false, kind: 'normal', code: 'empty-token' }
   let timer = null
   try {
-    const request = cloud.database
-      .from(COLLECT_TABLE)
-      .upsert(
-        {
-          id: pack.id,
-          at: pack.at,
-          trig: pack.trig,
-          app: pack.app,
-          did: pack.did,
-          uid: pack.uid,
-          payload: pack,
-          received_at: new Date().toISOString()
-        },
-        { onConflict: 'id' }
-      )
+    const request = cloud.database.rpc('collect_upsert', {
+      p_id: pack.id,
+      p_at: pack.at,
+      p_trig: pack.trig,
+      p_app: pack.app,
+      p_did: pack.did,
+      p_uid: pack.uid,
+      p_payload: pack,
+      p_token: token
+    })
     const timeout = new Promise((resolve) => {
       timer = setTimeout(() => resolve({ timeout: true }), UPLOAD_RULES.timeoutMs)
     })
     const result = await Promise.race([request, timeout])
     if (timer) clearTimeout(timer)
-    if (!result || typeof result !== 'object' || result.timeout) return false
-    if (result.error) return false
-    // 不要求读权限：data 正常为 null；非 null 时只接受数组，字符串/HTML 一律判失败
+    if (!result || typeof result !== 'object' || result.timeout) return { ok: false, kind: 'normal', code: 'timeout' }
+    if (result.error) return { ok: false, kind: classifyError(result.error), code: result.error.code || '' }
+    // 约定函数返回 text id；数组或字符串形态都接受，其余判失败
     const data = result.data
-    if (data !== null && data !== undefined && !Array.isArray(data)) return false
-    return true
+    if (typeof data === 'string') return data === pack.id ? { ok: true } : { ok: false, kind: 'normal', code: 'bad-shape' }
+    if (Array.isArray(data) && data.length === 1 && String(data[0]) === String(pack.id)) return { ok: true }
+    return { ok: false, kind: 'normal', code: 'bad-shape' }
   } catch (e) {
-    return false
+    return { ok: false, kind: 'normal', code: 'exception' }
   } finally {
     if (timer) clearTimeout(timer)
   }
 }
 
+// 外部可调：空 token 时返回配置缺失，而不是函数不存在
+export function probeUploadChannel() {
+  const token = getCollectToken()
+  return {
+    ok: !!token,
+    reason: token ? 'ready' : 'config-missing',
+    table: getCollectTable(),
+    rpc: 'collect_upsert',
+    retry: readRetry()
+  }
+}
+
 // 按入队顺序补发；任一条失败即停，留待下次触发
 export async function flushUploadQueue() {
-  if (!isReportEnabled() || !COLLECT_TOKEN || sending) return { sent: 0 }
+  if (!isReportEnabled() || !getCollectToken() || sending) return { sent: 0 }
+  if (cooldownBlocks()) return { sent: 0 }
   sending = true
   let sent = 0
   try {
@@ -190,8 +269,13 @@ export async function flushUploadQueue() {
       const state = readState()
       const head = state.items[0]
       if (!head) break
-      const ok = await writePack(head)
-      if (!ok) break
+      const outcome = await writePack(head)
+      if (!outcome || !outcome.ok) {
+        if (outcome && outcome.kind === 'token') setRetry('token', outcome.code)
+        else if (outcome && outcome.kind === 'notReady') setRetry('notReady', outcome.code)
+        break
+      }
+      clearRetry()
       const latest = readState()
       latest.items = latest.items.filter((item) => !item || item.id !== head.id)
       latest.lastAt = Date.now()
@@ -250,6 +334,12 @@ export function initUploadQueue(options) {
     store: (options && options.store) || null,
     userStore: (options && options.userStore) || null,
     appVersion: (options && options.appVersion) || ''
+  }
+  // 便于线上静态/运行时核查发送通道是否存在
+  try {
+    if (typeof window !== 'undefined') window.__steUploadProbe = probeUploadChannel
+  } catch (e) {
+    /* 忽略 */
   }
   if (attached || typeof document === 'undefined') return
   attached = true

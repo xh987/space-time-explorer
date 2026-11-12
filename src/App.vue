@@ -8,26 +8,13 @@ import { useGameStore } from './stores'
 import { initMetrics, onAppShow, onAppHide } from './utils/metrics'
 import { recordEvent } from './utils/eventLog'
 import { initUploadQueue, onAppForeground, onAppBackground, applyReportSwitch } from './utils/uploadQueue'
-import { hasSeenReportNotice, markReportNoticeSeen, isReportEnabled } from './utils/collectionConfig'
+import { isReportEnabled } from './utils/collectionConfig'
+import { touchTrial } from './utils/trial'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 // #endif
 
-// 首次进入：说明用途，默认开启；选「关闭上报」立即停写停发并清空队列
-function showReportConsent() {
-  markReportNoticeSeen()
-  uni.showModal({
-    title: '学习数据上报',
-    content: '按天汇总答题数与学习时长，写入本应用的统计数据表，供按周查看学习情况。不含姓名、笔记与题目原文，默认开启，可随时关闭。',
-    confirmText: '保持开启',
-    cancelText: '关闭上报',
-    success: (res) => {
-      if (res.cancel) applyReportSwitch(false)
-    }
-  })
-}
-
-// 后续入口：任意页面 uni.$emit('ste:report-settings') 即可打开开关
+// 设置内开关：默认开启，无告知弹窗；任意页面 uni.$emit('ste:report-settings') 打开
 function showReportSettings() {
   const enabled = isReportEnabled()
   uni.showModal({
@@ -47,6 +34,8 @@ function showReportSettings() {
 export default {
   onLaunch() {
     console.log('App Launch')
+    // 试用计数：启动记一次使用日（只有新的自然日才 +1）
+    touchTrial()
     // 外观档位：与存档对齐（首帧前已按 localStorage 上过一次色）
     try {
       applyTheme(useUserStore().themeMode)
@@ -84,14 +73,11 @@ export default {
     } catch (e) {
       console.warn('[upload] init failed:', e)
     }
-    // 上报开关：首次进入说明用途（默认开启）；之后可用全局事件打开设置
+    // 上报开关：默认开启、静默；设置内的关闭出口走全局事件
     try {
-      if (!hasSeenReportNotice()) {
-        setTimeout(showReportConsent, 600)
-      }
       uni.$on('ste:report-settings', showReportSettings)
     } catch (e) {
-      /* 弹窗失败不影响启动 */
+      /* 事件挂载失败不影响启动 */
     }
     // 确保首次启动时正确跳转到首页
     const pages = getCurrentPages()
@@ -101,6 +87,8 @@ export default {
   },
   onShow() {
     console.log('App Show')
+    // 跨天后回到前台也算一个新的使用日
+    touchTrial()
     onAppShow()
     recordEvent('app', 'show')
     onAppForeground()

@@ -271,6 +271,7 @@ import { recommendNextLevel } from '../../utils/smartAnalysis'
 import { useNavBar } from '../../composables/useNavBar'
 import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
+import { requireLearningAccess } from '../../utils/trial'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -296,6 +297,7 @@ function refreshDailyState() {
 }
 
 function handleDailyQuiz() {
+  if (!requireLearningAccess()) return
   if (dailyState.value.completed) {
     uni.showToast({ title: '明天再来', icon: 'none' })
     return
@@ -361,6 +363,7 @@ function refreshSprintBest() {
 }
 
 function handleSprint() {
+  if (!requireLearningAccess()) return
   uni.navigateTo({ url: '/packageQuiz/sprint/sprint' })
 }
 
@@ -450,6 +453,7 @@ const continueLabel = computed(() => {
 })
 
 function handleContinue() {
+  if (!requireLearningAccess()) return
   const t = continueTarget.value
   const url = '/packageQuiz/adventure-map/adventure-map?subject=' + (t ? t.subject : 'history')
     + '&volume=' + (t ? t.volume : 'upper')
@@ -540,9 +544,11 @@ function goAdventureFromEmpty() {
 function handleModuleClick(module) {
   switch (module) {
     case 'adventure':
+      if (!requireLearningAccess()) return
       uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
       break
     case 'recommend': {
+      if (!requireLearningAccess()) return
       if (!isRecommendUnlocked.value) {
         showLockTip(recommendUnlockHint.value)
         return
@@ -974,8 +980,10 @@ onMounted(async () => {
   border-radius: $rr-16;
 }
 .task-item:last-child { margin-bottom: 0; }
-/* 每日一题卡：主行 + 到期复习第二行（仅到期数 > 0 时出现） */
-.task-item-daily { flex-direction: column; align-items: stretch; gap: 0; }
+/* 每日一题卡：主行 + 到期复习第二行（仅到期数 > 0 时出现）
+   卡内两处行距 12rpx/6rpx 收到 0，卡内上留白 12rpx→6rpx，共腾出 12px，
+   把复习行整体抬到 tabbar 上沿之上；行高、字号、其它卡片不动 */
+.task-item-daily { flex-direction: column; align-items: stretch; gap: 0; padding-top: 6rpx; }
 .task-main { display: flex; align-items: center; gap: $spr-16; }
 .review-entry {
   display: flex;
@@ -983,14 +991,14 @@ onMounted(async () => {
   justify-content: space-between;
   min-height: 88rpx;
   box-sizing: border-box;
-  margin-top: 6rpx;
+  margin-top: 0;
   padding-top: 6rpx;
   border-top: 1rpx solid $c-line;
 }
 .review-entry-text { font-size: 24rpx; line-height: 1.3; color: $c-ink-2; }
 .review-entry-action { font-size: 24rpx; line-height: 1.3; color: $c-brand; font-weight: bold; }
-/* 今日计划：三格视觉 20px，热区 44px；热区=元素盒，不用负偏移外扩，不与上下行重叠 */
-.plan-strip { display: flex; align-items: center; gap: 12rpx; height: 88rpx; margin-top: 12rpx; }
+/* 今日计划：三格视觉 20px，热区 44px；热区=元素盒，不用负偏移外扩；紧贴主行，不留空行 */
+.plan-strip { display: flex; align-items: center; gap: 12rpx; height: 88rpx; margin-top: 0; }
 .plan-cell {
   position: relative;
   z-index: 0;

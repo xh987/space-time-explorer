@@ -49,7 +49,8 @@ import {
   getSession,
   isLoggedIn,
   encryptPayload,
-  decryptPayload
+  decryptPayload,
+  fetchAccountState
 } from './accountAuth'
 import {
   mergeLayerPayload,
@@ -807,6 +808,74 @@ function migrateLocalExtras() {
   if (!readExtraValue(EXTRA_BINDINGS[3])) writeExtraValue(EXTRA_BINDINGS[3], defaultExtra('lastVolume'))
 }
 
+// 会话恢复后的账号状态校验：冷启动最多一次，不 await（首屏不等网络）。
+// 缓存窗口：active 12h；unknown（超时/断网/空响应）10 分钟退避，避免每次冷启动都重查。
+// 切后台回前台不触发（只有 initCloudSync 调它）。
+const ACCOUNT_CHECK_KEY = 'ste_account_check_v1'
+const ACCOUNT_CHECK_ACTIVE_MS = 12 * 60 * 60 * 1000
+const ACCOUNT_CHECK_UNKNOWN_MS = 10 * 60 * 1000
+let accountCheckSettled = false
+
+function readAccountCheck() {
+  try {
+    const raw = storage.getItem(ACCOUNT_CHECK_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    return parsed && parsed.at ? parsed : null
+  } catch (e) {
+    return null
+  }
+}
+
+function writeAccountCheck(account, state) {
+  try {
+    storage.setItem(ACCOUNT_CHECK_KEY, JSON.stringify({ account, state, at: Date.now() }))
+  } catch (e) { /* 缓存写不进去只影响下次多查一次 */ }
+}
+
+/**
+ * 停用/不存在才踢人；超时、断网、空响应、字段缺失、非 JSON 一律保持登录态。
+ * 踢人只清会话（signOut），本地学习数据不删不归档。
+ */
+async function ensureAccountActive(account) {
+  if (accountCheckSettled || !account) return
+  accountCheckSettled = true
+  const cached = readAccountCheck()
+  if (cached && cached.account === account) {
+    const windowMs = cached.state === 'unknown' ? ACCOUNT_CHECK_UNKNOWN_MS : ACCOUNT_CHECK_ACTIVE_MS
+    if (Date.now() - cached.at < windowMs) return
+  }
+  let result
+  try {
+    result = await fetchAccountState(account)
+  } catch (e) {
+    return
+  }
+  if (!result) return
+  if (result.state === 'active') {
+    writeAccountCheck(account, 'active')
+    return
+  }
+  if (result.state !== 'inactive' && result.state !== 'missing') {
+    // 网络类失败：保持登录态，10 分钟内不再重查
+    writeAccountCheck(account, 'unknown')
+    return
+  }
+  const session = getSession()
+  if (!isLoggedIn() || !session || session.account !== account) return
+  await signOut()
+  try {
+    uni.showModal({
+      title: result.state === 'inactive' ? '账号已停用' : '账号不存在',
+      content: result.state === 'inactive'
+        ? '该账号已被管理员停用，本机已退出登录（这是账号状态，不是网络问题）。本机学习数据都还在，联系管理员恢复账号后重新登录即可继续。'
+        : '该账号已不存在，本机已退出登录（这是账号状态，不是网络问题）。本机学习数据都还在，重新登录后即可继续。',
+      showCancel: false,
+      confirmText: '知道了'
+    })
+  } catch (e) { /* 提示失败不影响已退出登录 */ }
+}
+
 export async function initCloudSync() {
   if (initialized) return
   initialized = true
@@ -829,6 +898,8 @@ export async function initCloudSync() {
   emitStateChange()
 
   if (s) {
+    // 恢复会话后校验一次账号状态（停用/不存在才踢；网络类失败一律不动）
+    ensureAccountActive(s.account)
     // 恢复会话时把本机数据归属补齐到该账号（老版本升级后没有归属标记）
     if (!readLastAccount()) writeLastAccount(s.account)
     // 启动后静默合并一次（拉取其他设备的新数据 / 补推本地未同步变更）

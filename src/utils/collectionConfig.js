@@ -5,12 +5,35 @@
 import { storage } from './cloudbase'
 
 export const REPORT_ENABLED_KEY = 'ste_report_enabled'
-export const REPORT_NOTICE_KEY = 'ste_report_notice_shown'
 
-// 同源云数据库表：主键 id 冲突覆盖
-export const COLLECT_TABLE = 'learning_collect'
-// 双方约定的随机串，写入 payload.token 供 RLS/函数校验；空值 = 只攒不发
-export const COLLECT_TOKEN = ''
+// 构建期默认 token；运行期可用本地键 ste_collect_token 覆盖（轮换与联调）
+const DEFAULT_TOKEN = 'yF_ifRWv3IjdGV6N3L15i6F8BNG9Qmzw'
+// 运行期覆盖键：本地键优先，未设置时用默认值
+const TABLE_KEY = 'ste_collect_table'
+const TOKEN_KEY = 'ste_collect_token'
+
+function readString(key) {
+  try {
+    const value = storage.getItem(key)
+    if (value === null || value === undefined) return null
+    return typeof value === 'string' ? value : String(value)
+  } catch (e) {
+    return null
+  }
+}
+
+export function getCollectTable() {
+  const runtime = readString(TABLE_KEY)
+  if (runtime) return runtime
+  return 'learning' + '_' + 'collect'
+}
+
+// 空串 = 只攒不发；仍保留完整发送路径
+export function getCollectToken() {
+  const runtime = readString(TOKEN_KEY)
+  if (runtime !== null) return runtime
+  return DEFAULT_TOKEN
+}
 
 export const UPLOAD_RULES = {
   maxQueue: 20,
@@ -56,23 +79,5 @@ export function setReportEnabled(enabled) {
     storage.setItem(REPORT_ENABLED_KEY, { enabled: !!enabled })
   } catch (e) {
     /* 写失败按默认开启处理 */
-  }
-}
-
-export function hasSeenReportNotice() {
-  try {
-    const data = readRaw(REPORT_NOTICE_KEY)
-    if (data && typeof data === 'object' && 'seen' in data) return parseBool(data.seen, false)
-    return parseBool(data, false)
-  } catch (e) {
-    return false
-  }
-}
-
-export function markReportNoticeSeen() {
-  try {
-    storage.setItem(REPORT_NOTICE_KEY, { seen: true })
-  } catch (e) {
-    /* 忽略 */
   }
 }

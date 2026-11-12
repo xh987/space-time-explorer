@@ -175,6 +175,39 @@ export function clearSession() {
 
 // ==================== 登录 / 登出 ====================
 
+/**
+ * 只查账号状态（会话恢复后校验用）。
+ * 返回 { state }：
+ *   active   明确拿到 active=true
+ *   inactive 明确拿到 active=false —— 只有这一种算「停用」
+ *   missing  查询成功但查无此账号（含 PGRST116 零行）
+ *   unknown  超时 / 断网 / 空响应 / 字段缺失 / 非 JSON —— 调用方不得据此踢人
+ */
+export async function fetchAccountState(account, timeoutMs = 6000) {
+  const acc = normalizeAccount(account)
+  if (!acc || !cloud) return { state: 'unknown' }
+  let res
+  try {
+    res = await Promise.race([
+      cloud.database.from('app_account').select('account,active').eq('account', acc).maybeSingle(),
+      new Promise((resolve) => setTimeout(() => resolve({ __timeout: true }), timeoutMs))
+    ])
+  } catch (e) {
+    return { state: 'unknown' }
+  }
+  if (!res || res.__timeout) return { state: 'unknown' }
+  if (res.error) {
+    if (/PGRST116|0 rows/i.test(JSON.stringify(res.error))) return { state: 'missing' }
+    return { state: 'unknown' }
+  }
+  const data = res.data
+  if (data === null || data === undefined) return { state: 'missing' }
+  const row = Array.isArray(data) ? data[0] : data
+  if (!row) return { state: 'missing' }
+  if (row.active === undefined || row.active === null) return { state: 'unknown' }
+  return { state: row.active === false ? 'inactive' : 'active' }
+}
+
 function describeDbError(error) {
   if (!error) return '登录失败，请稍后重试'
   if (error.code === '42P01') return '账号表不存在，请联系应用管理员'
@@ -240,5 +273,6 @@ export default {
   encryptPayload,
   decryptPayload,
   deriveVerifier,
-  computeVaultKey
+  computeVaultKey,
+  fetchAccountState
 }
