@@ -56,7 +56,7 @@ function buildWrongByLesson(store) {
   wrongs.forEach((q) => {
     if (!q || !q.id) return
     const st = stats[q.id]
-    const lesson = (st && st.lesson) || parseQuestionLesson(q.id, q.tags)
+    const lesson = (st && st.lesson) || parseQuestionLesson(q.id, q.tags, q.lesson)
     if (!lesson) return
     map[lesson] = (map[lesson] || 0) + Math.max(1, Number(q.wrongCount) || 1)
   })

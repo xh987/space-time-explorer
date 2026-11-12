@@ -1373,7 +1373,7 @@ const cycleCauseExit = (q) => {
 }
 const lessonOf = (q) => {
   const st = store.questionStats[q.id]
-  const key = (st && st.lesson) || parseQuestionLesson(q.id, q.tags)
+  const key = (st && st.lesson) || parseQuestionLesson(q.id, q.tags, q.lesson)
   if (!key) return null
   const parts = key.split(':')
   if (parts.length < 3) return null

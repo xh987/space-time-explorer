@@ -47,13 +47,17 @@ function chapterFromTags(tags) {
  * 第三段不是数字时（ls-7a-sup-1000）回退标签「第N课/第N节」。
  * 少数旧题号没有册段（ls-7-choice-5、ls-10-tl01），按课号归册。
  */
-export function parseQuestionLesson(questionId, tags) {
+export function parseQuestionLesson(questionId, tags, explicitLesson) {
   if (typeof questionId !== 'string') return null
   const parts = questionId.split('-')
   if (parts.length < 3) return null
   const subject = SUBJECT_OF[parts[0]]
   if (!subject) return null
-  let chapter = /^\d+$/.test(parts[2]) ? Number(parts[2]) : 0
+  let chapter = 0
+  if (explicitLesson != null && /^\d+$/.test(String(explicitLesson))) {
+    chapter = Number(explicitLesson)
+  }
+  if (!chapter) chapter = /^\d+$/.test(parts[2]) ? Number(parts[2]) : 0
   if (!chapter) chapter = chapterFromTags(tags)
   if (!chapter) return null
   let volume = VOLUME_OF[parts[1]] || ''
@@ -122,7 +126,7 @@ export function buildLessonMastery(store, todayStr) {
   })
   wrongs.forEach((q) => {
     if (!q || !q.id) return
-    const key = lessonById[q.id] || parseQuestionLesson(q.id, q.tags)
+    const key = lessonById[q.id] || parseQuestionLesson(q.id, q.tags, q.lesson)
     if (key) lessonById[q.id] = key
   })
 

@@ -1678,12 +1678,14 @@ onMounted(async () => {
     const scoped = !!(scopeSubject && scopeChapter)
     // 队列只存题 id：优先用答题统计里落库的课键，sup 等旧号再用错题标签补课号
     const tagsById = new Map()
+    const lessonById = new Map()
     ;(store.wrongQuestions || []).forEach((q) => {
       if (q && q.id && Array.isArray(q.tags) && !tagsById.has(q.id)) tagsById.set(q.id, q.tags)
+      if (q && q.id && q.lesson != null && !lessonById.has(q.id)) lessonById.set(q.id, q.lesson)
     })
     const lessonKeyOf = (qid) => {
       const stat = store.questionStats[qid]
-      return (stat && stat.lesson) || parseQuestionLesson(qid, tagsById.get(qid))
+      return (stat && stat.lesson) || parseQuestionLesson(qid, tagsById.get(qid), lessonById.get(qid))
     }
     const dueAll = getDueReviewItems(store.reviewQueue, today, Infinity).filter((item) => {
       if (!scoped) return true

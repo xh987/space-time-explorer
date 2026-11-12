@@ -42,11 +42,11 @@ function prune(days, todayKey) {
 }
 
 // 答一题累加；同一题 2 秒内重复回调视为同一次作答
-export function recordLessonAnswer(questionId, isCorrect, timestamp, tags) {
+export function recordLessonAnswer(questionId, isCorrect, timestamp, tags, explicitLesson) {
   if (!questionId) return false
   const ts = Number(timestamp) || Date.now()
   if (lastHit.qid === questionId && ts - lastHit.ts >= 0 && ts - lastHit.ts < DEDUPE_MS) return false
-  const lesson = parseQuestionLesson(questionId, tags || [])
+  const lesson = parseQuestionLesson(questionId, tags || [], explicitLesson)
   if (!lesson) return false
   const dayKey = getLocalDateKey(ts)
   if (!dayKey) return false
@@ -80,7 +80,7 @@ export function getLessonDay(dayKey, history) {
     if (!item || !item.questionId) continue
     const ts = Number(item.timestamp) || 0
     if (!ts || getLocalDateKey(ts) !== dayKey) continue
-    const lesson = parseQuestionLesson(item.questionId, [])
+    const lesson = item.lesson || parseQuestionLesson(item.questionId, [])
     if (!lesson) continue
     const cell = bucket[lesson] || { c: 0, w: 0, n: 0 }
     if (item.isCorrect) cell.c += 1

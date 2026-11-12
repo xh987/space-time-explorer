@@ -86,10 +86,19 @@ for (const item of bookMap) {
   // 避免为了显示进度把整册题库下载下来
   const counts = {}
   for (const q of raw) {
-    if (!q || !Array.isArray(q.tags)) continue
-    for (const tag of q.tags) {
-      if (typeof tag !== 'string' || !/^第\d+[课节]$/.test(tag)) continue
-      counts[tag] = (counts[tag] || 0) + 1
+    if (!q) continue
+    let matched = false
+    if (Array.isArray(q.tags)) {
+      for (const tag of q.tags) {
+        if (typeof tag !== 'string' || !/^第\d+[课节]$/.test(tag)) continue
+        counts[tag] = (counts[tag] || 0) + 1
+        matched = true
+      }
+    }
+    // 无标准标签时按显式 lesson 字段归课（如化学八上 17–20）
+    if (!matched) {
+      const n = Number(q.lesson)
+      if (Number.isInteger(n) && n > 0) counts[`第${n}课`] = (counts[`第${n}课`] || 0) + 1
     }
   }
   const indexText = JSON.stringify({ counts })
@@ -114,11 +123,17 @@ for (const item of bookMap) {
       }),
       String(q.content || '').replace(/\s+/g, '').slice(0, 12)
     ]
-    if (!/^\d+$/.test(first)) {
-      // 补充题（sup/tl 等）题号里没有课号，用「第N课」标签兜底，保证能聚合到课
-      const tag = (q.tags || []).find((t) => typeof t === 'string' && /^第\d+[课节]$/.test(t))
-      record.push(tag ? Number(tag.replace(/\D/g, '')) : kpChapterFallback)
+    // 课号口径与 parseQuestionLesson 一致：explicit lesson 优先，其次题号第三段，
+    // 最后用「第N课/第N节」标签兜底，保证聚合到正确的课。
+    let chapter = Number(q.lesson)
+    if (!Number.isInteger(chapter) || chapter <= 0) {
+      chapter = /^\d+$/.test(first) ? Number(first) : 0
     }
+    if (!chapter) {
+      const tag = (q.tags || []).find((t) => typeof t === 'string' && /^第\d+[课节]$/.test(t))
+      chapter = tag ? Number(tag.replace(/\D/g, '')) : kpChapterFallback
+    }
+    record.push(chapter)
     if (!kpBlocks.has(prefix)) {
       kpBlocks.set(prefix, { subject: item.subject, volume: item.volume, records: [] })
     }

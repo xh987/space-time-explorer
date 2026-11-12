@@ -38,6 +38,7 @@
 import { ref } from 'vue'
 import { getStoryIntro, loadStoryBook } from './storyIntro'
 import { buildChapterTag } from './levelUtils'
+import { parseQuestionLesson } from './masteryHeat'
 
 // 学科 → 运行时分片；历史拆两个文件（七-八年级 / 九上九下），共 6 个文件
 const SHARD_FILES = {
@@ -130,32 +131,20 @@ export function loadCardContent(subject) {
   return task
 }
 
-// 题号前缀 → 学科；历史九上/九下新旧题号混用 ls- 与 wh-，都归历史
-const SUBJECT_OF_PREFIX = { ls: 'history', wh: 'history', md: 'morality', geo: 'geography', bio: 'biology', chem: 'chemistry' }
-// 题号第二段（册代码）→ 图鉴册 key
-const VOLUME_OF_CODE = { '7a': 'upper', '7b': 'lower', '8a': 'grade8a', '8b': 'grade8b', '9a': 'grade9a', '9b': 'grade9b' }
-
-// 标签里的课号：兼容「第1课」「第14节」
-function chapterFromTags(tags) {
-  if (!Array.isArray(tags)) return 0
-  for (let i = 0; i < tags.length; i++) {
-    const m = /^第(\d+)(?:课|节)/.exec(String(tags[i] || ''))
-    if (m) return Number(m[1])
-  }
-  return 0
-}
-
 /**
- * 题 → 归属（学科 / 册 / 课）。课号优先取 id 第三段，旧题号第三段不是数字时回退标签。
+ * 题 → 归属（学科 / 册 / 课）。统一走 parseQuestionLesson：explicit lesson 优先，
+ * 再看题号第三段，最后回退「第N课/第N节」标签。
  * 归属无法判定返回 null，调用方一律按不匹配处理，宁可少算也不跨学科串题。
  */
 function questionScope(question) {
-  const parts = String((question && question.id) || '').split('-')
-  const subject = SUBJECT_OF_PREFIX[parts[0]] || ''
-  if (!subject) return null
-  const chapter = /^\d+$/.test(parts[2] || '') ? Number(parts[2]) : chapterFromTags(question.tags)
-  if (!chapter) return null
-  return { subject, volume: VOLUME_OF_CODE[parts[1]] || '', chapter }
+  const key = parseQuestionLesson(
+    question && question.id,
+    question && question.tags,
+    question && question.lesson
+  )
+  if (!key) return null
+  const [subject, volume, chapter] = key.split(':')
+  return { subject, volume, chapter: Number(chapter) }
 }
 
 /**
@@ -532,7 +521,7 @@ export function getMastery(card, { views, wrongCount, questionStats, total, tag 
   let correctOnce = 0
   const stats = questionStats || {}
   Object.keys(stats).forEach((id) => {
-    if (!questionBelongsToCard(card, { id })) return
+    if (!questionBelongsToCard(card, { id, lesson: stats[id] && stats[id].lesson })) return
     if (stats[id] && stats[id].correct > 0) correctOnce++
   })
   const covered = total > 0 ? correctOnce >= total : false

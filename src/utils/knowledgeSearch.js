@@ -46,9 +46,11 @@ function normalize(text) {
 }
 
 function chapterFromSuffix(suffix, record) {
+  const explicit = Number(record[3])
+  if (Number.isInteger(explicit) && explicit > 0) return explicit
   const first = suffix.split('-')[0]
   if (/^\d+$/.test(first)) return Number(first)
-  return Number(record[3]) || 0
+  return 0
 }
 
 function buildIndex(raw) {
@@ -218,11 +220,11 @@ export function getLessonQuestions(idx, subject, chapter) {
  * 从题号解析课号与题号前缀（如 ls-7a-1-1-q001 → { prefix: 'ls-7a', chapter: 1 }）。
  * 第三段非数字的旧题号（ls-7-choice-5）走 masteryHeat 同一套标签回退。
  */
-export function parseQuestionId(qid, tags) {
+export function parseQuestionId(qid, tags, explicitLesson) {
   const parts = String(qid || '').split('-')
   if (parts.length < 3) return null
   const prefix = `${parts[0]}-${parts[1]}`
-  const lesson = parseQuestionLesson(qid, tags)
+  const lesson = parseQuestionLesson(qid, tags, explicitLesson)
   if (lesson) {
     const [subject, volume, chapter] = lesson.split(':')
     return { prefix, subject, volume, chapter: Number(chapter) }

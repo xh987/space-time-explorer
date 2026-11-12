@@ -239,7 +239,7 @@ export const useGameStore = defineStore('game', {
         console.warn('answerQuestion: question is null, skipping')
         return
       }
-      recordLessonAnswer(question.id, isCorrect)
+      recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
 
@@ -317,10 +317,13 @@ export const useGameStore = defineStore('game', {
       // 添加到答题历史：重打口径统一取自 levelReward
       const isReplayRun = isReplayLevelRun(this.levelProgress, this.currentLevelId)
       const answerPolicy = getAnswerRecordPolicy(isReplayRun)
+      // 更新题目统计（lesson 供掌握度热力在移除逐题历史后仍能聚合）
+      const lessonKey = parseQuestionLesson(question.id, question.tags, question.lesson)
       const historyEntry = {
         id: Date.now().toString(36) + '-' + Math.random().toString(36).substr(2, 9),
         questionId: question.id,
         chapter: question.tags?.[0] || 'unknown',
+        lesson: lessonKey || '',
         isCorrect,
         userAnswer: userAnswer !== undefined ? userAnswer : null,
         timeSpent,
@@ -334,7 +337,6 @@ export const useGameStore = defineStore('game', {
       }
 
       // 更新题目统计（lesson 供掌握度热力在移除逐题历史后仍能聚合）
-      const lessonKey = parseQuestionLesson(question.id, question.tags)
       if (!this.questionStats[question.id]) {
         this.questionStats[question.id] = { count: 0, correct: 0, lastAnswered: null, lesson: lessonKey || '' }
       } else if (lessonKey) {
@@ -371,7 +373,7 @@ export const useGameStore = defineStore('game', {
     // 每日一题、错题重练仍走各自原有口径，不受影响。
     recordChallengeAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
-      recordLessonAnswer(question.id, isCorrect)
+      recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 挑战不累计 totalAnswered，但确实答过题：同步标记学习日，解锁当日出游
@@ -406,7 +408,7 @@ export const useGameStore = defineStore('game', {
     // 答对也按关卡口径推进队列；作答明细不逐题写 answerHistory，结算时落卷级汇总。
     recordExamAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
-      recordLessonAnswer(question.id, isCorrect)
+      recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       if (isCorrect) {
@@ -425,7 +427,7 @@ export const useGameStore = defineStore('game', {
         timestamp: answeredAt
       })
 
-      const lessonKey = parseQuestionLesson(question.id, question.tags)
+      const lessonKey = parseQuestionLesson(question.id, question.tags, question.lesson)
       if (!this.questionStats[question.id]) {
         this.questionStats[question.id] = { count: 0, correct: 0, lastAnswered: null, lesson: lessonKey || '' }
       } else if (lessonKey) {
@@ -944,7 +946,7 @@ export const useGameStore = defineStore('game', {
     // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记（阈值命中时补记已掌握）。
     recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return
-      recordLessonAnswer(question.id, isCorrect)
+      recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 错题重练同样算今日学习，避免答过题却解锁不了出游
@@ -1034,7 +1036,7 @@ export const useGameStore = defineStore('game', {
     // 口径：计今日学习日与累计答题数；不计周常、不发奖励、不写关卡快照。
     recordRetryAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return { graduated: false }
-      recordLessonAnswer(question.id, isCorrect)
+      recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       const today = this.getTodayStr()
@@ -1122,7 +1124,7 @@ export const useGameStore = defineStore('game', {
     // 每日一题：只更新本次会话内计数与日级答题数，不写错题本、不计入用户总答题数
     recordDailyAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
-      recordLessonAnswer(question.id, isCorrect)
+      recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
       if (isCorrect) {
         this.correctCount++

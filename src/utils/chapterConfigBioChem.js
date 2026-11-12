@@ -118,7 +118,7 @@ export const biologyBookEntries = [
 
 export const chemistryVolumeConfig = {
   lower: { id: 'lower', name: '七年级下册', shortName: '七下', chapterRange: [1, 6], prefix: '' },
-  grade8a: { id: 'grade8a', name: '八年级上册', shortName: '八上', chapterRange: [7, 7], prefix: '' },
+  grade8a: { id: 'grade8a', name: '八年级上册', shortName: '八上', chapterRange: [17, 20], prefix: '' },
   grade8b: { id: 'grade8b', name: '八年级下册', shortName: '八下', chapterRange: [8, 12], prefix: '' },
   grade9a: { id: 'grade9a', name: '九年级上册', shortName: '九上', chapterRange: [13, 16], prefix: '' },
 }
@@ -140,6 +140,10 @@ export const chemistryChapterNames = {
   '第14节': '酸的性质及其变化',
   '第15节': '碱的性质及其变化',
   '第16节': '盐的性质及其变化',
+  '八上第17节': '第九单元 课题1 溶液的形成',
+  '八上第18节': '第九单元 课题2 溶解度',
+  '八上第19节': '第九单元 课题3 溶液的浓度',
+  '八上第20节': '第九单元 实验活动5 溶液的配制',
 }
 
 
@@ -162,10 +166,10 @@ export const chemistryBookEntries = [
     id: 'chemistry-8a', name: '八年级化学上册', subject: 'chemistry',
     grade: 'grade8', volume: 'grade8a', version: 'zhejiao',
     icon: '⚗️', color: '#C62828', description: '生活中的水溶液',
-    totalPoints: 1,
-    chapters: ['第7节'],
+    totalPoints: 12,
+    chapters: ['八上第17节', '八上第18节', '八上第19节', '八上第20节'],
     chapterGroups: [
-      { group: '第1章', title: '水与人类', sections: ['第7节'] },
+      { group: '第九单元', title: '溶液', sections: ['八上第17节', '八上第18节', '八上第19节', '八上第20节'] },
     ]
   },
   {
