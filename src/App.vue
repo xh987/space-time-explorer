@@ -1,6 +1,8 @@
 <script>
 import { initCloudSync } from './utils/cloudSync'
 import { preloadChapterConfig } from './utils/chapterConfigRuntime'
+import { applyTheme } from './utils/theme'
+import { useUserStore } from './stores/user'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 // #endif
@@ -8,6 +10,12 @@ import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 export default {
   onLaunch() {
     console.log('App Launch')
+    // 外观档位：与存档对齐（首帧前已按 localStorage 上过一次色）
+    try {
+      applyTheme(useUserStore().themeMode)
+    } catch (e) {
+      applyTheme('system')
+    }
     // 云服务：恢复上次登录（本机保存的是派生密钥），并按需静默同步一次
     initCloudSync()
     // #ifdef H5
@@ -31,15 +39,17 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss">
+@import './styles/theme.scss';
+
 page {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background-color: #f5f5f5;
-  color: #333;
+  background-color: var(--c-page);
+  color: var(--c-ink);
   font-size: 16px;
   line-height: 1.5;
 }

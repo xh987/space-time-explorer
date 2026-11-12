@@ -22,46 +22,46 @@ $fsr-64: 64rpx;
 
 /* ===== 语义色（共 28 个唯一色值） ===== */
 /* 品牌 */
-$c-brand: #5A67D8;          // 导航 / 主按钮底（白字对比 4.81:1）
-$c-brand-pressed: #4C51BF;  // 按下态
-$c-brand-light: #667EEA;    // 仅品牌渐变起点（EXP 进度条，第一批既定）
-$c-brand-deep: #764BA2;     // 仅品牌渐变终点（EXP 进度条，第一批既定）
-$c-brand-soft: #F0F3FF;     // 选中项浅底
+$c-brand: var(--c-brand);          // 导航 / 主按钮底（白字对比 4.81:1）
+$c-brand-pressed: var(--c-brand-pressed);  // 按下态
+$c-brand-light: var(--c-brand-light);    // 仅品牌渐变起点（EXP 进度条，第一批既定）
+$c-brand-deep: var(--c-brand-deep);     // 仅品牌渐变终点（EXP 进度条，第一批既定）
+$c-brand-soft: var(--c-brand-soft);     // 选中项浅底
 
 /* 背景 */
-$c-bg: #F5F5F5;
-$c-bg-warm: #F5F2EE;        // 首页暖白底
-$c-track-warm: #F0E6D6;     // 首页 EXP 轨道
+$c-bg: var(--c-bg);
+$c-bg-warm: var(--c-bg-warm);        // 首页暖白底
+$c-track-warm: var(--c-track-warm);     // 首页 EXP 轨道
 
 /* 中性 7 阶 + 白 */
 $c-white: #FFFFFF;
-$c-gray-50: #F9FAFB;
-$c-gray-100: #F3F4F6;
-$c-gray-200: #E5E7EB;
-$c-gray-300: #D1D5DB;       // 未点亮星实心
-$c-gray-400: #9CA3AF;       // 锁定图标 / 禁用文字
-$c-gray-500: #6B7280;       // 说明文字（白底 4.83:1）
-$c-gray-600: #4B5563;       // 锁定课名（#E5E7EB 底 5.51:1）
-$c-gray-900: #1F2937;       // 主文字
+$c-gray-50: var(--c-gray-50);
+$c-gray-100: var(--c-gray-100);
+$c-gray-200: var(--c-gray-200);
+$c-gray-300: var(--c-gray-300);       // 未点亮星实心
+$c-gray-400: var(--c-gray-400);       // 锁定图标 / 禁用文字
+$c-gray-500: var(--c-gray-500);       // 说明文字（白底 4.83:1）
+$c-gray-600: var(--c-gray-600);       // 锁定课名（#E5E7EB 底 5.51:1）
+$c-gray-900: var(--c-gray-900);       // 主文字
 
 /* 成功 */
-$c-success: #10B981;        // 填充 / 描边
-$c-success-text: #047857;   // 文字（≥4.5:1）
-$c-success-bg: #ECFDF5;
+$c-success: var(--c-success);        // 填充 / 描边
+$c-success-text: var(--c-success-text);   // 文字（≥4.5:1）
+$c-success-bg: var(--c-success-bg);
 
 /* 警示 / 星级金 */
-$c-warning: #F59E0B;        // 填充
-$c-warning-text: #B45309;   // 文字（≥4.5:1）
-$c-warning-bg: #FEF3C7;
+$c-warning: var(--c-warning);        // 填充
+$c-warning-text: var(--c-warning-text);   // 文字（≥4.5:1）
+$c-warning-bg: var(--c-warning-bg);
 
 /* 错误：红色只留给答错与危险操作 */
-$c-error: #EF4444;          // 仅描边（非文本 2.54:1，不用于文字）
-$c-error-text: #B91C1C;     // 答错文字（≥4.5:1）
-$c-error-bg: #FEF2F2;
+$c-error: var(--c-error);          // 仅描边（非文本 2.54:1，不用于文字）
+$c-error-text: var(--c-error-text);     // 答错文字（≥4.5:1）
+$c-error-bg: var(--c-error-bg);
 
 /* BOSS */
-$c-boss: #7C3AED;
-$c-boss-bg: #F5F3FF;
+$c-boss: var(--c-boss);
+$c-boss-bg: var(--c-boss-bg);
 
 /* 品牌渐变（与第一批 EXP 条一致） */
 $grad-brand: linear-gradient(90deg, $c-brand-light, $c-brand-deep);
@@ -118,22 +118,22 @@ $motion-slow: 320ms;
 
 /* ===== v3 UI 规范（只加不删，旧 token 保持不动） ===== */
 /* 三层底色：页底 / 白卡 / 卡内块 */
-$c-page: #F4F5FA;
-$c-surface: #FFFFFF;
-$c-surface-2: #F7F8FC;
-$c-surface-3: #EFF1F8;
-$c-line: #ECEEF5;
+$c-page: var(--c-page);
+$c-surface: var(--c-surface);
+$c-surface-2: var(--c-surface-2);
+$c-surface-3: var(--c-surface-3);
+$c-line: var(--c-line);
 
 /* 文字三级 */
-$c-ink: #171A23;
-$c-ink-2: #596074;
-$c-ink-3: #8C92A4;
-$c-ink-4: #AEB3C2;
+$c-ink: var(--c-ink);
+$c-ink-2: var(--c-ink-2);
+$c-ink-3: var(--c-ink-3);
+$c-ink-4: var(--c-ink-4);
 
 /* 金棕（金币 / 奖励） */
-$c-gold: #F0A31A;
-$c-gold-soft: #FFF6E4;
-$c-gold-ink: #9A6A12;
+$c-gold: var(--c-gold);
+$c-gold-soft: var(--c-gold-soft);
+$c-gold-ink: var(--c-gold-ink);
 
 /* 卡片阴影：近影 + 远影收敛成一级组合 */
 $shadow-near: 0 1px 2px rgba(17, 24, 39, 0.04);
@@ -144,7 +144,7 @@ $shadow-card: $shadow-near, $shadow-far;
 $rr-card: 24rpx;
 
 /* 答后状态底色（v3 原型：绿/红浅底 + 同色描边） */
-$c-green: #17A34A;
-$c-green-soft: #EBF7EF;
-$c-red: #E5484D;
-$c-red-soft: #FDEDEE;
+$c-green: var(--c-green);
+$c-green-soft: var(--c-green-soft);
+$c-red: var(--c-red);
+$c-red-soft: var(--c-red-soft);

@@ -42,7 +42,7 @@ const onAction = () => emit('action')
   justify-content: center;
   padding: 32px 20px;
   border-radius: 12px;
-  background: #F9FAFB;
+  background: var(--c-surface-2);
   text-align: center;
 }
 
@@ -53,7 +53,7 @@ const onAction = () => emit('action')
 .empty-state-icon {
   width: 72px;
   height: 72px;
-  color: #9CA3AF;
+  color: var(--c-ink-4);
   margin-bottom: 12px;
 }
 
@@ -83,14 +83,14 @@ const onAction = () => emit('action')
 .empty-state-title {
   font-size: 16px;
   font-weight: bold;
-  color: #1F2937;
+  color: var(--c-ink);
   display: block;
 }
 
 .empty-state-desc {
   margin-top: 8px;
   font-size: 14px;
-  color: #6B7280;
+  color: var(--c-ink-3);
   line-height: 1.6;
   display: block;
 }
@@ -100,7 +100,7 @@ const onAction = () => emit('action')
   height: 44px;
   padding: 0 24px;
   border-radius: 999px;
-  background: #5A67D8;
+  background: var(--c-brand);
   display: flex;
   align-items: center;
   justify-content: center;

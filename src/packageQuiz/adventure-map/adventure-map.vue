@@ -926,7 +926,7 @@ onUnload(() => {
 /* 课号存在但题库缺失：占位卡不可进入 */
 .chapter-card.placeholder {
   border-style: dashed;
-  background: rgba(255, 255, 255, 0.85);
+  background: $c-surface;
 }
 
 /* 进度概览 */
@@ -935,7 +935,7 @@ onUnload(() => {
 }
 
 .progress-card {
-  background: $c-white;
+  background: $c-surface;
   border-radius: $r-16;
   padding: $sp-20;
   box-shadow: $shadow-2;
@@ -947,7 +947,7 @@ onUnload(() => {
   justify-content: space-between;
   padding-bottom: $sp-12;
   margin-bottom: $sp-12;
-  border-bottom: 1px dashed $c-gray-200;
+  border-bottom: 1px dashed $c-line;
 }
 
 .volume-title-left {
@@ -1033,17 +1033,17 @@ onUnload(() => {
   gap: 6px;
   padding: 6px 10px;
   border-radius: $r-12;
-  background: #FFF8E6;
-  border: 1px solid #F3D68A;
+  background: var(--c-paper-1);
+  border: 1px solid var(--c-paper-line);
   box-sizing: border-box;
 }
 .map-quick-icon { font-size: $fs-16; }
 .map-quick-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.map-quick-text { font-size: $fs-14; font-weight: bold; color: #7A4B00; }
-.map-quick-sub { font-size: 11px; color: #9A6B12; margin-top: 1px; }
-.map-quick-exam { background: #EAF2FF; border-color: #B7D0F5; }
-.map-exam-text { color: #1D4ED8; }
-.map-exam-sub { color: #3B6FD4; }
+.map-quick-text { font-size: $fs-14; font-weight: bold; color: var(--c-paper-ink); }
+.map-quick-sub { font-size: 11px; color: var(--c-paper-ink-2); margin-top: 1px; }
+.map-quick-exam { background: var(--c-brand-soft); border-color: var(--c-line); }
+.map-exam-text { color: var(--c-brand); }
+.map-exam-sub { color: var(--c-brand); }
 
 /* 章节列表 */
 .unit-section {
@@ -1071,11 +1071,11 @@ onUnload(() => {
 
 /* 章节卡：左侧 4px 状态色条 + 右上角状态文字 */
 .chapter-card {
-  background: $c-white;
+  background: $c-surface;
   border-radius: $r-16;
   padding: $sp-12;
   box-shadow: $shadow-2;
-  border: 1px solid $c-gray-200;
+  border: 1px solid $c-line;
   border-left: 4px solid $c-gray-300;
 }
 
@@ -1097,7 +1097,7 @@ onUnload(() => {
 }
 
 .chapter-card.chapter-cleared {
-  background: $c-white;
+  background: $c-surface;
   border-left-color: $c-success;
 }
 
@@ -1246,8 +1246,8 @@ onUnload(() => {
   border-radius: $r-8;
   font-size: $fs-12;
   font-weight: bold;
-  color: #7A4B00;
-  background: linear-gradient(135deg, #FFE7A3 0%, #F5C64F 100%);
+  color: var(--c-paper-ink);
+  background: linear-gradient(135deg, var(--c-gold-from) 0%, var(--c-gold-to) 100%);
 }
 
 .level-node {
@@ -1450,7 +1450,7 @@ onUnload(() => {
 .chapter-progress {
   text-align: center;
   padding-top: $sp-8;
-  border-top: 1px dashed $c-gray-200;
+  border-top: 1px dashed $c-line;
 }
 
 .prep-row {
@@ -1473,7 +1473,7 @@ onUnload(() => {
   padding: 2px 7px;
   font-size: $fs-12;
   color: #5a67d8;
-  background: #eef2ff;
+  background: var(--c-brand-soft);
   border-radius: 10px;
 }
 
@@ -1493,7 +1493,7 @@ onUnload(() => {
   font-size: $fs-12;
   border-radius: $r-8;
   background: $c-gray-100;
-  border: 1px solid $c-gray-200;
+  border: 1px solid $c-line;
   color: $c-gray-600;
 }
 

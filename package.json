@@ -1,6 +1,6 @@
 {
   "name": "space-time-explorer-uniapp",
-  "version": "1.5.10",
+  "version": "1.5.11",
   "scripts": {
     "dev:h5": "node scripts/build-quiz-assets.mjs && uni",
     "build:h5": "node scripts/build-quiz-assets.mjs && uni build && node scripts/attach-pwa.mjs",
@@ -14,7 +14,10 @@
     "deploy:prepare": "npm run build:h5 && node scripts/prepare-deploy.mjs",
     "deploy:serve": "node scripts/serve-site.cjs",
     "publish:prep": "npm run deploy:prepare && node scripts/preflight-publish.mjs",
-    "publish:verify": "node deploy-kit/verify-online.mjs"
+    "publish:verify": "node deploy-kit/verify-online.mjs",
+    "publish:park": "node scripts/park-publish-dirs.mjs",
+    "publish:park:dry": "node scripts/park-publish-dirs.mjs --dry-run",
+    "publish:unpark": "node scripts/park-publish-dirs.mjs --restore"
   },
   "dependencies": {
     "@dcloudio/uni-app": "3.0.0-4010520240507001",

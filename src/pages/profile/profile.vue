@@ -89,6 +89,57 @@
       </view>
     </view>
 
+    <!-- 学习功能：主列表层，和账号同步同级可见，不折叠 -->
+    <view class="menu-section">
+      <text class="section-title">📚 学习功能</text>
+      <view class="menu-item" @tap="openWeeklyTasks">
+        <text class="menu-icon-text">🎯</text>
+        <text class="menu-text">周常任务</text>
+        <text class="menu-badge atlas-badge">本周 {{ weeklyDone }}/{{ weeklyTotal }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" @tap="openParentReport">
+        <text class="menu-icon-text">📊</text>
+        <text class="menu-text">家长周报</text>
+        <text v-if="reportDays > 0" class="menu-badge atlas-badge">本周 {{ reportDays }} 天</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" @tap="openOfflineBooks">
+        <text class="menu-icon-text">📥</text>
+        <text class="menu-text">离线题库</text>
+        <text v-if="offlineBooks > 0" class="menu-badge atlas-badge">已可离线 {{ offlineBooks }} 册</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" @tap="openKnowledgeAtlas">
+        <view class="app-icon icon-atlas menu-icon-text"></view>
+        <text class="menu-text">知识图鉴</text>
+        <text class="menu-badge atlas-badge">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" @tap="showNotes = true">
+        <text class="menu-icon-text">📝</text>
+        <text class="menu-text">我的摘录</text>
+        <text class="menu-badge">{{ noteTotal }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" @tap="showWrongQuestions">
+        <text class="menu-icon-text">📇</text>
+        <text class="menu-text">错题本</text>
+        <text class="menu-badge" v-if="store.wrongQuestions.length > 0">{{ store.wrongQuestions.length }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="startWrongPractice">
+        <text class="menu-icon-text">🔄</text>
+        <text class="menu-text">错题重练</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="clearWrongQuestions">
+        <text class="menu-icon-text">🗑️</text>
+        <text class="menu-text">清除错题本</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
     <!-- 学习伙伴：入口卡片，点开弹层，不新增页面 -->
     <view class="companion-card" @tap="openCompanion">
       <image class="companion-entry-avatar" src="/static/companion/guide-avatar.webp" mode="aspectFill" />
@@ -156,14 +207,7 @@
       </view>
     </view>
 
-    <!-- 高级设置：账号同步 / 数据管理 / 学习功能 / 关于 收进一层，默认不展开 -->
-    <view class="settings-card advanced-card">
-      <view class="card-collapse-head" @tap="showAdvanced = !showAdvanced">
-        <text class="card-title card-title-inline">🧩 高级设置</text>
-        <text class="collapse-arrow" :class="{ open: showAdvanced }">›</text>
-      </view>
-      <view v-if="showAdvanced" class="advanced-body">
-    <!-- 账号同步（登录后跨设备同步答题数据） -->
+    <!-- 账号同步（登录后跨设备同步答题数据）：主列表层 -->
     <!-- #ifdef H5 || MP-WEIXIN -->
     <view class="settings-card">
       <text class="card-title">☁️ 账号同步</text>
@@ -241,6 +285,30 @@
     </view>
     <!-- #endif -->
 
+    <!-- 外观：三档，选完立即生效 -->
+    <view class="settings-card theme-card">
+      <text class="card-title">🎨 外观</text>
+      <view class="theme-seg">
+        <view
+          v-for="opt in themeOptions"
+          :key="opt.value"
+          class="theme-seg-item"
+          :class="{ on: userStore.themeMode === opt.value }"
+          @tap="chooseTheme(opt.value)"
+        >
+          <text class="theme-seg-icon">{{ opt.icon }}</text>
+          <text class="theme-seg-text">{{ opt.label }}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 高级设置：只收真正低频的项（数据、关于），默认不展开 -->
+    <view class="settings-card advanced-card">
+      <view class="card-collapse-head" @tap="showAdvanced = !showAdvanced">
+        <text class="card-title card-title-inline">🧩 高级设置</text>
+        <text class="collapse-arrow" :class="{ open: showAdvanced }">›</text>
+      </view>
+      <view v-if="showAdvanced" class="advanced-body">
     <!-- 数据管理 -->
     <view class="menu-section">
       <text class="section-title">💾 数据管理</text>
@@ -257,57 +325,6 @@
       <view class="menu-item" @tap="showDataStats">
         <text class="menu-icon-text">📊</text>
         <text class="menu-text">数据统计</text>
-        <text class="menu-arrow">›</text>
-      </view>
-    </view>
-
-    <!-- 功能菜单 -->
-    <view class="menu-section">
-      <text class="section-title">📚 学习功能</text>
-      <view class="menu-item" @tap="openWeeklyTasks">
-        <text class="menu-icon-text">🎯</text>
-        <text class="menu-text">周常任务</text>
-        <text class="menu-badge atlas-badge">本周 {{ weeklyDone }}/{{ weeklyTotal }}</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" @tap="openParentReport">
-        <text class="menu-icon-text">📊</text>
-        <text class="menu-text">家长周报</text>
-        <text v-if="reportDays > 0" class="menu-badge atlas-badge">本周 {{ reportDays }} 天</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" @tap="openOfflineBooks">
-        <text class="menu-icon-text">📥</text>
-        <text class="menu-text">离线题库</text>
-        <text v-if="offlineBooks > 0" class="menu-badge atlas-badge">已可离线 {{ offlineBooks }} 册</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" @tap="openKnowledgeAtlas">
-        <view class="app-icon icon-atlas menu-icon-text"></view>
-        <text class="menu-text">知识图鉴</text>
-        <text class="menu-badge atlas-badge">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }}</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" @tap="showNotes = true">
-        <text class="menu-icon-text">📝</text>
-        <text class="menu-text">我的摘录</text>
-        <text class="menu-badge">{{ noteTotal }}</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" @tap="showWrongQuestions">
-        <text class="menu-icon-text">📇</text>
-        <text class="menu-text">错题本</text>
-        <text class="menu-badge" v-if="store.wrongQuestions.length > 0">{{ store.wrongQuestions.length }}</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="startWrongPractice">
-        <text class="menu-icon-text">🔄</text>
-        <text class="menu-text">错题重练</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="clearWrongQuestions">
-        <text class="menu-icon-text">🗑️</text>
-        <text class="menu-text">清除错题本</text>
         <text class="menu-arrow">›</text>
       </view>
     </view>
@@ -706,9 +723,9 @@
             <EmptyState compact image="/static/art/empty/no-wrong-questions.webp" emoji="📭" title="还没有错题" desc="继续保持，答对更多题目" />
           </view>
           <view v-else>
-            <view v-for="group in wrongGroups" :key="group.chapter" class="wrong-group">
+            <view v-for="group in wrongGroups" :key="group.key" class="wrong-group">
               <view class="wrong-group-header">
-                <text class="wrong-group-title">{{ group.chapter }} · {{ group.questions.length }} 题</text>
+                <text class="wrong-group-title">{{ group.title }} · {{ group.questions.length }} 题</text>
                 <text class="practice-btn" @tap="startWrongPractice(group)">
                   {{ group.questions.length > WRONG_RETRY_LIMIT ? '重练本课 ' + WRONG_RETRY_LIMIT + ' 题' : '重练本课' }}
                 </text>
@@ -773,6 +790,7 @@ import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useSettingsStore } from '../../stores/settings'
 import { useUserStore, COIN_BADGES } from '../../stores/user'
+import { THEME_OPTIONS } from '../../utils/theme'
 import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
 import { WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../../utils/constants'
@@ -797,6 +815,8 @@ import {
 } from '../../utils/companion'
 import { unlockCardsFromProgress } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
+import { questionBelongsToCard } from '../../utils/cardContent'
+import { buildChapterTag } from '../../utils/levelUtils'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
 import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate, getBackupInfo, restoreFromBackup, hasDamagedStorage } from '../../utils/cloudSync'
@@ -805,6 +825,10 @@ import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStu
 const store = useGameStore()
 const settingsStore = useSettingsStore()
 const userStore = useUserStore()
+const themeOptions = THEME_OPTIONS
+const chooseTheme = (mode) => {
+  userStore.setThemeMode(mode)
+}
 const showWrongList = ref(false)
 const showNotes = ref(false)
 // 错题重练卷可出卷题数：错题本 + 队列里答错过的题，去重后计入
@@ -1276,19 +1300,29 @@ const pickCharacter = (item) => {
   if (result.reason === 'poor') poorToast(item.price)
 }
 
-// 错题按课次分组，供本课重练；同课次连续排列
+// 错题按「学科 + 册 + 课」分组：直接复用卡面归属判定，避免只按「第N课」把别的学科并进来
 const wrongGroups = computed(() => {
+  const wrongs = store.wrongQuestions || []
   const groups = []
-  const map = new Map()
-  store.wrongQuestions.forEach(q => {
-    const key = (q.tags && q.tags[0]) || '其他'
-    if (!map.has(key)) {
-      map.set(key, [])
-      groups.push(key)
-    }
-    map.get(key).push(q)
+  const used = new Set()
+  getCardPool().forEach(card => {
+    const questions = wrongs.filter(q => !used.has(q) && questionBelongsToCard(card, q))
+    if (!questions.length) return
+    questions.forEach(q => used.add(q))
+    groups.push({
+      key: `${card.subject}:${card.volume}:${card.chapter}`,
+      chapter: buildChapterTag(card.chapter, card.subject),
+      subject: card.subject,
+      volume: card.volume,
+      title: `${card.subjectName} · ${card.volumeName} · ${buildChapterTag(card.chapter, card.subject)}`,
+      questions
+    })
   })
-  return groups.map(chapter => ({ chapter, questions: map.get(chapter) }))
+  const rest = wrongs.filter(q => !used.has(q))
+  if (rest.length) {
+    groups.push({ key: 'other', chapter: '其他', subject: '', volume: '', title: '其他', questions: rest })
+  }
+  return groups
 })
 
 // 设置
@@ -1625,6 +1659,9 @@ const startWrongPractice = (group) => {
   const chapterTag = group && group.chapter ? group.chapter : ''
   const params = ['mode=wrong']
   if (chapterTag) params.push('chapter=' + encodeURIComponent(chapterTag))
+  // 带上学科与册，重练只取本课同学科的题，避免同课号跨学科串题
+  if (group && group.subject) params.push('subject=' + group.subject)
+  if (group && group.volume) params.push('volume=' + group.volume)
   uni.navigateTo({ url: '/packageQuiz/game/game?' + params.join('&') })
 }
 
@@ -1729,7 +1766,7 @@ const showDataStats = () => {
   height: 56rpx;
   margin-left: -28rpx;
   border-radius: 50%;
-  background: $c-white;
+  background: $c-surface;
 }
 .avatar-body {
   position: absolute;
@@ -1739,7 +1776,7 @@ const showDataStats = () => {
   height: 54rpx;
   margin-left: -50rpx;
   border-radius: 54rpx 54rpx 10rpx 10rpx;
-  background: $c-white;
+  background: $c-surface;
 }
 .user-name { font-size: $fsr-48; font-weight: bold; display: block; margin-bottom: $spr-16; }
 .user-level { font-size: $fsr-32; color: $c-white; display: block; margin-bottom: $spr-40; }
@@ -1773,7 +1810,7 @@ const showDataStats = () => {
   display: flex; align-items: flex-end;
 }
 .title-sheet {
-  width: 100%; max-height: 70vh; background: $c-white;
+  width: 100%; max-height: 70vh; background: $c-surface;
   border-radius: $rr-32 $rr-32 0 0; display: flex; flex-direction: column;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -1841,7 +1878,7 @@ const showDataStats = () => {
   display: flex; align-items: flex-end;
 }
 .shop-layer {
-  width: 100%; max-height: 92vh; background: $c-white;
+  width: 100%; max-height: 92vh; background: $c-surface;
   border-radius: $rr-32 $rr-32 0 0; display: flex; flex-direction: column;
 }
 .shop-layer-head {
@@ -1901,7 +1938,7 @@ const showDataStats = () => {
 .shop-btn.disabled { background: $c-gray-200; }
 /* 价格已独立成列，按钮只承担状态字 */
 .shop-btn-state { font-size: 24rpx; font-weight: bold; color: $c-warning-text; line-height: 1.2; }
-.shop-btn-state.poor { color: #8C92A4; font-weight: normal; }
+.shop-btn-state.poor { color: var(--c-ink-3); font-weight: normal; }
 .shop-btn.active .shop-btn-state { color: $c-brand; }
 
 /* 学习伙伴：入口卡 */
@@ -1933,7 +1970,7 @@ const showDataStats = () => {
   display: flex; align-items: flex-end;
 }
 .companion-panel {
-  width: 100%; background: $c-white;
+  width: 100%; background: $c-surface;
   border-radius: $rr-32 $rr-32 0 0;
   max-height: 88vh; display: flex; flex-direction: column;
 }
@@ -1976,7 +2013,7 @@ const showDataStats = () => {
 .companion-hero-wrap {
   position: relative; margin-bottom: $spr-24;
   padding-top: 100%; border-radius: $rr-24; overflow: hidden;
-  background: radial-gradient(130% 95% at 50% 12%, #fffdf8 0%, #f5f2ee 55%, #e6dcc9 100%);
+  background: radial-gradient(130% 95% at 50% 12%, var(--c-paper-0) 0%, var(--c-paper-2) 55%, var(--c-paper-3) 100%);
   box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.08);
 }
 .companion-hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; animation: companion-face-fade 220ms ease-out; }
@@ -1988,7 +2025,7 @@ const showDataStats = () => {
 .companion-hero-heart {
   position: absolute; left: 50%; top: 42%;
   transform: translate(-50%, 0);
-  font-size: 28rpx; color: #e8567a;
+  font-size: 28rpx; color: var(--c-red);
   pointer-events: none;
   animation: companion-hero-heart 600ms ease-out forwards;
 }
@@ -2094,7 +2131,7 @@ const showDataStats = () => {
 .companion-outfit-thumb {
   width: 100%; height: 148rpx; overflow: hidden;
   border-radius: $rr-16;
-  background: radial-gradient(140% 90% at 50% 0%, #fffdf8 0%, #f2ece1 70%, #e6dcc9 100%);
+  background: radial-gradient(140% 90% at 50% 0%, var(--c-paper-0) 0%, var(--c-paper-2) 70%, var(--c-paper-3) 100%);
   box-shadow: inset 0 0 0 1rpx rgba(35, 34, 31, 0.10);
 }
 .companion-outfit-img { width: 100%; display: block; }
@@ -2110,8 +2147,24 @@ const showDataStats = () => {
   border-radius: $rr-card; box-shadow: $shadow-card;
 }
 .card-title { font-size: $fsr-32; font-weight: bold; color: $c-ink; margin-bottom: $spr-24; display: block; }
+/* 外观三档：分段控件 */
+.theme-seg {
+  display: flex; gap: $sp-8; background: $c-surface-2; border-radius: $r-12; padding: 4px;
+}
+.theme-seg-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 4px; border-radius: $r-8; background: transparent;
+  border: 1px solid transparent;
+}
+.theme-seg-item.on {
+  background: $c-surface; border-color: $c-brand;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.theme-seg-icon { font-size: 18px; line-height: 1.2; }
+.theme-seg-text { font-size: $fs-12; color: $c-ink-2; }
+.theme-seg-item.on .theme-seg-text { color: $c-brand; font-weight: bold; }
 /* 折叠卡片头：标题与箭头同一行，标题不再自带下边距 */
-.card-collapse-head { display: flex; align-items: center; justify-content: space-between; }
+.card-collapse-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; box-sizing: border-box; padding: 0 2px; }
 .card-title-inline { flex: 1; margin-bottom: 0; }
 .collapse-arrow {
   display: inline-block; line-height: 1; font-size: 22px; color: $c-gray-500;
@@ -2143,7 +2196,7 @@ const showDataStats = () => {
 .setting-hint { font-size: $fsr-24; color: $c-gray-500; margin-left: 44rpx; }
 
 .menu-section {
-  background: $c-white; margin: $spr-40; padding: $spr-24 $spr-32;
+  background: $c-surface; margin: $spr-40; padding: $spr-24 $spr-32;
   border-radius: $rr-32; box-shadow: $shadow-1;
 }
 .section-title { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; margin-bottom: $spr-16; display: block; }
@@ -2178,13 +2231,13 @@ const showDataStats = () => {
   background: $c-gray-100; color: $c-gray-900; font-size: $fsr-24;
 }
 .debug-btn:last-child { margin-right: 0; }
-.debug-btn-exit { background: #FEE2E2; color: #B91C1C; }
+.debug-btn-exit { background: var(--c-error-bg); color: var(--c-error-text); }
 
 /* 弹窗 */
 .popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
 .popup-bottom {
   position: absolute; bottom: 0; left: 0; right: 0;
-  background: $c-white; border-radius: $rr-32 $rr-32 0 0;
+  background: $c-surface; border-radius: $rr-32 $rr-32 0 0;
   max-height: 80vh;
 }
 .popup-header {
@@ -2306,7 +2359,7 @@ const showDataStats = () => {
 .date-warning-btn.disabled { opacity: 0.6; }
 .date-warning-btn-text { font-size: $fsr-28; color: $c-white; }
 /* 本机备份概况与恢复入口 */
-.backup-panel { display: flex; flex-direction: column; gap: $spr-16; margin-top: $spr-24; padding: $spr-24; border: 1rpx solid $c-gray-200; border-radius: $rr-24; background: $c-white; }
+.backup-panel { display: flex; flex-direction: column; gap: $spr-16; margin-top: $spr-24; padding: $spr-24; border: 1rpx solid $c-gray-200; border-radius: $rr-24; background: $c-surface; }
 .backup-line { font-size: $fsr-24; color: $c-gray-900; }
 .backup-note { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 

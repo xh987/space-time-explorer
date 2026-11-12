@@ -203,30 +203,30 @@ function goPractice() {
 <style scoped>
 .page {
   min-height: 100vh;
-  background: #f5f6fa;
+  background: var(--c-page);
   padding: 16rpx;
 }
 .sheet {
   padding: 24rpx;
-  background: #ffffff;
+  background: var(--c-surface);
   border-radius: 24rpx;
 }
 .head-title {
   font-size: 34rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--c-ink);
 }
 .head-range {
   margin-left: 16rpx;
   font-size: 24rpx;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 .stats {
   display: flex;
   margin-top: 20rpx;
   padding: 14rpx 0;
-  border-top: 1rpx solid #eef0f4;
-  border-bottom: 1rpx solid #eef0f4;
+  border-top: 1rpx solid var(--c-line);
+  border-bottom: 1rpx solid var(--c-line);
 }
 .stat {
   flex: 1;
@@ -237,18 +237,18 @@ function goPractice() {
 .stat-num {
   font-size: 44rpx;
   font-weight: 600;
-  color: #1e3a8a;
+  color: var(--c-brand-ink);
 }
 .stat-label {
   margin-top: 6rpx;
   font-size: 20rpx;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 .compare {
   display: block;
   margin-top: 12rpx;
   font-size: 24rpx;
-  color: #4b5563;
+  color: var(--c-ink-3);
 }
 .weak {
   margin-top: 16rpx;
@@ -256,13 +256,13 @@ function goPractice() {
 .weak-title {
   font-size: 24rpx;
   font-weight: 600;
-  color: #374151;
+  color: var(--c-ink-2);
 }
 .weak-row {
   display: flex;
   align-items: center;
   padding: 12rpx 0;
-  border-bottom: 1rpx solid #f3f4f6;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .weak-main {
   flex: 1;
@@ -273,18 +273,18 @@ function goPractice() {
 .weak-name {
   font-size: 26rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--c-ink);
 }
 .weak-meta {
   margin-top: 4rpx;
   font-size: 20rpx;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 .weak-go {
   font-size: 22rpx;
-  color: #5a67d8;
+  color: var(--c-brand-text);
   padding: 8rpx 18rpx;
-  background: #eef2ff;
+  background: var(--c-brand-soft);
   border-radius: 20rpx;
 }
 .summary {
@@ -292,13 +292,13 @@ function goPractice() {
   margin-top: 16rpx;
   font-size: 24rpx;
   line-height: 1.6;
-  color: #374151;
+  color: var(--c-ink-2);
 }
 .btn {
   margin: 18rpx 0 0;
   font-size: 26rpx;
   color: #ffffff;
-  background: #1e3a8a;
+  background: var(--c-brand);
   border-radius: 999rpx;
   line-height: 76rpx;
   height: 76rpx;
@@ -315,11 +315,11 @@ function goPractice() {
 .empty-title {
   font-size: 30rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--c-ink);
 }
 .empty-sub {
   margin-top: 12rpx;
   font-size: 24rpx;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 </style>

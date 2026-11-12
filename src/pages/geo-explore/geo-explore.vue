@@ -421,7 +421,7 @@ const goBack = () => {
   padding-top: 65%;
   border-radius: 16rpx;
   overflow: hidden;
-  background: #f5f2ee;
+  background: var(--art-plate);
   box-shadow:
     inset 0 0 0 3rpx rgba(245, 242, 238, 0.75),
     inset 0 0 44rpx rgba(35, 34, 31, 0.26);

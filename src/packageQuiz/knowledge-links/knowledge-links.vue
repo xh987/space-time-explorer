@@ -183,7 +183,7 @@ onLoad((options) => {
 <style scoped>
 .page {
   min-height: 100vh;
-  background: #f5f6fa;
+  background: var(--c-page);
   padding: 24rpx 24rpx 60rpx;
   box-sizing: border-box;
 }
@@ -194,30 +194,30 @@ onLoad((options) => {
 }
 .nav-back {
   font-size: 26rpx;
-  color: #5a67d8;
+  color: var(--c-brand);
 }
 .hero {
   display: flex;
   flex-direction: column;
   padding: 28rpx 24rpx;
-  background: #ffffff;
+  background: var(--c-surface);
   border-radius: 20rpx;
   box-shadow: 0 4rpx 16rpx rgba(30, 58, 138, 0.08);
 }
 .hero-sub {
   font-size: 22rpx;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 .hero-name {
   margin-top: 10rpx;
   font-size: 34rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--c-ink);
 }
 .hero-hint {
   margin-top: 8rpx;
   font-size: 22rpx;
-  color: #9ca3af;
+  color: var(--c-ink-4);
 }
 .sec {
   margin-top: 32rpx;
@@ -229,25 +229,25 @@ onLoad((options) => {
 .sec-title {
   font-size: 28rpx;
   font-weight: 600;
-  color: #374151;
+  color: var(--c-ink-2);
 }
 .sec-count {
   margin-left: 12rpx;
   font-size: 22rpx;
-  color: #9ca3af;
+  color: var(--c-ink-4);
 }
 .sec-note {
   display: block;
   margin-top: 6rpx;
   font-size: 22rpx;
-  color: #9ca3af;
+  color: var(--c-ink-4);
 }
 .row {
   display: flex;
   align-items: center;
   padding: 24rpx;
   margin-top: 16rpx;
-  background: #ffffff;
+  background: var(--c-surface);
   border-radius: 20rpx;
 }
 .row-main {
@@ -258,16 +258,16 @@ onLoad((options) => {
 .row-name {
   font-size: 28rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--c-ink);
 }
 .row-meta {
   margin-top: 8rpx;
   font-size: 22rpx;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 .row-arrow {
   font-size: 30rpx;
-  color: #9ca3af;
+  color: var(--c-ink-4);
   margin-left: 12rpx;
 }
 .state {
@@ -278,6 +278,6 @@ onLoad((options) => {
 }
 .state-text {
   font-size: 28rpx;
-  color: #4b5563;
+  color: var(--c-ink-3);
 }
 </style>

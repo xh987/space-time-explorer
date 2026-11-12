@@ -9,7 +9,24 @@
     <title>时空印记</title>
 
     <!-- PWA -->
-    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="theme-color" content="#5A67D8" />
+    <!-- 首帧前定档：读存档里的 themeMode，避免先白后黑闪一下 -->
+    <script>
+      (function () {
+        var mode = 'system'
+        try {
+          var raw = localStorage.getItem('ste_user_profile')
+          var saved = raw ? JSON.parse(raw) : null
+          if (saved && saved.themeMode) mode = saved.themeMode
+        } catch (e) {}
+        var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        var theme = dark ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', theme)
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', dark ? '#0E1015' : '#5A67D8')
+        document.documentElement.style.backgroundColor = dark ? '#0E1015' : '#F4F5FA'
+      })()
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />

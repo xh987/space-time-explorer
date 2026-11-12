@@ -382,11 +382,11 @@ const starText = computed(() => {
   --accent-soft: #eef0ff;
   --accent-ink: #39406b;
   position: relative;
-  background: #fff;
+  background: var(--c-surface);
   border-radius: 24rpx;
   padding: 24rpx;
   box-sizing: border-box;
-  color: #2d3436;
+  color: var(--c-ink);
 }
 /* 卡套：外框 + 角标；金卡背是底、卡套是框，可共存 */
 .cf-set {
@@ -450,7 +450,7 @@ const starText = computed(() => {
 .cf-vol {
   margin-left: 8rpx;
   font-size: 20rpx;
-  color: #a9b2c0;
+  color: var(--c-ink-4);
 }
 .cf-state {
   margin-left: auto;
@@ -458,18 +458,18 @@ const starText = computed(() => {
   align-items: center;
   gap: 6rpx;
   font-size: 22rpx;
-  color: #a9b2c0;
+  color: var(--c-ink-4);
 }
 .cf-stars {
-  color: #e0b24a;
+  color: var(--c-gold);
   letter-spacing: 2rpx;
 }
 .cf-gold {
-  color: #a5731a;
+  color: var(--c-gold-ink);
   font-weight: 600;
 }
 .cf-collected {
-  color: #a9b2c0;
+  color: var(--c-ink-4);
 }
 
 .cf-name {
@@ -478,7 +478,7 @@ const starText = computed(() => {
   font-size: 32rpx;
   line-height: 1.25;
   font-weight: 700;
-  color: #2d3436;
+  color: var(--c-ink);
   letter-spacing: -0.01em;
 }
 .cf-era {
@@ -486,13 +486,13 @@ const starText = computed(() => {
   margin-top: 4rpx;
   font-size: 23rpx;
   line-height: 1.45;
-  color: #8a94a6;
+  color: var(--c-ink-3);
 }
 .cf-note-count {
   display: block;
   margin-top: 4rpx;
   font-size: 21rpx;
-  color: #a5731a;
+  color: var(--c-gold-ink);
 }
 
 /* 卡面笔记：块右侧「记」与已有笔记标记，不改变块高 */
@@ -502,14 +502,14 @@ const starText = computed(() => {
   top: -6rpx;
   font-size: 21rpx;
   line-height: 1.5;
-  color: #a5731a;
-  background: #fdf4e3;
+  color: var(--c-gold-ink);
+  background: var(--c-gold-soft);
   border-radius: 8rpx;
   padding: 0 10rpx;
 }
 .cf-note-btn.on {
   color: #ffffff;
-  background: #e0a83a;
+  background: var(--c-gold);
 }
 .cf-note-dot {
   color: #e0a83a;
@@ -521,22 +521,22 @@ const starText = computed(() => {
   margin-left: 8rpx;
   font-size: 20rpx;
   line-height: 1.5;
-  color: #a5731a;
-  background: #fdf4e3;
+  color: var(--c-gold-ink);
+  background: var(--c-gold-soft);
   border-radius: 8rpx;
   padding: 0 8rpx;
 }
 .cf-wi-note.on,
 .cf-point-note.on {
   color: #ffffff;
-  background: #e0a83a;
+  background: var(--c-gold);
 }
 .cf-point-idx.on {
-  background: #f6e3b8;
-  color: #a5731a;
+  background: var(--c-gold-soft);
+  color: var(--c-gold-ink);
 }
 .cf-focus {
-  outline: 2rpx solid #e0a83a;
+  outline: 2rpx solid var(--c-gold);
   outline-offset: 2rpx;
   border-radius: 8rpx;
 }
@@ -558,10 +558,10 @@ const starText = computed(() => {
   content: '';
   flex: 1;
   height: 1rpx;
-  background: #eceef5;
+  background: var(--c-line);
 }
 .cf-lab.red {
-  color: #b4272c;
+  color: var(--c-error-text);
 }
 .cf-core {
   display: block;
@@ -570,14 +570,14 @@ const starText = computed(() => {
   line-height: 1.4;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #2d3436;
+  color: var(--c-ink);
 }
 .cf-core-detail {
   display: block;
   margin-top: 6rpx;
   font-size: 26rpx;
   line-height: 1.55;
-  color: #5d6675;
+  color: var(--c-ink-3);
 }
 
 .cf-concl {
@@ -602,8 +602,8 @@ const starText = computed(() => {
   position: relative;
   display: flex;
   gap: 12rpx;
-  background: #fdedee;
-  border-left: 6rpx solid #e5484d;
+  background: var(--c-error-bg);
+  border-left: 6rpx solid var(--c-error);
   border-radius: 0 14rpx 14rpx 0;
   padding: 10rpx 14rpx;
   line-height: 1.45;
@@ -612,22 +612,22 @@ const starText = computed(() => {
   flex: 0 0 auto;
   font-size: 21rpx;
   font-weight: 700;
-  color: #b4272c;
+  color: var(--c-error-text);
   line-height: 1.7;
 }
 .cf-wi-text {
   flex: 1;
   font-size: 26rpx;
-  color: #6b3a3d;
+  color: var(--c-ink-2);
 }
 .cf-wi-ans {
-  color: #0f766e;
+  color: var(--c-success-text);
 }
 
 .cf-empty {
   margin-top: 10rpx;
-  background: #fafbfe;
-  border: 1rpx dashed #e2e8f0;
+  background: var(--c-surface-2);
+  border: 1rpx dashed var(--c-line);
   border-radius: 14rpx;
   padding: 22rpx;
   text-align: center;
@@ -639,13 +639,13 @@ const starText = computed(() => {
   display: block;
   font-size: 23rpx;
   font-weight: 600;
-  color: #718096;
+  color: var(--c-ink-3);
 }
 .cf-empty-text {
   display: block;
   margin-top: 6rpx;
   font-size: 20rpx;
-  color: #a0aec0;
+  color: var(--c-ink-4);
   line-height: 1.5;
 }
 
@@ -666,12 +666,12 @@ const starText = computed(() => {
 .cf-fact-label {
   flex: 0 0 64rpx;
   font-size: 23rpx;
-  color: #98a2b3;
+  color: var(--c-ink-3);
 }
 .cf-fact-value {
   flex: 1;
   font-size: 24rpx;
-  color: #3a4256;
+  color: var(--c-ink-2);
 }
 
 /* 线索轨 */
@@ -690,7 +690,7 @@ const starText = computed(() => {
   top: 32rpx;
   bottom: -8rpx;
   width: 2rpx;
-  background: #dde2f5;
+  background: var(--c-line);
 }
 .cf-rail-dot {
   position: absolute;
@@ -715,19 +715,19 @@ const starText = computed(() => {
   flex: 0 0 auto;
   font-size: 24rpx;
   font-weight: 700;
-  color: #2d3436;
+  color: var(--c-ink);
 }
 .cf-rail-time {
   flex: 0 0 auto;
   font-size: 23rpx;
-  color: #8a94a6;
+  color: var(--c-ink-3);
 }
 .cf-rail-detail {
   display: block;
   margin-top: 2rpx;
   font-size: 23rpx;
   line-height: 1.45;
-  color: #4a5265;
+  color: var(--c-ink-2);
 }
 
 /* 结构对照 */
@@ -739,7 +739,7 @@ const starText = computed(() => {
 .cf-pair-item {
   flex: 1;
   min-width: 0;
-  background: #f7f8fc;
+  background: var(--c-surface-2);
   border-radius: 14rpx;
   padding: 10rpx 14rpx;
 }
@@ -753,7 +753,7 @@ const starText = computed(() => {
 .cf-pair-text {
   font-size: 23rpx;
   line-height: 1.45;
-  color: #4a5265;
+  color: var(--c-ink-2);
 }
 
 /* 步骤 */
@@ -766,7 +766,7 @@ const starText = computed(() => {
   flex: 1;
   min-width: 0;
   text-align: center;
-  background: #f7f8fc;
+  background: var(--c-surface-2);
   border-radius: 12rpx;
   padding: 10rpx 4rpx;
 }
@@ -780,15 +780,15 @@ const starText = computed(() => {
   display: block;
   margin-top: 2rpx;
   font-size: 22rpx;
-  color: #4a5265;
+  color: var(--c-ink-2);
   line-height: 1.35;
 }
 
 /* 化学反应线索 */
 .cf-formula {
   margin-top: 8rpx;
-  background: #f7f8fc;
-  border: 1rpx dashed #dde2f5;
+  background: var(--c-surface-2);
+  border: 1rpx dashed var(--c-line);
   border-radius: 14rpx;
   padding: 10rpx 16rpx;
   display: flex;
@@ -804,13 +804,13 @@ const starText = computed(() => {
 .cf-formula-text {
   font-size: 23rpx;
   line-height: 1.5;
-  color: #3a4256;
+  color: var(--c-ink-2);
   letter-spacing: 0.02em;
 }
 /* 化学实验安全提示：仅安全字段有值时出现 */
 .cf-safe {
   margin-top: 10rpx;
-  background: #fff7e8;
+  background: var(--c-warning-bg);
   border-radius: 14rpx;
   padding: 10rpx 16rpx;
   display: flex;
@@ -821,12 +821,12 @@ const starText = computed(() => {
   flex: 0 0 auto;
   font-size: 21rpx;
   font-weight: 700;
-  color: #b4762a;
+  color: var(--c-warning-text);
 }
 .cf-safe-text {
   font-size: 22rpx;
   line-height: 1.45;
-  color: #7a5a22;
+  color: var(--c-ink-2);
 }
 /* 地图 */
 .cf-map {
@@ -834,7 +834,7 @@ const starText = computed(() => {
   margin-top: 8rpx;
   border-radius: 14rpx;
   overflow: hidden;
-  background: linear-gradient(135deg, #e6f5f7 0%, #f7fbfc 100%);
+  background: var(--art-plate);
 }
 .cf-map-img {
   display: block;
@@ -868,8 +868,8 @@ const starText = computed(() => {
   padding: 4rpx 16rpx;
 }
 .cf-chip-related {
-  color: #5d6675;
-  background: #f2f4f8;
+  color: var(--c-ink-3);
+  background: var(--c-surface-2);
 }
 
 /* 情境辨析 */
@@ -882,7 +882,7 @@ const starText = computed(() => {
 .cf-judge-item {
   display: flex;
   gap: 12rpx;
-  background: #f7f8fc;
+  background: var(--c-surface-2);
   border-radius: 12rpx;
   padding: 8rpx 14rpx;
 }
@@ -890,17 +890,17 @@ const starText = computed(() => {
   flex: 0 0 auto;
   font-size: 21rpx;
   font-weight: 700;
-  color: #2e9e6b;
+  color: var(--c-success-text);
   line-height: 1.7;
 }
 .cf-judge-item.bad .cf-judge-mark {
-  color: #c2413f;
+  color: var(--c-error-text);
 }
 .cf-judge-text {
   flex: 1;
   font-size: 23rpx;
   line-height: 1.45;
-  color: #4a5265;
+  color: var(--c-ink-2);
 }
 
 /* 其余考点 */
@@ -933,14 +933,14 @@ const starText = computed(() => {
   display: block;
   font-size: 24rpx;
   line-height: 1.45;
-  color: #2d3748;
+  color: var(--c-ink);
 }
 .cf-point-detail {
   display: block;
   margin-top: 4rpx;
   font-size: 22rpx;
   line-height: 1.5;
-  color: #718096;
+  color: var(--c-ink-3);
 }
 
 /* 背景与影响 */
@@ -956,21 +956,21 @@ const starText = computed(() => {
 .cf-extra-label {
   flex: 0 0 64rpx;
   font-size: 23rpx;
-  color: #98a2b3;
+  color: var(--c-ink-3);
 }
 .cf-extra-value {
   flex: 1;
   font-size: 23rpx;
-  color: #4a5265;
+  color: var(--c-ink-2);
 }
 
 /* 错题 */
 .cf-pitfall {
   padding: 10rpx 0;
-  border-bottom: 1rpx dashed #edf0f7;
+  border-bottom: 1rpx dashed var(--c-line);
 }
 .cf-pitfall.hot {
-  background: #fff8f0;
+  background: var(--c-warning-bg);
   border-radius: 10rpx;
   padding: 10rpx 12rpx;
 }
@@ -978,20 +978,20 @@ const starText = computed(() => {
   display: block;
   font-size: 24rpx;
   line-height: 1.5;
-  color: #2d3748;
+  color: var(--c-ink);
 }
 .cf-pitfall-a {
   display: block;
   margin-top: 4rpx;
   font-size: 22rpx;
-  color: #0f766e;
+  color: var(--c-success-text);
 }
 .cf-pitfall-e {
   display: block;
   margin-top: 4rpx;
   font-size: 21rpx;
   line-height: 1.5;
-  color: #8c92a4;
+  color: var(--c-ink-3);
 }
 
 /* 练习状态 */
@@ -1013,6 +1013,43 @@ const starText = computed(() => {
   display: block;
   margin-top: 2rpx;
   font-size: 19rpx;
-  color: #8c92a4;
+  color: var(--c-ink-3);
+}
+
+/* 深色档：卡面转深底，学科强调色统一提亮，保证小字 ≥4.5:1 */
+html[data-theme='dark'] .card-face {
+  --accent: #a3aef5;
+  --accent-soft: #252a3c;
+  --accent-ink: #c7cff5;
+}
+html[data-theme='dark'] .tpl-world {
+  --accent: #e0b062;
+  --accent-soft: #2e2718;
+  --accent-ink: #e8c68a;
+}
+html[data-theme='dark'] .tpl-biology {
+  --accent: #5fd38f;
+  --accent-soft: #16291f;
+  --accent-ink: #a7e6bf;
+}
+html[data-theme='dark'] .tpl-chemistry {
+  --accent: #9d8bf8;
+  --accent-soft: #241f3d;
+  --accent-ink: #c8befb;
+}
+html[data-theme='dark'] .tpl-geography {
+  --accent: #4fd0d8;
+  --accent-soft: #132b2e;
+  --accent-ink: #a6e6ea;
+}
+html[data-theme='dark'] .tpl-politics {
+  --accent: #f08b89;
+  --accent-soft: #31191a;
+  --accent-ink: #f7bcba;
+}
+html[data-theme='dark'] .cf-note-btn.on,
+html[data-theme='dark'] .cf-wi-note.on,
+html[data-theme='dark'] .cf-point-note.on {
+  color: #231a08;
 }
 </style>

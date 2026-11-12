@@ -512,7 +512,7 @@ onPageScroll((e) => {
 }
 
 .subject-tab.active {
-  background: $c-white;
+  background: $c-surface;
   box-shadow: $shadow-1;
 }
 
@@ -561,7 +561,7 @@ onPageScroll((e) => {
 }
 
 .volume-card {
-  background: $c-white;
+  background: $c-surface;
   border-radius: $r-16;
   overflow: hidden;
   box-shadow: $shadow-2;
@@ -662,7 +662,7 @@ onPageScroll((e) => {
   position: absolute;
   top: $sp-8;
   right: $sp-8;
-  background: $c-white;
+  background: $c-surface;
   border-radius: 50%;
   width: 22px;
   height: 22px;

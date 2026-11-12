@@ -9,6 +9,7 @@ import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeCardReview, normalizeCardNotes, normalizeDailyPlan } from '../utils/layerMerge'
 import { clampNoteText } from '../utils/cardNotes'
 import { isCardTitleUnlocked } from '../utils/cardTitle'
+import { normalizeThemeMode, applyTheme } from '../utils/theme'
 import {
   pickCompanionFields,
   normalizeCompanionFields,
@@ -76,7 +77,10 @@ export const useUserStore = defineStore('user', {
       cardNotes: normalizeCardNotes(saved.cardNotes),
 
       // 每日计划：单日一条 { date, review, level, card, credited, updatedAt }
-      dailyPlan: normalizeDailyPlan(saved.dailyPlan)
+      dailyPlan: normalizeDailyPlan(saved.dailyPlan),
+
+      // 外观档位：system / light / dark；老存档无此字段时按跟随系统
+      themeMode: normalizeThemeMode(saved.themeMode)
     }
   },
 
@@ -432,7 +436,8 @@ export const useUserStore = defineStore('user', {
         companionPassive: this.companionPassive,
         cardReview: this.cardReview,
         cardNotes: this.cardNotes,
-        dailyPlan: this.dailyPlan
+        dailyPlan: this.dailyPlan,
+        themeMode: this.themeMode
       })
     },
 
@@ -458,8 +463,18 @@ export const useUserStore = defineStore('user', {
         ...pickCompanionFields(saved),
         cardReview: normalizeCardReview(saved.cardReview),
         cardNotes: normalizeCardNotes(saved.cardNotes),
-        dailyPlan: normalizeDailyPlan(saved.dailyPlan)
+        dailyPlan: normalizeDailyPlan(saved.dailyPlan),
+        themeMode: normalizeThemeMode(saved.themeMode)
       })
+      applyTheme(this.themeMode)
+    },
+
+    // 外观档位：写存档并立刻生效，不重启
+    setThemeMode(mode) {
+      this.themeMode = normalizeThemeMode(mode)
+      applyTheme(this.themeMode)
+      this.saveToStorage()
+      return this.themeMode
     },
 
     // 重置用户数据（谨慎使用）

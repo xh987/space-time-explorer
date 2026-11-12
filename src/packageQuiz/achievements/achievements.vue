@@ -105,7 +105,7 @@
           class="tile"
           :class="{ locked: !item.unlocked }"
         >
-          <view class="badge" :style="{ background: item.unlocked ? item.rarityBg : '#f4f5f7', borderColor: item.unlocked ? item.rarityColor : '#dcdde1' }">
+          <view class="badge" :style="{ background: item.unlocked ? item.rarityBg : 'var(--c-surface-3)', borderColor: item.unlocked ? item.rarityColor : 'var(--c-line)' }">
             <text class="badge-icon" :style="{ opacity: item.unlocked ? 1 : 0.35 }">{{ item.icon }}</text>
             <text v-if="!item.unlocked" class="lock">🔒</text>
           </view>
@@ -298,7 +298,7 @@ const emptyCopy = computed(() => {
 .hero-fill {
   height: 100%;
   border-radius: 6rpx;
-  background: $c-white;
+  background: $c-surface;
 }
 
 .weekly-entry {
@@ -308,7 +308,7 @@ const emptyCopy = computed(() => {
   margin: 20rpx 24rpx 0;
   padding: 20rpx 24rpx;
   border-radius: 12rpx;
-  background: $c-white;
+  background: $c-surface;
 }
 
 .weekly-entry-label {
@@ -468,7 +468,7 @@ const emptyCopy = computed(() => {
   margin: 16rpx 24rpx 0;
   padding: 20rpx;
   border-radius: 16rpx;
-  background: $c-white;
+  background: $c-surface;
 }
 
 .detail-title-row {
@@ -511,7 +511,7 @@ const emptyCopy = computed(() => {
   margin-right: 10rpx;
   padding: 10rpx 0;
   border-radius: 12rpx;
-  background: $c-white;
+  background: $c-surface;
   text-align: center;
 }
 
@@ -556,7 +556,7 @@ const emptyCopy = computed(() => {
   margin-bottom: 16rpx;
   padding: 20rpx;
   border-radius: 16rpx;
-  background: $c-white;
+  background: $c-surface;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
@@ -572,7 +572,7 @@ const emptyCopy = computed(() => {
   width: 96rpx;
   height: 96rpx;
   border-radius: 50%;
-  border: 2rpx solid #dcdde1;
+  border: 2rpx solid var(--c-line);
   display: flex;
   align-items: center;
   justify-content: center;

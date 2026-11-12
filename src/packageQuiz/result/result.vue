@@ -1239,6 +1239,9 @@ const playAgain = async () => {
   if (gameMode.value === 'wrong') {
     const params = ['mode=wrong']
     if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
+    // 带上学科与册，重练只取本课同学科的题
+    if (subject.value) params.push('subject=' + subject.value)
+    if (volume.value) params.push('volume=' + volume.value)
     uni.redirectTo({
       url: '/packageQuiz/game/game?' + params.join('&'),
       success: () => { store.resetGame() },
@@ -1340,7 +1343,7 @@ const goHome = () => {
   align-items: center;
   gap: $spr-8;
   padding: $spr-24 $spr-32;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-16;
   box-shadow: $shadow-1;
 }
@@ -1483,14 +1486,14 @@ const goHome = () => {
 
 /* 白色纸张风格知识卡片 */
 .knowledge-card-paper {
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-24;
   padding: $spr-32;
   height: 100%;
   display: flex;
   flex-direction: column;
   box-shadow: $shadow-1;
-  border: 2rpx solid $c-gray-200;
+  border: 2rpx solid $c-line;
 }
 
 /* 卡片揭开：横向展开 + 轻微回弹，单次 320ms；不改变布局高度 */
@@ -1641,7 +1644,7 @@ const goHome = () => {
 
 /* 知识总结 */
 .card-paper-summary {
-  background: #FFFBEB; /* 总结框专用浅底（比 $c-warning-bg 更浅，仅此一处） */
+  background: $c-warning-bg;
   border-radius: $rr-16;
   padding: $spr-24 $spr-24;
   border: 2rpx solid $c-warning-bg;
@@ -1663,13 +1666,13 @@ const goHome = () => {
 }
 
 .btn-share-card {
-  background: $c-white;
+  background: $c-surface;
   color: $c-brand;
   border-radius: $rr-pill;
   padding: 22rpx;
   font-size: $fsr-28;
   font-weight: bold;
-  border: 2rpx solid $c-gray-200;
+  border: 2rpx solid $c-line;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1718,7 +1721,7 @@ const goHome = () => {
 .score-value.score-low { color: #FFD166; }
 .retry-percent { font-size: 30px; font-weight: bold; margin-left: 2px; }
 .exam-weak-card {
-  background: $c-white; border-radius: $r-16; padding: 14px $sp-16;
+  background: $c-surface; border-radius: $r-16; padding: 14px $sp-16;
   margin-bottom: $sp-16; box-shadow: $shadow-card;
 }
 .exam-weak-title { display: block; font-size: $fs-14; font-weight: 600; color: $c-gray-900; margin-bottom: 6px; }
@@ -1726,7 +1729,7 @@ const goHome = () => {
 .exam-weak-name { color: $c-gray-600; }
 .exam-weak-score { color: $c-error-text; font-weight: 600; }
 
-.reward-section { background: $c-white; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
+.reward-section { background: $c-surface; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
 .reward-title { font-size: $fs-18; font-weight: bold; color: $c-gray-900; margin-bottom: $sp-16; display: block; text-align: center; }
 .reward-items { display: flex; justify-content: center; gap: $sp-12; }
 .reward-item { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; gap: 6px; padding: $sp-12; background: $c-gray-50; border-radius: $r-12; animation: reward-rise 200ms ease-out both; }
@@ -1742,7 +1745,7 @@ const goHome = () => {
 /* 本课知识卡入口：答完顺路翻卡，未解锁只提示第 3 关 */
 .card-entry {
   display: flex; align-items: center; gap: $sp-12;
-  background: $c-white; border-radius: $r-16;
+  background: $c-surface; border-radius: $r-16;
   padding: $sp-16; margin-bottom: $sp-20;
   box-shadow: $shadow-card;
 }
@@ -1760,7 +1763,7 @@ const goHome = () => {
 .companion-settle-card {
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: $sp-16;
-  background: $c-white; border-radius: $r-16;
+  background: $c-surface; border-radius: $r-16;
   padding: $sp-16; margin-bottom: $sp-20;
   animation: settle-in $motion-slow ease-out both;
 }
@@ -1799,7 +1802,7 @@ const goHome = () => {
 .companion-settle-fill { height: 100%; background: $grad-brand; border-radius: 3px; }
 .companion-settle-mood-text { font-size: $fs-12; color: $c-gray-500; }
 
-.review-section { background: $c-white; border-radius: $r-16; overflow: hidden; margin-bottom: $sp-20; }
+.review-section { background: $c-surface; border-radius: $r-16; overflow: hidden; margin-bottom: $sp-20; }
 .review-title {
   display: flex; justify-content: space-between; align-items: center;
   padding: $sp-16 $sp-20; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
@@ -1835,7 +1838,7 @@ const goHome = () => {
   background: $c-brand-soft; border-radius: $r-8; border-left: 3px solid $c-brand; display: block;
 }
 
-.achievement-section { background: $c-white; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
+.achievement-section { background: $c-surface; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
 .achievement-title {
   display: flex; align-items: center; gap: $sp-8;
   font-size: $fs-18; font-weight: bold; color: $c-gray-900;
@@ -1872,7 +1875,7 @@ const goHome = () => {
 /* 剧情收束卡片 */
 .story-close-card {
   margin: $sp-16 $sp-20 0;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $r-16;
   border-left: 4px solid $c-brand;
   padding: $sp-16 $sp-20;
@@ -1887,7 +1890,7 @@ const goHome = () => {
   height: 14px;
   border-radius: 7px;
   margin-bottom: 10px;
-  background: linear-gradient(90deg, #eef0f4 25%, #f7f8fa 37%, #eef0f4 63%);
+  background: linear-gradient(90deg, $c-surface-3 25%, $c-surface-2 37%, $c-surface-3 63%);
   background-size: 400% 100%;
   animation: skeletonShimmer 1.4s ease infinite;
 }
@@ -1910,8 +1913,8 @@ const goHome = () => {
 /* 主操作吸底条：与 game.vue 底部操作栏同一口径（z-index 900，高于 850 浮层） */
 .action-primary-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
-  background: $c-white;
-  border-top: 1px solid $c-gray-200;
+  background: $c-surface;
+  border-top: 1px solid $c-line;
   padding: $sp-12 $sp-20 calc(12px + env(safe-area-inset-bottom));
   box-shadow: $shadow-1;
 }
@@ -1923,7 +1926,7 @@ const goHome = () => {
 }
 .btn-primary:active { background: $c-brand-pressed; }
 .btn-default {
-  background: $c-white; color: $c-brand; border-radius: $r-12; height: $btn-md; line-height: $btn-md;
+  background: $c-surface; color: $c-brand; border-radius: $r-12; height: $btn-md; line-height: $btn-md;
   font-size: $fs-16; font-weight: bold; border: 1px solid $c-brand; margin-bottom: $sp-12;
 }
 .btn-default:active { background: $c-brand-soft; }

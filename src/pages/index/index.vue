@@ -856,7 +856,7 @@ onMounted(async () => {
   padding: $spr-16 $spr-24;
   margin-bottom: $spr-16;
   border-radius: $rr-card;
-  background: linear-gradient(135deg, #FFF8E6 0%, #FFEFC7 100%);
+  background: linear-gradient(135deg, var(--c-paper-1) 0%, var(--c-paper-4) 100%);
   box-shadow: $shadow-card;
 }
 .atlas-entry-icon { font-size: 40rpx; }
@@ -865,15 +865,15 @@ onMounted(async () => {
   display: block;
   font-size: $fsr-32;
   font-weight: bold;
-  color: #7A4B00;
+  color: var(--c-paper-ink);
 }
 .atlas-entry-desc {
   display: block;
   margin-top: 6rpx;
   font-size: $fsr-24;
-  color: #9A6B12;
+  color: var(--c-paper-ink-2);
 }
-.atlas-entry-arrow { font-size: 40rpx; color: #C08A2A; }
+.atlas-entry-arrow { font-size: 40rpx; color: var(--c-paper-arrow); }
 .continue-cta-text {
   font-size: $fsr-28;
   font-weight: bold;
@@ -922,7 +922,7 @@ onMounted(async () => {
 .lock-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--c-lock-overlay);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -998,13 +998,13 @@ onMounted(async () => {
   padding: 0 16rpx;
   border: 1rpx solid $c-line;
   border-radius: 20rpx;
-  background: #ffffff;
+  background: var(--c-surface);
   font-size: 20rpx;
   color: $c-ink-4;
 }
-.plan-cell.on { border-color: #bfe6cd; background: #eaf7ef; color: #1f9254; }
+.plan-cell.on { border-color: var(--c-success); background: var(--c-success-bg); color: var(--c-success-text); }
 .plan-mark { margin-right: 6rpx; font-size: 20rpx; }
-.plan-streak { margin-left: auto; font-size: 20rpx; color: #b07c1f; }
+.plan-streak { margin-left: auto; font-size: 20rpx; color: var(--c-warning-text); }
 .task-icon { font-size: $fsr-36; line-height: 1.2; color: $c-brand; flex-shrink: 0; }
 .task-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .task-title { font-size: $fsr-28; line-height: 1.3; font-weight: bold; color: $c-ink; }
@@ -1060,7 +1060,7 @@ onMounted(async () => {
 .recommend-empty-panel {
   width: 100%;
   max-width: 640rpx;
-  background: #FFFFFF;
+  background: var(--c-surface);
   border-radius: 24rpx;
   overflow: hidden;
 }

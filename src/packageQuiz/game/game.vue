@@ -44,9 +44,14 @@
         </view>
         <text class="progress-text">{{ currentIndex + 1 }} / {{ questions.length }}</text>
         <text v-if="gameMode === 'exam' || gameMode === 'retry'" class="exam-submit" @tap="confirmSubmitExam">交卷</text>
-        <CompanionMascot v-if="!examStyle" ref="mascotRef" :mood="companionMood" :combo="combo" />
-        <!-- 开场台词：1.5 秒自动消失，绝对定位不挤占答题区 -->
-        <view v-if="companionLineText && !examStyle" class="companion-line">{{ companionLineText }}</view>
+        <!-- 连击改为进度行内的小标记：不再占一整条横栏，把首屏高度让给伙伴 -->
+        <text v-if="!examStyle && combo >= 2" class="combo-pill">{{ combo }} 连击</text>
+      </view>
+
+      <!-- 伙伴：钉在导航栏右侧，答题后页面滚到解析也不掉出视线；台词从左侧浮出 -->
+      <view v-if="!examStyle" class="companion-dock">
+        <view v-if="companionLineText" class="companion-line">{{ companionLineText }}</view>
+        <CompanionMascot ref="mascotRef" :mood="companionMood" :combo="combo" />
       </view>
 
       <!-- 限时小卷倒计时：按首进时间折算，退出/切后台不暂停 -->
@@ -60,8 +65,8 @@
         </view>
       </view>
 
-      <!-- Boss 关错题注入提示：只给数量，不给题目/答案 -->
-      <view v-if="gameMode === 'level' && bossInjectCount > 0" class="boss-tip">
+      <!-- Boss 关错题注入提示：只给数量，不给题目/答案；进场提示 5 秒后收起，不常驻占高 -->
+      <view v-if="gameMode === 'level' && bossInjectCount > 0 && bossTipVisible" class="boss-tip">
         <text class="boss-tip-text">🎯 本关已注入 {{ bossInjectCount }} 道你的错题</text>
       </view>
 
@@ -73,18 +78,6 @@
         <view class="timer-text" :class="{ warning: timeRemaining <= TIMER_WARNING_THRESHOLD, danger: timeRemaining <= TIMER_DANGER_THRESHOLD }">
           <view class="app-icon icon-timer timer-icon"></view>
           <text class="timer-value">{{ timeRemaining }}s</text>
-        </view>
-      </view>
-
-      <!-- 连击显示 -->
-      <ComboDisplay v-if="!examStyle" :combo="combo" />
-
-      <!-- 连击里程碑特效 -->
-      <view v-if="showComboMilestone" class="combo-milestone">
-        <view class="milestone-content">
-          <text class="milestone-emoji">{{ milestoneEmoji }}</text>
-          <text class="milestone-text">{{ milestoneText }}</text>
-          <text class="milestone-combo">{{ combo }} 连击!</text>
         </view>
       </view>
 
@@ -203,8 +196,8 @@
         <view v-if="!isCorrect" class="correct-answer">
           正确答案: {{ getCorrectAnswerText() }}
         </view>
-        <!-- 答错反馈：解析区上方，1.2 秒自动消失 -->
-        <view v-if="wrongTipText" class="companion-wrong-tip">{{ wrongTipText }}</view>
+        <!-- 伙伴台词：答对/答错都贴在反馈区上方，跟着视线走，2.6 秒自动消失 -->
+        <view v-if="companionTip" class="companion-tip" :class="'tone-' + companionTipTone">{{ companionTip }}</view>
         <view class="explanation" v-if="currentQuestion.explanation">
           <text class="explanation-title">📖 解析</text>
           <text class="explanation-content">{{ currentQuestion.explanation }}</text>
@@ -320,7 +313,6 @@ import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
 import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_THRESHOLD, WRONG_RETRY_LIMIT } from '../../utils/constants'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
-import ComboDisplay from '../../components/ComboDisplay.vue'
 import CompanionMascot from '../../components/CompanionMascot.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
@@ -367,13 +359,10 @@ const midwayRunKey = ref('')
 // 配图加载失败时切换为占位，不再展示破图
 const imageLoadFailed = ref(false)
 const isCorrect = ref(false)
-// 本地 combo 用于 UI 动画（里程碑特效），store.combo 用于持久化
+// 本地 combo 用于 UI 动画（进度行连击标记与伙伴反应），store.combo 用于持久化
 const combo = ref(0)
 const showScoreFloat = ref(false)
 const scoreGain = ref(0)
-const showComboMilestone = ref(false)
-const milestoneText = ref('')
-const milestoneEmoji = ref('')
 const timeLimit = ref(0)
 const timeRemaining = ref(0)
 const timerInterval = ref(null)
@@ -400,17 +389,36 @@ const examTimeText = computed(() => formatExamTime(timeRemaining.value))
 // 剧情引子（本课第 1 关）：每次进入都显示，跳过只关闭卡片
 const showStoryOpen = ref(false)
 const bossInjectCount = ref(0)
+// 注入提示只在进场时露一次，不常驻：到点收起后不再占任何高度
+const bossTipVisible = ref(false)
+let bossTipTimer = null
+const BOSS_TIP_MS = 5000
+const armBossTip = () => {
+  if (bossTipTimer) clearTimeout(bossTipTimer)
+  bossTipTimer = null
+  if (bossInjectCount.value <= 0) {
+    bossTipVisible.value = false
+    return
+  }
+  bossTipVisible.value = true
+  bossTipTimer = setTimeout(() => {
+    bossTipVisible.value = false
+    bossTipTimer = null
+  }, BOSS_TIP_MS)
+}
 const storyOpenText = ref('')
 const dismissStoryOpen = () => {
   showStoryOpen.value = false
 }
 
-// ===== 学习伙伴：进度行挂件 / 开场台词 / 答错反馈 =====
+// ===== 学习伙伴：进度行挂件 / 顶部台词 / 反馈区台词 =====
 const mascotRef = ref(null)
 const companionLineText = ref('')
-const wrongTipText = ref('')
+// 反馈区台词：答对（连对）走 tone-ok，答错走 tone-bad
+const companionTip = ref('')
+const companionTipTone = ref('bad')
 let companionLineTimer = null
-let wrongTipTimer = null
+let companionTipTimer = null
 // 每次进关只开场一次，剧情引子关闭后再触发
 let companionOpened = false
 
@@ -439,7 +447,7 @@ const openCompanionLine = () => {
   if (examStyle.value) return
   if (companionOpened || !questions.value.length) return
   companionOpened = true
-  showCompanionLine(companionLineFor('start').text, 1500)
+  showCompanionLine(companionLineFor('start').text, 3200)
 }
 
 // 剧情引子/加载结束后各触发一次；已触发过则忽略
@@ -447,22 +455,24 @@ watch([loading, showStoryOpen, () => questions.value.length], () => {
   if (!loading.value && !showStoryOpen.value && questions.value.length > 0) openCompanionLine()
 })
 
-const clearWrongTip = () => {
-  if (wrongTipTimer) clearTimeout(wrongTipTimer)
-  wrongTipTimer = null
-  wrongTipText.value = ''
+const clearCompanionTip = () => {
+  if (companionTipTimer) clearTimeout(companionTipTimer)
+  companionTipTimer = null
+  companionTip.value = ''
 }
 
-const showWrongTip = () => {
-  if (wrongTipTimer) clearTimeout(wrongTipTimer)
-  wrongTipText.value = companionLineFor('wrong', currentIndex.value).text
-  wrongTipTimer = setTimeout(() => {
-    wrongTipText.value = ''
-    wrongTipTimer = null
-  }, 1200)
+const showCompanionTip = (text, tone = 'bad', duration = 2600) => {
+  if (!text) return
+  if (companionTipTimer) clearTimeout(companionTipTimer)
+  companionTipTone.value = tone
+  companionTip.value = text
+  companionTipTimer = setTimeout(() => {
+    companionTip.value = ''
+    companionTipTimer = null
+  }, duration)
 }
 
-// 答题后统一反馈：答对按连对档位升级表现，答错低头 + 解析区上方短提示
+// 答题后统一反馈：答对按连对档位升级表现，答错低头 + 反馈区上方台词
 const afterAnswerFeedback = () => {
   clearStuck()
   if (isCorrect.value) {
@@ -473,13 +483,13 @@ const afterAnswerFeedback = () => {
     else if (c >= 10) type = 'combo10'
     else if (c >= 5 && c % 5 === 0) type = 'combo5'
     if (mascotRef.value) mascotRef.value.react(type)
-    // 连对里程碑补一句伙伴台词，与全屏里程碑并存
+    // 连对里程碑：台词贴在反馈区，和视线同屏，不留在会被滚出屏幕的进度行
     if (c === 5 || c === 10 || c === 20) {
-      showCompanionLine(companionLineFor('combo', currentIndex.value).text, 1800)
+      showCompanionTip(companionLineFor('combo', currentIndex.value).text, 'ok', 2600)
     }
   } else {
     if (mascotRef.value) mascotRef.value.react('wrong')
-    showWrongTip()
+    showCompanionTip(companionLineFor('wrong', currentIndex.value).text, 'bad', 2600)
   }
 }
 
@@ -500,7 +510,7 @@ const armStuck = () => {
     stuckTimer = null
     if (showResult.value) return
     if (mascotRef.value) mascotRef.value.react('stuck')
-    showCompanionLine(companionLineFor('stuck', currentIndex.value).text, 1800)
+    showCompanionLine(companionLineFor('stuck', currentIndex.value).text, 3000)
   }, STUCK_MS)
 }
 
@@ -508,13 +518,6 @@ watch([loading, showResult, currentIndex, () => questions.value.length], () => {
   if (loading.value || showResult.value || !questions.value.length) clearStuck()
   else armStuck()
 })
-
-const comboLevels = [
-  { min: 5, text: '太棒了!', emoji: '🔥', class: 'combo-fire' },
-  { min: 10, text: '不可思议!', emoji: '⚡', class: 'combo-lightning' },
-  { min: 15, text: '神级连击!', emoji: '👑', class: 'combo-crown' },
-  { min: 20, text: '传说!', emoji: '🌟', class: 'combo-legend' }
-]
 
 const gameTitle = computed(() => {
   const total = questions.value.length
@@ -703,15 +706,6 @@ const checkAnswer = () => {
     scoreGain.value = calculateScore(combo.value, question.difficulty)
     showScoreFloat.value = true
     setTimeout(() => { showScoreFloat.value = false }, ANIMATION_DURATION.SCORE_FLOAT)
-
-    // 检查连击里程碑
-    const milestone = comboLevels.find(l => combo.value === l.min)
-    if (milestone) {
-      milestoneText.value = milestone.text
-      milestoneEmoji.value = milestone.emoji
-      showComboMilestone.value = true
-      setTimeout(() => { showComboMilestone.value = false }, ANIMATION_DURATION.COMBO_MILESTONE)
-    }
   } else {
     combo.value = 0
   }
@@ -754,15 +748,6 @@ const checkFillAnswer = () => {
     scoreGain.value = BASE_POINTS + comboBonus
     showScoreFloat.value = true
     setTimeout(() => { showScoreFloat.value = false }, ANIMATION_DURATION.SCORE_FLOAT)
-
-    // 检查连击里程碑
-    const milestone = comboLevels.find(l => combo.value === l.min)
-    if (milestone) {
-      milestoneText.value = milestone.text
-      milestoneEmoji.value = milestone.emoji
-      showComboMilestone.value = true
-      setTimeout(() => { showComboMilestone.value = false }, ANIMATION_DURATION.COMBO_MILESTONE)
-    }
   } else {
     combo.value = 0
   }
@@ -1042,7 +1027,7 @@ const nextQuestion = () => {
   // 连点保护：结算跳转前同样生效，避免重复计星/重复跳页
   if (actionInFlight.value) return
   actionInFlight.value = true
-  clearWrongTip()
+  clearCompanionTip()
   clearStuck()
   if (isLastQuestion.value) {
     // 复习：不跳结算页、不发奖励，页内给极短结算
@@ -1614,7 +1599,7 @@ onMounted(async () => {
     }
     startExamCountdown()
   } else if (mode === 'wrong') {
-    questions.value = store.getWrongReplayQuestions(ch, WRONG_RETRY_LIMIT)
+    questions.value = store.getWrongReplayQuestions(ch, WRONG_RETRY_LIMIT, { subject: subject.value, volume: volume.value })
     if (questions.value.length === 0) {
       uni.showToast({ title: '暂无错题记录', icon: 'none' })
       setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
@@ -1760,6 +1745,7 @@ onMounted(async () => {
       const wrongIds = new Set((store.wrongQuestions || []).map(q => q.id))
       bossInjectCount.value = questions.value.filter(q => wrongIds.has(q.id)).length
     }
+    armBossTip()
     if (questions.value.length === 0) {
       loading.value = false
       return
@@ -1853,7 +1839,8 @@ onMounted(async () => {
 onUnmounted(() => {
   if (timerInterval.value) clearInterval(timerInterval.value)
   if (companionLineTimer) clearTimeout(companionLineTimer)
-  if (wrongTipTimer) clearTimeout(wrongTipTimer)
+  if (companionTipTimer) clearTimeout(companionTipTimer)
+  if (bossTipTimer) clearTimeout(bossTipTimer)
   clearStuck()
   if (typeof document !== 'undefined') {
     document.removeEventListener('visibilitychange', handleVisibilityChange)
@@ -1920,8 +1907,22 @@ onUnload(() => {
 /* 进度条 */
 .progress-section {
   position: relative;
-  padding: $sp-16; background: $c-white;
+  padding: $sp-16; background: $c-surface;
   display: flex; align-items: center; gap: $sp-12;
+}
+/* 伙伴坞：固定在导航条右侧（44px 带内居中），滚动时不消失，全程穿透点击 */
+.companion-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(4px + env(safe-area-inset-top, 0px));
+  height: 40px;
+  padding-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 101;
 }
 .progress-bar {
   flex: 1; height: 8px; background: $c-gray-200;
@@ -1933,6 +1934,17 @@ onUnload(() => {
   border-radius: $r-6; transition: width $motion-slow ease;
 }
 .progress-text { font-size: $fs-14; color: $c-gray-500; min-width: 50px; text-align: right; }
+/* 连击小标记：留在进度行内，不新增纵向高度 */
+.combo-pill {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: $r-12;
+  background: $c-warning-bg;
+  color: $c-warning-text;
+  font-size: $fs-12;
+  font-weight: bold;
+  white-space: nowrap;
+}
 /* 小卷手动交卷：44px 高可点区，位于进度行右侧 */
 .exam-submit {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1940,55 +1952,63 @@ onUnload(() => {
   font-size: $fs-14; font-weight: 600; color: $c-brand;
 }
 
-/* 伙伴开场台词：绝对定位覆盖，不挤动答题区，穿透点击。
-   底边停在题型徽标上方，避免压住「选择/判断/难度」一行 */
+/* 伙伴台词：挂在挂件左侧、与挂件同一行（导航带内），只临时盖住标题，不压题干和选项 */
 .companion-line {
   position: absolute;
-  left: $sp-16;
-  right: $sp-16;
-  top: calc(100% - 18px);
+  right: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 230px;
   padding: 6px 10px;
-  background: rgba(24, 24, 30, 0.9);
+  background: rgba(24, 24, 30, 0.94);
   color: $c-white;
-  font-size: $fs-12;
-  line-height: 1.5;
+  font-size: $fs-14;
+  line-height: 1.4;
+  font-weight: 600;
   border-radius: $r-8;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   pointer-events: none;
-  z-index: 6;
+  z-index: 7;
+  animation: companion-line-in 200ms ease-out;
 }
-/* 答错反馈：解析区上方 */
-.companion-wrong-tip {
+.companion-line::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  margin-top: -5px;
+  border: 5px solid transparent;
+  border-left-color: rgba(24, 24, 30, 0.94);
+}
+@keyframes companion-line-in {
+  from { opacity: 0; transform: translateY(-50%) scale(0.94); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+/* 伙伴台词（答对/答错共用）：贴在反馈区上方，随视线走，不压选项和题干 */
+.companion-tip {
   margin-top: $sp-8;
-  padding: 6px 10px;
+  padding: 10px 12px;
+  font-size: $fs-16;
+  font-weight: 600;
+  line-height: 1.45;
+  border-radius: $r-8;
+  border-left: 4px solid transparent;
+  animation: companion-tip-in 200ms ease-out;
+}
+.companion-tip.tone-bad {
   background: $c-error-bg;
   color: $c-error-text;
-  font-size: $fs-12;
-  line-height: 1.5;
-  border-radius: $r-8;
+  border-left-color: $c-error-text;
 }
-
-/* 连击里程碑：顶部横条，pointer-events 穿透，层级低于底部操作区 */
-.combo-milestone {
-  position: fixed;
-  top: calc(var(--status-bar-height, 0px) + 52px);
-  left: $sp-20; right: $sp-20;
-  display: flex; align-items: center; justify-content: center;
-  padding: 10px 16px;
-  border-radius: $r-12;
-  background: rgba(24, 24, 30, 0.9);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  pointer-events: none;
-  z-index: 850;
-  animation: milestone-drop 200ms ease-out;
+.companion-tip.tone-ok {
+  background: $c-success-bg;
+  color: $c-success-text;
+  border-left-color: $c-success-text;
 }
-.milestone-content { display: flex; align-items: center; gap: $sp-8; color: $c-white; animation: milestone-bounce 0.5s ease; }
-.milestone-emoji { font-size: 24px; line-height: 1; animation: emoji-spin 0.6s ease; }
-.milestone-text { font-size: $fs-16; font-weight: bold; }
-.milestone-combo { font-size: $fs-14; color: $c-warning; }
-
-@keyframes milestone-drop { 0% { transform: translateY(-12px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-@keyframes milestone-bounce { 0% { transform: scale(0.8); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
-@keyframes emoji-spin { 0% { transform: rotate(-90deg) scale(0.6); } 100% { transform: rotate(0) scale(1); } }
+@keyframes companion-tip-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* 得分飘字 */
 .score-float {
@@ -2021,9 +2041,9 @@ onUnload(() => {
 /* 图版框：用 box-shadow 画三重边，不占布局，避免与内联宽高打架 */
 .question-image {
   width: 100%; max-width: 720px; margin: 0 auto; display: block;
-  border-radius: 10px; background: #fffdf8;
+  border-radius: 10px; background: var(--c-paper-0);
   box-shadow:
-    0 0 0 3px #e6dcc9,
+    0 0 0 3px var(--c-paper-3),
     0 0 0 4px rgba(35, 34, 31, 0.22),
     0 6px 18px rgba(35, 34, 31, 0.12);
 }
@@ -2051,8 +2071,8 @@ onUnload(() => {
 .options { display: flex; flex-direction: column; gap: $sp-12; }
 .option-item {
   display: flex; align-items: center; padding: $sp-16;
-  background: $c-white; border-radius: $r-12;
-  border: 1px solid $c-gray-200;
+  background: $c-surface; border-radius: $r-12;
+  border: 1px solid $c-line;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
 .option-item.selected { border-color: $c-brand; background: $c-brand-soft; }
@@ -2123,8 +2143,8 @@ onUnload(() => {
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   gap: $sp-12; padding: $sp-32 $sp-16;
-  background: $c-white; border-radius: $r-12;
-  border: 1px solid $c-gray-200; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
+  background: $c-surface; border-radius: $r-12;
+  border: 1px solid $c-line; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
 .judge-option.selected { border-color: $c-brand; background: $c-brand-soft; }
@@ -2145,9 +2165,9 @@ onUnload(() => {
 .fill-input {
   height: 56px;
   padding: 0 $sp-16;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $r-12;
-  border: 2px solid $c-gray-200;
+  border: 2px solid $c-line;
   font-size: $fs-16;
   color: $c-gray-900;
 }
@@ -2187,7 +2207,7 @@ onUnload(() => {
 .result-text.correct { color: $c-success-text; }
 .result-text.wrong { color: $c-error-text; }
 .correct-answer { font-size: $fs-16; color: $c-success-text; margin-bottom: $sp-12; font-weight: bold; }
-.explanation { background: $c-white; padding: $sp-16; border-radius: $r-12; text-align: left; margin-bottom: $sp-8; }
+.explanation { background: $c-surface; padding: $sp-16; border-radius: $r-12; text-align: left; margin-bottom: $sp-8; }
 .explanation-title { font-weight: bold; color: $c-brand; margin-bottom: $sp-8; font-size: $fs-16; display: block; }
 .explanation-content { color: $c-gray-600; line-height: 1.6; font-size: $fs-16; display: block; }
 
@@ -2214,14 +2234,14 @@ onUnload(() => {
   width: 100%;
   max-height: 68vh;
   display: flex; flex-direction: column;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $r-20 $r-20 0 0;
   padding-bottom: env(safe-area-inset-bottom);
 }
 .card-sheet-head {
   position: relative;
   padding: $sp-20 $sp-20 $sp-12;
-  border-bottom: 1px solid $c-gray-200;
+  border-bottom: 1px solid $c-line;
 }
 .card-sheet-title { display: block; font-size: $fs-18; font-weight: bold; color: $c-gray-900; padding-right: 32px; }
 .card-sheet-period { display: block; margin-top: $sp-4; font-size: $fs-12; color: $c-gray-500; }
@@ -2244,7 +2264,7 @@ onUnload(() => {
 .card-sheet-point-detail { display: block; margin-top: $sp-4; font-size: $fs-12; color: $c-gray-600; line-height: 1.5; }
 .card-sheet-pits { display: flex; flex-direction: column; gap: $sp-8; }
 .card-sheet-pit { padding: $sp-12; background: $c-gray-50; border-radius: $r-12; border-left: 3px solid transparent; }
-.card-sheet-pit.is-current { border-left-color: $c-warning; background: #FFFBEB; }
+.card-sheet-pit.is-current { border-left-color: $c-warning; background: $c-warning-bg; }
 .card-sheet-pit-q { display: block; font-size: $fs-12; color: $c-gray-900; line-height: 1.5; }
 .card-sheet-pit-a { display: block; margin-top: $sp-4; font-size: $fs-12; color: $c-success-text; }
 .card-sheet-tip { display: block; font-size: $fs-12; color: $c-gray-600; line-height: 1.6; }
@@ -2256,14 +2276,14 @@ onUnload(() => {
 .card-sheet-actions {
   display: flex; gap: $sp-12;
   padding: $sp-12 $sp-20 $sp-16;
-  border-top: 1px solid $c-gray-200;
+  border-top: 1px solid $c-line;
 }
 .card-sheet-btn {
   flex: 1; height: 44px; line-height: 44px;
   background: $c-brand; color: $c-white;
   border-radius: $r-12; font-size: $fs-14; font-weight: bold; border: none;
 }
-.card-sheet-btn.ghost { background: $c-white; color: $c-brand; border: 1px solid $c-brand; }
+.card-sheet-btn.ghost { background: $c-surface; color: $c-brand; border: 1px solid $c-brand; }
 
 /* ===== 复习极短结算（页内，不跳第二个结算页） ===== */
 .review-summary-mask {
@@ -2275,7 +2295,7 @@ onUnload(() => {
 }
 .review-summary {
   width: 100%; max-width: 320px;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $r-20;
   padding: $sp-24;
   display: flex; flex-direction: column; align-items: center;
@@ -2293,8 +2313,8 @@ onUnload(() => {
   margin: $sp-8 0 0;
   height: 44px;
   display: flex; align-items: center; justify-content: center;
-  background: $c-white;
-  border: 1px solid $c-gray-200;
+  background: $c-surface;
+  border: 1px solid $c-line;
   border-radius: $r-8;
 }
 .report-error-text { font-size: $fs-14; color: $c-gray-500; }
@@ -2309,8 +2329,8 @@ onUnload(() => {
 
 .answer-footer {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
-  background: $c-white;
-  border-top: 1px solid $c-gray-200;
+  background: $c-surface;
+  border-top: 1px solid $c-line;
   padding: $sp-12 $sp-20 calc(12px + env(safe-area-inset-bottom));
   box-shadow: $shadow-1;
 }
@@ -2324,7 +2344,7 @@ onUnload(() => {
 }
 .story-card {
   width: 100%; max-width: 480px;
-  background: $c-white; border-radius: $r-20;
+  background: $c-surface; border-radius: $r-20;
   padding: $sp-24 $sp-20;
   box-shadow: $shadow-2;
   display: flex; flex-direction: column; gap: $sp-12;
@@ -2347,7 +2367,7 @@ onUnload(() => {
 .story-skip-btn { font-size: $fs-14; color: $c-gray-500; padding: $sp-8 $sp-12; }
 
 /* 限时倒计时 */
-.timer-section { padding: $sp-8 $sp-16; background: $c-white; }
+.timer-section { padding: $sp-8 $sp-16; background: $c-surface; }
 .timer-bar { height: 6px; background: $c-gray-200; border-radius: $r-6; overflow: hidden; margin-bottom: $sp-4; }
 .timer-fill { height: 100%; background: $c-brand; border-radius: $r-6; transition: width 1s linear; }
 .timer-bar.warning .timer-fill { background: $c-warning; }
@@ -2364,14 +2384,14 @@ onUnload(() => {
 .boss-tip {
   margin: 8px 16px 0;
   padding: 8px 12px;
-  border-left: 3px solid #f39c12;
+  border-left: 3px solid $c-warning;
   border-radius: 6px;
   background: rgba(243, 156, 18, 0.12);
 }
 
 .boss-tip-text {
   font-size: 12px;
-  color: #b9770e;
+  color: $c-warning-text;
 }
 
 /* 系统开启减少动效：判定反馈与连击横条直接呈现最终状态 */
@@ -2381,16 +2401,9 @@ onUnload(() => {
   .judge-option.correct,
   .judge-option.wrong,
   .option-icon,
-  .judge-state,
-  .combo-milestone,
-  .milestone-content,
-  .milestone-emoji {
+  .judge-state {
     animation: none !important;
     transition-duration: 0.01ms !important;
-  }
-  .combo-milestone {
-    transform: none !important;
-    opacity: 1 !important;
   }
 }
 

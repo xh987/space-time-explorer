@@ -17,6 +17,8 @@ import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
 import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
 import { normalizeReviewQueue, applyReviewAnswer, applyRetryAnswer } from '../utils/reviewQueue'
 import { parseQuestionLesson } from '../utils/masteryHeat'
+import { getCardPool } from '../utils/companion'
+import { questionBelongsToCard } from '../utils/cardContent'
 
 const MAX_EXAM_HISTORY = 200
 
@@ -868,9 +870,17 @@ export const useGameStore = defineStore('game', {
     },
 
     // 按课次分组抽取错题，供独立重练；同一课次连续排列，单次最多 limit 题
-    getWrongReplayQuestions(chapterTag = '', limit = WRONG_RETRY_LIMIT) {
+    // scope 传 { subject, volume } 时按「学科 + 册 + 课」取题，和卡面归属判定同一口径；
+    // 只按「第N课」标签取会把同课号的其他学科题一起带进来
+    getWrongReplayQuestions(chapterTag = '', limit = WRONG_RETRY_LIMIT, scope = {}) {
+      const cards = chapterTag
+        ? getCardPool().filter(c =>
+            (!scope.subject || c.subject === scope.subject) &&
+            (!scope.volume || c.volume === scope.volume) &&
+            buildChapterTag(c.chapter, c.subject) === chapterTag)
+        : []
       const filtered = this.wrongQuestions.filter(q =>
-        q && q.id && (!chapterTag || (q.tags || []).includes(chapterTag))
+        q && q.id && (!chapterTag || cards.some(c => questionBelongsToCard(c, q)))
       )
       const groups = new Map()
       const order = []

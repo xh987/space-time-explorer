@@ -1,10 +1,10 @@
 <template>
   <view class="page">
     <view class="sum">已可离线 {{ offlineCount }} 册 · 占用 {{ usedText }}</view>
-    <view class="tip">已可离线的册断网也能刷题；保存只占本机空间，可随时删除。</view>
+    <view class="tip">已可离线的册断网也能刷题；知识卡按学科保存，同科册共用一份，删完该科的册才释放。保存只占本机空间，可随时删除。</view>
 
     <view v-for="group in groups" :key="group.id" class="group">
-      <text class="group-name">{{ group.name }}</text>
+      <text class="group-name">{{ group.name }}<text v-if="group.cardBytes" class="row-meta"> · 知识卡 {{ group.cardText }}</text></text>
       <view v-for="row in group.rows" :key="row.id" class="row">
         <view class="row-main">
           <text class="row-name">{{ row.name }}</text>
@@ -32,9 +32,18 @@ const SUBJECTS = [
   { id: 'chemistry', name: '化学' }
 ]
 const GRADE = { 7: '七', 8: '八', 9: '九' }
+// 知识卡分片按学科存放，与 utils/cardContent.js 的 SHARD_FILES 保持一致
+const CARD_SHARDS = {
+  history: ['history.json', 'history-grade9.json'],
+  geography: ['geography.json'],
+  morality: ['politics.json'],
+  biology: ['biology.json'],
+  chemistry: ['chemistry.json']
+}
 
 const manifest = ref(null)
 const cached = ref({})
+const cardState = ref({})
 const busy = ref({})
 
 const volumeName = (v) => {
@@ -43,6 +52,7 @@ const volumeName = (v) => {
 }
 
 const bookUrl = (f) => new URL('static/quiz/' + f, location.href).href
+const cardUrl = (f) => new URL('static/cards/' + f, location.href).href
 
 const sizeText = (bytes) => {
   if (!bytes) return '—'
@@ -67,10 +77,19 @@ const rowsOf = (subject) => getSubjectVolumes(subject).map((entry) => {
   }
 })
 
-const groups = computed(() => SUBJECTS.map((s) => ({ id: s.id, name: s.name, rows: rowsOf(s.id) })))
+const groups = computed(() => SUBJECTS.map((s) => {
+  const rows = rowsOf(s.id)
+  const card = cardState.value[s.id] || { bytes: 0, ready: false }
+  // 知识卡按学科只计一次：该学科还有已可离线的册，才把这份卡算进占用
+  const cardBytes = rows.some((r) => r.offline) ? card.bytes : 0
+  return { id: s.id, name: s.name, rows, cardBytes, cardText: sizeText(card.bytes) }
+}))
 const offlineCount = computed(() => groups.value.reduce((n, g) => n + g.rows.filter((r) => r.offline).length, 0))
 const usedText = computed(() => {
-  const sum = groups.value.reduce((n, g) => n + g.rows.filter((r) => r.offline).reduce((m, r) => m + r.bytes, 0), 0)
+  const sum = groups.value.reduce((n, g) => {
+    const quiz = g.rows.filter((r) => r.offline).reduce((m, r) => m + r.bytes, 0)
+    return n + quiz + g.cardBytes
+  }, 0)
   return sizeText(sum)
 })
 
@@ -82,12 +101,63 @@ async function swCache() {
   return keys.length ? caches.open(keys[0]) : null
 }
 
-async function isCached(f) {
+async function isCachedUrl(url) {
   try {
-    return !!(await caches.match(bookUrl(f)))
+    return !!(await caches.match(url))
   } catch (e) {
     return false
   }
+}
+
+const isCached = (f) => isCachedUrl(bookUrl(f))
+
+// 读缓存里真实占用的字节数，同时给出还缺哪些分片
+async function measureUrls(cache, urls) {
+  let bytes = 0
+  const missing = []
+  for (const url of urls) {
+    let hit = null
+    try {
+      hit = cache ? await cache.match(url) : await caches.match(url)
+    } catch (e) {
+      hit = null
+    }
+    if (!hit) {
+      missing.push(url)
+      continue
+    }
+    try {
+      bytes += (await hit.clone().arrayBuffer()).byteLength
+    } catch (e) {
+      /* 单个读不到大小按 0 计，不影响「是否齐全」判断 */
+    }
+  }
+  return { bytes, missing }
+}
+
+// 学科知识卡分片状态：该学科有已可离线的册时，缺的分片静默补齐，保证断网打开卡不是空态
+async function refreshCards(cache, quizCached) {
+  const next = {}
+  for (const s of SUBJECTS) {
+    const files = CARD_SHARDS[s.id] || []
+    const urls = files.map(cardUrl)
+    let measured = await measureUrls(cache, urls)
+    const hasOfflineVolume = getSubjectVolumes(s.id).some((entry) => quizCached[entry.id])
+    if (hasOfflineVolume && measured.missing.length && cache && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+      for (const url of measured.missing) {
+        try {
+          const res = await fetch(url, { cache: 'reload' })
+          if (!res || !res.ok) continue
+          if (!(await cache.match(url))) await cache.put(new Request(url), res.clone())
+        } catch (e) {
+          /* 单个分片失败不影响其它学科 */
+        }
+      }
+      measured = await measureUrls(cache, urls)
+    }
+    next[s.id] = { bytes: measured.bytes, ready: files.length > 0 && measured.missing.length === 0 }
+  }
+  cardState.value = next
 }
 
 async function refresh() {
@@ -105,6 +175,7 @@ async function refresh() {
     }
   }
   cached.value = next
+  await refreshCards(await swCache(), next)
 }
 
 onMounted(refresh)
@@ -119,27 +190,31 @@ async function save(row) {
     return
   }
   const existed = []
-  for (const f of row.files) existed.push(await isCached(f))
+  // 本册题库 + 本学科知识卡分片；同学科卡已齐全时不再重复下载
+  const cardReady = (cardState.value[row.subject] || {}).ready
+  const targets = row.files.map(bookUrl).concat(cardReady ? [] : (CARD_SHARDS[row.subject] || []).map(cardUrl))
+  for (const url of targets) existed.push(await isCachedUrl(url))
+  const pending = targets.filter((url, i) => !existed[i])
   try {
     const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null
     if (est && est.quota && (est.usage || 0) + row.bytes > est.quota * 0.98) {
       throw { code: 'quota' }
     }
-    for (const f of row.files) {
-      const res = await fetch(bookUrl(f), { cache: 'reload' })
+    for (const url of pending) {
+      const res = await fetch(url, { cache: 'reload' })
       if (!res || !res.ok) throw { code: 'net' }
       // SW 接管时已经落盘；未接管（或配额失败）时由页面补写
-      if (!(await isCached(f))) await cache.put(new Request(bookUrl(f)), res.clone())
+      if (!(await isCachedUrl(url))) await cache.put(new Request(url), res.clone())
     }
-    if (!(await isCached(row.files[0]))) throw { code: 'verify' }
+    if (!(await isCachedUrl(bookUrl(row.files[0])))) throw { code: 'verify' }
     cached.value = { ...cached.value, [row.id]: true }
+    await refreshCards(cache, cached.value)
     toast('已保存，断网也能刷这册')
   } catch (e) {
     // 只回滚本次新写入的文件，已有缓存一律不动
-    for (let i = 0; i < row.files.length; i++) {
-      if (existed[i]) continue
+    for (const url of pending) {
       try {
-        await cache.delete(bookUrl(row.files[i]))
+        await cache.delete(url)
       } catch (x) {
         /* 忽略 */
       }
@@ -157,8 +232,14 @@ async function remove(row) {
     const cache = await swCache()
     if (cache) {
       for (const f of row.files) await cache.delete(bookUrl(f))
+      // 知识卡按学科共用：该学科没有别的已可离线的册，才一并释放，避免留下孤儿分片
+      const stillOffline = getSubjectVolumes(row.subject).some((entry) => entry.id !== row.id && cached.value[entry.id])
+      if (!stillOffline) {
+        for (const f of (CARD_SHARDS[row.subject] || [])) await cache.delete(cardUrl(f))
+      }
     }
     cached.value = { ...cached.value, [row.id]: false }
+    await refreshCards(cache, cached.value)
     toast('已删除本机副本')
   } catch (e) {
     toast('删除失败，请重试')
@@ -172,36 +253,36 @@ async function remove(row) {
 .page {
   min-height: 100vh;
   padding: 24rpx;
-  background: #f5f6fa;
+  background: var(--c-page);
 }
 .sum {
   font-size: 30rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--c-ink);
 }
 .tip {
   margin-top: 10rpx;
   font-size: 22rpx;
   line-height: 1.5;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 .group {
   margin-top: 28rpx;
   padding: 20rpx 24rpx 8rpx;
-  background: #ffffff;
+  background: var(--c-surface);
   border-radius: 20rpx;
 }
 .group-name {
   font-size: 24rpx;
   font-weight: 600;
-  color: #374151;
+  color: var(--c-ink-2);
 }
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 20rpx 0;
-  border-bottom: 1rpx solid #f3f4f6;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .row-main {
   display: flex;
@@ -209,26 +290,26 @@ async function remove(row) {
 }
 .row-name {
   font-size: 26rpx;
-  color: #1f2937;
+  color: var(--c-ink);
 }
 .row-meta {
   margin-top: 4rpx;
   font-size: 20rpx;
-  color: #6b7280;
+  color: var(--c-ink-3);
 }
 .action {
   padding: 8rpx 20rpx;
   font-size: 22rpx;
-  color: #5a67d8;
-  background: #eef2ff;
+  color: var(--c-brand);
+  background: var(--c-brand-soft);
   border-radius: 20rpx;
 }
 .action.primary {
   color: #ffffff;
-  background: #1e3a8a;
+  background: var(--c-brand);
 }
 .tag {
   font-size: 22rpx;
-  color: #9ca3af;
+  color: var(--c-ink-4);
 }
 </style>

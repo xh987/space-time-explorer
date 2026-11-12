@@ -25,11 +25,11 @@ const props = defineProps({
   },
   bgColor: {
     type: String,
-    default: 'white'
+    default: 'var(--c-surface)'
   },
   textColor: {
     type: String,
-    default: '#1F2937'
+    default: 'var(--c-ink)'
   },
   boxShadow: {
     type: Boolean,

@@ -556,7 +556,7 @@ onUnmounted(clearTimer)
 
 .sprint-question {
   margin-top: $spr-24;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-16;
   padding: $spr-32 $spr-24;
   box-shadow: $shadow-1;
@@ -568,8 +568,8 @@ onUnmounted(clearTimer)
 .sprint-option {
   display: flex;
   align-items: center;
-  background: $c-white;
-  border: 2rpx solid $c-gray-200;
+  background: $c-surface;
+  border: 2rpx solid $c-line;
   border-radius: $rr-16;
   padding: $spr-24 $spr-16;
   margin-bottom: $spr-16;
@@ -619,7 +619,7 @@ onUnmounted(clearTimer)
 }
 .sprint-ready-card {
   width: 100%;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-24;
   padding: $spr-40 $spr-24;
   box-shadow: $shadow-1;
@@ -679,7 +679,7 @@ onUnmounted(clearTimer)
 .sprint-result-card {
   position: relative;
   width: 100%;
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-24;
   padding: $spr-40 $spr-24;
   box-shadow: $shadow-1;
@@ -734,7 +734,7 @@ onUnmounted(clearTimer)
 .sprint-best-row {
   margin-top: $spr-24;
   padding-top: $spr-24;
-  border-top: 1rpx dashed $c-gray-200;
+  border-top: 1rpx dashed $c-line;
   text-align: center;
 }
 .sprint-best-title {
@@ -762,7 +762,7 @@ onUnmounted(clearTimer)
 }
 .sprint-btn:active { background: $c-brand-pressed; }
 .sprint-btn.ghost {
-  background: $c-white;
+  background: $c-surface;
   border: 2rpx solid $c-brand;
 }
 .sprint-btn-text { font-size: $fsr-28; color: $c-white; font-weight: bold; }

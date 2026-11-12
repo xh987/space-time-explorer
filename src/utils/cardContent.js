@@ -130,13 +130,46 @@ export function loadCardContent(subject) {
   return task
 }
 
-// 题目 id 前缀：历史 7-8 年级 ls-、9 年级 wh-，其余按学科
-const SUBJECT_PREFIX = { morality: 'md-', geography: 'geo-', biology: 'bio-', chemistry: 'chem-' }
-const VOLUME_CODE = { upper: '7a', lower: '7b', grade8a: '8a', grade8b: '8b', grade9a: '9a', grade9b: '9b' }
+// 题号前缀 → 学科；历史九上/九下新旧题号混用 ls- 与 wh-，都归历史
+const SUBJECT_OF_PREFIX = { ls: 'history', wh: 'history', md: 'morality', geo: 'geography', bio: 'biology', chem: 'chemistry' }
+// 题号第二段（册代码）→ 图鉴册 key
+const VOLUME_OF_CODE = { '7a': 'upper', '7b': 'lower', '8a': 'grade8a', '8b': 'grade8b', '9a': 'grade9a', '9b': 'grade9b' }
 
-export function questionPrefix(card) {
-  if (card.subject === 'history') return (card.volume === 'grade9a' || card.volume === 'grade9b' ? 'wh-' : 'ls-') + (VOLUME_CODE[card.volume] || '')
-  return (SUBJECT_PREFIX[card.subject] || '') + (VOLUME_CODE[card.volume] || '')
+// 标签里的课号：兼容「第1课」「第14节」
+function chapterFromTags(tags) {
+  if (!Array.isArray(tags)) return 0
+  for (let i = 0; i < tags.length; i++) {
+    const m = /^第(\d+)(?:课|节)/.exec(String(tags[i] || ''))
+    if (m) return Number(m[1])
+  }
+  return 0
+}
+
+/**
+ * 题 → 归属（学科 / 册 / 课）。课号优先取 id 第三段，旧题号第三段不是数字时回退标签。
+ * 归属无法判定返回 null，调用方一律按不匹配处理，宁可少算也不跨学科串题。
+ */
+function questionScope(question) {
+  const parts = String((question && question.id) || '').split('-')
+  const subject = SUBJECT_OF_PREFIX[parts[0]] || ''
+  if (!subject) return null
+  const chapter = /^\d+$/.test(parts[2] || '') ? Number(parts[2]) : chapterFromTags(question.tags)
+  if (!chapter) return null
+  return { subject, volume: VOLUME_OF_CODE[parts[1]] || '', chapter }
+}
+
+/**
+ * 题是否属于本卡：学科必须相同，课号必须相同；册能判出时也必须相同。
+ * 课号在同一学科内唯一（历史 1-123、地理 1-74…），册判不出时按课号归属。
+ */
+export function questionBelongsToCard(card, question) {
+  if (!card) return false
+  const scope = questionScope(question)
+  if (!scope) return false
+  if (scope.subject !== card.subject) return false
+  if (scope.chapter !== Number(card.chapter)) return false
+  if (scope.volume && card.volume && scope.volume !== card.volume) return false
+  return true
 }
 
 function chapterTagOf(card) {
@@ -385,15 +418,9 @@ export function hasCardMore(card, content) {
   )
 }
 
-/** 本课错题（未掌握的题），按题目里带的课次标签或 id 前缀归属 */
+/** 本课错题（未掌握的题）：必须同学科、同册、同课，单靠「第N课」标签会串学科 */
 export function getChapterWrongQuestions(card, wrongQuestions) {
-  const tag = chapterTagOf(card)
-  const prefix = `${questionPrefix(card)}-${card.chapter}-`
-  return (Array.isArray(wrongQuestions) ? wrongQuestions : []).filter((q) => {
-    if (!q) return false
-    if (Array.isArray(q.tags) && q.tags.indexOf(tag) !== -1) return true
-    return typeof q.id === 'string' && q.id.indexOf(prefix) === 0
-  })
+  return (Array.isArray(wrongQuestions) ? wrongQuestions : []).filter((q) => questionBelongsToCard(card, q))
 }
 
 function filePitfallsOf(item) {
@@ -502,11 +529,11 @@ export function getMastery(card, { views, wrongCount, questionStats, total, tag 
   if (!card.unlock.done) return { key: 'locked', text: '未解锁' }
   const review = card.unlock.done && views > 0
   if (!review) return { key: 'new', text: '未复习' }
-  const prefix = `${questionPrefix(card)}-${card.chapter}-`
   let correctOnce = 0
   const stats = questionStats || {}
   Object.keys(stats).forEach((id) => {
-    if (id.indexOf(prefix) === 0 && stats[id] && stats[id].correct > 0) correctOnce++
+    if (!questionBelongsToCard(card, { id })) return
+    if (stats[id] && stats[id].correct > 0) correctOnce++
   })
   const covered = total > 0 ? correctOnce >= total : false
   if (covered && wrongCount === 0) return { key: 'mastered', text: '已掌握' }

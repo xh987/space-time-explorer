@@ -1,0 +1,231 @@
+/* 主题层：唯一输出 CSS 变量与全局基础规则的地方。
+   tokens.scss 里的 $c-* 已全部指向 var(--c-*)，所以组件不用各自写深色值。
+   档位：html[data-theme="light" | "dark"]，由 utils/theme.js 在启动与切换时写入。 */
+
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+
+  /* 品牌 */
+  --c-brand: #5a67d8;
+  --c-brand-pressed: #4c51bf;
+  --c-brand-light: #667eea;
+  --c-brand-deep: #764ba2;
+  --c-brand-soft: #f0f3ff;
+
+  /* 背景 */
+  --c-bg: #f5f5f5;
+  --c-bg-warm: #f5f2ee;
+  --c-track-warm: #f0e6d6;
+
+  /* 中性 */
+  --c-gray-50: #f9fafb;
+  --c-gray-100: #f3f4f6;
+  --c-gray-200: #e5e7eb;
+  --c-gray-300: #d1d5db;
+  --c-gray-400: #9ca3af;
+  --c-gray-500: #6b7280;
+  --c-gray-600: #4b5563;
+  --c-gray-900: #1f2937;
+
+  /* 成功 / 警示 / 错误 */
+  --c-success: #10b981;
+  --c-success-text: #047857;
+  --c-success-bg: #ecfdf5;
+  --c-warning: #f59e0b;
+  --c-warning-text: #b45309;
+  --c-warning-bg: #fef3c7;
+  --c-error: #ef4444;
+  --c-error-text: #b91c1c;
+  --c-error-bg: #fef2f2;
+  --c-boss: #7c3aed;
+  --c-boss-bg: #f5f3ff;
+
+  /* v3 三层底色 */
+  --c-page: #f4f5fa;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7f8fc;
+  --c-surface-3: #eff1f8;
+  --c-line: #e2e6f0;
+
+  /* 文字三级 */
+  --c-ink: #171a23;
+  --c-ink-2: #596074;
+  --c-ink-3: #656c7e;
+  --c-ink-4: #7f8798;
+  /* 深蓝文字（图鉴 / 检索的强调字），深色下换成浅蓝 */
+  --c-brand-ink: #1e3a8a;
+  /* 品牌色小字（链接 / 计数），深色下提亮 */
+  --c-brand-text: #5a67d8;
+
+  /* 金棕 */
+  --c-gold: #f0a31a;
+  --c-gold-soft: #fff6e4;
+  --c-gold-ink: #9a6a12;
+
+  /* 答后状态 */
+  --c-green: #17a34a;
+  --c-green-soft: #ebf7ef;
+  --c-red: #e5484d;
+  --c-red-soft: #fdedee;
+
+  /* 图片衬底：白底素材在深色下要托一层纸色 */
+  --art-plate: #ffffff;
+  --art-plate-line: rgba(23, 26, 35, 0.1);
+
+  /* 纸感模块（首页入门卡 / 计划 / 关卡速览 / 伙伴台）：暖白材质 */
+  --c-paper-0: #fffdf8;
+  --c-paper-1: #fff8e6;
+  --c-paper-2: #f5f2ee;
+  --c-paper-3: #e6dcc9;
+  --c-paper-4: #ffefc7;
+  --c-paper-line: #f3d68a;
+  --c-paper-ink: #7a4b00;
+  --c-paper-ink-2: #9a6b12;
+  --c-paper-arrow: #c08a2a;
+  --c-gold-from: #ffe7a3;
+  --c-gold-to: #f5c64f;
+
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 6px 20px rgba(17, 24, 39, 0.055);
+  --c-lock-overlay: rgba(255, 255, 255, 0.92);
+  --theme-color: #5a67d8;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* 品牌：保持与白字 4.81:1 不变，浅底改为深底 */
+  --c-brand: #5a67d8;
+  --c-brand-pressed: #4c51bf;
+  --c-brand-light: #7d8bf0;
+  --c-brand-deep: #8b5fbe;
+  --c-brand-soft: #232a45;
+
+  --c-bg: #0e1015;
+  --c-bg-warm: #14161c;
+  --c-track-warm: #2e2a22;
+
+  --c-gray-50: #1a1e26;
+  --c-gray-100: #20252f;
+  --c-gray-200: #3a4252;
+  --c-gray-300: #4a5364;
+  --c-gray-400: #8a93a4;
+  --c-gray-500: #a3abbb;
+  --c-gray-600: #c6ccd8;
+  --c-gray-900: #f3f5f9;
+
+  --c-success: #10b981;
+  --c-success-text: #34d399;
+  --c-success-bg: #10281e;
+  --c-warning: #f59e0b;
+  --c-warning-text: #fbbf24;
+  --c-warning-bg: #2a2110;
+  --c-error: #ef4444;
+  --c-error-text: #f87171;
+  --c-error-bg: #2a1416;
+  --c-boss: #a78bfa;
+  --c-boss-bg: #1e1830;
+
+  --c-page: #0e1015;
+  /* 卡片底抬到 1.27:1，卡内块再抬一档 1.16:1，层次不靠描边 */
+  --c-surface: #212733;
+  --c-surface-2: #2b323f;
+  --c-surface-3: #39414f;
+  /* 控件边框：对卡片底 3.85:1、对卡内块 3.31:1，满足非文本 3:1 */
+  --c-line: #778294;
+
+  --c-ink: #f3f5f9;
+  --c-ink-2: #c2c9d6;
+  --c-ink-3: #9aa2b2;
+  --c-ink-4: #737c8c;
+  --c-brand-ink: #a5b4fc;
+  --c-brand-text: #9aa6f5;
+
+  --c-gold: #f5b943;
+  --c-gold-soft: #2a2114;
+  --c-gold-ink: #f0c060;
+
+  --c-green: #34d399;
+  --c-green-soft: #10281e;
+  --c-red: #f87171;
+  --c-red-soft: #2a1416;
+
+  --art-plate: #f7f3ec;
+  --art-plate-line: rgba(243, 245, 249, 0.22);
+
+  /* 纸感模块：深色下收成低明度暖褐，文字反相为浅金 */
+  --c-paper-0: #211c16;
+  --c-paper-1: #2a2418;
+  --c-paper-2: #201d18;
+  --c-paper-3: #3a3226;
+  --c-paper-4: #332b1a;
+  --c-paper-line: #4a3e22;
+  --c-paper-ink: #f0c060;
+  --c-paper-ink-2: #d8ae6a;
+  --c-paper-arrow: #c9a063;
+  --c-gold-from: #4a3a1c;
+  --c-gold-to: #6b5220;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.34);
+  --c-lock-overlay: rgba(23, 26, 33, 0.92);
+  --theme-color: #0e1015;
+}
+
+/* ===== 全局基础 ===== */
+page,
+uni-page-body,
+body {
+  background-color: var(--c-page);
+  color: var(--c-ink);
+}
+
+html[data-theme='dark'] uni-tabbar .uni-tabbar {
+  background-color: var(--c-surface) !important;
+  border-top-color: var(--c-line) !important;
+}
+html[data-theme='dark'] uni-tabbar .uni-tabbar__label {
+  color: var(--c-ink-3) !important;
+}
+html[data-theme='dark'] uni-tabbar .uni-tabbar__label.uni-tabbar__label--active {
+  color: var(--c-brand-light) !important;
+}
+html[data-theme='dark'] uni-tabbar .uni-tabbar__icon {
+  filter: none;
+}
+
+/* 图片衬底：白底素材不裸放，只加底与描边，不反色 */
+.art-plate {
+  background: var(--art-plate);
+  box-shadow: inset 0 0 0 1px var(--art-plate-line);
+}
+
+/* 白底素材清单：伙伴立绘 / 知识卡配图 / 地理读图题图，深色下统一托纸色 */
+html[data-theme='dark'] .mascot-avatar,
+html[data-theme='dark'] .mascot-badge,
+html[data-theme='dark'] .companion-banner-img,
+html[data-theme='dark'] .companion-settle-img,
+html[data-theme='dark'] .companion-mood-face,
+html[data-theme='dark'] .companion-hero,
+html[data-theme='dark'] .cf-map-img,
+html[data-theme='dark'] .map-image,
+html[data-theme='dark'] .detail-image-img,
+html[data-theme='dark'] .detail-canvas-img,
+html[data-theme='dark'] .question-image,
+html[data-theme='dark'] .preview-image,
+html[data-theme='dark'] .empty-state-art-img {
+  background: var(--art-plate);
+  box-shadow: inset 0 0 0 1px var(--art-plate-line);
+}
+html[data-theme='dark'] .cf-map-img,
+html[data-theme='dark'] .question-image,
+html[data-theme='dark'] .preview-image {
+  border-radius: 8px;
+}
+html[data-theme='dark'] img,
+html[data-theme='dark'] uni-image {
+  color-scheme: dark;
+}
+html[data-theme='dark'] .art-plate img,
+html[data-theme='dark'] .art-plate uni-image > div {
+  background: var(--art-plate);
+}

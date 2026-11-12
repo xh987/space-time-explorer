@@ -4,6 +4,8 @@
  * - 导航请求：缓存优先。先用已缓存的应用外壳秒开，再在后台用 version.json 检查新版本；
  *   版本变化时后台更新外壳，下一次打开生效。离线时 version.json 拉取失败，直接用缓存。
  * - 分册题库 static/quiz/<id>.<hash>.json：缓存优先（文件名带内容哈希，可长期缓存）
+ * - 知识卡分片 static/cards/<subject>.json：跟「保存到本机」的学科一起落地，
+ *   在线走 stale-while-revalidate 取新，离线回缓存；升级时与分册题库一起搬运
  * - 版本清单 version.json：联网取最新（2s 超时），失败回缓存清单；新清单会清理过期分册
  * - 同源静态资源（图标等）：缓存优先，后台静默更新
  * - 跨域请求（云服务 API）：完全不拦截，避免污染缓存或破坏鉴权
@@ -76,9 +78,9 @@ self.addEventListener('activate', (event) => {
           }
           const manifest = await oldCache.match(MANIFEST_KEY)
           if (manifest && !(await newCache.match(MANIFEST_KEY))) await newCache.put(MANIFEST_KEY, manifest.clone())
-          // 已下载过的册跟着升级，避免升级后已预取的册失效
+          // 已下载过的册与已落地的知识卡分片跟着升级，避免升级后离线包失效
           for (const req of await oldCache.keys()) {
-            if (req.url.indexOf('/static/quiz/') === -1) continue
+            if (req.url.indexOf('/static/quiz/') === -1 && req.url.indexOf('/static/cards/') === -1) continue
             const hit = await oldCache.match(req)
             if (hit && !(await newCache.match(req))) await newCache.put(req, hit.clone())
           }

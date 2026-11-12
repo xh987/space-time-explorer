@@ -93,7 +93,7 @@ const claim = (task) => {
 }
 
 .task {
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-16;
   padding: $spr-24;
   margin-bottom: $spr-16;

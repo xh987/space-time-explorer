@@ -228,7 +228,7 @@ const goBack = () => {
 
 /* 基本信息卡片 */
 .info-card {
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-24;
   padding: $spr-32;
   margin-bottom: $spr-24;
@@ -271,7 +271,7 @@ const goBack = () => {
 
 /* 内容卡片 - 改为垂直布局 */
 .content-card {
-  background: $c-white;
+  background: $c-surface;
   border-radius: $rr-24;
   padding: $spr-32;
   margin-bottom: $spr-24;
