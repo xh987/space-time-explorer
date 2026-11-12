@@ -10,6 +10,7 @@ import { getMetricsDays } from './metrics'
 import { getLocalDateKey } from './dailyQuiz'
 import { countAtlasCollected } from './knowledgeAtlas'
 import { resolveIdentity } from './identity'
+import { getLessonDay } from './lessonStats'
 import { getCollectTable, getCollectToken, UPLOAD_RULES, isReportEnabled, setReportEnabled } from './collectionConfig'
 
 export { UPLOAD_RULES }
@@ -74,6 +75,11 @@ function sumRecent(days, field) {
   return days.slice(-UPLOAD_RULES.last7Days).reduce((n, d) => n + (Number(d[field]) || 0), 0)
 }
 
+// 当日按课计数：读即时累加结构；升级当天桶为空时用 answerHistory 回填一次
+function lessonsToday(store, dayKey) {
+  return getLessonDay(dayKey, store && store.answerHistory)
+}
+
 // 当日计数增量 + 强度快照；无增量时不生成空包
 function buildPack(trigger, identity) {
   const started = Date.now()
@@ -100,8 +106,10 @@ function buildPack(trigger, identity) {
   const days = getMetricsDays()
   const wrongs = Array.isArray(store.wrongQuestions) ? store.wrongQuestions : []
   const levelProgress = store.levelProgress || {}
+  const lessons = lessonsToday(store, day.key)
   const at = Date.now()
-  return {
+  const pack = {
+    schema: 2,
     v: 1,
     // 幂等键带毫秒时间戳：同一天两段相同增量也不会撞键；入队后不再变化，重试沿用
     id: day.key + ':' + at,
@@ -127,6 +135,9 @@ function buildPack(trigger, identity) {
     },
     genMs: Date.now() - started
   }
+  // 只传当日有作答的课；旧包无此字段，服务端按可选处理
+  if (lessons.length) pack.lessons = lessons
+  return pack
 }
 
 // 入队：同 id 直接跳过（客户端容忍重复）；超上限丢最旧并计丢弃

@@ -733,6 +733,13 @@ const checkAnswer = () => {
   maybeScrollToExplanation()
 }
 
+// 填空判分：忽略全半角、空格、标点、中英文括号
+const normalizeFillText = (text) => String(text == null ? '' : text)
+  .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+  .replace(/[\s\u3000]/g, '')
+  .replace(/[，。、；：？！“”‘’·—…《》〈〉【】（）()［］[\]{}「」『』,.;:?!'"`~@#$%^&*_+=|\\/<>-]/g, '')
+  .toLowerCase()
+
 const checkFillAnswer = () => {
   // 提交按钮与键盘确认可能先后触发，只允许计分一次
   if (showResult.value) return
@@ -744,7 +751,7 @@ const checkFillAnswer = () => {
   const question = currentQuestion.value
   const userAns = fillAnswer.value.trim()
   const correctAnswers = Array.isArray(question.answer) ? question.answer : [String(question.answer)]
-  isCorrect.value = correctAnswers.some(ans => String(ans).trim() === userAns)
+  isCorrect.value = correctAnswers.some(ans => normalizeFillText(ans) === normalizeFillText(userAns))
   showResult.value = true
   const timeSpent = Math.round((Date.now() - questionStartTime.value) / 1000)
   if (gameMode.value === 'wrong') {
@@ -825,7 +832,7 @@ const commitExamFill = () => {
     return
   }
   const correctAnswers = Array.isArray(question.answer) ? question.answer : [String(question.answer)]
-  commitExamAnswer(userAns, correctAnswers.some(ans => String(ans).trim() === userAns))
+  commitExamAnswer(userAns, correctAnswers.some(ans => normalizeFillText(ans) === normalizeFillText(userAns)))
 }
 
 const stopExamTimer = () => {

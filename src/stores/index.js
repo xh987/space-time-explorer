@@ -20,6 +20,7 @@ import { parseQuestionLesson } from '../utils/masteryHeat'
 import { getCardPool } from '../utils/companion'
 import { questionBelongsToCard } from '../utils/cardContent'
 import { recordAnswerMetric } from '../utils/metrics'
+import { recordLessonAnswer } from '../utils/lessonStats'
 import { recordEvent } from '../utils/eventLog'
 
 const MAX_EXAM_HISTORY = 200
@@ -238,6 +239,7 @@ export const useGameStore = defineStore('game', {
         console.warn('answerQuestion: question is null, skipping')
         return
       }
+      recordLessonAnswer(question.id, isCorrect)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
 
@@ -369,6 +371,7 @@ export const useGameStore = defineStore('game', {
     // 每日一题、错题重练仍走各自原有口径，不受影响。
     recordChallengeAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
+      recordLessonAnswer(question.id, isCorrect)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 挑战不累计 totalAnswered，但确实答过题：同步标记学习日，解锁当日出游
@@ -403,6 +406,7 @@ export const useGameStore = defineStore('game', {
     // 答对也按关卡口径推进队列；作答明细不逐题写 answerHistory，结算时落卷级汇总。
     recordExamAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
+      recordLessonAnswer(question.id, isCorrect)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       if (isCorrect) {
@@ -940,6 +944,7 @@ export const useGameStore = defineStore('game', {
     // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记（阈值命中时补记已掌握）。
     recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return
+      recordLessonAnswer(question.id, isCorrect)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 错题重练同样算今日学习，避免答过题却解锁不了出游
@@ -1029,6 +1034,7 @@ export const useGameStore = defineStore('game', {
     // 口径：计今日学习日与累计答题数；不计周常、不发奖励、不写关卡快照。
     recordRetryAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return { graduated: false }
+      recordLessonAnswer(question.id, isCorrect)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       const today = this.getTodayStr()
@@ -1113,9 +1119,11 @@ export const useGameStore = defineStore('game', {
       return { graduated: applied.graduated }
     },
 
-    // 每日一题：只更新本次会话内计数，不落盘、不写错题本、不计入用户总答题数
+    // 每日一题：只更新本次会话内计数与日级答题数，不写错题本、不计入用户总答题数
     recordDailyAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question) return
+      recordLessonAnswer(question.id, isCorrect)
+      recordAnswerMetric(isCorrect)
       if (isCorrect) {
         this.correctCount++
         this.combo++
