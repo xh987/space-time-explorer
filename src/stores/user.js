@@ -6,7 +6,8 @@
 import { defineStore } from 'pinia'
 import { dataManager, transactLayer, STORAGE_KEYS } from '../utils/dataManager'
 import { getLocalDateKey } from '../utils/dailyQuiz'
-import { normalizeCardReview } from '../utils/layerMerge'
+import { normalizeCardReview, normalizeCardNotes, normalizeDailyPlan } from '../utils/layerMerge'
+import { clampNoteText } from '../utils/cardNotes'
 import { isCardTitleUnlocked } from '../utils/cardTitle'
 import {
   pickCompanionFields,
@@ -69,7 +70,13 @@ export const useUserStore = defineStore('user', {
       ...pickCompanionFields(saved),
 
       // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只在翻看卡面时累加
-      cardReview: normalizeCardReview(saved.cardReview)
+      cardReview: normalizeCardReview(saved.cardReview),
+
+      // 卡面笔记：{ [cardId]: { [blockId]: { text, at } } }，空 text 为删除墓碑
+      cardNotes: normalizeCardNotes(saved.cardNotes),
+
+      // 每日计划：单日一条 { date, review, level, card, credited, updatedAt }
+      dailyPlan: normalizeDailyPlan(saved.dailyPlan)
     }
   },
 
@@ -329,6 +336,55 @@ export const useUserStore = defineStore('user', {
       return { ok: true, views }
     },
 
+    // 卡面笔记：同卡同块后写覆盖先写；传空文本写墓碑表示删除
+    setCardNote(cardId, blockId, rawText) {
+      if (!cardId || !blockId) return { ok: false, text: '' }
+      const text = clampNoteText(rawText)
+      const now = Date.now()
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => {
+        const notes = normalizeCardNotes(payload.cardNotes)
+        const prev = notes[cardId] && notes[cardId][blockId]
+        if (!text && !prev) return { reason: 'nochange', result: { cardNotes: notes, text: '' } }
+        // 同一毫秒内改写也要让后写更大，避免两端 at 相等时旧句胜出
+        const at = prev && prev.at >= now ? prev.at + 1 : now
+        const next = normalizeCardNotes({
+          ...notes,
+          [cardId]: { ...(notes[cardId] || {}), [blockId]: { text, at } }
+        })
+        return {
+          data: { ...payload, cardNotes: next },
+          result: { cardNotes: next, text }
+        }
+      })
+      if (res.result && res.result.cardNotes) this.cardNotes = res.result.cardNotes
+      else if (res.data) this.cardNotes = normalizeCardNotes(res.data.cardNotes)
+      return { ok: res.ok, text }
+    },
+
+    // 每日计划：单日一条，跨端同一天取并集；写穿后同步回内存
+    setDailyPlan(plan) {
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => {
+        const next = normalizeDailyPlan(plan)
+        return { data: { ...payload, dailyPlan: next }, result: next }
+      })
+      if (res.result && 'date' in res.result) this.dailyPlan = res.result
+      else if (res.data) this.dailyPlan = normalizeDailyPlan(res.data.dailyPlan)
+      return this.dailyPlan
+    },
+
+    // 标记本日连击已结算，避免同一天重复 +1
+    markDailyPlanCredited(dateKey) {
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => {
+        const current = normalizeDailyPlan(payload.dailyPlan)
+        if (current.date !== dateKey || current.credited) return { reason: 'nochange', result: current }
+        const next = { ...current, credited: true, updatedAt: Date.now() }
+        return { data: { ...payload, dailyPlan: next }, result: next }
+      })
+      if (res.result && 'date' in res.result) this.dailyPlan = res.result
+      else if (res.data) this.dailyPlan = normalizeDailyPlan(res.data.dailyPlan)
+      return this.dailyPlan
+    },
+
     // 答题成长：每关 +5、每答对 +1，结果页结算一次
     gainCompanionExp(amount) {
       const res = this._companionTx((payload) => gainCompanionExpState(payload, amount))
@@ -374,7 +430,9 @@ export const useUserStore = defineStore('user', {
         companionOutfits: this.companionOutfits,
         companionExpedition: this.companionExpedition,
         companionPassive: this.companionPassive,
-        cardReview: this.cardReview
+        cardReview: this.cardReview,
+        cardNotes: this.cardNotes,
+        dailyPlan: this.dailyPlan
       })
     },
 
@@ -397,7 +455,10 @@ export const useUserStore = defineStore('user', {
         ownedBadges: Array.isArray(saved.ownedBadges) ? saved.ownedBadges.filter((v) => typeof v === 'string') : [],
         activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
         activeCardTitle: typeof saved.activeCardTitle === 'string' ? saved.activeCardTitle : '',
-        ...pickCompanionFields(saved)
+        ...pickCompanionFields(saved),
+        cardReview: normalizeCardReview(saved.cardReview),
+        cardNotes: normalizeCardNotes(saved.cardNotes),
+        dailyPlan: normalizeDailyPlan(saved.dailyPlan)
       })
     },
 
@@ -416,6 +477,8 @@ export const useUserStore = defineStore('user', {
       this.ownedBadges = []
       this.activeBadge = ''
       this.activeCardTitle = ''
+      this.cardNotes = {}
+      this.dailyPlan = normalizeDailyPlan(null)
       this.saveToStorage()
     }
   }

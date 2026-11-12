@@ -115,7 +115,7 @@
         {
           "path": "sprint/sprint",
           "style": {
-            "navigationBarTitleText": "抢答赛",
+            "navigationBarTitleText": "每日冲刺赛",
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
@@ -124,6 +124,38 @@
           "path": "weekly/weekly",
           "style": {
             "navigationBarTitleText": "周常任务",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "knowledge-search/knowledge-search",
+          "style": {
+            "navigationBarTitleText": "知识点检索",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "knowledge-links/knowledge-links",
+          "style": {
+            "navigationBarTitleText": "关联课",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "parent-report/parent-report",
+          "style": {
+            "navigationBarTitleText": "家长周报",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "offline-books/offline-books",
+          "style": {
+            "navigationBarTitleText": "离线题库",
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }

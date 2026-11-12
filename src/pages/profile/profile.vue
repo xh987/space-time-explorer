@@ -270,10 +270,28 @@
         <text class="menu-badge atlas-badge">本周 {{ weeklyDone }}/{{ weeklyTotal }}</text>
         <text class="menu-arrow">›</text>
       </view>
+      <view class="menu-item" @tap="openParentReport">
+        <text class="menu-icon-text">📊</text>
+        <text class="menu-text">家长周报</text>
+        <text v-if="reportDays > 0" class="menu-badge atlas-badge">本周 {{ reportDays }} 天</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" @tap="openOfflineBooks">
+        <text class="menu-icon-text">📥</text>
+        <text class="menu-text">离线题库</text>
+        <text v-if="offlineBooks > 0" class="menu-badge atlas-badge">已可离线 {{ offlineBooks }} 册</text>
+        <text class="menu-arrow">›</text>
+      </view>
       <view class="menu-item" @tap="openKnowledgeAtlas">
         <view class="app-icon icon-atlas menu-icon-text"></view>
         <text class="menu-text">知识图鉴</text>
         <text class="menu-badge atlas-badge">已收录 {{ atlasProgress.collected }}/{{ atlasProgress.total }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" @tap="showNotes = true">
+        <text class="menu-icon-text">📝</text>
+        <text class="menu-text">我的摘录</text>
+        <text class="menu-badge">{{ noteTotal }}</text>
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-item" @tap="showWrongQuestions">
@@ -665,6 +683,21 @@
           </text>
           <text class="close-btn" @tap="showWrongList = false">✕</text>
         </view>
+        <!-- 错题重练卷：整本错题集中重做，20 题 / 10 分钟；不足 8 题不给进 -->
+        <view
+          class="retry-paper-entry"
+          :class="{ disabled: retryPoolSize < RETRY_MIN_SIZE }"
+          @tap="startRetryPaper"
+        >
+          <view class="retry-paper-main">
+            <text class="retry-paper-title">错题重练卷</text>
+            <text class="retry-paper-desc">20 题 / 10 分钟 · 跨册集中重做</text>
+          </view>
+          <text class="retry-paper-count">
+            {{ retryPoolSize < RETRY_MIN_SIZE ? '还差 ' + (RETRY_MIN_SIZE - retryPoolSize) + ' 题' : '可出卷 ' + retryPoolSize + ' 题' }}
+          </text>
+          <text class="retry-paper-arrow">›</text>
+        </view>
         <text v-if="store.wrongQuestions.length > 0" class="wrong-rule-tip">
           连对 {{ WRONG_MASTER_STREAK }} 次自动移出，答错重新计数；也可手动移除或点「已掌握」
         </text>
@@ -702,6 +735,35 @@
         </scroll-view>
       </view>
     </view>
+    <!-- 我的摘录：按册分组，点条目跳原卡并定位到那一块 -->
+    <view class="popup-mask" v-if="showNotes" @tap="showNotes = false">
+      <view class="popup-bottom" @tap.stop>
+        <view class="popup-header">
+          <text class="popup-title">我的摘录 ({{ noteTotal }})</text>
+          <text class="close-btn" @tap="showNotes = false">✕</text>
+        </view>
+        <scroll-view scroll-y class="notes-scroll">
+          <view v-if="noteTotal === 0" class="notes-empty">
+            <text class="notes-empty-emoji">📝</text>
+            <text class="notes-empty-title">还没写过摘录</text>
+            <text class="notes-empty-desc">打开任意知识卡，点块右侧的「记」写一句</text>
+            <text class="notes-empty-btn" @tap="goAtlasFromNotes">去知识图鉴</text>
+          </view>
+          <view v-else>
+            <view v-for="group in noteGroups" :key="group.key" class="notes-group">
+              <text class="notes-group-title">{{ group.title }} · {{ group.items.length }} 条</text>
+              <view v-for="item in group.items" :key="item.key" class="note-item" @tap="openNoteSource(item)">
+                <view class="note-item-head">
+                  <text class="note-item-name">{{ item.cardName }}</text>
+                  <text class="note-item-time">{{ item.time }}</text>
+                </view>
+                <text class="note-item-text">{{ item.text }}</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
   </view>
 </template>
 
@@ -714,10 +776,11 @@ import { useUserStore, COIN_BADGES } from '../../stores/user'
 import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
 import { WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../../utils/constants'
+import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
 import { buildCardTitleState } from '../../utils/cardTitle'
 import { ATLAS_TOTAL, getAtlasProgress } from '../../utils/knowledgeAtlas'
-import { buildWeeklyList } from '../../utils/weeklyTasks'
+import { buildWeeklyList, getWeekStudyDays } from '../../utils/weeklyTasks'
 import { getLocalDateKey } from '../../utils/dailyQuiz'
 import {
   OUTFIT_GROUPS,
@@ -733,6 +796,7 @@ import {
   passiveBonus
 } from '../../utils/companion'
 import { unlockCardsFromProgress } from '../../utils/cardUnlock'
+import { countAllNotes } from '../../utils/cardNotes'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
 import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate, getBackupInfo, restoreFromBackup, hasDamagedStorage } from '../../utils/cloudSync'
@@ -742,6 +806,9 @@ const store = useGameStore()
 const settingsStore = useSettingsStore()
 const userStore = useUserStore()
 const showWrongList = ref(false)
+const showNotes = ref(false)
+// 错题重练卷可出卷题数：错题本 + 队列里答错过的题，去重后计入
+const retryPoolSize = computed(() => store.getRetryPoolIds().length)
 
 // 个人页称号：读最近打开册的快照；无记录时显示最基础一级
 const DEFAULT_TITLE = {
@@ -797,6 +864,57 @@ const openKnowledgeAtlas = () => {
   uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
 }
 
+// 我的摘录：卡面笔记按册分组，点条目跳原卡并定位到那一块
+const noteTotal = computed(() => countAllNotes(userStore.cardNotes))
+const noteGroups = computed(() => {
+  const notes = userStore.cardNotes || {}
+  const groups = []
+  const byKey = {}
+  getCardPool().forEach((card) => {
+    const blocks = notes[card.id]
+    if (!blocks) return
+    Object.keys(blocks).forEach((blockId) => {
+      const note = blocks[blockId]
+      if (!note || !note.text) return
+      let group = byKey[`${card.subject}:${card.volume}`]
+      if (!group) {
+        group = {
+          key: `${card.subject}:${card.volume}`,
+          title: `${card.subjectName} · ${card.volumeName}`,
+          items: []
+        }
+        byKey[group.key] = group
+        groups.push(group)
+      }
+      const date = new Date(note.at)
+      const pad = (n) => (n < 10 ? '0' + n : '' + n)
+      group.items.push({
+        key: `${card.id}:${blockId}`,
+        subject: card.subject,
+        volume: card.volume,
+        chapter: card.chapter,
+        blockId,
+        cardName: card.name,
+        text: note.text,
+        at: note.at,
+        time: `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`
+      })
+    })
+  })
+  groups.forEach((group) => group.items.sort((a, b) => b.at - a.at))
+  return groups
+})
+const openNoteSource = (item) => {
+  showNotes.value = false
+  uni.navigateTo({
+    url: `/packageQuiz/knowledge-atlas/knowledge-atlas?subject=${item.subject}&volume=${item.volume}&chapter=${item.chapter}&block=${item.blockId}`
+  })
+}
+const goAtlasFromNotes = () => {
+  showNotes.value = false
+  openKnowledgeAtlas()
+}
+
 // 周常任务：入口前置到个人页，进度按自然周派生
 const weeklySummary = computed(() => buildWeeklyList(store))
 const weeklyDone = computed(() => weeklySummary.value.tasks.filter(t => t.done).length)
@@ -804,6 +922,30 @@ const weeklyTotal = computed(() => weeklySummary.value.tasks.length)
 const openWeeklyTasks = () => {
   uni.navigateTo({ url: '/packageQuiz/weekly/weekly' })
 }
+
+const openParentReport = () => {
+  uni.navigateTo({ url: '/packageQuiz/parent-report/parent-report' })
+}
+
+const openOfflineBooks = () => {
+  uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
+}
+
+// 已可离线册数：直接数 SW 缓存里的分册文件（不含 .index），与离线页同口径
+const offlineBooks = ref(0)
+onMounted(async () => {
+  try {
+    const keys = (await caches.keys()).filter((k) => k.indexOf('shikong-yinji-') === 0)
+    if (!keys.length) return
+    const cache = await caches.open(keys[0])
+    offlineBooks.value = (await cache.keys()).filter((r) => r.url.indexOf('/static/quiz/') !== -1 && r.url.indexOf('.index.') === -1).length
+  } catch (e) {
+    /* 无 Cache Storage 时保持 0 */
+  }
+})
+
+// 周报口径的学习天数：答题历史日期 ∪ 签到日期 ∪ 最近学习日（冲刺只写最近学习日）
+const reportDays = computed(() => getWeekStudyDays(store, userStore.lastStudyDate))
 
 // 金币商店：商品固定 3 款，购买幂等（已拥有直接返回，不重复扣币）
 const shopItems = COIN_BADGES
@@ -1486,6 +1628,26 @@ const startWrongPractice = (group) => {
   uni.navigateTo({ url: '/packageQuiz/game/game?' + params.join('&') })
 }
 
+// 错题重练卷：足够 8 题才进卷，否则给「去练题」的去处，不硬凑别的题
+const startRetryPaper = () => {
+  if (retryPoolSize.value < RETRY_MIN_SIZE) {
+    uni.showModal({
+      title: '错题还不够组一卷',
+      content: `再攒 ${RETRY_MIN_SIZE - retryPoolSize.value} 题就能组卷，先去练几题吧`,
+      confirmText: '去练题',
+      cancelText: '知道了',
+      success: (res) => {
+        if (!res.confirm) return
+        showWrongList.value = false
+        uni.navigateTo({ url: '/packageQuiz/adventure-map/adventure-map' })
+      }
+    })
+    return
+  }
+  showWrongList.value = false
+  uni.navigateTo({ url: '/packageQuiz/game/game?mode=retry' })
+}
+
 // ==================== 数据管理 ====================
 
 const exportData = () => {
@@ -2038,12 +2200,42 @@ const showDataStats = () => {
   color: $c-gray-500;
   line-height: 1.5;
 }
+/* 错题重练卷入口条：固定 52px，弹窗 80vh 不变，滚动区让出这段高度 */
+.retry-paper-entry {
+  display: flex; align-items: center;
+  height: 52px; box-sizing: border-box;
+  margin: $spr-24 $spr-32 0; padding: 0 $spr-24;
+  background: $c-brand-soft; border-radius: $rr-24;
+}
+.retry-paper-entry.disabled { opacity: 0.55; }
+.retry-paper-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.retry-paper-title { font-size: $fsr-28; font-weight: bold; color: $c-brand; line-height: 1.25; }
+.retry-paper-desc { font-size: $fsr-24; color: $c-gray-500; line-height: 1.3; }
+.retry-paper-count { font-size: $fsr-24; color: $c-brand; margin-left: $spr-16; }
+.retry-paper-arrow { font-size: $fsr-32; color: $c-brand; margin-left: $spr-8; }
 .close-btn {
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
   font-size: $fsr-32; color: $c-gray-500;
 }
-.wrong-scroll { max-height: 60vh; padding: $spr-24; }
+.wrong-scroll { max-height: calc(60vh - 52px); padding: $spr-24; }
+/* 我的摘录 */
+.notes-scroll { max-height: calc(80vh - 100rpx); padding: 0 $spr-24 $spr-24; box-sizing: border-box; }
+.notes-group { margin-top: $spr-24; }
+.notes-group-title { display: block; margin-bottom: 12rpx; font-size: $fsr-24; color: $c-gray-500; font-weight: bold; }
+.note-item { padding: 20rpx; margin-bottom: $spr-16; background: $c-gray-50; border-radius: $rr-24; }
+.note-item-head { display: flex; align-items: center; }
+.note-item-name { flex: 1; min-width: 0; font-size: $fsr-28; font-weight: bold; color: $c-gray-900; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.note-item-time { margin-left: $spr-16; font-size: 22rpx; color: $c-gray-400; }
+.note-item-text {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  margin-top: $spr-8; font-size: 26rpx; line-height: 1.45; color: $c-gray-600; overflow: hidden;
+}
+.notes-empty { padding: 80rpx $spr-24; text-align: center; }
+.notes-empty-emoji { font-size: 64rpx; }
+.notes-empty-title { display: block; margin-top: $spr-16; font-size: 30rpx; font-weight: bold; color: $c-gray-900; }
+.notes-empty-desc { display: block; margin-top: 12rpx; font-size: 26rpx; line-height: 1.5; color: $c-gray-500; }
+.notes-empty-btn { display: inline-block; margin-top: $spr-32; padding: 18rpx $spr-40; font-size: $fsr-28; color: $c-white; background: $c-brand; border-radius: $rr-pill; }
 .empty-state { padding: $spr-16 0; }
 .wrong-group { margin-bottom: $spr-40; }
 .wrong-group-header { display: flex; justify-content: space-between; align-items: center; margin: $spr-24 0; }

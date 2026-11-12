@@ -1,5 +1,12 @@
 <template>
   <view class="page">
+    <!-- 知识点检索入口：进全屏搜索页，按标签/题干找题找课 -->
+    <view class="search-entry" @click="openSearch">
+      <text class="search-entry-ico">🔍</text>
+      <text class="search-entry-ph">搜知识点，找题、找课</text>
+      <text class="search-entry-go">›</text>
+    </view>
+
     <!-- 顶部：收录概览（副信息，不再是目的） -->
     <view class="hero">
       <view class="hero-row">
@@ -210,6 +217,10 @@
               :mastery="mastery"
               :highlight-id="highlightId"
               :expanded="sheetExpanded"
+              :notes="activeNotes"
+              :can-note="true"
+              :focus-block="focusBlock"
+              @note="openNote"
             />
           </view>
           <view class="sheet-foot">
@@ -217,7 +228,10 @@
               <text class="sheet-toggle-text">{{ sheetExpanded ? '收起细节' : '展开更多 · 关键信息与线索' }}</text>
               <text class="sheet-toggle-ico" :class="{ open: sheetExpanded }">›</text>
             </view>
-            <button class="review-btn" @click="goReview(active)">去复习本课</button>
+            <view class="foot-row">
+              <button class="review-btn ghost" @click="openLinks(active)">关联课</button>
+              <button class="review-btn" @click="goReview(active)">去复习本课</button>
+            </view>
           </view>
         </template>
       </view>
@@ -268,6 +282,28 @@
         <button class="exam-start-btn" @click="startExam">开始 · 20 题 / 10 分钟</button>
       </view>
     </view>
+    <!-- 卡面笔记编辑器：叠在卡半屏之上，保存后标记即时刷新 -->
+    <view v-if="noteDraft" class="note-mask" @click="closeNote">
+      <view class="note-sheet" @click.stop>
+        <view class="note-head">
+          <text class="note-title">{{ noteDraft.label }}</text>
+          <text class="note-close" @click="closeNote">取消</text>
+        </view>
+        <textarea
+          class="note-input"
+          :value="noteDraft.text"
+          maxlength="60"
+          :focus="noteDraft.focus"
+          placeholder="写一句你的理解或提醒，60 字内"
+          @input="onNoteInput"
+        />
+        <view class="note-foot">
+          <text class="note-len">{{ noteDraft.len }}/60</text>
+          <text v-if="noteDraft.existing" class="note-del" @click="deleteNote">删除</text>
+          <button class="note-save" @click="saveNote">保存</button>
+        </view>
+      </view>
+    </view>
   </view>
 </template>
 
@@ -283,6 +319,8 @@ import { buildCardTitleState } from '@/utils/cardTitle'
 import { buildLevelId } from '@/utils/levelUtils'
 import { getChallengeKey } from '@/utils/challengeConfig'
 import { buildCardUnlockState, unlockCardsFromProgress } from '@/utils/cardUnlock'
+import { blockLabel, noteTextLength } from '@/utils/cardNotes'
+import { markDailyPlanTask } from '@/utils/dailyPlan'
 import {
   buildCardContent,
   getMastery,
@@ -304,6 +342,10 @@ const activeContent = ref({ points: [], conclusion: '', tip: '', filePitfalls: [
 const totals = ref({})
 const highlightId = ref('')
 const sheetExpanded = ref(false)
+// 卡面笔记：编辑草稿与「摘录跳转」高亮块
+const noteDraft = ref(null)
+const focusBlock = ref('')
+let focusTimer = null
 
 // 掌握度视图
 const view = ref('atlas')
@@ -353,6 +395,16 @@ function findExamResume() {
     }
   })
   return best
+}
+
+// 知识点检索：带上当前浏览的学科/册，空结果兜底时优先给这一册的相邻课标签
+function openSearch() {
+  const first = recent.value[0]
+  const subject = first ? first.subject : (pageSubject.value || 'history')
+  const volume = first ? first.volume : (pageVolume.value || 'upper')
+  uni.navigateTo({
+    url: `/packageQuiz/knowledge-search/knowledge-search?subject=${subject}&volume=${volume}`
+  })
 }
 
 function openExamSheet() {
@@ -566,6 +618,10 @@ const activeSet = computed(() => {
 })
 const content = computed(() => activeContent.value)
 const activeHasMore = computed(() => (active.value ? hasCardMore(active.value, content.value) : false))
+const activeNotes = computed(() => {
+  if (!active.value || !userStore.cardNotes) return {}
+  return userStore.cardNotes[active.value.id] || {}
+})
 const mastery = computed(() => {
   if (!active.value) return { key: 'locked', text: '未解锁' }
   return withMastery(active.value).mastery
@@ -586,6 +642,7 @@ async function openCard(card) {
   activeContent.value = buildCardContent(card, store.wrongQuestions)
   if (!card.unlock.done) return
   userStore.recordCardView(card.id)
+  markDailyPlanTask('card')
   const conclusion = await loadCardConclusion(card)
   if (active.value && active.value.id === card.id) {
     activeContent.value = { ...activeContent.value, conclusion }
@@ -596,6 +653,68 @@ function closeSheet() {
   active.value = null
   highlightId.value = ''
   sheetExpanded.value = false
+  noteDraft.value = null
+  focusBlock.value = ''
+}
+
+// 点块右侧「记」：带出已有笔记，保存时同卡同块直接覆盖
+function openNote(blockId) {
+  if (!active.value || !active.value.unlock.done) return
+  const existing = activeNotes.value[blockId]
+  const text = (existing && existing.text) || ''
+  noteDraft.value = {
+    cardId: active.value.id,
+    blockId,
+    label: blockLabel(blockId),
+    text,
+    len: noteTextLength(text),
+    existing: !!text,
+    focus: false
+  }
+  nextTick(() => {
+    if (noteDraft.value) noteDraft.value.focus = true
+  })
+}
+
+function onNoteInput(e) {
+  if (!noteDraft.value) return
+  const value = (e.detail && e.detail.value) || ''
+  noteDraft.value.text = value
+  noteDraft.value.len = noteTextLength(value)
+}
+
+function saveNote() {
+  const draft = noteDraft.value
+  if (!draft) return
+  userStore.setCardNote(draft.cardId, draft.blockId, draft.text)
+  noteDraft.value = null
+}
+
+function deleteNote() {
+  const draft = noteDraft.value
+  if (!draft) return
+  userStore.setCardNote(draft.cardId, draft.blockId, '')
+  noteDraft.value = null
+}
+
+function closeNote() {
+  noteDraft.value = null
+}
+
+// 从「我的摘录」进来：滚到那一块并闪一下
+function scrollToBlock(blockId) {
+  nextTick(() => {
+    setTimeout(() => {
+      if (typeof document === 'undefined') return
+      const body = document.querySelector('.sheet-body')
+      const el = body && body.querySelector(`[data-block="${blockId}"]`)
+      if (!body || !el) return
+      body.scrollTop += el.getBoundingClientRect().top - body.getBoundingClientRect().top - 8
+      focusBlock.value = blockId
+      if (focusTimer) clearTimeout(focusTimer)
+      focusTimer = setTimeout(() => { focusBlock.value = '' }, 1600)
+    }, 80)
+  })
 }
 
 function toggleSheet() {
@@ -619,6 +738,11 @@ function goReview(card) {
   uni.navigateTo({ url: `/packageQuiz/adventure-map/adventure-map?subject=${card.subject}&volume=${card.volume}&highlight=${levelId}` })
 }
 
+function openLinks(card) {
+  if (!card) return
+  uni.navigateTo({ url: `/packageQuiz/knowledge-links/knowledge-links?card=${card.subject}:${card.volume}:${card.chapter}` })
+}
+
 function goChallenge(card) {
   const levelId = buildLevelId(card.chapter, 3, card.subject)
   uni.navigateTo({ url: `/packageQuiz/adventure-map/adventure-map?subject=${card.subject}&volume=${card.volume}&highlight=${levelId}` })
@@ -633,7 +757,13 @@ onLoad((options) => {
     const id = `${options.subject}:${options.volume}:${Number(options.chapter)}`
     const card = cardIndex.value[id]
     if (card) {
-      openCard(card)
+      const block = options.block || ''
+      openCard(card).then(() => {
+        if (!block) return
+        // openCard 会复位展开态，定位展开区条目时要等它之后再展开
+        if (/^p[2-5]$/.test(block)) sheetExpanded.value = true
+        scrollToBlock(block)
+      })
       if (options.qid) highlightId.value = options.qid
     }
   } else if (options && options.subject) {
@@ -660,6 +790,30 @@ loadChapterTotals().then((map) => {
 }
 
 /* 顶部概览 */
+.search-entry {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 24rpx;
+  margin-bottom: 24rpx;
+  background: #ffffff;
+  border-radius: 44rpx;
+  box-shadow: 0 4rpx 16rpx rgba(30, 58, 138, 0.06);
+}
+.search-entry-ico {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+.search-entry-ph {
+  flex: 1;
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+.search-entry-go {
+  font-size: 32rpx;
+  color: #c1c7d4;
+}
+
 .hero {
   background: linear-gradient(135deg, #eef2ff 0%, #ffffff 70%);
   border-radius: 24rpx;
@@ -1106,6 +1260,17 @@ loadChapterTotals().then((map) => {
   line-height: 82rpx;
   height: 82rpx;
 }
+.foot-row {
+  display: flex;
+  gap: 16rpx;
+}
+.foot-row .review-btn {
+  flex: 1;
+}
+.review-btn.ghost {
+  background: #eef2ff;
+  color: #1e3a8a;
+}
 .review-btn::after {
   border: none;
 }
@@ -1434,5 +1599,80 @@ loadChapterTotals().then((map) => {
 .ls-btn.off {
   background: #eef1f6;
   color: #a0aec0;
+}
+
+/* 卡面笔记编辑器 */
+.note-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 260;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(15, 23, 42, 0.5);
+}
+.note-sheet {
+  width: 100%;
+  padding: 24rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 28rpx 28rpx 0 0;
+}
+.note-head {
+  display: flex;
+  align-items: center;
+}
+.note-title {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2d3436;
+}
+.note-close {
+  padding: 8rpx 10rpx;
+  font-size: 24rpx;
+  color: #8c92a4;
+}
+.note-input {
+  width: 100%;
+  height: 150rpx;
+  margin-top: 16rpx;
+  padding: 16rpx;
+  box-sizing: border-box;
+  font-size: 27rpx;
+  line-height: 1.5;
+  color: #2d3436;
+  background: #f7f8fc;
+  border-radius: 16rpx;
+}
+.note-foot {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+.note-len {
+  font-size: 22rpx;
+  color: #a9b2c0;
+}
+.note-del {
+  margin-left: auto;
+  padding: 10rpx 16rpx;
+  font-size: 24rpx;
+  color: #b4272c;
+}
+.note-save {
+  margin: 0 0 0 16rpx;
+  padding: 0 40rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 26rpx;
+  color: #fff;
+  background: #5a67d8;
+  border-radius: 36rpx;
+}
+.note-save::after {
+  border: none;
 }
 </style>

@@ -15,9 +15,10 @@
  *   - 其余标量：本地相对 base 有改动就取本地，否则取远端。
  */
 
-import { normalizeSprintBest, mergeSprintBestLayers } from './sprintQuiz'
+import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
 import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
 import { ATLAS_SUBJECTS, listCompletedCardGroups } from './knowledgeAtlas'
+import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -190,7 +191,7 @@ function mergeObjectMap(base, local, remote, mergeItem, options = {}) {
       out[key] = lv
       return
     }
-    out[key] = mergeItem(bv, lv, rv)
+    out[key] = mergeItem(bv, lv, rv, key)
   })
   return out
 }
@@ -290,6 +291,15 @@ export function normalizeLastVolume(value) {
  */
 export function normalizeWeeklyClaimed(value) {
   return toArray(value).filter((v) => typeof v === 'string')
+}
+
+// 小卷/错题重练卷级汇总：只保留对象条目，按时间倒序取最近 200 条
+export function normalizeExamHistory(value) {
+  return toArray(value)
+    .filter((item) => item && typeof item === 'object')
+    .slice()
+    .sort((a, b) => toNum(b.timestamp) - toNum(a.timestamp))
+    .slice(0, 200)
 }
 
 // 金币商店：已购徽章 id 列表，老存档缺省为空数组
@@ -399,6 +409,73 @@ export function normalizeCardReview(value) {
   return Object.fromEntries(trimmed)
 }
 
+/**
+ * 卡面笔记：{ [cardId]: { [blockId]: { text, at } } }
+ * 只留白名单卡与合法块；空 text 是删除墓碑，用于跨端覆盖，不在这里丢弃。
+ * 超出上限按 at 保留最近 500 条（含墓碑），保证两端裁剪结果一致。
+ */
+export function normalizeCardNotes(value) {
+  const src = toObject(value)
+  const rows = []
+  Object.keys(src).forEach((cardId) => {
+    if (!CARD_ID_SET.has(cardId)) return
+    const blocks = toObject(src[cardId])
+    Object.keys(blocks).forEach((blockId) => {
+      if (!isNoteBlock(blockId)) return
+      const item = toObject(blocks[blockId])
+      const text = clampNoteText(item.text)
+      const at = Math.max(0, toNum(item.at, 0))
+      if (!text && !at) return
+      rows.push({ cardId, blockId, text, at })
+    })
+  })
+  rows.sort((a, b) => b.at - a.at || (a.cardId < b.cardId ? -1 : a.cardId > b.cardId ? 1 : 0))
+  const out = {}
+  rows.slice(0, NOTE_LIMIT).forEach((row) => {
+    if (!out[row.cardId]) out[row.cardId] = {}
+    out[row.cardId][row.blockId] = { text: row.text, at: row.at }
+  })
+  return out
+}
+
+function emptyDailyPlan(date) {
+  return { date, review: false, level: false, card: false, credited: false, updatedAt: 0 }
+}
+
+/**
+ * 每日计划：单日一条，只认本地日期键与三个布尔。
+ * 跨端同一天取并集（今天做了就是做了），不同天取较晚一天。
+ */
+export function normalizeDailyPlan(value) {
+  const src = toObject(value)
+  const date = typeof src.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(src.date) ? src.date : ''
+  if (!date) return emptyDailyPlan('')
+  return {
+    date,
+    review: !!src.review,
+    level: !!src.level,
+    card: !!src.card,
+    credited: !!src.credited,
+    updatedAt: Math.max(0, toNum(src.updatedAt, 0))
+  }
+}
+
+function mergeDailyPlan(base, local, remote) {
+  const list = [base, local, remote].map(normalizeDailyPlan).filter((item) => item.date)
+  if (!list.length) return emptyDailyPlan('')
+  const latest = list.reduce((max, item) => (item.date > max ? item.date : max), '')
+  const out = emptyDailyPlan(latest)
+  list.forEach((item) => {
+    if (item.date !== latest) return
+    out.review = out.review || item.review
+    out.level = out.level || item.level
+    out.card = out.card || item.card
+    out.credited = out.credited || item.credited
+    out.updatedAt = Math.max(out.updatedAt, item.updatedAt)
+  })
+  return out
+}
+
 export function normalizeLayerPayload(layer, payload) {
   const data = toObject(payload)
   if (layer === 'game') {
@@ -406,8 +483,15 @@ export function normalizeLayerPayload(layer, payload) {
     delete data.isDebugMode
     delete data.debugDateOffset
     data.sprintBest = normalizeSprintBest(data.sprintBest)
+    data.sprintBestByVolume = normalizeSprintBestByVolume(data.sprintBestByVolume)
+    data.sprintCoinDate = normalizeSprintCoinDate(data.sprintCoinDate)
+    // 成就奖励账本：跨端按并集合并，同一成就只发一次
+    data.achievementRewardPaid = unionList(data.achievementRewardPaid)
+      .filter(v => typeof v === 'string')
+      .sort()
     // 间隔重复队列：老存档补空队列，非法条目在归一化时丢弃
     data.reviewQueue = normalizeReviewQueue(data.reviewQueue)
+    data.examHistory = normalizeExamHistory(data.examHistory)
     data.weeklyKey = typeof data.weeklyKey === 'string' ? data.weeklyKey : ''
     data.weeklyClaimed = normalizeWeeklyClaimed(data.weeklyClaimed)
     // 已读事件：老存档补空数组，排序保证跨端合并后深比较一致
@@ -434,6 +518,8 @@ export function normalizeLayerPayload(layer, payload) {
     data.companionExpedition = normalizeCompanionExpedition(data.companionExpedition)
     data.companionPassive = normalizeCompanionPassive(data.companionPassive)
     data.cardReview = normalizeCardReview(data.cardReview)
+    data.cardNotes = normalizeCardNotes(data.cardNotes)
+    data.dailyPlan = normalizeDailyPlan(data.dailyPlan)
   }
   return data
 }
@@ -467,11 +553,23 @@ function mergeQuestionStat(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
-  return {
+  const newer = toNum(l.lastAnswered) >= toNum(r.lastAnswered) ? l : r
+  const lesson = newer.lesson || l.lesson || r.lesson || b.lesson || ''
+  const stat = {
     count: counter(b.count, l.count, r.count),
     correct: counter(b.correct, l.correct, r.correct),
     lastAnswered: maxNum(b.lastAnswered, l.lastAnswered, r.lastAnswered)
   }
+  if (lesson) stat.lesson = lesson
+  return stat
+}
+
+function mergeExamRecord(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const newer = toNum(l.timestamp) >= toNum(r.timestamp) ? l : r
+  return { ...b, ...r, ...newer }
 }
 
 function mergeAnswerRecord(base, local, remote) {
@@ -793,6 +891,50 @@ function mergeCardReview(base, local, remote) {
   return Object.fromEntries(trimmed)
 }
 
+function pickLatestNote(...items) {
+  let best = null
+  items.forEach((item) => {
+    if (!item) return
+    if (!best) {
+      best = item
+      return
+    }
+    if (item.at > best.at) best = item
+    else if (item.at === best.at && canonical(item) < canonical(best)) best = item
+  })
+  return best
+}
+
+/**
+ * 三条笔记同一块：后写覆盖先写，绝不并成两条。
+ * 墓碑（空 text）也参与比较，因此一端删除后不会被另一端旧副本复活。
+ */
+function mergeCardNotes(base, local, remote) {
+  const b = normalizeCardNotes(base)
+  const l = normalizeCardNotes(local)
+  const r = normalizeCardNotes(remote)
+  const cards = new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])
+  const out = {}
+  cards.forEach((cardId) => {
+    const blockIds = new Set([
+      ...Object.keys(b[cardId] || {}),
+      ...Object.keys(l[cardId] || {}),
+      ...Object.keys(r[cardId] || {})
+    ])
+    blockIds.forEach((blockId) => {
+      const pick = pickLatestNote(
+        (b[cardId] || {})[blockId],
+        (l[cardId] || {})[blockId],
+        (r[cardId] || {})[blockId]
+      )
+      if (!pick) return
+      if (!out[cardId]) out[cardId] = {}
+      out[cardId][blockId] = { text: pick.text, at: pick.at }
+    })
+  })
+  return normalizeCardNotes(out)
+}
+
 function mergeUser(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
@@ -835,7 +977,9 @@ function mergeUser(base, local, remote) {
     companionOutfits: mergeCompanionOutfits(b.companionOutfits, l.companionOutfits, r.companionOutfits),
     companionExpedition: mergeCompanionExpedition(b.companionExpedition, l.companionExpedition, r.companionExpedition),
     companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive),
-    cardReview: mergeCardReview(b.cardReview, l.cardReview, r.cardReview)
+    cardReview: mergeCardReview(b.cardReview, l.cardReview, r.cardReview),
+    cardNotes: mergeCardNotes(b.cardNotes, l.cardNotes, r.cardNotes),
+    dailyPlan: mergeDailyPlan(b.dailyPlan, l.dailyPlan, r.dailyPlan)
   }
 }
 
@@ -849,6 +993,7 @@ function mergeGame(base, local, remote) {
     ...r,
     ...l,
     achievements: unionList(b.achievements, l.achievements, r.achievements),
+    achievementRewardPaid: unionList(b.achievementRewardPaid, l.achievementRewardPaid, r.achievementRewardPaid),
     perfectRounds: counter(b.perfectRounds, l.perfectRounds, r.perfectRounds),
     completedChapters: unionList(b.completedChapters, l.completedChapters, r.completedChapters),
     streakDays: maxNum(b.streakDays, l.streakDays, r.streakDays),
@@ -872,7 +1017,14 @@ function mergeGame(base, local, remote) {
       mergeWrongQuestion,
       { deletionWins: true, sort: (x, y) => toNum(y.lastWrongTime) - toNum(x.lastWrongTime) }
     ),
-    wrongReplayStreaks: mergeObjectMap(b.wrongReplayStreaks, l.wrongReplayStreaks, r.wrongReplayStreaks, (bv, lv, rv) => maxNum(bv, lv, rv)),
+    wrongReplayStreaks: mergeObjectMap(b.wrongReplayStreaks, l.wrongReplayStreaks, r.wrongReplayStreaks, (bv, lv, rv, key) => {
+      // 连对计数跟随最近一次作答的一端；同一时刻取较小值，避免把已清零的连对复活
+      const lt = toNum((toObject(l.questionStats)[key] || {}).lastAnswered)
+      const rt = toNum((toObject(r.questionStats)[key] || {}).lastAnswered)
+      if (lt > rt) return lv
+      if (rt > lt) return rv
+      return Math.min(toNum(lv), toNum(rv))
+    }),
     challengeStars: mergeObjectMap(b.challengeStars, l.challengeStars, r.challengeStars, (bv, lv, rv) => maxNum(bv, lv, rv)),
     // 已读事件只增不减：三方并集，避免多端把已读记录覆盖丢失
     readEvents: unionList(b.readEvents, l.readEvents, r.readEvents).filter(v => typeof v === 'string'),
@@ -893,8 +1045,16 @@ function mergeGame(base, local, remote) {
     bookPlans: mergeObjectMap(b.bookPlans, l.bookPlans, r.bookPlans, mergeBookPlan),
     bookStudySession: mergeObjectMap(b.bookStudySession, l.bookStudySession, r.bookStudySession, mergeSession),
     sprintBest: mergeSprintBestLayers(b.sprintBest, l.sprintBest, r.sprintBest),
+    sprintBestByVolume: mergeSprintBestByVolumeLayers(b.sprintBestByVolume, l.sprintBestByVolume, r.sprintBestByVolume),
+    sprintCoinDate: mergeSprintCoinDate(b.sprintCoinDate, l.sprintCoinDate, r.sprintCoinDate),
     // 间隔重复：按题键并集，同键取最近作答的一条（毕业后再答会产生更新的时间，自然复活）
     reviewQueue: mergeReviewQueue(b.reviewQueue, l.reviewQueue, r.reviewQueue),
+    // 小卷/重练卷级汇总：按 id 并集，同 id 取较新一条，最多 200 条
+    examHistory: mergeListById(
+      b.examHistory, l.examHistory, r.examHistory,
+      mergeExamRecord,
+      { sort: (x, y) => toNum(y.timestamp) - toNum(x.timestamp) }
+    ).slice(0, 200),
     weeklyKey: mergedWeeklyKey,
     // 领取记录按周隔离：只合并与最终周键相同的那一端，跨周不串味
     weeklyClaimed: unionList(
@@ -903,9 +1063,6 @@ function mergeGame(base, local, remote) {
         : [b, l, r].map((p) => p.weeklyClaimed))
     ).filter((v) => typeof v === 'string')
   }
-  // 已掌握题目不允许再出现在错题本
-  const mastered = new Set(merged.masteredQuestionIds || [])
-  merged.wrongQuestions = merged.wrongQuestions.filter((item) => item && !mastered.has(item.id))
   return merged
 }
 

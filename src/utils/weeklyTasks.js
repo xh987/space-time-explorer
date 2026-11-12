@@ -45,16 +45,52 @@ export function getWeeklyStats(store, now = new Date()) {
   const answers = (store.answerHistory || []).filter(
     (a) => a && a.firstClear !== false && typeof a.timestamp === 'number' && a.timestamp >= bounds.start && a.timestamp < bounds.end
   )
+  const exams = (store.examHistory || []).filter(
+    (e) => e && typeof e.timestamp === 'number' && e.timestamp >= bounds.start && e.timestamp < bounds.end
+  )
+  const examAnswered = exams.reduce((sum, e) => sum + (Number(e.total) || 0), 0)
+  const examCorrect = exams.reduce((sum, e) => sum + (Number(e.correct) || 0), 0)
   const levels = Object.values(store.levelProgress || {}).filter(
     (p) => p && p.completed && typeof p.completedAt === 'number' && p.completedAt >= bounds.start && p.completedAt < bounds.end
   )
   return {
     bounds,
-    answered: answers.length,
-    correct: answers.filter((a) => a.isCorrect).length,
+    answered: answers.length + examAnswered,
+    correct: answers.filter((a) => a.isCorrect).length + examCorrect,
     levels: levels.length,
     stars: levels.reduce((sum, p) => sum + (Number(p.stars) || 0), 0)
   }
+}
+
+// 日期键归一化：checkInDates 历史写入的是 toDateString()，须先转 YYYY-MM-DD 再比
+function toDayKey(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) return getLocalDateKey(value)
+  if (typeof value !== 'string' || !value) return ''
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value
+  const ts = Date.parse(value)
+  return Number.isFinite(ts) ? getLocalDateKey(ts) : ''
+}
+
+// 周报学习天数：答题历史日期 ∪ 签到日期 ∪ 最近学习日 ∪ 小卷汇总日期
+export function getWeekStudyDays(store, lastStudyDate, now = new Date()) {
+  const bounds = getWeekBounds(now)
+  const startKey = getLocalDateKey(bounds.start)
+  const endKey = getLocalDateKey(bounds.end - 1)
+  const keys = new Set()
+  const lastKeys = Array.isArray(lastStudyDate) ? lastStudyDate : [lastStudyDate]
+  ;((store && store.checkInDates) || []).concat(lastKeys).forEach((value) => {
+    const key = toDayKey(value)
+    if (key && key >= startKey && key <= endKey) keys.add(key)
+  })
+  ;((store && store.answerHistory) || []).forEach((item) => {
+    if (item && item.timestamp >= bounds.start && item.timestamp < bounds.end) keys.add(getLocalDateKey(item.timestamp))
+  })
+  ;((store && store.examHistory) || []).forEach((item) => {
+    if (!item) return
+    const ts = typeof item.timestamp === 'number' ? item.timestamp : Date.parse(item.date)
+    if (Number.isFinite(ts) && ts >= bounds.start && ts < bounds.end) keys.add(getLocalDateKey(ts))
+  })
+  return keys.size
 }
 
 export function buildWeeklyList(store, now = new Date()) {

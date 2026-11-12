@@ -13,6 +13,25 @@
       </view>
     </view>
 
+    <view v-else-if="state === 'ready'" class="sprint-ready">
+      <view class="sprint-ready-card">
+        <text class="sprint-ready-title">每日冲刺赛</text>
+        <text class="sprint-ready-desc">15 题 · 每题 10 秒 · 不限次数</text>
+        <view class="sprint-volume-chip" @tap="pickVolume">
+          <text class="sprint-volume-label">当前册</text>
+          <text class="sprint-volume-value">{{ volumeLabel }}</text>
+          <text class="sprint-volume-switch">切换 ›</text>
+        </view>
+        <text class="sprint-volume-best">本册最佳 {{ volumeBest.bestCorrect }} 题 · 连击 {{ volumeBest.bestCombo }}</text>
+        <view class="sprint-btn" @tap="startRun">
+          <text class="sprint-btn-text">开始冲刺</text>
+        </view>
+        <view class="sprint-btn ghost" @tap="backHome">
+          <text class="sprint-btn-text ghost">返回首页</text>
+        </view>
+      </view>
+    </view>
+
     <view v-else-if="state === 'quiz'" class="sprint-quiz">
       <view class="sprint-top">
         <view class="sprint-nav-back" @tap="confirmExit">
@@ -70,7 +89,10 @@
 
     <view v-else-if="state === 'result'" class="sprint-result">
       <view class="sprint-result-card">
-        <text class="sprint-result-title">抢答赛结算</text>
+        <!-- 礼花贴在结算卡上沿之上，避免压住结算标题 -->
+        <SettleConfetti v-if="celebrationTier" :tier="celebrationTier" />
+        <text class="sprint-result-title">每日冲刺结算</text>
+        <text class="sprint-result-volume">{{ volumeLabel }}</text>
         <view class="sprint-result-grid">
           <view class="sprint-result-item">
             <text class="sprint-result-value">{{ correctCount }}/{{ questions.length }}</text>
@@ -91,9 +113,11 @@
           <text class="sprint-coin-label">本局金币</text>
           <text class="sprint-coin-value">{{ roundCoins > 0 ? '+' + roundCoins : '0' }}</text>
         </view>
-        <text v-if="roundCoins === 0" class="sprint-coin-hint">未刷新最佳成绩，本局不发金币</text>
+        <text v-if="roundCoins === 0" class="sprint-coin-hint">{{ coinBlocked ? '本册新纪录，但今天已发过纪录金币' : '未刷新本册纪录，本局不发金币' }}</text>
         <view class="sprint-best-row">
-          <text class="sprint-best-text">最佳 {{ best.bestCorrect }} 题 · 连击 {{ best.bestCombo }}</text>
+          <text class="sprint-best-title">本册最佳</text>
+          <text class="sprint-best-text">{{ best.bestCorrect }} 题 · 连击 {{ best.bestCombo }} · {{ best.bestTime > 0 ? '最快 ' + best.bestTime.toFixed(1) + ' 秒' : '暂无用时' }}</text>
+          <text class="sprint-best-global">全局最佳 {{ globalBest.bestCorrect }} 题 · 连击 {{ globalBest.bestCombo }}</text>
         </view>
         <view class="sprint-result-actions">
           <view class="sprint-btn ghost" @tap="restart">
@@ -110,27 +134,29 @@
 
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
-import { dataManager } from '../../utils/dataManager'
 import {
-  buildSprintQuestions,
+  buildVolumeSprintQuestions,
   normalizeSprintBest,
-  calcSprintCoins,
+  mergeAllSprintBest,
   DEFAULT_SPRINT_BEST,
-  SPRINT_SECONDS
+  SPRINT_SECONDS,
+  SPRINT_TOTAL,
+  SPRINT_RECORD_COINS
 } from '../../utils/sprintQuiz'
-import { loadQuestionsBySubject } from '../quizKit/questionLoader'
-import { isSubjectVisible } from '../../utils/subjectVisibility'
-import { buildScopedPools } from '../../utils/learnedScope'
+import { loadQuestionsByVolume } from '../quizKit/questionLoader'
+import { getSubjectVolumes } from '../quizKit/quizBooks'
+import { getLoaderVolume } from '../quizKit/quizPrefetch'
 import { calculateStats, checkAchievements } from '../../utils/achievements'
-import { unlockCardsFromProgress } from '../../utils/cardUnlock'
+import { readSprintVolume, takeSprintPick, saveSprintVolume, sprintVolumeKey, sprintVolumeLabel } from '../../utils/sprintVolume'
+import SettleConfetti from '../../components/SettleConfetti.vue'
 
 const store = useGameStore()
 const userStore = useUserStore()
 
-const state = ref('loading')
+const state = ref('ready')
 const questions = ref([])
 const index = ref(0)
 const selectedIndex = ref(-1)
@@ -139,18 +165,32 @@ const combo = ref(0)
 const maxCombo = ref(0)
 const correctCount = ref(0)
 const totalTime = ref(0)
+// 结算礼花档位：≥90% 长档，80–89% 短档
+const celebrationTier = ref('')
 const remaining = ref(SPRINT_SECONDS)
 const best = ref({ ...DEFAULT_SPRINT_BEST })
 // 本局实际入账金币：结算页展示与 addCoins 使用同一个值
 const roundCoins = ref(0)
+// 本册刷新了纪录，但今天已经发过金币
+const coinBlocked = ref(false)
+// 当前冲刺册（配置 key），默认跟随最近打开的册
+const volume = ref(readSprintVolume())
+const volumeLabel = computed(() => sprintVolumeLabel(volume.value))
+const volumeBest = computed(() => normalizeSprintBest(
+  (store.sprintBestByVolume || {})[sprintVolumeKey(volume.value)]
+))
+const globalBest = computed(() => mergeAllSprintBest(store.sprintBest, store.sprintBestByVolume))
 
 let timerId = null
+let advanceTimerId = null
 let questionStart = 0
 let deadline = 0
 let locked = false
 let savedOnce = false
 // 退出确认中：避免连点弹出多个 modal
 let exitConfirming = false
+// 已确认退出：清掉未结算的定时器后不再结算
+let exiting = false
 
 const SUBJECT_LABELS = { history: '历史', geography: '地理', morality: '道法', biology: '生物', chemistry: '化学' }
 
@@ -177,6 +217,10 @@ function clearTimer() {
   if (timerId) {
     clearInterval(timerId)
     timerId = null
+  }
+  if (advanceTimerId) {
+    clearTimeout(advanceTimerId)
+    advanceTimerId = null
   }
 }
 
@@ -219,11 +263,8 @@ function submit(answerIndex) {
   const isCorrect = answerIndex !== null && answerIndex === correctIndex.value
   selectedIndex.value = answerIndex === null ? -2 : answerIndex
   feedback.value = isCorrect ? 'correct' : 'wrong'
-  // 接回主循环同一套答题函数：写入 answerHistory（周常/成就）与错题本、用户累计统计
-  const userAnswer = answerIndex === null
-    ? null
-    : (q.type === 'judge' ? answerIndex === 0 : answerIndex)
-  store.answerQuestion(isCorrect, elapsed, q, userAnswer)
+  // 冲刺赛只留错题本与累计答题/学习日：不写复习队列，也不写答题历史
+  store.recordSprintAnswer(isCorrect, q)
   if (isCorrect) {
     correctCount.value += 1
     combo.value += 1
@@ -232,10 +273,12 @@ function submit(answerIndex) {
     combo.value = 0
   }
 
-  setTimeout(nextQuestion, 450)
+  advanceTimerId = setTimeout(nextQuestion, 450)
 }
 
 function nextQuestion() {
+  advanceTimerId = null
+  if (exiting) return
   if (index.value + 1 >= questions.value.length) {
     finish()
     return
@@ -245,65 +288,94 @@ function nextQuestion() {
 }
 
 function finish() {
+  if (exiting) return
   clearTimer()
   totalTime.value = Math.round(totalTime.value * 10) / 10
   state.value = 'result'
+  const acc = questions.value.length ? Math.round((correctCount.value / questions.value.length) * 100) : 0
+  celebrationTier.value = acc >= 90 ? 'high' : (acc >= 80 ? 'low' : '')
   if (savedOnce) return
   savedOnce = true
-  // 与结果页同一套成就检查：15 题已写入 answerHistory，这里补一次解锁判定
+  coinBlocked.value = false
   try {
-    const stats = calculateStats(store)
-    const unlocked = checkAchievements(store.achievements, stats)
-    if (unlocked.length > 0) {
-      unlocked.forEach(ach => {
-        if (!store.achievements.includes(ach.id)) store.achievements.push(ach.id)
-      })
-      store.saveToStorage()
-    }
-  } catch (e) {}
-  try {
-    // 统一走 store：更新内存 sprintBest 并落盘，避免后续任意一次存档把旧值写回
-    const { next, changed } = store.updateSprintBest({
+    // 按册更新最佳：内存与存档同源，避免后续任意一次存档把旧值写回
+    const { next, changed } = store.updateSprintBest(sprintVolumeKey(volume.value), {
       correct: correctCount.value,
       maxCombo: maxCombo.value,
       totalTime: totalTime.value
     })
     best.value = next
-    // 奖励只在刷新纪录时产生；展示值与实际入账值同源，避免页面写死数字
-    roundCoins.value = calcSprintCoins(changed)
+    // 本册刷新纪录才发金币，且每天最多一次；展示值与实际入账值同源
+    const canPay = changed && store.claimSprintCoin(store.getTodayStr())
+    coinBlocked.value = changed && !canPay
+    roundCoins.value = canPay ? SPRINT_RECORD_COINS : 0
     if (roundCoins.value > 0) {
       userStore.addCoins(roundCoins.value)
-      uni.showToast({ title: `新纪录 +${roundCoins.value} 金币`, icon: 'none' })
+      uni.showToast({ title: `本册新纪录 +${roundCoins.value} 金币`, icon: 'none' })
     }
+    // 成就检查：一次性解锁，奖励由 achievementRewardPaid 账本去重（跨端按并集合并）
+    try {
+      const unlocked = checkAchievements(store.achievements, calculateStats(store))
+      if (unlocked.length > 0) {
+        unlocked.forEach((ach) => {
+          if (!store.achievements.includes(ach.id)) store.achievements.push(ach.id)
+        })
+        store.saveToStorage()
+      }
+    } catch (e) {}
   } catch (e) {
     best.value = normalizeSprintBest(null)
   }
-  // 知识卡答题解锁：速通答题同样写 answerHistory，按最新 sprintBest 判定连击里程碑
-  try {
-    const cardUnlock = unlockCardsFromProgress(store, userStore)
-    if (cardUnlock && cardUnlock.count > 0 && roundCoins.value === 0) {
-      uni.showToast({ title: `解锁知识卡 ×${cardUnlock.count}`, icon: 'none' })
-    }
-  } catch (e) {}
 }
 
-async function load() {
+async function loadExtraVolumes(subject, loaderVolume, primary) {
+  if (primary.length >= SPRINT_TOTAL) return []
+  const entries = getSubjectVolumes(subject)
+  const currentIndex = entries.findIndex(item => item.volume === loaderVolume)
+  const order = []
+  if (currentIndex >= 0) {
+    for (let distance = 1; distance < entries.length; distance++) {
+      if (currentIndex - distance >= 0) order.push(entries[currentIndex - distance])
+      if (currentIndex + distance < entries.length) order.push(entries[currentIndex + distance])
+    }
+  } else {
+    entries.forEach(item => order.push(item))
+  }
+  const extras = []
+  let total = primary.length
+  for (const entry of order) {
+    if (total >= SPRINT_TOTAL) break
+    if (!entry || entry.volume === loaderVolume || entry.empty) continue
+    const list = await loadQuestionsByVolume(subject, entry.volume)
+    if (!Array.isArray(list) || list.length === 0) continue
+    extras.push(list.map(q => ({ ...q, __subject: subject })))
+    total += list.length
+  }
+  return extras
+}
+
+async function startRun() {
+  if (state.value === 'loading') return
+  saveSprintVolume(volume.value)
   state.value = 'loading'
   try {
-    const subjects = Object.keys(SUBJECT_LABELS).filter(id => isSubjectVisible(id))
-    const pools = {}
-    await Promise.all(subjects.map(async id => {
-      const list = await loadQuestionsBySubject(id)
-      pools[id] = (Array.isArray(list) ? list : []).map(q => ({ ...q, __subject: id }))
-    }))
-    // 与每日一题同一套已学范围口径：只抽已学章节；范围为空由 learnedScope 兜底
-    const scoped = buildScopedPools(store, pools)
-    const list = buildSprintQuestions(scoped.pools, store.getTodayStr())
+    const subject = volume.value.subject
+    const loaderVolume = getLoaderVolume(subject, volume.value.volume)
+    const primary = (await loadQuestionsByVolume(subject, loaderVolume) || [])
+      .map(q => ({ ...q, __subject: subject }))
+    // 本册不足 15 题时，用同科相邻册补满，不缩题量
+    const extras = await loadExtraVolumes(subject, loaderVolume, primary)
+    const list = buildVolumeSprintQuestions(
+      primary,
+      extras,
+      store.getTodayStr(),
+      sprintVolumeKey(volume.value)
+    )
     if (list.length === 0) {
       state.value = 'error'
       return
     }
-    // 清掉上一轮会话计数，15 题逐题写入主循环统计
+    // 清掉上一轮会话计数
     store.resetGame()
     questions.value = list
     index.value = 0
@@ -312,12 +384,10 @@ async function load() {
     correctCount.value = 0
     totalTime.value = 0
     roundCoins.value = 0
+    coinBlocked.value = false
+    celebrationTier.value = ''
     savedOnce = false
-    try {
-      best.value = normalizeSprintBest((dataManager.loadGame() || {}).sprintBest)
-    } catch (e) {
-      best.value = { ...DEFAULT_SPRINT_BEST }
-    }
+    best.value = volumeBest.value
     state.value = 'quiz'
     startQuestion()
   } catch (e) {
@@ -326,13 +396,19 @@ async function load() {
   }
 }
 
+function pickVolume() {
+  uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select?mode=sprint' })
+}
+
 function restart() {
+  exiting = false
   index.value = 0
   combo.value = 0
   maxCombo.value = 0
   correctCount.value = 0
   totalTime.value = 0
   roundCoins.value = 0
+  coinBlocked.value = false
   savedOnce = false
   state.value = 'quiz'
   startQuestion()
@@ -349,6 +425,7 @@ function confirmExit() {
     cancelText: '继续答题',
     success: (res) => {
       if (!res.confirm) return
+      exiting = true
       clearTimer()
       store.resetGame()
       uni.switchTab({
@@ -376,8 +453,17 @@ onLoad(() => {
   uni.pageScrollTo({ scrollTop: 0, duration: 0 })
 })
 
+// 从选册页返回：应用临时选择，回到启动面板等待开始
+onShow(() => {
+  const pick = takeSprintPick()
+  if (!pick) return
+  volume.value = pick
+  saveSprintVolume(pick)
+  state.value = 'ready'
+  best.value = volumeBest.value
+})
+
 onUnmounted(clearTimer)
-load()
 </script>
 
 <style lang="scss" scoped>
@@ -523,7 +609,75 @@ load()
   align-items: center;
   justify-content: center;
 }
+
+/* 启动面板：先确认当前册，再开始冲刺 */
+.sprint-ready {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sprint-ready-card {
+  width: 100%;
+  background: $c-white;
+  border-radius: $rr-24;
+  padding: $spr-40 $spr-24;
+  box-shadow: $shadow-1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sprint-ready-title {
+  font-size: $fsr-32;
+  font-weight: bold;
+  color: $c-gray-900;
+}
+.sprint-ready-desc {
+  margin-top: $spr-8;
+  font-size: $fsr-24;
+  color: $c-gray-500;
+}
+.sprint-volume-chip {
+  margin-top: $spr-24;
+  display: flex;
+  align-items: center;
+  background: $c-brand-soft;
+  border: 1rpx dashed $c-brand;
+  border-radius: $rr-40;
+  padding: 14rpx $spr-24;
+}
+.sprint-volume-label { font-size: $fsr-24; color: $c-gray-500; }
+.sprint-volume-value {
+  margin-left: $spr-8;
+  font-size: $fsr-28;
+  font-weight: bold;
+  color: $c-brand;
+}
+.sprint-volume-switch {
+  margin-left: $spr-16;
+  font-size: $fsr-24;
+  color: $c-brand;
+}
+.sprint-volume-best {
+  margin-top: $spr-16;
+  font-size: $fsr-24;
+  color: $c-gray-500;
+}
+.sprint-ready .sprint-btn {
+  width: 100%;
+  margin-top: $spr-32;
+}
+.sprint-ready .sprint-btn.ghost { margin-top: $spr-16; }
+
+.sprint-result-volume {
+  display: block;
+  margin-top: $spr-8;
+  text-align: center;
+  font-size: $fsr-24;
+  color: $c-gray-500;
+}
 .sprint-result-card {
+  position: relative;
   width: 100%;
   background: $c-white;
   border-radius: $rr-24;
@@ -583,7 +737,14 @@ load()
   border-top: 1rpx dashed $c-gray-200;
   text-align: center;
 }
-.sprint-best-text { font-size: $fsr-24; color: $c-gray-500; }
+.sprint-best-title {
+  display: block;
+  font-size: $fsr-24;
+  font-weight: bold;
+  color: $c-gray-900;
+}
+.sprint-best-text { display: block; margin-top: $spr-8; font-size: $fsr-24; color: $c-gray-500; }
+.sprint-best-global { display: block; margin-top: $spr-8; font-size: $fsr-24; color: $c-gray-400; }
 
 .sprint-result-actions {
   margin-top: $spr-32;

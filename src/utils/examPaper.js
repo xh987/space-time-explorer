@@ -90,7 +90,7 @@ export function buildExamPaper(pool, options = {}) {
   const unique = []
   ;(Array.isArray(pool) ? pool : []).forEach((q) => {
     if (!q || !q.id) return
-    const lesson = parseQuestionLesson(q.id)
+    const lesson = parseQuestionLesson(q.id, q.tags)
     if (!lesson) return
     if (seenIds.has(q.id)) return
     const stem = normalizeReviewStem(q.content)
@@ -105,7 +105,7 @@ export function buildExamPaper(pool, options = {}) {
   // 2. 按课分组
   const byLesson = {}
   unique.forEach((q) => {
-    const key = parseQuestionLesson(q.id)
+    const key = parseQuestionLesson(q.id, q.tags)
     if (!byLesson[key]) byLesson[key] = []
     byLesson[key].push(q)
   })
@@ -287,7 +287,8 @@ export function buildExamPaper(pool, options = {}) {
 export function buildExamWeakLessons(answers, limit = 3) {
   const map = {}
   ;(Array.isArray(answers) ? answers : []).forEach((record) => {
-    const key = parseQuestionLesson(record && record.questionId)
+    const tags = (record && record.question && record.question.tags) || (record && record.tags)
+    const key = parseQuestionLesson(record && record.questionId, tags)
     if (!key) return
     if (!map[key]) map[key] = { key, attempts: 0, correct: 0 }
     map[key].attempts++

@@ -1,6 +1,6 @@
 /**
  * 间隔重复排程（纯本地，四档分盒）
- * 1 / 3 / 7 / 15 天；答对升档、答错退档；最高档连对两次出队。
+ * 1 / 3 / 7 / 15 天；答对升档、答错回档 0；最高档连对两次出队。
  * 队列随 game 层持久化与云同步，不额外请求、不引入依赖。
  */
 
@@ -10,6 +10,14 @@ export const REVIEW_GRADUATE_PASS = 2
 export const REVIEW_SESSION_LIMIT = 20
 export const REVIEW_TOMBSTONE_DAYS = 90
 export const REVIEW_VERSION = 1
+
+// 错题重练卷：20 题 / 10 分钟，不足 8 题不组卷；快照键固定单卷
+export const RETRY_SIZE = 20
+export const RETRY_SECONDS = 600
+export const RETRY_MIN_SIZE = 8
+export const RETRY_SESSION_KEY = 'retry:paper'
+// 错题卷口径：任意档连对 2 次即出队（与 applyReviewAnswer 的最高档出队不同）
+export const RETRY_GRADUATE_PASS = 2
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -133,8 +141,8 @@ export function mergeReviewQueue(base, local, remote, now = Date.now()) {
 /**
  * 作答后更新排程。
  * - 首次作答：答错档 0（+1 天），答对档 1（+3 天）。
- * - 再次作答：答对升档、答错退档；最高档连对两次标记出队。
- * - 同一天重复作答只更新最近时间，不变档（避免重打关卡刷进度）。
+ * - 再次作答：答对升档、答错回档 0；最高档连对两次标记出队。
+ * - 同一天重复答对只更新最近时间，不变档（避免重打关卡刷进度）；答错不受同日限制。
  * @returns {{ queue: Object, key: string, graduated: boolean }}
  */
 export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.now()) {
@@ -145,8 +153,13 @@ export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.
   const todayKey = today || dateKeyOf(now)
 
   let next
-  if (prev && !prev.g && dateKeyOf(prev.t) === todayKey) {
+  const sameDay = !!(prev && !prev.g && dateKeyOf(prev.t) === todayKey)
+  if (sameDay && isCorrect) {
+    // 同一天重复答对只更新最近时间，不变档（避免重打关卡刷进度）
     next = { ...prev, q: question.id, t: now }
+  } else if (sameDay) {
+    // 同一天答错照常退档：回档 0、次日到期、连对清零
+    next = { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
   } else if (!prev) {
     const box = isCorrect ? 1 : 0
     next = { q: question.id, b: box, d: addDays(todayKey, REVIEW_BOX_DAYS[box]), p: 0, t: now, g: 0 }
@@ -170,8 +183,49 @@ export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.
       g: graduated ? 1 : 0
     }
   } else {
-    const box = Math.max(0, prev.b - 1)
-    next = { q: question.id, b: box, d: addDays(todayKey, REVIEW_BOX_DAYS[box]), p: 0, t: now, g: 0 }
+    // 答错一律回档 0、次日到期、连对清零（不存在「只退一档」）
+    next = { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
+  }
+
+  norm.items[key] = next
+  return { queue: norm, key, graduated: next.g === 1 }
+}
+
+/**
+ * 错题重练卷排程（独立规则，不与 applyReviewAnswer 互相改写）
+ * - 答对：升一档，连对计数 +1；任意档连对 2 次即出队。
+ * - 答错：重置到档 0（今天 +1 天），连对计数归零。
+ * - 已出队的题答错会重新入队；答对保持已掌握。
+ * - 同一天重复做卷照常升档：错题卷本身就是重做，不做「同日不变档」限制。
+ * @returns {{ queue: Object, key: string, graduated: boolean }}
+ */
+export function applyRetryAnswer(queue, question, isCorrect, today, now = Date.now()) {
+  const norm = normalizeReviewQueue(queue, now)
+  if (!question || !question.id) return { queue: norm, key: '', graduated: false }
+  const key = makeReviewKey(question)
+  const prev = norm.items[key]
+  const todayKey = today || dateKeyOf(now)
+
+  let next
+  if (prev && prev.g) {
+    // 已出队：答错才重新入队，答对保持已掌握
+    next = isCorrect
+      ? { ...prev, q: question.id, t: now }
+      : { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
+  } else if (isCorrect) {
+    const box = Math.min(REVIEW_MAX_BOX, prev ? prev.b + 1 : 1)
+    const pass = (prev ? prev.p : 0) + 1
+    const graduated = pass >= RETRY_GRADUATE_PASS
+    next = {
+      q: question.id,
+      b: box,
+      d: graduated ? '' : addDays(todayKey, REVIEW_BOX_DAYS[box]),
+      p: Math.min(RETRY_GRADUATE_PASS, pass),
+      t: now,
+      g: graduated ? 1 : 0
+    }
+  } else {
+    next = { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
   }
 
   norm.items[key] = next

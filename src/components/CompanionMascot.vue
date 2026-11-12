@@ -225,7 +225,8 @@ defineExpose({ react })
   bottom: 100%;
   width: 22px;
   height: 22px;
-  margin-bottom: 2px;
+  /* 挂件右侧会顶出视口（x 327+32+4+22>375），改为整体上移到连击横幅之上 */
+  margin-bottom: 14px;
   transform: translateX(-50%);
   pointer-events: none;
   animation: mascot-pop 600ms ease-out forwards;

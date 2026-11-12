@@ -19,11 +19,16 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = join(ROOT, 'src', 'data')
 const OUT_DIR = join(ROOT, 'src', 'static', 'quiz')
+const SEARCH_DIR = join(ROOT, 'src', 'static', 'search')
+const CARDS_DIR = join(ROOT, 'src', 'static', 'cards')
+const GRAPH_DIR = join(ROOT, 'src', 'static', 'graph')
 const MAP_PATH = join(ROOT, 'src', 'packageQuiz', 'quizKit', 'quiz-book-map.json')
 
 const bookMap = JSON.parse(readFileSync(MAP_PATH, 'utf8'))
 
 if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true })
+if (!existsSync(SEARCH_DIR)) mkdirSync(SEARCH_DIR, { recursive: true })
+if (!existsSync(GRAPH_DIR)) mkdirSync(GRAPH_DIR, { recursive: true })
 
 // 先清掉上一版按册产物，避免「同 id 多份不同哈希」无限堆积
 for (const name of readdirSync(OUT_DIR)) {
@@ -37,6 +42,27 @@ const rows = []
 let totalRaw = 0
 let totalGz = 0
 let totalBr = 0
+
+// 知识点检索轻索引：只放可搜字段（题 id 后缀、标签、12 字题干摘要），
+// 选项与解析仍留在分册文件里，点开单题时再按册取。
+const kpLabels = new Map() // 原子标签 -> 标签 id
+const kpBlocks = new Map() // 题号前缀（如 ls-7a）-> { subject, volume, records }
+let kpMs = 0
+const kpChapterFallback = 0
+
+function splitKpTags(tags) {
+  const out = []
+  if (!Array.isArray(tags)) return out
+  for (const tag of tags) {
+    if (typeof tag !== 'string') continue
+    if (/^第\d+[课节]$/.test(tag)) continue
+    for (const part of tag.split('|')) {
+      const name = part.trim()
+      if (name) out.push(name)
+    }
+  }
+  return out
+}
 
 for (const item of bookMap) {
   const src = join(DATA_DIR, item.source)
@@ -71,6 +97,35 @@ for (const item of bookMap) {
   const indexName = `${base}.${indexHash}.index.json`
   writeFileSync(join(OUT_DIR, indexName), indexText)
 
+  // 检索索引：按题号前缀分块，副标题取题干前 12 字（去空白）
+  const t0 = process.hrtime.bigint()
+  for (const q of raw) {
+    if (!q || typeof q.id !== 'string') continue
+    const parts = q.id.split('-')
+    const prefix = parts.length > 2 ? `${parts[0]}-${parts[1]}` : ''
+    if (!prefix) continue
+    const suffix = q.id.slice(prefix.length + 1)
+    const first = suffix.split('-')[0]
+    const record = [
+      suffix,
+      splitKpTags(q.tags).map((label) => {
+        if (!kpLabels.has(label)) kpLabels.set(label, kpLabels.size)
+        return kpLabels.get(label)
+      }),
+      String(q.content || '').replace(/\s+/g, '').slice(0, 12)
+    ]
+    if (!/^\d+$/.test(first)) {
+      // 补充题（sup/tl 等）题号里没有课号，用「第N课」标签兜底，保证能聚合到课
+      const tag = (q.tags || []).find((t) => typeof t === 'string' && /^第\d+[课节]$/.test(t))
+      record.push(tag ? Number(tag.replace(/\D/g, '')) : kpChapterFallback)
+    }
+    if (!kpBlocks.has(prefix)) {
+      kpBlocks.set(prefix, { subject: item.subject, volume: item.volume, records: [] })
+    }
+    kpBlocks.get(prefix).records.push(record)
+  }
+  kpMs += Number(process.hrtime.bigint() - t0) / 1e6
+
   books[item.id] = {
     f: fileName, h: hash, b: buf.length, gz: gz.length, br: br.length,
     i: indexName, ib: Buffer.byteLength(indexText)
@@ -85,6 +140,77 @@ writeFileSync(
   join(OUT_DIR, 'manifest.json'),
   JSON.stringify({ generatedAt: new Date().toISOString(), books }, null, 2),
   'utf8'
+)
+
+// 知识点检索索引：标签字典 + 题号前缀分块；进搜索页才取，不进首屏
+const kpVolumes = {}
+const kpV = []
+let kpQuestions = 0
+for (const [prefix, block] of kpBlocks) {
+  kpVolumes[prefix] = block.volume
+  kpV.push([prefix, block.subject, block.records])
+  kpQuestions += block.records.length
+}
+const kpText = JSON.stringify({ l: [...kpLabels.keys()], b: kpVolumes, v: kpV })
+const kpBuf = Buffer.from(kpText, 'utf8')
+const kpGz = gzipSync(kpBuf, { level: 9 })
+const kpBr = brotliCompressSync(kpBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
+writeFileSync(join(SEARCH_DIR, 'kp-index.json'), kpBuf)
+console.log(
+  `[quiz-assets] 检索索引 kp-index.json：${kpQuestions} 题 / ${kpLabels.size} 标签 / ${kpV.length} 块，` +
+  `raw ${kpBuf.length} B / gzip ${kpGz.length} B / br ${kpBr.length} B，生成耗时 ${kpMs.toFixed(1)} ms`
+)
+
+// 关联索引：只存课卡的标签与相关课，供「关联课」页懒加载。
+// 标签只在字典里出现一次，卡记录只存下标；课名/册名由页面从卡池取，不重复存。
+const graphTags = new Map()
+const graphNodes = []
+if (existsSync(CARDS_DIR)) {
+  const entries = []
+  for (const name of readdirSync(CARDS_DIR)) {
+    if (!name.endsWith('.json')) continue
+    let data = null
+    try {
+      data = JSON.parse(readFileSync(join(CARDS_DIR, name), 'utf8'))
+    } catch (e) {
+      continue
+    }
+    const subject = typeof data.subject === 'string' ? data.subject : ''
+    const collect = (volumeKey, book) => {
+      const cards = book && book.cards && typeof book.cards === 'object' ? book.cards : {}
+      for (const key of Object.keys(cards)) {
+        const id = key.indexOf(':') !== -1 ? key : subject && volumeKey ? `${subject}:${volumeKey}:${key}` : ''
+        if (!id) continue
+        const card = cards[key] || {}
+        entries.push([
+          id,
+          (Array.isArray(card.tags) ? card.tags : []).filter((t) => typeof t === 'string' && t.trim()),
+          (Array.isArray(card.related) ? card.related : []).filter((t) => typeof t === 'string' && t.trim())
+        ])
+      }
+    }
+    if (data.volumes && typeof data.volumes === 'object') {
+      for (const volumeKey of Object.keys(data.volumes)) collect(volumeKey, data.volumes[volumeKey])
+    } else if (data.cards) {
+      collect(typeof data.volume === 'string' ? data.volume : '', data)
+    }
+  }
+  entries.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+  for (const [id, tags, related] of entries) {
+    const tagIds = tags.map((tag) => {
+      if (!graphTags.has(tag)) graphTags.set(tag, graphTags.size)
+      return graphTags.get(tag)
+    })
+    graphNodes.push([id, tagIds, related])
+  }
+}
+const graphText = JSON.stringify({ t: [...graphTags.keys()], n: graphNodes })
+const graphBuf = Buffer.from(graphText, 'utf8')
+const graphGz = gzipSync(graphBuf, { level: 9 })
+writeFileSync(join(GRAPH_DIR, 'atlas-graph.json'), graphBuf)
+console.log(
+  `[quiz-assets] 关联索引 atlas-graph.json：${graphNodes.length} 卡 / ${graphTags.size} 标签，` +
+  `raw ${graphBuf.length} B / gzip ${graphGz.length} B`
 )
 
 rows.sort((a, b) => b[3] - a[3])

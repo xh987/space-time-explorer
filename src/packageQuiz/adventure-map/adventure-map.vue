@@ -104,6 +104,22 @@
               </view>
 
               <template v-else>
+              <!-- 预习：未通关给「这关考什么」预告，已通关给卡面入口；只读题库标签与题量，不碰卡面正文 -->
+              <view v-if="isChapterCleared(chapterTag)" class="prep-row" @tap="openChapterCard(chapterTag)">
+                <text>已通关 · 看知识卡</text>
+                <text>›</text>
+              </view>
+              <template v-else-if="prepLine(chapterTag)">
+                <view class="prep-row" @tap="togglePrep(chapterTag)">
+                  <text>{{ prepLine(chapterTag) }}</text>
+                  <text v-if="chapterKpTags(chapterTag).length">{{ prepOpen === chapterTag ? '⌃' : '⌄' }}</text>
+                </view>
+                <view v-if="prepOpen === chapterTag" class="prep-chips">
+                  <text v-for="t in prepTags.slice(0, 6)" :key="t" class="prep-chip" @tap.stop>{{ t }}</text>
+                  <text v-if="prepTags.length > 6" class="prep-chip">+{{ prepTags.length - 6 }}</text>
+                </view>
+              </template>
+
               <!-- 关卡列表 -->
               <view class="levels-row">
                 <view
@@ -518,6 +534,56 @@ const getChapterProgress = (chapterTag) => {
   const stars = levels.reduce((sum, l) => sum + getLevelStars(l.id), 0)
   const maxStars = levels.length * 3
   return `${completed}/${levels.length}关 · ${stars}/${maxStars} 星`
+}
+
+// 预习数据：按课聚合题库标签与题量，只用已加载的 questions，不读卡面正文
+// 题库标签里混着认知层级（识记/理解/分析…）与题型（判断题/G0-G5），不是知识点，先剔掉
+const KP_NOISE = /^(识记|理解|应用|分析|综合|核心概念|基础知识|概念理解|综合应用|材料分析|比较辨析|判断题|G\d+)$/
+// 题号前缀 → 学科；「第N课」在各学科重复，聚合必须按学科分开
+const KP_SUBJECT = { ls: 'history', wh: 'history', md: 'morality', geo: 'geography', bio: 'biology', chem: 'chemistry' }
+const kpIndex = computed(() => {
+  const out = {}
+  questions.value.forEach((q) => {
+    const tag = q && q.tags && q.tags[0]
+    const subject = KP_SUBJECT[String(q && q.id).split('-')[0]]
+    if (!tag || !subject) return
+    const key = subject + '|' + tag
+    const row = out[key] || (out[key] = { n: 0, tags: new Map() })
+    row.n++
+    q.tags.slice(1).forEach((t) => {
+      if (typeof t !== 'string' || !t.trim() || KP_NOISE.test(t)) return
+      row.tags.set(t, (row.tags.get(t) || 0) + 1)
+    })
+  })
+  return out
+})
+
+const prepOpen = ref('')
+const prepTags = ref([])
+
+const chapterKpTags = (chapterTag) => {
+  const row = kpIndex.value[currentSubject.value + '|' + chapterTag]
+  return row ? [...row.tags.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]) : []
+}
+
+const prepLine = (chapterTag) => {
+  const row = kpIndex.value[currentSubject.value + '|' + chapterTag]
+  if (!row) return ''
+  const total = chapterKpTags(chapterTag).length
+  return total ? `本课 ${total} 个知识点 · ${row.n} 道题` : `本课 ${row.n} 道题`
+}
+
+const togglePrep = (chapterTag) => {
+  prepOpen.value = prepOpen.value === chapterTag ? '' : chapterTag
+  prepTags.value = prepOpen.value ? chapterKpTags(chapterTag) : []
+}
+
+const openChapterCard = (chapterTag) => {
+  const levels = getChapterLevelsData(chapterTag)
+  if (!levels.length) return
+  uni.navigateTo({
+    url: `/packageQuiz/knowledge-atlas/knowledge-atlas?subject=${currentSubject.value}&volume=${currentVolume.value}&chapter=${levels[0].chapterNum}`
+  })
 }
 
 const getChallengeCount = (chapterTag) => {
@@ -1385,6 +1451,30 @@ onUnload(() => {
   text-align: center;
   padding-top: $sp-8;
   border-top: 1px dashed $c-gray-200;
+}
+
+.prep-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: $sp-8 0 $sp-4;
+  font-size: $fs-12;
+  color: $c-gray-500;
+}
+
+.prep-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-4;
+  margin-bottom: $sp-4;
+}
+
+.prep-chip {
+  padding: 2px 7px;
+  font-size: $fs-12;
+  color: #5a67d8;
+  background: #eef2ff;
+  border-radius: 10px;
 }
 
 .progress-text {

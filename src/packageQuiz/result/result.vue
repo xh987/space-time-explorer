@@ -1,11 +1,5 @@
 <template>
   <view class="result-page">
-    <!-- 庆祝动画层 -->
-    <view v-if="showCelebration" class="celebration-layer">
-      <image class="settle-confetti" src="/static/companion/settle-confetti.webp" mode="aspectFit" />
-      <view class="star-burst" v-for="n in 5" :key="n" :class="'star-' + n">⭐</view>
-    </view>
-
     <!-- 导航栏组件 -->
     <NavBar :title="showCardModal ? '获得知识卡片' : '答题结果'" @back="goHome" />
 
@@ -137,6 +131,23 @@
 
     <!-- 普通结算页面 -->
     <view v-if="!showBossReward || cardViewed" class="result-content">
+      <!-- 庆祝动画层：贴在得分卡上沿之外，三星/≥90% 长档，80–89% 短档 -->
+      <SettleConfetti v-if="celebrationTier" :tier="celebrationTier" />
+
+      <!-- 错题重练卷：一屏给正确率、清掉、还剩与用时 -->
+      <template v-if="isRetry">
+        <view class="score-card retry-score-card">
+          <text class="score-title">错题重练卷</text>
+          <text class="score-value">{{ accuracy }}<text class="retry-percent">%</text></text>
+          <text class="score-full-mark">正确率 {{ safeCorrectCount }}/{{ examTotal }}</text>
+          <view class="score-detail">
+            <text>清掉 {{ retryCleared }} 题</text>
+            <text>还剩 {{ retryRemaining }} 题</text>
+            <text>用时 {{ examTimeUsedText }} / 10:00</text>
+          </view>
+        </view>
+      </template>
+
       <!-- 限时小卷：一屏给分数、正确率、用时、未答与最薄弱课 -->
       <template v-if="isExam">
         <view class="score-card exam-score-card">
@@ -159,9 +170,9 @@
         </view>
       </template>
 
-      <template v-if="!isExam">
+      <template v-if="!isExam && !isRetry">
       <!-- 得分卡片：关卡星级并入蓝底卡，不再单开一张「关卡结算」 -->
-      <view class="score-card">
+      <view class="score-card" :class="{ 'score-card-level': gameMode === 'level' }">
         <text class="score-title">本次得分</text>
         <text class="score-value">{{ safeScore }}</text>
         <view class="score-detail">
@@ -280,7 +291,7 @@
       </view>
 
       <!-- 成就解锁：默认收起，避免长列表把主操作压下首屏 -->
-      <view v-if="!isExam && newAchievements.length > 0" class="achievement-section">
+      <view v-if="!isExam && !isRetry && newAchievements.length > 0" class="achievement-section">
         <view class="achievement-title" @tap="showAchievements = !showAchievements">
           <text class="achievement-title-text">🏆 解锁新成就</text>
           <text class="achievement-count">{{ newAchievements.length }}</text>
@@ -307,7 +318,7 @@
       </view>
 
       <!-- 本课知识卡：答完顺路翻卡，不再只在个人页深处 -->
-      <view v-if="!isExam && currentCard && gameMode !== 'daily' && gameMode !== 'wrong'" class="card-entry" @tap="openChapterCard">
+      <view v-if="!isExam && !isRetry && currentCard && gameMode !== 'daily' && gameMode !== 'wrong'" class="card-entry" @tap="openChapterCard">
         <text class="card-entry-icon">📖</text>
         <view class="card-entry-main">
           <text class="card-entry-title">查看本课知识卡</text>
@@ -321,13 +332,13 @@
       <!-- 主操作吸底：不随回顾/成就内容下沉；次级操作留在页末 -->
       <view class="action-primary-bar">
         <button class="btn-primary" @tap="onPrimaryAction">
-          {{ isExam ? '再来一卷' : (gameMode === 'level' ? (isLevelPassed ? '继续闯关' : '再来一次') : (gameMode === 'challenge' ? '再挑战一次' : (gameMode === 'daily' ? '返回首页' : '再玩一次'))) }}
+          {{ isRetry ? '再练一轮' : (isExam ? '再来一卷' : (gameMode === 'level' ? (isLevelPassed ? '继续闯关' : '再来一次') : (gameMode === 'challenge' ? '再挑战一次' : (gameMode === 'daily' ? '返回首页' : '再玩一次')))) }}
         </button>
       </view>
 
       <!-- 次级操作 -->
       <view class="action-buttons">
-        <button v-if="!isExam && store.wrongQuestions.length > 0" class="btn-default" @tap="reviewWrong">
+        <button v-if="!isExam && !isRetry && store.wrongQuestions.length > 0" class="btn-default" @tap="reviewWrong">
           错题重练
         </button>
         <button
@@ -358,6 +369,7 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
+import SettleConfetti from '../../components/SettleConfetti.vue'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { passiveBonus } from '../../utils/companion'
@@ -370,9 +382,11 @@ import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils
 import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
 import { unlockCardsFromProgress, buildCardUnlockState } from '../../utils/cardUnlock'
+import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion, isCardContentReady } from '../../utils/cardContent'
 import { buildChapterTag } from '../../utils/levelUtils'
 import { buildExamWeakLessons, formatExamTime } from '../../utils/examPaper'
+import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
 import { getCardIcon } from '../../utils/cardIcons'
 import { useNavBar } from '../../composables/useNavBar'
@@ -421,12 +435,13 @@ const levelId = ref(null)
 const chapter = ref('')
 const subject = ref('history')
 const volume = ref('')
-const showCelebration = ref(false)
+const celebrationTier = ref('')
 // 升级提示：同一等级只弹一次，重复进入结算页不重播
 const showLevelUp = ref(false)
 const levelUpLevel = ref(1)
 const LEVEL_UP_SEEN_KEY = 'level_up_seen_v1'
 let levelUpTimer = 0
+let scrollResetTimer = 0
 // 升级提示待出场期间，成就提示暂停，保证两者不重叠
 const levelUpPending = ref(false)
 const newAchievementIds = computed(() => newAchievements.value.map(a => a.id))
@@ -446,6 +461,9 @@ const urlChallengeStars = ref(null)
 const examTimeUsed = ref(0)
 const examUnanswered = ref(0)
 const examScope = ref('volume')
+// 错题重练卷：本卷清掉（出队）与交卷后还剩的可出卷题数
+const retryCleared = ref(0)
+const retryRemaining = ref(0)
 const volumeTitleInfo = ref(null)
 const storyCloseText = ref('')
 const storyCloseLoading = ref(false)
@@ -458,6 +476,7 @@ const answerRecords = computed(() => store.answers || [])
 
 // ==================== 限时小卷 ====================
 const isExam = computed(() => gameMode.value === 'exam')
+const isRetry = computed(() => gameMode.value === 'retry')
 const examTotal = computed(() => (
   typeof urlTotalQuestions.value === 'number' && !isNaN(urlTotalQuestions.value)
     ? urlTotalQuestions.value
@@ -798,6 +817,10 @@ onUnmounted(() => {
     clearTimeout(levelUpTimer)
     levelUpTimer = 0
   }
+  if (scrollResetTimer) {
+    clearTimeout(scrollResetTimer)
+    scrollResetTimer = 0
+  }
   if (rewardRafId) {
     cancelAnimationFrame(rewardRafId)
     rewardRafId = 0
@@ -809,6 +832,18 @@ onUnmounted(() => {
 })
 
 onLoad((options) => {
+  // 答题页可能已滚动到解析处，切页时 window 会保留该位置，成绩卡被顶到导航栏下沿，
+  // 「导航栏 → 成绩卡」之间就没有礼花带的可用空间；进页把滚动归零，转场结束后再补一次
+  const resetScroll = () => {
+    // #ifdef H5
+    window.scrollTo(0, 0)
+    // #endif
+    // #ifndef H5
+    uni.pageScrollTo({ scrollTop: 0, duration: 0 })
+    // #endif
+  }
+  resetScroll()
+  scrollResetTimer = setTimeout(resetScroll, 150)
   gameMode.value = options?.mode || 'random'
   levelId.value = options?.levelId || null
   chapter.value = decodeURIComponent(options?.chapter || '')
@@ -825,12 +860,20 @@ onLoad((options) => {
   if (!isNaN(parsedScore)) urlScore.value = parsedScore
   const parsedChallengeStars = parseInt(options?.stars)
   if (!isNaN(parsedChallengeStars)) urlChallengeStars.value = parsedChallengeStars
-  if (gameMode.value === 'exam') {
+  if (gameMode.value === 'exam' || gameMode.value === 'retry') {
     const parsedTimeUsed = parseInt(options?.timeUsed)
     const parsedUnanswered = parseInt(options?.unanswered)
     if (!isNaN(parsedTimeUsed)) examTimeUsed.value = parsedTimeUsed
     if (!isNaN(parsedUnanswered)) examUnanswered.value = parsedUnanswered
+  }
+  if (gameMode.value === 'exam') {
     examScope.value = options?.scope === 'subject' ? 'subject' : 'volume'
+  }
+  if (gameMode.value === 'retry') {
+    const parsedCleared = parseInt(options?.cleared)
+    const parsedRemaining = parseInt(options?.remaining)
+    if (!isNaN(parsedCleared)) retryCleared.value = Math.max(0, parsedCleared)
+    if (!isNaN(parsedRemaining)) retryRemaining.value = Math.max(0, parsedRemaining)
   }
 
   console.log('[Result] Page params:', { mode: gameMode.value, levelId: levelId.value, chapter: chapter.value, isBoss: isBossLevel.value })
@@ -850,7 +893,7 @@ onLoad((options) => {
   // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；
   // 错题重练同样发奖：经验全额、金币按重打 20%，但不加伙伴被动、不重复累加统计
   // 限时小卷不发奖、不计成就，只留成绩与逐题回看
-  if (store.answers.length > 0 && gameMode.value !== 'exam') {
+  if (store.answers.length > 0 && gameMode.value !== 'exam' && gameMode.value !== 'retry') {
     const isChallenge = gameMode.value === 'challenge'
     const isWrongRetry = gameMode.value === 'wrong'
     // 中途退出已先发过的部分从本局应得里扣掉，避免同一批题目发两次
@@ -928,10 +971,11 @@ onLoad((options) => {
     }
   }
 
-  // 触发庆祝动画：三星或正确率 >= 90%（错题重练与挑战关不触发）
-  if (gameMode.value !== 'wrong' && gameMode.value !== 'challenge' && gameMode.value !== 'exam' && (levelStars.value >= 3 || accuracy.value >= 90)) {
-    showCelebration.value = true
-    setTimeout(() => { showCelebration.value = false }, 1200)
+  // 庆祝动画：三星或正确率 ≥90% 长档，80–89% 短档；小卷按得分百分比判定
+  // 错题重练、错题重练卷与挑战关继续保持不放礼花
+  const celebrateScore = gameMode.value === 'exam' ? examScore.value : accuracy.value
+  if (gameMode.value !== 'wrong' && gameMode.value !== 'challenge' && gameMode.value !== 'retry' && (levelStars.value >= 3 || celebrateScore >= 80)) {
+    celebrationTier.value = (levelStars.value >= 3 || celebrateScore >= 90) ? 'high' : 'low'
   }
 
   // 配置分享
@@ -953,20 +997,14 @@ const updateGameStats = () => {
   const total = store.correctCount + store.wrongCount
 
   if (gameMode.value === 'daily' && total >= 10) {
-    const today = new Date().toDateString()
-    const yesterday = new Date(Date.now() - 86400000).toDateString()
+    // 连签只保留一个入口：今天签过就 no-op，与每日计划全亮共用
+    store.checkInToday()
+    // 连签金币由 game.vue 的每日一题分支统一发放，这里只维护签到天数，避免重复发币
+  }
 
-    if (store.lastCheckInDate !== today) {
-      if (store.lastCheckInDate === yesterday) {
-        store.streakDays = (store.streakDays || 0) + 1
-      } else {
-        store.streakDays = 1
-      }
-      store.lastCheckInDate = today
-      if (!store.checkInDates) store.checkInDates = []
-      if (!store.checkInDates.includes(today)) store.checkInDates.push(today)
-      // 连签金币由 game.vue 的每日一题分支统一发放，这里只维护签到天数，避免重复发币
-    }
+  // 每日计划：闯关/速通通关即算「闯 1 关」
+  if ((gameMode.value === 'level' || gameMode.value === 'speed') && levelStars.value >= 1) {
+    markDailyPlanTask('level')
   }
 
   if (store.wrongCount === 0 && total >= 10) {
@@ -1116,6 +1154,19 @@ const retryLevel = () => {
 }
 
 const onPrimaryAction = () => {
+  // 错题重练卷：重新组卷；池子不够再组一卷时给提示，不跳空页
+  if (gameMode.value === 'retry') {
+    if (retryRemaining.value < RETRY_MIN_SIZE) {
+      uni.showToast({ title: '错题还不够组一卷', icon: 'none' })
+      return
+    }
+    uni.redirectTo({
+      url: '/packageQuiz/game/game?mode=retry',
+      success: () => { store.resetGame() },
+      fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
+    })
+    return
+  }
   // 小卷再来一卷：旧卷已在交卷时清快照，这里按同范围重新组卷
   if (gameMode.value === 'exam') {
     const params = ['mode=exam', 'subject=' + subject.value, 'scope=' + examScope.value]
@@ -1649,7 +1700,7 @@ const goHome = () => {
 }
 
 /* 普通结算页面 */
-.result-content { padding: $sp-20; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.result-content { position: relative; padding: $sp-20; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 .score-card {
   background: $c-brand;
@@ -1657,12 +1708,15 @@ const goHome = () => {
   box-shadow: $shadow-card;
 }
 .score-title { font-size: $fs-12; color: rgba(255, 255, 255, 0.78); display: block; }
+/* 闯关结算：成绩卡整体下移，给上方礼花带留出「导航下沿 → 卡上沿」约 60px 的实际高度 */
+.score-card-level { margin-top: 44px; }
 .score-value { font-size: 64px; font-weight: bold; line-height: 1.06; display: block; }
 .score-detail { display: flex; justify-content: center; gap: $sp-8; font-size: $fs-12; color: rgba(255, 255, 255, 0.86); }
 .combo-info { margin-top: 6px; font-size: $fs-12; color: #FFD166; display: block; }
 /* 限时小卷：分数 + 满分 + 用时/未答，一屏内看完 */
 .score-full-mark { display: block; font-size: $fs-12; color: rgba(255, 255, 255, 0.7); margin-top: 2px; }
 .score-value.score-low { color: #FFD166; }
+.retry-percent { font-size: 30px; font-weight: bold; margin-left: 2px; }
 .exam-weak-card {
   background: $c-white; border-radius: $r-16; padding: 14px $sp-16;
   margin-bottom: $sp-16; box-shadow: $shadow-card;
@@ -1853,45 +1907,6 @@ const goHome = () => {
   100% { background-position: 0% 50%; }
 }
 
-/* 庆祝动画层 */
-.celebration-layer {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  pointer-events: none; z-index: 9999; overflow: hidden;
-}
-.star-burst {
-  position: absolute;
-  font-size: 32px;
-  animation: starFly 900ms ease-out forwards;
-}
-.star-1 { top: 20%; left: 10%; animation-delay: 0ms; }
-.star-2 { top: 10%; left: 50%; animation-delay: 70ms; }
-.star-3 { top: 30%; left: 80%; animation-delay: 140ms; }
-.star-4 { top: 50%; left: 20%; animation-delay: 210ms; }
-.star-5 { top: 40%; left: 70%; animation-delay: 280ms; }
-
-/* 结算礼花：顶部居中，只在庆祝层出现，随层一起消失 */
-.settle-confetti {
-  position: absolute;
-  top: 88px;
-  left: 50%;
-  width: 320px;
-  height: 120px;
-  pointer-events: none;
-  animation: confetti-in 900ms ease-out forwards;
-}
-
-@keyframes confetti-in {
-  0% { opacity: 0; transform: translate(-50%, -10px) scale(0.92); }
-  20% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, 8px) scale(1); }
-}
-
-@keyframes starFly {
-  0% { transform: scale(0) rotate(0deg); opacity: 1; }
-  50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
-  100% { transform: scale(0.5) rotate(360deg) translateY(-100px); opacity: 0; }
-}
-
 /* 主操作吸底条：与 game.vue 底部操作栏同一口径（z-index 900，高于 850 浮层） */
 .action-primary-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
@@ -1919,14 +1934,10 @@ const goHome = () => {
   .reward-item,
   .card-flip-in,
   .card-reveal-animation,
-  .star-burst {
-    animation: none !important;
-  }
   .review-arrow { transition: none !important; }
   .result-star.active { opacity: 1 !important; transform: none !important; }
   .reward-item { opacity: 1 !important; transform: none !important; }
   .card-flip-in { opacity: 1 !important; transform: none !important; }
-  .celebration-layer { display: none !important; }
   .companion-settle-card,
   .companion-settle-card.is-levelup .companion-settle-level {
     animation: none !important;

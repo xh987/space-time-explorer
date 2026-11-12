@@ -1,28 +1,12 @@
 /**
- * 抢答赛：按日期固定题序、最优成绩合并。
- * 只读取题库与 sprintBest，不触碰星级/解锁等存档字段。
+ * 每日冲刺赛（原抢答赛）：按册、按日期固定题序，个人最佳按册合并。
+ * 只读取题库与 sprintBestByVolume，不触碰星级/解锁等存档字段。
  */
 
 export const SPRINT_TOTAL = 15
 export const SPRINT_SECONDS = 10
-// 抢答赛不发经验；刷新任一最佳成绩时发固定金币。结算页展示与真正入账都调用 calcSprintCoins，保证同源。
+// 不发经验；本册刷新纪录时发固定金币，且每天最多一次（跨端按日期 OR 合并）。
 export const SPRINT_RECORD_COINS = 20
-export const SPRINT_SUBJECT_COUNTS = {
-  history: 7,
-  geography: 3,
-  morality: 2,
-  biology: 2,
-  chemistry: 1
-}
-
-/**
- * 本局金币：仅在刷新最佳成绩时发放固定金币，否则为 0。
- * @param {boolean} bestChanged - 本次是否刷新了任一最佳成绩
- * @returns {number}
- */
-export function calcSprintCoins(bestChanged) {
-  return bestChanged ? SPRINT_RECORD_COINS : 0
-}
 
 export const DEFAULT_SPRINT_BEST = {
   bestCorrect: 0,
@@ -63,51 +47,37 @@ function seededShuffle(list, seed) {
 }
 
 /**
- * 五科按 7/3/2/2/1 抽题，再用日期固定整体题序；同一天多次调用结果一致。
- * 传入的 pools 应为已学范围过滤后的池：某科没有已学章节时，
- * 先按该科配比抽题，缺少的名额再从其余有题的学科补足，尽量保持 15 题总量。
+ * 按册抽题：本册题目全部优先入池，不足 15 题时按相邻册顺序补满。
+ * 同一天、同一册多次调用题序一致。
+ * @param {Array} primary - 本册题目
+ * @param {Array<Array>} extras - 相邻册题目，已按距离从近到远排列
+ * @param {string} dateStr - 本地日期键
+ * @param {string} key - 册标识（subject:volume），参与种子
  */
-export function buildSprintQuestions(pools, dateStr) {
+export function buildVolumeSprintQuestions(primary, extras, dateStr, key) {
   const date = String(dateStr || '')
-  const subjectOrder = Object.keys(SPRINT_SUBJECT_COUNTS)
-  const shuffled = {}
-  subjectOrder.forEach(subject => {
-    const pool = Array.isArray(pools && pools[subject]) ? pools[subject] : []
-    shuffled[subject] = seededShuffle(pool, date + '|' + subject)
-  })
-
+  const seedKey = date + '|' + String(key || '')
   const picked = []
   const pickedIds = new Set()
-  const take = (subject) => {
-    while (shuffled[subject].length > 0) {
-      const q = shuffled[subject].shift()
-      if (!q) continue
-      if (q.id && pickedIds.has(q.id)) continue
-      if (q.id) pickedIds.add(q.id)
-      picked.push(q)
-      return true
-    }
-    return false
+  const push = (q) => {
+    if (!q) return
+    if (q.id && pickedIds.has(q.id)) return
+    if (q.id) pickedIds.add(q.id)
+    picked.push(q)
   }
 
-  // 第一轮：按固定配比优先抽取
-  subjectOrder.forEach(subject => {
-    const count = SPRINT_SUBJECT_COUNTS[subject]
-    for (let i = 0; i < count; i++) {
-      if (!take(subject)) break
-    }
+  seededShuffle(primary, seedKey + '|base').forEach((q) => {
+    if (picked.length < SPRINT_TOTAL) push(q)
   })
 
-  // 第二轮：缺额从仍有题目的学科补足，避免已学范围较窄时题量骤减
-  while (picked.length < SPRINT_TOTAL) {
-    let moved = false
-    for (let i = 0; i < subjectOrder.length && picked.length < SPRINT_TOTAL; i++) {
-      if (take(subjectOrder[i])) moved = true
-    }
-    if (!moved) break
+  for (const list of Array.isArray(extras) ? extras : []) {
+    if (picked.length >= SPRINT_TOTAL) break
+    seededShuffle(list, seedKey + '|extra').forEach((q) => {
+      if (picked.length < SPRINT_TOTAL) push(q)
+    })
   }
 
-  return seededShuffle(picked, date + '|order')
+  return seededShuffle(picked, seedKey + '|order')
 }
 
 export function normalizeSprintBest(raw) {
@@ -150,4 +120,50 @@ export function mergeSprintBest(raw, result) {
     bestCombo: Math.max(prev.bestCombo, combo),
     bestTime: prev.bestTime > 0 ? Math.min(prevTime, time) : time
   }
+}
+
+/** 按册最佳：只保留合法的 subject:volume 键，值统一归一化 */
+export function normalizeSprintBestByVolume(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const out = {}
+  Object.keys(src).forEach((key) => {
+    if (typeof key !== 'string' || key.indexOf(':') <= 0) return
+    out[key] = normalizeSprintBest(src[key])
+  })
+  return out
+}
+
+/** 按册最佳三方合并：键并集，同键按正确数/连击取大、最快用时取最小正数 */
+export function mergeSprintBestByVolumeLayers(base, local, remote) {
+  const b = normalizeSprintBestByVolume(base)
+  const l = normalizeSprintBestByVolume(local)
+  const r = normalizeSprintBestByVolume(remote)
+  const keys = new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])
+  const out = {}
+  keys.forEach((key) => {
+    out[key] = mergeSprintBestLayers(b[key], l[key], r[key])
+  })
+  return out
+}
+
+/** 全局最佳（结算副行）：老 sprintBest 与各册最佳一起取最优，不写回、不迁移 */
+export function mergeAllSprintBest(legacy, byVolume) {
+  const list = [normalizeSprintBest(legacy)]
+  const map = byVolume && typeof byVolume === 'object' ? byVolume : {}
+  Object.keys(map).forEach((key) => list.push(normalizeSprintBest(map[key])))
+  const times = list.map(item => item.bestTime).filter(t => t > 0)
+  return {
+    bestCorrect: Math.max(0, ...list.map(item => item.bestCorrect)),
+    bestCombo: Math.max(0, ...list.map(item => item.bestCombo)),
+    bestTime: times.length > 0 ? Math.min(...times) : 0
+  }
+}
+
+/** 本册纪录金币发放日：只认本地日期键，跨端取较晚日期（同一天即 OR） */
+export function normalizeSprintCoinDate(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : ''
+}
+
+export function mergeSprintCoinDate(base, local, remote) {
+  return [base, local, remote].map(normalizeSprintCoinDate).reduce((max, item) => (item > max ? item : max), '')
 }

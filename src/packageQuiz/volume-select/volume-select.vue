@@ -3,8 +3,8 @@
     <view class="select-content">
       <!-- 标题区 -->
       <view class="select-header">
-        <text class="select-title">选择你的探险路线</text>
-        <text class="select-subtitle">不同册别对应不同的历史时期</text>
+        <text class="select-title">{{ sprintMode ? '选择冲刺册别' : '选择你的探险路线' }}</text>
+        <text class="select-subtitle">{{ sprintMode ? '冲刺赛只在本册出题，最佳成绩按册分开记' : '不同册别对应不同的历史时期' }}</text>
       </view>
 
       <!-- 学科选择 -->
@@ -95,6 +95,8 @@ import { getVisibleSubjects, isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '.
 import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 
 const store = useGameStore()
+// 冲刺模式：选册后回传冲刺页，不进入探险地图
+const sprintMode = ref(false)
 
 // 各册「章节标签 → 题数」轻量统计（不再为算进度下载整册题库）
 const chapterCounts = ref({})
@@ -412,6 +414,17 @@ const selectVolume = (volume) => {
     return
   }
 
+  if (sprintMode.value) {
+    uni.setStorageSync('ste_sprint_pick', JSON.stringify({
+      subject: currentSubject.value,
+      volume: volume.id
+    }))
+    uni.navigateBack({
+      fail: () => uni.switchTab({ url: '/pages/index/index' })
+    })
+    return
+  }
+
   // 跳转到探险地图，传入学科和册别参数
   uni.navigateTo({
     url: `/packageQuiz/adventure-map/adventure-map?subject=${currentSubject.value}&volume=${volume.id}`
@@ -424,6 +437,7 @@ const goBack = () => {
 }
 
 onLoad((options) => {
+  sprintMode.value = options && options.mode === 'sprint'
   if (options && options.subject && !isSubjectVisible(options.subject)) {
     uni.showToast({ title: SUBJECT_UNAVAILABLE_TIP, icon: 'none' })
     currentSubject.value = 'history'

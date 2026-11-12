@@ -18,10 +18,14 @@
     </view>
     <text class="cf-name">{{ card.name }}</text>
     <text v-if="detail.era" class="cf-era">{{ detail.era }}</text>
+    <text v-if="noteCount" class="cf-note-count">📝 本课 {{ noteCount }} 条笔记</text>
 
     <!-- 默认层：核心考点 -->
-    <view class="cf-block">
-      <view class="cf-lab">核心考点</view>
+    <view class="cf-block" data-block="p1" :class="{ 'cf-focus': focusBlock === 'p1' }">
+      <view class="cf-lab">
+        <text v-if="hasNote('p1')" class="cf-note-dot">●</text>核心考点
+      </view>
+      <text v-if="canNote" class="cf-note-btn" :class="{ on: hasNote('p1') }" @click.stop="askNote('p1')">记</text>
       <template v-if="core">
         <text class="cf-core">{{ core.title }}</text>
         <text v-if="core.detail" class="cf-core-detail">{{ core.detail }}</text>
@@ -33,8 +37,11 @@
     </view>
 
     <!-- 默认层：关键结论 -->
-    <view v-if="content.conclusion" class="cf-block">
-      <view class="cf-lab">关键结论</view>
+    <view v-if="content.conclusion" class="cf-block" data-block="c1" :class="{ 'cf-focus': focusBlock === 'c1' }">
+      <view class="cf-lab">
+        <text v-if="hasNote('c1')" class="cf-note-dot">●</text>关键结论
+      </view>
+      <text v-if="canNote" class="cf-note-btn" :class="{ on: hasNote('c1') }" @click.stop="askNote('c1')">记</text>
       <view class="cf-concl"><text class="cf-concl-text">{{ content.conclusion }}</text></view>
     </view>
 
@@ -42,9 +49,12 @@
     <view class="cf-block">
       <view class="cf-lab red">易错点</view>
       <view v-if="content.filePitfalls.length" class="cf-wrong">
-        <view v-for="(item, index) in content.filePitfalls.slice(0, 3)" :key="index" class="cf-wi">
-          <text class="cf-wi-label">易错 {{ index + 1 }}</text>
+        <view v-for="(item, index) in content.filePitfalls.slice(0, 3)" :key="index" class="cf-wi" :data-block="'e' + (index + 1)" :class="{ 'cf-focus': focusBlock === 'e' + (index + 1) }">
+          <text class="cf-wi-label">
+            <text v-if="hasNote('e' + (index + 1))" class="cf-note-dot">●</text>易错 {{ index + 1 }}
+          </text>
           <text class="cf-wi-text">{{ item }}</text>
+          <text v-if="canNote" class="cf-wi-note" :class="{ on: hasNote('e' + (index + 1)) }" @click.stop="askNote('e' + (index + 1))">记</text>
         </view>
       </view>
       <view v-else-if="content.pitfalls.length" class="cf-wrong">
@@ -236,12 +246,13 @@
       <view v-if="morePoints.length" class="cf-block">
         <view class="cf-lab">其余考点</view>
         <view class="cf-points">
-          <view v-for="(point, index) in morePoints" :key="index" class="cf-point">
-            <text class="cf-point-idx">{{ index + 2 }}</text>
+          <view v-for="(point, index) in morePoints" :key="index" class="cf-point" :data-block="'p' + (index + 2)" :class="{ 'cf-focus': focusBlock === 'p' + (index + 2) }">
+            <text class="cf-point-idx" :class="{ on: hasNote('p' + (index + 2)) }">{{ index + 2 }}</text>
             <view class="cf-point-body">
               <text class="cf-point-title">{{ point.title }}</text>
               <text v-if="point.detail" class="cf-point-detail">{{ point.detail }}</text>
             </view>
+            <text v-if="canNote" class="cf-point-note" :class="{ on: hasNote('p' + (index + 2)) }" @click.stop="askNote('p' + (index + 2))">记</text>
           </view>
         </view>
       </view>
@@ -310,6 +321,7 @@
 import { computed } from 'vue'
 import { getCardDetail, cardContentVersion } from '@/utils/cardContent'
 import { getCardPool } from '@/utils/companion'
+import { countCardNotes } from '@/utils/cardNotes'
 
 let cardNameMap = null
 function resolveRelated(list) {
@@ -331,8 +343,23 @@ const props = defineProps({
   stars: { type: Number, default: 0 },
   mastery: { type: Object, default: null },
   highlightId: { type: String, default: '' },
-  expanded: { type: Boolean, default: false }
+  expanded: { type: Boolean, default: false },
+  // 本卡笔记：{ [blockId]: { text, at } }；canNote=false 时不出现「记」
+  notes: { type: Object, default: () => ({}) },
+  canNote: { type: Boolean, default: false },
+  focusBlock: { type: String, default: '' }
 })
+
+const emit = defineEmits(['note'])
+
+const noteCount = computed(() => countCardNotes(props.notes))
+function hasNote(blockId) {
+  const note = props.notes && props.notes[blockId]
+  return !!(note && note.text)
+}
+function askNote(blockId) {
+  emit('note', blockId)
+}
 
 const detail = computed(() => {
   // 依赖分片加载版本：异步内容到位后卡面自动补齐
@@ -461,8 +488,61 @@ const starText = computed(() => {
   line-height: 1.45;
   color: #8a94a6;
 }
+.cf-note-count {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #a5731a;
+}
+
+/* 卡面笔记：块右侧「记」与已有笔记标记，不改变块高 */
+.cf-note-btn {
+  position: absolute;
+  right: 0;
+  top: -6rpx;
+  font-size: 21rpx;
+  line-height: 1.5;
+  color: #a5731a;
+  background: #fdf4e3;
+  border-radius: 8rpx;
+  padding: 0 10rpx;
+}
+.cf-note-btn.on {
+  color: #ffffff;
+  background: #e0a83a;
+}
+.cf-note-dot {
+  color: #e0a83a;
+  font-size: 16rpx;
+}
+.cf-wi-note,
+.cf-point-note {
+  align-self: flex-start;
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: #a5731a;
+  background: #fdf4e3;
+  border-radius: 8rpx;
+  padding: 0 8rpx;
+}
+.cf-wi-note.on,
+.cf-point-note.on {
+  color: #ffffff;
+  background: #e0a83a;
+}
+.cf-point-idx.on {
+  background: #f6e3b8;
+  color: #a5731a;
+}
+.cf-focus {
+  outline: 2rpx solid #e0a83a;
+  outline-offset: 2rpx;
+  border-radius: 8rpx;
+}
 
 .cf-block {
+  position: relative;
   margin-top: 18rpx;
 }
 .cf-lab {
@@ -519,6 +599,7 @@ const starText = computed(() => {
   gap: 10rpx;
 }
 .cf-wi {
+  position: relative;
   display: flex;
   gap: 12rpx;
   background: #fdedee;
@@ -827,6 +908,7 @@ const starText = computed(() => {
   margin-top: 6rpx;
 }
 .cf-point {
+  position: relative;
   display: flex;
   padding: 8rpx 0;
 }

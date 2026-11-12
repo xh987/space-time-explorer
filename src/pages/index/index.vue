@@ -166,12 +166,28 @@
             <view class="task-body">
               <text class="task-title">每日一题</text>
               <text class="task-desc">{{ dailyMixText }}</text>
-              <text class="task-meta">连续 {{ dailyState.streakDays }} 天 · 最长 {{ dailyState.longestStreak }} 天 · 累计 {{ dailyState.completedDays }} 天</text>
+              <text class="task-meta">最长 {{ dailyState.longestStreak }} 天 · 累计 {{ dailyState.completedDays }} 天</text>
             </view>
             <view class="task-right">
               <text class="task-progress">{{ (dailyState.completed ? DAILY_QUIZ_TOTAL : (dailyState.answeredCount || 0)) + '/' + DAILY_QUIZ_TOTAL }}</text>
               <text class="task-action">{{ dailyState.completed ? '明天再来' : '开始' }}</text>
             </view>
+          </view>
+          <!-- 今日计划：三格压成一条；当天客观无内容可做的格子直接算完成 -->
+          <view class="plan-strip">
+            <view class="plan-cell" :class="{ on: planState.review }" @tap.stop="handlePlanCell('review')">
+              <text class="plan-mark">{{ planState.review ? '✓' : '○' }}</text>
+              <text>{{ planState.reviewDue > 0 ? '复习' : '无到期' }}</text>
+            </view>
+            <view class="plan-cell" :class="{ on: planState.level }" @tap.stop="handlePlanCell('level')">
+              <text class="plan-mark">{{ planState.level ? '✓' : '○' }}</text>
+              <text>闯关</text>
+            </view>
+            <view class="plan-cell" :class="{ on: planState.card }" @tap.stop="handlePlanCell('card')">
+              <text class="plan-mark">{{ planState.card ? '✓' : '○' }}</text>
+              <text>{{ planState.unlockedCards > 0 ? '看卡' : '无卡' }}</text>
+            </view>
+            <text class="plan-streak">🔥 连续 {{ store.streakDays || 0 }} 天</text>
           </view>
           <view v-if="reviewDueCount > 0" class="review-entry" @tap.stop="handleReview">
             <text class="review-entry-text">🔁 今日复习 {{ reviewDueCount }} 题</text>
@@ -179,16 +195,16 @@
           </view>
         </view>
 
-        <!-- 抢答赛（三科混抽，独立于关卡体系） -->
+        <!-- 每日冲刺赛（按册出题，复用原抢答赛入口） -->
         <view class="task-item" @tap="handleSprint">
           <text class="task-icon">⚡</text>
           <view class="task-body">
-            <text class="task-title">抢答赛</text>
-            <text class="task-desc">{{ sprintMixText }} · 每题 10 秒</text>
-            <text class="task-meta">15 题 · 最大连击 {{ sprintBest.bestCombo }} · {{ sprintBest.bestTime > 0 ? '最快 ' + sprintBest.bestTime.toFixed(1) + ' 秒' : '暂无记录' }}</text>
+            <text class="task-title">每日冲刺赛</text>
+            <text class="task-desc">{{ sprintVolumeLabel }} · 15 题 · 每题 10 秒</text>
+            <text class="task-meta">本册最佳连击 {{ sprintBest.bestCombo }} · {{ sprintBest.bestTime > 0 ? '最快 ' + sprintBest.bestTime.toFixed(1) + ' 秒' : '暂无记录' }}</text>
           </view>
           <view class="task-right">
-            <text class="task-progress">最佳 {{ sprintBest.bestCorrect }} 题</text>
+            <text class="task-progress">本册最佳 {{ sprintBest.bestCorrect }} 题</text>
             <text class="task-action">开始</text>
           </view>
         </view>
@@ -245,10 +261,12 @@ import EmptyState from '../../components/EmptyState.vue'
 import { getSubjectLabel } from '../../utils/volumeTitle'
 import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
 import { getDueReviewCount } from '../../utils/reviewQueue'
+import { refreshDailyPlan } from '../../utils/dailyPlan'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
 import { achievements as achievementList } from '../../utils/achievements'
 import { dataManager } from '../../utils/dataManager'
-import { normalizeSprintBest, SPRINT_SUBJECT_COUNTS } from '../../utils/sprintQuiz'
+import { normalizeSprintBest } from '../../utils/sprintQuiz'
+import { readSprintVolume, sprintVolumeKey, sprintVolumeLabel as getSprintVolumeLabel } from '../../utils/sprintVolume'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
 import { useNavBar } from '../../composables/useNavBar'
 import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
@@ -294,10 +312,32 @@ function handleReview() {
   uni.navigateTo({ url: '/packageQuiz/game/game?mode=review' })
 }
 
+// ===== 每日计划：三格 =====
+const planState = ref({ review: false, level: false, card: false, done: 0, all: false, reviewDue: 0, unlockedCards: 0 })
+function refreshPlan() {
+  planState.value = refreshDailyPlan()
+}
+function handlePlanCell(kind) {
+  if (kind === 'review') {
+    if (reviewDueCount.value > 0) handleReview()
+    return
+  }
+  if (kind === 'card') {
+    uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
+    return
+  }
+  handleModuleClick('adventure')
+}
+
 onShow(refreshDailyState)
 
 // ===== 抢答赛（只读 sprintBest，不影响关卡存档） =====
-const sprintBest = ref({ bestCorrect: 0, bestCombo: 0, bestTime: 0 })
+// 每日冲刺赛：首页只读当前册的最佳，不新增入口
+const sprintVolume = ref(readSprintVolume())
+const sprintVolumeLabel = computed(() => getSprintVolumeLabel(sprintVolume.value))
+const sprintBest = computed(() => normalizeSprintBest(
+  (store.sprintBestByVolume || {})[sprintVolumeKey(sprintVolume.value)]
+))
 
 const SUBJECT_CN = { history: '历史', geography: '地理', morality: '道法', biology: '生物', chemistry: '化学' }
 // 标签只展示今日实际构成：已学范围覆盖不到的学科不出现，也不承诺固定 5 科配比
@@ -318,16 +358,8 @@ const weeklyTotal = computed(() => weeklySummary.value.tasks.length)
 function handleWeeklyTasks() {
   uni.navigateTo({ url: '/packageQuiz/weekly/weekly' })
 }
-const sprintMixText = Object.entries(SPRINT_SUBJECT_COUNTS)
-  .map(([id, count]) => `${SUBJECT_CN[id] || id} ${count}`)
-  .join(' · ')
-
 function refreshSprintBest() {
-  try {
-    sprintBest.value = normalizeSprintBest((dataManager.loadGame() || {}).sprintBest)
-  } catch (e) {
-    sprintBest.value = { bestCorrect: 0, bestCombo: 0, bestTime: 0 }
-  }
+  sprintVolume.value = readSprintVolume()
 }
 
 function handleSprint() {
@@ -340,6 +372,7 @@ function handleAchievements() {
 
 onShow(() => {
   refreshDailyState()
+  refreshPlan()
   refreshSprintBest()
   // 首页卡片数按通关进度对齐，避免老存档/跨页进入时显示 0
   unlockCardsFromProgress(store, userStore)
@@ -956,6 +989,22 @@ onMounted(async () => {
 }
 .review-entry-text { font-size: 22rpx; line-height: 1.3; color: $c-ink-2; }
 .review-entry-action { font-size: 22rpx; line-height: 1.3; color: $c-brand; font-weight: bold; }
+/* 今日计划：三格 20px + 6px 间距 = 26px，不新增卡片 */
+.plan-strip { display: flex; align-items: center; gap: 12rpx; height: 40rpx; margin-top: 12rpx; }
+.plan-cell {
+  display: flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border: 1rpx solid $c-line;
+  border-radius: 20rpx;
+  background: #ffffff;
+  font-size: 20rpx;
+  color: $c-ink-4;
+}
+.plan-cell.on { border-color: #bfe6cd; background: #eaf7ef; color: #1f9254; }
+.plan-mark { margin-right: 6rpx; font-size: 20rpx; }
+.plan-streak { margin-left: auto; font-size: 20rpx; color: #b07c1f; }
 .task-icon { font-size: $fsr-36; line-height: 1.2; color: $c-brand; flex-shrink: 0; }
 .task-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .task-title { font-size: $fsr-28; line-height: 1.3; font-weight: bold; color: $c-ink; }

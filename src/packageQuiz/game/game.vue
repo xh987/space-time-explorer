@@ -43,14 +43,14 @@
           <view class="progress-fill" :style="{ width: progress + '%' }"></view>
         </view>
         <text class="progress-text">{{ currentIndex + 1 }} / {{ questions.length }}</text>
-        <text v-if="gameMode === 'exam'" class="exam-submit" @tap="confirmSubmitExam">交卷</text>
-        <CompanionMascot v-if="gameMode !== 'exam'" ref="mascotRef" :mood="companionMood" :combo="combo" />
+        <text v-if="gameMode === 'exam' || gameMode === 'retry'" class="exam-submit" @tap="confirmSubmitExam">交卷</text>
+        <CompanionMascot v-if="!examStyle" ref="mascotRef" :mood="companionMood" :combo="combo" />
         <!-- 开场台词：1.5 秒自动消失，绝对定位不挤占答题区 -->
-        <view v-if="companionLineText && gameMode !== 'exam'" class="companion-line">{{ companionLineText }}</view>
+        <view v-if="companionLineText && !examStyle" class="companion-line">{{ companionLineText }}</view>
       </view>
 
       <!-- 限时小卷倒计时：按首进时间折算，退出/切后台不暂停 -->
-      <view v-if="gameMode === 'exam' && questions.length > 0" class="timer-section">
+      <view v-if="examStyle && questions.length > 0" class="timer-section">
         <view class="timer-bar" :class="{ warning: timeRemaining <= 120, danger: timeRemaining <= 60 }">
           <view class="timer-fill" :style="{ width: (timeRemaining / EXAM_SECONDS * 100) + '%' }"></view>
         </view>
@@ -77,7 +77,7 @@
       </view>
 
       <!-- 连击显示 -->
-      <ComboDisplay v-if="gameMode !== 'exam'" :combo="combo" />
+      <ComboDisplay v-if="!examStyle" :combo="combo" />
 
       <!-- 连击里程碑特效 -->
       <view v-if="showComboMilestone" class="combo-milestone">
@@ -311,7 +311,7 @@ import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getLoaderVolume, getConfigVolume } from '../quizKit/quizPrefetch'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX, getQuestionSubjectById } from '../../utils/dailyQuiz'
-import { getDueReviewItems, REVIEW_SESSION_LIMIT } from '../../utils/reviewQueue'
+import { getDueReviewItems, REVIEW_SESSION_LIMIT, RETRY_SIZE, RETRY_MIN_SIZE, RETRY_SECONDS, RETRY_SESSION_KEY } from '../../utils/reviewQueue'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildScopedPools, getChapterVolume } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
@@ -333,6 +333,7 @@ import {
 import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
 import { calcMidwayReward } from '../../utils/levelReward'
 import { buildCardUnlockState } from '../../utils/cardUnlock'
+import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion } from '../../utils/cardContent'
 import { buildExamPaper, buildExamSessionId, EXAM_SECONDS, EXAM_POINTS_PER_QUESTION, formatExamTime } from '../../utils/examPaper'
 
@@ -379,6 +380,8 @@ const timerInterval = ref(null)
 // 速通倒计时是否因切后台而暂停：暂停期间不回前台不扣时间
 const timerPaused = ref(false)
 const gameMode = ref('random')
+// 小卷与错题重练卷共用「无反馈 + 绝对计时 + 可续做」这套作答壳
+const examStyle = computed(() => gameMode.value === 'exam' || gameMode.value === 'retry')
 const questionStartTime = ref(Date.now())
 const fillAnswer = ref('')
 
@@ -433,7 +436,7 @@ const showCompanionLine = (text, duration) => {
 }
 
 const openCompanionLine = () => {
-  if (gameMode.value === 'exam') return
+  if (examStyle.value) return
   if (companionOpened || !questions.value.length) return
   companionOpened = true
   showCompanionLine(companionLineFor('start').text, 1500)
@@ -491,7 +494,7 @@ const clearStuck = () => {
 
 const armStuck = () => {
   clearStuck()
-  if (gameMode.value === 'exam') return
+  if (examStyle.value) return
   if (loading.value || showResult.value || !questions.value.length) return
   stuckTimer = setTimeout(() => {
     stuckTimer = null
@@ -522,6 +525,7 @@ const gameTitle = computed(() => {
   if (gameMode.value === 'wrong') return `错题重练${count}`
   if (gameMode.value === 'review') return `今日复习${count}`
   if (gameMode.value === 'exam') return `限时小卷${count}`
+  if (gameMode.value === 'retry') return `错题重练卷${count}`
   return `答题${count}`
 })
 
@@ -653,7 +657,7 @@ const maybeScrollToExplanation = () => {
 
 const selectOption = (index) => {
   if (showResult.value) return
-  if (gameMode.value === 'exam') {
+  if (gameMode.value === 'exam' || gameMode.value === 'retry') {
     commitExamChoice(index)
     return
   }
@@ -690,6 +694,8 @@ const checkAnswer = () => {
   } else {
     store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
   }
+  // 每日计划：复习模式作答即算「复习到期题」
+  if (gameMode.value === 'review') markDailyPlanTask('review')
 
   if (isCorrect.value) {
     combo.value++
@@ -716,7 +722,7 @@ const checkAnswer = () => {
 const checkFillAnswer = () => {
   // 提交按钮与键盘确认可能先后触发，只允许计分一次
   if (showResult.value) return
-  if (gameMode.value === 'exam') {
+  if (gameMode.value === 'exam' || gameMode.value === 'retry') {
     commitExamFill()
     return
   }
@@ -739,6 +745,8 @@ const checkFillAnswer = () => {
   } else {
     store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
   }
+  // 每日计划：复习模式作答即算「复习到期题」
+  if (gameMode.value === 'review') markDailyPlanTask('review')
 
   if (isCorrect.value) {
     combo.value++
@@ -773,7 +781,12 @@ const commitExamAnswer = (userAns, isCorrect) => {
     return
   }
   const timeSpent = Math.round((Date.now() - questionStartTime.value) / 1000)
-  store.recordExamAnswer(isCorrect, timeSpent, question, userAns)
+  // 错题重练卷与小卷共用这套无反馈作答，只把落库入口分开，避免两套排程互相覆盖
+  if (gameMode.value === 'retry') {
+    store.recordRetryAnswer(isCorrect, timeSpent, question, userAns)
+  } else {
+    store.recordExamAnswer(isCorrect, timeSpent, question, userAns)
+  }
   selectedOption.value = null
   fillAnswer.value = ''
   if (currentIndex.value >= questions.value.length - 1) {
@@ -817,6 +830,16 @@ const stopExamTimer = () => {
   }
 }
 
+// 错题重练卷「清掉」= 本卷里已出队的题；题池只收未出队的题，所以出队即本次卷内产生
+const countRetryCleared = (paper) => {
+  const items = (store.reviewQueue && store.reviewQueue.items) || {}
+  const graduated = new Set()
+  Object.keys(items).forEach((key) => {
+    if (items[key] && items[key].g === 1 && items[key].q) graduated.add(items[key].q)
+  })
+  return (Array.isArray(paper) ? paper : []).filter((q) => q && graduated.has(q.id)).length
+}
+
 const finishExam = (byTimeout) => {
   if (examFinishing.value) return
   examFinishing.value = true
@@ -827,9 +850,36 @@ const finishExam = (byTimeout) => {
   const answered = store.answers.length
   const unanswered = Math.max(0, total - answered)
   const startedAt = examStartedAt.value || Date.now()
-  const timeUsed = Math.min(EXAM_SECONDS, Math.max(0, Math.round((Date.now() - startedAt) / 1000)))
+  const isRetry = gameMode.value === 'retry'
+  const limitSeconds = isRetry ? RETRY_SECONDS : EXAM_SECONDS
+  const timeUsed = Math.min(limitSeconds, Math.max(0, Math.round((Date.now() - startedAt) / 1000)))
   const score = correct * EXAM_POINTS_PER_QUESTION
   if (examSessionKey.value) store.clearLevelSession(examSessionKey.value)
+  // 卷级汇总单独落一条，替代逐题 answerHistory
+  store.recordExamSummary({
+    mode: isRetry ? 'retry' : 'exam',
+    subject: isRetry ? '' : subject.value,
+    volume: isRetry ? '' : (volume.value || ''),
+    scope: isRetry ? '' : examScope.value,
+    total,
+    correct,
+    answered,
+    timeUsed
+  })
+  if (isRetry) {
+    const params = [
+      'mode=retry',
+      'correct=' + correct,
+      'total=' + total,
+      'cleared=' + countRetryCleared(questions.value),
+      'remaining=' + store.getRetryPoolIds().length,
+      'timeUsed=' + timeUsed,
+      'unanswered=' + unanswered
+    ]
+    hasNavigatedToResult.value = true
+    uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
+    return
+  }
   const params = [
     'mode=exam',
     'subject=' + subject.value,
@@ -864,16 +914,17 @@ const confirmSubmitExam = () => {
 
 // 计时按首次进入绝对时间算：退出、切后台都不暂停
 const tickExamRemaining = () => {
-  if (gameMode.value !== 'exam' || examFinishing.value) return
+  if (!examStyle.value || examFinishing.value) return
+  const limit = gameMode.value === 'retry' ? RETRY_SECONDS : EXAM_SECONDS
   const elapsed = Math.floor((Date.now() - (examStartedAt.value || Date.now())) / 1000)
-  const remain = Math.max(0, EXAM_SECONDS - elapsed)
+  const remain = Math.max(0, limit - elapsed)
   timeRemaining.value = remain
   if (remain <= 0) finishExam(true)
 }
 
 const startExamCountdown = () => {
   stopExamTimer()
-  timeLimit.value = EXAM_SECONDS
+  timeLimit.value = gameMode.value === 'retry' ? RETRY_SECONDS : EXAM_SECONDS
   tickExamRemaining()
   if (examFinishing.value) return
   timerInterval.value = setInterval(tickExamRemaining, 1000)
@@ -1122,7 +1173,7 @@ const settleMidwayReward = () => {
   exitSettled.value = true
   if (answeredTotal() <= 0) return
   // 挑战关不进错题本、不计累计统计，中途也不发奖，完成时统一结算；复习与限时小卷同样不发奖励
-  if (gameMode.value === 'challenge' || gameMode.value === 'review' || gameMode.value === 'exam') return
+  if (gameMode.value === 'challenge' || gameMode.value === 'review' || gameMode.value === 'exam' || gameMode.value === 'retry') return
   const mode = gameMode.value
   const runKey = (mode === 'level' || mode === 'speed')
     ? (store.currentLevelId || levelId.value || '')
@@ -1162,11 +1213,12 @@ const leaveGame = () => {
 
 const requestExit = () => {
   if (hasNavigatedToResult.value || exitConfirmOpen.value || exitSettled.value || examFinishing.value) return
-  // 限时小卷：不结算奖励、不提示对错，只确认退出；计时按 startedAt 继续走
-  if (gameMode.value === 'exam') {
+  // 小卷 / 错题重练卷：不结算奖励、不提示对错，只确认退出；计时按 startedAt 继续走
+  if (examStyle.value) {
+    const isRetry = gameMode.value === 'retry'
     exitConfirmOpen.value = true
     uni.showModal({
-      title: '退出小卷？',
+      title: isRetry ? '退出错题重练卷？' : '退出小卷？',
       content: `已答 ${store.answers.length} 题（共 ${questions.value.length} 题），计时不会暂停，下次可继续作答。`,
       confirmText: '退出',
       cancelText: '继续答题',
@@ -1312,8 +1364,8 @@ const resumeSpeedCountdown = () => {
 
 // H5 下浏览器切后台/回前台也走同一套暂停恢复
 const handleVisibilityChange = () => {
-  if (gameMode.value === 'exam') {
-    // 小卷计时不暂停：回到前台按绝对时间补算，可能直接判超时交卷
+  if (examStyle.value) {
+    // 小卷 / 错题卷计时不暂停：回到前台按绝对时间补算，可能直接判超时交卷
     if (typeof document !== 'undefined' && !document.hidden) tickExamRemaining()
     return
   }
@@ -1328,7 +1380,7 @@ const persistModeSession = () => {
     persistLevelProgress()
     return
   }
-  if (gameMode.value === 'exam') {
+  if (examStyle.value) {
     if (hasNavigatedToResult.value || examFinishing.value) return
     if (store.answers.length >= questions.value.length) return
     store.currentQuestionIndex = currentIndex.value
@@ -1502,6 +1554,65 @@ onMounted(async () => {
       return
     }
     startExamCountdown()
+  } else if (mode === 'retry') {
+    // 错题重练卷：错题本 + 队列中答错过的题，去重后组 20 题卷；作答/计时/续做全复用小卷那套
+    const sessionKey = RETRY_SESSION_KEY
+    examSessionKey.value = sessionKey
+    const poolIds = store.getRetryPoolIds()
+    if (poolIds.length < RETRY_MIN_SIZE) {
+      loading.value = false
+      uni.showToast({ title: '错题还不够组一卷', icon: 'none' })
+      setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
+      return
+    }
+    // 错题本自带题面；队列只存 id，按学科懒加载还原
+    const byId = new Map()
+    ;(store.wrongQuestions || []).forEach((q) => {
+      if (q && q.id && !byId.has(q.id)) byId.set(q.id, q)
+    })
+    const subjects = [...new Set(poolIds.map((id) => getQuestionSubjectById(id)).filter(Boolean))]
+    const lists = await Promise.all(subjects.map((id) => loadQuestionsBySubject(id)))
+    lists.forEach((list) => {
+      (list || []).forEach((q) => {
+        if (q && q.id && !byId.has(q.id)) byId.set(q.id, q)
+      })
+    })
+    const existing = store.levelSessions[sessionKey]
+    let paper = []
+    let startedAt = 0
+    const sessionIds = existing && Array.isArray(existing.questionIds) ? existing.questionIds : null
+    if (sessionIds && sessionIds.length && Array.isArray(existing.answers)) {
+      paper = sessionIds.map((id) => byId.get(id)).filter(Boolean)
+      // 题库换题导致对不上：旧卷作废，重新组卷
+      if (paper.length !== sessionIds.length) paper = []
+    }
+    if (paper.length) {
+      startedAt = Number(existing.startedAt) || Date.now()
+      store.startExamSession(sessionKey, paper, startedAt)
+    } else {
+      if (existing) store.clearLevelSession(sessionKey)
+      const pool = poolIds.map((id) => byId.get(id)).filter(Boolean)
+      paper = buildExamPaper(pool, { questionStats: store.questionStats, size: RETRY_SIZE })
+      if (!paper.length) {
+        loading.value = false
+        uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
+        return
+      }
+      startedAt = Date.now()
+      store.startExamSession(sessionKey, paper, startedAt)
+    }
+    questions.value = [...paper]
+    examStartedAt.value = startedAt
+    currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
+    questionStartTime.value = Date.now()
+    loading.value = false
+    // 已答完或已超时：进卷即结算，未答计错
+    if (store.answers.length >= questions.value.length || Date.now() - startedAt >= RETRY_SECONDS * 1000) {
+      currentIndex.value = questions.value.length - 1
+      finishExam(true)
+      return
+    }
+    startExamCountdown()
   } else if (mode === 'wrong') {
     questions.value = store.getWrongReplayQuestions(ch, WRONG_RETRY_LIMIT)
     if (questions.value.length === 0) {
@@ -1519,9 +1630,18 @@ onMounted(async () => {
     const scopeSubject = options.subject || ''
     const scopeChapter = options.chapter ? Number(options.chapter) : 0
     const scoped = !!(scopeSubject && scopeChapter)
+    // 队列只存题 id：优先用答题统计里落库的课键，sup 等旧号再用错题标签补课号
+    const tagsById = new Map()
+    ;(store.wrongQuestions || []).forEach((q) => {
+      if (q && q.id && Array.isArray(q.tags) && !tagsById.has(q.id)) tagsById.set(q.id, q.tags)
+    })
+    const lessonKeyOf = (qid) => {
+      const stat = store.questionStats[qid]
+      return (stat && stat.lesson) || parseQuestionLesson(qid, tagsById.get(qid))
+    }
     const dueAll = getDueReviewItems(store.reviewQueue, today, Infinity).filter((item) => {
       if (!scoped) return true
-      const key = parseQuestionLesson(item.q)
+      const key = lessonKeyOf(item.q)
       if (!key) return false
       const parts = key.split(':')
       return parts[0] === scopeSubject && Number(parts[2]) === scopeChapter
@@ -1747,7 +1867,7 @@ onHide(() => {
 })
 
 onShow(() => {
-  if (gameMode.value === 'exam') {
+  if (examStyle.value) {
     tickExamRemaining()
     return
   }
@@ -1757,7 +1877,7 @@ onShow(() => {
 // 系统返回（App/H5）：与页内返回共用同一确认；已跳结算页或已结算则直接放行
 onBackPress(() => {
   if (hasNavigatedToResult.value || exitSettled.value) return false
-  if (gameMode.value === 'exam') {
+  if (examStyle.value) {
     requestExit()
     return true
   }
