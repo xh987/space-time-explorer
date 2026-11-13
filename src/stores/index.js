@@ -7,17 +7,26 @@ import { defineStore } from 'pinia'
 import { dataManager } from '../utils/dataManager'
 import { useUserStore } from './user'
 import { useSettingsStore } from './settings'
-import { MAX_ANSWER_HISTORY, WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../utils/constants'
+import { MAX_ANSWER_HISTORY, WRONG_RETRY_LIMIT } from '../utils/constants'
 import { calculateScore } from '../utils/scoreUtils'
 import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey, shiftLocalDateKey, toLocalDateKey } from '../utils/localDate'
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
-import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
+import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward, REPLAY_COIN_RATE } from '../utils/levelReward'
 import { consumeDailyRepeatExp } from '../utils/expReward'
 import { isRepeatCoinRun } from '../utils/repeatCoinCap'
-import { normalizeReviewQueue, applyReviewAnswer, applyRetryAnswer, makeReviewKey, countReviewGraduates } from '../utils/reviewQueue'
+import {
+  normalizeReviewQueue,
+  applyReviewAnswer,
+  applyRetryAnswer,
+  makeReviewKey,
+  countReviewGraduates,
+  seedWrongEntries,
+  masterReviewQuestion,
+  countWrongBook,
+} from '../utils/reviewQueue'
 import { parseQuestionLesson } from '../utils/masteryHeat'
 import { getCardPool } from '../utils/companion'
 import { questionBelongsToCard } from '../utils/cardContent'
@@ -74,6 +83,13 @@ export const useGameStore = defineStore('game', {
   state: () => {
     const saved = dataManager.loadGame()
     const savedMasteredIds = Array.isArray(saved.masteredQuestionIds) ? saved.masteredQuestionIds : []
+    const savedWrongQuestions = (saved.wrongQuestions || []).filter(q => !!q)
+    // 老档：错题本里已有、复习队列里还没有的题补一条错题记录，进页面即可见
+    const initialReviewQueue = seedWrongEntries(
+      normalizeReviewQueue(saved.reviewQueue),
+      savedWrongQuestions,
+      getLocalDateKey()
+    )
     return {
       // 游戏状态（临时，不持久化）
       currentChapter: null,
@@ -142,8 +158,8 @@ export const useGameStore = defineStore('game', {
       // 周常：本周周键与已领取任务；老存档缺省为空，进入周常页时补齐本周
       weeklyKey: typeof saved.weeklyKey === 'string' ? saved.weeklyKey : '',
       weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
-      // 间隔重复队列：老存档缺字段时补空队列，不迁移已有进度
-      reviewQueue: normalizeReviewQueue(saved.reviewQueue),
+      // 间隔重复/错题队列：老档补默认值，缺失的错题从 wrongQuestions 补种
+      reviewQueue: initialReviewQueue,
       // 复习毕业累计：老存档按当前 g=1 条目数初始化，之后每次毕业 +1
       reviewGraduatedTotal: Number(saved.reviewGraduatedTotal) > 0
         ? Number(saved.reviewGraduatedTotal)
@@ -159,6 +175,9 @@ export const useGameStore = defineStore('game', {
 
   getters: {
     currentQuestion: (state) => state.questions[state.currentQuestionIndex] || null,
+
+    // 错题本三个数：已掌握 / 待复习（含逾期）/ 顽固
+    reviewBookCounts: (state) => countWrongBook(state.reviewQueue, getLocalDateKey()),
 
     progress: (state) => {
       if (state.questions.length === 0) return 0
@@ -316,8 +335,8 @@ export const useGameStore = defineStore('game', {
         }
       }
 
-      // 答对了，且该题仍在错题本：累计连续答对次数，达到阈值才移出。
-      // 单次答对不再直接删除，避免关卡重打全对就把错题本整批清空。
+      // 答对了，且该题仍在错题本：只累计连对展示。
+      // 移出必须等复习里「原题 + 同类变式」都通过，关卡重打不能清空错题本。
       if (isCorrect && question) {
         const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
         if (existingIndex >= 0) {
@@ -327,16 +346,7 @@ export const useGameStore = defineStore('game', {
           const next = Number(this.wrongReplayStreaks[question.id] || 0) + 1
           const wrongQ = this.wrongQuestions[existingIndex]
           wrongQ.lastCorrectTime = Date.now()
-          if (next >= WRONG_MASTER_STREAK) {
-            this.wrongQuestions.splice(existingIndex, 1)
-            delete this.wrongReplayStreaks[question.id]
-            // 记录已掌握，避免云同步时被其它端的旧错题列表合并回来
-            if (!this.masteredQuestionIds.includes(question.id)) {
-              this.masteredQuestionIds.push(question.id)
-            }
-          } else {
-            this.wrongReplayStreaks[question.id] = next
-          }
+          this.wrongReplayStreaks[question.id] = next
         }
       }
 
@@ -393,7 +403,10 @@ export const useGameStore = defineStore('game', {
         this.reviewQueue, question, isCorrect, this.getTodayStr()
       )
       this.reviewQueue = reviewResult.queue
-      if (reviewResult.graduated) this.reviewGraduatedTotal += 1
+      if (reviewResult.graduated) {
+        this.reviewGraduatedTotal += 1
+        this.syncGraduatedWrong(question.id)
+      }
 
       // 记录到用户统计（重打照常累计；日期键与出游门槛统一走 getTodayStr）
       const userStore = useUserStore()
@@ -441,7 +454,10 @@ export const useGameStore = defineStore('game', {
         this.reviewQueue, question, isCorrect, this.getTodayStr()
       )
       this.reviewQueue = challengeReviewResult.queue
-      if (challengeReviewResult.graduated) this.reviewGraduatedTotal += 1
+      if (challengeReviewResult.graduated) {
+        this.reviewGraduatedTotal += 1
+        this.syncGraduatedWrong(question.id)
+      }
       this.saveToStorage()
     },
 
@@ -510,7 +526,10 @@ export const useGameStore = defineStore('game', {
         this.reviewQueue, question, isCorrect, this.getTodayStr()
       )
       this.reviewQueue = examReviewResult.queue
-      if (examReviewResult.graduated) this.reviewGraduatedTotal += 1
+      if (examReviewResult.graduated) {
+        this.reviewGraduatedTotal += 1
+        this.syncGraduatedWrong(question.id)
+      }
 
       if (this.currentLevelId) this.saveLevelSession(false)
       this.saveToStorage()
@@ -522,13 +541,22 @@ export const useGameStore = defineStore('game', {
       const key = makeReviewKey(question)
       if (!key) return false
       const queue = normalizeReviewQueue(this.reviewQueue)
+      const day = todayStr || this.getTodayStr()
+      const prev = queue.items[key]
       queue.items[key] = {
+        ...(prev || {}),
         q: question.id,
         b: 0,
-        d: todayStr || this.getTodayStr(),
+        d: day,
         p: 0,
         t: Date.now(),
-        g: 0
+        g: 0,
+        w: Math.max(1, Number(prev && prev.w) || 0),
+        n: (prev && prev.n) || day,
+        x: day,
+        o: 0,
+        vr: 0,
+        h: Array.isArray(prev && prev.h) ? prev.h : []
       }
       this.reviewQueue = queue
       this.saveToStorage()
@@ -950,19 +978,26 @@ export const useGameStore = defineStore('game', {
       if (!this.masteredQuestionIds.includes(questionId)) {
         this.masteredQuestionIds.push(questionId)
       }
+      const target = this.wrongQuestions.find(q => q && q.id === questionId) || null
       this.wrongQuestions = this.wrongQuestions.filter(q => q.id !== questionId)
       if (this.wrongReplayStreaks) delete this.wrongReplayStreaks[questionId]
+      // 同步落到复习队列：标记已毕业，避免云端旧数据或下次复习把题拉回来
+      this.reviewQueue = masterReviewQuestion(this.reviewQueue, questionId, target)
       this.saveToStorage()
     },
 
     // 手动清空错题本：整批记为已掌握，避免云同步/合并导入把旧错题又合并回来
     clearWrongQuestions() {
       if (!Array.isArray(this.wrongQuestions) || this.wrongQuestions.length === 0) return
+      let queue = this.reviewQueue
       this.wrongQuestions.forEach(q => {
-        if (q && q.id && !this.masteredQuestionIds.includes(q.id)) {
+        if (!q || !q.id) return
+        if (!this.masteredQuestionIds.includes(q.id)) {
           this.masteredQuestionIds.push(q.id)
         }
+        queue = masterReviewQuestion(queue, q.id, q)
       })
+      this.reviewQueue = queue
       this.wrongQuestions = []
       this.wrongReplayStreaks = {}
       this.saveToStorage()
@@ -999,8 +1034,8 @@ export const useGameStore = defineStore('game', {
       }))
     },
 
-    // 独立错题重练：答对累计，连续答对达到 WRONG_MASTER_STREAK 次移出错题本；答错计数归零。
-    // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记（阈值命中时补记已掌握）。
+    // 独立错题重练：只累计连对展示；答对不算掌握（出队由原题 + 变式决定），答错计数归零。
+    // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记。
     recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return
       recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
@@ -1015,15 +1050,8 @@ export const useGameStore = defineStore('game', {
 
       if (isCorrect) {
         const next = previous + 1
-        if (next >= WRONG_MASTER_STREAK) {
-          this.wrongQuestions = this.wrongQuestions.filter(q => q.id !== question.id)
-          delete this.wrongReplayStreaks[question.id]
-          if (!this.masteredQuestionIds.includes(question.id)) {
-            this.masteredQuestionIds.push(question.id)
-          }
-        } else {
-          this.wrongReplayStreaks[question.id] = next
-        }
+        // 快速纠错只记连对展示，不算掌握：出队必须由「原题 + 同类变式」在复习里完成
+        this.wrongReplayStreaks[question.id] = next
         this.correctCount++
         this.combo++
         if (this.combo > this.maxCombo) this.maxCombo = this.combo
@@ -1043,15 +1071,131 @@ export const useGameStore = defineStore('game', {
         timestamp: Date.now()
       })
 
-      // 错题重练也是一次真实作答：按对错推进间隔重复排程
+      // 错题重练属于「当日原题快速纠错」：推进错次，但答对不算掌握、不推进间隔
       const retryReviewResult = applyReviewAnswer(
-        this.reviewQueue, question, isCorrect, this.getTodayStr()
+        this.reviewQueue, question, isCorrect, this.getTodayStr(), Date.now(), { kind: 'quick' }
       )
       this.reviewQueue = retryReviewResult.queue
       if (retryReviewResult.graduated) this.reviewGraduatedTotal += 1
 
       this.saveToStorage()
     },
+
+    // 间隔复习 / 顽固强化作答：题目可能是同类变式，排程始终落在原错题上。
+    // payload: { key, question, originalQuestion, kind, degraded, isCorrect, timeSpent, userAnswer }
+    recordReviewAnswer(payload) {
+      const p = payload || {}
+      const question = p.question
+      if (!question || !question.id) return { graduated: false, state: null }
+      const target = p.originalQuestion && p.originalQuestion.id ? p.originalQuestion : question
+      const isCorrect = !!p.isCorrect
+      const today = this.getTodayStr()
+      const answeredAt = Date.now()
+
+      recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
+      recordAnswerMetric(isCorrect)
+      recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
+      useUserStore().markStudyDay(today)
+
+      if (isCorrect) {
+        this.correctCount++
+        this.combo++
+        if (this.combo > this.maxCombo) this.maxCombo = this.combo
+        this.score += calculateScore(this.combo, question.difficulty)
+      } else {
+        this.wrongCount++
+        this.combo = 0
+      }
+
+      this.answers.push({
+        question: { ...question },
+        questionId: question.id,
+        userAnswer: p.userAnswer !== undefined ? p.userAnswer : null,
+        isCorrect,
+        timeSpent: p.timeSpent,
+        timestamp: answeredAt
+      })
+
+      const lessonKey = parseQuestionLesson(question.id, question.tags, question.lesson)
+      if (!this.questionStats[question.id]) {
+        this.questionStats[question.id] = { count: 0, correct: 0, lastAnswered: null, lesson: lessonKey || '' }
+      } else if (lessonKey) {
+        this.questionStats[question.id].lesson = lessonKey
+      }
+      this.questionStats[question.id].count++
+      if (isCorrect) {
+        this.questionStats[question.id].correct++
+        this.questionStats[question.id].lastCorrectAt = answeredAt
+      } else {
+        this.questionStats[question.id].lastWrongAt = answeredAt
+      }
+      this.questionStats[question.id].lastAnswered = answeredAt
+
+      if (!isCorrect) {
+        // 变式答错记在原题头上，错题本不因变式另开一条
+        const existingIndex = this.wrongQuestions.findIndex(q => q && q.id === target.id)
+        if (existingIndex >= 0) {
+          const wrongQ = this.wrongQuestions[existingIndex]
+          wrongQ.wrongCount = (wrongQ.wrongCount || 1) + 1
+          wrongQ.lastWrongTime = answeredAt
+          this.wrongQuestions.splice(existingIndex, 1)
+          this.wrongQuestions.unshift(wrongQ)
+        } else {
+          this.wrongQuestions.unshift({
+            ...target,
+            wrongCount: 1,
+            firstWrongTime: answeredAt,
+            lastWrongTime: answeredAt
+          })
+        }
+        if (this.masteredQuestionIds.length) {
+          this.masteredQuestionIds = this.masteredQuestionIds.filter(id => id !== target.id)
+        }
+        if (this.wrongReplayStreaks) delete this.wrongReplayStreaks[target.id]
+      }
+
+      const applied = applyReviewAnswer(
+        this.reviewQueue, target, isCorrect, today, answeredAt, {
+          kind: p.kind === 'variant' ? 'variant' : 'original',
+          degraded: !!p.degraded,
+          key: p.key || undefined
+        }
+      )
+      this.reviewQueue = applied.queue
+      if (applied.graduated) {
+        this.reviewGraduatedTotal += 1
+        this.syncGraduatedWrong(target.id)
+      }
+      this.saveToStorage()
+      return { graduated: applied.graduated, state: applied.state }
+    },
+
+    // 复习队列毕业 → 同步移出旧错题本，避免两套名单不一致
+    syncGraduatedWrong(questionId) {
+      if (!questionId) return
+      const index = this.wrongQuestions.findIndex(q => q && q.id === questionId)
+      if (index < 0) return
+      this.wrongQuestions.splice(index, 1)
+      if (this.wrongReplayStreaks) delete this.wrongReplayStreaks[questionId]
+      if (!this.masteredQuestionIds.includes(questionId)) {
+        this.masteredQuestionIds.push(questionId)
+      }
+    },
+
+    // 复习结算：沿用重复路径 20% 金币，并计入每日 21 金币帽
+    settleReviewRun(correctCount) {
+      const userStore = useUserStore()
+      const today = this.getTodayStr()
+      const correct = Math.max(0, Number(correctCount) || 0)
+      const requested = Math.round((5 + correct * 5) * REPLAY_COIN_RATE)
+      if (requested <= 0) {
+        return { requested: 0, granted: 0, remaining: userStore.repeatCoinRemaining(today), capped: false }
+      }
+      const cap = userStore.consumeRepeatCoins(requested, today)
+      if (cap.granted > 0) this.addCoins(cap.granted)
+      return { requested, granted: cap.granted, remaining: cap.remaining, capped: cap.capped }
+    },
+
 
     // 错题重练卷可出卷题池（只读）：错题本现存题在前，队列里「答错过且未出队」的题在后，按 id 去重。
     // 队列条目只存题目 id，题面由调用方按学科加载还原；这里只负责口径与排序。
@@ -1163,15 +1307,7 @@ export const useGameStore = defineStore('game', {
         const next = Number(this.wrongReplayStreaks[question.id] || 0) + 1
         const wrongQ = this.wrongQuestions[existingIndex]
         wrongQ.lastCorrectTime = answeredAt
-        if (next >= WRONG_MASTER_STREAK) {
-          this.wrongQuestions.splice(existingIndex, 1)
-          delete this.wrongReplayStreaks[question.id]
-          if (!this.masteredQuestionIds.includes(question.id)) {
-            this.masteredQuestionIds.push(question.id)
-          }
-        } else {
-          this.wrongReplayStreaks[question.id] = next
-        }
+        this.wrongReplayStreaks[question.id] = next
       }
 
       const applied = applyRetryAnswer(this.reviewQueue, question, isCorrect, today)
@@ -1366,7 +1502,11 @@ export const useGameStore = defineStore('game', {
         sprintBest: normalizeSprintBest(saved.sprintBest),
         sprintBestByVolume: normalizeSprintBestByVolume(saved.sprintBestByVolume),
         sprintCoinDate: normalizeSprintCoinDate(saved.sprintCoinDate),
-        reviewQueue: normalizeReviewQueue(saved.reviewQueue),
+        reviewQueue: seedWrongEntries(
+          normalizeReviewQueue(saved.reviewQueue),
+          (saved.wrongQuestions || []).filter(q => !!q),
+          getLocalDateKey()
+        ),
         reviewGraduatedTotal: Number(saved.reviewGraduatedTotal) > 0
           ? Number(saved.reviewGraduatedTotal)
           : countReviewGraduates(saved.reviewQueue),

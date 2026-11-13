@@ -108,6 +108,7 @@
       <view class="question-section" v-if="currentQuestion">
         <view class="question-meta">
           <text class="question-type" :class="currentQuestion.type">{{ typeLabel }}</text>
+          <text v-if="reviewKindLabel" class="review-kind-tag">{{ reviewKindLabel }}</text>
           <text v-if="currentQuestion.difficulty" class="question-difficulty" :class="'diff-' + currentQuestion.difficulty">
             {{ difficultyLabel }}
           </text>
@@ -305,6 +306,7 @@
             <text>清理 {{ reviewSummary.cleared }} 题</text>
             <text>今日还剩 {{ reviewSummary.remaining }} 题</text>
           </view>
+          <text v-if="reviewSummary.coinText" class="review-summary-coin">{{ reviewSummary.coinText }}</text>
           <button class="review-summary-btn" @tap="closeReviewSummary">完成</button>
         </view>
       </view>
@@ -322,7 +324,8 @@ import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, getVolumeLoadError, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getLoaderVolume, getConfigVolume } from '../quizKit/quizPrefetch'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX, getQuestionSubjectById } from '../../utils/dailyQuiz'
-import { getDueReviewItems, REVIEW_SESSION_LIMIT, RETRY_SIZE, RETRY_MIN_SIZE, RETRY_SECONDS, RETRY_SESSION_KEY } from '../../utils/reviewQueue'
+import { getDueReviewItems, getStubbornReviewItems, REVIEW_SESSION_LIMIT, RETRY_SIZE, RETRY_MIN_SIZE, RETRY_SECONDS, RETRY_SESSION_KEY } from '../../utils/reviewQueue'
+import { buildReviewPlans } from '../../utils/reviewVariant'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildScopedPools, getChapterVolume } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
@@ -403,6 +406,10 @@ const fillAnswer = ref('')
 const reviewSessionKeys = ref([])
 const reviewTotalDue = ref(0)
 const reviewSummary = ref(null)
+// 复习会话逐题计划：变式题回写原错题，原题校验只认原题
+const reviewPlans = ref([])
+// 复习结算只发一次金币，避免重复点「完成」重复入账
+const reviewSettled = ref(null)
 
 // 限时小卷：卷面快照键、首次进入时间、交卷锁
 const examSessionKey = ref('')
@@ -585,6 +592,20 @@ const difficultyLabel = computed(() => {
   return difficultyNames[currentQuestion.value.difficulty] || ''
 })
 
+const currentReviewPlan = computed(() => {
+  if (gameMode.value !== 'review') return null
+  return reviewPlans.value[currentIndex.value] || null
+})
+
+const reviewKindLabel = computed(() => {
+  const plan = currentReviewPlan.value
+  if (!plan) return ''
+  if (plan.degraded) return '原题校验 · 暂无同类变式'
+  if (plan.kind === 'variant') return '同类变式'
+  if (plan.isWrong) return '原题校验'
+  return ''
+})
+
 // 配图宽度按答题区可用宽度计算，桌面端最多 720px
 const figureMaxWidth = (() => {
   try {
@@ -711,7 +732,24 @@ const checkAnswer = () => {
 
   showResult.value = true
   const timeSpent = Math.round((Date.now() - questionStartTime.value) / 1000)
-  if (gameMode.value === 'wrong') {
+  if (gameMode.value === 'review') {
+    // 变式题写回原错题；原题校验只记 o，毕业由「原题 + 变式」判定
+    const plan = currentReviewPlan.value
+    if (plan) {
+      store.recordReviewAnswer({
+        key: plan.key,
+        question,
+        originalQuestion: plan.originalQuestion,
+        kind: plan.kind,
+        degraded: plan.degraded,
+        isCorrect: isCorrect.value,
+        timeSpent,
+        userAnswer: userAns
+      })
+    } else {
+      store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
+    }
+  } else if (gameMode.value === 'wrong') {
     store.recordWrongReplayAnswer(isCorrect.value, timeSpent, question, userAns)
   } else if (gameMode.value === 'daily') {
     // 每日一题走主循环同一套答题函数：写入答题历史/统计/错题本，结算页才能正常发奖
@@ -760,7 +798,23 @@ const checkFillAnswer = () => {
   isCorrect.value = correctAnswers.some(ans => normalizeFillText(ans) === normalizeFillText(userAns))
   showResult.value = true
   const timeSpent = Math.round((Date.now() - questionStartTime.value) / 1000)
-  if (gameMode.value === 'wrong') {
+  if (gameMode.value === 'review') {
+    const plan = currentReviewPlan.value
+    if (plan) {
+      store.recordReviewAnswer({
+        key: plan.key,
+        question,
+        originalQuestion: plan.originalQuestion,
+        kind: plan.kind,
+        degraded: plan.degraded,
+        isCorrect: isCorrect.value,
+        timeSpent,
+        userAnswer: userAns
+      })
+    } else {
+      store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
+    }
+  } else if (gameMode.value === 'wrong') {
     store.recordWrongReplayAnswer(isCorrect.value, timeSpent, question, userAns)
   } else if (gameMode.value === 'daily') {
     // 每日一题走主循环同一套答题函数：写入答题历史/统计/错题本，结算页才能正常发奖
@@ -1040,10 +1094,19 @@ const openReviewSummary = () => {
     const entry = items[key]
     return !entry || entry.g === 1
   }).length
+  // 复习沿重复路径发 20% 金币并计入每日 21 帽；只结算一次
+  if (!reviewSettled.value) reviewSettled.value = store.settleReviewRun(store.correctCount)
+  const settle = reviewSettled.value || { granted: 0, remaining: 0, capped: false }
+  const coinText = settle.granted > 0
+    ? (settle.capped
+        ? `复习收益 +${settle.granted} 金币 · 今日重复收益已达上限 21`
+        : `复习收益 +${settle.granted} 金币 · 今日重复收益剩余 ${settle.remaining}/21`)
+    : (settle.remaining <= 0 ? '今日重复收益已达上限 21，本次不额外发金币' : '')
   reviewSummary.value = {
     correct: store.correctCount,
     cleared,
-    remaining: Math.max(0, reviewTotalDue.value - questions.value.length)
+    remaining: Math.max(0, reviewTotalDue.value - reviewSessionKeys.value.length),
+    coinText
   }
   hasNavigatedToResult.value = true
 }
@@ -1710,9 +1773,12 @@ onMounted(async () => {
     store.resetGame()
     loading.value = false
   } else if (mode === 'review') {
-    // 间隔重复：只取已到期题，最多 20 道；缺题/重复题不占额度
+    // 间隔复习/顽固强化：最多 20 题；错题优先出同类变式，变式池为空才降级为原题
     // 掌握度热力可带 subject+chapter 只看本课（课号在学科内唯一，忽略册）
     const today = store.getTodayStr()
+    const reviewPool = options.pool === 'stubborn'
+      ? 'stubborn'
+      : (options.pool === 'wrong' ? 'wrong' : 'due')
     const scopeSubject = options.subject || ''
     const scopeChapter = options.chapter ? Number(options.chapter) : 0
     const scoped = !!(scopeSubject && scopeChapter)
@@ -1727,7 +1793,13 @@ onMounted(async () => {
       const stat = store.questionStats[qid]
       return (stat && stat.lesson) || parseQuestionLesson(qid, tagsById.get(qid), lessonById.get(qid))
     }
-    const dueAll = getDueReviewItems(store.reviewQueue, today, Infinity).filter((item) => {
+    const sourceItems = reviewPool === 'stubborn'
+      ? getStubbornReviewItems(store.reviewQueue, today, Infinity)
+      : getDueReviewItems(store.reviewQueue, today, Infinity)
+    const poolItems = reviewPool === 'wrong'
+      ? sourceItems.filter(item => (Number(item.w) || 0) > 0)
+      : sourceItems
+    const dueAll = poolItems.filter((item) => {
       if (!scoped) return true
       const key = lessonKeyOf(item.q)
       if (!key) return false
@@ -1736,7 +1808,10 @@ onMounted(async () => {
     })
     if (dueAll.length === 0) {
       loading.value = false
-      uni.showToast({ title: scoped ? '本课今日无到期错题' : '暂无到期题', icon: 'none' })
+      const emptyTip = reviewPool === 'stubborn'
+        ? '顽固池今日已清空'
+        : (scoped ? '本课今日无到期错题' : '暂无到期题')
+      uni.showToast({ title: emptyTip, icon: 'none' })
       setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
       return
     }
@@ -1744,30 +1819,29 @@ onMounted(async () => {
     Promise.all(reviewSubjects.map(id => loadQuestionsBySubject(id)))
       .then(lists => {
         const byId = new Map()
-        lists.forEach(list => {
-          (list || []).forEach(q => {
+        const pools = {}
+        lists.forEach((list, i) => {
+          pools[reviewSubjects[i]] = list || []
+          ;(list || []).forEach(q => {
             if (q && q.id && !byId.has(q.id)) byId.set(q.id, q)
           })
         })
-        const picked = []
-        const keys = []
-        for (const item of dueAll) {
-          const q = byId.get(item.q)
-          if (!q) continue
-          picked.push(q)
-          keys.push(item.key)
-          if (picked.length >= REVIEW_SESSION_LIMIT) break
-        }
-        if (picked.length === 0) {
+        // 会话计划：错题先出原题校验（o=0）再出同类变式；w=0 的普通复习题维持原题
+        const plans = buildReviewPlans(dueAll, byId, pools, REVIEW_SESSION_LIMIT)
+        if (plans.length === 0) {
           loading.value = false
           uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
           return
         }
-        reviewSessionKeys.value = keys
+        reviewPlans.value = plans
+        reviewSessionKeys.value = [...new Set(plans.map(plan => plan.key))]
         reviewTotalDue.value = dueAll.length
+        reviewSummary.value = null
+        reviewSettled.value = null
+        const list = plans.map(plan => plan.question)
         store.resetGame()
-        store.startGame(picked)
-        questions.value = picked
+        store.startGame(list)
+        questions.value = list
         currentIndex.value = 0
         loading.value = false
       }).catch(err => {
@@ -2158,6 +2232,7 @@ onUnload(() => {
 .question-type.choice { background: $c-brand; color: $c-white; }
 .question-type.fill { background: $c-success-text; color: $c-white; }
 .question-type.judge { background: $c-warning-text; color: $c-white; }
+.review-kind-tag { display: inline-block; padding: $sp-4 $sp-12; border-radius: $r-12; font-size: $fs-12; font-weight: bold; background: $c-brand-soft; color: $c-brand; }
 .question-difficulty { display: inline-block; padding: $sp-4 10px; border-radius: $r-12; font-size: $fs-12; }
 .diff-1 { background: $c-success-bg; color: $c-success-text; }
 .diff-2 { background: $c-warning-bg; color: $c-warning-text; }
@@ -2431,6 +2506,7 @@ onUnload(() => {
 .review-summary-title { font-size: $fs-18; font-weight: bold; color: $c-gray-600; }
 .review-summary-row { display: flex; gap: $sp-12; margin: $sp-16 0 $sp-20; }
 .review-summary-row text { font-size: 13px; color: $c-gray-600; }
+.review-summary-coin { display: block; margin-bottom: $sp-16; font-size: 12px; color: $c-warning-text; text-align: center; }
 .review-summary-btn {
   width: 100%; height: 44px; line-height: 44px;
   background: $c-brand; color: $c-white;

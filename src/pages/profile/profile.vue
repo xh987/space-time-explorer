@@ -178,6 +178,12 @@
         <text class="menu-badge" v-if="store.wrongQuestions.length > 0">{{ store.wrongQuestions.length }}</text>
         <text class="menu-arrow">›</text>
       </view>
+      <view class="menu-item" @tap="openWrongBook">
+        <text class="menu-icon-text">🗂️</text>
+        <text class="menu-text">错题复习</text>
+        <text class="menu-badge atlas-badge" v-if="store.reviewBookCounts.due > 0">待复习 {{ store.reviewBookCounts.due }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
       <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="startWrongPractice">
         <text class="menu-icon-text">🔄</text>
         <text class="menu-text">错题重练</text>
@@ -724,6 +730,12 @@
           </text>
           <text class="close-btn" @tap="showWrongList = false">✕</text>
         </view>
+        <!-- 错题复习三计数：已掌握 / 待复习（含逾期）/ 顽固 -->
+        <view class="wb-counts">
+          <text class="wb-count">已掌握 {{ store.reviewBookCounts.mastered }}</text>
+          <text class="wb-count">待复习 {{ store.reviewBookCounts.due }}</text>
+          <text class="wb-count stubborn">顽固 {{ store.reviewBookCounts.stubborn }}</text>
+        </view>
         <!-- 错题重练卷：整本错题集中重做，20 题 / 10 分钟；不足 8 题不给进 -->
         <view
           class="retry-paper-entry"
@@ -740,7 +752,7 @@
           <text class="retry-paper-arrow">›</text>
         </view>
         <text v-if="store.wrongQuestions.length > 0" class="wrong-rule-tip">
-          连对 {{ WRONG_MASTER_STREAK }} 次自动移出，答错重新计数；也可手动移除或点「已掌握」
+          本页重练只算当日纠错，不改变掌握状态；原题与同类变式都答对后，去「错题复习」里自动移出
         </text>
         <view v-if="causeDistribution.items.length > 0" class="cause-dist">
           <text class="cause-dist-title">错因分布 · 单类满 {{ causeDistribution.min }} 题才显示</text>
@@ -776,7 +788,7 @@
                 <text class="wrong-answer">正确答案: {{ formatAnswer(question) }}</text>
                 <text v-if="question.explanation" class="wrong-explanation">{{ question.explanation }}</text>
                 <view class="wrong-item-actions">
-                  <text class="streak-info">连对 {{ store.wrongReplayStreaks[question.id] || 0 }}/{{ WRONG_MASTER_STREAK }}</text>
+                  <text class="streak-info">纠错只算当日</text>
                   <text class="master-btn" @tap="markMastered(question)">✓ 已掌握</text>
                 </view>
                 <view class="wrong-cause-row">
@@ -831,7 +843,7 @@ import { useUserStore, COIN_BADGES } from '../../stores/user'
 import { THEME_OPTIONS } from '../../utils/theme'
 import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
-import { WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../../utils/constants'
+import { WRONG_RETRY_LIMIT } from '../../utils/constants'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle, getSubjectLabel } from '../../utils/volumeTitle'
 import { SHOP_CURRENT_SEASON, getShopItems, THEME_CLASS } from '../../utils/shop'
@@ -1019,6 +1031,10 @@ const openParentReport = () => {
 
 const openOfflineBooks = () => {
   uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
+}
+
+const openWrongBook = () => {
+  uni.navigateTo({ url: '/packageQuiz/wrong-book/wrong-book' })
 }
 
 // 已可离线册数：直接数 SW 缓存里的分册文件（不含 .index），与离线页同口径
@@ -2460,6 +2476,21 @@ const generateSnapshot = async () => {
   color: $c-gray-500;
   line-height: 1.5;
 }
+.wb-counts {
+  display: flex;
+  gap: $spr-16;
+  padding: $spr-16 $spr-32 0;
+}
+.wb-count {
+  flex: 1;
+  padding: $spr-16 $spr-8;
+  text-align: center;
+  border-radius: $r-12;
+  background: $c-gray-50;
+  font-size: $fsr-24;
+  color: $c-gray-600;
+}
+.wb-count.stubborn { color: $c-error-text; }
 /* 错题重练卷入口条：固定 52px，弹窗 80vh 不变，滚动区让出这段高度 */
 .retry-paper-entry {
   display: flex; align-items: center;

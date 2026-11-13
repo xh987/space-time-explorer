@@ -1,25 +1,36 @@
 /**
- * 间隔重复排程（纯本地，四档分盒）
- * 1 / 3 / 7 / 15 天；答对升档、答错回档 0；最高档连对两次出队。
- * 队列随 game 层持久化与云同步，不额外请求、不引入依赖。
+ * 间隔重复排程（纯本地）
+ *
+ * v2 目标：支撑「错题闭环」。
+ * - 间隔 1 / 3 / 7 / 30 天；答对升档、答错回档 0。
+ * - 错题记录带错次、首错/最近错题日、原题/变式通过标记与最近轨迹。
+ * - 错题毕业：原题答对 + 同知识点变式答对；变式池为空时降级为
+ *   「原题在两个不同日期各答对 1 次」。
+ * - 非错题（w=0）沿用旧口径：最高档连对两次出队。
+ *
+ * 向后兼容：旧记录 { q, b, d, p, t, g } 只补默认值，不删旧字段、不重算 d。
  */
 
-export const REVIEW_BOX_DAYS = [1, 3, 7, 15]
+export const REVIEW_BOX_DAYS = [1, 3, 7, 30]
 export const REVIEW_MAX_BOX = 3
 export const REVIEW_GRADUATE_PASS = 2
 export const REVIEW_SESSION_LIMIT = 20
 export const REVIEW_TOMBSTONE_DAYS = 90
-export const REVIEW_VERSION = 1
+export const REVIEW_VERSION = 2
+// 错 3 次及以上未毕业 → 顽固池；单题每天最多出现 2 次
+export const REVIEW_STUBBORN_WRONG = 3
+export const REVIEW_STUBBORN_DAILY_LIMIT = 2
 
 // 错题重练卷：20 题 / 10 分钟，不足 8 题不组卷；快照键固定单卷
 export const RETRY_SIZE = 20
 export const RETRY_SECONDS = 600
 export const RETRY_MIN_SIZE = 8
 export const RETRY_SESSION_KEY = 'retry:paper'
-// 错题卷口径：任意档连对 2 次即出队（与 applyReviewAnswer 的最高档出队不同）
+// 保留常量供旧调用方引用；错题卷毕业已统一到「原题 + 变式」口径
 export const RETRY_GRADUATE_PASS = 2
 
 const DAY_MS = 24 * 60 * 60 * 1000
+const TRACE_LIMIT = 20
 
 function clampInt(value, min, max, fallback) {
   const n = Math.round(Number(value))
@@ -85,6 +96,82 @@ export function makeReviewKey(question) {
   return hashString(stem + '|' + answer) + ':' + stem.length
 }
 
+// ==================== 题号 → 学科 / 册 ====================
+// 题库题号自带学科与年级册码，复习队列只存 s/v，避免把整题再抄一遍。
+const QUESTION_SUBJECT_PREFIX = [
+  { prefix: 'ls-', subject: 'history' },
+  { prefix: 'wh-', subject: 'history' },
+  { prefix: 'geo-', subject: 'geography' },
+  { prefix: 'md-', subject: 'morality' },
+  { prefix: 'bio-', subject: 'biology' },
+  { prefix: 'chem-', subject: 'chemistry' },
+  { prefix: 'ch-', subject: 'chemistry' }
+]
+
+const VOLUME_BY_CODE = {
+  'bio-7a': 'biology-grade7-upper',
+  'bio-7b': 'biology-grade7-lower',
+  'bio-8b': 'biology-grade8-lower',
+  'bio-9a': 'biology-grade9-upper',
+  'bio-9b': 'biology-grade9-lower',
+  'chem-7b': 'chemistry-grade7-lower',
+  'chem-8a': 'chemistry-grade8-upper',
+  'chem-8b': 'chemistry-grade8-lower',
+  'chem-9a': 'chemistry-grade9-upper',
+  'geo-7a': 'geography-grade7-upper',
+  'geo-7b': 'geography-grade7-lower',
+  'geo-8a': 'geography-grade8-upper',
+  'geo-8b': 'geography-grade8-lower',
+  'ls-7a': 'history-grade7-complete',
+  'ls-7b': 'history-grade7-lower',
+  'ls-8a': 'history-grade8-upper',
+  'ls-8b': 'history-grade8-lower',
+  'ls-9a': 'world-history-grade9-upper',
+  'ls-9b': 'world-history-grade9-lower',
+  'wh-9a': 'world-history-grade9-upper',
+  'wh-9b': 'world-history-grade9-lower',
+  'md-7a': 'morality-grade7-upper',
+  'md-7b': 'morality-grade7-lower',
+  'md-8a': 'morality-grade8-upper',
+  'md-8b': 'morality-grade8-lower',
+  'md-9a': 'morality-grade9-upper',
+  'md-9b': 'morality-grade9-lower'
+}
+
+export function getQuestionSubjectId(questionId) {
+  const id = String(questionId || '')
+  const matched = QUESTION_SUBJECT_PREFIX.find(item => id.startsWith(item.prefix))
+  return matched ? matched.subject : ''
+}
+
+export function getQuestionVolumeId(questionId) {
+  const id = String(questionId || '')
+  const matched = /^([a-z]+-\d[a-z])-/.exec(id)
+  if (matched && VOLUME_BY_CODE[matched[1]]) return VOLUME_BY_CODE[matched[1]]
+  return ''
+}
+
+function getQuestionMeta(question) {
+  const id = (question && question.id) || ''
+  return {
+    s: getQuestionSubjectId(id),
+    v: getQuestionVolumeId(id)
+  }
+}
+
+// ==================== 记录归一化 ====================
+function normalizeTrace(raw) {
+  if (!Array.isArray(raw)) return []
+  return raw
+    .filter(item => item && isDateStr(item.d) && (item.c === 0 || item.c === 1) && (item.k === 'o' || item.k === 'v'))
+    .map(item => ({ d: item.d, c: item.c, k: item.k }))
+    .slice(-TRACE_LIMIT)
+}
+
+function hasOwn(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key)
+}
+
 function normalizeEntry(raw) {
   if (!raw || typeof raw !== 'object') return null
   const q = typeof raw.q === 'string' ? raw.q : ''
@@ -94,11 +181,49 @@ function normalizeEntry(raw) {
   const t = Math.max(0, Number(raw.t) || 0)
   const g = raw.g === true || raw.g === 1 ? 1 : 0
   const d = isDateStr(raw.d) ? raw.d : ''
-  return { q, b, d, p, t, g }
+  const meta = getQuestionMeta({ id: q })
+
+  // 老档没有 w：最近一次答错（b=0 且未毕业）按错 1 次起算；其余按 0
+  let w = 0
+  if (hasOwn(raw, 'w')) {
+    w = clampInt(raw.w, 0, 9999, 0)
+  } else if (!g && b === 0) {
+    w = 1
+  }
+
+  // 老档没有 o/vr：原题曾在某次复习中答对（b>0 / 已毕业）按 o=1 起算
+  let o = 0
+  if (hasOwn(raw, 'o')) {
+    o = raw.o === true || raw.o === 1 ? 1 : 0
+  } else if (g || b > 0) {
+    o = 1
+  }
+  const vr = raw.vr === true || raw.vr === 1 ? 1 : 0
+
+  const fallbackWrongDay = w > 0 ? dateKeyOf(t) : ''
+  const n = isDateStr(raw.n) ? raw.n : fallbackWrongDay
+  const x = isDateStr(raw.x) ? raw.x : fallbackWrongDay
+
+  return {
+    q,
+    b,
+    d,
+    p,
+    t,
+    g,
+    s: typeof raw.s === 'string' && raw.s ? raw.s : meta.s,
+    v: typeof raw.v === 'string' && raw.v ? raw.v : meta.v,
+    w,
+    n,
+    x,
+    o,
+    vr,
+    h: normalizeTrace(raw.h)
+  }
 }
 
 /**
- * 归一化队列：老存档缺字段补空队列；非法条目丢弃；过期出队墓碑清理。
+ * 归一化队列：老存档缺字段补默认；非法条目丢弃；过期出队墓碑清理。
  */
 export function normalizeReviewQueue(value, now = Date.now()) {
   const src = value && typeof value === 'object' ? value : {}
@@ -122,17 +247,49 @@ export function countReviewGraduates(value, now = Date.now()) {
   return Object.keys(items).filter(key => items[key] && items[key].g === 1).length
 }
 
-function compareEntry(a, b) {
-  if (!a) return b
-  if (!b) return a
-  if (a.t !== b.t) return a.t > b.t ? a : b
-  if (a.b !== b.b) return a.b > b.b ? a : b
-  if (a.p !== b.p) return a.p > b.p ? a : b
-  return a.d >= b.d ? a : b
+// ==================== 云同步 / 导入合并 ====================
+function pickMetaEntry(a, b) {
+  if (!a) return b ? { ...b } : null
+  if (!b) return { ...a }
+  return a.t >= b.t ? { ...a } : { ...b }
+}
+
+function mergeTrace(a, b) {
+  const seen = new Set()
+  const list = []
+  ;[...(a || []), ...(b || [])].forEach((item) => {
+    if (!item || !isDateStr(item.d)) return
+    const key = `${item.d}|${item.c}|${item.k}`
+    if (seen.has(key)) return
+    seen.add(key)
+    list.push({ d: item.d, c: item.c, k: item.k })
+  })
+  list.sort((x, y) => (x.d === y.d ? x.c - y.c : (x.d < y.d ? -1 : 1)))
+  return list.slice(-TRACE_LIMIT)
+}
+
+function mergeOne(a, b) {
+  if (!a) return b ? { ...b } : null
+  if (!b) return { ...a }
+  // 排程字段取最近一次作答；错次/首错/最近错题日/通过标记取并集
+  const picked = pickMetaEntry(a, b)
+  const nList = [a.n, b.n].filter(isDateStr)
+  const xList = [a.x, b.x].filter(isDateStr)
+  return {
+    ...picked,
+    s: picked.s || a.s || b.s || '',
+    v: picked.v || a.v || b.v || '',
+    w: Math.max(a.w || 0, b.w || 0),
+    n: nList.length ? nList.sort()[0] : '',
+    x: xList.length ? xList.sort()[xList.length - 1] : '',
+    o: Math.max(a.o || 0, b.o || 0),
+    vr: Math.max(a.vr || 0, b.vr || 0),
+    h: mergeTrace(a.h, b.h)
+  }
 }
 
 /**
- * 云同步/导入合并：按键取并集，同键取最近作答的一条。
+ * 云同步/导入合并：按键取并集，同键排程取最近作答，错题累计取并集。
  */
 export function mergeReviewQueue(base, local, remote, now = Date.now()) {
   const b = normalizeReviewQueue(base, now).items
@@ -141,104 +298,264 @@ export function mergeReviewQueue(base, local, remote, now = Date.now()) {
   const keys = new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])
   const items = {}
   keys.forEach((key) => {
-    const picked = compareEntry(compareEntry(b[key], l[key]), r[key])
-    if (picked) items[key] = { ...picked }
+    const merged = mergeOne(mergeOne(b[key], l[key]), r[key])
+    if (merged) items[key] = merged
   })
   return { v: REVIEW_VERSION, items }
 }
 
+// ==================== 老档迁移辅助 ====================
 /**
- * 作答后更新排程。
- * - 首次作答：答错档 0（+1 天），答对档 1（+3 天）。
- * - 再次作答：答对升档、答错回档 0；最高档连对两次标记出队。
- * - 同一天重复答对只更新最近时间，不变档（避免重打关卡刷进度）；答错不受同日限制。
- * @returns {{ queue: Object, key: string, graduated: boolean }}
+ * 老存档 wrongQuestions 里已有、但队列里还没有的题，补一条错题记录。
+ * 只补缺失键，不覆盖已有排程；d 设为今天，进入错题本即可复习。
  */
-export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.now()) {
-  const norm = normalizeReviewQueue(queue, now)
-  if (!question || !question.id) return { queue: norm, key: '', graduated: false }
-  const key = makeReviewKey(question)
-  const prev = norm.items[key]
+export function seedWrongEntries(value, wrongQuestions, today, now = Date.now()) {
+  const norm = normalizeReviewQueue(value, now)
+  const list = Array.isArray(wrongQuestions) ? wrongQuestions : []
   const todayKey = today || dateKeyOf(now)
-
-  let next
-  const sameDay = !!(prev && !prev.g && dateKeyOf(prev.t) === todayKey)
-  if (sameDay && isCorrect) {
-    // 同一天重复答对只更新最近时间，不变档（避免重打关卡刷进度）
-    next = { ...prev, q: question.id, t: now }
-  } else if (sameDay) {
-    // 同一天答错照常退档：回档 0、次日到期、连对清零
-    next = { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
-  } else if (!prev) {
-    const box = isCorrect ? 1 : 0
-    next = { q: question.id, b: box, d: addDays(todayKey, REVIEW_BOX_DAYS[box]), p: 0, t: now, g: 0 }
-  } else if (prev.g) {
-    // 已出队：答对保持已掌握；再次答错才重新入队，避免重打关卡把已掌握题拉回队列
-    if (isCorrect) {
-      next = { ...prev, q: question.id, t: now }
-    } else {
-      next = { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
+  list.forEach((question) => {
+    if (!question || !question.id) return
+    const key = makeReviewKey(question)
+    if (!key) return
+    const meta = getQuestionMeta(question)
+    const existing = norm.items[key]
+    const wrongCount = Math.max(1, clampInt(question.wrongCount, 1, 9999, 1))
+    if (existing) {
+      if (!hasOwn(existing, 'w') || existing.w === 0) {
+        norm.items[key] = {
+          ...existing,
+          s: existing.s || meta.s,
+          v: existing.v || meta.v,
+          w: wrongCount,
+          n: existing.n || dateKeyOf(question.firstWrongTime || now) || todayKey,
+          x: existing.x || dateKeyOf(question.lastWrongTime || now) || todayKey
+        }
+      }
+      return
     }
-  } else if (isCorrect) {
-    const box = Math.min(REVIEW_MAX_BOX, prev.b + 1)
-    const pass = box === REVIEW_MAX_BOX ? prev.p + 1 : 0
-    const graduated = pass >= REVIEW_GRADUATE_PASS
-    next = {
+    norm.items[key] = {
       q: question.id,
-      b: box,
-      d: graduated ? '' : addDays(todayKey, REVIEW_BOX_DAYS[box]),
-      p: Math.min(REVIEW_GRADUATE_PASS, pass),
-      t: now,
-      g: graduated ? 1 : 0
+      b: 0,
+      d: todayKey,
+      p: 0,
+      t: Number(question.lastWrongTime) || now,
+      g: 0,
+      s: meta.s,
+      v: meta.v,
+      w: wrongCount,
+      n: dateKeyOf(question.firstWrongTime || now) || todayKey,
+      x: dateKeyOf(question.lastWrongTime || now) || todayKey,
+      o: 0,
+      vr: 0,
+      h: []
     }
-  } else {
-    // 答错一律回档 0、次日到期、连对清零（不存在「只退一档」）
-    next = { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
-  }
-
-  norm.items[key] = next
-  return { queue: norm, key, graduated: next.g === 1 }
+  })
+  return norm
 }
 
 /**
- * 错题重练卷排程（独立规则，不与 applyReviewAnswer 互相改写）
- * - 答对：升一档，连对计数 +1；任意档连对 2 次即出队。
- * - 答错：重置到档 0（今天 +1 天），连对计数归零。
- * - 已出队的题答错会重新入队；答对保持已掌握。
- * - 同一天重复做卷照常升档：错题卷本身就是重做，不做「同日不变档」限制。
- * @returns {{ queue: Object, key: string, graduated: boolean }}
+ * 手动移出错题本 / 清空错题本：把队列里对应题标记为已掌握，避免下次又被合并回来。
+ * 队列里没有该题时按题面补一条已毕业记录（只为墓碑，不参与复习）。
  */
-export function applyRetryAnswer(queue, question, isCorrect, today, now = Date.now()) {
-  const norm = normalizeReviewQueue(queue, now)
-  if (!question || !question.id) return { queue: norm, key: '', graduated: false }
-  const key = makeReviewKey(question)
-  const prev = norm.items[key]
-  const todayKey = today || dateKeyOf(now)
-
-  let next
-  if (prev && prev.g) {
-    // 已出队：答错才重新入队，答对保持已掌握
-    next = isCorrect
-      ? { ...prev, q: question.id, t: now }
-      : { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
-  } else if (isCorrect) {
-    const box = Math.min(REVIEW_MAX_BOX, prev ? prev.b + 1 : 1)
-    const pass = (prev ? prev.p : 0) + 1
-    const graduated = pass >= RETRY_GRADUATE_PASS
-    next = {
-      q: question.id,
-      b: box,
-      d: graduated ? '' : addDays(todayKey, REVIEW_BOX_DAYS[box]),
-      p: Math.min(RETRY_GRADUATE_PASS, pass),
+export function masterReviewQuestion(value, questionId, question, now = Date.now()) {
+  const norm = normalizeReviewQueue(value, now)
+  const id = String(questionId || '')
+  if (!id) return norm
+  const targetKey = question ? makeReviewKey(question) : ''
+  let hit = false
+  Object.keys(norm.items).forEach((key) => {
+    const item = norm.items[key]
+    if (!item) return
+    if (item.q !== id && !(targetKey && key === targetKey)) return
+    norm.items[key] = { ...item, g: 1, d: '', p: REVIEW_GRADUATE_PASS, t: now }
+    hit = true
+  })
+  if (!hit && targetKey) {
+    const meta = getQuestionMeta(question)
+    norm.items[targetKey] = {
+      q: id,
+      b: REVIEW_MAX_BOX,
+      d: '',
+      p: REVIEW_GRADUATE_PASS,
       t: now,
-      g: graduated ? 1 : 0
+      g: 1,
+      s: meta.s,
+      v: meta.v,
+      w: 1,
+      n: dateKeyOf(now),
+      x: dateKeyOf(now),
+      o: 1,
+      vr: 0,
+      h: []
     }
-  } else {
-    next = { q: question.id, b: 0, d: addDays(todayKey, REVIEW_BOX_DAYS[0]), p: 0, t: now, g: 0 }
+  }
+  return norm
+}
+
+// ==================== 作答推进 ====================
+function appendTrace(trace, item) {
+  const list = normalizeTrace(trace)
+  list.push({ d: item.d, c: item.c, k: item.k })
+  return list.slice(-TRACE_LIMIT)
+}
+
+function applyWrong(base, todayKey, now, kind) {
+  return {
+    ...base,
+    b: 0,
+    d: addDays(todayKey, REVIEW_BOX_DAYS[0]),
+    p: 0,
+    t: now,
+    g: 0,
+    w: Math.max(1, (Number(base.w) || 0) + 1),
+    n: base.n || todayKey,
+    x: todayKey,
+    o: 0,
+    vr: 0,
+    h: appendTrace(base.h, { d: todayKey, c: 0, k: kind === 'variant' ? 'v' : 'o' })
+  }
+}
+
+function nextDue(todayKey, box) {
+  const idx = Math.min(REVIEW_MAX_BOX, Math.max(0, Number(box) || 0))
+  return addDays(todayKey, REVIEW_BOX_DAYS[idx])
+}
+
+/**
+ * 作答后更新排程。
+ *
+ * options:
+ * - kind: 'original' | 'variant' | 'quick'
+ *   quick = 当日原题快速纠错，答对只更新时间，不算掌握、不推档。
+ * - degraded: 变式池为空，原题在两个不同日期各答对一次即毕业。
+ * - key: 指定队列键（变式题用原题的键）
+ *
+ * @returns {{ queue: Object, key: string, graduated: boolean, state: Object|null }}
+ */
+export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.now(), options = {}) {
+  const norm = normalizeReviewQueue(queue, now)
+  if (!question || !question.id) return { queue: norm, key: '', graduated: false, state: null }
+  const kind = options.kind === 'variant' || options.kind === 'quick' ? options.kind : 'original'
+  const todayKey = today || dateKeyOf(now)
+  const key = options.key || makeReviewKey(question)
+  const prev = norm.items[key]
+  const meta = getQuestionMeta(question)
+  const base = prev
+    ? { ...prev, h: normalizeTrace(prev.h) }
+    : {
+        q: question.id,
+        b: 0,
+        d: '',
+        p: 0,
+        t: 0,
+        g: 0,
+        s: meta.s,
+        v: meta.v,
+        w: 0,
+        n: '',
+        x: '',
+        o: 0,
+        vr: 0,
+        h: []
+      }
+  base.s = base.s || meta.s
+  base.v = base.v || meta.v
+  base.q = base.q || question.id
+
+  // 当日原题快速纠错：只当次有效，不算掌握、不动间隔
+  if (kind === 'quick') {
+    if (!isCorrect) {
+      const next = applyWrong(base, todayKey, now, kind)
+      norm.items[key] = next
+      return { queue: norm, key, graduated: false, state: next }
+    }
+    if (!prev) return { queue: norm, key, graduated: false, state: null }
+    const next = { ...base, t: now }
+    norm.items[key] = next
+    return { queue: norm, key, graduated: false, state: next }
   }
 
+  if (!isCorrect) {
+    const next = applyWrong(base, todayKey, now, kind)
+    norm.items[key] = next
+    return { queue: norm, key, graduated: false, state: next }
+  }
+
+  const sameDay = !!prev && !prev.g && dateKeyOf(prev.t) === todayKey
+  let next
+
+  if (prev && prev.g) {
+    // 已毕业后再答对：保持已掌握；答错在上面已重新入队
+    next = { ...base, t: now }
+  } else if (kind === 'variant') {
+    next = { ...base, vr: 1, b: Math.min(REVIEW_MAX_BOX, base.b + 1), t: now }
+    if (next.o === 1) {
+      next.g = 1
+      next.d = ''
+      next.p = REVIEW_GRADUATE_PASS
+    } else {
+      next.d = nextDue(todayKey, next.b)
+      next.p = 0
+    }
+  } else if (options.degraded) {
+    // 降级毕业：原题在两个不同日期各答对一次
+    const otherDay = base.h.some(item => item && item.k === 'o' && item.c === 1 && item.d !== todayKey)
+    next = { ...base, o: 1, t: now }
+    if (otherDay) {
+      next.g = 1
+      next.d = ''
+      next.p = REVIEW_GRADUATE_PASS
+    } else {
+      next.d = addDays(todayKey, REVIEW_BOX_DAYS[0])
+    }
+  } else if ((Number(base.w) || 0) === 0) {
+    // 非错题沿用旧口径：同日重复答对不变档；最高档连对两次出队
+    if (sameDay) {
+      next = { ...base, t: now }
+    } else {
+      const box = Math.min(REVIEW_MAX_BOX, base.b + 1)
+      const pass = box === REVIEW_MAX_BOX ? base.p + 1 : 0
+      const graduated = pass >= REVIEW_GRADUATE_PASS
+      next = {
+        ...base,
+        o: 1,
+        b: box,
+        p: Math.min(REVIEW_GRADUATE_PASS, pass),
+        d: graduated ? '' : nextDue(todayKey, box),
+        t: now,
+        g: graduated ? 1 : 0
+      }
+    }
+  } else {
+    // 错题：原题答对先记 o，等变式通过才毕业
+    next = { ...base, o: 1, b: Math.min(REVIEW_MAX_BOX, base.b + 1), t: now }
+    if (next.vr === 1) {
+      next.g = 1
+      next.d = ''
+      next.p = REVIEW_GRADUATE_PASS
+    } else {
+      next.d = nextDue(todayKey, next.b)
+      next.p = 0
+    }
+  }
+
+  next.h = appendTrace(base.h, { d: todayKey, c: 1, k: kind === 'variant' ? 'v' : 'o' })
   norm.items[key] = next
-  return { queue: norm, key, graduated: next.g === 1 }
+  return { queue: norm, key, graduated: next.g === 1, state: next }
+}
+
+/**
+ * 错题重练卷作答：与原题路径同一套错题记录，但不允许绕过变式直接毕业。
+ * 保留独立导出，避免旧调用方改动。
+ */
+export function applyRetryAnswer(queue, question, isCorrect, today, now = Date.now()) {
+  return applyReviewAnswer(queue, question, isCorrect, today, now, { kind: 'original' })
+}
+
+// ==================== 复习出口 ====================
+function sortDue(a, b) {
+  if (a.d !== b.d) return a.d < b.d ? -1 : 1
+  return a.t - b.t
 }
 
 /**
@@ -250,11 +567,84 @@ export function getDueReviewItems(queue, today, limit = REVIEW_SESSION_LIMIT) {
   const list = Object.keys(norm.items)
     .map((key) => ({ key, ...norm.items[key] }))
     .filter((item) => !item.g && item.d && item.d <= todayKey)
-    .sort((a, b) => (a.d !== b.d ? (a.d < b.d ? -1 : 1) : a.t - b.t))
+    .sort(sortDue)
   const max = Number(limit)
   return Number.isFinite(max) && max >= 0 ? list.slice(0, max) : list
 }
 
 export function getDueReviewCount(queue, today) {
   return getDueReviewItems(queue, today, Infinity).length
+}
+
+function todayAttempts(entry, todayKey) {
+  return normalizeTrace(entry && entry.h).filter(item => item.d === todayKey).length
+}
+
+/**
+ * 顽固池：错 3 次及以上、未毕业；单题每天最多出现 2 次。
+ * 不受到期日限制，按错次降序、最近错题日升序。
+ */
+export function getStubbornReviewItems(queue, today, limit = REVIEW_SESSION_LIMIT) {
+  const norm = normalizeReviewQueue(queue)
+  const todayKey = today || dateKeyOf(Date.now())
+  const list = Object.keys(norm.items)
+    .map((key) => ({ key, ...norm.items[key] }))
+    .filter((item) => !item.g && (Number(item.w) || 0) >= REVIEW_STUBBORN_WRONG)
+    .filter((item) => todayAttempts(item, todayKey) < REVIEW_STUBBORN_DAILY_LIMIT)
+    .sort((a, b) => {
+      if ((b.w || 0) !== (a.w || 0)) return (b.w || 0) - (a.w || 0)
+      if (a.x !== b.x) return a.x < b.x ? -1 : 1
+      return (b.t || 0) - (a.t || 0)
+    })
+  const max = Number(limit)
+  return Number.isFinite(max) && max >= 0 ? list.slice(0, max) : list
+}
+
+function isWrongItem(entry) {
+  return !!entry && (Number(entry.w) || 0) > 0
+}
+
+/**
+ * 错题本条目：w>0 的都算错题；已毕业的保留作「已掌握」墓碑。
+ * 排序：未毕业在前，顽固更前；同组按最近错题日倒序。
+ */
+export function getWrongBookEntries(queue, today) {
+  const norm = normalizeReviewQueue(queue)
+  const todayKey = today || dateKeyOf(Date.now())
+  return Object.keys(norm.items)
+    .map((key) => ({ key, ...norm.items[key] }))
+    .filter(isWrongItem)
+    .filter((item) => !(item.g && item.d === '' && (item.w || 0) === 0))
+    .sort((a, b) => {
+      if (!!a.g !== !!b.g) return a.g ? 1 : -1
+      const aStubborn = !a.g && (a.w || 0) >= REVIEW_STUBBORN_WRONG
+      const bStubborn = !b.g && (b.w || 0) >= REVIEW_STUBBORN_WRONG
+      if (aStubborn !== bStubborn) return aStubborn ? -1 : 1
+      if ((a.x || '') !== (b.x || '')) return (a.x || '') > (b.x || '') ? -1 : 1
+      return (b.t || 0) - (a.t || 0)
+    })
+    .map((item) => ({
+      ...item,
+      due: !item.g && !!item.d && item.d <= todayKey,
+      stubborn: !item.g && (item.w || 0) >= REVIEW_STUBBORN_WRONG
+    }))
+}
+
+/**
+ * 错题本三个数：已掌握 / 待复习（含逾期）/ 顽固（未毕业且错 3 次以上）。
+ */
+export function countWrongBook(queue, today) {
+  const list = getWrongBookEntries(queue, today)
+  let mastered = 0
+  let due = 0
+  let stubborn = 0
+  list.forEach((item) => {
+    if (item.g) {
+      mastered += 1
+      return
+    }
+    if (item.due) due += 1
+    if (item.stubborn) stubborn += 1
+  })
+  return { mastered, due, stubborn, total: list.length }
 }

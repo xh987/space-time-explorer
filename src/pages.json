@@ -175,6 +175,14 @@
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
+        },
+        {
+          "path": "wrong-book/wrong-book",
+          "style": {
+            "navigationBarTitleText": "错题本",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
         }
       ]
     }
