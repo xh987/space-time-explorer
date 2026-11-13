@@ -11,7 +11,7 @@
       <NavBar :title="gameTitle" @back="requestExit" />
 
       <!-- 占位元素，防止内容被导航栏遮挡 -->
-      <view :style="{ height: navBarPlaceholderHeight + 'px' }"></view>
+      <view :style="{ height: (navBarPlaceholderHeight + (showCompanionDock ? 24 : 0)) + 'px' }"></view>
 
       <!-- 剧情引子：本课第 1 关展示，题目已加载但先显示卡片，可跳过 -->
       <view v-if="showStoryOpen" class="story-overlay">
@@ -67,7 +67,7 @@
       </view>
 
       <!-- 伙伴：钉在导航栏右侧，答题后页面滚到解析也不掉出视线；台词从左侧浮出 -->
-      <view v-if="!examStyle" class="companion-dock">
+      <view v-if="showCompanionDock" class="companion-dock">
         <view v-if="companionLineText" class="companion-line">{{ companionLineText }}</view>
         <CompanionMascot ref="mascotRef" :mood="companionMood" :combo="combo" />
       </view>
@@ -341,7 +341,8 @@ import {
   CHALLENGE_MIN_QUESTIONS
 } from '../../utils/challengeConfig'
 import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
-import { calcMidwayReward } from '../../utils/levelReward'
+import { calcMidwayReward, isReplayLevelRun } from '../../utils/levelReward'
+import { buildExpRunKey, noteRunStart, runAttempts, expRateForAttempts } from '../../utils/expReward'
 import { buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion } from '../../utils/cardContent'
@@ -391,6 +392,8 @@ const timerPaused = ref(false)
 const gameMode = ref('random')
 // 小卷与错题重练卷共用「无反馈 + 绝对计时 + 可续做」这套作答壳
 const examStyle = computed(() => gameMode.value === 'exam' || gameMode.value === 'retry')
+// 伙伴坞：考试/重练/限时/闯关都不显示，避免挡计时与选项
+const showCompanionDock = computed(() => !examStyle.value && gameMode.value !== 'speed' && gameMode.value !== 'challenge')
 const questionStartTime = ref(Date.now())
 const fillAnswer = ref('')
 
@@ -1180,7 +1183,34 @@ const persistLevelProgress = () => {
 // 每日一题 = 每题 2 经验 + 答对 5 经验、每题 1 金币 + 答对 2 金币。
 const answeredTotal = () => Math.min(questions.value.length, resumeAnsweredBase.value + store.answers.length)
 
-const computeMidwayReward = () => calcMidwayReward(fromCause.value ? 'wrong' : gameMode.value, answeredTotal(), store.correctCount)
+// 重打折扣：本关已通关过才打折，按「同一批题第几次做」取 50% / 30%；错因、错题类不在此口径
+const currentRunExpRate = () => {
+  const mode = gameMode.value
+  if (mode !== 'level' && mode !== 'speed') return 1
+  if (!isReplayLevelRun(store.levelProgress, levelId.value)) return 1
+  return expRateForAttempts(runAttempts(buildExpRunKey(mode, levelId.value)))
+}
+// 非首通经验：错因/错题重练、以及已通关关卡的再次挑战
+const isRepeatExpRun = () => {
+  const mode = gameMode.value
+  if (mode === 'random' || mode === 'wrong') return true
+  if (mode === 'level' || mode === 'speed') return isReplayLevelRun(store.levelProgress, levelId.value) || currentRunExpRate() < 1
+  return false
+}
+
+// 新开局登记「同一批题第几次做」：续答（已有答题记录）不重复计
+const registerExpRunStart = () => {
+  if (!questions.value.length) return
+  if (store.answers.length > 0) return
+  noteRunStart(buildExpRunKey(gameMode.value, levelId.value, store.currentLevelId))
+}
+
+const computeMidwayReward = () => calcMidwayReward(
+  fromCause.value ? 'cause' : gameMode.value,
+  answeredTotal(),
+  store.correctCount,
+  currentRunExpRate()
+)
 
 // 按「本局累计应得」记账：重复退出只发差额，结算页只补差额，避免同一批题目发两次
 const settleMidwayReward = () => {
@@ -1190,11 +1220,12 @@ const settleMidwayReward = () => {
   // 挑战关不进错题本、不计累计统计，中途也不发奖，完成时统一结算；复习与限时小卷同样不发奖励
   if (gameMode.value === 'challenge' || gameMode.value === 'review' || gameMode.value === 'exam' || gameMode.value === 'retry') return
   const mode = gameMode.value
+  const rewardMode = (mode === 'random' && fromCause.value) ? 'cause' : mode
   const runKey = (mode === 'level' || mode === 'speed')
     ? (store.currentLevelId || levelId.value || '')
     : (mode === 'daily' ? 'daily' : midwayRunKey.value)
   const dateKey = mode === 'daily' ? store.getTodayStr() : ''
-  store.settleMidwayRun(mode, answeredTotal(), store.correctCount, runKey, dateKey)
+  store.settleMidwayRun(rewardMode, answeredTotal(), store.correctCount, runKey, dateKey, currentRunExpRate(), isRepeatExpRun())
   // 随机/错题重练没有结算页补差，发完即清账本，避免 levelSessions 长期堆积
   if (mode === 'wrong' || mode === 'random') store.takeMidwayReward(runKey)
 }
@@ -1532,6 +1563,7 @@ onMounted(async () => {
       // 挑战续答：与关卡同一套 levelSessions + questionIds 逐项比对，杀进程后可接着答
       store.startLevel('challenge:' + getChallengeKey(subject.value, ch), challengeQuestionsData)
       questions.value = [...challengeQuestionsData]
+      registerExpRunStart()
       currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
       combo.value = store.combo
       // 末题已答但未进结算：直接结算，避免重答末题重复计分
@@ -1824,6 +1856,7 @@ onMounted(async () => {
       loading.value = false
       return
     }
+    registerExpRunStart()
     // 续答：同步 store 中恢复的题号与连击
     currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
     combo.value = store.combo
@@ -1892,6 +1925,7 @@ onMounted(async () => {
         })
         store.startGame(questions.value, isAdaptive ? store.currentDifficulty : null)
       }
+      registerExpRunStart()
       loading.value = false
 
       // 限时模式
@@ -1999,7 +2033,7 @@ onUnload(() => {
   left: 0;
   right: 0;
   top: calc(4px + env(safe-area-inset-top, 0px));
-  height: 40px;
+  height: 64px;
   padding-right: 8px;
   display: flex;
   align-items: center;

@@ -228,7 +228,9 @@
         class="companion-settle-card"
         :class="{ 'is-levelup': companionSettle.levelBefore < companionSettle.levelAfter }"
       >
-        <image class="companion-settle-img" :src="companionSettleFace" mode="aspectFit" />
+        <view class="companion-settle-img">
+          <PartnerAvatar :w="72" :h="105" view="bust" :mood="companionSettle.mood" :legacy-src="companionSettleFace" />
+        </view>
         <view class="companion-settle-body">
           <view class="companion-settle-head">
             <text class="companion-settle-title">学习伙伴</text>
@@ -373,8 +375,10 @@ import SettleConfetti from '../../components/SettleConfetti.vue'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { passiveBonus } from '../../utils/companion'
+import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import { getSettlementPolicy, DAILY_PER_QUESTION_EXP, DAILY_PER_CORRECT_EXP, DAILY_PER_QUESTION_COINS, DAILY_PER_CORRECT_COINS } from '../../utils/levelReward'
+import { buildExpRunKey, resolveRepeatExpRate, consumeDailyRepeatExp, CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from '../../utils/expReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { prefetchNextLevelBook, getConfigVolume, isMapVolume } from '../quizKit/quizPrefetch'
@@ -623,20 +627,36 @@ const openChapterCard = () => {
 }
 
 // 重打结算口径统一取自 levelReward：
-// 金币按 20%、经验照给、周常不计、总答题数与正确率照加
+// 金币按 20%、经验首通全额 / 重打第 2 次 50% / 第 3 次起 30%、周常不计、总答题数与正确率照加
+const expRunKey = computed(() => (gameMode.value === 'challenge'
+  ? String(store.currentLevelId || '')
+  : buildExpRunKey(gameMode.value, levelId.value)))
+const expRunRate = computed(() => {
+  if (gameMode.value === 'daily' || gameMode.value === 'wrong' || fromCause.value) return 1
+  const info = gameMode.value === 'challenge' ? store.lastChallengeReward : store.lastLevelReward
+  return resolveRepeatExpRate({ mode: gameMode.value, info, levelId: levelId.value, runKey: expRunKey.value })
+})
 const settlementPolicy = computed(() => {
   const info = gameMode.value === 'challenge' ? store.lastChallengeReward : store.lastLevelReward
-  return getSettlementPolicy(gameMode.value, info, levelId.value)
+  return getSettlementPolicy(gameMode.value, info, levelId.value, expRunRate.value)
 })
+// 非首通经验：错因出口、错题重练、重打第 2 次起，统一受每日上限约束
+const repeatExpGrant = computed(() => fromCause.value || gameMode.value === 'wrong' || expRunRate.value < 1)
 const levelCoinRate = computed(() => (fromCause.value ? 0.2 : settlementPolicy.value.coinRate))
 // 每日一题按题量折算，不与关卡 5+5×答对 同一口径：
 // 每题 2 经验 + 答对额外 5 经验，每题 1 金币 + 答对额外 2 金币
 // 10 题全错 = 20 经验 / 10 金币，全对 = 70 经验 / 30 金币
 const dailyTotalCount = computed(() => safeCorrectCount.value + safeWrongCount.value)
 const earnedExp = computed(() => {
-  const base = gameMode.value === 'daily'
-    ? dailyTotalCount.value * DAILY_PER_QUESTION_EXP + safeCorrectCount.value * DAILY_PER_CORRECT_EXP
-    : 10 + safeCorrectCount.value * 10
+  let base
+  if (gameMode.value === 'daily') {
+    base = dailyTotalCount.value * DAILY_PER_QUESTION_EXP + safeCorrectCount.value * DAILY_PER_CORRECT_EXP
+  } else if (fromCause.value) {
+    // 错因出口练习按单题计价，避免 1 题即拿 10+10×答对 的整局底分
+    base = dailyTotalCount.value * CAUSE_EXP_PER_QUESTION + safeCorrectCount.value * CAUSE_EXP_PER_CORRECT
+  } else {
+    base = 10 + safeCorrectCount.value * 10
+  }
   return Math.round(base * settlementPolicy.value.expRate)
 })
 const earnedCoins = computed(() => {
@@ -651,6 +671,9 @@ const midwayPaidExp = ref(0)
 const midwayPaidCoins = ref(0)
 const grantedExp = computed(() => Math.max(0, earnedExp.value - midwayPaidExp.value))
 const grantedCoins = computed(() => Math.max(0, earnedCoins.value - midwayPaidCoins.value))
+// 每日非首通经验上限截断后的实际发放值；-1 表示未截断，直接用 grantedExp
+const expGrantOverride = ref(-1)
+const expDisplayGain = computed(() => (expGrantOverride.value >= 0 ? expGrantOverride.value : grantedExp.value))
 
 const prefersReducedMotion = () => {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
@@ -659,7 +682,7 @@ const prefersReducedMotion = () => {
 
 // 金币/经验 600ms 自增：由 onMounted 触发一次，重复渲染不重播
 const startRewardCountUp = () => {
-  const expTarget = grantedExp.value
+  const expTarget = expDisplayGain.value
   const coinTarget = grantedCoins.value
   if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
     displayExp.value = expTarget
@@ -942,7 +965,13 @@ onLoad((options) => {
 
     // 挑战关沿用关卡档位：10 + 10×答对经验、5 + 5×答对金币，重打按 20%
     const levelBefore = userStore.level
-    const expResult = store.addExp(grantedExp.value)
+    // 非首通经验受每日上限约束：超出的部分不进账，页面数字同步按实发显示
+    let expToGrant = grantedExp.value
+    if (repeatExpGrant.value) {
+      expToGrant = consumeDailyRepeatExp(expToGrant)
+      expGrantOverride.value = expToGrant
+    }
+    const expResult = store.addExp(expToGrant)
     store.addCoins(grantedCoins.value + companionBonus.value)
 
     // 发奖后等级变化：仅升级时弹一次，按等级去重，重复进入不重播
@@ -1105,7 +1134,8 @@ const getMapUrl = (highlightId) => {
       mapVolume = 'lower'
     }
   }
-  if (!isMapVolume(mapVolume)) mapVolume = 'upper'
+  // 兜底不要写死七上：化学没有七上，落到该学科第一个合法册
+  if (!isMapVolume(mapVolume)) mapVolume = subject.value === 'chemistry' ? 'lower' : 'upper'
 
   params.push('volume=' + mapVolume)
   if (highlightId) params.push('highlight=' + highlightId)
@@ -1798,8 +1828,8 @@ const goHome = () => {
   55% { transform: scale(1.12); }
   100% { transform: scale(1); }
 }
-.companion-settle-img { width: 72px; height: 72px; flex-shrink: 0; }
-.companion-settle-body { flex: 1; min-width: 0; }
+.companion-settle-img { width: 72px; height: 105px; flex-shrink: 0; overflow: hidden; border-radius: 10px; }
+.companion-settle-body { flex: 1; min-width: 180px; }
 .companion-settle-head { display: flex; justify-content: space-between; align-items: baseline; }
 .companion-settle-title { font-size: $fs-16; font-weight: bold; color: $c-gray-900; }
 .companion-settle-level { font-size: $fs-12; font-weight: bold; color: $c-brand; }

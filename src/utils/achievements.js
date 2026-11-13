@@ -6,7 +6,8 @@
  */
 
 import { getUnlockProgress, TIMELINE_TOTAL_EVENTS } from './timelineMeta'
-import { ATLAS_TOTAL, countAtlasCollected } from './knowledgeAtlas'
+import { ATLAS_TOTAL, ATLAS_SUBJECTS, countAtlasCollected, getChapterStars } from './knowledgeAtlas'
+import { getUnlockedChapters } from './levelUtils'
 import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
 import { dataManager } from './dataManager'
@@ -34,9 +35,12 @@ export const ACHIEVEMENT_SERIES = [
   { key: 'study', name: '学习天数', icon: '📅', desc: '累计学习天数，答题即算' },
   { key: 'streak', name: '连续打卡', icon: '🔔', desc: '每日一题连续签到天数' },
   { key: 'wrong', name: '错题攻克', icon: '🛠️', desc: '错题重练答对与彻底掌握' },
+  { key: 'review', name: '复习巩固', icon: '🔁', desc: '复习队列毕业题数' },
   { key: 'levels', name: '关卡通关', icon: '🗺️', desc: '通关的关卡数量' },
   { key: 'stars', name: '三星关卡', icon: '⭐', desc: '拿到三星评价的关卡数量' },
   { key: 'chapters', name: '章节覆盖', icon: '📚', desc: '练习过的章节数量' },
+  { key: 'volume', name: '册别通关', icon: '📕', desc: '单册全部课次三关通关' },
+  { key: 'subject', name: '学科制霸', icon: '🎓', desc: '单学科全部册别通关' },
   { key: 'timeline', name: '时间轴', icon: '🏛️', desc: '解锁的历史事件数量' },
   { key: 'reading', name: '阅读', icon: '📜', desc: '阅读过的历史事件详情' },
   { key: 'challenge', name: '挑战关', icon: '🏆', desc: '挑战关的最佳星级数量' },
@@ -50,19 +54,27 @@ export const ACHIEVEMENT_SERIES = [
 const SERIES_DEFS = {
   answer: [
     { id: 'first_blood', name: '初出茅庐', description: '完成首次答题', icon: '🎯', rarity: 'common', metric: 'totalAnsweredAll', target: 1 },
-    { id: 'answer_30', name: '渐入佳境', description: '累计答题 30 题', icon: '📗', rarity: 'common', metric: 'totalAnsweredAll', target: 30 },
-    { id: 'total_100', name: '勤学苦练', description: '累计答题 100 题', icon: '📝', rarity: 'common', metric: 'totalAnsweredAll', target: 100 },
+    { id: 'answer_30', name: '渐入佳境', description: '累计答题 50 题', icon: '📗', rarity: 'common', metric: 'totalAnsweredAll', target: 50 },
+    { id: 'total_100', name: '勤学苦练', description: '累计答题 150 题', icon: '📝', rarity: 'common', metric: 'totalAnsweredAll', target: 150 },
     { id: 'total_500', name: '学海无涯', description: '累计答题 500 题', icon: '🎓', rarity: 'rare', metric: 'totalAnsweredAll', target: 500 },
     { id: 'answer_1500', name: '题海行者', description: '累计答题 1500 题', icon: '🧗', rarity: 'epic', metric: 'totalAnsweredAll', target: 1500 },
-    { id: 'answer_3000', name: '万题归一', description: '累计答题 3000 题', icon: '🌌', rarity: 'legendary', metric: 'totalAnsweredAll', target: 3000 }
+    { id: 'answer_3000', name: '万题归一', description: '累计答题 3000 题', icon: '🌌', rarity: 'legendary', metric: 'totalAnsweredAll', target: 3000 },
+    { id: 'answer_4500', name: '题海巡航', description: '累计答题 4500 题', icon: '🛰️', rarity: 'epic', metric: 'totalAnsweredAll', target: 4500 },
+    { id: 'answer_6000', name: '半程题海', description: '累计答题 6000 题', icon: '🌊', rarity: 'epic', metric: 'totalAnsweredAll', target: 6000 },
+    { id: 'answer_9000', name: '题海领航', description: '累计答题 9000 题', icon: '🧭', rarity: 'legendary', metric: 'totalAnsweredAll', target: 9000 },
+    { id: 'answer_12250', name: '全库贯通', description: '累计答题 12250 题', icon: '🌠', rarity: 'legendary', metric: 'totalAnsweredAll', target: 12250 }
   ],
   correct: [
-    { id: 'correct_30', name: '小有所成', description: '累计答对 30 题', icon: '🌱', rarity: 'common', metric: 'totalCorrectAll', target: 30 },
-    { id: 'hundred_questions', name: '百题斩', description: '累计答对 100 题', icon: '⚔️', rarity: 'rare', metric: 'totalCorrectAll', target: 100 },
+    { id: 'correct_30', name: '小有所成', description: '累计答对 60 题', icon: '🌱', rarity: 'common', metric: 'totalCorrectAll', target: 60 },
+    { id: 'hundred_questions', name: '百题斩', description: '累计答对 150 题', icon: '⚔️', rarity: 'rare', metric: 'totalCorrectAll', target: 150 },
     { id: 'correct_300', name: '稳扎稳打', description: '累计答对 300 题', icon: '🧱', rarity: 'rare', metric: 'totalCorrectAll', target: 300 },
     { id: 'master_scholar', name: '学霸', description: '累计答对 500 题', icon: '📚', rarity: 'epic', metric: 'totalCorrectAll', target: 500 },
     { id: 'correct_1200', name: '千题斩', description: '累计答对 1200 题', icon: '🗡️', rarity: 'epic', metric: 'totalCorrectAll', target: 1200 },
-    { id: 'correct_2500', name: '答对如流', description: '累计答对 2500 题', icon: '🌊', rarity: 'legendary', metric: 'totalCorrectAll', target: 2500 }
+    { id: 'correct_2500', name: '答对如流', description: '累计答对 2500 题', icon: '🌊', rarity: 'legendary', metric: 'totalCorrectAll', target: 2500 },
+    { id: 'correct_3500', name: '答对三千', description: '累计答对 3500 题', icon: '🎯', rarity: 'epic', metric: 'totalCorrectAll', target: 3500 },
+    { id: 'correct_5000', name: '答对五千', description: '累计答对 5000 题', icon: '🏹', rarity: 'epic', metric: 'totalCorrectAll', target: 5000 },
+    { id: 'correct_7000', name: '答对七千', description: '累计答对 7000 题', icon: '🛡️', rarity: 'legendary', metric: 'totalCorrectAll', target: 7000 },
+    { id: 'correct_9000', name: '答对九千', description: '累计答对 9000 题', icon: '👑', rarity: 'legendary', metric: 'totalCorrectAll', target: 9000 }
   ],
   accuracy: [
     { id: 'accuracy_60', name: '稳过及格线', description: '答满 50 题且正确率 ≥60%', icon: '🟢', rarity: 'common', metric: 'accuracyPct', target: 60, sample: 50 },
@@ -70,29 +82,31 @@ const SERIES_DEFS = {
     { id: 'accuracy_75', name: '准确可靠', description: '答满 200 题且正确率 ≥75%', icon: '🧭', rarity: 'rare', metric: 'accuracyPct', target: 75, sample: 200 },
     { id: 'accuracy_80', name: '游刃有余', description: '答满 400 题且正确率 ≥80%', icon: '🎖️', rarity: 'epic', metric: 'accuracyPct', target: 80, sample: 400 },
     { id: 'accuracy_85', name: '精准答题', description: '答满 700 题且正确率 ≥85%', icon: '🔬', rarity: 'epic', metric: 'accuracyPct', target: 85, sample: 700 },
-    { id: 'accuracy_90', name: '近乎完美', description: '答满 1000 题且正确率 ≥90%', icon: '💎', rarity: 'legendary', metric: 'accuracyPct', target: 90, sample: 1000 }
+    { id: 'accuracy_90', name: '近乎完美', description: '答满 1000 题且正确率 ≥90%', icon: '💎', rarity: 'legendary', metric: 'accuracyPct', target: 90, sample: 1000 },
+    { id: 'accuracy_92', name: '稳如磐石', description: '答满 1500 题且正确率 ≥92%', icon: '🪨', rarity: 'legendary', metric: 'accuracyPct', target: 92, sample: 1500 },
+    { id: 'accuracy_95', name: '登峰造极', description: '答满 2500 题且正确率 ≥95%', icon: '🏔️', rarity: 'legendary', metric: 'accuracyPct', target: 95, sample: 2500 }
   ],
   combo: [
-    { id: 'combo_5', name: '小试连击', description: '达成 5 连击', icon: '✨', rarity: 'common', metric: 'maxCombo', target: 5 },
-    { id: 'combo_master', name: '连击达人', description: '达成 10 连击', icon: '🔥', rarity: 'rare', metric: 'maxCombo', target: 10 },
+    { id: 'combo_5', name: '小试连击', description: '达成 8 连击', icon: '✨', rarity: 'common', metric: 'maxCombo', target: 8 },
+    { id: 'combo_master', name: '连击达人', description: '达成 12 连击', icon: '🔥', rarity: 'rare', metric: 'maxCombo', target: 12 },
     { id: 'combo_15', name: '连击高手', description: '达成 15 连击', icon: '🌪️', rarity: 'rare', metric: 'maxCombo', target: 15 },
-    { id: 'combo_god', name: '连击之神', description: '达成 20 连击', icon: '⚡', rarity: 'epic', metric: 'maxCombo', target: 20 },
-    { id: 'combo_30', name: '连击宗师', description: '达成 30 连击', icon: '🌩️', rarity: 'epic', metric: 'maxCombo', target: 30 },
-    { id: 'combo_50', name: '连击传说', description: '达成 50 连击', icon: '🌋', rarity: 'legendary', metric: 'maxCombo', target: 50 }
+    { id: 'combo_god', name: '连击之神', description: '达成 18 连击', icon: '⚡', rarity: 'epic', metric: 'maxCombo', target: 18 },
+    { id: 'combo_30', name: '连击宗师', description: '达成 20 连击', icon: '🌩️', rarity: 'epic', metric: 'maxCombo', target: 20 },
+    { id: 'combo_50', name: '连击传说', description: '单关 21 题全对', icon: '🌋', rarity: 'legendary', metric: 'maxCombo', target: 21 }
   ],
   sprint: [
-    { id: 'sprint_3', name: '起跑', description: '抢答赛答对 3 题', icon: '🏁', rarity: 'common', metric: 'sprintBestCorrect', target: 3 },
-    { id: 'sprint_5', name: '加速', description: '抢答赛答对 5 题', icon: '🛼', rarity: 'common', metric: 'sprintBestCorrect', target: 5 },
-    { id: 'sprint_8', name: '冲刺', description: '抢答赛答对 8 题', icon: '🏃', rarity: 'rare', metric: 'sprintBestCorrect', target: 8 },
-    { id: 'sprint_10', name: '高速冲刺', description: '抢答赛答对 10 题', icon: '🚀', rarity: 'rare', metric: 'sprintBestCorrect', target: 10 },
-    { id: 'sprint_12', name: '极限冲刺', description: '抢答赛答对 12 题', icon: '🛸', rarity: 'epic', metric: 'sprintBestCorrect', target: 12 },
+    { id: 'sprint_3', name: '起跑', description: '抢答赛答对 5 题', icon: '🏁', rarity: 'common', metric: 'sprintBestCorrect', target: 5 },
+    { id: 'sprint_5', name: '加速', description: '抢答赛答对 8 题', icon: '🛼', rarity: 'common', metric: 'sprintBestCorrect', target: 8 },
+    { id: 'sprint_8', name: '冲刺', description: '抢答赛答对 10 题', icon: '🏃', rarity: 'rare', metric: 'sprintBestCorrect', target: 10 },
+    { id: 'sprint_10', name: '高速冲刺', description: '抢答赛答对 12 题', icon: '🚀', rarity: 'rare', metric: 'sprintBestCorrect', target: 12 },
+    { id: 'sprint_12', name: '极限冲刺', description: '抢答赛答对 13 题', icon: '🛸', rarity: 'epic', metric: 'sprintBestCorrect', target: 13 },
     { id: 'sprint_15', name: '全对冲刺', description: '抢答赛 15 题全对', icon: '🏆', rarity: 'legendary', metric: 'sprintBestCorrect', target: 15 }
   ],
   weekly: [
     { id: 'weekly_1', name: '周常起步', description: '本周领取 1 个周常奖励', icon: '📌', rarity: 'common', metric: 'weeklyClaimedCount', target: 1 },
     { id: 'weekly_2', name: '周常常客', description: '本周领取 2 个周常奖励', icon: '📋', rarity: 'rare', metric: 'weeklyClaimedCount', target: 2 },
     { id: 'weekly_3', name: '周常达人', description: '本周领取 3 个周常奖励', icon: '📊', rarity: 'epic', metric: 'weeklyClaimedCount', target: 3 },
-    { id: 'weekly_4', name: '周常全清', description: '本周领取全部 4 个周常奖励', icon: '🗓️', rarity: 'legendary', metric: 'weeklyClaimedCount', target: 4 }
+    { id: 'weekly_4', name: '周常全清', description: '本周领取全部 4 个周常奖励', icon: '🗓️', rarity: 'epic', metric: 'weeklyClaimedCount', target: 4 }
   ],
   cards: [
     { id: 'cards_10', name: '卡牌新秀', description: '收集 10 张知识卡', icon: '🃏', rarity: 'common', metric: 'companionCardsOwned', target: 10 },
@@ -116,7 +130,10 @@ const SERIES_DEFS = {
     { id: 'companion_lv4', name: '默契搭档', description: '伙伴经验达到 200', icon: '🌳', rarity: 'rare', metric: 'companionExp', target: 200 },
     { id: 'companion_lv5', name: '满级伙伴', description: '伙伴经验达到 350', icon: '🌟', rarity: 'rare', metric: 'companionExp', target: 350 },
     { id: 'companion_exp600', name: '陪伴日久', description: '伙伴经验达到 600', icon: '💫', rarity: 'epic', metric: 'companionExp', target: 600 },
-    { id: 'companion_exp1000', name: '形影不离', description: '伙伴经验达到 1000', icon: '🪐', rarity: 'legendary', metric: 'companionExp', target: 1000 }
+    { id: 'companion_exp1000', name: '形影不离', description: '伙伴经验达到 1000', icon: '🪐', rarity: 'epic', metric: 'companionExp', target: 1000 },
+    { id: 'companion_exp1500', name: '长久陪伴', description: '伙伴经验达到 1500', icon: '🌌', rarity: 'epic', metric: 'companionExp', target: 1500 },
+    { id: 'companion_exp2500', name: '默契无间', description: '伙伴经验达到 2500', icon: '🌠', rarity: 'legendary', metric: 'companionExp', target: 2500 },
+    { id: 'companion_exp4000', name: '一路同行', description: '伙伴经验达到 4000', icon: '💫', rarity: 'legendary', metric: 'companionExp', target: 4000 }
   ],
   outing: [
     { id: 'outing_1', name: '第一次出游', description: '完成 1 次伙伴出游', icon: '🧳', rarity: 'common', metric: 'companionOutings', target: 1 },
@@ -124,31 +141,53 @@ const SERIES_DEFS = {
     { id: 'outing_10', name: '结伴远行', description: '完成 10 次伙伴出游', icon: '🚂', rarity: 'rare', metric: 'companionOutings', target: 10 },
     { id: 'outing_20', name: '旅途常客', description: '完成 20 次伙伴出游', icon: '⛺', rarity: 'rare', metric: 'companionOutings', target: 20 },
     { id: 'outing_40', name: '走遍四方', description: '完成 40 次伙伴出游', icon: '🌍', rarity: 'epic', metric: 'companionOutings', target: 40 },
-    { id: 'outing_100', name: '环游百次', description: '完成 100 次伙伴出游', icon: '✈️', rarity: 'legendary', metric: 'companionOutings', target: 100 }
+    { id: 'outing_100', name: '环游百次', description: '完成 100 次伙伴出游', icon: '✈️', rarity: 'epic', metric: 'companionOutings', target: 100 },
+    { id: 'outing_150', name: '旅途百五', description: '完成 150 次伙伴出游', icon: '🗺️', rarity: 'legendary', metric: 'companionOutings', target: 150 },
+    { id: 'outing_250', name: '旅途两百五', description: '完成 250 次伙伴出游', icon: '🌍', rarity: 'legendary', metric: 'companionOutings', target: 250 }
   ],
   study: [
-    { id: 'study_3', name: '三日之约', description: '累计学习 3 天', icon: '📅', rarity: 'common', metric: 'studyDays', target: 3 },
-    { id: 'study_7', name: '一周坚持', description: '累计学习 7 天', icon: '🗓️', rarity: 'common', metric: 'studyDays', target: 7 },
+    { id: 'study_3', name: '三日之约', description: '累计学习 5 天', icon: '📅', rarity: 'common', metric: 'studyDays', target: 5 },
+    { id: 'study_7', name: '一周坚持', description: '累计学习 10 天', icon: '🗓️', rarity: 'common', metric: 'studyDays', target: 10 },
     { id: 'study_14', name: '半月不辍', description: '累计学习 14 天', icon: '🌗', rarity: 'rare', metric: 'studyDays', target: 14 },
     { id: 'study_30', name: '月度学者', description: '累计学习 30 天', icon: '🌕', rarity: 'rare', metric: 'studyDays', target: 30 },
     { id: 'study_60', name: '两月耕耘', description: '累计学习 60 天', icon: '🌾', rarity: 'epic', metric: 'studyDays', target: 60 },
+    { id: 'study_180', name: '半年不辍', description: '累计学习 180 天', icon: '🌱', rarity: 'epic', metric: 'studyDays', target: 180 },
+    { id: 'study_240', name: '八个月耕耘', description: '累计学习 240 天', icon: '🌳', rarity: 'epic', metric: 'studyDays', target: 240 },
+    { id: 'study_300', name: '三百日学者', description: '累计学习 300 天', icon: '🌲', rarity: 'legendary', metric: 'studyDays', target: 300 },
     { id: 'study_365', name: '全年无休', description: '累计学习 365 天', icon: '🌞', rarity: 'legendary', metric: 'studyDays', target: 365 }
   ],
   streak: [
-    { id: 'streak_3', name: '坚持不懈', description: '连续打卡 3 天', icon: '🔥', rarity: 'common', metric: 'streakDays', target: 3 },
-    { id: 'persistence', name: '持之以恒', description: '连续打卡 7 天', icon: '📅', rarity: 'rare', metric: 'streakDays', target: 7 },
+    { id: 'streak_3', name: '坚持不懈', description: '连续打卡 5 天', icon: '🔥', rarity: 'common', metric: 'streakDays', target: 5 },
+    { id: 'persistence', name: '持之以恒', description: '连续打卡 10 天', icon: '📅', rarity: 'rare', metric: 'streakDays', target: 10 },
     { id: 'streak_14', name: '半月连签', description: '连续打卡 14 天', icon: '🔗', rarity: 'rare', metric: 'streakDays', target: 14 },
     { id: 'streak_30', name: '月度连签', description: '连续打卡 30 天', icon: '🏅', rarity: 'epic', metric: 'streakDays', target: 30 },
     { id: 'streak_60', name: '双月连签', description: '连续打卡 60 天', icon: '🥇', rarity: 'epic', metric: 'streakDays', target: 60 },
-    { id: 'streak_100', name: '百日连签', description: '连续打卡 100 天', icon: '💯', rarity: 'legendary', metric: 'streakDays', target: 100 }
+    { id: 'streak_100', name: '百日连签', description: '连续打卡 100 天', icon: '💯', rarity: 'legendary', metric: 'streakDays', target: 100 },
+    { id: 'streak_150', name: '百五十连签', description: '连续打卡 150 天', icon: '🛡️', rarity: 'epic', metric: 'streakDays', target: 150 },
+    { id: 'streak_200', name: '两百日连签', description: '连续打卡 200 天', icon: '🏆', rarity: 'epic', metric: 'streakDays', target: 200 },
+    { id: 'streak_300', name: '三百日连签', description: '连续打卡 300 天', icon: '👑', rarity: 'legendary', metric: 'streakDays', target: 300 }
   ],
   wrong: [
     { id: 'wrong_conqueror', name: '错题征服者', description: '错题重练答对 10 题', icon: '✅', rarity: 'rare', metric: 'wrongPracticeCorrect', target: 10 },
     { id: 'wrong_30', name: '错题清道夫', description: '错题重练答对 30 题', icon: '🧹', rarity: 'rare', metric: 'wrongPracticeCorrect', target: 30 },
     { id: 'wrong_50', name: '堵漏专家', description: '错题重练答对 50 题', icon: '🔧', rarity: 'epic', metric: 'wrongPracticeCorrect', target: 50 },
+    { id: 'wrong_80', name: '漏点排查员', description: '错题重练答对 80 题', icon: '🔍', rarity: 'epic', metric: 'wrongPracticeCorrect', target: 80 },
+    { id: 'wrong_120', name: '错题库巡检', description: '错题重练答对 120 题', icon: '🧭', rarity: 'epic', metric: 'wrongPracticeCorrect', target: 120 },
+    { id: 'wrong_200', name: '错题攻坚', description: '错题重练答对 200 题', icon: '⛏️', rarity: 'legendary', metric: 'wrongPracticeCorrect', target: 200 },
+    { id: 'wrong_300', name: '错题清零者', description: '错题重练答对 300 题', icon: '🚧', rarity: 'legendary', metric: 'wrongPracticeCorrect', target: 300 },
     { id: 'mastered_100', name: '掌握百题', description: '彻底掌握 100 道错题', icon: '🧠', rarity: 'epic', metric: 'masteredCount', target: 100 },
-    { id: 'mastered_250', name: '融会贯通', description: '彻底掌握 250 道错题', icon: '🔮', rarity: 'legendary', metric: 'masteredCount', target: 250 },
-    { id: 'mastered_500', name: '错题终结者', description: '彻底掌握 500 道错题', icon: '🏆', rarity: 'legendary', metric: 'masteredCount', target: 500 }
+    { id: 'mastered_250', name: '融会贯通', description: '彻底掌握 250 道错题', icon: '🔮', rarity: 'epic', metric: 'masteredCount', target: 250 },
+    { id: 'mastered_500', name: '错题终结者', description: '彻底掌握 500 道错题', icon: '🏆', rarity: 'legendary', metric: 'masteredCount', target: 500 },
+    { id: 'mastered_750', name: '错题过半', description: '彻底掌握 750 道错题', icon: '📈', rarity: 'epic', metric: 'masteredCount', target: 750 },
+    { id: 'mastered_1000', name: '千题掌握', description: '彻底掌握 1000 道错题', icon: '💡', rarity: 'legendary', metric: 'masteredCount', target: 1000 },
+    { id: 'mastered_1500', name: '错题体系', description: '彻底掌握 1500 道错题', icon: '🗼', rarity: 'epic', metric: 'masteredCount', target: 1500 },
+    { id: 'mastered_2000', name: '错题全通', description: '彻底掌握 2000 道错题', icon: '🏰', rarity: 'legendary', metric: 'masteredCount', target: 2000 }
+  ],
+  review: [
+    { id: 'review_20', name: '复习起步', description: '复习队列毕业 20 题', icon: '🔁', rarity: 'common', metric: 'reviewGraduatedTotal', target: 20 },
+    { id: 'review_50', name: '复习常客', description: '复习队列毕业 50 题', icon: '🌀', rarity: 'rare', metric: 'reviewGraduatedTotal', target: 50 },
+    { id: 'review_100', name: '复习达人', description: '复习队列毕业 100 题', icon: '🔂', rarity: 'epic', metric: 'reviewGraduatedTotal', target: 100 },
+    { id: 'review_200', name: '复习闭环', description: '复习队列毕业 200 题', icon: '♻️', rarity: 'epic', metric: 'reviewGraduatedTotal', target: 200 }
   ],
   levels: [
     { id: 'level_first_clear', name: '闯关新手', description: '首次通关一个关卡', icon: '🗡️', rarity: 'common', metric: 'completedLevels', target: 1 },
@@ -156,14 +195,26 @@ const SERIES_DEFS = {
     { id: 'level_ten_clear', name: '历史学者', description: '通关 10 个关卡', icon: '📚', rarity: 'epic', metric: 'completedLevels', target: 10 },
     { id: 'level_25', name: '关卡老手', description: '通关 25 个关卡', icon: '🧭', rarity: 'epic', metric: 'completedLevels', target: 25 },
     { id: 'level_50', name: '地图行者', description: '通关 50 个关卡', icon: '🚩', rarity: 'legendary', metric: 'completedLevels', target: 50 },
-    { id: 'level_100', name: '百关通', description: '通关 100 个关卡', icon: '🏰', rarity: 'legendary', metric: 'completedLevels', target: 100 }
+    { id: 'level_100', name: '百关通', description: '通关 100 个关卡', icon: '🏰', rarity: 'epic', metric: 'completedLevels', target: 100 },
+    { id: 'level_200', name: '两百关', description: '通关 200 个关卡', icon: '🛤️', rarity: 'epic', metric: 'completedLevels', target: 200 },
+    { id: 'level_300', name: '三百关', description: '通关 300 个关卡', icon: '🏙️', rarity: 'legendary', metric: 'completedLevels', target: 300 },
+    { id: 'level_450', name: '四百五十关', description: '通关 450 个关卡', icon: '🌉', rarity: 'epic', metric: 'completedLevels', target: 450 },
+    { id: 'level_600', name: '六百关', description: '通关 600 个关卡', icon: '🏯', rarity: 'legendary', metric: 'completedLevels', target: 600 },
+    { id: 'level_750', name: '七百五十关', description: '通关 750 个关卡', icon: '🌆', rarity: 'epic', metric: 'completedLevels', target: 750 },
+    { id: 'level_888', name: '全关贯通', description: '通关全部 888 个关卡', icon: '🌃', rarity: 'legendary', metric: 'completedLevels', target: 888 }
   ],
   stars: [
     { id: 'level_three_stars', name: '完美通关', description: '获得首个三星评价', icon: '⭐', rarity: 'rare', metric: 'threeStarLevels', target: 1 },
     { id: 'star_5', name: '五星起步', description: '5 个关卡获得三星', icon: '🌟', rarity: 'rare', metric: 'threeStarLevels', target: 5 },
     { id: 'star_10', name: '十星闪耀', description: '10 个关卡获得三星', icon: '✨', rarity: 'epic', metric: 'threeStarLevels', target: 10 },
     { id: 'star_25', name: '星光满途', description: '25 个关卡获得三星', icon: '🌠', rarity: 'epic', metric: 'threeStarLevels', target: 25 },
-    { id: 'star_50', name: '五十星芒', description: '50 个关卡获得三星', icon: '🌌', rarity: 'legendary', metric: 'threeStarLevels', target: 50 }
+    { id: 'star_50', name: '五十星芒', description: '50 个关卡获得三星', icon: '🌌', rarity: 'legendary', metric: 'threeStarLevels', target: 50 },
+    { id: 'star_100', name: '百星通关', description: '100 个关卡获得三星', icon: '💫', rarity: 'epic', metric: 'threeStarLevels', target: 100 },
+    { id: 'star_200', name: '两百星', description: '200 个关卡获得三星', icon: '🌙', rarity: 'epic', metric: 'threeStarLevels', target: 200 },
+    { id: 'star_350', name: '三百五十星', description: '350 个关卡获得三星', icon: '🪐', rarity: 'legendary', metric: 'threeStarLevels', target: 350 },
+    { id: 'star_500', name: '五百星', description: '500 个关卡获得三星', icon: '🌞', rarity: 'epic', metric: 'threeStarLevels', target: 500 },
+    { id: 'star_700', name: '七百星', description: '700 个关卡获得三星', icon: '🌌', rarity: 'legendary', metric: 'threeStarLevels', target: 700 },
+    { id: 'star_888', name: '全三星', description: '全部 888 个关卡获得三星', icon: '👑', rarity: 'legendary', metric: 'threeStarLevels', target: 888 }
   ],
   chapters: [
     { id: 'chapter_5', name: '初探门径', description: '练习过 5 个章节', icon: '🚪', rarity: 'common', metric: 'completedChaptersCount', target: 5 },
@@ -185,29 +236,45 @@ const SERIES_DEFS = {
     { id: 'read_15', name: '读史明理', description: '阅读 15 个历史事件详情', icon: '📚', rarity: 'common', metric: 'readEventsCount', target: 15 },
     { id: 'read_30', name: '手不释卷', description: '阅读 30 个历史事件详情', icon: '🔖', rarity: 'rare', metric: 'readEventsCount', target: 30 },
     { id: 'read_50', name: '博览史料', description: '阅读 50 个历史事件详情', icon: '🧐', rarity: 'epic', metric: 'readEventsCount', target: 50 },
-    { id: 'read_80', name: '史海钩沉', description: '阅读 80 个历史事件详情', icon: '🗃️', rarity: 'legendary', metric: 'readEventsCount', target: 80 }
+    { id: 'read_80', name: '史海钩沉', description: '阅读 80 个历史事件详情', icon: '🗃️', rarity: 'legendary', metric: 'readEventsCount', target: 80 },
+    { id: 'read_120', name: '史料常客', description: '阅读 120 个历史事件详情', icon: '📑', rarity: 'epic', metric: 'readEventsCount', target: 120 },
+    { id: 'read_180', name: '史料研读', description: '阅读 180 个历史事件详情', icon: '📚', rarity: 'epic', metric: 'readEventsCount', target: 180 },
+    { id: 'read_250', name: '史料通读', description: '阅读 250 个历史事件详情', icon: '🗂️', rarity: 'legendary', metric: 'readEventsCount', target: 250 },
+    { id: 'read_354', name: '全史料贯通', description: '阅读全部 354 个历史事件详情', icon: '🏛️', rarity: 'legendary', metric: 'readEventsCount', target: 354 }
   ],
   challenge: [
     { id: 'challenge_1', name: '初战告捷', description: '首次完成挑战关', icon: '🏅', rarity: 'common', metric: 'challengeCount', target: 1 },
     { id: 'challenge_5', name: '挑战常客', description: '5 个挑战关获得星级', icon: '🎯', rarity: 'rare', metric: 'challengeCount', target: 5 },
     { id: 'challenge_10', name: '挑战达人', description: '10 个挑战关获得星级', icon: '🥊', rarity: 'rare', metric: 'challengeCount', target: 10 },
     { id: 'challenge_20', name: '挑战专家', description: '20 个挑战关获得星级', icon: '🛡️', rarity: 'epic', metric: 'challengeCount', target: 20 },
-    { id: 'challenge_40', name: '挑战宗师', description: '40 个挑战关获得星级', icon: '👑', rarity: 'legendary', metric: 'challengeCount', target: 40 }
+    { id: 'challenge_40', name: '挑战宗师', description: '40 个挑战关获得星级', icon: '👑', rarity: 'legendary', metric: 'challengeCount', target: 40 },
+    { id: 'challenge_60', name: '挑战六十', description: '60 个挑战关获得星级', icon: '⚔️', rarity: 'epic', metric: 'challengeCount', target: 60 },
+    { id: 'challenge_100', name: '挑战百关', description: '100 个挑战关获得星级', icon: '🏹', rarity: 'epic', metric: 'challengeCount', target: 100 },
+    { id: 'challenge_150', name: '挑战百五', description: '150 个挑战关获得星级', icon: '🛡️', rarity: 'legendary', metric: 'challengeCount', target: 150 },
+    { id: 'challenge_200', name: '挑战两百', description: '200 个挑战关获得星级', icon: '🏆', rarity: 'epic', metric: 'challengeCount', target: 200 },
+    { id: 'challenge_296', name: '挑战全通', description: '全部 296 个挑战关获得星级', icon: '👑', rarity: 'legendary', metric: 'challengeCount', target: 296 }
   ],
   perfect: [
     { id: 'perfect_10', name: '十全十美', description: '单次答题 10 题全对', icon: '💯', rarity: 'rare', metric: 'perfectRounds', target: 1 },
     { id: 'accuracy_king', name: '准确率之王', description: '单次答题正确率达到 100%（至少 10 题）', icon: '👑', rarity: 'legendary', metric: 'perfectAccuracyRounds', target: 1 },
     { id: 'speed_demon', name: '速度之星', description: '10 题在 2 分钟内完成', icon: '⚡', rarity: 'epic', metric: 'fastRounds', target: 1 },
     { id: 'perfect_5', name: '五次全对', description: '累计 5 次单局全对', icon: '🎉', rarity: 'epic', metric: 'perfectRounds', target: 5 },
+    { id: 'perfect_10_times', name: '十次全对', description: '累计 10 次单局全对', icon: '🎊', rarity: 'epic', metric: 'perfectRounds', target: 10 },
+    { id: 'perfect_30', name: '三十次全对', description: '累计 30 次单局全对', icon: '🏅', rarity: 'epic', metric: 'perfectRounds', target: 30 },
     { id: 'fast_5', name: '五次速通', description: '累计 5 次 2 分钟内完成 10 题', icon: '💨', rarity: 'epic', metric: 'fastRounds', target: 5 },
-    { id: 'fast_20', name: '速通达人', description: '累计 20 次 2 分钟内完成 10 题', icon: '🚀', rarity: 'legendary', metric: 'fastRounds', target: 20 }
+    { id: 'fast_10', name: '十次速通', description: '累计 10 次 2 分钟内完成 10 题', icon: '🌪️', rarity: 'epic', metric: 'fastRounds', target: 10 },
+    { id: 'fast_20', name: '速通达人', description: '累计 20 次 2 分钟内完成 10 题', icon: '🚀', rarity: 'epic', metric: 'fastRounds', target: 20 },
+    { id: 'fast_30', name: '三十次速通', description: '累计 30 次 2 分钟内完成 10 题', icon: '🛸', rarity: 'legendary', metric: 'fastRounds', target: 30 }
   ],
   meta: [
     { id: 'collector', name: '收藏家', description: '收集 10 个成就', icon: '🏆', rarity: 'epic', metric: 'achievementsCount', target: 10 },
     { id: 'meta_25', name: '成就猎人', description: '收集 25 个成就', icon: '🎖️', rarity: 'rare', metric: 'achievementsCount', target: 25 },
     { id: 'meta_50', name: '成就专家', description: '收集 50 个成就', icon: '🏵️', rarity: 'epic', metric: 'achievementsCount', target: 50 },
     { id: 'meta_75', name: '成就大师', description: '收集 75 个成就', icon: '🎗️', rarity: 'epic', metric: 'achievementsCount', target: 75 },
-    { id: 'meta_100', name: '百成之王', description: '收集 100 个成就', icon: '👑', rarity: 'legendary', metric: 'achievementsCount', target: 100 }
+    { id: 'meta_100', name: '百成之王', description: '收集 100 个成就', icon: '👑', rarity: 'legendary', metric: 'achievementsCount', target: 100 },
+    { id: 'meta_130', name: '百三成就', description: '收集 130 个成就', icon: '🏆', rarity: 'epic', metric: 'achievementsCount', target: 130 },
+    { id: 'meta_160', name: '百六成就', description: '收集 160 个成就', icon: '🏅', rarity: 'legendary', metric: 'achievementsCount', target: 160 },
+    { id: 'meta_200', name: '两百成就', description: '收集 200 个成就', icon: '👑', rarity: 'legendary', metric: 'achievementsCount', target: 200 }
   ]
 }
 
@@ -215,6 +282,31 @@ const toNumber = (value) => {
   const n = Number(value)
   return Number.isFinite(n) ? n : 0
 }
+
+// 25 册逐一通关：目标为该册实际课次数，进度来自 levelProgress 三关全通
+const VOLUME_DEFS = ATLAS_SUBJECTS.flatMap(subject => subject.volumes.map((volume) => {
+  const chapters = subject.chapters[volume.key] || []
+  return {
+    id: `volume_${subject.id}_${volume.key}`,
+    name: `${subject.name}·${volume.shortName}`,
+    description: `通关《${volume.name}》全部 ${chapters.length} 课`,
+    icon: subject.icon,
+    rarity: chapters.length >= 14 ? 'epic' : 'rare',
+    metric: `volume_${subject.id}_${volume.key}`,
+    target: Math.max(1, chapters.length)
+  }
+}))
+
+// 5 个学科全部册别通关
+const SUBJECT_DEFS = ATLAS_SUBJECTS.map(subject => ({
+  id: `subject_${subject.id}`,
+  name: `${subject.name}制霸`,
+  description: `通关${subject.name}全部 ${subject.volumes.length} 册`,
+  icon: subject.icon,
+  rarity: 'legendary',
+  metric: `subjectCompleted_${subject.id}`,
+  target: Math.max(1, subject.volumes.length)
+}))
 
 const accuracyOf = (stats) => {
   const answered = toNumber(stats.totalAnsweredAll)
@@ -224,7 +316,10 @@ const accuracyOf = (stats) => {
 
 // 平铺成就列表，补齐系列信息、奖励与判定函数
 export const achievements = ACHIEVEMENT_SERIES.reduce((list, series) => {
-  (SERIES_DEFS[series.key] || []).forEach((def) => {
+  const defs = series.key === 'volume'
+    ? VOLUME_DEFS
+    : (series.key === 'subject' ? SUBJECT_DEFS : (SERIES_DEFS[series.key] || []))
+  defs.forEach((def) => {
     list.push({
       ...def,
       series: series.key,
@@ -355,6 +450,17 @@ export function checkAchievements(currentAchievements = [], stats = {}) {
   // 兼容 game.vue 直接写入 achievements 的路径：每次判定都扫描一次未结算 id
   const gameStore = resolveGameStore()
   if (gameStore) {
+    // 老存档首次进入：本次已达成的新增成就全部补标进账本，不补发奖励
+    if (Number(gameStore.achievementRewardVersion) < 2) {
+      const paid = new Set([
+        ...(Array.isArray(gameStore.achievementRewardPaid) ? gameStore.achievementRewardPaid : []),
+        ...(Array.isArray(gameStore.achievements) ? gameStore.achievements : []),
+        ...newlyUnlocked.map(item => item.id)
+      ])
+      gameStore.achievementRewardPaid = Array.from(paid)
+      gameStore.achievementRewardVersion = 2
+      gameStore.saveToStorage()
+    }
     grantAchievementRewards(gameStore, newlyUnlocked.map(item => item.id))
   }
 
@@ -437,10 +543,35 @@ export function calculateStats(store) {
     if (toNumber(progress.stars) >= 3) threeStarLevels++
   })
 
-  const timelineProgress = getUnlockProgress(store.unlockedLevels || [])
+  // 关卡 id 无法直接匹配「第N课」，先归一化成章节标签再算时间轴解锁数
+  const timelineProgress = getUnlockProgress(getUnlockedChapters(store.unlockedLevels || [], 'history'))
   const challengeKeys = Object.keys(challengeStars).filter(key => toNumber(challengeStars[key]) > 0)
 
+  // 25 册与 5 学科：只读 levelProgress，按「三关全通」统计，不新增存档字段
+  const volumeMetrics = {}
+  const subjectMetrics = {}
+  let volumeCompletedCount = 0
+  ATLAS_SUBJECTS.forEach((subject) => {
+    let completedVolumes = 0
+    subject.volumes.forEach((volume) => {
+      const chapters = subject.chapters[volume.key] || []
+      let collected = 0
+      chapters.forEach((chapterNum) => {
+        if (getChapterStars(levelProgress, chapterNum, subject.id).collected) collected++
+      })
+      volumeMetrics[`volume_${subject.id}_${volume.key}`] = collected
+      if (chapters.length > 0 && collected >= chapters.length) {
+        completedVolumes++
+        volumeCompletedCount++
+      }
+    })
+    subjectMetrics[`subjectCompleted_${subject.id}`] = completedVolumes
+  })
+
   return {
+    ...volumeMetrics,
+    ...subjectMetrics,
+    volumeCompletedCount,
     // 兼容旧字段
     totalAnswered: history.length,
     totalCorrect: history.filter(a => a && a.isCorrect).length,
@@ -457,6 +588,7 @@ export function calculateStats(store) {
     completedChaptersCount: (store.completedChapters || []).length,
     wrongPracticeCorrect: toNumber(store.wrongPracticeCorrect),
     masteredCount: (store.masteredQuestionIds || []).length,
+    reviewGraduatedTotal: toNumber(store.reviewGraduatedTotal),
     perfectAccuracyRounds: toNumber(store.perfectAccuracyRounds),
     fastRounds: toNumber(store.fastRounds),
     levelProgress,

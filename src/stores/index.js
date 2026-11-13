@@ -15,7 +15,8 @@ import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
 import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
-import { normalizeReviewQueue, applyReviewAnswer, applyRetryAnswer, makeReviewKey } from '../utils/reviewQueue'
+import { consumeDailyRepeatExp } from '../utils/expReward'
+import { normalizeReviewQueue, applyReviewAnswer, applyRetryAnswer, makeReviewKey, countReviewGraduates } from '../utils/reviewQueue'
 import { parseQuestionLesson } from '../utils/masteryHeat'
 import { getCardPool } from '../utils/companion'
 import { questionBelongsToCard } from '../utils/cardContent'
@@ -39,6 +40,33 @@ function mergeUnlockedLevels(savedLevels) {
     ...(Array.isArray(savedLevels) ? savedLevels : []),
     ...DEFAULT_UNLOCKED_LEVELS
   ]))
+}
+
+// 成就奖励版本：2 起新增成就按正常发放；1 表示老存档首次进入，需要补标不补发
+const ACHIEVEMENT_REWARD_VERSION = 2
+
+function detectAchievementRewardVersion(saved) {
+  const explicit = Number(saved && saved.achievementRewardVersion)
+  if (Number.isFinite(explicit) && explicit > 0) return explicit
+
+  const hasGameProgress = (Array.isArray(saved.achievements) && saved.achievements.length > 0)
+    || (Array.isArray(saved.answerHistory) && saved.answerHistory.length > 0)
+    || (saved.levelProgress && Object.keys(saved.levelProgress).length > 0)
+    || (Array.isArray(saved.unlockedLevels) && saved.unlockedLevels.length > 0)
+    || Number(saved.streakDays) > 0
+    || Number(saved.wrongPracticeCorrect) > 0
+  if (hasGameProgress) return 1
+
+  let hasUserProgress = false
+  try {
+    const user = dataManager.loadUser()
+    hasUserProgress = Number(user.totalAnswered) > 0
+      || Number(user.studyDays) > 0
+      || (Array.isArray(user.companionCards && user.companionCards.owned) && user.companionCards.owned.length > 0)
+  } catch (e) {
+    hasUserProgress = false
+  }
+  return hasUserProgress ? 1 : ACHIEVEMENT_REWARD_VERSION
 }
 
 export const useGameStore = defineStore('game', {
@@ -70,6 +98,8 @@ export const useGameStore = defineStore('game', {
       achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
         ? saved.achievementRewardPaid.filter(id => typeof id === 'string')
         : (Array.isArray(saved.achievements) ? saved.achievements.filter(id => typeof id === 'string') : []),
+      // 奖励迁移版本：1 = 老存档，新增成就首次判定时补标不补发；2 = 新档正常发放
+      achievementRewardVersion: detectAchievementRewardVersion(saved),
       perfectRounds: saved.perfectRounds || 0,
       completedChapters: saved.completedChapters || [],
       streakDays: saved.streakDays || 0,
@@ -113,6 +143,10 @@ export const useGameStore = defineStore('game', {
       weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
       // 间隔重复队列：老存档缺字段时补空队列，不迁移已有进度
       reviewQueue: normalizeReviewQueue(saved.reviewQueue),
+      // 复习毕业累计：老存档按当前 g=1 条目数初始化，之后每次毕业 +1
+      reviewGraduatedTotal: Number(saved.reviewGraduatedTotal) > 0
+        ? Number(saved.reviewGraduatedTotal)
+        : countReviewGraduates(saved.reviewQueue),
       // 限时小卷/错题重练的卷级汇总：不再逐题写 answerHistory
       examHistory: Array.isArray(saved.examHistory) ? saved.examHistory.filter(e => e && typeof e === 'object').slice(0, MAX_EXAM_HISTORY) : [],
 
@@ -352,9 +386,11 @@ export const useGameStore = defineStore('game', {
       this.questionStats[question.id].lastAnswered = Date.now()
 
       // 间隔重复：首次作答入队，之后按对错升降档；与本次作答共用一次写盘
-      this.reviewQueue = applyReviewAnswer(
+      const reviewResult = applyReviewAnswer(
         this.reviewQueue, question, isCorrect, this.getTodayStr()
-      ).queue
+      )
+      this.reviewQueue = reviewResult.queue
+      if (reviewResult.graduated) this.reviewGraduatedTotal += 1
 
       // 记录到用户统计（重打照常累计；日期键与出游门槛统一走 getTodayStr）
       const userStore = useUserStore()
@@ -398,9 +434,11 @@ export const useGameStore = defineStore('game', {
       // 挑战续答快照与关卡共用 levelSessions
       if (this.currentLevelId) this.saveLevelSession(false)
       // 挑战同样算一次真实作答：参与间隔重复排程
-      this.reviewQueue = applyReviewAnswer(
+      const challengeReviewResult = applyReviewAnswer(
         this.reviewQueue, question, isCorrect, this.getTodayStr()
-      ).queue
+      )
+      this.reviewQueue = challengeReviewResult.queue
+      if (challengeReviewResult.graduated) this.reviewGraduatedTotal += 1
       this.saveToStorage()
     },
 
@@ -465,9 +503,11 @@ export const useGameStore = defineStore('game', {
       }
 
       // 小卷与关卡一致：答对也升档，答错退档
-      this.reviewQueue = applyReviewAnswer(
+      const examReviewResult = applyReviewAnswer(
         this.reviewQueue, question, isCorrect, this.getTodayStr()
-      ).queue
+      )
+      this.reviewQueue = examReviewResult.queue
+      if (examReviewResult.graduated) this.reviewGraduatedTotal += 1
 
       if (this.currentLevelId) this.saveLevelSession(false)
       this.saveToStorage()
@@ -858,14 +898,16 @@ export const useGameStore = defineStore('game', {
     },
 
     // 中途退出按已答题发奖：只发相对本局已发累计的差额，返回本次实际入账
-    settleMidwayRun(mode, answered, correct, runKey = '', dateKey = '') {
-      const due = calcMidwayReward(mode, answered, correct)
+    // repeatExp：非首通经验，受每日 1200 上限约束；账本记「实发」而非「应发」，避免上限截断后被结算页倒扣
+    settleMidwayRun(mode, answered, correct, runKey = '', dateKey = '', expRate = 1, repeatExp = false) {
+      const due = calcMidwayReward(mode, answered, correct, expRate)
       const paid = this.peekMidwayReward(runKey, dateKey)
-      const gainExp = Math.max(0, due.exp - paid.exp)
+      let gainExp = Math.max(0, due.exp - paid.exp)
+      if (gainExp > 0 && repeatExp) gainExp = consumeDailyRepeatExp(gainExp)
       const gainCoins = Math.max(0, due.coins - paid.coins)
       if (gainExp > 0) this.addExp(gainExp)
       if (gainCoins > 0) this.addCoins(gainCoins)
-      if (runKey) this.setMidwayReward(runKey, due.exp, due.coins, dateKey)
+      if (runKey) this.setMidwayReward(runKey, paid.exp + gainExp, paid.coins + gainCoins, dateKey)
       return { exp: gainExp, coins: gainCoins, due }
     },
 
@@ -987,9 +1029,11 @@ export const useGameStore = defineStore('game', {
       })
 
       // 错题重练也是一次真实作答：按对错推进间隔重复排程
-      this.reviewQueue = applyReviewAnswer(
+      const retryReviewResult = applyReviewAnswer(
         this.reviewQueue, question, isCorrect, this.getTodayStr()
-      ).queue
+      )
+      this.reviewQueue = retryReviewResult.queue
+      if (retryReviewResult.graduated) this.reviewGraduatedTotal += 1
 
       this.saveToStorage()
     },
@@ -1230,6 +1274,8 @@ export const useGameStore = defineStore('game', {
       dataManager.saveGame({
         achievements: this.achievements,
         achievementRewardPaid: this.achievementRewardPaid,
+        achievementRewardVersion: this.achievementRewardVersion,
+        reviewGraduatedTotal: this.reviewGraduatedTotal,
         perfectRounds: this.perfectRounds,
         completedChapters: this.completedChapters,
         streakDays: this.streakDays,
@@ -1275,6 +1321,7 @@ export const useGameStore = defineStore('game', {
         achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
           ? saved.achievementRewardPaid.filter(id => typeof id === 'string')
           : (Array.isArray(saved.achievements) ? saved.achievements.filter(id => typeof id === 'string') : []),
+        achievementRewardVersion: detectAchievementRewardVersion(saved),
         perfectRounds: saved.perfectRounds || 0,
         completedChapters: saved.completedChapters || [],
         streakDays: saved.streakDays || 0,
@@ -1305,6 +1352,9 @@ export const useGameStore = defineStore('game', {
         sprintBestByVolume: normalizeSprintBestByVolume(saved.sprintBestByVolume),
         sprintCoinDate: normalizeSprintCoinDate(saved.sprintCoinDate),
         reviewQueue: normalizeReviewQueue(saved.reviewQueue),
+        reviewGraduatedTotal: Number(saved.reviewGraduatedTotal) > 0
+          ? Number(saved.reviewGraduatedTotal)
+          : countReviewGraduates(saved.reviewQueue),
         examHistory: Array.isArray(saved.examHistory)
           ? saved.examHistory.filter(e => e && typeof e === 'object').slice(0, MAX_EXAM_HISTORY)
           : []

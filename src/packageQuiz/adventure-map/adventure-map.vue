@@ -249,6 +249,7 @@
     <!-- 加载失败：统一空态 -->
     <view v-else class="loading">
       <EmptyState image="/static/art/empty/load-error.webp" emoji="❌" title="加载失败" desc="网络或数据异常，请重新加载" action-text="重新加载" @action="retryLoad" />
+      <text style="margin-top: 24rpx; font-size: 26rpx; color: #8C92A4; text-decoration: underline;" @tap="goBack">返回册别选择</text>
     </view>
   </view>
 </template>
@@ -272,7 +273,7 @@ import {
   parseLevelId,
   buildLevelId
 } from '../quizKit/questionLoader'
-import { scheduleNextLevelPrefetch, getLoaderVolume, isMapVolume } from '../quizKit/quizPrefetch'
+import { scheduleNextLevelPrefetch, getLoaderVolume, getConfigVolume, isMapVolume } from '../quizKit/quizPrefetch'
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
 import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 import { buildBossLevelQuestions } from '../../utils/levelUtils'
@@ -340,6 +341,8 @@ const getChallengeDesc = (chapterTag) => {
 // 当前学科和册别（从URL参数获取）
 const currentSubject = ref('history')
 const currentVolume = ref('upper')
+// URL 原始册参：可能是配置键（upper/lower）也可能是题库键（grade7b），挂载后统一归一
+const requestedVolume = ref('')
 
 // 数据
 const questions = ref([])
@@ -774,6 +777,27 @@ const blockClosedSubject = () => {
   })
 }
 
+// 册参归一：配置键直接认，题库键经 getConfigVolume 转换；无效值落到该学科第一个合法册
+const resolveInitialVolume = () => {
+  const config = volumeConfig.value || {}
+  const fallback = Object.keys(config)[0] || 'upper'
+  const raw = requestedVolume.value
+  if (!raw) {
+    currentVolume.value = fallback
+    return
+  }
+  const normalized = getConfigVolume(currentSubject.value, raw)
+  const target = isMapVolume(normalized) && config[normalized] ? normalized : fallback
+  currentVolume.value = target
+  // 只有发生了切换才提示，正常入口（传的就是配置键）不打扰
+  if (target !== raw && config[target]) {
+    uni.showToast({
+      title: `已切换到${config[target].shortName || config[target].name}`,
+      icon: 'none'
+    })
+  }
+}
+
 onLoad((options) => {
   pageOptions.value = options || {}
 
@@ -787,9 +811,9 @@ onLoad((options) => {
     currentSubject.value = options.subject
   }
 
-  // 获取册别参数，默认七上
-  if (options?.volume && isMapVolume(options.volume)) {
-    currentVolume.value = options.volume
+  // 获取册别参数：先存原值，等册配置就绪后统一归一（题库键也认）
+  if (options?.volume) {
+    requestedVolume.value = String(options.volume)
   }
 })
 
@@ -798,6 +822,7 @@ onMounted(async () => {
   const options = pageOptions.value
 
   await preloadChapterConfig()
+  resolveInitialVolume()
   // 按需加载对应册别的数据
   await loadData()
 

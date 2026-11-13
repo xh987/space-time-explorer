@@ -60,7 +60,12 @@ export const DEFAULT_COMPANION = {
   companionCards: { owned: [], dup: {} },
   // 知识卡成套记录：claimed 记录已集齐的组键（不再发金币），seeded 表示老存档已完成反推
   companionCardSets: { claimed: [], seeded: false },
-  companionOutfits: { owned: [], wearing: '', wearingCharacter: '' },
+  companionOutfits: {
+    owned: [],
+    wearing: '',
+    wearingCharacter: '',
+    layers: { back: '', hair: '', face: '', top: '', bottom: '', shoes: '', gloves: '', headwear: '', bg: '', hairColor: '' }
+  },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' },
   // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只记阅读，掌握状态另行推导
@@ -340,6 +345,30 @@ export function normalizeCompanionCardSets(value) {
   }
 }
 
+// 分层装扮槽位：只接受各自前缀，未知键与脏值清空，缺省补空串
+const LAYER_PREFIX = {
+  back: 'back-',
+  hair: 'hair-',
+  face: 'face-',
+  top: 'top-',
+  bottom: 'bot-',
+  shoes: 'shoe-',
+  gloves: 'glove-',
+  headwear: 'hat-',
+  bg: 'bg-',
+  hairColor: 'hc-'
+}
+
+export function normalizeCompanionLayers(value) {
+  const v = toObject(value)
+  const out = {}
+  Object.keys(LAYER_PREFIX).forEach((key) => {
+    const id = typeof v[key] === 'string' ? v[key] : ''
+    out[key] = id.startsWith(LAYER_PREFIX[key]) ? id : ''
+  })
+  return out
+}
+
 export function normalizeCompanionOutfits(value) {
   const v = toObject(value)
   let wearing = typeof v.wearing === 'string' ? v.wearing : ''
@@ -355,7 +384,8 @@ export function normalizeCompanionOutfits(value) {
   return {
     owned: unionList(v.owned).sort(),
     wearing,
-    wearingCharacter
+    wearingCharacter,
+    layers: normalizeCompanionLayers(v.layers)
   }
 }
 
@@ -372,8 +402,9 @@ export function normalizeCompanionExpedition(value) {
   }
   return {
     date: typeof v.date === 'string' ? v.date : '',
+    // 出游上限改为 7 次（免费 1 + 付费 6），付费计数上限同步放宽，避免读档后被截断成重复可买
     freeUsed: clampInt(v.freeUsed, 0, 5, 0),
-    paidUsed: clampInt(v.paidUsed, 0, 4, 0),
+    paidUsed: clampInt(v.paidUsed, 0, 6, 0),
     seq: clampInt(v.seq, 0, 9999, 0),
     last,
     // 新增两字段：老存档缺省为 “未定向” 与 0 计数，不影响既有合并语义
@@ -509,6 +540,9 @@ export function normalizeLayerPayload(layer, payload) {
     data.ownedBadges = normalizeOwnedBadges(data.ownedBadges)
     data.activeBadge = typeof data.activeBadge === 'string' ? data.activeBadge : ''
     data.activeCardTitle = typeof data.activeCardTitle === 'string' ? data.activeCardTitle : ''
+    data.activeLevelTitle = typeof data.activeLevelTitle === 'string' ? data.activeLevelTitle : ''
+    data.ownedShopItems = Array.isArray(data.ownedShopItems) ? data.ownedShopItems.filter((v) => typeof v === 'string') : []
+    data.activeThemeSkin = typeof data.activeThemeSkin === 'string' ? data.activeThemeSkin : ''
     data.companionMood = normalizeCompanionMood(data.companionMood)
     data.companionLevel = clampInt(data.companionLevel, 1, 5, DEFAULT_COMPANION.companionLevel)
     data.companionExp = Math.max(0, toNum(data.companionExp, 0))
@@ -847,10 +881,15 @@ function mergeCompanionOutfits(base, local, remote) {
   const b = normalizeCompanionOutfits(base)
   const l = normalizeCompanionOutfits(local)
   const r = normalizeCompanionOutfits(remote)
+  const layers = {}
+  Object.keys(LAYER_PREFIX).forEach((key) => {
+    layers[key] = pickStableString(b.layers[key], l.layers[key], r.layers[key])
+  })
   return {
     owned: unionList(b.owned, l.owned, r.owned).sort(),
     wearing: pickStableString(b.wearing, l.wearing, r.wearing),
-    wearingCharacter: pickCharacterSlot(l.wearingCharacter, r.wearingCharacter)
+    wearingCharacter: pickCharacterSlot(l.wearingCharacter, r.wearingCharacter),
+    layers
   }
 }
 
@@ -983,6 +1022,9 @@ function mergeUser(base, local, remote) {
     ownedBadges: unionList(b.ownedBadges, l.ownedBadges, r.ownedBadges),
     activeBadge: pickChanged(b.activeBadge, l.activeBadge, r.activeBadge) || '',
     activeCardTitle: pickChanged(b.activeCardTitle, l.activeCardTitle, r.activeCardTitle) || '',
+    activeLevelTitle: pickChanged(b.activeLevelTitle, l.activeLevelTitle, r.activeLevelTitle) || '',
+    ownedShopItems: unionList(b.ownedShopItems, l.ownedShopItems, r.ownedShopItems),
+    activeThemeSkin: pickChanged(b.activeThemeSkin, l.activeThemeSkin, r.activeThemeSkin) || '',
     companionMood: mergeCompanionMood(b.companionMood, l.companionMood, r.companionMood),
     companionLevel: maxNum(b.companionLevel, l.companionLevel, r.companionLevel) || 1,
     companionExp: counter(b.companionExp, l.companionExp, r.companionExp),

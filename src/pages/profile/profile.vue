@@ -1,26 +1,28 @@
 <template>
-  <view class="profile">
+  <view class="profile" :class="themeSkinClass">
     <!-- 用户信息卡片 -->
     <view class="user-card">
       <view class="avatar-section">
-        <view class="avatar">
-          <view class="avatar-head"></view>
-          <view class="avatar-body"></view>
+        <view class="avatar-frame" :class="levelFrameClass">
+          <view class="avatar">
+            <view class="avatar-head"></view>
+            <view class="avatar-body"></view>
+          </view>
         </view>
       </view>
       <text class="user-name">{{ store.user.nickname }}</text>
-      <text class="user-level">Lv.{{ store.user.level }} 时空学徒</text>
+      <text class="user-level">Lv.{{ store.user.level }}{{ levelMaxed ? ' · 满级' : '' }}</text>
       <text v-if="activeBadgeItem" class="user-badge">{{ activeBadgeItem.icon }} {{ activeBadgeItem.name }}</text>
       <view class="exp-section">
         <view class="exp-bar">
           <view class="exp-fill" :style="{ width: expPercent + '%' }"></view>
         </view>
-        <text class="exp-text">{{ store.user.exp - store.expAtCurrentLevel(store.user.level) }} / {{ store.expNeededForNextLevel(store.user.level) }} EXP</text>
+        <text class="exp-text">{{ levelMaxed ? ('已满级 · 累计 ' + store.user.exp + ' EXP') : (store.user.exp - store.expAtCurrentLevel(store.user.level) + ' / ' + store.expNeededForNextLevel(store.user.level) + ' EXP') }}</text>
       </view>
     </view>
 
-    <!-- 当前称号：收藏称号为主，星数称号在次行；点击切换佩戴 -->
-    <view class="title-card" @tap="openTitleSheet">
+    <!-- 当前称号：等级称号 > 收藏称号 > 星数称号，同一时刻只展示一个 -->
+    <view class="title-card" :class="{ gilded: userStore.hasShopItem('title-gild') }" @tap="openTitleSheet">
       <view class="title-head">
         <text class="card-title">🏅 当前称号</text>
         <text class="title-switch">切换 ›</text>
@@ -28,7 +30,7 @@
       <view class="title-main">
         <view class="title-name-row">
           <text class="title-name">{{ displayTitleName }}</text>
-          <text v-if="equippedTitle" class="title-flag">收藏</text>
+          <text class="title-flag">{{ titleSource }}</text>
         </view>
         <view class="title-meta">
           <text class="title-book">{{ volumeTitleState.label }}</text>
@@ -38,16 +40,45 @@
       </view>
     </view>
 
+    <!-- 图鉴展柜：买了展柜才出现，纯陈列，不加任何数值 -->
+    <view v-if="displayCaseItems.length" class="display-case">
+      <view class="title-head">
+        <text class="card-title">🏛 我的展柜</text>
+        <text class="title-switch">最近点亮</text>
+      </view>
+      <view class="case-grid">
+        <view v-for="item in displayCaseItems" :key="item.key" class="case-slot">
+          <text class="case-name">{{ item.label }}</text>
+          <text class="case-stars">{{ '★'.repeat(item.stars) }}{{ '☆'.repeat(Math.max(0, 3 - item.stars)) }}</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 称号半屏：30 枚两列，已获得可佩戴，未获得只提示 -->
     <view v-if="titleSheetOpen" class="title-mask" @tap="closeTitleSheet">
       <view class="title-sheet" @tap.stop>
         <view class="title-sheet-head">
-          <text class="title-sheet-title">🏅 收藏称号</text>
-          <text class="title-sheet-meta">已获得 {{ titleState.unlockedTitles }}/{{ titleState.totalTitles }}</text>
+          <text class="title-sheet-title">🏅 称号</text>
+          <text class="title-sheet-meta">收藏 {{ titleState.unlockedTitles }}/{{ titleState.totalTitles }}</text>
           <text class="title-sheet-close" @tap="closeTitleSheet">✕</text>
         </view>
-        <text class="title-sheet-tip">集齐一册全部课卡获得册称号；集齐一个学科全部册获得学科称号。再点已佩戴项可取消。</text>
+        <text class="title-sheet-tip">等级称号随等级自动解锁，收藏称号靠集齐课卡；两者共用同一个展示位，选一个另一个自动让位。</text>
         <view class="title-sheet-scroll">
+          <view class="ts-group">
+            <text class="ts-group-title">🎖 等级称号</text>
+            <view class="ts-grid">
+              <view
+                v-for="item in levelTitleState.list"
+                :key="item.id"
+                class="ts-item"
+                :class="{ on: item.unlocked, equipped: item.equipped }"
+                @tap="pickLevelTitle(item)"
+              >
+                <text class="ts-name">{{ item.name }}</text>
+                <text class="ts-state">{{ item.unlocked ? (item.equipped ? '佩戴中' : '已获得') : ('Lv.' + item.level + ' 解锁') }}</text>
+              </view>
+            </view>
+          </view>
           <view v-for="row in titleState.bySubject" :key="row.subject" class="ts-group">
             <text class="ts-group-title">{{ row.icon }} {{ row.subjectName }}</text>
             <view class="ts-grid">
@@ -55,12 +86,12 @@
                 v-for="item in [row.title, ...row.volumes.map(v => titleState.titlesById[v.titleId]).filter(Boolean)]"
                 :key="item.id"
                 class="ts-item"
-                :class="{ on: item.complete, equipped: userStore.activeCardTitle === item.id }"
+                :class="{ on: item.complete, equipped: userStore.activeLevelTitle === LEVEL_TITLE_OFF && userStore.activeCardTitle === item.id }"
                 :style="item.complete ? { '--ts-accent': item.accent, '--ts-tint': item.tint } : null"
                 @tap="pickTitle(item)"
               >
                 <text class="ts-name">{{ item.short }}</text>
-                <text class="ts-state">{{ item.complete ? (userStore.activeCardTitle === item.id ? '佩戴中' : '已获得') : '差 ' + item.remaining + ' 张' }}</text>
+                <text class="ts-state">{{ item.complete ? (userStore.activeLevelTitle === LEVEL_TITLE_OFF && userStore.activeCardTitle === item.id ? '佩戴中' : '已获得') : '差 ' + item.remaining + ' 张' }}</text>
               </view>
             </view>
           </view>
@@ -142,7 +173,9 @@
 
     <!-- 学习伙伴：入口卡片，点开弹层，不新增页面 -->
     <view class="companion-card" @tap="openCompanion">
-      <image class="companion-entry-avatar" src="/static/companion/guide-avatar.webp" mode="aspectFill" />
+      <view class="companion-entry-avatar">
+        <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" legacy-src="/static/companion/guide-avatar.webp" />
+      </view>
       <view class="companion-entry-info">
         <text class="card-title companion-entry-title">🌱 学习伙伴</text>
         <text class="companion-entry-status">Lv.{{ userStore.companionLevel }} · {{ companionMoodText }}</text>
@@ -511,6 +544,36 @@
             </view>
           </view>
 
+          <!-- 典藏商店：只卖外观，按季分批上架，未上架只展示不可购买 -->
+          <view class="shop-group">
+            <view class="shop-group-head">
+              <text class="shop-group-title">🏛 典藏商店</text>
+              <text class="shop-group-meta">已拥有 {{ ownedShopCount }}/{{ shopList.length }} · 第 {{ shopSeason }} 季</text>
+            </view>
+            <view class="shop-list">
+              <view v-for="item in shopList" :key="item.id" class="shop-row">
+                <view class="shop-row-thumb"><text class="shop-row-emoji">{{ item.icon }}</text></view>
+                <view class="shop-row-info">
+                  <text class="shop-row-name">{{ item.name }}</text>
+                  <text class="shop-row-sub">{{ item.available ? item.desc : ('第 ' + item.season + ' 季上架') }}</text>
+                </view>
+                <view v-if="!item.owned && item.available" class="shop-row-price" :class="{ poor: store.user.coins < item.price }">
+                  <text class="shop-row-price-num">{{ item.price }}</text>
+                  <text class="shop-row-price-unit">金币</text>
+                </view>
+                <text v-else-if="item.owned" class="shop-row-owned">已拥有</text>
+                <text v-else class="shop-row-owned">未上架</text>
+                <view
+                  class="shop-btn"
+                  :class="{ active: isShopActive(item), disabled: (!item.owned && (!item.available || store.user.coins < item.price)) }"
+                  @tap="onShopTap(item)"
+                >
+                  <text class="shop-btn-state" :class="{ poor: !item.owned && item.available && store.user.coins < item.price }">{{ shopBtnText(item) }}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
         </scroll-view>
       </view>
     </view>
@@ -534,7 +597,9 @@
             <text class="companion-notice-close" @tap="decayNotice = ''">✕</text>
           </view>
           <view class="companion-hero-wrap" :class="{ 'is-away': outingUsed > 0 }" @tap="pokeHero">
-            <image class="companion-hero" :class="{ 'is-poked': heroPoked }" :key="companionHeroSrc" :src="companionHeroSrc" mode="aspectFit" />
+            <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
+              <PartnerAvatar :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :legacy-src="companionHeroSrc" />
+            </view>
             <text v-if="heroPoked" class="companion-hero-heart">❤</text>
             <text v-if="wornOutfitName" class="companion-hero-tag">当前形象 · {{ wornOutfitName }}</text>
             <text class="companion-hero-status">{{ expeditionStatusText }}</text>
@@ -575,7 +640,7 @@
           </view>
 
           <view class="companion-tip">
-            <text>当日答题并喂食后才能出游；免费 1 次，付费 4 次共 200 金币（20/40/60/80）。</text>
+            <text>当日答题并喂食后才能出游；免费 1 次，付费 6 次共 300 金币（25/35/45/55/65/75）。</text>
           </view>
           <view class="companion-target">
             <text class="companion-target-label">保底定向</text>
@@ -626,6 +691,47 @@
                 <text class="companion-outfit-name">{{ item.name }}</text>
                 <text class="companion-outfit-state">{{ item.owned ? (userStore.companionOutfits.wearing === item.outfitId ? '使用中' : '点击穿戴') : '去商店解锁' }}</text>
               </view>
+            </view>
+          </view>
+
+          <!-- 自由搭配：7 个可购槽位，点已拥有立即穿，点未拥有先试穿再购买 -->
+          <view class="companion-section">
+            <view class="companion-section-head">
+              <view class="companion-section-label">
+                <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
+                <text class="companion-section-title">自由搭配</text>
+              </view>
+              <view class="partner-mini">
+                <text class="partner-mini-label">答题页预览</text>
+                <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" legacy-src="/static/companion/guide-avatar.webp" />
+              </view>
+            </view>
+            <view v-if="previewItem" class="partner-buybar">
+              <text class="partner-buybar-text">试穿 {{ previewItem.item.name }} · {{ previewItem.item.price }} 金币</text>
+              <text class="partner-buybar-btn" @tap="confirmLayer">购买</text>
+              <text class="partner-buybar-cancel" @tap="previewItem = null">取消</text>
+            </view>
+            <view v-for="row in wardrobeRows" :key="row.slot" class="partner-slot">
+              <text class="partner-slot-name">{{ row.name }}</text>
+              <scroll-view scroll-x class="partner-slot-scroll">
+                <view class="partner-chips">
+                  <view
+                    v-for="item in row.items"
+                    :key="item.id"
+                    class="partner-chip"
+                    :class="{ active: isWorn(row.slot, item.id), owned: layerOwned(item.id) }"
+                    @tap="pickLayer(row.slot, item)"
+                  >
+                    <view class="partner-chip-thumb">
+                      <view v-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
+                      <view v-else-if="item.color" class="partner-swatch" :style="{ backgroundColor: item.color }"></view>
+                      <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
+                    </view>
+                    <text class="partner-chip-name">{{ item.name }}</text>
+                    <text class="partner-chip-state">{{ isWorn(row.slot, item.id) ? '使用中' : layerOwned(item.id) ? '已拥有' : item.price + ' 金币' }}</text>
+                  </view>
+                </view>
+              </scroll-view>
             </view>
           </view>
 
@@ -794,8 +900,10 @@ import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
 import { WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../../utils/constants'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
-import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle } from '../../utils/volumeTitle'
+import { getVolumeLabel, getVolumeTitle, getLastVolumeTitle, getSubjectLabel } from '../../utils/volumeTitle'
+import { SHOP_CURRENT_SEASON, getShopItems, THEME_CLASS } from '../../utils/shop'
 import { buildCardTitleState } from '../../utils/cardTitle'
+import { LEVEL_TITLE_OFF, LEVEL_TITLE_AUTO, LEVEL_TITLES as LEVEL_IDENTITY_TITLES, resolveLevelTitle, getLevelFrame, isMaxLevel } from '../../utils/levelIdentity'
 import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
 import { buildWeeklyList, getWeekStudyDays } from '../../utils/weeklyTasks'
 import { getLocalDateKey } from '../../utils/dailyQuiz'
@@ -803,6 +911,7 @@ import {
   OUTFIT_GROUPS,
   COMPANION_CHARACTERS,
   OUTING_COSTS,
+  OUTING_MAX,
   LEVEL_THRESHOLDS,
   FEED_COST,
   FEED_MAX,
@@ -812,6 +921,9 @@ import {
   moodLabel,
   passiveBonus
 } from '../../utils/companion'
+import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle } from '../../utils/partnerItems'
+import { lookHasLayers } from '../../utils/partnerCatalog'
+import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
 import { questionBelongsToCard } from '../../utils/cardContent'
@@ -822,7 +934,7 @@ import { isReportEnabled } from '../../utils/collectionConfig'
 import { generateWeeklySnapshot, readLastSnapshotMeta } from '../../utils/weeklySnapshot'
 import { recordEvent } from '../../utils/eventLog'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
-import { buildChapterTag } from '../../utils/levelUtils'
+import { buildChapterTag, parseLevelId } from '../../utils/levelUtils'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
 import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate, getBackupInfo, restoreFromBackup, hasDamagedStorage } from '../../utils/cloudSync'
@@ -861,7 +973,15 @@ const equippedTitle = computed(() => {
   const item = titleState.value.titlesById[id]
   return item && item.complete ? item : null
 })
-const displayTitleName = computed(() => (equippedTitle.value ? equippedTitle.value.name : volumeTitleState.value.title))
+// 展示优先级：等级称号 > 收藏称号 > 星数称号，同一时刻只展示一个
+const titleSource = computed(() => {
+  if (levelTitle.value) return '等级'
+  return equippedTitle.value ? '收藏' : '星数'
+})
+const displayTitleName = computed(() => {
+  if (levelTitle.value) return levelTitle.value.name
+  return equippedTitle.value ? equippedTitle.value.name : volumeTitleState.value.title
+})
 const openTitleSheet = () => { titleSheetOpen.value = true }
 const closeTitleSheet = () => { titleSheetOpen.value = false }
 const pickTitle = (item) => {
@@ -872,6 +992,9 @@ const pickTitle = (item) => {
   }
   const same = userStore.activeCardTitle === item.id
   userStore.equipCardTitle(same ? '' : item.id)
+  // 佩戴收藏称号时关闭等级称号；取消佩戴则回到等级称号自动取最高
+  if (same) userStore.setLevelTitle(LEVEL_TITLE_AUTO)
+  else useCardTitleSlot()
   uni.showToast({ title: same ? '已取消佩戴' : `已佩戴「${item.name}」`, icon: 'none' })
 }
 onShow(() => {
@@ -1149,7 +1272,7 @@ const outingUsed = computed(() => userStore.companionExpedition.freeUsed + userS
 const nextOutingCost = computed(() => OUTING_COSTS[Math.min(OUTING_COSTS.length - 1, outingUsed.value)] || 0)
 const canFeed = computed(() => userStore.companionMood.feeds < FEED_MAX && userStore.coins >= FEED_COST)
 const canOuting = computed(() => {
-  if (outingUsed.value >= 5) return false
+  if (outingUsed.value >= OUTING_MAX) return false
   if (userStore.lastStudyDate !== todayKey()) return false
   if (userStore.companionMood.feeds < 1) return false
   return userStore.coins >= nextOutingCost.value
@@ -1163,8 +1286,8 @@ const feedSubText = computed(() => {
   return `${FEED_COST} 金币 · 今日 ${feeds}/${FEED_MAX}`
 })
 const outingSubText = computed(() => {
-  if (canOuting.value) return `${nextOutingCost.value === 0 ? '免费' : nextOutingCost.value + ' 金币'} · 今日 ${outingUsed.value}/5`
-  if (outingUsed.value >= 5) return '今日已用完'
+  if (canOuting.value) return `${nextOutingCost.value === 0 ? '免费' : nextOutingCost.value + ' 金币'} · 今日 ${outingUsed.value}/${OUTING_MAX}`
+  if (outingUsed.value >= OUTING_MAX) return '今日已用完'
   if (userStore.lastStudyDate !== todayKey()) return '先完成今日答题'
   if (userStore.companionMood.feeds < 1) return '先喂一次饼干'
   return `金币不足 · 差 ${nextOutingCost.value - userStore.coins}`
@@ -1175,7 +1298,46 @@ const outfitImage = (id) => `/static/companion/${id}.webp`
 const characterImage = (image) => `/static/companion/${image}.webp`
 const wornOutfitId = computed(() => userStore.companionOutfits.wearing || '')
 const wornCharacterId = computed(() => userStore.companionOutfits.wearingCharacter || '')
+const lookLayers = computed(() => userStore.companionOutfits.layers || {})
+const lookActive = computed(() => lookHasLayers(lookLayers.value))
+// 试穿：未购买条目先预览，不扣币；确认后才走事务购买
+const previewItem = ref(null)
+const previewLayers = computed(() => {
+  const next = { ...lookLayers.value }
+  if (previewItem.value) next[previewItem.value.slot] = previewItem.value.item.id
+  return next
+})
+const wardrobeRows = WARDROBE_SLOTS.map((slot) => ({ slot, name: SLOT_NAMES[slot], items: itemsOfSlot(slot) }))
+const layerOwned = (id) => userStore.companionOutfits.owned.includes(id)
+const isWorn = (slot, id) => lookLayers.value[slot] === id
+const pickLayer = (slot, item) => {
+  if (isWorn(slot, item.id)) return
+  if (!layerOwned(item.id)) {
+    previewItem.value = { slot, item }
+    return
+  }
+  previewItem.value = null
+  userStore.wearPartnerLayer(slot, item.id)
+  uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+}
+const confirmLayer = () => {
+  const pending = previewItem.value
+  if (!pending) return
+  if (userStore.coins < pending.item.price) {
+    poorToast(pending.item.price)
+    return
+  }
+  const res = userStore.buyPartnerLayer(pending.slot, pending.item.id)
+  if (res.ok) {
+    previewItem.value = null
+    uni.showToast({ title: `已换上${pending.item.name}`, icon: 'none' })
+    return
+  }
+  if (res.reason === 'poor') poorToast(pending.item.price)
+}
 const wornOutfitName = computed(() => {
+  if (previewItem.value) return `试穿 · ${previewItem.value.item.name}`
+  if (lookActive.value) return '自由搭配'
   const group = OUTFIT_GROUPS.find((g) => g.outfitId === wornOutfitId.value)
   const character = COMPANION_CHARACTERS.find((c) => c.id === wornCharacterId.value)
   if (group && character) return `${group.name} · ${character.name}`
@@ -1194,8 +1356,8 @@ const companionExpLeft = computed(() => Math.max(0, companionNextExp.value - use
 const expeditionStatusText = computed(() => {
   if (outingUsed.value <= 0) return '今天还没出门 · 点我一下'
   const last = userStore.companionExpedition.last || {}
-  if (last.id) return `今日已出游 ${outingUsed.value}/5 次 · 最近带回 1 张卡`
-  return `今日已出游 ${outingUsed.value}/5 次`
+  if (last.id) return `今日已出游 ${outingUsed.value}/${OUTING_MAX} 次 · 最近带回 1 张卡`
+  return `今日已出游 ${outingUsed.value}/${OUTING_MAX} 次`
 })
 // 点立绘：弹一下 + 冒一颗心，500ms 后复位
 const heroPoked = ref(false)
@@ -1242,6 +1404,7 @@ const openCompanion = () => {
 const closeCompanion = () => {
   showCompanion.value = false
   decayNotice.value = ''
+  previewItem.value = null
 }
 
 const doFeed = () => {
@@ -1672,9 +1835,84 @@ onUnmounted(() => {
 
 const expPercent = computed(() => {
   const needed = store.expNeededForNextLevel(store.user.level)
+  if (!needed) return 100
   const base = store.expAtCurrentLevel(store.user.level)
   const current = store.user.exp - base
   return Math.min(Math.round((current / needed) * 100), 100)
+})
+
+// 等级身份：称号与头像框都只由 level 推导，满级后不再变化
+const levelMaxed = computed(() => isMaxLevel(store.user.level))
+const levelFrame = computed(() => getLevelFrame(store.user.level))
+const levelFrameClass = computed(() => (levelFrame.value ? levelFrame.value.cls : ''))
+const levelTitle = computed(() => resolveLevelTitle(store.user.level, userStore.activeLevelTitle))
+const levelTitleState = computed(() => ({
+  list: LEVEL_IDENTITY_TITLES.map((item) => ({
+    ...item,
+    unlocked: item.level <= store.user.level,
+    equipped: !!levelTitle.value && levelTitle.value.id === item.id
+  }))
+}))
+const pickLevelTitle = (item) => {
+  if (!item) return
+  if (!item.unlocked) {
+    uni.showToast({ title: `Lv.${item.level} 解锁`, icon: 'none' })
+    return
+  }
+  // 再点已佩戴项：回到自动取最高
+  const same = !!levelTitle.value && levelTitle.value.id === item.id && userStore.activeLevelTitle === item.id
+  userStore.setLevelTitle(same ? LEVEL_TITLE_AUTO : item.id)
+  // 佩戴等级称号时清掉收藏称号，保证同时只展示一个
+  if (!same && userStore.activeCardTitle) userStore.equipCardTitle('')
+  uni.showToast({ title: same ? '已改为自动取最高' : `已佩戴「${item.name}」`, icon: 'none' })
+}
+const useCardTitleSlot = () => {
+  // 切换到收藏称号时关闭等级称号展示
+  if (userStore.activeLevelTitle !== LEVEL_TITLE_OFF) userStore.setLevelTitle(LEVEL_TITLE_OFF)
+}
+
+// ===== 典藏商店：只卖外观，按季分批上架 =====
+const shopList = computed(() => getShopItems(userStore.ownedShopItems))
+const ownedShopCount = computed(() => shopList.value.filter((item) => item.owned).length)
+const shopSeason = SHOP_CURRENT_SEASON
+const themeSkinClass = computed(() => THEME_CLASS[userStore.activeThemeSkin] || '')
+const isShopActive = (item) => item.kind === 'theme' && userStore.activeThemeSkin === item.id
+const shopBtnText = (item) => {
+  if (!item.available) return '未上架'
+  if (!item.owned) return store.user.coins < item.price ? '金币不足' : '购买'
+  if (item.kind === 'theme') return userStore.activeThemeSkin === item.id ? '使用中' : '使用'
+  return '已生效'
+}
+const onShopTap = (item) => {
+  if (!item.available) {
+    uni.showToast({ title: `第 ${item.season} 季上架`, icon: 'none' })
+    return
+  }
+  if (item.owned) {
+    if (item.kind === 'theme') userStore.setThemeSkin(item.id)
+    return
+  }
+  const result = userStore.buyShopItem(item.id)
+  if (result.ok) uni.showToast({ title: '已购买', icon: 'none' })
+  else if (result.reason === 'poor') uni.showToast({ title: '金币不足', icon: 'none' })
+}
+
+// 展柜：买了才出现，自动陈列最近点亮的 5 课
+const displayCaseItems = computed(() => {
+  if (!userStore.hasShopItem('case-a') && !userStore.hasShopItem('case-b')) return []
+  const rows = Object.entries(store.levelProgress || {})
+    .filter(([, item]) => item && item.completedAt)
+    .sort((a, b) => (b[1].completedAt || 0) - (a[1].completedAt || 0))
+    .slice(0, 5)
+  return rows.map(([levelId, item]) => {
+    const parsed = parseLevelId(levelId) || {}
+    const chapter = parsed.chapterNum || parsed.chapter || ''
+    return {
+      key: levelId,
+      label: `${getSubjectLabel(parsed.subjectId || 'history')} · 第 ${chapter} 课`,
+      stars: item.stars || 0
+    }
+  })
 })
 
 // 最近7天答题统计
@@ -1941,6 +2179,22 @@ const generateSnapshot = async () => {
   background: rgba(255, 255, 255, 0.22);
   overflow: hidden;
 }
+/* 等级头像框：8 档纯 CSS 外环，不引入图片；未到 Lv4 时不加档位 class */
+.avatar-frame {
+  display: inline-flex;
+  padding: 6rpx;
+  border: 4rpx solid transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.avatar-frame.frame-bronze { border-color: #c68642; }
+.avatar-frame.frame-silver { border-color: #c9d3e0; }
+.avatar-frame.frame-star { border-color: #8fa6ff; box-shadow: 0 0 10rpx rgba(143, 166, 255, 0.55); }
+.avatar-frame.frame-gold { border-color: #f2c14e; box-shadow: 0 0 12rpx rgba(242, 193, 78, 0.55); }
+.avatar-frame.frame-scroll { border-color: #b98b5e; border-style: double; border-width: 6rpx; }
+.avatar-frame.frame-glow { border-color: #6fd9c8; box-shadow: 0 0 14rpx rgba(111, 217, 200, 0.6); }
+.avatar-frame.frame-orbit { border-color: #9b7bff; box-shadow: 0 0 16rpx rgba(155, 123, 255, 0.65); }
+.avatar-frame.frame-crown { border-color: #ffcf5c; box-shadow: 0 0 18rpx rgba(255, 207, 92, 0.8); }
 .avatar-head {
   position: absolute;
   top: 30rpx;
@@ -2131,8 +2385,8 @@ const generateSnapshot = async () => {
   border-radius: $rr-card; box-shadow: $shadow-card;
 }
 .companion-entry-avatar {
-  width: 96rpx; height: 96rpx; border-radius: $rr-24;
-  margin-right: $spr-24; background: $c-brand-soft;
+  width: 44px; height: 64px; border-radius: 10px;
+  margin-right: $spr-24; background: $c-brand-soft; overflow: hidden;
   animation: companion-entry-breathe 3.2s ease-in-out infinite;
 }
 @keyframes companion-entry-breathe {
@@ -2320,6 +2574,39 @@ const generateSnapshot = async () => {
 .companion-outfit-img { width: 100%; display: block; }
 .companion-outfit-name { font-size: 24rpx; color: $c-gray-900; margin-top: $spr-8; }
 .companion-outfit-state { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
+
+/* 自由搭配：横向 chips + 44×64 小预览 */
+.partner-mini { display: flex; align-items: center; gap: 8rpx; }
+.partner-mini-label { font-size: 20rpx; color: $c-gray-400; }
+.partner-buybar {
+  display: flex; align-items: center; gap: 12rpx;
+  background: $c-brand-soft; border-radius: $rr-16;
+  padding: 12rpx 16rpx; margin-bottom: 12rpx;
+}
+.partner-buybar-text { flex: 1; font-size: 22rpx; color: $c-brand; }
+.partner-buybar-btn {
+  background: $c-brand; color: $c-white; font-size: 22rpx;
+  padding: 8rpx 20rpx; border-radius: $rr-pill;
+}
+.partner-buybar-cancel { font-size: 22rpx; color: $c-gray-400; padding: 8rpx; }
+.partner-slot { margin-top: 16rpx; }
+.partner-slot-name { display: block; font-size: 22rpx; color: $c-gray-500; margin-bottom: 8rpx; }
+.partner-slot-scroll { width: 100%; white-space: nowrap; }
+.partner-chips { display: inline-flex; gap: 12rpx; padding-bottom: 4rpx; }
+.partner-chip {
+  width: 56px; flex: none; display: flex; flex-direction: column; align-items: center;
+  border: 2rpx solid transparent; border-radius: $rr-16; padding: 8rpx 4rpx;
+  background: $c-gray-50;
+}
+.partner-chip.active { border-color: $c-brand; background: $c-brand-soft; }
+.partner-chip-thumb {
+  position: relative; width: 40px; height: 40px; overflow: hidden;
+  border-radius: 8px; background: $c-surface;
+}
+.partner-thumb-img { position: absolute; display: block; max-width: none; }
+.partner-swatch { width: 100%; height: 100%; border-radius: 8px; }
+.partner-chip-name { font-size: 20rpx; color: $c-gray-900; margin-top: 4rpx; }
+.partner-chip-state { font-size: 18rpx; color: $c-gray-400; }
 .companion-passive { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; }
 .companion-last-title { font-size: $fsr-24; color: $c-gray-500; display: block; margin-bottom: 4rpx; }
@@ -2630,6 +2917,69 @@ const generateSnapshot = async () => {
     opacity: 1 !important;
   }
   .companion-hero-wrap.is-away .companion-hero { animation: none !important; }
+}
+
+/* 鎏金底座：只加一层描边与光泽，不改文字 */
+.title-card.gilded {
+  border: 2rpx solid #e0b34c;
+  box-shadow: $shadow-card, 0 0 0 4rpx rgba(224, 179, 76, 0.18);
+}
+.title-card.gilded .title-name { color: #a97a12; }
+html[data-theme='dark'] .title-card.gilded .title-name { color: #f2c14e; }
+
+/* 图鉴展柜：买了才渲染，纯陈列，不加任何数值 */
+.display-case {
+  background: $c-surface; margin: 0 $spr-40 $spr-40; padding: $spr-32;
+  border-radius: $rr-card; box-shadow: $shadow-card;
+}
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; margin-top: $spr-16; }
+.case-slot {
+  display: flex; flex-direction: column; gap: 4rpx; padding: 12rpx 16rpx;
+  border: 1rpx solid $c-gray-200; border-radius: $rr-16; background: $c-surface-2;
+}
+.case-name { font-size: 24rpx; color: $c-ink; line-height: 1.35; }
+.case-stars { font-size: 24rpx; color: $c-warning-text; letter-spacing: 2rpx; }
+
+/* ===== 典藏主题皮肤：只加氛围底纹与卡片描边，不改字号/文字颜色 ===== */
+.skin-ink { background-image: linear-gradient(180deg, rgba(46, 58, 112, 0.18), rgba(46, 58, 112, 0) 460rpx); }
+.skin-ink .user-card,
+.skin-ink .title-card,
+.skin-ink .display-case,
+.skin-ink .resources-card,
+.skin-ink .menu-item,
+.skin-ink .shop-entry,
+.skin-ink .companion-card {
+  border: 1rpx solid rgba(90, 103, 216, 0.55);
+}
+.skin-mist { background-image: linear-gradient(180deg, rgba(66, 128, 120, 0.16), rgba(66, 128, 120, 0) 460rpx); }
+.skin-mist .user-card,
+.skin-mist .title-card,
+.skin-mist .display-case,
+.skin-mist .resources-card,
+.skin-mist .menu-item,
+.skin-mist .shop-entry,
+.skin-mist .companion-card {
+  border: 1rpx solid rgba(93, 143, 136, 0.55);
+}
+.skin-bamboo { background-image: linear-gradient(180deg, rgba(120, 138, 74, 0.16), rgba(120, 138, 74, 0) 460rpx); }
+.skin-bamboo .user-card,
+.skin-bamboo .title-card,
+.skin-bamboo .display-case,
+.skin-bamboo .resources-card,
+.skin-bamboo .menu-item,
+.skin-bamboo .shop-entry,
+.skin-bamboo .companion-card {
+  border: 1rpx solid rgba(124, 143, 82, 0.55);
+}
+.skin-star { background-image: linear-gradient(180deg, rgba(84, 70, 150, 0.18), rgba(84, 70, 150, 0) 460rpx); }
+.skin-star .user-card,
+.skin-star .title-card,
+.skin-star .display-case,
+.skin-star .resources-card,
+.skin-star .menu-item,
+.skin-star .shop-entry,
+.skin-star .companion-card {
+  border: 1rpx solid rgba(140, 120, 220, 0.6);
 }
 
 </style>

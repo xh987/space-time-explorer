@@ -113,6 +113,15 @@ export function normalizeReviewQueue(value, now = Date.now()) {
   return { v: REVIEW_VERSION, items }
 }
 
+/**
+ * 当前队列中已毕业（g=1）的题数。
+ * 仅用于老存档初始化 reviewGraduatedTotal，不改变队列本身。
+ */
+export function countReviewGraduates(value, now = Date.now()) {
+  const items = normalizeReviewQueue(value, now).items
+  return Object.keys(items).filter(key => items[key] && items[key].g === 1).length
+}
+
 function compareEntry(a, b) {
   if (!a) return b
   if (!b) return a

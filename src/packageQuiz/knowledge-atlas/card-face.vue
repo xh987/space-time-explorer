@@ -1,7 +1,7 @@
 <template>
   <view
     class="card-face"
-    :class="['tpl-' + detail.template, { 'cf-set': !!set }]"
+    :class="['tpl-' + detail.template, { 'cf-set': !!set }, frameClass]"
     :style="set ? { '--set-accent': set.accent } : null"
   >
     <!-- 套卡角标：只在卡面出现，列表课格不加 -->
@@ -322,6 +322,17 @@ import { computed } from 'vue'
 import { getCardDetail, cardContentVersion } from '@/utils/cardContent'
 import { getCardPool } from '@/utils/companion'
 import { countCardNotes } from '@/utils/cardNotes'
+import { useUserStore } from '@/stores/user'
+import { CARD_FRAME_CLASS } from '@/utils/shop'
+
+// 卡面典藏外框：只在该学科边框已购买时加 class，未购与老存档表现不变
+const CARD_FRAME_BY_SUBJECT = {
+  history: 'frame-history',
+  biology: 'frame-biology',
+  geography: 'frame-geography',
+  morality: 'frame-morality',
+  chemistry: 'frame-chemistry'
+}
 
 let cardNameMap = null
 function resolveRelated(list) {
@@ -373,6 +384,12 @@ const keywordTags = computed(() => (detail.value.template === 'politics' ? [] : 
 const starText = computed(() => {
   const stars = Math.max(0, Math.min(3, Number(props.stars) || 0))
   return '★'.repeat(stars) + '☆'.repeat(3 - stars)
+})
+const userStore = useUserStore()
+const frameClass = computed(() => {
+  const itemId = CARD_FRAME_BY_SUBJECT[props.card && props.card.subject]
+  if (!itemId || !userStore.hasShopItem(itemId)) return ''
+  return CARD_FRAME_CLASS[itemId] || ''
 })
 </script>
 
@@ -1071,5 +1088,20 @@ html[data-theme='dark'] .cf-note-btn.on,
 html[data-theme='dark'] .cf-wi-note.on,
 html[data-theme='dark'] .cf-point-note.on {
   color: #231a08;
+}
+
+/* ===== 卡面典藏外框：已购学科边框才加，纯描边，不动排版 ===== */
+.card-frame-history { box-shadow: 0 0 0 4rpx #b4762a, 0 0 0 8rpx rgba(180, 118, 42, 0.18); }
+.card-frame-biology { box-shadow: 0 0 0 4rpx #2e9e6b, 0 0 0 8rpx rgba(46, 158, 107, 0.18); }
+.card-frame-geography { box-shadow: 0 0 0 4rpx #0e8f9e, 0 0 0 8rpx rgba(14, 143, 158, 0.18); }
+.card-frame-morality { box-shadow: 0 0 0 4rpx #c46a6a, 0 0 0 8rpx rgba(196, 106, 106, 0.18); }
+.card-frame-chemistry { box-shadow: 0 0 0 4rpx #7a5af8, 0 0 0 8rpx rgba(122, 90, 248, 0.18); }
+/* 套卡描边与外框同时存在时，外框退到更外层，避免互相覆盖 */
+.cf-set.card-frame-history,
+.cf-set.card-frame-biology,
+.cf-set.card-frame-geography,
+.cf-set.card-frame-morality,
+.cf-set.card-frame-chemistry {
+  box-shadow: 0 0 0 3rpx var(--set-accent), 0 0 0 7rpx var(--set-accent), 0 0 0 11rpx rgba(0, 0, 0, 0.06);
 }
 </style>

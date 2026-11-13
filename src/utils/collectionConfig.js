@@ -16,10 +16,32 @@ function readString(key) {
   try {
     const value = storage.getItem(key)
     if (value === null || value === undefined) return null
-    return typeof value === 'string' ? value : String(value)
+    let text = typeof value === 'string' ? value : String(value)
+    // storage 对字符串值返回 JSON 文本（如 "abc"）：剥掉一层引号，避免 token 带引号被服务端拒
+    if (text.length >= 2 && text.charAt(0) === '"' && text.charAt(text.length - 1) === '"') {
+      try {
+        const parsed = JSON.parse(text)
+        if (typeof parsed === 'string') text = parsed
+      } catch (e) {
+        /* 非法 JSON 原文按读到的文本处理 */
+      }
+    }
+    return text
   } catch (e) {
     return null
   }
+}
+
+// 空串与无效值（null / undefined / 对象串）一律视为空 token：调用方按只攒不发早退
+const INVALID_TOKEN_TEXT = { null: 1, undefined: 1, nan: 1, '[object object]': 1 }
+
+function normalizeToken(text) {
+  if (text === null || text === undefined) return ''
+  const value = String(text).trim()
+  if (!value) return ''
+  if (value.charAt(0) === '{' || value.charAt(0) === '[') return ''
+  if (INVALID_TOKEN_TEXT[value.toLowerCase()]) return ''
+  return value
 }
 
 export function getCollectTable() {
@@ -31,7 +53,7 @@ export function getCollectTable() {
 // 空串 = 只攒不发；仍保留完整发送路径
 export function getCollectToken() {
   const runtime = readString(TOKEN_KEY)
-  if (runtime !== null) return runtime
+  if (runtime !== null) return normalizeToken(runtime)
   return DEFAULT_TOKEN
 }
 

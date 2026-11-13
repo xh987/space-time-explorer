@@ -1,5 +1,5 @@
 <template>
-  <view class="home">
+  <view class="home" :class="themeSkinClass">
     <!-- 首次加载遮罩，防止空白页面 -->
     <view v-if="!isReady" class="loading-screen">
       <text class="loading-icon">🚀</text>
@@ -25,13 +25,15 @@
       <!-- 1. 顶部区域：用户信息 + 经验条 -->
       <view class="top-section">
         <view class="user-header">
-          <view class="avatar">
-            <view class="avatar-head"></view>
-            <view class="avatar-body"></view>
+          <view class="avatar-frame" :class="levelFrameClass">
+            <view class="avatar">
+              <view class="avatar-head"></view>
+              <view class="avatar-body"></view>
+            </view>
           </view>
           <view class="user-info">
             <view class="nickname">{{ store.user.nickname }}</view>
-            <view class="level">Lv.{{ store.user.level }} 时空学徒</view>
+            <view class="level">Lv.{{ store.user.level }} {{ levelTitleName }}{{ levelMaxed ? ' · 满级' : '' }}</view>
           </view>
           <view class="resources">
             <view class="resource-item">
@@ -47,19 +49,15 @@
           <view class="exp-bar">
             <view class="exp-progress" :style="{ width: expPercent + '%' }"></view>
           </view>
-          <text class="exp-text">EXP: {{ store.user.exp - store.expAtCurrentLevel(store.user.level) }}/{{ store.expNeededForNextLevel(store.user.level) }}</text>
+          <text class="exp-text">{{ levelMaxed ? ('已满级 · 累计 ' + store.user.exp + ' EXP') : ('EXP: ' + (store.user.exp - store.expAtCurrentLevel(store.user.level)) + '/' + store.expNeededForNextLevel(store.user.level)) }}</text>
         </view>
       </view>
 
       <!-- 学习伙伴：断签提醒 / 连续天数，当天答题后自动消失 -->
       <view v-if="showBreakBanner" class="companion-banner is-broken" @tap="handleContinue">
-        <image
-          class="companion-banner-img"
-          :class="{ 'is-poked': poked }"
-          src="/static/companion/guide-tired.webp"
-          mode="aspectFit"
-          @tap.stop="pokeCompanion"
-        />
+        <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
+          <PartnerAvatar :w="36" :h="52" view="head" :mood="20" legacy-src="/static/companion/guide-tired.webp" />
+        </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">昨天没等到你</text>
           <text class="companion-banner-desc">{{ pokeText || '伙伴在门口等了一天，今天补上吧' }}</text>
@@ -67,13 +65,9 @@
         <text class="companion-banner-action">去复习</text>
       </view>
       <view v-else-if="showStreakStrip" class="companion-banner is-streak">
-        <image
-          class="companion-banner-img"
-          :class="{ 'is-poked': poked }"
-          :src="companionFaceSrc"
-          mode="aspectFit"
-          @tap.stop="pokeCompanion"
-        />
+        <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
+          <PartnerAvatar :w="36" :h="52" view="head" :mood="userStore.companionMood.value" :legacy-src="companionFaceSrc" />
+        </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">连续 {{ companionStreak.streak }} 天 · 默契 Lv.{{ userStore.companionLevel }}</text>
           <text class="companion-banner-desc">{{ pokeText || '今天再答一组，伙伴还能再升一点' }}</text>
@@ -256,9 +250,12 @@ import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { streakState, companionFace } from '../../utils/companion'
+import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
 import { getSubjectLabel } from '../../utils/volumeTitle'
+import { resolveLevelTitle, getLevelFrame, isMaxLevel } from '../../utils/levelIdentity'
+import { THEME_CLASS } from '../../utils/shop'
 import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
 import { getDueReviewCount } from '../../utils/reviewQueue'
 import { refreshDailyPlan } from '../../utils/dailyPlan'
@@ -382,10 +379,24 @@ onShow(() => {
 // ===== 经验条 =====
 const expPercent = computed(() => {
   const needed = store.expNeededForNextLevel(store.user.level)
+  if (!needed) return 100
   const base = store.expAtCurrentLevel(store.user.level)
   const current = store.user.exp - base
   return Math.min(Math.round((current / needed) * 100), 100)
 })
+
+// 等级身份：首页只展示称号与头像框，全部由等级推导
+const levelMaxed = computed(() => isMaxLevel(store.user.level))
+const levelTitleName = computed(() => {
+  const title = resolveLevelTitle(store.user.level, userStore.activeLevelTitle)
+  return title ? title.name : ''
+})
+const levelFrameClass = computed(() => {
+  const frame = getLevelFrame(store.user.level)
+  return frame ? frame.cls : ''
+})
+// 典藏主题：已购主题只换页面氛围与卡片描边，不改文字颜色（深/浅色模式都安全）
+const themeSkinClass = computed(() => THEME_CLASS[userStore.activeThemeSkin] || '')
 
 // ===== 学习伙伴：断签判断与连续天数 =====
 // broken = 上次学习日早于昨天；今天答过题后 lastStudyDate 变今天，横幅自动消失
@@ -655,6 +666,26 @@ onMounted(async () => {
   box-shadow: $shadow-card;
 }
 
+/* 等级头像框：8 档纯 CSS 外环，未到 Lv4 不加档位 class */
+.avatar-frame {
+  flex-shrink: 0;
+  display: inline-flex;
+  padding: 3rpx;
+  margin-right: $spr-16;
+  border: 3rpx solid transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.avatar-frame .avatar { margin-right: 0; }
+.avatar-frame.frame-bronze { border-color: #c68642; }
+.avatar-frame.frame-silver { border-color: #c9d3e0; }
+.avatar-frame.frame-star { border-color: #8fa6ff; box-shadow: 0 0 8rpx rgba(143, 166, 255, 0.55); }
+.avatar-frame.frame-gold { border-color: #f2c14e; box-shadow: 0 0 10rpx rgba(242, 193, 78, 0.55); }
+.avatar-frame.frame-scroll { border-color: #b98b5e; border-style: double; border-width: 5rpx; }
+.avatar-frame.frame-glow { border-color: #6fd9c8; box-shadow: 0 0 12rpx rgba(111, 217, 200, 0.6); }
+.avatar-frame.frame-orbit { border-color: #9b7bff; box-shadow: 0 0 14rpx rgba(155, 123, 255, 0.65); }
+.avatar-frame.frame-crown { border-color: #ffcf5c; box-shadow: 0 0 16rpx rgba(255, 207, 92, 0.8); }
+
 .avatar {
   position: relative;
   flex-shrink: 0;
@@ -753,8 +784,8 @@ onMounted(async () => {
   background: $c-warning-bg;
 }
 .companion-banner-img {
-  width: 64rpx;
-  height: 64rpx;
+  width: 36px;
+  height: 52px;
   flex-shrink: 0;
   animation: companion-breathe 3s ease-in-out infinite;
 }
@@ -1086,5 +1117,47 @@ onMounted(async () => {
   background: var(--c-surface);
   border-radius: 24rpx;
   overflow: hidden;
+}
+
+/* ===== 典藏主题皮肤：只加氛围底纹与卡片描边，不改字号/文字颜色 ===== */
+.skin-ink {
+  background-image: linear-gradient(180deg, rgba(46, 58, 112, 0.18), rgba(46, 58, 112, 0) 460rpx);
+}
+.skin-ink .user-header,
+.skin-ink .atlas-entry,
+.skin-ink .grid-item,
+.skin-ink .task-item,
+.skin-ink .secondary-entry {
+  border: 1rpx solid rgba(90, 103, 216, 0.55);
+}
+.skin-mist {
+  background-image: linear-gradient(180deg, rgba(66, 128, 120, 0.16), rgba(66, 128, 120, 0) 460rpx);
+}
+.skin-mist .user-header,
+.skin-mist .atlas-entry,
+.skin-mist .grid-item,
+.skin-mist .task-item,
+.skin-mist .secondary-entry {
+  border: 1rpx solid rgba(93, 143, 136, 0.55);
+}
+.skin-bamboo {
+  background-image: linear-gradient(180deg, rgba(120, 138, 74, 0.16), rgba(120, 138, 74, 0) 460rpx);
+}
+.skin-bamboo .user-header,
+.skin-bamboo .atlas-entry,
+.skin-bamboo .grid-item,
+.skin-bamboo .task-item,
+.skin-bamboo .secondary-entry {
+  border: 1rpx solid rgba(124, 143, 82, 0.55);
+}
+.skin-star {
+  background-image: linear-gradient(180deg, rgba(84, 70, 150, 0.18), rgba(84, 70, 150, 0) 460rpx);
+}
+.skin-star .user-header,
+.skin-star .atlas-entry,
+.skin-star .grid-item,
+.skin-star .task-item,
+.skin-star .secondary-entry {
+  border: 1rpx solid rgba(140, 120, 220, 0.6);
 }
 </style>

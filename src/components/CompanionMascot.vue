@@ -2,7 +2,8 @@
   <view class="companion-mascot" :class="mascotClass">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
-    <image class="mascot-avatar" :src="faceSrc" mode="aspectFit" />
+    <PartnerAvatar v-if="hasLook" :w="44" :h="64" view="head" :mood="mascotMood" />
+    <image v-else class="mascot-avatar" :src="faceSrc" mode="aspectFit" />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
@@ -11,6 +12,9 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { companionFace } from '../utils/companion'
+import { lookHasLayers } from '../utils/partnerCatalog'
+import { useUserStore } from '../stores/user'
+import PartnerAvatar from './PartnerAvatar.vue'
 
 const props = defineProps({
   mood: { type: Number, default: 60 },
@@ -42,6 +46,14 @@ const IDLE_MS = 1800
 
 const reaction = ref('')
 const idle = ref(false)
+const store = useUserStore()
+const hasLook = computed(() => lookHasLayers(store.companionOutfits && store.companionOutfits.layers))
+// 分层形象的表情跟随答题反馈；未穿分层时仍走原表情图
+const mascotMood = computed(() => {
+  if (reaction.value === 'wrong' || reaction.value === 'soothe') return 20
+  if (reaction.value === 'correct' || reaction.value === 'combo20') return 90
+  return props.mood
+})
 let timer = null
 let idleTimer = null
 let idleOffTimer = null
@@ -132,8 +144,8 @@ defineExpose({ react })
 <style scoped>
 .companion-mascot {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 64px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

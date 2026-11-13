@@ -4,6 +4,8 @@
  */
 
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
+import { itemById } from './partnerItems'
+import { LAYER_KEYS } from './partnerCatalog'
 import { buildChapterTag } from './levelUtils'
 import {
   DEFAULT_COMPANION,
@@ -24,8 +26,9 @@ export const FEED_MAX = 1
 // 答题回补：每答对 +1，封顶 60（只回到“平稳”，到不了喂食的 80+）
 export const ANSWER_MOOD_GAIN = 1
 export const ANSWER_MOOD_CAP = 60
-export const OUTING_COSTS = [0, 20, 40, 60, 80]
-export const OUTING_MAX = 5
+// 每日 7 次：前 5 次为原档位（降价后 0/25/35/45/55），第 6、7 次为加次券 65/75
+export const OUTING_COSTS = [0, 25, 35, 45, 55, 65, 75]
+export const OUTING_MAX = 7
 export const DUP_COINS = 20
 export const SOUVENIR_COINS = 30
 export const GUARANTEE_PAID = 3
@@ -640,6 +643,11 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   }
 }
 
+// 整套预设与分层互斥：选整套时清空分层，选分层时清空整套装扮
+function clearLayers(outfits) {
+  LAYER_KEYS.forEach((key) => { outfits.layers[key] = '' })
+}
+
 export function setWearing(user, outfitId) {
   const u = normalizeCompanionFields(user)
   const group = OUTFIT_GROUPS.find((g) => g.outfitId === outfitId)
@@ -647,7 +655,48 @@ export function setWearing(user, outfitId) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
   u.companionOutfits.wearing = outfitId
+  clearLayers(u.companionOutfits)
   return { data: u, result: { ok: true } }
+}
+
+/**
+ * 分层穿戴：只接受已购条目，写对应槽位并清空整套装扮；不扣币。
+ */
+export function wearLayer(user, slot, id) {
+  const u = normalizeCompanionFields(user)
+  const item = itemById(id)
+  if (!item || item.slot !== slot || !u.companionOutfits.owned.includes(id)) {
+    return { data: u, result: { ok: false, reason: 'locked' } }
+  }
+  u.companionOutfits.layers[slot] = id
+  u.companionOutfits.wearing = ''
+  return { data: u, result: { ok: true, slot, itemId: id, cost: 0 } }
+}
+
+/**
+ * 分层直购：未购扣币并入 owned，已购只切换；购买后立即穿上并清空整套装扮。
+ */
+export function buyLayer(user, slot, id) {
+  const u = normalizeCompanionFields(user)
+  const item = itemById(id)
+  if (!item || item.slot !== slot) {
+    return { data: u, result: { ok: false, reason: 'invalid' } }
+  }
+  const outfits = u.companionOutfits
+  const owned = outfits.owned.includes(id)
+  if (!owned) {
+    if ((Number(u.coins) || 0) < item.price) {
+      return { data: u, result: { ok: false, reason: 'poor', cost: item.price } }
+    }
+    u.coins = (Number(u.coins) || 0) - item.price
+    outfits.owned = outfits.owned.concat(id)
+  }
+  outfits.layers[slot] = id
+  outfits.wearing = ''
+  return {
+    data: u,
+    result: { ok: true, reason: owned ? 'worn' : 'buy', slot, itemId: id, cost: owned ? 0 : item.price }
+  }
 }
 
 /**
@@ -679,6 +728,7 @@ export function buyOutfit(user, outfitId) {
       return { data: u, result: { ok: false, reason: 'owned', cost: group.price } }
     }
     u.companionOutfits.wearing = outfitId
+    clearLayers(u.companionOutfits)
     return { data: u, result: { ok: true, reason: 'worn', outfitId, cost: 0 } }
   }
   if ((Number(u.coins) || 0) < group.price) {
@@ -687,6 +737,7 @@ export function buyOutfit(user, outfitId) {
   u.coins = (Number(u.coins) || 0) - group.price
   u.companionOutfits.owned = u.companionOutfits.owned.concat(outfitId)
   u.companionOutfits.wearing = outfitId
+  clearLayers(u.companionOutfits)
   return { data: u, result: { ok: true, reason: 'buy', outfitId, cost: group.price } }
 }
 
@@ -705,6 +756,7 @@ export function buyCharacter(user, characterId) {
       return { data: u, result: { ok: false, reason: 'owned', cost: character.price } }
     }
     u.companionOutfits.wearingCharacter = characterId
+    clearLayers(u.companionOutfits)
     return { data: u, result: { ok: true, reason: 'worn', characterId, cost: 0 } }
   }
   if ((Number(u.coins) || 0) < character.price) {
@@ -713,6 +765,7 @@ export function buyCharacter(user, characterId) {
   u.coins = (Number(u.coins) || 0) - character.price
   u.companionOutfits.owned = u.companionOutfits.owned.concat(characterId)
   u.companionOutfits.wearingCharacter = characterId
+  clearLayers(u.companionOutfits)
   return {
     data: u,
     result: { ok: true, reason: 'buy', characterId, cost: character.price }

@@ -11,6 +11,11 @@
       <text class="level-up-label">LEVEL UP!</text>
       <text class="level-up-number">Lv.{{ newLevel }}</text>
       <text class="level-up-message">{{ message }}</text>
+      <view class="level-up-rewards" v-if="unlocked">
+        <view class="reward-item">
+          <text class="reward-text">🏅 解锁 {{ unlocked }}</text>
+        </view>
+      </view>
       <view class="level-up-rewards" v-if="coinsReward > 0">
         <view class="reward-item">
           <view class="app-icon icon-coin reward-icon"></view>
@@ -24,6 +29,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { MAX_LEVEL, LEVEL_TITLES, LEVEL_FRAMES, getLevelTitle } from '../utils/levelIdentity'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -33,13 +39,19 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 
+// 等级称号与头像框统一取自 levelIdentity，避免弹层文案和称号卡两套说法
 const message = computed(() => {
-  const level = props.newLevel
-  if (level >= 20) return '传说级探险家!'
-  if (level >= 15) return '资深历史学者!'
-  if (level >= 10) return '知识达人!'
-  if (level >= 5) return '时空旅者!'
-  return '时空学徒!'
+  if (props.newLevel >= MAX_LEVEL) return '时空见证者 · 已满级'
+  return `称号升级为「${getLevelTitle(props.newLevel).name}」`
+})
+
+// 只在正好踩中档位的那一级提示，不重复播报
+const unlocked = computed(() => {
+  const title = LEVEL_TITLES.find((item) => item.level === props.newLevel)
+  const frame = LEVEL_FRAMES.find((item) => item.level === props.newLevel)
+  return [title ? `称号「${title.name}」` : '', frame ? `头像框「${frame.name}」` : '']
+    .filter(Boolean)
+    .join(' · ')
 })
 
 const close = () => { emit('close') }

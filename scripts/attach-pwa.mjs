@@ -277,7 +277,15 @@ function removeUnusedSelectors(css) {
   return out + css.slice(selStart)
 }
 
-const trimmedText = removeUnusedSelectors(htmlText)
+// 只对 <style> 内的 CSS 做清理：单文件构建把业务 JS 排在样式之前，
+// 直接扫描整份 HTML 会被 JS 里的花括号带偏，导致选择器一条都匹配不到。
+const styleOpen = htmlText.indexOf('<style')
+const styleClose = htmlText.indexOf('</style>', styleOpen)
+if (styleOpen === -1 || styleClose === -1) fail('index.html 中未找到内联样式块')
+const styleContentStart = htmlText.indexOf('>', styleOpen) + 1
+const styleCss = htmlText.slice(styleContentStart, styleClose)
+const trimmedCss = removeUnusedSelectors(styleCss)
+const trimmedText = htmlText.slice(0, styleContentStart) + trimmedCss + htmlText.slice(styleClose)
 const missing = UNUSED_UNI_SELECTORS.filter((s) => !hitSelectors.has(s))
 if (missing.length) {
   console.warn(`[attach-pwa] ! ${missing.length} 条规则未命中（可能版本差异）：${missing.slice(0, 5).join(' | ')}`)

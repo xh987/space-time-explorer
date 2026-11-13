@@ -10,6 +10,8 @@ import { normalizeCardReview, normalizeCardNotes, normalizeDailyPlan } from '../
 import { clampNoteText } from '../utils/cardNotes'
 import { isCardTitleUnlocked } from '../utils/cardTitle'
 import { normalizeThemeMode, applyTheme } from '../utils/theme'
+import { MAX_LEVEL, LEVEL_TITLE_OFF, getLevelTitleById, clampLevel } from '../utils/levelIdentity'
+import { getShopItem, isShopItemAvailable } from '../utils/shop'
 import {
   pickCompanionFields,
   normalizeCompanionFields,
@@ -19,6 +21,8 @@ import {
   outingCompanion as outingCompanionState,
   buyOutfit as buyOutfitState,
   buyCharacter as buyCharacterState,
+  wearLayer as wearLayerState,
+  buyLayer as buyLayerState,
   unlockKnowledgeCards as unlockKnowledgeCardsState,
   settleCardSetRewards as settleCardSetRewardsState,
   gainCompanionExp as gainCompanionExpState,
@@ -72,6 +76,11 @@ export const useUserStore = defineStore('user', {
       activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
       // 收藏称号佩戴槽：最多 1 个，空串表示未佩戴（回落到星数称号）
       activeCardTitle: typeof saved.activeCardTitle === 'string' ? saved.activeCardTitle : '',
+      // 等级称号选择：空串 = 自动取最高档；'off' = 不显示等级称号；其余为称号 id
+      activeLevelTitle: typeof saved.activeLevelTitle === 'string' ? saved.activeLevelTitle : '',
+      // 典藏商店：已购外观与当前主题皮肤（只影响展示）
+      ownedShopItems: Array.isArray(saved.ownedShopItems) ? saved.ownedShopItems.filter((v) => typeof v === 'string') : [],
+      activeThemeSkin: typeof saved.activeThemeSkin === 'string' ? saved.activeThemeSkin : '',
 
       // 学习伙伴：7 个字段，老存档由 layerMerge 默认值兜底
       ...pickCompanionFields(saved),
@@ -124,12 +133,12 @@ export const useUserStore = defineStore('user', {
       return { leveledUp: false }
     },
 
-    // 根据经验值计算等级
+    // 根据经验值计算等级（递增曲线：每级所需经验递增50；封顶 MAX_LEVEL，满级后不再增长）
     levelForExp(exp) {
       let level = 1
       let needed = 100
-      let remaining = exp
-      while (remaining >= needed) {
+      let remaining = Math.max(0, Number(exp) || 0)
+      while (remaining >= needed && level < MAX_LEVEL) {
         remaining -= needed
         level++
         needed += 50
@@ -148,9 +157,54 @@ export const useUserStore = defineStore('user', {
       return total
     },
 
-    // 获取下一级所需经验
+    // 获取下一级所需经验：满级返回 0，界面据此显示「已满级」而不是溢出进度
     expNeededForNextLevel(level) {
+      if (clampLevel(level) >= MAX_LEVEL) return 0
       return 100 + (level - 1) * 50
+    },
+
+    // 典藏商店：只卖外观，买前校验上架状态与余额
+    hasShopItem(itemId) {
+      return this.ownedShopItems.includes(itemId)
+    },
+
+    buyShopItem(itemId) {
+      const item = getShopItem(itemId)
+      if (!item) return { ok: false, reason: 'missing' }
+      if (!isShopItemAvailable(item)) return { ok: false, reason: 'not-listed' }
+      if (this.hasShopItem(itemId)) return { ok: false, reason: 'owned' }
+      if (this.coins < item.price) return { ok: false, reason: 'poor' }
+      this.coins -= item.price
+      this.ownedShopItems.push(itemId)
+      // 主题买到即生效，其余外观按所属科目/功能自动生效
+      if (item.kind === 'theme') this.activeThemeSkin = itemId
+      this.saveToStorage()
+      return { ok: true }
+    },
+
+    setThemeSkin(itemId) {
+      if (!itemId) {
+        this.activeThemeSkin = ''
+        this.saveToStorage()
+        return true
+      }
+      const item = getShopItem(itemId)
+      if (!item || item.kind !== 'theme' || !this.hasShopItem(itemId)) return false
+      this.activeThemeSkin = itemId
+      this.saveToStorage()
+      return true
+    },
+
+    // 等级称号选择：只允许已解锁档位或 'off'，其余按自动处理
+    setLevelTitle(titleId) {
+      const id = typeof titleId === 'string' ? titleId : ''
+      if (id && id !== LEVEL_TITLE_OFF) {
+        const item = getLevelTitleById(id)
+        if (!item || item.level > this.level) return false
+      }
+      this.activeLevelTitle = id
+      this.saveToStorage()
+      return true
     },
 
     // 添加金币
@@ -322,6 +376,17 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
+    // 分层装扮：已购只切换，未购直购并穿上；不新增同步层
+    wearPartnerLayer(slot, id) {
+      const res = this._companionTx((payload) => wearLayerState(payload, slot, id))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    buyPartnerLayer(slot, id) {
+      const res = this._companionTx((payload) => buyLayerState(payload, slot, id))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
     // 答题解锁知识卡：只追加未拥有的卡，不扣金币
     unlockKnowledgeCards(cardIds) {
       const res = this._companionTx((payload) => unlockKnowledgeCardsState(payload, cardIds))
@@ -432,6 +497,9 @@ export const useUserStore = defineStore('user', {
         ownedBadges: this.ownedBadges.slice(),
         activeBadge: this.activeBadge,
         activeCardTitle: this.activeCardTitle,
+        activeLevelTitle: this.activeLevelTitle,
+        ownedShopItems: [...this.ownedShopItems],
+        activeThemeSkin: this.activeThemeSkin,
         companionMood: this.companionMood,
         companionLevel: this.companionLevel,
         companionExp: this.companionExp,
@@ -466,6 +534,9 @@ export const useUserStore = defineStore('user', {
         ownedBadges: Array.isArray(saved.ownedBadges) ? saved.ownedBadges.filter((v) => typeof v === 'string') : [],
         activeBadge: typeof saved.activeBadge === 'string' ? saved.activeBadge : '',
         activeCardTitle: typeof saved.activeCardTitle === 'string' ? saved.activeCardTitle : '',
+        activeLevelTitle: typeof saved.activeLevelTitle === 'string' ? saved.activeLevelTitle : '',
+        ownedShopItems: Array.isArray(saved.ownedShopItems) ? saved.ownedShopItems.filter((v) => typeof v === 'string') : [],
+        activeThemeSkin: typeof saved.activeThemeSkin === 'string' ? saved.activeThemeSkin : '',
         ...pickCompanionFields(saved),
         cardReview: normalizeCardReview(saved.cardReview),
         cardNotes: normalizeCardNotes(saved.cardNotes),
@@ -498,6 +569,9 @@ export const useUserStore = defineStore('user', {
       this.ownedBadges = []
       this.activeBadge = ''
       this.activeCardTitle = ''
+      this.activeLevelTitle = ''
+      this.ownedShopItems = []
+      this.activeThemeSkin = ''
       this.cardNotes = {}
       this.dailyPlan = normalizeDailyPlan(null)
       this.saveToStorage()

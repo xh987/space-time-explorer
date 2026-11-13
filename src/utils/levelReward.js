@@ -3,13 +3,15 @@
  *
  * 已通关关卡再次进入（含速通、挑战关）统一按以下四类用途执行：
  * - 金币：首次通关或星级提升发全额，其余重打按 20%
- * - 经验：照给全额（1.0）
+ * - 经验：首次通关或星级提升 100%，同一关第 2 次 50%，第 3 次及以后 30%（见 expReward.js）
  * - 周常：不计入（答题记录 firstClear=false）
  * - 总答题数 / 正确率：照常累计
  *
  * 结算页（result.vue）与游戏 store（stores/index.js）都从这里取规则，
  * 不再各自维护一套判断。
  */
+import { CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from './expReward'
+
 export const REPLAY_COIN_RATE = 0.2
 export const REPLAY_EXP_RATE = 1
 export const REPLAY_WEEKLY_ELIGIBLE = false
@@ -61,9 +63,10 @@ export function getAnswerRecordPolicy(isReplay) {
  * @param {string} mode level | speed | challenge | daily | wrong | random
  * @param {Object} info store.lastLevelReward / store.lastChallengeReward
  * @param {string} levelId 本次进入的关卡 id（可带 -speed）
+ * @param {number} expRate 重打折扣：由 expReward.resolveRepeatExpRate 算好传入，默认 1
  * @returns {{ isReplay: boolean, coinRate: number, expRate: number, weeklyEligible: boolean, statsEligible: boolean }}
  */
-export function getSettlementPolicy(mode, info, levelId) {
+export function getSettlementPolicy(mode, info, levelId, expRate = REPLAY_EXP_RATE) {
   // 错题重练：金币与重打同口径（20%），经验全额
   if (mode === 'wrong') return { ...WRONG_RETRY_POLICY }
   if (mode === 'daily' || mode === 'random') return { ...FULL_POLICY }
@@ -76,7 +79,7 @@ export function getSettlementPolicy(mode, info, levelId) {
       weeklyEligible: false,
       statsEligible: false,
       coinRate: isReplay ? REPLAY_COIN_RATE : 1,
-      expRate: REPLAY_EXP_RATE
+      expRate: Number(expRate) || 0
     }
   }
 
@@ -85,7 +88,7 @@ export function getSettlementPolicy(mode, info, levelId) {
   return {
     ...getAnswerRecordPolicy(isReplay),
     coinRate: isReplay ? REPLAY_COIN_RATE : 1,
-    expRate: REPLAY_EXP_RATE
+    expRate: Number(expRate) || 0
   }
 }
 
@@ -98,12 +101,14 @@ export const DAILY_PER_CORRECT_COINS = 2
 /**
  * 中途退出时按「已答题目」计算的累计应得奖励。
  * 与结算页同公式：关卡/速通/随机/错题重练 = 10 + 10×答对经验、5 + 5×答对金币；
- * 每日一题按逐题口径折算。关卡类金币先按重打 20% 发，通关结算时补齐差额。
- * @param {string} mode level | speed | challenge | daily | wrong | random
+ * 错因出口练习按单题计价（5 经验/题 + 5 经验/答对）；每日一题按逐题口径折算。
+ * 关卡类金币先按重打 20% 发，通关结算时补齐差额；经验重打折扣由 expRate 传入。
+ * @param {string} mode level | speed | challenge | daily | wrong | random | cause
  * @param {number} answered 本局已答题数（含续答前已答）
  * @param {number} correct 本局已答对题数
+ * @param {number} expRate 重打经验折扣，默认 1（首通）
  */
-export function calcMidwayReward(mode, answered, correct) {
+export function calcMidwayReward(mode, answered, correct, expRate = 1) {
   const total = Math.max(0, Number(answered) || 0)
   // 答对数不得超过已答题数：续答/快照异常时也不让正确数抬高奖励
   const right = Math.min(Math.max(0, Number(correct) || 0), total)
@@ -115,9 +120,16 @@ export function calcMidwayReward(mode, answered, correct) {
       coins: total * DAILY_PER_QUESTION_COINS + right * DAILY_PER_CORRECT_COINS
     }
   }
+  if (mode === 'cause') {
+    return {
+      exp: total * CAUSE_EXP_PER_QUESTION + right * CAUSE_EXP_PER_CORRECT,
+      coins: Math.round((5 + right * 5) * REPLAY_COIN_RATE)
+    }
+  }
   const coinRate = (mode === 'level' || mode === 'speed' || mode === 'wrong') ? REPLAY_COIN_RATE : 1
+  const rate = Math.max(0, Number(expRate) || 0)
   return {
-    exp: 10 + right * 10,
+    exp: Math.round((10 + right * 10) * rate),
     coins: Math.round((5 + right * 5) * coinRate)
   }
 }

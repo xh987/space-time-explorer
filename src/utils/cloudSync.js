@@ -675,27 +675,109 @@ function scanLocalLayers(account) {
   return result
 }
 
+// ==================== 同步通道（RPC 优先，直连回退） ====================
+
+const VAULT_READ_RPC = 'sync_vault_read'
+const VAULT_WRITE_RPC = 'sync_vault_upsert'
+
+function errorCodeOf(error) {
+  return error && error.code ? String(error.code) : ''
+}
+
+// 停用/不存在账号：服务端返回 42501，SDK 可能包成 DATABASE_42501
+function isAccountDisabledError(error) {
+  if (!error) return false
+  const code = errorCodeOf(error)
+  if (code === '42501' || code === 'DATABASE_42501') return true
+  return /account disabled or unknown/i.test(String(error.message || ''))
+}
+
+// RPC 通道不可用（B 阶段未部署 / 旧产物）：仅这类错误回退直连，权限错误不回退
+function isRpcUnavailableError(error) {
+  if (!error || isAccountDisabledError(error)) return false
+  const code = errorCodeOf(error)
+  if (code === 'PGRST202' || code === 'DATABASE_PGRST202') return true
+  if (code === '42883' || code === 'DATABASE_42883') return true
+  if (code === '404' || code === 'DATABASE_404') return true
+  return /PGRST202|Could not find the function|function .* does not exist/i.test(String(error.message || ''))
+}
+
+async function callVaultRpc(name, params) {
+  if (!cloud || typeof cloud.database.rpc !== 'function') {
+    return { error: { code: 'PGRST202', message: 'rpc unavailable' } }
+  }
+  try {
+    const res = await cloud.database.rpc(name, params)
+    return res || { error: { code: 'PGRST202', message: 'empty rpc response' } }
+  } catch (e) {
+    return { error: e }
+  }
+}
+
+function rpcRows(data) {
+  if (Array.isArray(data)) return data
+  if (data && typeof data === 'object') return [data]
+  return []
+}
+
+// 识别停用后走既有挂起/踢人路径：答题中挂起，离开后登出，不进入普通失败重试
+function handleAccountDisabled(error) {
+  if (!isAccountDisabledError(error)) return false
+  const s = getSession()
+  if (!s) return true
+  if (isAnsweringRoute()) {
+    pendingAccountKick = { account: s.account, state: 'inactive' }
+    schedulePendingKickCheck()
+  } else {
+    performAccountKick(s.account, 'inactive')
+  }
+  return true
+}
+
+async function readVaultRowDirect(s, layer) {
+  const { data, error } = await cloud.database
+    .from(TABLE)
+    .select('cipher,iv,updated_at')
+    .eq('vault_key', s.vaultKey)
+    .eq('layer', layer)
+    .maybeSingle()
+  if (error) {
+    handleAccountDisabled(error)
+    return { error }
+  }
+  return { data: data || null }
+}
+
+// 读一层：RPC 返回 o_cipher/o_iv/o_updated_at，映射回表字段名
+async function readVaultRow(s, layer) {
+  const rpc = await callVaultRpc(VAULT_READ_RPC, { p_vault_key: s.vaultKey, p_layer: layer })
+  if (!rpc.error) {
+    const row = rpcRows(rpc.data)[0]
+    if (!row) return { data: null }
+    return { data: { cipher: row.o_cipher, iv: row.o_iv, updated_at: row.o_updated_at } }
+  }
+  if (handleAccountDisabled(rpc.error)) return { error: rpc.error }
+  if (!isRpcUnavailableError(rpc.error)) return { error: rpc.error }
+  // B 阶段未部署/旧产物：静默回退直连
+  return readVaultRowDirect(s, layer)
+}
+
 async function inspectCloudLayers(layers) {
   const s = getSession()
   const result = {}
   if (!s || !cloud || !layers.length) return result
   for (const layer of layers) {
-    const { data, error } = await cloud.database
-      .from(TABLE)
-      .select('cipher,iv')
-      .eq('vault_key', s.vaultKey)
-      .eq('layer', layer)
-      .maybeSingle()
-    if (error) {
+    const read = await readVaultRow(s, layer)
+    if (read.error) {
       result[layer] = 'unknown'
       continue
     }
-    if (!data) {
+    if (!read.data) {
       result[layer] = 'missing'
       continue
     }
     try {
-      const payload = await decryptPayload(data.cipher, data.iv)
+      const payload = await decryptPayload(read.data.cipher, read.data.iv)
       result[layer] = payload && Object.keys(payload).length ? 'present' : 'empty'
     } catch (e) {
       // 解不开就不自动推送，交给 syncLayer 报错
@@ -808,13 +890,18 @@ function migrateLocalExtras() {
   if (!readExtraValue(EXTRA_BINDINGS[3])) writeExtraValue(EXTRA_BINDINGS[3], defaultExtra('lastVolume'))
 }
 
-// 会话恢复后的账号状态校验：冷启动最多一次，不 await（首屏不等网络）。
-// 缓存窗口：active 12h；unknown（超时/断网/空响应）10 分钟退避，避免每次冷启动都重查。
-// 切后台回前台不触发（只有 initCloudSync 调它）。
+// 会话恢复后的账号状态校验：每次冷启动必查一次，切回前台按最小间隔补查。
+// 只有「查询失败」才退避：unknown（超时/断网/空响应）10 分钟内不再重查；
+// 成功结果不落盘，避免上一次的 active 压住下一次冷启动。
 const ACCOUNT_CHECK_KEY = 'ste_account_check_v1'
-const ACCOUNT_CHECK_ACTIVE_MS = 12 * 60 * 60 * 1000
 const ACCOUNT_CHECK_UNKNOWN_MS = 10 * 60 * 1000
-let accountCheckSettled = false
+// 前后台频繁切换时的最小复查间隔（只约束前台触发，不影响冷启动）
+const ACCOUNT_CHECK_FOREGROUND_MS = 60 * 1000
+// 答题页挂起踢人后的轮询间隔，离开答题页即执行
+const ACCOUNT_KICK_POLL_MS = 5000
+let lastAccountCheckAt = 0
+let pendingAccountKick = null
+let pendingKickTimer = null
 
 function readAccountCheck() {
   try {
@@ -833,18 +920,41 @@ function writeAccountCheck(account, state) {
   } catch (e) { /* 缓存写不进去只影响下次多查一次 */ }
 }
 
+function clearAccountCheck() {
+  try {
+    storage.removeItem(ACCOUNT_CHECK_KEY)
+  } catch (e) { /* 忽略 */ }
+}
+
+// 当前是否停在答题页（关卡 / 冲刺）：停用不在本局中途打断，离开后再登出
+function isAnsweringRoute() {
+  try {
+    const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
+    const current = pages && pages.length ? pages[pages.length - 1] : null
+    const route = (current && (current.route || (current.$page && current.$page.fullPath))) || ''
+    return /packageQuiz\/(game|sprint)\//.test(route)
+  } catch (e) {
+    return false
+  }
+}
+
 /**
  * 停用/不存在才踢人；超时、断网、空响应、字段缺失、非 JSON 一律保持登录态。
  * 踢人只清会话（signOut），本地学习数据不删不归档。
+ * 查询失败按 unknown 退避；成功结果不缓存，保证下次冷启动一定重查。
  */
-async function ensureAccountActive(account) {
-  if (accountCheckSettled || !account) return
-  accountCheckSettled = true
+async function ensureAccountActive(account, options = {}) {
+  if (!account) return
+  const now = Date.now()
+  if (options.source === 'foreground' && now - lastAccountCheckAt < ACCOUNT_CHECK_FOREGROUND_MS) return
   const cached = readAccountCheck()
-  if (cached && cached.account === account) {
-    const windowMs = cached.state === 'unknown' ? ACCOUNT_CHECK_UNKNOWN_MS : ACCOUNT_CHECK_ACTIVE_MS
-    if (Date.now() - cached.at < windowMs) return
-  }
+  if (
+    cached &&
+    cached.account === account &&
+    cached.state === 'unknown' &&
+    now - cached.at < ACCOUNT_CHECK_UNKNOWN_MS
+  ) return
+  lastAccountCheckAt = now
   let result
   try {
     result = await fetchAccountState(account)
@@ -853,7 +963,7 @@ async function ensureAccountActive(account) {
   }
   if (!result) return
   if (result.state === 'active') {
-    writeAccountCheck(account, 'active')
+    clearAccountCheck()
     return
   }
   if (result.state !== 'inactive' && result.state !== 'missing') {
@@ -861,19 +971,55 @@ async function ensureAccountActive(account) {
     writeAccountCheck(account, 'unknown')
     return
   }
+  clearAccountCheck()
+  const session = getSession()
+  if (!isLoggedIn() || !session || session.account !== account) return
+  if (isAnsweringRoute()) {
+    pendingAccountKick = { account, state: result.state }
+    schedulePendingKickCheck()
+    return
+  }
+  await performAccountKick(account, result.state)
+}
+
+async function performAccountKick(account, state) {
   const session = getSession()
   if (!isLoggedIn() || !session || session.account !== account) return
   await signOut()
   try {
     uni.showModal({
-      title: result.state === 'inactive' ? '账号已停用' : '账号不存在',
-      content: result.state === 'inactive'
+      title: state === 'inactive' ? '账号已停用' : '账号不存在',
+      content: state === 'inactive'
         ? '该账号已被管理员停用，本机已退出登录（这是账号状态，不是网络问题）。本机学习数据都还在，联系管理员恢复账号后重新登录即可继续。'
         : '该账号已不存在，本机已退出登录（这是账号状态，不是网络问题）。本机学习数据都还在，重新登录后即可继续。',
       showCancel: false,
       confirmText: '知道了'
     })
   } catch (e) { /* 提示失败不影响已退出登录 */ }
+}
+
+function schedulePendingKickCheck() {
+  if (pendingKickTimer || typeof setInterval === 'undefined') return
+  pendingKickTimer = setInterval(() => {
+    if (!pendingAccountKick) {
+      clearInterval(pendingKickTimer)
+      pendingKickTimer = null
+      return
+    }
+    if (isAnsweringRoute()) return
+    flushPendingAccountKick()
+    if (pendingKickTimer) {
+      clearInterval(pendingKickTimer)
+      pendingKickTimer = null
+    }
+  }, ACCOUNT_KICK_POLL_MS)
+}
+
+function flushPendingAccountKick() {
+  if (!pendingAccountKick || isAnsweringRoute()) return
+  const task = pendingAccountKick
+  pendingAccountKick = null
+  performAccountKick(task.account, task.state)
 }
 
 export async function initCloudSync() {
@@ -1010,27 +1156,23 @@ function unpackPayload(payload) {
   return { rev, data, updatedAtByServer }
 }
 
-async function fetchCloudLayer(s, layer, fields = 'cipher,iv,updated_at') {
-  const { data, error } = await cloud.database
-    .from(TABLE)
-    .select(fields)
-    .eq('vault_key', s.vaultKey)
-    .eq('layer', layer)
-    .maybeSingle()
-  if (error) return { error }
-  if (!data) return { exists: false }
+async function fetchCloudLayer(s, layer) {
+  const read = await readVaultRow(s, layer)
+  if (read.error) return { error: read.error }
+  if (!read.data) return { exists: false }
+  const row = read.data
   let unpacked
   try {
-    unpacked = unpackPayload(await decryptPayload(data.cipher, data.iv))
+    unpacked = unpackPayload(await decryptPayload(row.cipher, row.iv))
   } catch (e) {
-    return { exists: true, decryptError: true, updatedAt: data.updated_at }
+    return { exists: true, decryptError: true, updatedAt: row.updated_at }
   }
   return {
     exists: true,
     rev: unpacked.rev,
     data: unpacked.data,
-    updatedAtByServer: data.updated_at,
-    updatedAt: data.updated_at
+    updatedAtByServer: row.updated_at,
+    updatedAt: row.updated_at
   }
 }
 
@@ -1041,6 +1183,19 @@ async function writeCloudLayer(s, layer, payload, rev) {
   } catch (e) {
     return { ok: false, error: '本地数据加密失败，请重新登录后重试' }
   }
+  // updated_at 由服务端 now() 生成，不再传客户端时钟
+  const rpc = await callVaultRpc(VAULT_WRITE_RPC, {
+    p_vault_key: s.vaultKey,
+    p_layer: layer,
+    p_cipher: encrypted.cipher,
+    p_iv: encrypted.iv
+  })
+  if (!rpc.error) return { ok: true }
+  if (handleAccountDisabled(rpc.error)) {
+    return { ok: false, error: '账号已停用，已停止同步', disabled: true }
+  }
+  if (!isRpcUnavailableError(rpc.error)) return { ok: false, error: describeError(rpc.error) }
+  // B 阶段未部署/旧产物：静默回退直连，且只写一次
   const { error } = await cloud.database
     .from(TABLE)
     .upsert(
@@ -1053,7 +1208,10 @@ async function writeCloudLayer(s, layer, payload, rev) {
       },
       { onConflict: 'vault_key,layer' }
     )
-  if (error) return { ok: false, error: describeError(error) }
+  if (error) {
+    handleAccountDisabled(error)
+    return { ok: false, error: describeError(error) }
+  }
   return { ok: true }
 }
 
@@ -1435,6 +1593,9 @@ function bindLifecycle() {
 
 function foregroundSync() {
   if (!isLoggedIn() || !cloud) return
+  // 切回前台补一次账号状态检查（受 60s 最小间隔与失败退避约束，不阻塞同步）
+  const session = getSession()
+  if (session) ensureAccountActive(session.account, { source: 'foreground' })
   const now = Date.now()
   // 前后台快速切换时避免重复全量拉取
   if (now - lastForegroundAt < FOREGROUND_MIN_INTERVAL_MS) return
@@ -1445,6 +1606,8 @@ function foregroundSync() {
 function startPolling() {
   if (pollTimer || typeof setInterval === 'undefined') return
   pollTimer = setInterval(() => {
+    // 答题页挂起的停用踢人：离开答题页后由这条兜底路径执行
+    flushPendingAccountKick()
     // 兜底轮询只看本地待同步队列：有变化才推，无变化 0 请求
     if (!isLoggedIn() || syncState.pending.length === 0) return
     pushPending().catch(() => {})
@@ -1633,7 +1796,7 @@ export async function overwriteStudyDate(dateKey) {
 
 function describeError(error) {
   if (!error) return null
-  if (error.code === '42501') return '没有权限访问云端数据，请联系管理员'
+  if (isAccountDisabledError(error)) return '账号已停用或没有权限访问云端数据，请联系管理员'
   if (error.code === '42P01') return '云端数据表不存在，请联系应用管理员'
   const msg = error.message || '同步失败'
   if (/network|fetch|Failed/i.test(msg)) return '网络异常，稍后自动重试'

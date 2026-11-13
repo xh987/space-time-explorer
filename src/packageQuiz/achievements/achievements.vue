@@ -40,6 +40,37 @@
     </scroll-view>
 
     <template v-if="activeSeries === 'overview'">
+      <view class="panel">
+        <view class="panel-head">
+          <text class="panel-title">最近可拿</text>
+          <text class="panel-sub">跨系列 · 离达成最近</text>
+        </view>
+        <view v-if="recentItems.length === 0" class="panel-empty">
+          目前没有进行中的成就，去下面系列挑一档开始
+        </view>
+        <view v-else class="focus-list">
+          <view
+            v-for="item in recentItems"
+            :key="item.id"
+            class="focus-item"
+            @tap="selectSeries(item.series)"
+          >
+            <text class="focus-icon">{{ item.icon }}</text>
+            <view class="focus-body">
+              <view class="focus-top">
+                <text class="focus-name">{{ item.name }}</text>
+                <text class="focus-series">{{ item.seriesName }}</text>
+                <text class="focus-pct">{{ item.percent }}%</text>
+              </view>
+              <view class="track">
+                <view class="fill" :style="{ width: item.percent + '%', background: item.rarityColor }"></view>
+              </view>
+              <text class="focus-detail">{{ item.detail || (item.current + '/' + item.target) }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
       <view class="overview-head">
         <text class="overview-title">系列总览</text>
         <text class="overview-sub">共 {{ seriesStats.length }} 个系列 · 点卡片查看该系列全部成就</text>
@@ -63,6 +94,37 @@
           <text v-else class="series-next">全部点亮</text>
           <view class="track">
             <view class="fill" :style="{ width: s.percent + '%' }"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="panel">
+        <view class="panel-head">
+          <text class="panel-title">长期目标</text>
+          <text class="panel-sub">每系列最高一档 · 点击进入系列</text>
+        </view>
+        <view v-if="longTermItems.length === 0" class="panel-empty">
+          全部系列的最高一档都已点亮
+        </view>
+        <view v-else class="focus-list">
+          <view
+            v-for="item in longTermItems"
+            :key="item.id"
+            class="focus-item"
+            @tap="selectSeries(item.series)"
+          >
+            <text class="focus-icon">{{ item.icon }}</text>
+            <view class="focus-body">
+              <view class="focus-top">
+                <text class="focus-name">{{ item.name }}</text>
+                <text class="focus-series">{{ item.seriesName }}</text>
+                <text class="focus-pct">{{ item.percent }}%</text>
+              </view>
+              <view class="track">
+                <view class="fill" :style="{ width: item.percent + '%', background: item.rarityColor }"></view>
+              </view>
+              <text class="focus-detail">{{ item.detail || (item.current + '/' + item.target) }}</text>
+            </view>
           </view>
         </view>
       </view>
@@ -94,34 +156,57 @@
         </view>
       </view>
 
+      <text class="filter-caption">稀有度</text>
+      <view class="filters rarity-filters">
+        <view
+          v-for="f in rarityFilters"
+          :key="f.key"
+          class="filter"
+          :class="{ active: rarityFilter === f.key }"
+          @tap="rarityFilter = f.key"
+        >
+          <text class="filter-label">{{ f.label }}</text>
+          <text class="filter-count">{{ f.count }}</text>
+        </view>
+      </view>
+
       <view v-if="seriesItems.length === 0" class="grid-empty">
         <EmptyState compact :title="emptyCopy.title" :desc="emptyCopy.desc" />
       </view>
 
-      <view v-else class="grid">
-        <view
-          v-for="item in seriesItems"
-          :key="item.id"
-          class="tile"
-          :class="{ locked: !item.unlocked }"
-        >
-          <view class="badge" :style="{ background: item.unlocked ? item.rarityBg : 'var(--c-surface-3)', borderColor: item.unlocked ? item.rarityColor : 'var(--c-line)' }">
-            <text class="badge-icon" :style="{ opacity: item.unlocked ? 1 : 0.35 }">{{ item.icon }}</text>
-            <text v-if="!item.unlocked" class="lock">🔒</text>
+      <view v-else>
+        <view v-for="group in displayGroups" :key="group.id" class="group-block">
+          <view v-if="group.showHead" class="group-head">
+            <text class="group-icon">{{ group.icon }}</text>
+            <text class="group-name">{{ group.name }}</text>
+            <text class="group-count">{{ group.unlocked }}/{{ group.total }}</text>
           </view>
-          <text class="name">{{ item.name }}</text>
-          <text class="tag" :style="{ color: item.rarityColor, background: item.rarityBg }">{{ item.rarityName }}</text>
-          <text class="desc">{{ item.description }}</text>
-          <text v-if="item.detail" class="detail">{{ item.detail }}</text>
-          <view class="track">
+          <view class="grid">
             <view
-              class="fill"
-              :style="{ width: item.percent + '%', background: item.unlocked ? '#5A67D8' : item.rarityColor }"
-            ></view>
-          </view>
-          <view class="foot">
-            <text class="num">{{ item.current }}/{{ item.target }}</text>
-            <text class="state" :class="{ done: item.unlocked }">{{ item.stateText }}</text>
+              v-for="item in group.items"
+              :key="item.id"
+              class="tile"
+              :class="{ locked: !item.unlocked }"
+            >
+              <view class="badge" :style="{ background: item.unlocked ? item.rarityBg : 'var(--c-surface-3)', borderColor: item.unlocked ? item.rarityColor : 'var(--c-line)' }">
+                <text class="badge-icon" :style="{ opacity: item.unlocked ? 1 : 0.35 }">{{ item.icon }}</text>
+                <text v-if="!item.unlocked" class="lock">🔒</text>
+              </view>
+              <text class="name">{{ item.name }}</text>
+              <text class="tag" :style="{ color: item.rarityColor, background: item.rarityBg }">{{ item.rarityName }}</text>
+              <text class="desc">{{ item.description }}</text>
+              <text v-if="item.detail" class="detail">{{ item.detail }}</text>
+              <view class="track">
+                <view
+                  class="fill"
+                  :style="{ width: item.percent + '%', background: item.unlocked ? '#5A67D8' : item.rarityColor }"
+                ></view>
+              </view>
+              <view class="foot">
+                <text class="num">{{ item.current }}/{{ item.target }}</text>
+                <text class="state" :class="{ done: item.unlocked }">{{ item.stateText }}</text>
+              </view>
+            </view>
           </view>
         </view>
       </view>
@@ -143,13 +228,17 @@ import {
   rarityConfig,
   checkAchievements
 } from '../../utils/achievements'
+import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
 import AchievementUnlock from '../../components/AchievementUnlock.vue'
 import EmptyState from '../../components/EmptyState.vue'
+
+const RARITY_KEYS = ['common', 'rare', 'epic', 'legendary']
 
 const store = useGameStore()
 const stats = ref(calculateStats(store))
 const activeSeries = ref('overview')
 const statusFilter = ref('all')
+const rarityFilter = ref('all')
 const achievementQueue = ref([])
 
 onShow(() => {
@@ -174,6 +263,7 @@ const goWeekly = () => {
 const selectSeries = (key) => {
   activeSeries.value = key
   statusFilter.value = 'all'
+  rarityFilter.value = 'all'
 }
 
 const list = computed(() => achievements.map(item => {
@@ -194,6 +284,7 @@ const list = computed(() => achievements.map(item => {
     detail: unlocked ? '' : progress.detail,
     percent,
     stateText: unlocked ? '已获得' : (percent >= 100 ? '可解锁' : (percent > 0 ? '进行中' : '未获得')),
+    rarityKey: item.rarity,
     rarityName: rarity.name,
     rarityColor: rarity.color,
     rarityBg: rarity.bg
@@ -228,12 +319,19 @@ const activeSeriesInfo = computed(() => {
   return seriesStats.value.find(s => s.key === activeSeries.value) || seriesStats.value[0]
 })
 
-const seriesItems = computed(() => {
+// 先按状态筛，再按稀有度筛；两行筛选相互独立
+const filteredByStatus = computed(() => {
   if (!activeSeriesInfo.value) return []
   const items = list.value.filter(item => item.series === activeSeriesInfo.value.key)
   if (statusFilter.value === 'unlocked') return items.filter(item => item.unlocked)
   if (statusFilter.value === 'locked') return items.filter(item => !item.unlocked)
   return items
+})
+
+const seriesItems = computed(() => {
+  const items = filteredByStatus.value
+  if (rarityFilter.value === 'all') return items
+  return items.filter(item => item.rarityKey === rarityFilter.value)
 })
 
 const statusFilters = computed(() => {
@@ -246,8 +344,71 @@ const statusFilters = computed(() => {
   ]
 })
 
+const rarityFilters = computed(() => {
+  const items = filteredByStatus.value
+  return [
+    { key: 'all', label: '全部', count: items.length },
+    ...RARITY_KEYS.map((key) => ({
+      key,
+      label: (rarityConfig[key] || {}).name || key,
+      count: items.filter(item => item.rarityKey === key).length
+    }))
+  ]
+})
+
+// 最近可拿：跨系列，只取已启动且未解锁的，按完成度排序取 5 条
+const recentItems = computed(() => list.value
+  .filter(item => !item.unlocked && item.percent > 0)
+  .sort((a, b) => b.percent - a.percent || a.target - b.target)
+  .slice(0, 5))
+
+// 长期目标：每个系列取目标最大的一档，固定入口，避免高档成就无处可看
+const longTermItems = computed(() => {
+  const highestBySeries = {}
+  list.value.forEach((item) => {
+    const prev = highestBySeries[item.series]
+    if (!prev || item.target > prev.target) highestBySeries[item.series] = item
+  })
+  return Object.keys(highestBySeries)
+    .map(key => highestBySeries[key])
+    .filter(item => !item.unlocked)
+    .sort((a, b) => b.percent - a.percent || b.target - a.target)
+    .slice(0, 6)
+})
+
+// 25 册按 5 个学科分组展示；其他系列保持单组平铺
+const displayGroups = computed(() => {
+  if (activeSeries.value === 'volume') {
+    const bySubject = {}
+    seriesItems.value.forEach((item) => {
+      const subjectId = item.id.split('_')[1]
+      if (!bySubject[subjectId]) bySubject[subjectId] = []
+      bySubject[subjectId].push(item)
+    })
+    return ATLAS_SUBJECTS
+      .filter(subject => bySubject[subject.id] && bySubject[subject.id].length)
+      .map((subject) => {
+        const items = bySubject[subject.id]
+        return {
+          id: subject.id,
+          name: subject.name,
+          icon: subject.icon,
+          items,
+          unlocked: items.filter(item => item.unlocked).length,
+          total: items.length,
+          showHead: true
+        }
+      })
+  }
+  return [{ id: 'all', name: '', icon: '', items: seriesItems.value, showHead: false }]
+})
+
 // 空态文案跟随当前筛选，避免筛选结果为 0 时整屏白块
 const emptyCopy = computed(() => {
+  if (rarityFilter.value !== 'all') {
+    const name = (rarityConfig[rarityFilter.value] || {}).name || ''
+    return { title: `本系列暂无${name}成就`, desc: '切换稀有度或状态再看看' }
+  }
   if (statusFilter.value === 'unlocked') return { title: '本系列还没有已获得的成就', desc: '完成目标即可点亮' }
   if (statusFilter.value === 'locked') return { title: '本系列成就已全部点亮', desc: '去看看其他系列吧' }
   return { title: '暂无成就数据', desc: '完成答题任务后即可查看成就' }
@@ -320,6 +481,101 @@ const emptyCopy = computed(() => {
 .weekly-entry-tip {
   font-size: 24rpx;
   color: $c-gray-500;
+}
+
+.panel {
+  margin: 20rpx 24rpx 0;
+  padding: 20rpx;
+  border-radius: $rr-card;
+  background: $c-surface;
+  box-shadow: $shadow-card;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.panel-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: $c-gray-900;
+}
+
+.panel-sub {
+  font-size: 22rpx;
+  color: $c-gray-400;
+}
+
+.panel-empty {
+  padding: 8rpx 0 4rpx;
+  font-size: 24rpx;
+  color: $c-gray-400;
+}
+
+.focus-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 14rpx 0;
+  border-top: 2rpx solid $c-line;
+}
+
+.focus-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.focus-icon {
+  margin-right: 14rpx;
+  font-size: 32rpx;
+  line-height: 1.5;
+}
+
+.focus-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.focus-top {
+  display: flex;
+  align-items: center;
+}
+
+.focus-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: $c-ink;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.focus-series {
+  flex: none;
+  margin-left: 10rpx;
+  padding: 0 8rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: $c-gray-400;
+  background: $c-surface-3;
+}
+
+.focus-pct {
+  flex: none;
+  margin-left: auto;
+  padding-left: 8rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+  color: $c-brand;
+}
+
+.focus-detail {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 22rpx;
+  color: $c-gray-400;
 }
 
 .series-rail {
@@ -538,6 +794,51 @@ const emptyCopy = computed(() => {
 .filter.active .filter-label,
 .filter.active .filter-count {
   color: $c-white;
+}
+
+.filter-caption {
+  display: block;
+  margin: 10rpx 24rpx 0;
+  font-size: 22rpx;
+  color: $c-gray-400;
+}
+
+.rarity-filters {
+  padding-top: 8rpx;
+}
+
+.group-block {
+  padding-top: 4rpx;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  margin: 12rpx 24rpx 0;
+  padding: 12rpx 16rpx;
+  border-radius: 12rpx;
+  background: $c-surface-3;
+}
+
+.group-icon {
+  margin-right: 8rpx;
+  font-size: 28rpx;
+}
+
+.group-name {
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: $c-ink;
+}
+
+.group-count {
+  font-size: 22rpx;
+  color: $c-gray-400;
+}
+
+.group-block .grid {
+  padding-top: 12rpx;
 }
 
 .grid-empty {

@@ -2,8 +2,8 @@
   "name": "时空印记",
   "appid": "__UNI__1F18DAA",
   "description": "历史、道法、地理学科的辅助学习",
-  "versionName": "1.5.16",
-  "versionCode": "1516",
+  "versionName": "1.5.17",
+  "versionCode": "1517",
   "transformPx": false,
   "mp-weixin": {
     "appid": "wxbe8abb80dde43398",
