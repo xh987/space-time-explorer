@@ -16,6 +16,9 @@ const ASSET_BASE = IS_H5 ? './static/quiz/' : '/static/quiz/'
 const MANIFEST_URL = './version.json'
 const FALLBACK_MANIFEST_URL = './static/quiz/manifest.json'
 const LOCAL_MANIFEST_KEY = 'ste_quiz_manifest_v1'
+// 上一版清单：新版分片下载失败/离线时，按旧文件名回退到仍在本机的旧册
+const PREV_MANIFEST_KEY = 'ste_quiz_prev_manifest_v1'
+const QUIZ_DATA_VERSION_KEY = 'ste_quiz_data_version'
 const LAST_VOLUME_KEY = 'ste_quiz_last_volume'
 const DEFAULT_VOLUME = { subject: 'history', volume: 'grade7a' }
 
@@ -90,18 +93,34 @@ function pickManifest(raw) {
   return raw.books && typeof raw.books === 'object' ? raw : null
 }
 
+// 远端清单：no-store + 1.5s 超时，避免 HTTP 缓存/弱网把旧清单留一整天
+function fetchManifestRemote() {
+  const run = async () => {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 1500) : null
+    try {
+      const res = await fetch(MANIFEST_URL, {
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      })
+      if (!res || !res.ok) return null
+      return pickManifest(await res.text())
+    } finally {
+      if (timer) clearTimeout(timer)
+    }
+  }
+  return run().catch(() => null)
+}
+
 async function fetchManifest() {
   try {
-    const res = await fetch(MANIFEST_URL, { cache: 'no-cache' })
-    if (res && res.ok) {
-      const hit = pickManifest(await res.text())
-      if (hit) return hit
-    }
+    const res = await fetchManifestRemote()
+    if (res) return res
   } catch (e) {
     /* 继续尝试备用清单 */
   }
   try {
-    const res = await fetch(FALLBACK_MANIFEST_URL, { cache: 'no-cache' })
+    const res = await fetch(FALLBACK_MANIFEST_URL, { cache: 'no-store' })
     if (res && res.ok) {
       const hit = pickManifest(await res.json())
       if (hit) return hit
@@ -130,6 +149,38 @@ export function getManifest() {
   return manifestLoading
 }
 
+/**
+ * 启动时静默比对远端清单版本：不一致就整代切到新清单并清空内存缓存，
+ * 后续取册会按新哈希下载；旧清单留一份供弱网/离线回退。
+ * 正在关卡/速通页答题时不切换，避免把当前局切成另一批题。
+ */
+export async function refreshQuizDataIfStale() {
+  if (!IS_H5) return { updated: false }
+  if (isDirectLevelEntry()) return { updated: false, deferred: true }
+  const remote = await fetchManifestRemote()
+  if (!remote || !remote.version) return { updated: false }
+  const local = manifest || pickManifest(readStorage(LOCAL_MANIFEST_KEY))
+  const localVersion = (local && local.version) || ''
+  if (localVersion === remote.version) {
+    writeStorage(QUIZ_DATA_VERSION_KEY, remote.version)
+    return { updated: false }
+  }
+  if (local) writeStorage(PREV_MANIFEST_KEY, local)
+  memory.clear()
+  indexMemory.clear()
+  manifest = remote
+  manifestLoading = null
+  writeStorage(LOCAL_MANIFEST_KEY, remote)
+  writeStorage(QUIZ_DATA_VERSION_KEY, remote.version)
+  return { updated: true, from: localVersion, to: remote.version }
+}
+
+// 设置/关于页显示题库数据版本，便于排查「外壳新、题库旧」
+export function getQuizDataVersion() {
+  const m = manifest || pickManifest(readStorage(LOCAL_MANIFEST_KEY))
+  return (m && m.version) || ''
+}
+
 function notifyUnavailable(err) {
   if (offlinePrompted) return
   offlinePrompted = true
@@ -144,14 +195,10 @@ function notifyUnavailable(err) {
   }
 }
 
-async function downloadBook(entry, controller) {
-  const data = await getManifest()
-  const item = data.books[entry.id]
-  if (!item || !item.f) throw new QuizAssetError('missing-asset', `清单中没有该册：${entry.id}`)
-
+async function readShard(file, controller) {
   let res
   try {
-    res = await fetch(ASSET_BASE + item.f, {
+    res = await fetch(ASSET_BASE + file, {
       cache: 'default',
       signal: controller ? controller.signal : undefined
     })
@@ -162,7 +209,6 @@ async function downloadBook(entry, controller) {
   if (!res.ok) {
     throw new QuizAssetError(res.status === 404 ? 'stale-manifest' : 'offline', `题库下载失败：HTTP ${res.status}`)
   }
-
   let arr
   try {
     arr = await res.json()
@@ -170,10 +216,39 @@ async function downloadBook(entry, controller) {
     throw new QuizAssetError('bad-data', '题库文件不是合法 JSON')
   }
   if (!Array.isArray(arr)) throw new QuizAssetError('bad-data', '题库文件结构异常')
-
-  memory.set(entry.id, arr)
-  writeStorage(LAST_VOLUME_KEY, { subject: entry.subject, volume: entry.volume })
   return arr
+}
+
+async function downloadBook(entry, controller) {
+  const data = await getManifest()
+  const item = data.books[entry.id]
+  if (!item || !item.f) throw new QuizAssetError('missing-asset', `清单中没有该册：${entry.id}`)
+
+  let primaryErr = null
+  try {
+    const arr = await readShard(item.f, controller)
+    memory.set(entry.id, arr)
+    writeStorage(LAST_VOLUME_KEY, { subject: entry.subject, volume: entry.volume })
+    return arr
+  } catch (err) {
+    if (err && err.code === 'aborted') throw err
+    primaryErr = err
+  }
+
+  // 新分片下载失败（弱网/离线/发版瞬间 404）时，回退上一版已缓存的分片，
+  // 保证旧题库仍可玩；下次启动会再静默重试新版本。
+  const prev = pickManifest(readStorage(PREV_MANIFEST_KEY))
+  const prevItem = prev && prev.books && prev.books[entry.id]
+  if (prevItem && prevItem.f && prevItem.f !== item.f) {
+    try {
+      const arr = await readShard(prevItem.f, controller)
+      memory.set(entry.id, arr)
+      return arr
+    } catch (e) {
+      /* 旧分片也不可用，抛主错误 */
+    }
+  }
+  throw primaryErr
 }
 
 /**
@@ -317,8 +392,11 @@ export function prefetchLastBook() {
     // 深链进关 / 页面已在按需取册时让位：只加载目标册，不再顺带拉上次的册
     if (isDirectLevelEntry()) return
     if (pageActivity > 0 || memory.size > 0 || inflight.size > 0 || indexInflight.size > 0) return
-    loadBookIndex(target.subject, target.volume, { silent: true })
-    prefetchBookAsset(target.subject, target.volume)
+    // 每次启动先静默对一次清单版本：发版后正常打开即切到新题库，失败不影响本次可玩
+    refreshQuizDataIfStale().finally(() => {
+      loadBookIndex(target.subject, target.volume, { silent: true })
+      prefetchBookAsset(target.subject, target.volume)
+    })
   }
   if (typeof requestIdleCallback === 'function') {
     setTimeout(() => requestIdleCallback(run, { timeout: 2000 }), 800)

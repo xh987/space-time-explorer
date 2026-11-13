@@ -14,7 +14,7 @@
  * version = index.html 的 sha256 前 12 位，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v33'
+const VERSION = 'v1.5.16'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 const SHELL_KEY = './'
 const SHELL_VERSION_KEY = './__shell_version'
@@ -23,6 +23,8 @@ const SHELL_URL = './' + SHARECODE
 const VERSION_URL = './version.json' + SHARECODE
 // 分册清单缓存键固定为站点根 version.json，页面与预取都按这个键命中
 const MANIFEST_KEY = new URL('version.json', self.registration.scope).href
+// 上一版清单：旧分册只保留这一代，既保证离线可回退，又不会无限堆积
+const PREV_MANIFEST_KEY = new URL('__prev_manifest', self.registration.scope).href
 // 只预缓存小体积资源；应用外壳由首次导航写入缓存，避免安装阶段重复下载整包 HTML。
 const PRECACHE_URLS = [
   './manifest.webmanifest' + SHARECODE,
@@ -227,6 +229,7 @@ async function syncShell(cache) {
   const remote = parseVersion(text)
   if (!remote) return { version: '', updated: false }
   // 清单同步缓存一份，离线时按册加载仍能拿到文件名
+  await rememberPreviousManifest(cache, text)
   await cache.put(MANIFEST_KEY, manifestResponse(text))
   const local = await readCachedShellVersion(cache)
   let updated = false
@@ -304,9 +307,13 @@ async function handleManifest(req) {
     return cached || new Response('{}', { status: 504, headers: { 'Content-Type': 'application/json' } })
   }
   try {
-    const res = await fetchWithTimeout(MANIFEST_KEY, 2000, { cache: 'no-store' })
+    const res = await fetchWithTimeout(MANIFEST_KEY, 1500, { cache: 'no-store' })
     if (res && res.ok) {
+      const text = await res.clone().text()
+      await rememberPreviousManifest(cache, text)
       await cache.put(MANIFEST_KEY, res.clone())
+      // 拿到新清单立刻清理两代以前的旧分片，避免旧题长期占空间
+      await pruneQuizAssets(cache, text)
       return res
     }
   } catch (e) {
@@ -331,29 +338,33 @@ function manifestResponse(text) {
   return new Response(text, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
 }
 
-// 新清单生效后删除已不再引用的旧分册（文件名带哈希，URL 变化即为过期）。
-// 先迁移再删：旧哈希文件的内容按册搬到新文件名下，已下载的册在升级后仍可离线打开；
-// 迁移失败（或找不到对应新文件）时保留旧文件，不做删除。
+// 新清单生效后删除两代以前的旧分册（文件名带哈希，URL 变化即为过期）。
+// 只保留「当前清单 + 上一版清单」引用到的分片：上一版留着供弱网/离线回退，
+// 绝不把旧内容写到新文件名下——那会让 cacheFirst 永久命中旧题。
 async function pruneQuizAssets(cache, manifestText) {
   try {
-    const data = JSON.parse(manifestText)
     const keep = new Set()
-    const books = (data && data.books) || {}
-    const entries = []
-    for (const key of Object.keys(books)) {
-      const book = books[key] || {}
-      if (book.f) keep.add(book.f)
-      // 索引文件与分册文件成对使用，两者都要保留
-      if (book.i) keep.add(book.i)
-      entries.push({ volumeId: key, file: book.f || '', index: book.i || '' })
+    const addBooks = (data) => {
+      const books = (data && data.books) || {}
+      for (const key of Object.keys(books)) {
+        const book = books[key] || {}
+        if (book.f) keep.add(book.f)
+        // 索引文件与分册文件成对使用，两者都要保留
+        if (book.i) keep.add(book.i)
+      }
+    }
+    addBooks(JSON.parse(manifestText))
+    try {
+      const prev = await cache.match(PREV_MANIFEST_KEY)
+      if (prev) addBooks(JSON.parse(await prev.text()))
+    } catch (e) {
+      /* 上一版清单缺失时只按当前清单清理 */
     }
     if (!keep.size) return
     for (const req of await cache.keys()) {
       if (req.url.indexOf('/static/quiz/') === -1) continue
       const base = req.url.split('?')[0].split('/').pop()
       if (keep.has(base)) continue
-      const migrated = await migrateQuizFile(cache, req, base, entries)
-      if (migrated === 'failed') continue
       await cache.delete(req)
     }
   } catch (e) {
@@ -361,24 +372,16 @@ async function pruneQuizAssets(cache, manifestText) {
   }
 }
 
-// 把旧哈希分册/索引的内容写到同册的新文件名下。
-// 返回 migrated（已迁移/目标已存在）、unknown（清单里没有这一册，可删）、failed（迁移失败，保留旧文件）
-async function migrateQuizFile(cache, req, base, entries) {
-  const isIndex = /\.index\.json$/.test(base)
-  const target = entries.find((item) => {
-    const newName = isIndex ? item.index : item.file
-    return newName && newName !== base && base.indexOf(item.volumeId + '.') === 0
-  })
-  if (!target) return 'unknown'
-  const targetUrl = new URL(isIndex ? target.index : target.file, req.url).href
+// 清单换代前把上一份落盘：离线时页面仍可按旧文件名取到已缓存分片
+async function rememberPreviousManifest(cache, nextText) {
   try {
-    if (await cache.match(targetUrl)) return 'migrated'
-    const hit = await cache.match(req)
-    if (!hit) return 'failed'
-    await cache.put(targetUrl, hit.clone())
-    return 'migrated'
+    const prev = await cache.match(MANIFEST_KEY)
+    if (!prev) return
+    const prevText = await prev.text()
+    if (!prevText || prevText === nextText) return
+    await cache.put(PREV_MANIFEST_KEY, manifestResponse(prevText))
   } catch (e) {
-    return 'failed'
+    /* 记不住上一版不影响本次更新 */
   }
 }
 

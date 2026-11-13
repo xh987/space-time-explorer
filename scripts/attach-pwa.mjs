@@ -315,7 +315,14 @@ if (!existsSync(quizManifestPath)) {
 }
 const quizManifest = JSON.parse(readFileSync(quizManifestPath, 'utf8'))
 const swText = readFileSync(join(SRC_PWA, 'sw.js'), 'utf8')
-const swVersion = (/const VERSION\s*=\s*'([^']+)'/.exec(swText) || [])[1] || 'unknown'
+const declaredSwVersion = (/const VERSION\s*=\s*'([^']+)'/.exec(swText) || [])[1] || 'unknown'
+// 缓存名随构建轮转：包版本 + 外壳哈希，发一次版换一个缓存名，
+// activate 才会走「旧缓存名 → 删除」，不再靠人手工改 v33。
+const pkgVersion = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version
+const swVersion = `v${pkgVersion}-${buildVersion.slice(0, 8)}`
+const finalSwText = swText.replace(/const VERSION\s*=\s*'[^']+'/, `const VERSION = '${swVersion}'`)
+writeFileSync(join(DIST, 'sw.js'), finalSwText, 'utf8')
+console.log(`[attach-pwa] ✓ sw.js 缓存名 ${declaredSwVersion} → ${swVersion}`)
 writeFileSync(
   join(DIST, 'version.json'),
   JSON.stringify({

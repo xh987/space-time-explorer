@@ -300,6 +300,10 @@
         <text class="about-value" @tap="handleVersionTap">v{{ appVersion }}</text>
       </view>
       <view class="about-row">
+        <text class="about-label">题库</text>
+        <text class="about-value">{{ quizVersion || '待同步' }}</text>
+      </view>
+      <view class="about-row">
         <text class="about-label">内容</text>
         <text class="about-value">知识卡 {{ ATLAS_TOTAL }} 张 · {{ getCardPackGroups().length }} 册</text>
       </view>
@@ -1077,6 +1081,15 @@ const ownedCharacterCount = computed(() => companionCharacters.value.filter((i) 
 
 // 版本号由 vite define 注入（只含 version 字符串），发版只改三处，这里不手工维护
 const appVersion = __APP_VERSION__
+// 题库数据版本：直接读运行时清单缓存，排查「外壳新、题库旧」时一眼可见
+const quizVersion = ref('')
+try {
+  const raw = uni.getStorageSync('ste_quiz_manifest_v1')
+  const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+  if (parsed && parsed.version) quizVersion.value = String(parsed.version)
+} catch (e) {
+  /* 首次启动还没落清单时显示待同步 */
+}
 
 // 调试日期入口：版本号 1.5 秒内连点 7 次切换，普通用户路径不出现
 let versionTapCount = 0
