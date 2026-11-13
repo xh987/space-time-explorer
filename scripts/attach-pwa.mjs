@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 /**
- * attach-pwa.mjs — 构建后把 PWA 必需文件放到产物根目录
+ * attach-pwa.mjs — 构建后把 PWA 必需文件放到产物根目录，并生成版本清单
  *
  * 为什么需要这一步：
  * - sw.js 必须位于站点根目录，Service Worker 的默认 scope 才是全站
  * - manifest.webmanifest 放根目录，start_url/scope 才能用 "./" 覆盖整个应用
  * - 图标由 uni-app 从 src/static 原样拷贝到 dist/static，无需再处理
+ * - 多 chunk 产物下「外壳」不再只有 index.html：入口 JS/CSS 与各页面 chunk
+ *   都必须能被 SW 预缓存，离线才能打开。版本号因此改为「产物清单哈希」，
+ *   任何一个 chunk 变化都会让版本号变化。
  *
  * 用法（由 package.json 的 build:h5 自动调用）：
  *   node scripts/attach-pwa.mjs
  */
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
 import { dirname, join, resolve } from 'node:path'
@@ -19,6 +22,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_PWA = join(ROOT, 'src', 'static', 'pwa')
 const DIST = join(ROOT, 'dist', 'build', 'h5')
+const DIST_ASSETS = join(DIST, 'assets')
 
 const ROOT_FILES = ['sw.js', 'manifest.webmanifest']
 
@@ -28,6 +32,7 @@ function fail(msg) {
 }
 
 if (!existsSync(DIST)) fail(`产物目录不存在：${DIST}，请先执行 uni build`)
+if (!existsSync(DIST_ASSETS)) fail(`产物中缺少 assets 目录：${DIST_ASSETS}（多 chunk 构建未生效？）`)
 
 // 1. 拷贝根级 PWA 文件
 for (const name of ROOT_FILES) {
@@ -55,10 +60,11 @@ for (const needle of ['serviceWorker', 'manifest.webmanifest', 'apple-touch-icon
 }
 console.log('[attach-pwa] ✓ index.html 已包含 PWA 注入')
 
-// 3.5 清理未使用的 uni 内置样式
+// 4. 清理未使用的 uni 内置样式
 //    页面导航均为自定义，或使用默认导航但未开启搜索框/阴影/角标/透明/穿透；
 //    tabBar 无 midButton、无角标；也未使用原生 button 的 cover-view、plain、size、type。
-//    只改构建产物里内联的 CSS，不改 node_modules，按选择器精确删除。
+//    多 chunk 后 uni 内置样式被拆到 assets/*.css（uni.*.css 与入口 index-*.css 各占一部分），
+//    因此按文件逐个清理，只保留确实命中的规则。
 const UNUSED_UNI_SELECTORS = [
   // 页面头部：搜索框、红点、选择按钮、阴影
   '.uni-page-head-search',
@@ -225,12 +231,12 @@ function splitSelectors(sel) {
 
 const unusedSet = new Set(UNUSED_UNI_SELECTORS)
 const hitSelectors = new Set()
-let removedCount = 0
 
 function removeUnusedSelectors(css) {
   let out = ''
   let i = 0
   let selStart = 0
+  let removed = 0
   while (i < css.length) {
     if (css[i] === '{') {
       const sel = css.slice(selStart, i).trim()
@@ -243,7 +249,8 @@ function removeUnusedSelectors(css) {
           j++
         }
         const inner = removeUnusedSelectors(css.slice(i + 1, j - 1))
-        if (inner) out += `${sel}{${inner}}`
+        out += `${sel}{${inner.css}}`
+        removed += inner.removed
         i = j
         selStart = i
         continue
@@ -265,7 +272,7 @@ function removeUnusedSelectors(css) {
       })
       if (keep.length === parts.length) out += css.slice(selStart, j)
       else {
-        removedCount++
+        removed++
         if (keep.length) out += `${keep.join(',')}{${css.slice(i + 1, j - 1)}}`
       }
       i = j
@@ -274,23 +281,9 @@ function removeUnusedSelectors(css) {
     }
     i++
   }
-  return out + css.slice(selStart)
+  return { css: out + css.slice(selStart), removed }
 }
 
-// 只对 <style> 内的 CSS 做清理：单文件构建把业务 JS 排在样式之前，
-// 直接扫描整份 HTML 会被 JS 里的花括号带偏，导致选择器一条都匹配不到。
-const styleOpen = htmlText.indexOf('<style')
-const styleClose = htmlText.indexOf('</style>', styleOpen)
-if (styleOpen === -1 || styleClose === -1) fail('index.html 中未找到内联样式块')
-const styleContentStart = htmlText.indexOf('>', styleOpen) + 1
-const styleCss = htmlText.slice(styleContentStart, styleClose)
-const trimmedCss = removeUnusedSelectors(styleCss)
-const trimmedText = htmlText.slice(0, styleContentStart) + trimmedCss + htmlText.slice(styleClose)
-const missing = UNUSED_UNI_SELECTORS.filter((s) => !hitSelectors.has(s))
-if (missing.length) {
-  console.warn(`[attach-pwa] ! ${missing.length} 条规则未命中（可能版本差异）：${missing.slice(0, 5).join(' | ')}`)
-}
-if (removedCount === 0) fail('uni 内置样式清理未命中任何规则')
 // uni.previewImage 的 H5 预览层在运行时才创建 swiper 结构，模板里没有 <swiper>，
 // 上面的清理会把这些「未使用」的布局类删掉，导致预览层高度塌成 0、点开图片整屏空白。
 // 预览只需要 swiper 的三条布局规则，这里按最小集合回填，避免把整套 swiper/movable 样式带回首屏。
@@ -298,25 +291,63 @@ const PREVIEW_LAYOUT_CSS =
   '.uni-swiper-wrapper{overflow:hidden;position:relative;width:100%;height:100%}' +
   '.uni-swiper-slides{position:absolute;left:0;top:0;right:0;bottom:0}' +
   '.uni-swiper-slide-frame{position:absolute;left:0;top:0;width:100%;height:100%}'
-const previewPatched = trimmedText.includes('</head>')
-  ? trimmedText.replace('</head>', `<style>${PREVIEW_LAYOUT_CSS}</style></head>`)
-  : trimmedText
-const trimmedBuf = Buffer.from(previewPatched, 'utf8')
-console.log(`[attach-pwa] - ${hitSelectors.size} 条未用 uni 内置样式 (${Buffer.byteLength(htmlText) - Buffer.byteLength(trimmedText)} B)`)
 
-// 4. 生成版本号：index.html 内容哈希前 12 位。SW 用它判断是否需要整包更新，
-//    内容没变就不会重复下载；内容变了（哪怕一行）就会触发一次后台更新。
-//    同时合并分册清单：每册的文件名带内容哈希，改一册只换一册的 URL。
+const cssFiles = readdirSync(DIST_ASSETS)
+  .filter((f) => f.endsWith('.css'))
+  .sort()
+let trimmedTotal = 0
+let previewTarget = ''
+for (const name of cssFiles) {
+  const p = join(DIST_ASSETS, name)
+  const before = readFileSync(p, 'utf8')
+  const { css, removed } = removeUnusedSelectors(before)
+  if (!removed) continue
+  const patched = css.includes('.uni-swiper-wrapper') ? css : css + PREVIEW_LAYOUT_CSS
+  if (!css.includes('.uni-swiper-wrapper') && before.includes('.uni-swiper-wrapper')) previewTarget = name
+  writeFileSync(p, patched, 'utf8')
+  trimmedTotal += removed
+  console.log(`[attach-pwa] - ${name} 清理 ${removed} 条（${Buffer.byteLength(before) - Buffer.byteLength(patched)} B）`)
+}
+const missing = UNUSED_UNI_SELECTORS.filter((s) => !hitSelectors.has(s))
+if (missing.length) {
+  console.warn(`[attach-pwa] ! ${missing.length} 条规则未命中（可能版本差异）：${missing.slice(0, 5).join(' | ')}`)
+}
+if (trimmedTotal === 0) fail('uni 内置样式清理未命中任何规则')
+if (previewTarget) console.log(`[attach-pwa] ✓ 预览层布局回填到 ${previewTarget}`)
+
+// 5. 版本号 = 产物清单哈希
+//    多 chunk 后单个 index.html 已不能代表整包：页面 chunk 变了但 HTML 不变的情况会漏更新。
+//    这里对「index.html + assets 下全部 js/css」的路径与内容哈希做一次总哈希，
+//    任何一个 chunk 变化都会改变版本号。
 //    版本号回填到页面里的 __SHELL_VER__：页面据此知道自己跑的是哪一版外壳，
 //    与 version.json 不一致时才提示「有新版本」。
 const VER_TOKEN = '__SHELL_VER__'
-if (!previewPatched.includes(VER_TOKEN)) {
+if (!htmlText.includes(VER_TOKEN)) {
   fail(`index.html 缺少 ${VER_TOKEN} 占位，PWA 更新提示无法判断页面自身版本`)
 }
-const buildVersion = createHash('sha256').update(trimmedBuf).digest('hex').slice(0, 12)
-const finalBuf = Buffer.from(previewPatched.split(VER_TOKEN).join(buildVersion), 'utf8')
+
+const sha256 = (buf) => createHash('sha256').update(buf).digest('hex')
+const assetFiles = readdirSync(DIST_ASSETS)
+  .filter((f) => /\.(js|css)$/.test(f))
+  .sort()
+if (!assetFiles.length) fail('assets 目录下没有任何 js/css，多 chunk 构建可能失败')
+
+// index.html 参与哈希时用固定占位代替版本号，避免「哈希包含自身」的循环
+const lines = [`index.html:${sha256(htmlBuf)}`, ...assetFiles.map((f) => `assets/${f}:${sha256(readFileSync(join(DIST_ASSETS, f)))}`)]
+const buildVersion = sha256(lines.join('\n')).slice(0, 12)
+const finalText = htmlText.split(VER_TOKEN).join(buildVersion)
+const finalBuf = Buffer.from(finalText, 'utf8')
 writeFileSync(html, finalBuf)
-console.log(`[attach-pwa] ✓ 外壳版本 ${buildVersion} 已回填 index.html`)
+console.log(`[attach-pwa] ✓ 外壳版本 ${buildVersion} 已回填 index.html（清单 ${assetFiles.length} 个 assets）`)
+
+// 入口资源：index.html 里 <script type="module"> 与 <link rel="stylesheet"> 指向的文件，
+// 写入 version.json 便于排查「首屏到底加载了什么」，SW 侧按 assets 全量预缓存。
+const entryJs = (/<script[^>]+type="module"[^>]+src="\.\/([^"]+)"/.exec(htmlText) || [])[1] || ''
+const entryCss = [...htmlText.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="\.\/([^"]+)"/g)].map((m) => m[1])
+if (!entryJs) fail('index.html 中未找到入口 module 脚本')
+console.log(`[attach-pwa] ✓ 入口 ${entryJs}${entryCss.length ? ` + ${entryCss.join(', ')}` : ''}`)
+
+// 6. 分册清单与 sw.js
 const quizManifestPath = join(ROOT, 'src', 'static', 'quiz', 'manifest.json')
 if (!existsSync(quizManifestPath)) {
   fail('缺少分册清单 src/static/quiz/manifest.json，请先执行 node scripts/build-quiz-assets.mjs')
@@ -324,35 +355,50 @@ if (!existsSync(quizManifestPath)) {
 const quizManifest = JSON.parse(readFileSync(quizManifestPath, 'utf8'))
 const swText = readFileSync(join(SRC_PWA, 'sw.js'), 'utf8')
 const declaredSwVersion = (/const VERSION\s*=\s*'([^']+)'/.exec(swText) || [])[1] || 'unknown'
-// 缓存名随构建轮转：包版本 + 外壳哈希，发一次版换一个缓存名，
+// 缓存名随构建轮转：包版本 + 清单哈希，发一次版换一个缓存名，
 // activate 才会走「旧缓存名 → 删除」，不再靠人手工改 v33。
 const pkgVersion = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version
 const swVersion = `v${pkgVersion}-${buildVersion.slice(0, 8)}`
-const finalSwText = swText.replace(/const VERSION\s*=\s*'[^']+'/, `const VERSION = '${swVersion}'`)
+// 预缓存清单直接内联进 sw.js：安装阶段不必再拉 version.json，
+// 断网/弱网时也不会因为清单请求失败而漏缓存。
+const assetArrayLiteral = `[\n${assetFiles.map((f) => `  'assets/${f}'`).join(',\n')}\n]`
+if (!swText.includes('const BUILD_ASSETS = []')) fail('sw.js 缺少 BUILD_ASSETS 占位')
+const finalSwText = swText
+  .replace(/const VERSION\s*=\s*'[^']+'/, `const VERSION = '${swVersion}'`)
+  .replace('const BUILD_ASSETS = []', `const BUILD_ASSETS = ${assetArrayLiteral}`)
 writeFileSync(join(DIST, 'sw.js'), finalSwText, 'utf8')
-console.log(`[attach-pwa] ✓ sw.js 缓存名 ${declaredSwVersion} → ${swVersion}`)
+console.log(`[attach-pwa] ✓ sw.js 缓存名 ${declaredSwVersion} → ${swVersion}，预缓存 ${assetFiles.length} 个 assets`)
 writeFileSync(
   join(DIST, 'version.json'),
   JSON.stringify({
     version: buildVersion,
     sw: swVersion,
     generatedAt: new Date().toISOString(),
+    entry: { js: entryJs, css: entryCss },
+    assets: assetFiles.map((f) => `assets/${f}`),
     books: quizManifest.books
   }),
   'utf8'
 )
 console.log(`[attach-pwa] + version.json (${buildVersion}, sw ${swVersion}, ${Object.keys(quizManifest.books).length} 册)`)
 
-// 5. 预压缩产物：index.html.gz / index.html.br。
-//    宿主开启 gzip_static / brotli_static 时会直接下发，首屏从 4.28MB 降到约 1.06MB/0.79MB。
+// 7. 预压缩产物：index.html + assets 下的 js/css 各生成 .gz/.br。
+//    宿主开启 gzip_static / brotli_static 时会直接下发，首屏与页面 chunk 都省一次压缩。
 //    宿主不认这两个文件时它们不会被引用，不影响现有访问；设 PRECOMPRESS=0 可关闭。
 if (process.env.PRECOMPRESS !== '0') {
-  const gz = gzipSync(finalBuf, { level: 9 })
-  const br = brotliCompressSync(finalBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
-  writeFileSync(join(DIST, 'index.html.gz'), gz)
-  writeFileSync(join(DIST, 'index.html.br'), br)
-  console.log(`[attach-pwa] + index.html.gz (${gz.length} B)`)
-  console.log(`[attach-pwa] + index.html.br (${br.length} B)`)
+  const targets = [html, ...assetFiles.map((f) => join(DIST_ASSETS, f))]
+  let gzTotal = 0
+  let brTotal = 0
+  for (const p of targets) {
+    const buf = readFileSync(p)
+    const gz = gzipSync(buf, { level: 9 })
+    const br = brotliCompressSync(buf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
+    writeFileSync(p + '.gz', gz)
+    writeFileSync(p + '.br', br)
+    gzTotal += gz.length
+    brTotal += br.length
+  }
+  console.log(`[attach-pwa] + ${targets.length} 组 .gz/.br（gzip 合计 ${gzTotal} B / br 合计 ${brTotal} B）`)
 }
 
 console.log(`[attach-pwa] 完成，产物：${DIST}`)

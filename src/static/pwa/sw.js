@@ -1,8 +1,11 @@
 /* 时空印记 PWA Service Worker
  *
- * 策略（v13）：
+ * 策略（v14）：
+ * - 应用外壳 = index.html + assets 下全部 js/css（多 chunk 产物）。安装时整包预缓存，
+ *   会话内缺失的再补；离线打开因此不依赖「用户是否访问过某个页面」。
  * - 导航请求：缓存优先。先用已缓存的应用外壳秒开，再在后台用 version.json 检查新版本；
  *   版本变化时后台更新外壳，下一次打开生效。离线时 version.json 拉取失败，直接用缓存。
+ * - 页面 chunk assets/*.js|css：文件名带内容哈希，缓存优先
  * - 分册题库 static/quiz/<id>.<hash>.json：缓存优先（文件名带内容哈希，可长期缓存）
  * - 知识卡分片 static/cards/<subject>.json：跟「保存到本机」的学科一起落地，
  *   在线走 stale-while-revalidate 取新，离线回缓存；升级时与分册题库一起搬运
@@ -11,11 +14,16 @@
  * - 跨域请求（云服务 API）：完全不拦截，避免污染缓存或破坏鉴权
  *
  * version.json 由 scripts/attach-pwa.mjs 在构建时生成：
- * version = index.html 的 sha256 前 12 位，books = 各册当前的文件名/哈希/字节数。
+ * version = 产物清单（index.html + assets 全部 js/css）的 sha256 前 12 位，
+ * assets = 本次产物的 chunk 清单，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v1.6.2'
+const VERSION = 'v1.6.3'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
+// 本次构建的全部 js/css（构建时由 attach-pwa 注入）。
+// 它们与 index.html 一起构成外壳：缺一个 chunk，某个页面就会在离线时打不开。
+const BUILD_ASSETS = []
+const ASSET_LIST_KEY = './__asset_list'
 const SHELL_KEY = './'
 const SHELL_VERSION_KEY = './__shell_version'
 const SHARECODE = self.location.search || ''
@@ -39,16 +47,11 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME)
-      // 逐个缓存：单个资源失败不阻塞整体安装
-      await Promise.all(
-        PRECACHE_URLS.map(async (url) => {
-          try {
-            await cache.add(new Request(url, { cache: 'reload' }))
-          } catch (e) {
-            /* 忽略单个失败，运行时再补 */
-          }
-        })
-      )
+      // 记下本代 chunk 清单，供下一次升级时判断「哪些 assets 可以搬过来」
+      await cache.put(ASSET_LIST_KEY, manifestResponse(JSON.stringify(BUILD_ASSETS)))
+      // 逐个缓存：单个资源失败不阻塞整体安装（activate 后 ensureAssets 再补）
+      const urls = PRECACHE_URLS.concat(BUILD_ASSETS.map((p) => './' + p))
+      await Promise.all(urls.map((url) => precacheOne(cache, url)))
       // 安装阶段新缓存里必然还没有外壳，只同步版本清单，绝不写 SHELL_VERSION_KEY。
       // 曾经在这里按「缓存里有没有外壳」决定要不要写版本号，但查的是刚建好的空缓存，
       // 结果每次升级都写成「版本号新、外壳旧」，后续 checkForUpdate 永远误判为最新。
@@ -57,6 +60,17 @@ self.addEventListener('install', (event) => {
     })()
   )
 })
+
+// 预缓存单个 URL：带上分享码去取，按「不带参数的 URL」落盘，
+// 这样运行时页面请求 ./assets/x.js 能直接命中（分享码只影响取数，不影响缓存键）。
+async function precacheOne(cache, url) {
+  try {
+    const res = await fetch(url + SHARECODE, { cache: 'reload' })
+    if (res && res.ok) await cache.put(url, res)
+  } catch (e) {
+    /* 忽略单个失败，ensureAssets 再补 */
+  }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -86,16 +100,49 @@ self.addEventListener('activate', (event) => {
             const hit = await oldCache.match(req)
             if (hit && !(await newCache.match(req))) await newCache.put(req, hit.clone())
           }
+          // 上一代 chunk 只搬「上一代清单里列出的、本次没有的」：
+          // 旧外壳在后台更新完成前仍可能被导航命中，它的页面 chunk 必须还在。
+          // 再往前代的 assets 随「上一代缓存名被删除」自然消失，不会无限堆积。
+          const oldListRes = await oldCache.match(ASSET_LIST_KEY)
+          if (oldListRes) {
+            let oldList = []
+            try {
+              oldList = JSON.parse(await oldListRes.text()) || []
+            } catch (e) {
+              oldList = []
+            }
+            const current = new Set(BUILD_ASSETS)
+            for (const rel of oldList) {
+              if (!rel || current.has(rel)) continue
+              const url = './' + rel
+              const hit = await oldCache.match(url, { ignoreSearch: true })
+              if (hit && !(await newCache.match(url, { ignoreSearch: true }))) await newCache.put(url, hit.clone())
+            }
+          }
         } catch (e) {
           /* 旧缓存读取失败不影响激活 */
         }
         await caches.delete(key)
       }
       await self.clients.claim()
+      await ensureAssets()
       await warmShellCache()
     })()
   )
 })
+
+// 补装漏缓存的 chunk：安装阶段个别请求失败、或用户升级时正好处于弱网，
+// 这里在激活后按清单补一次，保证离线包完整。
+async function ensureAssets() {
+  if (!BUILD_ASSETS.length) return
+  if (self.navigator && self.navigator.onLine === false) return
+  const cache = await caches.open(CACHE_NAME)
+  for (const rel of BUILD_ASSETS) {
+    const url = './' + rel
+    if (await cache.match(url, { ignoreSearch: true })) continue
+    await precacheOne(cache, url)
+  }
+}
 
 // 首次访问时导航发生在 SW 接管之前，外壳还没有进缓存；延迟补一份，
 // 保证「第一次正常访问 + 已预取本册」之后断网也能打开应用。
@@ -146,6 +193,12 @@ self.addEventListener('fetch', (event) => {
 
   // 分册题库：文件名带内容哈希，可永久缓存
   if (url.pathname.indexOf('/static/quiz/') !== -1) {
+    event.respondWith(cacheFirst(req))
+    return
+  }
+
+  // 页面 chunk：文件名带内容哈希，同样可永久缓存；安装阶段已整体预缓存
+  if (url.pathname.indexOf('/assets/') !== -1) {
     event.respondWith(cacheFirst(req))
     return
   }
