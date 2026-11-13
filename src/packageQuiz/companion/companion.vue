@@ -5,7 +5,7 @@
         <image class="companion-head-avatar" src="/static/companion/guide-avatar.webp" mode="aspectFill" />
         <view class="companion-head-info">
           <text class="companion-name">星芽 · 学习伙伴</text>
-          <text class="companion-sub">Lv.{{ userStore.companionLevel }} {{ companionLevelTitle }} · {{ companionMoodText }}</text>
+          <text class="companion-sub">Lv.{{ userStore.companionLevel }} {{ companionLevelTitle }} · {{ companionMoodText }}<text v-if="userStore.companionLevel >= 10"> · 已满级</text></text>
           <text class="companion-sub2">金币 {{ userStore.coins }}</text>
         </view>
         <image class="companion-mood-face" :key="companionMoodFace" :src="companionMoodFace" mode="aspectFit" />
@@ -36,7 +36,7 @@
           <image class="companion-bar-icon" src="/static/companion/icon-exp.webp" mode="aspectFit" />
           <text class="companion-bar-label">升级</text>
           <view class="companion-bar"><view class="companion-bar-fill exp" :style="{ width: companionLevelPercent + '%' }"></view></view>
-          <text class="companion-bar-value">{{ userStore.companionLevel >= 5 ? '已满级' : userStore.companionExp + '/' + companionNextExp }}</text>
+          <text class="companion-bar-value">{{ userStore.companionLevel >= 10 ? '已满级' : userStore.companionExp + '/' + companionNextExp }}</text>
         </view>
       </view>
       <text v-if="companionExpLeft > 0" class="companion-exp-hint">距 Lv.{{ userStore.companionLevel + 1 }} 还差 {{ companionExpLeft }} 经验</text>
@@ -61,7 +61,7 @@
       </view>
 
       <view class="companion-tip">
-        <text>当日答题并喂食后才能出游；免费 1 次，付费 6 次共 300 金币（25/35/45/55/65/75）。</text>
+        <text>当日答题并喂食后才能出游；免费 1 次，付费按 25/35/45/55/65/75 递增，Lv.6 起每日多 1 次（85 金币）。</text>
       </view>
       <view class="companion-target">
         <text class="companion-target-label">保底定向</text>
@@ -77,45 +77,33 @@
             <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
             <text class="companion-section-title">知识卡片收集 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
           </view>
-          <text class="companion-section-sub">答题解锁 · 重复卡转 20 金币</text>
+          <text class="companion-section-sub">答题解锁 · 集齐 5 张赠指定单品</text>
         </view>
         <view class="companion-groups">
           <view v-for="group in companionUnlockGroups" :key="group.key" class="companion-group">
             <text class="companion-group-name">{{ group.short }}</text>
             <view class="companion-group-bar"><view class="companion-group-fill" :style="{ width: Math.min(100, group.owned * 20) + '%' }"></view></view>
             <text class="companion-group-count">{{ group.owned }}/5</text>
-            <text class="companion-group-state">{{ group.unlocked ? '已解锁' : '未解锁' }}</text>
+            <text class="companion-group-state">{{ group.unlocked ? '赠 ' + group.giftName : '未解锁' }}</text>
           </view>
         </view>
       </view>
 
-      <view class="companion-section">
+      <!-- Lv9 专属外观入口：只做展示，不发单品、不加属性、不进商店 -->
+      <view v-if="userStore.companionLevel >= 9" class="companion-section">
         <view class="companion-section-head">
           <view class="companion-section-label">
             <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
-            <text class="companion-section-title">伙伴装扮</text>
+            <text class="companion-section-title">同行纪念</text>
           </view>
-          <text class="companion-section-sub">一键套用 · 集齐 5 张不同卡或直购解锁</text>
+          <text class="companion-section-sub">Lv.9 专属外观入口 · 仅展示</text>
         </view>
-        <view class="companion-outfits">
-          <view
-            v-for="item in companionOutfits"
-            :key="item.outfitId"
-            class="companion-outfit"
-            :class="{ locked: !item.owned, active: userStore.companionOutfits.wearing === item.outfitId }"
-            @tap="item.owned ? wearOutfit(item) : goShop()"
-          >
-            <view class="companion-outfit-thumb">
-              <image class="companion-outfit-img" :src="outfitImage(item.outfitId)" mode="widthFix" />
-            </view>
-            <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
-            <text class="companion-outfit-name">{{ item.name }}</text>
-            <text class="companion-outfit-state">{{ item.owned ? (userStore.companionOutfits.wearing === item.outfitId ? '使用中' : '一键套用') : '去商店解锁' }}</text>
-          </view>
+        <view class="companion-tip">
+          <text>这里只陈列同行纪念，不含可购单品，也不影响任何属性。</text>
         </view>
       </view>
 
-      <!-- 自由搭配：7 个可购槽位，点已拥有立即穿，点未拥有先试穿再购买 -->
+      <!-- 自由搭配：唯一外观路径，点已拥有立即穿，点未拥有先试穿再购买 -->
       <view class="companion-section">
         <view class="companion-section-head">
           <view class="companion-section-label">
@@ -180,14 +168,14 @@
             :key="item.id"
             class="companion-outfit"
             :class="{ locked: !item.owned, active: item.wearing }"
-            @tap="pickCharacter(item)"
+            @tap="item.owned ? pickCharacter(item) : goShop()"
           >
             <view class="companion-outfit-thumb">
               <image class="companion-outfit-img" :src="characterImage(item.image)" mode="widthFix" />
             </view>
             <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
             <text class="companion-outfit-name">{{ item.name }} · {{ item.tagline }}</text>
-            <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中' : '点击切换') : '已下架' }}</text>
+            <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中' : '点击切换') : '去商店解锁' }}</text>
           </view>
         </view>
       </view>
@@ -219,11 +207,12 @@ import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { THEME_CLASS } from '../../utils/shop'
 import {
-  OUTFIT_GROUPS,
+  CARD_PACK_GROUPS,
   COMPANION_CHARACTERS,
   OUTING_COSTS,
-  OUTING_MAX,
+  outingMaxFor,
   LEVEL_THRESHOLDS,
+  COMPANION_MAX_LEVEL,
   FEED_COST,
   FEED_MAX,
   groupProgress,
@@ -232,9 +221,11 @@ import {
   moodLabel,
   passiveBonus,
   applyFaceConflicts,
-  composeTryOnLayers
+  composeTryOnLayers,
+  cardSetGiftId,
+  companionTitleFor
 } from '../../utils/companion'
-import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
+import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 
@@ -244,9 +235,15 @@ const themeSkinClass = computed(() => THEME_CLASS[userStore.activeThemeSkin] || 
 
 const todayKey = () => store.getTodayStr()
 const hasComboMaster = computed(() => store.achievements.includes('combo_master'))
-const LEVEL_TITLES = ['初识', '熟悉', '默契', '信赖', '同行']
-const companionLevelTitle = computed(() => LEVEL_TITLES[Math.min(LEVEL_TITLES.length - 1, userStore.companionLevel - 1)])
-const companionMoodText = computed(() => moodLabel(userStore.companionMood.value))
+const companionLevelTitle = computed(() => companionTitleFor(userStore.companionLevel))
+const companionMoodText = computed(() => {
+  // Lv8 专属心情反馈：只改文案，不改数值与表情资源
+  if (userStore.companionLevel >= 8) {
+    if (userStore.companionMood.value < 40) return '有点低落 · 我陪你慢慢来'
+    if (userStore.companionMood.value >= 80) return '心情很好 · 今天也一起冲'
+  }
+  return moodLabel(userStore.companionMood.value)
+})
 const companionMoodFace = computed(() => {
   const v = userStore.companionMood.value
   if (v < 20) return '/static/companion/guide-tired.webp'
@@ -255,14 +252,11 @@ const companionMoodFace = computed(() => {
   return '/static/companion/guide-calm.webp'
 })
 const companionGroupState = computed(() => groupProgress(userStore))
-const companionUnlockGroups = computed(() => OUTFIT_GROUPS.map((g) => {
+const companionUnlockGroups = computed(() => CARD_PACK_GROUPS.map((g) => {
   const item = companionGroupState.value[g.key] || { owned: 0, total: 0 }
-  return { ...g, owned: item.owned, total: item.total, unlocked: item.owned >= 5 }
+  const gift = itemById(cardSetGiftId(g.key))
+  return { ...g, owned: item.owned, total: item.total, unlocked: item.owned >= 5, giftName: (gift && gift.name) || '指定单品' }
 }))
-const companionOutfits = computed(() => OUTFIT_GROUPS.map((g) => ({
-  ...g,
-  owned: userStore.companionOutfits.owned.includes(g.outfitId)
-})))
 const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
   ...c,
   owned: userStore.companionOutfits.owned.includes(c.id),
@@ -290,21 +284,22 @@ const companionOwnedCount = computed(() => userStore.companionCards.owned.length
 const companionCardTotal = getCardPool().length
 const companionNextExp = computed(() => {
   const level = userStore.companionLevel
-  return level >= 5 ? LEVEL_THRESHOLDS[4] : LEVEL_THRESHOLDS[level]
+  return level >= COMPANION_MAX_LEVEL ? LEVEL_THRESHOLDS[COMPANION_MAX_LEVEL - 1] : LEVEL_THRESHOLDS[level]
 })
 const companionLevelPercent = computed(() => {
   const level = userStore.companionLevel
-  if (level >= 5) return 100
+  if (level >= COMPANION_MAX_LEVEL) return 100
   const prev = LEVEL_THRESHOLDS[level - 1]
   const next = LEVEL_THRESHOLDS[level]
   if (!next || next <= prev) return 100
   return Math.max(0, Math.min(100, Math.round(((userStore.companionExp - prev) / (next - prev)) * 100)))
 })
+const outingMax = computed(() => outingMaxFor(userStore.companionLevel))
 const outingUsed = computed(() => userStore.companionExpedition.freeUsed + userStore.companionExpedition.paidUsed)
 const nextOutingCost = computed(() => OUTING_COSTS[Math.min(OUTING_COSTS.length - 1, outingUsed.value)] || 0)
 const canFeed = computed(() => userStore.companionMood.feeds < FEED_MAX && userStore.coins >= FEED_COST)
 const canOuting = computed(() => {
-  if (outingUsed.value >= OUTING_MAX) return false
+  if (outingUsed.value >= outingMax.value) return false
   if (userStore.lastStudyDate !== todayKey()) return false
   if (userStore.companionMood.feeds < 1) return false
   return userStore.coins >= nextOutingCost.value
@@ -317,17 +312,15 @@ const feedSubText = computed(() => {
   return `${FEED_COST} 金币 · 今日 ${feeds}/${FEED_MAX}`
 })
 const outingSubText = computed(() => {
-  if (canOuting.value) return `${nextOutingCost.value === 0 ? '免费' : nextOutingCost.value + ' 金币'} · 今日 ${outingUsed.value}/${OUTING_MAX}`
-  if (outingUsed.value >= OUTING_MAX) return '今日已用完'
+  if (canOuting.value) return `${nextOutingCost.value === 0 ? '免费' : nextOutingCost.value + ' 金币'} · 今日 ${outingUsed.value}/${outingMax.value}`
+  if (outingUsed.value >= outingMax.value) return '今日已用完'
   if (userStore.lastStudyDate !== todayKey()) return '先完成今日答题'
   if (userStore.companionMood.feeds < 1) return '先喂一次饼干'
   return `金币不足 · 差 ${nextOutingCost.value - userStore.coins}`
 })
 const passiveActive = computed(() => userStore.companionPassive.unlocked)
 const coinBonusPercent = computed(() => Math.round(passiveBonus(userStore) * 100))
-const outfitImage = (id) => `/static/companion/${id}.webp`
 const characterImage = (image) => `/static/companion/${image}.webp`
-const wornOutfitId = computed(() => userStore.companionOutfits.wearing || '')
 const lookLayers = computed(() => userStore.companionOutfits.layers || {})
 const lookActive = computed(() => lookHasLayers(lookLayers.value))
 // 试穿：只存在本页内存，不写 layers / wearing，也不进存档与云同步；退出页面随组件销毁
@@ -456,16 +449,16 @@ const buyAllTryOn = () => {
 }
 const wornOutfitName = computed(() => {
   if (tryOnCount.value) return `试穿 ${tryOnCount.value} 件`
+  // 整套已下架：外观只剩自由搭配
   if (lookActive.value) return '自由搭配'
-  const group = OUTFIT_GROUPS.find((g) => g.outfitId === wornOutfitId.value)
-  return group ? group.name : ''
+  return ''
 })
 const companionExpLeft = computed(() => Math.max(0, companionNextExp.value - userStore.companionExp))
 const expeditionStatusText = computed(() => {
   if (outingUsed.value <= 0) return '今天还没出门 · 点我一下'
   const last = userStore.companionExpedition.last || {}
-  if (last.id) return `今日已出游 ${outingUsed.value}/${OUTING_MAX} 次 · 最近带回 1 张卡`
-  return `今日已出游 ${outingUsed.value}/${OUTING_MAX} 次`
+  if (last.id) return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近带回 1 张卡`
+  return `今日已出游 ${outingUsed.value}/${outingMax.value} 次`
 })
 // 点立绘：弹一下 + 冒一颗心，600ms 后复位
 const heroPoked = ref(false)
@@ -528,7 +521,8 @@ const doFeed = () => {
   const result = (res && res.result) || {}
   if (result.ok) {
     const gained = Math.max(0, userStore.companionMood.value - beforeMood)
-    const parts = [gained > 0 ? `心情 +${gained}` : '心情已满', '经验 +10']
+    const parts = [gained > 0 ? `心情 +${gained}` : '心情已满', `经验 +${result.exp}`]
+    if (result.capped) parts.push('今日经验已达上限')
     if (userStore.companionLevel > beforeLevel) parts.push(`升到 Lv.${userStore.companionLevel}`)
     uni.showToast({ title: parts.join('，'), icon: 'none' })
   } else if (result.reason === 'duplicate') {
@@ -540,6 +534,7 @@ const doFeed = () => {
   }
 }
 
+// 出游：store 内含 500ms 连点防抖，重复点击不会再扣第二档
 const doOuting = () => {
   if (!canOuting.value) {
     uni.showToast({ title: outingSubText.value, icon: 'none' })
@@ -549,6 +544,7 @@ const doOuting = () => {
   const beforeLevel = userStore.companionLevel
   const res = userStore.companionOuting(todayKey())
   const result = (res && res.result) || {}
+  if (result.reason === 'throttled') return
   if (!result.ok) {
     const map = {
       noStudy: '先完成今日答题',
@@ -562,9 +558,9 @@ const doOuting = () => {
     return
   }
   let title = ''
-  if (result.outfitUnlocked) {
-    const outfit = OUTFIT_GROUPS.find((g) => g.outfitId === result.outfitUnlocked)
-    title = `集齐 5 张，解锁${outfit ? outfit.name : '新装扮'}`
+  if (result.giftUnlocked) {
+    const gift = itemById(result.giftUnlocked)
+    title = `集齐 5 张，获赠${gift ? gift.name : '指定单品'}`
   } else if (result.outcome === 'card') {
     const progress = result.card ? groupProgress(userStore)[result.card.group] : null
     title = `${result.guaranteed ? '保底' : ''}带回「${result.card ? result.card.name : '知识卡'}」`
@@ -577,26 +573,14 @@ const doOuting = () => {
   } else {
     title = `心情 +${result.mood}`
   }
+  if (result.expCapped) title += ' · 今日经验已达上限'
   if (userStore.companionLevel > beforeLevel) title += ` · 升到 Lv.${userStore.companionLevel}`
   uni.showToast({ title, icon: 'none' })
 }
 
-const wearOutfit = (item) => {
-  if (!item.owned) {
-    uni.showToast({ title: '集齐 5 张不同卡解锁', icon: 'none' })
-    return
-  }
-  userStore.wearCompanionOutfit(item.outfitId)
-  uni.showToast({ title: `已套用${item.name}，可继续微调`, icon: 'none' })
-}
-
-// 伙伴角色：立绘已下架，只保留已购用户的性格切换；不再清空分层装扮
+// 伙伴角色：只切换性格与行为加成，不清空分层装扮；未拥有走商店购买
 const pickCharacter = (item) => {
-  if (!item.owned) {
-    uni.showToast({ title: '角色立绘已下架', icon: 'none' })
-    return
-  }
-  if (item.wearing) return
+  if (!item.owned || item.wearing) return
   userStore.buyCompanionCharacter(item.id)
   uni.showToast({ title: `已切换性格 · ${item.name}`, icon: 'none' })
 }

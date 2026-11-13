@@ -14,8 +14,8 @@
  *   - 同 id 列表（答题历史、错题、词书记录）：按 id 合并，删除优先避免错题复活；
  *   - 其余标量：本地相对 base 有改动就取本地，否则取远端。
  */
-import { OUTFIT_PRESETS } from './companionPresets'
 import { resolveFace } from './partnerCatalog'
+import { itemById } from './partnerItems'
 
 import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
 import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
@@ -56,19 +56,33 @@ export const DEFAULT_LAST_VOLUME = {
 }
 
 // 学习伙伴：全部放 user 层，老存档缺省即为默认值
+export const COMPANION_MAX_LEVEL = 10
+// 已下架整套的原价：退款按 outfit id 记一次账
+export const LEGACY_OUTFIT_REFUNDS = {
+  'outfit-1': 120,
+  'outfit-2': 150,
+  'outfit-3': 180,
+  'outfit-4': 200
+}
+
 export const DEFAULT_COMPANION = {
   companionMood: { value: 60, date: '', feeds: 0 },
   companionLevel: 1,
   companionExp: 0,
+  // 伙伴经验日帽：date 当天已获得的经验，跨天重置
+  companionExpDaily: { date: '', gained: 0 },
   companionCards: { owned: [], dup: {} },
   // 知识卡成套记录：claimed 记录已集齐的组键（不再发金币），seeded 表示老存档已完成反推
   companionCardSets: { claimed: [], seeded: false },
   companionOutfits: {
     owned: [],
+    // 整套已下架：wearing 仅作老档兼容读取，归一化后恒为空
     wearing: '',
     wearingCharacter: '',
     // 已购立绘下架兜底：一次性返还标记，正常账号恒为 false
     illustrationRefunded: false,
+    // 整套退款账本：{ outfitId: 已退金额 }，用于跨端去重
+    outfitRefunds: {},
     layers: {
       back: '', hair: '', face: '', mouth: '', beard: '', glasses: '', mask: '', ear: '',
       top: '', bottom: '', shoes: '', gloves: '', headwear: '', bg: '', hairColor: ''
@@ -396,31 +410,42 @@ export function normalizeCompanionOutfits(value) {
   const v = toObject(value)
   let wearing = typeof v.wearing === 'string' ? v.wearing : ''
   let wearingCharacter = typeof v.wearingCharacter === 'string' ? v.wearingCharacter : ''
-  // 老存档兼容：旧版角色与装扮共用一个 wearing，char-* 迁到角色槽并清空装扮槽
+  // 老存档兼容：旧版角色与装扮共用一个 wearing，char-* 迁到角色槽
   if (wearing.startsWith('char-')) {
     if (!wearingCharacter) wearingCharacter = wearing
     wearing = ''
   }
   if (!wearingCharacter.startsWith('char-')) wearingCharacter = ''
-  // 各槽只接受各自合法前缀，脏数据清空而不是写回
-  if (!wearing.startsWith('outfit-')) wearing = ''
+  // 整套已下架：不再保留任何 wearing 整套记录
+  wearing = ''
   const owned = unionList(v.owned).sort()
+  // 佩戴角色必须是已拥有：脏档/改档不能凭空拿到角色被动加成
+  if (wearingCharacter && !owned.includes(wearingCharacter)) wearingCharacter = ''
+  // 退款账本只认固定 4 套与固定金额，未知 id/金额一律丢弃
+  const refundsSrc = toObject(v.outfitRefunds)
+  const outfitRefunds = {}
+  Object.keys(LEGACY_OUTFIT_REFUNDS).forEach((id) => {
+    if (refundsSrc[id]) outfitRefunds[id] = LEGACY_OUTFIT_REFUNDS[id]
+  })
   const layers = normalizeCompanionLayers(v.layers)
-  // 老档迁移：已购整套且分层全空 → 按当前 wearing / 首个已购预设补一次分层。
-  // 补齐后 layers 非空，再次归一不会重复写入，天然幂等。
-  if (Object.keys(layers).every((key) => !layers[key])) {
-    const presetId = [wearing, ...owned].find((id) => OUTFIT_PRESETS[id] && owned.includes(id))
-    if (presetId) Object.assign(layers, OUTFIT_PRESETS[presetId])
-  }
+  // 只保留已购件或成就件：旧版整套预设曾把未购单品直接写进 layers，
+  // 等于绕过单件购买就能长期穿戴；读档/云合并时统一清掉，已合法购买的件不受影响。
+  Object.keys(layers).forEach((key) => {
+    const id = layers[key]
+    if (!id) return
+    const item = itemById(id)
+    if (!owned.includes(id) && !(item && item.achievement)) layers[key] = ''
+  })
   // 历史冲突组合（面罩+眼镜、全脸面具+嘴胡）在读取时就清掉，
   // 让存储与界面一致，而不是只在渲染层隐藏。
   Object.assign(layers, resolveFace(layers))
   return {
-    owned,
+    owned: owned.filter((id) => !outfitRefunds[id]),
     wearing,
     wearingCharacter,
     // 返还标记只认显式 true，老存档缺省 false
     illustrationRefunded: v.illustrationRefunded === true,
+    outfitRefunds,
     layers
   }
 }
@@ -438,9 +463,9 @@ export function normalizeCompanionExpedition(value) {
   }
   return {
     date: typeof v.date === 'string' ? v.date : '',
-    // 出游上限改为 7 次（免费 1 + 付费 6），付费计数上限同步放宽，避免读档后被截断成重复可买
+    // 出游上限默认 7 次，Lv6 起第 8 次；付费计数上限放宽到 7
     freeUsed: clampInt(v.freeUsed, 0, 5, 0),
-    paidUsed: clampInt(v.paidUsed, 0, 6, 0),
+    paidUsed: clampInt(v.paidUsed, 0, 7, 0),
     seq: clampInt(v.seq, 0, 9999, 0),
     last,
     // 新增两字段：老存档缺省为 “未定向” 与 0 计数，不影响既有合并语义
@@ -455,6 +480,15 @@ export function normalizeCompanionPassive(value) {
     unlocked: v.unlocked === true,
     badgeId: 'combo_master',
     unlockedDate: typeof v.unlockedDate === 'string' ? v.unlockedDate : ''
+  }
+}
+
+// 伙伴经验日帽：只记当天日期与已获得经验；老存档缺省为未开始
+export function normalizeCompanionExpDaily(value) {
+  const v = toObject(value)
+  return {
+    date: typeof v.date === 'string' ? v.date : '',
+    gained: clampInt(v.gained, 0, 9999, 0)
   }
 }
 
@@ -580,8 +614,9 @@ export function normalizeLayerPayload(layer, payload) {
     data.ownedShopItems = Array.isArray(data.ownedShopItems) ? data.ownedShopItems.filter((v) => typeof v === 'string') : []
     data.activeThemeSkin = typeof data.activeThemeSkin === 'string' ? data.activeThemeSkin : ''
     data.companionMood = normalizeCompanionMood(data.companionMood)
-    data.companionLevel = clampInt(data.companionLevel, 1, 5, DEFAULT_COMPANION.companionLevel)
+    data.companionLevel = clampInt(data.companionLevel, 1, COMPANION_MAX_LEVEL, DEFAULT_COMPANION.companionLevel)
     data.companionExp = Math.max(0, toNum(data.companionExp, 0))
+    data.companionExpDaily = normalizeCompanionExpDaily(data.companionExpDaily)
     data.companionCards = normalizeCompanionCards(data.companionCards)
     data.companionCardSets = normalizeCompanionCardSets(data.companionCardSets)
     data.companionOutfits = normalizeCompanionOutfits(data.companionOutfits)
@@ -921,14 +956,58 @@ function mergeCompanionOutfits(base, local, remote) {
   Object.keys(LAYER_PREFIX).forEach((key) => {
     layers[key] = pickStableString(b.layers[key], l.layers[key], r.layers[key])
   })
+  const outfitRefunds = {}
+  Object.keys(LEGACY_OUTFIT_REFUNDS).forEach((id) => {
+    if (b.outfitRefunds[id] || l.outfitRefunds[id] || r.outfitRefunds[id]) {
+      outfitRefunds[id] = LEGACY_OUTFIT_REFUNDS[id]
+    }
+  })
   return {
     owned: unionList(b.owned, l.owned, r.owned).sort(),
-    wearing: pickStableString(b.wearing, l.wearing, r.wearing),
+    // 整套已下架：不再保留 wearing
+    wearing: '',
     wearingCharacter: pickCharacterSlot(l.wearingCharacter, r.wearingCharacter),
     // 一次性返还标记：任一端已返还即视为已返还，避免多端重复补币
     illustrationRefunded: b.illustrationRefunded || l.illustrationRefunded || r.illustrationRefunded,
+    outfitRefunds,
     layers
   }
+}
+
+function refundSum(outfits) {
+  const refunds = toObject(toObject(outfits).outfitRefunds)
+  return Object.keys(LEGACY_OUTFIT_REFUNDS).reduce(
+    (sum, id) => sum + (refunds[id] ? LEGACY_OUTFIT_REFUNDS[id] : 0),
+    0
+  )
+}
+
+/**
+ * 整套退款去重：coins 已按 counter 合并，这里扣掉两端重复入账的退款额。
+ * base 存在：重复额 = 本地退款 + 远端退款 − 并集退款 − base退款；
+ * base 缺失：counter 退化为取大，补上并集比单端多出的部分。
+ */
+function correctRefundCoins(coins, base, local, remote, mergedOutfits) {
+  // 与 counter 同口径：base 有 coins 才走「相加」，否则退化为「取大」
+  const hasBase = toObject(base).coins !== undefined
+  const lSum = refundSum(toObject(local).companionOutfits)
+  const rSum = refundSum(toObject(remote).companionOutfits)
+  const bSum = refundSum(toObject(base).companionOutfits)
+  const uSum = refundSum(mergedOutfits)
+  if (!hasBase) return Math.max(0, toNum(coins) + uSum - Math.max(lSum, rSum))
+  const correction = lSum + rSum - uSum - bSum
+  if (!correction) return coins
+  return Math.max(0, toNum(coins) - correction)
+}
+
+function mergeCompanionExpDaily(base, local, remote) {
+  const b = normalizeCompanionExpDaily(base)
+  const l = normalizeCompanionExpDaily(local)
+  const r = normalizeCompanionExpDaily(remote)
+  const date = pickLaterDate(b.date, l.date, r.date) || ''
+  const candidates = [l, r, b].filter((v) => v.date === date)
+  const gained = candidates.reduce((max, v) => Math.max(max, v.gained), 0)
+  return { date, gained }
 }
 
 function mergeCompanionExpedition(base, local, remote) {
@@ -1035,6 +1114,7 @@ function mergeUser(base, local, remote) {
   const l = toObject(local)
   const r = toObject(remote)
   const companionCards = mergeCompanionCards(b.companionCards, l.companionCards, r.companionCards)
+  const companionOutfits = mergeCompanionOutfits(b.companionOutfits, l.companionOutfits, r.companionOutfits)
   return {
     ...b,
     ...r,
@@ -1050,7 +1130,7 @@ function mergeUser(base, local, remote) {
     ), toNum(l.createdAt)),
     level: maxNum(b.level, l.level, r.level),
     exp: counter(b.exp, l.exp, r.exp),
-    coins: counter(b.coins, l.coins, r.coins),
+    coins: correctRefundCoins(counter(b.coins, l.coins, r.coins), b, l, r, companionOutfits),
     totalAnswered: counter(b.totalAnswered, l.totalAnswered, r.totalAnswered),
     totalCorrect: counter(b.totalCorrect, l.totalCorrect, r.totalCorrect),
     studyDays: maxNum(b.studyDays, l.studyDays, r.studyDays),
@@ -1067,6 +1147,8 @@ function mergeUser(base, local, remote) {
     companionMood: mergeCompanionMood(b.companionMood, l.companionMood, r.companionMood),
     companionLevel: maxNum(b.companionLevel, l.companionLevel, r.companionLevel) || 1,
     companionExp: counter(b.companionExp, l.companionExp, r.companionExp),
+    // 日帽：同日取较大已获得值，跨日取较晚一天
+    companionExpDaily: mergeCompanionExpDaily(b.companionExpDaily, l.companionExpDaily, r.companionExpDaily),
     companionCards,
     companionCardSets: mergeCompanionCardSets(
       b.companionCardSets,
@@ -1074,7 +1156,7 @@ function mergeUser(base, local, remote) {
       r.companionCardSets,
       companionCards.owned
     ),
-    companionOutfits: mergeCompanionOutfits(b.companionOutfits, l.companionOutfits, r.companionOutfits),
+    companionOutfits,
     companionExpedition: mergeCompanionExpedition(b.companionExpedition, l.companionExpedition, r.companionExpedition),
     companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive),
     cardReview: mergeCardReview(b.cardReview, l.cardReview, r.cardReview),

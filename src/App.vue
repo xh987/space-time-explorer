@@ -42,6 +42,12 @@ export default {
     } catch (e) {
       applyTheme('system')
     }
+    // 已购整套下架退款：4 套按原价一次性退回，静默、幂等
+    try {
+      useUserStore().refundLegacyCompanionOutfits()
+    } catch (e) {
+      console.warn('[companion] outfit refund skipped:', e)
+    }
     // 已购立绘下架兜底：一次性返还，无 UI、无请求；正常账号不触发
     try {
       useUserStore().refundDelistedIllustration()

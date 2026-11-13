@@ -6,46 +6,69 @@
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
 import { itemMeta } from './partnerCatalog'
-import { OUTFIT_PRESETS } from './companionPresets'
 import { moodCurveOf, personaExpPercent, personaOutingCoinPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
 import {
   DEFAULT_COMPANION,
+  COMPANION_MAX_LEVEL,
+  LEGACY_OUTFIT_REFUNDS,
   normalizeCompanionMood,
   normalizeCompanionCards,
   normalizeCompanionCardSets,
   normalizeCompanionOutfits,
   normalizeCompanionExpedition,
   normalizeCompanionPassive,
+  normalizeCompanionExpDaily,
   normalizeLayerPayload
 } from './layerMerge'
+
+// 页面用它做经验条/已满级判断，避免各处再写死等级上限
+export { COMPANION_MAX_LEVEL } from './layerMerge'
 
 // 喂养改为每天 1 次、10 金币：金币收支回到正向，心情主要由答题回补
 export const FEED_COST = 10
 export const FEED_EXP = 10
 export const FEED_MAX = 1
 // 心情衰减/回补的默认曲线在 companionPersona.DEFAULT_MOOD_CURVE，角色可覆盖
-// 每日 7 次：前 5 次为原档位（降价后 0/25/35/45/55），第 6、7 次为加次券 65/75
-export const OUTING_COSTS = [0, 25, 35, 45, 55, 65, 75]
+// 每日上限默认 7 次（免费 1 + 付费 6），Lv6 起开放第 8 次（85 金币）
+export const OUTING_COSTS = [0, 25, 35, 45, 55, 65, 75, 85]
 export const OUTING_MAX = 7
+export const OUTING_BONUS_LEVEL = 6
+export const OUTING_MAX_BONUS = 1
 export const DUP_COINS = 20
 export const SOUVENIR_COINS = 30
 export const GUARANTEE_PAID = 3
 export const DECAY_MAX_DAYS = 5
-export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350]
+// 10 级：满级 3,000 经验；日常约 30/天，正常游玩约 100 天
+export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350, 700, 1150, 1700, 2350, 3000]
+// 伙伴经验日帽：日常 2 关约 30 经验，取 2 倍 = 60
+export const COMPANION_DAILY_EXP_CAP = 60
 
-export const OUTFIT_GROUPS = [
-  { key: 'history:upper', outfitId: 'outfit-1', name: '学士装扮', short: '历史·七上', weight: 15, price: 120 },
-  { key: 'history:lower', outfitId: 'outfit-2', name: '探险装扮', short: '历史·七下', weight: 15, price: 150 },
-  { key: 'geography:upper', outfitId: 'outfit-3', name: '星夜装扮', short: '地理·七上', weight: 15, price: 180 },
-  { key: 'morality:upper', outfitId: 'outfit-4', name: '春日装扮', short: '道法·七上', weight: 15, price: 200 }
+// 集卡组保留名称与权重，不再有整套装扮 id/售价
+export const CARD_PACK_GROUPS = [
+  { key: 'history:upper', name: '学士系列', short: '历史·七上', weight: 15 },
+  { key: 'history:lower', name: '探险系列', short: '历史·七下', weight: 15 },
+  { key: 'geography:upper', name: '星夜系列', short: '地理·七上', weight: 15 },
+  { key: 'morality:upper', name: '春日系列', short: '道法·七上', weight: 15 }
 ]
 
-// 角色只做行为包：立绘已下架，不再作为外观来源；owned 用户仍可切换性格
-// 480/520 为原立绘售价，已购用户保留 +5% 金币被动，新增加成见 companionPersona
+// 集齐 5 张卡的固定赠品：直接写进 owned 的单品 id
+export const CARD_SET_GIFTS = {
+  'history:upper': 'hat-graduate',
+  'history:lower': 'back-pack',
+  'geography:upper': 'ear-chain',
+  'morality:upper': 'hair-buns'
+}
+
+export function outingMaxFor(level) {
+  return OUTING_MAX + (Number(level) >= OUTING_BONUS_LEVEL ? OUTING_MAX_BONUS : 0)
+}
+
+// 角色只做行为包：影响性格、台词与加成，不改变外观（外观仍只走 base-1 + 分层）
+// 480/520 为售价，+5% 金币被动与行为加成见 companionPersona
 export const COMPANION_CHARACTERS = [
-  { id: 'char-sage', name: '学者', short: '学者', price: 480, image: 'guide-sage', coinBonus: 0.05, tagline: '治学 · 稳', bonusLabel: '金币 +5% · 伙伴经验 +10%', offSale: true },
-  { id: 'char-scout', name: '侦察', short: '侦察', price: 520, image: 'guide-scout', coinBonus: 0.05, tagline: '探索 · 冲', bonusLabel: '金币 +5% · 出游金币 +10%', offSale: true }
+  { id: 'char-sage', name: '学者', short: '学者', price: 480, image: 'guide-sage', coinBonus: 0.05, tagline: '治学 · 稳', bonusLabel: '金币 +5% · 伙伴经验 +10%' },
+  { id: 'char-scout', name: '侦察', short: '侦察', price: 520, image: 'guide-scout', coinBonus: 0.05, tagline: '探索 · 冲', bonusLabel: '金币 +5% · 出游金币 +10%' }
 ]
 
 function pad2(n) {
@@ -107,7 +130,15 @@ export function levelForExp(exp) {
   for (let i = 0; i < LEVEL_THRESHOLDS.length; i++) {
     if (exp >= LEVEL_THRESHOLDS[i]) level = i + 1
   }
-  return Math.min(5, level)
+  return Math.min(COMPANION_MAX_LEVEL, level)
+}
+
+// 伙伴等级称号：Lv10「同行者」只做展示，不加属性
+const COMPANION_LEVEL_TITLES = ['初识', '熟悉', '默契', '信赖', '同行', '知己', '羁绊', '守望', '星契', '同行者']
+
+export function companionTitleFor(level) {
+  const index = Math.min(COMPANION_LEVEL_TITLES.length - 1, Math.max(0, (Number(level) || 1) - 1))
+  return COMPANION_LEVEL_TITLES[index]
 }
 
 export function moodBand(value) {
@@ -165,8 +196,12 @@ export function normalizeCompanionFields(user) {
   u.companionOutfits = normalizeCompanionOutfits(u.companionOutfits)
   u.companionExpedition = normalizeCompanionExpedition(u.companionExpedition)
   u.companionPassive = normalizeCompanionPassive(u.companionPassive)
-  u.companionLevel = clamp(Math.round(Number(u.companionLevel) || 1), 1, 5)
+  u.companionExpDaily = normalizeCompanionExpDaily(u.companionExpDaily)
   u.companionExp = Math.max(0, Number(u.companionExp) || 0)
+  u.companionLevel = Math.max(
+    clamp(Math.round(Number(u.companionLevel) || 1), 1, COMPANION_MAX_LEVEL),
+    levelForExp(u.companionExp)
+  )
   return u
 }
 
@@ -187,9 +222,10 @@ export function settleCompanion(user, todayKey) {
     mood.date = todayKey
   } else if (!rollback && todayKey > mood.date) {
     dayDiff = Math.max(0, diffDays(mood.date, todayKey) || 1)
-    // 角色心情曲线：学者掉得慢、侦察掉得快；Lv4 仍按既有规则每日少掉 5
+    // 角色心情曲线：学者掉得慢、侦察掉得快；Lv4 每日少掉 5，Lv7 再少掉 2
     const curve = moodCurveOf(u.companionOutfits.wearingCharacter)
-    const decayPerDay = Math.max(0, curve.decay - (u.companionLevel >= 4 ? 5 : 0))
+    const decayRelief = (u.companionLevel >= 4 ? 5 : 0) + (u.companionLevel >= 7 ? 2 : 0)
+    const decayPerDay = Math.max(0, curve.decay - decayRelief)
     decayed = decayPerDay * Math.min(dayDiff, DECAY_MAX_DAYS)
     mood.value = Math.max(0, mood.value - decayed)
     mood.date = todayKey
@@ -208,6 +244,8 @@ export function settleCompanion(user, todayKey) {
   }
 
   u.companionLevel = Math.max(u.companionLevel, levelForExp(u.companionExp))
+  // 老档补发：已集齐 5 张但赠品未入库的账号，任何结算入口都补一次（已拥有则跳过）
+  completedCardSetGroups(u).forEach((key) => grantGiftIfMissing(u, key))
   return { user: u, rollback, dayDiff, decayed }
 }
 
@@ -247,7 +285,7 @@ export function getGroupCards(groupKey) {
 
 /**
  * 知识卡分组：按「学科:册」覆盖全部章节组，共 25 组 / 296 张。
- * 与 OUTFIT_GROUPS（集 5 张解锁装扮）分开，装扮解锁仍只认那 4 组。
+ * 与集卡组（CARD_PACK_GROUPS）分开，集卡组只发固定赠品。
  */
 let PACK_GROUPS_CACHE = null
 export function getCardPackGroups() {
@@ -283,9 +321,8 @@ export function groupProgress(user) {
     groups[card.group].total++
     if (owned.has(card.id)) groups[card.group].owned++
   })
-  OUTFIT_GROUPS.forEach((g) => {
+  CARD_PACK_GROUPS.forEach((g) => {
     if (!groups[g.key]) groups[g.key] = { key: g.key, total: 0, owned: 0, cards: [] }
-    groups[g.key].outfitId = g.outfitId
     groups[g.key].name = g.name
     groups[g.key].short = g.short
     groups[g.key].weight = g.weight
@@ -376,14 +413,24 @@ export function unlockKnowledgeCards(user, cardIds) {
   if (!added.length) {
     return {
       data: u,
-      result: { ok: true, count: 0, added: [], newlyUnlockedOutfits: [] }
+      result: { ok: true, count: 0, added: [], newlyUnlockedGifts: [] }
     }
   }
-  const beforeUnlocked = unlockedOutfits(u)
+  const beforeCompleted = completedCardSetGroups(u)
   u.companionCards.owned = owned
-  const newlyUnlockedOutfits = unlockedOutfits(u).filter((id) => !beforeUnlocked.includes(id))
+  const newlyCompleted = completedCardSetGroups(u).filter((key) => !beforeCompleted.includes(key))
+  const newlyUnlockedGifts = newlyCompleted.map((key) => grantGiftIfMissing(u, key)).filter(Boolean)
   markCardSetsClaimed(u)
-  return { data: u, result: { ok: true, count: added.length, added, newlyUnlockedOutfits } }
+  return { data: u, result: { ok: true, count: added.length, added, newlyUnlockedGifts } }
+}
+
+// 集卡赠品：固定单品直接写进 owned，不改当前穿搭；已拥有则跳过
+function grantGiftIfMissing(u, groupKey) {
+  const giftId = CARD_SET_GIFTS[groupKey]
+  if (!giftId || !itemById(giftId)) return ''
+  if (u.companionOutfits.owned.includes(giftId)) return ''
+  u.companionOutfits.owned = u.companionOutfits.owned.concat(giftId)
+  return giftId
 }
 
 /**
@@ -394,34 +441,42 @@ export function settleCardSetRewards(user) {
   const u = normalizeCompanionFields(user)
   const seededGroups = seedCardSets(u)
   markCardSetsClaimed(u)
+  // 老档补发：已集齐但赠品没进 owned 的账号，在这里补一次；已拥有则跳过
+  const repairedGifts = completedCardSetGroups(u).map((key) => grantGiftIfMissing(u, key)).filter(Boolean)
   return {
     data: u,
     result: {
       ok: true,
       seeded: seededGroups.length,
-      seededGroups
+      seededGroups,
+      repairedGifts
     }
   }
 }
 
-export function unlockedOutfits(user) {
+// 已集齐 5 张的卡组（按 CARD_PACK_GROUPS 顺序返回组键）
+export function completedCardSetGroups(user) {
   const cards = normalizeCompanionCards(user && user.companionCards)
-  return OUTFIT_GROUPS.filter((g) => getGroupCards(g.key).filter((c) => cards.owned.includes(c.id)).length >= 5).map((g) => g.outfitId)
+  return CARD_PACK_GROUPS.filter((g) => getGroupCards(g.key).filter((c) => cards.owned.includes(c.id)).length >= 5).map((g) => g.key)
+}
+
+export function cardSetGiftId(groupKey) {
+  return CARD_SET_GIFTS[groupKey] || ''
 }
 
 function pickGroup(rand) {
-  const unlockWeight = OUTFIT_GROUPS.reduce((sum, g) => sum + g.weight, 0)
+  const unlockWeight = CARD_PACK_GROUPS.reduce((sum, g) => sum + g.weight, 0)
   const total = 100
   const roll = rand() * total
   if (roll < unlockWeight) {
     let acc = 0
-    for (const g of OUTFIT_GROUPS) {
+    for (const g of CARD_PACK_GROUPS) {
       acc += g.weight
       if (roll < acc) return g.key
     }
-    return OUTFIT_GROUPS[OUTFIT_GROUPS.length - 1].key
+    return CARD_PACK_GROUPS[CARD_PACK_GROUPS.length - 1].key
   }
-  const rest = Object.keys(groupProgress({})).filter((key) => !OUTFIT_GROUPS.some((g) => g.key === key))
+  const rest = Object.keys(groupProgress({})).filter((key) => !CARD_PACK_GROUPS.some((g) => g.key === key))
   const idx = Math.floor(rand() * rest.length)
   return rest[Math.min(rest.length - 1, idx)]
 }
@@ -442,25 +497,42 @@ function pickUnownedFromGroup(groupKey, owned, rand = Math.random) {
   return unowned[Math.floor(rand() * unowned.length)]
 }
 
-function addExp(u, amount) {
-  u.companionExp += amount
+// 伙伴经验统一入口：先按当天日帽截断，再累加与升级；跨天自动重置已用额度
+function addExpCapped(u, amount, todayKey) {
+  const key = todayKey || ''
+  if (!key || u.companionExpDaily.date !== key) {
+    u.companionExpDaily = { date: key, gained: 0 }
+  }
+  const remain = Math.max(0, COMPANION_DAILY_EXP_CAP - u.companionExpDaily.gained)
+  const gain = Math.min(Math.max(0, amount), remain)
+  u.companionExpDaily.gained += gain
+  u.companionExp += gain
   u.companionLevel = Math.max(u.companionLevel, levelForExp(u.companionExp))
+  return { gain, capped: gain < amount }
 }
 
 /**
  * 答题成长：每关 +5、每答对 +1，由结果页按实际局结算一次。
- * 学者角色按结算值 +10% 向下取整；只改 companionExp / companionLevel 两个已有字段。
+ * 学者角色按结算值 +10% 向下取整，再受每日 60 经验日帽约束。
  */
-export function gainCompanionExp(user, amount) {
+export function gainCompanionExp(user, amount, todayKey) {
   const u = normalizeCompanionFields(user)
   const base = Math.max(0, Math.round(Number(amount) || 0))
   const percent = personaExpPercent(u.companionOutfits.wearingCharacter)
-  const gain = percent > 0 && base > 0 ? Math.floor(base * (1 + percent / 100)) : base
+  const requested = percent > 0 && base > 0 ? Math.floor(base * (1 + percent / 100)) : base
   const beforeLevel = u.companionLevel
-  addExp(u, gain)
+  const { gain, capped } = addExpCapped(u, requested, todayKey)
   return {
     data: u,
-    result: { ok: true, gain, base, levelUp: u.companionLevel > beforeLevel, level: u.companionLevel }
+    result: {
+      ok: true,
+      gain,
+      base,
+      requested,
+      capped,
+      levelUp: u.companionLevel > beforeLevel,
+      level: u.companionLevel
+    }
   }
 }
 
@@ -486,10 +558,10 @@ export function feedCompanion(user, todayKey, expectedSlot) {
   u.companionMood.value = clamp(u.companionMood.value + feedMood, 0, 100)
   u.companionMood.date = todayKey
   u.companionMood.feeds = slot
-  addExp(u, FEED_EXP)
+  const expRes = addExpCapped(u, FEED_EXP, todayKey)
   return {
     data: u,
-    result: { ok: true, slot, cost: FEED_COST, mood: feedMood, exp: FEED_EXP }
+    result: { ok: true, slot, cost: FEED_COST, mood: feedMood, exp: expRes.gain, capped: expRes.capped }
   }
 }
 
@@ -503,7 +575,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   seedCardSets(u)
   const used = u.companionExpedition.freeUsed + u.companionExpedition.paidUsed
   const slot = Number(expectedSlot) || used + 1
-  if (slot > OUTING_MAX) {
+  if (slot > outingMaxFor(u.companionLevel)) {
     return { data: u, result: { ok: false, reason: 'max' } }
   }
   if (settled.rollback && slot === 1) {
@@ -560,7 +632,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   let coinsGain = 0
   let moodGain = 0
   let expGain = 5
-  let outfitUnlocked = ''
+  let giftUnlocked = ''
 
   if (!guaranteed) {
     const roll = rand()
@@ -598,20 +670,11 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
     isNew = true
     outcome = 'card'
     if (guaranteed) u.companionExpedition.pity = 0
-    // 同组累计 5 张不同卡：解锁对应装扮并落盘到 companionOutfits
-    const groupDef = OUTFIT_GROUPS.find((g) => g.key === card.group)
-    if (groupDef) {
-      const groupCards = getGroupCards(card.group)
-      const groupOwned = u.companionCards.owned.filter((id) => groupCards.some((c) => c.id === id))
-      if (groupOwned.length >= 5 && !u.companionOutfits.owned.includes(groupDef.outfitId)) {
-        u.companionOutfits.owned = u.companionOutfits.owned.concat(groupDef.outfitId)
-        // 集卡解锁同样按预设写入分层，避免只记 owned 不换外观
-        if (!u.companionOutfits.wearing) {
-          u.companionOutfits.wearing = groupDef.outfitId
-          applyOutfitPreset(u.companionOutfits, groupDef.outfitId)
-        }
-        outfitUnlocked = groupDef.outfitId
-      }
+    // 同组累计 5 张不同卡：赠送该组固定单品，直接写进 owned
+    const groupCards = getGroupCards(card.group)
+    const groupOwned = u.companionCards.owned.filter((id) => groupCards.some((c) => c.id === id))
+    if (groupOwned.length >= 5) {
+      giftUnlocked = grantGiftIfMissing(u, card.group)
     }
   } else if (guaranteed) {
     // 理论上不会发生：保底卡已过滤未拥有
@@ -627,7 +690,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   }
   u.coins = (Number(u.coins) || 0) + coinsGain
   u.companionMood.value = clamp(u.companionMood.value + moodGain, 0, 100)
-  addExp(u, expGain)
+  const expRes = addExpCapped(u, expGain, todayKey)
 
   u.companionExpedition.seq = (Number(u.companionExpedition.seq) || 0) + 1
   u.companionExpedition.last = {
@@ -648,37 +711,39 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       isNew,
       guaranteed,
       pity: u.companionExpedition.pity,
-      outfitUnlocked,
+      giftUnlocked,
       coins: coinsGain,
       mood: moodGain,
-      exp: expGain
+      exp: expRes.gain,
+      expCapped: expRes.capped
     }
   }
 }
 
-// 整套装扮 = 一键把预设槽位写进 layers；未覆盖的槽位保留，方便之后微调
-function applyOutfitPreset(outfits, outfitId) {
-  const preset = OUTFIT_PRESETS[outfitId]
-  if (!preset) return []
-  const applied = []
-  Object.keys(preset).forEach((key) => {
-    if (outfits.layers[key] !== preset[key]) {
-      outfits.layers[key] = preset[key]
-      applied.push(key)
-    }
-  })
-  return applied
-}
-
-export function setWearing(user, outfitId) {
+/**
+ * 已购整套全额退款：4 套已下架，按 owned 内的 outfit id 记一次账，退完从 owned 移除。
+ * 静默、幂等：outfitRefunds 记录已退 id，重复调用/双端合并都不会再补。
+ */
+export function refundLegacyOutfits(user) {
   const u = normalizeCompanionFields(user)
-  const group = OUTFIT_GROUPS.find((g) => g.outfitId === outfitId)
-  if (!group || !u.companionOutfits.owned.includes(outfitId)) {
-    return { data: u, result: { ok: false, reason: 'locked' } }
+  const outfits = u.companionOutfits
+  const refunds = { ...outfits.outfitRefunds }
+  const refundedOutfits = []
+  let refunded = 0
+  Object.keys(LEGACY_OUTFIT_REFUNDS).forEach((outfitId) => {
+    if (!outfits.owned.includes(outfitId) || refunds[outfitId]) return
+    const amount = LEGACY_OUTFIT_REFUNDS[outfitId]
+    refunds[outfitId] = amount
+    refunded += amount
+    refundedOutfits.push(outfitId)
+  })
+  if (!refundedOutfits.length) {
+    return { reason: 'nochange', result: { ok: true, skipped: true, refunded: 0, outfits: [] } }
   }
-  u.companionOutfits.wearing = outfitId
-  const applied = applyOutfitPreset(u.companionOutfits, outfitId)
-  return { data: u, result: { ok: true, applied } }
+  u.coins = (Number(u.coins) || 0) + refunded
+  outfits.outfitRefunds = refunds
+  outfits.owned = outfits.owned.filter((id) => !refundedOutfits.includes(id))
+  return { data: u, result: { ok: true, refunded, outfits: refundedOutfits } }
 }
 
 /**
@@ -719,7 +784,7 @@ export function applyFaceConflicts(outfits, slot, id) {
 }
 
 /**
- * 分层穿戴：只接受已购条目（成就型由达成状态授权），写对应槽位并清空整套装扮；不扣币。
+ * 分层穿戴：只接受已购条目（成就型由达成状态授权），写对应槽位；不扣币。
  */
 export function wearLayer(user, slot, id, granted = false) {
   const u = normalizeCompanionFields(user)
@@ -730,12 +795,11 @@ export function wearLayer(user, slot, id, granted = false) {
   }
   const removed = applyFaceConflicts(u.companionOutfits, slot, id)
   u.companionOutfits.layers[slot] = id
-  u.companionOutfits.wearing = ''
   return { data: u, result: { ok: true, slot, itemId: id, cost: 0, removed } }
 }
 
 /**
- * 分层直购：未购扣币并入 owned，已购只切换；购买后立即穿上并清空整套装扮。
+ * 分层直购：未购扣币并入 owned，已购只切换；购买后立即穿上。
  * 成就型条目不出售，只能靠达成成就解锁。
  */
 export function buyLayer(user, slot, id) {
@@ -759,7 +823,6 @@ export function buyLayer(user, slot, id) {
   // 购买/穿戴新件时先摘掉冲突件，扣费只发生一次，不让新件“看不见”
   const removed = applyFaceConflicts(outfits, slot, id)
   outfits.layers[slot] = id
-  outfits.wearing = ''
   return {
     data: u,
     result: { ok: true, reason: owned ? 'worn' : 'buy', slot, itemId: id, cost: owned ? 0 : item.price, removed }
@@ -825,7 +888,6 @@ export function buyLayers(user, entries) {
     applyFaceConflicts(outfits, slot, item.id).forEach((r) => removed.push(r))
     outfits.layers[slot] = item.id
   })
-  outfits.wearing = ''
   return {
     data: u,
     result: { ok: true, cost: total, count: list.length, added, removed }
@@ -847,35 +909,7 @@ export function setExpeditionTarget(user, groupKey) {
 }
 
 /**
- * 装扮直购：复用已有 companionOutfits 字段（owned/wearing），不新增存档字段。
- * 事务内以存储当前值为准，已拥有时只切换佩戴、不扣币。
- */
-export function buyOutfit(user, outfitId) {
-  const u = normalizeCompanionFields(user)
-  const group = OUTFIT_GROUPS.find((g) => g.outfitId === outfitId)
-  if (!group) {
-    return { data: u, result: { ok: false, reason: 'invalid' } }
-  }
-  if (u.companionOutfits.owned.includes(outfitId)) {
-    if (u.companionOutfits.wearing === outfitId) {
-      return { data: u, result: { ok: false, reason: 'owned', cost: group.price } }
-    }
-    u.companionOutfits.wearing = outfitId
-    const applied = applyOutfitPreset(u.companionOutfits, outfitId)
-    return { data: u, result: { ok: true, reason: 'worn', outfitId, cost: 0, applied } }
-  }
-  if ((Number(u.coins) || 0) < group.price) {
-    return { data: u, result: { ok: false, reason: 'poor', cost: group.price } }
-  }
-  u.coins = (Number(u.coins) || 0) - group.price
-  u.companionOutfits.owned = u.companionOutfits.owned.concat(outfitId)
-  u.companionOutfits.wearing = outfitId
-  const applied = applyOutfitPreset(u.companionOutfits, outfitId)
-  return { data: u, result: { ok: true, reason: 'buy', outfitId, cost: group.price, applied } }
-}
-
-/**
- * 角色切换：立绘已下架，不再对外出售；已购用户可以继续切换性格。
+ * 角色购买/切换：未拥有时扣币入库并切换，已拥有时只切换性格。
  * 角色只改行为层，不再清空分层装扮。
  */
 export function buyCharacter(user, characterId) {
@@ -891,9 +925,6 @@ export function buyCharacter(user, characterId) {
     u.companionOutfits.wearingCharacter = characterId
     return { data: u, result: { ok: true, reason: 'worn', characterId, cost: 0 } }
   }
-  if (character.offSale) {
-    return { data: u, result: { ok: false, reason: 'offsale' } }
-  }
   if ((Number(u.coins) || 0) < character.price) {
     return { data: u, result: { ok: false, reason: 'poor', cost: character.price } }
   }
@@ -907,8 +938,9 @@ export function buyCharacter(user, characterId) {
 }
 
 /**
- * 已购立绘下架兜底：持有 char-* 的账号一次性返还对应金币，写标记防重复。
- * 正常账号不改任何字段、不写盘；不产生请求、不弹 UI。
+ * 已购立绘下架兜底：持有已下架 char-* 的账号一次性返还对应金币，写标记防重复。
+ * 角色已恢复上架，当前没有任何 offSale 角色：直接返回 skipped，不写盘、不返币，
+ * 保证历史标记与双端各自返还的路径都不可能再被触发。
  */
 export function refundDelistedIllustration(user) {
   const u = normalizeCompanionFields(user)
@@ -916,7 +948,11 @@ export function refundDelistedIllustration(user) {
   if (outfits.illustrationRefunded) {
     return { data: u, result: { ok: true, skipped: true, refunded: 0 } }
   }
-  const ownedCharacters = outfits.owned.filter((id) => COMPANION_CHARACTERS.some((c) => c.id === id && c.offSale))
+  const delisted = COMPANION_CHARACTERS.filter((c) => c.offSale)
+  if (!delisted.length) {
+    return { reason: 'nochange', result: { ok: true, skipped: true, refunded: 0 } }
+  }
+  const ownedCharacters = outfits.owned.filter((id) => delisted.some((c) => c.id === id))
   if (!ownedCharacters.length) {
     return { reason: 'nochange', result: { ok: true, skipped: true, refunded: 0 } }
   }
@@ -975,7 +1011,8 @@ export function pickCompanionFields(user) {
     companionCardSets: u.companionCardSets,
     companionOutfits: u.companionOutfits,
     companionExpedition: u.companionExpedition,
-    companionPassive: u.companionPassive
+    companionPassive: u.companionPassive,
+    companionExpDaily: u.companionExpDaily
   }
 }
 
@@ -992,7 +1029,8 @@ export function companionSnapshotEqual(a, b) {
     companionCardSets: u.companionCardSets,
     companionOutfits: u.companionOutfits,
     companionExpedition: u.companionExpedition,
-    companionPassive: u.companionPassive
+    companionPassive: u.companionPassive,
+    companionExpDaily: u.companionExpDaily
   })
   return JSON.stringify(pick(fa)) === JSON.stringify(pick(fb))
 }

@@ -140,7 +140,7 @@ const SERIES_DEFS = {
     { id: 'companion_lv2', name: '伙伴初长', description: '伙伴经验达到 40', icon: '🌱', rarity: 'common', metric: 'companionExp', target: 40 },
     { id: 'companion_lv3', name: '贴心伙伴', description: '伙伴经验达到 100', icon: '🌿', rarity: 'common', metric: 'companionExp', target: 100 },
     { id: 'companion_lv4', name: '默契搭档', description: '伙伴经验达到 200', icon: '🌳', rarity: 'rare', metric: 'companionExp', target: 200 },
-    { id: 'companion_lv5', name: '满级伙伴', description: '伙伴经验达到 350', icon: '🌟', rarity: 'rare', metric: 'companionExp', target: 350 },
+    { id: 'companion_lv5', name: '同行伙伴', description: '伙伴经验达到 350（Lv5）', icon: '🌟', rarity: 'rare', metric: 'companionExp', target: 350 },
     { id: 'companion_exp600', name: '陪伴日久', description: '伙伴经验达到 600', icon: '💫', rarity: 'epic', metric: 'companionExp', target: 600 },
     { id: 'companion_exp1000', name: '形影不离', description: '伙伴经验达到 1000', icon: '🪐', rarity: 'epic', metric: 'companionExp', target: 1000 },
     { id: 'companion_exp1500', name: '长久陪伴', description: '伙伴经验达到 1500', icon: '🌌', rarity: 'epic', metric: 'companionExp', target: 1500 },

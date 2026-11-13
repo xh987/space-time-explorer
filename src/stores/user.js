@@ -25,7 +25,7 @@ import {
   settleCompanion as settleCompanionState,
   feedCompanion as feedCompanionState,
   outingCompanion as outingCompanionState,
-  buyOutfit as buyOutfitState,
+  refundLegacyOutfits as refundLegacyOutfitsState,
   buyCharacter as buyCharacterState,
   refundDelistedIllustration as refundIllustrationState,
   wearLayer as wearLayerState,
@@ -35,7 +35,6 @@ import {
   settleCardSetRewards as settleCardSetRewardsState,
   gainCompanionExp as gainCompanionExpState,
   moodAfterAnswer,
-  setWearing,
   setExpeditionTarget as setExpeditionTargetState,
   unlockPassive
 } from '../utils/companion'
@@ -43,6 +42,9 @@ import {
 function generateUserId() {
   return 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9)
 }
+
+// 出游连点防抖：模块级时间戳，500ms 内的重复调用不再进入扣费事务
+let lastCompanionOutingAt = 0
 
 // 数值兜底：写坏的字符串/空值先转数值再运算，避免出现字符串拼接
 function toNum(value, fallback = 0) {
@@ -92,7 +94,7 @@ export const useUserStore = defineStore('user', {
       ownedShopItems: Array.isArray(saved.ownedShopItems) ? saved.ownedShopItems.filter((v) => typeof v === 'string') : [],
       activeThemeSkin: typeof saved.activeThemeSkin === 'string' ? saved.activeThemeSkin : '',
 
-      // 学习伙伴：7 个字段，老存档由 layerMerge 默认值兜底
+      // 学习伙伴：老存档由 layerMerge 默认值兜底
       ...pickCompanionFields(saved),
 
       // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只在翻看卡面时累加
@@ -422,6 +424,7 @@ export const useUserStore = defineStore('user', {
       this.companionOutfits = u.companionOutfits
       this.companionExpedition = u.companionExpedition
       this.companionPassive = u.companionPassive
+      this.companionExpDaily = u.companionExpDaily
     },
 
     settleCompanion(todayKey, hasComboMaster) {
@@ -441,13 +444,15 @@ export const useUserStore = defineStore('user', {
       return this._companionTx((payload) => feedCompanionState(payload, todayKey, expectedSlot))
     },
 
+    // 出游连点防抖：500ms 内只结算一次，连点不会把第二档付费价一起扣掉
     companionOuting(todayKey) {
+      const now = Date.now()
+      if (now - lastCompanionOutingAt < 500) {
+        return { result: { ok: false, reason: 'throttled' } }
+      }
+      lastCompanionOutingAt = now
       const used = (this.companionExpedition.freeUsed || 0) + (this.companionExpedition.paidUsed || 0)
       return this._companionTx((payload) => outingCompanionState(payload, todayKey, used + 1))
-    },
-
-    wearCompanionOutfit(outfitId) {
-      return this._companionTx((payload) => setWearing(payload, outfitId))
     },
 
     // 出游保底定向组：只写 companionExpedition.targetGroup，空串表示不指定
@@ -456,19 +461,19 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 装扮直购：事务写穿，已拥有/余额不足不扣币，购买后立即穿上
-    buyCompanionOutfit(outfitId) {
-      const res = this._companionTx((payload) => buyOutfitState(payload, outfitId))
-      return (res && res.result) || { ok: false, reason: 'abort' }
+    // 已购整套下架退款：4 套按原价一次性退回，账本去重，静默处理
+    refundLegacyCompanionOutfits() {
+      const res = this._companionTx((payload) => refundLegacyOutfitsState(payload))
+      return (res && res.result) || { ok: false, refunded: 0 }
     },
 
-    // 角色立绘直购：立绘已下架，仅保留已购用户的性格切换
+    // 角色购买/切换：未拥有扣币入库并切换，已拥有只切换性格
     buyCompanionCharacter(characterId) {
       const res = this._companionTx((payload) => buyCharacterState(payload, characterId))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 已购立绘下架兜底：一次性返还，正常账号不写盘
+    // 已购立绘下架兜底：当前无下架角色，事务内直接 skipped，不写盘不返币
     refundDelistedIllustration() {
       const res = this._companionTx((payload) => refundIllustrationState(payload))
       return (res && res.result) || { ok: false, refunded: 0 }
@@ -494,7 +499,7 @@ export const useUserStore = defineStore('user', {
     // 答题解锁知识卡：只追加未拥有的卡，不扣金币
     unlockKnowledgeCards(cardIds) {
       const res = this._companionTx((payload) => unlockKnowledgeCardsState(payload, cardIds))
-      return (res && res.result) || { ok: false, count: 0, added: [], newlyUnlockedOutfits: [] }
+      return (res && res.result) || { ok: false, count: 0, added: [], newlyUnlockedGifts: [] }
     },
 
     // 知识卡成套记录：只补 claimed，不发金币
@@ -564,9 +569,9 @@ export const useUserStore = defineStore('user', {
       return this.dailyPlan
     },
 
-    // 答题成长：每关 +5、每答对 +1，结果页结算一次
+    // 答题成长：每关 +5、每答对 +1，结果页结算一次；日帽按本地日键
     gainCompanionExp(amount) {
-      const res = this._companionTx((payload) => gainCompanionExpState(payload, amount))
+      const res = this._companionTx((payload) => gainCompanionExpState(payload, amount, getLocalDateKey()))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
@@ -613,6 +618,7 @@ export const useUserStore = defineStore('user', {
         companionOutfits: this.companionOutfits,
         companionExpedition: this.companionExpedition,
         companionPassive: this.companionPassive,
+        companionExpDaily: this.companionExpDaily,
         cardReview: this.cardReview,
         cardNotes: this.cardNotes,
         dailyPlan: this.dailyPlan,

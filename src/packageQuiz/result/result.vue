@@ -231,7 +231,7 @@
         :class="{ 'is-levelup': companionSettle.levelBefore < companionSettle.levelAfter }"
       >
         <view class="companion-settle-img">
-          <PartnerAvatar :w="72" :h="105" view="bust" :mood="companionSettle.mood" />
+          <PartnerAvatar :w="72" :h="105" view="bust" :mood="companionSettle.mood" round />
         </view>
         <view class="companion-settle-body">
           <view class="companion-settle-head">
@@ -1891,7 +1891,7 @@ const goHome = () => {
   55% { transform: scale(1.12); }
   100% { transform: scale(1); }
 }
-.companion-settle-img { width: 72px; height: 105px; flex-shrink: 0; overflow: hidden; border-radius: 10px; }
+.companion-settle-img { width: 72px; height: 105px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 .companion-settle-body { flex: 1; min-width: 180px; }
 .companion-settle-head { display: flex; justify-content: space-between; align-items: baseline; }
 .companion-settle-title { font-size: $fs-16; font-weight: bold; color: $c-gray-900; }

@@ -2,7 +2,7 @@
   <view class="companion-mascot" :class="mascotClass">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
-    <PartnerAvatar :w="56" :h="80" view="head" :mood="mascotMood" />
+    <PartnerAvatar :w="56" :h="80" view="head" :mood="mascotMood" round />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
@@ -159,12 +159,13 @@ defineExpose({ react })
   animation: mascot-nudge 2400ms ease-in-out;
 }
 /* 环与飘字都绝对定位，不参与布局，全部穿透点击 */
+/* 圆形头像 56×56 在 56×80 带内居中（上下各 12px），反馈环套在头像外圈 */
 .mascot-ring {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 40px;
-  height: 40px;
+  left: 4px;
+  top: 16px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 3px solid transparent;
   box-sizing: border-box;

@@ -55,7 +55,7 @@
       <!-- 学习伙伴：断签提醒 / 连续天数，当天答题后自动消失 -->
       <view v-if="showBreakBanner" class="companion-banner is-broken" @tap="handleContinue">
         <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
-          <PartnerAvatar :w="36" :h="52" view="head" :mood="20" />
+          <PartnerAvatar :w="36" :h="52" view="head" :mood="20" round />
         </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">昨天没等到你</text>
@@ -65,7 +65,7 @@
       </view>
       <view v-else-if="showStreakStrip" class="companion-banner is-streak">
         <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
-          <PartnerAvatar :w="36" :h="52" view="head" :mood="userStore.companionMood.value" />
+          <PartnerAvatar :w="36" :h="52" view="head" :mood="userStore.companionMood.value" round />
         </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">连续 {{ companionStreak.streak }} 天 · 默契 Lv.{{ userStore.companionLevel }}</text>
@@ -403,10 +403,10 @@ const themeSkinClass = computed(() => THEME_CLASS[userStore.activeThemeSkin] || 
 const companionStreak = computed(() => streakState(store.user, store.getTodayStr(), store.streakDays || 0))
 const showBreakBanner = computed(() => companionStreak.value.broken)
 const showStreakStrip = computed(() => !companionStreak.value.broken && companionStreak.value.streak >= 3)
-// 默契等级 5 点；最近 7 天学习点读既有答题历史，不新增存档字段
+// 默契等级 10 点；最近 7 天学习点读既有答题历史，不新增存档字段
 const companionLevelDots = computed(() => {
-  const level = Math.max(0, Math.min(5, userStore.companionLevel || 0))
-  return '●'.repeat(level) + '○'.repeat(5 - level)
+  const level = Math.max(0, Math.min(10, userStore.companionLevel || 0))
+  return '●'.repeat(level) + '○'.repeat(10 - level)
 })
 const weekActive = computed(() => {
   const active = new Set()

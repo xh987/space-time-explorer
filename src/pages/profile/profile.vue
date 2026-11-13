@@ -190,11 +190,11 @@
     <!-- 学习伙伴：入口卡片，点开弹层，不新增页面 -->
     <view class="companion-card" @tap="openCompanion">
       <view class="companion-entry-avatar">
-        <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" />
+        <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" round />
       </view>
       <view class="companion-entry-info">
         <text class="card-title companion-entry-title">🌱 学习伙伴</text>
-        <text class="companion-entry-status">Lv.{{ userStore.companionLevel }} · {{ companionMoodText }}</text>
+        <text class="companion-entry-status">Lv.{{ userStore.companionLevel }} {{ companionLevelTitle }} · {{ companionMoodText }}</text>
         <view class="companion-entry-bar">
           <view class="companion-entry-fill" :style="{ width: userStore.companionMood.value + '%' }"></view>
         </view>
@@ -207,7 +207,7 @@
       <text class="shop-entry-icon">🪙</text>
       <view class="shop-entry-info">
         <text class="card-title shop-entry-title">金币商店</text>
-        <text class="shop-entry-sub">徽章 {{ ownedBadgeCount }}/{{ shopItems.length }} · 装扮 {{ ownedOutfitCount }}/{{ companionOutfits.length }} · 单品 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 角色 {{ ownedCharacterCount }}/{{ companionCharacters.length }} · 知识卡 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
+        <text class="shop-entry-sub">徽章 {{ ownedBadgeCount }}/{{ shopItems.length }} · 单品 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 角色 {{ ownedCharacterCount }}/{{ companionCharacters.length }} · 知识卡 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
       </view>
       <text class="shop-entry-coins">{{ store.user.coins }} 金币</text>
       <text class="shop-entry-arrow">›</text>
@@ -550,39 +550,7 @@
             </view>
           </view>
 
-          <!-- 伙伴装扮：金币直购或集卡解锁，买完可直接穿戴 -->
-          <view class="shop-group">
-            <view class="shop-group-head">
-              <text class="shop-group-title">👗 伙伴装扮</text>
-              <text class="shop-group-meta">已拥有 {{ ownedOutfitCount }}/{{ companionOutfits.length }} · 一键套用，可继续微调</text>
-            </view>
-            <view class="shop-list">
-              <view v-for="item in companionOutfits" :key="item.outfitId" class="shop-row">
-                <view class="shop-row-thumb">
-                  <image class="shop-row-img" :src="outfitImage(item.outfitId)" mode="aspectFit" />
-                </view>
-                <view class="shop-row-info">
-                  <text class="shop-row-name">{{ item.name }}</text>
-                  <text class="shop-row-sub">{{ item.owned ? '已拥有 · 可重复一键套用' : '一键配好 · 可继续微调' }}</text>
-                </view>
-                <view v-if="!item.owned" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
-                  <text class="shop-row-price-num">{{ item.price }}</text>
-                  <text class="shop-row-price-unit">金币</text>
-                </view>
-                <text v-else class="shop-row-owned">已拥有</text>
-                <view
-                  class="shop-btn"
-                  :class="{ active: userStore.companionOutfits.wearing === item.outfitId, disabled: !item.owned && userStore.coins < item.price }"
-                  @tap="item.owned ? wearOutfit(item) : buyOutfit(item)"
-                >
-                  <text v-if="item.owned" class="shop-btn-state">{{ userStore.companionOutfits.wearing === item.outfitId ? '使用中' : '穿戴' }}</text>
-                  <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
-                </view>
-              </view>
-            </view>
-          </view>
-
-          <!-- 伙伴角色：立绘已下架，只保留已购用户的性格切换，不改变外观 -->
+          <!-- 伙伴角色：只影响性格、台词与加成，不改变外观（外观仍走 base-1 + 分层） -->
           <view class="shop-group">
             <view class="shop-group-head">
               <text class="shop-group-title">🧑‍🚀 伙伴角色</text>
@@ -595,19 +563,20 @@
                 </view>
                 <view class="shop-row-info">
                   <text class="shop-row-name">{{ item.name }} · {{ item.tagline }}</text>
-                  <text class="shop-row-sub">{{ item.owned ? item.bonusLabel : '立绘已下架 · 不再出售' }}</text>
+                  <text class="shop-row-sub">{{ item.bonusLabel }} · 不改变外观</text>
                 </view>
-                <view v-if="item.owned" class="shop-row-price">
-                  <text class="shop-row-price-unit">不改变外观</text>
+                <view v-if="!item.owned" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
+                  <text class="shop-row-price-num">{{ item.price }}</text>
+                  <text class="shop-row-price-unit">金币</text>
                 </view>
-                <text v-else class="shop-row-owned">已下架</text>
+                <text v-else class="shop-row-owned">已拥有</text>
                 <view
                   class="shop-btn"
-                  :class="{ active: item.wearing, disabled: !item.owned }"
+                  :class="{ active: item.wearing, disabled: !item.owned && userStore.coins < item.price }"
                   @tap="pickCharacter(item)"
                 >
                   <text v-if="item.owned" class="shop-btn-state">{{ item.wearing ? '使用中' : '切换性格' }}</text>
-                  <text v-else class="shop-btn-state">已下架</text>
+                  <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
                 </view>
               </view>
             </view>
@@ -869,11 +838,11 @@ import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
 import { buildWeeklyList, getWeekStudyDays } from '../../utils/weeklyTasks'
 import { getLocalDateKey } from '../../utils/dailyQuiz'
 import {
-  OUTFIT_GROUPS,
   COMPANION_CHARACTERS,
   getCardPool,
   getCardPackGroups,
-  moodLabel
+  moodLabel,
+  companionTitleFor
 } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
@@ -1106,28 +1075,12 @@ const equip = (id) => {
   userStore.equipBadge(id)
 }
 
-// 伙伴装扮直购：事务内判重扣费，买完直接穿上
-const buyOutfit = (item) => {
-  if (userStore.coins < item.price) {
-    poorToast(item.price)
-    return
-  }
-  const result = userStore.buyCompanionOutfit(item.outfitId)
-  if (result.ok && result.reason === 'buy') {
-    uni.showToast({ title: `已解锁 ${item.name}，已一键配好`, icon: 'none' })
-  }
-  if (result.reason === 'poor') poorToast(item.price)
-}
-
 // ==================== 学习伙伴 ====================
 // 伙伴详情已拆到独立页面 /packageQuiz/companion/companion，个人页只保留入口卡与金币商店
 const todayKey = () => store.getTodayStr()
 const hasComboMaster = computed(() => store.achievements.includes('combo_master'))
 const companionMoodText = computed(() => moodLabel(userStore.companionMood.value))
-const companionOutfits = computed(() => OUTFIT_GROUPS.map((g) => ({
-  ...g,
-  owned: userStore.companionOutfits.owned.includes(g.outfitId)
-})))
+const companionLevelTitle = computed(() => (userStore.companionLevel >= 10 ? '同行者 · 已满级' : companionTitleFor(userStore.companionLevel)))
 // 角色只保留行为层：独立角色槽 wearingCharacter，与外观槽互不影响
 const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
   ...c,
@@ -1146,7 +1099,6 @@ const closeShop = () => {
 }
 // 商店分组汇总：入口与组头统一展示「已拥有/总数」
 const ownedBadgeCount = computed(() => shopItems.filter((i) => isOwned(i.id)).length)
-const ownedOutfitCount = computed(() => companionOutfits.value.filter((i) => i.owned).length)
 const ownedCharacterCount = computed(() => companionCharacters.value.filter((i) => i.owned).length)
 // 伙伴单品：按 15 个槽位分组陈列；分母只算在售件，不把旧版 id 并进来
 const layerShopGroups = computed(() => WARDROBE_SLOTS.map((slot) => {
@@ -1325,7 +1277,6 @@ const handleVersionTap = () => {
 }
 const companionOwnedCount = computed(() => userStore.companionCards.owned.length)
 const companionCardTotal = getCardPool().length
-const outfitImage = (id) => `/static/companion/${id}.webp`
 const characterImage = (image) => `/static/companion/${image}.webp`
 let pendingDecay = null
 const captureSettle = (res) => {
@@ -1344,24 +1295,21 @@ const openCompanion = () => {
   uni.navigateTo({ url })
 }
 
-const wearOutfit = (item) => {
-  if (!item.owned) {
-    uni.showToast({ title: '集齐 5 张不同卡解锁', icon: 'none' })
-    return
-  }
-  userStore.wearCompanionOutfit(item.outfitId)
-  uni.showToast({ title: `已套用${item.name}，可继续微调`, icon: 'none' })
-}
-
-// 伙伴角色：立绘已下架，只保留已购用户的性格切换；不再清空分层装扮
+// 伙伴角色：未拥有先扣币入库并切换，已拥有只切换性格；不再清空分层装扮
 const pickCharacter = (item) => {
-  if (!item.owned) {
-    uni.showToast({ title: '角色立绘已下架', icon: 'none' })
+  if (item.wearing) return
+  const res = userStore.buyCompanionCharacter(item.id)
+  const result = res || {}
+  if (!result.ok) {
+    if (result.reason === 'poor') {
+      uni.showToast({ title: `金币不足 · 差 ${result.cost - userStore.coins}`, icon: 'none' })
+    }
     return
   }
-  if (item.wearing) return
-  userStore.buyCompanionCharacter(item.id)
-  uni.showToast({ title: `已切换性格 · ${item.name}`, icon: 'none' })
+  uni.showToast({
+    title: result.reason === 'buy' ? `已购买并切换 · ${item.name}` : `已切换性格 · ${item.name}`,
+    icon: 'none'
+  })
 }
 
 // 错题按「学科 + 册 + 课」分组：直接复用卡面归属判定，避免只按「第N课」把别的学科并进来
@@ -2351,9 +2299,11 @@ const generateSnapshot = async () => {
   background: $c-surface; margin: $spr-40; padding: $spr-32;
   border-radius: $rr-card; box-shadow: $shadow-card;
 }
+/* 圆形头像自带浅色底与裁剪，外层只保留展示位尺寸 */
 .companion-entry-avatar {
-  width: 44px; height: 64px; border-radius: 10px;
-  margin-right: $spr-24; background: $c-brand-soft; overflow: hidden;
+  width: 44px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: $spr-24; background: transparent;
   animation: companion-entry-breathe 3.2s ease-in-out infinite;
 }
 @keyframes companion-entry-breathe {

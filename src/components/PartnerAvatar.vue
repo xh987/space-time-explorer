@@ -1,15 +1,17 @@
 <template>
-  <view class="pa" :style="rootStyle" :class="{ 'is-round': round }">
-    <view v-if="bg" class="pa-bg" :style="bg"></view>
-    <view class="pa-canvas" :style="canvasStyle">
-      <image
-        v-for="layer in stack"
-        :key="layer.key"
-        class="pa-layer"
-        :src="layer.src"
-        :style="layer.filter ? { filter: layer.filter } : null"
-        mode="scaleToFill"
-      />
+  <view class="pa" :class="{ 'is-round': isRound }" :style="rootStyle">
+    <view class="pa-frame" :style="isRound ? frameStyle : null">
+      <view v-if="bg" class="pa-bg" :style="bg"></view>
+      <view class="pa-canvas" :style="canvasStyle">
+        <image
+          v-for="layer in stack"
+          :key="layer.key"
+          class="pa-layer"
+          :src="layer.src"
+          :style="layer.filter ? { filter: layer.filter } : null"
+          mode="scaleToFill"
+        />
+      </view>
     </view>
   </view>
 </template>
@@ -25,13 +27,27 @@ const props = defineProps({
   view: { type: String, default: 'head' },
   mood: { type: Number, default: 60 },
   layers: { type: Object, default: null },
-  round: { type: Boolean, default: false },
+  // 小尺寸头像默认圆形；大图/全身传 false 或省略即按 view 决定
+  round: { type: Boolean, default: null },
   // 展示档位（CSS px）：低于条目的 minSize 时不请求该层；缺省按容器宽度推断
   size: { type: Number, default: 0 }
 })
 
 const store = useUserStore()
-const look = computed(() => props.layers || (store.companionOutfits && store.companionOutfits.layers) || {})
+// 圆形档位：页面上显式传 round 优先；未传时，头肩小图（≤72px）统一走圆形裁剪
+const isRound = computed(() => {
+  if (props.round !== null) return props.round
+  return props.view === 'head' && Math.min(props.w, props.h) <= 72
+})
+const rawLook = computed(() => props.layers || (store.companionOutfits && store.companionOutfits.layers) || {})
+// 默认外观：没有任何发型/头饰时补一个基础短发，避免初始光头。
+// 只参与渲染，不写 layers、不影响已购/试穿数据。
+const DEFAULT_HAIR = 'hair-short'
+const look = computed(() => {
+  const base = rawLook.value
+  if (base.hair || base.headwear) return base
+  return { ...base, hair: DEFAULT_HAIR }
+})
 // 外观统一骨架：未穿装扮也渲染 base + 表情，不再回落到角色立绘
 const stack = computed(() => layerStack(look.value, props.mood, props.view, props.size || props.w))
 const bg = computed(() => bgStyle(look.value))
@@ -42,13 +58,22 @@ const CROP = {
   bust: [102, 61, 307, 446],
   full: [0, 0, 512, 768]
 }
+// 圆形头像使用正方形窗口：整体上移 22px，让礼帽/皇冠/学士帽顶部完整进圆；
+// 代价是小头像只到颈部、不露肩（该尺寸下本来也看不出肩）。
+const ROUND_CROP = [106, 113, 320, 320]
 
 const rootStyle = computed(() => ({ width: `${props.w}px`, height: `${props.h}px` }))
+const diameter = computed(() => Math.min(props.w, props.h) || props.w)
+const frameStyle = computed(() => ({ width: `${diameter.value}px`, height: `${diameter.value}px` }))
 
-// 同一份画布坐标，按容器宽度等比缩放；三档尺寸共用，不做逐档手调
+// 同一份画布坐标，按容器宽度等比缩放；圆形档位按短边等比，圆心固定
 const canvasStyle = computed(() => {
-  const c = CROP[props.view] || CROP.head
-  const s = c[2] === 512 ? Math.min(props.w / 512, props.h / 768) : props.w / c[2]
+  const c = isRound.value ? ROUND_CROP : CROP[props.view] || CROP.head
+  const s = isRound.value
+    ? diameter.value / c[2]
+    : c[2] === 512
+      ? Math.min(props.w / 512, props.h / 768)
+      : props.w / c[2]
   const cw = 512 * s
   const ch = 768 * s
   const left = c[2] === 512 ? (props.w - cw) / 2 : -c[0] * s
@@ -69,6 +94,24 @@ const canvasStyle = computed(() => {
   flex-shrink: 0;
   display: block;
 }
+/* 圆形档位：外框仍是原展示位，圆形画布按短边居中 */
+.pa.is-round {
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pa-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+/* 圆形底：没有选背景时给一圈浅色底，选了背景则整块渐变收在圆内 */
+.pa.is-round .pa-frame {
+  border-radius: 50%;
+  background: var(--c-brand-soft);
+}
 .pa-bg {
   position: absolute;
   left: 0;
@@ -86,8 +129,5 @@ const canvasStyle = computed(() => {
   width: 100%;
   height: 100%;
   display: block;
-}
-.pa.is-round {
-  border-radius: 50%;
 }
 </style>
