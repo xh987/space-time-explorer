@@ -257,6 +257,7 @@ import { getSubjectLabel } from '../../utils/volumeTitle'
 import { resolveLevelTitle, getLevelFrame, isMaxLevel } from '../../utils/levelIdentity'
 import { THEME_CLASS } from '../../utils/shop'
 import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
+import { getLocalDateKey } from '../../utils/localDate'
 import { getDueReviewCount } from '../../utils/reviewQueue'
 import { refreshDailyPlan } from '../../utils/dailyPlan'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
@@ -413,14 +414,16 @@ const weekActive = computed(() => {
   for (const item of store.answerHistory || []) {
     const t = Number(item && item.timestamp)
     if (!t) continue
-    const d = new Date(t)
-    active.add(`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`)
+    active.add(getLocalDateKey(t))
   }
   const days = []
-  const now = new Date()
+  const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(getLocalDateKey() || '')
+  const base = matched
+    ? new Date(Number(matched[1]), Number(matched[2]) - 1, Number(matched[3]))
+    : new Date()
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)
-    days.push(active.has(`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`))
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i)
+    days.push(active.has(getLocalDateKey(d)))
   }
   return days
 })

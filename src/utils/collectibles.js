@@ -12,7 +12,11 @@ import {
   collectiblesOfRarity,
   collectiblesOfSubject
 } from '../data/collectibles'
+import { getLocalWeekKey } from './localDate'
 
+// C-lite：每周最多 3 件新发现（自然周，本地时区周一为界）
+export const COLLECT_WEEKLY_LIMIT = 3
+// 老档日计数上限：仅用于把 daily.newCount 迁移到周计数，不再作为新上限
 export const COLLECT_DAILY_LIMIT = 2
 export const COLLECT_PITY_LIMIT = 5
 export const COLLECT_EPIC_PITY_LIMIT = 30
@@ -67,14 +71,20 @@ export function normalizeCollection(value) {
     owned.push(id)
   })
   owned.sort()
-  const daily = toObject(v.daily)
+  const weeklySrc = toObject(v.weekly)
+  const legacyDaily = toObject(v.daily)
+  const weeklyKey = normalizeDate(weeklySrc.week)
+  const legacyDate = normalizeDate(legacyDaily.date)
+  // 老档迁移：weekly.newCount = min(3, 当前 daily.newCount)；
+  // 周键取老日键所在的自然周，取不到就留空（首次使用时按当周 0 起算）。
+  const week = weeklyKey || (legacyDate ? getLocalWeekKey(legacyDate) : '')
+  const newCount = weeklyKey
+    ? clampInt(weeklySrc.newCount, 0, COLLECT_WEEKLY_LIMIT, 0)
+    : Math.min(COLLECT_WEEKLY_LIMIT, clampInt(legacyDaily.newCount, 0, COLLECT_DAILY_LIMIT, 0))
   return {
     owned,
     fragments: clampInt(v.fragments, 0, 999999, 0),
-    daily: {
-      date: normalizeDate(daily.date),
-      newCount: clampInt(daily.newCount, 0, COLLECT_DAILY_LIMIT, 0)
-    },
+    weekly: { week, newCount },
     pity: clampInt(v.pity, 0, COLLECT_PITY_LIMIT, 0),
     epicPity: clampInt(v.epicPity, 0, COLLECT_EPIC_PITY_LIMIT, 0)
   }
@@ -84,8 +94,8 @@ export function normalizeCollection(value) {
  * 三方合并：
  * - owned 取并集（同一件两端各出一次只算一件）
  * - fragments 按 base 差值相加
- * - daily 同日取较大 newCount，跨日取较晚一天
- * - pity / epicPity 取较大值，避免双端各触发一次保底
+ * - weekly 同周取较大 newCount，跨周取较晚一周（旧周计数视为已翻篇）
+ * - pity / epicPity 取较大值（C-lite 已不再使用，保留以兼容老档与云端旧行）
  */
 export function mergeCollection(base, local, remote) {
   const hasBase = !!base && typeof base === 'object' && !Array.isArray(base)
@@ -93,16 +103,34 @@ export function mergeCollection(base, local, remote) {
   const l = normalizeCollection(local)
   const r = normalizeCollection(remote)
   const owned = Array.from(new Set([...b.owned, ...l.owned, ...r.owned])).sort()
-  const date = pickLaterDate(b.daily.date, l.daily.date, r.daily.date)
-  const candidates = [l, r, b].filter((item) => item.daily.date === date)
-  const newCount = candidates.reduce((max, item) => Math.max(max, item.daily.newCount), 0)
+  const week = pickLaterDate(b.weekly.week, l.weekly.week, r.weekly.week)
+  const candidates = [l, r, b].filter((item) => item.weekly.week === week)
+  const newCount = candidates.reduce((max, item) => Math.max(max, item.weekly.newCount), 0)
   return {
     owned,
     // base 缺失时退化为取大，避免把两端相同的存量当成两份相加
     fragments: clampInt(hasBase ? counter(b.fragments, l.fragments, r.fragments) : Math.max(l.fragments, r.fragments), 0, 999999, 0),
-    daily: { date, newCount },
+    weekly: { week, newCount },
     pity: Math.max(b.pity, l.pity, r.pity),
     epicPity: Math.max(b.epicPity, l.epicPity, r.epicPity)
+  }
+}
+
+/**
+ * 当周新发现进度（只读展示用）：周键不同或为空时按 0 起算，
+ * 与出游/兑换的写入判断同一口径。
+ */
+export function weeklyProgress(collection, todayKey) {
+  const n = normalizeCollection(collection)
+  const week = getLocalWeekKey(todayKey)
+  const sameWeek = !!week && n.weekly.week === week
+  const newCount = sameWeek ? n.weekly.newCount : 0
+  return {
+    week,
+    newCount,
+    limit: COLLECT_WEEKLY_LIMIT,
+    remaining: Math.max(0, COLLECT_WEEKLY_LIMIT - newCount),
+    full: newCount >= COLLECT_WEEKLY_LIMIT
   }
 }
 

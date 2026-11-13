@@ -20,20 +20,9 @@ export const DAILY_QUIZ_MIX = [
 const SUBJECT_ORDER = ['history', 'geography', 'morality', 'biology', 'chemistry']
 const FALLBACK_SUBJECT = 'history'
 
-/**
- * 本地时区日期键：YYYY-MM-DD。
- * 统一用本地年月日，不用 toISOString（UTC）：东八区 00:00–07:59 会被 UTC 算到前一天，
- * 导致同一天早晚各完成一次每日一题被记成两天。
- * @param {Date|number|string} [date] 缺省为当前时间
- */
-export function getLocalDateKey(date) {
-  const d = date === undefined || date === null ? new Date() : new Date(date)
-  if (isNaN(d.getTime())) return ''
-  const year = d.getFullYear()
-  const month = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
+// 日期键唯一来源见 utils/localDate.js；这里转出以兼容既有 import。
+export { getLocalDateKey } from './localDate'
+import { getLocalDateKey } from './localDate'
 
 function safeParse(raw) {
   if (!raw) return null

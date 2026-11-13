@@ -11,7 +11,7 @@ import { MAX_ANSWER_HISTORY, WRONG_MASTER_STREAK, WRONG_RETRY_LIMIT } from '../u
 import { calculateScore } from '../utils/scoreUtils'
 import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
-import { getLocalDateKey } from '../utils/dailyQuiz'
+import { getLocalDateKey, shiftLocalDateKey, toLocalDateKey } from '../utils/localDate'
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
 import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
@@ -257,11 +257,13 @@ export const useGameStore = defineStore('game', {
 
     // 每日签到：同一天只加一次；昨天签过才 +1，否则从 1 重来（不补签、不买回）
     // 唯一写 streakDays 的入口：每日一题结算与每日计划全亮都走这里
+    // 日键统一走 utils/localDate，不用 toDateString（语言环境相关，不能当键）
     checkInToday() {
-      const today = new Date().toDateString()
-      const yesterday = new Date(Date.now() - 86400000).toDateString()
-      if (this.lastCheckInDate === today) return false
-      this.streakDays = this.lastCheckInDate === yesterday ? (this.streakDays || 0) + 1 : 1
+      const today = getLocalDateKey()
+      const yesterday = shiftLocalDateKey(today, -1)
+      const last = toLocalDateKey(this.lastCheckInDate)
+      if (last === today) return false
+      this.streakDays = last === yesterday ? (this.streakDays || 0) + 1 : 1
       this.lastCheckInDate = today
       if (!this.checkInDates) this.checkInDates = []
       if (!this.checkInDates.includes(today)) this.checkInDates.push(today)

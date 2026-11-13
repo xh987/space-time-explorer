@@ -5,7 +5,8 @@
         <text class="collection-title">旅途收藏</text>
         <text class="collection-sub">已收集 {{ ownedTotal }}/{{ total }} · 残页 {{ fragments }}</text>
         <view class="collection-bar"><view class="collection-bar-fill" :style="{ width: overallPercent + '%' }"></view></view>
-        <text class="collection-hint">每次出游必得 1 件；每天最多 2 件新发现，第 3 次起只出重复件并转残页。</text>
+        <text class="collection-hint">每次来访最多带回 1 件新收藏；新件免费，每周最多 {{ weekly.limit }} 件。付费出游只出重复件与残页。</text>
+        <text class="collection-week">本周新发现 {{ weekly.newCount }}/{{ weekly.limit }}{{ weekly.full ? ' · 本周收藏已满，下周再来' : '' }}</text>
         <view v-if="allReward" class="collection-all">
           <text class="collection-all-title">已集齐全部收藏</text>
           <text class="collection-all-sub">称号「{{ allReward.title }}」· 收藏册边框 · 主页徽记</text>
@@ -75,10 +76,12 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
 import { useUserStore } from '../../stores/user'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET, collectiblesOfSubject } from '../../data/collectibles'
-import { collectionProgress, exchangeCostOf, rarityLabel } from '../../utils/collectibles'
+import { collectionProgress, exchangeCostOf, rarityLabel, weeklyProgress } from '../../utils/collectibles'
+import { getLocalDateKey } from '../../utils/localDate'
 
 const userStore = useUserStore()
 
@@ -89,6 +92,20 @@ const allReward = computed(() => progress.value.allReward)
 const ownedTotal = computed(() => progress.value.subjects.reduce((sum, item) => sum + item.owned, 0))
 const fragments = computed(() => (userStore.companionCollection && userStore.companionCollection.fragments) || 0)
 const overallPercent = computed(() => (total ? Math.round((ownedTotal.value / total) * 100) : 0))
+// 当周新发现进度：与出游/兑换写入同一口径（本地自然周、上限 3）
+const todayKey = ref(getLocalDateKey())
+const weekly = computed(() => weeklyProgress(userStore.companionCollection, todayKey.value))
+// 跨天/跨周后重算周键（应用整夜挂着不重启也可刷新）
+const onDayChange = () => {
+  todayKey.value = getLocalDateKey()
+  userStore.settleCompanion(todayKey.value)
+}
+onLoad(() => {
+  uni.$on('ste:day-change', onDayChange)
+})
+onUnmounted(() => {
+  uni.$off('ste:day-change', onDayChange)
+})
 
 // 首屏只展开第一个学科，网格先渲染 9 件，避免一次性请求 100 张图
 const expanded = ref(COLLECT_SUBJECTS.reduce((map, item, index) => {
@@ -130,6 +147,11 @@ const tapItem = (item) => {
     detail.value = item
     return
   }
+  // 兑换占用当周名额：本周已满时不给入口，避免点进弹窗才失败
+  if (weekly.value.full) {
+    uni.showToast({ title: '本周收藏已满，下周再来', icon: 'none' })
+    return
+  }
   const cost = exchangeCostOf(item.rarity)
   if (fragments.value < cost) {
     uni.showToast({ title: `残页不足 · 还差 ${cost - fragments.value}`, icon: 'none' })
@@ -137,7 +159,7 @@ const tapItem = (item) => {
   }
   uni.showModal({
     title: '兑换收集品',
-    content: `消耗 ${cost} 残页兑换「${item.name}」？`,
+    content: `消耗 ${cost} 残页兑换「${item.name}」？本周新发现 ${weekly.value.newCount}/${weekly.value.limit}`,
     confirmText: '兑换',
     success: (res) => {
       if (!res.confirm) return
@@ -148,6 +170,8 @@ const tapItem = (item) => {
         uni.showToast({ title: `残页不足 · 还差 ${(result.cost || cost) - (result.fragments || 0)}`, icon: 'none' })
       } else if (result && result.reason === 'owned') {
         uni.showToast({ title: '已经拥有', icon: 'none' })
+      } else if (result && result.reason === 'weeklyFull') {
+        uni.showToast({ title: '本周收藏已满，下周再来', icon: 'none' })
       } else {
         uni.showToast({ title: '兑换未完成', icon: 'none' })
       }
@@ -205,6 +229,12 @@ const tapItem = (item) => {
   font-size: $fsr-24;
   color: $c-gray-500;
   line-height: 1.6;
+}
+.collection-week {
+  display: block;
+  margin-top: $spr-8;
+  font-size: $fsr-24;
+  color: $c-gray-600;
 }
 .collection-all {
   margin-top: $spr-16;
@@ -299,8 +329,8 @@ const tapItem = (item) => {
   box-sizing: border-box;
 }
 .collection-img {
-  width: 88rpx;
-  height: 88rpx;
+  width: 96rpx;
+  height: 96rpx;
 }
 .rarity-rare {
   border-color: $c-brand;

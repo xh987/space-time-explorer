@@ -3,7 +3,7 @@
  * 进度来源：answerHistory 的答题时间、levelProgress 的首次通关 completedAt / stars。
  * 旧关重打：completedAt 只写一次；本局答题记录标记 firstClear=false，不重复推进周常。
  */
-import { getLocalDateKey } from './dailyQuiz'
+import { getLocalDateKey, getLocalWeekKey } from './localDate'
 
 // 总计 300/周：45 + 65 + 90 + 100，难度越高占比越大
 export const WEEKLY_TASKS = [
@@ -14,11 +14,9 @@ export const WEEKLY_TASKS = [
 ]
 
 // 周一起算；用本地年月日构造，避免 UTC 偏移把周一算成周日
+// 唯一实现见 utils/localDate.getLocalWeekKey，这里只保留旧导出名
 export function getWeekKey(date = new Date()) {
-  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate())
-  const day = d.getDay() || 7
-  const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (day - 1))
-  return getLocalDateKey(monday)
+  return getLocalWeekKey(date)
 }
 
 export function getWeekBounds(date = new Date()) {

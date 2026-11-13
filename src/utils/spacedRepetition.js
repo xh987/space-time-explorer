@@ -5,6 +5,8 @@
  * 复习间隔：1天 → 2天 → 4天 → 7天 → 15天 → 30天
  */
 
+import { getLocalDateKey } from './localDate'
+
 // 复习间隔配置（天数）
 const REVIEW_INTERVALS = [1, 2, 4, 7, 15, 30]
 
@@ -180,9 +182,7 @@ export function getStudyStats(records) {
   const mastered = records.filter(r => r.isMastered).length
   const todayReviewed = records.filter(r => {
     if (!r.lastReviewDate) return false
-    const lastDate = new Date(r.lastReviewDate)
-    const today = new Date()
-    return lastDate.toDateString() === today.toDateString()
+    return getLocalDateKey(r.lastReviewDate) === getLocalDateKey()
   }).length
 
   const totalCorrect = records.reduce((sum, r) => sum + r.correctCount, 0)

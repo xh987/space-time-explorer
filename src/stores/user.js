@@ -521,7 +521,7 @@ export const useUserStore = defineStore('user', {
       if (!cardId) return { ok: false, views: 0 }
       const now = Date.now()
       const prev = this.cardReview && this.cardReview[cardId] ? this.cardReview[cardId] : { views: 0, lastAt: 0 }
-      const sameDay = prev.lastAt > 0 && new Date(prev.lastAt).toDateString() === new Date(now).toDateString()
+      const sameDay = prev.lastAt > 0 && getLocalDateKey(prev.lastAt) === getLocalDateKey(now)
       const views = sameDay ? prev.views : Math.min(999, (prev.views || 0) + 1)
       this.cardReview = { ...this.cardReview, [cardId]: { views, lastAt: now } }
       this.saveToStorage()

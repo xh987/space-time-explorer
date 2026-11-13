@@ -18,6 +18,7 @@ import { resolveFace } from './partnerCatalog'
 import { itemById } from './partnerItems'
 
 import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
+import { getLocalDateKey } from './localDate'
 import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
 import { ATLAS_SUBJECTS, listCompletedCardGroups } from './knowledgeAtlas'
 import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
@@ -91,7 +92,7 @@ export const DEFAULT_COMPANION = {
   },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
   // 旅途收藏：独立于知识卡，老存档缺省为空；owned 只认收集品 id
-  companionCollection: { owned: [], fragments: 0, daily: { date: '', newCount: 0 }, pity: 0, epicPity: 0 },
+  companionCollection: { owned: [], fragments: 0, weekly: { week: '', newCount: 0 }, pity: 0, epicPity: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' },
   // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只记阅读，掌握状态另行推导
   cardReview: {}
@@ -881,9 +882,7 @@ const SETTINGS_KEYS = [
 ]
 
 function localTodayKey() {
-  const d = new Date()
-  const p = (n) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+  return getLocalDateKey()
 }
 
 function clampToLocalToday(dateStr) {

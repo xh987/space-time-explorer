@@ -68,7 +68,7 @@
         <picker class="companion-target-picker" :range="targetLabels" :value="targetIndex" @change="onTargetChange">
           <text class="companion-target-value">{{ targetSubjectItem.name }} ▾</text>
         </picker>
-        <text class="companion-target-pity">{{ pityLeft > 0 ? '再 ' + pityLeft + ' 次付费必出新件' : '下次付费必出新件' }}</text>
+        <text class="companion-target-pity">本周收藏 {{ weeklyState.newCount }}/{{ weeklyState.limit }}</text>
       </view>
 
       <view class="companion-section">
@@ -87,7 +87,7 @@
           <text v-if="!collectionRecent.length" class="collection-entry-empty">还没发现收藏品，出游带一件回来</text>
         </view>
         <view class="companion-tip">
-          <text>每天最多 2 件新发现，第 3 次起只出重复件并转残页；残页可在收集册兑换缺失件。</text>
+          <text>每次出游最多 1 件；新件免费，每周最多 3 件。付费出游只出重复件与残页，不加速。</text>
         </view>
       </view>
 
@@ -288,7 +288,7 @@ import {
 } from '../../utils/companion'
 import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET } from '../../data/collectibles'
-import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel } from '../../utils/collectibles'
+import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel, weeklyProgress } from '../../utils/collectibles'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 
@@ -335,10 +335,8 @@ const targetIndex = computed(() => {
   return idx < 0 ? 0 : idx
 })
 const targetSubjectItem = computed(() => targetSubjects[targetIndex.value])
-const pityLeft = computed(() => {
-  const pity = Number(userStore.companionCollection && userStore.companionCollection.pity) || 0
-  return Math.max(0, 5 - pity)
-})
+// 当周新发现进度：与出游/兑换写入同一口径（本地自然周、上限 3）
+const weeklyState = computed(() => weeklyProgress(userStore.companionCollection, todayKey()))
 const onTargetChange = (e) => {
   const index = Number(e.detail.value) || 0
   userStore.setExpeditionTarget(targetSubjects[index].id)
@@ -568,9 +566,15 @@ const lastOutingText = computed(() => {
   return `带回「${name}」`
 })
 
+// 跨天刷新：应用整夜不重启时，App 的跨天广播会在这里重新结算当天次数
+const onDayChange = () => {
+  userStore.settleCompanion(todayKey(), hasComboMaster.value)
+}
+
 onLoad((options) => {
   // 从已滚动的个人页进入时，H5 会保留 window 滚动位置，先回到顶部
   uni.pageScrollTo({ scrollTop: 0, duration: 0 })
+  uni.$on('ste:day-change', onDayChange)
   const res = userStore.settleCompanion(todayKey(), hasComboMaster.value)
   const result = (res && res.result) || {}
   // 个人页 onShow 已结算过时，用入口带过来的数值回放提示
@@ -588,6 +592,7 @@ onLoad((options) => {
 onUnmounted(() => {
   if (heroPokeTimer) clearTimeout(heroPokeTimer)
   if (outingTimer) clearTimeout(outingTimer)
+  uni.$off('ste:day-change', onDayChange)
   // 试穿只在本页内存，离开页面即清空
   clearTryOn()
 })
@@ -649,10 +654,9 @@ const outingSub = computed(() => {
   const result = outingResult.value
   const parts = []
   if (result.rarity) parts.push(rarityLabel(result.rarity))
-  if (result.isNew) parts.push(`图鉴 ${result.newCount || 0}/2`)
+  if (result.isNew) parts.push(`本周 ${result.newCount || 0}/${result.weeklyLimit || 3}`)
   else if (result.fragmentsGained) parts.push(`残页 +${result.fragmentsGained}`)
-  if (result.guaranteed === 'pity') parts.push('新件保底')
-  if (result.guaranteed === 'epic') parts.push('史诗保底')
+  if (!result.isNew && result.weeklyCapped) parts.push('本周收藏已满，下周再来')
   parts.push(`经验 +${result.exp || 0}`)
   if (result.expCapped) parts.push('今日经验已达上限')
   if (result.levelUp) parts.push(`升到 Lv.${userStore.companionLevel}`)
@@ -692,7 +696,6 @@ const doOuting = () => {
     const map = {
       noStudy: '先完成今日答题',
       noFeed: '先喂一次饼干',
-      rollback: '检测到日期回拨，今日免费次数按已用',
       poor: `金币不足 · 差 ${nextOutingCost.value - userStore.coins}`,
       duplicate: '这一次已经结算过',
       max: '今日次数已用完'

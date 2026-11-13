@@ -1437,7 +1437,15 @@ const submitting = ref(false)
 const fixingDate = ref(false)
 
 // 防误触：只有本机存档日期确实晚于真实今天时才提示与提供入口
-const realTodayKey = computed(() => getLocalDateKey())
+// dayTick 由跨天广播驱动，保证页面整夜挂着不重启时「今天」也会刷新
+const dayTick = ref(0)
+const onDayTick = () => { dayTick.value += 1 }
+onMounted(() => { uni.$on('ste:day-change', onDayTick) })
+onUnmounted(() => { uni.$off('ste:day-change', onDayTick) })
+const realTodayKey = computed(() => {
+  dayTick.value
+  return getLocalDateKey()
+})
 const futureStudyDate = computed(() => {
   const d = userStore.lastStudyDate
   return typeof d === 'string' && d > realTodayKey.value
@@ -1739,18 +1747,17 @@ const displayCaseItems = computed(() => {
   })
 })
 
-// 最近7天答题统计
+// 最近7天答题统计（日期键走本地时区，不用 toISOString 的 UTC 日期）
 const last7Days = computed(() => {
   const days = []
-  const today = new Date()
+  const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(realTodayKey.value || '')
+  const base = matched
+    ? new Date(Number(matched[1]), Number(matched[2]) - 1, Number(matched[3]))
+    : new Date()
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(today)
-    d.setDate(d.getDate() - i)
-    const dateStr = d.toISOString().split('T')[0]
-    const count = store.answerHistory.filter(h => {
-      const hDate = new Date(h.timestamp).toISOString().split('T')[0]
-      return hDate === dateStr
-    }).length
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i)
+    const dateStr = getLocalDateKey(d)
+    const count = store.answerHistory.filter(h => getLocalDateKey(h.timestamp) === dateStr).length
     days.push({
       label: `${d.getMonth() + 1}/${d.getDate()}`,
       count,

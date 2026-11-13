@@ -9,9 +9,7 @@ import { itemMeta } from './partnerCatalog'
 import { moodCurveOf, personaExpPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
 import {
-  COLLECT_DAILY_LIMIT,
-  COLLECT_PITY_LIMIT,
-  COLLECT_EPIC_PITY_LIMIT,
+  COLLECT_WEEKLY_LIMIT,
   normalizeCollection,
   normalizeTargetSubject,
   collectibleById,
@@ -20,6 +18,7 @@ import {
   rollCollectible,
   rollDuplicate
 } from './collectibles'
+import { getLocalDateKey, getLocalWeekKey } from './localDate'
 import {
   DEFAULT_COMPANION,
   COMPANION_MAX_LEVEL,
@@ -216,38 +215,39 @@ export function normalizeCompanionFields(user) {
 }
 
 /**
- * 结算本地日：前进则衰减并按日重置；回拨则当天按已用处理，不衰减、不重置。
+ * 结算本地日：跨天/日期回拨/老档空日期都会把当天次数清零。
+ * - 前进：按日衰减并重置喂养与出游次数
+ * - 回拨（手动改时间/切时区）：不衰减，但把日键改到当天并清零次数，避免整天被锁死
+ * - 空日期（老档或字段丢失）：一律按陈旧计数处理，不能带着旧次数进入今天
  * 返回 { user, rollback, dayDiff, decayed }
  */
 export function settleCompanion(user, todayKey) {
   const u = normalizeCompanionFields(user)
   const mood = u.companionMood
   const exp = u.companionExpedition
+  const key = todayKey || getLocalDateKey()
   const lastValid = maxDate(mood.date, exp.date)
-  const rollback = !!lastValid && todayKey < lastValid
+  const rollback = !!lastValid && key < lastValid
   let dayDiff = 0
   let decayed = 0
 
-  if (!mood.date) {
-    mood.date = todayKey
-  } else if (!rollback && todayKey > mood.date) {
-    dayDiff = Math.max(0, diffDays(mood.date, todayKey) || 1)
-    // 角色心情曲线：学者掉得慢、侦察掉得快；Lv4 每日少掉 5，Lv7 再少掉 2
-    const curve = moodCurveOf(u.companionOutfits.wearingCharacter)
-    const decayRelief = (u.companionLevel >= 4 ? 5 : 0) + (u.companionLevel >= 7 ? 2 : 0)
-    const decayPerDay = Math.max(0, curve.decay - decayRelief)
-    decayed = decayPerDay * Math.min(dayDiff, DECAY_MAX_DAYS)
-    mood.value = Math.max(0, mood.value - decayed)
-    mood.date = todayKey
+  if (mood.date !== key) {
+    if (mood.date && key > mood.date) {
+      dayDiff = Math.max(0, diffDays(mood.date, key) || 1)
+      // 角色心情曲线：学者掉得慢、侦察掉得快；Lv4 每日少掉 5，Lv7 再少掉 2
+      const curve = moodCurveOf(u.companionOutfits.wearingCharacter)
+      const decayRelief = (u.companionLevel >= 4 ? 5 : 0) + (u.companionLevel >= 7 ? 2 : 0)
+      const decayPerDay = Math.max(0, curve.decay - decayRelief)
+      decayed = decayPerDay * Math.min(dayDiff, DECAY_MAX_DAYS)
+      mood.value = Math.max(0, mood.value - decayed)
+    }
+    mood.date = key
     mood.feeds = 0
   }
 
-  if (!exp.date) {
-    exp.date = todayKey
-  } else if (rollback) {
-    exp.freeUsed = Math.max(exp.freeUsed, 1)
-  } else if (todayKey > exp.date) {
-    exp.date = todayKey
+  // 出游次数只认日键：空日期、跨天、回拨都直接归零
+  if (exp.date !== key) {
+    exp.date = key
     exp.freeUsed = 0
     exp.paidUsed = 0
     exp.last = null
@@ -255,7 +255,7 @@ export function settleCompanion(user, todayKey) {
 
   u.companionLevel = Math.max(u.companionLevel, levelForExp(u.companionExp))
   // 老档补发：已集齐 5 张但赠品未入库的账号，任何结算入口都补一次（已拥有则跳过）
-  completedCardSetGroups(u).forEach((key) => grantGiftIfMissing(u, key))
+  completedCardSetGroups(u).forEach((key2) => grantGiftIfMissing(u, key2))
   return { user: u, rollback, dayDiff, decayed }
 }
 
@@ -544,8 +544,11 @@ export function feedCompanion(user, todayKey, expectedSlot) {
 
 /**
  * 出游：expectedSlot 是点击时 UI 看到的已用次数+1。
- * 双条件：当日已答题 + 今日已喂 >=1；回拨日免费次数按已用。
- * 一次出游产出 1 件旅途收藏品（免费档也给）；每天最多 2 件新发现，第 3 次起只出重复件。
+ * 双条件：当日已答题 + 今日已喂 >=1。
+ * 一次出游产出 1 件旅途收藏品；C-lite 口径：
+ *   - 只有当日免费档（第 1 次）可能出新件，每次最多 1 件；
+ *   - 每周最多 3 件新发现，超出后只出重复件并转残页；
+ *   - 付费档只出重复件与残页，不做付费加速或付费保底。
  * 不再产出知识卡与金币；经验保留（基础 +5、新件 +8、重复 +2），仍受日帽 60 限制。
  */
 export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random) {
@@ -555,9 +558,6 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   const slot = Number(expectedSlot) || used + 1
   if (slot > outingMaxFor(u.companionLevel)) {
     return { data: u, result: { ok: false, reason: 'max' } }
-  }
-  if (settled.rollback && slot === 1) {
-    return { data: u, result: { ok: false, reason: 'rollback' } }
   }
   if (used >= slot) {
     return { data: u, result: { ok: false, reason: 'duplicate' } }
@@ -579,31 +579,23 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
 
   const paid = slot > 1
   const collection = normalizeCollection(u.companionCollection)
-  // 日键：正常跨天清零；日期回拨按当天额度已用处理，不额外放新件
-  if (collection.daily.date !== todayKey) {
-    collection.daily = {
-      date: todayKey,
-      newCount: todayKey < collection.daily.date ? COLLECT_DAILY_LIMIT : 0
+  // 周键：正常跨周清零；日期回拨按当周额度已用处理，不额外放新件
+  const week = getLocalWeekKey(todayKey)
+  if (collection.weekly.week !== week) {
+    collection.weekly = {
+      week,
+      newCount: week < collection.weekly.week ? COLLECT_WEEKLY_LIMIT : 0
     }
   }
-  const canDiscover = collection.daily.newCount < COLLECT_DAILY_LIMIT
+  const weeklyFull = collection.weekly.newCount >= COLLECT_WEEKLY_LIMIT
+  // C-lite：新件只在免费档（当日第 1 次出游）产出，且每周最多 3 件；
+  // 付费出游只出重复件与残页，不加速、不做付费保底。
+  const canDiscover = !paid && !weeklyFull
   const targetSubject = normalizeTargetSubject(u.companionExpedition.targetGroup)
-  // 保底只看付费档：新件保底连续 5 次付费无新件后下一次生效；史诗保底第 30 次付费生效
-  const pityDue = paid && collection.pity >= COLLECT_PITY_LIMIT
-  const epicDue = paid && collection.epicPity >= COLLECT_EPIC_PITY_LIMIT - 1
 
   let collectible = null
-  let guaranteed = ''
   if (canDiscover) {
-    if (epicDue) {
-      collectible = rollCollectible(collection.owned, { subject: targetSubject, forceRarity: 'epic', rand })
-      if (collectible) guaranteed = 'epic'
-    } else if (pityDue) {
-      collectible = rollCollectible(collection.owned, { subject: targetSubject, anyRarity: true, rand })
-      if (collectible) guaranteed = 'pity'
-    } else {
-      collectible = rollCollectible(collection.owned, { subject: targetSubject, rand })
-    }
+    collectible = rollCollectible(collection.owned, { subject: targetSubject, rand })
   }
 
   let isNew = false
@@ -615,7 +607,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   if (collectible) {
     isNew = true
     collection.owned = collection.owned.concat(collectible.id).sort()
-    collection.daily.newCount = Math.min(COLLECT_DAILY_LIMIT, collection.daily.newCount + 1)
+    collection.weekly.newCount = Math.min(COLLECT_WEEKLY_LIMIT, collection.weekly.newCount + 1)
     collection.pity = 0
     moodGain = 10
     expGain = 5 + 8
@@ -627,17 +619,6 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
     }
     moodGain = 5
     expGain = 5 + 2
-  }
-
-  if (paid) {
-    // 当天额度用尽时保底顺延：pity 停在 5，次日第一次付费继续触发
-    collection.pity = isNew ? 0 : Math.min(COLLECT_PITY_LIMIT, collection.pity + 1)
-    // 史诗保底：第 30 次付费清零（史诗已集齐转稀有/普通时同样清零）
-    if (guaranteed === 'epic' || (isNew && collectible && collectible.rarity === 'epic')) {
-      collection.epicPity = 0
-    } else {
-      collection.epicPity = Math.min(COLLECT_EPIC_PITY_LIMIT, collection.epicPity + 1)
-    }
   }
 
   u.companionCollection = collection
@@ -668,11 +649,11 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       rarity,
       fragmentsGained,
       fragments: collection.fragments,
-      newCount: collection.daily.newCount,
-      dailyCapped: !canDiscover,
-      guaranteed,
-      pity: collection.pity,
-      epicPity: collection.epicPity,
+      week,
+      newCount: collection.weekly.newCount,
+      weeklyLimit: COLLECT_WEEKLY_LIMIT,
+      weeklyCapped: weeklyFull,
+      paidLocked: paid,
       mood: moodGain,
       exp: expRes.gain,
       expCapped: expRes.capped
@@ -870,9 +851,10 @@ export function setExpeditionTarget(user, subjectId) {
 }
 
 /**
- * 残页兑换缺失件：只扣残页、只入 owned，不占当天新发现额度，不发任何经济奖励。
+ * 残页兑换缺失件：只扣残页、只入 owned，不发任何经济奖励。
+ * C-lite：兑换占用当周新发现名额（每周 3 件），满了返回 weeklyFull。
  */
-export function exchangeCollectionFragments(user, id) {
+export function exchangeCollectionFragments(user, id, todayKey = getLocalDateKey()) {
   const u = normalizeCompanionFields(user)
   const item = collectibleById(id)
   if (!item) {
@@ -882,12 +864,26 @@ export function exchangeCollectionFragments(user, id) {
   if (collection.owned.includes(id)) {
     return { data: u, result: { ok: false, reason: 'owned', id } }
   }
+  const week = getLocalWeekKey(todayKey)
+  if (collection.weekly.week !== week) {
+    collection.weekly = {
+      week,
+      newCount: week < collection.weekly.week ? COLLECT_WEEKLY_LIMIT : 0
+    }
+  }
+  if (collection.weekly.newCount >= COLLECT_WEEKLY_LIMIT) {
+    return {
+      data: u,
+      result: { ok: false, reason: 'weeklyFull', week, newCount: collection.weekly.newCount, weeklyLimit: COLLECT_WEEKLY_LIMIT }
+    }
+  }
   const cost = exchangeCostOf(item.rarity)
   if (collection.fragments < cost) {
     return { data: u, result: { ok: false, reason: 'poor', cost, fragments: collection.fragments } }
   }
   collection.fragments -= cost
   collection.owned = collection.owned.concat(id).sort()
+  collection.weekly.newCount = Math.min(COLLECT_WEEKLY_LIMIT, collection.weekly.newCount + 1)
   u.companionCollection = collection
   return {
     data: u,
@@ -897,7 +893,10 @@ export function exchangeCollectionFragments(user, id) {
       item,
       cost,
       fragments: collection.fragments,
-      owned: collection.owned.length
+      owned: collection.owned.length,
+      week,
+      newCount: collection.weekly.newCount,
+      weeklyLimit: COLLECT_WEEKLY_LIMIT
     }
   }
 }

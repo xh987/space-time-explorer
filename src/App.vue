@@ -10,6 +10,7 @@ import { recordEvent } from './utils/eventLog'
 import { initUploadQueue, onAppForeground, onAppBackground, applyReportSwitch } from './utils/uploadQueue'
 import { isReportEnabled } from './utils/collectionConfig'
 import { touchTrial } from './utils/trial'
+import { initLocalDayClock, onLocalDayChange, checkLocalDayChange } from './utils/dayRollover'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 // #endif
@@ -34,6 +35,18 @@ function showReportSettings() {
 export default {
   onLaunch() {
     console.log('App Launch')
+    // 跨天刷新：本地 0 点定时触发 + 回到前台补判，避免整夜挂着不重启时次数不重置
+    initLocalDayClock()
+    onLocalDayChange(({ today }) => {
+      try {
+        useUserStore().settleCompanion(today)
+      } catch (e) {
+        console.warn('[companion] day settle skipped:', e)
+      }
+      try {
+        uni.$emit('ste:day-change', { today })
+      } catch (e) { /* 事件广播失败不影响启动 */ }
+    })
     // 试用计数：启动记一次使用日（只有新的自然日才 +1）
     touchTrial()
     // 外观档位：与存档对齐（首帧前已按 localStorage 上过一次色）
@@ -99,6 +112,8 @@ export default {
   },
   onShow() {
     console.log('App Show')
+    // 挂起期间定时器可能被冻结：回到前台先补一次跨天判定
+    checkLocalDayChange()
     // 跨天后回到前台也算一个新的使用日
     touchTrial()
     onAppShow()

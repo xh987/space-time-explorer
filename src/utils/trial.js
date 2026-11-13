@@ -14,17 +14,14 @@
  */
 
 import { isLoggedIn } from './accountAuth'
+import { getLocalDateKey } from './localDate'
 
 const TRIAL_KEY = 'ste_trial_v1'
 const TRIAL_DAYS = 7
 const MAX_JUMP_DAYS = 366
 
-function pad2(n) {
-  return n < 10 ? '0' + n : String(n)
-}
-
 export function trialDayKey(now = new Date()) {
-  return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`
+  return getLocalDateKey(now)
 }
 
 function dayNumber(key) {
