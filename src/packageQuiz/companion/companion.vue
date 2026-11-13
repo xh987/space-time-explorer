@@ -41,7 +41,7 @@
       </view>
       <text v-if="companionExpLeft > 0" class="companion-exp-hint">距 Lv.{{ userStore.companionLevel + 1 }} 还差 {{ companionExpLeft }} 经验</text>
       <view v-if="userStore.companionMood.value < 40" class="companion-warning">
-        <text>心情低于 40：出游带回知识卡概率降到 40%，伴手礼概率升到 30%</text>
+        <text>心情低于 40：伙伴有点低落，喂饼干或答题可以回补，不影响收藏品产出。</text>
       </view>
 
       <view class="companion-actions-wrap">
@@ -64,11 +64,31 @@
         <text>当日答题并喂食后才能出游；免费 1 次，付费按 25/35/45/55/65/75 递增，Lv.6 起每日多 1 次（85 金币）。</text>
       </view>
       <view class="companion-target">
-        <text class="companion-target-label">保底定向</text>
+        <text class="companion-target-label">学科定向</text>
         <picker class="companion-target-picker" :range="targetLabels" :value="targetIndex" @change="onTargetChange">
-          <text class="companion-target-value">{{ targetGroupItem.short }} · {{ targetGroupItem.name }} ▾</text>
+          <text class="companion-target-value">{{ targetSubjectItem.name }} ▾</text>
         </picker>
-        <text class="companion-target-pity">{{ pityLeft > 0 ? '再 ' + pityLeft + ' 次付费必出' : '下次付费必出' }}</text>
+        <text class="companion-target-pity">{{ pityLeft > 0 ? '再 ' + pityLeft + ' 次付费必出新件' : '下次付费必出新件' }}</text>
+      </view>
+
+      <view class="companion-section">
+        <view class="companion-section-head">
+          <view class="companion-section-label">
+            <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
+            <text class="companion-section-title">旅途收藏 {{ collectionOwned }}/{{ collectionTotal }}</text>
+          </view>
+          <text class="companion-section-sub" @tap="goCollection">查看收集册 ›</text>
+        </view>
+        <view class="collection-entry">
+          <view v-for="item in collectionRecent" :key="item.id" class="collection-entry-item" @tap="goCollection">
+            <image class="collection-entry-img" :src="collectionFailed[item.id] ? PLACEHOLDER_ASSET : item.asset" mode="aspectFit" @error="collectionImgError(item)" />
+            <text class="collection-entry-name">{{ item.name }}</text>
+          </view>
+          <text v-if="!collectionRecent.length" class="collection-entry-empty">还没发现收藏品，出游带一件回来</text>
+        </view>
+        <view class="companion-tip">
+          <text>每天最多 2 件新发现，第 3 次起只出重复件并转残页；残页可在收集册兑换缺失件。</text>
+        </view>
       </view>
 
       <view class="companion-section">
@@ -77,7 +97,7 @@
             <image class="companion-section-icon" src="/static/companion/icon-card.webp" mode="aspectFit" />
             <text class="companion-section-title">知识卡片收集 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
           </view>
-          <text class="companion-section-sub">答题解锁 · 集齐 5 张赠指定单品</text>
+          <text class="companion-section-sub">闯关解锁 · 集齐 5 张赠指定单品</text>
         </view>
         <view class="companion-groups">
           <view v-for="group in companionUnlockGroups" :key="group.key" class="companion-group">
@@ -104,7 +124,7 @@
       </view>
 
       <!-- 自由搭配：唯一外观路径，点已拥有立即穿，点未拥有先试穿再购买 -->
-      <view class="companion-section">
+      <view class="companion-section partner-wardrobe" :class="{ 'has-trybar': tryOnCount > 0 }">
         <view class="companion-section-head">
           <view class="companion-section-label">
             <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
@@ -115,42 +135,55 @@
             <PartnerAvatar :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
           </view>
         </view>
-        <view v-if="tryOnCount > 0" class="partner-trybar">
+        <!-- 吸顶小预览：只占固定高度，列表从它下方开始，不抢滑动起始点 -->
+        <view class="partner-sticky">
+          <view class="partner-sticky-main" @tap="openPreview">
+            <PartnerAvatar :w="40" :h="56" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+            <view class="partner-sticky-info">
+              <text class="partner-sticky-title">{{ tryOnCount ? '试穿 ' + tryOnCount + ' 件' : '当前形象' }}</text>
+              <text class="partner-sticky-sub">{{ tryOnCount ? '合计 ' + tryOnTotal + ' 金币' : (wornOutfitName || '点下方配饰开始搭配') }}</text>
+            </view>
+          </view>
+          <text class="partner-sticky-btn" @tap="openPreview">放大</text>
+        </view>
+        <view class="partner-slot-list">
+          <view v-for="row in wardrobeRows" :key="row.slot" class="partner-slot">
+            <text class="partner-slot-name">{{ row.name }}</text>
+            <scroll-view scroll-x class="partner-slot-scroll">
+              <view class="partner-chips">
+                <view
+                  v-for="item in row.items"
+                  :key="item.id"
+                  class="partner-chip"
+                  :class="{
+                    active: isWorn(row.slot, item.id),
+                    owned: layerOwned(item.id),
+                    trying: isTrying(row.slot, item.id),
+                    hidden: isHiddenByTryOn(item.id)
+                  }"
+                  @tap="pickLayer(row.slot, item)"
+                >
+                  <text v-if="isTrying(row.slot, item.id)" class="partner-chip-tag">试穿</text>
+                  <view class="partner-chip-thumb">
+                    <view v-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
+                    <view v-else-if="item.color" class="partner-swatch" :style="{ backgroundColor: item.color }"></view>
+                    <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
+                  </view>
+                  <text class="partner-chip-name">{{ item.name }}</text>
+                  <text class="partner-chip-state">{{ chipState(row.slot, item) }}</text>
+                  <text v-if="item.minSize >= 72" class="partner-chip-hint">答题页不显示</text>
+                </view>
+              </view>
+            </scroll-view>
+          </view>
+        </view>
+        <view v-if="tryOnCount > 0" class="partner-trybar partner-trybar-fixed">
           <view class="partner-trybar-info">
             <text class="partner-trybar-title">试穿 {{ tryOnCount }} 件 · 合计 {{ tryOnTotal }} 金币</text>
             <text v-if="tryOnMiniHint" class="partner-trybar-hint">{{ tryOnMiniHint }}</text>
           </view>
           <text class="partner-trybar-btn" @tap="buyAllTryOn">全部购买</text>
           <text class="partner-trybar-cancel" @tap="clearTryOn">清空试穿</text>
-        </view>
-        <view v-for="row in wardrobeRows" :key="row.slot" class="partner-slot">
-          <text class="partner-slot-name">{{ row.name }}</text>
-          <scroll-view scroll-x class="partner-slot-scroll">
-            <view class="partner-chips">
-              <view
-                v-for="item in row.items"
-                :key="item.id"
-                class="partner-chip"
-                :class="{
-                  active: isWorn(row.slot, item.id),
-                  owned: layerOwned(item.id),
-                  trying: isTrying(row.slot, item.id),
-                  hidden: isHiddenByTryOn(item.id)
-                }"
-                @tap="pickLayer(row.slot, item)"
-              >
-                <text v-if="isTrying(row.slot, item.id)" class="partner-chip-tag">试穿</text>
-                <view class="partner-chip-thumb">
-                  <view v-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
-                  <view v-else-if="item.color" class="partner-swatch" :style="{ backgroundColor: item.color }"></view>
-                  <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
-                </view>
-                <text class="partner-chip-name">{{ item.name }}</text>
-                <text class="partner-chip-state">{{ chipState(row.slot, item) }}</text>
-                <text v-if="item.minSize >= 72" class="partner-chip-hint">答题页不显示</text>
-              </view>
-            </view>
-          </scroll-view>
         </view>
       </view>
 
@@ -189,12 +222,41 @@
           <text class="companion-section-sub">{{ passiveActive ? '生效中' : '未解锁' }}</text>
         </view>
         <text class="companion-passive">徽章「连击大师」：金币 +10%，Lv5 提升至 +20%；Lv3 +5%，佩戴角色 +5%，当前合计 +{{ coinBonusPercent }}%。</text>
-        <text class="companion-passive">Lv2 出游出卡率 +5% · Lv4 心情日衰减 20→15 · 每关 +5、每答对 +1 伙伴经验。</text>
+        <text class="companion-passive">Lv2 心情回补 +5% · Lv4 心情日衰减 20→15 · 每关 +5、每答对 +1 伙伴经验。</text>
       </view>
 
       <view v-if="userStore.companionExpedition.last" class="companion-last">
         <text class="companion-last-title">上次出游</text>
         <text class="companion-last-text">{{ lastOutingText }}</text>
+      </view>
+    </view>
+
+    <!-- 右下角小预览：只占 64px 触控区，点开可看整体；不挡列表滑动 -->
+    <view v-if="!previewOpen" class="partner-float" :class="{ 'with-trybar': tryOnCount > 0 }" @tap="openPreview">
+      <PartnerAvatar :w="44" :h="60" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+      <text v-if="tryOnCount" class="partner-float-tag">{{ tryOnCount }}</text>
+    </view>
+    <view v-if="previewOpen" class="partner-preview-mask" @tap="closePreview">
+      <view class="partner-preview-panel" @tap.stop>
+        <view class="partner-preview-close" @tap="closePreview">✕</view>
+        <text class="partner-preview-title">当前试穿</text>
+        <view class="partner-preview-stage">
+          <PartnerAvatar :w="260" :h="360" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
+        </view>
+        <text class="partner-preview-meta">{{ tryOnCount ? ('试穿 ' + tryOnCount + ' 件 · 合计 ' + tryOnTotal + ' 金币') : (wornOutfitName || '还没有试穿，点配饰即可预览') }}</text>
+        <text class="partner-preview-tip">点击空白处或右上角关闭</text>
+      </view>
+    </view>
+
+    <view v-if="outingShow" class="outing-stage" :class="{ 'is-low': lowEnd }" @tap="skipOuting">
+      <view class="outing-stage-glow" :class="'glow-' + (outingResult.rarity || 'common')"></view>
+      <view class="outing-card" :class="'card-' + (outingResult.rarity || 'common')">
+        <image class="outing-card-img" :src="outingImage" mode="aspectFit" @error="outingImageFailed = true" />
+      </view>
+      <view class="outing-copy">
+        <text class="outing-title">{{ outingTitle }}</text>
+        <text class="outing-sub">{{ outingSub }}</text>
+        <text class="outing-skip">点击任意处跳过</text>
       </view>
     </view>
   </view>
@@ -217,7 +279,6 @@ import {
   FEED_MAX,
   groupProgress,
   getCardPool,
-  getCardPackGroups,
   moodLabel,
   passiveBonus,
   applyFaceConflicts,
@@ -226,6 +287,8 @@ import {
   companionTitleFor
 } from '../../utils/companion'
 import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
+import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET } from '../../data/collectibles'
+import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel } from '../../utils/collectibles'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 
@@ -263,22 +326,39 @@ const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
   wearing: userStore.companionOutfits.wearingCharacter === c.id
 })))
 
-// 出游保底定向组：原生 picker 选择，写入 companionExpedition.targetGroup
-const targetGroups = getCardPackGroups()
-const targetLabels = targetGroups.map((g) => `${g.short} · ${g.name}`)
+// 出游学科定向：原生 picker 选择，写入 companionExpedition.targetGroup（值为学科 id）
+const targetSubjects = COLLECT_SUBJECTS
+const targetLabels = targetSubjects.map((item) => item.name)
 const targetIndex = computed(() => {
-  const key = userStore.companionExpedition.targetGroup
-  const idx = targetGroups.findIndex((g) => g.key === key)
+  const key = normalizeTargetSubject(userStore.companionExpedition.targetGroup)
+  const idx = targetSubjects.findIndex((item) => item.id === key)
   return idx < 0 ? 0 : idx
 })
-const targetGroupItem = computed(() => targetGroups[targetIndex.value])
+const targetSubjectItem = computed(() => targetSubjects[targetIndex.value])
 const pityLeft = computed(() => {
-  const pity = Number(userStore.companionExpedition.pity) || 0
-  return Math.max(0, 3 - pity)
+  const pity = Number(userStore.companionCollection && userStore.companionCollection.pity) || 0
+  return Math.max(0, 5 - pity)
 })
 const onTargetChange = (e) => {
   const index = Number(e.detail.value) || 0
-  userStore.setExpeditionTarget(targetGroups[index].key)
+  userStore.setExpeditionTarget(targetSubjects[index].id)
+}
+
+// 旅途收藏入口：最近 3 件 + 总数；破图不报错，直接隐藏该缩略图
+const collectionState = computed(() => collectionProgress(userStore.companionCollection))
+const collectionOwned = computed(() => collectionState.value.subjects.reduce((sum, item) => sum + item.owned, 0))
+const collectionTotal = COLLECT_TOTAL
+const collectionFailed = ref({})
+const collectionRecent = computed(() => {
+  const owned = (userStore.companionCollection && userStore.companionCollection.owned) || []
+  return owned.slice(-3).reverse().map((id) => collectibleById(id)).filter(Boolean)
+})
+const collectionImgError = (item) => {
+  if (!item) return
+  collectionFailed.value = { ...collectionFailed.value, [item.id]: true }
+}
+const goCollection = () => {
+  uni.navigateTo({ url: '/packageQuiz/collection/collection' })
 }
 const companionOwnedCount = computed(() => userStore.companionCards.owned.length)
 const companionCardTotal = getCardPool().length
@@ -324,6 +404,9 @@ const characterImage = (image) => `/static/companion/${image}.webp`
 const lookLayers = computed(() => userStore.companionOutfits.layers || {})
 const lookActive = computed(() => lookHasLayers(lookLayers.value))
 // 试穿：只存在本页内存，不写 layers / wearing，也不进存档与云同步；退出页面随组件销毁
+const previewOpen = ref(false)
+const openPreview = () => { previewOpen.value = true }
+const closePreview = () => { previewOpen.value = false }
 const tryOnMap = ref({}) // slot -> { slot, item }
 const tryOnItems = computed(() => Object.values(tryOnMap.value))
 const tryOnCount = computed(() => tryOnItems.value.length)
@@ -457,7 +540,7 @@ const companionExpLeft = computed(() => Math.max(0, companionNextExp.value - use
 const expeditionStatusText = computed(() => {
   if (outingUsed.value <= 0) return '今天还没出门 · 点我一下'
   const last = userStore.companionExpedition.last || {}
-  if (last.id) return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近带回 1 张卡`
+  if (last.id) return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近发现 1 件收藏`
   return `今日已出游 ${outingUsed.value}/${outingMax.value} 次`
 })
 // 点立绘：弹一下 + 冒一颗心，600ms 后复位
@@ -476,13 +559,13 @@ const decayNotice = ref('')
 
 const lastOutingText = computed(() => {
   const last = userStore.companionExpedition.last
-  if (!last) return ''
-  const card = last.id ? getCardPool().find((c) => c.id === last.id) : null
-  const name = card ? card.name : '知识卡'
-  if (last.result === 'card') return `带回「${name}」`
-  if (last.result === 'dup') return `重复卡「${name}」转 ${last.coins} 金币`
-  if (last.result === 'souvenir') return `带回伴手礼：+${last.coins} 金币，心情 +${last.mood}`
-  return `心情 +${last.mood}`
+  if (!last || !last.id) return ''
+  const item = collectibleById(last.id)
+  const name = item ? item.name : '收集品'
+  if (last.result === 'new') return `发现「${name}」· 经验 +${last.exp || 0}`
+  if (last.result === 'dup') return `重复「${name}」转 ${last.fragments || 0} 残页`
+  // 老存档旧结果不展示金币口径，只保留中性文案
+  return `带回「${name}」`
 })
 
 onLoad((options) => {
@@ -496,14 +579,15 @@ onLoad((options) => {
   if (decayed > 0) {
     decayNotice.value = `离开 ${dayDiff || 1} 天，心情 -${decayed}（每天 -20，最多 5 天），今日次数已重置`
   }
-  // 首次打开且未指定定向组：默认第一组，保证保底目标明确
-  if (!userStore.companionExpedition.targetGroup) {
-    userStore.setExpeditionTarget(targetGroups[0].key)
+  // 首次打开或旧版卡组键：默认第一个学科，保证定向目标明确
+  if (!normalizeTargetSubject(userStore.companionExpedition.targetGroup)) {
+    userStore.setExpeditionTarget(targetSubjects[0].id)
   }
 })
 
 onUnmounted(() => {
   if (heroPokeTimer) clearTimeout(heroPokeTimer)
+  if (outingTimer) clearTimeout(outingTimer)
   // 试穿只在本页内存，离开页面即清空
   clearTryOn()
 })
@@ -534,6 +618,65 @@ const doFeed = () => {
   }
 }
 
+// 出游翻卡演出：结算先完成，动画只读结果；1.4s，200ms 后可点击跳过；低端机降为 0.6s
+const lowEnd = (() => {
+  try {
+    const info = uni.getSystemInfoSync()
+    const level = Number(info.benchmarkLevel)
+    return Number.isFinite(level) && level > 0 && level < 10
+  } catch (e) {
+    return false
+  }
+})()
+const OUTING_ANIM_MS = lowEnd ? 600 : 1400
+const outingShow = ref(false)
+const outingResult = ref({})
+const outingImageFailed = ref(false)
+let outingTimer = null
+let outingShownAt = 0
+const outingImage = computed(() => {
+  if (outingImageFailed.value) return PLACEHOLDER_ASSET
+  const item = outingResult.value.collectible
+  return item && item.asset ? item.asset : PLACEHOLDER_ASSET
+})
+const outingTitle = computed(() => {
+  const result = outingResult.value
+  const item = result.collectible
+  if (!item) return '这次没有带回东西'
+  return result.isNew ? `发现「${item.name}」` : `重复发现「${item.name}」`
+})
+const outingSub = computed(() => {
+  const result = outingResult.value
+  const parts = []
+  if (result.rarity) parts.push(rarityLabel(result.rarity))
+  if (result.isNew) parts.push(`图鉴 ${result.newCount || 0}/2`)
+  else if (result.fragmentsGained) parts.push(`残页 +${result.fragmentsGained}`)
+  if (result.guaranteed === 'pity') parts.push('新件保底')
+  if (result.guaranteed === 'epic') parts.push('史诗保底')
+  parts.push(`经验 +${result.exp || 0}`)
+  if (result.expCapped) parts.push('今日经验已达上限')
+  if (result.levelUp) parts.push(`升到 Lv.${userStore.companionLevel}`)
+  return parts.join(' · ')
+})
+const closeOuting = () => {
+  if (outingTimer) clearTimeout(outingTimer)
+  outingTimer = null
+  outingShow.value = false
+}
+const skipOuting = () => {
+  if (!outingShow.value) return
+  if (Date.now() - outingShownAt < 200) return
+  closeOuting()
+}
+const playOuting = (result) => {
+  outingResult.value = result
+  outingImageFailed.value = false
+  outingShownAt = Date.now()
+  outingShow.value = true
+  if (outingTimer) clearTimeout(outingTimer)
+  outingTimer = setTimeout(closeOuting, OUTING_ANIM_MS)
+}
+
 // 出游：store 内含 500ms 连点防抖，重复点击不会再扣第二档
 const doOuting = () => {
   if (!canOuting.value) {
@@ -557,25 +700,8 @@ const doOuting = () => {
     uni.showToast({ title: map[result.reason] || '暂时不能出游', icon: 'none' })
     return
   }
-  let title = ''
-  if (result.giftUnlocked) {
-    const gift = itemById(result.giftUnlocked)
-    title = `集齐 5 张，获赠${gift ? gift.name : '指定单品'}`
-  } else if (result.outcome === 'card') {
-    const progress = result.card ? groupProgress(userStore)[result.card.group] : null
-    title = `${result.guaranteed ? '保底' : ''}带回「${result.card ? result.card.name : '知识卡'}」`
-    if (progress) title += ` · 该组 ${Math.min(progress.owned, 5)}/5`
-    title += ` · 经验 +${result.exp}`
-  } else if (result.outcome === 'dup') {
-    title = `重复卡转 ${result.coins} 金币 · 经验 +${result.exp}`
-  } else if (result.outcome === 'souvenir') {
-    title = `伴手礼：+${result.coins} 金币 · 心情 +${result.mood}`
-  } else {
-    title = `心情 +${result.mood}`
-  }
-  if (result.expCapped) title += ' · 今日经验已达上限'
-  if (userStore.companionLevel > beforeLevel) title += ` · 升到 Lv.${userStore.companionLevel}`
-  uni.showToast({ title, icon: 'none' })
+  result.levelUp = userStore.companionLevel > beforeLevel
+  playOuting({ ...result })
 }
 
 // 伙伴角色：只切换性格与行为加成，不清空分层装扮；未拥有走商店购买
@@ -763,12 +889,87 @@ const goShop = () => {
 .companion-outfit-state { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
 /* 自由搭配：横向 chips + 44×64 小预览 */
 .partner-mini { display: flex; align-items: center; gap: 8rpx; }
+/* 吸顶预览：固定 64px 高，纯 sticky，不读滚动位置、不触发布局重排 */
+.partner-wardrobe { padding-bottom: 110px; }
+.partner-wardrobe.has-trybar { padding-bottom: 176px; }
+.partner-sticky {
+  position: sticky; top: var(--window-top, 0px); z-index: 14;
+  height: 64px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 6px 4px 8px; margin-bottom: 8px;
+  background: $c-surface; border-radius: $rr-16;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.partner-sticky-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; }
+.partner-sticky-info { display: flex; flex-direction: column; min-width: 0; }
+.partner-sticky-title { font-size: 24rpx; font-weight: bold; color: $c-gray-900; }
+.partner-sticky-sub {
+  font-size: 20rpx; color: $c-gray-500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.partner-sticky-btn {
+  flex: none; min-width: 44px; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 12px; box-sizing: border-box;
+  font-size: 22rpx; color: $c-white; background: $c-brand; border-radius: $rr-pill;
+}
+/* 小预览浮层：收起时只占右下 64px 圆钮 */
+.partner-float {
+  position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 16; width: 64px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  background: $c-surface; border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.partner-float.with-trybar { bottom: calc(88px + env(safe-area-inset-bottom)); }
+.partner-float-tag {
+  position: absolute; top: 0; right: 0; min-width: 20px; height: 20px; line-height: 20px;
+  text-align: center; border-radius: $rr-pill;
+  background: $c-brand; color: $c-white; font-size: 18rpx; padding: 0 4px; box-sizing: border-box;
+}
+.partner-preview-mask {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.55);
+}
+.partner-preview-panel {
+  position: relative; width: 100%; max-width: 360px; max-height: 86vh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16px; box-sizing: border-box; overflow: auto;
+  background: $c-surface; border-radius: $rr-32;
+}
+.partner-preview-close {
+  position: absolute; top: 2px; right: 2px;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: $c-gray-500;
+}
+.partner-preview-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
+.partner-preview-stage { height: 360px; display: flex; align-items: center; justify-content: center; }
+.partner-preview-meta { font-size: 24rpx; color: $c-gray-600; margin-top: 8px; text-align: center; }
+.partner-preview-tip { font-size: 20rpx; color: $c-gray-400; margin-top: 6px; }
 .partner-mini-label { font-size: 20rpx; color: $c-gray-400; }
 .partner-trybar {
   display: flex; align-items: center; gap: 12rpx;
   background: $c-brand-soft; border-radius: $rr-16;
   padding: 12rpx 16rpx; margin-bottom: 12rpx;
 }
+/* 试穿浮条固定在底部：浮层抬高，不与小预览互相遮挡 */
+.partner-trybar-fixed {
+  position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 17; width: calc(100% - 32px); max-width: 688px;
+  min-height: 60px; margin: 0 auto; box-sizing: border-box;
+  padding: 8px 12px;
+  background: $c-brand-soft; border-radius: $rr-24;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+.partner-trybar-fixed .partner-trybar-info { min-width: 0; }
+.partner-trybar-fixed .partner-trybar-title {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.partner-trybar-fixed .partner-trybar-btn { min-height: 44px; display: flex; align-items: center; }
+.partner-trybar-fixed .partner-trybar-cancel { min-height: 44px; display: flex; align-items: center; padding: 0 12px; }
 .partner-trybar-info { flex: 1; display: flex; flex-direction: column; }
 .partner-trybar-title { font-size: 22rpx; color: $c-brand; }
 .partner-trybar-hint { font-size: 18rpx; color: $c-warning-text; margin-top: 2rpx; }
@@ -809,4 +1010,67 @@ const goShop = () => {
 .companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; }
 .companion-last-title { font-size: $fsr-24; color: $c-gray-500; display: block; margin-bottom: 4rpx; }
 .companion-last-text { font-size: $fsr-28; color: $c-gray-900; }
+
+/* 旅途收藏入口：最近 3 件 48px 图标 */
+.collection-entry { display: flex; align-items: center; margin-top: $spr-16; }
+.collection-entry-item { width: 33.33%; display: flex; flex-direction: column; align-items: center; }
+.collection-entry-img { width: 96rpx; height: 96rpx; }
+.collection-entry-name {
+  margin-top: 4rpx; max-width: 100%;
+  font-size: 22rpx; color: $c-gray-500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.collection-entry-empty { font-size: $fsr-24; color: $c-gray-500; line-height: 1.6; }
+
+/* 出游翻卡演出：只动 transform/opacity，低端机 0.6s */
+.outing-stage {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(12, 16, 24, 0.88);
+  animation: outing-fade 200ms ease-out both;
+}
+.outing-stage-glow {
+  position: absolute; width: 560rpx; height: 560rpx; border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 103, 216, 0.45) 0%, rgba(90, 103, 216, 0) 70%);
+}
+.glow-rare { background: radial-gradient(circle, rgba(90, 103, 216, 0.55) 0%, rgba(90, 103, 216, 0) 70%); }
+.glow-epic { background: radial-gradient(circle, rgba(245, 158, 11, 0.55) 0%, rgba(245, 158, 11, 0) 70%); }
+.outing-card {
+  position: relative; width: 300rpx; height: 380rpx;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: $rr-32; background: $c-surface;
+  border: 4rpx solid $c-gray-200;
+  transform-origin: center;
+  animation: outing-flip 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.card-rare { border-color: $c-brand; }
+.card-epic { border-color: $c-warning; }
+.outing-card-img { width: 200rpx; height: 200rpx; }
+.is-low .outing-card { animation: outing-simple 0.6s ease-out both; }
+.outing-copy {
+  position: relative; margin-top: $spr-40;
+  display: flex; flex-direction: column; align-items: center;
+  animation: outing-copy-in 300ms ease-out 0.8s both;
+}
+.is-low .outing-copy { animation-delay: 0.35s; }
+.outing-title { font-size: $fsr-36; font-weight: bold; color: $c-white; }
+.outing-sub { margin-top: $spr-8; font-size: $fsr-24; color: rgba(255, 255, 255, 0.78); }
+.outing-skip { margin-top: $spr-24; font-size: 22rpx; color: rgba(255, 255, 255, 0.45); }
+@keyframes outing-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes outing-flip {
+  0% { transform: perspective(1000rpx) rotateY(90deg) scale(0.92); opacity: 0; }
+  22% { transform: perspective(1000rpx) rotateY(0deg) scale(1); opacity: 1; }
+  70% { transform: translateY(0) scale(1); opacity: 1; }
+  86% { transform: translateY(-8rpx) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes outing-simple {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes outing-copy-in {
+  from { opacity: 0; transform: translateY(12rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
 </style>

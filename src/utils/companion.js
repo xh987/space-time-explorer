@@ -6,8 +6,20 @@
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
 import { itemMeta } from './partnerCatalog'
-import { moodCurveOf, personaExpPercent, personaOutingCoinPercent } from './companionPersona'
+import { moodCurveOf, personaExpPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
+import {
+  COLLECT_DAILY_LIMIT,
+  COLLECT_PITY_LIMIT,
+  COLLECT_EPIC_PITY_LIMIT,
+  normalizeCollection,
+  normalizeTargetSubject,
+  collectibleById,
+  exchangeCostOf,
+  fragmentsFromDup,
+  rollCollectible,
+  rollDuplicate
+} from './collectibles'
 import {
   DEFAULT_COMPANION,
   COMPANION_MAX_LEVEL,
@@ -35,9 +47,6 @@ export const OUTING_COSTS = [0, 25, 35, 45, 55, 65, 75, 85]
 export const OUTING_MAX = 7
 export const OUTING_BONUS_LEVEL = 6
 export const OUTING_MAX_BONUS = 1
-export const DUP_COINS = 20
-export const SOUVENIR_COINS = 30
-export const GUARANTEE_PAID = 3
 export const DECAY_MAX_DAYS = 5
 // 10 级：满级 3,000 经验；日常约 30/天，正常游玩约 100 天
 export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350, 700, 1150, 1700, 2350, 3000]
@@ -195,6 +204,7 @@ export function normalizeCompanionFields(user) {
   u.companionCardSets = normalizeCompanionCardSets(u.companionCardSets)
   u.companionOutfits = normalizeCompanionOutfits(u.companionOutfits)
   u.companionExpedition = normalizeCompanionExpedition(u.companionExpedition)
+  u.companionCollection = normalizeCollection(u.companionCollection)
   u.companionPassive = normalizeCompanionPassive(u.companionPassive)
   u.companionExpDaily = normalizeCompanionExpDaily(u.companionExpDaily)
   u.companionExp = Math.max(0, Number(u.companionExp) || 0)
@@ -464,39 +474,6 @@ export function cardSetGiftId(groupKey) {
   return CARD_SET_GIFTS[groupKey] || ''
 }
 
-function pickGroup(rand) {
-  const unlockWeight = CARD_PACK_GROUPS.reduce((sum, g) => sum + g.weight, 0)
-  const total = 100
-  const roll = rand() * total
-  if (roll < unlockWeight) {
-    let acc = 0
-    for (const g of CARD_PACK_GROUPS) {
-      acc += g.weight
-      if (roll < acc) return g.key
-    }
-    return CARD_PACK_GROUPS[CARD_PACK_GROUPS.length - 1].key
-  }
-  const rest = Object.keys(groupProgress({})).filter((key) => !CARD_PACK_GROUPS.some((g) => g.key === key))
-  const idx = Math.floor(rand() * rest.length)
-  return rest[Math.min(rest.length - 1, idx)]
-}
-
-function pickCardFromGroup(groupKey, owned, rand) {
-  const cards = getGroupCards(groupKey)
-  if (!cards.length) return null
-  const unowned = cards.filter((c) => !owned.includes(c.id))
-  if (unowned.length && rand() < 0.75) {
-    return unowned[Math.floor(rand() * unowned.length)]
-  }
-  return cards[Math.floor(rand() * cards.length)]
-}
-
-function pickUnownedFromGroup(groupKey, owned, rand = Math.random) {
-  const unowned = getGroupCards(groupKey).filter((c) => !owned.includes(c.id))
-  if (!unowned.length) return null
-  return unowned[Math.floor(rand() * unowned.length)]
-}
-
 // 伙伴经验统一入口：先按当天日帽截断，再累加与升级；跨天自动重置已用额度
 function addExpCapped(u, amount, todayKey) {
   const key = todayKey || ''
@@ -568,11 +545,12 @@ export function feedCompanion(user, todayKey, expectedSlot) {
 /**
  * 出游：expectedSlot 是点击时 UI 看到的已用次数+1。
  * 双条件：当日已答题 + 今日已喂 >=1；回拨日免费次数按已用。
+ * 一次出游产出 1 件旅途收藏品（免费档也给）；每天最多 2 件新发现，第 3 次起只出重复件。
+ * 不再产出知识卡与金币；经验保留（基础 +5、新件 +8、重复 +2），仍受日帽 60 限制。
  */
 export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random) {
   const settled = settleCompanion(user, todayKey)
   const u = settled.user
-  seedCardSets(u)
   const used = u.companionExpedition.freeUsed + u.companionExpedition.paidUsed
   const slot = Number(expectedSlot) || used + 1
   if (slot > outingMaxFor(u.companionLevel)) {
@@ -581,7 +559,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   if (settled.rollback && slot === 1) {
     return { data: u, result: { ok: false, reason: 'rollback' } }
   }
-  if (u.companionExpedition.freeUsed + u.companionExpedition.paidUsed >= slot) {
+  if (used >= slot) {
     return { data: u, result: { ok: false, reason: 'duplicate' } }
   }
   if (u.lastStudyDate !== todayKey) {
@@ -599,105 +577,83 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   if (slot === 1) u.companionExpedition.freeUsed = 1
   else u.companionExpedition.paidUsed += 1
 
-  const owned = u.companionCards.owned
   const paid = slot > 1
-  // 付费出游计入保底；免费次数不计
-  if (paid) {
-    u.companionExpedition.pity = Math.min(GUARANTEE_PAID, (Number(u.companionExpedition.pity) || 0) + 1)
+  const collection = normalizeCollection(u.companionCollection)
+  // 日键：正常跨天清零；日期回拨按当天额度已用处理，不额外放新件
+  if (collection.daily.date !== todayKey) {
+    collection.daily = {
+      date: todayKey,
+      newCount: todayKey < collection.daily.date ? COLLECT_DAILY_LIMIT : 0
+    }
   }
-  const targetKey = u.companionExpedition.targetGroup
-  const targetUnowned = targetKey ? getGroupCards(targetKey).filter((c) => !owned.includes(c.id)) : []
-  // 第 3 次付费出游：优先出当前定向组的未拥有卡；定向组已集齐则回退到首个未集齐组
-  let card = null
-  let guaranteed = false
-  if (paid && u.companionExpedition.pity >= GUARANTEE_PAID) {
-    const fallbackKey = targetUnowned.length
-      ? targetKey
-      : (getCardPackGroups().find((g) => getGroupCards(g.key).some((c) => !owned.includes(c.id))) || {}).key
-    if (fallbackKey) {
-      const guaranteedCard = pickUnownedFromGroup(fallbackKey, owned, rand)
-      if (guaranteedCard) {
-        card = guaranteedCard
-        guaranteed = true
-      }
+  const canDiscover = collection.daily.newCount < COLLECT_DAILY_LIMIT
+  const targetSubject = normalizeTargetSubject(u.companionExpedition.targetGroup)
+  // 保底只看付费档：新件保底连续 5 次付费无新件后下一次生效；史诗保底第 30 次付费生效
+  const pityDue = paid && collection.pity >= COLLECT_PITY_LIMIT
+  const epicDue = paid && collection.epicPity >= COLLECT_EPIC_PITY_LIMIT - 1
+
+  let collectible = null
+  let guaranteed = ''
+  if (canDiscover) {
+    if (epicDue) {
+      collectible = rollCollectible(collection.owned, { subject: targetSubject, forceRarity: 'epic', rand })
+      if (collectible) guaranteed = 'epic'
+    } else if (pityDue) {
+      collectible = rollCollectible(collection.owned, { subject: targetSubject, anyRarity: true, rand })
+      if (collectible) guaranteed = 'pity'
+    } else {
+      collectible = rollCollectible(collection.owned, { subject: targetSubject, rand })
     }
   }
 
-  const mood = u.companionMood.value
-  // Lv2：出游出卡率 +5%（心情低 0.40→0.45，正常 0.70→0.75）
-  const cardRate = Math.min(1, (mood < 40 ? 0.4 : 0.7) + (u.companionLevel >= 2 ? 0.05 : 0))
-  const souvenirRate = mood < 40 ? 0.3 : 0.2
-  let outcome
   let isNew = false
-  let coinsGain = 0
+  let dup = null
+  let fragmentsGained = 0
   let moodGain = 0
   let expGain = 5
-  let giftUnlocked = ''
 
-  if (!guaranteed) {
-    const roll = rand()
-    if (roll < cardRate) {
-      const groupKey = pickGroup(rand)
-      card = pickCardFromGroup(groupKey, owned, rand)
-      if (card && !owned.includes(card.id)) {
-        // 自然出到的定向组新卡也算保底达成，计数归零
-        if (card.group === targetKey) u.companionExpedition.pity = 0
-      } else if (card) {
-        u.companionCards.dup[card.id] = Math.min(99, (Number(u.companionCards.dup[card.id]) || 0) + 1)
-        coinsGain = DUP_COINS
-        expGain = 5 + 2
-        outcome = 'dup'
-      } else {
-        coinsGain = DUP_COINS
-        expGain = 5 + 2
-        outcome = 'dup'
-      }
-    } else if (roll < cardRate + souvenirRate) {
-      coinsGain = SOUVENIR_COINS
-      moodGain = 5
-      outcome = 'souvenir'
-    } else {
-      moodGain = 10
-      outcome = 'mood'
-    }
-  }
-
-  if (card && !owned.includes(card.id)) {
-    u.companionCards.owned = owned.concat(card.id)
-    coinsGain = 0
-    moodGain = 0
-    expGain = 5 + 8
+  if (collectible) {
     isNew = true
-    outcome = 'card'
-    if (guaranteed) u.companionExpedition.pity = 0
-    // 同组累计 5 张不同卡：赠送该组固定单品，直接写进 owned
-    const groupCards = getGroupCards(card.group)
-    const groupOwned = u.companionCards.owned.filter((id) => groupCards.some((c) => c.id === id))
-    if (groupOwned.length >= 5) {
-      giftUnlocked = grantGiftIfMissing(u, card.group)
+    collection.owned = collection.owned.concat(collectible.id).sort()
+    collection.daily.newCount = Math.min(COLLECT_DAILY_LIMIT, collection.daily.newCount + 1)
+    collection.pity = 0
+    moodGain = 10
+    expGain = 5 + 8
+  } else {
+    dup = rollDuplicate(collection.owned, '', rand)
+    if (dup) {
+      fragmentsGained = fragmentsFromDup(dup.rarity)
+      collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
     }
-  } else if (guaranteed) {
-    // 理论上不会发生：保底卡已过滤未拥有
-    coinsGain = DUP_COINS
+    moodGain = 5
     expGain = 5 + 2
-    outcome = 'dup'
   }
 
-  // 侦察角色：出游结算金币 +10%（伴手礼 / 重复卡），向下取整；新卡与心情结果不受影响
-  const outingPercent = personaOutingCoinPercent(u.companionOutfits.wearingCharacter)
-  if (coinsGain > 0 && outingPercent > 0) {
-    coinsGain = Math.floor(coinsGain * (1 + outingPercent / 100))
+  if (paid) {
+    // 当天额度用尽时保底顺延：pity 停在 5，次日第一次付费继续触发
+    collection.pity = isNew ? 0 : Math.min(COLLECT_PITY_LIMIT, collection.pity + 1)
+    // 史诗保底：第 30 次付费清零（史诗已集齐转稀有/普通时同样清零）
+    if (guaranteed === 'epic' || (isNew && collectible && collectible.rarity === 'epic')) {
+      collection.epicPity = 0
+    } else {
+      collection.epicPity = Math.min(COLLECT_EPIC_PITY_LIMIT, collection.epicPity + 1)
+    }
   }
-  u.coins = (Number(u.coins) || 0) + coinsGain
+
+  u.companionCollection = collection
   u.companionMood.value = clamp(u.companionMood.value + moodGain, 0, 100)
   const expRes = addExpCapped(u, expGain, todayKey)
 
+  const outcome = isNew ? 'new' : 'dup'
+  const resultItem = isNew ? collectible : dup
+  const rarity = resultItem ? resultItem.rarity : ''
   u.companionExpedition.seq = (Number(u.companionExpedition.seq) || 0) + 1
   u.companionExpedition.last = {
-    id: card ? card.id : '',
+    id: resultItem ? resultItem.id : '',
     result: outcome,
-    coins: coinsGain,
-    mood: moodGain
+    rarity,
+    fragments: fragmentsGained,
+    exp: expRes.gain
   }
 
   return {
@@ -707,12 +663,16 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       slot,
       cost,
       outcome,
-      card,
+      collectible: resultItem,
       isNew,
+      rarity,
+      fragmentsGained,
+      fragments: collection.fragments,
+      newCount: collection.daily.newCount,
+      dailyCapped: !canDiscover,
       guaranteed,
-      pity: u.companionExpedition.pity,
-      giftUnlocked,
-      coins: coinsGain,
+      pity: collection.pity,
+      epicPity: collection.epicPity,
       mood: moodGain,
       exp: expRes.gain,
       expCapped: expRes.capped
@@ -895,17 +855,51 @@ export function buyLayers(user, entries) {
 }
 
 /**
- * 出游保底定向组：只写 companionExpedition.targetGroup，空字符串表示不指定。
- * 组键沿用卡池的「学科:册」，老存档缺省即空串。
+ * 出游学科定向：只写 companionExpedition.targetGroup（沿用字段，值为学科 id）。
+ * 空字符串表示不指定；旧版卡组键在归一化时视为未指定。
  */
-export function setExpeditionTarget(user, groupKey) {
+export function setExpeditionTarget(user, subjectId) {
   const u = normalizeCompanionFields(user)
-  const key = typeof groupKey === 'string' ? groupKey : ''
-  if (key && !getCardPackGroups().some((g) => g.key === key)) {
+  const raw = typeof subjectId === 'string' ? subjectId : ''
+  const key = normalizeTargetSubject(raw)
+  if (raw && !key) {
     return { data: u, result: { ok: false, reason: 'invalid' } }
   }
   u.companionExpedition.targetGroup = key
   return { data: u, result: { ok: true, targetGroup: key } }
+}
+
+/**
+ * 残页兑换缺失件：只扣残页、只入 owned，不占当天新发现额度，不发任何经济奖励。
+ */
+export function exchangeCollectionFragments(user, id) {
+  const u = normalizeCompanionFields(user)
+  const item = collectibleById(id)
+  if (!item) {
+    return { data: u, result: { ok: false, reason: 'invalid' } }
+  }
+  const collection = u.companionCollection
+  if (collection.owned.includes(id)) {
+    return { data: u, result: { ok: false, reason: 'owned', id } }
+  }
+  const cost = exchangeCostOf(item.rarity)
+  if (collection.fragments < cost) {
+    return { data: u, result: { ok: false, reason: 'poor', cost, fragments: collection.fragments } }
+  }
+  collection.fragments -= cost
+  collection.owned = collection.owned.concat(id).sort()
+  u.companionCollection = collection
+  return {
+    data: u,
+    result: {
+      ok: true,
+      id,
+      item,
+      cost,
+      fragments: collection.fragments,
+      owned: collection.owned.length
+    }
+  }
 }
 
 /**
@@ -1011,6 +1005,7 @@ export function pickCompanionFields(user) {
     companionCardSets: u.companionCardSets,
     companionOutfits: u.companionOutfits,
     companionExpedition: u.companionExpedition,
+    companionCollection: u.companionCollection,
     companionPassive: u.companionPassive,
     companionExpDaily: u.companionExpDaily
   }
@@ -1029,6 +1024,7 @@ export function companionSnapshotEqual(a, b) {
     companionCardSets: u.companionCardSets,
     companionOutfits: u.companionOutfits,
     companionExpedition: u.companionExpedition,
+    companionCollection: u.companionCollection,
     companionPassive: u.companionPassive,
     companionExpDaily: u.companionExpDaily
   })

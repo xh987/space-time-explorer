@@ -36,6 +36,7 @@ import {
   gainCompanionExp as gainCompanionExpState,
   moodAfterAnswer,
   setExpeditionTarget as setExpeditionTargetState,
+  exchangeCollectionFragments as exchangeCollectionFragmentsState,
   unlockPassive
 } from '../utils/companion'
 
@@ -423,6 +424,7 @@ export const useUserStore = defineStore('user', {
       this.companionCardSets = u.companionCardSets
       this.companionOutfits = u.companionOutfits
       this.companionExpedition = u.companionExpedition
+      this.companionCollection = u.companionCollection
       this.companionPassive = u.companionPassive
       this.companionExpDaily = u.companionExpDaily
     },
@@ -455,9 +457,15 @@ export const useUserStore = defineStore('user', {
       return this._companionTx((payload) => outingCompanionState(payload, todayKey, used + 1))
     },
 
-    // 出游保底定向组：只写 companionExpedition.targetGroup，空串表示不指定
-    setExpeditionTarget(groupKey) {
-      const res = this._companionTx((payload) => setExpeditionTargetState(payload, groupKey))
+    // 出游学科定向：只写 companionExpedition.targetGroup，空串表示不指定
+    setExpeditionTarget(subjectId) {
+      const res = this._companionTx((payload) => setExpeditionTargetState(payload, subjectId))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 残页兑换缺失件：只扣残页，不占当天新发现额度
+    exchangeCollectionFragments(id) {
+      const res = this._companionTx((payload) => exchangeCollectionFragmentsState(payload, id))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
@@ -617,6 +625,7 @@ export const useUserStore = defineStore('user', {
         companionCardSets: this.companionCardSets,
         companionOutfits: this.companionOutfits,
         companionExpedition: this.companionExpedition,
+        companionCollection: this.companionCollection,
         companionPassive: this.companionPassive,
         companionExpDaily: this.companionExpDaily,
         cardReview: this.cardReview,

@@ -13,6 +13,9 @@
       <text class="profile-edit-entry" @tap="openProfileEditor">编辑资料 ›</text>
       <text class="user-level">Lv.{{ store.user.level }}{{ levelMaxed ? ' · 满级' : '' }}</text>
       <text v-if="activeBadgeItem" class="user-badge">{{ activeBadgeItem.icon }} {{ activeBadgeItem.name }}</text>
+      <view v-if="collectionBadges.length" class="user-collection-badges">
+        <text v-for="badge in collectionBadges" :key="badge.key" class="user-collection-badge">🗿 {{ badge.text }}</text>
+      </view>
       <view class="exp-section">
         <view class="exp-bar">
           <view class="exp-fill" :style="{ width: expPercent + '%' }"></view>
@@ -849,6 +852,7 @@ import UserAvatar from '../../components/UserAvatar.vue'
 import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
 import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
 import { COLLECTIBLES } from '../../utils/contentCoinPolicy'
+import { collectionProgress as buildCollectionProgress } from '../../utils/collectibles'
 import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
@@ -1055,6 +1059,13 @@ const toggleReportSwitch = () => {
 // 金币商店：商品固定 3 款，购买幂等（已拥有直接返回，不重复扣币）
 const shopItems = COIN_BADGES
 const activeBadgeItem = computed(() => COIN_BADGES.find((b) => b.id === userStore.activeBadge) || null)
+// 主页徽记：单科集齐展示该科称号，全收集展示「万物收藏家」；零金币零经验
+const collectionBadges = computed(() => {
+  const progress = buildCollectionProgress(userStore.companionCollection)
+  const list = progress.subjects.filter((s) => s.completed).map((s) => ({ key: s.id, text: s.reward.title }))
+  if (progress.all) list.unshift({ key: 'all', text: progress.allReward.title })
+  return list
+})
 const isOwned = (id) => userStore.ownedBadges.includes(id)
 
 const poorToast = (price) => {
@@ -2031,6 +2042,14 @@ const generateSnapshot = async () => {
 .user-name { font-size: $fsr-48; font-weight: bold; display: block; margin-bottom: $spr-16; }
 .user-level { font-size: $fsr-32; color: $c-white; display: block; margin-bottom: $spr-40; }
 .user-badge { font-size: $fsr-24; color: $c-white; display: block; margin-top: -$spr-24; margin-bottom: $spr-32; }
+.user-collection-badges { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -$spr-24; margin-bottom: $spr-32; }
+.user-collection-badge {
+  font-size: 22rpx; color: $c-white;
+  padding: 4rpx 16rpx; margin: 4rpx;
+  border-radius: $rr-pill;
+  background: rgba(255, 255, 255, 0.18);
+}
+.user-badge + .user-collection-badges { margin-top: 0; }
 .profile-edit-entry {
   display: inline-block; font-size: $fsr-24; color: rgba(255, 255, 255, 0.88);
   padding: 4rpx 20rpx; margin-bottom: $spr-16;

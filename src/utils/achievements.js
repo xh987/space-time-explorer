@@ -36,6 +36,7 @@ export const ACHIEVEMENT_SERIES = [
   { key: 'atlas', name: '图鉴', icon: '📖', desc: '图鉴收录的课次数量' },
   { key: 'companion', name: '伙伴成长', icon: '🌱', desc: '学习伙伴的等级与经验' },
   { key: 'outing', name: '伙伴出游', icon: '🧳', desc: '和伙伴一起出门看世界' },
+  { key: 'collection', name: '旅途收藏', icon: '🗿', desc: '出游发现的收藏品件数' },
   { key: 'study', name: '学习天数', icon: '📅', desc: '累计学习天数，答题即算' },
   { key: 'streak', name: '连续打卡', icon: '🔔', desc: '每日一题连续签到天数' },
   { key: 'wrong', name: '错题攻克', icon: '🛠️', desc: '错题重练答对与彻底掌握' },
@@ -281,6 +282,12 @@ const SERIES_DEFS = {
     { id: 'fast_10', name: '十次速通', description: '累计 10 次 2 分钟内完成 10 题', icon: '🌪️', rarity: 'epic', metric: 'fastRounds', target: 10 },
     { id: 'fast_20', name: '速通达人', description: '累计 20 次 2 分钟内完成 10 题', icon: '🚀', rarity: 'epic', metric: 'fastRounds', target: 20 },
     { id: 'fast_30', name: '三十次速通', description: '累计 30 次 2 分钟内完成 10 题', icon: '🛸', rarity: 'legendary', metric: 'fastRounds', target: 30 }
+  ],
+  collection: [
+    { id: 'collection_10', name: '初入收藏', description: '收集 10 件旅途收藏品', icon: '🧳', rarity: 'common', metric: 'collectionOwned', target: 10, reward: ZERO_REWARD },
+    { id: 'collection_30', name: '收藏成册', description: '收集 30 件旅途收藏品', icon: '📔', rarity: 'rare', metric: 'collectionOwned', target: 30, reward: ZERO_REWARD },
+    { id: 'collection_60', name: '半程拾遗', description: '收集 60 件旅途收藏品', icon: '🏺', rarity: 'epic', metric: 'collectionOwned', target: 60, reward: ZERO_REWARD },
+    { id: 'collection_100', name: '万物收藏家', description: '集齐全部 100 件旅途收藏品', icon: '👑', rarity: 'legendary', metric: 'collectionOwned', target: 100, reward: ZERO_REWARD }
   ],
   wardrobe: [
     { id: 'wardrobe_15', name: '衣橱初成', description: '拥有 15 件伙伴装扮', icon: '🧥', rarity: 'rare', metric: 'companionOutfitsOwned', target: 15, reward: ZERO_REWARD },
@@ -664,6 +671,7 @@ export function calculateStats(store) {
     companionMood: toNumber(user.companionMood && user.companionMood.value),
     companionCardsOwned: (companionCards.owned || []).length,
     companionOutings: toNumber(companionExpedition.seq),
+    collectionOwned: ((user.companionCollection && user.companionCollection.owned) || []).length,
     companionOutfitsOwned: (user.companionOutfits && user.companionOutfits.owned || []).length,
     // 扩容批次的新维度
     cardReadDistinct,

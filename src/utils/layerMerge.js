@@ -22,6 +22,7 @@ import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
 import { ATLAS_SUBJECTS, listCompletedCardGroups } from './knowledgeAtlas'
 import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
 import { mergeRepeatCoinDaily } from './repeatCoinCap'
+import { normalizeCollection, mergeCollection } from './collectibles'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -89,6 +90,8 @@ export const DEFAULT_COMPANION = {
     }
   },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
+  // 旅途收藏：独立于知识卡，老存档缺省为空；owned 只认收集品 id
+  companionCollection: { owned: [], fragments: 0, daily: { date: '', newCount: 0 }, pity: 0, epicPity: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' },
   // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只记阅读，掌握状态另行推导
   cardReview: {}
@@ -457,6 +460,10 @@ export function normalizeCompanionExpedition(value) {
     last = {
       id: typeof v.last.id === 'string' ? v.last.id : '',
       result: typeof v.last.result === 'string' ? v.last.result : '',
+      rarity: typeof v.last.rarity === 'string' ? v.last.rarity : '',
+      fragments: clampInt(v.last.fragments, 0, 99, 0),
+      exp: clampInt(v.last.exp, 0, 99, 0),
+      // 老存档字段保留，不再展示，避免旧记录被 read 时丢字段
       coins: clampInt(v.last.coins, 0, 999, 0),
       mood: clampInt(v.last.mood, 0, 100, 0)
     }
@@ -490,6 +497,11 @@ export function normalizeCompanionExpDaily(value) {
     date: typeof v.date === 'string' ? v.date : '',
     gained: clampInt(v.gained, 0, 9999, 0)
   }
+}
+
+// 旅途收藏：owned 白名单 + 排序，老存档缺省按空初始化
+export function normalizeCompanionCollection(value) {
+  return normalizeCollection(value)
 }
 
 // 知识卡复习记录：白名单过滤 + 夹紧 + 按最近阅读保留 296 条
@@ -621,6 +633,7 @@ export function normalizeLayerPayload(layer, payload) {
     data.companionCardSets = normalizeCompanionCardSets(data.companionCardSets)
     data.companionOutfits = normalizeCompanionOutfits(data.companionOutfits)
     data.companionExpedition = normalizeCompanionExpedition(data.companionExpedition)
+    data.companionCollection = normalizeCompanionCollection(data.companionCollection)
     data.companionPassive = normalizeCompanionPassive(data.companionPassive)
     data.cardReview = normalizeCardReview(data.cardReview)
     data.cardNotes = normalizeCardNotes(data.cardNotes)
@@ -1032,6 +1045,11 @@ function mergeCompanionExpedition(base, local, remote) {
   }
 }
 
+// 旅途收藏：owned 并集、残页差值相加、同日 newCount 取大、保底取大
+function mergeCompanionCollection(base, local, remote) {
+  return mergeCollection(base, local, remote)
+}
+
 function mergeCompanionPassive(base, local, remote) {
   const b = normalizeCompanionPassive(base)
   const l = normalizeCompanionPassive(local)
@@ -1158,6 +1176,7 @@ function mergeUser(base, local, remote) {
     ),
     companionOutfits,
     companionExpedition: mergeCompanionExpedition(b.companionExpedition, l.companionExpedition, r.companionExpedition),
+    companionCollection: mergeCompanionCollection(b.companionCollection, l.companionCollection, r.companionCollection),
     companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive),
     cardReview: mergeCardReview(b.cardReview, l.cardReview, r.cardReview),
     cardNotes: mergeCardNotes(b.cardNotes, l.cardNotes, r.cardNotes),

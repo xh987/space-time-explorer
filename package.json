@@ -1,6 +1,6 @@
 {
   "name": "space-time-explorer-uniapp",
-  "version": "1.5.21",
+  "version": "1.6.0",
   "scripts": {
     "dev:h5": "node scripts/build-quiz-assets.mjs && uni",
     "build:h5": "node scripts/build-quiz-assets.mjs && uni build && node scripts/attach-pwa.mjs",
