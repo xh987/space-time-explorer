@@ -27,8 +27,7 @@
         <view class="user-header">
           <view class="avatar-frame" :class="levelFrameClass">
             <view class="avatar">
-              <view class="avatar-head"></view>
-              <view class="avatar-body"></view>
+              <UserAvatar :font="26" />
             </view>
           </view>
           <view class="user-info">
@@ -251,6 +250,7 @@ import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { streakState, companionFace } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import UserAvatar from '../../components/UserAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
 import { getSubjectLabel } from '../../utils/volumeTitle'

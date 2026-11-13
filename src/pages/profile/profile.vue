@@ -5,12 +5,12 @@
       <view class="avatar-section">
         <view class="avatar-frame" :class="levelFrameClass">
           <view class="avatar">
-            <view class="avatar-head"></view>
-            <view class="avatar-body"></view>
+            <UserAvatar :font="64" />
           </view>
         </view>
       </view>
       <text class="user-name">{{ store.user.nickname }}</text>
+      <text class="profile-edit-entry" @tap="openProfileEditor">编辑资料 ›</text>
       <text class="user-level">Lv.{{ store.user.level }}{{ levelMaxed ? ' · 满级' : '' }}</text>
       <text v-if="activeBadgeItem" class="user-badge">{{ activeBadgeItem.icon }} {{ activeBadgeItem.name }}</text>
       <view class="exp-section">
@@ -480,6 +480,38 @@
             </view>
           </view>
 
+          <!-- 个人头像：金币购买，成就型可在成就达成后白拿 -->
+          <view class="shop-group">
+            <view class="shop-group-head">
+              <text class="shop-group-title">🖼️ 个人头像</text>
+              <text class="shop-group-meta">已拥有 {{ ownedAvatarCount }}/{{ shopAvatars.length }} · 成就头像达成即得</text>
+            </view>
+            <view class="shop-list">
+              <view v-for="item in shopAvatars" :key="item.id" class="shop-row">
+                <view class="shop-row-thumb avatar-thumb">
+                  <image class="avatar-thumb-img" :src="item.src" mode="aspectFill" />
+                </view>
+                <view class="shop-row-info">
+                  <text class="shop-row-name">{{ tierName(item.tier) }} · {{ item.name }}</text>
+                  <text class="shop-row-sub">{{ avatarSourceText(item) }}</text>
+                </view>
+                <view v-if="!avatarItemOwned(item)" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
+                  <text class="shop-row-price-num">{{ item.price }}</text>
+                  <text class="shop-row-price-unit">金币</text>
+                </view>
+                <text v-else class="shop-row-owned">已拥有</text>
+                <view
+                  class="shop-btn"
+                  :class="{ active: userStore.avatar === item.id, disabled: !avatarItemOwned(item) && userStore.coins < item.price }"
+                  @tap="avatarItemOwned(item) ? useAvatarItem(item) : buyAvatarItem(item)"
+                >
+                  <text v-if="avatarItemOwned(item)" class="shop-btn-state">{{ userStore.avatar === item.id ? '使用中' : '使用' }}</text>
+                  <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
           <!-- 伙伴装扮：金币直购或集卡解锁，买完可直接穿戴 -->
           <view class="shop-group">
             <view class="shop-group-head">
@@ -609,6 +641,57 @@
           </view>
 
         </scroll-view>
+      </view>
+    </view>
+
+    <!-- 编辑资料：昵称 + 头像库（图片仅在打开面板时加载） -->
+    <view v-if="profileEditorOpen" class="profile-editor-mask" @tap="closeProfileEditor">
+      <view class="profile-editor" @tap.stop>
+        <view class="profile-editor-head">
+          <text class="profile-editor-title">编辑资料</text>
+          <text class="profile-editor-close" @tap="closeProfileEditor">✕</text>
+        </view>
+        <view class="profile-nick-row">
+          <text class="profile-nick-label">昵称</text>
+          <input
+            v-model="nickDraft"
+            class="profile-nick-input"
+            maxlength="12"
+            placeholder="1-12 个字符，不能为空"
+            placeholder-class="profile-nick-ph"
+          />
+          <text class="profile-nick-count">{{ nickCount }}/12</text>
+        </view>
+        <text v-if="nickError" class="profile-nick-error">{{ nickError }}</text>
+        <scroll-view scroll-y class="profile-avatar-scroll">
+          <view v-for="group in avatarGroups" :key="group.key" class="profile-avatar-group">
+            <view class="profile-avatar-group-head">
+              <text class="profile-avatar-group-title">{{ group.name }} · {{ group.desc }}</text>
+              <text class="profile-avatar-group-sub">{{ group.hint }}</text>
+            </view>
+            <view class="profile-avatar-grid">
+              <view
+                v-for="item in group.items"
+                :key="item.id"
+                class="profile-avatar-cell"
+                :class="{ active: draftAvatar === item.id, locked: !avatarItemOwned(item) }"
+                @tap="pickAvatarItem(item)"
+              >
+                <image class="profile-avatar-img" :src="item.src" mode="aspectFill" />
+                <text class="profile-avatar-name">{{ item.name }}</text>
+                <text class="profile-avatar-state">{{ avatarCellState(item) }}</text>
+                <text v-if="item.achievement && !avatarItemOwned(item)" class="profile-avatar-badge">成就</text>
+              </view>
+            </view>
+          </view>
+          <view class="profile-avatar-reset" :class="{ active: draftAvatar === '' }" @tap="draftAvatar = ''">
+            <text>恢复默认头像（昵称首字 + 剪影）</text>
+          </view>
+        </scroll-view>
+        <view class="profile-editor-actions">
+          <text class="profile-editor-cancel" @tap="closeProfileEditor">取消</text>
+          <text class="profile-editor-save" @tap="saveProfile">保存</text>
+        </view>
       </view>
     </view>
 
@@ -748,7 +831,9 @@ import {
   moodLabel
 } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import UserAvatar from '../../components/UserAvatar.vue'
 import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle } from '../../utils/partnerItems'
+import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
 import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
@@ -1036,6 +1121,93 @@ const tapLayerShop = (item) => {
   const res = userStore.buyPartnerLayer(item.slot, item.id)
   if (res.ok) uni.showToast({ title: `已获得 ${item.name}`, icon: 'none' })
   else if (res.reason === 'poor') poorToast(item.price)
+}
+
+// 头像库：选择器 + 商店共用同一份拥有判定（金币已购 ∪ 成就达成）
+const shopAvatars = SHOP_AVATARS
+const avatarGroups = AVATAR_TIERS.map((tier) => ({
+  ...tier,
+  hint: tier.key === 'mythic' ? '仅成就解锁' : tier.key === 'legendary' ? '1 张 1600 金币 · 2 张成就' : tier.key === 'epic' ? '650 金币 · 部分可成就解锁' : `${avatarsOfTier(tier.key)[0].price} 金币`,
+  items: avatarsOfTier(tier.key)
+}))
+const tierName = (key) => {
+  const tier = AVATAR_TIERS.find((t) => t.key === key)
+  return tier ? tier.name : ''
+}
+const avatarAchieved = (item) => Boolean(item.achievement && Array.isArray(store.achievements) && store.achievements.includes(item.achievement))
+const avatarItemOwned = (item) => avatarOwned(item.id, userStore.ownedAvatars, store.achievements)
+const ownedAvatarCount = computed(() => shopAvatars.filter((item) => avatarItemOwned(item)).length)
+const avatarCellState = (item) => {
+  if (draftAvatar.value === item.id) return '使用中'
+  if (avatarItemOwned(item)) return avatarAchieved(item) ? '成就解锁' : '已拥有'
+  return item.price ? `${item.price} 金币` : item.condition || '未解锁'
+}
+const avatarSourceText = (item) => {
+  // 副行只说来源，右侧状态位再说拥有/价格，避免同一行出现两次「已拥有」
+  if (avatarAchieved(item)) return '成就解锁'
+  return item.price ? '金币购买' : `成就：${item.condition}`
+}
+const pickAvatarItem = (item) => {
+  if (avatarItemOwned(item)) {
+    draftAvatar.value = item.id
+    return
+  }
+  uni.showToast({ title: item.price ? `未拥有 · ${item.price} 金币` : `成就解锁：${item.condition}`, icon: 'none' })
+}
+const buyAvatarItem = (item) => {
+  if (userStore.coins < item.price) {
+    poorToast(item.price)
+    return
+  }
+  const res = userStore.buyAvatar(item.id)
+  if (res.ok) {
+    if (profileEditorOpen.value) draftAvatar.value = item.id
+    uni.showToast({ title: `已获得 ${item.name}`, icon: 'none' })
+  } else if (res.reason === 'poor') {
+    poorToast(item.price)
+  }
+}
+const useAvatarItem = (item) => {
+  if (userStore.setAvatar(item.id)) uni.showToast({ title: `已换上 ${item.name}`, icon: 'none' })
+}
+
+// 编辑资料面板：昵称草稿与头像草稿，保存时一起落盘
+const profileEditorOpen = ref(false)
+const nickDraft = ref('')
+const draftAvatar = ref('')
+const nickError = ref('')
+const nickCount = computed(() => Array.from(String(nickDraft.value || '').trim()).length)
+const openProfileEditor = () => {
+  nickDraft.value = userStore.nickname
+  draftAvatar.value = userStore.avatar
+  nickError.value = ''
+  profileEditorOpen.value = true
+  lockPageScroll()
+}
+const closeProfileEditor = () => {
+  profileEditorOpen.value = false
+  unlockPageScroll()
+}
+const saveProfile = () => {
+  const value = String(nickDraft.value || '').trim()
+  const len = Array.from(value).length
+  if (len < 1) {
+    nickError.value = '昵称不能为空或纯空白'
+    return
+  }
+  if (len > 12) {
+    nickError.value = '昵称最多 12 个字符'
+    return
+  }
+  nickError.value = ''
+  const res = userStore.setNickname(value)
+  if (!res.ok) {
+    nickError.value = res.reason === 'long' ? '昵称最多 12 个字符' : '昵称不能为空或纯空白'
+    return
+  }
+  userStore.setAvatar(draftAvatar.value)
+  closeProfileEditor()
+  uni.showToast({ title: '资料已保存', icon: 'none' })
 }
 
 // 版本号由 vite define 注入（只含 version 字符串），发版只改三处，这里不手工维护
@@ -1841,6 +2013,67 @@ const generateSnapshot = async () => {
 .user-name { font-size: $fsr-48; font-weight: bold; display: block; margin-bottom: $spr-16; }
 .user-level { font-size: $fsr-32; color: $c-white; display: block; margin-bottom: $spr-40; }
 .user-badge { font-size: $fsr-24; color: $c-white; display: block; margin-top: -$spr-24; margin-bottom: $spr-32; }
+.profile-edit-entry {
+  display: inline-block; font-size: $fsr-24; color: rgba(255, 255, 255, 0.88);
+  padding: 4rpx 20rpx; margin-bottom: $spr-16;
+  border: 2rpx solid rgba(255, 255, 255, 0.4); border-radius: $rr-pill;
+}
+/* 编辑资料：底部面板，头像网格只在打开时挂载图片 */
+.profile-editor-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(20, 18, 40, 0.55); z-index: 140;
+  display: flex; align-items: flex-end;
+}
+.profile-editor {
+  width: 100%; max-height: 84vh; box-sizing: border-box;
+  background: $c-surface; border-radius: $rr-card $rr-card 0 0;
+  /* 底部留出 tabbar 高度，否则「取消/保存」会被底栏盖住 */
+  padding: $spr-32 $spr-32 calc(120rpx + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column;
+}
+.profile-editor-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: $spr-24; }
+.profile-editor-title { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; }
+.profile-editor-close { font-size: $fsr-32; color: $c-ink-3; padding: 4rpx 12rpx; }
+.profile-nick-row { display: flex; align-items: center; background: $c-bg; border-radius: $rr-card; padding: 0 $spr-16; }
+.profile-nick-label { font-size: $fsr-28; color: $c-ink-2; margin-right: $spr-16; }
+.profile-nick-input { flex: 1; height: 84rpx; font-size: $fsr-28; color: $c-gray-900; }
+.profile-nick-ph { color: $c-ink-3; }
+.profile-nick-count { font-size: $fsr-24; color: $c-ink-3; }
+.profile-nick-error { font-size: $fsr-24; color: #d1495b; margin-top: 8rpx; }
+/* scroll-view 必须给确定高度才会滚动，同时保证底部按钮不被挤出面板 */
+.profile-avatar-scroll { height: 46vh; margin-top: $spr-24; }
+.profile-avatar-group { margin-bottom: $spr-24; }
+.profile-avatar-group-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12rpx; }
+.profile-avatar-group-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
+.profile-avatar-group-sub { font-size: 20rpx; color: $c-ink-3; }
+.profile-avatar-grid { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.profile-avatar-cell {
+  position: relative; width: calc((100% - 36rpx) / 4); box-sizing: border-box;
+  padding: 10rpx 6rpx 8rpx; border-radius: 16rpx; background: $c-bg;
+  border: 3rpx solid transparent; display: flex; flex-direction: column; align-items: center;
+}
+.profile-avatar-cell.active { border-color: $c-brand; background: $c-brand-soft; }
+.profile-avatar-cell.locked { opacity: 0.62; }
+.profile-avatar-img { width: 88rpx; height: 88rpx; border-radius: 50%; display: block; margin-bottom: 6rpx; }
+.profile-avatar-name { font-size: 20rpx; color: $c-gray-900; line-height: 1.2; }
+.profile-avatar-state { font-size: 18rpx; color: $c-ink-3; line-height: 1.3; margin-top: 2rpx; }
+.profile-avatar-badge {
+  position: absolute; top: 4rpx; right: 4rpx; font-size: 16rpx;
+  color: $c-white; background: #b98b5e; border-radius: 8rpx; padding: 1rpx 6rpx;
+}
+.profile-avatar-reset {
+  margin: $spr-8 0 $spr-24; height: 76rpx; border-radius: $rr-card;
+  display: flex; align-items: center; justify-content: center;
+  font-size: $fsr-24; color: $c-ink-2; background: $c-bg; border: 3rpx solid transparent;
+}
+.profile-avatar-reset.active { border-color: $c-brand; color: $c-brand; }
+.profile-editor-actions { display: flex; gap: $spr-24; margin-top: $spr-16; }
+.profile-editor-cancel, .profile-editor-save {
+  flex: 1; height: 84rpx; border-radius: $rr-pill;
+  display: flex; align-items: center; justify-content: center; font-size: $fsr-28;
+}
+.profile-editor-cancel { background: $c-bg; color: $c-ink-2; }
+.profile-editor-save { background: $c-brand; color: $c-white; font-weight: bold; }
 .exp-section { max-width: 300rpx; margin: 0 auto; }
 .exp-bar { height: 20rpx; background: rgba(255,255,255,0.3); border-radius: $rr-pill; overflow: hidden; margin-bottom: $spr-16; }
 .exp-fill { height: 100%; background: $grad-brand; border-radius: $rr-pill; transition: width $motion-slow ease; }
@@ -1986,6 +2219,9 @@ const generateSnapshot = async () => {
 }
 .shop-row-emoji { font-size: 32rpx; line-height: 1; }
 .shop-row-img { width: 56rpx; height: 56rpx; }
+/* 个人头像商品缩略图：圆形裁切，图片走运行时路径 */
+.avatar-thumb { overflow: hidden; border-radius: 50%; }
+.avatar-thumb-img { width: 56rpx; height: 56rpx; display: block; }
 /* 伙伴单品缩略图：只显示该件在画布上的裁剪区，不合成全身 */
 .layer-thumb { position: relative; overflow: hidden; border-radius: 8rpx; background: $c-brand-soft; }
 .layer-thumb-img { position: absolute; display: block; }

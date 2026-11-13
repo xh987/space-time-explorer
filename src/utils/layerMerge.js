@@ -1004,6 +1004,7 @@ function mergeUser(base, local, remote) {
     userId: pickChanged(b.userId, l.userId, r.userId),
     nickname: pickChanged(b.nickname, l.nickname, r.nickname),
     avatar: pickChanged(b.avatar, l.avatar, r.avatar),
+    ownedAvatars: unionList(b.ownedAvatars, l.ownedAvatars, r.ownedAvatars).filter((v) => typeof v === 'string'),
     createdAt: toNum(pickEarlierDate(
       b.createdAt ? String(b.createdAt) : null,
       l.createdAt ? String(l.createdAt) : null,

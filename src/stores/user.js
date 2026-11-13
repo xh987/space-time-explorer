@@ -12,6 +12,7 @@ import { isCardTitleUnlocked } from '../utils/cardTitle'
 import { normalizeThemeMode, applyTheme } from '../utils/theme'
 import { MAX_LEVEL, LEVEL_TITLE_OFF, getLevelTitleById, clampLevel } from '../utils/levelIdentity'
 import { getShopItem, isShopItemAvailable } from '../utils/shop'
+import { avatarById, isAvatarId } from '../utils/avatarLibrary'
 import {
   pickCompanionFields,
   normalizeCompanionFields,
@@ -58,6 +59,8 @@ export const useUserStore = defineStore('user', {
       userId: saved.userId || generateUserId(),
       nickname: saved.nickname || '时空探险家',
       avatar: saved.avatar || '',
+      // 金币购买的头像；成就型头像由成就实时推导，不写这里
+      ownedAvatars: Array.isArray(saved.ownedAvatars) ? saved.ownedAvatars.filter((v) => typeof v === 'string') : [],
       createdAt: saved.createdAt || Date.now(),
 
       // 游戏属性
@@ -272,9 +275,64 @@ export const useUserStore = defineStore('user', {
 
     // 更新用户信息
     updateProfile(profile) {
-      if (profile.nickname !== undefined) this.nickname = profile.nickname
-      if (profile.avatar !== undefined) this.avatar = profile.avatar
+      if (profile.nickname !== undefined) this.setNickname(profile.nickname)
+      if (profile.avatar !== undefined) this.setAvatar(profile.avatar)
+    },
+
+    // 昵称：trim 后 1–12 个字符，空/纯空白直接拒绝
+    setNickname(name) {
+      const value = String(name === undefined || name === null ? '' : name).trim()
+      const len = Array.from(value).length
+      if (len < 1) return { ok: false, reason: 'empty' }
+      if (len > 12) return { ok: false, reason: 'long' }
+      if (value === this.nickname) return { ok: true }
+      this.nickname = value
       this.saveToStorage()
+      return { ok: true }
+    },
+
+    // 选择头像：空串 = 恢复默认；只校验 id 合法性，拥有关系由界面按成就/已购判断
+    setAvatar(id) {
+      const value = typeof id === 'string' ? id : ''
+      if (value && !isAvatarId(value)) return false
+      if (value === this.avatar) return true
+      this.avatar = value
+      this.saveToStorage()
+      return true
+    },
+
+    // 金币购买头像：与徽章/装扮同一套事务，扣币与已拥有判定一致
+    buyAvatar(id) {
+      const item = avatarById(id)
+      if (!item) return { ok: false, reason: 'missing' }
+      if (!item.price) return { ok: false, reason: 'locked' }
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => {
+        const owned = Array.isArray(payload.ownedAvatars)
+          ? payload.ownedAvatars.filter((v) => typeof v === 'string')
+          : []
+        if (owned.includes(id)) return { reason: 'nochange', result: { ok: false, reason: 'owned' } }
+        const coins = Number(payload.coins) || 0
+        if (coins < item.price) return { reason: 'nochange', result: { ok: false, reason: 'poor' } }
+        const nextOwned = owned.concat(id)
+        const nextCoins = coins - item.price
+        return {
+          data: { ...payload, coins: nextCoins, ownedAvatars: nextOwned, avatar: id },
+          result: { ok: true, coins: nextCoins, ownedAvatars: nextOwned, avatar: id }
+        }
+      })
+      if (res.ok && res.result && res.result.ok) {
+        this.coins = res.result.coins
+        this.ownedAvatars = res.result.ownedAvatars
+        this.avatar = res.result.avatar
+        return { ok: true }
+      }
+      if (res.data) {
+        this.coins = Number(res.data.coins) || this.coins
+        this.ownedAvatars = Array.isArray(res.data.ownedAvatars)
+          ? res.data.ownedAvatars.filter((v) => typeof v === 'string')
+          : this.ownedAvatars
+      }
+      return (res.result && res.result.ok === false) ? res.result : { ok: false, reason: 'abort' }
     },
 
     // 记录答题统计
@@ -486,6 +544,7 @@ export const useUserStore = defineStore('user', {
         userId: this.userId,
         nickname: this.nickname,
         avatar: this.avatar,
+        ownedAvatars: this.ownedAvatars.slice(),
         createdAt: this.createdAt,
         level: this.level,
         exp: this.exp,
@@ -523,6 +582,7 @@ export const useUserStore = defineStore('user', {
         userId: saved.userId || generateUserId(),
         nickname: saved.nickname || '时空探险家',
         avatar: saved.avatar || '',
+        ownedAvatars: Array.isArray(saved.ownedAvatars) ? saved.ownedAvatars.filter((v) => typeof v === 'string') : [],
         createdAt: saved.createdAt || Date.now(),
         level: saved.level || 1,
         exp: saved.exp || 0,
