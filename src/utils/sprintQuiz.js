@@ -61,6 +61,10 @@ export function buildVolumeSprintQuestions(primary, extras, dateStr, key) {
   const pickedIds = new Set()
   const push = (q) => {
     if (!q) return
+    // 冲刺赛只收选择题与判断题：图片题（choice 带 image）与填空题不进池，
+    // 填空题没有输入 UI、图片题在冲刺模板里不展示配图
+    if (q.type !== 'choice' && q.type !== 'judge') return
+    if (q.image) return
     if (q.id && pickedIds.has(q.id)) return
     if (q.id) pickedIds.add(q.id)
     picked.push(q)

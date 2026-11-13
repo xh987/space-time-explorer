@@ -62,6 +62,10 @@
         <text class="sprint-question-text">{{ currentQuestion.content }}</text>
       </view>
 
+      <view v-if="questionImageUrl" class="sprint-figure">
+        <image class="sprint-image" :src="questionImageUrl" mode="widthFix" @tap="previewQuestionImage" />
+      </view>
+
       <view class="sprint-options">
         <view
           v-for="(option, i) in options"
@@ -151,6 +155,7 @@ import { getSubjectVolumes } from '../quizKit/quizBooks'
 import { getLoaderVolume } from '../quizKit/quizPrefetch'
 import { calculateStats, checkAchievements } from '../../utils/achievements'
 import { readSprintVolume, takeSprintPick, saveSprintVolume, sprintVolumeKey, sprintVolumeLabel } from '../../utils/sprintVolume'
+import { getImageUrl } from '../../utils/questionConfig'
 import SettleConfetti from '../../components/SettleConfetti.vue'
 
 const store = useGameStore()
@@ -196,6 +201,16 @@ const SUBJECT_LABELS = { history: '历史', geography: '地理', morality: '道�
 
 const currentQuestion = computed(() => questions.value[index.value] || {})
 const currentSubjectLabel = computed(() => SUBJECT_LABELS[currentQuestion.value.__subject] || '')
+// 图片题配图：题库只存相对路径，交给 getImageUrl 统一 H5/小程序与 png→webp 映射
+const questionImageUrl = computed(() => {
+  const q = currentQuestion.value
+  return q && q.image ? getImageUrl(q.image) : ''
+})
+
+function previewQuestionImage() {
+  if (!questionImageUrl.value) return
+  uni.previewImage({ urls: [questionImageUrl.value], current: questionImageUrl.value })
+}
 const options = computed(() => {
   const q = currentQuestion.value
   if (!q) return []
@@ -567,6 +582,16 @@ onUnmounted(clearTimer)
   border-radius: $rr-16;
   padding: $spr-32 $spr-24;
   box-shadow: $shadow-1;
+}
+
+.sprint-figure {
+  margin-top: $spr-16;
+  text-align: center;
+}
+
+.sprint-image {
+  width: 100%;
+  border-radius: $rr-12;
 }
 .sprint-question-text { font-size: $fsr-32; color: $c-gray-900; line-height: 1.6; }
 
