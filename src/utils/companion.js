@@ -5,7 +5,8 @@
 
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
-import { LAYER_KEYS } from './partnerCatalog'
+import { itemMeta } from './partnerCatalog'
+import { OUTFIT_PRESETS } from './companionPresets'
 import { moodCurveOf, personaExpPercent, personaOutingCoinPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
 import {
@@ -604,7 +605,11 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       const groupOwned = u.companionCards.owned.filter((id) => groupCards.some((c) => c.id === id))
       if (groupOwned.length >= 5 && !u.companionOutfits.owned.includes(groupDef.outfitId)) {
         u.companionOutfits.owned = u.companionOutfits.owned.concat(groupDef.outfitId)
-        if (!u.companionOutfits.wearing) u.companionOutfits.wearing = groupDef.outfitId
+        // 集卡解锁同样按预设写入分层，避免只记 owned 不换外观
+        if (!u.companionOutfits.wearing) {
+          u.companionOutfits.wearing = groupDef.outfitId
+          applyOutfitPreset(u.companionOutfits, groupDef.outfitId)
+        }
         outfitUnlocked = groupDef.outfitId
       }
     }
@@ -651,9 +656,18 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   }
 }
 
-// 整套预设与分层互斥：选整套时清空分层，选分层时清空整套装扮
-function clearLayers(outfits) {
-  LAYER_KEYS.forEach((key) => { outfits.layers[key] = '' })
+// 整套装扮 = 一键把预设槽位写进 layers；未覆盖的槽位保留，方便之后微调
+function applyOutfitPreset(outfits, outfitId) {
+  const preset = OUTFIT_PRESETS[outfitId]
+  if (!preset) return []
+  const applied = []
+  Object.keys(preset).forEach((key) => {
+    if (outfits.layers[key] !== preset[key]) {
+      outfits.layers[key] = preset[key]
+      applied.push(key)
+    }
+  })
+  return applied
 }
 
 export function setWearing(user, outfitId) {
@@ -663,8 +677,45 @@ export function setWearing(user, outfitId) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
   u.companionOutfits.wearing = outfitId
-  clearLayers(u.companionOutfits)
-  return { data: u, result: { ok: true } }
+  const applied = applyOutfitPreset(u.companionOutfits, outfitId)
+  return { data: u, result: { ok: true, applied } }
+}
+
+/**
+ * 面部互斥：穿戴/购买时把冲突件从 layers 写掉，保证存储与界面一致。
+ * 与 resolveFace 同一条规则，只是方向反过来：新戴的件优先，旧冲突件被摘下。
+ * 返回被摘下的件，供 UI 提示；读不到明确冲突时不动其它槽。
+ */
+function applyFaceConflicts(outfits, slot, id) {
+  const removed = []
+  const clear = (key) => {
+    const current = outfits.layers[key]
+    if (!current) return
+    const item = itemById(current)
+    removed.push({ slot: key, itemId: current, name: (item && item.name) || current })
+    outfits.layers[key] = ''
+  }
+  if (slot === 'mask') {
+    clear('glasses')
+    const meta = itemMeta(id)
+    if (meta && meta.coverage === 'full') {
+      clear('mouth')
+      clear('beard')
+    }
+  } else if (slot === 'glasses') {
+    clear('mask')
+  } else if (slot === 'mouth') {
+    const mask = itemMeta(outfits.layers.mask)
+    if (mask && mask.coverage === 'full') clear('mask')
+    const beard = itemMeta(outfits.layers.beard)
+    if (beard && beard.hidesMouth) clear('beard')
+  } else if (slot === 'beard') {
+    const mask = itemMeta(outfits.layers.mask)
+    if (mask && mask.coverage === 'full') clear('mask')
+    const beard = itemMeta(id)
+    if (beard && beard.hidesMouth) clear('mouth')
+  }
+  return removed
 }
 
 /**
@@ -677,9 +728,10 @@ export function wearLayer(user, slot, id, granted = false) {
   if (!item || item.slot !== slot || !owned) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
+  const removed = applyFaceConflicts(u.companionOutfits, slot, id)
   u.companionOutfits.layers[slot] = id
   u.companionOutfits.wearing = ''
-  return { data: u, result: { ok: true, slot, itemId: id, cost: 0 } }
+  return { data: u, result: { ok: true, slot, itemId: id, cost: 0, removed } }
 }
 
 /**
@@ -704,11 +756,13 @@ export function buyLayer(user, slot, id) {
     u.coins = (Number(u.coins) || 0) - item.price
     outfits.owned = outfits.owned.concat(id)
   }
+  // 购买/穿戴新件时先摘掉冲突件，扣费只发生一次，不让新件“看不见”
+  const removed = applyFaceConflicts(outfits, slot, id)
   outfits.layers[slot] = id
   outfits.wearing = ''
   return {
     data: u,
-    result: { ok: true, reason: owned ? 'worn' : 'buy', slot, itemId: id, cost: owned ? 0 : item.price }
+    result: { ok: true, reason: owned ? 'worn' : 'buy', slot, itemId: id, cost: owned ? 0 : item.price, removed }
   }
 }
 
@@ -741,8 +795,8 @@ export function buyOutfit(user, outfitId) {
       return { data: u, result: { ok: false, reason: 'owned', cost: group.price } }
     }
     u.companionOutfits.wearing = outfitId
-    clearLayers(u.companionOutfits)
-    return { data: u, result: { ok: true, reason: 'worn', outfitId, cost: 0 } }
+    const applied = applyOutfitPreset(u.companionOutfits, outfitId)
+    return { data: u, result: { ok: true, reason: 'worn', outfitId, cost: 0, applied } }
   }
   if ((Number(u.coins) || 0) < group.price) {
     return { data: u, result: { ok: false, reason: 'poor', cost: group.price } }
@@ -750,8 +804,8 @@ export function buyOutfit(user, outfitId) {
   u.coins = (Number(u.coins) || 0) - group.price
   u.companionOutfits.owned = u.companionOutfits.owned.concat(outfitId)
   u.companionOutfits.wearing = outfitId
-  clearLayers(u.companionOutfits)
-  return { data: u, result: { ok: true, reason: 'buy', outfitId, cost: group.price } }
+  const applied = applyOutfitPreset(u.companionOutfits, outfitId)
+  return { data: u, result: { ok: true, reason: 'buy', outfitId, cost: group.price, applied } }
 }
 
 /**

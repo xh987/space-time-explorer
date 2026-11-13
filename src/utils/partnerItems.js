@@ -3,7 +3,7 @@
  * 名称/价格/缩略图只服务于商店与换装页，不参与渲染。
  * 成就型条目 price=0，不出售，由 game.achievements 实时推导拥有。
  */
-import { HAIR_COLORS, BACKGROUNDS } from './partnerCatalog'
+import { HAIR_COLORS, BACKGROUNDS, minSizeOf } from './partnerCatalog'
 
 export const SLOT_NAMES = {
   hair: '发型',
@@ -209,6 +209,8 @@ export function itemsOfSlot(slot) {
       item.achievement = unlock.achievement
       item.condition = unlock.condition
     }
+    // 小尺寸档不发请求的件，商店/换装页要在购买前说清
+    item.minSize = minSizeOf(item.id)
     if (ITEM_CROP[row[0]]) item.thumbCrop = ITEM_CROP[row[0]]
     return item
   })

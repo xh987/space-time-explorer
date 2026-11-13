@@ -95,7 +95,7 @@
             <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
             <text class="companion-section-title">伙伴装扮</text>
           </view>
-          <text class="companion-section-sub">集齐 5 张不同卡或直购解锁</text>
+          <text class="companion-section-sub">一键套用 · 集齐 5 张不同卡或直购解锁</text>
         </view>
         <view class="companion-outfits">
           <view
@@ -110,7 +110,7 @@
             </view>
             <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
             <text class="companion-outfit-name">{{ item.name }}</text>
-            <text class="companion-outfit-state">{{ item.owned ? (userStore.companionOutfits.wearing === item.outfitId ? '使用中' : '点击穿戴') : '去商店解锁' }}</text>
+            <text class="companion-outfit-state">{{ item.owned ? (userStore.companionOutfits.wearing === item.outfitId ? '使用中' : '一键套用') : '去商店解锁' }}</text>
           </view>
         </view>
       </view>
@@ -128,7 +128,7 @@
           </view>
         </view>
         <view v-if="previewItem" class="partner-buybar">
-          <text class="partner-buybar-text">试穿 {{ previewItem.item.name }} · {{ previewItem.item.price }} 金币</text>
+          <text class="partner-buybar-text">试穿 {{ previewItem.item.name }} · {{ previewItem.item.price }} 金币{{ previewItem.item.minSize >= 72 ? ' · 答题页不显示' : '' }}</text>
           <text class="partner-buybar-btn" @tap="confirmLayer">购买</text>
           <text class="partner-buybar-cancel" @tap="previewItem = null">取消</text>
         </view>
@@ -150,6 +150,7 @@
                 </view>
                 <text class="partner-chip-name">{{ item.name }}</text>
                 <text class="partner-chip-state">{{ isWorn(row.slot, item.id) ? '使用中' : layerOwned(item.id) ? '已拥有' : item.achievement ? '成就解锁' : item.price + ' 金币' }}</text>
+                <text v-if="item.minSize >= 72" class="partner-chip-hint">答题页不显示</text>
               </view>
             </view>
           </scroll-view>
@@ -336,6 +337,15 @@ const wardrobeRows = computed(() => WARDROBE_SLOTS.map((slot) => {
 // 已拥有 = 金币买过 ∪ 绑定成就已达成（成就型不出售）
 const layerOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)
 const isWorn = (slot, id) => lookLayers.value[slot] === id
+// 穿戴/购买后统一提示：冲突件被自动摘下时一并说明，避免“两个都像在使用中”
+const layerResultToast = (res, okText) => {
+  if (!res || !res.ok) return
+  const removed = res.removed || []
+  const title = removed.length
+    ? `${okText}，已自动摘下${removed.map((r) => r.name).join('、')}`
+    : okText
+  uni.showToast({ title, icon: 'none' })
+}
 const pickLayer = (slot, item) => {
   if (isWorn(slot, item.id)) return
   if (!layerOwned(item.id)) {
@@ -347,8 +357,8 @@ const pickLayer = (slot, item) => {
     return
   }
   previewItem.value = null
-  userStore.wearPartnerLayer(slot, item.id, layerOwned(item.id))
-  uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+  const res = userStore.wearPartnerLayer(slot, item.id, layerOwned(item.id))
+  layerResultToast(res, `已换上${item.name}`)
 }
 const poorToast = (price) => {
   uni.showToast({ title: `金币不足 · 差 ${price - userStore.coins}`, icon: 'none' })
@@ -363,7 +373,7 @@ const confirmLayer = () => {
   const res = userStore.buyPartnerLayer(pending.slot, pending.item.id)
   if (res.ok) {
     previewItem.value = null
-    uni.showToast({ title: `已换上${pending.item.name}`, icon: 'none' })
+    layerResultToast(res, `已换上${pending.item.name}`)
     return
   }
   if (res.reason === 'poor') poorToast(pending.item.price)
@@ -499,7 +509,7 @@ const wearOutfit = (item) => {
     return
   }
   userStore.wearCompanionOutfit(item.outfitId)
-  uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+  uni.showToast({ title: `已套用${item.name}，可继续微调`, icon: 'none' })
 }
 
 // 伙伴角色：立绘已下架，只保留已购用户的性格切换；不再清空分层装扮
@@ -721,6 +731,7 @@ const goShop = () => {
 .partner-swatch { width: 100%; height: 100%; border-radius: 8px; }
 .partner-chip-name { font-size: 20rpx; color: $c-gray-900; margin-top: 4rpx; }
 .partner-chip-state { font-size: 18rpx; color: $c-gray-400; }
+.partner-chip-hint { font-size: 18rpx; color: $c-warning-text; }
 .companion-passive { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; }
 .companion-last-title { font-size: $fsr-24; color: $c-gray-500; display: block; margin-bottom: 4rpx; }

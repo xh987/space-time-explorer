@@ -14,6 +14,8 @@
  *   - 同 id 列表（答题历史、错题、词书记录）：按 id 合并，删除优先避免错题复活；
  *   - 其余标量：本地相对 base 有改动就取本地，否则取远端。
  */
+import { OUTFIT_PRESETS } from './companionPresets'
+import { resolveFace } from './partnerCatalog'
 
 import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
 import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
@@ -401,13 +403,24 @@ export function normalizeCompanionOutfits(value) {
   if (!wearingCharacter.startsWith('char-')) wearingCharacter = ''
   // 各槽只接受各自合法前缀，脏数据清空而不是写回
   if (!wearing.startsWith('outfit-')) wearing = ''
+  const owned = unionList(v.owned).sort()
+  const layers = normalizeCompanionLayers(v.layers)
+  // 老档迁移：已购整套且分层全空 → 按当前 wearing / 首个已购预设补一次分层。
+  // 补齐后 layers 非空，再次归一不会重复写入，天然幂等。
+  if (Object.keys(layers).every((key) => !layers[key])) {
+    const presetId = [wearing, ...owned].find((id) => OUTFIT_PRESETS[id] && owned.includes(id))
+    if (presetId) Object.assign(layers, OUTFIT_PRESETS[presetId])
+  }
+  // 历史冲突组合（面罩+眼镜、全脸面具+嘴胡）在读取时就清掉，
+  // 让存储与界面一致，而不是只在渲染层隐藏。
+  Object.assign(layers, resolveFace(layers))
   return {
-    owned: unionList(v.owned).sort(),
+    owned,
     wearing,
     wearingCharacter,
     // 返还标记只认显式 true，老存档缺省 false
     illustrationRefunded: v.illustrationRefunded === true,
-    layers: normalizeCompanionLayers(v.layers)
+    layers
   }
 }
 
