@@ -61,20 +61,32 @@ const CARD_TITLE_MAP = new Map(CARD_TITLES.map((item) => [item.id, item]))
 
 export const CARD_TITLE_TOTAL = CARD_TITLES.length
 
+// 成就称号：达成对应成就即解锁，与集卡称号共用同一个佩戴位
+export const ACHIEVEMENT_TITLES = [
+  { id: 'ach:sprint_combo_8', kind: 'achievement', name: '连击新芽', short: '连击新芽', icon: '🌱', accent: '#5A67D8', tint: '#EEF0FF', achievement: 'sprint_combo_8', requirement: '抢答赛达成 8 连击' },
+  { id: 'ach:sprint_combo_12', kind: 'achievement', name: '连击好手', short: '连击好手', icon: '🌪️', accent: '#5A67D8', tint: '#EEF0FF', achievement: 'sprint_combo_12', requirement: '抢答赛达成 12 连击' },
+  { id: 'ach:challenge_star_10', kind: 'achievement', name: '挑战探路', short: '挑战探路', icon: '🧭', accent: '#C0392B', tint: '#FBECEC', achievement: 'challenge_star_10', requirement: '挑战关累计 10 星' },
+  { id: 'ach:challenge_star_50', kind: 'achievement', name: '星芒', short: '星芒', icon: '🌟', accent: '#C0392B', tint: '#FBECEC', achievement: 'challenge_star_50', requirement: '挑战关累计 50 星' },
+  { id: 'ach:exam_1', kind: 'achievement', name: '首卷', short: '首卷', icon: '📄', accent: '#2E7D32', tint: '#EAF4EA', achievement: 'exam_1', requirement: '完成第一份限时小卷' }
+]
+
+const ALL_TITLE_MAP = new Map([...CARD_TITLES, ...ACHIEVEMENT_TITLES].map((item) => [item.id, item]))
+
 export function listCardTitles() {
   return CARD_TITLES.slice()
 }
 
 export function getCardTitle(id) {
-  return CARD_TITLE_MAP.get(id) || null
+  return ALL_TITLE_MAP.get(id) || null
 }
 
 /**
  * 套卡状态：按「学科:册」给出 owned/total、是否集齐、还差几张。
  * groups 供图鉴册头与课格套框使用，bySubject 供称号半屏分组。
  */
-export function buildCardTitleState(owned) {
+export function buildCardTitleState(owned, achievements = []) {
   const ownedSet = new Set(Array.isArray(owned) ? owned.filter((id) => typeof id === 'string') : [])
+  const achievementSet = new Set(Array.isArray(achievements) ? achievements.filter((id) => typeof id === 'string') : [])
   const groups = {}
   const bySubject = []
 
@@ -153,23 +165,42 @@ export function buildCardTitleState(owned) {
     })
   })
 
+  const achievementTitles = ACHIEVEMENT_TITLES.map((base) => {
+    const complete = achievementSet.has(base.achievement)
+    return {
+      ...base,
+      total: 1,
+      owned: complete ? 1 : 0,
+      remaining: complete ? 0 : 1,
+      complete
+    }
+  })
+  achievementTitles.forEach((title) => {
+    titles.push(title)
+    titlesById[title.id] = title
+  })
+
   return {
     groups,
     bySubject,
+    achievementTitles,
     titles,
     titlesById,
-    totalTitles: CARD_TITLE_TOTAL,
+    totalTitles: CARD_TITLE_TOTAL + ACHIEVEMENT_TITLES.length,
     unlockedTitles: bySubject.reduce(
       (sum, item) => sum + (item.title.complete ? 1 : 0) + item.volumes.filter((v) => v.complete).length,
       0
-    )
+    ) + achievementTitles.filter((item) => item.complete).length
   }
 }
 
-export function isCardTitleUnlocked(id, owned) {
+export function isCardTitleUnlocked(id, owned, achievements = []) {
   const title = getCardTitle(id)
   if (!title) return false
-  const state = buildCardTitleState(owned)
+  if (title.kind === 'achievement') {
+    return Array.isArray(achievements) && achievements.includes(title.achievement)
+  }
+  const state = buildCardTitleState(owned, achievements)
   if (title.kind === 'subject') {
     const row = state.bySubject.find((item) => item.subject === title.subject)
     return !!(row && row.title.complete)

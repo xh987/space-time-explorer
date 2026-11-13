@@ -47,7 +47,8 @@ export const HEADWEAR = [
   ['headset-cat', '猫耳耳机', 560],
   ['helm-knight', '骑士头盔', 720],
   ['crown-cards', '全卡王冠', 0],
-  ['crown-atlas', '图鉴王冠', 0]
+  ['crown-atlas', '图鉴王冠', 0],
+  ['headwear-fivecrown', '五科冠', 0]
 ]
 
 export const EAR = [
@@ -119,7 +120,8 @@ export const GLOVES = [
 export const BACK = [
   ['back-pack', '双肩包', 380],
   ['back-cape', '披风', 420],
-  ['back-halo', '光环', 440]
+  ['back-halo', '光环', 440],
+  ['back-expedition', '远征背包', 0]
 ]
 
 export const SLOT_ITEMS = {
@@ -151,7 +153,9 @@ const ACHIEVEMENT_UNLOCK = {
   'ear-day300': { achievement: 'streak_300', condition: '连续打卡 300 天' },
   'beard-long': { achievement: 'study_365', condition: '累计学习 365 天' },
   'glass-star': { achievement: 'star_888', condition: '888 个关卡全部三星' },
-  'mask-companion': { achievement: 'companion_exp4000', condition: '伙伴经验达到 4000' }
+  'mask-companion': { achievement: 'companion_exp4000', condition: '伙伴经验达到 4000' },
+  'back-expedition': { achievement: 'challenge_star_150', condition: '挑战关累计 150 星' },
+  'headwear-fivecrown': { achievement: 'subject_balance_1000', condition: '五个学科各答对 1000 题' }
 }
 
 // 老档案 id：face-glasses / face-mask 迁到独立槽后继续可穿，不重复上架
@@ -181,7 +185,8 @@ const THUMB_CROP = {
 const ITEM_CROP = {
   'back-halo': [150, 70, 240, 150],
   'back-cape': [80, 400, 360, 350],
-  'back-pack': [100, 430, 320, 280]
+  'back-pack': [100, 430, 320, 280],
+  'back-expedition': [90, 380, 332, 330]
 }
 
 const ITEM_MAP = {}

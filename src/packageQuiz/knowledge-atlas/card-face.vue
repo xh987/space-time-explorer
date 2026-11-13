@@ -1,7 +1,7 @@
 <template>
   <view
     class="card-face"
-    :class="['tpl-' + detail.template, { 'cf-set': !!set }, frameClass]"
+    :class="['tpl-' + detail.template, { 'cf-set': !!set }, frameClass, achFrameClass]"
     :style="set ? { '--set-accent': set.accent } : null"
   >
     <!-- 套卡角标：只在卡面出现，列表课格不加 -->
@@ -323,7 +323,9 @@ import { getCardDetail, cardContentVersion } from '@/utils/cardContent'
 import { getCardPool } from '@/utils/companion'
 import { countCardNotes } from '@/utils/cardNotes'
 import { useUserStore } from '@/stores/user'
+import { useGameStore } from '@/stores'
 import { CARD_FRAME_CLASS } from '@/utils/shop'
+import { bestFrameClass } from '@/utils/cardFrames'
 
 // 卡面典藏外框：只在该学科边框已购买时加 class，未购与老存档表现不变
 const CARD_FRAME_BY_SUBJECT = {
@@ -386,11 +388,14 @@ const starText = computed(() => {
   return '★'.repeat(stars) + '☆'.repeat(3 - stars)
 })
 const userStore = useUserStore()
+const gameStore = useGameStore()
 const frameClass = computed(() => {
   const itemId = CARD_FRAME_BY_SUBJECT[props.card && props.card.subject]
   if (!itemId || !userStore.hasShopItem(itemId)) return ''
   return CARD_FRAME_CLASS[itemId] || ''
 })
+// 成就边框是独立内圈，与学科外框并存；同时解锁多条取优先级最高的一条
+const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
 </script>
 
 <style scoped>
@@ -1103,5 +1108,36 @@ html[data-theme='dark'] .cf-point-note.on {
 .cf-set.card-frame-morality,
 .cf-set.card-frame-chemistry {
   box-shadow: 0 0 0 3rpx var(--set-accent), 0 0 0 7rpx var(--set-accent), 0 0 0 11rpx rgba(0, 0, 0, 0.06);
+}
+
+/* ===== 成就卡面内圈：纯 CSS，0 图片，与外框并存 ===== */
+.card-ach-line::after,
+.card-ach-page::after,
+.card-ach-dawn::after,
+.card-ach-weave::after,
+.card-ach-scroll::after {
+  content: '';
+  position: absolute;
+  inset: 8rpx;
+  border-radius: 18rpx;
+  pointer-events: none;
+}
+.card-ach-line::after {
+  border: 2rpx solid rgba(90, 103, 216, 0.45);
+}
+.card-ach-page::after {
+  border: 3rpx double #c9a86a;
+}
+.card-ach-dawn::after {
+  border: 2rpx solid #e8b45a;
+  box-shadow: inset 0 0 10rpx rgba(255, 190, 110, 0.35);
+}
+.card-ach-weave::after {
+  border: 4rpx solid transparent;
+  border-image: repeating-linear-gradient(45deg, #7f9cc9 0 6rpx, transparent 6rpx 12rpx) 1;
+}
+.card-ach-scroll::after {
+  border: 3rpx solid #b4762a;
+  box-shadow: inset 0 0 0 2rpx rgba(196, 150, 80, 0.35);
 }
 </style>

@@ -62,7 +62,7 @@
           <text class="title-sheet-meta">收藏 {{ titleState.unlockedTitles }}/{{ titleState.totalTitles }}</text>
           <text class="title-sheet-close" @tap="closeTitleSheet">✕</text>
         </view>
-        <text class="title-sheet-tip">等级称号随等级自动解锁，收藏称号靠集齐课卡；两者共用同一个展示位，选一个另一个自动让位。</text>
+        <text class="title-sheet-tip">等级称号随等级自动解锁，收藏称号靠集齐课卡，成就称号达成对应成就即得；三者共用同一个展示位，选一个其余自动让位。</text>
         <view class="title-sheet-scroll">
           <view class="ts-group">
             <text class="ts-group-title">🎖 等级称号</text>
@@ -92,6 +92,22 @@
               >
                 <text class="ts-name">{{ item.short }}</text>
                 <text class="ts-state">{{ item.complete ? (userStore.activeLevelTitle === LEVEL_TITLE_OFF && userStore.activeCardTitle === item.id ? '佩戴中' : '已获得') : '差 ' + item.remaining + ' 张' }}</text>
+              </view>
+            </view>
+          </view>
+          <view v-if="titleState.achievementTitles.length" class="ts-group">
+            <text class="ts-group-title">🏅 成就称号</text>
+            <view class="ts-grid">
+              <view
+                v-for="item in titleState.achievementTitles"
+                :key="item.id"
+                class="ts-item"
+                :class="{ on: item.complete, equipped: userStore.activeLevelTitle === LEVEL_TITLE_OFF && userStore.activeCardTitle === item.id }"
+                :style="item.complete ? { '--ts-accent': item.accent, '--ts-tint': item.tint } : null"
+                @tap="pickTitle(item)"
+              >
+                <text class="ts-name">{{ item.short }}</text>
+                <text class="ts-state">{{ item.complete ? (userStore.activeLevelTitle === LEVEL_TITLE_OFF && userStore.activeCardTitle === item.id ? '佩戴中' : '已获得') : item.requirement }}</text>
               </view>
             </view>
           </view>
@@ -884,7 +900,7 @@ const refreshVolumeTitle = () => {
 
 // 收藏称号：25 册 + 5 学科，只读 owned；佩戴最多 1 个，空串回落到星数称号
 const titleSheetOpen = ref(false)
-const titleState = computed(() => buildCardTitleState(userStore.companionCards.owned))
+const titleState = computed(() => buildCardTitleState(userStore.companionCards.owned, store.achievements))
 const equippedTitle = computed(() => {
   const id = userStore.activeCardTitle
   if (!id) return null
@@ -905,11 +921,14 @@ const closeTitleSheet = () => { titleSheetOpen.value = false }
 const pickTitle = (item) => {
   if (!item) return
   if (!item.complete) {
-    uni.showToast({ title: `集齐 ${item.remaining} 张后获得`, icon: 'none' })
+    const tip = item.kind === 'achievement'
+      ? `成就未达成：${item.requirement}`
+      : `集齐 ${item.remaining} 张后获得`
+    uni.showToast({ title: tip, icon: 'none' })
     return
   }
   const same = userStore.activeCardTitle === item.id
-  userStore.equipCardTitle(same ? '' : item.id)
+  userStore.equipCardTitle(same ? '' : item.id, store.achievements)
   // 佩戴收藏称号时关闭等级称号；取消佩戴则回到等级称号自动取最高
   if (same) userStore.setLevelTitle(LEVEL_TITLE_AUTO)
   else useCardTitleSlot()
@@ -1155,11 +1174,15 @@ const tapLayerShop = (item) => {
 
 // 头像库：选择器 + 商店共用同一份拥有判定（金币已购 ∪ 成就达成）
 const shopAvatars = SHOP_AVATARS
-const avatarGroups = AVATAR_TIERS.map((tier) => ({
-  ...tier,
-  hint: tier.key === 'mythic' ? '仅成就解锁' : tier.key === 'legendary' ? '1 张 1600 金币 · 2 张成就' : tier.key === 'epic' ? '650 金币 · 部分可成就解锁' : `${avatarsOfTier(tier.key)[0].price} 金币`,
-  items: avatarsOfTier(tier.key)
-}))
+const avatarGroups = AVATAR_TIERS.map((tier) => {
+  const items = avatarsOfTier(tier.key)
+  const sold = items.filter((item) => item.price > 0)
+  const achievedOnly = items.filter((item) => item.achievement && item.price === 0)
+  const hint = tier.key === 'common' || tier.key === 'rare'
+    ? `${sold.length ? sold[0].price : 0} 金币`
+    : `${sold.length} 张可购买 · ${achievedOnly.length} 张仅成就`
+  return { ...tier, hint, items }
+})
 const tierName = (key) => {
   const tier = AVATAR_TIERS.find((t) => t.key === key)
   return tier ? tier.name : ''

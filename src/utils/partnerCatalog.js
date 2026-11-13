@@ -18,7 +18,7 @@ const KNOWN = new Set([
   'hair-short', 'hair-wave', 'hair-pony',
   'hair-short2', 'hair-pony2', 'hair-buns', 'hair-braid', 'hair-long', 'hair-galaxy',
   'hat-beret', 'hat-crown', 'hat-phones', 'hat-hood',
-  'hat-cap', 'hat-beret2', 'headband-bunny', 'hat-graduate', 'headset-cat', 'helm-knight', 'crown-cards', 'crown-atlas',
+  'hat-cap', 'hat-beret2', 'headband-bunny', 'hat-graduate', 'headset-cat', 'helm-knight', 'crown-cards', 'crown-atlas', 'headwear-fivecrown',
   'face-glasses', 'face-mask', 'face-mark',
   'ear-stud', 'ear-hoop', 'ear-wing', 'ear-chain', 'ear-peak', 'ear-day300',
   'mouth-smile', 'mouth-press', 'mouth-laugh', 'mouth-pout',
@@ -29,7 +29,7 @@ const KNOWN = new Set([
   'bot-pants', 'bot-skirt', 'bot-cargo',
   'shoe-sneaker', 'shoe-boot', 'shoe-tall',
   'glove-knit', 'glove-bracelet', 'glove-ring',
-  'back-pack', 'back-cape', 'back-halo',
+  'back-pack', 'back-cape', 'back-halo', 'back-expedition',
   'hc-ink', 'hc-chestnut', 'hc-honey', 'hc-mint',
   'hc-silver', 'hc-flame', 'hc-mist', 'hc-violet',
   'bg-dawn', 'bg-forest', 'bg-night', 'bg-paper'

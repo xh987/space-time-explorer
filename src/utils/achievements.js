@@ -8,6 +8,7 @@
 import { getUnlockProgress, TIMELINE_TOTAL_EVENTS } from './timelineMeta'
 import { ATLAS_TOTAL, ATLAS_SUBJECTS, countAtlasCollected, getChapterStars } from './knowledgeAtlas'
 import { getUnlockedChapters } from './levelUtils'
+import { getDailyQuizState, getLocalDateKey, getQuestionSubjectById } from './dailyQuiz'
 import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
 import { dataManager } from './dataManager'
@@ -19,6 +20,9 @@ export const ACHIEVEMENT_REWARDS = {
   epic: { coins: 60, exp: 40 },
   legendary: { coins: 150, exp: 100 }
 }
+
+// 扩容批次：奖励只发解锁物，金币与经验均为 0
+const ZERO_REWARD = { coins: 0, exp: 0 }
 
 // 系列顺序即成就墙的展示顺序，档间跨度整体呈「前快后慢」
 export const ACHIEVEMENT_SERIES = [
@@ -45,6 +49,11 @@ export const ACHIEVEMENT_SERIES = [
   { key: 'reading', name: '阅读', icon: '📜', desc: '阅读过的历史事件详情' },
   { key: 'challenge', name: '挑战关', icon: '🏆', desc: '挑战关的最佳星级数量' },
   { key: 'perfect', name: '完美与速通', icon: '💯', desc: '全对、满正确率与快速通关' },
+  { key: 'wardrobe', name: '衣橱收藏', icon: '👗', desc: '伙伴装扮的收集进度' },
+  { key: 'cardread', name: '卡片研读', icon: '🔍', desc: '翻开过的不同知识卡张数' },
+  { key: 'daily', name: '每日一题', icon: '📅', desc: '每日一题的完成天数与连签' },
+  { key: 'exam', name: '限时小卷', icon: '📝', desc: '完成限时小卷的场次' },
+  { key: 'balance', name: '五科均衡', icon: '⚖️', desc: '五个学科各自答对的题量' },
   { key: 'meta', name: '成就收集', icon: '🏅', desc: '累计解锁的成就数量' }
 ]
 
@@ -100,7 +109,10 @@ const SERIES_DEFS = {
     { id: 'sprint_8', name: '冲刺', description: '抢答赛答对 10 题', icon: '🏃', rarity: 'rare', metric: 'sprintBestCorrect', target: 10 },
     { id: 'sprint_10', name: '高速冲刺', description: '抢答赛答对 12 题', icon: '🚀', rarity: 'rare', metric: 'sprintBestCorrect', target: 12 },
     { id: 'sprint_12', name: '极限冲刺', description: '抢答赛答对 13 题', icon: '🛸', rarity: 'epic', metric: 'sprintBestCorrect', target: 13 },
-    { id: 'sprint_15', name: '全对冲刺', description: '抢答赛 15 题全对', icon: '🏆', rarity: 'legendary', metric: 'sprintBestCorrect', target: 15 }
+    { id: 'sprint_15', name: '全对冲刺', description: '抢答赛 15 题全对', icon: '🏆', rarity: 'legendary', metric: 'sprintBestCorrect', target: 15 },
+    { id: 'sprint_combo_8', name: '连击起跑', description: '抢答赛达成 8 连击', icon: '⚡', rarity: 'common', metric: 'sprintBestCombo', target: 8, reward: ZERO_REWARD },
+    { id: 'sprint_combo_12', name: '连击加速', description: '抢答赛达成 12 连击', icon: '🌪️', rarity: 'rare', metric: 'sprintBestCombo', target: 12, reward: ZERO_REWARD },
+    { id: 'sprint_combo_15', name: '连击全速', description: '抢答赛达成 15 连击', icon: '🌈', rarity: 'legendary', metric: 'sprintBestCombo', target: 15, reward: ZERO_REWARD }
   ],
   weekly: [
     { id: 'weekly_1', name: '周常起步', description: '本周领取 1 个周常奖励', icon: '📌', rarity: 'common', metric: 'weeklyClaimedCount', target: 1 },
@@ -252,7 +264,11 @@ const SERIES_DEFS = {
     { id: 'challenge_100', name: '挑战百关', description: '100 个挑战关获得星级', icon: '🏹', rarity: 'epic', metric: 'challengeCount', target: 100 },
     { id: 'challenge_150', name: '挑战百五', description: '150 个挑战关获得星级', icon: '🛡️', rarity: 'legendary', metric: 'challengeCount', target: 150 },
     { id: 'challenge_200', name: '挑战两百', description: '200 个挑战关获得星级', icon: '🏆', rarity: 'epic', metric: 'challengeCount', target: 200 },
-    { id: 'challenge_296', name: '挑战全通', description: '全部 296 个挑战关获得星级', icon: '👑', rarity: 'legendary', metric: 'challengeCount', target: 296 }
+    { id: 'challenge_296', name: '挑战全通', description: '全部 296 个挑战关获得星级', icon: '👑', rarity: 'legendary', metric: 'challengeCount', target: 296 },
+    { id: 'challenge_star_10', name: '挑战探路', description: '挑战关累计获得 10 星', icon: '🧭', rarity: 'common', metric: 'challengeStarsSum', target: 10, reward: ZERO_REWARD },
+    { id: 'challenge_star_50', name: '挑战星芒', description: '挑战关累计获得 50 星', icon: '🌟', rarity: 'rare', metric: 'challengeStarsSum', target: 50, reward: ZERO_REWARD },
+    { id: 'challenge_star_150', name: '挑战百五星', description: '挑战关累计获得 150 星', icon: '🛡️', rarity: 'epic', metric: 'challengeStarsSum', target: 150, reward: ZERO_REWARD },
+    { id: 'challenge_star_300', name: '挑战三百星', description: '挑战关累计获得 300 星', icon: '👑', rarity: 'legendary', metric: 'challengeStarsSum', target: 300, reward: ZERO_REWARD }
   ],
   perfect: [
     { id: 'perfect_10', name: '十全十美', description: '单次答题 10 题全对', icon: '💯', rarity: 'rare', metric: 'perfectRounds', target: 1 },
@@ -265,6 +281,27 @@ const SERIES_DEFS = {
     { id: 'fast_10', name: '十次速通', description: '累计 10 次 2 分钟内完成 10 题', icon: '🌪️', rarity: 'epic', metric: 'fastRounds', target: 10 },
     { id: 'fast_20', name: '速通达人', description: '累计 20 次 2 分钟内完成 10 题', icon: '🚀', rarity: 'epic', metric: 'fastRounds', target: 20 },
     { id: 'fast_30', name: '三十次速通', description: '累计 30 次 2 分钟内完成 10 题', icon: '🛸', rarity: 'legendary', metric: 'fastRounds', target: 30 }
+  ],
+  wardrobe: [
+    { id: 'wardrobe_15', name: '衣橱初成', description: '拥有 15 件伙伴装扮', icon: '🧥', rarity: 'rare', metric: 'companionOutfitsOwned', target: 15, reward: ZERO_REWARD },
+    { id: 'wardrobe_40', name: '衣橱满藏', description: '拥有 40 件伙伴装扮', icon: '👗', rarity: 'epic', metric: 'companionOutfitsOwned', target: 40, reward: ZERO_REWARD }
+  ],
+  cardread: [
+    { id: 'cardread_1', name: '翻开第一张', description: '翻开 1 张知识卡', icon: '🔖', rarity: 'common', metric: 'cardReadDistinct', target: 1, reward: ZERO_REWARD },
+    { id: 'cardread_50', name: '翻卡五十', description: '翻开 50 张不同的知识卡', icon: '📖', rarity: 'rare', metric: 'cardReadDistinct', target: 50, reward: ZERO_REWARD },
+    { id: 'cardread_150', name: '翻卡百五', description: '翻开 150 张不同的知识卡', icon: '🔍', rarity: 'epic', metric: 'cardReadDistinct', target: 150, reward: ZERO_REWARD }
+  ],
+  daily: [
+    { id: 'daily_7', name: '七日之约', description: '累计完成 7 天每日一题', icon: '📅', rarity: 'common', metric: 'dailyCompletedDays', target: 7, reward: ZERO_REWARD },
+    { id: 'daily_streak_30', name: '月读不辍', description: '每日一题连续 30 天', icon: '🌙', rarity: 'rare', metric: 'dailyLongestStreak', target: 30, reward: ZERO_REWARD },
+    { id: 'daily_streak_200', name: '两百日共读', description: '每日一题连续 200 天', icon: '🌌', rarity: 'legendary', metric: 'dailyLongestStreak', target: 200, reward: ZERO_REWARD }
+  ],
+  exam: [
+    { id: 'exam_1', name: '首卷', description: '完成第一份限时小卷', icon: '📄', rarity: 'common', metric: 'examCount', target: 1, reward: ZERO_REWARD },
+    { id: 'exam_20', name: '廿卷', description: '完成 20 份限时小卷', icon: '📚', rarity: 'rare', metric: 'examCount', target: 20, reward: ZERO_REWARD }
+  ],
+  balance: [
+    { id: 'subject_balance_1000', name: '五科均衡', description: '五个学科各答对 1000 题', icon: '⚖️', rarity: 'legendary', metric: 'subjectCorrectMin', target: 1000, reward: ZERO_REWARD }
   ],
   meta: [
     { id: 'collector', name: '收藏家', description: '收集 10 个成就', icon: '🏆', rarity: 'epic', metric: 'achievementsCount', target: 10 },
@@ -324,7 +361,7 @@ export const achievements = ACHIEVEMENT_SERIES.reduce((list, series) => {
       ...def,
       series: series.key,
       seriesName: series.name,
-      reward: ACHIEVEMENT_REWARDS[def.rarity] || ACHIEVEMENT_REWARDS.common,
+      reward: def.reward || ACHIEVEMENT_REWARDS[def.rarity] || ACHIEVEMENT_REWARDS.common,
       condition: (stats) => {
         if (def.sample) {
           return toNumber(stats.totalAnsweredAll) >= def.sample && accuracyOf(stats) >= def.target
@@ -524,6 +561,9 @@ export function calculateStats(store) {
   const sprintBest = store.sprintBest || {}
   const companionCards = user.companionCards || {}
   const companionExpedition = user.companionExpedition || {}
+  const cardReview = user.cardReview || {}
+  const questionStats = store.questionStats || {}
+  const dailyState = getDailyQuizState(getLocalDateKey(new Date()))
 
   const totalAnsweredAll = Math.max(
     toNumber(user.totalAnswered),
@@ -568,6 +608,22 @@ export function calculateStats(store) {
     subjectMetrics[`subjectCompleted_${subject.id}`] = completedVolumes
   })
 
+  // 新维度派生：只读现有结构，不写任何存档
+  const cardReadDistinct = Object.keys(cardReview).filter((id) => toNumber(cardReview[id] && cardReview[id].views) > 0).length
+  const examCount = (store.examHistory || []).filter((item) => item && item.mode === 'exam').length
+  const subjectCorrect = {}
+  ATLAS_SUBJECTS.forEach((subject) => { subjectCorrect[subject.id] = 0 })
+  Object.keys(questionStats).forEach((questionId) => {
+    const subject = getQuestionSubjectById(questionId)
+    if (!subject || subjectCorrect[subject] === undefined) return
+    const row = questionStats[questionId]
+    subjectCorrect[subject] += toNumber(row && row.correct)
+  })
+  const subjectCorrectMin = ATLAS_SUBJECTS.reduce(
+    (min, subject) => Math.min(min, toNumber(subjectCorrect[subject.id])),
+    Number.MAX_SAFE_INTEGER
+  )
+
   return {
     ...volumeMetrics,
     ...subjectMetrics,
@@ -608,6 +664,12 @@ export function calculateStats(store) {
     companionMood: toNumber(user.companionMood && user.companionMood.value),
     companionCardsOwned: (companionCards.owned || []).length,
     companionOutings: toNumber(companionExpedition.seq),
-    companionOutfitsOwned: (user.companionOutfits && user.companionOutfits.owned || []).length
+    companionOutfitsOwned: (user.companionOutfits && user.companionOutfits.owned || []).length,
+    // 扩容批次的新维度
+    cardReadDistinct,
+    dailyCompletedDays: toNumber(dailyState.completedDays),
+    dailyLongestStreak: toNumber(dailyState.longestStreak),
+    examCount,
+    subjectCorrectMin
   }
 }
