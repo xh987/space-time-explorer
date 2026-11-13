@@ -25,6 +25,7 @@ import {
   refundDelistedIllustration as refundIllustrationState,
   wearLayer as wearLayerState,
   buyLayer as buyLayerState,
+  buyLayers as buyLayersState,
   unlockKnowledgeCards as unlockKnowledgeCardsState,
   settleCardSetRewards as settleCardSetRewardsState,
   gainCompanionExp as gainCompanionExpState,
@@ -449,6 +450,12 @@ export const useUserStore = defineStore('user', {
 
     buyPartnerLayer(slot, id) {
       const res = this._companionTx((payload) => buyLayerState(payload, slot, id))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 批量试穿结算：一次事务扣总价，整单成功或整单拒绝（余额不足零扣费）
+    buyPartnerLayers(entries) {
+      const res = this._companionTx((payload) => buyLayersState(payload, entries))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

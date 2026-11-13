@@ -127,10 +127,13 @@
             <PartnerAvatar :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
           </view>
         </view>
-        <view v-if="previewItem" class="partner-buybar">
-          <text class="partner-buybar-text">试穿 {{ previewItem.item.name }} · {{ previewItem.item.price }} 金币{{ previewItem.item.minSize >= 72 ? ' · 答题页不显示' : '' }}</text>
-          <text class="partner-buybar-btn" @tap="confirmLayer">购买</text>
-          <text class="partner-buybar-cancel" @tap="previewItem = null">取消</text>
+        <view v-if="tryOnCount > 0" class="partner-trybar">
+          <view class="partner-trybar-info">
+            <text class="partner-trybar-title">试穿 {{ tryOnCount }} 件 · 合计 {{ tryOnTotal }} 金币</text>
+            <text v-if="tryOnMiniHint" class="partner-trybar-hint">{{ tryOnMiniHint }}</text>
+          </view>
+          <text class="partner-trybar-btn" @tap="buyAllTryOn">全部购买</text>
+          <text class="partner-trybar-cancel" @tap="clearTryOn">清空试穿</text>
         </view>
         <view v-for="row in wardrobeRows" :key="row.slot" class="partner-slot">
           <text class="partner-slot-name">{{ row.name }}</text>
@@ -140,16 +143,22 @@
                 v-for="item in row.items"
                 :key="item.id"
                 class="partner-chip"
-                :class="{ active: isWorn(row.slot, item.id), owned: layerOwned(item.id) }"
+                :class="{
+                  active: isWorn(row.slot, item.id),
+                  owned: layerOwned(item.id),
+                  trying: isTrying(row.slot, item.id),
+                  hidden: isHiddenByTryOn(item.id)
+                }"
                 @tap="pickLayer(row.slot, item)"
               >
+                <text v-if="isTrying(row.slot, item.id)" class="partner-chip-tag">试穿</text>
                 <view class="partner-chip-thumb">
                   <view v-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
                   <view v-else-if="item.color" class="partner-swatch" :style="{ backgroundColor: item.color }"></view>
                   <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
                 </view>
                 <text class="partner-chip-name">{{ item.name }}</text>
-                <text class="partner-chip-state">{{ isWorn(row.slot, item.id) ? '使用中' : layerOwned(item.id) ? '已拥有' : item.achievement ? '成就解锁' : item.price + ' 金币' }}</text>
+                <text class="partner-chip-state">{{ chipState(row.slot, item) }}</text>
                 <text v-if="item.minSize >= 72" class="partner-chip-hint">答题页不显示</text>
               </view>
             </view>
@@ -221,7 +230,9 @@ import {
   getCardPool,
   getCardPackGroups,
   moodLabel,
-  passiveBonus
+  passiveBonus,
+  applyFaceConflicts,
+  composeTryOnLayers
 } from '../../utils/companion'
 import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
 import { lookHasLayers } from '../../utils/partnerCatalog'
@@ -319,13 +330,29 @@ const characterImage = (image) => `/static/companion/${image}.webp`
 const wornOutfitId = computed(() => userStore.companionOutfits.wearing || '')
 const lookLayers = computed(() => userStore.companionOutfits.layers || {})
 const lookActive = computed(() => lookHasLayers(lookLayers.value))
-// 试穿：未购买条目先预览，不扣币；确认后才走事务购买
-const previewItem = ref(null)
-const previewLayers = computed(() => {
-  const next = { ...lookLayers.value }
-  if (previewItem.value) next[previewItem.value.slot] = previewItem.value.item.id
-  return next
+// 试穿：只存在本页内存，不写 layers / wearing，也不进存档与云同步；退出页面随组件销毁
+const tryOnMap = ref({}) // slot -> { slot, item }
+const tryOnItems = computed(() => Object.values(tryOnMap.value))
+const tryOnCount = computed(() => tryOnItems.value.length)
+const tryOnTotal = computed(() => tryOnItems.value.reduce((sum, entry) => sum + (Number(entry.item.price) || 0), 0))
+const isTrying = (slot, id) => Boolean(tryOnMap.value[slot]) && tryOnMap.value[slot].item.id === id
+// 试穿与已穿件叠成完整形象；互斥规则与正式穿戴同一份实现，逐件按加入顺序解析
+const tryOnEntries = computed(() => tryOnItems.value.map((entry) => ({ slot: entry.slot, id: entry.item.id })))
+const composedTryOn = computed(() => composeTryOnLayers(lookLayers.value, tryOnEntries.value))
+const previewLayers = computed(() => composedTryOn.value.layers)
+// 被试穿件按互斥规则暂时隐藏的已穿件：只用于界面标记，存储不变
+const hiddenByTryOn = computed(() => new Set(composedTryOn.value.removed.map((r) => r.itemId)))
+const isHiddenByTryOn = (id) => hiddenByTryOn.value.has(id)
+const tryOnMiniHint = computed(() => {
+  const small = tryOnItems.value.filter((entry) => entry.item.minSize >= 72).map((entry) => entry.item.name)
+  return small.length ? `${small.join('、')} 答题页不显示` : ''
 })
+const chipState = (slot, item) => {
+  if (isTrying(slot, item.id)) return `试穿中 · ${item.price} 金币`
+  if (isWorn(slot, item.id)) return isHiddenByTryOn(item.id) ? '试穿中隐藏' : '使用中'
+  if (layerOwned(item.id)) return '已拥有'
+  return item.achievement ? '成就解锁' : item.price + ' 金币'
+}
 // 老档案迁走的 face-glasses / face-mask 只有拥有者才在 chip 里回显
 const wardrobeRows = computed(() => WARDROBE_SLOTS.map((slot) => {
   const items = itemsOfSlot(slot).slice()
@@ -346,40 +373,89 @@ const layerResultToast = (res, okText) => {
     : okText
   uni.showToast({ title, icon: 'none' })
 }
+const removeTryOn = (slot) => {
+  if (!tryOnMap.value[slot]) return
+  const next = { ...tryOnMap.value }
+  delete next[slot]
+  tryOnMap.value = next
+}
+const clearTryOn = () => {
+  tryOnMap.value = {}
+}
+// 加入试穿：同槽替换，并按正式穿戴同一套互斥规则摘掉冲突的试穿件
+const addTryOn = (slot, item) => {
+  const next = { ...tryOnMap.value }
+  delete next[slot]
+  const probe = { ...lookLayers.value }
+  Object.values(next).forEach((entry) => {
+    applyFaceConflicts({ layers: probe }, entry.slot, entry.item.id)
+    probe[entry.slot] = entry.item.id
+  })
+  const removed = applyFaceConflicts({ layers: probe }, slot, item.id)
+  const dropped = []
+  const hidden = []
+  removed.forEach((r) => {
+    const hit = Object.keys(next).find((key) => next[key].item.id === r.itemId)
+    if (hit) {
+      dropped.push(next[hit].item.name)
+      delete next[hit]
+    } else {
+      hidden.push(r.name)
+    }
+  })
+  next[slot] = { slot, item }
+  tryOnMap.value = next
+  const tips = []
+  if (dropped.length) tips.push(`已替换试穿中的${dropped.join('、')}`)
+  if (hidden.length) tips.push(`试穿时暂时隐藏${hidden.join('、')}，购买后才会真正摘下`)
+  if (tips.length) uni.showToast({ title: tips.join('；'), icon: 'none' })
+}
 const pickLayer = (slot, item) => {
+  if (isTrying(slot, item.id)) {
+    removeTryOn(slot)
+    return
+  }
   if (isWorn(slot, item.id)) return
   if (!layerOwned(item.id)) {
     if (item.achievement) {
       uni.showToast({ title: `成就解锁 · ${item.condition}`, icon: 'none' })
       return
     }
-    previewItem.value = { slot, item }
+    addTryOn(slot, item)
     return
   }
-  previewItem.value = null
   const res = userStore.wearPartnerLayer(slot, item.id, layerOwned(item.id))
+  removeTryOn(slot)
   layerResultToast(res, `已换上${item.name}`)
 }
 const poorToast = (price) => {
   uni.showToast({ title: `金币不足 · 差 ${price - userStore.coins}`, icon: 'none' })
 }
-const confirmLayer = () => {
-  const pending = previewItem.value
-  if (!pending) return
-  if (userStore.coins < pending.item.price) {
-    poorToast(pending.item.price)
+// 全部购买：一次事务扣总价，整单成功或整单拒绝；成功后清空试穿态
+const buyAllTryOn = () => {
+  const entries = tryOnItems.value.map((entry) => ({ slot: entry.slot, id: entry.item.id }))
+  if (!entries.length) return
+  const total = tryOnTotal.value
+  if (userStore.coins < total) {
+    poorToast(total)
     return
   }
-  const res = userStore.buyPartnerLayer(pending.slot, pending.item.id)
-  if (res.ok) {
-    previewItem.value = null
-    layerResultToast(res, `已换上${pending.item.name}`)
+  const res = userStore.buyPartnerLayers(entries)
+  if (!res.ok) {
+    if (res.reason === 'poor') poorToast(res.cost || total)
+    else if (res.reason === 'locked') uni.showToast({ title: '含成就解锁件，无法购买', icon: 'none' })
+    else uni.showToast({ title: '购买未完成，金币未变', icon: 'none' })
     return
   }
-  if (res.reason === 'poor') poorToast(pending.item.price)
+  clearTryOn()
+  const removed = res.removed || []
+  const title = removed.length
+    ? `已购入 ${res.count} 件 · ${res.cost} 金币，已自动摘下${removed.map((r) => r.name).join('、')}`
+    : `已购入 ${res.count} 件 · ${res.cost} 金币`
+  uni.showToast({ title, icon: 'none' })
 }
 const wornOutfitName = computed(() => {
-  if (previewItem.value) return `试穿 · ${previewItem.value.item.name}`
+  if (tryOnCount.value) return `试穿 ${tryOnCount.value} 件`
   if (lookActive.value) return '自由搭配'
   const group = OUTFIT_GROUPS.find((g) => g.outfitId === wornOutfitId.value)
   return group ? group.name : ''
@@ -435,6 +511,8 @@ onLoad((options) => {
 
 onUnmounted(() => {
   if (heroPokeTimer) clearTimeout(heroPokeTimer)
+  // 试穿只在本页内存，离开页面即清空
+  clearTryOn()
 })
 
 const doFeed = () => {
@@ -702,27 +780,38 @@ const goShop = () => {
 /* 自由搭配：横向 chips + 44×64 小预览 */
 .partner-mini { display: flex; align-items: center; gap: 8rpx; }
 .partner-mini-label { font-size: 20rpx; color: $c-gray-400; }
-.partner-buybar {
+.partner-trybar {
   display: flex; align-items: center; gap: 12rpx;
   background: $c-brand-soft; border-radius: $rr-16;
   padding: 12rpx 16rpx; margin-bottom: 12rpx;
 }
-.partner-buybar-text { flex: 1; font-size: 22rpx; color: $c-brand; }
-.partner-buybar-btn {
+.partner-trybar-info { flex: 1; display: flex; flex-direction: column; }
+.partner-trybar-title { font-size: 22rpx; color: $c-brand; }
+.partner-trybar-hint { font-size: 18rpx; color: $c-warning-text; margin-top: 2rpx; }
+.partner-trybar-btn {
   background: $c-brand; color: $c-white; font-size: 22rpx;
   padding: 8rpx 20rpx; border-radius: $rr-pill;
 }
-.partner-buybar-cancel { font-size: 22rpx; color: $c-gray-400; padding: 8rpx; }
+.partner-trybar-cancel { font-size: 22rpx; color: $c-gray-400; padding: 8rpx; }
 .partner-slot { margin-top: 16rpx; }
 .partner-slot-name { display: block; font-size: 22rpx; color: $c-gray-500; margin-bottom: 8rpx; }
 .partner-slot-scroll { width: 100%; white-space: nowrap; }
 .partner-chips { display: inline-flex; gap: 12rpx; padding-bottom: 4rpx; }
 .partner-chip {
+  position: relative;
   width: 56px; flex: none; display: flex; flex-direction: column; align-items: center;
   border: 2rpx solid transparent; border-radius: $rr-16; padding: 8rpx 4rpx;
   background: $c-gray-50;
 }
 .partner-chip.active { border-color: $c-brand; background: $c-brand-soft; }
+/* 试穿件：虚线框 + 角标，明确不是已拥有 */
+.partner-chip.trying { border-style: dashed; border-color: $c-brand; background: $c-brand-soft; }
+.partner-chip-tag {
+  position: absolute; top: -8rpx; right: -4rpx; z-index: 1;
+  font-size: 16rpx; line-height: 1.5; color: $c-white; background: $c-brand;
+  border-radius: $rr-pill; padding: 0 8rpx;
+}
+.partner-chip.hidden .partner-chip-state { color: $c-warning-text; }
 .partner-chip-thumb {
   position: relative; width: 40px; height: 40px; overflow: hidden;
   border-radius: 8px; background: $c-surface;

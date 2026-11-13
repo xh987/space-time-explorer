@@ -686,7 +686,7 @@ export function setWearing(user, outfitId) {
  * 与 resolveFace 同一条规则，只是方向反过来：新戴的件优先，旧冲突件被摘下。
  * 返回被摘下的件，供 UI 提示；读不到明确冲突时不动其它槽。
  */
-function applyFaceConflicts(outfits, slot, id) {
+export function applyFaceConflicts(outfits, slot, id) {
   const removed = []
   const clear = (key) => {
     const current = outfits.layers[key]
@@ -763,6 +763,72 @@ export function buyLayer(user, slot, id) {
   return {
     data: u,
     result: { ok: true, reason: owned ? 'worn' : 'buy', slot, itemId: id, cost: owned ? 0 : item.price, removed }
+  }
+}
+
+/**
+ * 试穿合成：在已穿 layers 上按顺序叠加试穿件，互斥规则与正式穿戴共用同一实现。
+ * 返回 { layers, removed }；removed 是被试穿件暂时隐藏的件，只影响预览，不改存储。
+ */
+export function composeTryOnLayers(base, entries) {
+  const layers = { ...(base || {}) }
+  const removed = []
+  const source = Array.isArray(entries) ? entries : []
+  source.forEach((entry) => {
+    if (!entry || !entry.slot || !entry.id) return
+    applyFaceConflicts({ layers }, entry.slot, entry.id).forEach((r) => removed.push(r))
+    layers[entry.slot] = entry.id
+  })
+  return { layers, removed }
+}
+
+/**
+ * 批量分层购买：一次事务内校验整单，只扣一次总价，逐件入库后按顺序落槽。
+ * 余额不足整单拒绝，不产生部分扣费；含成就型条目时整单拒绝。
+ */
+export function buyLayers(user, entries) {
+  const u = normalizeCompanionFields(user)
+  const outfits = u.companionOutfits
+  const source = Array.isArray(entries) ? entries : []
+  const list = []
+  const seen = new Set()
+  let total = 0
+  for (let i = 0; i < source.length; i++) {
+    const entry = source[i] || {}
+    const item = itemById(entry.id)
+    if (!item || item.slot !== entry.slot) {
+      return { data: u, result: { ok: false, reason: 'invalid' } }
+    }
+    if (item.achievement) {
+      return { data: u, result: { ok: false, reason: 'locked', itemId: item.id } }
+    }
+    if (seen.has(item.id)) continue
+    seen.add(item.id)
+    if (!outfits.owned.includes(item.id)) total += item.price
+    list.push({ slot: entry.slot, item })
+  }
+  if (!list.length) return { data: u, result: { ok: false, reason: 'empty' } }
+  const coins = Number(u.coins) || 0
+  if (coins < total) {
+    return { data: u, result: { ok: false, reason: 'poor', cost: total, short: total - coins } }
+  }
+  u.coins = coins - total
+  const added = []
+  list.forEach(({ item }) => {
+    if (!outfits.owned.includes(item.id)) {
+      outfits.owned.push(item.id)
+      added.push(item.id)
+    }
+  })
+  const removed = []
+  list.forEach(({ slot, item }) => {
+    applyFaceConflicts(outfits, slot, item.id).forEach((r) => removed.push(r))
+    outfits.layers[slot] = item.id
+  })
+  outfits.wearing = ''
+  return {
+    data: u,
+    result: { ok: true, cost: total, count: list.length, added, removed }
   }
 }
 
