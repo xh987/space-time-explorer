@@ -22,6 +22,7 @@ import {
   outingCompanion as outingCompanionState,
   buyOutfit as buyOutfitState,
   buyCharacter as buyCharacterState,
+  refundDelistedIllustration as refundIllustrationState,
   wearLayer as wearLayerState,
   buyLayer as buyLayerState,
   unlockKnowledgeCards as unlockKnowledgeCardsState,
@@ -428,10 +429,16 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 角色立绘直购：事务写穿，已拥有只切换佩戴；与装扮共用一个 wearing 槽
+    // 角色立绘直购：立绘已下架，仅保留已购用户的性格切换
     buyCompanionCharacter(characterId) {
       const res = this._companionTx((payload) => buyCharacterState(payload, characterId))
       return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 已购立绘下架兜底：一次性返还，正常账号不写盘
+    refundDelistedIllustration() {
+      const res = this._companionTx((payload) => refundIllustrationState(payload))
+      return (res && res.result) || { ok: false, refunded: 0 }
     },
 
     // 分层装扮：已购只切换，未购直购并穿上；成就型由 granted 授权，不写 owned
@@ -524,11 +531,11 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 答题回补心情：答对 +1、封顶 60；答错不变。逐题调用，无变化不写盘
+    // 答题回补心情：按角色曲线回补，答错不变。逐题调用，无变化不写盘
     applyAnswerMood(isCorrect) {
       const res = this._companionTx((payload) => {
         const u = normalizeCompanionFields(payload)
-        const next = moodAfterAnswer(u.companionMood.value, isCorrect)
+        const next = moodAfterAnswer(u.companionMood.value, isCorrect, u.companionOutfits.wearingCharacter)
         if (next === u.companionMood.value) {
           return { reason: 'nochange', result: { ok: true, changed: false, mood: next } }
         }

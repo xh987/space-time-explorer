@@ -229,7 +229,7 @@
         :class="{ 'is-levelup': companionSettle.levelBefore < companionSettle.levelAfter }"
       >
         <view class="companion-settle-img">
-          <PartnerAvatar :w="72" :h="105" view="bust" :mood="companionSettle.mood" :legacy-src="companionSettleFace" />
+          <PartnerAvatar :w="72" :h="105" view="bust" :mood="companionSettle.mood" />
         </view>
         <view class="companion-settle-body">
           <view class="companion-settle-head">
@@ -411,17 +411,14 @@ const companionLevelChange = computed(() => {
   if (!s) return ''
   return s.levelBefore < s.levelAfter ? `Lv.${s.levelAfter} · 升级` : `Lv.${s.levelAfter}`
 })
-// 正确率不足 60%：不播升级动效，立绘换低落表情，台词走 settle:low 池
-const companionSettleFail = computed(() => !!companionSettle.value && accuracy.value < 60)
-const companionSettleFace = computed(() => (companionSettleFail.value
-  ? '/static/companion/guide-low.webp'
-  : '/static/companion/guide-full.webp'))
+// 台词走 settle:low / settle:great 池
 const companionSettleWord = computed(() => pickCompanionLine({
   scene: 'settle',
   accuracy: (Number(accuracy.value) || 0) / 100,
   mood: userStore.companionMood.value,
   level: userStore.companionLevel,
   dayKey: store.getTodayStr(),
+  characterId: userStore.companionOutfits.wearingCharacter,
   salt: 0
 }).text)
 // 本局答题进度新解锁的知识卡数量，展示在奖励区
@@ -946,8 +943,10 @@ onLoad((options) => {
       // 伙伴成长：每关 +5，每答对 +1（每日答题不额外算关卡）
       const levelExp = (gameMode.value === 'level' || gameMode.value === 'speed') ? 5 : 0
       const companionLevelBefore = userStore.companionLevel
-      const companionExpGain = levelExp + safeCorrectCount.value
-      if (companionExpGain > 0) userStore.gainCompanionExp(companionExpGain)
+      const companionExpBase = levelExp + safeCorrectCount.value
+      // 实发以 store 结算为准：学者角色按 +10% 向下取整，页面数字同步
+      const companionExpRes = companionExpBase > 0 ? userStore.gainCompanionExp(companionExpBase) : null
+      const companionExpGain = companionExpRes && companionExpRes.ok ? companionExpRes.gain : companionExpBase
       // 今日答对数直接数既有答题历史，不新增存档字段
       const todayStart = new Date()
       todayStart.setHours(0, 0, 0, 0)

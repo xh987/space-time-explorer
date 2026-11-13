@@ -2,8 +2,7 @@
   <view class="companion-mascot" :class="mascotClass">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
-    <PartnerAvatar v-if="hasLook" :w="56" :h="80" view="head" :mood="mascotMood" />
-    <image v-else class="mascot-avatar" :src="faceSrc" mode="aspectFit" />
+    <PartnerAvatar :w="56" :h="80" view="head" :mood="mascotMood" />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
@@ -11,9 +10,6 @@
 
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { companionFace } from '../utils/companion'
-import { lookHasLayers } from '../utils/partnerCatalog'
-import { useUserStore } from '../stores/user'
 import PartnerAvatar from './PartnerAvatar.vue'
 
 const props = defineProps({
@@ -46,9 +42,7 @@ const IDLE_MS = 1800
 
 const reaction = ref('')
 const idle = ref(false)
-const store = useUserStore()
-const hasLook = computed(() => lookHasLayers(store.companionOutfits && store.companionOutfits.layers))
-// 分层形象的表情跟随答题反馈；未穿分层时仍走原表情图
+// 统一骨架：表情跟随答题反馈，不再走独立表情图
 const mascotMood = computed(() => {
   if (reaction.value === 'wrong' || reaction.value === 'soothe') return 20
   if (reaction.value === 'correct' || reaction.value === 'combo20') return 90
@@ -62,18 +56,6 @@ const ringType = computed(() => RING_MAP[reaction.value] || '')
 const badgeSrc = computed(() => {
   const tier = BADGE_TIER[reaction.value]
   return tier ? `/static/companion/combo-badge-${tier}.webp` : ''
-})
-const face = computed(() => {
-  if (reaction.value === 'wrong' || reaction.value === 'soothe') return 'low'
-  if (reaction.value === 'combo20') return 'happy'
-  return companionFace(props.mood)
-})
-// 三态用独立表情图；其余沿用原挂件头像
-const faceSrc = computed(() => {
-  if (reaction.value === 'correct') return '/static/companion/face-correct.webp'
-  if (reaction.value === 'wrong' || reaction.value === 'soothe') return '/static/companion/face-soothe.webp'
-  if (reaction.value === 'stuck') return '/static/companion/face-stuck.webp'
-  return `/static/companion/guide-${face.value}.webp`
 })
 const mascotClass = computed(() => ({
   'is-correct': reaction.value === 'correct',
@@ -175,14 +157,6 @@ defineExpose({ react })
 }
 .companion-mascot.is-stuck {
   animation: mascot-nudge 2400ms ease-in-out;
-}
-.mascot-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #f6f1e8;
-  box-shadow: inset 0 0 0 1px rgba(35, 34, 31, 0.08);
-  animation: mascot-breathe 2s ease-in-out infinite;
 }
 /* 环与飘字都绝对定位，不参与布局，全部穿透点击 */
 .mascot-ring {
@@ -438,9 +412,6 @@ defineExpose({ react })
   }
   .companion-mascot.is-correct {
     transform: none;
-  }
-  .mascot-avatar {
-    animation: none !important;
   }
   .mascot-ring {
     display: none;

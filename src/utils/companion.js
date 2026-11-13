@@ -6,6 +6,7 @@
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
 import { LAYER_KEYS } from './partnerCatalog'
+import { moodCurveOf, personaExpPercent, personaOutingCoinPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
 import {
   DEFAULT_COMPANION,
@@ -20,19 +21,15 @@ import {
 
 // 喂养改为每天 1 次、10 金币：金币收支回到正向，心情主要由答题回补
 export const FEED_COST = 10
-export const FEED_MOOD = 25
 export const FEED_EXP = 10
 export const FEED_MAX = 1
-// 答题回补：每答对 +1，封顶 60（只回到“平稳”，到不了喂食的 80+）
-export const ANSWER_MOOD_GAIN = 1
-export const ANSWER_MOOD_CAP = 60
+// 心情衰减/回补的默认曲线在 companionPersona.DEFAULT_MOOD_CURVE，角色可覆盖
 // 每日 7 次：前 5 次为原档位（降价后 0/25/35/45/55），第 6、7 次为加次券 65/75
 export const OUTING_COSTS = [0, 25, 35, 45, 55, 65, 75]
 export const OUTING_MAX = 7
 export const DUP_COINS = 20
 export const SOUVENIR_COINS = 30
 export const GUARANTEE_PAID = 3
-export const DECAY_PER_DAY = 20
 export const DECAY_MAX_DAYS = 5
 export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350]
 
@@ -43,11 +40,11 @@ export const OUTFIT_GROUPS = [
   { key: 'morality:upper', outfitId: 'outfit-4', name: '春日装扮', short: '道法·七上', weight: 15, price: 200 }
 ]
 
-// 新增角色立绘：复用 companionOutfits 的 owned/wearing，与装扮共用同一个佩戴槽
-// 480/520 高于装扮 120-200，佩戴后各提供 +5% 金币被动
+// 角色只做行为包：立绘已下架，不再作为外观来源；owned 用户仍可切换性格
+// 480/520 为原立绘售价，已购用户保留 +5% 金币被动，新增加成见 companionPersona
 export const COMPANION_CHARACTERS = [
-  { id: 'char-sage', name: '学者', short: '学者立绘', price: 480, image: 'guide-sage', coinBonus: 0.05 },
-  { id: 'char-scout', name: '侦察', short: '侦察立绘', price: 520, image: 'guide-scout', coinBonus: 0.05 }
+  { id: 'char-sage', name: '学者', short: '学者', price: 480, image: 'guide-sage', coinBonus: 0.05, tagline: '治学 · 稳', bonusLabel: '金币 +5% · 伙伴经验 +10%', offSale: true },
+  { id: 'char-scout', name: '侦察', short: '侦察', price: 520, image: 'guide-scout', coinBonus: 0.05, tagline: '探索 · 冲', bonusLabel: '金币 +5% · 出游金币 +10%', offSale: true }
 ]
 
 function pad2(n) {
@@ -125,7 +122,7 @@ export function moodLabel(value) {
 }
 
 /**
- * 心情 -> 立绘档位，供答题/首页挂件选图。
+ * 心情 -> 立绘档位，保留给可能需要情感档位的调用方。
  * 比 moodBand 多一档 tired（<20），0-100 之外的输入先夹紧。
  */
 export function companionFace(value) {
@@ -138,13 +135,14 @@ export function companionFace(value) {
 }
 
 /**
- * 答题回补心情：答对 +1，封顶 60；答错不扣，避免答题受挫再叠一层惩罚。
+ * 答题回补心情：答对按角色曲线回补，封顶按曲线；答错不扣，避免答题受挫再叠一层惩罚。
  * 只做数值计算，不读写存档，由 store 的 applyAnswerMood 落盘。
  */
-export function moodAfterAnswer(mood, isCorrect) {
+export function moodAfterAnswer(mood, isCorrect, characterId) {
   const current = clamp(Math.round(Number(mood) || 0), 0, 100)
   if (!isCorrect) return current
-  return Math.min(ANSWER_MOOD_CAP, current + ANSWER_MOOD_GAIN)
+  const curve = moodCurveOf(characterId)
+  return Math.min(curve.answerCap, current + curve.answerGain)
 }
 
 function clamp(n, min, max) {
@@ -188,8 +186,9 @@ export function settleCompanion(user, todayKey) {
     mood.date = todayKey
   } else if (!rollback && todayKey > mood.date) {
     dayDiff = Math.max(0, diffDays(mood.date, todayKey) || 1)
-    // Lv4：每日心情衰减减少 5（20 → 15）
-    const decayPerDay = u.companionLevel >= 4 ? DECAY_PER_DAY - 5 : DECAY_PER_DAY
+    // 角色心情曲线：学者掉得慢、侦察掉得快；Lv4 仍按既有规则每日少掉 5
+    const curve = moodCurveOf(u.companionOutfits.wearingCharacter)
+    const decayPerDay = Math.max(0, curve.decay - (u.companionLevel >= 4 ? 5 : 0))
     decayed = decayPerDay * Math.min(dayDiff, DECAY_MAX_DAYS)
     mood.value = Math.max(0, mood.value - decayed)
     mood.date = todayKey
@@ -449,16 +448,18 @@ function addExp(u, amount) {
 
 /**
  * 答题成长：每关 +5、每答对 +1，由结果页按实际局结算一次。
- * 只改 companionExp / companionLevel 两个已有字段。
+ * 学者角色按结算值 +10% 向下取整；只改 companionExp / companionLevel 两个已有字段。
  */
 export function gainCompanionExp(user, amount) {
   const u = normalizeCompanionFields(user)
-  const gain = Math.max(0, Math.round(Number(amount) || 0))
+  const base = Math.max(0, Math.round(Number(amount) || 0))
+  const percent = personaExpPercent(u.companionOutfits.wearingCharacter)
+  const gain = percent > 0 && base > 0 ? Math.floor(base * (1 + percent / 100)) : base
   const beforeLevel = u.companionLevel
   addExp(u, gain)
   return {
     data: u,
-    result: { ok: true, gain, levelUp: u.companionLevel > beforeLevel, level: u.companionLevel }
+    result: { ok: true, gain, base, levelUp: u.companionLevel > beforeLevel, level: u.companionLevel }
   }
 }
 
@@ -479,13 +480,15 @@ export function feedCompanion(user, todayKey, expectedSlot) {
     return { data: u, result: { ok: false, reason: 'poor' } }
   }
   u.coins = (Number(u.coins) || 0) - FEED_COST
-  u.companionMood.value = clamp(u.companionMood.value + FEED_MOOD, 0, 100)
+  // 角色心情曲线：学者回得少、侦察回得多；喂食金币与经验不变
+  const feedMood = moodCurveOf(u.companionOutfits.wearingCharacter).feed
+  u.companionMood.value = clamp(u.companionMood.value + feedMood, 0, 100)
   u.companionMood.date = todayKey
   u.companionMood.feeds = slot
   addExp(u, FEED_EXP)
   return {
     data: u,
-    result: { ok: true, slot, cost: FEED_COST, mood: FEED_MOOD, exp: FEED_EXP }
+    result: { ok: true, slot, cost: FEED_COST, mood: feedMood, exp: FEED_EXP }
   }
 }
 
@@ -612,6 +615,11 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
     outcome = 'dup'
   }
 
+  // 侦察角色：出游结算金币 +10%（伴手礼 / 重复卡），向下取整；新卡与心情结果不受影响
+  const outingPercent = personaOutingCoinPercent(u.companionOutfits.wearingCharacter)
+  if (coinsGain > 0 && outingPercent > 0) {
+    coinsGain = Math.floor(coinsGain * (1 + outingPercent / 100))
+  }
   u.coins = (Number(u.coins) || 0) + coinsGain
   u.companionMood.value = clamp(u.companionMood.value + moodGain, 0, 100)
   addExp(u, expGain)
@@ -747,8 +755,8 @@ export function buyOutfit(user, outfitId) {
 }
 
 /**
- * 角色立绘直购：复用 companionOutfits（owned/wearing），不新增存档字段。
- * 与装扮共用唯一佩戴槽，购买即穿上，最后一次选择生效。
+ * 角色切换：立绘已下架，不再对外出售；已购用户可以继续切换性格。
+ * 角色只改行为层，不再清空分层装扮。
  */
 export function buyCharacter(user, characterId) {
   const u = normalizeCompanionFields(user)
@@ -761,8 +769,10 @@ export function buyCharacter(user, characterId) {
       return { data: u, result: { ok: false, reason: 'owned', cost: character.price } }
     }
     u.companionOutfits.wearingCharacter = characterId
-    clearLayers(u.companionOutfits)
     return { data: u, result: { ok: true, reason: 'worn', characterId, cost: 0 } }
+  }
+  if (character.offSale) {
+    return { data: u, result: { ok: false, reason: 'offsale' } }
   }
   if ((Number(u.coins) || 0) < character.price) {
     return { data: u, result: { ok: false, reason: 'poor', cost: character.price } }
@@ -770,11 +780,33 @@ export function buyCharacter(user, characterId) {
   u.coins = (Number(u.coins) || 0) - character.price
   u.companionOutfits.owned = u.companionOutfits.owned.concat(characterId)
   u.companionOutfits.wearingCharacter = characterId
-  clearLayers(u.companionOutfits)
   return {
     data: u,
     result: { ok: true, reason: 'buy', characterId, cost: character.price }
   }
+}
+
+/**
+ * 已购立绘下架兜底：持有 char-* 的账号一次性返还对应金币，写标记防重复。
+ * 正常账号不改任何字段、不写盘；不产生请求、不弹 UI。
+ */
+export function refundDelistedIllustration(user) {
+  const u = normalizeCompanionFields(user)
+  const outfits = u.companionOutfits
+  if (outfits.illustrationRefunded) {
+    return { data: u, result: { ok: true, skipped: true, refunded: 0 } }
+  }
+  const ownedCharacters = outfits.owned.filter((id) => COMPANION_CHARACTERS.some((c) => c.id === id && c.offSale))
+  if (!ownedCharacters.length) {
+    return { reason: 'nochange', result: { ok: true, skipped: true, refunded: 0 } }
+  }
+  const refunded = ownedCharacters.reduce((sum, id) => {
+    const character = COMPANION_CHARACTERS.find((c) => c.id === id)
+    return sum + ((character && character.price) || 0)
+  }, 0)
+  u.coins = (Number(u.coins) || 0) + refunded
+  outfits.illustrationRefunded = true
+  return { data: u, result: { ok: true, refunded, characters: ownedCharacters } }
 }
 
 export function unlockPassive(user, hasComboMaster, todayKey) {

@@ -1,26 +1,23 @@
 <template>
   <view class="pa" :style="rootStyle" :class="{ 'is-round': round }">
-    <template v-if="active">
-      <view v-if="bg" class="pa-bg" :style="bg"></view>
-      <view class="pa-canvas" :style="canvasStyle">
-        <image
-          v-for="layer in stack"
-          :key="layer.key"
-          class="pa-layer"
-          :src="layer.src"
-          :style="layer.filter ? { filter: layer.filter } : null"
-          mode="scaleToFill"
-        />
-      </view>
-    </template>
-    <image v-else-if="legacySrc" class="pa-legacy" :src="legacySrc" mode="aspectFit" />
+    <view v-if="bg" class="pa-bg" :style="bg"></view>
+    <view class="pa-canvas" :style="canvasStyle">
+      <image
+        v-for="layer in stack"
+        :key="layer.key"
+        class="pa-layer"
+        :src="layer.src"
+        :style="layer.filter ? { filter: layer.filter } : null"
+        mode="scaleToFill"
+      />
+    </view>
   </view>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import { useUserStore } from '../stores/user'
-import { layerStack, lookHasLayers, bgStyle } from '../utils/partnerCatalog'
+import { layerStack, bgStyle } from '../utils/partnerCatalog'
 
 const props = defineProps({
   w: { type: Number, default: 44 },
@@ -28,7 +25,6 @@ const props = defineProps({
   view: { type: String, default: 'head' },
   mood: { type: Number, default: 60 },
   layers: { type: Object, default: null },
-  legacySrc: { type: String, default: '' },
   round: { type: Boolean, default: false },
   // 展示档位（CSS px）：低于条目的 minSize 时不请求该层；缺省按容器宽度推断
   size: { type: Number, default: 0 }
@@ -36,7 +32,7 @@ const props = defineProps({
 
 const store = useUserStore()
 const look = computed(() => props.layers || (store.companionOutfits && store.companionOutfits.layers) || {})
-const active = computed(() => lookHasLayers(look.value))
+// 外观统一骨架：未穿装扮也渲染 base + 表情，不再回落到角色立绘
 const stack = computed(() => layerStack(look.value, props.mood, props.view, props.size || props.w))
 const bg = computed(() => bgStyle(look.value))
 
@@ -91,12 +87,7 @@ const canvasStyle = computed(() => {
   height: 100%;
   display: block;
 }
-.pa-legacy {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.pa.is-round .pa-legacy {
+.pa.is-round {
   border-radius: 50%;
 }
 </style>

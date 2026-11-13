@@ -453,6 +453,7 @@ const companionLineFor = (scene, salt = 0) => pickCompanionLine({
   level: userStore.companionLevel,
   combo: combo.value,
   dayKey: store.getTodayStr(),
+  characterId: userStore.companionOutfits.wearingCharacter,
   salt
 })
 

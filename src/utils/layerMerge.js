@@ -64,7 +64,12 @@ export const DEFAULT_COMPANION = {
     owned: [],
     wearing: '',
     wearingCharacter: '',
-    layers: { back: '', hair: '', face: '', top: '', bottom: '', shoes: '', gloves: '', headwear: '', bg: '', hairColor: '' }
+    // 已购立绘下架兜底：一次性返还标记，正常账号恒为 false
+    illustrationRefunded: false,
+    layers: {
+      back: '', hair: '', face: '', mouth: '', beard: '', glasses: '', mask: '', ear: '',
+      top: '', bottom: '', shoes: '', gloves: '', headwear: '', bg: '', hairColor: ''
+    }
   },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' },
@@ -400,6 +405,8 @@ export function normalizeCompanionOutfits(value) {
     owned: unionList(v.owned).sort(),
     wearing,
     wearingCharacter,
+    // 返还标记只认显式 true，老存档缺省 false
+    illustrationRefunded: v.illustrationRefunded === true,
     layers: normalizeCompanionLayers(v.layers)
   }
 }
@@ -904,6 +911,8 @@ function mergeCompanionOutfits(base, local, remote) {
     owned: unionList(b.owned, l.owned, r.owned).sort(),
     wearing: pickStableString(b.wearing, l.wearing, r.wearing),
     wearingCharacter: pickCharacterSlot(l.wearingCharacter, r.wearingCharacter),
+    // 一次性返还标记：任一端已返还即视为已返还，避免多端重复补币
+    illustrationRefunded: b.illustrationRefunded || l.illustrationRefunded || r.illustrationRefunded,
     layers
   }
 }

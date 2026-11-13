@@ -174,7 +174,7 @@
     <!-- 学习伙伴：入口卡片，点开弹层，不新增页面 -->
     <view class="companion-card" @tap="openCompanion">
       <view class="companion-entry-avatar">
-        <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" legacy-src="/static/companion/guide-avatar.webp" />
+        <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" />
       </view>
       <view class="companion-entry-info">
         <text class="card-title companion-entry-title">🌱 学习伙伴</text>
@@ -544,11 +544,11 @@
             </view>
           </view>
 
-          <!-- 伙伴角色：与装扮分槽，可同时生效 -->
+          <!-- 伙伴角色：立绘已下架，只保留已购用户的性格切换，不改变外观 -->
           <view class="shop-group">
             <view class="shop-group-head">
               <text class="shop-group-title">🧑‍🚀 伙伴角色</text>
-              <text class="shop-group-meta">已拥有 {{ ownedCharacterCount }}/{{ companionCharacters.length }} · 佩戴后金币 +5%</text>
+              <text class="shop-group-meta">已拥有 {{ ownedCharacterCount }}/{{ companionCharacters.length }} · 只影响性格与互动</text>
             </view>
             <view class="shop-list">
               <view v-for="item in companionCharacters" :key="item.id" class="shop-row">
@@ -556,21 +556,20 @@
                   <image class="shop-row-img" :src="characterImage(item.image)" mode="aspectFit" />
                 </view>
                 <view class="shop-row-info">
-                  <text class="shop-row-name">{{ item.name }}</text>
-                  <text class="shop-row-sub">{{ item.owned ? '已拥有' : '佩戴后金币 +5%' }}</text>
+                  <text class="shop-row-name">{{ item.name }} · {{ item.tagline }}</text>
+                  <text class="shop-row-sub">{{ item.owned ? item.bonusLabel : '立绘已下架 · 不再出售' }}</text>
                 </view>
-                <view v-if="!item.owned" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
-                  <text class="shop-row-price-num">{{ item.price }}</text>
-                  <text class="shop-row-price-unit">金币</text>
+                <view v-if="item.owned" class="shop-row-price">
+                  <text class="shop-row-price-unit">不改变外观</text>
                 </view>
-                <text v-else class="shop-row-owned">已拥有</text>
+                <text v-else class="shop-row-owned">已下架</text>
                 <view
                   class="shop-btn"
-                  :class="{ active: item.wearing, disabled: !item.owned && userStore.coins < item.price }"
+                  :class="{ active: item.wearing, disabled: !item.owned }"
                   @tap="pickCharacter(item)"
                 >
-                  <text v-if="item.owned" class="shop-btn-state">{{ item.wearing ? '使用中' : '穿戴' }}</text>
-                  <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
+                  <text v-if="item.owned" class="shop-btn-state">{{ item.wearing ? '使用中' : '切换性格' }}</text>
+                  <text v-else class="shop-btn-state">已下架</text>
                 </view>
               </view>
             </view>
@@ -1081,7 +1080,7 @@ const companionOutfits = computed(() => OUTFIT_GROUPS.map((g) => ({
   ...g,
   owned: userStore.companionOutfits.owned.includes(g.outfitId)
 })))
-// 新增角色：独立角色槽 wearingCharacter，与装扮槽 wearing 同时生效
+// 角色只保留行为层：独立角色槽 wearingCharacter，与外观槽互不影响
 const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
   ...c,
   owned: userStore.companionOutfits.owned.includes(c.id),
@@ -1290,23 +1289,15 @@ const wearOutfit = (item) => {
   uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
 }
 
-// 伙伴角色：未拥有先直购，已拥有则切换佩戴；与装扮共用同一槽位
+// 伙伴角色：立绘已下架，只保留已购用户的性格切换；不再清空分层装扮
 const pickCharacter = (item) => {
-  if (item.owned) {
-    if (item.wearing) return
-    userStore.buyCompanionCharacter(item.id)
-    uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+  if (!item.owned) {
+    uni.showToast({ title: '角色立绘已下架', icon: 'none' })
     return
   }
-  if (userStore.coins < item.price) {
-    poorToast(item.price)
-    return
-  }
-  const result = userStore.buyCompanionCharacter(item.id)
-  if (result.ok && result.reason === 'buy') {
-    uni.showToast({ title: `已解锁 ${item.name}`, icon: 'none' })
-  }
-  if (result.reason === 'poor') poorToast(item.price)
+  if (item.wearing) return
+  userStore.buyCompanionCharacter(item.id)
+  uni.showToast({ title: `已切换性格 · ${item.name}`, icon: 'none' })
 }
 
 // 错题按「学科 + 册 + 课」分组：直接复用卡面归属判定，避免只按「第N课」把别的学科并进来

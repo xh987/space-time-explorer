@@ -42,6 +42,12 @@ export default {
     } catch (e) {
       applyTheme('system')
     }
+    // 已购立绘下架兜底：一次性返还，无 UI、无请求；正常账号不触发
+    try {
+      useUserStore().refundDelistedIllustration()
+    } catch (e) {
+      console.warn('[companion] illustration refund skipped:', e)
+    }
     // 云服务：恢复上次登录（本机保存的是派生密钥），并按需静默同步一次
     initCloudSync()
     // 存档损坏：本次启动只提示一次，说明原文已旁路备份、不会被空档覆盖

@@ -5,6 +5,7 @@
  */
 
 import { dateSerial } from './companion'
+import { personaLine } from './companionPersona'
 
 export const COMPANION_LINE_POOLS = {
   // 答题前 · 心情 <40
@@ -227,11 +228,12 @@ export function linePoolKeyFor(options = {}) {
 
 /**
  * 取一句台词。dayKey 为空时按 0 处理；salt 用于同一天内按题号错开。
+ * characterId 命中角色覆盖池时优先用角色台词，否则回落全局池。
  * 返回 { key, text, index, size }。
  */
 export function pickCompanionLine(options = {}) {
   const key = linePoolKeyFor(options)
-  const pool = COMPANION_LINE_POOLS[key] || COMPANION_LINE_POOLS['start:calm']
+  const pool = personaLine(options.characterId, key) || COMPANION_LINE_POOLS[key] || COMPANION_LINE_POOLS['start:calm']
   const serial = dateSerial(options.dayKey)
   const salt = Math.max(0, Math.round(Number(options.salt) || 0))
   const base = serial === null ? 0 : serial

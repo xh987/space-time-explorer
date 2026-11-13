@@ -55,7 +55,7 @@
       <!-- 学习伙伴：断签提醒 / 连续天数，当天答题后自动消失 -->
       <view v-if="showBreakBanner" class="companion-banner is-broken" @tap="handleContinue">
         <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
-          <PartnerAvatar :w="36" :h="52" view="head" :mood="20" legacy-src="/static/companion/guide-tired.webp" />
+          <PartnerAvatar :w="36" :h="52" view="head" :mood="20" />
         </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">昨天没等到你</text>
@@ -65,7 +65,7 @@
       </view>
       <view v-else-if="showStreakStrip" class="companion-banner is-streak">
         <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
-          <PartnerAvatar :w="36" :h="52" view="head" :mood="userStore.companionMood.value" :legacy-src="companionFaceSrc" />
+          <PartnerAvatar :w="36" :h="52" view="head" :mood="userStore.companionMood.value" />
         </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">连续 {{ companionStreak.streak }} 天 · 默契 Lv.{{ userStore.companionLevel }}</text>
@@ -248,7 +248,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
-import { streakState, companionFace } from '../../utils/companion'
+import { streakState } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
@@ -403,7 +403,6 @@ const themeSkinClass = computed(() => THEME_CLASS[userStore.activeThemeSkin] || 
 const companionStreak = computed(() => streakState(store.user, store.getTodayStr(), store.streakDays || 0))
 const showBreakBanner = computed(() => companionStreak.value.broken)
 const showStreakStrip = computed(() => !companionStreak.value.broken && companionStreak.value.streak >= 3)
-const companionFaceSrc = computed(() => `/static/companion/guide-${companionFace(userStore.companionMood.value)}.webp`)
 // 默契等级 5 点；最近 7 天学习点读既有答题历史，不新增存档字段
 const companionLevelDots = computed(() => {
   const level = Math.max(0, Math.min(5, userStore.companionLevel || 0))
@@ -437,6 +436,7 @@ const pokeCompanion = () => {
     mood: userStore.companionMood.value,
     level: userStore.companionLevel,
     dayKey: store.getTodayStr(),
+    characterId: userStore.companionOutfits.wearingCharacter,
     salt: Math.floor(Date.now() / 1000) % 8
   }).text
   poked.value = true

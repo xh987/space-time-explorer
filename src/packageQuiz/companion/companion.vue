@@ -18,7 +18,7 @@
 
       <view class="companion-hero-wrap" :class="{ 'is-away': outingUsed > 0 }" @tap="pokeHero">
         <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
-          <PartnerAvatar :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :legacy-src="companionHeroSrc" />
+          <PartnerAvatar :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
         </view>
         <text v-if="heroPoked" class="companion-hero-heart">❤</text>
         <text v-if="wornOutfitName" class="companion-hero-tag">当前形象 · {{ wornOutfitName }}</text>
@@ -124,7 +124,7 @@
           </view>
           <view class="partner-mini">
             <text class="partner-mini-label">答题页预览</text>
-            <PartnerAvatar :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" legacy-src="/static/companion/guide-avatar.webp" />
+            <PartnerAvatar :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
           </view>
         </view>
         <view v-if="previewItem" class="partner-buybar">
@@ -162,7 +162,7 @@
             <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
             <text class="companion-section-title">伙伴角色</text>
           </view>
-          <text class="companion-section-sub">直购解锁 · 与装扮分槽，可同时生效</text>
+          <text class="companion-section-sub">只影响性格与互动，不改变外观 · 学者 经验+10% / 侦察 出游金币+10%</text>
         </view>
         <view class="companion-outfits">
           <view
@@ -170,14 +170,14 @@
             :key="item.id"
             class="companion-outfit"
             :class="{ locked: !item.owned, active: item.wearing }"
-            @tap="item.owned ? pickCharacter(item) : goShop()"
+            @tap="pickCharacter(item)"
           >
             <view class="companion-outfit-thumb">
               <image class="companion-outfit-img" :src="characterImage(item.image)" mode="widthFix" />
             </view>
             <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
-            <text class="companion-outfit-name">{{ item.name }}</text>
-            <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中 · 金币+5%' : '点击穿戴 · 金币+5%') : '去商店解锁 · 金币+5%' }}</text>
+            <text class="companion-outfit-name">{{ item.name }} · {{ item.tagline }}</text>
+            <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中' : '点击切换') : '已下架' }}</text>
           </view>
         </view>
       </view>
@@ -316,7 +316,6 @@ const coinBonusPercent = computed(() => Math.round(passiveBonus(userStore) * 100
 const outfitImage = (id) => `/static/companion/${id}.webp`
 const characterImage = (image) => `/static/companion/${image}.webp`
 const wornOutfitId = computed(() => userStore.companionOutfits.wearing || '')
-const wornCharacterId = computed(() => userStore.companionOutfits.wearingCharacter || '')
 const lookLayers = computed(() => userStore.companionOutfits.layers || {})
 const lookActive = computed(() => lookHasLayers(lookLayers.value))
 // 试穿：未购买条目先预览，不扣币；确认后才走事务购买
@@ -373,16 +372,7 @@ const wornOutfitName = computed(() => {
   if (previewItem.value) return `试穿 · ${previewItem.value.item.name}`
   if (lookActive.value) return '自由搭配'
   const group = OUTFIT_GROUPS.find((g) => g.outfitId === wornOutfitId.value)
-  const character = COMPANION_CHARACTERS.find((c) => c.id === wornCharacterId.value)
-  if (group && character) return `${group.name} · ${character.name}`
-  if (group) return group.name
-  return character ? character.name : ''
-})
-// 展示规则：装扮优先，无装扮回落角色，都没有用默认头像
-const companionHeroSrc = computed(() => {
-  if (wornOutfitId.value) return outfitImage(wornOutfitId.value)
-  const character = COMPANION_CHARACTERS.find((c) => c.id === wornCharacterId.value)
-  return character ? characterImage(character.image) : '/static/companion/guide-full.webp'
+  return group ? group.name : ''
 })
 const companionExpLeft = computed(() => Math.max(0, companionNextExp.value - userStore.companionExp))
 const expeditionStatusText = computed(() => {
@@ -512,23 +502,15 @@ const wearOutfit = (item) => {
   uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
 }
 
-// 伙伴角色：未拥有先直购，已拥有则切换佩戴；与装扮共用同一槽位
+// 伙伴角色：立绘已下架，只保留已购用户的性格切换；不再清空分层装扮
 const pickCharacter = (item) => {
-  if (item.owned) {
-    if (item.wearing) return
-    userStore.buyCompanionCharacter(item.id)
-    uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+  if (!item.owned) {
+    uni.showToast({ title: '角色立绘已下架', icon: 'none' })
     return
   }
-  if (userStore.coins < item.price) {
-    poorToast(item.price)
-    return
-  }
-  const result = userStore.buyCompanionCharacter(item.id)
-  if (result.ok && result.reason === 'buy') {
-    uni.showToast({ title: `已解锁 ${item.name}`, icon: 'none' })
-  }
-  if (result.reason === 'poor') poorToast(item.price)
+  if (item.wearing) return
+  userStore.buyCompanionCharacter(item.id)
+  uni.showToast({ title: `已切换性格 · ${item.name}`, icon: 'none' })
 }
 
 // 未拥有的装扮/角色：回个人页并打开金币商店，消费入口仍然只有一处
