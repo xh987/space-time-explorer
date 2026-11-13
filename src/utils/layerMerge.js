@@ -346,17 +346,23 @@ export function normalizeCompanionCardSets(value) {
 }
 
 // 分层装扮槽位：只接受各自前缀，未知键与脏值清空，缺省补空串
+// 头饰/眼镜/面具允许成就型条目的额外前缀；眼镜/面具保留老档案 id
 const LAYER_PREFIX = {
-  back: 'back-',
-  hair: 'hair-',
-  face: 'face-',
-  top: 'top-',
-  bottom: 'bot-',
-  shoes: 'shoe-',
-  gloves: 'glove-',
-  headwear: 'hat-',
-  bg: 'bg-',
-  hairColor: 'hc-'
+  back: ['back-'],
+  hair: ['hair-'],
+  face: ['face-'],
+  mouth: ['mouth-'],
+  beard: ['beard-'],
+  glasses: ['glass-', 'face-glasses'],
+  mask: ['mask-', 'face-mask'],
+  ear: ['ear-'],
+  top: ['top-'],
+  bottom: ['bot-'],
+  shoes: ['shoe-'],
+  gloves: ['glove-'],
+  headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-'],
+  bg: ['bg-'],
+  hairColor: ['hc-']
 }
 
 export function normalizeCompanionLayers(value) {
@@ -364,8 +370,17 @@ export function normalizeCompanionLayers(value) {
   const out = {}
   Object.keys(LAYER_PREFIX).forEach((key) => {
     const id = typeof v[key] === 'string' ? v[key] : ''
-    out[key] = id.startsWith(LAYER_PREFIX[key]) ? id : ''
+    out[key] = LAYER_PREFIX[key].some((prefix) => id.startsWith(prefix)) ? id : ''
   })
+  // 老档案：脸饰槽里的眼镜/口罩迁到独立槽位，一次性且幂等，不写版本号
+  if (out.face === 'face-glasses') {
+    if (!out.glasses) out.glasses = 'face-glasses'
+    out.face = ''
+  }
+  if (out.face === 'face-mask') {
+    if (!out.mask) out.mask = 'face-mask'
+    out.face = ''
+  }
   return out
 }
 

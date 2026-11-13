@@ -2,7 +2,7 @@
   <view class="companion-mascot" :class="mascotClass">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
-    <PartnerAvatar v-if="hasLook" :w="44" :h="64" view="head" :mood="mascotMood" />
+    <PartnerAvatar v-if="hasLook" :w="56" :h="80" view="head" :mood="mascotMood" />
     <image v-else class="mascot-avatar" :src="faceSrc" mode="aspectFit" />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
@@ -144,8 +144,8 @@ defineExpose({ react })
 <style scoped>
 .companion-mascot {
   position: relative;
-  width: 44px;
-  height: 64px;
+  width: 56px;
+  height: 80px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

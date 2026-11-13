@@ -29,13 +29,15 @@ const props = defineProps({
   mood: { type: Number, default: 60 },
   layers: { type: Object, default: null },
   legacySrc: { type: String, default: '' },
-  round: { type: Boolean, default: false }
+  round: { type: Boolean, default: false },
+  // 展示档位（CSS px）：低于条目的 minSize 时不请求该层；缺省按容器宽度推断
+  size: { type: Number, default: 0 }
 })
 
 const store = useUserStore()
 const look = computed(() => props.layers || (store.companionOutfits && store.companionOutfits.layers) || {})
 const active = computed(() => lookHasLayers(look.value))
-const stack = computed(() => layerStack(look.value, props.mood, props.view))
+const stack = computed(() => layerStack(look.value, props.mood, props.view, props.size || props.w))
 const bg = computed(() => bgStyle(look.value))
 
 // 裁剪窗口（设计画布 512×768）：头肩 / 半身 / 全身

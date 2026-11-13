@@ -434,9 +434,9 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 分层装扮：已购只切换，未购直购并穿上；不新增同步层
-    wearPartnerLayer(slot, id) {
-      const res = this._companionTx((payload) => wearLayerState(payload, slot, id))
+    // 分层装扮：已购只切换，未购直购并穿上；成就型由 granted 授权，不写 owned
+    wearPartnerLayer(slot, id, granted = false) {
+      const res = this._companionTx((payload) => wearLayerState(payload, slot, id, granted))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

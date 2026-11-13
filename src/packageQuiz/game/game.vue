@@ -2025,15 +2025,17 @@ onUnload(() => {
 .progress-section {
   position: relative;
   padding: $sp-16; background: $c-surface;
+  /* 伙伴坞提到 56×80 后，右侧 64px 让给挂件，进度条与计数不被压住 */
+  padding-right: 64px;
   display: flex; align-items: center; gap: $sp-12;
 }
-/* 伙伴坞：固定在导航条右侧（44px 带内居中），滚动时不消失，全程穿透点击 */
+/* 伙伴坞：固定在导航条右侧（56×80 带内居中），滚动时不消失，全程穿透点击 */
 .companion-dock {
   position: fixed;
   left: 0;
   right: 0;
   top: calc(4px + env(safe-area-inset-top, 0px));
-  height: 64px;
+  height: 80px;
   padding-right: 8px;
   display: flex;
   align-items: center;
@@ -2072,7 +2074,7 @@ onUnload(() => {
 /* 伙伴台词：挂在挂件左侧、与挂件同一行（导航带内），只临时盖住标题，不压题干和选项 */
 .companion-line {
   position: absolute;
-  right: 52px;
+  right: 64px;
   top: 50%;
   transform: translateY(-50%);
   max-width: 230px;

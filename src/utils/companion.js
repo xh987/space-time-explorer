@@ -660,12 +660,13 @@ export function setWearing(user, outfitId) {
 }
 
 /**
- * 分层穿戴：只接受已购条目，写对应槽位并清空整套装扮；不扣币。
+ * 分层穿戴：只接受已购条目（成就型由达成状态授权），写对应槽位并清空整套装扮；不扣币。
  */
-export function wearLayer(user, slot, id) {
+export function wearLayer(user, slot, id, granted = false) {
   const u = normalizeCompanionFields(user)
   const item = itemById(id)
-  if (!item || item.slot !== slot || !u.companionOutfits.owned.includes(id)) {
+  const owned = item && (u.companionOutfits.owned.includes(id) || (granted && Boolean(item.achievement)))
+  if (!item || item.slot !== slot || !owned) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
   u.companionOutfits.layers[slot] = id
@@ -675,12 +676,16 @@ export function wearLayer(user, slot, id) {
 
 /**
  * 分层直购：未购扣币并入 owned，已购只切换；购买后立即穿上并清空整套装扮。
+ * 成就型条目不出售，只能靠达成成就解锁。
  */
 export function buyLayer(user, slot, id) {
   const u = normalizeCompanionFields(user)
   const item = itemById(id)
   if (!item || item.slot !== slot) {
     return { data: u, result: { ok: false, reason: 'invalid' } }
+  }
+  if (item.achievement) {
+    return { data: u, result: { ok: false, reason: 'locked' } }
   }
   const outfits = u.companionOutfits
   const owned = outfits.owned.includes(id)

@@ -1,6 +1,7 @@
 /**
- * 伙伴分层装扮：商品目录（P1，34 件）。
+ * 伙伴分层装扮：商品目录。
  * 名称/价格/缩略图只服务于商店与换装页，不参与渲染。
+ * 成就型条目 price=0，不出售，由 game.achievements 实时推导拥有。
  */
 import { HAIR_COLORS, BACKGROUNDS } from './partnerCatalog'
 
@@ -8,7 +9,12 @@ export const SLOT_NAMES = {
   hair: '发型',
   hairColor: '发色',
   headwear: '头饰',
-  face: '脸饰',
+  ear: '耳饰',
+  face: '面纹',
+  mouth: '嘴型',
+  beard: '胡子',
+  glasses: '眼镜',
+  mask: '面具',
   top: '上衣',
   bottom: '下衣',
   shoes: '鞋',
@@ -20,14 +26,65 @@ export const SLOT_NAMES = {
 export const HAIR = [
   ['hair-short', '短发', 180],
   ['hair-wave', '波浪', 200],
-  ['hair-pony', '马尾', 240]
+  ['hair-pony', '马尾', 240],
+  ['hair-short2', '齐耳短发', 240],
+  ['hair-pony2', '高马尾', 320],
+  ['hair-buns', '双丸子', 420],
+  ['hair-braid', '侧编发', 560],
+  ['hair-long', '及腰长发', 720],
+  ['hair-galaxy', '星海长发', 0]
 ]
 
 export const HEADWEAR = [
   ['hat-beret', '贝雷帽', 140],
   ['hat-crown', '小皇冠', 260],
   ['hat-phones', '耳机', 180],
-  ['hat-hood', '兜帽', 160]
+  ['hat-hood', '兜帽', 160],
+  ['hat-cap', '鸭舌帽', 160],
+  ['hat-beret2', '格纹贝雷帽', 240],
+  ['headband-bunny', '兔耳发箍', 320],
+  ['hat-graduate', '学士帽', 420],
+  ['headset-cat', '猫耳耳机', 560],
+  ['helm-knight', '骑士头盔', 720],
+  ['crown-cards', '全卡王冠', 0],
+  ['crown-atlas', '图鉴王冠', 0]
+]
+
+export const EAR = [
+  ['ear-stud', '圆珠耳钉', 140],
+  ['ear-hoop', '月牙耳环', 220],
+  ['ear-wing', '羽骨耳翼', 320],
+  ['ear-chain', '星垂长耳线', 460],
+  ['ear-peak', '登峰耳羽', 0],
+  ['ear-day300', '三百日垂饰', 0]
+]
+
+export const MOUTH = [
+  ['mouth-smile', '微笑', 120],
+  ['mouth-press', '抿嘴', 160],
+  ['mouth-laugh', '大笑', 220],
+  ['mouth-pout', '嘟嘴', 300]
+]
+
+export const BEARD = [
+  ['beard-stache', '小胡子', 140],
+  ['beard-goatee', '山羊胡', 200],
+  ['beard-full', '络腮胡', 280],
+  ['beard-long', '岁月长须', 0]
+]
+
+export const GLASSES = [
+  ['glass-round', '圆框眼镜', 160],
+  ['glass-square', '方框眼镜', 240],
+  ['glass-sun', '墨镜', 340],
+  ['glass-star', '全三星镜', 0]
+]
+
+export const MASK = [
+  ['mask-eye', '半脸眼罩', 220],
+  ['mask-butterfly', '蝴蝶面具', 320],
+  ['mask-full', '全脸面罩', 460],
+  ['mask-companion', '同行面罩', 0]
 ]
 
 export const TOP = [
@@ -50,8 +107,6 @@ export const SHOES = [
 ]
 
 export const FACE = [
-  ['face-glasses', '圆框眼镜', 120],
-  ['face-mask', '口罩', 160],
   ['face-mark', '面纹', 190]
 ]
 
@@ -71,7 +126,12 @@ export const SLOT_ITEMS = {
   hair: HAIR,
   hairColor: HAIR_COLORS,
   headwear: HEADWEAR,
+  ear: EAR,
   face: FACE,
+  mouth: MOUTH,
+  beard: BEARD,
+  glasses: GLASSES,
+  mask: MASK,
   top: TOP,
   bottom: BOTTOM,
   shoes: SHOES,
@@ -80,13 +140,36 @@ export const SLOT_ITEMS = {
   bg: BACKGROUNDS
 }
 
-export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'face', 'top', 'bottom', 'shoes', 'gloves', 'back', 'bg']
+export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'top', 'bottom', 'shoes', 'gloves', 'back', 'bg']
+
+// 成就型配饰：达成即拥有、商店不可买（复用在用成就，不新增解锁字段）
+const ACHIEVEMENT_UNLOCK = {
+  'hair-galaxy': { achievement: 'answer_4500', condition: '累计答题 4500 题' },
+  'crown-cards': { achievement: 'cards_296', condition: '集齐全部 296 张知识卡' },
+  'crown-atlas': { achievement: 'atlas_247', condition: '图鉴收录全学科 247 课' },
+  'ear-peak': { achievement: 'accuracy_95', condition: '答满 2500 题且正确率 ≥95%' },
+  'ear-day300': { achievement: 'streak_300', condition: '连续打卡 300 天' },
+  'beard-long': { achievement: 'study_365', condition: '累计学习 365 天' },
+  'glass-star': { achievement: 'star_888', condition: '888 个关卡全部三星' },
+  'mask-companion': { achievement: 'companion_exp4000', condition: '伙伴经验达到 4000' }
+}
+
+// 老档案 id：face-glasses / face-mask 迁到独立槽后继续可穿，不重复上架
+export const LEGACY_LAYER_ITEMS = [
+  { id: 'face-glasses', name: '圆框眼镜（旧版）', price: 120, slot: 'glasses', legacy: true, thumb: '/static/partner/face-glasses.png' },
+  { id: 'face-mask', name: '口罩（旧版）', price: 160, slot: 'mask', legacy: true, thumb: '/static/partner/face-mask.png' }
+]
 
 // 换装页 chip 的裁剪框（画布坐标）
 const THUMB_CROP = {
   hair: [140, 150, 250, 240],
   headwear: [120, 90, 280, 260],
+  ear: [96, 220, 320, 300],
   face: [160, 245, 220, 220],
+  mouth: [200, 300, 112, 120],
+  beard: [170, 290, 192, 220],
+  glasses: [140, 230, 252, 150],
+  mask: [120, 210, 272, 260],
   top: [120, 420, 280, 300],
   bottom: [170, 620, 180, 130],
   shoes: [190, 660, 140, 90],
@@ -121,6 +204,11 @@ export function itemsOfSlot(slot) {
     } else {
       item.thumb = `/static/partner/${row[0]}.png`
     }
+    const unlock = ACHIEVEMENT_UNLOCK[item.id]
+    if (unlock) {
+      item.achievement = unlock.achievement
+      item.condition = unlock.condition
+    }
     if (ITEM_CROP[row[0]]) item.thumbCrop = ITEM_CROP[row[0]]
     return item
   })
@@ -129,6 +217,14 @@ export function itemsOfSlot(slot) {
 }
 
 WARDROBE_SLOTS.forEach(itemsOfSlot)
+LEGACY_LAYER_ITEMS.forEach((item) => { ITEM_MAP[item.id] = item })
+
+// 已拥有 = 金币买过 ∪ 绑定成就已达成
+export function layerOwnedBy(id, owned, achievements) {
+  if (Array.isArray(owned) && owned.includes(id)) return true
+  const unlock = ACHIEVEMENT_UNLOCK[id]
+  return Boolean(unlock && Array.isArray(achievements) && achievements.includes(unlock.achievement))
+}
 
 export function thumbStyle(item, size) {
   const c = (item && item.thumbCrop) || THUMB_CROP[item && item.slot]

@@ -124,7 +124,7 @@
           </view>
           <view class="partner-mini">
             <text class="partner-mini-label">答题页预览</text>
-            <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" legacy-src="/static/companion/guide-avatar.webp" />
+            <PartnerAvatar :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" legacy-src="/static/companion/guide-avatar.webp" />
           </view>
         </view>
         <view v-if="previewItem" class="partner-buybar">
@@ -149,7 +149,7 @@
                   <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
                 </view>
                 <text class="partner-chip-name">{{ item.name }}</text>
-                <text class="partner-chip-state">{{ isWorn(row.slot, item.id) ? '使用中' : layerOwned(item.id) ? '已拥有' : item.price + ' 金币' }}</text>
+                <text class="partner-chip-state">{{ isWorn(row.slot, item.id) ? '使用中' : layerOwned(item.id) ? '已拥有' : item.achievement ? '成就解锁' : item.price + ' 金币' }}</text>
               </view>
             </view>
           </scroll-view>
@@ -222,7 +222,7 @@ import {
   moodLabel,
   passiveBonus
 } from '../../utils/companion'
-import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle } from '../../utils/partnerItems'
+import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 
@@ -326,17 +326,29 @@ const previewLayers = computed(() => {
   if (previewItem.value) next[previewItem.value.slot] = previewItem.value.item.id
   return next
 })
-const wardrobeRows = WARDROBE_SLOTS.map((slot) => ({ slot, name: SLOT_NAMES[slot], items: itemsOfSlot(slot) }))
-const layerOwned = (id) => userStore.companionOutfits.owned.includes(id)
+// 老档案迁走的 face-glasses / face-mask 只有拥有者才在 chip 里回显
+const wardrobeRows = computed(() => WARDROBE_SLOTS.map((slot) => {
+  const items = itemsOfSlot(slot).slice()
+  LEGACY_LAYER_ITEMS.forEach((item) => {
+    if (item.slot === slot && userStore.companionOutfits.owned.includes(item.id)) items.push(item)
+  })
+  return { slot, name: SLOT_NAMES[slot], items }
+}))
+// 已拥有 = 金币买过 ∪ 绑定成就已达成（成就型不出售）
+const layerOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)
 const isWorn = (slot, id) => lookLayers.value[slot] === id
 const pickLayer = (slot, item) => {
   if (isWorn(slot, item.id)) return
   if (!layerOwned(item.id)) {
+    if (item.achievement) {
+      uni.showToast({ title: `成就解锁 · ${item.condition}`, icon: 'none' })
+      return
+    }
     previewItem.value = { slot, item }
     return
   }
   previewItem.value = null
-  userStore.wearPartnerLayer(slot, item.id)
+  userStore.wearPartnerLayer(slot, item.id, layerOwned(item.id))
   uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
 }
 const poorToast = (price) => {

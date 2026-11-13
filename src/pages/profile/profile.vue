@@ -580,7 +580,7 @@
           <view class="shop-group">
             <view class="shop-group-head">
               <text class="shop-group-title">🧥 伙伴单品</text>
-              <text class="shop-group-meta">已拥有 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 共 10 个槽位</text>
+              <text class="shop-group-meta">已拥有 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 共 15 个槽位</text>
             </view>
             <view class="shop-list">
               <view v-for="item in layerShopItems" :key="item.id" class="shop-row">
@@ -591,19 +591,21 @@
                 </view>
                 <view class="shop-row-info">
                   <text class="shop-row-name">{{ item.slotName }} · {{ item.name }}</text>
-                  <text class="shop-row-sub">{{ layerItemOwned(item.id) ? '已拥有' : '自由搭配单品' }}</text>
+                  <text class="shop-row-sub">{{ layerItemOwned(item.id) ? '已拥有' : item.achievement ? item.condition : '自由搭配单品' }}</text>
                 </view>
-                <view v-if="!layerItemOwned(item.id)" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
+                <view v-if="!layerItemOwned(item.id) && !item.achievement" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
                   <text class="shop-row-price-num">{{ item.price }}</text>
                   <text class="shop-row-price-unit">金币</text>
                 </view>
-                <text v-else class="shop-row-owned">已拥有</text>
+                <text v-else-if="layerItemOwned(item.id)" class="shop-row-owned">已拥有</text>
+                <text v-else class="shop-row-owned">成就</text>
                 <view
                   class="shop-btn"
-                  :class="{ active: layerItemWorn(item), disabled: !layerItemOwned(item.id) && userStore.coins < item.price }"
+                  :class="{ active: layerItemWorn(item), disabled: !layerItemOwned(item.id) && (item.achievement || userStore.coins < item.price) }"
                   @tap="tapLayerShop(item)"
                 >
                   <text v-if="layerItemOwned(item.id)" class="shop-btn-state">{{ layerItemWorn(item) ? '使用中' : '穿戴' }}</text>
+                  <text v-else-if="item.achievement" class="shop-btn-state">成就解锁</text>
                   <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
                 </view>
               </view>
@@ -832,7 +834,7 @@ import {
 } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
-import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle } from '../../utils/partnerItems'
+import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
 import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
 import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
@@ -1099,19 +1101,32 @@ const closeShop = () => {
 const ownedBadgeCount = computed(() => shopItems.filter((i) => isOwned(i.id)).length)
 const ownedOutfitCount = computed(() => companionOutfits.value.filter((i) => i.owned).length)
 const ownedCharacterCount = computed(() => companionCharacters.value.filter((i) => i.owned).length)
-// 伙伴单品：10 个槽位全量陈列，缩略图直接复用换装页的裁剪框
-const layerShopItems = WARDROBE_SLOTS.reduce((list, slot) => {
-  itemsOfSlot(slot).forEach((item) => list.push({ ...item, slotName: SLOT_NAMES[slot] }))
+// 伙伴单品：15 个槽位全量陈列，缩略图直接复用换装页的裁剪框；
+// 老档案迁走的两件只在拥有时回显，成就型按达成状态实时推导
+const layerShopItems = computed(() => {
+  const list = []
+  WARDROBE_SLOTS.forEach((slot) => {
+    itemsOfSlot(slot).forEach((item) => list.push({ ...item, slotName: SLOT_NAMES[slot] }))
+  })
+  LEGACY_LAYER_ITEMS.forEach((item) => {
+    if (userStore.companionOutfits.owned.includes(item.id)) {
+      list.push({ ...item, slotName: SLOT_NAMES[item.slot] })
+    }
+  })
   return list
-}, [])
-const ownedLayerCount = computed(() => layerShopItems.filter((i) => userStore.companionOutfits.owned.includes(i.id)).length)
-const layerItemOwned = (id) => userStore.companionOutfits.owned.includes(id)
+})
+const ownedLayerCount = computed(() => layerShopItems.value.filter((i) => layerItemOwned(i.id)).length)
+const layerItemOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)
 const layerItemWorn = (item) => userStore.companionOutfits.layers[item.slot] === item.id
 const tapLayerShop = (item) => {
   if (layerItemOwned(item.id)) {
     if (layerItemWorn(item)) return
-    const res = userStore.wearPartnerLayer(item.slot, item.id)
+    const res = userStore.wearPartnerLayer(item.slot, item.id, layerItemOwned(item.id))
     if (res.ok) uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+    return
+  }
+  if (item.achievement) {
+    uni.showToast({ title: `成就解锁 · ${item.condition}`, icon: 'none' })
     return
   }
   if (userStore.coins < item.price) {
