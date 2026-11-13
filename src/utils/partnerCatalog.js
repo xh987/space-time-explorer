@@ -8,13 +8,16 @@ export const BASE_ID = 'base-1'
 
 export const LAYER_KEYS = ['back', 'hair', 'face', 'top', 'bottom', 'shoes', 'gloves', 'headwear', 'bg', 'hairColor']
 
-// P0 已知条目：云同步或未来版本带来的未知 id 直接跳过，避免 404 破图
+// 已知条目：云同步或未来版本带来的未知 id 直接跳过，避免 404 破图
 const KNOWN = new Set([
   'hair-short', 'hair-wave', 'hair-pony',
   'hat-beret', 'hat-crown', 'hat-phones', 'hat-hood',
+  'face-glasses', 'face-mask', 'face-mark',
   'top-tee', 'top-tunic', 'top-robe', 'top-jacket',
   'bot-pants', 'bot-skirt', 'bot-cargo',
   'shoe-sneaker', 'shoe-boot', 'shoe-tall',
+  'glove-knit', 'glove-bracelet', 'glove-ring',
+  'back-pack', 'back-cape', 'back-halo',
   'hc-ink', 'hc-chestnut', 'hc-honey', 'hc-mint',
   'bg-dawn', 'bg-forest', 'bg-night', 'bg-paper'
 ])
@@ -59,22 +62,25 @@ export function bgStyle(layers) {
 /**
  * 分层渲染顺序：背饰 → 后发 → 底模 → 下衣 → 上衣 → 鞋 → 手饰 → 表情 → 脸饰 → 前发 → 头饰。
  * filter 只用于发型两层（发色），0 张额外图片。
+ * view 决定请求哪些层：head 只留头肩可见层，bust 多一件上衣，full 全量；不可见的层不建请求。
  */
-export function layerStack(layers, mood) {
+export function layerStack(layers, mood, view = 'full') {
   const l = layers || {}
   const stack = []
   const push = (key, src, filter) => {
     if (src) stack.push({ key, src, filter: filter || '' })
   }
+  const showTop = view !== 'head'
+  const showLower = view === 'full'
   push('back', knownSrc(l.back))
   const hf = colorFilter(l.hairColor)
   const hasHair = KNOWN.has(l.hair)
   if (hasHair) push('hairBack', `/static/partner/${l.hair}-back.png`, hf)
   push('base', `/static/partner/${BASE_ID}.png`)
-  push('bottom', knownSrc(l.bottom))
-  push('top', knownSrc(l.top))
-  push('shoes', knownSrc(l.shoes))
-  push('gloves', knownSrc(l.gloves))
+  push('bottom', showLower ? knownSrc(l.bottom) : '')
+  push('top', showTop ? knownSrc(l.top) : '')
+  push('shoes', showLower ? knownSrc(l.shoes) : '')
+  push('gloves', showLower ? knownSrc(l.gloves) : '')
   push('expr', `/static/partner/${exprId(mood)}.png`)
   push('face', knownSrc(l.face))
   if (hasHair) push('hairFront', `/static/partner/${l.hair}-front.png`, hf)

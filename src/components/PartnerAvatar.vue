@@ -35,7 +35,7 @@ const props = defineProps({
 const store = useUserStore()
 const look = computed(() => props.layers || (store.companionOutfits && store.companionOutfits.layers) || {})
 const active = computed(() => lookHasLayers(look.value))
-const stack = computed(() => layerStack(look.value, props.mood))
+const stack = computed(() => layerStack(look.value, props.mood, props.view))
 const bg = computed(() => bgStyle(look.value))
 
 // 裁剪窗口（设计画布 512×768）：头肩 / 半身 / 全身

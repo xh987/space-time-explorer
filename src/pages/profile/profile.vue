@@ -544,6 +544,40 @@
             </view>
           </view>
 
+          <!-- 自由搭配单品：与伙伴页共用同一套购买/穿戴事务，买完立即穿上 -->
+          <view class="shop-group">
+            <view class="shop-group-head">
+              <text class="shop-group-title">🧥 伙伴单品</text>
+              <text class="shop-group-meta">已拥有 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 共 10 个槽位</text>
+            </view>
+            <view class="shop-list">
+              <view v-for="item in layerShopItems" :key="item.id" class="shop-row">
+                <view class="shop-row-thumb layer-thumb">
+                  <view v-if="item.bg" class="layer-swatch" :style="{ backgroundImage: item.bg }"></view>
+                  <view v-else-if="item.color" class="layer-swatch" :style="{ backgroundColor: item.color }"></view>
+                  <image v-else class="layer-thumb-img" :src="item.thumb" :style="thumbStyle(item, 28)" mode="scaleToFill" />
+                </view>
+                <view class="shop-row-info">
+                  <text class="shop-row-name">{{ item.slotName }} · {{ item.name }}</text>
+                  <text class="shop-row-sub">{{ layerItemOwned(item.id) ? '已拥有' : '自由搭配单品' }}</text>
+                </view>
+                <view v-if="!layerItemOwned(item.id)" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
+                  <text class="shop-row-price-num">{{ item.price }}</text>
+                  <text class="shop-row-price-unit">金币</text>
+                </view>
+                <text v-else class="shop-row-owned">已拥有</text>
+                <view
+                  class="shop-btn"
+                  :class="{ active: layerItemWorn(item), disabled: !layerItemOwned(item.id) && userStore.coins < item.price }"
+                  @tap="tapLayerShop(item)"
+                >
+                  <text v-if="layerItemOwned(item.id)" class="shop-btn-state">{{ layerItemWorn(item) ? '使用中' : '穿戴' }}</text>
+                  <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
           <!-- 典藏商店：只卖外观，按季分批上架，未上架只展示不可购买 -->
           <view class="shop-group">
             <view class="shop-group-head">
@@ -714,6 +748,7 @@ import {
   moodLabel
 } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle } from '../../utils/partnerItems'
 import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
@@ -979,6 +1014,29 @@ const closeShop = () => {
 const ownedBadgeCount = computed(() => shopItems.filter((i) => isOwned(i.id)).length)
 const ownedOutfitCount = computed(() => companionOutfits.value.filter((i) => i.owned).length)
 const ownedCharacterCount = computed(() => companionCharacters.value.filter((i) => i.owned).length)
+// 伙伴单品：10 个槽位全量陈列，缩略图直接复用换装页的裁剪框
+const layerShopItems = WARDROBE_SLOTS.reduce((list, slot) => {
+  itemsOfSlot(slot).forEach((item) => list.push({ ...item, slotName: SLOT_NAMES[slot] }))
+  return list
+}, [])
+const ownedLayerCount = computed(() => layerShopItems.filter((i) => userStore.companionOutfits.owned.includes(i.id)).length)
+const layerItemOwned = (id) => userStore.companionOutfits.owned.includes(id)
+const layerItemWorn = (item) => userStore.companionOutfits.layers[item.slot] === item.id
+const tapLayerShop = (item) => {
+  if (layerItemOwned(item.id)) {
+    if (layerItemWorn(item)) return
+    const res = userStore.wearPartnerLayer(item.slot, item.id)
+    if (res.ok) uni.showToast({ title: `已换上${item.name}`, icon: 'none' })
+    return
+  }
+  if (userStore.coins < item.price) {
+    poorToast(item.price)
+    return
+  }
+  const res = userStore.buyPartnerLayer(item.slot, item.id)
+  if (res.ok) uni.showToast({ title: `已获得 ${item.name}`, icon: 'none' })
+  else if (res.reason === 'poor') poorToast(item.price)
+}
 
 // 版本号由 vite define 注入（只含 version 字符串），发版只改三处，这里不手工维护
 const appVersion = __APP_VERSION__
@@ -1928,6 +1986,10 @@ const generateSnapshot = async () => {
 }
 .shop-row-emoji { font-size: 32rpx; line-height: 1; }
 .shop-row-img { width: 56rpx; height: 56rpx; }
+/* 伙伴单品缩略图：只显示该件在画布上的裁剪区，不合成全身 */
+.layer-thumb { position: relative; overflow: hidden; border-radius: 8rpx; background: $c-brand-soft; }
+.layer-thumb-img { position: absolute; display: block; }
+.layer-swatch { width: 100%; height: 100%; }
 .shop-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rpx; }
 .shop-row-name { font-size: 26rpx; font-weight: bold; color: $c-ink; line-height: 1.25; }
 .shop-row-sub {
