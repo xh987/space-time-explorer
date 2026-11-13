@@ -21,6 +21,7 @@ import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume
 import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
 import { ATLAS_SUBJECTS, listCompletedCardGroups } from './knowledgeAtlas'
 import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
+import { mergeRepeatCoinDaily } from './repeatCoinCap'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -1078,7 +1079,9 @@ function mergeUser(base, local, remote) {
     companionPassive: mergeCompanionPassive(b.companionPassive, l.companionPassive, r.companionPassive),
     cardReview: mergeCardReview(b.cardReview, l.cardReview, r.cardReview),
     cardNotes: mergeCardNotes(b.cardNotes, l.cardNotes, r.cardNotes),
-    dailyPlan: mergeDailyPlan(b.dailyPlan, l.dailyPlan, r.dailyPlan)
+    dailyPlan: mergeDailyPlan(b.dailyPlan, l.dailyPlan, r.dailyPlan),
+    // 重复金币日帽：同日取较大已用值（不累加），跨日取较晚一天
+    repeatCoinDaily: mergeRepeatCoinDaily(b.repeatCoinDaily, l.repeatCoinDaily, r.repeatCoinDaily)
   }
 }
 

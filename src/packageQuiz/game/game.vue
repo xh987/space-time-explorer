@@ -334,6 +334,7 @@ import NavBar from '../../components/NavBar.vue'
 import CompanionMascot from '../../components/CompanionMascot.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
+import { isRepeatCoinRun } from '../../utils/repeatCoinCap'
 import EmptyState from '../../components/EmptyState.vue'
 import {
   getChallengeQuestions,
@@ -1235,10 +1236,17 @@ const buildExitContent = (answered, total) => {
     return `已答 ${answered} 题（共 ${total} 题），退出后进度保留，下次可从下一题继续；挑战关中途退出不发放奖励。`
   }
   const { exp, coins } = computeMidwayReward()
+  const firstClear = (gameMode.value === 'level' || gameMode.value === 'speed')
+    ? !isReplayLevelRun(store.levelProgress, store.currentLevelId || levelId.value || '')
+    : false
+  const repeatMode = isRepeatCoinRun(fromCause.value ? 'cause' : gameMode.value, { firstClear })
+  const remaining = repeatMode ? userStore.repeatCoinRemaining(store.getTodayStr()) : coins
+  const previewCoins = Math.min(coins, remaining)
+  const capTip = previewCoins < coins ? `（今日重复收益剩余 ${remaining} 金币）` : ''
   if (gameMode.value === 'random' || gameMode.value === 'wrong') {
-    return `已答 ${answered} 题（共 ${total} 题），退出将按已答题发放 +${exp} 经验、+${coins} 金币；本次练习不保留进度。`
+    return `已答 ${answered} 题（共 ${total} 题），退出将按已答题发放 +${exp} 经验、+${previewCoins} 金币${capTip}；本次练习不保留进度。`
   }
-  return `已答 ${answered} 题（共 ${total} 题），退出将先按已答题发放 +${exp} 经验、+${coins} 金币，进度已保存，下次可从下一题继续；整局结算时补齐差额。`
+  return `已答 ${answered} 题（共 ${total} 题），退出将先按已答题发放 +${exp} 经验、+${previewCoins} 金币${capTip}，进度已保存，下次可从下一题继续；整局结算时补齐差额。`
 }
 
 const leaveGame = () => {

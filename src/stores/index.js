@@ -16,6 +16,7 @@ import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, norm
 import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
 import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward } from '../utils/levelReward'
 import { consumeDailyRepeatExp } from '../utils/expReward'
+import { isRepeatCoinRun } from '../utils/repeatCoinCap'
 import { normalizeReviewQueue, applyReviewAnswer, applyRetryAnswer, makeReviewKey, countReviewGraduates } from '../utils/reviewQueue'
 import { parseQuestionLesson } from '../utils/masteryHeat'
 import { getCardPool } from '../utils/companion'
@@ -904,11 +905,23 @@ export const useGameStore = defineStore('game', {
       const paid = this.peekMidwayReward(runKey, dateKey)
       let gainExp = Math.max(0, due.exp - paid.exp)
       if (gainExp > 0 && repeatExp) gainExp = consumeDailyRepeatExp(gainExp)
-      const gainCoins = Math.max(0, due.coins - paid.coins)
+      let gainCoins = Math.max(0, due.coins - paid.coins)
+      // 重复/复习路径共用每日金币帽；首通、挑战、每日一题、限时小卷不计帽
+      let repeatCap = null
+      if (gainCoins > 0) {
+        const firstClear = (mode === 'level' || mode === 'speed')
+          ? !isReplayLevelRun(this.levelProgress, String(runKey).replace(/-speed$/, ''))
+          : false
+        if (isRepeatCoinRun(mode, { firstClear })) {
+          const res = useUserStore().consumeRepeatCoins(gainCoins, dateKey || this.getTodayStr())
+          gainCoins = res.granted
+          repeatCap = res
+        }
+      }
       if (gainExp > 0) this.addExp(gainExp)
       if (gainCoins > 0) this.addCoins(gainCoins)
       if (runKey) this.setMidwayReward(runKey, paid.exp + gainExp, paid.coins + gainCoins, dateKey)
-      return { exp: gainExp, coins: gainCoins, due }
+      return { exp: gainExp, coins: gainCoins, due, repeatCap }
     },
 
     // 每日一题跨天不结转：日期不符的旧记录直接丢弃

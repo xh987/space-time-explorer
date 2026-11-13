@@ -24,8 +24,9 @@
           <text class="reward-text-large">+{{ displayCoins }} 金币</text>
         </view>
       </view>
-      <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
+      <text v-if="companionBonusCredited > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonusCredited }} 金币</text>
       <text v-if="coinRateTip" class="companion-bonus">{{ coinRateTip }}</text>
+      <text v-if="repeatCoinTip" class="companion-bonus">{{ repeatCoinTip }}</text>
 
       <view class="card-preview">
         <text class="card-hint">📜 发现知识卡片</text>
@@ -217,9 +218,10 @@
             <text class="reward-text">+{{ displayCoins }} 金币</text>
           </view>
         </view>
-        <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
+        <text v-if="companionBonusCredited > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonusCredited }} 金币</text>
         <text v-if="unlockedCardCount > 0" class="companion-bonus" @tap="openChapterCard">🎴 《{{ currentCard ? currentCard.name : chapter }}》知识卡已收录，点开复习</text>
         <text v-if="coinRateTip" class="companion-bonus">{{ coinRateTip }}</text>
+        <text v-if="repeatCoinTip" class="companion-bonus">{{ repeatCoinTip }}</text>
       </view>
 
       <!-- 学习伙伴结算：排在奖励之后，不占首屏 -->
@@ -390,6 +392,7 @@ import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion, isCardContentReady } from '../../utils/cardContent'
 import { buildChapterTag } from '../../utils/levelUtils'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
+import { isRepeatCoinRun, REPEAT_COIN_DAILY_CAP } from '../../utils/repeatCoinCap'
 import { buildExamWeakLessons, formatExamTime } from '../../utils/examPaper'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
@@ -405,6 +408,8 @@ const store = useGameStore()
 const userStore = useUserStore()
 // 学习伙伴被动「陪读专注」的额外金币，按本局基础金币的 10% 取整
 const companionBonus = ref(0)
+// 实际入账的伙伴金币（重复路径触帽时可能小于 companionBonus）
+const companionBonusCredited = ref(0)
 // 伙伴结算卡：答对数、经验、等级变化、结算后心情，全部来自既有字段
 const companionSettle = ref(null)
 const companionLevelChange = computed(() => {
@@ -427,6 +432,9 @@ const unlockedCardCount = ref(0)
 // 结算数字滚动：只播一次；系统减少动效时直接呈现终值
 const displayExp = ref(0)
 const displayCoins = ref(0)
+// 重复路径触帽后实际入账的基础金币；-1 表示未截断，直接用 grantedCoins
+const coinGrantOverride = ref(-1)
+const coinDisplayGain = computed(() => (coinGrantOverride.value >= 0 ? coinGrantOverride.value : grantedCoins.value))
 let rewardCountStarted = false
 let rewardRafId = 0
 const showReview = ref(false)
@@ -648,6 +656,26 @@ const coinRateTip = computed(() => {
   if (rate <= 0.2) return '重打奖励按 20% 结算'
   return `首通奖励按 ${Math.round(rate * 100)}% 结算`
 })
+
+// 重复/复习路径计日帽；首通、挑战、每日一题、限时小卷不计
+const levelFirstClearThisRun = computed(() => {
+  const info = store.lastLevelReward
+  if (!info || !info.firstClear) return false
+  return String(info.levelId || '').replace(/-speed$/, '') === String(levelId.value || '').replace(/-speed$/, '')
+})
+const repeatCoinRun = computed(() => isRepeatCoinRun(gameMode.value, {
+  firstClear: levelFirstClearThisRun.value,
+  fromCause: fromCause.value
+}))
+const repeatCoinInfo = ref(null)
+const repeatCoinTip = computed(() => {
+  const info = repeatCoinInfo.value
+  if (!info || info.requested <= 0) return ''
+  if (info.capped) {
+    return `今日重复收益已达上限 ${REPEAT_COIN_DAILY_CAP}，本局 +${info.granted}；经验与进度照常`
+  }
+  return `今日重复收益 +${info.granted} · 剩余 ${info.remaining}/${REPEAT_COIN_DAILY_CAP}`
+})
 // 每日一题按题量折算，不与关卡 5+5×答对 同一口径：
 // 每题 2 经验 + 答对额外 5 经验，每题 1 金币 + 答对额外 2 金币
 // 10 题全错 = 20 经验 / 10 金币，全对 = 70 经验 / 30 金币
@@ -688,7 +716,7 @@ const prefersReducedMotion = () => {
 // 金币/经验 600ms 自增：由 onMounted 触发一次，重复渲染不重播
 const startRewardCountUp = () => {
   const expTarget = expDisplayGain.value
-  const coinTarget = grantedCoins.value
+  const coinTarget = coinDisplayGain.value
   if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
     displayExp.value = expTarget
     displayCoins.value = coinTarget
@@ -979,7 +1007,26 @@ onLoad((options) => {
       expGrantOverride.value = expToGrant
     }
     const expResult = store.addExp(expToGrant)
-    store.addCoins(grantedCoins.value + companionBonus.value)
+    // 重复路径共用每日金币帽：基础金币与伙伴加成都计入，超出部分不再入账
+    let baseCredited = grantedCoins.value
+    let bonusCredited = companionBonus.value
+    let totalCoins = baseCredited + bonusCredited
+    if (repeatCoinRun.value) {
+      const requested = totalCoins
+      const cap = userStore.consumeRepeatCoins(requested, store.getTodayStr())
+      totalCoins = cap.granted
+      baseCredited = Math.min(baseCredited, totalCoins)
+      bonusCredited = totalCoins - baseCredited
+      coinGrantOverride.value = baseCredited
+      repeatCoinInfo.value = {
+        requested,
+        granted: cap.granted,
+        remaining: cap.remaining,
+        capped: cap.capped
+      }
+    }
+    companionBonusCredited.value = bonusCredited
+    store.addCoins(totalCoins)
 
     // 首次通关发「首通印」；只认本次结算的 firstClear，重进不补发
     if (!isChallenge && !isWrongRetry && (gameMode.value === 'level' || gameMode.value === 'speed')) {

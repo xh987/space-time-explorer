@@ -14,6 +14,11 @@ import { MAX_LEVEL, LEVEL_TITLE_OFF, getLevelTitleById, clampLevel } from '../ut
 import { getShopItem, isShopItemAvailable } from '../utils/shop'
 import { avatarById, isAvatarId } from '../utils/avatarLibrary'
 import {
+  normalizeRepeatCoinDaily,
+  repeatCoinRemainingOn,
+  consumeRepeatCoinBudget
+} from '../utils/repeatCoinCap'
+import {
   pickCompanionFields,
   normalizeCompanionFields,
   companionSnapshotEqual,
@@ -100,7 +105,10 @@ export const useUserStore = defineStore('user', {
       dailyPlan: normalizeDailyPlan(saved.dailyPlan),
 
       // 外观档位：system / light / dark；老存档无此字段时按跟随系统
-      themeMode: normalizeThemeMode(saved.themeMode)
+      themeMode: normalizeThemeMode(saved.themeMode),
+
+      // 重复路径金币日帽：{ date, used }；独立于经验日上限，老档缺省 0
+      repeatCoinDaily: normalizeRepeatCoinDaily(saved.repeatCoinDaily)
     }
   },
 
@@ -225,6 +233,21 @@ export const useUserStore = defineStore('user', {
     addCoins(amount) {
       this.coins = toNum(this.coins) + toNum(amount)
       this.saveToStorage()
+    },
+
+    // 今日重复路径金币剩余额度
+    repeatCoinRemaining(today = getLocalDateKey(new Date())) {
+      return repeatCoinRemainingOn(this.repeatCoinDaily, today)
+    },
+
+    // 消耗重复金币额度：返回 { granted, remaining, capped }，跨天自动清零
+    consumeRepeatCoins(amount, today = getLocalDateKey(new Date())) {
+      const res = consumeRepeatCoinBudget(this.repeatCoinDaily, amount, today)
+      if (res.next.date !== this.repeatCoinDaily.date || res.next.used !== this.repeatCoinDaily.used) {
+        this.repeatCoinDaily = res.next
+        this.saveToStorage()
+      }
+      return res
     },
 
     // 购买徽章：事务写穿，多标签同时买同一款只扣一次；成功立即佩戴
@@ -593,7 +616,8 @@ export const useUserStore = defineStore('user', {
         cardReview: this.cardReview,
         cardNotes: this.cardNotes,
         dailyPlan: this.dailyPlan,
-        themeMode: this.themeMode
+        themeMode: this.themeMode,
+        repeatCoinDaily: this.repeatCoinDaily
       })
     },
 
@@ -624,7 +648,9 @@ export const useUserStore = defineStore('user', {
         cardReview: normalizeCardReview(saved.cardReview),
         cardNotes: normalizeCardNotes(saved.cardNotes),
         dailyPlan: normalizeDailyPlan(saved.dailyPlan),
-        themeMode: normalizeThemeMode(saved.themeMode)
+        themeMode: normalizeThemeMode(saved.themeMode),
+        // 云同步/导入落地后同步刷新日帽，避免沿用同步前的旧额度
+        repeatCoinDaily: normalizeRepeatCoinDaily(saved.repeatCoinDaily)
       })
       applyTheme(this.themeMode)
     },
@@ -657,6 +683,7 @@ export const useUserStore = defineStore('user', {
       this.activeThemeSkin = ''
       this.cardNotes = {}
       this.dailyPlan = normalizeDailyPlan(null)
+      this.repeatCoinDaily = normalizeRepeatCoinDaily(null)
       this.saveToStorage()
     }
   }
