@@ -333,6 +333,7 @@ import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 import CompanionMascot from '../../components/CompanionMascot.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
+import { grantCollectible } from '../../utils/contentCoinPolicy'
 import EmptyState from '../../components/EmptyState.vue'
 import {
   getChallengeQuestions,
@@ -1019,9 +1020,7 @@ function grantDailyStreakRewards(streakDays) {
   return coins > 0 ? '+' + coins + ' 金币' : ''
 }
 
-// 章节三关首次全通：同时兑现“地图点亮”和“图鉴收录”奖励，按 levelProgress 派生，不新增字段
-const CHAPTER_CLEAR_COINS = 30
-const ATLAS_COLLECT_COINS = 20
+// 章节三关首次全通：只发章节印，金币口径由 contentCoinPolicy 统一为 0
 
 function getChapterLevelIds(levelIdValue) {
   const parsed = levelIdValue ? parseLevelId(levelIdValue) : null
@@ -1110,9 +1109,9 @@ const nextQuestion = () => {
       const chapterWasCleared = isChapterClearedByStars(chapterIds)
       store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score, store.correctCount, store.maxCombo)
       if (!chapterWasCleared && isChapterClearedByStars(chapterIds)) {
-        userStore.addCoins(CHAPTER_CLEAR_COINS + ATLAS_COLLECT_COINS)
+        const gotSeal = grantCollectible(userStore, 'seal-chapter')
         uni.showToast({
-          title: '章节点亮 +' + CHAPTER_CLEAR_COINS + ' · 图鉴收录 +' + ATLAS_COLLECT_COINS + ' 金币',
+          title: gotSeal ? '章节点亮 · 获得「章节印」' : '章节点亮 · 图鉴收录',
           icon: 'none'
         })
       }

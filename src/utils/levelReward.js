@@ -2,7 +2,7 @@
  * 重打结算口径唯一出处。
  *
  * 已通关关卡再次进入（含速通、挑战关）统一按以下四类用途执行：
- * - 金币：首次通关或星级提升发全额，其余重打按 20%
+ * - 金币：首次通关或星级提升按政策首通倍率（当前 60%），其余重打按 20%
  * - 经验：首次通关或星级提升 100%，同一关第 2 次 50%，第 3 次及以后 30%（见 expReward.js）
  * - 周常：不计入（答题记录 firstClear=false）
  * - 总答题数 / 正确率：照常累计
@@ -11,6 +11,7 @@
  * 不再各自维护一套判断。
  */
 import { CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from './expReward'
+import { FIRST_CLEAR_COIN_RATE } from './contentCoinPolicy'
 
 export const REPLAY_COIN_RATE = 0.2
 export const REPLAY_EXP_RATE = 1
@@ -19,7 +20,7 @@ export const REPLAY_STATS_ELIGIBLE = true
 
 const FULL_POLICY = {
   isReplay: false,
-  coinRate: 1,
+  coinRate: FIRST_CLEAR_COIN_RATE,
   expRate: REPLAY_EXP_RATE,
   weeklyEligible: true,
   statsEligible: true
@@ -78,7 +79,7 @@ export function getSettlementPolicy(mode, info, levelId, expRate = REPLAY_EXP_RA
       // 挑战不写答题历史，也不累计总答题数/正确率
       weeklyEligible: false,
       statsEligible: false,
-      coinRate: isReplay ? REPLAY_COIN_RATE : 1,
+      coinRate: isReplay ? REPLAY_COIN_RATE : FIRST_CLEAR_COIN_RATE,
       expRate: Number(expRate) || 0
     }
   }
@@ -87,7 +88,7 @@ export function getSettlementPolicy(mode, info, levelId, expRate = REPLAY_EXP_RA
   const isReplay = !(info && info.levelId === cleanLevelId && info.passed && (info.firstClear || info.starImproved))
   return {
     ...getAnswerRecordPolicy(isReplay),
-    coinRate: isReplay ? REPLAY_COIN_RATE : 1,
+    coinRate: isReplay ? REPLAY_COIN_RATE : FIRST_CLEAR_COIN_RATE,
     expRate: Number(expRate) || 0
   }
 }

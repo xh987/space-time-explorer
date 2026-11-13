@@ -173,6 +173,15 @@ export const useUserStore = defineStore('user', {
       return this.ownedShopItems.includes(itemId)
     },
 
+    // 发放藏品/成就类外观：只写拥有列表，不扣币、不发币，重复调用幂等
+    grantShopItem(itemId) {
+      if (typeof itemId !== 'string' || !itemId) return false
+      if (this.hasShopItem(itemId)) return false
+      this.ownedShopItems.push(itemId)
+      this.saveToStorage()
+      return true
+    },
+
     buyShopItem(itemId) {
       const item = getShopItem(itemId)
       if (!item) return { ok: false, reason: 'missing' }

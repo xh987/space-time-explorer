@@ -496,6 +496,28 @@
             </view>
           </view>
 
+          <!-- 旅程藏品：首通 / 章节点亮 / 首读改发的收录物，不出售 -->
+          <view class="shop-group">
+            <view class="shop-group-head">
+              <text class="shop-group-title">🧭 旅程藏品</text>
+              <text class="shop-group-meta">已收录 {{ ownedCollectibleCount }}/{{ collectibles.length }}</text>
+            </view>
+            <view class="collect-list">
+              <view
+                v-for="item in collectibles"
+                :key="item.id"
+                class="collect-item"
+                :class="{ owned: userStore.hasShopItem(item.id) }"
+              >
+                <text class="collect-icon">{{ item.icon }}</text>
+                <view class="collect-info">
+                  <text class="collect-name">{{ item.name }}</text>
+                  <text class="collect-desc">{{ userStore.hasShopItem(item.id) ? '已收录' : item.desc }}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
           <!-- 个人头像：金币购买，成就型可在成就达成后白拿 -->
           <view class="shop-group">
             <view class="shop-group-head">
@@ -857,6 +879,7 @@ import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
 import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
+import { COLLECTIBLES } from '../../utils/contentCoinPolicy'
 import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
@@ -1190,6 +1213,8 @@ const tierName = (key) => {
 const avatarAchieved = (item) => Boolean(item.achievement && Array.isArray(store.achievements) && store.achievements.includes(item.achievement))
 const avatarItemOwned = (item) => avatarOwned(item.id, userStore.ownedAvatars, store.achievements)
 const ownedAvatarCount = computed(() => shopAvatars.filter((item) => avatarItemOwned(item)).length)
+const collectibles = COLLECTIBLES
+const ownedCollectibleCount = computed(() => collectibles.filter((item) => userStore.hasShopItem(item.id)).length)
 const avatarCellState = (item) => {
   if (draftAvatar.value === item.id) return '使用中'
   if (avatarItemOwned(item)) return avatarAchieved(item) ? '成就解锁' : '已拥有'
@@ -2273,6 +2298,20 @@ const generateSnapshot = async () => {
 /* 个人头像商品缩略图：圆形裁切，图片走运行时路径 */
 .avatar-thumb { overflow: hidden; border-radius: 50%; }
 .avatar-thumb-img { width: 56rpx; height: 56rpx; display: block; }
+
+/* 旅程藏品：只看收录状态，无购买入口 */
+.collect-list { display: flex; flex-direction: column; gap: $spr-8; }
+.collect-item {
+  display: flex; align-items: center; gap: $spr-16;
+  padding: 10rpx $spr-16; box-sizing: border-box;
+  background: $c-surface-2; border-radius: $rr-16;
+  opacity: .62;
+}
+.collect-item.owned { opacity: 1; }
+.collect-icon { font-size: 34rpx; line-height: 1; flex: none; }
+.collect-info { display: flex; flex-direction: column; gap: 2rpx; }
+.collect-name { font-size: 26rpx; font-weight: bold; color: $c-ink-2; }
+.collect-desc { font-size: 22rpx; color: $c-ink-3; }
 /* 伙伴单品缩略图：只显示该件在画布上的裁剪区，不合成全身 */
 .layer-thumb { position: relative; overflow: hidden; border-radius: 8rpx; background: $c-brand-soft; }
 .layer-thumb-img { position: absolute; display: block; }

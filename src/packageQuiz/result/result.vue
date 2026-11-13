@@ -25,7 +25,7 @@
         </view>
       </view>
       <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
-      <text v-if="levelCoinRate < 1" class="companion-bonus">重打奖励按 20% 结算</text>
+      <text v-if="coinRateTip" class="companion-bonus">{{ coinRateTip }}</text>
 
       <view class="card-preview">
         <text class="card-hint">📜 发现知识卡片</text>
@@ -219,7 +219,7 @@
         </view>
         <text v-if="companionBonus > 0" class="companion-bonus">🌱 伙伴专注 +{{ companionBonus }} 金币</text>
         <text v-if="unlockedCardCount > 0" class="companion-bonus" @tap="openChapterCard">🎴 《{{ currentCard ? currentCard.name : chapter }}》知识卡已收录，点开复习</text>
-        <text v-if="levelCoinRate < 1" class="companion-bonus">{{ gameMode === 'wrong' ? '错题重练按 20% 结算' : '重打奖励按 20% 结算' }}</text>
+        <text v-if="coinRateTip" class="companion-bonus">{{ coinRateTip }}</text>
       </view>
 
       <!-- 学习伙伴结算：排在奖励之后，不占首屏 -->
@@ -389,6 +389,7 @@ import { unlockCardsFromProgress, buildCardUnlockState } from '../../utils/cardU
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion, isCardContentReady } from '../../utils/cardContent'
 import { buildChapterTag } from '../../utils/levelUtils'
+import { grantCollectible } from '../../utils/contentCoinPolicy'
 import { buildExamWeakLessons, formatExamTime } from '../../utils/examPaper'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
@@ -640,6 +641,13 @@ const settlementPolicy = computed(() => {
 // 非首通经验：错因出口、错题重练、重打第 2 次起，统一受每日上限约束
 const repeatExpGrant = computed(() => fromCause.value || gameMode.value === 'wrong' || expRunRate.value < 1)
 const levelCoinRate = computed(() => (fromCause.value ? 0.2 : settlementPolicy.value.coinRate))
+const coinRateTip = computed(() => {
+  const rate = levelCoinRate.value
+  if (rate >= 1) return ''
+  if (gameMode.value === 'wrong' || fromCause.value) return '错题重练按 20% 结算'
+  if (rate <= 0.2) return '重打奖励按 20% 结算'
+  return `首通奖励按 ${Math.round(rate * 100)}% 结算`
+})
 // 每日一题按题量折算，不与关卡 5+5×答对 同一口径：
 // 每题 2 经验 + 答对额外 5 经验，每题 1 金币 + 答对额外 2 金币
 // 10 题全错 = 20 经验 / 10 金币，全对 = 70 经验 / 30 金币
@@ -972,6 +980,15 @@ onLoad((options) => {
     }
     const expResult = store.addExp(expToGrant)
     store.addCoins(grantedCoins.value + companionBonus.value)
+
+    // 首次通关发「首通印」；只认本次结算的 firstClear，重进不补发
+    if (!isChallenge && !isWrongRetry && (gameMode.value === 'level' || gameMode.value === 'speed')) {
+      const levelInfo = store.lastLevelReward
+      const sameLevel = String(levelInfo && levelInfo.levelId || '').replace('-speed', '') === String(levelId.value || '').replace('-speed', '')
+      if (levelInfo && levelInfo.firstClear && sameLevel) {
+        grantCollectible(userStore, 'seal-first-clear')
+      }
+    }
 
     // 发奖后等级变化：仅升级时弹一次，按等级去重，重复进入不重播
     if (expResult && expResult.leveledUp) {
