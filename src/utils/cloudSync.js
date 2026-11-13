@@ -39,6 +39,7 @@ import {
   isLayerDamaged,
   STORAGE_KEYS
 } from './dataManager'
+import { DATA_EPOCH, isStaleEpoch } from './dataEpoch'
 import { useUserStore } from '../stores/user'
 import { useGameStore } from '../stores/index'
 import { useSettingsStore } from '../stores/settings'
@@ -1143,6 +1144,7 @@ function packPayload(payload, rev, updatedAtByServer) {
   return {
     ...payload,
     _rev: rev,
+    _epoch: DATA_EPOCH,
     _updatedAtByServer: updatedAtByServer || null
   }
 }
@@ -1150,10 +1152,12 @@ function packPayload(payload, rev, updatedAtByServer) {
 function unpackPayload(payload) {
   const data = { ...(payload || {}) }
   const rev = Number(data._rev) || 0
+  const epoch = Number(data._epoch) || 0
   const updatedAtByServer = data._updatedAtByServer || null
   delete data._rev
+  delete data._epoch
   delete data._updatedAtByServer
-  return { rev, data, updatedAtByServer }
+  return { rev, epoch, data, updatedAtByServer }
 }
 
 async function fetchCloudLayer(s, layer) {
@@ -1170,6 +1174,9 @@ async function fetchCloudLayer(s, layer) {
   return {
     exists: true,
     rev: unpacked.rev,
+    epoch: unpacked.epoch,
+    // 旧代际整体失效：不参与合并，由新档覆盖
+    stale: isStaleEpoch(unpacked.epoch),
     data: unpacked.data,
     updatedAtByServer: row.updated_at,
     updatedAt: row.updated_at
@@ -1239,6 +1246,13 @@ async function writeWithVerify(s, entry, payload, startRev, roundBase) {
     let read = await fetchCloudLayer(s, entry.layer)
     if (read.error) return { ok: false, error: describeError(read.error) }
     if (read.decryptError) return { ok: false, error: '云端数据无法解密，可能是密码已重置，请联系管理员' }
+
+    if (read.stale) {
+      // 旧代际设备并发上行：不合并，直接用本地新档以更高 rev 覆盖
+      rev = Math.max(rev, read.rev || 0) + 1
+      base = {}
+      continue
+    }
 
     if (read.rev > rev) {
       // 确有另一个写者写了更高版本：以刚读到的云端内容为新的 base，重新三方合并
@@ -1314,7 +1328,12 @@ async function pushLayer(layer) {
 
   let roundBase = null
   let startRev = meta.rev + 1
-  if (!cloud.exists) {
+  if (cloud.stale) {
+    // 云端是旧代际：整层判废，以本地新档为准覆盖写
+    merged = local.data
+    startRev = Math.max(cloud.rev || 0, meta.rev || 0) + 1
+    roundBase = {}
+  } else if (!cloud.exists) {
     merged = local.data
     startRev = Math.max(meta.rev, 0) + 1
     roundBase = {}
@@ -1332,7 +1351,7 @@ async function pushLayer(layer) {
     }
   }
 
-  if (cloud.exists && deepEqual(merged, cloud.data)) {
+  if (!cloud.stale && cloud.exists && deepEqual(merged, cloud.data)) {
     // 拉取云端期间本地可能又写了新数据：此时不能用旧的云端结果覆盖本地
     const after0 = composeLocalPayload(entry)
     if (!deepEqual(after0.data, local.data)) {
@@ -1460,6 +1479,12 @@ async function syncLayer(layer, options = {}) {
   if (cloud.decryptError) {
     lastError = '云端数据无法解密，可能是密码已重置，请联系管理员'
     emitStateChange()
+    return
+  }
+
+  if (cloud.stale) {
+    // 旧代际存档不参与合并，直接由本地新档覆盖
+    await pushLayer(layer)
     return
   }
 
@@ -1675,7 +1700,7 @@ export async function overwriteStudyDate(dateKey) {
   if (cloud.error) return { success: false, error: describeError(cloud.error) }
   if (cloud.decryptError) return { success: false, error: '云端数据无法解密，可能是密码已重置，请联系管理员' }
 
-  const cloudBefore = cloud.exists && typeof cloud.data.lastStudyDate === 'string'
+  const cloudBefore = cloud.exists && !cloud.stale && typeof cloud.data.lastStudyDate === 'string'
     ? cloud.data.lastStudyDate
     : null
   const cloudDirty = !!(cloudBefore && cloudBefore > today)

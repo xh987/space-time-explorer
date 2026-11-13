@@ -3,8 +3,10 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import { piniaPersistPlugin } from './stores/piniaPlugin.js'
 import { applyStoredTheme } from './utils/theme.js'
+import { ensureDataEpoch } from './utils/dataEpoch.js'
 
-// 首帧前先按存档上色，避免深色档先闪一下白
+// 代际不符时先静默重建本地存档，再按存档上色，避免把旧主题/旧进度带进首帧
+ensureDataEpoch()
 applyStoredTheme()
 
 export function createApp() {
