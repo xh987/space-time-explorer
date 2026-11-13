@@ -113,6 +113,14 @@
           }
         },
         {
+          "path": "companion/companion",
+          "style": {
+            "navigationBarTitleText": "学习伙伴",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
           "path": "sprint/sprint",
           "style": {
             "navigationBarTitleText": "每日冲刺赛",
