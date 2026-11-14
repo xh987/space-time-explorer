@@ -792,7 +792,7 @@ loadChapterTotals().then((map) => {
 
 <style scoped>
 .page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: var(--c-page);
   padding: 24rpx 24rpx calc(60rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
@@ -1156,14 +1156,14 @@ loadChapterTotals().then((map) => {
   right: 0;
   bottom: 0;
   background: rgba(15, 23, 42, 0.42);
-  z-index: 200;
+  z-index: 1000;
   display: flex;
   align-items: flex-end;
 }
 .sheet {
   position: relative;
   width: 100%;
-  max-height: 90vh;
+  max-height: calc(90 * var(--vh1));
   background: var(--c-surface);
   border-radius: 28rpx 28rpx 0 0;
   padding: 12rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
@@ -1254,7 +1254,7 @@ loadChapterTotals().then((map) => {
 .sheet-body {
   flex: 0 1 auto;
   min-height: 0;
-  max-height: 72vh;
+  max-height: calc(72 * var(--vh1));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -1554,7 +1554,7 @@ loadChapterTotals().then((map) => {
 
 /* 课详情小半屏 */
 .lesson-sheet {
-  max-height: 46vh;
+  max-height: calc(46 * var(--vh1));
 }
 .ls-head {
   display: flex;
@@ -1649,7 +1649,7 @@ loadChapterTotals().then((map) => {
   right: 0;
   top: 0;
   bottom: 0;
-  z-index: 260;
+  z-index: 1010;
   display: flex;
   align-items: flex-end;
   background: rgba(15, 23, 42, 0.5);
@@ -1672,7 +1672,14 @@ loadChapterTotals().then((map) => {
   color: var(--c-ink);
 }
 .note-close {
-  padding: 8rpx 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80rpx;
+  min-height: 80rpx;
+  margin: -20rpx -12rpx -20rpx 0;
+  padding: 0 12rpx;
+  box-sizing: border-box;
   font-size: 24rpx;
   color: var(--c-ink-3);
 }

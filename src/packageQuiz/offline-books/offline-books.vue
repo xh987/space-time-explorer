@@ -17,6 +17,15 @@
     <view class="sum">已可离线 {{ offlineCount }} 册 · 占用 {{ usedText }}</view>
     <view class="tip">已可离线的册断网也能刷题；知识卡按学科保存，同科册共用一份，删完该科的册才释放。保存只占本机空间，可随时删除。</view>
 
+    <template v-if="!groups.length">
+      <view class="state">
+        <text class="state-title">暂无可管理的册</text>
+        <text class="state-desc">本机题库清单为空，更新到含题库的版本后再来</text>
+        <view class="retry" @tap="refresh">重新加载</view>
+      </view>
+    </template>
+
+    <template v-else>
     <view v-for="group in groups" :key="group.id" class="group">
       <text class="group-name">{{ group.name }}<text v-if="group.cardBytes" class="row-meta"> · 知识卡 {{ group.cardText }}</text></text>
       <view v-for="row in group.rows" :key="row.id" class="row">
@@ -30,6 +39,7 @@
         <text v-else class="action primary" @tap="save(row)">保存到本机</text>
       </view>
     </view>
+    </template>
     </template>
   </view>
 </template>
@@ -295,7 +305,7 @@ async function remove(row) {
 
 <style scoped>
 .page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   padding: 24rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
   background: var(--c-page);
 }

@@ -127,3 +127,17 @@ export function consumeDailyRepeatExp(gain) {
   }
   return allowed
 }
+
+/**
+ * 归还当日已占用但最终未入账的额度（入账失败回滚用）。
+ * 只回退当天、且不超过上限。
+ */
+export function refundDailyRepeatExp(gain) {
+  const amount = Math.max(0, Math.round(Number(gain) || 0))
+  if (amount <= 0) return
+  const today = getLocalDateKey()
+  const state = readMap(DAILY_KEY)
+  if (!state || state.date !== today) return
+  const used = Math.max(0, Number(state.used) || 0)
+  writeMap(DAILY_KEY, { date: today, used: Math.max(0, used - amount) })
+}

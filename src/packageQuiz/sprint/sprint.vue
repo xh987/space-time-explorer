@@ -242,12 +242,43 @@ function clearTimer() {
 }
 
 function tick() {
-  const left = (deadline - Date.now()) / 1000
-  remaining.value = Math.max(0, left)
+  let left = (deadline - Date.now()) / 1000
+  // 系统时间回拨会让剩余时间跳成几十万秒（实测 3 天 = 259208 秒），
+  // 同时把 deadline 夹回「现在 + 单题时长」，否则整局不再超时
+  if (left > SPRINT_SECONDS) {
+    deadline = Date.now() + SPRINT_SECONDS * 1000
+    left = SPRINT_SECONDS
+  }
+  remaining.value = Math.max(0, Math.min(SPRINT_SECONDS, left))
   if (left <= 0) {
     clearTimer()
     submit(null)
   }
+}
+
+// 切后台/切标签暂停：回来把暂停时长补回 deadline 与题起点，按剩余秒数继续。
+// 与答题页速通口径一致，避免回前台按绝对 deadline 直接判超时、把未作答题写进错题本。
+let pausedAt = 0
+function pauseRunTimer() {
+  if (state.value !== 'quiz' || locked || pausedAt) return
+  pausedAt = Date.now()
+  if (timerId) {
+    clearInterval(timerId)
+    timerId = null
+  }
+}
+function resumeRunTimer() {
+  if (!pausedAt) return
+  const raw = Date.now() - pausedAt
+  // 补偿加上下界：系统时间前跳时 raw 可能是几天，直接加到 deadline 会让倒计时显示 259200 秒
+  const delta = Math.min(Math.max(0, raw), SPRINT_SECONDS * 1000)
+  pausedAt = 0
+  if (state.value !== 'quiz' || locked) return
+  // 后跳补偿也不能超过单题总时长，避免把 deadline 推到很远
+  deadline = Math.min(deadline + delta, Date.now() + SPRINT_SECONDS * 1000)
+  questionStart = Math.min(questionStart + delta, Date.now())
+  if (!timerId) timerId = setInterval(tick, 100)
+  tick()
 }
 
 function startQuestion() {
@@ -259,7 +290,8 @@ function startQuestion() {
   deadline = questionStart + SPRINT_SECONDS * 1000
   clearTimer()
   tick()
-  timerId = setInterval(tick, 100)
+  // 暂停中开新题不启定时器，回前台由 resumeRunTimer 统一续跑
+  if (!pausedAt) timerId = setInterval(tick, 100)
 }
 
 function choose(i) {
@@ -487,6 +519,8 @@ onLoad(() => {
 onShow(() => {
   // 答题/冲刺场景切到有节奏的 BGM
   setBgmScene('rhythm')
+  // 从后台回来：先续跑被暂停的计时，再处理选册返回
+  resumeRunTimer()
   const pick = takeSprintPick()
   if (!pick) return
   volume.value = pick
@@ -496,24 +530,41 @@ onShow(() => {
 })
 
 onHide(() => {
-  // 离开页面：收掉未播完的反馈音，音乐回到舒缓场景
+  // 离开页面：暂停计时并收掉未播完的反馈音，音乐回到舒缓场景
+  pauseRunTimer()
   flushSfx()
   setBgmScene('calm')
 })
 
-onUnmounted(clearTimer)
+// H5 下切标签不触发 onHide 时同样按可见性暂停恢复
+let visibilityHandler = null
+if (typeof document !== 'undefined' && document.addEventListener) {
+  visibilityHandler = () => {
+    if (document.hidden) pauseRunTimer()
+    else resumeRunTimer()
+  }
+  document.addEventListener('visibilitychange', visibilityHandler)
+}
+
+onUnmounted(() => {
+  clearTimer()
+  if (visibilityHandler && typeof document !== 'undefined' && document.removeEventListener) {
+    document.removeEventListener('visibilitychange', visibilityHandler)
+    visibilityHandler = null
+  }
+})
 </script>
 
 <style lang="scss" scoped>
 .sprint-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-bg;
   padding: $spr-32 $spr-24 $spr-48;
   box-sizing: border-box;
 }
 
 .sprint-state {
-  min-height: 60vh;
+  min-height: calc(60 * var(--vh1));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -652,7 +703,7 @@ onUnmounted(clearTimer)
 .sprint-feedback.wrong { color: $c-error-text; }
 
 .sprint-result {
-  min-height: 70vh;
+  min-height: calc(70 * var(--vh1));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -660,7 +711,7 @@ onUnmounted(clearTimer)
 
 /* 启动面板：先确认当前册，再开始冲刺 */
 .sprint-ready {
-  min-height: 70vh;
+  min-height: calc(70 * var(--vh1));
   display: flex;
   align-items: center;
   justify-content: center;

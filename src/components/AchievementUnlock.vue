@@ -187,6 +187,7 @@ onUnmounted(() => {
 .achievement-card {
   position: relative;
   width: 600rpx;
+  max-width: 92vw;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   border-radius: 32rpx;
   padding: 48rpx 40rpx;
@@ -196,6 +197,7 @@ onUnmounted(() => {
   pointer-events: auto;
   animation: ach-pop 260ms ease-out both;
 }
+/* 长成就名不顶出屏幕：允许在词间断行（横屏 390 高） */
 .queue-tip {
   position: absolute; top: 16rpx; right: 24rpx;
   font-size: 24rpx; color: rgba(255,255,255,0.6);
@@ -231,6 +233,7 @@ onUnmounted(() => {
 .achievement-name {
   font-size: 42rpx; font-weight: bold; color: #ffffff;
   display: block; margin-bottom: 12rpx; position: relative;
+  word-break: break-word; overflow-wrap: anywhere;
 }
 .summary-sub {
   font-size: 24rpx; color: #aaaaaa;
@@ -273,5 +276,18 @@ onUnmounted(() => {
 }
 @media (prefers-reduced-motion: reduce) {
   .achievement-card, .glow-bg { animation: none !important; }
+}
+/* 横屏（画布高 390）：收窄顶部留白并允许整层滚动，长文案不顶出屏幕 */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .achievement-overlay {
+    align-items: center;
+    padding: 12rpx 0;
+    overflow-y: auto;
+  }
+  .achievement-card {
+    max-width: 92vw;
+    max-height: calc(100 * var(--vh1) - 24rpx);
+    overflow-y: auto;
+  }
 }
 </style>

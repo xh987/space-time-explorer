@@ -342,7 +342,7 @@ const goBack = () => {
 
 <style scoped>
 .geo-explore-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 50%, #2c5f2d 100%);
 }
 
@@ -919,7 +919,7 @@ const goBack = () => {
 
 .preview-image {
   width: 100%;
-  height: 70vh;
+  height: calc(70 * var(--vh1));
 }
 
 .preview-tip {
@@ -930,7 +930,7 @@ const goBack = () => {
 
 .preview-error {
   width: 100%;
-  height: 70vh;
+  height: calc(70 * var(--vh1));
   display: flex;
   flex-direction: column;
   align-items: center;

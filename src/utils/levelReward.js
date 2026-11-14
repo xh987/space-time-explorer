@@ -127,7 +127,10 @@ export function calcMidwayReward(mode, answered, correct, expRate = 1) {
       coins: Math.round((5 + right * 5) * REPLAY_COIN_RATE)
     }
   }
-  const coinRate = (mode === 'level' || mode === 'speed' || mode === 'wrong') ? REPLAY_COIN_RATE : 1
+  // 随机练习与完整结算同口径（首通 60%），不再中途按 100% 先发、结算只给 60%
+  const coinRate = (mode === 'level' || mode === 'speed' || mode === 'wrong')
+    ? REPLAY_COIN_RATE
+    : (mode === 'random' ? FIRST_CLEAR_COIN_RATE : 1)
   const rate = Math.max(0, Number(expRate) || 0)
   return {
     exp: Math.round((10 + right * 10) * rate),
@@ -138,4 +141,100 @@ export function calcMidwayReward(mode, answered, correct, expRate = 1) {
 // 兼容旧调用：仅返回金币倍率
 export function resolveLevelCoinRate(info, mode, levelId) {
   return getSettlementPolicy(mode, info, levelId).coinRate
+}
+
+// 结算页待打开标记：答题页跳转前落盘，结果页成功挂载后清除。
+// 进程在跳转途中被杀时，下次进首页按同一 url 回到结算页补发，避免首通/升星奖励丢失。
+export const PENDING_RESULT_KEY = 'ste_pending_result_v1'
+// 只补最近 30 分钟内的结算，避免隔天启动被一个旧结算页打断
+const PENDING_RESULT_TTL_MS = 30 * 60 * 1000
+
+export function savePendingResult(url) {
+  if (!url) return false
+  try {
+    uni.setStorageSync(PENDING_RESULT_KEY, JSON.stringify({ url, at: Date.now() }))
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
+export function readPendingResult() {
+  try {
+    const raw = uni.getStorageSync(PENDING_RESULT_KEY)
+    if (!raw) return null
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object') return null
+    const url = typeof parsed.url === 'string' ? parsed.url : ''
+    const at = Number(parsed.at) || 0
+    if (!url || !at) return null
+    if (Date.now() - at > PENDING_RESULT_TTL_MS) {
+      // 过期即清键：只忽略不清理的话，时钟回拨 30 分钟内会把这个结算页复活再来一次
+      clearPendingResult()
+      return null
+    }
+    return { url, at }
+  } catch (e) {
+    return null
+  }
+}
+
+export function clearPendingResult() {
+  try {
+    uni.removeStorageSync(PENDING_RESULT_KEY)
+  } catch (e) {}
+}
+
+// ==================== 结算提交边界（记账 + 入账） ====================
+// 结果页发奖顺序：写 outbox → 记账 → 入账 → 清 outbox。
+// 进程在任意一步被杀：启动时 outbox 还在就补记账再补发，不会出现「账本已记、奖励没发」。
+export const GRANT_OUTBOX_KEY = 'ste_grant_outbox_v1'
+const GRANT_OUTBOX_TTL_MS = 60 * 60 * 1000
+
+export function writeGrantOutbox(payload) {
+  const exp = Math.max(0, Math.round(Number(payload && payload.exp) || 0))
+  const coins = Math.max(0, Math.round(Number(payload && payload.coins) || 0))
+  const claimIds = ((payload && payload.claimIds) || []).filter(id => typeof id === 'string' && id)
+  const box = { exp, coins, claimIds, at: Date.now() }
+  try {
+    uni.setStorageSync(GRANT_OUTBOX_KEY, JSON.stringify(box))
+    return box
+  } catch (e) {
+    return null
+  }
+}
+
+/** 读取待补发记录；过期（超过 1 小时）直接丢，避免隔天补一笔旧奖励 */
+export function readGrantOutbox() {
+  try {
+    const raw = uni.getStorageSync(GRANT_OUTBOX_KEY)
+    if (!raw) return null
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object') return null
+    const at = Number(parsed.at) || 0
+    if (!at || Date.now() - at > GRANT_OUTBOX_TTL_MS) {
+      clearGrantOutbox()
+      return null
+    }
+    const exp = Math.max(0, Math.round(Number(parsed.exp) || 0))
+    const coins = Math.max(0, Math.round(Number(parsed.coins) || 0))
+    if (exp <= 0 && coins <= 0) {
+      clearGrantOutbox()
+      return null
+    }
+    return {
+      exp,
+      coins,
+      claimIds: Array.isArray(parsed.claimIds) ? parsed.claimIds.filter(id => typeof id === 'string' && id) : [],
+      at
+    }
+  } catch (e) {
+    return null
+  }
+}
+
+export function clearGrantOutbox() {
+  try {
+    uni.removeStorageSync(GRANT_OUTBOX_KEY)
+  } catch (e) {}
 }

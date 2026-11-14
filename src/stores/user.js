@@ -243,9 +243,9 @@ export const useUserStore = defineStore('user', {
       this.saveToStorage()
     },
 
-    // 今日重复路径金币剩余额度
-    repeatCoinRemaining(today = getLocalDateKey(new Date())) {
-      return repeatCoinRemainingOn(this.repeatCoinDaily, today)
+    // 今日重复路径金币剩余额度（帽值按当日答题数折算，调用方可传入当日答题数）
+    repeatCoinRemaining(today = getLocalDateKey(new Date()), answeredToday = 0) {
+      return repeatCoinRemainingOn(this.repeatCoinDaily, today, answeredToday)
     },
 
     // 消耗重复金币额度：返回 { granted, remaining, capped }，跨天自动清零

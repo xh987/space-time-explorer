@@ -491,7 +491,7 @@ onPageScroll((e) => {
 
 <style lang="scss" scoped>
 .volume-select-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-brand;
 }
 
@@ -663,7 +663,7 @@ onPageScroll((e) => {
   position: relative;
   width: 100%;
   padding-bottom: 125%;
-  background: #EDE6D8;
+  background: $c-gray-100;
   overflow: hidden;
 }
 
@@ -687,19 +687,19 @@ onPageScroll((e) => {
   align-items: center;
   justify-content: center;
   gap: $sp-4;
-  background: #EDE6D8;
+  background: $c-gray-100;
 }
 
 .cover-placeholder-text {
   font-size: $fs-14;
-  color: $c-gray-400;
+  color: $c-gray-500;
   letter-spacing: 2px;
 }
 
 /* 重试一次仍失败：占位保留，进册不受影响 */
 .cover-error-text {
   font-size: $fs-12;
-  color: $c-gray-400;
+  color: $c-gray-500;
 }
 
 .cover-spine {

@@ -199,7 +199,7 @@ onLoad((options) => {
 
 <style scoped>
 .page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: var(--c-page);
   padding: 24rpx 24rpx calc(60rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;

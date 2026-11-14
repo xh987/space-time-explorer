@@ -271,6 +271,9 @@ import { useNavBar } from '../../composables/useNavBar'
 import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { requireLearningAccess } from '../../utils/trial'
+import { readPendingResult, readGrantOutbox, clearGrantOutbox, clearPendingResult } from '../../utils/levelReward'
+import { claimGrant } from '../../utils/grantLedger'
+import { onLocalDayChange } from '../../utils/dayRollover'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -328,7 +331,49 @@ function handlePlanCell(kind) {
   handleModuleClick('adventure')
 }
 
-onShow(refreshDailyState)
+onShow(async () => {
+  // 上次结算在入账前被杀：先补记账再补发，补完不再拉起结算页
+  const recovered = await recoverPendingGrant()
+  if (!recovered) {
+    // 上次结算页没打开（进程在跳转途中被杀）：回首页时补回同一个结算页，按同一档位补发
+    const pending = readPendingResult()
+    if (pending) {
+      uni.reLaunch({ url: pending.url })
+      return
+    }
+  }
+  refreshDailyState()
+})
+
+// 结算 outbox：账本先占、入账后清；启动时还在就说明奖励没发完，补记账后按记录金额补发
+const recoverPendingGrant = async () => {
+  const box = readGrantOutbox()
+  if (!box) return false
+  try {
+    for (const id of box.claimIds) {
+      try {
+        await claimGrant(id)
+      } catch (e) {}
+    }
+    if (box.exp > 0) store.addExp(box.exp)
+    if (box.coins > 0) userStore.addCoins(box.coins)
+  } catch (e) {
+    // 仍然写不进去：保留 outbox，下次启动继续补
+    return false
+  }
+  clearGrantOutbox()
+  // 奖励已补发，避免同一个结算页再被拉起二次结算
+  clearPendingResult()
+  return true
+}
+
+// 整夜挂在前台跨 0 点：重算今日一题与每日计划，避免昨天的「已完成」挡住新一天
+const stopDayWatch = onLocalDayChange(() => {
+  refreshDailyState()
+  refreshPlan()
+  refreshSprintBest()
+})
+onUnmounted(stopDayWatch)
 
 // ===== 抢答赛（只读 sprintBest，不影响关卡存档） =====
 // 每日冲刺赛：首页只读当前册的最佳，不新增入口
@@ -743,6 +788,11 @@ function showLockTip(hint) {
 onMounted(async () => {
   try {
     loadError.value = false
+    // 首屏三块数据都来自本地存档与题库索引：任一读取抛错就进错误空态，
+    // 而不是照常渲染出半截页面（原来 try 里没有任何真实读取，错误态永远不可达）
+    refreshDailyState()
+    refreshPlan()
+    refreshSprintBest()
   } catch (e) {
     console.error('加载失败:', e)
     loadError.value = true
@@ -754,7 +804,7 @@ onMounted(async () => {
 
 <style lang="scss" scoped>
 .home {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-page;
   padding: 0 $spr-32 $spr-64;
 }
@@ -784,7 +834,7 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   padding: $spr-32;
 }
 
@@ -1304,7 +1354,7 @@ onMounted(async () => {
 @media screen and (min-width: 600px) and (orientation: portrait), screen and (min-width: 901px) {
   .home {
     /* 扣掉原生底栏与安全区，避免底栏占位把页面多顶出一屏 */
-    min-height: calc(100vh - var(--tab-bar-height, 50px) - env(safe-area-inset-bottom));
+    min-height: calc(calc(100 * var(--vh1)) - var(--tab-bar-height, 50px) - env(safe-area-inset-bottom));
     padding-bottom: 32rpx;
   }
   .top-section { padding-top: 4rpx; margin-bottom: 4rpx; }

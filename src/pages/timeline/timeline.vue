@@ -304,7 +304,7 @@ const goBack = () => {
 
 <style scoped>
 .timeline-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
 }
 
@@ -771,7 +771,7 @@ const goBack = () => {
 
 .preview-image {
   width: 100%;
-  height: 70vh;
+  height: calc(70 * var(--vh1));
 }
 
 .preview-tip {
@@ -782,7 +782,7 @@ const goBack = () => {
 
 .preview-error {
   width: 100%;
-  height: 70vh;
+  height: calc(70 * var(--vh1));
   display: flex;
   flex-direction: column;
   align-items: center;

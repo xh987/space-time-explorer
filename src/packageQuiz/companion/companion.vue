@@ -290,7 +290,7 @@ import {
   outingMaxFor,
   LEVEL_THRESHOLDS,
   COMPANION_MAX_LEVEL,
-  FEED_COST,
+  feedCostFor,
   FEED_MAX,
   groupProgress,
   getCardPool,
@@ -406,7 +406,9 @@ const outingCostOf = (base) => {
   return pct > 0 && base > 0 ? base - Math.round(base * pct / 100) : base
 }
 const nextOutingCost = computed(() => outingCostOf(OUTING_COSTS[Math.min(OUTING_COSTS.length - 1, outingUsed.value)] || 0))
-const canFeed = computed(() => feedsToday.value < FEED_MAX && userStore.coins >= FEED_COST)
+// 今日经验帽已满时喂养免费：展示与事务共用 feedCostFor，避免按钮写 10 币却不扣
+const feedCost = computed(() => feedCostFor(userStore, todayKey()))
+const canFeed = computed(() => feedsToday.value < FEED_MAX && userStore.coins >= feedCost.value)
 const canOuting = computed(() => {
   if (outingUsed.value >= outingMax.value) return false
   if (userStore.lastStudyDate !== todayKey()) return false
@@ -416,9 +418,10 @@ const canOuting = computed(() => {
 const feedSubText = computed(() => {
   const feeds = feedsToday.value
   if (feeds >= FEED_MAX) return `今日已喂完 · ${FEED_MAX}/${FEED_MAX}`
-  if (userStore.coins < FEED_COST) return `金币不足 · 差 ${FEED_COST - userStore.coins}`
+  if (userStore.coins < feedCost.value) return `金币不足 · 差 ${feedCost.value - userStore.coins}`
+  if (feedCost.value === 0) return `经验已满 · 免费喂 · 今日 ${feeds}/${FEED_MAX}`
   if (userStore.companionMood.value >= 100) return '心情已满 · 仅得经验 +10'
-  return `${FEED_COST} 金币 · 今日 ${feeds}/${FEED_MAX}`
+  return `${feedCost.value} 金币 · 今日 ${feeds}/${FEED_MAX}`
 })
 const outingSubText = computed(() => {
   if (canOuting.value) return `${nextOutingCost.value === 0 ? '免费' : nextOutingCost.value + ' 金币'} · 今日 ${outingUsed.value}/${outingMax.value}`
@@ -639,7 +642,7 @@ onUnmounted(() => {
 const doFeed = () => {
   if (!canFeed.value) {
     if (feedsToday.value >= FEED_MAX) uni.showToast({ title: `今日已喂完 ${FEED_MAX}/${FEED_MAX}`, icon: 'none' })
-    else uni.showToast({ title: `金币不足 · 差 ${FEED_COST - userStore.coins}`, icon: 'none' })
+    else uni.showToast({ title: `金币不足 · 差 ${feedCost.value - userStore.coins}`, icon: 'none' })
     return
   }
   userStore.settleCompanion(todayKey(), hasComboMaster.value)
@@ -656,7 +659,7 @@ const doFeed = () => {
   } else if (result.reason === 'duplicate') {
     uni.showToast({ title: '这一份已经被喂过', icon: 'none' })
   } else if (result.reason === 'poor') {
-    uni.showToast({ title: `金币不足 · 差 ${FEED_COST - userStore.coins}`, icon: 'none' })
+    uni.showToast({ title: `金币不足 · 差 ${feedCost.value - userStore.coins}`, icon: 'none' })
   } else {
     uni.showToast({ title: `今日已喂完 ${FEED_MAX}/${FEED_MAX}`, icon: 'none' })
   }
@@ -798,7 +801,7 @@ const goShop = () => {
 
 <style lang="scss" scoped>
 .companion-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-bg;
   padding-bottom: calc(#{$spr-64} + env(safe-area-inset-bottom));
   box-sizing: border-box;
@@ -1006,13 +1009,13 @@ const goShop = () => {
   background: $c-brand; color: $c-white; font-size: 18rpx; padding: 0 4px; box-sizing: border-box;
 }
 .partner-preview-mask {
-  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 30;
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: center;
   padding: 24px; box-sizing: border-box;
   background: rgba(0, 0, 0, 0.55);
 }
 .partner-preview-panel {
-  position: relative; width: 100%; max-width: 360px; max-height: 86vh;
+  position: relative; width: 100%; max-width: 360px; max-height: calc(86 * var(--vh1));
   display: flex; flex-direction: column; align-items: center;
   padding: 16px; box-sizing: border-box; overflow: auto;
   background: $c-surface; border-radius: $rr-32;
@@ -1103,7 +1106,7 @@ const goShop = () => {
 /* 出游五档演出：普通 1.2s / 稀有 1.8s / 史诗 2.8s / 传说 3.6s / 神话 4.6s。
    只动 transform/opacity；低端机与「减少动态效果」走 is-simple（时长不变、去粒子与震动）。 */
 .outing-stage {
-  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40;
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1010;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding-bottom: env(safe-area-inset-bottom);
   background: rgba(12, 16, 24, 0.9);
@@ -1160,7 +1163,8 @@ const goShop = () => {
 }
 
 /* 神话白闪进场 */
-.outing-flash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #fff; opacity: 0; }
+/* 神话档闪光：暖金中心光而不是整屏纯白，峰值压到 0.7，避免近白闪刺眼 */
+.outing-flash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 45%, rgba(255, 231, 166, 0.92) 0%, rgba(255, 198, 92, 0.6) 38%, rgba(255, 198, 92, 0) 72%); opacity: 0; }
 .tier-mythic .outing-flash { animation: outing-flash var(--dur) ease-out both; }
 
 /* 爆点：史诗起，卡片翻开的瞬间向外扩散一圈 */
@@ -1273,9 +1277,9 @@ const goShop = () => {
   100% { opacity: 0; transform: scaleY(1) scaleX(1); }
 }
 @keyframes outing-flash {
-  0% { opacity: 0.96; }
-  12% { opacity: 0.5; }
-  30% { opacity: 0; }
+  0% { opacity: 0.7; }
+  14% { opacity: 0.34; }
+  32% { opacity: 0; }
   100% { opacity: 0; }
 }
 @keyframes outing-shine {

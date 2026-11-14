@@ -249,7 +249,7 @@ const doConvert = () => {
 
 <style lang="scss" scoped>
 .collection-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-bg;
   padding-bottom: calc(#{$spr-64} + env(safe-area-inset-bottom));
   box-sizing: border-box;
@@ -475,7 +475,7 @@ const doConvert = () => {
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 20;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -513,6 +513,11 @@ const doConvert = () => {
   line-height: 1.7;
 }
 .collection-detail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80rpx;
+  box-sizing: border-box;
   margin-top: $spr-24;
   padding: $spr-16 $spr-40;
   border-radius: $rr-pill;
@@ -537,6 +542,7 @@ const doConvert = () => {
 .collection-detail-actions .collection-detail-btn {
   margin-top: $spr-16;
   padding: $spr-16 $spr-24;
+  min-height: 80rpx;
   font-size: $fsr-24;
   background: $c-gray-100;
   color: $c-gray-900;

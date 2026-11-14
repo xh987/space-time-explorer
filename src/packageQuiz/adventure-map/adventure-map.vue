@@ -923,7 +923,7 @@ onUnload(() => {
 
 <style lang="scss" scoped>
 .chapter-map-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $grad-brand-diag;
 }
 
@@ -936,7 +936,7 @@ onUnload(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 80vh;
+  height: calc(80 * var(--vh1));
   color: $c-white;
   font-size: $fs-16;
   padding: 0 $sp-16;

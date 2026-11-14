@@ -83,8 +83,8 @@ export function outingMaxFor() {
 // 角色只做行为包：影响性格、台词与加成，不改变外观（外观仍只走 base-1 + 分层）
 // 480/520 为售价，+5% 金币被动与行为加成见 companionPersona
 export const COMPANION_CHARACTERS = [
-  { id: 'char-sage', name: '学者', short: '学者', price: 480, image: 'guide-sage', coinBonus: 0.05, tagline: '治学 · 稳', bonusLabel: '金币 +5% · 伙伴经验 +10%' },
-  { id: 'char-scout', name: '侦察', short: '侦察', price: 520, image: 'guide-scout', coinBonus: 0.05, tagline: '探索 · 冲', bonusLabel: '金币 +5% · 出游消耗 -10%' }
+  { id: 'char-sage', name: '学者', short: '学者', price: 480, image: 'guide-sage', coinBonus: 0.05, tagline: '治学 · 稳', bonusLabel: '关卡/速通/每日/随机基础金币 +5% · 伙伴经验 +10%' },
+  { id: 'char-scout', name: '侦察', short: '侦察', price: 520, image: 'guide-scout', coinBonus: 0.05, tagline: '探索 · 冲', bonusLabel: '关卡/速通/每日/随机基础金币 +5% · 出游消耗 -10%' }
 ]
 
 function pad2(n) {
@@ -223,9 +223,10 @@ export function normalizeCompanionFields(user) {
 }
 
 /**
- * 结算本地日：跨天/日期回拨/老档空日期都会把当天次数清零。
+ * 结算本地日：跨天/日期回拨/老档空日期都会把当天次数清零或保持已用。
  * - 前进：按日衰减并重置喂养与出游次数
- * - 回拨（手动改时间/切时区）：不衰减，但把日键改到当天并清零次数，避免整天被锁死
+ * - 回拨（手动改时间/切时区）：日键水位只向前，不衰减、也不清零当天次数，
+ *   避免「回拨一次多拿 60 经验 + 3 次出游 + 1 次喂养」，与 repeatCoinCap/expReward 同口径
  * - 空日期（老档或字段丢失）：一律按陈旧计数处理，不能带着旧次数进入今天
  * 返回 { user, rollback, dayDiff, decayed }
  */
@@ -235,43 +236,52 @@ export function settleCompanion(user, todayKey) {
   const exp = u.companionExpedition
   const key = todayKey || getLocalDateKey()
   const lastValid = maxDate(mood.date, exp.date)
-  const rollback = !!lastValid && key < lastValid
+  // 经验日帽的日期也并入水位：只回拨经验日帽一处同样能重置经验额度
+  const watermark = maxDate(lastValid, (u.companionExpDaily && u.companionExpDaily.date) || '')
+  const rollback = !!watermark && key < watermark
   let dayDiff = 0
   let decayed = 0
   // 喂养/出游都会写 companionExpDaily.date；它早于今天说明当天没有任何喂养/出游动作
   const expDailyDate = (u.companionExpDaily && u.companionExpDaily.date) || ''
   const stampStale = !expDailyDate || expDailyDate < key
 
-  if (mood.date !== key) {
-    if (mood.date && key > mood.date) {
-      dayDiff = Math.max(0, diffDays(mood.date, key) || 1)
-      // 角色心情曲线：学者掉得慢、侦察掉得快；Lv4 每日少掉 5，Lv7 再少掉 2
-      const curve = moodCurveOf(u.companionOutfits.wearingCharacter)
-      const decayRelief = (u.companionLevel >= 4 ? 5 : 0) + (u.companionLevel >= 7 ? 2 : 0)
-      const decayPerDay = Math.max(0, curve.decay - decayRelief)
-      decayed = decayPerDay * Math.min(dayDiff, DECAY_MAX_DAYS)
-      mood.value = Math.max(0, mood.value - decayed)
+  if (rollback) {
+    // 回拨：水位日与当天次数原样保留，喂养/出游/经验都被锁在水位日的已用状态，
+    // 等真实日期追平水位后自然换天
+    if (!mood.date) mood.date = key
+    if (!exp.date) exp.date = key
+  } else {
+    if (mood.date !== key) {
+      if (mood.date && key > mood.date) {
+        dayDiff = Math.max(0, diffDays(mood.date, key) || 1)
+        // 角色心情曲线：学者掉得慢、侦察掉得快；Lv4 每日少掉 5，Lv7 再少掉 2
+        const curve = moodCurveOf(u.companionOutfits.wearingCharacter)
+        const decayRelief = (u.companionLevel >= 4 ? 5 : 0) + (u.companionLevel >= 7 ? 2 : 0)
+        const decayPerDay = Math.max(0, curve.decay - decayRelief)
+        decayed = decayPerDay * Math.min(dayDiff, DECAY_MAX_DAYS)
+        mood.value = Math.max(0, mood.value - decayed)
+      }
+      mood.date = key
+      mood.feeds = 0
+    } else if (mood.feeds > 0 && stampStale) {
+      // 日期已被合并写成今天、喂养次数却来自昨天：按陈旧计数清零，
+      // 否则今天一进页面就显示「今日已喂完」。
+      mood.feeds = 0
     }
-    mood.date = key
-    mood.feeds = 0
-  } else if (mood.feeds > 0 && stampStale) {
-    // 日期已被合并写成今天、喂养次数却来自昨天：按陈旧计数清零，
-    // 否则今天一进页面就显示「今日已喂完」。
-    mood.feeds = 0
-  }
 
-  // 出游次数只认日键：空日期、跨天、回拨都直接归零。
-  // 另一类脏数据：日期被合并写成今天、次数留在昨天。出游要求当天先学习，
-  // 且出游必写当日经验日帽；两者都对不上时不可能产生今天的次数，同样清零。
-  if (exp.date !== key) {
-    exp.date = key
-    exp.freeUsed = 0
-    exp.paidUsed = 0
-    exp.last = null
-  } else if ((exp.freeUsed > 0 || exp.paidUsed > 0) && (stampStale || u.lastStudyDate !== key)) {
-    exp.freeUsed = 0
-    exp.paidUsed = 0
-    exp.last = null
+    // 出游次数只认日键：空日期、跨天都直接归零。
+    // 另一类脏数据：日期被合并写成今天、次数留在昨天。出游要求当天先学习，
+    // 且出游必写当日经验日帽；两者都对不上时不可能产生今天的次数，同样清零。
+    if (exp.date !== key) {
+      exp.date = key
+      exp.freeUsed = 0
+      exp.paidUsed = 0
+      exp.last = null
+    } else if ((exp.freeUsed > 0 || exp.paidUsed > 0) && (stampStale || u.lastStudyDate !== key)) {
+      exp.freeUsed = 0
+      exp.paidUsed = 0
+      exp.last = null
+    }
   }
 
   u.companionLevel = Math.max(u.companionLevel, levelForExp(u.companionExp))
@@ -498,6 +508,10 @@ export function cardSetGiftId(groupKey) {
 // 伙伴经验统一入口：先按当天日帽截断，再累加与升级；跨天自动重置已用额度
 function addExpCapped(u, amount, todayKey) {
   const key = todayKey || ''
+  // 日期回拨：已用日键晚于今天时不再发放，也不把已用额度清零重来
+  if (key && u.companionExpDaily.date && key < u.companionExpDaily.date) {
+    return { gain: 0, capped: Math.max(0, amount) > 0 }
+  }
   if (!key || u.companionExpDaily.date !== key) {
     u.companionExpDaily = { date: key, gained: 0 }
   }
@@ -511,27 +525,46 @@ function addExpCapped(u, amount, todayKey) {
 
 /**
  * 答题成长：每关 +5、每答对 +1，由结果页按实际局结算一次。
- * 学者角色按结算值 +10% 向下取整，再受每日 60 经验日帽约束。
+ * 只有基础经验进每日 60 帽；学者角色 +10% 的加成不计入帽，按已发基础经验另算。
  */
 export function gainCompanionExp(user, amount, todayKey) {
   const u = normalizeCompanionFields(user)
   const base = Math.max(0, Math.round(Number(amount) || 0))
   const percent = personaExpPercent(u.companionOutfits.wearingCharacter)
-  const requested = percent > 0 && base > 0 ? Math.floor(base * (1 + percent / 100)) : base
   const beforeLevel = u.companionLevel
-  const { gain, capped } = addExpCapped(u, requested, todayKey)
+  const { gain, capped } = addExpCapped(u, base, todayKey)
+  // 学者加成不占 60 日帽：只对实际入账的基础经验加成，帽满时自然为 0
+  const bonus = percent > 0 && gain > 0 ? Math.floor(gain * percent / 100) : 0
+  if (bonus > 0) {
+    u.companionExp += bonus
+    u.companionLevel = Math.max(u.companionLevel, levelForExp(u.companionExp))
+  }
   return {
     data: u,
     result: {
       ok: true,
-      gain,
+      gain: gain + bonus,
       base,
-      requested,
+      requested: base + bonus,
+      bonus,
       capped,
       levelUp: u.companionLevel > beforeLevel,
       level: u.companionLevel
     }
   }
+}
+
+/**
+ * 喂养实付金币：当日伙伴经验帽已满时为 0（只回心情不产经验，也就不扣币）。
+ * 页面展示与事务内判定共用这一个函数，避免「按钮显示 10 币、实际不扣」。
+ */
+export function feedCostFor(user, todayKey) {
+  const u = normalizeCompanionFields(user)
+  const remain = Math.max(
+    0,
+    COMPANION_DAILY_EXP_CAP - (u.companionExpDaily.date === todayKey ? u.companionExpDaily.gained : 0)
+  )
+  return remain > 0 ? FEED_COST : 0
 }
 
 /**
@@ -547,10 +580,12 @@ export function feedCompanion(user, todayKey, expectedSlot) {
   if (u.companionMood.feeds >= slot) {
     return { data: u, result: { ok: false, reason: 'duplicate' } }
   }
-  if ((Number(u.coins) || 0) < FEED_COST) {
+  // 当日伙伴经验帽已满：喂养只回心情不再产出经验，也就不再扣 10 币
+  const cost = feedCostFor(u, todayKey)
+  if ((Number(u.coins) || 0) < cost) {
     return { data: u, result: { ok: false, reason: 'poor' } }
   }
-  u.coins = (Number(u.coins) || 0) - FEED_COST
+  u.coins = (Number(u.coins) || 0) - cost
   // 角色心情曲线：学者回得少、侦察回得多；喂食金币与经验不变
   const feedMood = moodCurveOf(u.companionOutfits.wearingCharacter).feed
   u.companionMood.value = clamp(u.companionMood.value + feedMood, 0, 100)
@@ -559,7 +594,7 @@ export function feedCompanion(user, todayKey, expectedSlot) {
   const expRes = addExpCapped(u, FEED_EXP, todayKey)
   return {
     data: u,
-    result: { ok: true, slot, cost: FEED_COST, mood: feedMood, exp: expRes.gain, capped: expRes.capped }
+    result: { ok: true, slot, cost, mood: feedMood, exp: expRes.gain, capped: expRes.capped, free: cost === 0 }
   }
 }
 
@@ -920,9 +955,17 @@ function pushNewOwned(collection, item, week, refundExclusive = true) {
   collection.owned = collection.owned.concat(item.id).sort()
   const refund = refundExclusive ? refundExclusiveOnOwned(collection, item.id) : 0
   if (!refundExclusive) {
+    // 兑换支付：进度被消费掉而不是浪费，不能折回，但要记台账，
+    // 否则下一次三方合并会拿 base 里的旧进度再折回一次（等于兑换免费）
+    const consumed = Math.min(Number(collection.exclusive[item.id]) || 0, exchangeCostOf(item.rarity))
     const next = { ...collection.exclusive }
     delete next[item.id]
     collection.exclusive = next
+    if (consumed > 0) {
+      const ledger = { ...normalizeCollection(collection).refunded }
+      ledger[item.id] = Math.max(Number(ledger[item.id]) || 0, consumed)
+      collection.refunded = ledger
+    }
   }
   collection.collectionGen = COLLECTION_GEN_V166
   if (collection.weekly.week !== week) {

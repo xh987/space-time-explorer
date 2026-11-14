@@ -379,8 +379,8 @@ import { useUserStore } from '../../stores/user'
 import { passiveBonus, COMPANION_DAILY_EXP_CAP } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
-import { getSettlementPolicy, DAILY_PER_QUESTION_EXP, DAILY_PER_CORRECT_EXP, DAILY_PER_QUESTION_COINS, DAILY_PER_CORRECT_COINS } from '../../utils/levelReward'
-import { buildExpRunKey, resolveRepeatExpRate, consumeDailyRepeatExp, isRepeatExpMode, CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from '../../utils/expReward'
+import { getSettlementPolicy, DAILY_PER_QUESTION_EXP, DAILY_PER_CORRECT_EXP, DAILY_PER_QUESTION_COINS, DAILY_PER_CORRECT_COINS, clearPendingResult, writeGrantOutbox, clearGrantOutbox } from '../../utils/levelReward'
+import { buildExpRunKey, resolveRepeatExpRate, consumeDailyRepeatExp, refundDailyRepeatExp, isRepeatExpMode, CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from '../../utils/expReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { prefetchNextLevelBook, getConfigVolume, isMapVolume } from '../quizKit/quizPrefetch'
@@ -393,8 +393,8 @@ import { buildCardContent, loadCardContent, cardContentVersion, isCardContentRea
 import { getMetricDayStats } from '../../utils/metrics'
 import { buildChapterTag } from '../../utils/levelUtils'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
-import { isRepeatCoinRun, REPEAT_COIN_DAILY_CAP, consumeRepeatCoinsShared } from '../../utils/repeatCoinCap'
-import { claimGrant } from '../../utils/grantLedger'
+import { isRepeatCoinRun, consumeRepeatCoinsShared } from '../../utils/repeatCoinCap'
+import { claimGrant, releaseGrant, hasGrant } from '../../utils/grantLedger'
 import { clearPendingDailySettlement } from '../../utils/dailyQuiz'
 import { buildExamWeakLessons, formatExamTime } from '../../utils/examPaper'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
@@ -688,10 +688,12 @@ const repeatCoinInfo = ref(null)
 const repeatCoinTip = computed(() => {
   const info = repeatCoinInfo.value
   if (!info || info.requested <= 0) return ''
+  // 帽值固定 30/日；剩余按本次额度口径展示，与中途退出预览同一算法
+  const cap = Number(info.cap) || 0
   if (info.capped) {
-    return `今日重复收益已达上限 ${REPEAT_COIN_DAILY_CAP}，本局 +${info.granted}；经验与进度照常`
+    return `今日重复收益已达上限 ${cap}，本局 +${info.granted}；经验与进度照常`
   }
-  return `今日重复收益 +${info.granted} · 剩余 ${info.remaining}/${REPEAT_COIN_DAILY_CAP}`
+  return `今日重复收益 +${info.granted} · 本局还可 +${info.remaining}（日上限 ${cap}）`
 })
 // 每日一题按题量折算，不与关卡 5+5×答对 同一口径：
 // 每题 2 经验 + 答对额外 5 经验，每题 1 金币 + 答对额外 2 金币
@@ -965,6 +967,8 @@ onLoad(async (options) => {
   // 如果 URL 参数提供了基本结果数据，则允许继续显示结果（即使 store 已丢失）
   const hasUrlData = typeof urlCorrectCount.value === 'number' && typeof urlTotalQuestions.value === 'number'
   if (store.answers.length === 0 && !hasUrlData) {
+    // 没有可结算数据：一并清掉待打开标记，避免启动时反复拉起空结算页
+    clearPendingResult()
     uni.showToast({ title: '数据已过期', icon: 'none', duration: 2000 })
     setTimeout(() => {
       uni.switchTab({ url: '/pages/index/index' })
@@ -979,6 +983,22 @@ onLoad(async (options) => {
   if (store.answers.length > 0 && gameMode.value !== 'exam' && gameMode.value !== 'retry') {
     const isChallenge = gameMode.value === 'challenge'
     const isWrongRetry = gameMode.value === 'wrong'
+    // 本次结算身份：重进同一个结算页时直接短路，伙伴经验也不再加一遍。
+    // 没有结算对象（错题重练/随机/错因）时用「本局答题签名」：首条作答时间 + 题量，
+    // 同一局重进不变、新一局必然不同
+    const clearInfo = store.lastLevelReward
+    const challengeInfo = store.lastChallengeReward
+    const cleanLevel = String(levelId.value || '').replace('-speed', '')
+    const clearSameLevel = String(clearInfo && clearInfo.levelId || '').replace('-speed', '') === cleanLevel
+    const settlement = isChallenge
+      ? (challengeInfo && challengeInfo.id ? challengeInfo : null)
+      : ((gameMode.value === 'level' || gameMode.value === 'speed') && clearSameLevel && clearInfo && clearInfo.id ? clearInfo : null)
+    const runList = store.answers || []
+    const runSig = (settlement || !runList.length)
+      ? ''
+      : `${gameMode.value}:${runList.length}:${Number((runList[0] && runList[0].timestamp) || 0)}`
+    const settlementKey = settlement ? `settlement:${settlement.id}` : (runSig ? `run:${runSig}` : '')
+    const alreadySettled = !!(settlement && settlement.settled) || (!!settlementKey && hasGrant(settlementKey))
     // 中途退出已先发过的部分从本局应得里扣掉，避免同一批题目发两次
     if (gameMode.value === 'daily') {
       const paid = store.takeDailyMidwayReward(dailySetDateParam.value || store.getTodayStr())
@@ -989,7 +1009,7 @@ onLoad(async (options) => {
       midwayPaidExp.value = Number(info && info.paidExp) || 0
       midwayPaidCoins.value = Number(info && info.paidCoins) || 0
     }
-    if (!isWrongRetry) {
+    if (!isWrongRetry && !alreadySettled) {
       // 学习伙伴：先按本地日结算衰减，再用结算后的心情判断被动是否生效
       const todayKey = store.getTodayStr()
       const hasComboMaster = store.achievements.includes('combo_master')
@@ -1031,7 +1051,8 @@ onLoad(async (options) => {
     const levelBefore = userStore.level
     // 非首通经验受每日上限约束：超出的部分不进账，页面数字同步按实发显示
     let expToGrant = grantedExp.value
-    if (repeatExpGrant.value) {
+    // 重进同一个结算页：不再消耗经验/金币额度，只按 0 显示
+    if (repeatExpGrant.value && !alreadySettled) {
       expToGrant = consumeDailyRepeatExp(expToGrant)
       expGrantOverride.value = expToGrant
     }
@@ -1039,9 +1060,14 @@ onLoad(async (options) => {
     let baseCredited = grantedCoins.value
     let bonusCredited = companionBonus.value
     let totalCoins = baseCredited + bonusCredited
-    if (repeatCoinRun.value) {
+    if (repeatCoinRun.value && !alreadySettled) {
       const requested = totalCoins
-      const cap = consumeRepeatCoinsShared(requested, store.getTodayStr(), userStore.repeatCoinDaily)
+      const cap = consumeRepeatCoinsShared(
+        requested,
+        store.getTodayStr(),
+        userStore.repeatCoinDaily,
+        store.countAnsweredOn(store.getTodayStr())
+      )
       totalCoins = cap.granted
       baseCredited = Math.min(baseCredited, totalCoins)
       bonusCredited = totalCoins - baseCredited
@@ -1050,21 +1076,20 @@ onLoad(async (options) => {
         requested,
         granted: cap.granted,
         remaining: cap.remaining,
+        cap: cap.cap,
         capped: cap.capped
       }
       if (cap.next) userStore.repeatCoinDaily = cap.next
     }
 
-    // 首通/升星与每日一题：同一份奖励在两个标签页之间只发一次
-    const clearInfo = store.lastLevelReward
-    const cleanLevel = String(levelId.value || '').replace('-speed', '')
-    const clearSameLevel = String(clearInfo && clearInfo.levelId || '').replace('-speed', '') === cleanLevel
+    // 首通/升星与每日一题：同一份奖励在两个标签页之间只发一次。
+    // 发奖判定绑到「这一次结算」本身（结算 id / 本局答题签名 + settled 标记 + 账本），
+    // 不再看 answers 是否非空：answers 已落盘，按它判定会让刷新/前进/pending 重放都再发一遍
     let rewardId = ''
     const dailyDateKey = dailySetDateParam.value || store.getTodayStr()
     if (gameMode.value === 'daily') {
       rewardId = `dailyquiz:${dailyDateKey}`
     } else if (isChallenge) {
-      const challengeInfo = store.lastChallengeReward
       if (challengeInfo && challengeInfo.firstClear) {
         rewardId = `challengereward:${challengeInfo.challengeKey}:first`
       } else if (challengeInfo && challengeInfo.starImproved) {
@@ -1074,22 +1099,65 @@ onLoad(async (options) => {
       if (clearInfo.firstClear) rewardId = `levelreward:${gameMode.value}:${cleanLevel}:first`
       else if (clearInfo.starImproved) rewardId = `levelreward:${gameMode.value}:${cleanLevel}:star${Number(clearInfo.stars) || 0}`
     }
-    // 先按应发值渲染，账本判定为“已发”时再归零，避免奖励区闪现“无奖励”
+    // 先按应发值渲染，判定为“已发”时再归零，避免奖励区闪现“无奖励”
     rewardCredited = expToGrant > 0 || totalCoins > 0
-    if (rewardId && (expToGrant > 0 || totalCoins > 0) && !(await claimGrant(rewardId))) {
+    const claimIds = []
+    let blocked = alreadySettled
+    const needGrant = expToGrant > 0 || totalCoins > 0
+    // 提交边界：先把待补发记录（含要占的账本 id）落盘，再记账、再入账。
+    // 任何一步被杀，启动时 outbox 还在就补记账再补发，不会「账本已记、奖励没发」
+    if (!alreadySettled && needGrant) {
+      writeGrantOutbox({
+        exp: expToGrant,
+        coins: totalCoins,
+        claimIds: [settlementKey, rewardId].filter(Boolean)
+      })
+    }
+    if (!blocked && needGrant && settlementKey) {
+      if (await claimGrant(settlementKey)) claimIds.push(settlementKey)
+      else blocked = true
+    }
+    if (!blocked && needGrant && rewardId) {
+      if (await claimGrant(rewardId)) claimIds.push(rewardId)
+      else blocked = true
+    }
+    if (blocked) {
       expToGrant = 0
       totalCoins = 0
       baseCredited = 0
       bonusCredited = 0
       expGrantOverride.value = 0
       coinGrantOverride.value = 0
+      // 已被别的结算/标签页发过：本机不留补发记录，避免启动时再补一笔
+      clearGrantOutbox()
     }
 
-    const expResult = store.addExp(expToGrant)
-    companionBonusCredited.value = bonusCredited
-    store.addCoins(totalCoins)
-    if (gameMode.value === 'daily') clearPendingDailySettlement(dailyDateKey)
-    rewardCredited = expToGrant > 0 || totalCoins > 0
+    let expResult = null
+    try {
+      expResult = store.addExp(expToGrant)
+      companionBonusCredited.value = bonusCredited
+      store.addCoins(totalCoins)
+      if (gameMode.value === 'daily') clearPendingDailySettlement(dailyDateKey)
+      // 同一结算页重进靠 settled 标记直接短路，不必再查账本
+      if (!blocked && settlement) {
+        settlement.settled = true
+        store.saveToStorage()
+      }
+      clearGrantOutbox()
+      rewardCredited = expToGrant > 0 || totalCoins > 0
+    } catch (e) {
+      // 入账失败：撤回本次占的账本，并保留 outbox 供下次启动补发
+      claimIds.forEach((id) => releaseGrant(id))
+      if (repeatExpGrant.value && expToGrant > 0) refundDailyRepeatExp(expToGrant)
+      console.error('[Result] 奖励入账失败:', e)
+      expToGrant = 0
+      totalCoins = 0
+      companionBonusCredited.value = 0
+      expGrantOverride.value = 0
+      coinGrantOverride.value = 0
+      rewardCredited = false
+      uni.showToast({ title: '奖励入账失败，下次启动会自动补发', icon: 'none' })
+    }
 
     // 首次通关发「首通印」；只认本次结算的 firstClear，重进不补发
     if (!isChallenge && !isWrongRetry && (gameMode.value === 'level' || gameMode.value === 'speed')) {
@@ -1116,7 +1184,7 @@ onLoad(async (options) => {
       }
     }
 
-    if (!isChallenge && !isWrongRetry) {
+    if (!isChallenge && !isWrongRetry && !blocked) {
       updateGameStats()
     }
 
@@ -1127,7 +1195,7 @@ onLoad(async (options) => {
     }
 
     // 成就检查放在解锁之后，卡量类成就（收集 10/30/…）当轮即可判定
-    if (!isChallenge && !isWrongRetry) {
+    if (!isChallenge && !isWrongRetry && !blocked) {
       checkNewAchievements()
     }
   }
@@ -1144,6 +1212,9 @@ onLoad(async (options) => {
   else if (gameMode.value === 'challenge') playResult(challengeStars.value >= 3)
   if (rewardCredited) scheduleSfx(playReward, 420)
   if (newAchievements.value.length > 0) scheduleSfx(playAchievement, 980)
+
+  // 结算已走完：清掉待打开标记，避免下次启动被同一个结算页重复拉起
+  clearPendingResult()
 
   // 配置分享
   const pages = getCurrentPages()
@@ -1458,7 +1529,7 @@ const goHome = () => {
 </script>
 
 <style lang="scss" scoped>
-.result-page { min-height: 100vh; background: $c-bg; }
+.result-page { min-height: calc(100 * var(--vh1)); background: $c-bg; }
 
 /* Boss关卡获得卡片页面 */
 .get-card-section {
@@ -1466,7 +1537,7 @@ const goHome = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: calc(100vh - 88rpx - v-bind(statusBarHeight + 'px'));
+  min-height: calc(calc(100 * var(--vh1)) - 88rpx - v-bind(statusBarHeight + 'px'));
 }
 
 .boss-complete-animation {
@@ -1609,7 +1680,7 @@ const goHome = () => {
   background: $c-gray-50;
   border-radius: $rr-32;
   width: 100%;
-  max-height: 85vh;
+  max-height: calc(85 * var(--vh1));
   display: flex;
   flex-direction: column;
   animation: modalSlideUp $motion-slow ease-out;

@@ -7,7 +7,8 @@
 
 import { getUnlockProgress, TIMELINE_TOTAL_EVENTS } from './timelineMeta'
 import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL, ATLAS_SUBJECTS, countAtlasCollected, getChapterStars } from './knowledgeAtlas'
-import { getUnlockedChapters } from './levelUtils'
+import { getUnlockedChapters, parseLevelId, buildChapterTag } from './levelUtils'
+import { countOwnedCards } from './cardUnlock'
 import { getDailyQuizState, getLocalDateKey, getQuestionSubjectById } from './dailyQuiz'
 import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
@@ -560,6 +561,50 @@ export function getAchievementProgress(achievementId, stats = {}) {
  * @param {Object} store - Pinia game store 实例
  * @returns {Object} 统计数据
  */
+// 真实课次/章节标签登记：成就只认配置里现存的课次，
+// 老档残留的占位课键（如化学八上旧 chem-7-*）不计入 897 满贯与挑战星累计
+const REAL_CHAPTERS = (() => {
+  const numbers = {}
+  const tags = {}
+  ATLAS_SUBJECTS.forEach((subject) => {
+    const numSet = new Set()
+    const tagSet = new Set()
+    subject.volumes.forEach((volume) => {
+      (subject.chapters[volume.key] || []).forEach((num) => {
+        numSet.add(Number(num))
+        tagSet.add(buildChapterTag(num, subject.id))
+      })
+    })
+    numbers[subject.id] = numSet
+    tags[subject.id] = tagSet
+  })
+  return { numbers, tags }
+})()
+
+function isRealLevelKey(key) {
+  if (!key || typeof key !== 'string') return false
+  const parsed = parseLevelId(key)
+  if (!parsed) return false
+  if (!(parsed.level >= 1 && parsed.level <= 3)) return false
+  const set = REAL_CHAPTERS.numbers[parsed.subjectId]
+  return !!set && set.has(Number(parsed.chapter))
+}
+
+function isRealChallengeKey(key) {
+  if (!key || typeof key !== 'string') return false
+  const [subjectId, chapterTag] = key.split(':')
+  if (!subjectId || !chapterTag) return false
+  const set = REAL_CHAPTERS.tags[subjectId]
+  return !!set && set.has(chapterTag)
+}
+
+/**
+ * 计算用户统计数据
+ * 累计口径优先读取 user store（不截断），历史记录只作为兜底；
+ * 新增字段全部从这里派生，不写入任何存档。
+ * @param {Object} store - Pinia game store 实例
+ * @returns {Object} 统计数据
+ */
 export function calculateStats(store) {
   const history = store.answerHistory || []
   const user = store.user || {}
@@ -584,6 +629,8 @@ export function calculateStats(store) {
   let completedLevels = 0
   let threeStarLevels = 0
   Object.keys(levelProgress).forEach((key) => {
+    // 只统计配置里仍存在的关卡：老档占位课（chem-7-*）不能用来提前凑满 897
+    if (!isRealLevelKey(key)) return
     const progress = levelProgress[key]
     if (!progress) return
     if (progress.completed) completedLevels++
@@ -592,7 +639,9 @@ export function calculateStats(store) {
 
   // 关卡 id 无法直接匹配「第N课」，先归一化成章节标签再算时间轴解锁数
   const timelineProgress = getUnlockProgress(getUnlockedChapters(store.unlockedLevels || [], 'history'))
-  const challengeKeys = Object.keys(challengeStars).filter(key => toNumber(challengeStars[key]) > 0)
+  const challengeKeys = Object.keys(challengeStars).filter(key => (
+    toNumber(challengeStars[key]) > 0 && isRealChallengeKey(key)
+  ))
 
   // 25 册与 5 学科：只读 levelProgress，按「三关全通」统计，不新增存档字段
   const volumeMetrics = {}
@@ -669,7 +718,8 @@ export function calculateStats(store) {
     companionLevel: toNumber(user.companionLevel) || 1,
     companionExp: toNumber(user.companionExp),
     companionMood: toNumber(user.companionMood && user.companionMood.value),
-    companionCardsOwned: (companionCards.owned || []).length,
+    // 与图鉴/首页同一口径：老档遗留卡按别名去重后再计数，避免差 1 张提前解锁
+    companionCardsOwned: countOwnedCards(companionCards.owned),
     companionOutings: toNumber(companionExpedition.seq),
     collectionOwned: ((user.companionCollection && user.companionCollection.owned) || []).length,
     companionOutfitsOwned: (user.companionOutfits && user.companionOutfits.owned || []).length,

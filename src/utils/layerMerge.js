@@ -1251,6 +1251,8 @@ function mergeGame(base, local, remote) {
       return Math.min(toNum(lv), toNum(rv))
     }),
     challengeStars: mergeObjectMap(b.challengeStars, l.challengeStars, r.challengeStars, (bv, lv, rv) => maxNum(bv, lv, rv)),
+    // 升星奖励水位：只要任一端发过就算已发（true 取并集），不能被另一端空对象整体覆盖
+    levelStarBonus: mergeObjectMap(b.levelStarBonus, l.levelStarBonus, r.levelStarBonus, (bv, lv, rv) => !!(bv || lv || rv)),
     // 已读事件只增不减：三方并集，避免多端把已读记录覆盖丢失
     readEvents: unionList(b.readEvents, l.readEvents, r.readEvents).filter(v => typeof v === 'string'),
     masteredQuestionIds: unionList(b.masteredQuestionIds, l.masteredQuestionIds, r.masteredQuestionIds)

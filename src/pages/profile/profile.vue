@@ -1934,7 +1934,7 @@ const showDataStats = () => {
 </script>
 
 <style lang="scss" scoped>
-.profile { min-height: 100vh; background: $c-page; padding-bottom: $spr-64; }
+.profile { min-height: calc(100 * var(--vh1)); background: $c-page; padding-bottom: $spr-64; }
 
 .user-card {
   background: $c-brand;
@@ -2011,7 +2011,7 @@ const showDataStats = () => {
   overflow: hidden; overscroll-behavior: none;
 }
 .profile-editor {
-  width: 100%; max-height: 84vh; box-sizing: border-box;
+  width: 100%; max-height: calc(84 * var(--vh1)); box-sizing: border-box;
   background: $c-surface; border-radius: $rr-card $rr-card 0 0;
   /* 底部留出 tabbar 高度，否则「取消/保存」会被底栏盖住 */
   padding: $spr-32 $spr-32 calc(120rpx + env(safe-area-inset-bottom));
@@ -2019,7 +2019,12 @@ const showDataStats = () => {
 }
 .profile-editor-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: $spr-24; }
 .profile-editor-title { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; }
-.profile-editor-close { font-size: $fsr-32; color: $c-ink-3; padding: 4rpx 12rpx; }
+.profile-editor-close {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 80rpx; min-height: 80rpx; margin: -16rpx -12rpx -16rpx 0;
+  box-sizing: border-box; padding: 4rpx 12rpx;
+  font-size: $fsr-32; color: $c-ink-3;
+}
 .profile-nick-row { display: flex; align-items: center; background: $c-bg; border-radius: $rr-card; padding: 0 $spr-16; }
 .profile-nick-label { font-size: $fsr-28; color: $c-ink-2; margin-right: $spr-16; }
 .profile-nick-input { flex: 1; height: 84rpx; font-size: $fsr-28; color: $c-gray-900; }
@@ -2027,7 +2032,7 @@ const showDataStats = () => {
 .profile-nick-count { font-size: $fsr-24; color: $c-ink-3; }
 .profile-nick-error { font-size: $fsr-24; color: #d1495b; margin-top: 8rpx; }
 /* scroll-view 必须给确定高度才会滚动，同时保证底部按钮不被挤出面板 */
-.profile-avatar-scroll { height: 46vh; margin-top: $spr-24; }
+.profile-avatar-scroll { height: calc(46 * var(--vh1)); margin-top: $spr-24; }
 .profile-avatar-group { margin-bottom: $spr-24; }
 .profile-avatar-group-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12rpx; }
 .profile-avatar-group-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
@@ -2089,7 +2094,7 @@ const showDataStats = () => {
   display: flex; align-items: flex-end;
 }
 .title-sheet {
-  width: 100%; max-height: 70vh; background: $c-surface;
+  width: 100%; max-height: calc(70 * var(--vh1)); background: $c-surface;
   border-radius: $rr-32 $rr-32 0 0; display: flex; flex-direction: column;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -2102,7 +2107,7 @@ const showDataStats = () => {
 }
 .title-sheet-tip { padding: 0 $spr-32 $spr-16; font-size: 24rpx; line-height: 1.5; color: $c-ink-3; }
 .title-sheet-scroll {
-  flex: 1 1 auto; min-height: 0; height: 52vh;
+  flex: 1 1 auto; min-height: 0; height: calc(52 * var(--vh1));
   overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   padding: 0 $spr-24 $spr-24; box-sizing: border-box;
 }
@@ -2158,7 +2163,7 @@ const showDataStats = () => {
   overflow: hidden; overscroll-behavior: none;
 }
 .shop-layer {
-  width: 100%; max-height: 92vh; min-height: 0; background: $c-surface;
+  width: 100%; max-height: calc(92 * var(--vh1)); min-height: 0; background: $c-surface;
   border-radius: $rr-32 $rr-32 0 0; display: flex; flex-direction: column;
 }
 .shop-layer-head {
@@ -2174,7 +2179,7 @@ const showDataStats = () => {
 }
 /* 垂直滚动契约：外层给确定高度，不能再叠 flex:1；内层两层显式 100% 才有滚动范围 */
 .shop-layer-scroll {
-  flex: none; height: 78vh;
+  flex: none; height: calc(78 * var(--vh1));
   padding: $spr-8 $spr-24 $spr-32; box-sizing: border-box;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -2380,7 +2385,7 @@ const showDataStats = () => {
 .popup-bottom {
   position: absolute; bottom: 0; left: 0; right: 0;
   background: $c-surface; border-radius: $rr-32 $rr-32 0 0;
-  max-height: 80vh;
+  max-height: calc(80 * var(--vh1));
 }
 .popup-header {
   display: flex; align-items: center; padding: $spr-32;
@@ -2414,7 +2419,7 @@ const showDataStats = () => {
   color: $c-gray-600;
 }
 .wb-count.stubborn { color: $c-error-text; }
-/* 错题重练卷入口条：固定 52px，弹窗 80vh 不变，滚动区让出这段高度 */
+/* 错题重练卷入口条：固定 52px，弹窗 80% 画布高不变，滚动区让出这段高度 */
 .retry-paper-entry {
   display: flex; align-items: center;
   height: 52px; box-sizing: border-box;
@@ -2432,9 +2437,9 @@ const showDataStats = () => {
   width: 44px; height: 44px;
   font-size: $fsr-32; color: $c-gray-500;
 }
-.wrong-scroll { max-height: calc(60vh - 52px); padding: $spr-24; }
+.wrong-scroll { max-height: calc(calc(60 * var(--vh1)) - 52px); padding: $spr-24; }
 /* 我的摘录 */
-.notes-scroll { max-height: calc(80vh - 100rpx); padding: 0 $spr-24 $spr-24; box-sizing: border-box; }
+.notes-scroll { max-height: calc(calc(80 * var(--vh1)) - 100rpx); padding: 0 $spr-24 $spr-24; box-sizing: border-box; }
 .notes-group { margin-top: $spr-24; }
 .notes-group-title { display: block; margin-bottom: 12rpx; font-size: $fsr-24; color: $c-gray-500; font-weight: bold; }
 .note-item { padding: 20rpx; margin-bottom: $spr-16; background: $c-gray-50; border-radius: $rr-24; }
@@ -2517,7 +2522,7 @@ const showDataStats = () => {
 .import-btn.replace { background: $c-error-text; color: $c-white; }
 
 /* 统计 */
-.stats-scroll { max-height: 70vh; padding: $spr-24; }
+.stats-scroll { max-height: calc(70 * var(--vh1)); padding: $spr-24; }
 .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: $spr-16; margin-bottom: $spr-32; }
 .stat-card { background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; text-align: center; }
 .stat-num { font-size: $fsr-40; font-weight: bold; color: $c-brand; display: block; }

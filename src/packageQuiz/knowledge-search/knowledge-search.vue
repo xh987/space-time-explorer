@@ -378,7 +378,7 @@ function retry() {
 
 <style scoped>
 .page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: var(--c-page);
   padding: 24rpx 24rpx calc(60rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
@@ -605,7 +605,7 @@ function retry() {
   right: 0;
   top: 0;
   bottom: 0;
-  z-index: 80;
+  z-index: 1000;
   display: flex;
   align-items: flex-end;
   background: rgba(17, 24, 39, 0.45);
@@ -613,7 +613,7 @@ function retry() {
 .sheet {
   position: relative;
   width: 100%;
-  max-height: 80vh;
+  max-height: calc(80 * var(--vh1));
   display: flex;
   flex-direction: column;
   background: var(--c-surface);
@@ -658,7 +658,7 @@ function retry() {
 .pv-body {
   flex: 1;
   min-height: 0;
-  max-height: 60vh;
+  max-height: calc(60 * var(--vh1));
   padding: 16rpx 32rpx 0;
   box-sizing: border-box;
 }

@@ -173,7 +173,7 @@ const goBack = () => {
 
 <style lang="scss" scoped>
 .event-detail-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-bg;
 }
 

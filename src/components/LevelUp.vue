@@ -71,6 +71,9 @@ const close = () => { emit('close') }
 }
 .level-up-card {
   width: 560rpx;
+  max-width: 92vw;
+  max-height: calc(100 * var(--vh1) - 24rpx);
+  overflow-y: auto;
   background: linear-gradient(135deg, #1a1a2e, #16213e);
   border-radius: 24rpx;
   padding: 48rpx 32rpx;
@@ -133,5 +136,13 @@ const close = () => { emit('close') }
 @media (prefers-reduced-motion: reduce) {
   .level-up-card { animation: none !important; }
   .sparkle-container { display: none !important; }
+}
+/* 横屏（画布高 390）：顶部留白收窄，卡片限高可滚动 */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .level-up-overlay {
+    align-items: center;
+    padding: 12rpx 0;
+    overflow-y: auto;
+  }
 }
 </style>

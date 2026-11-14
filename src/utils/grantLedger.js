@@ -51,13 +51,25 @@ function makeToken() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 }
 
-// 账本按账号隔离：同一设备换号后，新账号的同一任务不应被上一账号的领取记录挡住
+// 账本按账号隔离：同一设备换号后，新账号的同一任务不应被上一账号的领取记录挡住。
+// 存储有两种形态：旧档明文平铺、新档 { __signedData, __signature } 包装。
+// 两种形态必须取到同一个作用域，否则同一份结算会先按真实 id、再按 anon 各发一次。
+function unwrapProfile(raw) {
+  let parsed = raw
+  if (typeof parsed === 'string') parsed = JSON.parse(parsed)
+  if (parsed && typeof parsed === 'object' && parsed.__signedData) {
+    const inner = parsed.__signedData
+    parsed = typeof inner === 'string' ? JSON.parse(inner) : inner
+  }
+  return parsed && typeof parsed === 'object' ? parsed : null
+}
+
 function readGrantScope() {
   try {
     if (typeof uni === 'undefined' || !uni.getStorageSync) return 'anon'
     const raw = uni.getStorageSync('ste_user_profile')
     if (!raw) return 'anon'
-    const profile = typeof raw === 'string' ? JSON.parse(raw) : raw
+    const profile = unwrapProfile(raw)
     return String((profile && (profile.userId || profile.uid)) || 'anon')
   } catch (e) {
     return 'anon'
@@ -111,4 +123,29 @@ export async function claimGrant(id) {
     }
   }
   return claimUnderLock(scoped)
+}
+
+/**
+ * 同步查询某份奖励是否已记账（不写盘、不加锁），给页面做重进短路用。
+ * @param {string} id 奖励唯一键
+ */
+export function hasGrant(id) {
+  if (!id) return false
+  const { ok, map } = readLedger()
+  if (!ok) return false
+  return !!map[scopeId(id)]
+}
+
+/**
+ * 释放一份奖励的发放资格：入账失败时撤销账本记录，允许下次重试，
+ * 避免「账本已记、奖励没进账」把奖励永久判为已发。
+ * @param {string} id 奖励唯一键
+ */
+export function releaseGrant(id) {
+  if (!id) return
+  const scoped = scopeId(id)
+  const { ok, map } = readLedger()
+  if (!ok || !map[scoped]) return
+  delete map[scoped]
+  writeLedger(prune(map, Date.now()))
 }

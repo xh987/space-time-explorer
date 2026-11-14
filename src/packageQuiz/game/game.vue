@@ -346,7 +346,7 @@ import {
   CHALLENGE_MIN_QUESTIONS
 } from '../../utils/challengeConfig'
 import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
-import { calcMidwayReward, isReplayLevelRun } from '../../utils/levelReward'
+import { calcMidwayReward, isReplayLevelRun, savePendingResult, clearPendingResult } from '../../utils/levelReward'
 import { buildExpRunKey, noteRunStart, runAttempts, expRateForAttempts } from '../../utils/expReward'
 import { claimGrant } from '../../utils/grantLedger'
 import { requireLearningAccess } from '../../utils/trial'
@@ -738,6 +738,8 @@ async function persistDailyCompletion() {
 
 const checkAnswer = () => {
   const question = currentQuestion.value
+  // 第一次真正作答才计「本关第几次做」：只打开不答不消耗 attempt、不提前降档
+  registerExpRunStart()
   let userAns = null
   // 连击中断要用答错前的连击数判断是否给收束音
   const beforeCombo = combo.value
@@ -816,6 +818,8 @@ const checkFillAnswer = () => {
   }
   actionInFlight.value = false
   const question = currentQuestion.value
+  // 与选择题同口径：填空题也要等真正提交才计 attempt
+  registerExpRunStart()
   const userAns = fillAnswer.value.trim()
   const beforeCombo = combo.value
   const correctAnswers = Array.isArray(question.answer) ? question.answer : [String(question.answer)]
@@ -1148,6 +1152,29 @@ const closeReviewSummary = () => {
   uni.navigateBack({ fail: () => uni.redirectTo({ url: '/pages/index/index' }) })
 }
 
+// 统一结算跳转：先落盘待打开标记，跳转失败时分两级兜底，
+// 避免「奖励档位已算、结果页没打开」导致首通/升星奖励丢失
+const goResultPage = (url) => {
+  savePendingResult(url)
+  hasNavigatedToResult.value = true
+  uni.redirectTo({
+    url,
+    fail: () => {
+      // 二级兜底：重建页面栈再进结算；仍失败才按已答题结算并退回
+      uni.reLaunch({
+        url,
+        fail: () => {
+          hasNavigatedToResult.value = false
+          clearPendingResult()
+          settleMidwayReward()
+          uni.showToast({ title: '结算页打开失败，奖励已按已答题结算', icon: 'none' })
+          setTimeout(() => uni.navigateBack({ fail: () => uni.reLaunch({ url: '/pages/index/index' }) }), 900)
+        }
+      })
+    }
+  })
+}
+
 const nextQuestion = async () => {
   // 连点保护：结算跳转前同样生效，避免重复计星/重复跳页
   if (actionInFlight.value) return
@@ -1240,8 +1267,7 @@ const nextQuestion = async () => {
     // 判断是否是boss关卡（第3关）
     const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
     if (isBossLevel) params.push('isBoss=1')
-    hasNavigatedToResult.value = true
-    uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
+    goResultPage('/packageQuiz/result/result?' + params.join('&'))
   } else {
     currentIndex.value++
     store.currentQuestionIndex = currentIndex.value
@@ -1338,7 +1364,9 @@ const buildExitContent = (answered, total) => {
     ? !isReplayLevelRun(store.levelProgress, store.currentLevelId || levelId.value || '')
     : false
   const repeatMode = isRepeatCoinRun(fromCause.value ? 'cause' : gameMode.value, { firstClear })
-  const remaining = repeatMode ? userStore.repeatCoinRemaining(store.getTodayStr()) : coins
+  const remaining = repeatMode
+    ? userStore.repeatCoinRemaining(store.getTodayStr(), store.countAnsweredOn(store.getTodayStr()))
+    : coins
   const previewCoins = Math.min(coins, remaining)
   const capTip = previewCoins < coins ? `（今日重复收益剩余 ${remaining} 金币）` : ''
   if (gameMode.value === 'random' || gameMode.value === 'wrong') {
@@ -1470,13 +1498,31 @@ const goFullAtlas = () => {
 
 // ==================== 速通计时（切后台暂停） ====================
 const finishSpeedByTimeout = () => {
+  // 与末题「下一题」共用同一把锁：谁先结算谁跳转，
+  // 避免超时与点按同时命中导致二次 completeLevel、二次进结算页
+  if (hasNavigatedToResult.value || actionInFlight.value) return
+  actionInFlight.value = true
+  if (timerInterval.value) {
+    clearInterval(timerInterval.value)
+    timerInterval.value = null
+  }
   if (levelId.value) {
     const total = questions.value.length
     const stars = resolveLevelStars(total)
+    const chapterIds = getChapterLevelIds(levelId.value)
+    const chapterWasCleared = isChapterClearedByStars(chapterIds)
     // 中途超时也要带正确数/连击，否则 completeLevel 内 Math.max(0, undefined) 会把进度写成 NaN
     store.completeLevel(levelId.value, stars, store.score, store.correctCount, store.maxCombo, 'speed')
     // 本局已结算：清掉本机剩余秒数，下一局从整段开始
     store.clearSpeedRemainingLocal(levelId.value + '-speed')
+    // 超时结算与正常通关同一口径：本轮点亮章节同样发章节印
+    if (!chapterWasCleared && isChapterClearedByStars(chapterIds)) {
+      const gotSeal = grantCollectible(userStore, 'seal-chapter')
+      uni.showToast({
+        title: gotSeal ? '章节点亮 · 获得「章节印」' : '章节点亮 · 图鉴收录',
+        icon: 'none'
+      })
+    }
   }
   const params = ['mode=speed']
   if (levelId.value) params.push('levelId=' + levelId.value)
@@ -1488,8 +1534,7 @@ const finishSpeedByTimeout = () => {
   params.push('score=' + store.score)
   const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
   if (isBossLevel) params.push('isBoss=1')
-  hasNavigatedToResult.value = true
-  uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
+  goResultPage('/packageQuiz/result/result?' + params.join('&'))
 }
 
 // 速通快照复原：刷新/重开后按落盘题号还原同一组题，剩余秒数读本机独立键
@@ -1735,7 +1780,6 @@ onMounted(async () => {
       // 挑战续答：与关卡同一套 levelSessions + questionIds 逐项比对，杀进程后可接着答
       store.startLevel('challenge:' + getChallengeKey(subject.value, ch), challengeQuestionsData)
       questions.value = [...challengeQuestionsData]
-      registerExpRunStart()
       currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
       combo.value = store.combo
       // 末题已答但未进结算：直接结算，避免重答末题重复计分
@@ -2049,7 +2093,6 @@ onMounted(async () => {
       loading.value = false
       return
     }
-    registerExpRunStart()
     // 续答：同步 store 中恢复的题号与连击
     currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
     combo.value = store.combo
@@ -2135,7 +2178,6 @@ onMounted(async () => {
         })
         store.startGame(questions.value, isAdaptive ? store.currentDifficulty : null)
       }
-      registerExpRunStart()
       loading.value = false
 
       // 限时模式
@@ -2230,14 +2272,14 @@ onUnload(() => {
 
 <style lang="scss" scoped>
 .game {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-bg;
 }
 .game.has-result { padding-bottom: 150px; }
 
 .loading-section {
   display: flex; justify-content: center; align-items: center;
-  min-height: 100vh; flex-direction: column; gap: $sp-16;
+  min-height: calc(100 * var(--vh1)); flex-direction: column; gap: $sp-16;
 }
 .loading-text { color: $c-gray-500; font-size: $fs-16; }
 .loading-sub { display: block; margin-top: 8px; color: $c-gray-500; font-size: 12px; opacity: 0.72; }
@@ -2576,7 +2618,7 @@ onUnload(() => {
 }
 .card-sheet {
   width: 100%;
-  max-height: 68vh;
+  max-height: calc(68 * var(--vh1));
   display: flex; flex-direction: column;
   background: $c-surface;
   border-radius: $r-20 $r-20 0 0;

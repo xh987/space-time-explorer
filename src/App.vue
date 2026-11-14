@@ -205,6 +205,13 @@ view, text, image, scroll-view, swiper, button, input, textarea, navigator {
   mask-image: url('./static/icons/icon-exp.svg');
 }
 
+/* ===== 画布高度单位：1% 可视画布高 =====
+   竖屏等于 1vh；手机横屏走旋转兜底，旋转后画布高 = 100vw，而 vh 仍按物理 390px 算，
+   所以所有面板/图片/整页高度统一用 --vh1，避免横屏只剩竖屏 46% 的可用高度 */
+:root {
+  --vh1: 1vh;
+}
+
 /* ===== 平板 / 宽屏：限宽居中（仅 H5，手机端不生效） ===== */
 /* #ifdef H5 */
 /* 横屏且宽度 ≤900 的机型走下方的竖屏旋转兜底，不参与限宽，保持手机端原样 */
@@ -307,6 +314,10 @@ view, text, image, scroll-view, swiper, button, input, textarea, navigator {
 /* H5 竖屏锁定：横屏时旋转回竖屏 */
 /* #ifdef H5 */
 @media screen and (orientation: landscape) and (max-width: 900px) {
+  /* 旋转后画布高 = 100vw：1% 画布高改按 1vw 折算，vh 类高度不再塌成 390px 的 1% */
+  :root {
+    --vh1: 1vw;
+  }
   html {
     /* 旋转后视觉宽度 = 物理高度：按窄边冻结 rpx 基准，避免被放大 */
     font-size: 4.26667vh !important;

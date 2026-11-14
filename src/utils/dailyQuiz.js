@@ -52,12 +52,14 @@ function writeState(state) {
   return state
 }
 
+// 同一天已有题号即视为同一套题：池子供不满 10 题时也保留题号与进度，
+// 不再因为「不足 10 题」把 answeredCount/correctCount 归 0。
 function isSameSet(state, today) {
   return !!(
     state &&
     state.date === today &&
     Array.isArray(state.questionIds) &&
-    state.questionIds.length === DAILY_QUIZ_TOTAL
+    state.questionIds.length > 0
   )
 }
 
@@ -283,6 +285,8 @@ export function getDailyQuizState(today) {
 /**
  * 读取或生成今日题号；已生成时直接复用，刷新页面不会换题。
  * 中途学新册只更新 scopeKey，不重抽已落盘的题号。
+ * 弱网/某学科取题失败导致本次池子变小时也不重抽：当天题号一旦落定就保持稳定，
+ * 否则题号整组变化会让已答进度错位、进度被静默清零。
  */
 export function ensureDailyQuestionIds(today, identity, pools, scopeKey) {
   const state = normalize(readState(), today)
@@ -295,7 +299,7 @@ export function ensureDailyQuestionIds(today, identity, pools, scopeKey) {
   })
   const hasOutOfScope = state.questionIds.some(id => !allowedIds.has(id))
 
-  if (state.questionIds.length === DAILY_QUIZ_TOTAL && !hasOutOfScope) {
+  if (state.questionIds.length > 0 && !hasOutOfScope) {
     if (nextScopeKey && nextScopeKey !== state.scopeKey) {
       // 老存档 / 当天中途换范围：保留已有题号，仅补范围指纹
       state.scopeKey = nextScopeKey
@@ -303,9 +307,16 @@ export function ensureDailyQuestionIds(today, identity, pools, scopeKey) {
     }
     return state.questionIds
   }
-  // 老存档含未学范围题号：整组重抽，保证不把未学题拉进来
+  // 老存档含未学范围题号 / 今天还没生成：重抽
+  const resetProgress = state.questionIds.length > 0
   state.scopeKey = nextScopeKey
   state.questionIds = pickDailyQuestionIds(today, identity, pools, state.scopeKey)
+  if (resetProgress) {
+    // 题号整组换掉后旧进度不再对应，按新题集从 0 起算
+    state.answeredCount = 0
+    state.correctCount = 0
+    state.completed = false
+  }
   writeState(state)
   return state.questionIds
 }

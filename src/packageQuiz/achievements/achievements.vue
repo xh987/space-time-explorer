@@ -417,7 +417,7 @@ const emptyCopy = computed(() => {
 
 <style lang="scss" scoped>
 .page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh1));
   background: $c-bg;
   padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
 }

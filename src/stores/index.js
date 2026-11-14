@@ -24,10 +24,10 @@ import {
   DAILY_PER_QUESTION_COINS,
   DAILY_PER_CORRECT_COINS
 } from '../utils/levelReward'
-import { readPendingDailySettlement, clearPendingDailySettlement } from '../utils/dailyQuiz'
+import { readPendingDailySettlement, clearPendingDailySettlement, DAILY_QUIZ_TOTAL } from '../utils/dailyQuiz'
 import { consumeDailyRepeatExp } from '../utils/expReward'
 import { isRepeatCoinRun, consumeRepeatCoinsShared } from '../utils/repeatCoinCap'
-import { claimGrant } from '../utils/grantLedger'
+import { claimGrant, releaseGrant } from '../utils/grantLedger'
 import {
   normalizeReviewQueue,
   applyReviewAnswer,
@@ -117,12 +117,14 @@ export const useGameStore = defineStore('game', {
       wrongCount: 0,
       combo: 0,
       maxCombo: 0,
-      answers: [],
+      answers: Array.isArray(saved.answers) ? saved.answers.filter(a => !!a) : [],
       currentLevelId: null,
-      // 本局通关奖励档位（仅内存，不落盘）：结果页据此区分首次通关与重打
-      lastLevelReward: null,
-      // 本局挑战奖励档位（仅内存，不落盘）：首次/升星全额，其余 20%
-      lastChallengeReward: null,
+      // 本局通关奖励档位：随存档落盘，进程在跳结果页前被杀也能按同一档位补结算
+      lastLevelReward: (saved.lastLevelReward && typeof saved.lastLevelReward === 'object') ? saved.lastLevelReward : null,
+      // 本局挑战奖励档位：同上，首次/升星全额，其余 20%
+      lastChallengeReward: (saved.lastChallengeReward && typeof saved.lastChallengeReward === 'object') ? saved.lastChallengeReward : null,
+      // 升星奖励发放水位：同一关（挑战关带 challenge: 前缀）只发一次升星全额
+      levelStarBonus: (saved.levelStarBonus && typeof saved.levelStarBonus === 'object') ? saved.levelStarBonus : {},
 
       // 持久化数据
       achievements: saved.achievements || [],
@@ -228,6 +230,30 @@ export const useGameStore = defineStore('game', {
   },
 
   actions: {
+    // 当日实际答题数：答题历史 + 本局未被历史收录的作答（错题重练/错因出口不写历史）。
+    // 重复金币日帽按这个数折算，不再用固定 21。
+    countAnsweredOn(dateKey) {
+      const key = dateKey || this.getTodayStr()
+      if (!key) return 0
+      const seen = new Set()
+      let count = 0
+      const history = Array.isArray(this.answerHistory) ? this.answerHistory : []
+      history.forEach((h) => {
+        if (!h || toLocalDateKey(h.timestamp) !== key) return
+        count++
+        seen.add(`${h.questionId}|${h.timestamp}`)
+      })
+      const runAnswers = Array.isArray(this.answers) ? this.answers : []
+      runAnswers.forEach((a) => {
+        if (!a || toLocalDateKey(a.timestamp) !== key) return
+        const sig = `${a.questionId}|${a.timestamp}`
+        if (seen.has(sig)) return
+        seen.add(sig)
+        count++
+      })
+      return count
+    },
+
     // ==================== 游戏状态 ====================
     startGame(questions, difficulty = null) {
       this.questions = questions
@@ -646,7 +672,14 @@ export const useGameStore = defineStore('game', {
       // 通关标准：至少 1 星（正确率 ≥50%，与 calculateStars 一致）
       const passed = stars >= 1
       const firstClear = passed && !wasCompleted
-      const starImproved = passed && stars > prevStars
+      // 升星奖励每关只发一次：三档升星合计不超过一次首通口径，取消逐档重复计发。
+      // 首通那一局本身按首通发，不算占升星额度；之后再升星的那一档发全额，后续升星按重打 20%
+      const starRaised = passed && stars > prevStars
+      const starBonusPaid = !!(this.levelStarBonus && this.levelStarBonus[cleanLevelId])
+      const starImproved = starRaised && !firstClear && !starBonusPaid
+      if (starImproved) {
+        this.levelStarBonus[cleanLevelId] = true
+      }
 
       // completedAt 只在首次通关时写入，重打不覆盖，周常以它作为首次通关时间
       const completedAt = existing.completedAt || (firstClear ? Date.now() : undefined)
@@ -677,6 +710,8 @@ export const useGameStore = defineStore('game', {
 
       // 结算奖励档位：首次通关或星级提升发全额，其余重打按 20%
       this.lastLevelReward = {
+        // 一次结算的唯一标识：结果页按它记账，重进同一个结算页不会二次发奖
+        id: 'lv-' + cleanLevelId + '-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         levelId: cleanLevelId,
         passed,
         firstClear,
@@ -687,10 +722,15 @@ export const useGameStore = defineStore('game', {
         at: Date.now()
       }
 
-      // 本次结算后清空该关续答快照（含速通关带 -speed 的原始 key）：失败则下次从第 1 题重新开始
-      if (this.levelSessions[levelId]) delete this.levelSessions[levelId]
-      if (this.levelSessions[cleanLevelId]) delete this.levelSessions[cleanLevelId]
-      if (this.levelSessions[cleanLevelId + '-speed']) delete this.levelSessions[cleanLevelId + '-speed']
+      // 本次结算后只清本模式的续答快照：普通关结算不再连带删掉同一关的速通快照，
+      // 反之亦然（速通快照键带 -speed 后缀）。失败则下次从第 1 题重新开始
+      if (mode === 'speed') {
+        if (this.levelSessions[levelId]) delete this.levelSessions[levelId]
+        if (this.levelSessions[cleanLevelId + '-speed']) delete this.levelSessions[cleanLevelId + '-speed']
+      } else {
+        if (this.levelSessions[levelId]) delete this.levelSessions[levelId]
+        if (this.levelSessions[cleanLevelId]) delete this.levelSessions[cleanLevelId]
+      }
 
       // 未达标：不解锁任何关卡，直接保存并返回失败
       if (!passed) {
@@ -769,13 +809,21 @@ export const useGameStore = defineStore('game', {
     setChallengeStars(challengeKey, stars) {
       if (!challengeKey) return
       const previous = this.challengeStars[challengeKey] || 0
+      // 升星奖励每关只发一次，与普通关同一口径
+      const bonusKey = 'challenge:' + challengeKey
+      const starBonusPaid = !!(this.levelStarBonus && this.levelStarBonus[bonusKey])
+      const firstClear = stars > 0 && previous === 0
+      const starImproved = stars > previous && !firstClear && !starBonusPaid
+      if (starImproved) this.levelStarBonus[bonusKey] = true
       // 结果页据此发奖：首次通关或星级提升发全额，否则按 20%
       this.lastChallengeReward = {
+        // 一次结算的唯一标识：挑战重打没有日帽，但同一个结算页不能被重复发奖
+        id: 'ch-' + challengeKey + '-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         challengeKey,
         previous,
         stars,
-        firstClear: stars > 0 && previous === 0,
-        starImproved: stars > previous
+        firstClear,
+        starImproved
       }
       if (stars > previous) {
         this.challengeStars[challengeKey] = stars
@@ -800,8 +848,14 @@ export const useGameStore = defineStore('game', {
       // 续答必须逐项比对题目 id：题库换题后题量可能不变，只比题量会把答案错位到新题上
       // 老快照没有 questionIds，无法保证一致，一律重建本关
       const sessionIds = session && Array.isArray(session.questionIds) ? session.questionIds : null
+      // 速通续答加时效：普通关通关不再清速通快照，超过 2 小时的半局不再恢复
+      // （否则同一关普通通关后进速通会把很久之前的那半局翻出来）
+      const isSpeedSession = String(levelId || '').endsWith('-speed')
+      const sessionFresh = !isSpeedSession || !session || !session.updatedAt ||
+        (Date.now() - Number(session.updatedAt) <= 2 * 60 * 60 * 1000)
       const restorable = !!(
         session &&
+        sessionFresh &&
         Array.isArray(session.answers) &&
         sessionIds &&
         sessionIds.length === currentIds.length &&
@@ -976,7 +1030,8 @@ export const useGameStore = defineStore('game', {
           const res = consumeRepeatCoinsShared(
             gainCoins,
             dateKey || this.getTodayStr(),
-            userStore.repeatCoinDaily
+            userStore.repeatCoinDaily,
+            this.countAnsweredOn(dateKey || this.getTodayStr())
           )
           gainCoins = res.granted
           repeatCap = res
@@ -1227,7 +1282,7 @@ export const useGameStore = defineStore('game', {
       if (requested <= 0) {
         return { requested: 0, granted: 0, remaining: userStore.repeatCoinRemaining(today), capped: false }
       }
-      const cap = consumeRepeatCoinsShared(requested, today, userStore.repeatCoinDaily)
+      const cap = consumeRepeatCoinsShared(requested, today, userStore.repeatCoinDaily, this.countAnsweredOn(today))
       if (cap.next) userStore.repeatCoinDaily = cap.next
       if (cap.granted > 0) this.addCoins(cap.granted)
       return { requested, granted: cap.granted, remaining: cap.remaining, capped: cap.capped }
@@ -1461,7 +1516,8 @@ export const useGameStore = defineStore('game', {
       if ((Number(stats[task.stat]) || 0) < task.target) return false
       // 两个标签同时点领取时，只有抢到账本的一侧发币；
       // 若账本已记过（例如 weeklyClaimed 被旧存档覆盖），补记领取状态，避免按钮永远可点
-      if (!(await claimGrant(`weekly:${key}:${taskId}`))) {
+      const grantId = `weekly:${key}:${taskId}`
+      if (!(await claimGrant(grantId))) {
         if (!this.weeklyClaimed.includes(taskId)) {
           this.weeklyClaimed.push(taskId)
           this.saveToStorage()
@@ -1469,8 +1525,16 @@ export const useGameStore = defineStore('game', {
         return false
       }
       this.weeklyClaimed.push(taskId)
-      useUserStore().addCoins(task.reward)
-      this.saveToStorage()
+      try {
+        useUserStore().addCoins(task.reward)
+        this.saveToStorage()
+      } catch (e) {
+        // 入账失败：撤销账本与领取标记，避免同一任务被永久判为已领、金币却没到账
+        releaseGrant(grantId)
+        this.weeklyClaimed = this.weeklyClaimed.filter(id => id !== taskId)
+        console.error('[Weekly] 奖励入账失败:', e)
+        return false
+      }
       return true
     },
 
@@ -1493,8 +1557,17 @@ export const useGameStore = defineStore('game', {
       const correct = Math.max(0, Math.min(total, Number(pending.correct) || 0))
       const exp = total * DAILY_PER_QUESTION_EXP + correct * DAILY_PER_CORRECT_EXP
       const coins = total * DAILY_PER_QUESTION_COINS + correct * DAILY_PER_CORRECT_COINS
-      if (exp > 0) this.addExp(exp)
-      if (coins > 0) this.addCoins(coins)
+      try {
+        if (exp > 0) this.addExp(exp)
+        if (coins > 0) this.addCoins(coins)
+      } catch (e) {
+        // 入账失败：撤销账本，保留待结算记录，下次启动再补
+        releaseGrant(id)
+        console.error('[Daily] 补发奖励入账失败:', e)
+        return false
+      }
+      // 与结果页同口径补签到；只补当天题集，避免把昨天的完成算成今天签到
+      if (total >= DAILY_QUIZ_TOTAL && pending.date === getLocalDateKey()) this.checkInToday()
       clearPendingDailySettlement(pending.date)
       return true
     },
@@ -1502,6 +1575,11 @@ export const useGameStore = defineStore('game', {
     // ==================== 持久化 ====================
     saveToStorage() {
       dataManager.saveGame({
+        // 本局答题与奖励档位：跳结果页前被杀时，结算页重启后仍能按同一份数据补发
+        answers: this.answers,
+        lastLevelReward: this.lastLevelReward,
+        lastChallengeReward: this.lastChallengeReward,
+        levelStarBonus: this.levelStarBonus,
         achievements: this.achievements,
         achievementRewardPaid: this.achievementRewardPaid,
         achievementRewardVersion: this.achievementRewardVersion,
@@ -1547,6 +1625,10 @@ export const useGameStore = defineStore('game', {
       // 老存档缺字段时补默认值；已掌握题目不再回填到错题本
       const savedMasteredIds = Array.isArray(saved.masteredQuestionIds) ? saved.masteredQuestionIds : []
       const safeData = {
+        answers: Array.isArray(saved.answers) ? saved.answers.filter(a => !!a) : [],
+        lastLevelReward: (saved.lastLevelReward && typeof saved.lastLevelReward === 'object') ? saved.lastLevelReward : null,
+        lastChallengeReward: (saved.lastChallengeReward && typeof saved.lastChallengeReward === 'object') ? saved.lastChallengeReward : null,
+        levelStarBonus: (saved.levelStarBonus && typeof saved.levelStarBonus === 'object') ? saved.levelStarBonus : {},
         achievements: saved.achievements || [],
         achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
           ? saved.achievementRewardPaid.filter(id => typeof id === 'string')

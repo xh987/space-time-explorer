@@ -198,8 +198,11 @@ function normalizeExclusive(value, ownedSet) {
 }
 
 /**
- * 专属折回台账：{ 收集品 id: 已折回的通用残片数 }。
- * 只在「某件入册时把它已攒的专属片折回通用」时写入，用来让跨设备合并能判断这份进度是否已折回。
+ * 专属折回台账：{ 收集品 id: 已消化掉的专属片数 }。
+ * 两种写入来源，单位都是「专属片」，单条上限 = 该件兑换需求（≤270）：
+ * - 折回：某件在用通用残片买下/抽中时，把它已攒的专属片按 3:1 折成通用，记下折掉的那份
+ * - 兑换支付：用专属片兑换该件时进度被消费掉（不是浪费），同样记满 cost，避免合并时再折回一次
+ * 合并时用 max(三端台账) 判断这份进度是否已消化，未消化的部分才折回。
  */
 function normalizeRefunded(value) {
   const src = toObject(value)
@@ -207,7 +210,7 @@ function normalizeRefunded(value) {
   Object.keys(src).forEach((id) => {
     const item = COLLECT_BY_ID[id]
     if (!item) return
-    const n = clampInt(src[id], 0, exchangeCostOf(item.rarity) * GENERIC_TO_EXCLUSIVE_RATE, 0)
+    const n = clampInt(src[id], 0, exchangeCostOf(item.rarity), 0)
     if (n > 0) out[id] = n
   })
   return out
@@ -338,19 +341,19 @@ function mergeExclusiveMaps(b, l, r, hasBase, gainedLocal, gainedRemote, owned) 
     const item = COLLECT_BY_ID[id]
     if (!item) return
     const cost = exchangeCostOf(item.rarity)
-    const maxRefund = cost * GENERIC_TO_EXCLUSIVE_RATE
     const ledger = Math.max(b.refunded[id] || 0, l.refunded[id] || 0, r.refunded[id] || 0)
-    if (ledger > 0) refunded[id] = Math.min(maxRefund, ledger)
+    if (ledger > 0) refunded[id] = Math.min(cost, ledger)
     if (ownedSet.has(id)) {
       const bv = b.exclusive[id] || 0
       const lv = l.exclusive[id] || 0
       const rv = r.exclusive[id] || 0
       const progress = clampInt(Math.max(bv, lv, rv), 0, cost, 0)
-      const owed = Math.max(0, progress * GENERIC_TO_EXCLUSIVE_RATE - ledger)
+      // 台账按专属片记：进度里已消化（折回或兑换支付）的部分不再折回
+      const owed = Math.max(0, progress - Math.min(cost, ledger)) * GENERIC_TO_EXCLUSIVE_RATE
       if (owed > 0) {
         refund += owed
         // 把这次折回记进台账，后续任何一端再合并都不会重复折回
-        refunded[id] = Math.min(maxRefund, ledger + owed)
+        refunded[id] = Math.min(cost, Math.max(ledger, progress))
       }
       return
     }
@@ -473,9 +476,9 @@ export function refundExclusiveOnOwned(collection, id) {
   collection.exclusive = next
   const refund = Math.min(999999 - (Number(collection.fragments) || 0), have * GENERIC_TO_EXCLUSIVE_RATE)
   collection.fragments = (Number(collection.fragments) || 0) + refund
-  // 记台账：跨设备合并时据此判断这份进度是否已经折回，避免重复折回或漏折回
+  // 记台账：折回过的专属按「专属片」入账，跨设备合并时据此判断这份进度是否已消化
   const ledger = { ...toObject(collection.refunded) }
-  ledger[id] = (Number(ledger[id]) || 0) + have * GENERIC_TO_EXCLUSIVE_RATE
+  ledger[id] = Math.max(Number(ledger[id]) || 0, Math.min(have, exchangeCostOf(rarityOf(id))))
   collection.refunded = ledger
   return refund
 }
