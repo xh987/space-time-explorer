@@ -373,17 +373,25 @@ const companionLevelPercent = computed(() => {
   return Math.max(0, Math.min(100, Math.round(((userStore.companionExp - prev) / (next - prev)) * 100)))
 })
 const outingMax = computed(() => outingMaxFor(userStore.companionLevel))
-const outingUsed = computed(() => userStore.companionExpedition.freeUsed + userStore.companionExpedition.paidUsed)
+// 只在日键是今天时认次数：跨天后即使还没走到结算，也不会把昨天的次数显示成今天
+const feedsToday = computed(() => {
+  const mood = userStore.companionMood
+  return mood && mood.date === todayKey() ? (mood.feeds || 0) : 0
+})
+const outingUsed = computed(() => {
+  const exp = userStore.companionExpedition
+  return exp && exp.date === todayKey() ? (exp.freeUsed || 0) + (exp.paidUsed || 0) : 0
+})
 const nextOutingCost = computed(() => OUTING_COSTS[Math.min(OUTING_COSTS.length - 1, outingUsed.value)] || 0)
-const canFeed = computed(() => userStore.companionMood.feeds < FEED_MAX && userStore.coins >= FEED_COST)
+const canFeed = computed(() => feedsToday.value < FEED_MAX && userStore.coins >= FEED_COST)
 const canOuting = computed(() => {
   if (outingUsed.value >= outingMax.value) return false
   if (userStore.lastStudyDate !== todayKey()) return false
-  if (userStore.companionMood.feeds < 1) return false
+  if (feedsToday.value < 1) return false
   return userStore.coins >= nextOutingCost.value
 })
 const feedSubText = computed(() => {
-  const feeds = userStore.companionMood.feeds
+  const feeds = feedsToday.value
   if (feeds >= FEED_MAX) return `今日已喂完 · ${FEED_MAX}/${FEED_MAX}`
   if (userStore.coins < FEED_COST) return `金币不足 · 差 ${FEED_COST - userStore.coins}`
   if (userStore.companionMood.value >= 100) return '心情已满 · 仅得经验 +10'
@@ -393,7 +401,7 @@ const outingSubText = computed(() => {
   if (canOuting.value) return `${nextOutingCost.value === 0 ? '免费' : nextOutingCost.value + ' 金币'} · 今日 ${outingUsed.value}/${outingMax.value}`
   if (outingUsed.value >= outingMax.value) return '今日已用完'
   if (userStore.lastStudyDate !== todayKey()) return '先完成今日答题'
-  if (userStore.companionMood.feeds < 1) return '先喂一次饼干'
+  if (feedsToday.value < 1) return '先喂一次饼干'
   return `金币不足 · 差 ${nextOutingCost.value - userStore.coins}`
 })
 const passiveActive = computed(() => userStore.companionPassive.unlocked)
@@ -599,7 +607,7 @@ onUnmounted(() => {
 
 const doFeed = () => {
   if (!canFeed.value) {
-    if (userStore.companionMood.feeds >= FEED_MAX) uni.showToast({ title: `今日已喂完 ${FEED_MAX}/${FEED_MAX}`, icon: 'none' })
+    if (feedsToday.value >= FEED_MAX) uni.showToast({ title: `今日已喂完 ${FEED_MAX}/${FEED_MAX}`, icon: 'none' })
     else uni.showToast({ title: `金币不足 · 差 ${FEED_COST - userStore.coins}`, icon: 'none' })
     return
   }

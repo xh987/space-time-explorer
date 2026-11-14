@@ -11,6 +11,8 @@
  * 向后兼容：旧记录 { q, b, d, p, t, g } 只补默认值，不删旧字段、不重算 d。
  */
 
+import { migrateReviewKey } from './reviewKeyMigration'
+
 export const REVIEW_BOX_DAYS = [1, 3, 7, 30]
 export const REVIEW_MAX_BOX = 3
 export const REVIEW_GRADUATE_PASS = 2
@@ -233,7 +235,10 @@ export function normalizeReviewQueue(value, now = Date.now()) {
     const entry = normalizeEntry(rawItems[key])
     if (!entry) return
     if (entry.g && now - entry.t > REVIEW_TOMBSTONE_DAYS * DAY_MS) return
-    items[key] = entry
+    // 题面清理后题干/正确项变化会换键：旧键重映射到新键，新旧并存时按键合并
+    const targetKey = migrateReviewKey(key)
+    const prev = items[targetKey]
+    items[targetKey] = prev ? mergeOne(prev, entry) : entry
   })
   return { v: REVIEW_VERSION, items }
 }

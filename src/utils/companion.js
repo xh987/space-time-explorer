@@ -230,6 +230,9 @@ export function settleCompanion(user, todayKey) {
   const rollback = !!lastValid && key < lastValid
   let dayDiff = 0
   let decayed = 0
+  // 喂养/出游都会写 companionExpDaily.date；它早于今天说明当天没有任何喂养/出游动作
+  const expDailyDate = (u.companionExpDaily && u.companionExpDaily.date) || ''
+  const stampStale = !expDailyDate || expDailyDate < key
 
   if (mood.date !== key) {
     if (mood.date && key > mood.date) {
@@ -243,11 +246,21 @@ export function settleCompanion(user, todayKey) {
     }
     mood.date = key
     mood.feeds = 0
+  } else if (mood.feeds > 0 && stampStale) {
+    // 日期已被合并写成今天、喂养次数却来自昨天：按陈旧计数清零，
+    // 否则今天一进页面就显示「今日已喂完」。
+    mood.feeds = 0
   }
 
-  // 出游次数只认日键：空日期、跨天、回拨都直接归零
+  // 出游次数只认日键：空日期、跨天、回拨都直接归零。
+  // 另一类脏数据：日期被合并写成今天、次数留在昨天。出游要求当天先学习，
+  // 且出游必写当日经验日帽；两者都对不上时不可能产生今天的次数，同样清零。
   if (exp.date !== key) {
     exp.date = key
+    exp.freeUsed = 0
+    exp.paidUsed = 0
+    exp.last = null
+  } else if ((exp.freeUsed > 0 || exp.paidUsed > 0) && (stampStale || u.lastStudyDate !== key)) {
     exp.freeUsed = 0
     exp.paidUsed = 0
     exp.last = null

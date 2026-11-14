@@ -203,6 +203,105 @@ view, text, image, scroll-view, swiper, button, input, textarea, navigator {
   mask-image: url('./static/icons/icon-exp.svg');
 }
 
+/* ===== 平板 / 宽屏：限宽居中（仅 H5，手机端不生效） ===== */
+/* #ifdef H5 */
+/* 横屏且宽度 ≤900 的机型走下方的竖屏旋转兜底，不参与限宽，保持手机端原样 */
+@media screen and (min-width: 600px) and (orientation: portrait), screen and (min-width: 901px) {
+  :root {
+    --app-col-max: 590px;
+  }
+
+  /* rpx 冻结在 375 基准，避免 768/820 下被放大到 2 倍 */
+  html {
+    font-size: 16px !important;
+    overflow-x: hidden;
+    /* 宽屏下隐藏滚动条占位，保证内容列与固定底栏左右对齐 */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+  body {
+    overflow-x: hidden;
+  }
+
+  /* 页面主体：统一列宽居中，两侧露出页面底色 */
+  .home,
+  .profile,
+  .companion-page,
+  .game,
+  .result-page,
+  .sprint-page,
+  .collection-page,
+  .event-detail-page,
+  .page {
+    max-width: var(--app-col-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* 自带满幅底色的页面：底色保留满幅，只收内容 */
+  .timeline-content,
+  .geo-content,
+  .select-content,
+  .map-content {
+    max-width: var(--app-col-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* 吸底操作栏 / 伙伴坞：跟随列宽；顶部导航保持满幅，避免两侧出现白边 */
+  .answer-footer,
+  .action-primary-bar,
+  .companion-dock {
+    left: calc(50% - (var(--app-col-max) / 2)) !important;
+    right: calc(50% - (var(--app-col-max) / 2)) !important;
+  }
+
+  /* 原生底栏：只收可见的 .uni-tabbar，外层保持透明满幅，
+     避免 transform 改变内部 fixed 的包含块 */
+  uni-tabbar .uni-tabbar {
+    left: 50% !important;
+    right: auto !important;
+    width: var(--app-col-max);
+    max-width: 100%;
+    transform: translateX(-50%);
+  }
+
+  /* 半屏面板 / 弹层：宽度跟列宽，居中 */
+  .card-sheet,
+  .card-modal,
+  .sheet,
+  .note-sheet,
+  .profile-editor,
+  .title-sheet,
+  .shop-layer {
+    max-width: var(--app-col-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .popup-bottom {
+    left: 50% !important;
+    right: auto !important;
+    width: var(--app-col-max);
+    max-width: 100%;
+    transform: translateX(-50%);
+  }
+
+  /* 伙伴页：右下浮钮与试穿浮条贴列边 */
+  .partner-float {
+    right: calc(50% - (var(--app-col-max) / 2) + 16px) !important;
+  }
+  .partner-trybar-fixed {
+    max-width: calc(var(--app-col-max) - 32px) !important;
+  }
+}
+/* #endif */
+
 /* H5 竖屏锁定：横屏时旋转回竖屏 */
 /* #ifdef H5 */
 @media screen and (orientation: landscape) and (max-width: 900px) {

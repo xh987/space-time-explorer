@@ -1163,4 +1163,25 @@ onMounted(async () => {
 .skin-star .secondary-entry {
   border: 1rpx solid rgba(140, 120, 220, 0.6);
 }
+
+/* ===== 平板 / 宽屏：限宽后按屏高收敛，首屏一屏放下 ===== */
+@media screen and (min-width: 600px) and (orientation: portrait), screen and (min-width: 901px) {
+  .home {
+    /* 扣掉原生底栏与安全区，避免底栏占位把页面多顶出一屏 */
+    min-height: calc(100vh - var(--tab-bar-height, 50px) - env(safe-area-inset-bottom));
+    padding-bottom: 32rpx;
+  }
+  .top-section { padding-top: 4rpx; margin-bottom: 4rpx; }
+  .user-header { margin-bottom: 4rpx; }
+  .companion-banner { padding: 16rpx 24rpx; margin-bottom: 8rpx; }
+  .continue-cta { height: 72rpx; margin-bottom: 8rpx; }
+  .atlas-entry { padding: 12rpx 24rpx; margin-bottom: 8rpx; }
+  .grid-section { margin-bottom: 12rpx; }
+  .grid-row { gap: 8rpx; margin-bottom: 8rpx; }
+  .grid-item { min-height: 100rpx; padding: 8rpx 16rpx; }
+  .task-group { margin-bottom: 8rpx; }
+  .task-group-head { padding: 8rpx 24rpx 4rpx; }
+  .task-item { margin-bottom: 4rpx; padding: 8rpx 24rpx; }
+  .secondary-row { min-height: 72rpx; margin-bottom: 8rpx; }
+}
 </style>

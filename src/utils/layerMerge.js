@@ -896,12 +896,13 @@ function mergeCompanionMood(base, local, remote) {
   const l = normalizeCompanionMood(local)
   const r = normalizeCompanionMood(remote)
   const date = pickLaterDate(b.date, l.date, r.date) || ''
-  const pick = l.date === date ? l : (r.date === date ? r : b)
-  if (l.date !== r.date) return { ...pick }
+  // 只认胜出日期的候选：前一天剩下的 feeds 不能乘着 base 的新日期带进今天
+  const sameDate = [l, r, b].filter((v) => v.date === date)
+  const pick = sameDate[0] || b
   return {
     ...pick,
     value: maxNum(b.value, l.value, r.value),
-    feeds: maxNum(b.feeds, l.feeds, r.feeds),
+    feeds: sameDate.reduce((max, v) => Math.max(max, v.feeds), 0),
     date
   }
 }
@@ -1027,20 +1028,19 @@ function mergeCompanionExpedition(base, local, remote) {
   const l = normalizeCompanionExpedition(local)
   const r = normalizeCompanionExpedition(remote)
   const date = pickLaterDate(b.date, l.date, r.date) || ''
-  const candidates = [l, r, b].filter((v) => v.date === date)
-  const pick = candidates[0] || b
-  if (l.date !== r.date) return { ...pick }
-  let last = pick.last
-  if (!l.last) last = r.last
-  else if (!r.last) last = l.last
-  else if (l.seq !== r.seq) last = l.seq > r.seq ? l.last : r.last
-  else last = canonical(l.last) <= canonical(r.last) ? l.last : r.last
+  // 日计数、last 只认胜出日期的候选；seq 是累计出游次数，可跨日期取大
+  const sameDate = [l, r, b].filter((v) => v.date === date)
+  const pick = sameDate[0] || b
+  const lastCandidates = sameDate.filter((v) => v.last)
+  const last = lastCandidates.length
+    ? lastCandidates.reduce((best, v) => (v.seq > best.seq ? v : best)).last
+    : null
   return {
     ...pick,
-    freeUsed: maxNum(b.freeUsed, l.freeUsed, r.freeUsed),
-    paidUsed: maxNum(b.paidUsed, l.paidUsed, r.paidUsed),
+    freeUsed: sameDate.reduce((max, v) => Math.max(max, v.freeUsed), 0),
+    paidUsed: sameDate.reduce((max, v) => Math.max(max, v.paidUsed), 0),
     seq: maxNum(b.seq, l.seq, r.seq),
-    last: last || null
+    last
   }
 }
 
@@ -1126,10 +1126,30 @@ function mergeCardNotes(base, local, remote) {
   return normalizeCardNotes(out)
 }
 
+/**
+ * 合并前的日计数清洗：喂养/出游都会写 companionExpDaily.date，
+ * 所以「计数日键 === 自己的经验日帽日键」才说明这批次数是那天真实产生的。
+ * 旧版合并曾把日期改成今天、次数留在昨天，这里先把这类陈旧计数清零，
+ * 避免下面同一天取大时把昨天的次数又带回今天。
+ */
+function sanitizeDailyCountsForMerge(user) {
+  const u = toObject(user)
+  const stamp = normalizeCompanionExpDaily(u.companionExpDaily).date
+  const mood = normalizeCompanionMood(u.companionMood)
+  const exp = normalizeCompanionExpedition(u.companionExpedition)
+  const moodValid = !!stamp && mood.date === stamp
+  const expValid = !!stamp && exp.date === stamp
+  return {
+    ...u,
+    companionMood: moodValid ? mood : { ...mood, feeds: 0 },
+    companionExpedition: expValid ? exp : { ...exp, freeUsed: 0, paidUsed: 0, last: null }
+  }
+}
+
 function mergeUser(base, local, remote) {
-  const b = toObject(base)
-  const l = toObject(local)
-  const r = toObject(remote)
+  const b = sanitizeDailyCountsForMerge(base)
+  const l = sanitizeDailyCountsForMerge(local)
+  const r = sanitizeDailyCountsForMerge(remote)
   const companionCards = mergeCompanionCards(b.companionCards, l.companionCards, r.companionCards)
   const companionOutfits = mergeCompanionOutfits(b.companionOutfits, l.companionOutfits, r.companionOutfits)
   return {

@@ -442,7 +442,10 @@ export const useUserStore = defineStore('user', {
     },
 
     feedCompanion(todayKey) {
-      const expectedSlot = (this.companionMood.feeds || 0) + 1
+      // 只认当日计数：昨天遗留的 feeds 不能把今天的第一次喂养挡成「已喂完」
+      const mood = this.companionMood
+      const feedsToday = mood && mood.date === todayKey ? (mood.feeds || 0) : 0
+      const expectedSlot = feedsToday + 1
       return this._companionTx((payload) => feedCompanionState(payload, todayKey, expectedSlot))
     },
 
@@ -453,7 +456,8 @@ export const useUserStore = defineStore('user', {
         return { result: { ok: false, reason: 'throttled' } }
       }
       lastCompanionOutingAt = now
-      const used = (this.companionExpedition.freeUsed || 0) + (this.companionExpedition.paidUsed || 0)
+      const exp = this.companionExpedition
+      const used = exp && exp.date === todayKey ? (exp.freeUsed || 0) + (exp.paidUsed || 0) : 0
       return this._companionTx((payload) => outingCompanionState(payload, todayKey, used + 1))
     },
 
