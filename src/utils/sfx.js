@@ -462,6 +462,8 @@ class SfxEngine {
       f.type = 'highpass'
       f.frequency.value = freq
       const g = ctx.createGain()
+      // 先把新增益节点压到 0，避免默认 1 在首个渲染采样漏出，形成单采样爆点
+      g.gain.value = 0
       g.gain.setValueAtTime(gainValue, at)
       g.gain.exponentialRampToValueAtTime(0.0001, at + 0.05)
       src.connect(f)
