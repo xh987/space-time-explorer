@@ -703,8 +703,10 @@ const outingImage = computed(() => {
 const outingTitle = computed(() => {
   const result = outingResult.value
   const item = result.collectible
-  if (!item) return '这次没有带回东西'
-  return result.isNew ? `发现「${item.name}」` : `重复发现「${item.name}」`
+  if (item) return result.isNew ? `发现「${item.name}」` : `重复发现「${item.name}」`
+  // 没有整件但确实带回残片时，标题按实际产出说话
+  if (result.fragmentsGained || result.exclusiveGained) return '带回了一些残片'
+  return '这次没有带回东西'
 })
 const outingSub = computed(() => {
   const result = outingResult.value

@@ -654,6 +654,10 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
     if (dup) {
       fragmentsGained = fragmentsFromDup(dup.rarity)
       collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
+    } else {
+      // 重复件抽取落空时也至少给 1 片通用残片，避免空手而归
+      fragmentsGained = fragmentsFromDup('common')
+      collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
     }
     // 专属残片：每次没出新都掉 1 片，优先进度最高的未拥有件（空图鉴也保底有收获）
     exclusiveTarget = pickExclusiveTarget(collection, targetSubject) || pickExclusiveTarget(collection)
