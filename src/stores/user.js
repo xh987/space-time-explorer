@@ -41,6 +41,7 @@ import {
   convertGenericToExclusive as convertGenericToExclusiveState,
   unlockPassive
 } from '../utils/companion'
+import { resetCollectionIfNeeded } from '../utils/collectibles'
 
 function generateUserId() {
   return 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9)
@@ -484,6 +485,19 @@ export const useUserStore = defineStore('user', {
     // 通用残片换专属（3:1）
     convertGenericToExclusive(id, times = 1) {
       const res = this._companionTx((payload) => convertGenericToExclusiveState(payload, id, times))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 1.6.6 一次性清零：只清 companionCollection 整层，其它字段原样保留。
+    // 由 cloudSync 在恢复登录态后调用（未登录不调用），重复启动时代际已达标直接跳过。
+    resetCollectionForV166() {
+      const res = this._companionTx((payload) => {
+        const u = normalizeCompanionFields(payload)
+        const next = resetCollectionIfNeeded(u.companionCollection)
+        if (!next) return { reason: 'nochange', result: { ok: true, cleared: false } }
+        u.companionCollection = next
+        return { data: u, result: { ok: true, cleared: true, resetAt: next.collectionResetAt } }
+      })
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

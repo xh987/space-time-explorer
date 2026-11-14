@@ -452,6 +452,31 @@ const pokeCompanion = () => {
 }
 onUnmounted(() => {
   if (pokeTimer) clearTimeout(pokeTimer)
+  removeBgmWarm()
+})
+
+// 首页舒缓 BGM：首次交互后再懒加载音频模块，首屏不引入音频 chunk、不新增请求
+let bgmWarmBound = false
+const warmBgm = () => {
+  removeBgmWarm()
+  import('../../utils/sfx')
+    .then((m) => {
+      m.sfx.unlock()
+      m.setBgmScene('calm')
+    })
+    .catch(() => {})
+}
+const removeBgmWarm = () => {
+  if (!bgmWarmBound || typeof window === 'undefined') return
+  bgmWarmBound = false
+  window.removeEventListener('pointerdown', warmBgm, true)
+  window.removeEventListener('touchstart', warmBgm, true)
+}
+onMounted(() => {
+  if (typeof window === 'undefined') return
+  bgmWarmBound = true
+  window.addEventListener('pointerdown', warmBgm, { capture: true, passive: true })
+  window.addEventListener('touchstart', warmBgm, { capture: true, passive: true })
 })
 
 // ===== 首屏主行动：与智能推荐共用「下一未通关」口径 =====

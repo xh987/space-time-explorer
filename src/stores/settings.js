@@ -26,9 +26,15 @@ export const useSettingsStore = defineStore('settings', {
       fontSize: saved.fontSize || 'medium',
       showAnimation: saved.showAnimation !== false, // 默认true
 
-      // 音效设置：默认开启中档；不影响系统"减少动态效果"
-      sfxEnabled: saved.sfxEnabled !== false,
-      sfxVolume: ['low', 'medium', 'high'].includes(saved.sfxVolume) ? saved.sfxVolume : 'medium',
+      // 音频设置：音效与音乐两条独立音量（0-100），0 即关闭；不影响"减少动态效果"
+      // 兼容 1.6.5 的档位字符串与总开关
+      sfxVolume: (() => {
+        if (saved.sfxEnabled === false) return 0
+        const legacy = { low: 32, medium: 60, high: 100 }
+        const v = typeof saved.sfxVolume === 'string' ? legacy[saved.sfxVolume] : saved.sfxVolume
+        return typeof v === 'number' ? Math.min(100, Math.max(0, v)) : 60
+      })(),
+      bgmVolume: typeof saved.bgmVolume === 'number' ? Math.min(100, Math.max(0, saved.bgmVolume)) : 26,
 
       // 通知设置
       reminderEnabled: saved.reminderEnabled || false,
@@ -76,11 +82,11 @@ export const useSettingsStore = defineStore('settings', {
       if (typeof settings.showAnimation === 'boolean') {
         this.showAnimation = settings.showAnimation
       }
-      if (typeof settings.sfxEnabled === 'boolean') {
-        this.sfxEnabled = settings.sfxEnabled
+      if (typeof settings.sfxVolume === 'number') {
+        this.sfxVolume = Math.min(100, Math.max(0, settings.sfxVolume))
       }
-      if (['low', 'medium', 'high'].includes(settings.sfxVolume)) {
-        this.sfxVolume = settings.sfxVolume
+      if (typeof settings.bgmVolume === 'number') {
+        this.bgmVolume = Math.min(100, Math.max(0, settings.bgmVolume))
       }
       if (typeof settings.reminderEnabled === 'boolean') {
         this.reminderEnabled = settings.reminderEnabled
@@ -103,8 +109,8 @@ export const useSettingsStore = defineStore('settings', {
       this.theme = 'default'
       this.fontSize = 'medium'
       this.showAnimation = true
-      this.sfxEnabled = true
-      this.sfxVolume = 'medium'
+      this.sfxVolume = 60
+      this.bgmVolume = 26
       this.reminderEnabled = false
       this.reminderTime = '20:00'
       this.saveToStorage()
@@ -123,8 +129,8 @@ export const useSettingsStore = defineStore('settings', {
         theme: this.theme,
         fontSize: this.fontSize,
         showAnimation: this.showAnimation,
-        sfxEnabled: this.sfxEnabled,
         sfxVolume: this.sfxVolume,
+        bgmVolume: this.bgmVolume,
         reminderEnabled: this.reminderEnabled,
         reminderTime: this.reminderTime
       })

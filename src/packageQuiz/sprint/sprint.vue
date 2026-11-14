@@ -138,7 +138,7 @@
 
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
-import { onLoad, onShow, onBackPress } from '@dcloudio/uni-app'
+import { onLoad, onShow, onHide, onBackPress } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import {
@@ -157,7 +157,7 @@ import { calculateStats, checkAchievements } from '../../utils/achievements'
 import { readSprintVolume, takeSprintPick, saveSprintVolume, sprintVolumeKey, sprintVolumeLabel } from '../../utils/sprintVolume'
 import { getImageUrl } from '../../utils/questionConfig'
 import SettleConfetti from '../../components/SettleConfetti.vue'
-import { playAnswer, playReward, playAchievement } from '../../utils/sfx'
+import { playAnswer, playReward, playAchievement, setBgmScene, flushSfx } from '../../utils/sfx'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -483,12 +483,20 @@ onLoad(() => {
 
 // 从选册页返回：应用临时选择，回到启动面板等待开始
 onShow(() => {
+  // 答题/冲刺场景切到有节奏的 BGM
+  setBgmScene('rhythm')
   const pick = takeSprintPick()
   if (!pick) return
   volume.value = pick
   saveSprintVolume(pick)
   state.value = 'ready'
   best.value = volumeBest.value
+})
+
+onHide(() => {
+  // 离开页面：收掉未播完的反馈音，音乐回到舒缓场景
+  flushSfx()
+  setBgmScene('calm')
 })
 
 onUnmounted(clearTimer)

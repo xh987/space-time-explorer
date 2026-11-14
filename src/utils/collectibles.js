@@ -62,6 +62,11 @@ function counter(base, local, remote) {
   return Math.max(0, toNum(local) + toNum(remote) - toNum(base))
 }
 
+// 1.6.6 一次性清零代际：2026-11-14 00:00（东八区）。
+// 线上 1.6.5 的云合并会把兑换扣掉的通用残片补回来，导致残片无限产出；
+// 受影响账号的收藏数据已不可信，登录态账号升级后整层清零一次。
+export const COLLECTION_RESET_V166 = 1794585600000
+
 export function normalizeCollection(value) {
   const v = toObject(value)
   const owned = []
@@ -88,8 +93,20 @@ export function normalizeCollection(value) {
     exclusive: normalizeExclusive(v.exclusive, seen),
     weekly: { week, newCount },
     pity: clampInt(v.pity, 0, COLLECT_PITY_LIMIT, 0),
-    epicPity: clampInt(v.epicPity, 0, COLLECT_EPIC_PITY_LIMIT, 0)
+    epicPity: clampInt(v.epicPity, 0, COLLECT_EPIC_PITY_LIMIT, 0),
+    // 清零代际：0 = 未清零；写入后任何旧代际的收藏都不得再合回来
+    collectionResetAt: clampInt(v.collectionResetAt, 0, 9999999999999, 0)
   }
+}
+
+/**
+ * 1.6.6 一次性清零：已清零（代际不早于 COLLECTION_RESET_V166）时返回 null，调用方跳过写盘。
+ * 只清收藏整层，金币/等级/心情/知识卡等由调用方保留。
+ */
+export function resetCollectionIfNeeded(collection) {
+  const c = normalizeCollection(collection)
+  if ((c.collectionResetAt || 0) >= COLLECTION_RESET_V166) return null
+  return normalizeCollection({ collectionResetAt: COLLECTION_RESET_V166 })
 }
 
 /**
@@ -115,24 +132,40 @@ function normalizeExclusive(value, ownedSet) {
  * - weekly 同周取较大 newCount，跨周取较晚一周（旧周计数视为已翻篇）
  * - pity / epicPity 取较大值
  *
- * 残页保守合并：残页只有兑换会扣减，而兑换必然同事务新增一件 owned。
- * 因此某端 fragments 低于 base 却没有新增 owned 时，视为该端残页丢失
- * （旧版云端整层覆盖会把本地残页写成 0），合并结果不低于另一端的存量。
+ * 残页保守合并：残页只有兑换会扣减，而兑换同事务要么新增 owned（专属兑换/通用直购），
+ * 要么让专属残页总量变多（通用换专属 3:1，通用 -3n、专属 +n）。
+ * 因此「fragments 低于 base 且这两种凭据都没有」才视为残页丢失
+ * （旧版云端整层覆盖会把本地残页写成 0），合并结果不低于另一端的存量；
+ * 有凭据的减少是合法消费，必须按差值算，否则每次兑换都会被云端旧值补回来。
  */
+function exclusiveTotal(collection) {
+  return Object.keys(collection.exclusive).reduce((sum, id) => sum + (collection.exclusive[id] || 0), 0)
+}
+
 export function mergeCollection(base, local, remote) {
-  const hasBase = !!base && typeof base === 'object' && !Array.isArray(base)
-  const b = normalizeCollection(base)
+  const hasRawBase = !!base && typeof base === 'object' && !Array.isArray(base)
+  const rawBase = normalizeCollection(base)
   const l = normalizeCollection(local)
   const r = normalizeCollection(remote)
-  const owned = Array.from(new Set([...b.owned, ...l.owned, ...r.owned])).sort()
+  // 代际判废：任一端做过 1.6.6 清零时，整层以新一代为准，旧代际的 owned/残片一律不回流。
+  // 否则「本地清空 + 云端旧档」会被三方合并又把旧收藏带回来，等于白清。
+  if (l.collectionResetAt !== r.collectionResetAt) {
+    return l.collectionResetAt > r.collectionResetAt ? l : r
+  }
+  // base 若还是清零前的旧代际，不能当基准（否则 union/counter 会把旧收藏算回来），按空档处理
+  const hasBase = hasRawBase && (!l.collectionResetAt || rawBase.collectionResetAt === l.collectionResetAt)
+  const b = hasBase ? rawBase : normalizeCollection({ collectionResetAt: l.collectionResetAt })
+  const owned = Array.from(new Set([...(b.owned || []), ...l.owned, ...r.owned])).sort()
   const week = pickLaterDate(b.weekly.week, l.weekly.week, r.weekly.week)
   const candidates = [l, r, b].filter((item) => item.weekly.week === week)
   const newCount = candidates.reduce((max, item) => Math.max(max, item.weekly.newCount), 0)
   const gainedLocal = hasBase && l.owned.some((id) => !b.owned.includes(id))
   const gainedRemote = hasBase && r.owned.some((id) => !b.owned.includes(id))
+  const spentLocal = hasBase && (gainedLocal || exclusiveTotal(l) > exclusiveTotal(b))
+  const spentRemote = hasBase && (gainedRemote || exclusiveTotal(r) > exclusiveTotal(b))
   let fragments = hasBase ? counter(b.fragments, l.fragments, r.fragments) : Math.max(l.fragments, r.fragments)
-  if (hasBase && l.fragments < b.fragments && !gainedLocal) fragments = Math.max(fragments, r.fragments)
-  if (hasBase && r.fragments < b.fragments && !gainedRemote) fragments = Math.max(fragments, l.fragments)
+  if (hasBase && l.fragments < b.fragments && !spentLocal) fragments = Math.max(fragments, r.fragments)
+  if (hasBase && r.fragments < b.fragments && !spentRemote) fragments = Math.max(fragments, l.fragments)
   const exclusive = mergeExclusiveMaps(b, l, r, hasBase, gainedLocal, gainedRemote, owned)
   return {
     owned,
@@ -140,7 +173,8 @@ export function mergeCollection(base, local, remote) {
     exclusive,
     weekly: { week, newCount },
     pity: Math.max(b.pity, l.pity, r.pity),
-    epicPity: Math.max(b.epicPity, l.epicPity, r.epicPity)
+    epicPity: Math.max(b.epicPity, l.epicPity, r.epicPity),
+    collectionResetAt: l.collectionResetAt
   }
 }
 
@@ -264,19 +298,25 @@ export function addExclusive(exclusive, item, amount) {
 /**
  * 整层快照兜底：云端整层覆盖本地前，通用/专属残片取两端较大值，避免历史丢数被写回。
  * 仅用于「没有 base、只能按时间戳取一侧」的老版本云端行。
+ * 本地有消费凭据（新增 owned，或专属总量变多=通用换专属）时按本地值，否则取较大值：
+ * 否则兑换后扣掉的通用残片会被云端旧快照补回来，形成无限产出。
  */
 export function protectCollectionSnapshot(cloudCollection, localCollection) {
   const c = normalizeCollection(cloudCollection)
   const l = normalizeCollection(localCollection)
+  // 代际判废：本地已清零时，云端旧代际整层不得回写；反之云端已清零则直接采信云端
+  if (l.collectionResetAt > c.collectionResetAt) return l
+  if (c.collectionResetAt > l.collectionResetAt) return c
   const owned = new Set(c.owned)
   const exclusive = { ...c.exclusive }
   Object.keys(l.exclusive).forEach((id) => {
     if (owned.has(id)) return
     exclusive[id] = Math.max(exclusive[id] || 0, l.exclusive[id])
   })
+  const spentLocal = l.owned.some((id) => !owned.has(id)) || exclusiveTotal(l) > exclusiveTotal(c)
   return {
     ...c,
-    fragments: Math.max(c.fragments, l.fragments),
+    fragments: spentLocal ? l.fragments : Math.max(c.fragments, l.fragments),
     exclusive
   }
 }

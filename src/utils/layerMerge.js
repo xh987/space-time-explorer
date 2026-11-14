@@ -92,7 +92,7 @@ export const DEFAULT_COMPANION = {
   },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
   // 旅途收藏：独立于知识卡，老存档缺省为空；owned 只认收集品 id
-  companionCollection: { owned: [], fragments: 0, weekly: { week: '', newCount: 0 }, pity: 0, epicPity: 0 },
+  companionCollection: { owned: [], fragments: 0, weekly: { week: '', newCount: 0 }, pity: 0, epicPity: 0, collectionResetAt: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' },
   // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只记阅读，掌握状态另行推导
   cardReview: {}

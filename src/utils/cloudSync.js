@@ -1046,12 +1046,29 @@ export async function initCloudSync() {
   emitStateChange()
 
   if (s) {
+    // 登录态账号：1.6.6 一次性清零收藏（未登录账号不触发，本机匿名档不受影响）
+    applyV166CollectionReset()
     // 恢复会话后校验一次账号状态（停用/不存在才踢；网络类失败一律不动）
     ensureAccountActive(s.account)
     // 恢复会话时把本机数据归属补齐到该账号（老版本升级后没有归属标记）
     if (!readLastAccount()) writeLastAccount(s.account)
     // 启动后静默合并一次（拉取其他设备的新数据 / 补推本地未同步变更）
     setTimeout(() => { syncAllLayers() }, 1500)
+  }
+}
+
+/**
+ * 1.6.6 一次性清零：只对登录态账号生效，只清 companionCollection 整层。
+ * 幂等由 collectionResetAt 代际保证：重复启动/重复登录不会再清。
+ * 清零后本地代际变新，合并时旧代际的云端收藏会被整层判废，推送随后把云端一起清空。
+ */
+function applyV166CollectionReset() {
+  if (!isLoggedIn()) return
+  try {
+    const r = useUserStore().resetCollectionForV166()
+    if (r && r.cleared) emitStateChange()
+  } catch (e) {
+    console.warn('[CloudSync] 1.6.6 收藏清零失败', e)
   }
 }
 
@@ -1936,6 +1953,8 @@ export async function signIn(account, password, options = {}) {
   })
   writeBoundAccount(target)
   reloadLocalStores()
+  // 登录成功后同样做一次清零（幂等）：换号/新绑定的账号也要清掉旧收藏代际
+  applyV166CollectionReset()
   emitStateChange()
   return { success: true, mergedLayers: mergeLayers ? Array.from(mergeLayers) : [] }
 }
