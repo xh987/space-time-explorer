@@ -401,7 +401,7 @@ import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 import LevelUp from '../../components/LevelUp.vue'
 import AchievementUnlock from '../../components/AchievementUnlock.vue'
-import { playResult, playReward, playAchievement, flushSfx } from '../../utils/sfx'
+import { playResult, playReward, playAchievement } from '../../utils/sfx'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
@@ -914,8 +914,6 @@ onLoad((options) => {
     // #endif
   }
   resetScroll()
-  // 页面切换：先把上一页未播完的反馈音收掉，再播结算音
-  flushSfx()
   scrollResetTimer = setTimeout(resetScroll, 150)
   gameMode.value = options?.mode || 'random'
   answeredParam.value = Number(options?.answered) || 0

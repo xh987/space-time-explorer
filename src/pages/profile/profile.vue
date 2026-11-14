@@ -318,42 +318,26 @@
       </view>
     </view>
 
-    <!-- 声音：音效与背景音乐两条独立音量，0 即关闭；档位记在本机 -->
+    <!-- 音效：默认开启；关闭后所有事件音效静音，档位记在本机 -->
     <view class="settings-card sfx-card">
-      <text class="card-title">🎚 声音</text>
-      <view class="sfx-row">
-        <text class="sfx-label">音效</text>
-        <slider
-          class="sfx-slider"
-          :value="settingsStore.sfxVolume"
-          :min="0"
-          :max="100"
-          :step="1"
-          activeColor="#C08A3E"
-          backgroundColor="#E5E0D5"
-          block-size="18"
-          @changing="onSfxVolume"
-          @change="onSfxVolumeChange"
-        />
-        <text class="sfx-value">{{ settingsStore.sfxVolume }}%</text>
+      <view class="sfx-head">
+        <text class="card-title card-title-inline">🔊 音效</text>
+        <view class="sfx-switch" :class="{ on: settingsStore.sfxEnabled }" @tap="toggleSfx">
+          <view class="sfx-knob"></view>
+        </view>
       </view>
-      <view class="sfx-row">
-        <text class="sfx-label">音乐</text>
-        <slider
-          class="sfx-slider"
-          :value="settingsStore.bgmVolume"
-          :min="0"
-          :max="100"
-          :step="1"
-          activeColor="#8FA98C"
-          backgroundColor="#E5E0D5"
-          block-size="18"
-          @changing="onBgmVolume"
-          @change="onBgmVolume"
-        />
-        <text class="sfx-value">{{ settingsStore.bgmVolume }}%</text>
+      <text class="sfx-hint">答题、连击、结算与收藏提示音 · 不播放背景音乐</text>
+      <view class="theme-seg sfx-seg">
+        <view
+          v-for="opt in sfxOptions"
+          :key="opt.value"
+          class="theme-seg-item"
+          :class="{ on: sfxLevel === opt.value }"
+          @tap="chooseSfxLevel(opt.value)"
+        >
+          <text class="theme-seg-text">{{ opt.label }}</text>
+        </view>
       </view>
-      <text class="sfx-hint">音乐默认压低垫底，答题反馈音优先；拖到 0 即关闭</text>
     </view>
 
     <!-- 高级设置：只收真正低频的项（数据、关于），默认不展开 -->
@@ -879,7 +863,7 @@ import { useGameStore } from '../../stores'
 import { useSettingsStore } from '../../stores/settings'
 import { useUserStore, COIN_BADGES } from '../../stores/user'
 import { THEME_OPTIONS } from '../../utils/theme'
-import { sfx, configureAudio, setBgmScene } from '../../utils/sfx'
+import { sfx } from '../../utils/sfx'
 import { dataManager } from '../../utils/dataManager'
 import { typeNames } from '../../utils/questionConfig'
 import { WRONG_RETRY_LIMIT } from '../../utils/constants'
@@ -928,21 +912,32 @@ const themeOptions = THEME_OPTIONS
 const chooseTheme = (mode) => {
   userStore.setThemeMode(mode)
 }
-// 声音：音效与音乐两条独立音量（0-100），0 即关闭，档位写入设置层
-const applyAudioSettings = () => {
-  configureAudio({ sfxVolume: settingsStore.sfxVolume, bgmVolume: settingsStore.bgmVolume })
+// 音效：开关与四档（关/低/中/高）共用一份状态，档位写入设置层
+const sfxOptions = [
+  { value: 'off', label: '关' },
+  { value: 'low', label: '低' },
+  { value: 'medium', label: '中' },
+  { value: 'high', label: '高' }
+]
+const sfxLevel = computed(() => (settingsStore.sfxEnabled ? settingsStore.sfxVolume : 'off'))
+const applySfxSettings = () => {
+  sfx.configure({ enabled: settingsStore.sfxEnabled, volume: settingsStore.sfxVolume })
 }
-const onSfxVolume = (e) => {
-  settingsStore.updateSettings({ sfxVolume: e.detail.value })
-  applyAudioSettings()
-}
-const onSfxVolumeChange = (e) => {
-  onSfxVolume(e)
+const chooseSfxLevel = (value) => {
+  if (value === 'off') {
+    settingsStore.updateSettings({ sfxEnabled: false })
+    applySfxSettings()
+    return
+  }
+  settingsStore.updateSettings({ sfxEnabled: true, sfxVolume: value })
+  applySfxSettings()
   sfx.preview()
 }
-const onBgmVolume = (e) => {
-  settingsStore.updateSettings({ bgmVolume: e.detail.value })
-  applyAudioSettings()
+const toggleSfx = () => {
+  const next = !settingsStore.sfxEnabled
+  settingsStore.updateSettings({ sfxEnabled: next })
+  applySfxSettings()
+  if (next) sfx.preview()
 }
 const showWrongList = ref(false)
 const showNotes = ref(false)
@@ -999,9 +994,8 @@ const pickTitle = (item) => {
 }
 onShow(() => {
   refreshVolumeTitle()
-  // 云同步可能改写设置层，进页时以 store 为准重新对齐音量；静态页走舒缓 BGM
-  applyAudioSettings()
-  setBgmScene('calm')
+  // 云同步可能改写设置层，进页时以 store 为准重新对齐音效
+  applySfxSettings()
   reportEnabled.value = isReportEnabled()
   // 备份概况与损坏检测每次进入都重算：备份可能由登录覆盖写入
   refreshBackupState()
@@ -2440,12 +2434,21 @@ const generateSnapshot = async () => {
 .theme-seg-icon { font-size: 18px; line-height: 1.2; }
 .theme-seg-text { font-size: $fs-12; color: $c-ink-2; }
 .theme-seg-item.on .theme-seg-text { color: $c-brand; font-weight: bold; }
-/* 声音卡：两条独立音量滑杆 */
-.sfx-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.sfx-label { width: 56px; flex: none; font-size: 26rpx; color: $c-ink-2; }
-.sfx-slider { flex: 1; margin: 0 6px; }
-.sfx-value { width: 48px; flex: none; text-align: right; font-size: $fsr-24; color: $c-gray-500; }
-.sfx-hint { display: block; margin: 12px 0 0; font-size: $fsr-24; color: $c-gray-500; }
+/* 音效卡：开关与档位共用一行标题 */
+.sfx-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+.sfx-hint { display: block; margin: $spr-8 0 $spr-16; font-size: $fsr-24; color: $c-gray-500; }
+.sfx-switch {
+  position: relative; width: 52px; height: 30px; border-radius: 15px;
+  background: $c-gray-300; flex: none; transition: background $motion-base ease;
+}
+.sfx-switch.on { background: $c-brand; }
+.sfx-knob {
+  position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: $c-white; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform $motion-base ease;
+}
+.sfx-switch.on .sfx-knob { transform: translateX(22px); }
+.sfx-seg .theme-seg-item { padding: 8px 2px; }
 
 /* 折叠卡片头：标题与箭头同一行，标题不再自带下边距 */
 .card-collapse-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; box-sizing: border-box; padding: 0 2px; }

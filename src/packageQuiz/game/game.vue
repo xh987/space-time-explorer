@@ -352,7 +352,7 @@ import { buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion } from '../../utils/cardContent'
 import { buildExamPaper, buildExamSessionId, EXAM_SECONDS, EXAM_POINTS_PER_QUESTION, formatExamTime } from '../../utils/examPaper'
-import { playAnswer, setBgmScene, flushSfx } from '../../utils/sfx'
+import { playAnswer } from '../../utils/sfx'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
@@ -2050,13 +2050,9 @@ onHide(() => {
   // 切后台/离开页面：速通暂停倒计时（后台不扣时间），速通/挑战同步落盘续答
   pauseSpeedCountdown()
   persistModeSession()
-  // 离开页面收掉未播完的反馈音，避免带到下一屏
-  flushSfx()
 })
 
 onShow(() => {
-  // 答题/闯关场景切到有节奏的 BGM
-  setBgmScene('rhythm')
   if (examStyle.value) {
     tickExamRemaining()
     return
@@ -2087,9 +2083,6 @@ onBackPress(() => {
 
 onUnload(() => {
   persistModeSession()
-  flushSfx()
-  // 回静态页恢复舒缓音乐
-  setBgmScene('calm')
   // 兜底：小程序侧系统返回/强制关闭无法弹确认，也按已答题结算，避免统计写了奖励没发
   settleMidwayReward()
   if (timerInterval.value) {
