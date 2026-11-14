@@ -1,5 +1,5 @@
 /**
- * 旅途收藏：抽取、残页、归一化与云合并。
+ * 旅途收藏：抽取、专属/通用残片、归一化与云合并。
  * 纯逻辑，不读写存档；页面、出游结算与 layerMerge 共用同一份规则。
  */
 import {
@@ -9,6 +9,7 @@ import {
   COLLECT_REWARDS,
   COLLECT_SUBJECTS,
   COLLECT_ALL_REWARD,
+  GENERIC_TO_EXCLUSIVE_RATE,
   collectiblesOfRarity,
   collectiblesOfSubject
 } from '../data/collectibles'
@@ -18,11 +19,11 @@ import { getLocalWeekKey } from './localDate'
 export const COLLECT_WEEKLY_LIMIT = 3
 // 老档日计数上限：仅用于把 daily.newCount 迁移到周计数，不再作为新上限
 export const COLLECT_DAILY_LIMIT = 2
-export const COLLECT_PITY_LIMIT = 5
+export const COLLECT_PITY_LIMIT = 15
 export const COLLECT_EPIC_PITY_LIMIT = 30
 
-// 从高到低：随机档位耗尽时只向下兼容，不向上跳
-const RARITY_DESC = ['epic', 'rare', 'common']
+// 从高到低：随机档位无货时先向下兼容，再向上兜底，保证有货就不白抽
+const RARITY_DESC = ['mythic', 'legendary', 'epic', 'rare', 'common']
 
 function isPlainObject(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value)
@@ -79,11 +80,12 @@ export function normalizeCollection(value) {
   // 周键取老日键所在的自然周，取不到就留空（首次使用时按当周 0 起算）。
   const week = weeklyKey || (legacyDate ? getLocalWeekKey(legacyDate) : '')
   const newCount = weeklyKey
-    ? clampInt(weeklySrc.newCount, 0, COLLECT_WEEKLY_LIMIT, 0)
+    ? clampInt(weeklySrc.newCount, 0, 9999, 0)
     : Math.min(COLLECT_WEEKLY_LIMIT, clampInt(legacyDaily.newCount, 0, COLLECT_DAILY_LIMIT, 0))
   return {
     owned,
     fragments: clampInt(v.fragments, 0, 999999, 0),
+    exclusive: normalizeExclusive(v.exclusive, seen),
     weekly: { week, newCount },
     pity: clampInt(v.pity, 0, COLLECT_PITY_LIMIT, 0),
     epicPity: clampInt(v.epicPity, 0, COLLECT_EPIC_PITY_LIMIT, 0)
@@ -91,11 +93,31 @@ export function normalizeCollection(value) {
 }
 
 /**
+ * 专属残片：{ 收集品 id: 片数 }。
+ * 只保留未拥有件的进度，单件上限 = 该件兑换需求（超出部分无意义，直接截断防超发）。
+ */
+function normalizeExclusive(value, ownedSet) {
+  const src = toObject(value)
+  const out = {}
+  Object.keys(src).forEach((id) => {
+    const item = COLLECT_BY_ID[id]
+    if (!item || ownedSet.has(id)) return
+    const n = clampInt(src[id], 0, exchangeCostOf(item.rarity), 0)
+    if (n > 0) out[id] = n
+  })
+  return out
+}
+
+/**
  * 三方合并：
  * - owned 取并集（同一件两端各出一次只算一件）
- * - fragments 按 base 差值相加
+ * - fragments 按 base 差值相加，并对「某端残页凭空变少」做保守保护（见下）
  * - weekly 同周取较大 newCount，跨周取较晚一周（旧周计数视为已翻篇）
- * - pity / epicPity 取较大值（C-lite 已不再使用，保留以兼容老档与云端旧行）
+ * - pity / epicPity 取较大值
+ *
+ * 残页保守合并：残页只有兑换会扣减，而兑换必然同事务新增一件 owned。
+ * 因此某端 fragments 低于 base 却没有新增 owned 时，视为该端残页丢失
+ * （旧版云端整层覆盖会把本地残页写成 0），合并结果不低于另一端的存量。
  */
 export function mergeCollection(base, local, remote) {
   const hasBase = !!base && typeof base === 'object' && !Array.isArray(base)
@@ -106,14 +128,43 @@ export function mergeCollection(base, local, remote) {
   const week = pickLaterDate(b.weekly.week, l.weekly.week, r.weekly.week)
   const candidates = [l, r, b].filter((item) => item.weekly.week === week)
   const newCount = candidates.reduce((max, item) => Math.max(max, item.weekly.newCount), 0)
+  const gainedLocal = hasBase && l.owned.some((id) => !b.owned.includes(id))
+  const gainedRemote = hasBase && r.owned.some((id) => !b.owned.includes(id))
+  let fragments = hasBase ? counter(b.fragments, l.fragments, r.fragments) : Math.max(l.fragments, r.fragments)
+  if (hasBase && l.fragments < b.fragments && !gainedLocal) fragments = Math.max(fragments, r.fragments)
+  if (hasBase && r.fragments < b.fragments && !gainedRemote) fragments = Math.max(fragments, l.fragments)
+  const exclusive = mergeExclusiveMaps(b, l, r, hasBase, gainedLocal, gainedRemote, owned)
   return {
     owned,
-    // base 缺失时退化为取大，避免把两端相同的存量当成两份相加
-    fragments: clampInt(hasBase ? counter(b.fragments, l.fragments, r.fragments) : Math.max(l.fragments, r.fragments), 0, 999999, 0),
+    fragments: clampInt(fragments, 0, 999999, 0),
+    exclusive,
     weekly: { week, newCount },
     pity: Math.max(b.pity, l.pity, r.pity),
     epicPity: Math.max(b.epicPity, l.epicPity, r.epicPity)
   }
+}
+
+// 专属残片逐件三方合并，规则与通用残片一致：差值相加 + 丢数端保守保护
+function mergeExclusiveMaps(b, l, r, hasBase, gainedLocal, gainedRemote, owned) {
+  const ids = new Set([
+    ...Object.keys(b.exclusive),
+    ...Object.keys(l.exclusive),
+    ...Object.keys(r.exclusive)
+  ])
+  const out = {}
+  ids.forEach((id) => {
+    const item = COLLECT_BY_ID[id]
+    if (!item || owned.includes(id)) return
+    const bv = b.exclusive[id] || 0
+    const lv = l.exclusive[id] || 0
+    const rv = r.exclusive[id] || 0
+    let value = hasBase ? Math.max(0, lv + rv - bv) : Math.max(lv, rv)
+    if (hasBase && lv < bv && !gainedLocal) value = Math.max(value, rv)
+    if (hasBase && rv < bv && !gainedRemote) value = Math.max(value, lv)
+    const capped = clampInt(value, 0, exchangeCostOf(item.rarity), 0)
+    if (capped > 0) out[id] = capped
+  })
+  return out
 }
 
 /**
@@ -153,9 +204,81 @@ export function exchangeCostOf(rarity) {
   return conf ? conf.exchange : 0
 }
 
+// 通用残片直接兑换整件的需求 = 专属需求 × 3
+export function genericExchangeCostOf(rarity) {
+  return exchangeCostOf(rarity) * GENERIC_TO_EXCLUSIVE_RATE
+}
+
+// 通用残片换专属的汇率：3 通用 = 1 专属
+export function genericRate() {
+  return GENERIC_TO_EXCLUSIVE_RATE
+}
+
 export function fragmentsFromDup(rarity) {
   const conf = COLLECT_RARITIES[rarity]
   return conf ? conf.dupFragments : 0
+}
+
+export function exclusiveOf(collection, id) {
+  return normalizeCollection(collection).exclusive[id] || 0
+}
+
+/**
+ * 专属残片掉落目标：还没拥有、且未攒满的件里，进度（片数/需求）最高的一件。
+ * 同进度时优先片数更多的，再按 id 稳定排序——保证是「一件在收尾」而不是每件撒一点。
+ */
+export function pickExclusiveTarget(collection, subject = '') {
+  const n = normalizeCollection(collection)
+  const ownedSet = new Set(n.owned)
+  let best = null
+  let bestRatio = -1
+  let bestHave = -1
+  COLLECTIBLES.forEach((item) => {
+    if (ownedSet.has(item.id)) return
+    if (subject && item.subject !== subject) return
+    const cost = exchangeCostOf(item.rarity)
+    if (!cost) return
+    const have = n.exclusive[item.id] || 0
+    if (have >= cost) return
+    const ratio = have / cost
+    if (ratio > bestRatio || (ratio === bestRatio && have > bestHave) || (ratio === bestRatio && have === bestHave && best && item.id < best.id)) {
+      best = item
+      bestRatio = ratio
+      bestHave = have
+    }
+  })
+  return best
+}
+
+// 给某件加专属残片，单件不超过兑换需求；返回实际增加数量
+export function addExclusive(exclusive, item, amount) {
+  if (!item) return 0
+  const cost = exchangeCostOf(item.rarity)
+  const current = Math.min(cost, Math.max(0, Number(exclusive[item.id]) || 0))
+  const next = Math.min(cost, current + Math.max(0, Math.round(Number(amount) || 0)))
+  const gain = next - current
+  if (gain > 0) exclusive[item.id] = next
+  return gain
+}
+
+/**
+ * 整层快照兜底：云端整层覆盖本地前，通用/专属残片取两端较大值，避免历史丢数被写回。
+ * 仅用于「没有 base、只能按时间戳取一侧」的老版本云端行。
+ */
+export function protectCollectionSnapshot(cloudCollection, localCollection) {
+  const c = normalizeCollection(cloudCollection)
+  const l = normalizeCollection(localCollection)
+  const owned = new Set(c.owned)
+  const exclusive = { ...c.exclusive }
+  Object.keys(l.exclusive).forEach((id) => {
+    if (owned.has(id)) return
+    exclusive[id] = Math.max(exclusive[id] || 0, l.exclusive[id])
+  })
+  return {
+    ...c,
+    fragments: Math.max(c.fragments, l.fragments),
+    exclusive
+  }
 }
 
 export function ownedCountOf(collection, subject = '') {
@@ -202,16 +325,20 @@ export function collectionProgress(collection) {
   }
 }
 
+/**
+ * 按「每次出游」口径掷档位：
+ * 普通 8% / 稀有 4.5% / 史诗 2% / 传说 0.4% / 神话 0.1%，合计 15%；
+ * 未命中（85%）返回空串，由调用方转重复件。
+ */
 function pickRarity(rand) {
   const roll = rand() * 100
-  if (roll < 5) return 'epic'
-  if (roll < 30) return 'rare'
-  return 'common'
-}
-
-function rarityOrderFrom(rarity) {
-  const index = RARITY_DESC.indexOf(rarity)
-  return index < 0 ? RARITY_DESC.slice() : RARITY_DESC.slice(index)
+  let threshold = 0
+  for (let i = 0; i < RARITY_DESC.length; i++) {
+    const conf = COLLECT_RARITIES[RARITY_DESC[i]]
+    threshold += conf ? conf.weight : 0
+    if (roll < threshold) return RARITY_DESC[i]
+  }
+  return ''
 }
 
 function pickFromPool(pool, rand) {
@@ -220,55 +347,79 @@ function pickFromPool(pool, rand) {
   return pool[index]
 }
 
+// 从指定档位开始找有货的档。默认先向下（降级），向下全空再向上；
+// preferUp 用于保底：先取「该档及以上」的最近有货档，保证史诗保底不会落到稀有。
+function pickPoolByRarity(rarity, poolOf, preferUp = false) {
+  const start = RARITY_DESC.indexOf(rarity)
+  if (start < 0) return null
+  const down = () => {
+    for (let i = start; i < RARITY_DESC.length; i++) {
+      const pool = poolOf(RARITY_DESC[i])
+      if (pool.length) return pool
+    }
+    return null
+  }
+  const up = () => {
+    for (let i = start - 1; i >= 0; i--) {
+      const pool = poolOf(RARITY_DESC[i])
+      if (pool.length) return pool
+    }
+    return null
+  }
+  if (preferUp) {
+    // 先该档本身，再更高档，最后才向下兜底
+    for (let i = start; i >= 0; i--) {
+      const pool = poolOf(RARITY_DESC[i])
+      if (pool.length) return pool
+    }
+    return down()
+  }
+  const lower = down()
+  return lower || up()
+}
+
 /**
  * 抽 1 件未拥有收集品：
- * - 正常按 70/25/5 抽稀有度，该档已集齐则 epic→rare→common 向下兼容；
- * - 指定学科时优先在该学科内抽，学科已集齐则回退到其它未集齐学科；
- * - forceRarity 用于史诗保底，强制从该档起向下兼容；
- * - 全部集齐返回 null，由调用方转重复件。
+ * - 按五档概率掷档（每次出游口径），掷空即本次不出新件；
+ * - 该档当前无未拥有件时，降级到最近有货的档（先向下、再向上），不白抽；
+ * - 指定学科时优先在该学科内抽，学科已抽空则回退到其它学科；
+ * - forceRarity 用于史诗保底，优先取该档及以上（保证「至少史诗」）；
+ * - anyRarity 用于出新保底；
+ * - 全图鉴集齐返回 null，由调用方转重复件。
  */
 export function rollCollectible(owned, options = {}) {
   const { subject = '', forceRarity = '', anyRarity = false, rand = Math.random } = options
   const ownedSet = new Set(toArray(owned))
   const subjectMissing = subject && COLLECTIBLES.some((item) => item.subject === subject && !ownedSet.has(item.id))
-  const scope = subjectMissing ? (item) => item.subject === subject : () => true
+  const scopeOf = (inSubject) => (item) => !ownedSet.has(item.id) && (!inSubject || item.subject === subject)
+  const poolOf = (inSubject) => (rarity) => collectiblesOfRarity(rarity).filter(scopeOf(inSubject))
   if (anyRarity) {
-    const pool = COLLECTIBLES.filter((item) => !ownedSet.has(item.id) && scope(item))
+    const pool = COLLECTIBLES.filter(scopeOf(subjectMissing))
     if (pool.length) return pickFromPool(pool, rand)
   }
-  const rarities = rarityOrderFrom(forceRarity || pickRarity(rand))
-  for (let i = 0; i < rarities.length; i++) {
-    const pool = collectiblesOfRarity(rarities[i]).filter((item) => !ownedSet.has(item.id) && scope(item))
-    if (pool.length) return pickFromPool(pool, rand)
-  }
-  // 指定档位在该学科内已集齐：在该学科剩余未拥有件里向下兜底
-  if (forceRarity && subjectMissing) {
-    const pool = COLLECTIBLES.filter((item) => !ownedSet.has(item.id) && item.subject === subject)
-    if (pool.length) return pickFromPool(pool, rand)
-  }
-  // 学科已集齐：回退到任一未集齐学科
+  const rolled = forceRarity || pickRarity(rand)
+  if (!rolled) return null
+  const pool = pickPoolByRarity(rolled, poolOf(subjectMissing), !!forceRarity)
+  if (pool) return pickFromPool(pool, rand)
   if (subjectMissing) {
-    const raritiesAll = rarityOrderFrom(forceRarity || 'common')
-    for (let i = 0; i < raritiesAll.length; i++) {
-      const pool = collectiblesOfRarity(raritiesAll[i]).filter((item) => !ownedSet.has(item.id))
-      if (pool.length) return pickFromPool(pool, rand)
-    }
-    const rest = COLLECTIBLES.filter((item) => !ownedSet.has(item.id))
-    if (rest.length) return pickFromPool(rest, rand)
+    const rest = pickPoolByRarity(rolled, poolOf(false), !!forceRarity)
+    if (rest) return pickFromPool(rest, rand)
   }
   return null
 }
 
 /**
  * 重复件：优先同稀有度的已拥有件，没有则任意已拥有件；未拥有任何件时返回 null。
+ * excludeId 用于避免连续两次抽到同一件（还有别的已拥有件时才排除）。
  */
-export function rollDuplicate(owned, rarity = '', rand = Math.random) {
+export function rollDuplicate(owned, rarity = '', rand = Math.random, excludeId = '') {
   const ownedSet = new Set(toArray(owned))
   if (!ownedSet.size) return null
+  const withoutLast = (pool) => (excludeId && pool.length > 1 ? pool.filter((item) => item.id !== excludeId) : pool)
   const sameRarity = COLLECTIBLES.filter((item) => ownedSet.has(item.id) && (!rarity || item.rarity === rarity))
-  if (sameRarity.length) return pickFromPool(sameRarity, rand)
+  if (sameRarity.length) return pickFromPool(withoutLast(sameRarity), rand)
   const any = COLLECTIBLES.filter((item) => ownedSet.has(item.id))
-  return pickFromPool(any, rand)
+  return pickFromPool(withoutLast(any), rand)
 }
 
 // 历史遗留的学科定向值（knowledge-atlas 册组键）在归一化时视为未指定

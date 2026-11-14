@@ -26,6 +26,10 @@ export const useSettingsStore = defineStore('settings', {
       fontSize: saved.fontSize || 'medium',
       showAnimation: saved.showAnimation !== false, // 默认true
 
+      // 音效设置：默认开启中档；不影响系统"减少动态效果"
+      sfxEnabled: saved.sfxEnabled !== false,
+      sfxVolume: ['low', 'medium', 'high'].includes(saved.sfxVolume) ? saved.sfxVolume : 'medium',
+
       // 通知设置
       reminderEnabled: saved.reminderEnabled || false,
       reminderTime: saved.reminderTime || '20:00'
@@ -72,6 +76,12 @@ export const useSettingsStore = defineStore('settings', {
       if (typeof settings.showAnimation === 'boolean') {
         this.showAnimation = settings.showAnimation
       }
+      if (typeof settings.sfxEnabled === 'boolean') {
+        this.sfxEnabled = settings.sfxEnabled
+      }
+      if (['low', 'medium', 'high'].includes(settings.sfxVolume)) {
+        this.sfxVolume = settings.sfxVolume
+      }
       if (typeof settings.reminderEnabled === 'boolean') {
         this.reminderEnabled = settings.reminderEnabled
       }
@@ -93,6 +103,8 @@ export const useSettingsStore = defineStore('settings', {
       this.theme = 'default'
       this.fontSize = 'medium'
       this.showAnimation = true
+      this.sfxEnabled = true
+      this.sfxVolume = 'medium'
       this.reminderEnabled = false
       this.reminderTime = '20:00'
       this.saveToStorage()
@@ -111,6 +123,8 @@ export const useSettingsStore = defineStore('settings', {
         theme: this.theme,
         fontSize: this.fontSize,
         showAnimation: this.showAnimation,
+        sfxEnabled: this.sfxEnabled,
+        sfxVolume: this.sfxVolume,
         reminderEnabled: this.reminderEnabled,
         reminderTime: this.reminderTime
       })

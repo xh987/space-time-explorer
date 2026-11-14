@@ -61,14 +61,14 @@
       </view>
 
       <view class="companion-tip">
-        <text>当日答题并喂食后才能出游；免费 1 次，付费按 25/35/45/55/65/75 递增，Lv.6 起每日多 1 次（85 金币）。</text>
+        <text>当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。</text>
       </view>
       <view class="companion-target">
         <text class="companion-target-label">学科定向</text>
         <picker class="companion-target-picker" :range="targetLabels" :value="targetIndex" @change="onTargetChange">
           <text class="companion-target-value">{{ targetSubjectItem.name }} ▾</text>
         </picker>
-        <text class="companion-target-pity">本周收藏 {{ weeklyState.newCount }}/{{ weeklyState.limit }}</text>
+        <text class="companion-target-pity">本周新发现 {{ weeklyState.newCount }} 件</text>
       </view>
 
       <view class="companion-section">
@@ -87,7 +87,7 @@
           <text v-if="!collectionRecent.length" class="collection-entry-empty">还没发现收藏品，出游带一件回来</text>
         </view>
         <view class="companion-tip">
-          <text>每次出游最多 1 件；新件免费，每周最多 3 件。付费出游只出重复件与残页，不加速。</text>
+          <text>每次出游按稀有度概率出新（合计 15%），未出新掉专属 +1 与按档通用残片；免费与付费同一规则。连续 15 次未出新必出一件。</text>
         </view>
       </view>
 
@@ -248,10 +248,25 @@
       </view>
     </view>
 
-    <view v-if="outingShow" class="outing-stage" :class="{ 'is-low': lowEnd }" @tap="skipOuting">
-      <view class="outing-stage-glow" :class="'glow-' + (outingResult.rarity || 'common')"></view>
-      <view class="outing-card" :class="'card-' + (outingResult.rarity || 'common')">
+    <view
+      v-if="outingShow"
+      class="outing-stage"
+      :class="[outingTierClass, { 'is-simple': outingSimple }]"
+      @tap="skipOuting"
+    >
+      <view class="outing-flash"></view>
+      <view class="outing-halo"></view>
+      <view class="outing-beam"></view>
+      <view class="outing-burst"></view>
+      <text
+        v-for="n in outingParticles"
+        :key="n"
+        class="outing-particle"
+        :style="outingParticleStyle(n)"
+      ></text>
+      <view class="outing-card">
         <image class="outing-card-img" :src="outingImage" mode="aspectFit" @error="outingImageFailed = true" />
+        <view class="outing-shine"></view>
       </view>
       <view class="outing-copy">
         <text class="outing-title">{{ outingTitle }}</text>
@@ -289,6 +304,7 @@ import {
 import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET } from '../../data/collectibles'
 import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel, weeklyProgress } from '../../utils/collectibles'
+import { playCardReveal } from '../../utils/sfx'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 
@@ -569,7 +585,15 @@ const lastOutingText = computed(() => {
   const item = collectibleById(last.id)
   const name = item ? item.name : '收集品'
   if (last.result === 'new') return `发现「${name}」· 经验 +${last.exp || 0}`
-  if (last.result === 'dup') return `重复「${name}」转 ${last.fragments || 0} 残页`
+  if (last.result === 'dup') {
+    const parts = []
+    if (last.fragments) parts.push(`通用残片 +${last.fragments}`)
+    if (last.exclusive) {
+      const target = last.exclusiveId ? collectibleById(last.exclusiveId) : null
+      parts.push(`${target ? `「${target.name}」` : ''}专属 +${last.exclusive}`)
+    }
+    return parts.length ? parts.join(' · ') : `重复「${name}」`
+  }
   // 老存档旧结果不展示金币口径，只保留中性文案
   return `带回「${name}」`
 })
@@ -631,7 +655,8 @@ const doFeed = () => {
   }
 }
 
-// 出游翻卡演出：结算先完成，动画只读结果；1.4s，200ms 后可点击跳过；低端机降为 0.6s
+// 出游演出：结算先完成，动画只读结果；档位由真实抽取结果驱动，不写死。
+// 五档时长：普通 1.2s / 稀有 1.8s / 史诗 2.8s / 传说 3.6s / 神话 4.6s。
 const lowEnd = (() => {
   try {
     const info = uni.getSystemInfoSync()
@@ -641,12 +666,35 @@ const lowEnd = (() => {
     return false
   }
 })()
-const OUTING_ANIM_MS = lowEnd ? 600 : 1400
+// 系统开启「减少动态效果」：时长不变，只去掉粒子与震动
+const prefersReducedMotion = (() => {
+  try {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    }
+  } catch (e) {
+    return false
+  }
+  return false
+})()
+const outingSimple = lowEnd || prefersReducedMotion
+const OUTING_DURATION = { common: 1200, rare: 1800, epic: 2800, legendary: 3600, mythic: 4600 }
+const OUTING_PARTICLES = { common: 0, rare: 6, epic: 10, legendary: 14, mythic: 18 }
 const outingShow = ref(false)
 const outingResult = ref({})
 const outingImageFailed = ref(false)
 let outingTimer = null
 let outingShownAt = 0
+const outingTierClass = computed(() => `tier-${outingResult.value.rarity || 'common'}`)
+const outingParticles = computed(() => (outingSimple ? 0 : OUTING_PARTICLES[outingResult.value.rarity] || 0))
+// 粒子只做确定性分布，避免每帧随机导致重排
+const outingParticleStyle = (n) => ({
+  left: `${((n * 37) % 88) + 6}%`,
+  top: `${((n * 53) % 64) + 12}%`,
+  width: `${12 + (n % 3) * 6}rpx`,
+  height: `${12 + (n % 3) * 6}rpx`,
+  animationDelay: `${((n * 7) % 10) / 10}s`
+})
 const outingImage = computed(() => {
   if (outingImageFailed.value) return PLACEHOLDER_ASSET
   const item = outingResult.value.collectible
@@ -662,9 +710,16 @@ const outingSub = computed(() => {
   const result = outingResult.value
   const parts = []
   if (result.rarity) parts.push(rarityLabel(result.rarity))
-  if (result.isNew) parts.push(`本周 ${result.newCount || 0}/${result.weeklyLimit || 3}`)
-  else if (result.fragmentsGained) parts.push(`残页 +${result.fragmentsGained}`)
-  if (!result.isNew && result.weeklyCapped) parts.push('本周收藏已满，下周再来')
+  if (result.isNew) {
+    if (result.guaranteed === 'pity') parts.push('保底出新')
+    if (result.guaranteed === 'epic') parts.push('史诗保底')
+    parts.push(`本周第 ${result.newCount || 1} 件`)
+  } else {
+    if (result.fragmentsGained) parts.push(`通用残片 +${result.fragmentsGained}`)
+    if (result.exclusiveGained && result.exclusiveTarget) {
+      parts.push(`「${result.exclusiveTarget.name}」专属 +${result.exclusiveGained}`)
+    }
+  }
   parts.push(`经验 +${result.exp || 0}`)
   if (result.expCapped) parts.push('今日经验已达上限')
   if (result.levelUp) parts.push(`升到 Lv.${userStore.companionLevel}`)
@@ -685,8 +740,11 @@ const playOuting = (result) => {
   outingImageFailed.value = false
   outingShownAt = Date.now()
   outingShow.value = true
+  // 翻卡即按稀有度出声，与收集页共用同一套抽卡音效接口
+  if (result && result.collectible) playCardReveal(result.rarity)
   if (outingTimer) clearTimeout(outingTimer)
-  outingTimer = setTimeout(closeOuting, OUTING_ANIM_MS)
+  const duration = OUTING_DURATION[result.rarity] || OUTING_DURATION.common
+  outingTimer = setTimeout(closeOuting, duration)
 }
 
 // 出游：store 内含 500ms 连点防抖，重复点击不会再扣第二档
@@ -1033,51 +1091,257 @@ const goShop = () => {
 }
 .collection-entry-empty { font-size: $fsr-24; color: $c-gray-500; line-height: 1.6; }
 
-/* 出游翻卡演出：只动 transform/opacity，低端机 0.6s */
+/* 出游五档演出：普通 1.2s / 稀有 1.8s / 史诗 2.8s / 传说 3.6s / 神话 4.6s。
+   只动 transform/opacity；低端机与「减少动态效果」走 is-simple（时长不变、去粒子与震动）。 */
 .outing-stage {
   position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: rgba(12, 16, 24, 0.88);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(12, 16, 24, 0.9);
+  overflow: hidden;
+  --dur: 1200ms;
   animation: outing-fade 200ms ease-out both;
 }
-.outing-stage-glow {
-  position: absolute; width: 560rpx; height: 560rpx; border-radius: 50%;
-  background: radial-gradient(circle, rgba(90, 103, 216, 0.45) 0%, rgba(90, 103, 216, 0) 70%);
+.tier-rare { --dur: 1800ms; }
+.tier-epic { --dur: 2800ms; }
+.tier-legendary { --dur: 3600ms; }
+.tier-mythic { --dur: 4600ms; }
+.tier-epic { animation: outing-fade 200ms ease-out both, outing-shake-soft var(--dur) ease-out both; }
+.tier-legendary { animation: outing-fade 200ms ease-out both, outing-shake var(--dur) ease-out both; }
+.tier-mythic { animation: outing-fade 200ms ease-out both, outing-shake var(--dur) ease-out both; }
+
+.outing-halo {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto;
+  width: 620rpx; height: 620rpx; border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 103, 216, 0.35) 0%, rgba(90, 103, 216, 0) 68%);
+  animation: outing-halo var(--dur) ease-out both;
 }
-.glow-rare { background: radial-gradient(circle, rgba(90, 103, 216, 0.55) 0%, rgba(90, 103, 216, 0) 70%); }
-.glow-epic { background: radial-gradient(circle, rgba(245, 158, 11, 0.55) 0%, rgba(245, 158, 11, 0) 70%); }
+.tier-rare .outing-halo {
+  background: radial-gradient(circle, rgba(110, 120, 255, 0.5) 0%, rgba(110, 120, 255, 0) 68%);
+}
+.tier-epic .outing-halo {
+  width: 720rpx; height: 720rpx;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.6) 0%, rgba(245, 158, 11, 0) 70%);
+}
+.tier-legendary .outing-halo {
+  width: 900rpx; height: 900rpx;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.55) 0%, rgba(192, 132, 252, 0) 72%);
+}
+.tier-mythic .outing-halo {
+  width: 1100rpx; height: 1100rpx;
+  background: radial-gradient(circle, rgba(255, 235, 255, 0.62) 0%, rgba(240, 171, 252, 0.18) 45%, rgba(240, 171, 252, 0) 72%);
+}
+
+/* 光柱：史诗起出现，传说/神话逐级加宽 */
+.outing-beam {
+  position: absolute; left: 0; right: 0; margin: 0 auto; top: 0; bottom: 0; width: 8rpx; opacity: 0;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0) 0%, rgba(245, 158, 11, 0.9) 45%, rgba(245, 158, 11, 0) 100%);
+  transform: scaleY(0);
+}
+.tier-epic .outing-beam { animation: outing-beam var(--dur) ease-out both; }
+.tier-legendary .outing-beam {
+  width: 14rpx;
+  background: linear-gradient(180deg, rgba(192, 132, 252, 0) 0%, rgba(216, 180, 254, 0.95) 45%, rgba(192, 132, 252, 0) 100%);
+  animation: outing-beam var(--dur) ease-out both;
+}
+.tier-mythic .outing-beam {
+  width: 22rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 240, 255, 0.98) 45%, rgba(255, 255, 255, 0) 100%);
+  animation: outing-beam-wide var(--dur) ease-out both;
+}
+
+/* 神话白闪进场 */
+.outing-flash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #fff; opacity: 0; }
+.tier-mythic .outing-flash { animation: outing-flash var(--dur) ease-out both; }
+
+/* 爆点：史诗起，卡片翻开的瞬间向外扩散一圈 */
+.outing-burst {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto;
+  width: 120rpx; height: 120rpx; border-radius: 50%;
+  border: 4rpx solid rgba(255, 214, 102, 0.9); opacity: 0;
+}
+.tier-epic .outing-burst { animation: outing-burst var(--dur) ease-out both; }
+.tier-legendary .outing-burst {
+  border-color: rgba(216, 180, 254, 0.9);
+  animation: outing-burst-wide var(--dur) ease-out both;
+}
+.tier-mythic .outing-burst {
+  border-color: rgba(255, 255, 255, 0.95);
+  animation: outing-burst-wide var(--dur) ease-out both;
+}
+
 .outing-card {
   position: relative; width: 300rpx; height: 380rpx;
   display: flex; align-items: center; justify-content: center;
   border-radius: $rr-32; background: $c-surface;
   border: 4rpx solid $c-gray-200;
   transform-origin: center;
-  animation: outing-flip 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation: outing-card-flip var(--dur) cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
-.card-rare { border-color: $c-brand; }
-.card-epic { border-color: $c-warning; }
+.tier-rare .outing-card { border-color: #6e78ff; }
+.tier-epic .outing-card { border-color: $c-warning; animation-name: outing-card-epic; }
+.tier-legendary .outing-card {
+  border-color: #c084fc; box-shadow: 0 0 40rpx rgba(192, 132, 252, 0.65);
+  animation-name: outing-card-legendary;
+}
+.tier-mythic .outing-card {
+  border-color: #f0abfc; box-shadow: 0 0 60rpx rgba(240, 171, 252, 0.85);
+  animation-name: outing-card-mythic;
+}
 .outing-card-img { width: 200rpx; height: 200rpx; }
-.is-low .outing-card { animation: outing-simple 0.6s ease-out both; }
+.outing-shine { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; overflow: hidden; }
+.outing-shine::after {
+  content: ''; position: absolute; top: -40%; left: -60%; width: 40%; height: 180%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  transform: rotate(18deg);
+  animation: outing-shine calc(var(--dur) * 0.5) ease-out both;
+}
+.tier-rare .outing-shine::after {
+  background: linear-gradient(90deg, rgba(110, 120, 255, 0), rgba(150, 160, 255, 0.7), rgba(110, 120, 255, 0));
+}
+.tier-epic .outing-shine::after {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0), rgba(255, 214, 102, 0.8), rgba(245, 158, 11, 0));
+  animation-duration: calc(var(--dur) * 0.4);
+}
+.tier-legendary .outing-shine::after,
+.tier-mythic .outing-shine::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 240, 255, 0.85), rgba(255, 255, 255, 0));
+  animation-duration: calc(var(--dur) * 0.35);
+}
+
+/* 粒子：稀少量、史诗起变多；简化版整段不渲染 */
+.outing-particle {
+  position: absolute; border-radius: 50%; opacity: 0;
+  background: rgba(255, 255, 255, 0.85);
+  animation: outing-particle var(--dur) ease-out both;
+}
+.tier-rare .outing-particle { background: rgba(150, 160, 255, 0.9); }
+.tier-epic .outing-particle { background: rgba(255, 214, 102, 0.95); }
+.tier-legendary .outing-particle {
+  background: rgba(216, 180, 254, 0.95);
+  animation-name: outing-particle-orbit;
+}
+.tier-mythic .outing-particle {
+  background: rgba(255, 240, 255, 0.98);
+  box-shadow: 0 0 10rpx rgba(255, 255, 255, 0.9);
+}
+
 .outing-copy {
   position: relative; margin-top: $spr-40;
   display: flex; flex-direction: column; align-items: center;
-  animation: outing-copy-in 300ms ease-out 0.8s both;
+  animation: outing-copy-in 300ms ease-out both;
+  animation-delay: calc(var(--dur) * 0.5);
 }
-.is-low .outing-copy { animation-delay: 0.35s; }
 .outing-title { font-size: $fsr-36; font-weight: bold; color: $c-white; }
 .outing-sub { margin-top: $spr-8; font-size: $fsr-24; color: rgba(255, 255, 255, 0.78); }
 .outing-skip { margin-top: $spr-24; font-size: 22rpx; color: rgba(255, 255, 255, 0.45); }
+
+/* 简化版：时长不变，去掉粒子、光柱与震动，只保留淡入与缩放 */
+.is-simple { animation: outing-fade 200ms ease-out both; }
+.is-simple .outing-particle,
+.is-simple .outing-beam,
+.is-simple .outing-burst,
+.is-simple .outing-flash { display: none; }
+.is-simple .outing-card { animation: outing-card-simple var(--dur) ease-out both; }
+.is-simple .outing-copy { animation-delay: calc(var(--dur) * 0.3); }
+
 @keyframes outing-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes outing-flip {
-  0% { transform: perspective(1000rpx) rotateY(90deg) scale(0.92); opacity: 0; }
+@keyframes outing-halo {
+  0% { opacity: 0; transform: scale(0.6); }
+  30% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.85; transform: scale(1.06); }
+}
+@keyframes outing-beam {
+  0% { opacity: 0; transform: scaleY(0); }
+  20% { opacity: 1; transform: scaleY(1); }
+  60% { opacity: 0.9; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+@keyframes outing-beam-wide {
+  0% { opacity: 0; transform: scaleY(0) scaleX(0.6); }
+  18% { opacity: 1; transform: scaleY(1) scaleX(1.4); }
+  55% { opacity: 0.95; transform: scaleY(1) scaleX(1); }
+  100% { opacity: 0; transform: scaleY(1) scaleX(1); }
+}
+@keyframes outing-flash {
+  0% { opacity: 0.96; }
+  12% { opacity: 0.5; }
+  30% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes outing-shine {
+  0% { left: -60%; }
+  100% { left: 120%; }
+}
+@keyframes outing-particle {
+  0% { opacity: 0; transform: translateY(20rpx) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-60rpx) scale(1); }
+}
+@keyframes outing-particle-orbit {
+  0% { opacity: 0; transform: rotate(0deg) translateY(30rpx) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(300deg) translateY(-30rpx) scale(1); }
+}
+@keyframes outing-burst {
+  0%, 14% { opacity: 0; transform: scale(0.2); }
+  18% { opacity: 1; transform: scale(0.6); }
+  34% { opacity: 0; transform: scale(2.6); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+@keyframes outing-burst-wide {
+  0%, 12% { opacity: 0; transform: scale(0.2); }
+  16% { opacity: 1; transform: scale(0.7); }
+  40% { opacity: 0; transform: scale(4); }
+  100% { opacity: 0; transform: scale(4); }
+}
+@keyframes outing-shake-soft {
+  0%, 18%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4rpx, 0, 0); }
+  23% { transform: translate3d(4rpx, 0, 0); }
+  26% { transform: translate3d(-3rpx, 0, 0); }
+  29% { transform: translate3d(0, 0, 0); }
+}
+@keyframes outing-shake {
+  0%, 16%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(-8rpx, 2rpx, 0); }
+  21% { transform: translate3d(8rpx, -2rpx, 0); }
+  24% { transform: translate3d(-6rpx, 1rpx, 0); }
+  27% { transform: translate3d(4rpx, 0, 0); }
+  30% { transform: translate3d(0, 0, 0); }
+}
+@keyframes outing-card-flip {
+  0% { transform: perspective(1000rpx) rotateY(90deg) scale(0.94); opacity: 0; }
   22% { transform: perspective(1000rpx) rotateY(0deg) scale(1); opacity: 1; }
   70% { transform: translateY(0) scale(1); opacity: 1; }
   86% { transform: translateY(-8rpx) scale(1.04); opacity: 1; }
   100% { transform: translateY(0) scale(1); opacity: 1; }
 }
-@keyframes outing-simple {
-  0% { transform: scale(0.9); opacity: 0; }
-  60% { transform: scale(1.03); opacity: 1; }
+@keyframes outing-card-epic {
+  0% { transform: perspective(1000rpx) rotateY(90deg) scale(0.92); opacity: 0; }
+  16% { transform: perspective(1000rpx) rotateY(0deg) scale(1.06); opacity: 1; }
+  28% { transform: translateY(0) scale(1); opacity: 1; }
+  52% { transform: translateY(-8rpx) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes outing-card-legendary {
+  0% { transform: perspective(1000rpx) rotateY(90deg) scale(0.9); opacity: 0; }
+  18% { transform: perspective(1000rpx) rotateY(0deg) scale(1.02); opacity: 1; }
+  42% { transform: translateY(-14rpx) scale(1.08); opacity: 1; }
+  72% { transform: translateY(-10rpx) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes outing-card-mythic {
+  0% { transform: perspective(1000rpx) rotateY(90deg) scale(0.86); opacity: 0; }
+  14% { transform: perspective(1000rpx) rotateY(0deg) scale(1.02); opacity: 1; }
+  24% { transform: translateY(-10rpx) scale(1.12); opacity: 1; }
+  58% { transform: translateY(-12rpx) scale(1.14); opacity: 1; }
+  78% { transform: translateY(-8rpx) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes outing-card-simple {
+  0% { transform: scale(0.94); opacity: 0; }
+  18% { transform: scale(1); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
 @keyframes outing-copy-in {

@@ -1,5 +1,5 @@
 /**
- * 旅途收藏品清单：100 件，5 学科 × 20 件（普通 10 / 稀有 7 / 史诗 3）。
+ * 旅途收藏品清单：100 件，5 学科 × 20 件（普通 10 / 稀有 7 / 史诗 1 / 传说 1 / 神话 1）。
  * 由 reports/20261113_收集品清单.csv 生成，id 与 src/static/collect/<id>.webp 一一对应。
  * 运行时只读 asset 路径，不 import 图片、不进预加载清单。
  */
@@ -12,11 +12,19 @@ export const COLLECT_SUBJECTS = [
   { id: 'che', name: '化学', short: '化学' }
 ]
 
+// weight = 单次出游命中该档的百分比（口径是「每次出游」，不是「出新内」）；
+// 五档合计 15%，其余 85% 不出新件，转专属/通用残片。
+// dupFragments = 重复到已拥有件时转的通用残片；exchange = 专属残片兑换整件的需求。
 export const COLLECT_RARITIES = {
-  common: { key: 'common', label: '普通', weight: 70, dupFragments: 1, exchange: 12 },
-  rare: { key: 'rare', label: '稀有', weight: 25, dupFragments: 3, exchange: 36 },
-  epic: { key: 'epic', label: '史诗', weight: 5, dupFragments: 8, exchange: 90 }
+  common: { key: 'common', label: '普通', weight: 8, dupFragments: 1, exchange: 24 },
+  rare: { key: 'rare', label: '稀有', weight: 4.5, dupFragments: 2, exchange: 42 },
+  epic: { key: 'epic', label: '史诗', weight: 2, dupFragments: 4, exchange: 72 },
+  legendary: { key: 'legendary', label: '传说', weight: 0.4, dupFragments: 8, exchange: 135 },
+  mythic: { key: 'mythic', label: '神话', weight: 0.1, dupFragments: 15, exchange: 270 }
 }
+
+// 通用残片换专属 3:1；通用直接换整件 = 专属需求 × 3
+export const GENERIC_TO_EXCLUSIVE_RATE = 3
 
 // 集齐奖励：只用称号、收藏册边框、主页徽记，零金币零经验
 export const COLLECT_REWARDS = {
@@ -50,8 +58,8 @@ export const COLLECTIBLES = [
   { id: 'his-016', subject: 'his', subjectName: '历史', rarity: 'rare', name: '五四传单', intro: '1919 年学生散发的印刷品，记录爱国运动的声音。', asset: '/static/collect/his-016.webp' },
   { id: 'his-017', subject: 'his', subjectName: '历史', rarity: 'rare', name: '开国大典纪念章', intro: '1949 年中华人民共和国成立的纪念物，象征新起点。', asset: '/static/collect/his-017.webp' },
   { id: 'his-018', subject: 'his', subjectName: '历史', rarity: 'epic', name: '青铜爵', intro: '商周祭祀用酒器，三足两柱，是礼制与青铜工艺的结晶。', asset: '/static/collect/his-018.webp' },
-  { id: 'his-019', subject: 'his', subjectName: '历史', rarity: 'epic', name: '敦煌经卷', intro: '莫高窟藏经洞出土的写本，保存宗教、文学与日常生活。', asset: '/static/collect/his-019.webp' },
-  { id: 'his-020', subject: 'his', subjectName: '历史', rarity: 'epic', name: '东方红一号模型', intro: '中国第一颗人造地球卫星的模型，象征自主创新的起点。', asset: '/static/collect/his-020.webp' },
+  { id: 'his-019', subject: 'his', subjectName: '历史', rarity: 'legendary', name: '敦煌经卷', intro: '莫高窟藏经洞出土的写本，保存宗教、文学与日常生活。', asset: '/static/collect/his-019.webp' },
+  { id: 'his-020', subject: 'his', subjectName: '历史', rarity: 'mythic', name: '东方红一号模型', intro: '中国第一颗人造地球卫星的模型，象征自主创新的起点。', asset: '/static/collect/his-020.webp' },
   { id: 'geo-001', subject: 'geo', subjectName: '地理', rarity: 'common', name: '椰枣', intro: '西亚与北非绿洲的常见果实，耐旱，是当地重要食物。', asset: '/static/collect/geo-001.webp' },
   { id: 'geo-002', subject: 'geo', subjectName: '地理', rarity: 'common', name: '咖啡豆', intro: '热带高地经济作物，从非洲传播到美洲与亚洲。', asset: '/static/collect/geo-002.webp' },
   { id: 'geo-003', subject: 'geo', subjectName: '地理', rarity: 'common', name: '橡胶块', intro: '热带雨林中的橡胶树割胶凝固而成，是工业原料。', asset: '/static/collect/geo-003.webp' },
@@ -70,8 +78,8 @@ export const COLLECTIBLES = [
   { id: 'geo-016', subject: 'geo', subjectName: '地理', rarity: 'rare', name: '青藏牦牛毛', intro: '高原牧民的生活原料，耐寒反刍动物所产。', asset: '/static/collect/geo-016.webp' },
   { id: 'geo-017', subject: 'geo', subjectName: '地理', rarity: 'rare', name: '撒哈拉沙瓶', intro: '沙漠风沙堆积的样本，展示干旱区地貌特征。', asset: '/static/collect/geo-017.webp' },
   { id: 'geo-018', subject: 'geo', subjectName: '地理', rarity: 'epic', name: '极地冰芯模型', intro: '从冰盖钻取的冰样，记录古代大气与气候变化。', asset: '/static/collect/geo-018.webp' },
-  { id: 'geo-019', subject: 'geo', subjectName: '地理', rarity: 'epic', name: '死海盐晶', intro: '内陆咸水湖蒸发结晶，体现干旱区盐湖特征。', asset: '/static/collect/geo-019.webp' },
-  { id: 'geo-020', subject: 'geo', subjectName: '地理', rarity: 'epic', name: '环球航海罗盘', intro: '大航海时代的导航工具，连接各大洲的航线。', asset: '/static/collect/geo-020.webp' },
+  { id: 'geo-019', subject: 'geo', subjectName: '地理', rarity: 'legendary', name: '死海盐晶', intro: '内陆咸水湖蒸发结晶，体现干旱区盐湖特征。', asset: '/static/collect/geo-019.webp' },
+  { id: 'geo-020', subject: 'geo', subjectName: '地理', rarity: 'mythic', name: '环球航海罗盘', intro: '大航海时代的导航工具，连接各大洲的航线。', asset: '/static/collect/geo-020.webp' },
   { id: 'mor-001', subject: 'mor', subjectName: '道德与法治', rarity: 'common', name: '宪法书签', intro: '印有宪法条文的书签，提醒公民权利与义务。', asset: '/static/collect/mor-001.webp' },
   { id: 'mor-002', subject: 'mor', subjectName: '道德与法治', rarity: 'common', name: '天平模型', intro: '象征公平正义，用于理解法律面前人人平等。', asset: '/static/collect/mor-002.webp' },
   { id: 'mor-003', subject: 'mor', subjectName: '道德与法治', rarity: 'common', name: '志愿徽章', intro: '志愿者佩戴的标识，记录服务他人与社区的经历。', asset: '/static/collect/mor-003.webp' },
@@ -90,8 +98,8 @@ export const COLLECTIBLES = [
   { id: 'mor-016', subject: 'mor', subjectName: '道德与法治', rarity: 'rare', name: '劳动工具模型', intro: '缩小版的锄头与扳手，理解劳动创造价值。', asset: '/static/collect/mor-016.webp' },
   { id: 'mor-017', subject: 'mor', subjectName: '道德与法治', rarity: 'rare', name: '红色故事连环画', intro: '记录革命先辈事迹的读物，传递理想信念。', asset: '/static/collect/mor-017.webp' },
   { id: 'mor-018', subject: 'mor', subjectName: '道德与法治', rarity: 'epic', name: '民法典卷轴', intro: '以卷轴形式呈现的民法典摘录，理解民事权利体系。', asset: '/static/collect/mor-018.webp' },
-  { id: 'mor-019', subject: 'mor', subjectName: '道德与法治', rarity: 'epic', name: '和平鸽徽章', intro: '象征和平与反战的纪念徽章，联系世界和平主题。', asset: '/static/collect/mor-019.webp' },
-  { id: 'mor-020', subject: 'mor', subjectName: '道德与法治', rarity: 'epic', name: '共和国勋章模型', intro: '国家最高荣誉的模型，致敬为国家作出贡献的人。', asset: '/static/collect/mor-020.webp' },
+  { id: 'mor-019', subject: 'mor', subjectName: '道德与法治', rarity: 'legendary', name: '和平鸽徽章', intro: '象征和平与反战的纪念徽章，联系世界和平主题。', asset: '/static/collect/mor-019.webp' },
+  { id: 'mor-020', subject: 'mor', subjectName: '道德与法治', rarity: 'mythic', name: '共和国勋章模型', intro: '国家最高荣誉的模型，致敬为国家作出贡献的人。', asset: '/static/collect/mor-020.webp' },
   { id: 'bio-001', subject: 'bio', subjectName: '生物', rarity: 'common', name: '叶脉书签', intro: '经过碱煮与漂白的叶片，留下清晰的叶脉结构。', asset: '/static/collect/bio-001.webp' },
   { id: 'bio-002', subject: 'bio', subjectName: '生物', rarity: 'common', name: '昆虫标本', intro: '固定展翅的昆虫，便于观察足、翅与触角。', asset: '/static/collect/bio-002.webp' },
   { id: 'bio-003', subject: 'bio', subjectName: '生物', rarity: 'common', name: '鸟羽', intro: '不同鸟类的羽毛，展示保温、飞行与求偶功能。', asset: '/static/collect/bio-003.webp' },
@@ -110,8 +118,8 @@ export const COLLECTIBLES = [
   { id: 'bio-016', subject: 'bio', subjectName: '生物', rarity: 'rare', name: '显微切片', intro: '植物茎或叶的永久切片，观察细胞与组织。', asset: '/static/collect/bio-016.webp' },
   { id: 'bio-017', subject: 'bio', subjectName: '生物', rarity: 'rare', name: '生态瓶', intro: '密封小生态系，观察生产者、消费者与分解者。', asset: '/static/collect/bio-017.webp' },
   { id: 'bio-018', subject: 'bio', subjectName: '生物', rarity: 'epic', name: '恐龙化石模型', intro: '中生代爬行动物的骨骼复原，理解灭绝与地层。', asset: '/static/collect/bio-018.webp' },
-  { id: 'bio-019', subject: 'bio', subjectName: '生物', rarity: 'epic', name: '人体骨骼模型', intro: '缩小的人体骨架，认识运动系统与器官位置。', asset: '/static/collect/bio-019.webp' },
-  { id: 'bio-020', subject: 'bio', subjectName: '生物', rarity: 'epic', name: '细胞模型', intro: '动植物细胞的三维模型，展示细胞膜、核与细胞器。', asset: '/static/collect/bio-020.webp' },
+  { id: 'bio-019', subject: 'bio', subjectName: '生物', rarity: 'legendary', name: '人体骨骼模型', intro: '缩小的人体骨架，认识运动系统与器官位置。', asset: '/static/collect/bio-019.webp' },
+  { id: 'bio-020', subject: 'bio', subjectName: '生物', rarity: 'mythic', name: '细胞模型', intro: '动植物细胞的三维模型，展示细胞膜、核与细胞器。', asset: '/static/collect/bio-020.webp' },
   { id: 'che-001', subject: 'che', subjectName: '化学', rarity: 'common', name: '元素方块', intro: '印有元素符号与原子序数的方块，帮助记忆周期表。', asset: '/static/collect/che-001.webp' },
   { id: 'che-002', subject: 'che', subjectName: '化学', rarity: 'common', name: '试管', intro: '实验室常用玻璃容器，用于少量试剂的反应。', asset: '/static/collect/che-002.webp' },
   { id: 'che-003', subject: 'che', subjectName: '化学', rarity: 'common', name: '烧瓶', intro: '圆底或锥形玻璃容器，适合加热与混合液体。', asset: '/static/collect/che-003.webp' },
@@ -130,8 +138,8 @@ export const COLLECTIBLES = [
   { id: 'che-016', subject: 'che', subjectName: '化学', rarity: 'rare', name: '燃烧匙', intro: '用于在气体中燃烧少量固体的金属工具。', asset: '/static/collect/che-016.webp' },
   { id: 'che-017', subject: 'che', subjectName: '化学', rarity: 'rare', name: '过滤漏斗', intro: '分离固体与液体的常用仪器，配合滤纸使用。', asset: '/static/collect/che-017.webp' },
   { id: 'che-018', subject: 'che', subjectName: '化学', rarity: 'epic', name: '门捷列夫周期表', intro: '元素周期表的早期版本，展示元素性质的规律。', asset: '/static/collect/che-018.webp' },
-  { id: 'che-019', subject: 'che', subjectName: '化学', rarity: 'epic', name: '侯氏制碱模型', intro: '侯德榜改进制碱工艺的装置模型，连接民族工业。', asset: '/static/collect/che-019.webp' },
-  { id: 'che-020', subject: 'che', subjectName: '化学', rarity: 'epic', name: '炼金瓶', intro: '古代炼金术使用的蒸馏瓶，象征化学从炼金术走来。', asset: '/static/collect/che-020.webp' }
+  { id: 'che-019', subject: 'che', subjectName: '化学', rarity: 'legendary', name: '侯氏制碱模型', intro: '侯德榜改进制碱工艺的装置模型，连接民族工业。', asset: '/static/collect/che-019.webp' },
+  { id: 'che-020', subject: 'che', subjectName: '化学', rarity: 'mythic', name: '炼金瓶', intro: '古代炼金术使用的蒸馏瓶，象征化学从炼金术走来。', asset: '/static/collect/che-020.webp' }
 ]
 
 export const COLLECT_TOTAL = COLLECTIBLES.length

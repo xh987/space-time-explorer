@@ -352,6 +352,7 @@ import { buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion } from '../../utils/cardContent'
 import { buildExamPaper, buildExamSessionId, EXAM_SECONDS, EXAM_POINTS_PER_QUESTION, formatExamTime } from '../../utils/examPaper'
+import { playAnswer } from '../../utils/sfx'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
@@ -720,6 +721,8 @@ const selectOption = (index) => {
 const checkAnswer = () => {
   const question = currentQuestion.value
   let userAns = null
+  // 连击中断要用答错前的连击数判断是否给收束音
+  const beforeCombo = combo.value
 
   if (question.type === 'judge') {
     isCorrect.value = (selectedOption.value === 0 && question.answer === true) ||
@@ -773,6 +776,7 @@ const checkAnswer = () => {
   } else {
     combo.value = 0
   }
+  playAnswer(isCorrect.value, isCorrect.value ? combo.value : beforeCombo)
   afterAnswerFeedback()
   maybeScrollToExplanation()
 }
@@ -794,6 +798,7 @@ const checkFillAnswer = () => {
   actionInFlight.value = false
   const question = currentQuestion.value
   const userAns = fillAnswer.value.trim()
+  const beforeCombo = combo.value
   const correctAnswers = Array.isArray(question.answer) ? question.answer : [String(question.answer)]
   isCorrect.value = correctAnswers.some(ans => normalizeFillText(ans) === normalizeFillText(userAns))
   showResult.value = true
@@ -838,6 +843,7 @@ const checkFillAnswer = () => {
   } else {
     combo.value = 0
   }
+  playAnswer(isCorrect.value, isCorrect.value ? combo.value : beforeCombo)
   afterAnswerFeedback()
   maybeScrollToExplanation()
 }

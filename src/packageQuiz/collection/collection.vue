@@ -3,10 +3,10 @@
     <view class="collection-body">
       <view class="collection-head">
         <text class="collection-title">旅途收藏</text>
-        <text class="collection-sub">已收集 {{ ownedTotal }}/{{ total }} · 残页 {{ fragments }}</text>
+        <text class="collection-sub">已收集 {{ ownedTotal }}/{{ total }} · 通用残片 {{ fragments }}</text>
         <view class="collection-bar"><view class="collection-bar-fill" :style="{ width: overallPercent + '%' }"></view></view>
-        <text class="collection-hint">每次来访最多带回 1 件新收藏；新件免费，每周最多 {{ weekly.limit }} 件。付费出游只出重复件与残页。</text>
-        <text class="collection-week">本周新发现 {{ weekly.newCount }}/{{ weekly.limit }}{{ weekly.full ? ' · 本周收藏已满，下周再来' : '' }}</text>
+        <text class="collection-hint">每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。其余掉残片：专属每次 +3（优先进度最高的未拥有件），通用按档 1/2/4/8/15。</text>
+        <text class="collection-week">本周新发现 {{ weekly.newCount }} 件</text>
         <view v-if="allReward" class="collection-all">
           <text class="collection-all-title">已集齐全部收藏</text>
           <text class="collection-all-sub">称号「{{ allReward.title }}」· 收藏册边框 · 主页徽记</text>
@@ -47,6 +47,7 @@
             </view>
             <text class="collection-name">{{ isOwned(item.id) ? item.name : '未发现' }}</text>
             <text class="collection-rarity">{{ rarityLabel(item.rarity) }}</text>
+            <text v-if="!isOwned(item.id)" class="collection-frag">{{ exclusiveCount(item) }}/{{ exchangeCostOf(item.rarity) }}</text>
           </view>
         </view>
         <view
@@ -59,17 +60,40 @@
       </view>
 
       <view class="collection-foot">
-        <text>重复件按稀有度转 1/3/8 残页；兑换缺失件需 12/36/90 残页。残页不可换金币或经验。</text>
+        <text>专属残片兑换整件：24/42/72/135/270；通用换专属 3:1，通用直接兑换整件按专属需求 ×3。残片不可换金币或经验。</text>
       </view>
     </view>
 
     <view v-if="detail" class="collection-mask" @tap="detail = null">
       <view class="collection-detail" @tap.stop>
         <image class="collection-detail-img" :src="imageSrc(detail)" mode="aspectFit" @error="onImageError(detail)" />
-        <text class="collection-detail-name">{{ detail.name }}</text>
+        <text class="collection-detail-name">{{ isOwned(detail.id) ? detail.name : '未发现' }}</text>
         <text class="collection-detail-meta">{{ detail.subjectName }} · {{ rarityLabel(detail.rarity) }}</text>
         <text class="collection-detail-intro">{{ detail.intro }}</text>
-        <view class="collection-detail-btn" @tap="detail = null">知道了</view>
+        <template v-if="!isOwned(detail.id)">
+          <view class="collection-detail-frags">
+            <text>专属残片 {{ detailExclusive }}/{{ detailCost }}</text>
+            <text>通用残片 {{ fragments }}</text>
+          </view>
+          <view class="collection-detail-actions">
+            <view
+              class="collection-detail-btn"
+              :class="{ 'is-disabled': fragments < 3 || detailExclusive >= detailCost }"
+              @tap="doConvert"
+            >通用换专属 3:1</view>
+            <view
+              class="collection-detail-btn is-primary"
+              :class="{ 'is-disabled': detailExclusive < detailCost }"
+              @tap="doExclusive"
+            >专属兑换 {{ detailCost }}</view>
+            <view
+              class="collection-detail-btn"
+              :class="{ 'is-disabled': fragments < detailCost * 3 }"
+              @tap="doGeneric"
+            >通用兑换 {{ detailCost * 3 }}</view>
+          </view>
+        </template>
+        <view v-else class="collection-detail-btn" @tap="detail = null">知道了</view>
       </view>
     </view>
   </view>
@@ -82,6 +106,7 @@ import { useUserStore } from '../../stores/user'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET, collectiblesOfSubject } from '../../data/collectibles'
 import { collectionProgress, exchangeCostOf, rarityLabel, weeklyProgress } from '../../utils/collectibles'
 import { getLocalDateKey } from '../../utils/localDate'
+import { playCardReveal } from '../../utils/sfx'
 
 const userStore = useUserStore()
 
@@ -143,40 +168,82 @@ const showMore = (subjectId) => {
 }
 
 const tapItem = (item) => {
-  if (isOwned(item.id)) {
-    detail.value = item
+  detail.value = item
+}
+
+const exclusiveCount = (item) => {
+  const collection = userStore.companionCollection
+  return (collection && collection.exclusive && collection.exclusive[item.id]) || 0
+}
+const detailCost = computed(() => (detail.value ? exchangeCostOf(detail.value.rarity) : 0))
+const detailExclusive = computed(() => (detail.value ? exclusiveCount(detail.value) : 0))
+
+const doExclusive = () => {
+  const item = detail.value
+  if (!item) return
+  if (detailExclusive.value < detailCost.value) {
+    uni.showToast({ title: `专属残片不足 · 还差 ${detailCost.value - detailExclusive.value}`, icon: 'none' })
     return
   }
-  // 兑换占用当周名额：本周已满时不给入口，避免点进弹窗才失败
-  if (weekly.value.full) {
-    uni.showToast({ title: '本周收藏已满，下周再来', icon: 'none' })
-    return
+  const result = userStore.exchangeCollectibleWithExclusive(item.id)
+  if (result && result.ok) {
+    playCardReveal(item.rarity)
+    detail.value = null
+    uni.showToast({ title: `已兑换「${item.name}」`, icon: 'none' })
+  } else if (result && result.reason === 'poor') {
+    uni.showToast({ title: `专属残片不足 · 还差 ${(result.cost || 0) - (result.fragments || 0)}`, icon: 'none' })
+  } else if (result && result.reason === 'owned') {
+    uni.showToast({ title: '已经拥有', icon: 'none' })
+  } else {
+    uni.showToast({ title: '兑换未完成', icon: 'none' })
   }
-  const cost = exchangeCostOf(item.rarity)
+}
+
+const doGeneric = () => {
+  const item = detail.value
+  if (!item) return
+  const cost = detailCost.value * 3
   if (fragments.value < cost) {
-    uni.showToast({ title: `残页不足 · 还差 ${cost - fragments.value}`, icon: 'none' })
+    uni.showToast({ title: `通用残片不足 · 还差 ${cost - fragments.value}`, icon: 'none' })
     return
   }
-  uni.showModal({
-    title: '兑换收集品',
-    content: `消耗 ${cost} 残页兑换「${item.name}」？本周新发现 ${weekly.value.newCount}/${weekly.value.limit}`,
-    confirmText: '兑换',
-    success: (res) => {
-      if (!res.confirm) return
-      const result = userStore.exchangeCollectionFragments(item.id)
-      if (result && result.ok) {
-        uni.showToast({ title: `已兑换「${item.name}」`, icon: 'none' })
-      } else if (result && result.reason === 'poor') {
-        uni.showToast({ title: `残页不足 · 还差 ${(result.cost || cost) - (result.fragments || 0)}`, icon: 'none' })
-      } else if (result && result.reason === 'owned') {
-        uni.showToast({ title: '已经拥有', icon: 'none' })
-      } else if (result && result.reason === 'weeklyFull') {
-        uni.showToast({ title: '本周收藏已满，下周再来', icon: 'none' })
-      } else {
-        uni.showToast({ title: '兑换未完成', icon: 'none' })
-      }
-    }
-  })
+  const result = userStore.exchangeCollectibleWithGeneric(item.id)
+  if (result && result.ok) {
+    playCardReveal(item.rarity)
+    detail.value = null
+    uni.showToast({ title: `已兑换「${item.name}」`, icon: 'none' })
+  } else if (result && result.reason === 'poor') {
+    uni.showToast({ title: `通用残片不足 · 还差 ${(result.cost || cost) - (result.fragments || 0)}`, icon: 'none' })
+  } else if (result && result.reason === 'owned') {
+    uni.showToast({ title: '已经拥有', icon: 'none' })
+  } else {
+    uni.showToast({ title: '兑换未完成', icon: 'none' })
+  }
+}
+
+const doConvert = () => {
+  const item = detail.value
+  if (!item) return
+  const need = detailCost.value - detailExclusive.value
+  if (need <= 0) {
+    uni.showToast({ title: '专属残片已攒满', icon: 'none' })
+    return
+  }
+  const affordable = Math.floor(fragments.value / 3)
+  if (affordable <= 0) {
+    uni.showToast({ title: '通用残片不足（3 换 1）', icon: 'none' })
+    return
+  }
+  const result = userStore.convertGenericToExclusive(item.id, Math.min(need, affordable))
+  if (result && result.ok) {
+    uni.showToast({ title: `专属残片 +${result.count}`, icon: 'none' })
+  } else if (result && result.reason === 'poor') {
+    uni.showToast({ title: '通用残片不足（3 换 1）', icon: 'none' })
+  } else if (result && result.reason === 'full') {
+    uni.showToast({ title: '专属残片已攒满', icon: 'none' })
+  } else {
+    uni.showToast({ title: '转换未完成', icon: 'none' })
+  }
 }
 </script>
 
@@ -340,6 +407,16 @@ const tapItem = (item) => {
   border-color: $c-warning;
   background: $c-warning-bg;
 }
+.rarity-legendary {
+  border-color: #c084fc;
+  background: rgba(192, 132, 252, 0.14);
+  box-shadow: 0 0 0 2rpx rgba(192, 132, 252, 0.35);
+}
+.rarity-mythic {
+  border-color: #f0abfc;
+  background: rgba(240, 171, 252, 0.16);
+  box-shadow: 0 0 0 2rpx rgba(240, 171, 252, 0.45), 0 0 12rpx rgba(240, 171, 252, 0.45);
+}
 .collection-cell.is-locked .collection-thumb {
   opacity: 0.45;
 }
@@ -371,6 +448,11 @@ const tapItem = (item) => {
 .collection-rarity {
   font-size: 20rpx;
   color: $c-gray-500;
+}
+.collection-frag {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: $c-brand;
 }
 .collection-more {
   margin-top: $spr-8;
@@ -437,5 +519,33 @@ const tapItem = (item) => {
   background: $c-brand;
   color: $c-white;
   font-size: $fsr-28;
+}
+.collection-detail-frags {
+  width: 100%;
+  margin-top: $spr-16;
+  display: flex;
+  justify-content: space-between;
+  font-size: $fsr-24;
+  color: $c-gray-600;
+}
+.collection-detail-actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.collection-detail-actions .collection-detail-btn {
+  margin-top: $spr-16;
+  padding: $spr-16 $spr-24;
+  font-size: $fsr-24;
+  background: $c-gray-100;
+  color: $c-gray-900;
+}
+.collection-detail-actions .collection-detail-btn.is-primary {
+  background: $c-brand;
+  color: $c-white;
+}
+.collection-detail-btn.is-disabled {
+  opacity: 0.45;
 }
 </style>

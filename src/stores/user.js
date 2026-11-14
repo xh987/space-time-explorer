@@ -36,7 +36,9 @@ import {
   gainCompanionExp as gainCompanionExpState,
   moodAfterAnswer,
   setExpeditionTarget as setExpeditionTargetState,
-  exchangeCollectionFragments as exchangeCollectionFragmentsState,
+  exchangeCollectibleWithExclusive as exchangeCollectibleWithExclusiveState,
+  exchangeCollectibleWithGeneric as exchangeCollectibleWithGenericState,
+  convertGenericToExclusive as convertGenericToExclusiveState,
   unlockPassive
 } from '../utils/companion'
 
@@ -467,9 +469,21 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
-    // 残页兑换缺失件：只扣残页，不占当天新发现额度
-    exchangeCollectionFragments(id) {
-      const res = this._companionTx((payload) => exchangeCollectionFragmentsState(payload, id))
+    // 专属残片兑换整件
+    exchangeCollectibleWithExclusive(id) {
+      const res = this._companionTx((payload) => exchangeCollectibleWithExclusiveState(payload, id))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 通用残片直接兑换整件（专属需求 × 3）
+    exchangeCollectibleWithGeneric(id) {
+      const res = this._companionTx((payload) => exchangeCollectibleWithGenericState(payload, id))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 通用残片换专属（3:1）
+    convertGenericToExclusive(id, times = 1) {
+      const res = this._companionTx((payload) => convertGenericToExclusiveState(payload, id, times))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

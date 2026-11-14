@@ -401,6 +401,7 @@ import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
 import LevelUp from '../../components/LevelUp.vue'
 import AchievementUnlock from '../../components/AchievementUnlock.vue'
+import { playResult, playReward, playAchievement } from '../../utils/sfx'
 
 const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
@@ -437,6 +438,16 @@ const coinGrantOverride = ref(-1)
 const coinDisplayGain = computed(() => (coinGrantOverride.value >= 0 ? coinGrantOverride.value : grantedCoins.value))
 let rewardCountStarted = false
 let rewardRafId = 0
+// 结算音效定时器：结果音先响，奖励与成就错开，避免同一个瞬间叠加
+const sfxTimers = []
+const scheduleSfx = (fn, delay) => {
+  const id = setTimeout(fn, delay)
+  sfxTimers.push(id)
+}
+onUnmounted(() => {
+  sfxTimers.forEach((id) => clearTimeout(id))
+  sfxTimers.length = 0
+})
 const showReview = ref(false)
 const showAchievements = ref(false)
 const newAchievements = ref([])
@@ -955,6 +966,7 @@ onLoad((options) => {
   // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；
   // 错题重练同样发奖：经验全额、金币按重打 20%，但不加伙伴被动、不重复累加统计
   // 限时小卷不发奖、不计成就，只留成绩与逐题回看
+  let rewardCredited = false
   if (store.answers.length > 0 && gameMode.value !== 'exam' && gameMode.value !== 'retry') {
     const isChallenge = gameMode.value === 'challenge'
     const isWrongRetry = gameMode.value === 'wrong'
@@ -1027,6 +1039,7 @@ onLoad((options) => {
     }
     companionBonusCredited.value = bonusCredited
     store.addCoins(totalCoins)
+    rewardCredited = expToGrant > 0 || totalCoins > 0
 
     // 首次通关发「首通印」；只认本次结算的 firstClear，重进不补发
     if (!isChallenge && !isWrongRetry && (gameMode.value === 'level' || gameMode.value === 'speed')) {
@@ -1075,6 +1088,12 @@ onLoad((options) => {
   if (gameMode.value !== 'wrong' && gameMode.value !== 'challenge' && gameMode.value !== 'retry' && (levelStars.value >= 3 || celebrateScore >= 80)) {
     celebrationTier.value = (levelStars.value >= 3 || celebrateScore >= 90) ? 'high' : 'low'
   }
+
+  // 结算音效：闯关/挑战先给结果音，奖励与成就随后错开，避免同一个瞬间叠成一片
+  if (gameMode.value === 'level') playResult(levelStars.value >= 1)
+  else if (gameMode.value === 'challenge') playResult(challengeStars.value >= 3)
+  if (rewardCredited) scheduleSfx(playReward, 420)
+  if (newAchievements.value.length > 0) scheduleSfx(playAchievement, 980)
 
   // 配置分享
   const pages = getCurrentPages()

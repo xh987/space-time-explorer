@@ -67,6 +67,7 @@ import {
   normalizeLastVolume
 } from './layerMerge'
 import { normalizeSprintBest } from './sprintQuiz'
+import { protectCollectionSnapshot } from './collectibles'
 import { getLocalDateKey } from './dailyQuiz'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
@@ -1348,6 +1349,17 @@ async function pushLayer(layer) {
       const localAt = local.updatedAt || 0
       const cloudAt = new Date(cloud.updatedAt).getTime() || 0
       merged = localAt > cloudAt ? local.data : cloud.data
+      // 整层取用云端时，通用/专属残片不能低于本地：历史版本曾把空残片整层写回本地。
+      // 这里只保护「老版本行」这一整层覆盖路径；正常三方合并由 mergeCollection 负责。
+      if (layer === 'user' && merged === cloud.data) {
+        merged = {
+          ...merged,
+          companionCollection: protectCollectionSnapshot(
+            merged.companionCollection,
+            local.data.companionCollection
+          )
+        }
+      }
     }
   }
 

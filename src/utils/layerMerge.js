@@ -471,9 +471,9 @@ export function normalizeCompanionExpedition(value) {
   }
   return {
     date: typeof v.date === 'string' ? v.date : '',
-    // 出游上限默认 7 次，Lv6 起第 8 次；付费计数上限放宽到 7
-    freeUsed: clampInt(v.freeUsed, 0, 5, 0),
-    paidUsed: clampInt(v.paidUsed, 0, 7, 0),
+    // 出游上限 3 次（免费 1 + 付费 2），等级不再加次数
+    freeUsed: clampInt(v.freeUsed, 0, 1, 0),
+    paidUsed: clampInt(v.paidUsed, 0, 2, 0),
     seq: clampInt(v.seq, 0, 9999, 0),
     last,
     // 新增两字段：老存档缺省为 “未定向” 与 0 计数，不影响既有合并语义
@@ -1044,7 +1044,7 @@ function mergeCompanionExpedition(base, local, remote) {
   }
 }
 
-// 旅途收藏：owned 并集、残页差值相加、同日 newCount 取大、保底取大
+// 旅途收藏：owned 并集、通用/专属残片差值相加、同日 newCount 取大、保底取大
 function mergeCompanionCollection(base, local, remote) {
   return mergeCollection(base, local, remote)
 }
@@ -1327,9 +1327,28 @@ const MERGERS = {
 }
 
 /**
+ * 收藏残片防丢（整层取用前的判断）：
+ * target 的通用残片或任一件专属残片比 other 少，且没有「同事务新增收集品」
+ * （只有兑换才扣残片），说明 target 是丢数版本，不能拿它整层覆盖另一端。
+ */
+function collectionFragmentsDropped(target, other) {
+  const t = toObject(target.companionCollection)
+  const o = toObject(other.companionCollection)
+  const genericDropped = toNum(t.fragments) < toNum(o.fragments)
+  const tEx = toObject(t.exclusive)
+  const oEx = toObject(o.exclusive)
+  const exclusiveDropped = Object.keys(oEx).some((id) => toNum(tEx[id]) < toNum(oEx[id]))
+  if (!genericDropped && !exclusiveDropped) return false
+  const tOwned = Array.isArray(t.owned) ? t.owned : []
+  const oOwned = Array.isArray(o.owned) ? o.owned : []
+  return !tOwned.some((id) => !oOwned.includes(id))
+}
+
+/**
  * 三方合并某一层。base 为上次云端确认的内容（可为空）。
  * 注意：不能因为 local === remote 就直接返回 local——两个标签各自从同一 base
  * 各答 1 题时两端内容可能完全一样，计数应相加为 2；只有「云端未变 / 本地未变」才可短路。
+ * 单端未改的短路还要排除「另一端残页丢数」，否则整层覆盖会把本地残页写成 0。
  */
 export function mergeLayerPayload(layer, base, local, remote) {
   const merger = MERGERS[layer]
@@ -1338,8 +1357,8 @@ export function mergeLayerPayload(layer, base, local, remote) {
   const r = toObject(remote)
   let out
   if (!merger) out = pickChanged(b, l, r)
-  else if (deepEqual(r, b)) out = normalizeLayerPayload(layer, l)
-  else if (deepEqual(l, b)) out = normalizeLayerPayload(layer, r)
+  else if (deepEqual(r, b) && !(layer === 'user' && collectionFragmentsDropped(l, r))) out = normalizeLayerPayload(layer, l)
+  else if (deepEqual(l, b) && !(layer === 'user' && collectionFragmentsDropped(r, l))) out = normalizeLayerPayload(layer, r)
   else out = normalizeLayerPayload(layer, merger(b, l, r))
   // 单端未改时也会走「直接取另一端」，未来日期必须在这里再压一次
   if (layer === 'user' && out && out.lastStudyDate) {

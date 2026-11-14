@@ -157,6 +157,7 @@ import { calculateStats, checkAchievements } from '../../utils/achievements'
 import { readSprintVolume, takeSprintPick, saveSprintVolume, sprintVolumeKey, sprintVolumeLabel } from '../../utils/sprintVolume'
 import { getImageUrl } from '../../utils/questionConfig'
 import SettleConfetti from '../../components/SettleConfetti.vue'
+import { playAnswer, playReward, playAchievement } from '../../utils/sfx'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -280,6 +281,7 @@ function submit(answerIndex) {
   feedback.value = isCorrect ? 'correct' : 'wrong'
   // 冲刺赛只留错题本与累计答题/学习日：不写复习队列，也不写答题历史
   store.recordSprintAnswer(isCorrect, q)
+  const beforeCombo = combo.value
   if (isCorrect) {
     correctCount.value += 1
     combo.value += 1
@@ -287,6 +289,7 @@ function submit(answerIndex) {
   } else {
     combo.value = 0
   }
+  playAnswer(isCorrect, isCorrect ? combo.value : beforeCombo)
 
   advanceTimerId = setTimeout(nextQuestion, 450)
 }
@@ -326,12 +329,15 @@ function finish() {
     roundCoins.value = canPay ? SPRINT_RECORD_COINS : 0
     if (roundCoins.value > 0) {
       userStore.addCoins(roundCoins.value)
+      playReward()
       uni.showToast({ title: `本册新纪录 +${roundCoins.value} 金币`, icon: 'none' })
     }
     // 成就检查：一次性解锁，奖励由 achievementRewardPaid 账本去重（跨端按并集合并）
     try {
       const unlocked = checkAchievements(store.achievements, calculateStats(store))
       if (unlocked.length > 0) {
+        // 与金币提示音错开，避免结算瞬间两层音效重叠
+        setTimeout(playAchievement, 500)
         unlocked.forEach((ach) => {
           if (!store.achievements.includes(ach.id)) store.achievements.push(ach.id)
         })

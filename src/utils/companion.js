@@ -10,11 +10,17 @@ import { moodCurveOf, personaExpPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
 import {
   COLLECT_WEEKLY_LIMIT,
+  COLLECT_PITY_LIMIT,
+  COLLECT_EPIC_PITY_LIMIT,
   normalizeCollection,
   normalizeTargetSubject,
   collectibleById,
   exchangeCostOf,
   fragmentsFromDup,
+  pickExclusiveTarget,
+  addExclusive,
+  genericExchangeCostOf,
+  genericRate,
   rollCollectible,
   rollDuplicate
 } from './collectibles'
@@ -41,11 +47,11 @@ export const FEED_COST = 10
 export const FEED_EXP = 10
 export const FEED_MAX = 1
 // 心情衰减/回补的默认曲线在 companionPersona.DEFAULT_MOOD_CURVE，角色可覆盖
-// 每日上限默认 7 次（免费 1 + 付费 6），Lv6 起开放第 8 次（85 金币）
-export const OUTING_COSTS = [0, 25, 35, 45, 55, 65, 75, 85]
-export const OUTING_MAX = 7
-export const OUTING_BONUS_LEVEL = 6
-export const OUTING_MAX_BONUS = 1
+// 每日上限 3 次（免费 1 + 付费 2），等级不再增加次数
+export const OUTING_COSTS = [0, 30, 50]
+export const OUTING_MAX = 3
+// 史诗保底：出到这三档都算「已出史诗及以上」，计数清零
+const RARITY_AT_LEAST_EPIC = ['epic', 'legendary', 'mythic']
 export const DECAY_MAX_DAYS = 5
 // 10 级：满级 3,000 经验；日常约 30/天，正常游玩约 100 天
 export const LEVEL_THRESHOLDS = [0, 40, 100, 200, 350, 700, 1150, 1700, 2350, 3000]
@@ -68,8 +74,8 @@ export const CARD_SET_GIFTS = {
   'morality:upper': 'hair-buns'
 }
 
-export function outingMaxFor(level) {
-  return OUTING_MAX + (Number(level) >= OUTING_BONUS_LEVEL ? OUTING_MAX_BONUS : 0)
+export function outingMaxFor() {
+  return OUTING_MAX
 }
 
 // 角色只做行为包：影响性格、台词与加成，不改变外观（外观仍只走 base-1 + 分层）
@@ -558,10 +564,12 @@ export function feedCompanion(user, todayKey, expectedSlot) {
 /**
  * 出游：expectedSlot 是点击时 UI 看到的已用次数+1。
  * 双条件：当日已答题 + 今日已喂 >=1。
- * 一次出游产出 1 件旅途收藏品；C-lite 口径：
- *   - 只有当日免费档（第 1 次）可能出新件，每次最多 1 件；
- *   - 每周最多 3 件新发现，超出后只出重复件并转残页；
- *   - 付费档只出重复件与残页，不做付费加速或付费保底。
+ * 一次出游产出 1 件旅途收藏品；免费与付费同一规则：
+ *   - 每次出游按稀有度表掷档（普通 8% / 稀有 4.5% / 史诗 2% / 传说 0.4% / 神话 0.1%），
+ *     合计 15% 出新件，其余 85% 掉残片：专属每次 +1（优先进度最高的未拥有件），
+ *     通用按重复到的件的档位 1/2/4/8/15；
+ *   - 掷中的档位当前无未拥有件时，降级到最近有货的档，不白抽；
+ *   - 连续 15 次未出新件，下一次必出新件；连续 30 次未出史诗及以上，下一次强制史诗档。
  * 不再产出知识卡与金币；经验保留（基础 +5、新件 +8、重复 +2），仍受日帽 60 限制。
  */
 export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random) {
@@ -590,7 +598,6 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   if (slot === 1) u.companionExpedition.freeUsed = 1
   else u.companionExpedition.paidUsed += 1
 
-  const paid = slot > 1
   const collection = normalizeCollection(u.companionCollection)
   // 周键：正常跨周清零；日期回拨按当周额度已用处理，不额外放新件
   const week = getLocalWeekKey(todayKey)
@@ -600,38 +607,70 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       newCount: week < collection.weekly.week ? COLLECT_WEEKLY_LIMIT : 0
     }
   }
-  const weeklyFull = collection.weekly.newCount >= COLLECT_WEEKLY_LIMIT
-  // C-lite：新件只在免费档（当日第 1 次出游）产出，且每周最多 3 件；
-  // 付费出游只出重复件与残页，不加速、不做付费保底。
-  const canDiscover = !paid && !weeklyFull
+  // 周上限不再拦截出新件：新件频率只由稀有度表与保底决定，免费/付费同规则
   const targetSubject = normalizeTargetSubject(u.companionExpedition.targetGroup)
+  const pityDue = collection.pity >= COLLECT_PITY_LIMIT
+  const epicDue = collection.epicPity >= COLLECT_EPIC_PITY_LIMIT - 1
 
   let collectible = null
-  if (canDiscover) {
+  let guaranteed = ''
+  if (epicDue) {
+    collectible = rollCollectible(collection.owned, { subject: targetSubject, forceRarity: 'epic', rand })
+    if (collectible) guaranteed = 'epic'
+  } else if (pityDue) {
+    collectible = rollCollectible(collection.owned, { subject: targetSubject, anyRarity: true, rand })
+    if (collectible) guaranteed = 'pity'
+  } else {
     collectible = rollCollectible(collection.owned, { subject: targetSubject, rand })
   }
 
   let isNew = false
   let dup = null
   let fragmentsGained = 0
+  let exclusiveGained = 0
+  let exclusiveTarget = null
+  let exclusiveProgress = 0
   let moodGain = 0
   let expGain = 5
 
   if (collectible) {
     isNew = true
     collection.owned = collection.owned.concat(collectible.id).sort()
-    collection.weekly.newCount = Math.min(COLLECT_WEEKLY_LIMIT, collection.weekly.newCount + 1)
-    collection.pity = 0
+    // 直接抽到已攒过专属的件：专属进度作废，不能留在存档里
+    if (collection.exclusive[collectible.id]) {
+      const next = { ...collection.exclusive }
+      delete next[collectible.id]
+      collection.exclusive = next
+    }
+    collection.weekly.newCount = collection.weekly.newCount + 1
     moodGain = 10
     expGain = 5 + 8
   } else {
-    dup = rollDuplicate(collection.owned, '', rand)
+    // 通用残片：抽到的正是已拥有的那件，按该件档位转通用（避免连续两次同一件）
+    const lastDupId = u.companionExpedition.last && u.companionExpedition.last.result === 'dup'
+      ? u.companionExpedition.last.id
+      : ''
+    dup = rollDuplicate(collection.owned, '', rand, lastDupId)
     if (dup) {
       fragmentsGained = fragmentsFromDup(dup.rarity)
       collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
     }
+    // 专属残片：每次没出新都掉 1 片，优先进度最高的未拥有件（空图鉴也保底有收获）
+    exclusiveTarget = pickExclusiveTarget(collection, targetSubject) || pickExclusiveTarget(collection)
+    if (exclusiveTarget) {
+      exclusiveGained = addExclusive(collection.exclusive, exclusiveTarget, 1)
+      exclusiveProgress = collection.exclusive[exclusiveTarget.id] || 0
+    }
     moodGain = 5
     expGain = 5 + 2
+  }
+
+  // 保底计数：免费与付费同口径，每次出游都读写
+  collection.pity = isNew ? 0 : Math.min(COLLECT_PITY_LIMIT, collection.pity + 1)
+  if (guaranteed === 'epic' || (isNew && RARITY_AT_LEAST_EPIC.includes(collectible.rarity))) {
+    collection.epicPity = 0
+  } else {
+    collection.epicPity = Math.min(COLLECT_EPIC_PITY_LIMIT, collection.epicPity + 1)
   }
 
   u.companionCollection = collection
@@ -647,6 +686,8 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
     result: outcome,
     rarity,
     fragments: fragmentsGained,
+    exclusiveId: exclusiveTarget ? exclusiveTarget.id : '',
+    exclusive: exclusiveGained,
     exp: expRes.gain
   }
 
@@ -662,11 +703,15 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       rarity,
       fragmentsGained,
       fragments: collection.fragments,
+      exclusiveGained,
+      exclusiveTarget,
+      exclusiveProgress,
+      exclusiveCost: exclusiveTarget ? exchangeCostOf(exclusiveTarget.rarity) : 0,
       week,
       newCount: collection.weekly.newCount,
-      weeklyLimit: COLLECT_WEEKLY_LIMIT,
-      weeklyCapped: weeklyFull,
-      paidLocked: paid,
+      guaranteed,
+      pity: collection.pity,
+      epicPity: collection.epicPity,
       mood: moodGain,
       exp: expRes.gain,
       expCapped: expRes.capped
@@ -863,40 +908,43 @@ export function setExpeditionTarget(user, subjectId) {
   return { data: u, result: { ok: true, targetGroup: key } }
 }
 
-/**
- * 残页兑换缺失件：只扣残页、只入 owned，不发任何经济奖励。
- * C-lite：兑换占用当周新发现名额（每周 3 件），满了返回 weeklyFull。
- */
-export function exchangeCollectionFragments(user, id, todayKey = getLocalDateKey()) {
-  const u = normalizeCompanionFields(user)
-  const item = collectibleById(id)
-  if (!item) {
-    return { data: u, result: { ok: false, reason: 'invalid' } }
+// 兑换/买到整件：写入 owned、清掉该件专属残片、推进周计数
+function pushNewOwned(collection, item, week) {
+  collection.owned = collection.owned.concat(item.id).sort()
+  if (collection.exclusive[item.id]) {
+    const next = { ...collection.exclusive }
+    delete next[item.id]
+    collection.exclusive = next
   }
-  const collection = u.companionCollection
-  if (collection.owned.includes(id)) {
-    return { data: u, result: { ok: false, reason: 'owned', id } }
-  }
-  const week = getLocalWeekKey(todayKey)
   if (collection.weekly.week !== week) {
     collection.weekly = {
       week,
       newCount: week < collection.weekly.week ? COLLECT_WEEKLY_LIMIT : 0
     }
   }
-  if (collection.weekly.newCount >= COLLECT_WEEKLY_LIMIT) {
-    return {
-      data: u,
-      result: { ok: false, reason: 'weeklyFull', week, newCount: collection.weekly.newCount, weeklyLimit: COLLECT_WEEKLY_LIMIT }
-    }
+  collection.weekly.newCount = collection.weekly.newCount + 1
+}
+
+/**
+ * 专属残片兑换整件：需求按档位 24/42/72/135/270，只扣专属残片、只入 owned。
+ */
+export function exchangeCollectibleWithExclusive(user, id, todayKey = getLocalDateKey()) {
+  const u = normalizeCompanionFields(user)
+  const item = collectibleById(id)
+  if (!item) {
+    return { data: u, result: { ok: false, reason: 'invalid', id } }
+  }
+  const collection = u.companionCollection
+  if (collection.owned.includes(id)) {
+    return { data: u, result: { ok: false, reason: 'owned', id } }
   }
   const cost = exchangeCostOf(item.rarity)
-  if (collection.fragments < cost) {
-    return { data: u, result: { ok: false, reason: 'poor', cost, fragments: collection.fragments } }
+  const have = collection.exclusive[id] || 0
+  if (have < cost) {
+    return { data: u, result: { ok: false, reason: 'poor', currency: 'exclusive', cost, fragments: have, id } }
   }
-  collection.fragments -= cost
-  collection.owned = collection.owned.concat(id).sort()
-  collection.weekly.newCount = Math.min(COLLECT_WEEKLY_LIMIT, collection.weekly.newCount + 1)
+  const week = getLocalWeekKey(todayKey)
+  pushNewOwned(collection, item, week)
   u.companionCollection = collection
   return {
     data: u,
@@ -905,11 +953,94 @@ export function exchangeCollectionFragments(user, id, todayKey = getLocalDateKey
       id,
       item,
       cost,
+      currency: 'exclusive',
       fragments: collection.fragments,
+      exclusive: 0,
       owned: collection.owned.length,
       week,
-      newCount: collection.weekly.newCount,
-      weeklyLimit: COLLECT_WEEKLY_LIMIT
+      newCount: collection.weekly.newCount
+    }
+  }
+}
+
+/**
+ * 通用残片直接兑换整件：按专属需求 × 3 扣通用残片。
+ */
+export function exchangeCollectibleWithGeneric(user, id, todayKey = getLocalDateKey()) {
+  const u = normalizeCompanionFields(user)
+  const item = collectibleById(id)
+  if (!item) {
+    return { data: u, result: { ok: false, reason: 'invalid', id } }
+  }
+  const collection = u.companionCollection
+  if (collection.owned.includes(id)) {
+    return { data: u, result: { ok: false, reason: 'owned', id } }
+  }
+  const cost = genericExchangeCostOf(item.rarity)
+  if (collection.fragments < cost) {
+    return { data: u, result: { ok: false, reason: 'poor', currency: 'generic', cost, fragments: collection.fragments, id } }
+  }
+  const week = getLocalWeekKey(todayKey)
+  collection.fragments -= cost
+  pushNewOwned(collection, item, week)
+  u.companionCollection = collection
+  return {
+    data: u,
+    result: {
+      ok: true,
+      id,
+      item,
+      cost,
+      currency: 'generic',
+      fragments: collection.fragments,
+      exclusive: 0,
+      owned: collection.owned.length,
+      week,
+      newCount: collection.weekly.newCount
+    }
+  }
+}
+
+/**
+ * 通用残片换专属：3 通用 = 1 专属，只换未拥有且未攒满的件。
+ */
+export function convertGenericToExclusive(user, id, times = 1) {
+  const u = normalizeCompanionFields(user)
+  const item = collectibleById(id)
+  if (!item) {
+    return { data: u, result: { ok: false, reason: 'invalid', id } }
+  }
+  const collection = u.companionCollection
+  if (collection.owned.includes(id)) {
+    return { data: u, result: { ok: false, reason: 'owned', id } }
+  }
+  const cost = exchangeCostOf(item.rarity)
+  const have = collection.exclusive[id] || 0
+  const need = cost - have
+  if (need <= 0) {
+    return { data: u, result: { ok: false, reason: 'full', id, exclusive: have, cost } }
+  }
+  const rate = genericRate()
+  const affordable = Math.floor(collection.fragments / rate)
+  const want = Math.max(1, Math.round(Number(times) || 1))
+  const count = Math.min(want, need, affordable)
+  if (count <= 0) {
+    return { data: u, result: { ok: false, reason: 'poor', currency: 'generic', rate, fragments: collection.fragments, id } }
+  }
+  collection.fragments -= count * rate
+  collection.exclusive = { ...collection.exclusive, [id]: have + count }
+  u.companionCollection = collection
+  return {
+    data: u,
+    result: {
+      ok: true,
+      id,
+      item,
+      count,
+      rate,
+      cost,
+      exclusive: have + count,
+      fragments: collection.fragments
     }
   }
 }
