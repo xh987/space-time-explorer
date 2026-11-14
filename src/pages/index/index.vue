@@ -296,7 +296,7 @@ function refreshDailyState() {
 }
 
 function handleDailyQuiz() {
-  if (!requireLearningAccess()) return
+  // 试用门禁统一在 game.vue 局内判一次，入口不再重复弹窗
   if (dailyState.value.completed) {
     uni.showToast({ title: '明天再来', icon: 'none' })
     return
@@ -495,7 +495,7 @@ const continueLabel = computed(() => {
 })
 
 function handleContinue() {
-  if (!requireLearningAccess()) return
+  // 试用门禁统一在 game.vue 局内判一次，入口不再重复弹窗
   const t = continueTarget.value
   const url = '/packageQuiz/adventure-map/adventure-map?subject=' + (t ? t.subject : 'history')
     + '&volume=' + (t ? t.volume : 'upper')
@@ -695,11 +695,10 @@ function goAdventureFromEmpty() {
 function handleModuleClick(module) {
   switch (module) {
     case 'adventure':
-      if (!requireLearningAccess()) return
+      // 试用门禁统一在 game.vue 局内判一次，入口不再重复弹窗
       uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
       break
     case 'recommend': {
-      if (!requireLearningAccess()) return
       if (!isRecommendUnlocked.value) {
         showLockTip(recommendUnlockHint.value)
         return

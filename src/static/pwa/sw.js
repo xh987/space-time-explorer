@@ -18,7 +18,7 @@
  * assets = 本次产物的 chunk 清单，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v1.7.0'
+const VERSION = 'v1.7.1'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 // 本次构建的全部 js/css（构建时由 attach-pwa 注入）。
 // 它们与 index.html 一起构成外壳：缺一个 chunk，某个页面就会在离线时打不开。

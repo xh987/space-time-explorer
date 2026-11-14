@@ -277,7 +277,6 @@ import { scheduleNextLevelPrefetch, getLoaderVolume, getConfigVolume, isMapVolum
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
 import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 import { buildBossLevelQuestions, buildChapterTag } from '../../utils/levelUtils'
-import { requireLearningAccess } from '../../utils/trial'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
@@ -830,16 +829,7 @@ onLoad((options) => {
 
 onMounted(async () => {
   if (blockedBySubject.value) return
-  // 试用到期且未登录：刷新/深链进地图同样拦下，和首页入口保持同一口径
-  if (!requireLearningAccess(new Date(), {
-    onBlocked: () => {
-      uni.navigateBack({
-        fail: () => uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
-      })
-    }
-  })) {
-    return
-  }
+  // 试用门禁已统一到 game.vue 局内判一次：地图允许浏览，开始对局时再拦，避免入口 + 局内双弹
   const options = pageOptions.value
 
   await preloadChapterConfig()

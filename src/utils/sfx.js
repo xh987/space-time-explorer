@@ -73,7 +73,7 @@ class SfxEngine {
     this.unlocked = false
     this.sfxVolume = DEFAULT_SFX_VOLUME
     this.bgmVolume = DEFAULT_BGM_VOLUME
-    this.scene = 'calm'
+    this.scene = this._routeScene()
     // 类别 -> 当前发声节点集合
     this.channels = new Map()
     // 类别 -> 类别增益节点（用于限幅/让位）
@@ -148,28 +148,58 @@ class SfxEngine {
       if (document.hidden) this.onBackground()
       else this.onForeground()
     })
-    // 页面切换：路由变化时收掉上一页未播完的反馈音（BGM 不动，由目标页决定场景）
-    // H5 走 history/popstate，小程序走 uni 拦截器
+    // 页面切换：路由变化时收掉上一页未播完的反馈音，并让 BGM 场景跟随目标页面
+    // 答题/冲刺类走 rhythm，其余（首页、图鉴、个人页、结算等）回落 calm
     try {
       const push = history.pushState.bind(history)
       const replace = history.replaceState.bind(history)
       history.pushState = (...args) => {
         this.flushSfx()
-        return push(...args)
+        const ret = push(...args)
+        setTimeout(() => this._syncScene(), 0)
+        return ret
       }
       history.replaceState = (...args) => {
         this.flushSfx()
-        return replace(...args)
+        const ret = replace(...args)
+        setTimeout(() => this._syncScene(), 0)
+        return ret
       }
-      window.addEventListener('popstate', () => this.flushSfx())
+      window.addEventListener('popstate', () => {
+        this.flushSfx()
+        this._syncScene()
+      })
+      window.addEventListener('hashchange', () => {
+        this.flushSfx()
+        this._syncScene()
+      })
     } catch (e) {}
     if (typeof uni !== 'undefined' && typeof uni.addInterceptor === 'function') {
       ;['navigateTo', 'redirectTo', 'reLaunch', 'switchTab', 'navigateBack'].forEach((api) => {
         try {
-          uni.addInterceptor(api, { invoke: () => this.flushSfx() })
+          uni.addInterceptor(api, {
+            invoke: () => this.flushSfx(),
+            complete: () => this._syncScene()
+          })
         } catch (e) {}
       })
     }
+  }
+
+  // 当前路由对应的 BGM 场景：只有答题/冲刺页走 rhythm，其余一律 calm
+  _routeScene() {
+    try {
+      const hash = (typeof location !== 'undefined' && location.hash) || ''
+      return /\/packageQuiz\/(game|sprint)\//.test(hash) ? 'rhythm' : 'calm'
+    } catch (e) {
+      return 'calm'
+    }
+  }
+
+  _syncScene() {
+    const next = this._routeScene()
+    this.scene = next
+    if (this.unlocked) this.setScene(next)
   }
 
   _ensureCtx() {
@@ -294,9 +324,10 @@ class SfxEngine {
     state.step = 0
     state.nextTime = this.ctx.currentTime + 0.08
     try {
-      // 交叉淡入
-      gain.gain.setValueAtTime(0.0001, this.ctx.currentTime)
-      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, this._bgmGain() > 0 ? 1 : 0.0001), this.ctx.currentTime + 0.9)
+      // 交叉淡入：线性上坡，与旧场景的线性下坡叠加后总响度基本不变
+      const now = this.ctx.currentTime
+      gain.gain.setValueAtTime(0.0001, now)
+      gain.gain.linearRampToValueAtTime(1, now + 0.9)
     } catch (e) {}
     this._bgmTick()
     state.timer = setInterval(() => this._bgmTick(), 240)
@@ -323,7 +354,7 @@ class SfxEngine {
       try {
         oldGain.gain.cancelScheduledValues(t)
         oldGain.gain.setValueAtTime(Math.max(0.0001, oldGain.gain.value), t)
-        oldGain.gain.exponentialRampToValueAtTime(0.0001, t + fade)
+        oldGain.gain.linearRampToValueAtTime(0.0001, t + fade)
       } catch (e) {}
     }
     oldNodes.forEach((node) => {

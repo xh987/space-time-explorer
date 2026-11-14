@@ -321,7 +321,6 @@ import { getChallengeKey } from '@/utils/challengeConfig'
 import { buildCardUnlockState, unlockCardsFromProgress } from '@/utils/cardUnlock'
 import { blockLabel, noteTextLength } from '@/utils/cardNotes'
 import { markDailyPlanTask } from '@/utils/dailyPlan'
-import { requireLearningAccess } from '@/utils/trial'
 import {
   buildCardContent,
   getMastery,
@@ -429,7 +428,7 @@ function closeExamSheet() {
 }
 
 function goExam(subjectId, scope, volumeKey) {
-  if (!requireLearningAccess()) return
+  // 试用门禁统一在 game.vue 局内判一次，入口不再重复弹窗
   const params = ['mode=exam', 'subject=' + subjectId, 'scope=' + scope]
   if (volumeKey) params.push('volume=' + volumeKey)
   closeExamSheet()
