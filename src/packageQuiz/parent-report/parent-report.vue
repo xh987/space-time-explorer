@@ -202,7 +202,7 @@ function goPractice() {
 .page {
   min-height: 100vh;
   background: var(--c-page);
-  padding: 16rpx;
+  padding: 16rpx 16rpx calc(16rpx + env(safe-area-inset-bottom));
 }
 .sheet {
   padding: 24rpx;

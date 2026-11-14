@@ -1,6 +1,6 @@
 [
   {
-    "id": "chem-8a-7-001",
+    "id": "chem-8a-17-001",
     "type": "choice",
     "content": "下列物质中，属于溶液的是",
     "options": [
@@ -22,7 +22,7 @@
     "answerText": "蔗糖水"
   },
   {
-    "id": "chem-8a-7-002",
+    "id": "chem-8a-17-002",
     "type": "choice",
     "content": "溶液的基本特征是",
     "options": [
@@ -44,7 +44,7 @@
     "answerText": "均一、稳定的混合物"
   },
   {
-    "id": "chem-8a-7-003",
+    "id": "chem-8a-17-003",
     "type": "choice",
     "content": "碘溶解在酒精中形成碘酒，其中的溶质和溶剂分别是",
     "options": [
@@ -66,7 +66,7 @@
     "answerText": "碘和酒精"
   },
   {
-    "id": "chem-8a-7-004",
+    "id": "chem-8a-17-004",
     "type": "choice",
     "content": "使用滴管向试管中滴加液体时，正确的操作是",
     "options": [
@@ -88,7 +88,7 @@
     "answerText": "胶头在上，滴管竖直悬空在试管口上方"
   },
   {
-    "id": "chem-8a-7-005",
+    "id": "chem-8a-17-005",
     "type": "choice",
     "content": "探究温度对物质溶解性的影响时，应保持相同的条件是",
     "options": [
@@ -110,7 +110,7 @@
     "answerText": "溶质的种类、溶剂的种类和用量"
   },
   {
-    "id": "chem-8a-7-006",
+    "id": "chem-8a-18-006",
     "type": "choice",
     "content": "在一定温度下，不能再溶解某种溶质的溶液称为",
     "options": [
@@ -132,7 +132,7 @@
     "answerText": "该溶质的饱和溶液"
   },
   {
-    "id": "chem-8a-7-007",
+    "id": "chem-8a-18-007",
     "type": "choice",
     "content": "固体物质的溶解度通常指",
     "options": [
@@ -154,7 +154,7 @@
     "answerText": "通常温度下，100克溶剂中达到饱和时所溶解的质量"
   },
   {
-    "id": "chem-8a-7-008",
+    "id": "chem-8a-18-008",
     "type": "choice",
     "content": "20℃时氯化钠的溶解度约为36克，这表示",
     "options": [
@@ -176,7 +176,7 @@
     "answerText": "20℃时100克水中最多溶解约36克氯化钠"
   },
   {
-    "id": "chem-8a-7-009",
+    "id": "chem-8a-18-009",
     "type": "choice",
     "content": "下列物质中，溶解度随温度升高而减小的是",
     "options": [
@@ -198,7 +198,7 @@
     "answerText": "氢氧化钙"
   },
   {
-    "id": "chem-8a-7-010",
+    "id": "chem-8a-19-010",
     "type": "choice",
     "content": "溶质质量分数的计算公式是",
     "options": [
@@ -220,7 +220,7 @@
     "answerText": "溶质质量除以溶液质量乘以100%"
   },
   {
-    "id": "chem-8a-7-011",
+    "id": "chem-8a-19-011",
     "type": "choice",
     "content": "将10克食盐完全溶于90克水中，所得溶液的溶质质量分数为",
     "options": [
@@ -242,7 +242,7 @@
     "answerText": "10%"
   },
   {
-    "id": "chem-8a-7-012",
+    "id": "chem-8a-20-012",
     "type": "choice",
     "content": "配制一定溶质质量分数的氯化钠溶液，正确的操作顺序是",
     "options": [
@@ -264,7 +264,7 @@
     "answerText": "计算、称量、量取、溶解、装瓶贴标签"
   },
   {
-    "id": "chem-8a-7-013",
+    "id": "chem-8a-20-013",
     "type": "choice",
     "content": "用量筒量取水时，读取体积的视线应与",
     "options": [
@@ -286,7 +286,7 @@
     "answerText": "量筒内凹液面的最低处保持水平"
   },
   {
-    "id": "chem-8a-7-014",
+    "id": "chem-8a-20-014",
     "type": "choice",
     "content": "将浓溶液加水稀释，稀释前后保持不变的是",
     "options": [
@@ -308,7 +308,7 @@
     "answerText": "溶质的质量"
   },
   {
-    "id": "chem-8a-7-015",
+    "id": "chem-8a-20-015",
     "type": "choice",
     "content": "下列方法中，不能用于海水淡化的是",
     "options": [
@@ -330,7 +330,7 @@
     "answerText": "向海水中加入大量食盐"
   },
   {
-    "id": "chem-8a-7-016",
+    "id": "chem-8a-17-016",
     "type": "choice",
     "content": "将蔗糖加入水中充分搅拌，所得溶液中的溶质是",
     "options": [
@@ -352,7 +352,7 @@
     "answerText": "蔗糖"
   },
   {
-    "id": "chem-8a-7-017",
+    "id": "chem-8a-19-017",
     "type": "choice",
     "content": "将100克溶质质量分数为20%的氯化钠溶液稀释为10%的溶液，需要加入水的质量为",
     "options": [
@@ -374,7 +374,7 @@
     "answerText": "100克"
   },
   {
-    "id": "chem-8a-7-018",
+    "id": "chem-8a-20-018",
     "type": "choice",
     "content": "配制50克溶质质量分数为6%的氯化钠溶液，需要氯化钠和水的质量分别是",
     "options": [
@@ -396,7 +396,7 @@
     "answerText": "3克和47克"
   },
   {
-    "id": "chem-8a-7-019",
+    "id": "chem-8a-17-019",
     "type": "choice",
     "content": "溶液与浊液的主要区别是",
     "options": [
@@ -418,7 +418,7 @@
     "answerText": "溶液均一、稳定，浊液不均一、不稳定"
   },
   {
-    "id": "chem-8a-7-020",
+    "id": "chem-8a-17-020",
     "type": "choice",
     "content": "关于溶剂，下列说法正确的是",
     "options": [
@@ -440,7 +440,7 @@
     "answerText": "水是最常用的溶剂，但酒精等也可以作溶剂"
   },
   {
-    "id": "chem-8a-7-021",
+    "id": "chem-8a-17-021",
     "type": "judge",
     "content": "用滴管吸取液体后，剩余的液体应当倒回原试剂瓶。",
     "options": [],
@@ -457,7 +457,7 @@
     "lesson": "17"
   },
   {
-    "id": "chem-8a-7-022",
+    "id": "chem-8a-17-022",
     "type": "choice",
     "content": "影响固体物质溶解性的主要因素是",
     "options": [
@@ -479,7 +479,7 @@
     "answerText": "溶质的性质、溶剂的性质和温度"
   },
   {
-    "id": "chem-8a-7-023",
+    "id": "chem-8a-17-023",
     "type": "choice",
     "content": "搅拌能加快固体溶解，其主要作用是",
     "options": [
@@ -501,7 +501,7 @@
     "answerText": "加快溶质分子向溶剂中扩散，不改变溶解度"
   },
   {
-    "id": "chem-8a-7-024",
+    "id": "chem-8a-18-024",
     "type": "choice",
     "content": "判断某溶液是否饱和，主要看",
     "options": [
@@ -523,7 +523,7 @@
     "answerText": "在通常温度下是否还能继续溶解该溶质"
   },
   {
-    "id": "chem-8a-7-025",
+    "id": "chem-8a-18-025",
     "type": "choice",
     "content": "大多数固体物质的饱和溶液转化为不饱和溶液，可采用的方法是",
     "options": [
@@ -545,7 +545,7 @@
     "answerText": "升高温度或加入溶剂"
   },
   {
-    "id": "chem-8a-7-026",
+    "id": "chem-8a-18-026",
     "type": "choice",
     "content": "固体物质溶解度的四个要素是",
     "options": [
@@ -567,7 +567,7 @@
     "answerText": "通常温度、100克溶剂、达到饱和状态、溶质质量以克计"
   },
   {
-    "id": "chem-8a-7-027",
+    "id": "chem-8a-18-027",
     "type": "choice",
     "content": "气体的溶解度随温度升高而",
     "options": [
@@ -589,7 +589,7 @@
     "answerText": "减小"
   },
   {
-    "id": "chem-8a-7-028",
+    "id": "chem-8a-19-028",
     "type": "choice",
     "content": "某溶液溶质质量分数为10%，其含义是",
     "options": [
@@ -611,7 +611,7 @@
     "answerText": "100克该溶液中含有10克溶质"
   },
   {
-    "id": "chem-8a-7-029",
+    "id": "chem-8a-20-029",
     "type": "choice",
     "content": "用量筒量取水时仰视读数，会使所配溶液的溶质质量分数",
     "options": [
@@ -633,7 +633,7 @@
     "answerText": "偏小"
   },
   {
-    "id": "chem-8a-7-030",
+    "id": "chem-8a-18-030",
     "type": "judge",
     "content": "同一物质在不同温度下的溶解度可能不同，因此说溶解度时必须指明温度。",
     "options": [],

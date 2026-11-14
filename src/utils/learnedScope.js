@@ -37,7 +37,8 @@ function fnv1a(str) {
 export function getQuestionChapter(question) {
   const tags = Array.isArray(question && question.tags) ? question.tags : []
   for (let i = 0; i < tags.length; i++) {
-    const matched = /^第(\d+)(?:课|节)/.exec(String(tags[i]))
+    // 允许册前缀（如化学「八上第17节」）；只接受行首，避免命中题干里的无关「第N节」
+    const matched = /^(?:[^\d第]*)?第\s*(\d+)\s*(?:课|节)/.exec(String(tags[i]))
     if (matched) return Number(matched[1])
   }
   return 0

@@ -260,10 +260,19 @@ const onPreviewError = () => {
   previewError.value = true
 }
 
+// 解锁链按上一课推进：第 N 课需先通关第 N-1 课
+const previousChapterTag = (tag) => {
+  const match = String(tag || '').match(/第\s*(\d+)\s*课/)
+  if (!match) return ''
+  const num = Number(match[1])
+  return num > 1 ? `第${num - 1}课` : ''
+}
+
 // 事件详情沿用原有解锁口径：本课解锁后才能查看
 const viewEventDetail = (event, chapter) => {
   if (!isChapterUnlocked(chapter)) {
-    uni.showToast({ title: `通关${event.chapter}后解锁`, icon: 'none' })
+    const prev = previousChapterTag(chapter.chapterTag || event.chapter)
+    uni.showToast({ title: prev ? `通关${prev}后解锁` : '通关上一课后解锁', icon: 'none' })
     return
   }
   uni.navigateTo({

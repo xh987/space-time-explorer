@@ -25,6 +25,23 @@ function emptyState() {
   return { v: 1, createdAt: Date.now(), days: {} }
 }
 
+// 累计答题/答对：日数据只留最近 60 天，这里单独维护不受截断影响的累计值。
+// 老档首次写入时用「现有日数据」或 user store 的累计值播种，避免显示回退。
+function seedAnswerTotals(state, baseAnswered = 0, baseCorrect = 0) {
+  if (typeof state.answeredAll === 'number' && typeof state.correctAll === 'number') return
+  let answered = 0
+  let correct = 0
+  Object.keys(state.days || {}).forEach((key) => {
+    const day = state.days[key] || {}
+    const a = Math.max(0, Number(day.answered) || 0)
+    const w = Math.max(0, Number(day.wrong) || 0)
+    answered += a
+    correct += Math.max(0, a - w)
+  })
+  state.answeredAll = Math.max(answered, Math.max(0, Number(baseAnswered) || 0))
+  state.correctAll = Math.max(correct, Math.max(0, Number(baseCorrect) || 0))
+}
+
 function readState() {
   try {
     const raw = storage.getItem(METRICS_KEY)
@@ -69,9 +86,10 @@ function dayOf(state, key) {
  * 旧存档回算：没有任何实时日期时，用 answerHistory 生成近似日数据并标 d=1。
  * 只跑一次（一旦有了 days 就不再覆盖）。
  */
-export function initMetrics(store) {
+export function initMetrics(store, userStore) {
   const state = readState() || emptyState()
   const hasDays = Object.keys(state.days).length > 0
+  const hadTotals = typeof state.answeredAll === 'number' && typeof state.correctAll === 'number'
   if (!hasDays) {
     const history = Array.isArray(store && store.answerHistory) ? store.answerHistory : []
     for (const item of history) {
@@ -85,8 +103,9 @@ export function initMetrics(store) {
       if (!day.lastAt) day.lastAt = item.timestamp
       if (!day.firstAt) day.firstAt = item.timestamp
     }
-    writeState(state)
   }
+  seedAnswerTotals(state, userStore && userStore.totalAnswered, userStore && userStore.totalCorrect)
+  if (!hasDays || !hadTotals) writeState(state)
   return state
 }
 
@@ -129,14 +148,27 @@ export function recordVisit() {
   })
 }
 
-// 每答一题调一次：按自然日累计答题数与错题数
+// 每答一题调一次：按自然日累计答题数与错题数，并累加不受 60 天截断影响的累计值
 export function recordAnswerMetric(isCorrect) {
   const key = getLocalDateKey()
   return mutate((state) => {
+    seedAnswerTotals(state)
     const day = dayOf(state, key)
     day.answered += 1
     if (!isCorrect) day.wrong += 1
+    state.answeredAll = Math.max(0, Number(state.answeredAll) || 0) + 1
+    if (isCorrect) state.correctAll = Math.max(0, Number(state.correctAll) || 0) + 1
   })
+}
+
+// 累计答题/答对（含小卷、冲刺、挑战等所有走 recordAnswerMetric 的路径）
+export function getAnswerTotals() {
+  const state = readState() || emptyState()
+  seedAnswerTotals(state)
+  return {
+    answered: Math.max(0, Number(state.answeredAll) || 0),
+    correct: Math.max(0, Number(state.correctAll) || 0)
+  }
 }
 
 // ==================== 前台可见计时 ====================

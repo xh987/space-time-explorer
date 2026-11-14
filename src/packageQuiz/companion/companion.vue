@@ -61,7 +61,7 @@
       </view>
 
       <view class="companion-tip">
-        <text>当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。</text>
+        <text>当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 {{ outingCostOf(30) }} 金币、第 2 次 {{ outingCostOf(50) }} 金币。</text>
       </view>
       <view class="companion-target">
         <text class="companion-target-label">学科定向</text>
@@ -193,7 +193,7 @@
             <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
             <text class="companion-section-title">伙伴角色</text>
           </view>
-          <text class="companion-section-sub">只影响性格与互动，不改变外观 · 学者 经验+10% / 侦察 出游金币+10%</text>
+          <text class="companion-section-sub">只影响性格与互动，不改变外观 · 学者 经验+10% / 侦察 出游消耗-10%</text>
         </view>
         <view class="companion-outfits">
           <view
@@ -302,6 +302,7 @@ import {
   companionTitleFor
 } from '../../utils/companion'
 import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
+import { personaOutingCoinPercent } from '../../utils/companionPersona'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET } from '../../data/collectibles'
 import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel, weeklyProgress } from '../../utils/collectibles'
 import { playCardReveal } from '../../utils/sfx'
@@ -398,7 +399,13 @@ const outingUsed = computed(() => {
   const exp = userStore.companionExpedition
   return exp && exp.date === todayKey() ? (exp.freeUsed || 0) + (exp.paidUsed || 0) : 0
 })
-const nextOutingCost = computed(() => OUTING_COSTS[Math.min(OUTING_COSTS.length - 1, outingUsed.value)] || 0)
+// 侦察：出游消耗 -10%，与 stores/user.js 的扣费口径保持一致
+const outingDiscountPercent = computed(() => personaOutingCoinPercent(userStore.companionOutfits.wearingCharacter))
+const outingCostOf = (base) => {
+  const pct = outingDiscountPercent.value
+  return pct > 0 && base > 0 ? base - Math.round(base * pct / 100) : base
+}
+const nextOutingCost = computed(() => outingCostOf(OUTING_COSTS[Math.min(OUTING_COSTS.length - 1, outingUsed.value)] || 0))
 const canFeed = computed(() => feedsToday.value < FEED_MAX && userStore.coins >= FEED_COST)
 const canOuting = computed(() => {
   if (outingUsed.value >= outingMax.value) return false

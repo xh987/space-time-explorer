@@ -6,7 +6,7 @@
  */
 
 import { getUnlockProgress, TIMELINE_TOTAL_EVENTS } from './timelineMeta'
-import { ATLAS_TOTAL, ATLAS_SUBJECTS, countAtlasCollected, getChapterStars } from './knowledgeAtlas'
+import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL, ATLAS_SUBJECTS, countAtlasCollected, getChapterStars } from './knowledgeAtlas'
 import { getUnlockedChapters } from './levelUtils'
 import { getDailyQuizState, getLocalDateKey, getQuestionSubjectById } from './dailyQuiz'
 import { useGameStore } from '../stores'
@@ -100,9 +100,9 @@ const SERIES_DEFS = {
     { id: 'combo_5', name: '小试连击', description: '达成 8 连击', icon: '✨', rarity: 'common', metric: 'maxCombo', target: 8 },
     { id: 'combo_master', name: '连击达人', description: '达成 12 连击', icon: '🔥', rarity: 'rare', metric: 'maxCombo', target: 12 },
     { id: 'combo_15', name: '连击高手', description: '达成 15 连击', icon: '🌪️', rarity: 'rare', metric: 'maxCombo', target: 15 },
+    { id: 'combo_30', name: '连击宗师', description: '达成 16 连击', icon: '🌩️', rarity: 'epic', metric: 'maxCombo', target: 16 },
     { id: 'combo_god', name: '连击之神', description: '达成 18 连击', icon: '⚡', rarity: 'epic', metric: 'maxCombo', target: 18 },
-    { id: 'combo_30', name: '连击宗师', description: '达成 20 连击', icon: '🌩️', rarity: 'epic', metric: 'maxCombo', target: 20 },
-    { id: 'combo_50', name: '连击传说', description: '单关 21 题全对', icon: '🌋', rarity: 'legendary', metric: 'maxCombo', target: 21 }
+    { id: 'combo_50', name: '连击传说', description: '单局达成 20 连击（闯关 / 复习）', icon: '🌋', rarity: 'legendary', metric: 'maxCombo', target: 20 }
   ],
   sprint: [
     { id: 'sprint_3', name: '起跑', description: '抢答赛答对 5 题', icon: '🏁', rarity: 'common', metric: 'sprintBestCorrect', target: 5 },
@@ -127,7 +127,7 @@ const SERIES_DEFS = {
     { id: 'cards_60', name: '卡册渐丰', description: '收集 60 张知识卡', icon: '📔', rarity: 'rare', metric: 'companionCardsOwned', target: 60 },
     { id: 'cards_120', name: '百卡收藏家', description: '收集 120 张知识卡', icon: '🗂️', rarity: 'rare', metric: 'companionCardsOwned', target: 120 },
     { id: 'cards_200', name: '卡牌大师', description: '收集 200 张知识卡', icon: '🧿', rarity: 'epic', metric: 'companionCardsOwned', target: 200 },
-    { id: 'cards_296', name: '全卡制霸', description: '集齐全部 296 张知识卡', icon: '👑', rarity: 'legendary', metric: 'companionCardsOwned', target: 296 }
+    { id: 'cards_296', name: '全卡制霸', description: `集齐全部 ${ATLAS_TOTAL} 张知识卡`, icon: '👑', rarity: 'legendary', metric: 'companionCardsOwned', target: ATLAS_TOTAL }
   ],
   atlas: [
     { id: 'atlas_30', name: '初识图鉴', description: '图鉴收录 30 课', icon: '📗', rarity: 'common', metric: 'atlasCollected', target: 30 },
@@ -214,7 +214,7 @@ const SERIES_DEFS = {
     { id: 'level_450', name: '四百五十关', description: '通关 450 个关卡', icon: '🌉', rarity: 'epic', metric: 'completedLevels', target: 450 },
     { id: 'level_600', name: '六百关', description: '通关 600 个关卡', icon: '🏯', rarity: 'legendary', metric: 'completedLevels', target: 600 },
     { id: 'level_750', name: '七百五十关', description: '通关 750 个关卡', icon: '🌆', rarity: 'epic', metric: 'completedLevels', target: 750 },
-    { id: 'level_888', name: '全关贯通', description: '通关全部 888 个关卡', icon: '🌃', rarity: 'legendary', metric: 'completedLevels', target: 888 }
+    { id: 'level_888', name: '全关贯通', description: `通关全部 ${ATLAS_LEVEL_TOTAL} 个关卡`, icon: '🌃', rarity: 'legendary', metric: 'completedLevels', target: ATLAS_LEVEL_TOTAL }
   ],
   stars: [
     { id: 'level_three_stars', name: '完美通关', description: '获得首个三星评价', icon: '⭐', rarity: 'rare', metric: 'threeStarLevels', target: 1 },
@@ -227,7 +227,7 @@ const SERIES_DEFS = {
     { id: 'star_350', name: '三百五十星', description: '350 个关卡获得三星', icon: '🪐', rarity: 'legendary', metric: 'threeStarLevels', target: 350 },
     { id: 'star_500', name: '五百星', description: '500 个关卡获得三星', icon: '🌞', rarity: 'epic', metric: 'threeStarLevels', target: 500 },
     { id: 'star_700', name: '七百星', description: '700 个关卡获得三星', icon: '🌌', rarity: 'legendary', metric: 'threeStarLevels', target: 700 },
-    { id: 'star_888', name: '全三星', description: '全部 888 个关卡获得三星', icon: '👑', rarity: 'legendary', metric: 'threeStarLevels', target: 888 }
+    { id: 'star_888', name: '全三星', description: `全部 ${ATLAS_LEVEL_TOTAL} 个关卡获得三星`, icon: '👑', rarity: 'legendary', metric: 'threeStarLevels', target: ATLAS_LEVEL_TOTAL }
   ],
   chapters: [
     { id: 'chapter_5', name: '初探门径', description: '练习过 5 个章节', icon: '🚪', rarity: 'common', metric: 'completedChaptersCount', target: 5 },
@@ -265,7 +265,7 @@ const SERIES_DEFS = {
     { id: 'challenge_100', name: '挑战百关', description: '100 个挑战关获得星级', icon: '🏹', rarity: 'epic', metric: 'challengeCount', target: 100 },
     { id: 'challenge_150', name: '挑战百五', description: '150 个挑战关获得星级', icon: '🛡️', rarity: 'legendary', metric: 'challengeCount', target: 150 },
     { id: 'challenge_200', name: '挑战两百', description: '200 个挑战关获得星级', icon: '🏆', rarity: 'epic', metric: 'challengeCount', target: 200 },
-    { id: 'challenge_296', name: '挑战全通', description: '全部 296 个挑战关获得星级', icon: '👑', rarity: 'legendary', metric: 'challengeCount', target: 296 },
+    { id: 'challenge_296', name: '挑战全通', description: `全部 ${ATLAS_TOTAL} 个挑战关获得星级`, icon: '👑', rarity: 'legendary', metric: 'challengeCount', target: ATLAS_TOTAL },
     { id: 'challenge_star_10', name: '挑战探路', description: '挑战关累计获得 10 星', icon: '🧭', rarity: 'common', metric: 'challengeStarsSum', target: 10, reward: ZERO_REWARD },
     { id: 'challenge_star_50', name: '挑战星芒', description: '挑战关累计获得 50 星', icon: '🌟', rarity: 'rare', metric: 'challengeStarsSum', target: 50, reward: ZERO_REWARD },
     { id: 'challenge_star_150', name: '挑战百五星', description: '挑战关累计获得 150 星', icon: '🛡️', rarity: 'epic', metric: 'challengeStarsSum', target: 150, reward: ZERO_REWARD },
@@ -494,12 +494,12 @@ export function checkAchievements(currentAchievements = [], stats = {}) {
   // 兼容 game.vue 直接写入 achievements 的路径：每次判定都扫描一次未结算 id
   const gameStore = resolveGameStore()
   if (gameStore) {
-    // 老存档首次进入：本次已达成的新增成就全部补标进账本，不补发奖励
+    // 老存档首次进入：只把旧列表里已有的成就补标进账本，不补发奖励；
+    // 本次新达成的成就交给下面的 grantAchievementRewards 正常发放
     if (Number(gameStore.achievementRewardVersion) < 2) {
       const paid = new Set([
         ...(Array.isArray(gameStore.achievementRewardPaid) ? gameStore.achievementRewardPaid : []),
-        ...(Array.isArray(gameStore.achievements) ? gameStore.achievements : []),
-        ...newlyUnlocked.map(item => item.id)
+        ...(Array.isArray(gameStore.achievements) ? gameStore.achievements : [])
       ])
       gameStore.achievementRewardPaid = Array.from(paid)
       gameStore.achievementRewardVersion = 2

@@ -115,7 +115,20 @@ const toast = (title) => uni.showToast({ title, icon: 'none' })
 async function swCache() {
   if (typeof caches === 'undefined') return null
   const keys = (await caches.keys()).filter((k) => k.indexOf('shikong-yinji-') === 0)
-  return keys.length ? caches.open(keys[0]) : null
+  if (!keys.length) return null
+  // 多缓存并存（升级过渡/孤儿缓存）时，只认真正持有当前应用外壳的那个缓存，
+  // 不能拿 keys[0]，否则会读到旧缓存：状态显示错误、删除删不到该删的那份
+  for (const key of keys) {
+    try {
+      const cache = await caches.open(key)
+      if (await cache.match('./')) return cache
+    } catch (e) {
+      /* 单个缓存打不开就继续找 */
+    }
+  }
+  // 没有任何缓存带外壳（首次安装尚未落盘）：退回名字里构建号最大的一份
+  const sorted = keys.slice().sort()
+  return caches.open(sorted[sorted.length - 1])
 }
 
 async function isCachedUrl(url) {
@@ -226,6 +239,9 @@ async function save(row) {
     }
     for (const url of pending) {
       const res = await fetch(url, { cache: 'reload' })
+      // 404 = 清单是旧的（弱网回退到了上一版 manifest），对应哈希的分册已下线：
+      // 不再继续按旧哈希安装，明确报错并保留已有缓存
+      if (res && res.status === 404) throw { code: 'stale' }
       if (!res || !res.ok) throw { code: 'net' }
       // SW 接管时已经落盘；未接管（或配额失败）时由页面补写
       if (!(await isCachedUrl(url))) await cache.put(new Request(url), res.clone())
@@ -243,7 +259,11 @@ async function save(row) {
         /* 忽略 */
       }
     }
-    toast(e && e.code === 'quota' ? `空间不足，需要 ${row.sizeText}` : '保存失败，网络或存储异常')
+    if (e && e.code === 'stale') {
+      toast('题库已更新，请刷新页面后重试')
+    } else {
+      toast(e && e.code === 'quota' ? `空间不足，需要 ${row.sizeText}` : '保存失败，网络或存储异常')
+    }
   } finally {
     busy.value = { ...busy.value, [row.id]: '' }
   }
@@ -276,7 +296,7 @@ async function remove(row) {
 <style scoped>
 .page {
   min-height: 100vh;
-  padding: 24rpx;
+  padding: 24rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
   background: var(--c-page);
 }
 .sum {

@@ -3,9 +3,12 @@
  *
  * 计数口径：按「出现过使用的自然日」计数，不按时钟差值。
  *   - 首次打开那天算第 1 天；第 8 个使用日起锁
- *   - 只有比「已计数日」更晚的自然日才 +1
- *   - 时钟回拨：日期不晚于已计数日 → 不计数、不减少
- *   - 时钟前跳超过 366 天视为异常日期 → 不计数、不推进水位（改时间既不延长也不缩短）
+ *   - 只数与「已计数日（= 见过的最大日期）」不同的日子：
+ *       日期更晚 → 水位推进并 +1（隔了多久都只算 1 天，不会把老用户直接锁死）
+ *       日期更早（回拨 / 冻结在旧日期）→ 水位不后退，但这次照常 +1，防止靠停在旧日期白嫖
+ *   - 时钟回拨到已计数日之后不再重复计数；水位永远只向前
+ *   - 已知限制：把日期精确冻结在「已计数日」当天时，客户端无法分辨是同日重开还是时钟停住，
+ *     这条只能靠服务端时间兜底
  *
  * 解锁口径：只看「当前有没有有效登录会话」，不落任何「曾登录 / 永久解锁」标记。
  *   登录 → 放行；登出 → 立即回到门禁（若已过 7 天）。本机数据不因登出清空或归档。
@@ -18,7 +21,6 @@ import { getLocalDateKey } from './localDate'
 
 const TRIAL_KEY = 'ste_trial_v1'
 const TRIAL_DAYS = 7
-const MAX_JUMP_DAYS = 366
 
 export function trialDayKey(now = new Date()) {
   return getLocalDateKey(now)
@@ -63,15 +65,19 @@ function freshRecord(today) {
   return { v: 1, firstDay: today, countedDay: today, usedDays: 1 }
 }
 
-/** 记一次使用：首次打开建记录；新的自然日 +1；回拨与异常前跳都不动 */
+/** 记一次使用：首次打开建记录；新自然日 +1；回拨 / 停在旧日期也照常 +1；水位只向前 */
 export function touchTrial(now = new Date()) {
   const today = trialDayKey(now)
   const stored = readRecord()
   const rec = stored || freshRecord(today)
   if (stored) {
     const gap = dayNumber(today) - dayNumber(rec.countedDay)
-    if (gap > 0 && gap <= MAX_JUMP_DAYS) {
+    if (gap > 0) {
+      // 正常换天（含很久没来）：水位推进，只 +1，不再按天数差一刀切记满
       rec.countedDay = today
+      rec.usedDays += 1
+    } else if (gap < 0) {
+      // 回拨 / 冻结在旧日期：水位不后退，但这次使用照常计数，避免靠停在旧日期白嫖
       rec.usedDays += 1
     }
   }
@@ -102,8 +108,10 @@ export function isLearningLocked(now = new Date()) {
 /**
  * 唯一门禁入口：放行返回 true；被挡时弹登录门并返回 false。
  * 答题 / 闯关 / 冲刺 / 限时小卷的开始按钮都走这里。
+ * options.onBlocked：用户选择「稍后再看」后执行（地图页/答题页用来退回上一页），
+ * 选择「去登录」时不再回调，避免与 switchTab 抢导航。
  */
-export function requireLearningAccess(now = new Date()) {
+export function requireLearningAccess(now = new Date(), options = {}) {
   if (!isLearningLocked(now)) return true
   const info = getTrialInfo(now)
   uni.showModal({
@@ -112,7 +120,11 @@ export function requireLearningAccess(now = new Date()) {
     confirmText: '去登录',
     cancelText: '稍后再看',
     success: (res) => {
-      if (res.confirm) uni.switchTab({ url: '/pages/profile/profile' })
+      if (res && res.confirm) {
+        uni.switchTab({ url: '/pages/profile/profile' })
+        return
+      }
+      if (options && typeof options.onBlocked === 'function') options.onBlocked()
     }
   })
   return false

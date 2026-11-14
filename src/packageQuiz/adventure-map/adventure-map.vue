@@ -276,7 +276,8 @@ import {
 import { scheduleNextLevelPrefetch, getLoaderVolume, getConfigVolume, isMapVolume } from '../quizKit/quizPrefetch'
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
 import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
-import { buildBossLevelQuestions } from '../../utils/levelUtils'
+import { buildBossLevelQuestions, buildChapterTag } from '../../utils/levelUtils'
+import { requireLearningAccess } from '../../utils/trial'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
@@ -385,9 +386,9 @@ const placeholderChapters = computed(() => {
   const existing = new Set()
   filteredUnitGroups.value.forEach(unit => unit.chapters.forEach(tag => existing.add(tag)))
   const tags = []
-  const isSection = currentSubject.value === 'biology' || currentSubject.value === 'chemistry'
   for (let n = range[0]; n <= range[1]; n++) {
-    const tag = isSection ? `第${n}节` : `第${n}课`
+    // 与关卡/图鉴共用同一套 tag 构造：化学八上会返回「八上第17节」，不再拼「第17节」
+    const tag = buildChapterTag(n, currentSubject.value)
     if (!existing.has(tag)) tags.push(tag)
   }
   return tags
@@ -650,9 +651,19 @@ const startLevel = (level) => {
 
   // Boss 关优先抽本单元错题（最多 50%，3 星关不注入）；题量、判分口径不变
   const stars = store.levelProgress[level.id]?.stars || 0
-  const finalQuestions = level.levelNum === 3
+  let finalQuestions = level.levelNum === 3
     ? buildBossLevelQuestions(level.id, levelQuestions, questions.value, store.wrongQuestions, stars)
     : levelQuestions
+
+  // 续答优先用上次落盘的题序：错题池顺序会随本局答错变化，重算会让快照对不上、从第 1 题重来
+  const pending = store.levelSessions && store.levelSessions[level.id]
+  if (pending && Array.isArray(pending.questionIds) && pending.questionIds.length &&
+      Array.isArray(pending.answers) && pending.answers.length > 0) {
+    const byId = new Map(questions.value.map(q => [q.id, q]))
+    const restored = pending.questionIds.map(id => byId.get(id)).filter(Boolean)
+    // 题号能全部还原才复用旧题序；题库变化时退回重算，让 startLevel 正常开新局
+    if (restored.length === pending.questionIds.length) finalQuestions = restored
+  }
 
   store.startLevel(level.id, finalQuestions)
 
@@ -819,6 +830,16 @@ onLoad((options) => {
 
 onMounted(async () => {
   if (blockedBySubject.value) return
+  // 试用到期且未登录：刷新/深链进地图同样拦下，和首页入口保持同一口径
+  if (!requireLearningAccess(new Date(), {
+    onBlocked: () => {
+      uni.navigateBack({
+        fail: () => uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
+      })
+    }
+  })) {
+    return
+  }
   const options = pageOptions.value
 
   await preloadChapterConfig()

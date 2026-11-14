@@ -39,9 +39,11 @@ import {
   exchangeCollectibleWithExclusive as exchangeCollectibleWithExclusiveState,
   exchangeCollectibleWithGeneric as exchangeCollectibleWithGenericState,
   convertGenericToExclusive as convertGenericToExclusiveState,
-  unlockPassive
+  unlockPassive,
+  OUTING_COSTS
 } from '../utils/companion'
-import { resetCollectionIfNeeded } from '../utils/collectibles'
+import { personaOutingCoinPercent } from '../utils/companionPersona'
+import { resolveV166Reset, readLocalCollectionEpoch, writeLocalCollectionEpoch } from '../utils/collectibles'
 
 function generateUserId() {
   return 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9)
@@ -380,7 +382,7 @@ export const useUserStore = defineStore('user', {
       this.totalAnswered = toNum(this.totalAnswered) + 1
       if (isCorrect) this.totalCorrect = toNum(this.totalCorrect) + 1
 
-      // 学习日期与出游门槛共用同一个日期键，避免跨时区/调试偏移导致对不上
+      // 学习日期与出游门槛共用同一个日期键，避免跨时区/跨天导致对不上
       const today = dateKey || getLocalDateKey()
       if (this.lastStudyDate !== today) {
         this.studyDays = toNum(this.studyDays) + 1
@@ -449,7 +451,24 @@ export const useUserStore = defineStore('user', {
       const mood = this.companionMood
       const feedsToday = mood && mood.date === todayKey ? (mood.feeds || 0) : 0
       const expectedSlot = feedsToday + 1
-      return this._companionTx((payload) => feedCompanionState(payload, todayKey, expectedSlot))
+      return this._companionTx((payload) => {
+        const out = feedCompanionState(payload, todayKey, expectedSlot)
+        if (!out || !out.data || !out.result || !out.result.ok) return out
+        // Lv2 起心情回补 +5%，与 Lv4/Lv7 的衰减减免并列（按本轮回补量四舍五入）
+        const level = toNum(out.data.companionLevel, 1)
+        const gain = toNum(out.result.mood)
+        const bonus = level >= 2 && gain > 0 ? Math.round(gain * 0.05) : 0
+        if (bonus > 0) {
+          const current = out.data.companionMood || {}
+          const before = toNum(current.value)
+          const after = Math.min(100, before + bonus)
+          if (after > before) {
+            out.data.companionMood = { ...current, value: after }
+            out.result.moodBonus = after - before
+          }
+        }
+        return out
+      })
     },
 
     // 出游连点防抖：500ms 内只结算一次，连点不会把第二档付费价一起扣掉
@@ -461,7 +480,26 @@ export const useUserStore = defineStore('user', {
       lastCompanionOutingAt = now
       const exp = this.companionExpedition
       const used = exp && exp.date === todayKey ? (exp.freeUsed || 0) + (exp.paidUsed || 0) : 0
-      return this._companionTx((payload) => outingCompanionState(payload, todayKey, used + 1))
+      const slot = used + 1
+      // 侦察：出游消耗 -10%。先在同一事务里垫付折扣，余额校验按折后价生效
+      const percent = personaOutingCoinPercent(this.companionOutfits && this.companionOutfits.wearingCharacter)
+      const baseCost = toNum(OUTING_COSTS[slot - 1])
+      const discount = percent > 0 && baseCost > 0 ? Math.round(baseCost * percent / 100) : 0
+      return this._companionTx((payload) => {
+        if (discount > 0) payload.coins = toNum(payload.coins) + discount
+        const out = outingCompanionState(payload, todayKey, slot)
+        if (!out || !out.data) return out
+        if (out.result && out.result.ok) {
+          if (discount > 0) {
+            out.result.cost = Math.max(0, toNum(out.result.cost) - discount)
+            out.result.discount = discount
+          }
+        } else if (discount > 0) {
+          // 失败时撤掉垫付，避免凭空加币
+          out.data.coins = Math.max(0, toNum(out.data.coins) - discount)
+        }
+        return out
+      })
     },
 
     // 出游学科定向：只写 companionExpedition.targetGroup，空串表示不指定
@@ -490,15 +528,31 @@ export const useUserStore = defineStore('user', {
 
     // 1.6.6 一次性清零：只清 companionCollection 整层，其它字段原样保留。
     // 由 cloudSync 在恢复登录态后调用（未登录不调用），重复启动时代际已达标直接跳过。
-    resetCollectionForV166() {
+    // 本版写过（collectionGen ≥ 166）的收藏不清内容，只把代际推进到新一代，
+    // 这样登录并入时既保住本版新攒的件，又不会让清零前的云端旧档整层覆盖回来。
+    resetCollectionForV166(scope = '') {
+      let resetAt = 0
       const res = this._companionTx((payload) => {
         const u = normalizeCompanionFields(payload)
-        const next = resetCollectionIfNeeded(u.companionCollection)
-        if (!next) return { reason: 'nochange', result: { ok: true, cleared: false } }
-        u.companionCollection = next
-        return { data: u, result: { ok: true, cleared: true, resetAt: next.collectionResetAt } }
+        const r = resolveV166Reset(u.companionCollection, readLocalCollectionEpoch(scope))
+        if (!r) return { reason: 'nochange', result: { ok: true, cleared: false } }
+        u.companionCollection = r.collection
+        resetAt = r.collection.collectionResetAt
+        return {
+          data: u,
+          result: {
+            ok: true,
+            cleared: !!r.cleared,
+            stamped: !!r.stamped,
+            restored: !!r.restored,
+            resetAt: r.collection.collectionResetAt
+          }
+        }
       })
-      return (res && res.result) || { ok: false, reason: 'abort' }
+      // 仅在事务真的写盘成功后记本机代际，避免写盘被跳过却把「已清零」记死
+      const r = (res && res.result) || { ok: false, reason: 'abort' }
+      if (r.ok && resetAt > 0 && res && res.data) writeLocalCollectionEpoch(resetAt, scope)
+      return r
     },
 
     // 已购整套下架退款：4 套按原价一次性退回，账本去重，静默处理

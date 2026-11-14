@@ -20,10 +20,10 @@ import { itemById } from './partnerItems'
 import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
 import { getLocalDateKey } from './localDate'
 import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
-import { ATLAS_SUBJECTS, listCompletedCardGroups } from './knowledgeAtlas'
+import { ATLAS_SUBJECTS, ATLAS_TOTAL, listCompletedCardGroups } from './knowledgeAtlas'
 import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
 import { mergeRepeatCoinDaily } from './repeatCoinCap'
-import { normalizeCollection, mergeCollection } from './collectibles'
+import { normalizeCollection, mergeCollection, collectionResetAtOf } from './collectibles'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -92,7 +92,7 @@ export const DEFAULT_COMPANION = {
   },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
   // 旅途收藏：独立于知识卡，老存档缺省为空；owned 只认收集品 id
-  companionCollection: { owned: [], fragments: 0, weekly: { week: '', newCount: 0 }, pity: 0, epicPity: 0, collectionResetAt: 0 },
+  companionCollection: { owned: [], fragments: 0, weekly: { week: '', newCount: 0 }, pity: 0, epicPity: 0, collectionResetAt: 0, collectionGen: 0 },
   companionPassive: { unlocked: false, badgeId: 'combo_master', unlockedDate: '' },
   // 知识卡复习记录：{ [cardId]: { views, lastAt } }，只记阅读，掌握状态另行推导
   cardReview: {}
@@ -108,7 +108,8 @@ ATLAS_SUBJECTS.forEach((subject) => {
   })
 })
 
-const CARD_REVIEW_LIMIT = 296
+// 复习记录上限跟随图鉴总数，避免图鉴扩容后被写死的上限截掉记录
+const CARD_REVIEW_LIMIT = ATLAS_TOTAL
 
 // ==================== 基础工具 ====================
 
@@ -505,7 +506,7 @@ export function normalizeCompanionCollection(value) {
   return normalizeCollection(value)
 }
 
-// 知识卡复习记录：白名单过滤 + 夹紧 + 按最近阅读保留 296 条
+// 知识卡复习记录：白名单过滤 + 夹紧 + 按最近阅读保留 CARD_REVIEW_LIMIT（= 图鉴总数）条
 export function normalizeCardReview(value) {
   const src = toObject(value)
   const out = {}
@@ -593,9 +594,6 @@ function mergeDailyPlan(base, local, remote) {
 export function normalizeLayerPayload(layer, payload) {
   const data = toObject(payload)
   if (layer === 'game') {
-    // 调试开关既不属于正式存档，也不进云端 payload；对端带来时直接丢弃
-    delete data.isDebugMode
-    delete data.debugDateOffset
     data.sprintBest = normalizeSprintBest(data.sprintBest)
     data.sprintBestByVolume = normalizeSprintBestByVolume(data.sprintBestByVolume)
     data.sprintCoinDate = normalizeSprintCoinDate(data.sprintCoinDate)
@@ -1355,10 +1353,14 @@ export function mergeLayerPayload(layer, base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
+  // 收藏代际不同（一端已 1.6.6 清零）时，禁止任何一端整层取用：
+  // 否则「local===base 直接取云端」会把云端旧代际的收藏写回，等于白清。
+  const epochDiff = layer === 'user'
+    && collectionResetAtOf(l.companionCollection) !== collectionResetAtOf(r.companionCollection)
   let out
   if (!merger) out = pickChanged(b, l, r)
-  else if (deepEqual(r, b) && !(layer === 'user' && collectionFragmentsDropped(l, r))) out = normalizeLayerPayload(layer, l)
-  else if (deepEqual(l, b) && !(layer === 'user' && collectionFragmentsDropped(r, l))) out = normalizeLayerPayload(layer, r)
+  else if (!epochDiff && deepEqual(r, b) && !(layer === 'user' && collectionFragmentsDropped(l, r))) out = normalizeLayerPayload(layer, l)
+  else if (!epochDiff && deepEqual(l, b) && !(layer === 'user' && collectionFragmentsDropped(r, l))) out = normalizeLayerPayload(layer, r)
   else out = normalizeLayerPayload(layer, merger(b, l, r))
   // 单端未改时也会走「直接取另一端」，未来日期必须在这里再压一次
   if (layer === 'user' && out && out.lastStudyDate) {

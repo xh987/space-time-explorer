@@ -323,7 +323,7 @@ import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, getVolumeLoadError, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getLoaderVolume, getConfigVolume } from '../quizKit/quizPrefetch'
-import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, DAILY_QUIZ_MIX, getQuestionSubjectById } from '../../utils/dailyQuiz'
+import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, savePendingDailySettlement, DAILY_QUIZ_MIX, getQuestionSubjectById } from '../../utils/dailyQuiz'
 import { getDueReviewItems, getStubbornReviewItems, REVIEW_SESSION_LIMIT, RETRY_SIZE, RETRY_MIN_SIZE, RETRY_SECONDS, RETRY_SESSION_KEY } from '../../utils/reviewQueue'
 import { buildReviewPlans } from '../../utils/reviewVariant'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
@@ -348,6 +348,8 @@ import {
 import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
 import { calcMidwayReward, isReplayLevelRun } from '../../utils/levelReward'
 import { buildExpRunKey, noteRunStart, runAttempts, expRateForAttempts } from '../../utils/expReward'
+import { claimGrant } from '../../utils/grantLedger'
+import { requireLearningAccess } from '../../utils/trial'
 import { buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion } from '../../utils/cardContent'
@@ -383,6 +385,8 @@ const hasNavigatedToResult = ref(false)
 const resumeAnsweredBase = ref(0)
 // 随机/错题重练没有续答快照：给本局一个稳定发奖账本键，同一局反复退出只发差额
 const midwayRunKey = ref('')
+// 每日一题题集所属日期：跨 0 点完成/中途退出都按题集日期记账，避免连签与账本串天
+const dailySetDate = ref('')
 // 配图加载失败时切换为占位，不再展示破图
 const imageLoadFailed = ref(false)
 const isCorrect = ref(false)
@@ -396,6 +400,8 @@ const timerInterval = ref(null)
 // 速通倒计时是否因切后台而暂停：暂停期间不回前台不扣时间
 const timerPaused = ref(false)
 const gameMode = ref('random')
+// 试用到期拦截范围：闯关与新开对局；review/wrong/retry/random 属于已有进步的入口，保留练习
+const TRIAL_GATED_MODES = ['level', 'speed', 'challenge', 'daily', 'exam']
 // 小卷与错题重练卷共用「无反馈 + 绝对计时 + 可续做」这套作答壳
 const examStyle = computed(() => gameMode.value === 'exam' || gameMode.value === 'retry')
 // 伙伴坞：考试/重练/限时/闯关都不显示，避免挡计时与选项
@@ -718,6 +724,18 @@ const selectOption = (index) => {
   checkAnswer()
 }
 
+// 每日一题答完最后一题立即落盘：连签与待结算奖励不依赖进入结果页
+async function persistDailyCompletion() {
+  if (gameMode.value !== 'daily') return
+  const total = questions.value.length
+  if (!total || answeredTotal() < total) return
+  const setDate = dailySetDate.value || store.getTodayStr()
+  const correct = Math.max(0, Math.min(Number(store.correctCount) || 0, total))
+  const state = completeDailyQuiz(setDate, userStore.userId, total, correct)
+  savePendingDailySettlement({ date: setDate, total, correct, userId: userStore.userId })
+  await grantDailyStreakRewards(state && state.streakDays)
+}
+
 const checkAnswer = () => {
   const question = currentQuestion.value
   let userAns = null
@@ -758,6 +776,7 @@ const checkAnswer = () => {
     // 每日一题走主循环同一套答题函数：写入答题历史/统计/错题本，结算页才能正常发奖
     store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
     saveDailyProgress(store.getTodayStr(), userStore.userId, currentIndex.value + 1, store.correctCount)
+    persistDailyCompletion().catch(() => {})
   } else if (gameMode.value === 'challenge') {
     // 挑战关独立口径：不进错题本、不计入用户累计答题统计
     store.recordChallengeAnswer(isCorrect.value, timeSpent, question, userAns)
@@ -825,6 +844,7 @@ const checkFillAnswer = () => {
     // 每日一题走主循环同一套答题函数：写入答题历史/统计/错题本，结算页才能正常发奖
     store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
     saveDailyProgress(store.getTodayStr(), userStore.userId, currentIndex.value + 1, store.correctCount)
+    persistDailyCompletion().catch(() => {})
   } else if (gameMode.value === 'challenge') {
     // 挑战关独立口径：不进错题本、不计入用户累计答题统计
     store.recordChallengeAnswer(isCorrect.value, timeSpent, question, userAns)
@@ -1070,15 +1090,20 @@ function getDailyStreakCoins(streakDays) {
   return 0
 }
 
-function grantDailyStreakRewards(streakDays) {
+async function grantDailyStreakRewards(streakDays) {
   const coins = getDailyStreakCoins(streakDays)
-  if (coins > 0) userStore.addCoins(coins)
+  const rewardDate = dailySetDate.value || store.getTodayStr()
+  let granted = 0
+  if (coins > 0 && await claimGrant(`dailystreak:${rewardDate}`)) {
+    userStore.addCoins(coins)
+    granted = coins
+  }
   const achievementId = DAILY_STREAK_ACHIEVEMENTS[streakDays]
   if (achievementId && !store.achievements.includes(achievementId)) {
     store.achievements.push(achievementId)
     store.saveToStorage()
   }
-  return coins > 0 ? '+' + coins + ' 金币' : ''
+  return granted > 0 ? '+' + granted + ' 金币' : ''
 }
 
 // 章节三关首次全通：只发章节印，金币口径由 contentCoinPolicy 统一为 0
@@ -1123,7 +1148,7 @@ const closeReviewSummary = () => {
   uni.navigateBack({ fail: () => uni.redirectTo({ url: '/pages/index/index' }) })
 }
 
-const nextQuestion = () => {
+const nextQuestion = async () => {
   // 连点保护：结算跳转前同样生效，避免重复计星/重复跳页
   if (actionInFlight.value) return
   actionInFlight.value = true
@@ -1146,14 +1171,16 @@ const nextQuestion = () => {
         timerInterval.value = null
       }
       const dailyTotal = questions.value.length
-      const dailyState = completeDailyQuiz(store.getTodayStr(), userStore.userId, dailyTotal, store.correctCount)
-      grantDailyStreakRewards(dailyState.streakDays)
+      const completedDaily = completeDailyQuiz(dailySetDate.value || store.getTodayStr(), userStore.userId, dailyTotal, store.correctCount)
+      await grantDailyStreakRewards(completedDaily.streakDays)
       const dailyParams = []
       dailyParams.push('mode=daily')
       dailyParams.push('correct=' + store.correctCount)
       dailyParams.push('total=' + dailyTotal)
       dailyParams.push('answered=' + answeredTotal())
       dailyParams.push('score=' + store.score)
+      // 把题集日期带到结算页：跨 0 点完成时按题集日期取中途账本，不按当天
+      dailyParams.push('dset=' + encodeURIComponent(dailySetDate.value || store.getTodayStr()))
       hasNavigatedToResult.value = true
       uni.redirectTo({
         url: '/packageQuiz/result/result?' + dailyParams.join('&'),
@@ -1177,7 +1204,9 @@ const nextQuestion = () => {
       levelResultStars = stars
       const chapterIds = getChapterLevelIds(levelId.value)
       const chapterWasCleared = isChapterClearedByStars(chapterIds)
-      store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score, store.correctCount, store.maxCombo)
+      store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score, store.correctCount, store.maxCombo, gameMode.value === 'speed' ? 'speed' : 'level')
+      // 本局已结算：清掉本机剩余秒数，下一局从整段开始
+      if (gameMode.value === 'speed') store.clearSpeedRemainingLocal(levelId.value + '-speed')
       if (!chapterWasCleared && isChapterClearedByStars(chapterIds)) {
         const gotSeal = grantCollectible(userStore, 'seal-chapter')
         uni.showToast({
@@ -1294,7 +1323,7 @@ const settleMidwayReward = () => {
   const runKey = (mode === 'level' || mode === 'speed')
     ? (store.currentLevelId || levelId.value || '')
     : (mode === 'daily' ? 'daily' : midwayRunKey.value)
-  const dateKey = mode === 'daily' ? store.getTodayStr() : ''
+  const dateKey = mode === 'daily' ? (dailySetDate.value || store.getTodayStr()) : ''
   store.settleMidwayRun(rewardMode, answeredTotal(), store.correctCount, runKey, dateKey, currentRunExpRate(), isRepeatExpRun())
   // 随机/错题重练没有结算页补差，发完即清账本，避免 levelSessions 长期堆积
   if (mode === 'wrong' || mode === 'random') store.takeMidwayReward(runKey)
@@ -1445,7 +1474,9 @@ const finishSpeedByTimeout = () => {
     const total = questions.value.length
     const stars = resolveLevelStars(total)
     // 中途超时也要带正确数/连击，否则 completeLevel 内 Math.max(0, undefined) 会把进度写成 NaN
-    store.completeLevel(levelId.value, stars, store.score, store.correctCount, store.maxCombo)
+    store.completeLevel(levelId.value, stars, store.score, store.correctCount, store.maxCombo, 'speed')
+    // 本局已结算：清掉本机剩余秒数，下一局从整段开始
+    store.clearSpeedRemainingLocal(levelId.value + '-speed')
   }
   const params = ['mode=speed']
   if (levelId.value) params.push('levelId=' + levelId.value)
@@ -1461,12 +1492,66 @@ const finishSpeedByTimeout = () => {
   uni.redirectTo({ url: '/packageQuiz/result/result?' + params.join('&') })
 }
 
+// 速通快照复原：刷新/重开后按落盘题号还原同一组题，剩余秒数读本机独立键
+// 返回 'restored' 成功；'unavailable' 题库暂时取不到（保留快照，可重试）；'failed' 快照与题库对不上（按放弃处理）
+const restoreSpeedRun = async () => {
+  const speedKey = levelId.value + '-speed'
+  const session = store.levelSessions && store.levelSessions[speedKey]
+  if (!session || !Array.isArray(session.questionIds) || session.questionIds.length === 0) return 'failed'
+  const parsed = levelId.value ? parseLevelId(levelId.value) : null
+  const loadSubject = parsed ? parsed.subjectId : subject.value
+  const loadVolumeKey = parsed
+    ? (getChapterVolume(parsed.subjectId, parsed.chapter) || volume.value)
+    : volume.value
+  const loaderVolume = getLoaderVolume(loadSubject, loadVolumeKey)
+  const loaded = loaderVolume
+    ? await loadQuestionsByVolume(loadSubject, loaderVolume, { silent: true })
+    : []
+  // 网络/缓存暂时取不到：不清快照，交给页面给重试入口
+  if (!loaded || loaded.length === 0) {
+    return getVolumeLoadError(loadSubject, loaderVolume) ? 'unavailable' : 'failed'
+  }
+  const byId = new Map(loaded.map(q => [q.id, q]))
+  const restored = session.questionIds.map(id => byId.get(id)).filter(Boolean)
+  // 题号对不上（换册/换题）就不再复原，避免拿别的题继续给本关计星
+  if (restored.length !== session.questionIds.length) return 'failed'
+  store.startLevel(speedKey, restored)
+  questions.value = [...restored]
+  currentIndex.value = Math.min(store.currentQuestionIndex, restored.length - 1)
+  combo.value = store.combo
+  return 'restored'
+}
+
+// 快照不可复原：作废本局并退回，按放弃处理（不结算、不计星）
+const abandonSpeedRun = () => {
+  const speedKey = levelId.value + '-speed'
+  // 上一局中途退出已发的奖励账本一并清掉，否则下次通关结算会把它当成本局已付倒扣
+  store.takeMidwayReward([speedKey])
+  store.clearSpeedRemainingLocal(speedKey)
+  store.clearLevelSession(speedKey)
+  store.resetGame()
+  loading.value = false
+  uni.showToast({ title: '速通中断，请从地图重新开始', icon: 'none' })
+  setTimeout(() => {
+    uni.navigateBack({ fail: () => uni.reLaunch({ url: '/pages/index/index' }) })
+  }, 900)
+}
+
+// 每秒写一次本机独立键（不落存档、不进云同步），刷新后由它恢复剩余秒数
+const persistSpeedRemaining = () => {
+  if (gameMode.value !== 'speed') return
+  const key = store.currentLevelId
+  if (!key) return
+  store.saveSpeedRemainingLocal(key, timeRemaining.value)
+}
+
 const startSpeedCountdown = () => {
   if (gameMode.value !== 'speed' || timeLimit.value <= 0) return
   if (timerInterval.value) clearInterval(timerInterval.value)
   timerPaused.value = false
   timerInterval.value = setInterval(() => {
     timeRemaining.value--
+    persistSpeedRemaining()
     if (timeRemaining.value <= 0) {
       clearInterval(timerInterval.value)
       timerInterval.value = null
@@ -1517,8 +1602,9 @@ const persistModeSession = () => {
   if ((gameMode.value === 'speed' || gameMode.value === 'challenge') && store.currentLevelId) {
     if (store.answers.length >= questions.value.length) return
     store.currentQuestionIndex = currentIndex.value
-    if (gameMode.value === 'speed' && store.levelSessions[store.currentLevelId]) {
-      store.levelSessions[store.currentLevelId].speedRemaining = timeRemaining.value
+    // 剩余秒数只写本机独立键，不写回 levelSessions（该层会参与云同步）
+    if (gameMode.value === 'speed') {
+      store.saveSpeedRemainingLocal(store.currentLevelId, timeRemaining.value)
     }
     store.saveLevelSession()
   }
@@ -1616,6 +1702,15 @@ onMounted(async () => {
   if (blockedBySubject.value) return
   const options = pageOptions.value
   const mode = gameMode.value
+  // 试用门禁只拦「闯关 + 新开对局」；错题复习/错题重练/重练卷/随机练习属于已有进步的入口，到期也放行
+  if (TRIAL_GATED_MODES.includes(mode) && !requireLearningAccess(new Date(), {
+    onBlocked: () => {
+      uni.navigateBack({ fail: () => uni.reLaunch({ url: '/pages/index/index' }) })
+    }
+  })) {
+    loading.value = false
+    return
+  }
   const ch = chapter.value
   // 难度与自适应当前未启用：没有任何页面入口会传入 difficulty 或 adaptive 参数
   const difficulty = options.difficulty ? parseInt(options.difficulty) : null
@@ -1857,6 +1952,8 @@ onMounted(async () => {
       })
   } else if (mode === 'daily') {
     const today = store.getTodayStr()
+    // 题集日期固定成本次进入的日期；跨 0 点后仍按它记连签与中途账本
+    dailySetDate.value = today
     const dailyState = getDailyQuizState(today)
     if (dailyState.completed) {
       loading.value = false
@@ -1923,9 +2020,17 @@ onMounted(async () => {
         const loaded = loaderVolume
           ? await loadQuestionsByVolume(parsedForLoad.subjectId, loaderVolume, { silent: true })
           : []
-        const fallbackQuestions = loaded && loaded.length
+        const baseQuestions = loaded && loaded.length
           ? getLevelQuestions(levelId.value, loaded)
           : []
+        // Boss 关快照含错题注入：优先按快照题号复原，避免错题池变化导致续答快照对不上
+        let fallbackQuestions = baseQuestions
+        const pendingLevel = store.levelSessions && store.levelSessions[levelId.value]
+        if (baseQuestions.length && pendingLevel && Array.isArray(pendingLevel.questionIds) && pendingLevel.questionIds.length) {
+          const byId = new Map(loaded.map(q => [q.id, q]))
+          const restored = pendingLevel.questionIds.map(id => byId.get(id)).filter(Boolean)
+          if (restored.length === pendingLevel.questionIds.length) fallbackQuestions = restored
+        }
         if (fallbackQuestions.length > 0) {
           store.startLevel(levelId.value, fallbackQuestions)
         }
@@ -1968,10 +2073,27 @@ onMounted(async () => {
     loading.value = false
   } else {
     // 限时挑战从冒险地图进入时，本关题目已由 startLevel 写入 store，直接复用，避免跨学科串题
-    const useLevelSource = mode === 'speed' &&
+    let useLevelSource = mode === 'speed' &&
       Array.isArray(store.questions) &&
       store.questions.length > 0 &&
       String(store.currentLevelId || '').endsWith('-speed')
+
+    // 刷新/杀进程重进：只信任已落盘的速通快照，按题号复原同一组题；复原不了按放弃处理
+    if (mode === 'speed' && !useLevelSource) {
+      const speedRestore = await restoreSpeedRun()
+      if (speedRestore === 'unavailable') {
+        // 题库暂时取不到：保留快照供重试，本次不计星也不结算
+        emptyKind.value = describeEmptyKind(subject.value, getLoaderVolume(subject.value, volume.value))
+        uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
+        loading.value = false
+        return
+      }
+      if (speedRestore !== 'restored') {
+        abandonSpeedRun()
+        return
+      }
+      useLevelSource = true
+    }
 
     const questionSource = useLevelSource
       ? Promise.resolve(store.questions)
@@ -2019,9 +2141,16 @@ onMounted(async () => {
       // 限时模式
       if (mode === 'speed' && options.timeLimit) {
         timeLimit.value = parseInt(options.timeLimit)
-        // 续答沿用上次剩余秒数，避免中途退出后计时重置
-        const savedRemain = Number((store.levelSessions[store.currentLevelId] || {}).speedRemaining)
-        timeRemaining.value = savedRemain > 0 ? Math.min(savedRemain, timeLimit.value) : timeLimit.value
+        // 续答沿用上次剩余秒数：只读本机独立键；没有可用记录就按整段开始
+        const hasSession = !!(store.levelSessions && store.levelSessions[store.currentLevelId])
+        const savedRemain = hasSession ? store.readSpeedRemainingLocal(store.currentLevelId) : null
+        if (!hasSession) {
+          // 全新一局：清掉同关卡残留的旧秒数，避免带着上一局的时间开跑
+          store.clearSpeedRemainingLocal(store.currentLevelId)
+        }
+        timeRemaining.value = savedRemain === null || savedRemain === undefined
+          ? timeLimit.value
+          : Math.min(savedRemain, timeLimit.value)
         startSpeedCountdown()
       }
     }).catch(err => {

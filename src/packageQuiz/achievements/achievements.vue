@@ -419,7 +419,7 @@ const emptyCopy = computed(() => {
 .page {
   min-height: 100vh;
   background: $c-bg;
-  padding-bottom: 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
 }
 
 .hero {

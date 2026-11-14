@@ -4,7 +4,7 @@
  */
 
 import { chapterNames, unitGroups, getVolumeConfig, getChapterNames, parseLevelId } from './questionConfig'
-import { buildLevelId, buildChapterTag } from './levelUtils'
+import { buildLevelId, buildChapterTag, getChapterNumber } from './levelUtils'
 import { isSubjectVisible } from './subjectVisibility'
 import { getLearnedChapterKeys } from './learnedScope'
 
@@ -22,7 +22,8 @@ function getChapterStats(answers) {
     // 优先从 question.tags 提取章节标签，回退到 chapter 字段
     let chapterTag
     if (record.question?.tags) {
-      chapterTag = record.question.tags.find(t => t.startsWith('第') && (t.includes('课') || t.includes('节')))
+      // 统一走 levelUtils 的章节号解析：兼容化学带册前缀的「八上第17节」
+      chapterTag = record.question.tags.find(t => getChapterNumber(t) > 0)
     } else if (record.chapter) {
       chapterTag = record.chapter
     }
@@ -79,8 +80,8 @@ export function analyzeWeakPoints(wrongQuestions = []) {
     if (!q.tags) return
 
     q.tags.forEach(tag => {
-      // 跳过章节标签
-      if (tag.startsWith('第') && (tag.includes('课') || tag.includes('节'))) return
+      // 跳过章节标签：与 getChapterStats 共用同一解析，兼容「八上第17节」
+      if (getChapterNumber(tag) > 0) return
 
       if (!pointStats[tag]) {
         pointStats[tag] = { tag, count: 0 }

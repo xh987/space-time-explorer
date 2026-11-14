@@ -67,7 +67,7 @@ import {
   normalizeLastVolume
 } from './layerMerge'
 import { normalizeSprintBest } from './sprintQuiz'
-import { protectCollectionSnapshot } from './collectibles'
+import { protectCollectionSnapshot, collectionResetAtOf } from './collectibles'
 import { getLocalDateKey } from './dailyQuiz'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
@@ -1028,6 +1028,10 @@ export async function initCloudSync() {
   if (initialized) return
   initialized = true
 
+  // 冷启动重置连续失败计数：上一轮达到上限的层在本次启动重新获得重试机会
+  syncState.attempts = {}
+  persistSyncState()
+
   // 先做本地补字段（未登录也可用，0 云请求）
   migrateLocalExtras()
   if (!ensureCloud()) return
@@ -1065,8 +1069,9 @@ export async function initCloudSync() {
 function applyV166CollectionReset() {
   if (!isLoggedIn()) return
   try {
-    const r = useUserStore().resetCollectionForV166()
-    if (r && r.cleared) emitStateChange()
+    const acc = (getSession() || {}).account || ''
+    const r = useUserStore().resetCollectionForV166(acc)
+    if (r && (r.cleared || r.stamped)) emitStateChange()
   } catch (e) {
     console.warn('[CloudSync] 1.6.6 收藏清零失败', e)
   }
@@ -1459,13 +1464,22 @@ function clearPending(layer, persistOnly) {
 
 async function adoptCloudLayer(s, entry, cloud) {
   const local = composeLocalPayload(entry)
+  let payload = cloud.data
+  let needPush = false
+  // 代际判废：云端还停在清零前的旧代际时，不得整层覆盖本地新一代收藏。
+  // 否则「本地无改动 → 直接采信云端」这条快路径会把清零后的旧收藏写回来。
+  if (entry.layer === 'user' && collectionResetAtOf(cloud.data) < collectionResetAtOf(local.data)) {
+    const meta = readLayerMeta(s.account, entry.layer)
+    payload = mergeLayerPayload(entry.layer, meta.base || {}, local.data, cloud.data)
+    needPush = true
+  }
   backupLocalLayer(entry.key, local.data)
-  applyRemoteLayer(entry, cloud.data)
+  applyRemoteLayer(entry, payload)
   writeLayerMeta(s.account, entry.layer, {
     rev: Math.max(cloud.rev, 1),
-    base: cloud.data,
+    base: payload,
     updatedAtByServer: cloud.updatedAtByServer,
-    hash: contentHash(cloud.data)
+    hash: contentHash(payload)
   })
   syncState.lastSyncAt[entry.layer] = Date.now()
   syncState.pending = syncState.pending.filter((l) => l !== entry.layer)
@@ -1474,6 +1488,8 @@ async function adoptCloudLayer(s, entry, cloud) {
   // 拉取后立刻刷新内存 store：否则后续任何一次 store 保存都会用旧内存内容覆盖刚落地的新数据
   reloadLocalStores()
   emitStateChange()
+  // 云端仍是旧代际：合并结果（新一代）要尽快推回去，把云端也换代
+  if (needPush) markPending(entry.layer)
 }
 
 async function syncLayer(layer, options = {}) {
@@ -1602,18 +1618,14 @@ async function pushPending() {
     for (const layer of layers) {
       if (!isLoggedIn() || isOffline()) break
       if (!syncState.pending.includes(layer)) continue
+      // 连续失败达到上限：保留 pending 不回退，等下一次冷启动或联网恢复再试
+      if ((syncState.attempts[layer] || 0) >= MAX_PUSH_RETRIES) continue
       attempted++
       const ok = await pushLayer(layer)
       if (ok) {
         delete syncState.attempts[layer]
       } else {
-        const n = (syncState.attempts[layer] || 0) + 1
-        syncState.attempts[layer] = n
-        if (n >= MAX_PUSH_RETRIES) {
-          // 连续失败 5 次后放弃本轮补推，避免无限重试；本地数据不受影响，下次变更会重新入队
-          syncState.pending = syncState.pending.filter((l) => l !== layer)
-          delete syncState.attempts[layer]
-        }
+        syncState.attempts[layer] = (syncState.attempts[layer] || 0) + 1
       }
     }
   } finally {
@@ -1639,9 +1651,12 @@ function bindLifecycle() {
   })
   // pagehide 覆盖关闭标签页/切后台；Safari 优先用 pagehide 而非 unload
   window.addEventListener('pagehide', () => { flushPending() })
-  // 断网恢复：按队列顺序补推（最多重试 5 次）
+  // 断网恢复：清空连续失败计数后按队列顺序补推，pending 不因失败被丢弃
   window.addEventListener('online', () => {
-    if (isLoggedIn()) flushPending()
+    if (!isLoggedIn()) return
+    syncState.attempts = {}
+    persistSyncState()
+    flushPending()
   })
 }
 
@@ -1878,14 +1893,26 @@ export async function signIn(account, password, options = {}) {
   const target = r.session.account
   // 本机首次登录该账号 → 云端优先，避免新设备上的空白初始数据覆盖云端进度
   const firstBind = readBoundAccount() !== target
+  const scan = scanLocalLayers(target)
+  let mergeLayers = null
 
   // 首绑且云端已有数据：整层覆盖本机前必须先确认；取消则退出会话，不写云、不动本地
   if (firstBind) {
     let states = {}
+    let inspectFailed = false
     try {
       states = await inspectCloudLayers(LAYERS.map((item) => item.layer))
     } catch (e) {
       states = {}
+      inspectFailed = true
+    }
+    // 探测失败 = 无法判断云端是否已有数据。此时若本机还有匿名进度，
+    // 不允许按「云端优先」整层覆盖，直接中止本次登录，等下次能探测时再问一遍。
+    if (inspectFailed && scan.anonymous.length) {
+      signOutAccount()
+      lastError = '网络异常，未能确认云端进度，请稍后重试'
+      emitStateChange()
+      return { success: false, error: lastError }
     }
     const overwriteLayers = LAYERS
       .map((item) => item.layer)
@@ -1908,12 +1935,15 @@ export async function signIn(account, password, options = {}) {
     }
   }
 
-  const scan = scanLocalLayers(target)
-  let mergeLayers = null
-
   // 匿名进度 → 首次登录且云端对应层为空：必须让用户明确选择，不能静默推送
   if (firstBind && scan.anonymous.length) {
-    const cloudStates = await inspectCloudLayers(scan.anonymous)
+    let cloudStates = {}
+    try {
+      cloudStates = await inspectCloudLayers(scan.anonymous)
+    } catch (e) {
+      // 探测失败：不允许按「空层」处理，跳过并入询问，保持云端原样
+      cloudStates = {}
+    }
     // 只有明确「不存在」或「空」的层才允许并入；查询失败(unknown)时保持原样，避免覆盖云端
     const emptyLayers = scan.anonymous.filter(
       (layer) => cloudStates[layer] === 'missing' || cloudStates[layer] === 'empty'
@@ -1944,6 +1974,9 @@ export async function signIn(account, password, options = {}) {
   } catch (e) { /* store 未就绪时忽略 */ }
 
   emitStateChange()
+  // 清零必须在合并之前跑：先换代（旧档整层清空 / 本版新攒只推进代际），
+  // 再走 syncAllLayers，旧代际的云端收藏在合并阶段就会被判废，不会被并进本机。
+  applyV166CollectionReset()
   await syncAllLayers({
     preferCloud: firstBind,
     // 首绑且云端无该层时，只有「本账号自己的层」或用户选择并入的层才允许上传
@@ -1953,7 +1986,7 @@ export async function signIn(account, password, options = {}) {
   })
   writeBoundAccount(target)
   reloadLocalStores()
-  // 登录成功后同样做一次清零（幂等）：换号/新绑定的账号也要清掉旧收藏代际
+  // 同步过程中若本机又写入了收藏（例如登录后立刻出游），这里再补一次换代（幂等）
   applyV166CollectionReset()
   emitStateChange()
   return { success: true, mergedLayers: mergeLayers ? Array.from(mergeLayers) : [] }

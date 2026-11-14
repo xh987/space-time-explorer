@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-14T07:24:30.864Z",
+  "generatedAt": "2026-11-14T11:43:19.309Z",
   "books": {
     "history-grade7-complete": {
       "f": "history-grade7-complete.d9b27e6bbd.json",
@@ -200,13 +200,13 @@
       "ib": 90
     },
     "chemistry-grade8-upper": {
-      "f": "chemistry-grade8-upper.b77c78dc0a.json",
-      "h": "b77c78dc0a",
-      "b": 78609,
-      "gz": 18587,
-      "br": 15870,
-      "i": "chemistry-grade8-upper.a6b4cd9500.index.json",
-      "ib": 68
+      "f": "chemistry-grade8-upper.ce8fcef600.json",
+      "h": "ce8fcef600",
+      "b": 78639,
+      "gz": 18608,
+      "br": 15889,
+      "i": "chemistry-grade8-upper.f567da6e43.index.json",
+      "ib": 92
     },
     "chemistry-grade8-lower": {
       "f": "chemistry-grade8-lower.4be2f27e34.json",

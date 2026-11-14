@@ -12,6 +12,7 @@ import {
   COLLECT_WEEKLY_LIMIT,
   COLLECT_PITY_LIMIT,
   COLLECT_EPIC_PITY_LIMIT,
+  COLLECTION_GEN_V166,
   normalizeCollection,
   normalizeTargetSubject,
   collectibleById,
@@ -19,6 +20,7 @@ import {
   fragmentsFromDup,
   pickExclusiveTarget,
   addExclusive,
+  refundExclusiveOnOwned,
   genericExchangeCostOf,
   genericRate,
   rollCollectible,
@@ -82,7 +84,7 @@ export function outingMaxFor() {
 // 480/520 为售价，+5% 金币被动与行为加成见 companionPersona
 export const COMPANION_CHARACTERS = [
   { id: 'char-sage', name: '学者', short: '学者', price: 480, image: 'guide-sage', coinBonus: 0.05, tagline: '治学 · 稳', bonusLabel: '金币 +5% · 伙伴经验 +10%' },
-  { id: 'char-scout', name: '侦察', short: '侦察', price: 520, image: 'guide-scout', coinBonus: 0.05, tagline: '探索 · 冲', bonusLabel: '金币 +5% · 出游金币 +10%' }
+  { id: 'char-scout', name: '侦察', short: '侦察', price: 520, image: 'guide-scout', coinBonus: 0.05, tagline: '探索 · 冲', bonusLabel: '金币 +5% · 出游消耗 -10%' }
 ]
 
 function pad2(n) {
@@ -313,7 +315,7 @@ export function getGroupCards(groupKey) {
 }
 
 /**
- * 知识卡分组：按「学科:册」覆盖全部章节组，共 25 组 / 296 张。
+ * 知识卡分组：按「学科:册」覆盖全部章节组，张数跟随图鉴实际课次（ATLAS_TOTAL）。
  * 与集卡组（CARD_PACK_GROUPS）分开，集卡组只发固定赠品。
  */
 let PACK_GROUPS_CACHE = null
@@ -599,6 +601,8 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   else u.companionExpedition.paidUsed += 1
 
   const collection = normalizeCollection(u.companionCollection)
+  // 本版写过即打来源标记：登录并入时据此区分「升级前旧档」与「本版新攒」
+  collection.collectionGen = COLLECTION_GEN_V166
   // 周键：正常跨周清零；日期回拨按当周额度已用处理，不额外放新件
   const week = getLocalWeekKey(todayKey)
   if (collection.weekly.week !== week) {
@@ -630,18 +634,15 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   let exclusiveGained = 0
   let exclusiveTarget = null
   let exclusiveProgress = 0
+  let exclusiveRefund = 0
   let moodGain = 0
   let expGain = 5
 
   if (collectible) {
     isNew = true
     collection.owned = collection.owned.concat(collectible.id).sort()
-    // 直接抽到已攒过专属的件：专属进度作废，不能留在存档里
-    if (collection.exclusive[collectible.id]) {
-      const next = { ...collection.exclusive }
-      delete next[collectible.id]
-      collection.exclusive = next
-    }
+    // 直接抽到已攒过专属的件：专属进度按 3:1 折回通用残片，不能凭空作废
+    exclusiveRefund = refundExclusiveOnOwned(collection, collectible.id)
     collection.weekly.newCount = collection.weekly.newCount + 1
     moodGain = 10
     expGain = 5 + 8
@@ -655,7 +656,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       fragmentsGained = fragmentsFromDup(dup.rarity)
       collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
     } else {
-      // 重复件抽取落空时也至少给 1 片通用残片，避免空手而归
+      // 空图鉴（没有任何可重复件）时兜底：至少给 1 片通用残片，避免整次出游只剩不可见的专属进度
       fragmentsGained = fragmentsFromDup('common')
       collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
     }
@@ -708,6 +709,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
       fragmentsGained,
       fragments: collection.fragments,
       exclusiveGained,
+      exclusiveRefund,
       exclusiveTarget,
       exclusiveProgress,
       exclusiveCost: exclusiveTarget ? exchangeCostOf(exclusiveTarget.rarity) : 0,
@@ -912,14 +914,17 @@ export function setExpeditionTarget(user, subjectId) {
   return { data: u, result: { ok: true, targetGroup: key } }
 }
 
-// 兑换/买到整件：写入 owned、清掉该件专属残片、推进周计数
-function pushNewOwned(collection, item, week) {
+// 兑换/买到整件：写入 owned、把该件专属残片按 3:1 折回通用、推进周计数
+// refund=false 用于「专属残片本身就是这次支付」的场景，不能把支付额退回来
+function pushNewOwned(collection, item, week, refundExclusive = true) {
   collection.owned = collection.owned.concat(item.id).sort()
-  if (collection.exclusive[item.id]) {
+  const refund = refundExclusive ? refundExclusiveOnOwned(collection, item.id) : 0
+  if (!refundExclusive) {
     const next = { ...collection.exclusive }
     delete next[item.id]
     collection.exclusive = next
   }
+  collection.collectionGen = COLLECTION_GEN_V166
   if (collection.weekly.week !== week) {
     collection.weekly = {
       week,
@@ -927,6 +932,7 @@ function pushNewOwned(collection, item, week) {
     }
   }
   collection.weekly.newCount = collection.weekly.newCount + 1
+  return refund
 }
 
 /**
@@ -948,7 +954,7 @@ export function exchangeCollectibleWithExclusive(user, id, todayKey = getLocalDa
     return { data: u, result: { ok: false, reason: 'poor', currency: 'exclusive', cost, fragments: have, id } }
   }
   const week = getLocalWeekKey(todayKey)
-  pushNewOwned(collection, item, week)
+  pushNewOwned(collection, item, week, false)
   u.companionCollection = collection
   return {
     data: u,
@@ -960,6 +966,7 @@ export function exchangeCollectibleWithExclusive(user, id, todayKey = getLocalDa
       currency: 'exclusive',
       fragments: collection.fragments,
       exclusive: 0,
+      exclusiveRefund: 0,
       owned: collection.owned.length,
       week,
       newCount: collection.weekly.newCount
@@ -986,7 +993,7 @@ export function exchangeCollectibleWithGeneric(user, id, todayKey = getLocalDate
   }
   const week = getLocalWeekKey(todayKey)
   collection.fragments -= cost
-  pushNewOwned(collection, item, week)
+  const exclusiveRefund = pushNewOwned(collection, item, week)
   u.companionCollection = collection
   return {
     data: u,
@@ -998,6 +1005,7 @@ export function exchangeCollectibleWithGeneric(user, id, todayKey = getLocalDate
       currency: 'generic',
       fragments: collection.fragments,
       exclusive: 0,
+      exclusiveRefund,
       owned: collection.owned.length,
       week,
       newCount: collection.weekly.newCount
@@ -1033,6 +1041,7 @@ export function convertGenericToExclusive(user, id, times = 1) {
   }
   collection.fragments -= count * rate
   collection.exclusive = { ...collection.exclusive, [id]: have + count }
+  collection.collectionGen = COLLECTION_GEN_V166
   u.companionCollection = collection
   return {
     data: u,

@@ -36,7 +36,7 @@ export const AVATARS = [
   { id: 'av-morning-read', name: '晨读', tier: 'rare', price: 280, achievement: 'daily_streak_30', condition: '每日一题连续 30 天' },
 
   { id: 'av-whale', name: '鲸', tier: 'epic', price: 650, achievement: 'total_500', condition: '累计答题 500 题' },
-  { id: 'av-aurora-veil', name: '极光之幕', tier: 'epic', price: 650, achievement: 'combo_50', condition: '单关 21 题全对' },
+  { id: 'av-aurora-veil', name: '极光之幕', tier: 'epic', price: 650, achievement: 'combo_50', condition: '单关 20 连击' },
   { id: 'av-rocket', name: '火箭', tier: 'epic', price: 650 },
   { id: 'av-orbit', name: '星环', tier: 'epic', price: 650, achievement: 'streak_30', condition: '连续打卡 30 天' },
   { id: 'av-astrolabe', name: '星盘', tier: 'epic', price: 650 },

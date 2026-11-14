@@ -4,6 +4,7 @@
  * 成就型条目 price=0，不出售，由 game.achievements 实时推导拥有。
  */
 import { HAIR_COLORS, BACKGROUNDS, minSizeOf } from './partnerCatalog'
+import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL } from './knowledgeAtlas'
 
 export const SLOT_NAMES = {
   hair: '发型',
@@ -147,12 +148,12 @@ export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'ear', 'face', '
 // 成就型配饰：达成即拥有、商店不可买（复用在用成就，不新增解锁字段）
 const ACHIEVEMENT_UNLOCK = {
   'hair-galaxy': { achievement: 'answer_4500', condition: '累计答题 4500 题' },
-  'crown-cards': { achievement: 'cards_296', condition: '集齐全部 296 张知识卡' },
-  'crown-atlas': { achievement: 'atlas_247', condition: '图鉴收录全学科 247 课' },
+  'crown-cards': { achievement: 'cards_296', condition: `集齐全部 ${ATLAS_TOTAL} 张知识卡` },
+  'crown-atlas': { achievement: 'atlas_247', condition: `图鉴收录全学科 ${ATLAS_TOTAL} 课` },
   'ear-peak': { achievement: 'accuracy_95', condition: '答满 2500 题且正确率 ≥95%' },
   'ear-day300': { achievement: 'streak_300', condition: '连续打卡 300 天' },
   'beard-long': { achievement: 'study_365', condition: '累计学习 365 天' },
-  'glass-star': { achievement: 'star_888', condition: '888 个关卡全部三星' },
+  'glass-star': { achievement: 'star_888', condition: `${ATLAS_LEVEL_TOTAL} 个关卡全部三星` },
   'mask-companion': { achievement: 'companion_exp4000', condition: '伙伴经验达到 4000' },
   'back-expedition': { achievement: 'challenge_star_150', condition: '挑战关累计 150 星' },
   'headwear-fivecrown': { achievement: 'subject_balance_1000', condition: '五个学科各答对 1000 题' }

@@ -348,6 +348,24 @@ const KEY_TO_LAYER = {
   [STORAGE_KEYS.SETTINGS]: 'settings'
 }
 
+// 写后回读用的独立 token 键：不写进存档 payload，避免污染云同步内容
+const TX_TOKEN_PREFIX = 'ste_tx_token_'
+
+// 事务冲突时把共享存储里的最新 payload 带给调用方，避免用空对象覆盖内存状态
+function readPayloadForConflict(key) {
+  try {
+    const raw = storage.getItem(key)
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (parsed && typeof parsed === 'object') {
+      const { _dataVersion, _updatedAt, ...rest } = parsed
+      return rest
+    }
+  } catch (e) {
+    /* 读不到就返回空对象 */
+  }
+  return {}
+}
+
 export function transactLayer(key, updater) {
   // 损坏层不参与事务写，避免读空后把原文覆盖掉
   if (rawStillDamaged(key)) {
@@ -379,12 +397,24 @@ export function transactLayer(key, updater) {
       return { ok: false, reason: (output && output.reason) || 'abort', data: payload, result: (output && output.result) || {} }
     }
     if (storage.getItem(key) !== rawBefore) continue
+    const txKey = TX_TOKEN_PREFIX + key
+    const token = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+    // 写前记 token、写后回读：另一个标签在窗口内写过则本轮的写不可信。
+    // 这里不能 continue 重跑 updater：本轮 payload 已落盘，重跑会把扣减/累加再算一次。
+    // 直接返回 conflict，由调用方按失败处理。
+    // 仍收不住的窗口：A 回读到自己 token 之后、B 才写 token，双方可能都成功；
+    // 彻底解决需要 Web Locks（异步）或服务端 CAS，当前调用方是同步接口，不能改 async 锁。
+    storage.setItem(txKey, token)
     const toSave = {
       ...output.data,
       _dataVersion: CURRENT_DATA_VERSION,
       _updatedAt: Date.now()
     }
     storage.setItem(key, JSON.stringify(toSave))
+    if (storage.getItem(txKey) !== token) {
+      // 回读当前存储内容给调用方同步内存，避免拿空对象把 UI 状态清掉
+      return { ok: false, reason: 'conflict', data: readPayloadForConflict(key), result: { code: 'conflict' } }
+    }
     const readback = loadLayer(key, output.data)
     if (_layerBaselineHook) {
       try {
@@ -396,7 +426,7 @@ export function transactLayer(key, updater) {
     notifyLayerDirty(KEY_TO_LAYER[key] || '')
     return { ok: true, data: readback, result: output.result || {} }
   }
-  return { ok: false, reason: 'conflict', data: {}, result: {} }
+  return { ok: false, reason: 'conflict', data: readPayloadForConflict(key), result: { code: 'conflict' } }
 }
 
 // ==================== 词书版本管理 ====================

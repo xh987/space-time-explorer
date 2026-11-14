@@ -10,7 +10,7 @@
 import { dataManager } from './dataManager'
 
 export const DEFAULT_SFX_VOLUME = 60
-export const DEFAULT_BGM_VOLUME = 26
+export const DEFAULT_BGM_VOLUME = 45
 
 // 0-100 音量映射为增益：开方曲线让低档也有可闻度
 const volGain = (v, max = 1) => {
@@ -128,8 +128,9 @@ class SfxEngine {
   }
 
   _applyBgmGain() {
-    if (!this.ctx || !this.bgm.gain) return
-    try { this.bgm.gain.gain.setTargetAtTime(this._bgmGain(), this.ctx.currentTime, 0.06) } catch (e) {}
+    if (!this.ctx || !this.bgmBus) return
+    // 音量档位作用在音乐总线上，场景增益只负责淡入淡出
+    try { this.bgmBus.gain.setTargetAtTime(this._bgmGain(), this.ctx.currentTime, 0.06) } catch (e) {}
   }
 
   // ===== 生命周期与解锁 =====
@@ -351,7 +352,7 @@ class SfxEngine {
     })
   }
 
-  _bgmTone(freq, at, dur, gainValue, type = 'sine', cutoff = 0) {
+  _bgmTone(freq, at, dur, gainValue, type = 'sine', cutoff = 0, sustain = false) {
     const ctx = this.ctx
     try {
       const osc = ctx.createOscillator()
@@ -360,6 +361,10 @@ class SfxEngine {
       const g = ctx.createGain()
       g.gain.setValueAtTime(0.0001, at)
       g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gainValue), at + 0.04)
+      if (sustain) {
+        // 长音铺底：保持段不做指数衰减，抬持续响度而不是峰值
+        g.gain.setValueAtTime(Math.max(0.0001, gainValue), at + dur * 0.72)
+      }
       g.gain.exponentialRampToValueAtTime(0.0001, at + dur)
       let head = osc
       if (cutoff) {
@@ -379,34 +384,35 @@ class SfxEngine {
   }
 
   _calmStep(step, at) {
-    // 16 步一小节，4 小节一循环：低音铺底 + 分解和弦 + 稀疏旋律
+    // 16 步一小节，4 小节一循环：长音铺底 + 分解和弦 + 稀疏旋律
     const bar = Math.floor(step / 16) % 4
     const chord = CALM_CHORDS[bar]
     if (step % 16 === 0) {
       chord.slice(0, 3).forEach((n, i) => {
-        this._bgmTone(midiToFreq(n - 12), at + i * 0.02, 3.6, 0.05, 'triangle', 700)
+        // 铺底音持续整小节，填满间隙，抬的是持续响度而不是单点峰值
+        this._bgmTone(midiToFreq(n - 12), at + i * 0.02, 8.2, 0.018, 'triangle', 700, true)
       })
     }
     if (step % 2 === 0) {
       const note = chord[(step / 2) % chord.length]
-      this._bgmTone(midiToFreq(note + 12), at, 0.9, 0.028, 'sine', 1800)
+      this._bgmTone(midiToFreq(note + 12), at, 0.9, 0.05, 'sine', 1800)
     }
     if (step % 8 === 4) {
-      this._bgmTone(midiToFreq(chord[3] + 12), at, 1.4, 0.02, 'sine', 2200)
+      this._bgmTone(midiToFreq(chord[3] + 12), at, 1.4, 0.032, 'sine', 2200)
     }
   }
 
   _rhythmStep(step, at) {
-    // 8 步一小节：软底鼓 + 八分音符分解和弦 + 轻气声
+    // 8 步一小节：软底鼓 + 长音贝斯 + 八分分解和弦 + 轻气声
     const bar = Math.floor(step / 8) % 4
     const root = RHYTHM_ROOT[bar]
     if (step % 8 === 0) {
-      this._bgmTone(midiToFreq(root - 12), at, 0.32, 0.055, 'sine', 300)
-      this._bgmTone(midiToFreq(root), at, 0.24, 0.035, 'triangle', 500)
+      this._bgmTone(midiToFreq(root - 12), at, 0.5, 0.028, 'sine', 300, true)
+      this._bgmTone(midiToFreq(root), at, 0.45, 0.03, 'triangle', 500, true)
     }
-    if (step % 8 === 4) this._bgmTone(midiToFreq(root - 5), at, 0.2, 0.03, 'sine', 400)
-    this._bgmTone(midiToFreq(RHYTHM_ARP[step % 8] - 12), at, 0.22, 0.026, 'triangle', 1600)
-    this._bgmNoise(at, step % 2 === 0 ? 0.012 : 0.006, 9000)
+    if (step % 8 === 4) this._bgmTone(midiToFreq(root - 5), at, 0.4, 0.026, 'sine', 400, true)
+    this._bgmTone(midiToFreq(RHYTHM_ARP[step % 8] - 12), at, 0.35, 0.045, 'triangle', 1600)
+    this._bgmNoise(at, step % 2 === 0 ? 0.014 : 0.007, 9000)
   }
 
   _bgmNoise(at, gainValue, freq) {

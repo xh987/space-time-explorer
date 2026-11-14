@@ -19,6 +19,23 @@ export function getWeekKey(date = new Date()) {
   return getLocalWeekKey(date)
 }
 
+/**
+ * 周键水位判定：只向前推进。
+ * - 首次进入：建立本周
+ * - 进入更晚一周：重置领取记录
+ * - 同周：不变
+ * - 回拨到更早一周：不重置、由调用方拒绝领取
+ */
+export function resolveWeeklyReset(storedKey, currentKey) {
+  const stored = typeof storedKey === 'string' ? storedKey : ''
+  const current = typeof currentKey === 'string' ? currentKey : ''
+  if (!current) return { key: stored, reset: false, rollback: false }
+  if (!stored) return { key: current, reset: true, rollback: false }
+  if (current > stored) return { key: current, reset: true, rollback: false }
+  if (current < stored) return { key: stored, reset: false, rollback: true }
+  return { key: stored, reset: false, rollback: false }
+}
+
 export function getWeekBounds(date = new Date()) {
   const d = new Date(date.getFullYear(), date.getMonth(), date.getDate())
   const day = d.getDay() || 7

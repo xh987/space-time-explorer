@@ -393,7 +393,7 @@
       <text class="card-title">ℹ️ 关于</text>
       <view class="about-row">
         <text class="about-label">版本</text>
-        <text class="about-value" @tap="handleVersionTap">v{{ appVersion }}</text>
+        <text class="about-value">v{{ appVersion }}</text>
       </view>
       <view class="about-row">
         <text class="about-label">题库</text>
@@ -404,17 +404,6 @@
         <text class="about-value">知识卡 {{ ATLAS_TOTAL }} 张 · {{ getCardPackGroups().length }} 册</text>
       </view>
     </view>
-      </view>
-    </view>
-
-    <!-- 调试日期：仅通过版本号连点 7 次开启，不进入普通用户路径 -->
-    <view v-if="store.isDebugMode" class="settings-card debug-card">
-      <text class="card-title">🧪 调试日期</text>
-      <text class="debug-tip">当前生效日期 {{ debugToday }} · 偏移 {{ store.debugDateOffset }} 天</text>
-      <view class="debug-actions">
-        <view class="debug-btn" @tap="store.advanceDebugDays(-1)">-1 天</view>
-        <view class="debug-btn" @tap="store.advanceDebugDays(1)">+1 天</view>
-        <view class="debug-btn debug-btn-exit" @tap="store.exitDebugMode()">退出</view>
       </view>
     </view>
 
@@ -449,7 +438,7 @@
         <scroll-view scroll-y class="stats-scroll">
           <view class="stats-grid">
             <view class="stat-card">
-              <text class="stat-num">{{ store.answerHistory.length }}</text>
+              <text class="stat-num">{{ answerTotals.answered }}</text>
               <text class="stat-label">总答题数</text>
             </view>
             <view class="stat-card">
@@ -472,24 +461,6 @@
               <text class="stat-num">{{ store.user.coins }}</text>
               <text class="stat-label">金币总数</text>
             </view>
-          </view>
-          <view v-if="store.isDebugMode" class="stats-detail">
-            <text class="detail-title">🩺 验证指标</text>
-            <view class="metrics-row">
-              <view v-for="m in metricsCards" :key="m.label" class="metric-card">
-                <text class="metric-value">{{ m.value }}</text>
-                <text class="metric-label">{{ m.label }}</text>
-                <text class="metric-hint">{{ m.hint }}</text>
-              </view>
-            </view>
-            <text v-if="metricsSnapshot.derivedDays > 0" class="metrics-derived">
-              含 {{ metricsSnapshot.derivedDays }} 天由旧存档回算（派生），导出时单独标注
-            </text>
-            <text class="metrics-copy" @tap="copyMetrics">复制指标 JSON</text>
-            <text class="metrics-copy snapshot-btn" @tap="generateSnapshot">{{ snapshotBusy ? '生成中…' : '生成周报快照' }}</text>
-            <text v-if="snapshotMeta" class="metrics-last">
-              上次快照 {{ snapshotTimeText }} · gzip {{ snapshotSizeText }} · 用时 {{ snapshotMeta.tookMs }} ms
-            </text>
           </view>
           <view class="stats-detail">
             <text class="detail-title">📈 答题趋势（最近7天）</text>
@@ -907,12 +878,11 @@ import { collectionProgress as buildCollectionProgress } from '../../utils/colle
 import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
+import { getAnswerTotals } from '../../utils/metrics'
 import { questionBelongsToCard } from '../../utils/cardContent'
 import { getWrongCause, buildCauseContext, getCauseDistribution, CAUSE_META } from '../../utils/wrongCause'
-import { getMetricsSummary, buildMetricsExport, formatSec, METRICS_RULES } from '../../utils/metrics'
 import { applyReportSwitch } from '../../utils/uploadQueue'
 import { isReportEnabled } from '../../utils/collectionConfig'
-import { generateWeeklySnapshot, readLastSnapshotMeta } from '../../utils/weeklySnapshot'
 import { recordEvent } from '../../utils/eventLog'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildChapterTag, parseLevelId } from '../../utils/levelUtils'
@@ -1337,29 +1307,6 @@ try {
   /* 首次启动还没落清单时显示待同步 */
 }
 
-// 调试日期入口：版本号 1.5 秒内连点 7 次切换，普通用户路径不出现
-let versionTapCount = 0
-let versionTapTimer = null
-const debugToday = computed(() => (store.isDebugMode ? store.getTodayStr() : ''))
-const handleVersionTap = () => {
-  versionTapCount += 1
-  if (versionTapTimer) clearTimeout(versionTapTimer)
-  versionTapTimer = setTimeout(() => {
-    versionTapCount = 0
-    versionTapTimer = null
-  }, 1500)
-  if (versionTapCount < 7) return
-  versionTapCount = 0
-  clearTimeout(versionTapTimer)
-  versionTapTimer = null
-  if (store.isDebugMode) {
-    store.exitDebugMode()
-    uni.showToast({ title: '调试日期已关闭', icon: 'none' })
-  } else {
-    store.enterDebugMode()
-    uni.showToast({ title: '调试日期已开启', icon: 'none' })
-  }
-}
 const companionOwnedCount = computed(() => userStore.companionCards.owned.length)
 const companionCardTotal = getCardPool().length
 const characterImage = (image) => `/static/companion/${image}.webp`
@@ -1498,6 +1445,8 @@ const importText = ref('')
 
 // 统计
 const showStatsPanel = ref(false)
+// 总答题数：独立累计字段（不受 answerHistory 500 条上限影响，含小卷）
+const answerTotals = ref({ answered: 0, correct: 0 })
 
 // ==================== 账号同步（账号由管理员发放） ====================
 // #ifdef H5 || MP-WEIXIN
@@ -1978,91 +1927,9 @@ const doImport = (merge) => {
 }
 
 const showDataStats = () => {
-  metricsSnapshot.value = getMetricsSummary(store)
   recordEvent('profile', 'stats')
+  answerTotals.value = getAnswerTotals()
   showStatsPanel.value = true
-}
-// 验证指标：打开统计时取一次快照（计时数据不参与响应式，避免每秒重算）
-const metricsSnapshot = ref(getMetricsSummary(store))
-const metricsCards = computed(() => {
-  const s = metricsSnapshot.value
-  const minReturn = METRICS_RULES.minSample
-  const minRepeat = METRICS_RULES.minRepeatSample
-  return [
-    {
-      label: '次日回访率',
-      value: s.nextDayRate === null ? '—' : s.nextDayRate + '%',
-      hint: s.visitDays >= minReturn ? s.visitDays + ' 个访问日' : '样本少 · 需满 ' + minReturn + ' 个访问日'
-    },
-    {
-      label: '今日前台时长',
-      value: formatSec(s.activeToday),
-      hint: '累计 ' + formatSec(s.activeTotal)
-    },
-    {
-      label: '错题重犯率',
-      value: s.repeatRate === null ? '—' : s.repeatRate + '%',
-      hint: s.wrongTotal >= minRepeat ? s.repeatTotal + '/' + s.wrongTotal + ' 道错过 2 次以上' : '样本少 · 错题 ' + s.wrongTotal + ' 题，需满 ' + minRepeat + ' 题'
-    }
-  ]
-})
-const copyMetrics = () => {
-  recordEvent('profile', 'metrics')
-  const data = JSON.stringify(buildMetricsExport(store), null, 2)
-  if (typeof uni.setClipboardData !== 'function') {
-    uni.showToast({ title: '当前端不支持剪贴板', icon: 'none' })
-    return
-  }
-  uni.setClipboardData({
-    data,
-    success: () => uni.showToast({ title: '指标 JSON 已复制', icon: 'none' }),
-    fail: () => uni.showToast({ title: '复制失败', icon: 'none' })
-  })
-}
-
-// 周报快照：生成 → 复制剪贴板 → 本地留最近一份；不上传、不下载文件
-const snapshotMeta = ref(readLastSnapshotMeta())
-const snapshotBusy = ref(false)
-const snapshotTimeText = computed(() => {
-  if (!snapshotMeta.value) return ''
-  const d = new Date(snapshotMeta.value.at)
-  const pad = (n) => String(n).padStart(2, '0')
-  return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`
-})
-const snapshotSizeText = computed(() => {
-  const m = snapshotMeta.value
-  if (!m) return ''
-  const bytes = m.gzipBytes === null || m.gzipBytes === undefined ? m.bytes : m.gzipBytes
-  return (bytes / 1024).toFixed(1) + ' KB'
-})
-const generateSnapshot = async () => {
-  if (snapshotBusy.value) return
-  snapshotBusy.value = true
-  recordEvent('profile', 'snapshot')
-  try {
-    const result = await generateWeeklySnapshot({
-      store,
-      userStore,
-      appVersion,
-      theme: userStore.themeMode
-    })
-    snapshotMeta.value = readLastSnapshotMeta()
-    const bytes = result.gzipBytes === null || result.gzipBytes === undefined ? result.bytes : result.gzipBytes
-    const sizeText = (bytes / 1024).toFixed(1) + ' KB'
-    if (typeof uni.setClipboardData !== 'function') {
-      uni.showToast({ title: '已留本地快照 · ' + sizeText, icon: 'none' })
-      return
-    }
-    uni.setClipboardData({
-      data: result.json,
-      success: () => uni.showToast({ title: '快照已复制 · ' + sizeText, icon: 'none' }),
-      fail: () => uni.showToast({ title: '复制失败 · 已留本地', icon: 'none' })
-    })
-  } catch (e) {
-    uni.showToast({ title: '快照生成失败', icon: 'none' })
-  } finally {
-    snapshotBusy.value = false
-  }
 }
 </script>
 
@@ -2139,8 +2006,9 @@ const generateSnapshot = async () => {
 /* 编辑资料：底部面板，头像网格只在打开时挂载图片 */
 .profile-editor-mask {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(20, 18, 40, 0.55); z-index: 140;
+  background: rgba(20, 18, 40, 0.55); z-index: 1000;
   display: flex; align-items: flex-end;
+  overflow: hidden; overscroll-behavior: none;
 }
 .profile-editor {
   width: 100%; max-height: 84vh; box-sizing: border-box;
@@ -2507,16 +2375,6 @@ const generateSnapshot = async () => {
 .about-label { font-size: $fsr-28; color: $c-gray-500; }
 .about-value { font-size: $fsr-28; color: $c-gray-900; font-weight: bold; }
 
-.debug-tip { display: block; margin-top: $spr-16; font-size: $fsr-24; color: $c-gray-500; }
-.debug-actions { display: flex; margin-top: $spr-16; }
-.debug-btn {
-  flex: 1; height: 72rpx; line-height: 72rpx; text-align: center;
-  margin-right: $spr-16; border-radius: 12rpx;
-  background: $c-gray-100; color: $c-gray-900; font-size: $fsr-24;
-}
-.debug-btn:last-child { margin-right: 0; }
-.debug-btn-exit { background: var(--c-error-bg); color: var(--c-error-text); }
-
 /* 弹窗 */
 .popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
 .popup-bottom {
@@ -2670,20 +2528,6 @@ const generateSnapshot = async () => {
 .trend-bar { display: flex; flex-direction: column; align-items: center; flex: 1; }
 .trend-fill { width: 40rpx; background: $grad-brand-diag; border-radius: $rr-16 $rr-16 0 0; min-height: 4rpx; }
 .trend-label { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
-/* 验证指标：三项并排，数值为主；导出只走剪贴板，不做文件下载 */
-.metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: $spr-16; }
-.metric-card { background: $c-brand-soft; border-radius: $rr-24; padding: $spr-16; text-align: center; }
-.metric-value { display: block; font-size: $fsr-32; font-weight: bold; color: $c-brand; line-height: 1.2; }
-.metric-label { display: block; margin-top: $spr-8; font-size: $fsr-24; color: $c-gray-900; }
-.metric-hint { display: block; margin-top: 4rpx; font-size: 24rpx; color: $c-gray-500; line-height: 1.3; }
-.metrics-derived { display: block; margin-top: $spr-16; font-size: 24rpx; color: $c-gray-500; line-height: 1.4; }
-.metrics-copy {
-  display: block; margin-top: $spr-16; padding: $spr-24 0;
-  text-align: center; font-size: $fsr-28; font-weight: bold; color: $c-brand;
-  border: 1px solid $c-brand; border-radius: $rr-pill;
-}
-.snapshot-btn { background: $c-brand-soft; }
-.metrics-last { display: block; margin-top: $spr-16; font-size: 24rpx; color: $c-gray-500; text-align: center; }
 
 /* 云同步 */
 .cloud-login { display: flex; flex-direction: column; gap: $spr-40; }

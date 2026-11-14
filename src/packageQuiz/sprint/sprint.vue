@@ -156,6 +156,7 @@ import { getLoaderVolume } from '../quizKit/quizPrefetch'
 import { calculateStats, checkAchievements } from '../../utils/achievements'
 import { readSprintVolume, takeSprintPick, saveSprintVolume, sprintVolumeKey, sprintVolumeLabel } from '../../utils/sprintVolume'
 import { getImageUrl } from '../../utils/questionConfig'
+import { claimGrant } from '../../utils/grantLedger'
 import SettleConfetti from '../../components/SettleConfetti.vue'
 import { playAnswer, playReward, playAchievement, setBgmScene, flushSfx } from '../../utils/sfx'
 
@@ -305,7 +306,7 @@ function nextQuestion() {
   startQuestion()
 }
 
-function finish() {
+async function finish() {
   if (exiting) return
   clearTimer()
   totalTime.value = Math.round(totalTime.value * 10) / 10
@@ -323,8 +324,9 @@ function finish() {
       totalTime: totalTime.value
     })
     best.value = next
-    // 本册刷新纪录才发金币，且每天最多一次；展示值与实际入账值同源
-    const canPay = changed && store.claimSprintCoin(store.getTodayStr())
+    // 本册刷新纪录才发金币，且每天最多一次；两个标签同时刷新纪录时由账本互斥
+    const today = store.getTodayStr()
+    const canPay = changed && store.claimSprintCoin(today) && await claimGrant(`sprint-record:${today}`)
     coinBlocked.value = changed && !canPay
     roundCoins.value = canPay ? SPRINT_RECORD_COINS : 0
     if (roundCoins.value > 0) {

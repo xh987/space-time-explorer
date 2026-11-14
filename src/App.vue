@@ -49,6 +49,8 @@ export default {
     })
     // 试用计数：启动记一次使用日（只有新的自然日才 +1）
     touchTrial()
+    // 每日一题：答完最后一题后进程被杀，冷启动补发基础奖励（账本去重）
+    useGameStore().flushPendingDailyReward().catch(() => {})
     // 外观档位：与存档对齐（首帧前已按 localStorage 上过一次色）
     try {
       applyTheme(useUserStore().themeMode)
@@ -88,7 +90,7 @@ export default {
     preloadChapterConfig()
     // 最小验证埋点：旧存档回算近似日数据（标派生），新数据由前台计时与答题计数累加
     try {
-      initMetrics(useGameStore())
+      initMetrics(useGameStore(), useUserStore())
     } catch (e) {
       console.warn('[metrics] init failed:', e)
     }
@@ -306,19 +308,25 @@ view, text, image, scroll-view, swiper, button, input, textarea, navigator {
 /* #ifdef H5 */
 @media screen and (orientation: landscape) and (max-width: 900px) {
   html {
+    /* 旋转后视觉宽度 = 物理高度：按窄边冻结 rpx 基准，避免被放大 */
+    font-size: 4.26667vh !important;
     transform: rotate(90deg);
     transform-origin: 0 0;
     width: 100vh;
     height: 100vw;
-    overflow-x: hidden;
+    overflow: hidden;
+    /* 顺时针旋转 90° 后左上角平移到物理宽度处，整块画布才完整落在屏幕内 */
     position: absolute;
     top: 0;
-    left: 100vh;
+    left: 100vw;
   }
+  /* 旋转后的画布高 = 物理宽度；内容超出时由 body 承担纵向滚动 */
   body {
     width: 100vh;
     height: 100vw;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 /* #endif */

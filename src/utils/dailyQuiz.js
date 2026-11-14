@@ -8,6 +8,8 @@ import { getLearnedChapters } from './learnedScope'
 
 export const DAILY_QUIZ_KEY = 'ste_daily_quiz'
 export const DAILY_QUIZ_TOTAL = 10
+// 答完最后一题但还没进结算页的待发奖励；冷启动时补发，避免杀进程漏基础奖励
+const PENDING_SETTLEMENT_KEY = 'ste_daily_pending_settlement_v1'
 // 目标配比：已学范围池足够时按此抽取；某学科覆盖不到时由其他已学学科补足
 export const DAILY_QUIZ_MIX = [
   { subject: 'history', count: 3 },
@@ -318,22 +320,87 @@ export function saveDailyProgress(today, identity, answeredCount, correctCount) 
 
 /**
  * 完成今日一题：当天只计一次；昨天完成则连续 +1，断档归零为 1。
+ * 跨 0 点完成时按「本局题集所属日期」记连签：23:55 进入、00:05 答完仍算昨天那套，
+ * 否则 lastCompletedDate 会被写成新日期，连签回落成 1、7 天档奖励也拿不到。
  */
 export function completeDailyQuiz(today, identity, answeredCount, correctCount) {
-  const state = normalize(readState(), today)
+  const raw = readState()
+  const state = normalize(raw, today)
   if (state.completed) return state
 
-  if (state.lastCompletedDate !== today) {
-    state.streakDays = addOneDay(state.lastCompletedDate) === today
+  const rawSetDate = raw && typeof raw.date === 'string' ? raw.date : ''
+  // 只接受「比上次完成更晚、且不是今天」的题集日期；其余一律按今天记，防止日期回退
+  const completionDate = rawSetDate && rawSetDate !== today &&
+    (!state.lastCompletedDate || rawSetDate > state.lastCompletedDate)
+    ? rawSetDate
+    : today
+
+  if (state.lastCompletedDate !== completionDate) {
+    state.streakDays = addOneDay(state.lastCompletedDate) === completionDate
       ? state.streakDays + 1
       : 1
     state.longestStreak = Math.max(state.longestStreak, state.streakDays)
     state.completedDays += 1
-    state.lastCompletedDate = today
+    state.lastCompletedDate = completionDate
   }
 
   state.completed = true
   state.answeredCount = Math.max(0, Math.min(DAILY_QUIZ_TOTAL, Number(answeredCount) || 0))
   state.correctCount = Math.max(0, Math.min(DAILY_QUIZ_TOTAL, Number(correctCount) || 0))
   return writeState(state)
+}
+
+/**
+ * 记录「已答完、待结算」的每日一题奖励。
+ * 只存题集日/题量/答对数，冷启动时由 store 按同一公式补发。
+ */
+export function savePendingDailySettlement(settlement) {
+  const src = settlement && typeof settlement === 'object' ? settlement : {}
+  const date = typeof src.date === 'string' ? src.date : ''
+  const total = Math.max(0, Math.floor(Number(src.total) || 0))
+  if (!date || total <= 0) return null
+  const correct = Math.max(0, Math.min(total, Math.floor(Number(src.correct) || 0)))
+  const userId = typeof src.userId === 'string' ? src.userId : ''
+  const entry = { date, total, correct, userId, at: Date.now() }
+  try {
+    uni.setStorageSync(PENDING_SETTLEMENT_KEY, JSON.stringify(entry))
+  } catch (e) {
+    return null
+  }
+  return entry
+}
+
+export function readPendingDailySettlement() {
+  try {
+    const raw = uni.getStorageSync(PENDING_SETTLEMENT_KEY)
+    if (!raw) return null
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object') return null
+    const date = typeof parsed.date === 'string' ? parsed.date : ''
+    const total = Math.max(0, Math.floor(Number(parsed.total) || 0))
+    const correct = Math.max(0, Math.min(total, Math.floor(Number(parsed.correct) || 0)))
+    if (!date || total <= 0) return null
+    return {
+      date,
+      total,
+      correct,
+      userId: typeof parsed.userId === 'string' ? parsed.userId : '',
+      at: Number(parsed.at) || 0
+    }
+  } catch (e) {
+    return null
+  }
+}
+
+/** 只清指定题集日的待结算记录，避免误清新一天的 */
+export function clearPendingDailySettlement(date) {
+  const pending = readPendingDailySettlement()
+  if (!pending) return false
+  if (date && pending.date !== date) return false
+  try {
+    uni.removeStorageSync(PENDING_SETTLEMENT_KEY)
+  } catch (e) {
+    return false
+  }
+  return true
 }

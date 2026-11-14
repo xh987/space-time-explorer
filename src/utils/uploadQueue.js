@@ -23,6 +23,8 @@ let timer = null
 let sending = false
 let attached = false
 let lastTriggerAt = 0
+// 会话内单调递增，避免同一毫秒的两次触发生成相同 id 被 enqueue 当成重复包
+let packSeq = 0
 
 function readState() {
   try {
@@ -47,13 +49,46 @@ function writeState(state) {
   }
 }
 
+// 游标按自然日分片：{ days: { 'YYYY-MM-DD': {v,a,w,s} } }。
+// 旧版单日游标 {d,v,a,w,s} 读入时迁移到对应日期分片，避免升级当天重发全天增量。
+const CURSOR_KEEP_DAYS = 7
+
 function readCursor() {
   try {
     const raw = storage.getItem(CURSOR_KEY)
-    return raw ? JSON.parse(raw) : null
+    if (!raw) return { days: {} }
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object') return { days: {} }
+    if (parsed.days && typeof parsed.days === 'object') return { days: parsed.days }
+    if (typeof parsed.d === 'string' && parsed.d) {
+      return {
+        days: {
+          [parsed.d]: {
+            v: Number(parsed.v) || 0,
+            a: Number(parsed.a) || 0,
+            w: Number(parsed.w) || 0,
+            s: Number(parsed.s) || 0
+          }
+        },
+        // 旧游标只有一天的基线：升级首轮把更早的日期视为已发送，避免一次性重发历史增量
+        legacyDay: parsed.d
+      }
+    }
+    return { days: {} }
   } catch (e) {
-    return null
+    return { days: {} }
   }
+}
+
+function pruneCursorDays(days, todayKey) {
+  const keys = Object.keys(days || {}).sort()
+  const keep = new Set(keys.slice(-CURSOR_KEEP_DAYS))
+  if (todayKey) keep.add(todayKey)
+  const next = {}
+  keys.forEach((key) => {
+    if (keep.has(key)) next[key] = days[key]
+  })
+  return next
 }
 
 function writeCursor(cursor) {
@@ -81,26 +116,7 @@ function lessonsToday(store, dayKey) {
 }
 
 // 当日计数增量 + 强度快照；无增量时不生成空包
-function buildPack(trigger, identity) {
-  const started = Date.now()
-  const day = todayDay()
-  const cursor = readCursor()
-  const base = cursor && cursor.d === day.key ? cursor : { d: day.key, v: 0, a: 0, w: 0, s: 0 }
-  const delta = {
-    v: Math.max(0, (Number(day.visits) || 0) - base.v),
-    a: Math.max(0, (Number(day.answered) || 0) - base.a),
-    w: Math.max(0, (Number(day.wrong) || 0) - base.w),
-    s: Math.max(0, (Number(day.activeSec) || 0) - base.s)
-  }
-  writeCursor({
-    d: day.key,
-    v: Number(day.visits) || 0,
-    a: Number(day.answered) || 0,
-    w: Number(day.wrong) || 0,
-    s: Number(day.activeSec) || 0
-  })
-  if (!delta.v && !delta.a && !delta.w && !delta.s) return null
-
+function buildPackForDay(trigger, identity, day, delta, started, seq) {
   const store = ctx.store || {}
   const userStore = ctx.userStore || {}
   const days = getMetricsDays()
@@ -111,8 +127,8 @@ function buildPack(trigger, identity) {
   const pack = {
     schema: 2,
     v: 1,
-    // 幂等键带毫秒时间戳：同一天两段相同增量也不会撞键；入队后不再变化，重试沿用
-    id: day.key + ':' + at,
+    // 幂等键带毫秒时间戳与序号：同一天多段增量也不会撞键；入队后不再变化，重试沿用
+    id: day.key + ':' + at + ':' + seq + ':' + (packSeq++),
     at,
     trig: trigger,
     app: String(ctx.appVersion || ''),
@@ -138,6 +154,59 @@ function buildPack(trigger, identity) {
   // 只传当日有作答的课；旧包无此字段，服务端按可选处理
   if (lessons.length) pack.lessons = lessons
   return pack
+}
+
+/**
+ * 按自然日分片生成增量包：跨 0 点后仍能把前一自然日的尾巴补发出去。
+ * 每个分片独立游标，最近 CURSOR_KEEP_DAYS 天保留；无增量的日期不生成空包。
+ */
+function buildPacks(trigger, identity) {
+  const started = Date.now()
+  const today = todayDay()
+  const byKey = new Map()
+  getMetricsDays().forEach((day) => {
+    if (day && day.key && day.key <= today.key) byKey.set(day.key, day)
+  })
+  byKey.set(today.key, today)
+  const keys = Array.from(byKey.keys()).sort().slice(-CURSOR_KEEP_DAYS)
+  const cursor = readCursor()
+  const nextDays = { ...cursor.days }
+  if (cursor.legacyDay) {
+    // 旧版单日游标升级：更早日期按当前值落一份基线，首轮不重发历史增量
+    keys.forEach((key) => {
+      if (key === cursor.legacyDay || key === today.key || nextDays[key]) return
+      const day = byKey.get(key)
+      nextDays[key] = {
+        v: Number(day.visits) || 0,
+        a: Number(day.answered) || 0,
+        w: Number(day.wrong) || 0,
+        s: Number(day.activeSec) || 0
+      }
+    })
+  }
+  const packs = []
+
+  keys.forEach((key) => {
+    const day = byKey.get(key)
+    const base = nextDays[key] || { v: 0, a: 0, w: 0, s: 0 }
+    const delta = {
+      v: Math.max(0, (Number(day.visits) || 0) - (Number(base.v) || 0)),
+      a: Math.max(0, (Number(day.answered) || 0) - (Number(base.a) || 0)),
+      w: Math.max(0, (Number(day.wrong) || 0) - (Number(base.w) || 0)),
+      s: Math.max(0, (Number(day.activeSec) || 0) - (Number(base.s) || 0))
+    }
+    nextDays[key] = {
+      v: Number(day.visits) || 0,
+      a: Number(day.answered) || 0,
+      w: Number(day.wrong) || 0,
+      s: Number(day.activeSec) || 0
+    }
+    if (!delta.v && !delta.a && !delta.w && !delta.s) return
+    packs.push(buildPackForDay(trigger, identity, day, delta, started, packs.length))
+  })
+
+  writeCursor({ days: pruneCursorDays(nextDays, today.key) })
+  return packs
 }
 
 // 入队：同 id 直接跳过（客户端容忍重复）；超上限丢最旧并计丢弃
@@ -320,9 +389,10 @@ export async function triggerUpload(trigger) {
   lastTriggerAt = now
   const state = readState()
   const identity = await resolveIdentity()
-  const pack = buildPack(trigger, identity)
-  const next = enqueue(pack, state)
-  next.lastGenMs = pack ? pack.genMs : 0
+  const packs = buildPacks(trigger, identity)
+  let next = state
+  packs.forEach((pack) => { next = enqueue(pack, next) })
+  next.lastGenMs = packs.length ? packs[packs.length - 1].genMs : 0
   writeState(next)
   await flushUploadQueue()
 }

@@ -58,9 +58,9 @@ const CROP = {
   bust: [102, 61, 307, 446],
   full: [0, 0, 512, 768]
 }
-// 圆形头像使用正方形窗口：整体上移 22px，让礼帽/皇冠/学士帽顶部完整进圆；
+// 圆形头像使用正方形窗口：圆心固定在 (266,256)，留给兔耳/猫耳/高礼帽足够顶部空间；
 // 代价是小头像只到颈部、不露肩（该尺寸下本来也看不出肩）。
-const ROUND_CROP = [106, 113, 320, 320]
+const ROUND_CROP = [86, 76, 360, 360]
 
 const rootStyle = computed(() => ({ width: `${props.w}px`, height: `${props.h}px` }))
 const diameter = computed(() => Math.min(props.w, props.h) || props.w)

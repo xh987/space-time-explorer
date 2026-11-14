@@ -312,7 +312,7 @@ import { computed, nextTick, ref } from 'vue'
 import { onLoad, onShow, onBackPress } from '@dcloudio/uni-app'
 import { useGameStore } from '@/stores'
 import { useUserStore } from '@/stores/user'
-import { ATLAS_SUBJECTS } from '@/utils/knowledgeAtlas'
+import { ATLAS_SUBJECTS, ATLAS_TOTAL } from '@/utils/knowledgeAtlas'
 import { MASTERY_GRADES, buildLessonMastery, summarizeLessons } from '@/utils/masteryHeat'
 import { parseExamSessionId, formatExamTime, EXAM_SECONDS } from '@/utils/examPaper'
 import { buildCardTitleState } from '@/utils/cardTitle'
@@ -525,7 +525,7 @@ const percent = computed(() => (state.value.total ? Math.round((state.value.unlo
 const milestones = [
   { at: 50, text: '收录 50 张 · 初具规模' },
   { at: 150, text: '收录 150 张 · 半壁江山' },
-  { at: 247, text: '收录 247 张 · 博古通今' }
+  { at: ATLAS_TOTAL, text: `收录 ${ATLAS_TOTAL} 张 · 博古通今` }
 ]
 
 const groups = computed(() => {
@@ -795,7 +795,7 @@ loadChapterTotals().then((map) => {
 .page {
   min-height: 100vh;
   background: var(--c-page);
-  padding: 24rpx 24rpx 60rpx;
+  padding: 24rpx 24rpx calc(60rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
 

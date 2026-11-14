@@ -1,22 +1,35 @@
 /**
- * 知识图鉴：历史 123 课 + 地理 59 课 + 道法 65 课 + 生物 33 节 + 化学 16 节。
+ * 知识图鉴：历史 123 课 + 地理 59 课 + 道法 65 课 + 生物 33 节 + 化学 19 节。
  * 只读 levelProgress，不写入任何存档字段；文案在分包页面按需加载。
- * 与知识卡收集（companionCards.owned）共用同一套 296 课骨架，但两种进度互不写入：
+ * 与知识卡收集（companionCards.owned）共用同一套 299 课骨架，但两种进度互不写入：
  * 图鉴看「三关全部通关」，买卡只增加卡片 owned，不会改变图鉴收录数。
  * 本文件另提供 listCompletedCardGroups，仅用于老存档成套记录反推。
  */
 
 import { historyChapterNames, geographyChapterNames, moralityChapterNames } from './chapterConfig'
-import { biologyChapterNames, chemistryChapterNames } from './chapterConfigBioChem'
+import { biologyChapterNames, chemistryChapterNames, chemistryVolumeConfig } from './chapterConfigBioChem'
 import { buildLevelId, buildChapterTag } from './levelUtils'
-
-export const ATLAS_TOTAL = 296
 
 function range(start, end) {
   const list = []
   for (let num = start; num <= end; num++) list.push(num)
   return list
 }
+
+/**
+ * 学科章节 tag：统一走 buildChapterTag（化学 17-20 已由 levelUtils 按题库实际写法返回带前缀 tag）。
+ * 图鉴、关卡取题、成就统计共用同一函数，不再各存一份映射。
+ */
+export function buildAtlasChapterTag(chapterNum, subjectId) {
+  return buildChapterTag(chapterNum, subjectId)
+}
+
+// 兼容历史无前缀写法（第17节）：老缓存/老存档仍可能带这种 tag，这里补一份别名避免课名回退成编号
+const chemistryNames = { ...chemistryChapterNames }
+Object.entries(chemistryChapterNames).forEach(([tag, name]) => {
+  const short = (String(tag).match(/第\d+节$/) || [])[0]
+  if (short && !chemistryNames[short]) chemistryNames[short] = name
+})
 
 // 只统计实际有题的课次，0 题与占位课不进图鉴
 export const ATLAS_SUBJECTS = [
@@ -118,17 +131,25 @@ export const ATLAS_SUBJECTS = [
       { key: 'grade9a', name: '九年级上册', shortName: '九上', color: '#C62828', icon: '⚗️' }
     ],
     chapters: {
-      lower: range(1, 6),
-      grade8a: range(7, 7),
-      grade8b: range(8, 12),
-      grade9a: range(13, 16)
+      lower: range(...chemistryVolumeConfig.lower.chapterRange),
+      grade8a: range(...chemistryVolumeConfig.grade8a.chapterRange),
+      grade8b: range(...chemistryVolumeConfig.grade8b.chapterRange),
+      grade9a: range(...chemistryVolumeConfig.grade9a.chapterRange)
     },
-    names: chemistryChapterNames
+    names: chemistryNames
   }
 ]
 
+// 图鉴总数由各学科实际课次汇总，与课次配置同源，避免两处写死脱节
+export const ATLAS_TOTAL = ATLAS_SUBJECTS.reduce((total, subject) => (
+  total + subject.volumes.reduce((sum, volume) => sum + (subject.chapters[volume.key] || []).length, 0)
+), 0)
+
+// 全库关卡总数：每课固定 3 关（现有课次题量均 ≥ 3），供「全关」类成就与文案共用
+export const ATLAS_LEVEL_TOTAL = ATLAS_TOTAL * 3
+
 /**
- * 知识卡收集分组：按「学科:册」给出键与总张数，共 25 组 / 296 张。
+ * 知识卡收集分组：按「学科:册」给出键与总张数，共 25 组 / 299 张。
  * 与 companion.getCardPackGroups 同源（都来自 ATLAS_SUBJECTS），
  * 供存档合并时在无集齐记录的老存档上反推成套状态。
  */
@@ -193,11 +214,11 @@ export function countAtlasCollected(levelProgress) {
 
 /**
  * 图鉴进度唯一口径：图鉴页、个人页入口、成就墙都调用这里。
- * 分母固定为 ATLAS_TOTAL（296 课），分子为三关全部通关的课数。
+ * 分母为 ATLAS_TOTAL（由 ATLAS_SUBJECTS 汇总），分子为三关全部通关的课数。
  */
 export function getAtlasProgress(levelProgress) {
   const collected = countAtlasCollected(levelProgress)
-  // 集齐与 100% 共用同一判定：未满一律向下取整，避免 295/296 显示成 100%
+  // 集齐与 100% 共用同一判定：未满一律向下取整，避免差一张时显示成 100%
   const complete = ATLAS_TOTAL > 0 && collected >= ATLAS_TOTAL
   return {
     collected,
@@ -214,7 +235,7 @@ export function buildAtlasGroups(levelProgress) {
   return ATLAS_SUBJECTS.map(subject => {
     const volumes = subject.volumes.map(volume => {
       const chapters = subject.chapters[volume.key].map(num => {
-        const tag = buildChapterTag(num, subject.id)
+        const tag = buildAtlasChapterTag(num, subject.id)
         const stars = getChapterStars(levelProgress, num, subject.id)
         return {
           num,

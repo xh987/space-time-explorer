@@ -30,10 +30,11 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
-import { buildWeeklyList } from '../../utils/weeklyTasks'
+import { buildWeeklyList, getWeekKey } from '../../utils/weeklyTasks'
+import { onLocalDayChange } from '../../utils/dayRollover'
 
 const store = useGameStore()
 const view = ref(buildWeeklyList(store))
@@ -43,14 +44,28 @@ onShow(() => {
   view.value = buildWeeklyList(store)
 })
 
+// 页面整夜挂着不刷新时，跨到新一周后同步重建列表
+const stopDayWatch = onLocalDayChange(() => {
+  store.refreshWeekly()
+  view.value = buildWeeklyList(store)
+})
+onUnmounted(stopDayWatch)
+
 const tasks = computed(() => view.value.tasks)
 const weekRange = computed(() => view.value.weekRange)
 const doneCount = computed(() => tasks.value.filter((t) => t.done).length)
 const claimedCoins = computed(() => tasks.value.filter((t) => t.claimed).reduce((s, t) => s + t.reward, 0))
 
-const claim = (task) => {
+const claim = async (task) => {
   if (!task.done || task.claimed) return
-  const ok = store.claimWeeklyTask(task.id)
+  // 设备时间回拨：当前周键早于水位，明确提示而不是静默失败；
+  // 当前周键更晚则是正常跨周，交给 claimWeeklyTask 先刷新再判
+  const currentKey = getWeekKey()
+  if (store.weeklyKey && currentKey < store.weeklyKey) {
+    uni.showToast({ title: '设备时间早于本周，暂不可领取', icon: 'none' })
+    return
+  }
+  const ok = await store.claimWeeklyTask(task.id)
   if (ok) uni.showToast({ title: `+${task.reward} 金币`, icon: 'none' })
   view.value = buildWeeklyList(store)
 }
@@ -60,7 +75,7 @@ const claim = (task) => {
 .page {
   min-height: 100vh;
   background: $c-bg;
-  padding-bottom: $spr-40;
+  padding-bottom: calc(#{$spr-40} + env(safe-area-inset-bottom));
 }
 
 .head {

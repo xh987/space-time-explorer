@@ -244,7 +244,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
@@ -263,6 +263,7 @@ import { refreshDailyPlan } from '../../utils/dailyPlan'
 import { buildWeeklyList } from '../../utils/weeklyTasks'
 import { achievements as achievementList } from '../../utils/achievements'
 import { dataManager } from '../../utils/dataManager'
+import { getSyncState, onSyncStateChange } from '../../utils/cloudSync'
 import { normalizeSprintBest } from '../../utils/sprintQuiz'
 import { readSprintVolume, sprintVolumeKey, sprintVolumeLabel as getSprintVolumeLabel } from '../../utils/sprintVolume'
 import { recommendNextLevel } from '../../utils/smartAnalysis'
@@ -373,6 +374,8 @@ onShow(() => {
   refreshDailyState()
   refreshPlan()
   refreshSprintBest()
+  // 回到首页时补判一次：云端恢复/登录可能发生在别的页面
+  refreshUnlockFlags()
   // 首页卡片数按通关进度对齐，避免老存档/跨页进入时显示 0
   unlockCardsFromProgress(store, userStore)
 })
@@ -514,7 +517,116 @@ function reloadPage() {
 }
 
 // ===== 统计（读持久化的累计数据，不再依赖当前会话的 answers）=====
-const totalQuestions = computed(() => userStore.totalAnswered || 0)
+const totalCorrect = computed(() => userStore.totalCorrect || 0)
+
+// 口径切换兼容：升级后把「旧口径已解锁」永久记一次，之后只认答对口径，不回收既得。
+// 换机场景：本地空档时云端恢复还没回来，不能在那一瞬把结果写死（v1 的问题）。
+// v2 只在「数据已到位」后定稿：本地已有答题数 / 本次启动同步完成 / 本机无登录会话；
+// 定稿前只做单向补记，绝不写入 false；v1 已置 true 的标记整体继承。
+const UNLOCK_FLAG_KEY = 'ste_unlock_grandfather_v2'
+const UNLOCK_FLAG_V1_KEY = 'ste_unlock_grandfather_v1'
+const ACCOUNT_SESSION_KEY = 'ste_account_session' // 与 accountAuth 内部键一致：只读判断有无待恢复会话
+const UNLOCK_THRESHOLDS = { recommend: 10, timeline: 30, geo: 30 }
+
+function readUnlockFlags() {
+  try {
+    const saved = uni.getStorageSync(UNLOCK_FLAG_KEY)
+    if (saved && typeof saved === 'object' && saved.v === 2) return { ...saved }
+  } catch (e) {
+    /* 读不到按未定稿处理 */
+  }
+  // v1 只继承 true：换机时 v1 可能把全 false 写死过，false 不能当成已定稿结论沿用
+  const flags = { v: 2, settled: false, account: '', recommend: false, timeline: false, geo: false }
+  try {
+    const v1 = uni.getStorageSync(UNLOCK_FLAG_V1_KEY)
+    if (v1 && typeof v1 === 'object') {
+      flags.recommend = !!v1.recommend
+      flags.timeline = !!v1.timeline
+      flags.geo = !!v1.geo
+    }
+  } catch (e) {
+    /* 无 v1 或读取失败：从零开始判定 */
+  }
+  return flags
+}
+
+const unlockFlags = ref(readUnlockFlags())
+// 本次启动已完成的同步基线：只有同步时间前进，才说明这一启动真正拉过云端
+const syncBaseline = Number(getSyncState().lastSyncAt) || 0
+let syncSeen = false
+// 定稿时对应的账号，用于识别登录/换号后需要重新定稿
+let unlockAccount = unlockFlags.value.account || ''
+
+function currentSyncAccount() {
+  const state = getSyncState()
+  return (state && state.user && state.user.account) || ''
+}
+
+function answeredTotal() {
+  let total = Number(userStore.totalAnswered) || 0
+  try {
+    // 云端落地后会刷新 store，但同步完成的瞬间可能还没刷新：以本地存档兜底
+    const disk = dataManager.loadUser()
+    total = Math.max(total, Number(disk && disk.totalAnswered) || 0)
+  } catch (e) {
+    /* 存档读失败按 store 值 */
+  }
+  return total
+}
+
+function hasPendingSession() {
+  try {
+    return !!uni.getStorageSync(ACCOUNT_SESSION_KEY)
+  } catch (e) {
+    return false
+  }
+}
+
+function persistUnlockFlags() {
+  try {
+    uni.setStorageSync(UNLOCK_FLAG_KEY, unlockFlags.value)
+  } catch (e) {
+    /* 写失败只影响下次启动的兼容判定 */
+  }
+}
+
+// 单向补记 + 定稿判定：定稿后不再改动（已置 true 永不回收）
+function refreshUnlockFlags() {
+  const flags = unlockFlags.value
+  const account = currentSyncAccount()
+  // 登录/换号（含换机后重新登录）：按新账号的数据重新定稿，已得的 true 仍保留
+  if (flags.settled && account !== unlockAccount) {
+    flags.settled = false
+    persistUnlockFlags()
+  }
+  if (flags.settled) return
+  let changed = false
+  const answered = answeredTotal()
+  Object.keys(UNLOCK_THRESHOLDS).forEach((key) => {
+    if (!flags[key] && answered >= UNLOCK_THRESHOLDS[key]) {
+      flags[key] = true
+      changed = true
+    }
+  })
+  const synced = syncSeen || (Number(getSyncState().lastSyncAt) || 0) > syncBaseline
+  // 数据到位才定稿：本地有答题数、本次同步过、或本机根本没有待恢复的会话
+  if (answered > 0 || synced || (!account && !hasPendingSession())) {
+    flags.settled = true
+    flags.account = account
+    flags.at = Date.now()
+    unlockAccount = account
+    changed = true
+  }
+  if (changed) persistUnlockFlags()
+}
+
+refreshUnlockFlags()
+const offSyncWatch = onSyncStateChange((state) => {
+  if ((Number(state && state.lastSyncAt) || 0) > syncBaseline) syncSeen = true
+  refreshUnlockFlags()
+})
+watch(() => userStore.totalAnswered, () => refreshUnlockFlags())
+onUnmounted(offSyncWatch)
 
 const correctRate = computed(() => userStore.accuracy || 0)
 
@@ -529,35 +641,35 @@ const completedLevelCount = computed(() => {
 // 探险模式：主线功能，默认解锁
 const isAdventureUnlocked = computed(() => true)
 
-// 智能推荐：答题10道解锁
+// 智能推荐：答对10道解锁（升级前已解锁的按持久化标记保留）
 const isRecommendUnlocked = computed(() => {
-  return totalQuestions.value >= 10
+  return !!unlockFlags.value.recommend || totalCorrect.value >= 10
 })
 
 const recommendUnlockHint = computed(() => {
-  var remaining = 10 - totalQuestions.value
+  var remaining = 10 - totalCorrect.value
   if (remaining <= 0) return '即将解锁...'
   return '答对' + remaining + '道题解锁'
 })
 
-// 历史时间轴：答题30道解锁
+// 历史时间轴：答对30道解锁（升级前已解锁的按持久化标记保留）
 const isTimelineUnlocked = computed(() => {
-  return totalQuestions.value >= 30
+  return !!unlockFlags.value.timeline || totalCorrect.value >= 30
 })
 
 const timelineUnlockHint = computed(() => {
-  var remaining = 30 - totalQuestions.value
+  var remaining = 30 - totalCorrect.value
   if (remaining <= 0) return '即将解锁...'
   return '答对' + remaining + '道题解锁'
 })
 
-// 地理探索图谱：答题30道解锁
+// 地理探索图谱：答对30道解锁（升级前已解锁的按持久化标记保留）
 const isGeoUnlocked = computed(() => {
-  return totalQuestions.value >= 30
+  return !!unlockFlags.value.geo || totalCorrect.value >= 30
 })
 
 const geoUnlockHint = computed(() => {
-  var remaining = 30 - totalQuestions.value
+  var remaining = 30 - totalCorrect.value
   if (remaining <= 0) return '即将解锁...'
   return '答对' + remaining + '道题解锁'
 })

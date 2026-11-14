@@ -6,6 +6,25 @@
 import { defineStore } from 'pinia'
 import { dataManager } from '../utils/dataManager'
 
+// 音频默认音量：与 utils/sfx.js 的 DEFAULT_* 保持一致
+const DEFAULT_SFX_VOLUME = 60
+const DEFAULT_BGM_VOLUME = 45
+// 1.6.5 档位字符串 → 数值；false（旧总开关关闭）按 0 处理
+const LEGACY_VOLUME = { low: 32, medium: 60, high: 100 }
+
+function normalizeVolume(value, fallback) {
+  if (value === false) return 0
+  const raw = typeof value === 'string' ? LEGACY_VOLUME[value] : value
+  if (typeof raw === 'number' && Number.isFinite(raw)) return Math.min(100, Math.max(0, raw))
+  return fallback
+}
+
+// 1.6.5 的 sfxEnabled 是总开关：关过音效的老档，BGM 也必须映射成 0，不能回落到新默认 45
+function normalizeBgmVolume(saved) {
+  if (saved.sfxEnabled === false) return 0
+  return normalizeVolume(saved.bgmVolume, DEFAULT_BGM_VOLUME)
+}
+
 export const useSettingsStore = defineStore('settings', {
   state: () => {
     const saved = dataManager.loadSettings()
@@ -28,13 +47,8 @@ export const useSettingsStore = defineStore('settings', {
 
       // 音频设置：音效与音乐两条独立音量（0-100），0 即关闭；不影响"减少动态效果"
       // 兼容 1.6.5 的档位字符串与总开关
-      sfxVolume: (() => {
-        if (saved.sfxEnabled === false) return 0
-        const legacy = { low: 32, medium: 60, high: 100 }
-        const v = typeof saved.sfxVolume === 'string' ? legacy[saved.sfxVolume] : saved.sfxVolume
-        return typeof v === 'number' ? Math.min(100, Math.max(0, v)) : 60
-      })(),
-      bgmVolume: typeof saved.bgmVolume === 'number' ? Math.min(100, Math.max(0, saved.bgmVolume)) : 26,
+      sfxVolume: normalizeVolume(saved.sfxEnabled === false ? 0 : saved.sfxVolume, DEFAULT_SFX_VOLUME),
+      bgmVolume: normalizeBgmVolume(saved),
 
       // 通知设置
       reminderEnabled: saved.reminderEnabled || false,
@@ -110,7 +124,7 @@ export const useSettingsStore = defineStore('settings', {
       this.fontSize = 'medium'
       this.showAnimation = true
       this.sfxVolume = 60
-      this.bgmVolume = 26
+      this.bgmVolume = 45
       this.reminderEnabled = false
       this.reminderTime = '20:00'
       this.saveToStorage()
@@ -140,6 +154,9 @@ export const useSettingsStore = defineStore('settings', {
     loadFromStorage() {
       const saved = dataManager.loadSettings()
       this.$patch(saved)
+      // 1.6.5 的档位字符串会被原样写回，读档后统一归一化成数值，避免滑杆显示 medium%
+      this.sfxVolume = normalizeVolume(saved.sfxEnabled === false ? 0 : saved.sfxVolume, this.sfxVolume)
+      this.bgmVolume = saved.sfxEnabled === false ? 0 : normalizeVolume(saved.bgmVolume, this.bgmVolume)
     }
   }
 })

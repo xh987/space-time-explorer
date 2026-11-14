@@ -13,10 +13,21 @@ import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey, shiftLocalDateKey, toLocalDateKey } from '../utils/localDate'
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
-import { getWeekKey, WEEKLY_TASKS } from '../utils/weeklyTasks'
-import { getAnswerRecordPolicy, isReplayLevelRun, calcMidwayReward, REPLAY_COIN_RATE } from '../utils/levelReward'
+import { getWeekKey, WEEKLY_TASKS, getWeeklyStats, resolveWeeklyReset } from '../utils/weeklyTasks'
+import {
+  getAnswerRecordPolicy,
+  isReplayLevelRun,
+  calcMidwayReward,
+  REPLAY_COIN_RATE,
+  DAILY_PER_QUESTION_EXP,
+  DAILY_PER_CORRECT_EXP,
+  DAILY_PER_QUESTION_COINS,
+  DAILY_PER_CORRECT_COINS
+} from '../utils/levelReward'
+import { readPendingDailySettlement, clearPendingDailySettlement } from '../utils/dailyQuiz'
 import { consumeDailyRepeatExp } from '../utils/expReward'
-import { isRepeatCoinRun } from '../utils/repeatCoinCap'
+import { isRepeatCoinRun, consumeRepeatCoinsShared } from '../utils/repeatCoinCap'
+import { claimGrant } from '../utils/grantLedger'
 import {
   normalizeReviewQueue,
   applyReviewAnswer,
@@ -35,6 +46,10 @@ import { recordLessonAnswer } from '../utils/lessonStats'
 import { recordEvent } from '../utils/eventLog'
 
 const MAX_EXAM_HISTORY = 200
+
+// 速通剩余秒数只写本机独立键：不进存档层、不参与云同步，避免倒计时期间反复触发云写
+const SPEED_REMAIN_STORAGE_KEY = 'ste_speed_remain_v1'
+const SPEED_REMAIN_TTL_MS = 2 * 60 * 60 * 1000
 
 // 每个册别的第 1 关默认解锁；老用户读取本地存档时也要合并，避免新增册别全部锁死
 const DEFAULT_UNLOCKED_LEVELS = [
@@ -165,11 +180,7 @@ export const useGameStore = defineStore('game', {
         ? Number(saved.reviewGraduatedTotal)
         : countReviewGraduates(saved.reviewQueue),
       // 限时小卷/错题重练的卷级汇总：不再逐题写 answerHistory
-      examHistory: Array.isArray(saved.examHistory) ? saved.examHistory.filter(e => e && typeof e === 'object').slice(0, MAX_EXAM_HISTORY) : [],
-
-      // 调试模式：仅本会话生效，不写入正式存档
-      isDebugMode: false,
-      debugDateOffset: 0
+      examHistory: Array.isArray(saved.examHistory) ? saved.examHistory.filter(e => e && typeof e === 'object').slice(0, MAX_EXAM_HISTORY) : []
     }
   },
 
@@ -212,37 +223,11 @@ export const useGameStore = defineStore('game', {
     },
 
     getTodayStr() {
-      return function() {
-        if (this.isDebugMode) {
-          const d = new Date()
-          d.setDate(d.getDate() + this.debugDateOffset)
-          return getLocalDateKey(d)
-        }
-        return getLocalDateKey()
-      }
+      return () => getLocalDateKey()
     }
   },
 
   actions: {
-    // ==================== 调试模式 ====================
-    enterDebugMode() {
-      this.isDebugMode = true
-      this.debugDateOffset = 0
-      this.saveToStorage()
-    },
-
-    exitDebugMode() {
-      this.isDebugMode = false
-      this.debugDateOffset = 0
-      this.saveToStorage()
-    },
-
-    advanceDebugDays(days) {
-      if (!this.isDebugMode) return
-      this.debugDateOffset += days
-      this.saveToStorage()
-    },
-
     // ==================== 游戏状态 ====================
     startGame(questions, difficulty = null) {
       this.questions = questions
@@ -641,7 +626,8 @@ export const useGameStore = defineStore('game', {
       this.saveToStorage()
     },
 
-    completeLevel(levelId, stars, score, correctCount, maxCombo) {
+    // mode：由调用方声明本局是普通关还是速通，只取自己那条中途账本，避免两种模式互相倒扣
+    completeLevel(levelId, stars, score, correctCount, maxCombo, mode = 'level') {
       const runCorrect = Number(correctCount !== undefined ? correctCount : this.correctCount) || 0
       const runCombo = Number(maxCombo !== undefined ? maxCombo : this.maxCombo) || 0
       let cleanLevelId = levelId
@@ -684,8 +670,10 @@ export const useGameStore = defineStore('game', {
       }
 
       // 中途退出已按已答题先发过的奖励：结算只补差额，避免同一批题目发两次。
+      // 按模式只取自己的账本键：普通关用 <关>，速通用 <关>-speed，互不倒扣。
       // 先于快照清理读取，快照删除后金额仍随本局结算口径传到结果页。
-      const paidMidway = this.takeMidwayReward([levelId, cleanLevelId, cleanLevelId + '-speed'], false)
+      const ledgerKey = mode === 'speed' ? cleanLevelId + '-speed' : cleanLevelId
+      const paidMidway = this.takeMidwayReward([ledgerKey], false)
 
       // 结算奖励档位：首次通关或星级提升发全额，其余重打按 20%
       this.lastLevelReward = {
@@ -874,7 +862,6 @@ export const useGameStore = defineStore('game', {
         totalQuestions: this.questions.length,
         questionIds: this.questions.map(q => (q && q.id) || null),
         ...(prev && prev.startedAt ? { startedAt: prev.startedAt } : {}),
-        ...(prev && prev.speedRemaining ? { speedRemaining: prev.speedRemaining } : {}),
         updatedAt: Date.now()
       }
       if (persist) this.saveToStorage()
@@ -884,6 +871,48 @@ export const useGameStore = defineStore('game', {
       if (levelId && this.levelSessions[levelId]) {
         delete this.levelSessions[levelId]
         this.saveToStorage()
+      }
+    },
+
+    // ==================== 速通剩余秒数（仅本地） ====================
+    // 不并入 levelSessions：那里整层参与云同步，倒计时每秒/每 5 秒写一次会放大云写
+    saveSpeedRemainingLocal(levelId, seconds) {
+      if (!levelId) return
+      try {
+        uni.setStorageSync(SPEED_REMAIN_STORAGE_KEY, JSON.stringify({
+          k: String(levelId),
+          s: Math.max(0, Math.round(Number(seconds) || 0)),
+          t: Date.now()
+        }))
+      } catch (error) {
+        // 本地存储不可用时退化为整段时间开始，不阻断对局
+      }
+    },
+
+    // 返回 null 表示没有可用记录（关级别不同/过期），0 表示确实剩余 0 秒
+    readSpeedRemainingLocal(levelId) {
+      if (!levelId) return null
+      try {
+        const raw = uni.getStorageSync(SPEED_REMAIN_STORAGE_KEY)
+        if (!raw) return null
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+        if (!parsed || String(parsed.k) !== String(levelId)) return null
+        if (!parsed.t || Date.now() - Number(parsed.t) > SPEED_REMAIN_TTL_MS) return null
+        return Math.max(0, Number(parsed.s) || 0)
+      } catch (error) {
+        return null
+      }
+    },
+
+    clearSpeedRemainingLocal(levelId) {
+      try {
+        const raw = uni.getStorageSync(SPEED_REMAIN_STORAGE_KEY)
+        if (!raw) return
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+        if (!parsed || (levelId && String(parsed.k) !== String(levelId))) return
+        uni.removeStorageSync(SPEED_REMAIN_STORAGE_KEY)
+      } catch (error) {
+        // 清理失败不影响主流程
       }
     },
 
@@ -943,9 +972,16 @@ export const useGameStore = defineStore('game', {
           ? !isReplayLevelRun(this.levelProgress, String(runKey).replace(/-speed$/, ''))
           : false
         if (isRepeatCoinRun(mode, { firstClear })) {
-          const res = useUserStore().consumeRepeatCoins(gainCoins, dateKey || this.getTodayStr())
+          const userStore = useUserStore()
+          const res = consumeRepeatCoinsShared(
+            gainCoins,
+            dateKey || this.getTodayStr(),
+            userStore.repeatCoinDaily
+          )
           gainCoins = res.granted
           repeatCap = res
+          // 仅同步展示用内存值，真实额度已落在共享键里
+          if (res.next) userStore.repeatCoinDaily = res.next
         }
       }
       if (gainExp > 0) this.addExp(gainExp)
@@ -1191,7 +1227,8 @@ export const useGameStore = defineStore('game', {
       if (requested <= 0) {
         return { requested: 0, granted: 0, remaining: userStore.repeatCoinRemaining(today), capped: false }
       }
-      const cap = userStore.consumeRepeatCoins(requested, today)
+      const cap = consumeRepeatCoinsShared(requested, today, userStore.repeatCoinDaily)
+      if (cap.next) userStore.repeatCoinDaily = cap.next
       if (cap.granted > 0) this.addCoins(cap.granted)
       return { requested, granted: cap.granted, remaining: cap.remaining, capped: cap.capped }
     },
@@ -1400,23 +1437,65 @@ export const useGameStore = defineStore('game', {
 
     // ==================== 周常 ====================
 
-    // 跨周判定：周键不同就清空领取记录；老存档首次进入补本周键
+    // 跨周判定：周键只向前推进。进入更晚一周才清空领取记录；
+    // 回拨到更早一周时保留水位与已领记录，由 claimWeeklyTask 拒绝领取。
     refreshWeekly() {
-      const key = getWeekKey()
-      if (this.weeklyKey === key) return false
-      this.weeklyKey = key
+      const decision = resolveWeeklyReset(this.weeklyKey, getWeekKey())
+      if (!decision.reset) return false
+      this.weeklyKey = decision.key
       this.weeklyClaimed = []
       this.saveToStorage()
       return true
     },
 
-    claimWeeklyTask(taskId) {
+    async claimWeeklyTask(taskId) {
       this.refreshWeekly()
       const task = WEEKLY_TASKS.find((t) => t.id === taskId)
-      if (!task || this.weeklyClaimed.includes(taskId)) return false
+      if (!task) return false
+      const key = getWeekKey()
+      // 周键未对齐（回拨 / 老存档未初始化）：不发放
+      if (!this.weeklyKey || key !== this.weeklyKey) return false
+      if (this.weeklyClaimed.includes(taskId)) return false
+      // 以领取当下的真实进度为准，避免跨周后页面还挂着上周的 done 状态
+      const stats = getWeeklyStats(this)
+      if ((Number(stats[task.stat]) || 0) < task.target) return false
+      // 两个标签同时点领取时，只有抢到账本的一侧发币；
+      // 若账本已记过（例如 weeklyClaimed 被旧存档覆盖），补记领取状态，避免按钮永远可点
+      if (!(await claimGrant(`weekly:${key}:${taskId}`))) {
+        if (!this.weeklyClaimed.includes(taskId)) {
+          this.weeklyClaimed.push(taskId)
+          this.saveToStorage()
+        }
+        return false
+      }
       this.weeklyClaimed.push(taskId)
       useUserStore().addCoins(task.reward)
       this.saveToStorage()
+      return true
+    },
+
+    // ==================== 每日一题 ====================
+
+    // 冷启动补发：答完最后一题后进程被杀，基础奖励不依赖结果页
+    async flushPendingDailyReward() {
+      const pending = readPendingDailySettlement()
+      if (!pending) return false
+      // 待结算记录按账号隔离：换号后不把上一账号的奖励发到当前账号
+      const currentUser = useUserStore().userId
+      if (pending.userId && currentUser && pending.userId !== currentUser) return false
+      const id = `dailyquiz:${pending.date}`
+      // 结果页已经发过：只清待结算记录
+      if (!(await claimGrant(id))) {
+        clearPendingDailySettlement(pending.date)
+        return false
+      }
+      const total = Math.max(0, Number(pending.total) || 0)
+      const correct = Math.max(0, Math.min(total, Number(pending.correct) || 0))
+      const exp = total * DAILY_PER_QUESTION_EXP + correct * DAILY_PER_CORRECT_EXP
+      const coins = total * DAILY_PER_QUESTION_COINS + correct * DAILY_PER_CORRECT_COINS
+      if (exp > 0) this.addExp(exp)
+      if (coins > 0) this.addCoins(coins)
+      clearPendingDailySettlement(pending.date)
       return true
     },
 

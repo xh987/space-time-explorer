@@ -238,7 +238,7 @@
             <text class="companion-settle-title">学习伙伴</text>
             <text class="companion-settle-level">{{ companionLevelChange }}</text>
           </view>
-          <text class="companion-settle-line">今日答对 {{ companionSettle.correct }} 题 · 伙伴经验 +{{ companionSettle.expGain }}</text>
+          <text class="companion-settle-line">今日答对 {{ companionSettle.correct }} 题 · 伙伴经验 +{{ companionSettle.expGain }}<text v-if="companionSettle.expCapped" class="companion-exp-cap">（今日已达上限 {{ companionSettle.expCap }}，明天恢复）</text></text>
           <text class="companion-settle-word">{{ companionSettleWord }}</text>
           <view class="companion-settle-mood">
             <view class="companion-settle-track">
@@ -376,11 +376,11 @@ import { onLoad } from '@dcloudio/uni-app'
 import SettleConfetti from '../../components/SettleConfetti.vue'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
-import { passiveBonus } from '../../utils/companion'
+import { passiveBonus, COMPANION_DAILY_EXP_CAP } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import { getSettlementPolicy, DAILY_PER_QUESTION_EXP, DAILY_PER_CORRECT_EXP, DAILY_PER_QUESTION_COINS, DAILY_PER_CORRECT_COINS } from '../../utils/levelReward'
-import { buildExpRunKey, resolveRepeatExpRate, consumeDailyRepeatExp, CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from '../../utils/expReward'
+import { buildExpRunKey, resolveRepeatExpRate, consumeDailyRepeatExp, isRepeatExpMode, CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from '../../utils/expReward'
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { prefetchNextLevelBook, getConfigVolume, isMapVolume } from '../quizKit/quizPrefetch'
@@ -390,9 +390,12 @@ import { checkAchievements, calculateStats, rarityConfig } from '../../utils/ach
 import { unlockCardsFromProgress, buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion, isCardContentReady } from '../../utils/cardContent'
+import { getMetricDayStats } from '../../utils/metrics'
 import { buildChapterTag } from '../../utils/levelUtils'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
-import { isRepeatCoinRun, REPEAT_COIN_DAILY_CAP } from '../../utils/repeatCoinCap'
+import { isRepeatCoinRun, REPEAT_COIN_DAILY_CAP, consumeRepeatCoinsShared } from '../../utils/repeatCoinCap'
+import { claimGrant } from '../../utils/grantLedger'
+import { clearPendingDailySettlement } from '../../utils/dailyQuiz'
 import { buildExamWeakLessons, formatExamTime } from '../../utils/examPaper'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
@@ -454,6 +457,8 @@ const newAchievements = ref([])
 const gameMode = ref('random')
 // 完成分支传入的已答题数：续答时优先用它，避免对错相加减出不足 10
 const answeredParam = ref(0)
+// 每日一题题集所属日期：跨 0 点完成时按它取中途账本，避免日期不符被丢弃后按全额补发
+const dailySetDateParam = ref('')
 // 错因出口练习：金币按重打 20%，经验全额
 const fromCause = ref(false)
 const levelId = ref(null)
@@ -657,8 +662,9 @@ const settlementPolicy = computed(() => {
   const info = gameMode.value === 'challenge' ? store.lastChallengeReward : store.lastLevelReward
   return getSettlementPolicy(gameMode.value, info, levelId.value, expRunRate.value)
 })
-// 非首通经验：错因出口、错题重练、重打第 2 次起，统一受每日上限约束
-const repeatExpGrant = computed(() => fromCause.value || gameMode.value === 'wrong' || expRunRate.value < 1)
+// 非首通经验：错因出口、错题重练、重练卷、随机练习、限时小卷、重打第 2 次起，统一受每日上限约束
+// 随机练习不看来源参数：结算页「再练一组」丢掉 from=cause 后同样计入 1200 日帽
+const repeatExpGrant = computed(() => fromCause.value || isRepeatExpMode(gameMode.value) || expRunRate.value < 1)
 const levelCoinRate = computed(() => (fromCause.value ? 0.2 : settlementPolicy.value.coinRate))
 const coinRateTip = computed(() => {
   const rate = levelCoinRate.value
@@ -902,7 +908,7 @@ onUnmounted(() => {
   }
 })
 
-onLoad((options) => {
+onLoad(async (options) => {
   // 答题页可能已滚动到解析处，切页时 window 会保留该位置，成绩卡被顶到导航栏下沿，
   // 「导航栏 → 成绩卡」之间就没有礼花带的可用空间；进页把滚动归零，转场结束后再补一次
   const resetScroll = () => {
@@ -919,6 +925,7 @@ onLoad((options) => {
   scrollResetTimer = setTimeout(resetScroll, 150)
   gameMode.value = options?.mode || 'random'
   answeredParam.value = Number(options?.answered) || 0
+  dailySetDateParam.value = decodeURIComponent(options?.dset || '')
   fromCause.value = options?.from === 'cause'
   levelId.value = options?.levelId || null
   chapter.value = decodeURIComponent(options?.chapter || '')
@@ -974,7 +981,7 @@ onLoad((options) => {
     const isWrongRetry = gameMode.value === 'wrong'
     // 中途退出已先发过的部分从本局应得里扣掉，避免同一批题目发两次
     if (gameMode.value === 'daily') {
-      const paid = store.takeDailyMidwayReward(store.getTodayStr())
+      const paid = store.takeDailyMidwayReward(dailySetDateParam.value || store.getTodayStr())
       midwayPaidExp.value = paid.exp
       midwayPaidCoins.value = paid.coins
     } else if (gameMode.value === 'level' || gameMode.value === 'speed') {
@@ -982,30 +989,38 @@ onLoad((options) => {
       midwayPaidExp.value = Number(info && info.paidExp) || 0
       midwayPaidCoins.value = Number(info && info.paidCoins) || 0
     }
-    if (!isChallenge && !isWrongRetry) {
+    if (!isWrongRetry) {
       // 学习伙伴：先按本地日结算衰减，再用结算后的心情判断被动是否生效
       const todayKey = store.getTodayStr()
       const hasComboMaster = store.achievements.includes('combo_master')
       userStore.settleCompanion(todayKey, hasComboMaster)
       const bonusRate = passiveBonus(userStore)
-      companionBonus.value = bonusRate > 0 ? Math.round(earnedCoins.value * bonusRate) : 0
+      // 挑战关不给被动金币：挑战是唯一不计 21/日帽的路径，加成等于往这条路上叠加
+      companionBonus.value = (!isChallenge && bonusRate > 0)
+        ? Math.round(earnedCoins.value * bonusRate)
+        : 0
 
-      // 伙伴成长：每关 +5，每答对 +1（每日答题不额外算关卡）
-      const levelExp = (gameMode.value === 'level' || gameMode.value === 'speed') ? 5 : 0
+      // 伙伴成长：每关 +5（闯关/速通/挑战），每答对 +1（每日答题不额外算关卡）
+      const levelExp = (gameMode.value === 'level' || gameMode.value === 'speed' || gameMode.value === 'challenge') ? 5 : 0
       const companionLevelBefore = userStore.companionLevel
       const companionExpBase = levelExp + safeCorrectCount.value
       // 实发以 store 结算为准：学者角色按 +10% 向下取整，页面数字同步
       const companionExpRes = companionExpBase > 0 ? userStore.gainCompanionExp(companionExpBase) : null
       const companionExpGain = companionExpRes && companionExpRes.ok ? companionExpRes.gain : companionExpBase
-      // 今日答对数直接数既有答题历史，不新增存档字段
+      // 今日答对数：挑战/小卷不写 answerHistory，优先取日级指标，历史仅作兜底
       const todayStart = new Date()
       todayStart.setHours(0, 0, 0, 0)
-      const todayCorrect = store.answerHistory.filter(
+      const todayHistoryCorrect = store.answerHistory.filter(
         (item) => item && item.isCorrect && Number(item.timestamp) >= todayStart.getTime()
       ).length
+      const todayMetric = getMetricDayStats(todayStart.getTime(), Date.now() + 1)
+      const todayCorrect = Math.max(todayHistoryCorrect, todayMetric.correct)
       companionSettle.value = {
         correct: todayCorrect,
         expGain: companionExpGain,
+        // 日帽触顶时结算数字可能为 0，附一句说明，避免误以为没算
+        expCapped: !!(companionExpRes && companionExpRes.ok && companionExpRes.capped),
+        expCap: COMPANION_DAILY_EXP_CAP,
         levelBefore: companionLevelBefore,
         levelAfter: userStore.companionLevel,
         mood: userStore.companionMood.value
@@ -1020,14 +1035,13 @@ onLoad((options) => {
       expToGrant = consumeDailyRepeatExp(expToGrant)
       expGrantOverride.value = expToGrant
     }
-    const expResult = store.addExp(expToGrant)
     // 重复路径共用每日金币帽：基础金币与伙伴加成都计入，超出部分不再入账
     let baseCredited = grantedCoins.value
     let bonusCredited = companionBonus.value
     let totalCoins = baseCredited + bonusCredited
     if (repeatCoinRun.value) {
       const requested = totalCoins
-      const cap = userStore.consumeRepeatCoins(requested, store.getTodayStr())
+      const cap = consumeRepeatCoinsShared(requested, store.getTodayStr(), userStore.repeatCoinDaily)
       totalCoins = cap.granted
       baseCredited = Math.min(baseCredited, totalCoins)
       bonusCredited = totalCoins - baseCredited
@@ -1038,9 +1052,43 @@ onLoad((options) => {
         remaining: cap.remaining,
         capped: cap.capped
       }
+      if (cap.next) userStore.repeatCoinDaily = cap.next
     }
+
+    // 首通/升星与每日一题：同一份奖励在两个标签页之间只发一次
+    const clearInfo = store.lastLevelReward
+    const cleanLevel = String(levelId.value || '').replace('-speed', '')
+    const clearSameLevel = String(clearInfo && clearInfo.levelId || '').replace('-speed', '') === cleanLevel
+    let rewardId = ''
+    const dailyDateKey = dailySetDateParam.value || store.getTodayStr()
+    if (gameMode.value === 'daily') {
+      rewardId = `dailyquiz:${dailyDateKey}`
+    } else if (isChallenge) {
+      const challengeInfo = store.lastChallengeReward
+      if (challengeInfo && challengeInfo.firstClear) {
+        rewardId = `challengereward:${challengeInfo.challengeKey}:first`
+      } else if (challengeInfo && challengeInfo.starImproved) {
+        rewardId = `challengereward:${challengeInfo.challengeKey}:star${Number(challengeInfo.stars) || 0}`
+      }
+    } else if (!isWrongRetry && (gameMode.value === 'level' || gameMode.value === 'speed') && clearInfo && clearSameLevel) {
+      if (clearInfo.firstClear) rewardId = `levelreward:${gameMode.value}:${cleanLevel}:first`
+      else if (clearInfo.starImproved) rewardId = `levelreward:${gameMode.value}:${cleanLevel}:star${Number(clearInfo.stars) || 0}`
+    }
+    // 先按应发值渲染，账本判定为“已发”时再归零，避免奖励区闪现“无奖励”
+    rewardCredited = expToGrant > 0 || totalCoins > 0
+    if (rewardId && (expToGrant > 0 || totalCoins > 0) && !(await claimGrant(rewardId))) {
+      expToGrant = 0
+      totalCoins = 0
+      baseCredited = 0
+      bonusCredited = 0
+      expGrantOverride.value = 0
+      coinGrantOverride.value = 0
+    }
+
+    const expResult = store.addExp(expToGrant)
     companionBonusCredited.value = bonusCredited
     store.addCoins(totalCoins)
+    if (gameMode.value === 'daily') clearPendingDailySettlement(dailyDateKey)
     rewardCredited = expToGrant > 0 || totalCoins > 0
 
     // 首次通关发「首通印」；只认本次结算的 firstClear，重进不补发
@@ -1918,6 +1966,7 @@ const goHome = () => {
 .companion-settle-title { font-size: $fs-16; font-weight: bold; color: $c-gray-900; }
 .companion-settle-level { font-size: $fs-12; font-weight: bold; color: $c-brand; }
 .companion-settle-line { display: block; margin-top: 4px; font-size: $fs-12; color: $c-gray-500; }
+.companion-exp-cap { font-size: $fs-12; color: $c-gray-400; }
 .companion-settle-word { display: block; margin-top: 2px; font-size: $fs-12; color: $c-gray-900; }
 .companion-settle-mood { display: flex; align-items: center; gap: $sp-8; margin-top: $sp-8; }
 .companion-settle-track { flex: 1; height: 6px; background: $c-gray-100; border-radius: 3px; overflow: hidden; }

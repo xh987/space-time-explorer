@@ -18,7 +18,7 @@
  * assets = 本次产物的 chunk 清单，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v1.6.7'
+const VERSION = 'v1.7.0'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 // 本次构建的全部 js/css（构建时由 attach-pwa 注入）。
 // 它们与 index.html 一起构成外壳：缺一个 chunk，某个页面就会在离线时打不开。
@@ -281,6 +281,12 @@ async function syncShell(cache) {
   const text = await res.text()
   const remote = parseVersion(text)
   if (!remote) return { version: '', updated: false }
+  // 线上包版本与本 SW 版本不一致（新包已上线但配套 sw.js 还没被浏览器装上）：
+  // 只换外壳会导致「新外壳 + 旧预缓存清单」混版，离线打开未访问页会 404。
+  // 这里不落任何更新，等浏览器装上与新包配套的 SW 后统一更新。
+  // 注意要比 version.json 里的 sw 字段（与 sw.js 的 VERSION 同源），不是业务产物哈希。
+  const swTag = parseSwTag(text)
+  if (VERSION && swTag && swTag !== VERSION) return { version: remote, updated: false, outdated: true }
   // 清单同步缓存一份，离线时按册加载仍能拿到文件名
   await rememberPreviousManifest(cache, text)
   await cache.put(MANIFEST_KEY, manifestResponse(text))
@@ -385,6 +391,16 @@ function parseVersion(text) {
     /* 旧版纯文本版本号 */
   }
   return raw
+}
+
+// version.json 里的 sw 字段 = 构建时写入 sw.js 的 VERSION，用来判断「线上包与本 SW 是否配套」
+function parseSwTag(text) {
+  try {
+    const obj = JSON.parse((text || '').trim())
+    return obj && typeof obj.sw === 'string' ? obj.sw.trim() : ''
+  } catch (e) {
+    return ''
+  }
 }
 
 function manifestResponse(text) {

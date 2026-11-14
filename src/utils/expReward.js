@@ -92,16 +92,38 @@ export function resolveRepeatExpRate({ mode, info, levelId, runKey }) {
 }
 
 /**
+ * 计入「每日非首通经验 1200」的模式。
+ * 错题重练、错题重练卷、随机练习、限时小卷都属于重复/新开对局路径：
+ * 随机练习即使丢掉了 from=cause 来源（结算页「再练一组」），也必须受同一条日帽约束；
+ * 小卷与重练卷当前不在结算页发经验，这里一并纳入，避免后续放开时漏帽。
+ */
+export function isRepeatExpMode(mode) {
+  return mode === 'wrong' || mode === 'random' || mode === 'retry' || mode === 'exam'
+}
+
+/**
  * 扣减当日「非首通经验」额度，返回本次实际可发经验。
  * 额度用尽返回 0，调用方照常展示已发 0，不报错。
+ * 日期水位只向前：today 早于存档日期（回拨 / 跨时区回退）时一律不再发放，
+ * 否则可以「当天用满 → 跳下一天 → 回拨再领」，把两天的额度吃进同一天。
  */
 export function consumeDailyRepeatExp(gain) {
   const amount = Math.max(0, Math.round(Number(gain) || 0))
   if (amount <= 0) return 0
   const today = getLocalDateKey()
   const state = readMap(DAILY_KEY)
-  const used = state && state.date === today ? Number(state.used) || 0 : 0
+  const storedDate = state && typeof state.date === 'string' ? state.date : ''
+  if (storedDate && today < storedDate) return 0
+  const used = storedDate === today ? Number(state.used) || 0 : 0
   const allowed = Math.max(0, Math.min(amount, DAILY_REPEAT_EXP_CAP - used))
-  if (allowed > 0) writeMap(DAILY_KEY, { date: today, used: used + allowed })
+  if (allowed <= 0) return 0
+  const token = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+  const next = { date: today, used: used + allowed, _t: token }
+  writeMap(DAILY_KEY, next)
+  // 先落盘再判：回读 token，另一个标签在窗口内写过则本次放弃发放，避免 1200 变 2400
+  const after = readMap(DAILY_KEY)
+  if (!after || after._t !== token || after.date !== next.date || Number(after.used) !== next.used) {
+    return 0
+  }
   return allowed
 }

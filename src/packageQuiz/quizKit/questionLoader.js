@@ -103,7 +103,8 @@ export async function loadVolumeChapterCounts(subjectId, volume) {
     data.forEach(q => {
       if (!Array.isArray(q.tags)) return
       q.tags.forEach(tag => {
-        if (typeof tag === 'string' && /^第\d+[课节]$/.test(tag)) {
+        // 兼容带册前缀的学科 tag（如化学「八上第17节」）；当前无调用方，仅防将来接回
+        if (typeof tag === 'string' && /^(?:[^\d第]*)?第\d+[课节]$/.test(tag)) {
           counts[tag] = (counts[tag] || 0) + 1
         }
       })
@@ -132,17 +133,23 @@ export async function loadQuestionsBySubject(subjectId) {
 
   try {
     let allQuestions = []
+    let hasFailure = false
     const volumes = getSubjectVolumes(subjectId)
 
     for (const item of volumes) {
       const volumeQuestions = await loadQuestionsByVolume(subjectId, item.volume)
+      // 单册失败时本次聚合是残缺的：不能写缓存，否则恢复网络后整会话都拿旧结果
+      if (getVolumeLoadError(subjectId, item.volume)) hasFailure = true
       allQuestions = allQuestions.concat(volumeQuestions)
     }
 
-    if (!questionCache[subjectId]) {
-      questionCache[subjectId] = {}
+    // 空或残缺聚合一律不缓存，保证断网恢复后下一次进入会真正重新请求
+    if (!hasFailure && allQuestions.length > 0) {
+      if (!questionCache[subjectId]) {
+        questionCache[subjectId] = {}
+      }
+      questionCache[subjectId]._all = allQuestions
     }
-    questionCache[subjectId]._all = allQuestions
     return allQuestions
   } catch (error) {
     console.error(`加载${subjectId}题库失败:`, error)

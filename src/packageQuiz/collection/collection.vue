@@ -5,7 +5,7 @@
         <text class="collection-title">旅途收藏</text>
         <text class="collection-sub">已收集 {{ ownedTotal }}/{{ total }} · 通用残片 {{ fragments }}</text>
         <view class="collection-bar"><view class="collection-bar-fill" :style="{ width: overallPercent + '%' }"></view></view>
-        <text class="collection-hint">每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。其余掉残片：专属每次 +3（优先进度最高的未拥有件），通用按档 1/2/4/8/15。</text>
+        <text class="collection-hint">每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。其余掉残片：专属每次 +1（优先进度最高的未拥有件），通用按档 1/2/4/8/15。</text>
         <text class="collection-week">本周新发现 {{ weekly.newCount }} 件</text>
         <view v-if="allReward" class="collection-all">
           <text class="collection-all-title">已集齐全部收藏</text>

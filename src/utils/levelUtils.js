@@ -4,6 +4,7 @@
  */
 
 import { getChapterLevelNames } from './chapterConfig'
+import { chemistryBookEntries } from './chapterConfigBioChem'
 import { isDifficultyPlayEnabled, orderByDifficulty } from './difficultyPlayConfig'
 
 // ==================== 册别判断 ====================
@@ -45,10 +46,29 @@ export function getChapterNumber(chapterTag) {
 }
 
 /**
+ * 化学章节 tag：以题库实际写法为准（如「八上第17节」）。
+ * 生物/化学课次配置里的 chapters 就是题库 tag，这里直接复用，避免再按课号拼一套。
+ */
+const CHEMISTRY_TAG_BY_CHAPTER = (() => {
+  const map = {}
+  chemistryBookEntries.forEach(book => {
+    (book.chapters || []).forEach(tag => {
+      const match = String(tag).match(/第(\d+)节/)
+      if (match) map[Number(match[1])] = tag
+    })
+  })
+  return map
+})()
+
+/**
  * 根据章节编号与学科生成章节标签
- * 生物/化学用「第N节」，其余学科用「第N课」
+ * 生物用「第N节」；化学优先取题库实际 tag（八上第17-20节带册前缀）；其余学科用「第N课」
+ * 全链路（取题、章节切分、成就/图鉴统计、Boss 错题注入、已学范围）共用本函数，不要再各自拼串
  */
 export function buildChapterTag(chapterNum, subjectId = 'history') {
+  if (subjectId === 'chemistry' && CHEMISTRY_TAG_BY_CHAPTER[chapterNum]) {
+    return CHEMISTRY_TAG_BY_CHAPTER[chapterNum]
+  }
   return (subjectId === 'biology' || subjectId === 'chemistry')
     ? `第${chapterNum}节`
     : `第${chapterNum}课`

@@ -55,7 +55,8 @@ function splitKpTags(tags) {
   if (!Array.isArray(tags)) return out
   for (const tag of tags) {
     if (typeof tag !== 'string') continue
-    if (/^第\d+[课节]$/.test(tag)) continue
+    // 兼容带册前缀的学科 tag（如化学「八上第17节」），避免章节被拆成伪知识点
+    if (/^(?:[^\d第]*)?第\d+[课节]$/.test(tag)) continue
     for (const part of tag.split('|')) {
       const name = part.trim()
       if (name) out.push(name)
@@ -90,7 +91,8 @@ for (const item of bookMap) {
     let matched = false
     if (Array.isArray(q.tags)) {
       for (const tag of q.tags) {
-        if (typeof tag !== 'string' || !/^第\d+[课节]$/.test(tag)) continue
+        // 兼容带册前缀的学科 tag（如化学「八上第17节」）；与 questionLoader 的册索引口径保持一致
+        if (typeof tag !== 'string' || !/^(?:[^\d第]*)?第\d+[课节]$/.test(tag)) continue
         counts[tag] = (counts[tag] || 0) + 1
         matched = true
       }
