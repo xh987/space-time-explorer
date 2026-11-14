@@ -1,27 +1,38 @@
 /**
- * 事件音效系统：全部由 Web Audio 振荡器实时合成，不引入任何音频文件。
+ * 音频系统：事件音效 + 背景音乐，全部由 Web Audio 实时合成，0 音频资源。
  *
- * 约束与实现口径：
- * 1. 首次用户交互（pointerdown/touchstart/keydown/click）后才创建并解锁 AudioContext，
- *    交互之前调用播放全部静默返回，不会报错，也不会触发浏览器自动播放警告。
- * 2. 按事件类别分声道：同一类别同一时刻只保留一个发声实例，新音效会打断上一个，
- *    连续快速作答不会叠成噪音；跨类别混音走统一压缩器，避免叠加削波。
- * 3. 音量档位（低/中/高）与总开关写入设置层；系统"减少动态效果"不参与判断。
- * 4. 切后台（visibilitychange）时停声并挂起上下文，回前台恢复。
- *
- * 连击按 3/5/8/12/20 五段递进：音高上行、和声层数 +1、时值略延长、混响更宽；
- * 各段按功率归一，听感是"更亮更厚"而不是"更大声"。
+ * 1. 首次用户交互后才创建并解锁 AudioContext；之前调用一律静默返回。
+ * 2. 音效按类别分声道，同类同一时刻只留一个实例；总线经总增益 + 限幅器后输出。
+ * 3. BGM 两条（calm / rhythm），切场景交叉淡入淡出；长时间挂起后重建调度，避免双声部。
+ * 4. 音效与 BGM 各自独立音量（0-100），写入设置层；系统"减少动态效果"不影响声音。
  */
 
 import { dataManager } from './dataManager'
 
-export const SFX_VOLUMES = ['low', 'medium', 'high']
+export const DEFAULT_SFX_VOLUME = 60
+export const DEFAULT_BGM_VOLUME = 26
 
-const LEVEL_GAIN = { low: 0.32, medium: 0.6, high: 1 }
-const DEFAULT_VOLUME = 'medium'
+// 0-100 音量映射为增益：开方曲线让低档也有可闻度
+const volGain = (v, max = 1) => {
+  const n = Math.min(100, Math.max(0, Number(v) || 0))
+  return Math.pow(n / 100, 1.3) * max
+}
 
 // 同类音效最小间隔（秒）：低于该间隔的重复触发直接丢弃，配合"打断上一声"双重防叠
 const MIN_GAP = { answer: 0.05, result: 0.4, reward: 0.25, achievement: 0.6, card: 0.3, preview: 0.15 }
+
+// BGM：calm 舒缓、rhythm 有节奏；单步时长为八分音符
+const BGM_STEP = { calm: 60 / 56 / 2, rhythm: 60 / 108 / 2 }
+const BGM_LOOP = { calm: 64, rhythm: 32 }
+const CALM_CHORDS = [
+  [57, 60, 64, 69],
+  [53, 57, 60, 65],
+  [48, 55, 60, 64],
+  [55, 59, 62, 67]
+]
+const RHYTHM_ROOT = [45, 45, 41, 43]
+const RHYTHM_ARP = [69, 72, 76, 74, 72, 69, 67, 64]
+const midiToFreq = (n) => 440 * Math.pow(2, (n - 69) / 12)
 
 // 和声层相对增益；层数越多，单层越低，总功率保持恒定
 const REL_LAYERS = [1, 0.72, 0.6, 0.5, 0.42]
@@ -53,15 +64,23 @@ class SfxEngine {
   constructor() {
     this.ctx = null
     this.master = null
+    this.sfxBus = null
+    this.bgmBus = null
+    this.limiter = null
     this.reverb = null
     this.ready = false
     // 未解锁前一律不出声
     this.unlocked = false
-    this.enabled = true
-    this.volume = DEFAULT_VOLUME
+    this.sfxVolume = DEFAULT_SFX_VOLUME
+    this.bgmVolume = DEFAULT_BGM_VOLUME
+    this.scene = 'calm'
     // 类别 -> 当前发声节点集合
     this.channels = new Map()
+    // 类别 -> 类别增益节点（用于限幅/让位）
+    this.groups = new Map()
     this.lastAt = {}
+    this.bgm = { scene: null, gain: null, timer: null, nodes: new Set(), nextTime: 0, step: 0 }
+    this.bgmDuckTimer = null
     this._loadPrefs()
     this._bindLifecycle()
   }
@@ -71,27 +90,46 @@ class SfxEngine {
   _loadPrefs() {
     try {
       const saved = dataManager.loadSettings() || {}
-      if (typeof saved.sfxEnabled === 'boolean') this.enabled = saved.sfxEnabled
-      if (LEVEL_GAIN[saved.sfxVolume]) this.volume = saved.sfxVolume
+      // 兼容 1.6.5 的档位字符串与总开关
+      const legacy = { low: 32, medium: 60, high: 100 }
+      let sfx = saved.sfxVolume
+      if (typeof sfx === 'string') sfx = legacy[sfx]
+      if (typeof sfx === 'number') this.sfxVolume = Math.min(100, Math.max(0, sfx))
+      if (saved.sfxEnabled === false) this.sfxVolume = 0
+      if (typeof saved.bgmVolume === 'number') {
+        this.bgmVolume = Math.min(100, Math.max(0, saved.bgmVolume))
+      }
     } catch (e) {
-      // 设置层读取失败时保持默认（开启、中档），不影响其它功能
+      // 设置层读取失败时保持默认，不影响其它功能
     }
   }
 
   configure(next) {
     if (!next) return
-    if (typeof next.enabled === 'boolean') this.enabled = next.enabled
-    if (LEVEL_GAIN[next.volume]) this.volume = next.volume
-    if (!this.enabled) this._stopAll()
-    if (this.master && this.ctx) {
-      try {
-        this.master.gain.setTargetAtTime(this._gain(), this.ctx.currentTime, 0.02)
-      } catch (e) { /* 上下文未就绪时忽略 */ }
+    if (typeof next.sfxVolume === 'number') this.sfxVolume = Math.min(100, Math.max(0, next.sfxVolume))
+    if (typeof next.bgmVolume === 'number') this.bgmVolume = Math.min(100, Math.max(0, next.bgmVolume))
+    if (next.scene) this.scene = next.scene
+    if (this.ctx) {
+      const t = this.ctx.currentTime
+      try { this.sfxBus.gain.setTargetAtTime(this._sfxGain(), t, 0.03) } catch (e) {}
+      this._applyBgmGain()
     }
+    if (this.sfxVolume === 0) this.flushSfx()
+    if (this.bgmVolume === 0) this._stopBgm(0.3)
+    else if (this.unlocked) this._startBgm(this.scene)
   }
 
-  _gain() {
-    return this.enabled ? (LEVEL_GAIN[this.volume] || LEVEL_GAIN.medium) : 0
+  _sfxGain() {
+    return volGain(this.sfxVolume)
+  }
+
+  _bgmGain() {
+    return volGain(this.bgmVolume, 0.55)
+  }
+
+  _applyBgmGain() {
+    if (!this.ctx || !this.bgm.gain) return
+    try { this.bgm.gain.gain.setTargetAtTime(this._bgmGain(), this.ctx.currentTime, 0.06) } catch (e) {}
   }
 
   // ===== 生命周期与解锁 =====
@@ -109,6 +147,28 @@ class SfxEngine {
       if (document.hidden) this.onBackground()
       else this.onForeground()
     })
+    // 页面切换：路由变化时收掉上一页未播完的反馈音（BGM 不动，由目标页决定场景）
+    // H5 走 history/popstate，小程序走 uni 拦截器
+    try {
+      const push = history.pushState.bind(history)
+      const replace = history.replaceState.bind(history)
+      history.pushState = (...args) => {
+        this.flushSfx()
+        return push(...args)
+      }
+      history.replaceState = (...args) => {
+        this.flushSfx()
+        return replace(...args)
+      }
+      window.addEventListener('popstate', () => this.flushSfx())
+    } catch (e) {}
+    if (typeof uni !== 'undefined' && typeof uni.addInterceptor === 'function') {
+      ;['navigateTo', 'redirectTo', 'reLaunch', 'switchTab', 'navigateBack'].forEach((api) => {
+        try {
+          uni.addInterceptor(api, { invoke: () => this.flushSfx() })
+        } catch (e) {}
+      })
+    }
   }
 
   _ensureCtx() {
@@ -118,25 +178,34 @@ class SfxEngine {
     if (!Ctor) return null
     try {
       const ctx = new Ctor()
+      // 总线路由：音效总线 + 音乐总线 -> 总增益 -> 限幅 -> 输出
+      const limiter = ctx.createDynamicsCompressor()
+      limiter.threshold.value = -6
+      limiter.knee.value = 6
+      limiter.ratio.value = 20
+      limiter.attack.value = 0.002
+      limiter.release.value = 0.15
+      limiter.connect(ctx.destination)
       const master = ctx.createGain()
-      master.gain.value = this._gain()
-      // 统一压缩：多音效叠加时压住峰值，避免削波与"越连越炸"
-      const comp = ctx.createDynamicsCompressor()
-      comp.threshold.value = -14
-      comp.knee.value = 10
-      comp.ratio.value = 3
-      comp.attack.value = 0.003
-      comp.release.value = 0.25
-      master.connect(comp)
-      comp.connect(ctx.destination)
+      master.gain.value = 1
+      master.connect(limiter)
+      const sfxBus = ctx.createGain()
+      sfxBus.gain.value = this._sfxGain()
+      sfxBus.connect(master)
+      const bgmBus = ctx.createGain()
+      bgmBus.gain.value = this._bgmGain()
+      bgmBus.connect(master)
       const wet = ctx.createGain()
       wet.gain.value = 0.9
       const reverb = ctx.createConvolver()
       reverb.buffer = this._impulse(ctx, 1.6, 2.8)
       reverb.connect(wet)
-      wet.connect(master)
+      wet.connect(sfxBus)
       this.ctx = ctx
       this.master = master
+      this.sfxBus = sfxBus
+      this.bgmBus = bgmBus
+      this.limiter = limiter
       this.reverb = reverb
       this.ready = true
       return ctx
@@ -150,18 +219,26 @@ class SfxEngine {
     if (!ctx) return
     // 手势已经发生：即使上下文还在恢复中，也允许后续播放排队等恢复完成
     this.unlocked = true
-    if (ctx.state === 'running') return
-    try {
-      const p = ctx.resume()
-      if (!p || typeof p.then !== 'function') return
-      p.catch(() => {})
-    } catch (e) {
-      // iOS 在非手势栈里 resume 会抛错，等下一次手势重试即可
+    const startBgm = () => {
+      if (this.bgmVolume > 0) this._startBgm(this.scene)
     }
+    if (ctx.state !== 'running') {
+      try {
+        const p = ctx.resume()
+        if (p && typeof p.then === 'function') p.then(startBgm).catch(() => {})
+        else startBgm()
+      } catch (e) {
+        // iOS 在非手势栈里 resume 会抛错，等下一次手势重试即可
+      }
+      return
+    }
+    // 首次解锁后起播当前场景的背景音乐
+    startBgm()
   }
 
   onBackground() {
     this._stopAll()
+    this._stopBgm(0.2)
     if (this.ctx && this.ctx.state === 'running') {
       try { this.ctx.suspend() } catch (e) {}
     }
@@ -169,9 +246,232 @@ class SfxEngine {
 
   onForeground() {
     if (!this.ctx) return
-    if (this.ctx.state === 'suspended') {
-      try { this.ctx.resume().catch(() => {}) } catch (e) {}
+    // 回来重建调度：旧定时器与旧声部已清空，不会叠成两条
+    const start = () => {
+      if (this.unlocked && this.bgmVolume > 0) this._startBgm(this.scene)
     }
+    if (this.ctx.state === 'suspended') {
+      try {
+        const p = this.ctx.resume()
+        if (p && typeof p.then === 'function') p.then(start).catch(() => {})
+        else start()
+      } catch (e) {
+        start()
+      }
+      return
+    }
+    start()
+  }
+
+  // 场景切换：calm（首页/静态页）/ rhythm（答题/闯关/冲刺）/ off
+  setScene(name) {
+    const next = name === 'rhythm' ? 'rhythm' : name === 'off' ? 'off' : 'calm'
+    this.scene = next
+    if (!this.unlocked) return
+    if (next === 'off' || this.bgmVolume === 0) this._stopBgm(0.6)
+    else this._startBgm(next)
+  }
+
+  // 页面切换时收掉上一页残留的音效（不动 BGM）
+  flushSfx() {
+    Array.from(this.channels.keys()).forEach((cat) => this._stop(cat, 0.04))
+  }
+
+  // ===== BGM 合成与交叉淡入淡出 =====
+
+  _startBgm(name) {
+    if (!this.ctx || !this.sfxOrBgmReady()) return
+    if (this.bgm.scene === name && this.bgm.timer) return
+    this._stopBgm(0.9, true)
+    const gain = this.ctx.createGain()
+    gain.gain.value = 0.0001
+    gain.connect(this.bgmBus)
+    const state = this.bgm
+    state.scene = name
+    state.gain = gain
+    state.nodes = new Set()
+    state.step = 0
+    state.nextTime = this.ctx.currentTime + 0.08
+    try {
+      // 交叉淡入
+      gain.gain.setValueAtTime(0.0001, this.ctx.currentTime)
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, this._bgmGain() > 0 ? 1 : 0.0001), this.ctx.currentTime + 0.9)
+    } catch (e) {}
+    this._bgmTick()
+    state.timer = setInterval(() => this._bgmTick(), 240)
+  }
+
+  sfxOrBgmReady() {
+    return !!this.ctx && this.ctx.state === 'running'
+  }
+
+  _stopBgm(fade = 0.6, keepScene = false) {
+    const state = this.bgm
+    if (state.timer) {
+      clearInterval(state.timer)
+      state.timer = null
+    }
+    const oldGain = state.gain
+    const oldNodes = state.nodes
+    state.gain = null
+    state.nodes = new Set()
+    if (!keepScene) state.scene = null
+    if (!this.ctx) return
+    const t = this.ctx.currentTime
+    if (oldGain) {
+      try {
+        oldGain.gain.cancelScheduledValues(t)
+        oldGain.gain.setValueAtTime(Math.max(0.0001, oldGain.gain.value), t)
+        oldGain.gain.exponentialRampToValueAtTime(0.0001, t + fade)
+      } catch (e) {}
+    }
+    oldNodes.forEach((node) => {
+      try { node.stop(t + fade + 0.02) } catch (e) {}
+    })
+    if (oldGain) setTimeout(() => { try { oldGain.disconnect() } catch (e) {} }, Math.ceil((fade + 0.1) * 1000))
+  }
+
+  _bgmTick() {
+    const ctx = this.ctx
+    const state = this.bgm
+    if (!ctx || !state.scene || ctx.state !== 'running') return
+    const stepDur = BGM_STEP[state.scene]
+    const loop = BGM_LOOP[state.scene]
+    // 只提前 0.6 秒排期，切后台/挂起时丢失的量可控
+    while (state.nextTime < ctx.currentTime + 0.6) {
+      const step = state.step % loop
+      if (state.scene === 'calm') this._calmStep(step, state.nextTime)
+      else this._rhythmStep(step, state.nextTime)
+      state.step = (state.step + 1) % loop
+      state.nextTime += stepDur
+    }
+    // 清理已结束的节点引用，避免长时间播放内存增长
+    state.nodes.forEach((node) => {
+      if (node.__end && node.__end < ctx.currentTime - 1) state.nodes.delete(node)
+    })
+  }
+
+  _bgmTone(freq, at, dur, gainValue, type = 'sine', cutoff = 0) {
+    const ctx = this.ctx
+    try {
+      const osc = ctx.createOscillator()
+      osc.type = type
+      osc.frequency.setValueAtTime(freq, at)
+      const g = ctx.createGain()
+      g.gain.setValueAtTime(0.0001, at)
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gainValue), at + 0.04)
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur)
+      let head = osc
+      if (cutoff) {
+        const f = ctx.createBiquadFilter()
+        f.type = 'lowpass'
+        f.frequency.setValueAtTime(cutoff, at)
+        head.connect(f)
+        head = f
+      }
+      head.connect(g)
+      g.connect(this.bgm.gain)
+      osc.start(at)
+      osc.stop(at + dur + 0.02)
+      osc.__end = at + dur
+      this.bgm.nodes.add(osc)
+    } catch (e) {}
+  }
+
+  _calmStep(step, at) {
+    // 16 步一小节，4 小节一循环：低音铺底 + 分解和弦 + 稀疏旋律
+    const bar = Math.floor(step / 16) % 4
+    const chord = CALM_CHORDS[bar]
+    if (step % 16 === 0) {
+      chord.slice(0, 3).forEach((n, i) => {
+        this._bgmTone(midiToFreq(n - 12), at + i * 0.02, 3.6, 0.05, 'triangle', 700)
+      })
+    }
+    if (step % 2 === 0) {
+      const note = chord[(step / 2) % chord.length]
+      this._bgmTone(midiToFreq(note + 12), at, 0.9, 0.028, 'sine', 1800)
+    }
+    if (step % 8 === 4) {
+      this._bgmTone(midiToFreq(chord[3] + 12), at, 1.4, 0.02, 'sine', 2200)
+    }
+  }
+
+  _rhythmStep(step, at) {
+    // 8 步一小节：软底鼓 + 八分音符分解和弦 + 轻气声
+    const bar = Math.floor(step / 8) % 4
+    const root = RHYTHM_ROOT[bar]
+    if (step % 8 === 0) {
+      this._bgmTone(midiToFreq(root - 12), at, 0.32, 0.055, 'sine', 300)
+      this._bgmTone(midiToFreq(root), at, 0.24, 0.035, 'triangle', 500)
+    }
+    if (step % 8 === 4) this._bgmTone(midiToFreq(root - 5), at, 0.2, 0.03, 'sine', 400)
+    this._bgmTone(midiToFreq(RHYTHM_ARP[step % 8] - 12), at, 0.22, 0.026, 'triangle', 1600)
+    this._bgmNoise(at, step % 2 === 0 ? 0.012 : 0.006, 9000)
+  }
+
+  _bgmNoise(at, gainValue, freq) {
+    const ctx = this.ctx
+    try {
+      // 复用同一段噪声缓冲，避免低端机高频分配
+      if (!this._noiseBuf) {
+        const len = Math.max(1, Math.floor(ctx.sampleRate * 0.05))
+        this._noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate)
+        const data = this._noiseBuf.getChannelData(0)
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1
+      }
+      const src = ctx.createBufferSource()
+      src.buffer = this._noiseBuf
+      const f = ctx.createBiquadFilter()
+      f.type = 'highpass'
+      f.frequency.value = freq
+      const g = ctx.createGain()
+      g.gain.setValueAtTime(gainValue, at)
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.05)
+      src.connect(f)
+      f.connect(g)
+      g.connect(this.bgm.gain)
+      src.start(at)
+      src.stop(at + 0.06)
+      src.__end = at + 0.06
+      this.bgm.nodes.add(src)
+    } catch (e) {}
+  }
+
+  // 答题时轻压 BGM，保证反馈音不被垫底音乐盖住
+  _duckBgm() {
+    if (!this.ctx || !this.bgm.gain || !this.bgm.timer) return
+    const t = this.ctx.currentTime
+    try {
+      this.bgm.gain.gain.cancelScheduledValues(t)
+      this.bgm.gain.gain.setTargetAtTime(0.7, t, 0.03)
+    } catch (e) {}
+    if (this.bgmDuckTimer) clearTimeout(this.bgmDuckTimer)
+    this.bgmDuckTimer = setTimeout(() => {
+      this.bgmDuckTimer = null
+      if (!this.ctx || !this.bgm.gain) return
+      try { this.bgm.gain.gain.setTargetAtTime(1, this.ctx.currentTime, 0.06) } catch (e) {}
+    }, 320)
+  }
+
+  // 高优先级音效（12 连以上、史诗以上抽卡）让其它类别短暂让位，避免糊成一片
+  _duckOthers(keepCat, factor, holdMs) {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime
+    this.groups.forEach((group, cat) => {
+      if (cat === keepCat) return
+      try {
+        group.gain.cancelScheduledValues(t)
+        group.gain.setTargetAtTime(factor, t, 0.02)
+      } catch (e) {}
+      const timers = this._groupTimers || (this._groupTimers = new Map())
+      const old = timers.get(cat)
+      if (old) clearTimeout(old)
+      timers.set(cat, setTimeout(() => {
+        timers.delete(cat)
+        if (!this.ctx) return
+        try { group.gain.setTargetAtTime(1, this.ctx.currentTime, 0.08) } catch (e) {}
+      }, holdMs))
+    })
   }
 
   // ===== 合成基础设施 =====
@@ -191,7 +491,7 @@ class SfxEngine {
   // 统一入口：开关/解锁/上下文状态/同类最小间隔都在这里判定，
   // 上下文尚未 running 时把本次播放排到 resume 之后，保证首次交互那一下也出声
   _gate(cat, fn) {
-    if (!this.enabled || !this.unlocked) return
+    if (this.sfxVolume <= 0 || !this.unlocked) return
     const ctx = this.ctx
     if (!ctx) return
     if (ctx.state !== 'running') {
@@ -249,6 +549,25 @@ class SfxEngine {
 
   _stopAll() {
     Array.from(this.channels.keys()).forEach((cat) => this._stop(cat, 0.01))
+    if (this._groupTimers) {
+      this._groupTimers.forEach((id) => clearTimeout(id))
+      this._groupTimers.clear()
+    }
+    this.groups.forEach((group) => {
+      try { group.gain.value = 1 } catch (e) {}
+    })
+  }
+
+  // 类别增益节点：音效路由到各自类别，再汇入音效总线
+  _group(cat) {
+    let group = this.groups.get(cat)
+    if (!group && this.ctx) {
+      group = this.ctx.createGain()
+      group.gain.value = 1
+      group.connect(this.sfxBus)
+      this.groups.set(cat, group)
+    }
+    return group || this.sfxBus
   }
 
   _tone(cat, opt) {
@@ -277,7 +596,7 @@ class SfxEngine {
         head = filter
       }
       head.connect(g)
-      g.connect(this.master)
+      g.connect(this._group(cat))
       if (wet > 0 && this.reverb) {
         const send = ctx.createGain()
         send.gain.value = wet
@@ -312,7 +631,7 @@ class SfxEngine {
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
       src.connect(filter)
       filter.connect(g)
-      g.connect(this.master)
+      g.connect(this._group(cat))
       if (wet > 0 && this.reverb) {
         const send = ctx.createGain()
         send.gain.value = wet
@@ -330,11 +649,17 @@ class SfxEngine {
   // 答对/答错；连击达到段位时用连击音替代答对音，避免两个音叠在一起
   answer(isCorrect, combo = 0) {
     this._gate('answer', () => {
+      this._duckBgm()
       this._stop('answer')
       if (isCorrect) {
         const tier = comboIndexOf(combo)
-        if (tier >= 0) this._combo(tier)
-        else this._correct()
+        if (tier >= 0) {
+          this._combo(tier)
+          // 12 连以上给最高优先级，其它类别短暂让位
+          if (tier >= 3) this._duckOthers('answer', 0.45, 950)
+        } else {
+          this._correct()
+        }
       } else if (combo >= 3) {
         // 连击中断：下行收束音，顺带表达答错
         this._break()
@@ -432,6 +757,8 @@ class SfxEngine {
       this._stop('card')
       const idx = CARD_ORDER.indexOf(String(rarity || '').toLowerCase())
       const tier = CARD_TIERS[idx < 0 ? 0 : idx]
+      // 史诗以上抽卡与高段位连击同级，避免两片大音效糊在一起
+      if (idx >= 2) this._duckOthers('card', 0.45, 800)
       for (let i = 0; i < tier.notes; i++) {
         this._tone('card', {
           freq: tier.root * HARMONICS[i],
@@ -481,3 +808,6 @@ export const playResult = (success) => sfx.result(success)
 export const playReward = () => sfx.reward()
 export const playAchievement = () => sfx.achievement()
 export const playCardReveal = (rarity) => sfx.card(rarity)
+export const setBgmScene = (name) => sfx.setScene(name)
+export const flushSfx = () => sfx.flushSfx()
+export const configureAudio = (cfg) => sfx.configure(cfg)
