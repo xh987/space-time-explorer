@@ -15,7 +15,8 @@ export default defineConfig({
   base: './',
   server: {
     host: '0.0.0.0',
-    port: 5173,
+    // 稳定线与开发线同时起服务时靠端口区分 origin，避免 localStorage / CacheStorage 互相串
+    port: Number(process.env.DEV_PORT) || 5173,
     allowedHosts: true
   },
   build: {

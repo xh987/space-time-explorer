@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+# worktree 里 node_modules 是软链，上面的目录规则匹配不到它
+node_modules
 
 # Build output
 dist/
