@@ -31,10 +31,10 @@
       <view class="lesson-head">
         <text class="lesson-title">{{ lessonView.label }}</text>
         <text class="lesson-meta">
-          {{ subjectName(lessonView.subject) }} · 第 {{ lessonView.chapter }} 课 · {{ lessonView.items.length }} 题
+          {{ subjectName(lessonView.subject) }} · 第 {{ lessonView.chapter }} {{ unitOf(lessonView.subject) }} · {{ lessonView.items.length }} 题
         </text>
         <view class="lesson-actions">
-          <button v-if="lessonView.hasCard" class="btn ghost" @click="openCardOf(lessonView)">本课知识卡</button>
+          <button v-if="lessonView.hasCard" class="btn ghost" @click="openCardOf(lessonView)">本{{ unitOf(lessonView.subject) }}知识卡</button>
           <button class="btn" @click="goLessonLevel">去这一课闯关</button>
         </view>
       </view>
@@ -44,10 +44,6 @@
           <text class="q-arrow">›</text>
         </view>
       </view>
-    </template>
-
-    <template v-else-if="loading">
-      <view class="state"><text class="state-text">正在检索…</text></view>
     </template>
 
     <!-- 无命中：给相邻知识点标签，而不是干巴巴一句「没有找到」 -->
@@ -79,10 +75,10 @@
           <view class="kp-main">
             <text class="kp-label">{{ row.label }}</text>
             <text class="kp-meta">
-              {{ subjectName(row.subject) }} · 第 {{ row.chapter }} 课 · 本课 {{ row.count }} 题
+              {{ subjectName(row.subject) }} · 第 {{ row.chapter }} {{ unitOf(row.subject) }} · 本{{ unitOf(row.subject) }} {{ row.count }} 题
             </text>
           </view>
-          <view v-if="cardOf(row)" class="kp-card" @click.stop="openCardOf(row)">课卡</view>
+          <view v-if="cardOf(row)" class="kp-card" @click.stop="openCardOf(row)">知识卡</view>
           <view v-if="cardOf(row)" class="kp-card" @click.stop="openLinks(row)">关联</view>
           <text class="kp-arrow">›</text>
         </view>
@@ -99,7 +95,7 @@
         <view v-for="row in result.questions" :key="row.qid" class="q-row" @click="openPreview(row)">
           <view class="q-main">
             <text class="q-text">{{ row.summary }}</text>
-            <text class="q-meta">{{ subjectName(row.subject) }} · 第 {{ row.chapter }} 课</text>
+            <text class="q-meta">{{ subjectName(row.subject) }} · 第 {{ row.chapter }} {{ unitOf(row.subject) }}</text>
           </view>
           <text class="q-arrow">›</text>
         </view>
@@ -115,7 +111,7 @@
         <view class="sheet-bar"></view>
         <text class="sheet-close" @click="closePreview">关闭</text>
         <view class="pv-head">
-          <text class="pv-tag">{{ subjectName(preview.subject) }} · 第 {{ preview.chapter }} 课</text>
+          <text class="pv-tag">{{ subjectName(preview.subject) }} · 第 {{ preview.chapter }} {{ unitOf(preview.subject) }}</text>
           <text class="pv-id">{{ preview.qid }}</text>
         </view>
         <scroll-view scroll-y class="pv-body">
@@ -142,7 +138,7 @@
               </view>
             </template>
             <view v-else class="pv-lock">
-              <text class="pv-lock-text">本课通关后可看解析</text>
+              <text class="pv-lock-text">本{{ unitOf(lessonView.subject) }}通关后可看解析</text>
             </view>
           </template>
         </scroll-view>
@@ -173,10 +169,11 @@ import {
 
 const store = useGameStore()
 const letters = ['A', 'B', 'C', 'D', 'E', 'F']
+// 生物/化学按「节」编号，其余学科按「课」；检索结果与闯关页用词保持一致
+const unitOf = (subject) => (subject === 'biology' || subject === 'chemistry' ? '节' : '课')
 
 const query = ref('')
 const autoFocus = ref(true)
-const loading = ref(false)
 const error = ref(false)
 const index = ref(null)
 const result = ref({ query: '', kp: [], kpTotal: 0, questions: [], questionTotal: 0 })
@@ -259,10 +256,8 @@ function runSearch() {
     fallback.value = []
     return
   }
-  loading.value = true
   result.value = searchKp(idx, query.value)
   loadFallback(idx)
-  loading.value = false
 }
 
 function openLesson(row) {
@@ -430,7 +425,7 @@ function retry() {
 .state-btn {
   margin-top: 24rpx;
   font-size: 26rpx;
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
   background: var(--c-brand-soft);
   border-radius: 32rpx;
 }
@@ -481,7 +476,7 @@ function retry() {
   padding: 10rpx 20rpx;
   margin-right: 16rpx;
   font-size: 24rpx;
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
   background: var(--c-brand-soft);
   border-radius: 24rpx;
 }
@@ -558,7 +553,7 @@ function retry() {
   box-sizing: border-box;
   padding: 0 4rpx;
   font-size: 24rpx;
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
 }
 .lesson-head {
   margin-top: 16rpx;
@@ -592,7 +587,7 @@ function retry() {
   border-radius: 40rpx;
 }
 .btn.ghost {
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
   background: var(--c-surface);
   border: 1rpx solid var(--c-line);
 }
@@ -648,7 +643,7 @@ function retry() {
 }
 .pv-tag {
   font-size: 24rpx;
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
 }
 .pv-id {
   margin-left: 12rpx;
@@ -733,7 +728,7 @@ function retry() {
   color: var(--c-ink-4);
 }
 .pv-exp-label {
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
   background: var(--c-brand-soft);
 }
 .pv-exp-text {

@@ -17,6 +17,10 @@
         try {
           var raw = localStorage.getItem('ste_user_profile')
           var saved = raw ? JSON.parse(raw) : null
+          // 存档实际是签名包装的 {__signedData, __signature}，扁平读字段永远取不到，冷启动必闪
+          if (saved && saved.__signedData !== undefined) {
+            saved = typeof saved.__signedData === 'string' ? JSON.parse(saved.__signedData) : saved.__signedData
+          }
           if (saved && saved.themeMode) mode = saved.themeMode
         } catch (e) {}
         var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
@@ -64,111 +68,188 @@
           location.hostname === 'localhost' || location.hostname === '127.0.0.1'
         if ('serviceWorker' in navigator && secure) {
           window.addEventListener('load', function () {
-            navigator.serviceWorker.register('./sw.js' + q).catch(function (err) {
+            // updateViaCache: 'none'：sw.js 自身绕过 HTTP 缓存，避免最长 24 小时才检查一次更新
+            regPromise = navigator.serviceWorker.register('./sw.js' + q, { updateViaCache: 'none' })
+            regPromise.then(function (reg) {
+              reg.addEventListener('updatefound', function () {
+                var worker = reg.installing
+                if (!worker) return
+                worker.addEventListener('statechange', function () {
+                  // 有旧 SW 在控制、新 SW 装好等待接管：这是真的新包，才提示
+                  if (worker.state === 'installed' && navigator.serviceWorker.controller) showTip()
+                })
+              })
+              if (reg.waiting && navigator.serviceWorker.controller) showTip()
+            }).catch(function (err) {
               console.warn('[PWA] Service Worker 注册失败:', err)
             })
             watchUpdate()
           })
         }
 
-        // 新版本提示：外壳版本由构建写入（attach-pwa 替换 __SHELL_VER__），
-        // 与线上 version.json 不一致才出现；刷新拿到新外壳后自然消失，
-        // 同一页面只出现一次。dev 环境占位未替换，直接跳过。
+        // 新版本提示：判定来源只有 SW（缓存里实际写入的外壳版本 + 是否真有等待接管的新 SW），
+        // 页面不再自己拉 version.json、也不再拿远端版本跟 SHELL_VER 比，
+        // 避免「SW 说没换、页面说新了」两边各判一次导致的刷新死循环。
+        // 外壳版本由构建写入（attach-pwa 替换 __SHELL_VER__），dev 占位未替换时直接跳过。
         var SHELL_VER = '__SHELL_VER__'
+        var regPromise = null
+        var reloaded = false
+        var tipShown = false
+
+        // 向 SW 问一次：CHECK_UPDATE 返回 { version, updated, outdated }，version 是缓存里实际的外壳版本
+        function askSW(type) {
+          return new Promise(function (resolve) {
+            var sw = navigator.serviceWorker
+            if (!sw || !sw.controller || !window.MessageChannel) return resolve(null)
+            var ch = new MessageChannel()
+            var done = false
+            var finish = function (d) { if (done) return; done = true; resolve(d || null) }
+            var timer = setTimeout(function () { finish(null) }, 3000)
+            ch.port1.onmessage = function (ev) { clearTimeout(timer); finish(ev && ev.data) }
+            try { sw.controller.postMessage({ type: type }, [ch.port2]) } catch (e) { clearTimeout(timer); finish(null) }
+          })
+        }
+
+        // 强制让浏览器去检查一次 sw.js：只有导航才检查的话，浏览器最长 24 小时才会发现新包
+        function checkRegistration() {
+          if (!regPromise) return
+          regPromise.then(function (reg) { if (reg && reg.update) reg.update().catch(function () {}) }).catch(function () {})
+        }
+
+        function reloadOnce() {
+          if (reloaded) return
+          reloaded = true
+          location.reload()
+        }
+
+        // 只清外壳相关缓存：外壳 HTML 与它自己的版本号。
+        // 离线分册、知识卡分片等资源都缓存在同一个 Cache 里，整仓 caches.delete 会把用户
+        // 已下载的离线内容一起清掉，代价远大于这次更新失败本身。
+        function purgeShellCache() {
+          if (!window.caches) return Promise.resolve()
+          var shellKeys = ['./', './__shell_version']
+          return caches.keys().then(function (names) {
+            return Promise.all(names.map(function (name) {
+              return caches.open(name).then(function (cache) {
+                return Promise.all(shellKeys.map(function (key) {
+                  return cache.delete(key).catch(function () {
+                    try { return cache.delete(new URL(key, location.href).href) } catch (e) { return false }
+                  })
+                }))
+              })
+            }))
+          }).catch(function () {})
+        }
+
+        // 兜底：只清外壳缓存 + 注销 SW，再带 ?r= 强刷。正常路径不应走到。
+        function hardReset() {
+          if (reloaded) return
+          reloaded = true
+          var jobs = [purgeShellCache()]
+          try {
+            if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (r) { return r.unregister() }))
+            }))
+          } catch (e) {}
+          Promise.all(jobs).catch(function () {}).then(function () {
+            var u = location.href
+            try {
+              var p = new URL(location.href)
+              p.searchParams.set('r', String(Date.now()))
+              u = p.toString()
+            } catch (e) {}
+            location.replace(u)
+          })
+        }
+
+        // 让 SW 同步一次外壳；只有缓存里的外壳版本真的变了才刷新，否则按来源决定是否兜底。
+        // allowHardReset=false 表示「等不到 installing / 弱网超时」：只提示，不注销 SW，
+        // 否则此刻断网就没有 SW 能服务首屏。
+        function syncThenReload(tip, allowHardReset) {
+          askSW('SYNC_SHELL').then(function (d) {
+            if (d && d.version && d.version !== SHELL_VER) { reloadOnce(); return }
+            if (!allowHardReset) {
+              if (tip) tip.textContent = '网络较慢，暂未取到新版本，请稍后重试'
+              return
+            }
+            if (tip) tip.textContent = '暂未取到新版本，已重试刷新'
+            setTimeout(hardReset, 800)
+          })
+        }
+
+        // 点一次即生效：先让新 SW 接管（waiting → skipWaiting → controllerchange），
+        // 接管后由新 SW 同步外壳，确认版本变了再刷新
+        function updateNow(tip) {
+          tip.textContent = '更新中…'
+          var sw = navigator.serviceWorker
+          if (!sw) { reloadOnce(); return }
+          var settled = false
+          var updateChecked = false
+          var go = function (allowHardReset) {
+            if (settled) return
+            settled = true
+            syncThenReload(tip, allowHardReset)
+          }
+          try {
+            sw.addEventListener('controllerchange', function () { setTimeout(function () { go(true) }, 200) }, { once: true })
+          } catch (e) {}
+          regPromise.then(function (reg) {
+            if (!reg) return
+            if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' })
+            if (reg.update) {
+              reg.update().then(function () { updateChecked = true }, function () { updateChecked = true })
+            } else {
+              updateChecked = true
+            }
+          }).catch(function () {})
+          // 没有新 SW 在装（当前 SW 已是最新）：直接同步外壳，不必等满 8 秒。
+          // 只有 update() 真的返回且仍无 installing/waiting 才算「确实已最新」，允许兜底；
+          // 弱网等不到结果时只提示，不注销 SW。
+          setTimeout(function () {
+            regPromise.then(function (reg) {
+              if (reg && !reg.installing && !reg.waiting) go(updateChecked)
+            }).catch(function () {})
+          }, 800)
+          // 有新 SW 正在装但迟迟不接管时的兜底；未确认更新结果时同样不动 SW
+          setTimeout(function () { go(updateChecked) }, 8000)
+        }
+
+        function showTip() {
+          if (tipShown || reloaded) return
+          tipShown = true
+          var tip = document.createElement('div')
+          tip.id = 'pwa-tip'
+          tip.textContent = '有新版本，点此更新'
+          tip.style.cssText = 'position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;padding:8px 14px;border-radius:16px;background:#1E3A8A;color:#fff;font:13px/1.4 -apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;max-width:80vw'
+          tip.onclick = function () { updateNow(tip) }
+          document.body.appendChild(tip)
+        }
 
         function watchUpdate() {
           if (!SHELL_VER || SHELL_VER.charAt(0) === '_') return
-          var shown = false
           var lastCheck = 0
 
           function check() {
-            if (shown) return
+            if (tipShown || reloaded) return
             var now = Date.now()
             if (now - lastCheck < 60000) return
             lastCheck = now
-            var ctrl = window.AbortController ? new AbortController() : null
-            var opt = { cache: 'no-store' }
-            var timer
-            if (ctrl) {
-              opt.signal = ctrl.signal
-              timer = setTimeout(function () { ctrl.abort() }, 3000)
-            }
-            fetch('./version.json' + q, opt)
-              .then(function (r) { return r.ok ? r.json() : null })
-              .then(function (d) {
-                clearTimeout(timer)
-                if (d && d.version && d.version !== SHELL_VER) show()
-              })
-              .catch(function () { clearTimeout(timer) })
+            askSW('CHECK_UPDATE').then(function (st) {
+              if (!st || tipShown) return
+              // 线上有配套新 SW：让浏览器去装，装好后由 updatefound/waiting 提示
+              if (st.outdated) checkRegistration()
+              // 缓存里的外壳已经换成另一版：刷新就能拿到
+              if (st.version && st.version !== SHELL_VER) showTip()
+            })
           }
 
-          function show() {
-            if (shown) return
-            shown = true
-            var tip = document.createElement('div')
-            tip.id = 'pwa-tip'
-            tip.textContent = '有新版本，点此更新'
-            tip.style.cssText = 'position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;padding:8px 14px;border-radius:16px;background:#1E3A8A;color:#fff;font:13px/1.4 -apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;max-width:80vw'
-            tip.onclick = function () {
-              tip.textContent = '更新中…'
-              var done = false
-              var reloadNow = function () {
-                if (done) return
-                done = true
-                location.reload()
-              }
-              // 兜底：清空所有 caches + 注销 SW，再带 ?r= 强刷。
-              // 用于「外壳旧、版本号新」的自锁态：普通 reload 只会拿到同一份旧外壳。
-              var hardReset = function () {
-                if (done) return
-                done = true
-                var jobs = []
-                try {
-                  if (window.caches) jobs.push(caches.keys().then(function (keys) {
-                    return Promise.all(keys.map(function (k) { return caches.delete(k) }))
-                  }))
-                } catch (e) {}
-                try {
-                  if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
-                    return Promise.all(regs.map(function (r) { return r.unregister() }))
-                  }))
-                } catch (e) {}
-                Promise.all(jobs).catch(function () {}).then(function () {
-                  var u = location.href
-                  try {
-                    var p = new URL(location.href)
-                    p.searchParams.set('r', String(Date.now()))
-                    u = p.toString()
-                  } catch (e) {}
-                  location.replace(u)
-                })
-              }
-              var timer = setTimeout(hardReset, 4000)
-              try {
-                var sw = navigator.serviceWorker
-                sw.getRegistration().then(function (reg) {
-                  if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' })
-                }).catch(function () {})
-                if (!sw.controller || !window.MessageChannel) { clearTimeout(timer); reloadNow(); return }
-                // 等 SW 把新外壳写进缓存后再刷新，避免刷新后还是旧界面
-                var ch = new MessageChannel()
-                ch.port1.onmessage = function (ev) {
-                  clearTimeout(timer)
-                  var v = (ev && ev.data && ev.data.version) || ''
-                  // 回话里的版本仍等于当前外壳 = 外壳没换掉，走硬重置
-                  if (!v || v === SHELL_VER) hardReset()
-                  else reloadNow()
-                }
-                sw.controller.postMessage({ type: 'SYNC_SHELL' }, [ch.port2])
-              } catch (e) { clearTimeout(timer); hardReset() }
-            }
-            document.body.appendChild(tip)
-          }
-
-          setTimeout(check, 3000)
+          setTimeout(function () { checkRegistration(); check() }, 3000)
           setInterval(check, 600000)
           document.addEventListener('visibilitychange', function () {
-            if (!document.hidden) check()
+            if (document.hidden) return
+            // 回前台强制检查一次 SW，再问一次 SW 里的外壳版本
+            checkRegistration()
+            check()
           })
         }
       })()

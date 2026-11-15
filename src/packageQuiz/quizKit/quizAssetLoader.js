@@ -150,6 +150,27 @@ export function getManifest() {
 }
 
 /**
+ * 清单版本：优先用清单自带 version；历史静态清单没有这个键，
+ * 按各册内容哈希派生（与 build-quiz-assets.mjs 的 versionOfBooks 同口径），
+ * 否则刷新比对与设置页「题库版本」会恒空。
+ */
+function versionOfBooks(books) {
+  const text = Object.keys(books).sort().map((id) => `${id}:${books[id] && books[id].h}`).join('|')
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return 'v' + h.toString(16).padStart(8, '0')
+}
+
+function manifestVersion(raw) {
+  if (!raw || typeof raw !== 'object') return ''
+  if (typeof raw.version === 'string' && raw.version) return raw.version
+  return raw.books && typeof raw.books === 'object' ? versionOfBooks(raw.books) : ''
+}
+
+/**
  * 启动时静默比对远端清单版本：不一致就整代切到新清单并清空内存缓存，
  * 后续取册会按新哈希下载；旧清单留一份供弱网/离线回退。
  * 正在关卡/速通页答题时不切换，避免把当前局切成另一批题。
@@ -158,11 +179,14 @@ export async function refreshQuizDataIfStale() {
   if (!IS_H5) return { updated: false }
   if (isDirectLevelEntry()) return { updated: false, deferred: true }
   const remote = await fetchManifestRemote()
-  if (!remote || !remote.version) return { updated: false }
+  // 远端旧清单没有 version（老部署 / 纯静态备用清单）：无法判断新旧，
+  // 不能用本地派生版本和它比对，否则会被判过期并切回旧清单
+  const remoteVersion = remote && typeof remote.version === 'string' ? remote.version : ''
+  if (!remote || !remoteVersion) return { updated: false }
   const local = manifest || pickManifest(readStorage(LOCAL_MANIFEST_KEY))
-  const localVersion = (local && local.version) || ''
-  if (localVersion === remote.version) {
-    writeStorage(QUIZ_DATA_VERSION_KEY, remote.version)
+  const localVersion = manifestVersion(local)
+  if (localVersion === remoteVersion) {
+    writeStorage(QUIZ_DATA_VERSION_KEY, remoteVersion)
     return { updated: false }
   }
   if (local) writeStorage(PREV_MANIFEST_KEY, local)
@@ -171,14 +195,14 @@ export async function refreshQuizDataIfStale() {
   manifest = remote
   manifestLoading = null
   writeStorage(LOCAL_MANIFEST_KEY, remote)
-  writeStorage(QUIZ_DATA_VERSION_KEY, remote.version)
-  return { updated: true, from: localVersion, to: remote.version }
+  writeStorage(QUIZ_DATA_VERSION_KEY, remoteVersion)
+  return { updated: true, from: localVersion, to: remoteVersion }
 }
 
 // 设置/关于页显示题库数据版本，便于排查「外壳新、题库旧」
 export function getQuizDataVersion() {
   const m = manifest || pickManifest(readStorage(LOCAL_MANIFEST_KEY))
-  return (m && m.version) || ''
+  return manifestVersion(m)
 }
 
 function notifyUnavailable(err) {

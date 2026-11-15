@@ -6,6 +6,7 @@
  * 老存档按现有卡实时补显示，不新增解锁字段、不补发金币。
  */
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
+import { canonicalCardId } from './cardIds'
 
 // 学科主色/浅底：25 册套共用这 5 组，不为每册单写皮肤
 export const CARD_SET_SKINS = {
@@ -85,7 +86,7 @@ export function getCardTitle(id) {
  * groups 供图鉴册头与课格套框使用，bySubject 供称号半屏分组。
  */
 export function buildCardTitleState(owned, achievements = []) {
-  const ownedSet = new Set(Array.isArray(owned) ? owned.filter((id) => typeof id === 'string') : [])
+  const ownedSet = new Set(Array.isArray(owned) ? owned.filter((id) => typeof id === 'string').map(canonicalCardId) : [])
   const achievementSet = new Set(Array.isArray(achievements) ? achievements.filter((id) => typeof id === 'string') : [])
   const groups = {}
   const bySubject = []

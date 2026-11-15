@@ -277,6 +277,7 @@ import { scheduleNextLevelPrefetch, getLoaderVolume, getConfigVolume, isMapVolum
 import { setAvailableLevelIds } from '../../utils/levelAvailability'
 import { preloadChapterConfig } from '../../utils/chapterConfigRuntime'
 import { buildBossLevelQuestions, buildChapterTag } from '../../utils/levelUtils'
+import { canonicalCardId } from '../../utils/cardIds'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { useNavBar } from '../../composables/useNavBar'
 import NavBar from '../../components/NavBar.vue'
@@ -299,11 +300,15 @@ const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 const store = useGameStore()
 const userStore = useUserStore()
 
-// 本册知识图鉴：已收录张数按卡片 id 前缀统计
+// 生物/化学的课次单位是「节」，与页面上的「节」保持同一口径
+const unitWord = () => (currentSubject.value === 'biology' || currentSubject.value === 'chemistry' ? '节' : '课')
+
+// 本册知识图鉴：已收录张数按卡片 id 前缀统计（旧卡 id 先归一到 canonical，册头/套卡同口径）
 const volumeAtlasOwned = computed(() => {
   const owned = (userStore.companionCards && userStore.companionCards.owned) || []
   const prefix = `${currentSubject.value}:${currentVolume.value}:`
-  return owned.filter(id => typeof id === 'string' && id.indexOf(prefix) === 0).length
+  const ids = new Set(owned.filter(id => typeof id === 'string').map(canonicalCardId))
+  return Array.from(ids).filter(id => id.indexOf(prefix) === 0).length
 })
 const volumeChapterCount = computed(() => Math.round((totalLevels.value || 0) / 3))
 
@@ -490,6 +495,10 @@ const persistVolumeTitle = () => {
 
 // 从结算页返回时星数已更新，同步个人页称号快照
 onShow(persistVolumeTitle)
+// 从「离线册」下载完返回：空态下重取一次，否则仍停在「本册未下载」
+onShow(() => {
+  if (!isLoading.value && emptyKind.value) loadData()
+})
 
 // 方法
 const isChapterUnlocked = (chapterTag) => {
@@ -593,7 +602,7 @@ const prepLine = (chapterTag) => {
   const row = kpIndex.value[currentSubject.value + '|' + chapterTag]
   if (!row) return ''
   const total = chapterKpTags(chapterTag).length
-  return total ? `本课 ${total} 个知识点 · ${row.n} 道题` : `本课 ${row.n} 道题`
+  return total ? `本${unitWord()} ${total} 个知识点 · ${row.n} 道题` : `本${unitWord()} ${row.n} 道题`
 }
 
 const togglePrep = (chapterTag) => {
@@ -1012,7 +1021,7 @@ onUnload(() => {
 .volume-title-name {
   font-size: $fs-20;
   font-weight: bold;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 
 .volume-title-stars {
@@ -1041,7 +1050,7 @@ onUnload(() => {
 .stat-value {
   font-size: $fs-24;
   font-weight: bold;
-  color: $c-brand;
+  color: $c-brand-ink;
   display: block;
 }
 
@@ -1090,8 +1099,8 @@ onUnload(() => {
 .map-quick-text { font-size: $fs-14; font-weight: bold; color: var(--c-paper-ink); }
 .map-quick-sub { font-size: 12px; color: var(--c-paper-ink-2); margin-top: 1px; }
 .map-quick-exam { background: var(--c-brand-soft); border-color: var(--c-line); }
-.map-exam-text { color: var(--c-brand); }
-.map-exam-sub { color: var(--c-brand); }
+.map-exam-text { color: var(--c-brand-ink); }
+.map-exam-sub { color: var(--c-brand-ink); }
 
 /* 章节列表 */
 .unit-section {
@@ -1134,7 +1143,7 @@ onUnload(() => {
 
 .chapter-card.chapter-todo {
   background: $c-gray-50;
-  border-left-color: $c-brand;
+  border-left-color: $c-brand-ink;
 }
 
 /* 锁定卡一律中性灰，红色只保留答错反馈 */
@@ -1171,7 +1180,7 @@ onUnload(() => {
 
 .chapter-state-badge.state-progress {
   background: $c-brand-soft;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 
 .chapter-state-badge.state-cleared {
@@ -1194,7 +1203,7 @@ onUnload(() => {
 .chapter-icon {
   width: 28px;
   height: 28px;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 
 .chapter-card.locked .chapter-icon,
@@ -1209,7 +1218,7 @@ onUnload(() => {
 
 .chapter-tag {
   font-size: $fs-12;
-  color: $c-brand;
+  color: $c-brand-ink;
   font-weight: bold;
   display: block;
 }
@@ -1335,7 +1344,7 @@ onUnload(() => {
 
 .level-node.in-progress {
   background: $c-brand-soft;
-  border-color: $c-brand;
+  border-color: $c-brand-ink;
   animation: pulse 2s infinite;
 }
 
@@ -1421,7 +1430,7 @@ onUnload(() => {
 .level-diff-band {
   display: block;
   font-size: $fs-12;
-  color: $c-brand;
+  color: $c-brand-ink;
   opacity: 0.85;
 }
 .level-node.locked .level-diff-band {
@@ -1522,7 +1531,7 @@ onUnload(() => {
 .prep-chip {
   padding: 2px 7px;
   font-size: $fs-12;
-  color: #5a67d8;
+  color: var(--c-brand-ink);
   background: var(--c-brand-soft);
   border-radius: 10px;
 }

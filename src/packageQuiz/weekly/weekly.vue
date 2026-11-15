@@ -1,7 +1,7 @@
 <template>
   <view class="page">
     <view class="head">
-      <text class="head-title">本周任务</text>
+      <text class="head-title">周常任务</text>
       <text class="head-range">{{ weekRange }}</text>
       <text class="head-sub">已完成 {{ doneCount }}/{{ tasks.length }} · 已领 {{ claimedCoins }} 金币</text>
     </view>

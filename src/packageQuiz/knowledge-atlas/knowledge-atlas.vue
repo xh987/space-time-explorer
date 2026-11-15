@@ -15,7 +15,7 @@
         <text class="hero-label">已收录知识卡</text>
       </view>
       <view class="hero-bar"><view class="hero-bar-in" :style="{ width: percent + '%' }"></view></view>
-      <text class="hero-tip">通关本课第 3 关收一张卡，点开就能复习</text>
+      <text class="hero-tip">通关第 3 关收一张卡，点开就能复习</text>
     </view>
 
     <!-- 限时小卷入口：与图鉴同层，1 步打开组卷半屏 -->
@@ -134,7 +134,7 @@
       </view>
 
       <view class="m-summary">
-        <text class="m-sum-total">{{ volumeSummary.total }} 课</text>
+        <text class="m-sum-total">{{ volumeSummary.total }} {{ unitOf(masterySubject) }}</text>
         <text class="m-sum-item s-solid">扎实 {{ volumeSummary.solid }}</text>
         <text class="m-sum-item s-fair">一般 {{ volumeSummary.fair }}</text>
         <text class="m-sum-item s-weak">薄弱 {{ volumeSummary.weak }}</text>
@@ -159,7 +159,7 @@
           <text class="m-lg-dot" :class="'g-' + g.key"></text>
           <text class="m-lg-text">{{ g.label }}</text>
         </view>
-        <text class="m-lg-tip">点课号看本课卡与错题</text>
+        <text class="m-lg-tip">点{{ unitOf(masterySubject) }}号看本{{ unitOf(masterySubject) }}卡与错题</text>
       </view>
     </view>
 
@@ -172,7 +172,7 @@
           <text class="ls-title">{{ lessonCard.name }}</text>
           <text class="ls-grade" :class="'g-' + lessonMastery.grade">{{ lessonMastery.label }}</text>
         </view>
-        <text class="ls-meta">{{ lessonCard.volumeName }} · 第 {{ lessonCard.chapter }} 课</text>
+        <text class="ls-meta">{{ lessonCard.volumeName }} · 第 {{ lessonCard.chapter }} {{ unitOf(masterySubject) }}</text>
         <view class="ls-stats">
           <text class="ls-stat">正确率 {{ lessonAccuracy }}</text>
           <text class="ls-stat">答题 {{ lessonMastery.attempts }} 次</text>
@@ -180,9 +180,9 @@
         </view>
         <view v-if="lessonMastery.avgTier != null" class="ls-tier">错题平均档位 {{ lessonMastery.avgTier.toFixed(1) }} / 3</view>
         <view class="ls-actions">
-          <button class="ls-btn ghost" @click="goCardFromLesson">本课知识卡</button>
+          <button class="ls-btn ghost" @click="goCardFromLesson">本{{ unitOf(masterySubject) }}知识卡</button>
           <button class="ls-btn" :class="{ off: !lessonMastery.dueToday }" @click="goWrongFromLesson">
-            {{ lessonMastery.dueToday ? '错题复习 · 今日到期 ' + lessonMastery.dueToday : '本课错题 · 今日无到期' }}
+            {{ lessonMastery.dueToday ? '错题复习 · 今日到期 ' + lessonMastery.dueToday : '本' + unitOf(masterySubject) + '错题 · 今日无到期' }}
           </button>
         </view>
       </view>
@@ -198,7 +198,7 @@
         <view v-if="!active.unlock.done" class="gate">
           <text class="gate-lock">🔒</text>
           <text class="gate-name">{{ active.name }}</text>
-          <text class="gate-cond">通过本课第 3 关后收录</text>
+          <text class="gate-cond">通过本{{ unitOf(active.subject) }}第 3 关后收录</text>
           <view class="gate-progress">
             <view v-for="n in 3" :key="n" class="gate-dot" :class="{ on: active.unlock.current >= n }"></view>
           </view>
@@ -230,7 +230,7 @@
             </view>
             <view class="foot-row">
               <button class="review-btn ghost" @click="openLinks(active)">关联课</button>
-              <button class="review-btn" @click="goReview(active)">去复习本课</button>
+              <button class="review-btn" @click="goReview(active)">去复习本{{ unitOf(active.subject) }}</button>
             </view>
           </view>
         </template>
@@ -358,6 +358,8 @@ let focusTimer = null
 const view = ref('atlas')
 const masterySubject = ref('history')
 const masteryVolume = ref('upper')
+// 生物/化学按「节」编号，其余学科按「课」，与数据标签和闯关页统一
+const unitOf = (subject) => (subject === 'biology' || subject === 'chemistry' ? '节' : '课')
 const lessonCard = ref(null)
 const gradeLabel = {}
 MASTERY_GRADES.forEach((g) => { gradeLabel[g.key] = g.label })
@@ -383,20 +385,32 @@ function selectExamSubject(id) {
   examVolume.value = subject && subject.volumes.length ? subject.volumes[0].key : 'upper'
 }
 
-// 找最近一份未交卷、未超时的小卷快照；有则显示「继续上次」
+// 找最近一份未交卷、未超时的小卷快照；有则显示「继续上次」。
+// 判定必须和进卷取卷同口径：只认今天日期键的卷，跨天旧卷直接清掉，
+// 否则入口展示了、进卷却按今天的新键重抽，变成「点进去变新卷」。
 function findExamResume() {
   const sessions = store.levelSessions || {}
+  const today = store.getTodayStr()
   let best = null
   Object.keys(sessions).forEach((key) => {
     if (key.indexOf('exam:') !== 0) return
     const session = sessions[key]
+    const parsed = parseExamSessionId(key)
+    if (!parsed || parsed.day !== today) {
+      store.clearLevelSession(key)
+      return
+    }
     if (!session || !Array.isArray(session.questionIds) || !Array.isArray(session.answers)) return
-    if (session.answers.length >= session.questionIds.length) return
+    if (session.answers.length >= session.questionIds.length) {
+      store.clearLevelSession(key)
+      return
+    }
     if (!session.startedAt) return
     const remaining = EXAM_SECONDS - Math.floor((Date.now() - session.startedAt) / 1000)
-    if (remaining <= 0) return
-    const parsed = parseExamSessionId(key)
-    if (!parsed) return
+    if (remaining <= 0) {
+      store.clearLevelSession(key)
+      return
+    }
     if (!best || (session.updatedAt || 0) > best.updatedAt) {
       best = { ...parsed, remaining, updatedAt: session.updatedAt || 0 }
     }
@@ -427,10 +441,12 @@ function closeExamSheet() {
   examSheetOpen.value = false
 }
 
-function goExam(subjectId, scope, volumeKey) {
+function goExam(subjectId, scope, volumeKey, dayKey) {
   // 试用门禁统一在 game.vue 局内判一次，入口不再重复弹窗
   const params = ['mode=exam', 'subject=' + subjectId, 'scope=' + scope]
   if (volumeKey) params.push('volume=' + volumeKey)
+  // 带上卷面所属日期：跨 0 点那一瞬点「继续上次」仍按原键接上，不会换新卷
+  if (dayKey) params.push('day=' + dayKey)
   closeExamSheet()
   uni.navigateTo({ url: '/packageQuiz/game/game?' + params.join('&') })
 }
@@ -438,11 +454,20 @@ function goExam(subjectId, scope, volumeKey) {
 function resumeExam() {
   if (!examResume.value) return
   const r = examResume.value
-  goExam(r.subject, r.scope, r.volume || examVolume.value)
+  // 面板不关跨 0 点：刚才那份已是昨天的卷，点击时按今天重判并清掉旧键，
+  // 不能带着昨天的 day 进卷（进卷会取到旧卷、startedAt 过期直接判超时）
+  const today = store.getTodayStr()
+  if (r.day !== today) {
+    examResume.value = findExamResume()
+    uni.showToast({ title: '新的一天，已重新开始', icon: 'none' })
+    return
+  }
+  goExam(r.subject, r.scope, r.volume || examVolume.value, today)
 }
 
 function startExam() {
-  goExam(examSubject.value, examScope.value, examVolume.value)
+  // day 在点击时重算，避免面板跨 0 点后仍按昨天组卷
+  goExam(examSubject.value, examScope.value, examVolume.value, store.getTodayStr())
 }
 
 const masteryMap = computed(() => buildLessonMastery(store, store.getTodayStr()))
@@ -1026,11 +1051,14 @@ loadChapterTotals().then((map) => {
   box-shadow: inset 0 0 0 1rpx var(--set-accent, #c7d2fe);
 }
 .chip-name {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-size: 24rpx;
   color: var(--c-ink);
   line-height: 1.3;
-  height: 56rpx;
+  /* 两行完整显示，超出省略：24rpx × 1.3 × 2 = 62.4rpx */
+  height: 64rpx;
   overflow: hidden;
 }
 .chip.on .chip-name {
@@ -1503,25 +1531,27 @@ loadChapterTotals().then((map) => {
   line-height: 1;
   padding: 2rpx 5rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--c-surface);
   color: var(--c-error-text);
   font-weight: 700;
 }
+/* 热力四档统一用「浅底 + 同色系深字」token：浅/深色都 ≥4.5，
+   不再用饱和底色配白字（白字实测 3.91 / 2.17 / 3.38） */
 .g-weak {
-  background: #e5484d;
-  color: #fff;
+  background: var(--c-error-bg);
+  color: var(--c-error-text);
 }
 .g-fair {
-  background: #e8a317;
-  color: #fff;
+  background: var(--c-warning-bg);
+  color: var(--c-warning-text);
 }
 .g-solid {
-  background: #2e9e6b;
-  color: #fff;
+  background: var(--c-success-bg);
+  color: var(--c-success-text);
 }
 .g-untrained {
   background: var(--c-surface-3);
-  color: var(--c-ink-4);
+  color: var(--c-ink-2);
 }
 
 /* 图例 */
@@ -1588,7 +1618,7 @@ loadChapterTotals().then((map) => {
 }
 .ls-grade.g-untrained {
   background: var(--c-surface-3);
-  color: var(--c-ink-3);
+  color: var(--c-ink-2);
 }
 .ls-meta {
   display: block;

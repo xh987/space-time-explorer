@@ -47,10 +47,14 @@ function pickEvenly(list, count) {
   return picked
 }
 
-/** 卷面快照键：exam:<subject>:<volume|subject>:<volume|all> */
-export function buildExamSessionId(subject, scope, volume) {
+/**
+ * 卷面快照键：exam:<subject>:<volume|subject>:<volume|all>[:<YYYY-MM-DD>]
+ * 带日期：跨天再进小卷不会复用昨天的卷面与首进时间（否则一进卷就满 600 秒判超时）。
+ */
+export function buildExamSessionId(subject, scope, volume, dayKey) {
   const mode = scope === 'subject' ? 'subject' : 'volume'
-  return EXAM_SESSION_PREFIX + subject + ':' + mode + ':' + (mode === 'subject' ? 'all' : (volume || 'all'))
+  const base = EXAM_SESSION_PREFIX + subject + ':' + mode + ':' + (mode === 'subject' ? 'all' : (volume || 'all'))
+  return dayKey ? base + ':' + dayKey : base
 }
 
 /** 从快照键还原入口参数，供「继续上次」使用 */
@@ -62,7 +66,9 @@ export function parseExamSessionId(sessionId) {
   return {
     subject: parts[0],
     scope: parts[1] === 'subject' ? 'subject' : 'volume',
-    volume: parts[2] === 'all' ? '' : parts[2]
+    volume: parts[2] === 'all' ? '' : parts[2],
+    // 老版无日期键返回空串，调用方据此判定为不可继续
+    day: parts[3] && /^\d{4}-\d{2}-\d{2}$/.test(parts[3]) ? parts[3] : ''
   }
 }
 

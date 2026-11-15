@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-11-14T15:40:43.457Z",
+  "version": "v1dc26eac",
+  "generatedAt": "2026-11-15T02:55:45.369Z",
   "books": {
     "history-grade7-complete": {
-      "f": "history-grade7-complete.d9b27e6bbd.json",
-      "h": "d9b27e6bbd",
-      "b": 469090,
-      "gz": 126202,
-      "br": 91067,
+      "f": "history-grade7-complete.31ab512ced.json",
+      "h": "31ab512ced",
+      "b": 469091,
+      "gz": 126203,
+      "br": 91114,
       "i": "history-grade7-complete.b9c4161f57.index.json",
       "ib": 283
     },
@@ -182,11 +183,11 @@
       "ib": 96
     },
     "biology-grade9-lower": {
-      "f": "biology-grade9-lower.1d2ecb10f2.json",
-      "h": "1d2ecb10f2",
-      "b": 299215,
-      "gz": 79770,
-      "br": 61296,
+      "f": "biology-grade9-lower.816f871c6c.json",
+      "h": "816f871c6c",
+      "b": 299227,
+      "gz": 79769,
+      "br": 61283,
       "i": "biology-grade9-lower.f96ae63df1.index.json",
       "ib": 208
     },

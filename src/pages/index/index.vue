@@ -61,7 +61,7 @@
           <text class="companion-banner-title">昨天没等到你</text>
           <text class="companion-banner-desc">{{ pokeText || '伙伴在门口等了一天，今天补上吧' }}</text>
         </view>
-        <text class="companion-banner-action">去复习</text>
+        <text class="companion-banner-action">去答题</text>
       </view>
       <view v-else-if="showStreakStrip" class="companion-banner is-streak">
         <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
@@ -272,7 +272,7 @@ import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { requireLearningAccess } from '../../utils/trial'
 import { readPendingResult, readGrantOutbox, clearGrantOutbox, clearPendingResult } from '../../utils/levelReward'
-import { claimGrant } from '../../utils/grantLedger'
+import { claimGrant, takeOverGrant, markGrantPaid, isGrantPaid, grantAge } from '../../utils/grantLedger'
 import { onLocalDayChange } from '../../utils/dayRollover'
 
 const store = useGameStore()
@@ -350,13 +350,30 @@ const recoverPendingGrant = async () => {
   const box = readGrantOutbox()
   if (!box) return false
   try {
-    for (const id of box.claimIds) {
-      try {
-        await claimGrant(id)
-      } catch (e) {}
+    // 账本里已标记入账的（上次加完经验金币、清 outbox 前被杀）不再补发。
+    // 两个账本 id 是同一份结算的两把锁：任一已入账即整份已发，混合状态不能按全额再补
+    const unsettled = box.claimIds.filter((id) => !isGrantPaid(id))
+    if (box.claimIds.length > 0 && unsettled.length < box.claimIds.length) {
+      clearGrantOutbox()
+      clearPendingResult()
+      return true
+    }
+    for (const id of unsettled) {
+      let claimed = await claimGrant(id)
+      // 抢不到且占位很新：另一个标签正在发这一份，本轮必须让路，
+      // 保留 outbox 等它入账（或下次启动接手），否则同一份经验金币会被发两次。
+      // 年龄为负（时间回拨/占位在未来）按死占位处理，不能一直让路
+      if (!claimed) {
+        const age = grantAge(id)
+        if (age >= 0 && age < 60000) return false
+      }
+      // 死占位（上次抢占后崩在入账前）：必须重新占位并回读成功才能接手，
+      // 否则两个标签会同时认定自己是接手方，各补发一次
+      if (!claimed && !(await takeOverGrant(id))) return false
     }
     if (box.exp > 0) store.addExp(box.exp)
     if (box.coins > 0) userStore.addCoins(box.coins)
+    unsettled.forEach((id) => markGrantPaid(id))
   } catch (e) {
     // 仍然写不进去：保留 outbox，下次启动继续补
     return false
@@ -822,7 +839,7 @@ onMounted(async () => {
   gap: $spr-16;
 }
 .loading-icon { font-size: $fsr-64; animation: bounce 1s ease infinite; }
-.loading-text { font-size: $fsr-28; color: $c-brand; font-weight: bold; }
+.loading-text { font-size: $fsr-28; color: $c-brand-ink; font-weight: bold; }
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-$spr-16); }
@@ -990,7 +1007,7 @@ onMounted(async () => {
 .companion-level-dots {
   font-size: $fsr-24;
   letter-spacing: 2rpx;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .companion-week {
   display: flex;
@@ -1046,7 +1063,7 @@ onMounted(async () => {
 .companion-banner-action {
   font-size: $fsr-24;
   font-weight: bold;
-  color: $c-brand;
+  color: $c-brand-ink;
   flex-shrink: 0;
 }
 
@@ -1216,7 +1233,7 @@ onMounted(async () => {
   border-top: 1rpx solid $c-line;
 }
 .review-entry-text { font-size: 24rpx; line-height: 1.3; color: $c-ink-2; }
-.review-entry-action { font-size: 24rpx; line-height: 1.3; color: $c-brand; font-weight: bold; }
+.review-entry-action { font-size: 24rpx; line-height: 1.3; color: $c-brand-ink; font-weight: bold; }
 /* 今日计划：三格视觉 20px，热区 44px；热区=元素盒，不用负偏移外扩；紧贴主行，不留空行 */
 .plan-strip { display: flex; align-items: center; gap: 12rpx; height: 88rpx; margin-top: 0; }
 .plan-cell {
@@ -1246,13 +1263,13 @@ onMounted(async () => {
 .plan-cell.on::before { border-color: var(--c-success); background: var(--c-success-bg); }
 .plan-mark { margin-right: 6rpx; font-size: 24rpx; }
 .plan-streak { margin-left: auto; font-size: 24rpx; color: var(--c-warning-text); }
-.task-icon { font-size: $fsr-36; line-height: 1.2; color: $c-brand; flex-shrink: 0; }
+.task-icon { font-size: $fsr-36; line-height: 1.2; color: $c-brand-ink; flex-shrink: 0; }
 .task-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .task-title { font-size: $fsr-28; line-height: 1.3; font-weight: bold; color: $c-ink; }
 .task-desc { font-size: 24rpx; line-height: 1.3; color: $c-ink-3; margin-top: 4rpx; }
 .task-meta { font-size: 24rpx; line-height: 1.3; color: $c-ink-4; margin-top: 4rpx; }
 .task-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
-.task-progress { font-size: $fsr-28; font-weight: bold; color: $c-brand; }
+.task-progress { font-size: $fsr-28; font-weight: bold; color: $c-brand-ink; }
 .task-action {
   margin-top: $spr-8;
   font-size: 24rpx;

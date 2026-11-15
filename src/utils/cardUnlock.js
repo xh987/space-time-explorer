@@ -7,12 +7,9 @@
 import { buildLevelId } from './levelUtils'
 import { getChapterStars, buildAtlasChapterTag } from './knowledgeAtlas'
 import { getCardPool } from './companion'
+import { canonicalCardId } from './cardIds'
 
-// 化学八上由占位课 7 拆成 17–20 后，老档仍可能持有占位卡 id；
-// 映射到拆课后的首课，避免老用户进度被计数剔除。
-const LEGACY_CARD_ID_ALIAS = {
-  'chemistry:grade8a:7': 'chemistry:grade8a:17'
-}
+/** 旧卡 id 归一化统一由 cardIds 提供：图鉴册头、套卡、标题、本册计数都走同一个映射 */
 
 /** 单课是否已通关 BOSS 关（第 3 关 ≥1 星） */
 export function isBossCleared(levelProgress, chapter, subjectId = 'history') {
@@ -36,7 +33,7 @@ export function getOwnedCardIds(owned) {
   const valid = new Set(getCardPool().map((card) => card.id))
   const seen = new Set()
   ;(Array.isArray(owned) ? owned : []).forEach((id) => {
-    const next = LEGACY_CARD_ID_ALIAS[id] || id
+    const next = canonicalCardId(id)
     if (typeof next === 'string' && valid.has(next)) seen.add(next)
   })
   return Array.from(seen)

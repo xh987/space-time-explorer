@@ -17,6 +17,9 @@ export { UPLOAD_RULES }
 
 export const QUEUE_KEY = 'ste_upload_queue_v1'
 const CURSOR_KEY = 'ste_upload_cursor_v1'
+// 复用缓冲要落盘并与账号绑定：只在内存里的话，重启后重新组包会换新 id，
+// 同一段增量会被服务端当新包重复计数；换号时也不能把上一账号那批包带进当前队列
+const UNSAVED_KEY = 'ste_upload_unsaved_v1'
 
 let ctx = { store: null, userStore: null, appVersion: '' }
 let timer = null
@@ -25,6 +28,41 @@ let attached = false
 let lastTriggerAt = 0
 // 会话内单调递增，避免同一毫秒的两次触发生成相同 id 被 enqueue 当成重复包
 let packSeq = 0
+// 队列写盘失败时缓存已生成的增量包：下一轮沿用同一批包 id，避免新 id 绕过服务端去重
+let unsavedBuilt = null
+
+function readUnsaved(account) {
+  try {
+    const raw = storage.getItem(UNSAVED_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed || parsed.account !== account) {
+      // 缓冲属于别的账号：直接丢弃，不能写进当前队列
+      storage.removeItem(UNSAVED_KEY)
+      return null
+    }
+    return parsed.built || null
+  } catch (e) {
+    return null
+  }
+}
+
+function writeUnsaved(account, built) {
+  try {
+    storage.setItem(UNSAVED_KEY, JSON.stringify({ account, built }))
+  } catch (e) {
+    /* 落盘失败仍保留内存缓冲，至少本会话不换包 id */
+  }
+}
+
+function clearUnsaved() {
+  unsavedBuilt = null
+  try {
+    storage.removeItem(UNSAVED_KEY)
+  } catch (e) {
+    /* 忽略 */
+  }
+}
 
 function readState() {
   try {
@@ -44,8 +82,14 @@ function readState() {
 function writeState(state) {
   try {
     storage.setItem(QUEUE_KEY, JSON.stringify(state))
+    // storage 会吞掉写入异常，回读确认后再算成功：写不进去就不能推进游标
+    const back = storage.getItem(QUEUE_KEY)
+    if (back === null || back === undefined) return false
+    const parsed = JSON.parse(back)
+    const ok = Array.isArray(parsed && parsed.items) && parsed.items.length === (state.items || []).length
+    return ok
   } catch (e) {
-    /* 队列写失败不影响主流程 */
+    return false
   }
 }
 
@@ -205,8 +249,8 @@ function buildPacks(trigger, identity) {
     packs.push(buildPackForDay(trigger, identity, day, delta, started, packs.length))
   })
 
-  writeCursor({ days: pruneCursorDays(nextDays, today.key) })
-  return packs
+  // 游标不在这里落盘：必须等调用方确认队列写成功后再推进，否则写失败就丢当日增量
+  return { packs, nextCursor: { days: pruneCursorDays(nextDays, today.key) } }
 }
 
 // 入队：同 id 直接跳过（客户端容忍重复）；超上限丢最旧并计丢弃
@@ -373,6 +417,8 @@ export function clearUploadQueue() {
   try {
     writeState({ items: [], dropped: 0, lastAt: 0, lastGenMs: 0 })
     storage.removeItem(CURSOR_KEY)
+    // 复用缓冲一并清掉：关闭上报/换号后不能把上一账号的包继续带进队列
+    clearUnsaved()
   } catch (e) {
     /* 清空失败留待下次启动再清 */
   }
@@ -389,11 +435,25 @@ export async function triggerUpload(trigger) {
   lastTriggerAt = now
   const state = readState()
   const identity = await resolveIdentity()
-  const packs = buildPacks(trigger, identity)
+  const account = (identity && (identity.uid || identity.did)) || ''
+  // 上一轮队列没写成功：沿用同一批包（含同一批 id 与 nextCursor），
+  // 否则重新组包会换新 id，同一段增量会被服务端当成新包重复计数。
+  // 优先读落盘缓冲（重启后仍有效），且只认当前账号那批
+  const built = readUnsaved(account) || unsavedBuilt || buildPacks(trigger, identity)
+  const packs = built.packs
   let next = state
   packs.forEach((pack) => { next = enqueue(pack, next) })
   next.lastGenMs = packs.length ? packs[packs.length - 1].genMs : 0
-  writeState(next)
+  // 先写队列、确认写成功，再推进游标：反过来的话写失败/被杀会让当日增量永久丢
+  const queued = writeState(next)
+  if (!queued) {
+    unsavedBuilt = built
+    writeUnsaved(account, built)
+    return
+  }
+  unsavedBuilt = null
+  clearUnsaved()
+  writeCursor(built.nextCursor)
   await flushUploadQueue()
 }
 

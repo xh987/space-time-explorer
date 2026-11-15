@@ -217,7 +217,7 @@ onLoad((options) => {
   padding-left: 8rpx;
   margin-left: -8rpx;
   font-size: 26rpx;
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
 }
 .hero {
   display: flex;

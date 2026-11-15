@@ -8,6 +8,7 @@ import { itemById } from './partnerItems'
 import { itemMeta } from './partnerCatalog'
 import { moodCurveOf, personaExpPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
+import { canonicalCardId } from './cardIds'
 import {
   COLLECT_WEEKLY_LIMIT,
   COLLECT_PITY_LIMIT,
@@ -24,7 +25,8 @@ import {
   genericExchangeCostOf,
   genericRate,
   rollCollectible,
-  rollDuplicate
+  rollDuplicate,
+  markOwnedSeq
 } from './collectibles'
 import { getLocalDateKey, getLocalWeekKey } from './localDate'
 import {
@@ -311,6 +313,8 @@ export function getCardPool() {
           volumeShort: volume.shortName,
           group: `${subject.id}:${volume.key}`,
           chapter,
+          // 卡面课次前缀（第N课/第N节）：知识关联页与卡片错题都读这个字段
+          chapterTag,
           name
         })
       })
@@ -353,7 +357,8 @@ export function getCardPackGroups() {
 }
 
 export function groupProgress(user) {
-  const owned = new Set(normalizeCompanionCards(user && user.companionCards).owned)
+  // 旧卡 id 先归一到 canonical，套卡组与卡池同口径，避免旧档少计一张
+  const owned = new Set(normalizeCompanionCards(user && user.companionCards).owned.map(canonicalCardId))
   const groups = {}
   getCardPool().forEach((card) => {
     if (!groups[card.group]) {
@@ -377,7 +382,7 @@ export function groupProgress(user) {
  */
 export function getCardSetStatus(user) {
   const u = normalizeCompanionFields(user)
-  const ownedSet = new Set(u.companionCards.owned)
+  const ownedSet = new Set((u.companionCards.owned || []).map(canonicalCardId))
   const claimedSet = new Set(u.companionCardSets.claimed)
   const groups = getCardPackGroups().map((g) => {
     const cards = getGroupCards(g.key)
@@ -498,7 +503,8 @@ export function settleCardSetRewards(user) {
 // 已集齐 5 张的卡组（按 CARD_PACK_GROUPS 顺序返回组键）
 export function completedCardSetGroups(user) {
   const cards = normalizeCompanionCards(user && user.companionCards)
-  return CARD_PACK_GROUPS.filter((g) => getGroupCards(g.key).filter((c) => cards.owned.includes(c.id)).length >= 5).map((g) => g.key)
+  const owned = new Set(cards.owned.map(canonicalCardId))
+  return CARD_PACK_GROUPS.filter((g) => getGroupCards(g.key).filter((c) => owned.has(c.id)).length >= 5).map((g) => g.key)
 }
 
 export function cardSetGiftId(groupKey) {
@@ -560,10 +566,13 @@ export function gainCompanionExp(user, amount, todayKey) {
  */
 export function feedCostFor(user, todayKey) {
   const u = normalizeCompanionFields(user)
-  const remain = Math.max(
-    0,
-    COMPANION_DAILY_EXP_CAP - (u.companionExpDaily.date === todayKey ? u.companionExpDaily.gained : 0)
-  )
+  const key = todayKey || ''
+  const storedDate = u.companionExpDaily.date
+  // 回拨：已用日键晚于今天时 addExpCapped 本就不发经验，这里同样按「帽满」处理，
+  // 避免界面显示要付 10 币、实际经验 +0
+  if (key && storedDate && key < storedDate) return 0
+  const gained = storedDate === key ? u.companionExpDaily.gained : 0
+  const remain = Math.max(0, COMPANION_DAILY_EXP_CAP - gained)
   return remain > 0 ? FEED_COST : 0
 }
 
@@ -676,6 +685,7 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   if (collectible) {
     isNew = true
     collection.owned = collection.owned.concat(collectible.id).sort()
+    markOwnedSeq(collection, collectible.id)
     // 直接抽到已攒过专属的件：专属进度按 3:1 折回通用残片，不能凭空作废
     exclusiveRefund = refundExclusiveOnOwned(collection, collectible.id)
     collection.weekly.newCount = collection.weekly.newCount + 1
@@ -953,6 +963,7 @@ export function setExpeditionTarget(user, subjectId) {
 // refund=false 用于「专属残片本身就是这次支付」的场景，不能把支付额退回来
 function pushNewOwned(collection, item, week, refundExclusive = true) {
   collection.owned = collection.owned.concat(item.id).sort()
+  markOwnedSeq(collection, item.id)
   const refund = refundExclusive ? refundExclusiveOnOwned(collection, item.id) : 0
   if (!refundExclusive) {
     // 兑换支付：进度被消费掉而不是浪费，不能折回，但要记台账，

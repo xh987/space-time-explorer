@@ -7,7 +7,7 @@
  *
  * 由还原点 backups/20261114_pre_quality_cleanup/data 与当前 src/data 逐题计算键后生成，
  * 只收录本批真正改过的题；新键不会命中映射，因此对已经是新键的存档是幂等的。
- * 当前条目：218（本批改键题 218，无法判定 0）
+ * 当前条目：219（本批改键题 219，无法判定 0）
  */
 
 export const REVIEW_KEY_MIGRATION = {
@@ -197,6 +197,7 @@ export const REVIEW_KEY_MIGRATION = {
   'd8746f12:19': '2f37abdf:18',
   'd95bacca:26': '33c44cf6:24',
   'dace2c8e:30': 'be7f21be:34',
+  'df9fdb51:15': '46e93b5d:18',
   'dffff86a:31': '69e1621f:27',
   'e2d9ce41:20': '8ce033e9:24',
   'e38019fb:21': '45466eb8:20',
@@ -229,6 +230,123 @@ export const REVIEW_KEY_MIGRATION = {
   'fbc59b48:29': '8945ff35:28',
   'fcfd3f1:22': '793b41d1:26',
   'fd0f8e7d:84': '61722121:82'
+}
+
+/**
+ * 旧题号重映射到新题号
+ * 题库整理时个别题只改了 id（题干/答案没动，复习键不变），老存档的错题快照
+ * 与队列里仍是旧 id，会查不到题面、也进不了复习池。
+ * 当前条目：31
+ * - ls-7a-8-judge-2《黄帝内经》实为第 15 课，已改名为 ls-7a-15-judge-2
+ * - 化学八上原「第7节」拆分重排为第 17-20 节（新册 chem-8a-17..20），
+ *   旧号 chem-8a-7-001..030 按题干一一对应到当前题号
+ */
+export const QUESTION_ID_MIGRATION = {
+  'ls-7a-8-judge-2': 'ls-7a-15-judge-2',
+  'chem-8a-7-001': 'chem-8a-17-001',
+  'chem-8a-7-002': 'chem-8a-17-002',
+  'chem-8a-7-003': 'chem-8a-17-003',
+  'chem-8a-7-004': 'chem-8a-17-004',
+  'chem-8a-7-005': 'chem-8a-17-005',
+  'chem-8a-7-006': 'chem-8a-18-006',
+  'chem-8a-7-007': 'chem-8a-18-007',
+  'chem-8a-7-008': 'chem-8a-18-008',
+  'chem-8a-7-009': 'chem-8a-18-009',
+  'chem-8a-7-010': 'chem-8a-19-010',
+  'chem-8a-7-011': 'chem-8a-19-011',
+  'chem-8a-7-012': 'chem-8a-20-012',
+  'chem-8a-7-013': 'chem-8a-20-013',
+  'chem-8a-7-014': 'chem-8a-20-014',
+  'chem-8a-7-015': 'chem-8a-20-015',
+  'chem-8a-7-016': 'chem-8a-17-016',
+  'chem-8a-7-017': 'chem-8a-19-017',
+  'chem-8a-7-018': 'chem-8a-20-018',
+  'chem-8a-7-019': 'chem-8a-17-019',
+  'chem-8a-7-020': 'chem-8a-17-020',
+  'chem-8a-7-021': 'chem-8a-17-021',
+  'chem-8a-7-022': 'chem-8a-17-022',
+  'chem-8a-7-023': 'chem-8a-17-023',
+  'chem-8a-7-024': 'chem-8a-18-024',
+  'chem-8a-7-025': 'chem-8a-18-025',
+  'chem-8a-7-026': 'chem-8a-18-026',
+  'chem-8a-7-027': 'chem-8a-18-027',
+  'chem-8a-7-028': 'chem-8a-19-028',
+  'chem-8a-7-029': 'chem-8a-20-029',
+  'chem-8a-7-030': 'chem-8a-18-030'
+}
+
+export function migrateQuestionId(id) {
+  if (typeof id !== 'string' || !id) return id
+  let current = id
+  for (let i = 0; i < 4; i++) {
+    const next = QUESTION_ID_MIGRATION[current]
+    if (!next || next === current) break
+    current = next
+  }
+  return current
+}
+
+/**
+ * 题号列表归一：逐项迁移并去重。
+ */
+export function migrateQuestionIdList(list) {
+  const out = []
+  const seen = new Set()
+  ;(Array.isArray(list) ? list : []).forEach((id) => {
+    if (typeof id !== 'string' || !id) return
+    const next = migrateQuestionId(id)
+    if (seen.has(next)) return
+    seen.add(next)
+    out.push(next)
+  })
+  return out
+}
+
+function laterOf(a, b) {
+  const na = Number(a) || 0
+  const nb = Number(b) || 0
+  return na >= nb ? a : b
+}
+
+/**
+ * 逐题统计归一：旧题号与新题号并存时合并成一条，次数相加、时间取新、课次取新。
+ */
+export function migrateQuestionStatMap(stats) {
+  const src = stats && typeof stats === 'object' ? stats : {}
+  const out = {}
+  Object.keys(src).forEach((id) => {
+    const raw = src[id]
+    if (!raw || typeof raw !== 'object') return
+    const key = migrateQuestionId(id)
+    const prev = out[key]
+    if (!prev) {
+      out[key] = raw
+      return
+    }
+    const newer = (Number(raw.lastAnswered) || 0) >= (Number(prev.lastAnswered) || 0) ? raw : prev
+    out[key] = {
+      ...newer,
+      count: (Number(prev.count) || 0) + (Number(raw.count) || 0),
+      correct: (Number(prev.correct) || 0) + (Number(raw.correct) || 0),
+      lastAnswered: laterOf(prev.lastAnswered, raw.lastAnswered),
+      lesson: newer.lesson || prev.lesson || raw.lesson || ''
+    }
+  })
+  return out
+}
+
+/**
+ * 错题重练连对计数归一：旧题号与新题号并存时取较大值。
+ */
+export function migrateQuestionStreakMap(streaks) {
+  const src = streaks && typeof streaks === 'object' ? streaks : {}
+  const out = {}
+  Object.keys(src).forEach((id) => {
+    const key = migrateQuestionId(id)
+    const value = Number(src[id]) || 0
+    out[key] = Math.max(Number(out[key]) || 0, value)
+  })
+  return out
 }
 
 /**

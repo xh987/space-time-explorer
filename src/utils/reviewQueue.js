@@ -11,7 +11,8 @@
  * 向后兼容：旧记录 { q, b, d, p, t, g } 只补默认值，不删旧字段、不重算 d。
  */
 
-import { migrateReviewKey } from './reviewKeyMigration'
+import { migrateReviewKey, migrateQuestionId } from './reviewKeyMigration'
+import { getLocalDateKey as dateKeyOf } from './localDate'
 
 export const REVIEW_BOX_DAYS = [1, 3, 7, 30]
 export const REVIEW_MAX_BOX = 3
@@ -40,15 +41,7 @@ function clampInt(value, min, max, fallback) {
   return Math.min(max, Math.max(min, n))
 }
 
-// 本地日期键，与 dailyQuiz.getLocalDateKey 同口径（不依赖 UTC）
-function dateKeyOf(value) {
-  const d = value === undefined || value === null ? new Date() : new Date(value)
-  if (isNaN(d.getTime())) return ''
-  const year = d.getFullYear()
-  const month = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
+// 本地日期键统一走 localDate.js（唯一口径），不再保留副本
 
 function addDays(dateStr, days) {
   const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''))
@@ -176,7 +169,8 @@ function hasOwn(obj, key) {
 
 function normalizeEntry(raw) {
   if (!raw || typeof raw !== 'object') return null
-  const q = typeof raw.q === 'string' ? raw.q : ''
+  // 旧题号先迁移：题库改过 id 的题，队列里旧号查不到题面也进不了复习池
+  const q = migrateQuestionId(typeof raw.q === 'string' ? raw.q : '')
   if (!q) return null
   const b = clampInt(raw.b, 0, REVIEW_MAX_BOX, 0)
   const p = clampInt(raw.p, 0, REVIEW_GRADUATE_PASS, 0)
@@ -318,17 +312,28 @@ export function seedWrongEntries(value, wrongQuestions, today, now = Date.now())
   const norm = normalizeReviewQueue(value, now)
   const list = Array.isArray(wrongQuestions) ? wrongQuestions : []
   const todayKey = today || dateKeyOf(now)
+  // 队列里已有题号 → 键：快照可能还是旧题干，算出的键与迁移后的队列键对不上，
+  // 只按键判重会补出同一题的第二条（错题本渲染两行）
+  const keyById = new Map()
+  Object.keys(norm.items).forEach((key) => {
+    const item = norm.items[key]
+    if (item && item.q) keyById.set(item.q, key)
+  })
   list.forEach((question) => {
     if (!question || !question.id) return
-    const key = makeReviewKey(question)
+    // 快照先按迁移表归一：老档里的错题 id 与题干可能都还是旧的
+    const id = migrateQuestionId(question.id)
+    const key = migrateReviewKey(makeReviewKey(question))
     if (!key) return
-    const meta = getQuestionMeta(question)
-    const existing = norm.items[key]
+    const meta = getQuestionMeta({ ...question, id })
+    const existingKey = norm.items[key] ? key : keyById.get(id)
+    const existing = existingKey ? norm.items[existingKey] : null
     const wrongCount = Math.max(1, clampInt(question.wrongCount, 1, 9999, 1))
     if (existing) {
       if (!hasOwn(existing, 'w') || existing.w === 0) {
-        norm.items[key] = {
+        norm.items[existingKey] = {
           ...existing,
+          q: id,
           s: existing.s || meta.s,
           v: existing.v || meta.v,
           w: wrongCount,
@@ -336,10 +341,11 @@ export function seedWrongEntries(value, wrongQuestions, today, now = Date.now())
           x: existing.x || dateKeyOf(question.lastWrongTime || now) || todayKey
         }
       }
+      keyById.set(id, existingKey)
       return
     }
     norm.items[key] = {
-      q: question.id,
+      q: id,
       b: 0,
       d: todayKey,
       p: 0,
@@ -354,6 +360,7 @@ export function seedWrongEntries(value, wrongQuestions, today, now = Date.now())
       vr: 0,
       h: []
     }
+    keyById.set(id, key)
   })
   return norm
 }

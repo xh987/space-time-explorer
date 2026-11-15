@@ -108,7 +108,7 @@
         {
           "path": "achievements/achievements",
           "style": {
-            "navigationBarTitleText": "",
+            "navigationBarTitleText": "成就墙",
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }

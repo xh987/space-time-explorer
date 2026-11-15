@@ -131,7 +131,7 @@ function filterByChapters(pools, subject, chapters) {
 
 /**
  * 按已学范围过滤题库池。
- * - 范围为空：回退到历史七上第 1 课（29 题）
+ * - 范围为空：回退到历史七上第 1 课（51 题）
  * - 每个学科只保留「已学章节」的题目
  *
  * @param {Object} store Pinia 游戏 store

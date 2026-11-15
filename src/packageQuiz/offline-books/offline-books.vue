@@ -360,7 +360,7 @@ async function remove(row) {
   box-sizing: border-box;
   padding: 8rpx 20rpx;
   font-size: 24rpx;
-  color: var(--c-brand);
+  color: var(--c-brand-ink);
   background: var(--c-brand-soft);
   border-radius: 20rpx;
 }

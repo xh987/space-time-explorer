@@ -109,19 +109,7 @@
         </view>
       </view>
 
-      <!-- Lv9 专属外观入口：只做展示，不发单品、不加属性、不进商店 -->
-      <view v-if="userStore.companionLevel >= 9" class="companion-section">
-        <view class="companion-section-head">
-          <view class="companion-section-label">
-            <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
-            <text class="companion-section-title">同行纪念</text>
-          </view>
-          <text class="companion-section-sub">Lv.9 专属外观入口 · 仅展示</text>
-        </view>
-        <view class="companion-tip">
-          <text>这里只陈列同行纪念，不含可购单品，也不影响任何属性。</text>
-        </view>
-      </view>
+      <!-- Lv9 专属外观入口：当前没有对应的可陈列单品，先不渲染空区块 -->
 
       <!-- 自由搭配：唯一外观路径，点已拥有立即穿，点未拥有先试穿再购买 -->
       <view class="companion-section partner-wardrobe" :class="{ 'has-trybar': tryOnCount > 0 }">
@@ -299,14 +287,16 @@ import {
   applyFaceConflicts,
   composeTryOnLayers,
   cardSetGiftId,
-  companionTitleFor
+  companionTitleFor,
+  DECAY_MAX_DAYS
 } from '../../utils/companion'
 import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
-import { personaOutingCoinPercent } from '../../utils/companionPersona'
+import { moodCurveOf, personaOutingCoinPercent } from '../../utils/companionPersona'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET } from '../../data/collectibles'
 import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel, weeklyProgress } from '../../utils/collectibles'
 import { playCardReveal } from '../../utils/sfx'
 import { lookHasLayers } from '../../utils/partnerCatalog'
+import { countOwnedCards } from '../../utils/cardUnlock'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 
 const store = useGameStore()
@@ -365,8 +355,16 @@ const collectionOwned = computed(() => collectionState.value.subjects.reduce((su
 const collectionTotal = COLLECT_TOTAL
 const collectionFailed = ref({})
 const collectionRecent = computed(() => {
-  const owned = (userStore.companionCollection && userStore.companionCollection.owned) || []
-  return owned.slice(-3).reverse().map((id) => collectibleById(id)).filter(Boolean)
+  const collection = userStore.companionCollection || {}
+  const owned = collection.owned || []
+  const seq = collection.ownedSeq || {}
+  // 最近 3 件按获得序号取；老档全为 0（没有序号）时按原顺序回退，
+  // 序号相同也按原顺序，避免用 id 排序打乱「最近」语义
+  const items = owned.map((id, index) => ({ id, seq: Number(seq[id]) || 0, index }))
+  if (items.some((item) => item.seq > 0)) {
+    items.sort((a, b) => (b.seq - a.seq) || (a.index - b.index))
+  }
+  return items.slice(0, 3).map((item) => collectibleById(item.id)).filter(Boolean)
 })
 const collectionImgError = (item) => {
   if (!item) return
@@ -375,7 +373,8 @@ const collectionImgError = (item) => {
 const goCollection = () => {
   uni.navigateTo({ url: '/packageQuiz/collection/collection' })
 }
-const companionOwnedCount = computed(() => userStore.companionCards.owned.length)
+// 与图鉴/成就同一口径：去重、旧 id 映射、只认仍在卡池里的卡
+const companionOwnedCount = computed(() => countOwnedCards(userStore.companionCards.owned))
 const companionCardTotal = getCardPool().length
 const companionNextExp = computed(() => {
   const level = userStore.companionLevel
@@ -572,6 +571,8 @@ const companionExpLeft = computed(() => Math.max(0, companionNextExp.value - use
 const expeditionStatusText = computed(() => {
   if (outingUsed.value <= 0) return '今天还没出门 · 点我一下'
   const last = userStore.companionExpedition.last || {}
+  // 重复件不是新发现：按结果分别描述，避免状态行把重复件也说成「发现 1 件收藏」
+  if (last.result === 'dup') return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近带回重复件`
   if (last.id) return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近发现 1 件收藏`
   return `今日已出游 ${outingUsed.value}/${outingMax.value} 次`
 })
@@ -623,7 +624,10 @@ onLoad((options) => {
   const dayDiff = result.decayed > 0 ? result.dayDiff : Number(options && options.dd) || 0
   const decayed = result.decayed > 0 ? result.decayed : Number(options && options.dc) || 0
   if (decayed > 0) {
-    decayNotice.value = `离开 ${dayDiff || 1} 天，心情 -${decayed}（每天 -20，最多 5 天），今日次数已重置`
+    // 与 settleCompanion 同一算法：角色曲线 18/22，Lv4 少 5、Lv7 再少 2，不能写死 20
+    const relief = (userStore.companionLevel >= 4 ? 5 : 0) + (userStore.companionLevel >= 7 ? 2 : 0)
+    const perDay = Math.max(0, moodCurveOf(userStore.companionOutfits.wearingCharacter).decay - relief)
+    decayNotice.value = `离开 ${dayDiff || 1} 天，心情 -${decayed}（每天 -${perDay}，最多 ${DECAY_MAX_DAYS} 天），今日次数已重置`
   }
   // 首次打开或旧版卡组键：默认第一个学科，保证定向目标明确
   if (!normalizeTargetSubject(userStore.companionExpedition.targetGroup)) {
@@ -835,7 +839,7 @@ const goShop = () => {
   background: $c-brand-soft; border-radius: $rr-24; padding: $spr-16 $spr-24;
   margin-bottom: $spr-24;
 }
-.companion-notice-text { flex: 1; font-size: 24rpx; color: $c-brand; line-height: 1.5; }
+.companion-notice-text { flex: 1; font-size: 24rpx; color: $c-brand-ink; line-height: 1.5; }
 .companion-notice-close {
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
@@ -925,7 +929,7 @@ const goShop = () => {
 }
 .companion-action.disabled { opacity: 0.5; }
 .companion-action-icon { width: 56rpx; height: 56rpx; margin-bottom: $spr-8; }
-.companion-action-title { font-size: $fsr-28; font-weight: bold; color: $c-brand; }
+.companion-action-title { font-size: $fsr-28; font-weight: bold; color: $c-brand-ink; }
 .companion-action-sub { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
 .companion-tip { margin-top: $spr-16; }
 .companion-tip text { font-size: 24rpx; color: $c-gray-400; line-height: 1.5; }
@@ -958,7 +962,7 @@ const goShop = () => {
   transform: translate(-50%, -120%);
 }
 .companion-outfit.locked { opacity: 0.45; }
-.companion-outfit.active { border-color: $c-brand; background: $c-brand-soft; }
+.companion-outfit.active { border-color: $c-brand-ink; background: $c-brand-soft; }
 .companion-outfit-thumb {
   width: 100%; height: 148rpx; overflow: hidden;
   border-radius: $rr-16;
@@ -985,14 +989,14 @@ const goShop = () => {
 .partner-sticky-info { display: flex; flex-direction: column; min-width: 0; }
 .partner-sticky-title { font-size: 24rpx; font-weight: bold; color: $c-gray-900; }
 .partner-sticky-sub {
-  font-size: 20rpx; color: $c-gray-500;
+  font-size: 24rpx; color: $c-gray-500;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .partner-sticky-btn {
   flex: none; min-width: 44px; min-height: 44px;
   display: flex; align-items: center; justify-content: center;
   padding: 0 12px; box-sizing: border-box;
-  font-size: 22rpx; color: $c-white; background: $c-brand; border-radius: $rr-pill;
+  font-size: 24rpx; color: $c-white; background: $c-brand; border-radius: $rr-pill;
 }
 /* 小预览浮层：收起时只占右下 64px 圆钮 */
 .partner-float {
@@ -1006,7 +1010,7 @@ const goShop = () => {
 .partner-float-tag {
   position: absolute; top: 0; right: 0; min-width: 20px; height: 20px; line-height: 20px;
   text-align: center; border-radius: $rr-pill;
-  background: $c-brand; color: $c-white; font-size: 18rpx; padding: 0 4px; box-sizing: border-box;
+  background: $c-brand; color: $c-white; font-size: 24rpx; padding: 0 4px; box-sizing: border-box;
 }
 .partner-preview-mask {
   position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1000;
@@ -1029,8 +1033,8 @@ const goShop = () => {
 .partner-preview-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
 .partner-preview-stage { height: 360px; display: flex; align-items: center; justify-content: center; }
 .partner-preview-meta { font-size: 24rpx; color: $c-gray-600; margin-top: 8px; text-align: center; }
-.partner-preview-tip { font-size: 20rpx; color: $c-gray-400; margin-top: 6px; }
-.partner-mini-label { font-size: 20rpx; color: $c-gray-400; }
+.partner-preview-tip { font-size: 24rpx; color: $c-gray-400; margin-top: 6px; }
+.partner-mini-label { font-size: 24rpx; color: $c-gray-400; }
 .partner-trybar {
   display: flex; align-items: center; gap: 12rpx;
   background: $c-brand-soft; border-radius: $rr-16;
@@ -1052,15 +1056,15 @@ const goShop = () => {
 .partner-trybar-fixed .partner-trybar-btn { min-height: 44px; display: flex; align-items: center; }
 .partner-trybar-fixed .partner-trybar-cancel { min-height: 44px; display: flex; align-items: center; padding: 0 12px; }
 .partner-trybar-info { flex: 1; display: flex; flex-direction: column; }
-.partner-trybar-title { font-size: 22rpx; color: $c-brand; }
-.partner-trybar-hint { font-size: 18rpx; color: $c-warning-text; margin-top: 2rpx; }
+.partner-trybar-title { font-size: 24rpx; color: $c-brand-ink; }
+.partner-trybar-hint { font-size: 24rpx; color: $c-warning-text; margin-top: 2rpx; }
 .partner-trybar-btn {
-  background: $c-brand; color: $c-white; font-size: 22rpx;
+  background: $c-brand; color: $c-white; font-size: 24rpx;
   padding: 8rpx 20rpx; border-radius: $rr-pill;
 }
-.partner-trybar-cancel { font-size: 22rpx; color: $c-gray-400; padding: 8rpx; }
+.partner-trybar-cancel { font-size: 24rpx; color: $c-gray-400; padding: 8rpx; }
 .partner-slot { margin-top: 16rpx; }
-.partner-slot-name { display: block; font-size: 22rpx; color: $c-gray-500; margin-bottom: 8rpx; }
+.partner-slot-name { display: block; font-size: 24rpx; color: $c-gray-500; margin-bottom: 8rpx; }
 .partner-slot-scroll { width: 100%; white-space: nowrap; }
 .partner-chips { display: inline-flex; gap: 12rpx; padding-bottom: 4rpx; }
 .partner-chip {
@@ -1069,12 +1073,12 @@ const goShop = () => {
   border: 2rpx solid transparent; border-radius: $rr-16; padding: 8rpx 4rpx;
   background: $c-gray-50;
 }
-.partner-chip.active { border-color: $c-brand; background: $c-brand-soft; }
+.partner-chip.active { border-color: $c-brand-ink; background: $c-brand-soft; }
 /* 试穿件：虚线框 + 角标，明确不是已拥有 */
-.partner-chip.trying { border-style: dashed; border-color: $c-brand; background: $c-brand-soft; }
+.partner-chip.trying { border-style: dashed; border-color: $c-brand-ink; background: $c-brand-soft; }
 .partner-chip-tag {
   position: absolute; top: -8rpx; right: -4rpx; z-index: 1;
-  font-size: 16rpx; line-height: 1.5; color: $c-white; background: $c-brand;
+  font-size: 24rpx; line-height: 1.5; color: $c-white; background: $c-brand;
   border-radius: $rr-pill; padding: 0 8rpx;
 }
 .partner-chip.hidden .partner-chip-state { color: $c-warning-text; }
@@ -1084,9 +1088,9 @@ const goShop = () => {
 }
 .partner-thumb-img { position: absolute; display: block; max-width: none; }
 .partner-swatch { width: 100%; height: 100%; border-radius: 8px; }
-.partner-chip-name { font-size: 20rpx; color: $c-gray-900; margin-top: 4rpx; }
-.partner-chip-state { font-size: 18rpx; color: $c-gray-400; }
-.partner-chip-hint { font-size: 18rpx; color: $c-warning-text; }
+.partner-chip-name { font-size: 24rpx; color: $c-gray-900; margin-top: 4rpx; }
+.partner-chip-state { font-size: 24rpx; color: $c-gray-400; }
+.partner-chip-hint { font-size: 24rpx; color: $c-warning-text; }
 .companion-passive { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; }
 .companion-last-title { font-size: $fsr-24; color: $c-gray-500; display: block; margin-bottom: 4rpx; }
@@ -1098,7 +1102,7 @@ const goShop = () => {
 .collection-entry-img { width: 96rpx; height: 96rpx; }
 .collection-entry-name {
   margin-top: 4rpx; max-width: 100%;
-  font-size: 22rpx; color: $c-gray-500;
+  font-size: 24rpx; color: $c-gray-500;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .collection-entry-empty { font-size: $fsr-24; color: $c-gray-500; line-height: 1.6; }
@@ -1247,7 +1251,7 @@ const goShop = () => {
 }
 .outing-title { font-size: $fsr-36; font-weight: bold; color: $c-white; }
 .outing-sub { margin-top: $spr-8; font-size: $fsr-24; color: rgba(255, 255, 255, 0.78); }
-.outing-skip { margin-top: $spr-24; font-size: 22rpx; color: rgba(255, 255, 255, 0.45); }
+.outing-skip { margin-top: $spr-24; font-size: 24rpx; color: rgba(255, 255, 255, 0.45); }
 
 /* 简化版：时长不变，去掉粒子、光柱与震动，只保留淡入与缩放 */
 .is-simple { animation: outing-fade 200ms ease-out both; }

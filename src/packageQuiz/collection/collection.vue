@@ -313,7 +313,7 @@ const doConvert = () => {
   display: block;
   font-size: $fsr-28;
   font-weight: bold;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .collection-all-sub {
   display: block;
@@ -354,7 +354,7 @@ const doConvert = () => {
 }
 .collection-section-state {
   font-size: $fsr-24;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .collection-reward-hint {
   display: block;
@@ -369,7 +369,7 @@ const doConvert = () => {
   border-radius: $rr-16;
   background: $c-brand-soft;
   font-size: $fsr-24;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .collection-grid {
   display: flex;
@@ -400,7 +400,7 @@ const doConvert = () => {
   height: 96rpx;
 }
 .rarity-rare {
-  border-color: $c-brand;
+  border-color: $c-brand-ink;
   background: $c-brand-soft;
 }
 .rarity-epic {
@@ -431,12 +431,12 @@ const doConvert = () => {
   border-radius: 50%;
   background: $c-gray-400;
   color: $c-white;
-  font-size: 20rpx;
+  font-size: 24rpx;
 }
 .collection-name {
   margin-top: $spr-8;
   max-width: 100%;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: $c-gray-900;
   white-space: nowrap;
   overflow: hidden;
@@ -446,13 +446,13 @@ const doConvert = () => {
   color: $c-gray-400;
 }
 .collection-rarity {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: $c-gray-500;
 }
 .collection-frag {
   margin-top: 2rpx;
-  font-size: 20rpx;
-  color: $c-brand;
+  font-size: 24rpx;
+  color: $c-brand-ink;
 }
 .collection-more {
   margin-top: $spr-8;
@@ -461,7 +461,7 @@ const doConvert = () => {
   border-radius: $rr-24;
   background: $c-gray-50;
   font-size: $fsr-24;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .collection-foot {
   padding: $spr-8 $spr-16 $spr-24;

@@ -137,7 +137,7 @@
         </view>
 
         <!-- 选择题选项 -->
-        <view v-if="currentQuestion.type === 'choice'" class="options">
+        <view v-if="currentQuestion.type === 'choice' && hasChoiceOptions" class="options">
           <view
             v-for="(option, index) in currentQuestion.options"
             :key="index"
@@ -163,31 +163,31 @@
             class="judge-option"
             :class="{
               'selected': selectedOption === 0 && !showResult,
-              'correct': showResult && currentQuestion.answer === true,
-              'wrong': showResult && selectedOption === 0 && currentQuestion.answer === false,
-              'dim': showResult && selectedOption !== 0 && currentQuestion.answer !== true
+              'correct': showResult && judgeTruth,
+              'wrong': showResult && selectedOption === 0 && !judgeTruth,
+              'dim': showResult && selectedOption !== 0 && !judgeTruth
             }"
             @tap="selectOption(0)"
           >
             <text class="judge-icon">✅</text>
             <text>正确</text>
-            <text v-if="showResult && currentQuestion.answer === true" class="judge-state correct">✓</text>
-            <text v-if="showResult && selectedOption === 0 && currentQuestion.answer === false" class="judge-state wrong">✗</text>
+            <text v-if="showResult && judgeTruth" class="judge-state correct">✓</text>
+            <text v-if="showResult && selectedOption === 0 && !judgeTruth" class="judge-state wrong">✗</text>
           </view>
           <view
             class="judge-option"
             :class="{
               'selected': selectedOption === 1 && !showResult,
-              'correct': showResult && currentQuestion.answer === false,
-              'wrong': showResult && selectedOption === 1 && currentQuestion.answer === true,
-              'dim': showResult && selectedOption !== 1 && currentQuestion.answer !== false
+              'correct': showResult && !judgeTruth,
+              'wrong': showResult && selectedOption === 1 && judgeTruth,
+              'dim': showResult && selectedOption !== 1 && judgeTruth
             }"
             @tap="selectOption(1)"
           >
             <text class="judge-icon">❌</text>
             <text>错误</text>
-            <text v-if="showResult && currentQuestion.answer === false" class="judge-state correct">✓</text>
-            <text v-if="showResult && selectedOption === 1 && currentQuestion.answer === true" class="judge-state wrong">✗</text>
+            <text v-if="showResult && !judgeTruth" class="judge-state correct">✓</text>
+            <text v-if="showResult && selectedOption === 1 && judgeTruth" class="judge-state wrong">✗</text>
           </view>
         </view>
 
@@ -201,6 +201,12 @@
             @confirm="checkFillAnswer"
           />
           <button v-if="!showResult" class="submit-btn" @tap="checkFillAnswer">提交</button>
+        </view>
+
+        <!-- 题型/字段异常兜底：至少留一个可点控件，避免整页无操作只能退出 -->
+        <view v-else class="fill-section">
+          <text class="figure-hint">本题数据异常，无法作答</text>
+          <button v-if="!showResult" class="submit-btn" @tap="skipBrokenQuestion">跳过本题</button>
         </view>
       </view>
 
@@ -223,8 +229,8 @@
         </view>
         <!-- 答错顺路复习：一次点击开本课卡，半屏不打断本局 -->
         <view v-if="!isCorrect && cardSheetCard" class="card-lookup" @tap="openCardSheet">
-          <text class="card-lookup-text">📖 看本课知识卡</text>
-          <text class="card-lookup-hint">已定位到本课易错点 ›</text>
+          <text class="card-lookup-text">📖 看本{{ unitWord }}知识卡</text>
+          <text class="card-lookup-hint">已定位到本{{ unitWord }}易错点 ›</text>
         </view>
       </view>
 
@@ -252,7 +258,7 @@
             <!-- 未解锁：只显示课名和解锁条件，正文不外露 -->
             <view v-if="!cardSheetCard.unlock.done" class="card-sheet-gate">
               <text class="card-sheet-gate-icon">🔒</text>
-              <text class="card-sheet-gate-text">通过本课第 3 关后收录</text>
+              <text class="card-sheet-gate-text">通过本{{ unitWord }}第 3 关后收录</text>
               <text class="card-sheet-gate-progress">已通关 {{ cardSheetCard.unlock.current }}/3 关</text>
             </view>
             <template v-else>
@@ -264,7 +270,7 @@
                     <text v-if="point.detail" class="card-sheet-point-detail">{{ point.detail }}</text>
                   </view>
                 </view>
-                <text v-else class="card-sheet-empty">本课考点整理中，稍后补齐</text>
+                <text v-else class="card-sheet-empty">本{{ unitWord }}考点整理中，稍后补齐</text>
               </view>
 
               <view class="card-sheet-section">
@@ -280,7 +286,7 @@
                     <text v-if="pit.answerText" class="card-sheet-pit-a">正确答案：{{ pit.answerText }}</text>
                   </view>
                 </view>
-                <text v-else class="card-sheet-empty">本课暂无未掌握错题</text>
+                <text v-else class="card-sheet-empty">本{{ unitWord }}暂无未掌握错题</text>
               </view>
 
               <view v-if="cardSheetContent && cardSheetContent.tip" class="card-sheet-section">
@@ -319,7 +325,7 @@ import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { onLoad, onUnload, onHide, onShow, onBackPress } from '@dcloudio/uni-app'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
 import { buildChapterTag } from '../../utils/levelUtils'
-import { useGameStore } from '../../stores'
+import { useGameStore, beginRun, isActiveRun } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, getVolumeLoadError, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getLoaderVolume, getConfigVolume } from '../quizKit/quizPrefetch'
@@ -337,7 +343,7 @@ import NavBar from '../../components/NavBar.vue'
 import CompanionMascot from '../../components/CompanionMascot.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
-import { isRepeatCoinRun } from '../../utils/repeatCoinCap'
+import { isRepeatCoinRun, REPEAT_COIN_DAILY_CAP } from '../../utils/repeatCoinCap'
 import EmptyState from '../../components/EmptyState.vue'
 import {
   getChallengeQuestions,
@@ -348,7 +354,7 @@ import {
 import { isDifficultyWeightedStarsEnabled, calculateDifficultyStars } from '../../utils/difficultyPlayConfig'
 import { calcMidwayReward, isReplayLevelRun, savePendingResult, clearPendingResult } from '../../utils/levelReward'
 import { buildExpRunKey, noteRunStart, runAttempts, expRateForAttempts } from '../../utils/expReward'
-import { claimGrant } from '../../utils/grantLedger'
+import { grantDailyStreakCoins } from '../../utils/dailyStreak'
 import { requireLearningAccess } from '../../utils/trial'
 import { buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
@@ -360,6 +366,12 @@ const { statusBarHeight, navBarPlaceholderHeight } = useNavBar()
 
 const store = useGameStore()
 const userStore = useUserStore()
+
+// 对局归属：本页开局时领一个 runId。图鉴里再开复习/错题等新局会共用同一份 store，
+// 这时本页的 answers/计分已被覆盖，不能再拿它结算或写续答快照。
+const myRunId = ref('')
+const claimRun = (mode) => { myRunId.value = beginRun(mode) }
+const runTakenOver = () => !!myRunId.value && !isActiveRun(myRunId.value)
 
 // 关卡星级：加权星级独立开关关闭时严格沿用原正确率口径；
 // 只有该开关打开才走难度加权，通关门槛（>=1 星）始终为未加权正确率 50%，解锁链不变。
@@ -573,6 +585,16 @@ const gameTitle = computed(() => {
 })
 
 const currentQuestion = computed(() => questions.value[currentIndex.value])
+// 判断题答案兼容字符串/数字形态：题库里偶尔出现 'true' / 1 时不能一律按 false 判
+const judgeTruth = computed(() => {
+  const answer = currentQuestion.value && currentQuestion.value.answer
+  return answer === true || answer === 'true' || answer === 1 || answer === '正确'
+})
+// 选择题没有可选项（字段缺失/空数组）时不渲染选项区，走统一的异常兜底
+const hasChoiceOptions = computed(() => {
+  const q = currentQuestion.value
+  return !!q && Array.isArray(q.options) && q.options.length > 0
+})
 
 // 复习跨学科：按当前题定位学科与本课，复用现有半屏知识卡与易错点高亮
 watch(currentQuestion, (q) => {
@@ -596,7 +618,8 @@ const typeLabel = computed(() => {
 
 const difficultyLabel = computed(() => {
   if (!currentQuestion.value) return ''
-  return difficultyNames[currentQuestion.value.difficulty] || ''
+  // 题库有 70 道没有 difficulty 字段：统一显示「未标注」，不留空标签
+  return difficultyNames[currentQuestion.value.difficulty] || '未标注'
 })
 
 const currentReviewPlan = computed(() => {
@@ -731,9 +754,44 @@ async function persistDailyCompletion() {
   if (!total || answeredTotal() < total) return
   const setDate = dailySetDate.value || store.getTodayStr()
   const correct = Math.max(0, Math.min(Number(store.correctCount) || 0, total))
-  const state = completeDailyQuiz(setDate, userStore.userId, total, correct)
+  // 连签只有一套：先走唯一入口 checkInToday 推进 store.streakDays（首页/成就口径），
+  // 每日一题状态只跟随这个天数，档位金币也按它发，三处不再各算一套
+  store.checkInToday()
+  const state = completeDailyQuiz(setDate, userStore.userId, total, correct, store.streakDays)
   savePendingDailySettlement({ date: setDate, total, correct, userId: userStore.userId })
   await grantDailyStreakRewards(state && state.streakDays)
+}
+
+// 小卷/错题重练：跳过异常题只推进，不落答案记录（未答，不计对错）
+const skipExamBroken = () => {
+  if (actionInFlight.value || examFinishing.value) return
+  actionInFlight.value = true
+  selectedOption.value = null
+  fillAnswer.value = ''
+  if (currentIndex.value >= questions.value.length - 1) {
+    finishExam(false)
+    return
+  }
+  currentIndex.value++
+  store.currentQuestionIndex = currentIndex.value
+  store.saveLevelSession()
+  questionStartTime.value = Date.now()
+  actionInFlight.value = false
+}
+
+// 题型/字段异常：只推进不记对错，保证页面不会卡在没有可点控件上。
+// 不写答题历史、不进错题本、不推连击/正确率/周常答对目标：这道题无法作答，不该被当答错
+const skipBrokenQuestion = () => {
+  if (showResult.value) return
+  if (gameMode.value === 'exam' || gameMode.value === 'retry') {
+    skipExamBroken()
+    return
+  }
+  // 普通模式走同一套推进逻辑：最后一道仍按正常结算链收尾，只是本局少一条作答记录。
+  // 上一题推进时 actionInFlight 仍为 true（非末题分支不复位），这里先复位，
+  // 否则 nextQuestion 首行直接返回、连续多道异常题时只有第 1 次能跳
+  actionInFlight.value = false
+  nextQuestion()
 }
 
 const checkAnswer = () => {
@@ -745,8 +803,9 @@ const checkAnswer = () => {
   const beforeCombo = combo.value
 
   if (question.type === 'judge') {
-    isCorrect.value = (selectedOption.value === 0 && question.answer === true) ||
-                       (selectedOption.value === 1 && question.answer === false)
+    // 答案可能是 'true'/1 等形态，统一用 judgeTruth 判定
+    isCorrect.value = (selectedOption.value === 0 && judgeTruth.value) ||
+                       (selectedOption.value === 1 && !judgeTruth.value)
     userAns = selectedOption.value === 0 ? true : false
   } else {
     isCorrect.value = selectedOption.value === question.answer
@@ -907,7 +966,7 @@ const commitExamChoice = (index) => {
   if (!question) return
   if (question.type === 'judge') {
     const userAns = index === 0
-    commitExamAnswer(userAns, userAns === question.answer)
+    commitExamAnswer(userAns, userAns === judgeTruth.value)
     return
   }
   commitExamAnswer(index, index === question.answer)
@@ -1034,9 +1093,9 @@ const startExamCountdown = () => {
 
 const getCorrectAnswerText = () => {
   const question = currentQuestion.value
-  if (question.type === 'choice') return question.options[question.answer]
+  if (question.type === 'choice') return (question.options || [])[question.answer]
   else if (question.type === 'fill') return Array.isArray(question.answer) ? question.answer.join(' / ') : question.answer
-  else if (question.type === 'judge') return question.answer ? '正确' : '错误'
+  else if (question.type === 'judge') return judgeTruth.value ? '正确' : '错误'
   return ''
 }
 
@@ -1080,33 +1139,11 @@ const reportQuestionError = () => {
   })
 }
 
-// 每日一题连签奖励：里程碑按天发放；超过 14 天后不再归零，
-// 每满 7 天给一次大额奖励，其余每天给基础奖励，保证连签不断档。
-const DAILY_STREAK_COINS = { 3: 30, 7: 100, 14: 200 }
-const DAILY_STREAK_BONUS_COINS = 100
-const DAILY_STREAK_DAILY_COINS = 10
-const DAILY_STREAK_ACHIEVEMENTS = { 3: 'streak_3', 7: 'persistence' }
-
-function getDailyStreakCoins(streakDays) {
-  const days = Number(streakDays) || 0
-  if (DAILY_STREAK_COINS[days]) return DAILY_STREAK_COINS[days]
-  if (days > 14) return days % 7 === 0 ? DAILY_STREAK_BONUS_COINS : DAILY_STREAK_DAILY_COINS
-  return 0
-}
-
+// 每日一题连签奖励：发奖口径与连签判定统一在 utils/dailyStreak.js，
+// 每日计划签到与每日一题结算共用，保证里程碑金币按天只发一次
 async function grantDailyStreakRewards(streakDays) {
-  const coins = getDailyStreakCoins(streakDays)
   const rewardDate = dailySetDate.value || store.getTodayStr()
-  let granted = 0
-  if (coins > 0 && await claimGrant(`dailystreak:${rewardDate}`)) {
-    userStore.addCoins(coins)
-    granted = coins
-  }
-  const achievementId = DAILY_STREAK_ACHIEVEMENTS[streakDays]
-  if (achievementId && !store.achievements.includes(achievementId)) {
-    store.achievements.push(achievementId)
-    store.saveToStorage()
-  }
+  const granted = await grantDailyStreakCoins(store, streakDays, rewardDate)
   return granted > 0 ? '+' + granted + ' 金币' : ''
 }
 
@@ -1129,14 +1166,17 @@ const openReviewSummary = () => {
     const entry = items[key]
     return !entry || entry.g === 1
   }).length
-  // 复习沿重复路径发 20% 金币并计入每日 21 帽；只结算一次
+  // 复习沿重复路径发 20% 金币并计入每日重复金币帽；只结算一次
   if (!reviewSettled.value) reviewSettled.value = store.settleReviewRun(store.correctCount)
-  const settle = reviewSettled.value || { granted: 0, remaining: 0, capped: false }
+  const settle = reviewSettled.value || { granted: 0, remaining: 0, capped: false, used: 0, cap: REPEAT_COIN_DAILY_CAP }
+  // 日帽固定 30；只有当日已用真的顶到帽值才提「日上限」，否则只说本局还剩多少
+  const coinCap = Number(settle.cap) || REPEAT_COIN_DAILY_CAP
+  const dailyCapped = Number(settle.used) >= coinCap
   const coinText = settle.granted > 0
-    ? (settle.capped
-        ? `复习收益 +${settle.granted} 金币 · 今日重复收益已达上限 21`
-        : `复习收益 +${settle.granted} 金币 · 今日重复收益剩余 ${settle.remaining}/21`)
-    : (settle.remaining <= 0 ? '今日重复收益已达上限 21，本次不额外发金币' : '')
+    ? (dailyCapped
+        ? `复习收益 +${settle.granted} 金币 · 今日重复收益已达上限 ${coinCap}`
+        : `复习收益 +${settle.granted} 金币 · 本局还可再得 ${settle.remaining}`)
+    : (dailyCapped ? `今日重复收益已达上限 ${coinCap}，本次不额外发金币` : '')
   reviewSummary.value = {
     correct: store.correctCount,
     cleared,
@@ -1182,6 +1222,11 @@ const nextQuestion = async () => {
   clearCompanionTip()
   clearStuck()
   if (isLastQuestion.value) {
+    // 本局已被顶掉：结算数据已不属于本页，走安全退出，不写关卡结算
+    if (runTakenOver()) {
+      exitSupersededRun()
+      return
+    }
     // 复习：不跳结算页、不发奖励，页内给极短结算
     if (gameMode.value === 'review') {
       if (timerInterval.value) {
@@ -1198,7 +1243,13 @@ const nextQuestion = async () => {
         timerInterval.value = null
       }
       const dailyTotal = questions.value.length
-      const completedDaily = completeDailyQuiz(dailySetDate.value || store.getTodayStr(), userStore.userId, dailyTotal, store.correctCount)
+      const dailyDateKey = dailySetDate.value || store.getTodayStr()
+      const dailyCorrect = Math.max(0, Math.min(Number(store.correctCount) || 0, dailyTotal))
+      store.checkInToday()
+      const completedDaily = completeDailyQuiz(dailyDateKey, userStore.userId, dailyTotal, dailyCorrect, store.streakDays)
+      // 与 persistDailyCompletion 同口径落盘待结算：最后一题恰为异常题被跳过时也走这里，
+      // 跳转结果页前被杀仍能补发当日基础奖励
+      savePendingDailySettlement({ date: dailyDateKey, total: dailyTotal, correct: dailyCorrect, userId: userStore.userId })
       await grantDailyStreakRewards(completedDaily.streakDays)
       const dailyParams = []
       dailyParams.push('mode=daily')
@@ -1279,6 +1330,8 @@ const nextQuestion = async () => {
     isCorrect.value = false
     imageLoadFailed.value = false
     questionStartTime.value = Date.now()
+    // 本题推进完成，放开下一题的作答/跳过入口；不复位会让「跳过本题」从第二道起失效
+    actionInFlight.value = false
   }
 }
 
@@ -1339,6 +1392,7 @@ const computeMidwayReward = () => calcMidwayReward(
 
 // 按「本局累计应得」记账：重复退出只发差额，结算页只补差额，避免同一批题目发两次
 const settleMidwayReward = () => {
+  if (runTakenOver()) return
   if (exitSettled.value || hasNavigatedToResult.value) return
   exitSettled.value = true
   if (answeredTotal() <= 0) return
@@ -1377,8 +1431,10 @@ const buildExitContent = (answered, total) => {
 
 const leaveGame = () => {
   if (timerInterval.value) clearInterval(timerInterval.value)
-  persistModeSession()
-  store.resetGame()
+  if (!runTakenOver()) {
+    persistModeSession()
+    store.resetGame()
+  }
   uni.navigateBack({
     // 深链直进时没有上一页，回退到本关所属地图，避免空态「返回」点了没反应
     fail: () => {
@@ -1389,6 +1445,23 @@ const leaveGame = () => {
       uni.redirectTo({ url: '/packageQuiz/adventure-map/adventure-map?' + params.join('&') })
     }
   })
+}
+
+// 本局已被别的对局顶掉：不再读写被覆盖的 store，停掉计时后退回；
+// 本关离开本页时已落过续答快照，重新进关可接着答。
+let supersededExit = false
+const exitSupersededRun = () => {
+  if (supersededExit) return
+  supersededExit = true
+  if (timerInterval.value) {
+    clearInterval(timerInterval.value)
+    timerInterval.value = null
+  }
+  loading.value = false
+  uni.showToast({ title: '本局已被新的练习替换，已退出', icon: 'none' })
+  setTimeout(() => {
+    uni.navigateBack({ fail: () => uni.redirectTo({ url: '/pages/index/index' }) })
+  }, 600)
 }
 
 const requestExit = () => {
@@ -1451,6 +1524,8 @@ const requestExit = () => {
 const levelId = ref(null)
 const chapter = ref('')
 const subject = ref('history')
+// 生物/化学的课次单位是「节」，卡面与错题文案跟随学科，避免同屏「节」「本课」混用
+const unitWord = computed(() => (subject.value === 'biology' || subject.value === 'chemistry' ? '节' : '课'))
 const volume = ref('')
 
 // ==================== 本课知识卡（答错原地复习） ====================
@@ -1501,6 +1576,10 @@ const finishSpeedByTimeout = () => {
   // 与末题「下一题」共用同一把锁：谁先结算谁跳转，
   // 避免超时与点按同时命中导致二次 completeLevel、二次进结算页
   if (hasNavigatedToResult.value || actionInFlight.value) return
+  if (runTakenOver()) {
+    exitSupersededRun()
+    return
+  }
   actionInFlight.value = true
   if (timerInterval.value) {
     clearInterval(timerInterval.value)
@@ -1633,6 +1712,8 @@ const handleVisibilityChange = () => {
 
 // 速通/挑战/小卷续答落盘；普通关仍走 persistLevelProgress，行为不变
 const persistModeSession = () => {
+  // 本页这一局已被顶掉：store 里是别的对局的题目与答案，不能再写进本关快照
+  if (runTakenOver()) return
   if (gameMode.value === 'level') {
     persistLevelProgress()
     return
@@ -1733,8 +1814,15 @@ function goOfflineBooks() {
 }
 
 function retryLoad() {
-  if (typeof location !== 'undefined' && typeof location.reload === 'function') {
-    location.reload()
+  // 原地重开当前答题页（SPA 内 redirectTo）：不整页刷新、不白屏，重跑取数与初始化
+  const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
+  const current = pages[pages.length - 1]
+  const fullPath = current && current.$page && current.$page.fullPath
+  if (fullPath) {
+    uni.redirectTo({
+      url: fullPath,
+      fail: () => uni.navigateBack({ fail: () => uni.reLaunch({ url: '/pages/index/index' }) })
+    })
     return
   }
   uni.navigateBack({ fail: () => uni.reLaunch({ url: '/pages/index/index' }) })
@@ -1779,6 +1867,7 @@ onMounted(async () => {
       }
       // 挑战续答：与关卡同一套 levelSessions + questionIds 逐项比对，杀进程后可接着答
       store.startLevel('challenge:' + getChallengeKey(subject.value, ch), challengeQuestionsData)
+      claimRun('challenge')
       questions.value = [...challengeQuestionsData]
       currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
       combo.value = store.combo
@@ -1796,7 +1885,18 @@ onMounted(async () => {
     const scope = options.scope === 'subject' ? 'subject' : 'volume'
     examScope.value = scope
     const cfgVolume = options.volume || ''
-    const sessionKey = buildExamSessionId(subject.value, scope, cfgVolume)
+    // 卷面键带当天日期：跨天再进不复用昨天的卷面与首进时间（否则一进卷就判满 600 秒超时）。
+    // 入口「继续上次」会显式带 day：只有它和入口判定同口径，点进去才接上原卷而不是重抽
+    const examToday = (options.day && /^\d{4}-\d{2}-\d{2}$/.test(options.day))
+      ? options.day
+      : store.getTodayStr()
+    const sessionKey = buildExamSessionId(subject.value, scope, cfgVolume, examToday)
+    // 只清非今日的旧卷（含旧版不带日期的键），今天的其他范围卷保留给「继续上次」
+    Object.keys(store.levelSessions || {}).forEach((key) => {
+      if (key.indexOf('exam:') !== 0) return
+      if (key.slice(-(examToday.length + 1)) === ':' + examToday) return
+      store.clearLevelSession(key)
+    })
     examSessionKey.value = sessionKey
     const existing = store.levelSessions[sessionKey]
     const loaderVolume = getLoaderVolume(subject.value, cfgVolume)
@@ -1836,6 +1936,7 @@ onMounted(async () => {
       startedAt = Date.now()
       store.startExamSession(sessionKey, paper, startedAt)
     }
+    claimRun('exam')
     questions.value = [...paper]
     examStartedAt.value = startedAt
     currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
@@ -1850,7 +1951,13 @@ onMounted(async () => {
     startExamCountdown()
   } else if (mode === 'retry') {
     // 错题重练卷：错题本 + 队列中答错过的题，去重后组 20 题卷；作答/计时/续做全复用小卷那套
-    const sessionKey = RETRY_SESSION_KEY
+    // 卷面键带当天日期：错题卷同样不复用昨天的卷面与首进时间
+    const retryToday = store.getTodayStr()
+    const sessionKey = RETRY_SESSION_KEY + ':' + retryToday
+    Object.keys(store.levelSessions || {}).forEach((key) => {
+      if (key.indexOf('retry:') !== 0) return
+      if (key !== sessionKey) store.clearLevelSession(key)
+    })
     examSessionKey.value = sessionKey
     const poolIds = store.getRetryPoolIds()
     if (poolIds.length < RETRY_MIN_SIZE) {
@@ -1895,6 +2002,7 @@ onMounted(async () => {
       startedAt = Date.now()
       store.startExamSession(sessionKey, paper, startedAt)
     }
+    claimRun('retry')
     questions.value = [...paper]
     examStartedAt.value = startedAt
     currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
@@ -1916,6 +2024,7 @@ onMounted(async () => {
     }
     // 与常规入口一致：重练是独立一局，清掉上一局残留的 answers/计分，避免中途退出按旧题重复发奖
     store.resetGame()
+    claimRun('wrong')
     loading.value = false
   } else if (mode === 'review') {
     // 间隔复习/顽固强化：最多 20 题；错题优先出同类变式，变式池为空才降级为原题
@@ -1955,7 +2064,7 @@ onMounted(async () => {
       loading.value = false
       const emptyTip = reviewPool === 'stubborn'
         ? '顽固池今日已清空'
-        : (scoped ? '本课今日无到期错题' : '暂无到期题')
+        : (scoped ? '本' + unitWord.value + '今日无到期错题' : '暂无到期题')
       uni.showToast({ title: emptyTip, icon: 'none' })
       setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
       return
@@ -1986,6 +2095,7 @@ onMounted(async () => {
         const list = plans.map(plan => plan.question)
         store.resetGame()
         store.startGame(list)
+        claimRun('review')
         questions.value = list
         currentIndex.value = 0
         loading.value = false
@@ -2028,6 +2138,7 @@ onMounted(async () => {
       }
       store.resetGame()
       store.startGame(dailyQuestions)
+      claimRun('daily')
       questions.value = [...dailyQuestions]
       // 中途退出后从下一道未答题继续，今日题号与顺序不变
       const answeredBefore = Math.min(Math.max(dailyState.answeredCount, 0), dailyQuestions.length)
@@ -2080,6 +2191,7 @@ onMounted(async () => {
         }
       }
     }
+    claimRun('level')
     questions.value = [...store.questions]
     emptyKind.value = questions.value.length === 0 ? describeEmptyKind(loadSubject, loaderVolume) : ''
     // Boss 关错题注入提示：只统计题目数量，不暴露题目内容或答案
@@ -2157,6 +2269,7 @@ onMounted(async () => {
       if (isAdaptive) targetDifficulty = store.currentDifficulty
 
       if (useLevelSource) {
+        claimRun(mode || 'speed')
         questions.value = [...loaded]
         // startLevel 已按 levelSessions 恢复速通进度，不能再 startGame 清空
         currentIndex.value = Math.min(store.currentQuestionIndex, questions.value.length - 1)
@@ -2177,6 +2290,7 @@ onMounted(async () => {
           shuffle: true
         })
         store.startGame(questions.value, isAdaptive ? store.currentDifficulty : null)
+        claimRun(mode || 'random')
       }
       loading.value = false
 
@@ -2226,6 +2340,17 @@ onHide(() => {
 })
 
 onShow(() => {
+  // 从图鉴里开了复习/错题等新局后，共用 store 已换成那一局：本页不能再沿用
+  if (runTakenOver()) {
+    exitSupersededRun()
+    return
+  }
+  // 从「离线册」下载完返回：空态下重载一次，否则仍停在「本册未下载」。
+  // 首次进入与已下载态（有题）不会走到这里，不多发请求
+  if (!loading.value && questions.value.length === 0 && emptyKind.value) {
+    retryLoad()
+    return
+  }
   // 答题/闯关场景切到有节奏的 BGM
   setBgmScene('rhythm')
   if (examStyle.value) {
@@ -2334,7 +2459,7 @@ onUnload(() => {
 .exam-submit {
   display: inline-flex; align-items: center; justify-content: center;
   height: 44px; padding: 0 $sp-8; margin: -12px 0;
-  font-size: $fs-14; font-weight: 600; color: $c-brand;
+  font-size: $fs-14; font-weight: 600; color: $c-brand-ink;
 }
 
 /* 伙伴台词：挂在挂件左侧、与挂件同一行（导航带内），只临时盖住标题，不压题干和选项 */
@@ -2414,9 +2539,9 @@ onUnload(() => {
 .question-meta { display: flex; align-items: center; gap: $sp-8; margin-bottom: $sp-16; }
 .question-type { display: inline-block; padding: $sp-4 $sp-12; border-radius: $r-12; font-size: $fs-12; font-weight: bold; }
 .question-type.choice { background: $c-brand; color: $c-white; }
-.question-type.fill { background: $c-success-text; color: $c-white; }
-.question-type.judge { background: $c-warning-text; color: $c-white; }
-.review-kind-tag { display: inline-block; padding: $sp-4 $sp-12; border-radius: $r-12; font-size: $fs-12; font-weight: bold; background: $c-brand-soft; color: $c-brand; }
+.question-type.fill { background: $c-success-text; color: $c-surface; }
+.question-type.judge { background: $c-warning-text; color: $c-surface; }
+.review-kind-tag { display: inline-block; padding: $sp-4 $sp-12; border-radius: $r-12; font-size: $fs-12; font-weight: bold; background: $c-brand-soft; color: $c-brand-ink; }
 .question-difficulty { display: inline-block; padding: $sp-4 10px; border-radius: $r-12; font-size: $fs-12; }
 .diff-1 { background: $c-success-bg; color: $c-success-text; }
 .diff-2 { background: $c-warning-bg; color: $c-warning-text; }
@@ -2461,7 +2586,7 @@ onUnload(() => {
   border: 1px solid $c-line;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
-.option-item.selected { border-color: $c-brand; background: $c-brand-soft; }
+.option-item.selected { border-color: $c-brand-ink; background: $c-brand-soft; }
 .option-item.correct { border-color: $c-green; background: $c-green-soft; }
 .option-item.wrong { border-color: $c-red; background: $c-red-soft; }
 .option-item.dim { opacity: 0.6; }
@@ -2469,10 +2594,11 @@ onUnload(() => {
   width: 32px; height: 32px; background: $c-gray-100;
   border-radius: 50%; display: flex; align-items: center;
   justify-content: center; font-weight: bold; margin-right: $sp-12;
-  flex-shrink: 0; font-size: $fs-14;
+  flex-shrink: 0; font-size: $fs-14; color: $c-gray-900;
 }
-.option-item.correct .option-label { background: $c-green; color: $c-white; }
-.option-item.wrong .option-label { background: $c-red; color: $c-white; }
+/* 深/浅两套主题下都取「文字级」深色/浅色填充，白/深字对比度均 ≥4.5:1 */
+.option-item.correct .option-label { background: $c-success-text; color: $c-surface; }
+.option-item.wrong .option-label { background: $c-error-text; color: $c-surface; }
 .option-text { flex: 1; font-size: $fs-16; color: $c-gray-900; }
 .option-icon { margin-left: $sp-8; flex-shrink: 0; font-size: $fs-16; font-weight: bold; }
 .correct-icon { color: $c-success-text; }
@@ -2533,7 +2659,7 @@ onUnload(() => {
   border: 1px solid $c-line; font-size: $fs-18; font-weight: bold; color: $c-gray-900;
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
-.judge-option.selected { border-color: $c-brand; background: $c-brand-soft; }
+.judge-option.selected { border-color: $c-brand-ink; background: $c-brand-soft; }
 .judge-option.correct { border-color: $c-green; background: $c-green-soft; color: $c-green; }
 .judge-option.wrong { border-color: $c-red; background: $c-red-soft; color: $c-red; }
 .judge-option.dim { opacity: 0.6; }
@@ -2558,7 +2684,7 @@ onUnload(() => {
   color: $c-gray-900;
 }
 .fill-input:focus {
-  border-color: $c-brand;
+  border-color: $c-brand-ink;
 }
 .submit-btn {
   background: $c-brand;
@@ -2585,16 +2711,16 @@ onUnload(() => {
 .result-mark {
   width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: $fs-14; font-weight: bold; color: $c-white; flex-shrink: 0;
+  font-size: $fs-14; font-weight: bold; color: $c-surface; flex-shrink: 0;
 }
-.result-mark.correct { background: $c-success; }
+.result-mark.correct { background: $c-success-text; }
 .result-mark.wrong { background: $c-error-text; }
 .result-text { font-size: $fs-18; font-weight: bold; }
 .result-text.correct { color: $c-success-text; }
 .result-text.wrong { color: $c-error-text; }
 .correct-answer { font-size: $fs-16; color: $c-success-text; margin-bottom: $sp-12; font-weight: bold; }
 .explanation { background: $c-surface; padding: $sp-16; border-radius: $r-12; text-align: left; margin-bottom: $sp-8; }
-.explanation-title { font-weight: bold; color: $c-brand; margin-bottom: $sp-8; font-size: $fs-16; display: block; }
+.explanation-title { font-weight: bold; color: $c-brand-ink; margin-bottom: $sp-8; font-size: $fs-16; display: block; }
 .explanation-content { color: $c-gray-600; line-height: 1.6; font-size: $fs-16; display: block; }
 
 /* 答错入口：紧随解析，一次点击开本课卡 */
@@ -2606,7 +2732,7 @@ onUnload(() => {
   background: $c-brand-soft;
   border-radius: $r-12;
 }
-.card-lookup-text { font-size: $fs-14; font-weight: bold; color: $c-brand; }
+.card-lookup-text { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; }
 .card-lookup-hint { font-size: $fs-12; color: $c-gray-500; }
 
 /* 半屏卡面：只盖下半屏，不挡当前题与解析 */
@@ -2634,7 +2760,7 @@ onUnload(() => {
 .card-sheet-badge {
   display: inline-block; margin-top: $sp-8;
   padding: 2px $sp-8; border-radius: $r-8;
-  font-size: $fs-12; color: $c-brand; background: $c-brand-soft;
+  font-size: $fs-12; color: $c-brand-ink; background: $c-brand-soft;
 }
 .card-sheet-close {
   position: absolute; top: $sp-16; right: $sp-16;
@@ -2670,7 +2796,7 @@ onUnload(() => {
   background: $c-brand; color: $c-white;
   border-radius: $r-12; font-size: $fs-14; font-weight: bold; border: none;
 }
-.card-sheet-btn.ghost { background: $c-surface; color: $c-brand; border: 1px solid $c-brand; }
+.card-sheet-btn.ghost { background: $c-surface; color: $c-brand-ink; border: 1px solid $c-brand; }
 
 /* ===== 复习极短结算（页内，不跳第二个结算页） ===== */
 .review-summary-mask {
@@ -2742,7 +2868,7 @@ onUnload(() => {
   0% { transform: scale(0.9); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-.story-label { font-size: $fs-14; font-weight: bold; color: $c-brand; }
+.story-label { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; }
 .story-chapter { font-size: $fs-14; color: $c-gray-500; }
 .story-text { font-size: $fs-18; color: $c-gray-900; line-height: 1.8; margin: $sp-8 0 $sp-12; }
 .story-actions { display: flex; align-items: center; justify-content: space-between; gap: $sp-16; }

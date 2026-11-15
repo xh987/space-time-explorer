@@ -18,7 +18,7 @@
  * assets = 本次产物的 chunk 清单，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v1.7.3'
+const VERSION = 'v1.7.4'
 const CACHE_NAME = `shikong-yinji-${VERSION}`
 // 本次构建的全部 js/css（构建时由 attach-pwa 注入）。
 // 它们与 index.html 一起构成外壳：缺一个 chunk，某个页面就会在离线时打不开。
@@ -34,11 +34,15 @@ const MANIFEST_KEY = new URL('version.json', self.registration.scope).href
 // 上一版清单：旧分册只保留这一代，既保证离线可回退，又不会无限堆积
 const PREV_MANIFEST_KEY = new URL('__prev_manifest', self.registration.scope).href
 // 只预缓存小体积资源；应用外壳由首次导航写入缓存，避免安装阶段重复下载整包 HTML。
+// 这里写不带参数的干净 URL：分享码统一由 precacheOne 拼一次，
+// 否则会出现 ?sharecode=x?sharecode=y 这种取数串异常。
 const PRECACHE_URLS = [
-  './manifest.webmanifest' + SHARECODE,
-  './static/pwa/icon-192.png' + SHARECODE,
-  './static/pwa/icon-512.png' + SHARECODE,
-  './static/pwa/apple-touch-icon.png' + SHARECODE
+  './manifest.webmanifest',
+  './static/pwa/icon-192.png',
+  './static/pwa/icon-512.png',
+  // manifest.webmanifest 的 maskable 图标，缺它时安卓桌面图标会走兜底
+  './static/pwa/icon-maskable-512.png',
+  './static/pwa/apple-touch-icon.png'
 ]
 
 let updating = false
@@ -222,17 +226,23 @@ self.addEventListener('message', (event) => {
   if (data.type === 'SKIP_WAITING') {
     self.skipWaiting()
     reply({ type: 'OK' })
-  } else if (data.type === 'SYNC_SHELL') {
+  } else if (data.type === 'SYNC_SHELL' || data.type === 'CHECK_UPDATE') {
     event.waitUntil(
       (async () => {
-        let result = { version: '', updated: false }
+        let result = { version: '', updated: false, outdated: false }
         try {
           const cache = await caches.open(CACHE_NAME)
           result = await syncShell(cache)
         } catch (e) {
           /* 离线：直接回话，页面照常刷新，拿到的还是旧外壳 */
         }
-        reply({ type: 'SHELL_READY', version: result.version })
+        // version 只报实际写进缓存的外壳版本；updated 才代表「本次真的换了外壳」
+        reply({
+          type: data.type === 'CHECK_UPDATE' ? 'UPDATE_STATE' : 'SHELL_READY',
+          version: result.version,
+          updated: !!result.updated,
+          outdated: !!result.outdated
+        })
       })()
     )
   }
@@ -274,23 +284,28 @@ async function checkForUpdate(cache) {
 
 // 拉 version.json，与**缓存外壳里真实写入的 SHELL_VER** 比对；不等则下载新外壳。
 // 不再只信任 __shell_version：只要出现「版本号新、外壳旧」，它就永远判「已是最新」。
-// 返回 { version: 线上版本, updated: 本次是否真的换了外壳 }。
+// 返回 { version, updated, outdated }，其中 version 一律是**实际落在缓存里的外壳版本**：
+// 没换成就回旧值（或空串），绝不把远端版本当「可用版本」回给页面，
+// 否则页面会以为有新版本不停刷新，而缓存里始终是旧外壳（1.7.2 的刷新死循环）。
 async function syncShell(cache) {
+  const local = await readCachedShellVersion(cache)
   const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
-  if (!res || !res.ok) return { version: '', updated: false }
+  if (!res || !res.ok) return { version: local, updated: false, outdated: false }
   const text = await res.text()
   const remote = parseVersion(text)
-  if (!remote) return { version: '', updated: false }
+  if (!remote) return { version: local, updated: false, outdated: false }
   // 线上包版本与本 SW 版本不一致（新包已上线但配套 sw.js 还没被浏览器装上）：
   // 只换外壳会导致「新外壳 + 旧预缓存清单」混版，离线打开未访问页会 404。
   // 这里不落任何更新，等浏览器装上与新包配套的 SW 后统一更新。
   // 注意要比 version.json 里的 sw 字段（与 sw.js 的 VERSION 同源），不是业务产物哈希。
   const swTag = parseSwTag(text)
-  if (VERSION && swTag && swTag !== VERSION) return { version: remote, updated: false, outdated: true }
+  if (VERSION && swTag && swTag !== VERSION) {
+    // 明确回「无更新」：外壳没动，页面不能据此刷新
+    return { version: local, updated: false, outdated: true }
+  }
   // 清单同步缓存一份，离线时按册加载仍能拿到文件名
   await rememberPreviousManifest(cache, text)
   await cache.put(MANIFEST_KEY, manifestResponse(text))
-  const local = await readCachedShellVersion(cache)
   let updated = false
   if (local !== remote) {
     const shell = await fetch(SHELL_URL, { cache: 'no-cache' })
@@ -308,7 +323,9 @@ async function syncShell(cache) {
     await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
   }
   await pruneQuizAssets(cache, text)
-  return { version: remote, updated }
+  // 只有真的换成了才回远端版本；否则回缓存里现在的外壳版本
+  const applied = updated ? remote : await readCachedShellVersion(cache)
+  return { version: applied, updated, outdated: false }
 }
 
 // 缓存里的外壳是否可用：必须存在，且外壳内写的 SHELL_VER 与版本号一致。
@@ -350,6 +367,11 @@ async function storeVersion(cache, markShell = true) {
     const res = await fetchWithTimeout(VERSION_URL, 2000, { cache: 'no-store' })
     if (!res || !res.ok) return
     const text = await res.text()
+    // 跨发布安装：本 SW 还是旧一代，线上 version.json 已经换成新一代。
+    // 这时落盘会得到「旧外壳 + 新一代清单」，离线打开未缓存分册会 404；
+    // 清单里的 sw 字段与本 SW 的 VERSION 同源，不一致就整份不落地。
+    const swTag = parseSwTag(text)
+    if (VERSION && swTag && swTag !== VERSION) return
     const v = parseVersion(text)
     if (v && markShell) await cache.put(SHELL_VERSION_KEY, versionResponse(v))
     await cache.put(MANIFEST_KEY, manifestResponse(text))
@@ -369,10 +391,14 @@ async function handleManifest(req) {
     const res = await fetchWithTimeout(MANIFEST_KEY, 1500, { cache: 'no-store' })
     if (res && res.ok) {
       const text = await res.clone().text()
-      await rememberPreviousManifest(cache, text)
-      await cache.put(MANIFEST_KEY, res.clone())
-      // 拿到新清单立刻清理两代以前的旧分片，避免旧题长期占空间
-      await pruneQuizAssets(cache, text)
+      // 与本 SW 不配套的清单只回给页面，不进缓存，也不据它清理分片
+      const swTag = parseSwTag(text)
+      if (!VERSION || !swTag || swTag === VERSION) {
+        await rememberPreviousManifest(cache, text)
+        await cache.put(MANIFEST_KEY, res.clone())
+        // 拿到新清单立刻清理两代以前的旧分片，避免旧题长期占空间
+        await pruneQuizAssets(cache, text)
+      }
       return res
     }
   } catch (e) {

@@ -9,7 +9,8 @@ import { useUserStore } from './user'
 import { useSettingsStore } from './settings'
 import { MAX_ANSWER_HISTORY, WRONG_RETRY_LIMIT } from '../utils/constants'
 import { calculateScore } from '../utils/scoreUtils'
-import { buildLevelId, buildChapterTag } from '../utils/levelUtils'
+import { buildLevelId, buildChapterTag, parseLevelId } from '../utils/levelUtils'
+import { getVolumeConfig } from '../utils/chapterConfig'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey, shiftLocalDateKey, toLocalDateKey } from '../utils/localDate'
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
@@ -24,10 +25,16 @@ import {
   DAILY_PER_QUESTION_COINS,
   DAILY_PER_CORRECT_COINS
 } from '../utils/levelReward'
-import { readPendingDailySettlement, clearPendingDailySettlement, DAILY_QUIZ_TOTAL } from '../utils/dailyQuiz'
+import { readPendingDailySettlement, clearPendingDailySettlement, DAILY_QUIZ_TOTAL, getDailyQuizState } from '../utils/dailyQuiz'
+import {
+  migrateQuestionId,
+  migrateQuestionIdList,
+  migrateQuestionStatMap,
+  migrateQuestionStreakMap
+} from '../utils/reviewKeyMigration'
 import { consumeDailyRepeatExp } from '../utils/expReward'
-import { isRepeatCoinRun, consumeRepeatCoinsShared } from '../utils/repeatCoinCap'
-import { claimGrant, releaseGrant } from '../utils/grantLedger'
+import { isRepeatCoinRun, consumeRepeatCoinsShared, REPEAT_COIN_DAILY_CAP } from '../utils/repeatCoinCap'
+import { claimGrant, takeOverGrant, releaseGrant, markGrantPaid, isGrantPaid, grantAge } from '../utils/grantLedger'
 import {
   normalizeReviewQueue,
   applyReviewAnswer,
@@ -45,6 +52,22 @@ import { recordAnswerMetric } from '../utils/metrics'
 import { recordLessonAnswer } from '../utils/lessonStats'
 import { recordEvent } from '../utils/eventLog'
 
+// ==================== 对局归属 ====================
+// 关卡页与图鉴里开出的复习/错题局共用同一份 store：后开的对局 resetGame 会清掉
+// answers/计分/currentLevelId。每个页面开局领一个 runId，结算与续答落盘前确认自己仍是当前这一局。
+let activeRunId = ''
+let runSeq = 0
+
+export function beginRun(mode) {
+  runSeq += 1
+  activeRunId = `${mode || 'run'}-${Date.now().toString(36)}-${runSeq}`
+  return activeRunId
+}
+
+export function isActiveRun(runId) {
+  return !!runId && activeRunId === runId
+}
+
 const MAX_EXAM_HISTORY = 200
 
 // 速通剩余秒数只写本机独立键：不进存档层、不参与云同步，避免倒计时期间反复触发云写
@@ -55,16 +78,105 @@ const SPEED_REMAIN_TTL_MS = 2 * 60 * 60 * 1000
 const DEFAULT_UNLOCKED_LEVELS = [
   '1-1', 'L21-1', '41-1', 'L61-1', '81-1', '102-1',
   'dao-1-1', 'dao-L14-1', 'dao-25-1', 'dao-37-1', 'dao-51-1', 'dao-59-1',
-  'geo-1-1', 'geo-18-1', 'geo-L21-1', 'geo-41-1', 'geo-L61-1',
+  'geo-1-1', 'geo-18-1', 'geo-41-1', 'geo-L61-1',
   'bio-1-1', 'bio-6-1', 'bio-10-1', 'bio-14-1', 'bio-20-1',
-  'chem-1-1', 'chem-7-1', 'chem-8-1', 'chem-13-1'
+  'chem-1-1', 'chem-8-1', 'chem-13-1', 'chem-17-1'
 ]
 
+// 关卡 id 是否还能定位到真实册：旧存档里可能有已不存在的课/节（如化学第 7 节），
+// 这类 id 留在 unlockedLevels 里会挡住推荐兜底链，读取时直接丢弃
+function isLocatableLevelId(id) {
+  const parsed = parseLevelId(id)
+  if (!parsed || !parsed.chapter || !parsed.level) return false
+  const config = getVolumeConfig(parsed.subjectId) || {}
+  return Object.keys(config).some((volume) => {
+    const range = config[volume] && config[volume].chapterRange
+    return range && parsed.chapter >= range[0] && parsed.chapter <= range[1]
+  })
+}
+
+// 错题快照：旧题号迁移到新题号，同题两条时保留最近一次答错的那条，
+// 并把错次取大、首错日取早，避免顽固池判定与首错日期被另一半丢掉
+function normalizeWrongQuestions(list) {
+  const byId = new Map()
+  ;(Array.isArray(list) ? list : []).filter(q => !!q).forEach((q) => {
+    const id = migrateQuestionId(q.id)
+    const next = id === q.id ? q : { ...q, id }
+    const prev = byId.get(id)
+    if (!prev) {
+      byId.set(id, next)
+      return
+    }
+    const newer = (Number(next.lastWrongTime) || 0) >= (Number(prev.lastWrongTime) || 0) ? next : prev
+    const older = newer === next ? prev : next
+    const firstNew = Number(newer.firstWrongTime) || 0
+    const firstOld = Number(older.firstWrongTime) || 0
+    const firstWrongTime = firstNew && firstOld
+      ? Math.min(firstNew, firstOld)
+      : (firstNew || firstOld || newer.firstWrongTime)
+    byId.set(id, {
+      ...newer,
+      wrongCount: Math.max(Number(newer.wrongCount) || 0, Number(older.wrongCount) || 0),
+      firstWrongTime
+    })
+  })
+  return Array.from(byId.values())
+}
+
 function mergeUnlockedLevels(savedLevels) {
+  const saved = (Array.isArray(savedLevels) ? savedLevels : []).filter(isLocatableLevelId)
   return Array.from(new Set([
-    ...(Array.isArray(savedLevels) ? savedLevels : []),
+    ...saved,
     ...DEFAULT_UNLOCKED_LEVELS
   ]))
+}
+
+// 化学八上旧「第 7 节」已重排为第 17 节：关卡 id 按 1:1 迁移，
+// 否则旧键的星级/进度不会出现在成就与图鉴统计里，且旧键会永久留存
+const LEGACY_LEVEL_KEY_MIGRATION = {
+  'chem-7-1': 'chem-17-1',
+  'chem-7-2': 'chem-17-2',
+  'chem-7-3': 'chem-17-3'
+}
+
+function migrateLegacyLevelKey(id) {
+  return LEGACY_LEVEL_KEY_MIGRATION[id] || id
+}
+
+function migrateLegacyLevelProgress(progress) {
+  const src = progress && typeof progress === 'object' ? progress : {}
+  const out = {}
+  Object.keys(src).forEach((key) => {
+    const next = migrateLegacyLevelKey(key)
+    const item = src[key]
+    const prev = out[next]
+    if (!prev) {
+      out[next] = item
+      return
+    }
+    // 新旧键并存：完成取或、星级/分数取大、最近游玩取新
+    out[next] = {
+      ...prev,
+      ...item,
+      completed: !!(prev.completed || item.completed),
+      stars: Math.max(Number(prev.stars) || 0, Number(item.stars) || 0),
+      bestScore: Math.max(Number(prev.bestScore) || 0, Number(item.bestScore) || 0),
+      lastPlayed: Math.max(Number(prev.lastPlayed) || 0, Number(item.lastPlayed) || 0)
+    }
+  })
+  return out
+}
+
+function migrateLegacyStarBonus(map) {
+  const src = map && typeof map === 'object' ? map : {}
+  const out = {}
+  Object.keys(src).forEach((key) => {
+    const next = migrateLegacyLevelKey(key)
+    out[next] = out[next] === undefined
+      ? src[key]
+      : Math.max(Number(out[next]) || 0, Number(src[key]) || 0)
+  })
+  return out
 }
 
 // 成就奖励版本：2 起新增成就按正常发放；1 表示老存档首次进入，需要补标不补发
@@ -97,8 +209,8 @@ function detectAchievementRewardVersion(saved) {
 export const useGameStore = defineStore('game', {
   state: () => {
     const saved = dataManager.loadGame()
-    const savedMasteredIds = Array.isArray(saved.masteredQuestionIds) ? saved.masteredQuestionIds : []
-    const savedWrongQuestions = (saved.wrongQuestions || []).filter(q => !!q)
+    const savedMasteredIds = migrateQuestionIdList(saved.masteredQuestionIds)
+    const savedWrongQuestions = normalizeWrongQuestions(saved.wrongQuestions)
     // 老档：错题本里已有、复习队列里还没有的题补一条错题记录，进页面即可见
     const initialReviewQueue = seedWrongEntries(
       normalizeReviewQueue(saved.reviewQueue),
@@ -124,7 +236,7 @@ export const useGameStore = defineStore('game', {
       // 本局挑战奖励档位：同上，首次/升星全额，其余 20%
       lastChallengeReward: (saved.lastChallengeReward && typeof saved.lastChallengeReward === 'object') ? saved.lastChallengeReward : null,
       // 升星奖励发放水位：同一关（挑战关带 challenge: 前缀）只发一次升星全额
-      levelStarBonus: (saved.levelStarBonus && typeof saved.levelStarBonus === 'object') ? saved.levelStarBonus : {},
+      levelStarBonus: migrateLegacyStarBonus(saved.levelStarBonus),
 
       // 持久化数据
       achievements: saved.achievements || [],
@@ -145,14 +257,14 @@ export const useGameStore = defineStore('game', {
       // 每个册别的第 1 关默认解锁；与已保存进度合并，保证新增册别对老用户也能进入
       unlockedLevels: mergeUnlockedLevels(saved.unlockedLevels),
       unlockedChapters: saved.unlockedChapters || [],
-      levelProgress: saved.levelProgress || {},
+      levelProgress: migrateLegacyLevelProgress(saved.levelProgress),
       // 未完成关卡的续答快照（按 levelId 存），老存档没有该字段时自动为空对象
       levelSessions: (saved.levelSessions && typeof saved.levelSessions === 'object') ? saved.levelSessions : {},
       answerHistory: saved.answerHistory || [],
-      questionStats: saved.questionStats || {},
-      wrongQuestions: (saved.wrongQuestions || []).filter(q => !!q),
+      questionStats: migrateQuestionStatMap(saved.questionStats),
+      wrongQuestions: savedWrongQuestions,
       // 错题重练连对计数：questionId -> 连续答对次数（0/1），老存档缺省为空对象
-      wrongReplayStreaks: (saved.wrongReplayStreaks && typeof saved.wrongReplayStreaks === 'object') ? saved.wrongReplayStreaks : {},
+      wrongReplayStreaks: migrateQuestionStreakMap(saved.wrongReplayStreaks),
       // 挑战关最佳星级：subject:chapterTag -> stars，老存档缺省为空对象
       challengeStars: (saved.challengeStars && typeof saved.challengeStars === 'object') ? saved.challengeStars : {},
       // 已读事件 id 集合：首次阅读发币与阅读类统计的唯一凭据，老存档缺省为空数组
@@ -725,7 +837,7 @@ export const useGameStore = defineStore('game', {
       // 本次结算后只清本模式的续答快照：普通关结算不再连带删掉同一关的速通快照，
       // 反之亦然（速通快照键带 -speed 后缀）。失败则下次从第 1 题重新开始
       if (mode === 'speed') {
-        if (this.levelSessions[levelId]) delete this.levelSessions[levelId]
+        // 只清速通快照：同关普通模式的续答快照仍属于那一条进度，不能被速通结算删掉
         if (this.levelSessions[cleanLevelId + '-speed']) delete this.levelSessions[cleanLevelId + '-speed']
       } else {
         if (this.levelSessions[levelId]) delete this.levelSessions[levelId]
@@ -879,6 +991,9 @@ export const useGameStore = defineStore('game', {
       } else {
         // 无快照或题目数变化（题库更新）时，从第 1 题重新开始
         if (session) delete this.levelSessions[levelId]
+        // 快照作废重建：上一局中途已发的奖励账本同生命周期清掉。
+        // 否则新一局从第 1 题重打，结算会把上一局已付的中途奖励当成本局已付，实发被扣。
+        this.takeMidwayReward([levelId], false)
         this.currentQuestionIndex = 0
         this.score = 0
         this.correctCount = 0
@@ -1273,19 +1388,24 @@ export const useGameStore = defineStore('game', {
       }
     },
 
-    // 复习结算：沿用重复路径 20% 金币，并计入每日 21 金币帽
+    // 复习结算：沿用重复路径 20% 金币，并计入每日重复金币帽（固定 30）
     settleReviewRun(correctCount) {
       const userStore = useUserStore()
       const today = this.getTodayStr()
       const correct = Math.max(0, Number(correctCount) || 0)
       const requested = Math.round((5 + correct * 5) * REPLAY_COIN_RATE)
-      if (requested <= 0) {
-        return { requested: 0, granted: 0, remaining: userStore.repeatCoinRemaining(today), capped: false }
-      }
       const cap = consumeRepeatCoinsShared(requested, today, userStore.repeatCoinDaily, this.countAnsweredOn(today))
       if (cap.next) userStore.repeatCoinDaily = cap.next
       if (cap.granted > 0) this.addCoins(cap.granted)
-      return { requested, granted: cap.granted, remaining: cap.remaining, capped: cap.capped }
+      // used/cap 供结算文案判断「日帽到了」还是「本局额度到了」，避免把本局余额说成日上限
+      return {
+        requested,
+        granted: cap.granted,
+        remaining: cap.remaining,
+        capped: cap.capped,
+        used: Number((cap.next && cap.next.used) || 0),
+        cap: cap.cap
+      }
     },
 
 
@@ -1464,7 +1584,14 @@ export const useGameStore = defineStore('game', {
 
     // 每日冲刺赛作答：只留错题本与用户累计答题/学习日，不写复习队列与答题历史
     recordSprintAnswer(isCorrect, question) {
-      if (!question || !question.id) return
+      // 冲刺赛单独完成也计入今日学习（出游门槛、学习天数、心情回补都看这个日键）。
+      // 正常答题交给 recordAnswer 一并推进（它内部已处理学习日），不再先 markStudyDay，
+      // 否则每题会整层写两次用户存档；只有题目对象异常时才单独补记学习日
+      const userStore = useUserStore()
+      if (!question || !question.id) {
+        userStore.markStudyDay(this.getTodayStr())
+        return
+      }
       if (!isCorrect) {
         const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
         if (existingIndex >= 0) {
@@ -1486,7 +1613,8 @@ export const useGameStore = defineStore('game', {
         }
         if (this.wrongReplayStreaks) delete this.wrongReplayStreaks[question.id]
       }
-      useUserStore().recordAnswer(isCorrect, this.getTodayStr())
+      // 冲刺赛答对顺带回补心情：并进 recordAnswer 的同一次整层写入，不再单独开事务
+      userStore.recordAnswer(isCorrect, this.getTodayStr(), isCorrect)
       this.saveToStorage()
     },
 
@@ -1550,13 +1678,26 @@ export const useGameStore = defineStore('game', {
       const id = `dailyquiz:${pending.date}`
       // 结果页已经发过：只清待结算记录
       if (!(await claimGrant(id))) {
-        clearPendingDailySettlement(pending.date)
-        return false
+        if (isGrantPaid(id)) {
+          clearPendingDailySettlement(pending.date)
+          return false
+        }
+        // 占位很新：另一个标签正在发这一份，保留记录等它入账（或下次启动接手）。
+        // 年龄为负（系统时间回拨、占位在未来）按死占位处理，否则会永远让路
+        const age = grantAge(id)
+        if (age >= 0 && age < 60000) return false
+        // 死占位（上次抢占后崩在入账前）：先用新 token 覆盖占位并回读，
+        // 抢到才能接手补发；否则两个标签会各自把这一份奖励发一遍
+        if (!(await takeOverGrant(id))) return false
       }
       const total = Math.max(0, Number(pending.total) || 0)
       const correct = Math.max(0, Math.min(total, Number(pending.correct) || 0))
-      const exp = total * DAILY_PER_QUESTION_EXP + correct * DAILY_PER_CORRECT_EXP
-      const coins = total * DAILY_PER_QUESTION_COINS + correct * DAILY_PER_CORRECT_COINS
+      // 中途退出时已按已答题先发过一部分，这里只补差额：同一次结算不能在补发时再算一遍全款
+      const paid = this.takeDailyMidwayReward(pending.date)
+      const dueExp = total * DAILY_PER_QUESTION_EXP + correct * DAILY_PER_CORRECT_EXP
+      const dueCoins = total * DAILY_PER_QUESTION_COINS + correct * DAILY_PER_CORRECT_COINS
+      const exp = Math.max(0, dueExp - (Number(paid.exp) || 0))
+      const coins = Math.max(0, dueCoins - (Number(paid.coins) || 0))
       try {
         if (exp > 0) this.addExp(exp)
         if (coins > 0) this.addCoins(coins)
@@ -1566,8 +1707,15 @@ export const useGameStore = defineStore('game', {
         console.error('[Daily] 补发奖励入账失败:', e)
         return false
       }
-      // 与结果页同口径补签到；只补当天题集，避免把昨天的完成算成今天签到
-      if (total >= DAILY_QUIZ_TOTAL && pending.date === getLocalDateKey()) this.checkInToday()
+      // 与结果页同口径补签到；只补当天题集，避免把昨天的完成算成今天签到。
+      // 题池不足 10 题时按当日题集实际题量判定，否则连签天数与 3/7/14 天金币会分叉
+      const dailySet = getDailyQuizState(pending.date)
+      const dailyNeed = dailySet.questionIds && dailySet.questionIds.length
+        ? Math.min(DAILY_QUIZ_TOTAL, dailySet.questionIds.length)
+        : DAILY_QUIZ_TOTAL
+      if (total >= dailyNeed && pending.date === getLocalDateKey()) this.checkInToday()
+      // 先记入账再清待结算记录：两步之间被杀时，下次启动按账本已发直接清掉，不会补第二笔
+      markGrantPaid(id)
       clearPendingDailySettlement(pending.date)
       return true
     },
@@ -1623,12 +1771,12 @@ export const useGameStore = defineStore('game', {
     loadFromStorage() {
       const saved = dataManager.loadGame()
       // 老存档缺字段时补默认值；已掌握题目不再回填到错题本
-      const savedMasteredIds = Array.isArray(saved.masteredQuestionIds) ? saved.masteredQuestionIds : []
+      const savedMasteredIds = migrateQuestionIdList(saved.masteredQuestionIds)
       const safeData = {
         answers: Array.isArray(saved.answers) ? saved.answers.filter(a => !!a) : [],
         lastLevelReward: (saved.lastLevelReward && typeof saved.lastLevelReward === 'object') ? saved.lastLevelReward : null,
         lastChallengeReward: (saved.lastChallengeReward && typeof saved.lastChallengeReward === 'object') ? saved.lastChallengeReward : null,
-        levelStarBonus: (saved.levelStarBonus && typeof saved.levelStarBonus === 'object') ? saved.levelStarBonus : {},
+        levelStarBonus: migrateLegacyStarBonus(saved.levelStarBonus),
         achievements: saved.achievements || [],
         achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
           ? saved.achievementRewardPaid.filter(id => typeof id === 'string')
@@ -1644,12 +1792,12 @@ export const useGameStore = defineStore('game', {
         fastRounds: saved.fastRounds || 0,
         unlockedLevels: mergeUnlockedLevels(saved.unlockedLevels),
         unlockedChapters: saved.unlockedChapters || [],
-        levelProgress: saved.levelProgress || {},
+        levelProgress: migrateLegacyLevelProgress(saved.levelProgress),
         levelSessions: (saved.levelSessions && typeof saved.levelSessions === 'object') ? saved.levelSessions : {},
         answerHistory: saved.answerHistory || [],
-        questionStats: saved.questionStats || {},
-        wrongQuestions: (saved.wrongQuestions || []).filter(q => !!q),
-        wrongReplayStreaks: (saved.wrongReplayStreaks && typeof saved.wrongReplayStreaks === 'object') ? saved.wrongReplayStreaks : {},
+        questionStats: migrateQuestionStatMap(saved.questionStats),
+        wrongQuestions: normalizeWrongQuestions(saved.wrongQuestions),
+        wrongReplayStreaks: migrateQuestionStreakMap(saved.wrongReplayStreaks),
         challengeStars: (saved.challengeStars && typeof saved.challengeStars === 'object') ? saved.challengeStars : {},
         readEvents: Array.isArray(saved.readEvents) ? saved.readEvents.filter(id => typeof id === 'string') : [],
         masteredQuestionIds: savedMasteredIds,
@@ -1663,9 +1811,12 @@ export const useGameStore = defineStore('game', {
         sprintBest: normalizeSprintBest(saved.sprintBest),
         sprintBestByVolume: normalizeSprintBestByVolume(saved.sprintBestByVolume),
         sprintCoinDate: normalizeSprintCoinDate(saved.sprintCoinDate),
+        // 周常：与 state() 保持同一字段集，回灌后不能残留上一账号/上一周的周键与已领取
+        weeklyKey: typeof saved.weeklyKey === 'string' ? saved.weeklyKey : '',
+        weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
         reviewQueue: seedWrongEntries(
           normalizeReviewQueue(saved.reviewQueue),
-          (saved.wrongQuestions || []).filter(q => !!q),
+          normalizeWrongQuestions(saved.wrongQuestions),
           getLocalDateKey()
         ),
         reviewGraduatedTotal: Number(saved.reviewGraduatedTotal) > 0

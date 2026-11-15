@@ -5,6 +5,7 @@
 
 import { storage, getRawItem, quarantineRaw, consumeStorageDamageNotice as consumeRawDamageNotice, QUARANTINE_PREFIX } from './cloudbase'
 import { mergeReviewQueue } from './reviewQueue'
+import { migrateQuestionId } from './reviewKeyMigration'
 
 // 本会话内已确认损坏的层：原文未变前一律不写回，避免空档覆盖用户进度
 const damagedLayers = new Map()
@@ -31,6 +32,33 @@ function rawStillDamaged(key) {
 
 export function isLayerDamaged(key) {
   return rawStillDamaged(key)
+}
+
+/**
+ * 同步前探针：不依赖本会话是否读过该层，直接按落盘原文判断能否解析。
+ * 未读过的层（study 最典型）不会触发懒标记，只查 isLayerDamaged 会漏保护。
+ */
+export function probeLayerDamaged(key) {
+  if (rawStillDamaged(key)) return true
+  const rawItem = getRawItem(key)
+  if (!rawItem) return false
+  let raw = null
+  try {
+    raw = storage.getItem(key)
+  } catch (e) {
+    raw = null
+  }
+  let bad = !raw
+  if (!bad) {
+    try {
+      const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+      bad = !parsed || typeof parsed !== 'object' || Array.isArray(parsed)
+    } catch (e) {
+      bad = true
+    }
+  }
+  if (bad) markLayerDamaged(key, 'parse')
+  return bad
 }
 
 export function clearLayerDamage(key) {
@@ -172,6 +200,15 @@ function migrateData(data, fromVersion) {
  * 获取/初始化元数据
  */
 function getMeta() {
+  // 原文是否存在单独看：storage.getItem 解析失败会返回 null，
+  // 不能据此当成「首次使用」新建回写，否则词书版本与上次备份时间会被清掉
+  let rawExists = false
+  try {
+    const rawItem = getRawItem(STORAGE_KEYS.META)
+    rawExists = rawItem !== null && rawItem !== undefined && rawItem !== ''
+  } catch (e) {
+    rawExists = false
+  }
   try {
     const raw = storage.getItem(STORAGE_KEYS.META)
     if (raw) {
@@ -195,7 +232,8 @@ function getMeta() {
     bookVersions: { ...BOOK_CONTENT_VERSIONS },
     appVersion: '1.0.0'
   }
-  saveMeta(meta)
+  // 存档存在但解析不出来：只返回内存默认值，不回写覆盖（原文已在损坏隔离区留底）
+  if (!rawExists) saveMeta(meta)
   return meta
 }
 
@@ -287,7 +325,10 @@ function loadLayer(key, defaultValue = {}) {
     }
     const version = parsed._dataVersion || 1
     if (version < CURRENT_DATA_VERSION) {
-      return migrateData(parsed, version)
+      // 迁移分支也要剥掉内部字段，否则调用方拿到的层数据会多出 _dataVersion/_updatedAt，
+      // 进同步对比时被当成内容差异反复推送
+      const { _dataVersion, _updatedAt, ...migrated } = migrateData(parsed, version) || {}
+      return migrated
     }
     // 删除内部字段后返回
     const { _dataVersion, _updatedAt, ...data } = parsed
@@ -351,6 +392,79 @@ const KEY_TO_LAYER = {
 // 写后回读用的独立 token 键：不写进存档 payload，避免污染云同步内容
 const TX_TOKEN_PREFIX = 'ste_tx_token_'
 
+// token 回读必须与写入同口径：storage 会把值签名包装成 {__signedData, __signature}，
+// 回读再 JSON.stringify 出来。直接 setItem 裸字符串、getItem 拿回来会多两个引号，
+// 比较永远不等（1.7.0 起所有真正改数据的写盘都被误判 conflict 的根因）。
+// 这里统一按对象写、按对象读，取同一个 t 字段。
+function readTxToken(txKey) {
+  let raw = ''
+  try {
+    raw = storage.getItem(txKey) || ''
+  } catch (e) {
+    return ''
+  }
+  if (!raw) return ''
+  try {
+    const parsed = JSON.parse(raw)
+    if (parsed && typeof parsed === 'object' && typeof parsed.t === 'string') return parsed.t
+    // 兼容旧口径：裸字符串 / 被包装过的字符串
+    if (typeof parsed === 'string') return parsed
+  } catch (e) {
+    return raw
+  }
+  return ''
+}
+
+// 判断「落盘内容是不是本轮写进去的」：双方都按同一序列化口径解析后比较，
+// 只要是我们写的那份就是成功；解析不了的按不一致处理。
+function payloadIsWhatWeWrote(raw, written) {
+  if (!raw) return false
+  try {
+    return JSON.stringify(JSON.parse(raw)) === JSON.stringify(written)
+  } catch (e) {
+    return false
+  }
+}
+
+// 同域双标签回环抑制：把远端写入回灌进 store 时短暂闭麦，
+// 否则自己的 reload 会触发订阅 → 500ms 后整层保存 → 广播 → 对端再 reload，无限循环。
+let _autoSaveMuteUntil = 0
+// 回灌窗口：loadFromStorage 触发的订阅（Pinia 默认在微任务里 flush）不算用户改动，
+// 用时间窗与闭麦期内的真实用户操作区分开。
+let _storeReloadAt = 0
+
+export function muteAutoSave(ms = 1500) {
+  const until = Date.now() + Math.max(0, Number(ms) || 0)
+  if (until > _autoSaveMuteUntil) _autoSaveMuteUntil = until
+}
+
+export function isAutoSaveMuted() {
+  return Date.now() < _autoSaveMuteUntil
+}
+
+/** 标记一次远端回灌：闭麦的同时开一个短窗口，窗口内的订阅按「回灌」处理 */
+export function markStoreReload(ms = 1500) {
+  _storeReloadAt = Date.now()
+  muteAutoSave(ms)
+}
+
+export function isStoreReloading() {
+  return Date.now() - _storeReloadAt < 250
+}
+
+// 事务收尾：无论成功还是冲突，都要同步本标签基线并打脏标记。
+// 否则下一次普通保存会拿旧基线做三方合并，把已落盘的扣减再算一遍（金币被扣两次）。
+function syncTxHooks(key, data) {
+  if (_layerBaselineHook) {
+    try {
+      _layerBaselineHook(key, data)
+    } catch (e) {
+      console.warn('[DataManager] layer baseline hook failed:', e)
+    }
+  }
+  notifyLayerDirty(KEY_TO_LAYER[key] || '')
+}
+
 // 事务冲突时把共享存储里的最新 payload 带给调用方，避免用空对象覆盖内存状态
 function readPayloadForConflict(key) {
   try {
@@ -401,32 +515,38 @@ export function transactLayer(key, updater) {
     const token = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
     // 写前记 token、写后回读：另一个标签在窗口内写过则本轮的写不可信。
     // 这里不能 continue 重跑 updater：本轮 payload 已落盘，重跑会把扣减/累加再算一次。
-    // 直接返回 conflict，由调用方按失败处理。
     // 仍收不住的窗口：A 回读到自己 token 之后、B 才写 token，双方可能都成功；
     // 彻底解决需要 Web Locks（异步）或服务端 CAS，当前调用方是同步接口，不能改 async 锁。
-    storage.setItem(txKey, token)
+    storage.setItem(txKey, JSON.stringify({ t: token }))
     const toSave = {
       ...output.data,
       _dataVersion: CURRENT_DATA_VERSION,
       _updatedAt: Date.now()
     }
     storage.setItem(key, JSON.stringify(toSave))
-    if (storage.getItem(txKey) !== token) {
-      // 回读当前存储内容给调用方同步内存，避免拿空对象把 UI 状态清掉
-      return { ok: false, reason: 'conflict', data: readPayloadForConflict(key), result: { code: 'conflict' } }
+    const dataBack = storage.getItem(key)
+    const tokenBack = readTxToken(txKey)
+    // 判定以「落盘内容是不是本轮写的」为准：确认是我们的数据就必须按成功返回，
+    // 不能再出现「已经写进去了、却告诉调用方失败」导致扣费被重试。
+    if (!payloadIsWhatWeWrote(dataBack, toSave)) {
+      // 真冲突：这段窗口里别的标签覆盖了本次写入，本轮改动没有落盘。
+      // 把落盘数据同步回调用方与基线，避免内存与磁盘不一致、也避免下次合并重复扣减。
+      const onDisk = readPayloadForConflict(key)
+      syncTxHooks(key, onDisk)
+      return { ok: false, reason: 'conflict', data: onDisk, result: { code: 'conflict' } }
+    }
+    if (tokenBack !== token) {
+      // token 不同但数据确认是本轮写入：属于回读口径/并发窗口差异，不是真冲突，按成功处理
+      console.warn('[DataManager] tx token mismatch but payload is ours, treated as success:', key)
     }
     const readback = loadLayer(key, output.data)
-    if (_layerBaselineHook) {
-      try {
-        _layerBaselineHook(key, readback)
-      } catch (e) {
-        console.warn('[DataManager] layer baseline hook failed:', e)
-      }
-    }
-    notifyLayerDirty(KEY_TO_LAYER[key] || '')
+    syncTxHooks(key, readback)
     return { ok: true, data: readback, result: output.result || {} }
   }
-  return { ok: false, reason: 'conflict', data: readPayloadForConflict(key), result: { code: 'conflict' } }
+  // 重试耗尽：同样要同步基线 + 脏标记，否则下次普通保存会把差值再算一遍
+  const latest = readPayloadForConflict(key)
+  syncTxHooks(key, latest)
+  return { ok: false, reason: 'conflict', data: latest, result: { code: 'conflict' } }
 }
 
 // ==================== 词书版本管理 ====================
@@ -645,7 +765,35 @@ function mergeImportData(importData) {
       const localValue = k === 'readEvents' && !Array.isArray(local[k]) ? [] : local[k]
       if (Array.isArray(v) && Array.isArray(localValue)) {
         // 根据类型选择合并策略
-        if (k === 'wrongQuestions' || k === 'bookStudyRecords') {
+        if (k === 'wrongQuestions') {
+          // 错题条目没有 lastUpdated 字段（实际写入的是 lastWrongTime / wrongCount，见 store 答题处），
+          // 按时间取新，错误次数取较大值：导入侧的新次数不会被本地旧值挡住。
+          // 旧题号先归一到新题号，避免同题新旧 id 并存时另一半的次数/首错日被丢掉
+          const map = new Map()
+          for (const item of [...localValue, ...v]) {
+            const rawId = item.id || item.pointId
+            if (!rawId) continue
+            const id = migrateQuestionId(rawId)
+            const entry = id === rawId ? item : { ...item, id }
+            const existing = map.get(id)
+            if (!existing) {
+              map.set(id, entry)
+              continue
+            }
+            const entryTime = Number(entry.lastWrongTime) || 0
+            const existTime = Number(existing.lastWrongTime) || 0
+            const newer = entryTime >= existTime ? entry : existing
+            const older = newer === entry ? existing : entry
+            const wrongCount = Math.max(Number(newer.wrongCount) || 0, Number(older.wrongCount) || 0)
+            const firstNew = Number(newer.firstWrongTime) || 0
+            const firstOld = Number(older.firstWrongTime) || 0
+            const firstWrongTime = firstNew && firstOld
+              ? Math.min(firstNew, firstOld)
+              : (firstNew || firstOld || newer.firstWrongTime)
+            map.set(id, { ...newer, wrongCount, firstWrongTime })
+          }
+          merged[k] = Array.from(map.values())
+        } else if (k === 'bookStudyRecords') {
           // 按ID去重合并
           const map = new Map()
           for (const item of [...localValue, ...v]) {

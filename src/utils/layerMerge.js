@@ -24,6 +24,7 @@ import { ATLAS_SUBJECTS, ATLAS_TOTAL, listCompletedCardGroups } from './knowledg
 import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
 import { mergeRepeatCoinDaily } from './repeatCoinCap'
 import { normalizeCollection, mergeCollection, collectionResetAtOf } from './collectibles'
+import { canonicalCardId } from './cardIds'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -107,6 +108,9 @@ ATLAS_SUBJECTS.forEach((subject) => {
     })
   })
 })
+
+// 旧卡 id 别名统一走 utils/cardIds.js（与卡池/册头/套卡同一映射），
+// 老档的笔记/复习记录挂在旧 id 上，归一化时迁到新 id，不能直接按白名单丢掉
 
 // 复习记录上限跟随图鉴总数，避免图鉴扩容后被写死的上限截掉记录
 const CARD_REVIEW_LIMIT = ATLAS_TOTAL
@@ -465,6 +469,9 @@ export function normalizeCompanionExpedition(value) {
       rarity: typeof v.last.rarity === 'string' ? v.last.rarity : '',
       fragments: clampInt(v.last.fragments, 0, 99, 0),
       exp: clampInt(v.last.exp, 0, 99, 0),
+      // 重复件的专属残片：归一化必须保留，否则「上次出游」摘要只剩通用残片
+      exclusiveId: typeof v.last.exclusiveId === 'string' ? v.last.exclusiveId : '',
+      exclusive: clampInt(v.last.exclusive, 0, 99, 0),
       // 老存档字段保留，不再展示，避免旧记录被 read 时丢字段
       coins: clampInt(v.last.coins, 0, 999, 0),
       mood: clampInt(v.last.mood, 0, 100, 0)
@@ -511,12 +518,17 @@ export function normalizeCardReview(value) {
   const src = toObject(value)
   const out = {}
   for (const id of Object.keys(src)) {
-    if (!CARD_ID_SET.has(id)) continue
+    const cardId = canonicalCardId(id)
+    if (!CARD_ID_SET.has(cardId)) continue
     const item = toObject(src[id])
     const views = clampInt(item.views, 0, 999, 0)
     const lastAt = Math.max(0, toNum(item.lastAt, 0))
     if (!views && !lastAt) continue
-    out[id] = { views, lastAt }
+    const prev = out[cardId]
+    out[cardId] = {
+      views: prev ? Math.max(prev.views, views) : views,
+      lastAt: prev ? Math.max(prev.lastAt, lastAt) : lastAt
+    }
   }
   const trimmed = Object.entries(out)
     .sort((a, b) => b[1].lastAt - a[1].lastAt)
@@ -532,9 +544,10 @@ export function normalizeCardReview(value) {
 export function normalizeCardNotes(value) {
   const src = toObject(value)
   const rows = []
-  Object.keys(src).forEach((cardId) => {
+  Object.keys(src).forEach((rawCardId) => {
+    const cardId = canonicalCardId(rawCardId)
     if (!CARD_ID_SET.has(cardId)) return
-    const blocks = toObject(src[cardId])
+    const blocks = toObject(src[rawCardId])
     Object.keys(blocks).forEach((blockId) => {
       if (!isNoteBlock(blockId)) return
       const item = toObject(blocks[blockId])
@@ -548,7 +561,8 @@ export function normalizeCardNotes(value) {
   const out = {}
   rows.slice(0, NOTE_LIMIT).forEach((row) => {
     if (!out[row.cardId]) out[row.cardId] = {}
-    out[row.cardId][row.blockId] = { text: row.text, at: row.at }
+    // 旧卡 id 合并到新 id 后同一块可能出现两条，保留较新的那条（rows 已按 at 降序）
+    if (!out[row.cardId][row.blockId]) out[row.cardId][row.blockId] = { text: row.text, at: row.at }
   })
   return out
 }
@@ -765,6 +779,65 @@ function mergeSession(base, local, remote) {
   return toNum(l.timestamp || l.updatedAt) >= toNum(r.timestamp || r.updatedAt) ? { ...l } : { ...r }
 }
 
+/**
+ * 本局答题记录（answers）：单局快照，不做跨端并集。
+ * 并集会改变本局签名（首条作答时间 + 题量），让同一次结算被当成两次；
+ * 旧档写空数组时也不能直接盖掉云端尚未结算的那一局，按「另一端自 base 起没变」才认这次清空。
+ */
+function mergeRunAnswers(base, local, remote) {
+  const b = toArray(base)
+  const l = toArray(local)
+  const r = toArray(remote)
+  if (!l.length && !r.length) return []
+  if (!l.length) return (b.length && deepEqual(r, b)) ? [] : r.slice()
+  if (!r.length) return (b.length && deepEqual(l, b)) ? [] : l.slice()
+  const stamp = (list) => {
+    const last = list[list.length - 1]
+    return toNum(last && last.timestamp)
+  }
+  return stamp(l) >= stamp(r) ? l.slice() : r.slice()
+}
+
+/**
+ * 上次关卡结算档位（lastLevelReward）：同一局按 id 合并，settled 取并集；
+ * 空对象不覆盖云端未结算档位，避免合并重载后首通/升星被重复发放。
+ */
+function mergeLastLevelReward(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const lId = typeof l.id === 'string' ? l.id : ''
+  const rId = typeof r.id === 'string' ? r.id : ''
+  if (!lId && !rId) return {}
+  if (!lId) return (typeof b.id === 'string' && b.id && deepEqual(r, b)) ? {} : { ...r }
+  if (!rId) return (typeof b.id === 'string' && b.id && deepEqual(l, b)) ? {} : { ...l }
+  if (lId !== rId) return toNum(l.at) >= toNum(r.at) ? { ...l } : { ...r }
+  return {
+    ...l,
+    ...r,
+    // 同一局：任一端确认过入账就算已结算，中途已发金额取较大值
+    settled: !!(l.settled || r.settled),
+    paidExp: maxNum(l.paidExp, r.paidExp),
+    paidCoins: maxNum(l.paidCoins, r.paidCoins)
+  }
+}
+
+/**
+ * 升星奖励水位：单调布尔集合，缺失表示「还没发过」而不是「删除」。
+ * 不能走 mergeObjectMap 的删除短路，否则一端缺键就把另一端的水位抹掉，该关升星会再发一次全额。
+ */
+function mergeStarBonusMap(base, local, remote) {
+  const b = toObject(base)
+  const l = toObject(local)
+  const r = toObject(remote)
+  const keys = new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])
+  const out = {}
+  keys.forEach((key) => {
+    if (b[key] || l[key] || r[key]) out[key] = true
+  })
+  return out
+}
+
 function mergeSprintBest(base, local, remote) {
   const b = normalizeSprintBest(base)
   const l = normalizeSprintBest(local)
@@ -876,7 +949,9 @@ function mergeLastVolume(base, local, remote) {
 const SETTINGS_KEYS = [
   'questionCount', 'difficulty', 'questionType', 'useAdaptive',
   'dailyNewWords', 'dailyReviewWords', 'autoPlayAudio',
-  'theme', 'fontSize', 'showAnimation', 'reminderEnabled', 'reminderTime'
+  'theme', 'fontSize', 'showAnimation', 'reminderEnabled', 'reminderTime',
+  // 音量两项漏在白名单外，跨端永远同步不到
+  'sfxVolume', 'bgmVolume'
 ]
 
 function localTodayKey() {
@@ -1037,7 +1112,13 @@ function mergeCompanionExpedition(base, local, remote) {
     ...pick,
     freeUsed: sameDate.reduce((max, v) => Math.max(max, v.freeUsed), 0),
     paidUsed: sameDate.reduce((max, v) => Math.max(max, v.paidUsed), 0),
-    seq: maxNum(b.seq, l.seq, r.seq),
+    // 累计出游次数取两端（含 base）最大值：base 滞后时 l+r-base 会把
+    // 「同一批出游被两边各算一次」当成两份真实增量而虚增，宁可少算也不虚增
+    seq: Math.max(toNum(b.seq), toNum(l.seq), toNum(r.seq)),
+    // 保底计数是单调进度：展开时被本地优先的 pick 带走会让对端旧值把它回退
+    pity: maxNum(b.pity, l.pity, r.pity),
+    // 定向目标跟随最后改动的一端，而不是固定取本地
+    targetGroup: pickChanged(b.targetGroup, l.targetGroup, r.targetGroup) || '',
     last
   }
 }
@@ -1179,6 +1260,8 @@ function mergeUser(base, local, remote) {
     activeLevelTitle: pickChanged(b.activeLevelTitle, l.activeLevelTitle, r.activeLevelTitle) || '',
     ownedShopItems: unionList(b.ownedShopItems, l.ownedShopItems, r.ownedShopItems),
     activeThemeSkin: pickChanged(b.activeThemeSkin, l.activeThemeSkin, r.activeThemeSkin) || '',
+    // 主题模式存在 user 层，靠隐式本地优先会让跨端设置永远同步不过来
+    themeMode: pickChanged(b.themeMode, l.themeMode, r.themeMode) || 'system',
     companionMood: mergeCompanionMood(b.companionMood, l.companionMood, r.companionMood),
     companionLevel: maxNum(b.companionLevel, l.companionLevel, r.companionLevel) || 1,
     companionExp: counter(b.companionExp, l.companionExp, r.companionExp),
@@ -1235,6 +1318,9 @@ function mergeGame(base, local, remote) {
     unlockedChapters: unionList(b.unlockedChapters, l.unlockedChapters, r.unlockedChapters),
     levelProgress: mergeObjectMap(b.levelProgress, l.levelProgress, r.levelProgress, mergeLevelProgress),
     levelSessions: mergeObjectMap(b.levelSessions, l.levelSessions, r.levelSessions, mergeSession),
+    // 本局答题与结算档位：不进隐式「本地优先」，否则双标签/云合并重载会改掉结算签名、或让空档盖掉未结算档位
+    answers: mergeRunAnswers(b.answers, l.answers, r.answers),
+    lastLevelReward: mergeLastLevelReward(b.lastLevelReward, l.lastLevelReward, r.lastLevelReward),
     answerHistory: mergeListById(
       b.answerHistory, l.answerHistory, r.answerHistory,
       mergeAnswerRecord,
@@ -1251,8 +1337,8 @@ function mergeGame(base, local, remote) {
       return Math.min(toNum(lv), toNum(rv))
     }),
     challengeStars: mergeObjectMap(b.challengeStars, l.challengeStars, r.challengeStars, (bv, lv, rv) => maxNum(bv, lv, rv)),
-    // 升星奖励水位：只要任一端发过就算已发（true 取并集），不能被另一端空对象整体覆盖
-    levelStarBonus: mergeObjectMap(b.levelStarBonus, l.levelStarBonus, r.levelStarBonus, (bv, lv, rv) => !!(bv || lv || rv)),
+    // 升星奖励水位：任一端发过就算已发（true 取并集）；缺失不当删除，避免水位被抹掉后再发一次全额
+    levelStarBonus: mergeStarBonusMap(b.levelStarBonus, l.levelStarBonus, r.levelStarBonus),
     // 已读事件只增不减：三方并集，避免多端把已读记录覆盖丢失
     readEvents: unionList(b.readEvents, l.readEvents, r.readEvents).filter(v => typeof v === 'string'),
     masteredQuestionIds: unionList(b.masteredQuestionIds, l.masteredQuestionIds, r.masteredQuestionIds)
@@ -1364,6 +1450,17 @@ export function mergeLayerPayload(layer, base, local, remote) {
   else if (!epochDiff && deepEqual(r, b) && !(layer === 'user' && collectionFragmentsDropped(l, r))) out = normalizeLayerPayload(layer, l)
   else if (!epochDiff && deepEqual(l, b) && !(layer === 'user' && collectionFragmentsDropped(r, l))) out = normalizeLayerPayload(layer, r)
   else out = normalizeLayerPayload(layer, merger(b, l, r))
+  // 上面两条「单端未改直接取另一端」的快捷分支会跳过 game 的显式合并：
+  // 一端缺 answers/lastLevelReward 字段或 levelStarBonus 水位时，会把另一端的未结算档位/已发水位抹掉，
+  // 所以无论走哪条分支，这三项都按各自语义再合一次。
+  if (layer === 'game' && out) {
+    out = {
+      ...out,
+      answers: mergeRunAnswers(b.answers, l.answers, r.answers),
+      lastLevelReward: mergeLastLevelReward(b.lastLevelReward, l.lastLevelReward, r.lastLevelReward),
+      levelStarBonus: mergeStarBonusMap(b.levelStarBonus, l.levelStarBonus, r.levelStarBonus)
+    }
+  }
   // 单端未改时也会走「直接取另一端」，未来日期必须在这里再压一次
   if (layer === 'user' && out && out.lastStudyDate) {
     out.lastStudyDate = clampToLocalToday(out.lastStudyDate)

@@ -11,7 +11,7 @@
       <view class="boss-complete-animation">
         <text class="boss-icon">👹</text>
         <text class="boss-title">Boss关卡通关！</text>
-        <text class="boss-subtitle">恭喜你击败了本课最强挑战</text>
+        <text class="boss-subtitle">恭喜你击败了本{{ unitWord }}最强挑战</text>
       </view>
 
       <view class="reward-preview">
@@ -87,7 +87,7 @@
                   </view>
                   <!-- 考点未就位：给空态与原地重试，不写需要用户额外操作的话 -->
                   <view v-if="!knowledgeCard.keyPoints.length" class="card-paper-empty">
-                    <text>{{ cardContentWaiting ? '知识卡加载中…' : (cardContentMissing ? '本课考点暂未取到' : '本课考点整理中') }}</text>
+                    <text>{{ cardContentWaiting ? '知识卡加载中…' : (cardContentMissing ? '本' + unitWord + '考点暂未取到' : '本' + unitWord + '考点整理中') }}</text>
                     <button v-if="cardContentMissing && !cardContentWaiting" class="card-retry-btn" @tap="retryCardContent">重试</button>
                   </view>
                 </view>
@@ -111,7 +111,7 @@
           <!-- 本课没有对应卡：只说明没有，不引导额外操作 -->
           <view class="knowledge-card-paper card-unavailable">
             <text class="card-unavailable-icon">📭</text>
-            <text class="card-unavailable-text">本课暂无知识卡片</text>
+            <text class="card-unavailable-text">本{{ unitWord }}暂无知识卡片</text>
             <text class="card-unavailable-hint">通关收录后可在此查看</text>
           </view>
         </view>
@@ -193,7 +193,7 @@
             <text>{{ volumeTitleInfo.stars }}/{{ volumeTitleInfo.maxStars }} 星</text>
           </view>
           <text class="score-message">{{ levelResultMessage }}</text>
-          <text v-if="!isLevelPassed" class="score-tip">未达通关标准（正确率 ≥50%），下一关未解锁</text>
+          <text v-if="!isLevelPassed && !levelAlreadyPassed && !isLastLevel" class="score-tip">未达通关标准（正确率 ≥50%），下一关未解锁</text>
         </template>
 
         <!-- 挑战关结算：全对才是 3 星 -->
@@ -256,7 +256,7 @@
         <view class="skeleton-line skeleton-short"></view>
       </view>
       <view v-if="storyCloseText" class="story-close-card">
-        <text class="story-close-label">📖 本课收束 · {{ chapter }}</text>
+        <text class="story-close-label">📖 本{{ unitWord }}收束 · {{ chapter }}</text>
         <text class="story-close-text">{{ storyCloseText }}</text>
       </view>
       </template>
@@ -325,7 +325,7 @@
       <view v-if="!isExam && !isRetry && currentCard && gameMode !== 'daily' && gameMode !== 'wrong'" class="card-entry" @tap="openChapterCard">
         <text class="card-entry-icon">📖</text>
         <view class="card-entry-main">
-          <text class="card-entry-title">查看本课知识卡</text>
+          <text class="card-entry-title">查看本{{ unitWord }}知识卡</text>
           <text class="card-entry-sub">
             {{ currentCard.unlock.done ? currentCard.name + ' · 核心考点与易错点' : '通过第 3 关后可见卡面' }}
           </text>
@@ -393,9 +393,9 @@ import { buildCardContent, loadCardContent, cardContentVersion, isCardContentRea
 import { getMetricDayStats } from '../../utils/metrics'
 import { buildChapterTag } from '../../utils/levelUtils'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
-import { isRepeatCoinRun, consumeRepeatCoinsShared } from '../../utils/repeatCoinCap'
-import { claimGrant, releaseGrant, hasGrant } from '../../utils/grantLedger'
-import { clearPendingDailySettlement } from '../../utils/dailyQuiz'
+import { isRepeatCoinRun, consumeRepeatCoinsShared, refundRepeatCoinsShared } from '../../utils/repeatCoinCap'
+import { claimGrant, hasGrant, markGrantPaid, isGrantPaid } from '../../utils/grantLedger'
+import { clearPendingDailySettlement, getDailyQuizState, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
 import { buildExamWeakLessons, formatExamTime } from '../../utils/examPaper'
 import { RETRY_MIN_SIZE } from '../../utils/reviewQueue'
 import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
@@ -459,11 +459,23 @@ const gameMode = ref('random')
 const answeredParam = ref(0)
 // 每日一题题集所属日期：跨 0 点完成时按它取中途账本，避免日期不符被丢弃后按全额补发
 const dailySetDateParam = ref('')
+// 当日题集实际题量：题池不足 10 题时按实际题量判定「已答完」，
+// 与 dailyQuiz 的连签/3-7-14 天金币同一口径，首页连续天数不再停在原地
+const dailySetSize = computed(() => {
+  if (gameMode.value !== 'daily') return 0
+  const date = dailySetDateParam.value || store.getTodayStr()
+  const state = getDailyQuizState(date)
+  const size = Array.isArray(state.questionIds) ? state.questionIds.length : 0
+  // 读不到题集（老档/换号）时按常规 10 题口径
+  return size > 0 ? size : DAILY_QUIZ_TOTAL
+})
 // 错因出口练习：金币按重打 20%，经验全额
 const fromCause = ref(false)
 const levelId = ref(null)
 const chapter = ref('')
 const subject = ref('history')
+// 生物/化学的课次单位是「节」，结算页文案跟随学科，避免与「节」混用
+const unitWord = computed(() => (subject.value === 'biology' || subject.value === 'chemistry' ? '节' : '课'))
 const volume = ref('')
 const celebrationTier = ref('')
 // 升级提示：同一等级只弹一次，重复进入结算页不重播
@@ -593,6 +605,16 @@ const levelResultMessage = computed(() => {
 
 // 通关标准与 store.completeLevel 一致：至少 1 星（正确率 ≥50%）
 const isLevelPassed = computed(() => gameMode.value === 'level' && levelStars.value >= 1)
+// 重打已通关的关时正确率低，不再提示「下一关未解锁」——那一关早就解锁了
+const levelAlreadyPassed = computed(() => {
+  const p = levelId.value ? (store.levelProgress || {})[levelId.value] : null
+  return !!(p && (p.completed || (p.stars || 0) > 0))
+})
+// 每课固定 3 关；第 3 关是本册/本课末关，不存在「下一关未解锁」
+const isLastLevel = computed(() => {
+  const raw = String(levelId.value || '').replace(/-speed$/, '')
+  return /-3$/.test(raw)
+})
 // Boss 奖励（卡片）仅在通关后展示；未达标直接走普通结算+再来一次
 const showBossReward = computed(() => isBossLevel.value && isLevelPassed.value)
 
@@ -650,9 +672,14 @@ const openChapterCard = () => {
 
 // 重打结算口径统一取自 levelReward：
 // 金币按 20%、经验首通全额 / 重打第 2 次 50% / 第 3 次起 30%、周常不计、总答题数与正确率照加
-const expRunKey = computed(() => (gameMode.value === 'challenge'
-  ? String(store.currentLevelId || '')
-  : buildExpRunKey(gameMode.value, levelId.value)))
+// 挑战关冷启动重放时 currentLevelId 不落盘，直接用会得到空串、尝试次数读成 0、折扣变 100%。
+// 改用一起落盘的 lastChallengeReward.challengeKey 还原 runKey（记录尝试时用的是 challenge: 前缀）。
+const expRunKey = computed(() => {
+  if (gameMode.value !== 'challenge') return buildExpRunKey(gameMode.value, levelId.value)
+  const saved = store.lastChallengeReward && store.lastChallengeReward.challengeKey
+  const raw = String(saved || store.currentLevelId || '').replace(/^challenge:/, '')
+  return raw ? 'challenge:' + raw : ''
+})
 const expRunRate = computed(() => {
   if (gameMode.value === 'daily' || gameMode.value === 'wrong' || fromCause.value) return 1
   const info = gameMode.value === 'challenge' ? store.lastChallengeReward : store.lastLevelReward
@@ -1009,6 +1036,10 @@ onLoad(async (options) => {
       midwayPaidExp.value = Number(info && info.paidExp) || 0
       midwayPaidCoins.value = Number(info && info.paidCoins) || 0
     }
+    // 伙伴经验延后到「确认本次奖励未被判重复」之后再入账：
+    // blocked 时直接不加，不需要回滚；outbox 仍只补 exp/coins 也不会丢这一份伙伴经验。
+    let companionExpBase = 0
+    let companionLevelBefore = userStore.companionLevel
     if (!isWrongRetry && !alreadySettled) {
       // 学习伙伴：先按本地日结算衰减，再用结算后的心情判断被动是否生效
       const todayKey = store.getTodayStr()
@@ -1022,29 +1053,8 @@ onLoad(async (options) => {
 
       // 伙伴成长：每关 +5（闯关/速通/挑战），每答对 +1（每日答题不额外算关卡）
       const levelExp = (gameMode.value === 'level' || gameMode.value === 'speed' || gameMode.value === 'challenge') ? 5 : 0
-      const companionLevelBefore = userStore.companionLevel
-      const companionExpBase = levelExp + safeCorrectCount.value
-      // 实发以 store 结算为准：学者角色按 +10% 向下取整，页面数字同步
-      const companionExpRes = companionExpBase > 0 ? userStore.gainCompanionExp(companionExpBase) : null
-      const companionExpGain = companionExpRes && companionExpRes.ok ? companionExpRes.gain : companionExpBase
-      // 今日答对数：挑战/小卷不写 answerHistory，优先取日级指标，历史仅作兜底
-      const todayStart = new Date()
-      todayStart.setHours(0, 0, 0, 0)
-      const todayHistoryCorrect = store.answerHistory.filter(
-        (item) => item && item.isCorrect && Number(item.timestamp) >= todayStart.getTime()
-      ).length
-      const todayMetric = getMetricDayStats(todayStart.getTime(), Date.now() + 1)
-      const todayCorrect = Math.max(todayHistoryCorrect, todayMetric.correct)
-      companionSettle.value = {
-        correct: todayCorrect,
-        expGain: companionExpGain,
-        // 日帽触顶时结算数字可能为 0，附一句说明，避免误以为没算
-        expCapped: !!(companionExpRes && companionExpRes.ok && companionExpRes.capped),
-        expCap: COMPANION_DAILY_EXP_CAP,
-        levelBefore: companionLevelBefore,
-        levelAfter: userStore.companionLevel,
-        mood: userStore.companionMood.value
-      }
+      companionLevelBefore = userStore.companionLevel
+      companionExpBase = levelExp + safeCorrectCount.value
     }
 
     // 挑战关沿用关卡档位：10 + 10×答对经验、5 + 5×答对金币，重打按 20%
@@ -1052,9 +1062,12 @@ onLoad(async (options) => {
     // 非首通经验受每日上限约束：超出的部分不进账，页面数字同步按实发显示
     let expToGrant = grantedExp.value
     // 重进同一个结算页：不再消耗经验/金币额度，只按 0 显示
+    // 记下本次真正占用的经验额度：判定为「已发」时要和金币额度一起退回
+    let expQuotaUsed = 0
     if (repeatExpGrant.value && !alreadySettled) {
       expToGrant = consumeDailyRepeatExp(expToGrant)
       expGrantOverride.value = expToGrant
+      expQuotaUsed = expToGrant
     }
     // 重复路径共用每日金币帽：基础金币与伙伴加成都计入，超出部分不再入账
     let baseCredited = grantedCoins.value
@@ -1102,6 +1115,8 @@ onLoad(async (options) => {
     // 先按应发值渲染，判定为“已发”时再归零，避免奖励区闪现“无奖励”
     rewardCredited = expToGrant > 0 || totalCoins > 0
     const claimIds = []
+    // outbox 里要占的账本 id：即使本次被判为「已发」也要用它判断该不该清补发记录
+    const boxClaimIds = [settlementKey, rewardId].filter(Boolean)
     let blocked = alreadySettled
     const needGrant = expToGrant > 0 || totalCoins > 0
     // 提交边界：先把待补发记录（含要占的账本 id）落盘，再记账、再入账。
@@ -1110,7 +1125,7 @@ onLoad(async (options) => {
       writeGrantOutbox({
         exp: expToGrant,
         coins: totalCoins,
-        claimIds: [settlementKey, rewardId].filter(Boolean)
+        claimIds: boxClaimIds
       })
     }
     if (!blocked && needGrant && settlementKey) {
@@ -1122,33 +1137,95 @@ onLoad(async (options) => {
       else blocked = true
     }
     if (blocked) {
+      // 这次结算已被别的标签/上次补发发过：刚扣掉的重复金币与重复经验额度都要还回去，
+      // 不能扣了额度却不进账（经验侧此前只退了异常分支）
+      if (repeatCoinInfo.value && repeatCoinInfo.value.granted > 0) {
+        const info = repeatCoinInfo.value
+        const refund = refundRepeatCoinsShared(info.granted, store.getTodayStr())
+        // 只有额度真的写回去，界面才改成「已退」；写失败时保持本局已用，
+        // 与持久化额度同口径，避免显示已退、额度实际没还
+        if (refund.refunded > 0) {
+          repeatCoinInfo.value = {
+            ...info,
+            granted: info.granted - refund.refunded,
+            remaining: info.remaining + refund.refunded
+          }
+        }
+      }
+      if (expQuotaUsed > 0) {
+        refundDailyRepeatExp(expQuotaUsed)
+        expQuotaUsed = 0
+      }
       expToGrant = 0
       totalCoins = 0
       baseCredited = 0
       bonusCredited = 0
       expGrantOverride.value = 0
       coinGrantOverride.value = 0
-      // 已被别的结算/标签页发过：本机不留补发记录，避免启动时再补一笔
-      clearGrantOutbox()
+      // 本局没有实发奖励，伙伴结算卡不展示（伙伴经验此时尚未入账，无需回滚）
+      companionSettle.value = null
+      // 只有「同 rewardId 的另一半已确认入账（paid）」才能清 outbox：
+      // 仅看到新鲜占位说明对方还没入账，清掉会在对方崩溃时两边都不发；
+      // 死占位/负年龄交给启动补发的接手路径处理
+      if (boxClaimIds.some((id) => isGrantPaid(id))) clearGrantOutbox()
     }
 
     let expResult = null
+    // 入账进度：中途失败时只把没进账的部分留给补发，避免重进结算页把已到账的部分再发一次
+    let expCredited = 0
+    let coinsCredited = 0
     try {
       expResult = store.addExp(expToGrant)
+      expCredited = expToGrant
       companionBonusCredited.value = bonusCredited
       store.addCoins(totalCoins)
+      coinsCredited = totalCoins
+      // 伙伴经验在奖励确认入账后才落库：blocked 时不会走到这里，不需要回滚
+      if (companionExpBase > 0) {
+        const companionExpRes = userStore.gainCompanionExp(companionExpBase)
+        const companionExpGain = companionExpRes && companionExpRes.ok ? companionExpRes.gain : companionExpBase
+        // 今日答对数：挑战/小卷不写 answerHistory，优先取日级指标，历史仅作兜底
+        const todayStart = new Date()
+        todayStart.setHours(0, 0, 0, 0)
+        const todayHistoryCorrect = store.answerHistory.filter(
+          (item) => item && item.isCorrect && Number(item.timestamp) >= todayStart.getTime()
+        ).length
+        const todayMetric = getMetricDayStats(todayStart.getTime(), Date.now() + 1)
+        const todayCorrect = Math.max(todayHistoryCorrect, todayMetric.correct)
+        companionSettle.value = {
+          correct: todayCorrect,
+          expGain: companionExpGain,
+          // 日帽触顶时结算数字可能为 0，附一句说明，避免误以为没算
+          expCapped: !!(companionExpRes && companionExpRes.ok && companionExpRes.capped),
+          expCap: COMPANION_DAILY_EXP_CAP,
+          levelBefore: companionLevelBefore,
+          levelAfter: userStore.companionLevel,
+          mood: userStore.companionMood.value
+        }
+      }
+      // 入账后立刻记「已入账」并清 outbox，再去做其他存档写。
+      // 否则这几步之间被杀时 outbox 还在、账本还没标 paid，启动补发会按全额再发一次。
+      if (!blocked) {
+        claimIds.forEach((id) => markGrantPaid(id))
+        clearGrantOutbox()
+      }
       if (gameMode.value === 'daily') clearPendingDailySettlement(dailyDateKey)
       // 同一结算页重进靠 settled 标记直接短路，不必再查账本
       if (!blocked && settlement) {
         settlement.settled = true
         store.saveToStorage()
       }
-      clearGrantOutbox()
       rewardCredited = expToGrant > 0 || totalCoins > 0
     } catch (e) {
-      // 入账失败：撤回本次占的账本，并保留 outbox 供下次启动补发
-      claimIds.forEach((id) => releaseGrant(id))
-      if (repeatExpGrant.value && expToGrant > 0) refundDailyRepeatExp(expToGrant)
+      // 入账失败：账本占位保留（重进结算页不会再发一次），只把没进账的部分留在 outbox，
+      // 由启动补发那条路径补齐差额；已到账的部分不会被再发一遍
+      if (repeatExpGrant.value && expCredited === 0) refundDailyRepeatExp(expToGrant)
+      expQuotaUsed = 0
+      writeGrantOutbox({
+        exp: Math.max(0, expToGrant - expCredited),
+        coins: Math.max(0, totalCoins - coinsCredited),
+        claimIds: boxClaimIds
+      })
       console.error('[Result] 奖励入账失败:', e)
       expToGrant = 0
       totalCoins = 0
@@ -1235,7 +1312,7 @@ const updateGameStats = () => {
   // 已答题数以完成分支传入值为准；旧存档缺 wrongCount 时也不会把 10 题算成 9 题
   const total = answeredParam.value || (store.correctCount + store.wrongCount)
 
-  if (gameMode.value === 'daily' && total >= 10) {
+  if (gameMode.value === 'daily' && total > 0 && total >= dailySetSize.value) {
     // 连签只保留一个入口：今天签过就 no-op，与每日计划全亮共用
     store.checkInToday()
     // 连签金币由 game.vue 的每日一题分支统一发放，这里只维护签到天数，避免重复发币
@@ -1277,6 +1354,9 @@ const checkNewAchievements = () => {
     unlocked.forEach(ach => {
       if (!store.achievements.includes(ach.id)) store.achievements.push(ach.id)
     })
+    // 这里在 game 层那次保存之后才推入新成就：必须再存一次，
+    // 否则结算完立刻杀进程，本次解锁的成就会随内存一起丢
+    store.saveToStorage()
   }
 }
 
@@ -1345,28 +1425,73 @@ const getMapUrl = (highlightId) => {
   return '/packageQuiz/adventure-map/adventure-map?' + params.join('&')
 }
 
+// 结算页操作互斥：连点会执行两次回调，出现两次 redirectTo/switchTab 与两次 resetGame
+let actionLocked = false
+const beginAction = () => {
+  if (actionLocked) return false
+  actionLocked = true
+  // 跳转失败或仍停留在本页时解锁，避免页面永久不可点
+  setTimeout(() => { actionLocked = false }, 600)
+  return true
+}
+
 // 保存卡片并继续 - Boss关卡收下卡片后直接跳转地图
 const saveCardAndContinue = () => {
+  if (!beginAction()) return
   showCardModal.value = false
   if (gameMode.value === 'level' && levelId.value) {
     const completedLevelId = levelId.value
-    store.resetGame()
-    uni.redirectTo({ url: getMapUrl(completedLevelId) })
+    // resetGame 挪到跳转成功回调：跳转失败时本局作答与结算信息还在，
+    // 停留结算页仍可重试，不会被清成空档导致后续补结算被跳过
+    uni.redirectTo({
+      url: getMapUrl(completedLevelId),
+      success: () => { store.resetGame() },
+      fail: () => uni.showToast({ title: '跳转失败，请重试', icon: 'none' })
+    })
   } else {
     cardViewed.value = true
     uni.showToast({ title: '卡片已收录', icon: 'success', duration: 1500 })
   }
 }
 
+// H5 分享降级：系统分享不可用或被拒时复制卡片文本，别把失败吞掉
+const copyShareText = (text) => {
+  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => uni.showToast({ title: '卡片内容已复制', icon: 'none' }),
+      () => uni.showToast({ title: '复制失败，请长按卡片保存', icon: 'none' })
+    )
+    return
+  }
+  uni.showToast({ title: '当前浏览器不支持分享', icon: 'none' })
+}
+
 // 分享卡片
 const onShare = () => {
-  // 微信小程序分享
-  // 实际分享逻辑由 open-type="share" 触发 onShareAppMessage
-  console.log('分享知识卡片:', knowledgeCard.value?.title)
+  const card = knowledgeCard.value
+  // 微信小程序分享：实际由 open-type="share" 触发 onShareAppMessage
+  // #ifdef H5
+  if (card) {
+    const title = card.title || ('时空印记 · 本' + unitWord.value + '知识卡')
+    const text = `${title}\n${card.summary || ''}`.trim()
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      navigator.share({ title, text }).catch((err) => {
+        // 用户主动取消不打扰；分享失败则落到复制
+        if (err && err.name === 'AbortError') return
+        copyShareText(text)
+      })
+      return
+    }
+    copyShareText(text)
+    return
+  }
+  // #endif
+  console.log('分享知识卡片:', card && card.title)
 }
 
 // 跳过卡片直接继续 - Boss关卡也直接跳转地图
 const skipCardAndContinue = () => {
+  if (!beginAction()) return
   if (gameMode.value === 'level' && levelId.value) {
     const completedLevelId = levelId.value
     store.resetGame()
@@ -1377,12 +1502,28 @@ const skipCardAndContinue = () => {
 }
 
 // 未达标「再来一次」：清空本关快照，从第 1 题重答同一关
-const retryLevel = () => {
-  if (!levelId.value || store.questions.length === 0) {
-    playAgain()
+// 深链/刷新直接进结算页时本局题目已不在 store，按 levelId 从题库重新取本关题目；
+// 连 levelId 都没有时明确禁用入口，不再落到冒险地图
+const retryLevel = async () => {
+  if (!levelId.value) {
+    uni.showToast({ title: '缺少关卡信息，请回地图重进', icon: 'none' })
     return
   }
-  store.startLevel(levelId.value, store.questions)
+  let questions = store.questions
+  if (questions.length === 0) {
+    try {
+      const allQuestions = await loadQuestionsBySubject(subject.value)
+      questions = getLevelQuestions(levelId.value, allQuestions)
+    } catch (error) {
+      console.error('[Result] 重开本关时题库加载失败:', error)
+      questions = []
+    }
+    if (questions.length === 0) {
+      uni.showToast({ title: '本关暂无题目，请回地图重进', icon: 'none' })
+      return
+    }
+  }
+  store.startLevel(levelId.value, questions)
   const params = ['mode=level']
   params.push('levelId=' + levelId.value)
   if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
@@ -1395,6 +1536,7 @@ const retryLevel = () => {
 }
 
 const onPrimaryAction = () => {
+  if (!beginAction()) return
   // 错题重练卷：重新组卷；池子不够再组一卷时给提示，不跳空页
   if (gameMode.value === 'retry') {
     if (retryRemaining.value < RETRY_MIN_SIZE) {
@@ -1503,6 +1645,7 @@ const playAgain = async () => {
 }
 
 const reviewWrong = () => {
+  if (!beginAction()) return
   uni.redirectTo({
     url: '/packageQuiz/game/game?mode=wrong',
     success: () => { store.resetGame() },
@@ -1511,6 +1654,7 @@ const reviewWrong = () => {
 }
 
 const goMap = () => {
+  if (!beginAction()) return
   const targetLevelId = gameMode.value === 'daily' ? null : (levelId.value || null)
   uni.redirectTo({
     url: getMapUrl(targetLevelId),
@@ -1520,6 +1664,7 @@ const goMap = () => {
 }
 
 const goHome = () => {
+  if (!beginAction()) return
   uni.switchTab({
     url: '/pages/index/index',
     success: () => { store.resetGame() },
@@ -1609,7 +1754,7 @@ const goHome = () => {
 
 .card-hint {
   font-size: $fsr-32;
-  color: $c-brand;
+  color: $c-brand-ink;
   font-weight: bold;
   display: block;
   margin-bottom: $spr-24;
@@ -1908,7 +2053,7 @@ const goHome = () => {
 
 .btn-share-card {
   background: $c-surface;
-  color: $c-brand;
+  color: $c-brand-ink;
   border-radius: $rr-pill;
   padding: 22rpx;
   font-size: $fsr-28;
@@ -1981,7 +2126,7 @@ const goHome = () => {
 }
 .reward-icon { width: 24px; height: 24px; color: $c-warning; }
 .reward-text { font-size: $fs-16; font-weight: bold; color: $c-gray-900; white-space: nowrap !important; word-break: keep-all; }
-.companion-bonus { display: block; margin-top: $sp-12; font-size: $fs-14; color: $c-brand; text-align: center; }
+.companion-bonus { display: block; margin-top: $sp-12; font-size: $fs-14; color: $c-brand-ink; text-align: center; }
 
 /* 本课知识卡入口：答完顺路翻卡，未解锁只提示第 3 关 */
 .card-entry {
@@ -2035,7 +2180,7 @@ const goHome = () => {
 .companion-settle-body { flex: 1; min-width: 180px; }
 .companion-settle-head { display: flex; justify-content: space-between; align-items: baseline; }
 .companion-settle-title { font-size: $fs-16; font-weight: bold; color: $c-gray-900; }
-.companion-settle-level { font-size: $fs-12; font-weight: bold; color: $c-brand; }
+.companion-settle-level { font-size: $fs-12; font-weight: bold; color: $c-brand-ink; }
 .companion-settle-line { display: block; margin-top: 4px; font-size: $fs-12; color: $c-gray-500; }
 .companion-exp-cap { font-size: $fs-12; color: $c-gray-400; }
 .companion-settle-word { display: block; margin-top: 2px; font-size: $fs-12; color: $c-gray-900; }
@@ -2063,9 +2208,9 @@ const goHome = () => {
 .review-index {
   width: 28px; height: 28px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: $fs-14; font-weight: bold; color: $c-white;
+  font-size: $fs-14; font-weight: bold; color: $c-surface;
 }
-.review-correct .review-index { background: $c-success; }
+.review-correct .review-index { background: $c-success-text; }
 .review-wrong .review-index { background: $c-error-text; }
 .review-status { font-size: $fs-14; font-weight: bold; }
 .review-correct .review-status { color: $c-success-text; }
@@ -2124,7 +2269,7 @@ const goHome = () => {
   padding: $sp-16 $sp-20;
   box-shadow: $shadow-1;
 }
-.story-close-label { font-size: $fs-14; font-weight: bold; color: $c-brand; display: block; margin-bottom: $sp-8; }
+.story-close-label { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; display: block; margin-bottom: $sp-8; }
 .story-close-text { font-size: $fs-16; color: $c-gray-900; line-height: 1.7; display: block; }
 
 /* 懒加载占位：收束卡片骨架 / 知识卡片骨架 / 离线兜底 */
@@ -2169,7 +2314,7 @@ const goHome = () => {
 }
 .btn-primary:active { background: $c-brand-pressed; }
 .btn-default {
-  background: $c-surface; color: $c-brand; border-radius: $r-12; height: $btn-md; line-height: $btn-md;
+  background: $c-surface; color: $c-brand-ink; border-radius: $r-12; height: $btn-md; line-height: $btn-md;
   font-size: $fs-16; font-weight: bold; border: 1px solid $c-brand; margin-bottom: $sp-12;
 }
 .btn-default:active { background: $c-brand-soft; }

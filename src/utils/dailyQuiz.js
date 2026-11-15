@@ -207,6 +207,8 @@ function uniqueSubjects(subjects) {
 
 const QUESTION_SUBJECT_PREFIX = [
   { prefix: 'ls-', subject: 'history' },
+  // 世界史题号 wh-（1,271 题；另有 ls-9a/9b 361 题走 ls- 前缀）：此前未登记，学科构成会整段漏计并回退计划口径
+  { prefix: 'wh-', subject: 'history' },
   { prefix: 'geo-', subject: 'geography' },
   { prefix: 'md-', subject: 'morality' },
   { prefix: 'bio-', subject: 'biology' },
@@ -333,11 +335,22 @@ export function saveDailyProgress(today, identity, answeredCount, correctCount) 
  * 完成今日一题：当天只计一次；昨天完成则连续 +1，断档归零为 1。
  * 跨 0 点完成时按「本局题集所属日期」记连签：23:55 进入、00:05 答完仍算昨天那套，
  * 否则 lastCompletedDate 会被写成新日期，连签回落成 1、7 天档奖励也拿不到。
+ * 连签天数只有一套：调用方传了 unifiedStreakDays（存的是 store.streakDays）就以它为准，
+ * 这里不再独立推进，避免首页/成就与档位金币各算一套、长期相差 N 天。
  */
-export function completeDailyQuiz(today, identity, answeredCount, correctCount) {
+export function completeDailyQuiz(today, identity, answeredCount, correctCount, unifiedStreakDays) {
   const raw = readState()
   const state = normalize(raw, today)
-  if (state.completed) return state
+  const unified = Number(unifiedStreakDays) || 0
+  // 已计过：只把统一天数补写回来（旧存档可能停在旧口径），不再推进
+  if (state.completed) {
+    if (unified > 0 && state.streakDays !== unified) {
+      state.streakDays = unified
+      state.longestStreak = Math.max(state.longestStreak, unified)
+      writeState(state)
+    }
+    return state
+  }
 
   const rawSetDate = raw && typeof raw.date === 'string' ? raw.date : ''
   // 只接受「比上次完成更晚、且不是今天」的题集日期；其余一律按今天记，防止日期回退
@@ -347,12 +360,20 @@ export function completeDailyQuiz(today, identity, answeredCount, correctCount) 
     : today
 
   if (state.lastCompletedDate !== completionDate) {
-    state.streakDays = addOneDay(state.lastCompletedDate) === completionDate
-      ? state.streakDays + 1
-      : 1
-    state.longestStreak = Math.max(state.longestStreak, state.streakDays)
+    // 连续性必须拿「上一次完成日」判断：先写 lastCompletedDate 会让比较恒不相等、把天数清成 1
+    const prevCompletedDate = state.lastCompletedDate
     state.completedDays += 1
     state.lastCompletedDate = completionDate
+    if (unified > 0) {
+      // 统一口径：天数由 store.checkInToday 推进，这里只跟随
+      state.streakDays = unified
+      state.longestStreak = Math.max(state.longestStreak, unified)
+    } else {
+      state.streakDays = addOneDay(prevCompletedDate) === completionDate
+        ? state.streakDays + 1
+        : 1
+      state.longestStreak = Math.max(state.longestStreak, state.streakDays)
+    }
   }
 
   state.completed = true

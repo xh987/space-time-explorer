@@ -505,14 +505,14 @@ const emptyCopy = computed(() => {
 }
 
 .panel-sub {
-  font-size: 22rpx;
-  color: $c-gray-400;
+  font-size: 24rpx;
+  color: $c-ink-3;
 }
 
 .panel-empty {
   padding: 8rpx 0 4rpx;
   font-size: 24rpx;
-  color: $c-gray-400;
+  color: $c-ink-3;
 }
 
 .focus-item {
@@ -557,8 +557,8 @@ const emptyCopy = computed(() => {
   margin-left: 10rpx;
   padding: 0 8rpx;
   border-radius: 6rpx;
-  font-size: 20rpx;
-  color: $c-gray-400;
+  font-size: 24rpx;
+  color: $c-ink-3;
   background: $c-surface-3;
 }
 
@@ -566,16 +566,16 @@ const emptyCopy = computed(() => {
   flex: none;
   margin-left: auto;
   padding-left: 8rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   font-weight: bold;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 
 .focus-detail {
   display: block;
   margin-top: 2rpx;
-  font-size: 22rpx;
-  color: $c-gray-400;
+  font-size: 24rpx;
+  color: $c-ink-3;
 }
 
 .series-rail {
@@ -606,7 +606,7 @@ const emptyCopy = computed(() => {
 
 .series-chip.active {
   background: $c-brand;
-  border-color: $c-brand;
+  border-color: $c-brand-ink;
   box-shadow: none;
 }
 
@@ -711,7 +711,7 @@ const emptyCopy = computed(() => {
 .series-next {
   margin-top: 6rpx;
   font-size: 24rpx;
-  color: $c-brand;
+  color: $c-brand-ink;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -746,7 +746,7 @@ const emptyCopy = computed(() => {
 
 .detail-count {
   font-size: 24rpx;
-  color: $c-gray-400;
+  color: $c-ink-3;
 }
 
 .detail-desc {
@@ -788,7 +788,7 @@ const emptyCopy = computed(() => {
 
 .filter-count {
   margin-top: 2rpx;
-  color: $c-gray-400;
+  color: $c-ink-3;
 }
 
 .filter.active .filter-label,
@@ -799,8 +799,8 @@ const emptyCopy = computed(() => {
 .filter-caption {
   display: block;
   margin: 10rpx 24rpx 0;
-  font-size: 22rpx;
-  color: $c-gray-400;
+  font-size: 24rpx;
+  color: $c-ink-3;
 }
 
 .rarity-filters {
@@ -833,8 +833,8 @@ const emptyCopy = computed(() => {
 }
 
 .group-count {
-  font-size: 22rpx;
-  color: $c-gray-400;
+  font-size: 24rpx;
+  color: $c-ink-3;
 }
 
 .group-block .grid {
@@ -916,7 +916,7 @@ const emptyCopy = computed(() => {
 .detail {
   margin-top: 2rpx;
   font-size: 24rpx;
-  color: $c-gray-400;
+  color: $c-ink-3;
   text-align: center;
 }
 
@@ -944,16 +944,17 @@ const emptyCopy = computed(() => {
 
 .num {
   font-size: 24rpx;
-  color: $c-gray-400;
+  color: $c-ink-3;
 }
 
 .state {
   font-size: 24rpx;
-  color: $c-gray-400;
+  color: $c-ink-3;
 }
 
 .state.done {
-  color: #27ae60;
+  /* 浅色下 #27ae60 对白底仅 2.87，统一用 ≥4.5 的成功文字 token */
+  color: $c-success-text;
 }
 
 </style>

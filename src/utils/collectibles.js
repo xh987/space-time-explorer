@@ -85,6 +85,13 @@ export function normalizeCollection(value) {
     owned.push(id)
   })
   owned.sort()
+  // 获得序号：owned 需要排序保证合并稳定，另记一份供「最近 3 件」按获得时间取。
+  // 老档没有这份记录，缺失的 id 一律记 0（界面回退为原顺序）。
+  const seqSrc = toObject(v.ownedSeq)
+  const ownedSeq = {}
+  owned.forEach((id) => {
+    ownedSeq[id] = clampInt(seqSrc[id], 0, 999999, 0)
+  })
   const weeklySrc = toObject(v.weekly)
   const legacyDaily = toObject(v.daily)
   const weeklyKey = normalizeDate(weeklySrc.week)
@@ -97,6 +104,7 @@ export function normalizeCollection(value) {
     : Math.min(COLLECT_WEEKLY_LIMIT, clampInt(legacyDaily.newCount, 0, COLLECT_DAILY_LIMIT, 0))
   return {
     owned,
+    ownedSeq,
     fragments: clampInt(v.fragments, 0, 999999, 0),
     exclusive: normalizeExclusive(v.exclusive, seen),
     weekly: { week, newCount },
@@ -109,6 +117,38 @@ export function normalizeCollection(value) {
     // 专属折回台账：{ 收集品 id: 已折回的通用残片数 }，用于跨设备时判重，避免同一份进度折回两次
     refunded: normalizeRefunded(v.refunded)
   }
+}
+
+/**
+ * 并列序号拆开：两端在同一未同步区间各获 1 件时会得到相同序号（如两件都是 6），
+ * 最近排序会退化成 id 顺序。这里按「序号、再按 id」确定排序后，
+ * 把并列项依次递增成连续值，保证两端合并结果一致且可复现。
+ */
+function disambiguateSeq(seqMap, owned) {
+  const ids = (owned || []).filter((id) => clampInt(seqMap[id], 0, 999999, 0) > 0)
+  ids.sort((a, b) => (seqMap[a] - seqMap[b]) || (a < b ? -1 : a > b ? 1 : 0))
+  let prev = 0
+  ids.forEach((id) => {
+    const value = clampInt(seqMap[id], 0, 999999, 0)
+    if (value <= prev) seqMap[id] = prev + 1
+    prev = seqMap[id]
+  })
+  return seqMap
+}
+
+/**
+ * 记一件新入册的获得序号：owned 会按 id 排序，靠这份序号才能还原「最近 3 件」。
+ * 只增不重排，老档缺失的 id 序号为 0，新件从现有最大值 +1 起。
+ */
+export function markOwnedSeq(collection, id) {
+  const c = collection && typeof collection === 'object' ? collection : null
+  if (!c || typeof id !== 'string' || !id) return
+  const seq = toObject(c.ownedSeq)
+  let max = 0
+  Object.keys(seq).forEach((key) => {
+    max = Math.max(max, clampInt(seq[key], 0, 999999, 0))
+  })
+  c.ownedSeq = { ...seq, [id]: max + 1 }
 }
 
 /**
@@ -285,6 +325,15 @@ export function mergeCollection(base, local, remote) {
   const hasBase = hasRawBase && (!l.collectionResetAt || rawBase.collectionResetAt === l.collectionResetAt)
   const b = hasBase ? rawBase : normalizeCollection({ collectionResetAt: l.collectionResetAt })
   const owned = Array.from(new Set([...(b.owned || []), ...l.owned, ...r.owned])).sort()
+  // 获得序号按三方取最大：合并后仍能按「谁最后获得」取最近几件
+  const ownedSeq = {}
+  owned.forEach((id) => {
+    ownedSeq[id] = Math.max(
+      clampInt(b.ownedSeq[id], 0, 999999, 0),
+      clampInt(l.ownedSeq[id], 0, 999999, 0),
+      clampInt(r.ownedSeq[id], 0, 999999, 0)
+    )
+  })
   const week = pickLaterDate(b.weekly.week, l.weekly.week, r.weekly.week)
   const candidates = [l, r, b].filter((item) => item.weekly.week === week)
   const newCount = candidates.reduce((max, item) => Math.max(max, item.weekly.newCount), 0)
@@ -302,6 +351,7 @@ export function mergeCollection(base, local, remote) {
   const fragmentsWithRefund = clampInt(fragments + exclusiveMerge.refund, 0, 999999, 0)
   return {
     owned,
+    ownedSeq: disambiguateSeq(ownedSeq, owned),
     fragments: fragmentsWithRefund,
     exclusive,
     weekly: { week, newCount },
@@ -506,9 +556,11 @@ export function protectCollectionSnapshot(cloudCollection, localCollection) {
       if (!item) return
       const cost = exchangeCostOf(item.rarity)
       const progress = Math.min(l.exclusive[id] || 0, cost)
-      const ledger = Math.max(l.refunded[id] || 0, c.refunded[id] || 0)
-      refund += Math.max(0, progress * GENERIC_TO_EXCLUSIVE_RATE - ledger)
-      refunded[id] = Math.min(cost * GENERIC_TO_EXCLUSIVE_RATE, Math.max(ledger, progress * GENERIC_TO_EXCLUSIVE_RATE))
+      // 台账单位是专属片（上限 = 兑换需求），与 mergeCollection / refundExclusiveOnOwned 同口径；
+      // 混用通用片会让已折回的部分算多或算少
+      const ledger = Math.min(cost, Math.max(l.refunded[id] || 0, c.refunded[id] || 0))
+      refund += Math.max(0, progress - ledger) * GENERIC_TO_EXCLUSIVE_RATE
+      refunded[id] = Math.min(cost, Math.max(ledger, progress))
       return
     }
     exclusive[id] = Math.max(exclusive[id] || 0, l.exclusive[id])
@@ -516,12 +568,21 @@ export function protectCollectionSnapshot(cloudCollection, localCollection) {
   Object.keys(l.refunded).forEach((id) => {
     const item = COLLECT_BY_ID[id]
     if (!item) return
-    refunded[id] = Math.min(exchangeCostOf(item.rarity) * GENERIC_TO_EXCLUSIVE_RATE, Math.max(refunded[id] || 0, l.refunded[id]))
+    refunded[id] = Math.min(exchangeCostOf(item.rarity), Math.max(refunded[id] || 0, l.refunded[id]))
   })
   const spentLocal = l.owned.some((id) => !owned.has(id)) || exclusiveTotal(l) > exclusiveTotal(c)
+  // 整层回灌时把同 id 的本地获得序号带回来，否则共享件序号被云端 0 覆盖、最近排序失真
+  const ownedSeq = { ...c.ownedSeq }
+  c.owned.forEach((id) => {
+    ownedSeq[id] = Math.max(
+      clampInt(c.ownedSeq[id], 0, 999999, 0),
+      clampInt(l.ownedSeq[id], 0, 999999, 0)
+    )
+  })
   // 保底计数没有 base 可算差值：本地有消费凭据就按本地（刚清零），否则取较大值保住已有进度
   return {
     ...c,
+    ownedSeq: disambiguateSeq(ownedSeq, c.owned),
     fragments: clampInt((spentLocal ? l.fragments : Math.max(c.fragments, l.fragments)) + refund, 0, 999999, 0),
     exclusive,
     refunded,

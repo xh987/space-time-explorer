@@ -89,7 +89,11 @@ export function applyStoredTheme() {
   // #ifdef H5
   try {
     const raw = window.localStorage.getItem('ste_user_profile')
-    const saved = raw ? JSON.parse(raw) : null
+    let saved = raw ? JSON.parse(raw) : null
+    // 存档是签名包装的 {__signedData, __signature}，必须解包后再取字段
+    if (saved && saved.__signedData !== undefined) {
+      saved = typeof saved.__signedData === 'string' ? JSON.parse(saved.__signedData) : saved.__signedData
+    }
     return applyTheme(saved && saved.themeMode ? saved.themeMode : 'system')
   } catch (e) {
     return applyTheme('system')

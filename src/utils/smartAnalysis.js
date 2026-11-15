@@ -7,6 +7,7 @@ import { chapterNames, unitGroups, getVolumeConfig, getChapterNames, parseLevelI
 import { buildLevelId, buildChapterTag, getChapterNumber } from './levelUtils'
 import { isSubjectVisible } from './subjectVisibility'
 import { getLearnedChapterKeys } from './learnedScope'
+import { getDueReviewItems } from './reviewQueue'
 
 /**
  * 按章节统计答题数据（公共函数）
@@ -162,8 +163,9 @@ function parseQuestionChapter(question) {
   const subjectId = QUESTION_ID_SUBJECTS[match[1]]
   const chapter = parseInt(match[3], 10)
   if (!subjectId || !chapter) return null
-  // 历史题 id 带关卡号（ls-...-第N课-第M关-qXXX），其余学科不带，按第 1 关
-  let level = 1
+  // 历史题 id 带关卡号（ls-...-第N课-第M关-qXXX）；其余学科题号里没有关卡段，
+  // 返回 0 交给调用方用该课学习进度回退，不能在这里填死第 1 关
+  let level = 0
   if (match[1] === 'ls') {
     const levelMatch = id.match(/^ls-\d+[a-z]*-(\d+)-(\d+)-q/)
     if (levelMatch && levelMatch[1] === match[3]) level = parseInt(levelMatch[2], 10)
@@ -205,14 +207,43 @@ function buildRecommendTarget(subjectId, chapter, level, reason) {
   }
 }
 
-// 错题记录：取最近一条可定位、且落在已学范围内的错题
+// 世界史（wh-）/九上九下题号不含关卡段：改用该课已有进度里最高的一关，
+// 不再一律落到第 1 关；完全没有进度时才回退第 1 关
+function progressLevelOf(store, subjectId, chapter) {
+  const progress = (store && store.levelProgress) || {}
+  let best = 0
+  Object.keys(progress).forEach((id) => {
+    const parsed = parseLevelId(id)
+    if (!parsed || parsed.subjectId !== subjectId || parsed.chapter !== chapter) return
+    if (parsed.level > best) best = parsed.level
+  })
+  return best
+}
+
+// 到期错题的题号集合：只有队列里确实排了复习才按「到期」筛，
+// 老档还没播种队列（items 为空）时返回 null，退回整本错题，避免直接判成无错题
+function getDueWrongIds(store) {
+  const queue = store && store.reviewQueue
+  const items = queue && queue.items
+  if (!items || Object.keys(items).length === 0) return null
+  const today = typeof store.getTodayStr === 'function' ? store.getTodayStr() : ''
+  return new Set(getDueReviewItems(queue, today, Infinity).map(item => item.q))
+}
+
+// 错题记录：取最近一条可定位、且落在已学范围内的到期错题
 function getWrongTarget(store, scope) {
   const wrongQuestions = Array.isArray(store.wrongQuestions) ? store.wrongQuestions : []
+  const dueIds = getDueWrongIds(store)
   for (const question of wrongQuestions) {
+    if (dueIds && !dueIds.has(question.id)) continue
     const location = parseQuestionChapter(question)
     if (!location) continue
     if (!scope.keys.has(`${location.subjectId}|${location.chapter}`)) continue
-    const target = buildRecommendTarget(location.subjectId, location.chapter, location.level, 'wrong')
+    // 题号能定位关卡就直接用；不能定位（level=0）时用该课最高进度关，最后才回退第 1 关
+    const level = location.level > 0
+      ? location.level
+      : (progressLevelOf(store, location.subjectId, location.chapter) || 1)
+    const target = buildRecommendTarget(location.subjectId, location.chapter, level, 'wrong')
     if (target) return target
   }
   return null
@@ -230,6 +261,10 @@ function getProgressTarget(store, scope) {
     return timeA - timeB
   })
 
+  const scopeKeys = scope.keys
+  const unlocked = Array.isArray(store.unlockedLevels) ? store.unlockedLevels : []
+  const isDone = (id) => !!(progress[id] && progress[id].completed)
+
   for (const id of ids) {
     const parsed = parseLevelId(id)
     if (!parsed.chapter || !parsed.level) continue
@@ -240,15 +275,42 @@ function getProgressTarget(store, scope) {
       return buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'resume')
     }
 
+    // 同课后续关：跳过已通关的关，别把末关通关的人又推回已通关的 1-2
     let next = null
-    if (parsed.level < 3) {
-      next = buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level + 1, 'next')
-    } else if (scope.keys.has(`${parsed.subjectId}|${parsed.chapter + 1}`)) {
-      // 只有「下一课」也在已学范围内时才跨课，避免把孩子推到没学过的内容
-      next = buildRecommendTarget(parsed.subjectId, parsed.chapter + 1, 1, 'next')
+    for (let lv = parsed.level + 1; lv <= 3; lv++) {
+      const cand = buildRecommendTarget(parsed.subjectId, parsed.chapter, lv, 'next')
+      if (cand && unlocked.includes(cand.levelId) && !isDone(cand.levelId)) {
+        next = cand
+        break
+      }
     }
-    if (next && (store.unlockedLevels || []).includes(next.levelId)) return next
-    return buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'review')
+    if (!next && scopeKeys.has(`${parsed.subjectId}|${parsed.chapter + 1}`)) {
+      // 只有「下一课」也在已学范围内时才跨课，避免把孩子推到没学过的内容
+      const cand = buildRecommendTarget(parsed.subjectId, parsed.chapter + 1, 1, 'next')
+      if (cand && unlocked.includes(cand.levelId) && !isDone(cand.levelId)) next = cand
+    }
+    if (next) return next
+    // 全部已通关：在同学科里取「时间最新，其次课次最高」的一关复习；
+    // 老档时间戳全缺（都是 0）时也不会一律回落到第 1 课第 1 关
+    let reviewTarget = buildRecommendTarget(parsed.subjectId, parsed.chapter, parsed.level, 'review')
+    let bestTime = Math.max(Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+    ids.forEach((otherId) => {
+      const other = parseLevelId(otherId)
+      if (!other.chapter || !other.level || other.subjectId !== parsed.subjectId) return
+      const otherItem = progress[otherId] || {}
+      if (!otherItem.completed) return
+      const time = Math.max(Number(otherItem.lastPlayed) || 0, Number(otherItem.completedAt) || 0)
+      const higher = other.chapter > parsed.chapter ||
+        (other.chapter === parsed.chapter && other.level > parsed.level)
+      if (time > bestTime || (time === bestTime && higher)) {
+        const cand = buildRecommendTarget(other.subjectId, other.chapter, other.level, 'review')
+        if (cand) {
+          reviewTarget = cand
+          bestTime = time
+        }
+      }
+    })
+    return reviewTarget
   }
   return null
 }
@@ -269,34 +331,99 @@ function getLastPlayedSubject(progress) {
   return subjectId
 }
 
+// 最近游玩关卡（含册/课/关）：只取 progress 里时间最新且可定位的一条
+function getLastPlayedLevel(progress) {
+  let latest = -1
+  let found = null
+  Object.keys(progress || {}).forEach((id) => {
+    const parsed = parseLevelId(id)
+    if (!parsed.chapter || !parsed.level) return
+    const item = progress[id] || {}
+    const time = Math.max(Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+    if (time >= latest) {
+      latest = time
+      found = { ...parsed, time }
+    }
+  })
+  return found
+}
+
 /**
  * 最近游玩学科内，按课次/关卡升序找第一个已解锁但未通关的关卡。
+ * 同册优先推进：从最近游玩的那一册开始，先找该册「当前关之后」的未通关关，
+ * 本册没有了才按册顺序换下一册，不再回落到本科第 1 课。
  * 全部通关时返回 null，由调用方给出明确兜底。
  */
 export function findNextIncompleteLevel(store) {
   if (!store) return null
   const progress = store.levelProgress || {}
   const unlocked = Array.isArray(store.unlockedLevels) ? store.unlockedLevels : []
-  const subjectId = getLastPlayedSubject(progress) || 'history'
+  const last = getLastPlayedLevel(progress)
+  const subjectId = (last && last.subjectId) || getLastPlayedSubject(progress) || 'history'
+  const volumes = Object.keys(getVolumeConfig(subjectId) || {})
+  const lastVolume = last ? getVolumeIdByChapter(subjectId, last.chapter) : ''
+  const lastIndex = lastVolume ? volumes.indexOf(lastVolume) : -1
+  // 册优先级：以最近游玩册为起点轮转（本册 0，后续册依次，已过册排最后）
+  const volumeRank = (volume) => {
+    const index = volumes.indexOf(volume)
+    if (index < 0) return volumes.length
+    if (lastIndex < 0) return index
+    return (index - lastIndex + volumes.length) % volumes.length
+  }
+  const isAhead = (parsed, volume) => {
+    if (!last || !lastVolume || volume !== lastVolume) return 0
+    return (parsed.chapter > last.chapter
+      || (parsed.chapter === last.chapter && parsed.level > last.level)) ? 0 : 1
+  }
   const candidates = []
-  unlocked.forEach(id => {
+  unlocked.forEach((id) => {
     const parsed = parseLevelId(id)
     if (!parsed.chapter || !parsed.level) return
     if (parsed.subjectId !== subjectId) return
     const item = progress[id] || {}
     if (item.completed) return
-    candidates.push(parsed)
+    candidates.push({ parsed, volume: getVolumeIdByChapter(subjectId, parsed.chapter) })
   })
-  candidates.sort((a, b) => a.chapter - b.chapter || a.level - b.level)
-  const next = candidates[0]
-  if (!next) return null
-  return buildRecommendTarget(subjectId, next.chapter, next.level, 'next')
+  candidates.sort((a, b) => {
+    const va = volumeRank(a.volume)
+    const vb = volumeRank(b.volume)
+    if (va !== vb) return va - vb
+    const fa = isAhead(a.parsed, a.volume)
+    const fb = isAhead(b.parsed, b.volume)
+    if (fa !== fb) return fa - fb
+    return a.parsed.chapter - b.parsed.chapter || a.parsed.level - b.parsed.level
+  })
+  // 旧存档可能残留已不存在的册/节 id（如 chem-7-1）：跳过无法定位的候选，
+  // 不能让排在最前面的无效 id 把整条兜底链判空、把已解锁的 17-1 挡住
+  for (const next of candidates) {
+    const target = buildRecommendTarget(subjectId, next.parsed.chapter, next.parsed.level, 'next')
+    if (target) return target
+  }
+  return null
 }
 
-// 全部通关兜底：回到该学科第 1 课第 1 关复习，文案显式标注
+// 全部通关兜底：复习最近玩过的那一关，不再一律回第 1 课（末关通关后会被送回已通关的第 1 关）
 function getAllClearTarget(store) {
   const progress = store.levelProgress || {}
   const subjectId = getLastPlayedSubject(progress) || 'history'
+  let latestId = ''
+  let latest = -1
+  Object.keys(progress).forEach((id) => {
+    const parsed = parseLevelId(id)
+    if (!parsed.chapter || !parsed.level) return
+    if (parsed.subjectId !== subjectId) return
+    const item = progress[id] || {}
+    const time = Math.max(Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+    if (time >= latest) {
+      latest = time
+      latestId = id
+    }
+  })
+  if (latestId) {
+    const parsed = parseLevelId(latestId)
+    const recent = buildRecommendTarget(subjectId, parsed.chapter, parsed.level, 'all-clear')
+    if (recent) return { ...recent, desc: `全部通关 · 复习${recent.chapterTag}·第${recent.level}关` }
+  }
   const target = buildRecommendTarget(subjectId, 1, 1, 'all-clear')
   if (!target) return null
   return { ...target, desc: '全部通关 · 复习第 1 课' }
@@ -326,16 +453,20 @@ function getDefaultTarget(store, forceHistoryFirst) {
  */
 export function recommendNextLevel(store) {
   if (!store) return null
+  const scope = { keys: getLearnedChapterKeys(store) }
+  // 优先级：到期错题 -> 下一个未通关 -> 已学范围进度复习 -> 空范围回历史第一课。
+  // 错题放最前：不能在「有错题要补」时被下一个未通关或 all-clear 抢走目标
+  if (scope.keys.size > 0) {
+    const wrong = getWrongTarget(store, scope)
+    if (wrong) return wrong
+  }
   const next = findNextIncompleteLevel(store)
   if (next) return next
-  const allClear = getAllClearTarget(store)
-  if (allClear) return allClear
-  const scope = { keys: getLearnedChapterKeys(store) }
   if (scope.keys.size === 0) {
     // 0 进度：固定回历史七上第 1 课，不遍历 unlockedLevels（默认解锁会指向未学册）
     return getDefaultTarget(store, true)
   }
-  return getWrongTarget(store, scope) || getProgressTarget(store, scope) || getDefaultTarget(store, false)
+  return getProgressTarget(store, scope) || getAllClearTarget(store) || getDefaultTarget(store, false)
 }
 
 /**

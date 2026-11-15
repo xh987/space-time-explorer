@@ -3,7 +3,7 @@
  *
  * 索引由 scripts/build-quiz-assets.mjs 在构建期生成：static/search/kp-index.json
  * 只含题 id 后缀、原子标签、12 字题干摘要；选项/答案/解析留在分册题库里，
- * 点半屏速览时再按册取，9,351 题不进首屏。
+ * 点半屏速览时再按册取，12,639 题不进首屏。
  */
 
 import { parseQuestionLesson } from './masteryHeat'
@@ -244,7 +244,9 @@ export function atlasVolumeOf(prefix) {
 
 /** 图鉴入口带过来的册（upper/lower/grade8a…）→ 该册题号里的一册前缀 */
 export function prefixOfVolume(idx, subject, atlasVolume) {
-  const manifest = MANIFEST_VOLUME[atlasVolume] || atlasVolume
+  const base = MANIFEST_VOLUME[atlasVolume] || atlasVolume
+  // 道法册名是 morality7a/morality7b（其余学科为 grade7a/grade7b），前缀解析不到就整段丢失
+  const manifest = subject === 'morality' ? base.replace(/^grade/, 'morality') : base
   const hit = Object.keys(idx.volumes).find((prefix) =>
     idx.volumes[prefix] === manifest && idx.lessons.some((l) => l.prefix === prefix && l.subject === subject))
   return hit || ''

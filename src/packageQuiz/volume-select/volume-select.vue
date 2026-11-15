@@ -40,7 +40,7 @@
           v-for="volume in volumes"
           :key="volume.id"
           class="volume-card"
-          :class="{ locked: !volume.unlocked, current: volume.isCurrent, empty: volume.availability !== 'ready' }"
+          :class="{ current: volume.isCurrent, empty: volume.availability !== 'ready' }"
           @tap="selectVolume(volume)"
         >
           <!-- 封面（固定 4:5 槽位，未加载时占位防跳动；加载失败重试一次，仍失败保留占位） -->
@@ -57,9 +57,6 @@
               <text v-if="hasCoverError(volume)" class="cover-error-text">封面加载失败</text>
             </view>
             <view class="cover-spine" :style="{ background: subjectColor }"></view>
-            <view v-if="!volume.unlocked" class="volume-lock">
-              <view class="app-icon icon-lock volume-lock-icon"></view>
-            </view>
             <view v-if="volume.isCurrent" class="current-badge">进行中</view>
           </view>
 
@@ -89,7 +86,7 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
-import { onLoad, onPageScroll } from '@dcloudio/uni-app'
+import { onLoad, onPageScroll, onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import {
   loadVolumeChapterCounts,
@@ -332,11 +329,7 @@ const volumes = computed(() => {
       })
     })
 
-    // 判断是否解锁：已开发的册别默认解锁
-    let unlocked = false
-    if (['upper', 'lower', 'grade8a', 'grade8b', 'grade9a', 'grade9b'].includes(vol.id)) {
-      unlocked = true
-    }
+    // 六册均已开发，选册页不再有「未解锁」态（原 locked 判定恒为 false，已清理死分支）
 
     // 是否当前正在进行的册别（有进度但未完成）
     const isCurrent = completedLevels > 0 && completedLevels < totalLevels
@@ -351,7 +344,6 @@ const volumes = computed(() => {
       completedLevels,
       totalStars,
       progressPercent,
-      unlocked,
       isCurrent
     }
   })
@@ -433,13 +425,7 @@ const selectVolume = (volume) => {
     return
   }
 
-  if (!volume.unlocked) {
-    uni.showToast({
-      title: '请先完成前一册的所有关卡',
-      icon: 'none'
-    })
-    return
-  }
+  if (!volume) return
 
   if (sprintMode.value) {
     uni.setStorageSync('ste_sprint_pick', JSON.stringify({
@@ -486,6 +472,11 @@ onMounted(async () => {
 onPageScroll((e) => {
   scrollTop.value = e.scrollTop || 0
   revealVisibleCovers()
+})
+
+// 从「离线册」下载完返回：索引状态还没清就重取一次，避免仍显示「进度未下载」
+onShow(() => {
+  if (indexState.value) loadData()
 })
 </script>
 
@@ -636,20 +627,6 @@ onPageScroll((e) => {
   transform: scale(0.98);
 }
 
-.volume-card.locked {
-  background: $c-gray-100;
-}
-
-.volume-card.locked .volume-name {
-  color: $c-gray-600;
-}
-
-.volume-card.locked .volume-desc,
-.volume-card.locked .progress-text,
-.volume-card.locked .star-count {
-  color: $c-gray-400;
-}
-
 .volume-card.empty {
   background: $c-gray-50;
 }
@@ -710,31 +687,8 @@ onPageScroll((e) => {
   width: 4px;
 }
 
-.volume-card.locked .cover-img {
-  opacity: 0.55;
-  filter: grayscale(1);
-}
-
 .volume-card.empty .cover-img {
   opacity: 0.75;
-}
-
-.volume-lock {
-  position: absolute;
-  top: $sp-8;
-  right: $sp-8;
-  background: $c-surface;
-  border-radius: 50%;
-  width: 22px;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.volume-lock-icon {
-  width: 14px;
-  height: 14px;
-  color: $c-gray-400;
 }
 
 /* 信息与进度 */

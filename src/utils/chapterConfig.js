@@ -64,20 +64,20 @@ export const subjects = {
 
 // ==================== 册别配置 ====================
 
+// 关卡 id 的唯一来源是 levelUtils.buildLevelId（按 isLowerVolume 决定 L 前缀），
+// 这里只描述册的范围与显示名，不再保留 prefix 字段，避免与 buildLevelId 出现两套口径
 export const volumeConfig = {
   upper: {
     id: 'upper',
     name: '七年级上册',
     shortName: '七上',
-    chapterRange: [1, 20],
-    prefix: '' // 关卡ID前缀，上册无前缀保持兼容
+    chapterRange: [1, 20]
   },
   lower: {
     id: 'lower',
     name: '七年级下册',
     shortName: '七下',
-    chapterRange: [21, 40], // 下册第1课映射为21-40
-    prefix: 'L' // 关卡ID前缀，如 L21-1
+    chapterRange: [21, 40]
   },
   grade8a: {
     id: 'grade8a',
@@ -85,8 +85,7 @@ export const volumeConfig = {
     shortName: '八上',
     color: '#E74C3C',
     icon: '🏛️',
-    chapterRange: [41, 60],
-    prefix: ''
+    chapterRange: [41, 60]
   },
   grade8b: {
     id: 'grade8b',
@@ -94,8 +93,7 @@ export const volumeConfig = {
     shortName: '八下',
     color: '#C0392B',
     icon: '📖',
-    chapterRange: [61, 80],
-    prefix: 'L'
+    chapterRange: [61, 80]
   },
   grade9a: {
     id: 'grade9a',
@@ -103,8 +101,7 @@ export const volumeConfig = {
     shortName: '九上',
     color: '#8E44AD',
     icon: '🌍',
-    chapterRange: [81, 101],
-    prefix: ''
+    chapterRange: [81, 101]
   },
   grade9b: {
     id: 'grade9b',
@@ -112,86 +109,77 @@ export const volumeConfig = {
     shortName: '九下',
     color: '#6C3483',
     icon: '🌐',
-    chapterRange: [102, 123],
-    prefix: 'L'
+    chapterRange: [102, 123]
   }
 }
 
-// 道德与法治册别配置
+// 道德与法治册别配置（关卡 id 前缀见 levelUtils.isLowerVolume，本配置不再声明 prefix）
 export const moralityVolumeConfig = {
   upper: {
     id: 'upper',
     name: '七年级上册',
     shortName: '七上',
-    chapterRange: [1, 13],
-    prefix: ''
+    chapterRange: [1, 13]
   },
   lower: {
     id: 'lower',
     name: '七年级下册',
     shortName: '七下',
-    chapterRange: [14, 24],
-    prefix: 'L'
+    chapterRange: [14, 24]
   },
   grade8a: {
     id: 'grade8a',
     name: '八年级上册',
     shortName: '八上',
-    chapterRange: [25, 36],
-    prefix: ''
+    chapterRange: [25, 36]
   },
   grade8b: {
     id: 'grade8b',
     name: '八年级下册',
     shortName: '八下',
-    chapterRange: [37, 50],
-    prefix: 'L'
+    chapterRange: [37, 50]
   },
   grade9a: {
     id: 'grade9a',
     name: '九年级上册',
     shortName: '九上',
-    chapterRange: [51, 58],
-    prefix: ''
+    chapterRange: [51, 58]
   },
   grade9b: {
     id: 'grade9b',
     name: '九年级下册',
     shortName: '九下',
-    chapterRange: [59, 65],
-    prefix: 'L'
+    chapterRange: [59, 65]
   }
 }
 
 // 地理册别配置
+// 实际 id 规则以 levelUtils 为准：第 18-20 课无 L（geo-18-1），
+// 第 21-30 课按「下册」加 L（geo-L21-1），第 61-74 课同样加 L（geo-L61-1）
 export const geographyVolumeConfig = {
   upper: {
     id: 'upper',
     name: '七年级上册',
     shortName: '七上',
-    chapterRange: [1, 17],
-    prefix: ''
+    chapterRange: [1, 17]
   },
   lower: {
     id: 'lower',
     name: '七年级下册',
     shortName: '七下',
-    chapterRange: [18, 30],
-    prefix: 'L'
+    chapterRange: [18, 30]
   },
   grade8a: {
     id: 'grade8a',
     name: '八年级上册',
     shortName: '八上',
-    chapterRange: [41, 55],
-    prefix: ''
+    chapterRange: [41, 55]
   },
   grade8b: {
     id: 'grade8b',
     name: '八年级下册',
     shortName: '八下',
-    chapterRange: [61, 74],
-    prefix: 'L'
+    chapterRange: [61, 74]
   }
 }
 

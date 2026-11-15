@@ -4,7 +4,7 @@
  */
 
 import { defineStore } from 'pinia'
-import { dataManager, transactLayer, STORAGE_KEYS } from '../utils/dataManager'
+import { dataManager, transactLayer, STORAGE_KEYS, isLayerDamaged } from '../utils/dataManager'
 import { getLocalDateKey } from '../utils/dailyQuiz'
 import { normalizeCardReview, normalizeCardNotes, normalizeDailyPlan } from '../utils/layerMerge'
 import { clampNoteText } from '../utils/cardNotes'
@@ -15,8 +15,7 @@ import { getShopItem, isShopItemAvailable } from '../utils/shop'
 import { avatarById, isAvatarId } from '../utils/avatarLibrary'
 import {
   normalizeRepeatCoinDaily,
-  repeatCoinRemainingOn,
-  consumeRepeatCoinBudget
+  repeatCoinRemainingOn
 } from '../utils/repeatCoinCap'
 import {
   pickCompanionFields,
@@ -34,6 +33,7 @@ import {
   unlockKnowledgeCards as unlockKnowledgeCardsState,
   settleCardSetRewards as settleCardSetRewardsState,
   gainCompanionExp as gainCompanionExpState,
+  levelForExp,
   moodAfterAnswer,
   setExpeditionTarget as setExpeditionTargetState,
   exchangeCollectibleWithExclusive as exchangeCollectibleWithExclusiveState,
@@ -65,10 +65,14 @@ export const COIN_BADGES = [
   { id: 'badge_king', icon: '👑', name: '知识王者', desc: '站在知识顶点的徽章', price: 180 }
 ]
 
+// 用户层原文读不出来：本次会话内标记只读，不再拿空档覆盖界面与联动写盘
+let userLayerDamaged = false
+
 export const useUserStore = defineStore('user', {
   state: () => {
     // 尝试从 dataManager 加载
     const saved = dataManager.loadUser()
+    if (isLayerDamaged(STORAGE_KEYS.USER)) userLayerDamaged = true
     return {
       // 用户基础信息
       userId: saved.userId || generateUserId(),
@@ -122,6 +126,9 @@ export const useUserStore = defineStore('user', {
 
   getters: {
     isLoggedIn: (state) => !!state.userId,
+
+    // 用户层存档是否损坏（只读）：界面据此提示，避免把空档当成真实数据
+    isStorageDamaged: () => userLayerDamaged,
 
     // 根据经验值计算等级（递增曲线：每级所需经验递增50）
     currentLevelExpNeeded() {
@@ -198,18 +205,60 @@ export const useUserStore = defineStore('user', {
       return true
     },
 
+    // 典藏商店：事务写穿，两个标签同买同一件只扣一次
     buyShopItem(itemId) {
       const item = getShopItem(itemId)
       if (!item) return { ok: false, reason: 'missing' }
       if (!isShopItemAvailable(item)) return { ok: false, reason: 'not-listed' }
       if (this.hasShopItem(itemId)) return { ok: false, reason: 'owned' }
-      if (this.coins < item.price) return { ok: false, reason: 'poor' }
-      this.coins -= item.price
-      this.ownedShopItems.push(itemId)
-      // 主题买到即生效，其余外观按所属科目/功能自动生效
-      if (item.kind === 'theme') this.activeThemeSkin = itemId
-      this.saveToStorage()
-      return { ok: true }
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => {
+        const owned = Array.isArray(payload.ownedShopItems)
+          ? payload.ownedShopItems.filter((v) => typeof v === 'string')
+          : []
+        const coins = Number(payload.coins) || 0
+        if (owned.includes(itemId)) {
+          return { reason: 'nochange', result: { code: 'owned', coins, ownedShopItems: owned } }
+        }
+        if (coins < item.price) {
+          return { reason: 'nochange', result: { code: 'poor', coins, ownedShopItems: owned } }
+        }
+        const nextOwned = owned.concat(itemId)
+        const next = { ...payload, coins: coins - item.price, ownedShopItems: nextOwned }
+        // 主题买到即生效，其余外观按所属科目/功能自动生效
+        if (item.kind === 'theme') next.activeThemeSkin = itemId
+        return {
+          data: next,
+          result: {
+            code: 'ok',
+            coins: next.coins,
+            ownedShopItems: nextOwned,
+            activeThemeSkin: item.kind === 'theme' ? itemId : payload.activeThemeSkin
+          }
+        }
+      })
+      const r = res.result || {}
+      if (res.ok) {
+        this.coins = Number(r.coins) || 0
+        this.ownedShopItems = Array.isArray(r.ownedShopItems) ? r.ownedShopItems : this.ownedShopItems
+        if (typeof r.activeThemeSkin === 'string') this.activeThemeSkin = r.activeThemeSkin
+        return { ok: true }
+      }
+      // 事务未成功：按落盘内容校正内存，避免界面显示「已拥有」或余额对不上。
+      // 损坏层返回的是空档 data，套回内存会把金币/已购清空，必须跳过
+      if (res.reason === 'damaged') return { ok: false, reason: 'damaged' }
+      this._syncShopState(res.data)
+      if (r.code === 'owned') return { ok: false, reason: 'owned' }
+      if (r.code === 'poor') return { ok: false, reason: 'poor' }
+      return { ok: false, reason: 'conflict' }
+    },
+
+    _syncShopState(data) {
+      if (!data) return
+      this.coins = Number(data.coins) || 0
+      this.ownedShopItems = Array.isArray(data.ownedShopItems)
+        ? data.ownedShopItems.filter((v) => typeof v === 'string')
+        : []
+      if (typeof data.activeThemeSkin === 'string') this.activeThemeSkin = data.activeThemeSkin
     },
 
     setThemeSkin(itemId) {
@@ -248,16 +297,6 @@ export const useUserStore = defineStore('user', {
       return repeatCoinRemainingOn(this.repeatCoinDaily, today, answeredToday)
     },
 
-    // 消耗重复金币额度：返回 { granted, remaining, capped }，跨天自动清零
-    consumeRepeatCoins(amount, today = getLocalDateKey(new Date())) {
-      const res = consumeRepeatCoinBudget(this.repeatCoinDaily, amount, today)
-      if (res.next.date !== this.repeatCoinDaily.date || res.next.used !== this.repeatCoinDaily.used) {
-        this.repeatCoinDaily = res.next
-        this.saveToStorage()
-      }
-      return res
-    },
-
     // 购买徽章：事务写穿，多标签同时买同一款只扣一次；成功立即佩戴
     buyBadge(badgeId) {
       const item = COIN_BADGES.find((b) => b.id === badgeId)
@@ -285,6 +324,8 @@ export const useUserStore = defineStore('user', {
         this.activeBadge = res.result.activeBadge
         return 'ok'
       }
+      // 损坏层空档不回写内存，保持当前已购与余额
+      if (res.reason === 'damaged') return 'damaged'
       this._syncBadgeState(res.data)
       return (res.result && res.result.code) || 'abort'
     },
@@ -377,8 +418,9 @@ export const useUserStore = defineStore('user', {
       return (res.result && res.result.ok === false) ? res.result : { ok: false, reason: 'abort' }
     },
 
-    // 记录答题统计
-    recordAnswer(isCorrect, dateKey) {
+    // 记录答题统计；refillMood 时把答对的心情回补并进同一次整层写入，
+    // 避免冲刺赛每题「recordAnswer 保存 + 心情事务」两次落盘用户层
+    recordAnswer(isCorrect, dateKey, refillMood) {
       this.totalAnswered = toNum(this.totalAnswered) + 1
       if (isCorrect) this.totalCorrect = toNum(this.totalCorrect) + 1
 
@@ -387,6 +429,14 @@ export const useUserStore = defineStore('user', {
       if (this.lastStudyDate !== today) {
         this.studyDays = toNum(this.studyDays) + 1
         this.lastStudyDate = today
+      }
+
+      if (refillMood && isCorrect) {
+        const outfits = this.companionOutfits || {}
+        const next = moodAfterAnswer(this.companionMood.value, true, outfits.wearingCharacter)
+        if (next !== this.companionMood.value) {
+          this.companionMood = { ...this.companionMood, value: next }
+        }
       }
 
       this.saveToStorage()
@@ -413,7 +463,8 @@ export const useUserStore = defineStore('user', {
         if (companionSnapshotEqual(payload, out.data)) return { reason: 'nochange', result: out.result }
         return out
       })
-      if (res && res.data) this.applyCompanionData(res.data)
+      // 损坏层事务会被拒写并返回空 data：不能把这副空档套回内存（金币 0 / Lv1 / 卡片空）
+      if (res && res.data && res.reason !== 'damaged') this.applyCompanionData(res.data)
       return res
     },
 
@@ -635,7 +686,7 @@ export const useUserStore = defineStore('user', {
         }
       })
       if (res.result && res.result.cardNotes) this.cardNotes = res.result.cardNotes
-      else if (res.data) this.cardNotes = normalizeCardNotes(res.data.cardNotes)
+      else if (res.data && res.reason !== 'damaged') this.cardNotes = normalizeCardNotes(res.data.cardNotes)
       return { ok: res.ok, text }
     },
 
@@ -646,7 +697,7 @@ export const useUserStore = defineStore('user', {
         return { data: { ...payload, dailyPlan: next }, result: next }
       })
       if (res.result && 'date' in res.result) this.dailyPlan = res.result
-      else if (res.data) this.dailyPlan = normalizeDailyPlan(res.data.dailyPlan)
+      else if (res.data && res.reason !== 'damaged') this.dailyPlan = normalizeDailyPlan(res.data.dailyPlan)
       return this.dailyPlan
     },
 
@@ -659,7 +710,7 @@ export const useUserStore = defineStore('user', {
         return { data: { ...payload, dailyPlan: next }, result: next }
       })
       if (res.result && 'date' in res.result) this.dailyPlan = res.result
-      else if (res.data) this.dailyPlan = normalizeDailyPlan(res.data.dailyPlan)
+      else if (res.data && res.reason !== 'damaged') this.dailyPlan = normalizeDailyPlan(res.data.dailyPlan)
       return this.dailyPlan
     },
 
@@ -667,6 +718,29 @@ export const useUserStore = defineStore('user', {
     gainCompanionExp(amount) {
       const res = this._companionTx((payload) => gainCompanionExpState(payload, amount, getLocalDateKey()))
       return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    // 结算被判「已发」时的对等回滚：只从当前存档里减去本次实发的伙伴经验。
+    // 用差量而不是恢复旧快照，避免把另一个标签刚写进去的正常进度覆盖掉
+    rollbackCompanionExp(totalGain, dailyGain) {
+      const gain = Math.max(0, Math.round(Number(totalGain) || 0))
+      const daily = Math.max(0, Math.round(Number(dailyGain) || 0))
+      if (!gain) return { ok: true, gain: 0 }
+      const key = getLocalDateKey()
+      const res = this._companionTx((payload) => {
+        const u = normalizeCompanionFields(payload)
+        u.companionExp = Math.max(0, u.companionExp - gain)
+        // 升级不回收，但经验减回去后等级不能高于经验对应的等级
+        u.companionLevel = Math.max(1, Math.min(u.companionLevel, levelForExp(u.companionExp)))
+        if (u.companionExpDaily.date === key && daily > 0) {
+          u.companionExpDaily = {
+            ...u.companionExpDaily,
+            gained: Math.max(0, u.companionExpDaily.gained - daily)
+          }
+        }
+        return { data: u, result: { ok: true, gain } }
+      })
+      return (res && res.result) || { ok: false, gain: 0 }
     },
 
     // 答题回补心情：按角色曲线回补，答错不变。逐题调用，无变化不写盘
@@ -725,6 +799,13 @@ export const useUserStore = defineStore('user', {
     // 从存储加载（用于外部调用刷新）
     // 存储为空时必须回落到默认值，否则换账号后仍会残留上一账号的资料
     loadFromStorage() {
+      // 存档读不出来时不要把空对象套进 store：金币 0 / Lv1 / 卡片空会和磁盘原文不一致，
+      // 还会带动卡片成套、成就等按空档补写。保持当前内存内容，标记只读等恢复或重启。
+      if (isLayerDamaged(STORAGE_KEYS.USER)) {
+        userLayerDamaged = true
+        return
+      }
+      userLayerDamaged = false
       const saved = dataManager.loadUser()
       this.$patch({
         userId: saved.userId || generateUserId(),

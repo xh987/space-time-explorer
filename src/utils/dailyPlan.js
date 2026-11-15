@@ -11,6 +11,7 @@ import { useGameStore } from '@/stores'
 import { useUserStore } from '@/stores/user'
 import { buildCardUnlockState } from './cardUnlock'
 import { getDueReviewCount } from './reviewQueue'
+import { grantDailyStreakCoins } from './dailyStreak'
 
 export const DAILY_PLAN_TASKS = ['review', 'level', 'card']
 
@@ -67,6 +68,8 @@ export function refreshDailyPlan() {
   if (view.all && !view.credited) {
     user.markDailyPlanCredited(today)
     game.checkInToday()
+    // 只做每日计划、不做每日一题的日子也要拿连签里程碑金币；按自然日入账一次
+    grantDailyStreakCoins(game, game.streakDays, today).catch(() => {})
     view.credited = true
   }
   return view

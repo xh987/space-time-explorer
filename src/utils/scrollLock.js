@@ -34,3 +34,13 @@ export function unlockPageScroll() {
   }
   // #endif
 }
+
+/** 页面卸载兜底：弹层还开着就返回时，强制释放锁，避免下个页面 body 仍不能滚 */
+export function resetPageScroll() {
+  // #ifdef H5
+  if (typeof document === 'undefined') return
+  lockCount = 0
+  document.body.style.overflow = savedOverflow
+  document.body.style.paddingRight = savedPaddingRight
+  // #endif
+}

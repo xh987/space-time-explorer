@@ -222,7 +222,8 @@ const options = computed(() => {
 const correctIndex = computed(() => {
   const q = currentQuestion.value
   if (!q) return -1
-  if (q.type === 'judge') return q.answer === true ? 0 : 1
+  // 判断题答案兼容字符串/数字形态，避免题库里 'true'/1 被判成错误
+  if (q.type === 'judge') return (q.answer === true || q.answer === 'true' || q.answer === 1 || q.answer === '正确') ? 0 : 1
   return Number(q.answer)
 })
 const timerPercent = computed(() => Math.max(0, Math.min(100, (remaining.value / SPRINT_SECONDS) * 100)))
@@ -256,12 +257,24 @@ function tick() {
   }
 }
 
-// 切后台/切标签暂停：回来把暂停时长补回 deadline 与题起点，按剩余秒数继续。
-// 与答题页速通口径一致，避免回前台按绝对 deadline 直接判超时、把未作答题写进错题本。
+// 切后台/切标签暂停：记下暂停那一刻的剩余时间，回前台按原剩余时间继续。
+// 不用「暂停时长补回 deadline」的写法：系统时间前跳时补偿会顶到满 10 秒，
+// 反复切后台就能把单题时间续满；按剩余时间恢复则暂停不会多出任何作答时间。
 let pausedAt = 0
+let pausedRemaining = -1
+// 判题反馈窗口（450ms 后自动下一题）也要能暂停，否则下一题在后台开跑、回前台直接判超时记错
+let advanceDueAt = 0
+let pausedAdvance = -1
 function pauseRunTimer() {
-  if (state.value !== 'quiz' || locked || pausedAt) return
+  if (state.value !== 'quiz' || pausedAt) return
   pausedAt = Date.now()
+  if (advanceTimerId) {
+    clearTimeout(advanceTimerId)
+    advanceTimerId = null
+    pausedAdvance = Math.max(0, advanceDueAt - Date.now())
+  } else if (!locked) {
+    pausedRemaining = Math.max(0, deadline - Date.now())
+  }
   if (timerId) {
     clearInterval(timerId)
     timerId = null
@@ -269,14 +282,23 @@ function pauseRunTimer() {
 }
 function resumeRunTimer() {
   if (!pausedAt) return
-  const raw = Date.now() - pausedAt
-  // 补偿加上下界：系统时间前跳时 raw 可能是几天，直接加到 deadline 会让倒计时显示 259200 秒
-  const delta = Math.min(Math.max(0, raw), SPRINT_SECONDS * 1000)
   pausedAt = 0
-  if (state.value !== 'quiz' || locked) return
-  // 后跳补偿也不能超过单题总时长，避免把 deadline 推到很远
-  deadline = Math.min(deadline + delta, Date.now() + SPRINT_SECONDS * 1000)
-  questionStart = Math.min(questionStart + delta, Date.now())
+  if (state.value !== 'quiz' || exiting) return
+  // 判题反馈窗口：只把「下一题」的剩余等待补回来，不推进本题 deadline
+  if (pausedAdvance >= 0) {
+    const wait = pausedAdvance
+    pausedAdvance = -1
+    advanceDueAt = Date.now() + wait
+    advanceTimerId = setTimeout(nextQuestion, wait)
+    return
+  }
+  if (locked || pausedRemaining < 0) return
+  // 只恢复暂停前的剩余秒数：切后台既不判超时，也不会因为暂停把时间变多
+  const left = Math.min(pausedRemaining, SPRINT_SECONDS * 1000)
+  pausedRemaining = -1
+  deadline = Date.now() + left
+  // 题起点同批后移，已用时间口径保持连续（单题统计时长不把后台时间算进去）
+  questionStart = Date.now() - Math.max(0, SPRINT_SECONDS * 1000 - left)
   if (!timerId) timerId = setInterval(tick, 100)
   tick()
 }
@@ -312,7 +334,8 @@ function submit(answerIndex) {
   const isCorrect = answerIndex !== null && answerIndex === correctIndex.value
   selectedIndex.value = answerIndex === null ? -2 : answerIndex
   feedback.value = isCorrect ? 'correct' : 'wrong'
-  // 冲刺赛只留错题本与累计答题/学习日：不写复习队列，也不写答题历史
+  // 冲刺赛只留错题本与累计答题/学习日：不写复习队列，也不写答题历史；
+  // 答对回补心情已并进 recordAnswer 的同一次保存，这里不再单独写用户层
   store.recordSprintAnswer(isCorrect, q)
   const beforeCombo = combo.value
   if (isCorrect) {
@@ -324,6 +347,8 @@ function submit(answerIndex) {
   }
   playAnswer(isCorrect, isCorrect ? combo.value : beforeCombo)
 
+  // 记下这 450ms 窗口的到期时刻：期间切后台要能暂停并原样续上，不能回前台直接判超时
+  advanceDueAt = Date.now() + 450
   advanceTimerId = setTimeout(nextQuestion, 450)
 }
 
@@ -614,7 +639,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: $spr-8;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .sprint-timer.urgent { color: $c-error-text; }
 .sprint-timer-icon { width: 28rpx; height: 28rpx; }
@@ -628,7 +653,7 @@ onUnmounted(() => {
   font-size: $fsr-24;
   color: $c-gray-500;
 }
-.sprint-combo.active .sprint-combo-text { color: $c-brand; font-weight: bold; }
+.sprint-combo.active .sprint-combo-text { color: $c-brand-ink; font-weight: bold; }
 
 .sprint-timer-bar {
   margin-top: 10rpx;
@@ -673,7 +698,7 @@ onUnmounted(() => {
   padding: $spr-24 $spr-16;
   margin-bottom: $spr-16;
 }
-.sprint-option.selected { border-color: $c-brand; }
+.sprint-option.selected { border-color: $c-brand-ink; }
 .sprint-option.correct { border-color: $c-success; background: $c-success-bg; }
 .sprint-option.wrong { border-color: $c-error; background: $c-error-bg; }
 
@@ -750,12 +775,12 @@ onUnmounted(() => {
   margin-left: $spr-8;
   font-size: $fsr-28;
   font-weight: bold;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .sprint-volume-switch {
   margin-left: $spr-16;
   font-size: $fsr-24;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .sprint-volume-best {
   margin-top: $spr-16;
@@ -801,7 +826,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
 }
-.sprint-result-value { font-size: $fsr-40; font-weight: bold; color: $c-brand; }
+.sprint-result-value { font-size: $fsr-40; font-weight: bold; color: $c-brand-ink; }
 .sprint-result-label { margin-top: $spr-8; font-size: $fsr-24; color: $c-gray-500; }
 
 .sprint-coin-row {
@@ -815,12 +840,12 @@ onUnmounted(() => {
   padding: 18rpx 0;
 }
 .sprint-coin-icon { font-size: $fsr-28; margin-right: $spr-8; }
-.sprint-coin-label { font-size: $fsr-24; color: $c-brand; }
+.sprint-coin-label { font-size: $fsr-24; color: $c-brand-ink; }
 .sprint-coin-value {
   margin-left: $spr-8;
   font-size: $fsr-40;
   font-weight: bold;
-  color: $c-brand;
+  color: $c-brand-ink;
 }
 .sprint-coin-hint {
   display: block;
@@ -865,7 +890,7 @@ onUnmounted(() => {
   border: 2rpx solid $c-brand;
 }
 .sprint-btn-text { font-size: $fsr-28; color: $c-white; font-weight: bold; }
-.sprint-btn-text.ghost { color: $c-brand; }
+.sprint-btn-text.ghost { color: $c-brand-ink; }
 
 </style>
 

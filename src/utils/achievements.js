@@ -495,12 +495,13 @@ export function checkAchievements(currentAchievements = [], stats = {}) {
   // 兼容 game.vue 直接写入 achievements 的路径：每次判定都扫描一次未结算 id
   const gameStore = resolveGameStore()
   if (gameStore) {
-    // 老存档首次进入：只把旧列表里已有的成就补标进账本，不补发奖励；
-    // 本次新达成的成就交给下面的 grantAchievementRewards 正常发放
+    // 老存档首次进入：本次已达成的新增成就全部补标进账本，不补发奖励；
+    // 版本升级不为历史进度一次性兑现，之后新达成的成就仍由下面的 grantAchievementRewards 正常发放
     if (Number(gameStore.achievementRewardVersion) < 2) {
       const paid = new Set([
         ...(Array.isArray(gameStore.achievementRewardPaid) ? gameStore.achievementRewardPaid : []),
-        ...(Array.isArray(gameStore.achievements) ? gameStore.achievements : [])
+        ...(Array.isArray(gameStore.achievements) ? gameStore.achievements : []),
+        ...newlyUnlocked.map(item => item.id)
       ])
       gameStore.achievementRewardPaid = Array.from(paid)
       gameStore.achievementRewardVersion = 2

@@ -18,7 +18,7 @@
     </view>
     <text class="cf-name">{{ card.name }}</text>
     <text v-if="detail.era" class="cf-era">{{ detail.era }}</text>
-    <text v-if="noteCount" class="cf-note-count">📝 本课 {{ noteCount }} 条笔记</text>
+    <text v-if="noteCount" class="cf-note-count">📝 本{{ unitWord }} {{ noteCount }} 条笔记</text>
 
     <!-- 默认层：核心考点 -->
     <view class="cf-block" data-block="p1" :class="{ 'cf-focus': focusBlock === 'p1' }">
@@ -31,7 +31,7 @@
         <text v-if="core.detail" class="cf-core-detail">{{ core.detail }}</text>
       </template>
       <view v-else class="cf-empty">
-        <text class="cf-empty-title">本课考点整理中</text>
+        <text class="cf-empty-title">本{{ unitWord }}考点整理中</text>
         <text class="cf-empty-text">卡面文字由内容数据补齐，先看下面的易错点。</text>
       </view>
     </view>
@@ -270,7 +270,7 @@
 
       <!-- 错题明细 -->
       <view v-if="content.pitfalls.length" class="cf-block">
-        <view class="cf-lab red">本课错题</view>
+        <view class="cf-lab red">本{{ unitWord }}错题</view>
         <view class="cf-wrong">
           <view
             v-for="q in content.pitfalls"
@@ -366,6 +366,11 @@ const props = defineProps({
 const emit = defineEmits(['note'])
 
 const noteCount = computed(() => countCardNotes(props.notes))
+// 生物/化学的课次单位是「节」，卡面文字跟随学科，避免与页面的「节」混用
+const unitWord = computed(() => {
+  const subject = props.card && props.card.subject
+  return subject === 'biology' || subject === 'chemistry' ? '节' : '课'
+})
 function hasNote(blockId) {
   const note = props.notes && props.notes[blockId]
   return !!(note && note.text)

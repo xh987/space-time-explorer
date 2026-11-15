@@ -153,9 +153,21 @@ for (const item of bookMap) {
   rows.push([item.subject, item.volume, raw.length, buf.length, gz.length, br.length, hash])
 }
 
+// 清单版本：由各册内容哈希派生（FNV-1a 32），改一册即换版本；
+// quizAssetLoader 对历史静态清单用同一算法回退，保证版本比对与「题库版本」不空
+function versionOfBooks(map) {
+  const text = Object.keys(map).sort().map((id) => `${id}:${map[id] && map[id].h}`).join('|')
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return 'v' + h.toString(16).padStart(8, '0')
+}
+
 writeFileSync(
   join(OUT_DIR, 'manifest.json'),
-  JSON.stringify({ generatedAt: new Date().toISOString(), books }, null, 2),
+  JSON.stringify({ version: versionOfBooks(books), generatedAt: new Date().toISOString(), books }, null, 2),
   'utf8'
 )
 

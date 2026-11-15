@@ -73,7 +73,9 @@ export function getSettlementPolicy(mode, info, levelId, expRate = REPLAY_EXP_RA
   if (mode === 'daily' || mode === 'random') return { ...FULL_POLICY }
 
   if (mode === 'challenge') {
-    const isReplay = !(info && info.starImproved)
+    // 首通或升星按政策首通倍率，只有真正的重打才 20%；
+    // 此前只判 starImproved，挑战关首通会被当成重打按 20% 发
+    const isReplay = !(info && (info.firstClear || info.starImproved))
     return {
       ...getAnswerRecordPolicy(isReplay),
       // 挑战不写答题历史，也不累计总答题数/正确率
@@ -146,8 +148,9 @@ export function resolveLevelCoinRate(info, mode, levelId) {
 // 结算页待打开标记：答题页跳转前落盘，结果页成功挂载后清除。
 // 进程在跳转途中被杀时，下次进首页按同一 url 回到结算页补发，避免首通/升星奖励丢失。
 export const PENDING_RESULT_KEY = 'ste_pending_result_v1'
-// 只补最近 30 分钟内的结算，避免隔天启动被一个旧结算页打断
-const PENDING_RESULT_TTL_MS = 30 * 60 * 1000
+// 只补最近 7 天内的结算：与发奖账本同 TTL，避免隔周启动被一个旧结算页打断；
+// 原来 30 分钟就会丢，杀进程晚一点打开就永久不发，这里放宽到账本同寿命。
+const PENDING_RESULT_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 export function savePendingResult(url) {
   if (!url) return false
@@ -189,7 +192,8 @@ export function clearPendingResult() {
 // 结果页发奖顺序：写 outbox → 记账 → 入账 → 清 outbox。
 // 进程在任意一步被杀：启动时 outbox 还在就补记账再补发，不会出现「账本已记、奖励没发」。
 export const GRANT_OUTBOX_KEY = 'ste_grant_outbox_v1'
-const GRANT_OUTBOX_TTL_MS = 60 * 60 * 1000
+// 与发奖账本同 TTL：记录里是确切金额，过期只是防止隔周补一笔旧账，不再 1 小时就丢
+const GRANT_OUTBOX_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 export function writeGrantOutbox(payload) {
   const exp = Math.max(0, Math.round(Number(payload && payload.exp) || 0))

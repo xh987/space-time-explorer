@@ -23,11 +23,11 @@
     <view class="actions">
       <view class="action-btn primary" :class="{ disabled: counts.due === 0 }" @tap="startReview('due')">
         <text class="action-title">开始复习</text>
-        <text class="action-desc">{{ counts.due > 0 ? '到期 ' + counts.due + ' 题 · 同类变式' : '今日没有到期题' }}</text>
+        <text class="action-desc">{{ counts.due > 0 ? '最多 ' + Math.min(counts.due * 2, REVIEW_SESSION_LIMIT) + ' 题 · 原题+变式' : '今日没有到期题' }}</text>
       </view>
-      <view class="action-btn" :class="{ disabled: counts.stubborn === 0 }" @tap="startReview('stubborn')">
+      <view class="action-btn" :class="{ disabled: stubbornAvailable === 0 }" @tap="startReview('stubborn')">
         <text class="action-title">顽固强化</text>
-        <text class="action-desc">{{ counts.stubborn > 0 ? counts.stubborn + ' 题 · 错 3 次以上' : '暂无顽固错题' }}</text>
+        <text class="action-desc">{{ stubbornDesc }}</text>
       </view>
     </view>
 
@@ -46,8 +46,8 @@
     </view>
     <view v-else-if="visible.length === 0" class="empty">
       <text class="empty-emoji">📭</text>
-      <text class="empty-title">这里还没有错题</text>
-      <text class="empty-desc">答错的题会自动进来；答对原题和同类变式后移出</text>
+      <text class="empty-title">{{ filter === 'due' ? '今日没有到期错题' : (filter === 'stubborn' ? '暂无顽固错题' : (filter === 'mastered' ? '还没有已掌握的错题' : '这里还没有错题')) }}</text>
+      <text class="empty-desc">{{ filter === 'all' ? '答错的题会自动进来；答对原题和同类变式后移出' : (filter === 'mastered' ? '原题和同类变式都答对后会移到这里' : '切到「全部」可以看到本册所有错题') }}</text>
     </view>
     <view v-else class="list">
       <view v-for="item in visible" :key="item.key" class="row">
@@ -81,9 +81,12 @@ import {
   getWrongBookEntries,
   countWrongBook,
   getQuestionSubjectId,
-  getQuestionVolumeId
+  getQuestionVolumeId,
+  getStubbornReviewItems,
+  REVIEW_SESSION_LIMIT
 } from '../../utils/reviewQueue'
 import { getQuestionLesson, getQuestionPoint } from '../../utils/reviewVariant'
+import { difficultyNames } from '../../utils/questionConfig'
 
 const store = useGameStore()
 
@@ -96,7 +99,6 @@ const SUBJECT_NAMES = {
 }
 
 const TYPE_NAMES = { choice: '选择', judge: '判断', fill: '填空' }
-const DIFFICULTY_NAMES = { 1: '基础', 2: '进阶', 3: '挑战' }
 const GRADE_NAMES = { 7: '七', 8: '八', 9: '九' }
 
 const tabs = [
@@ -109,6 +111,13 @@ const tabs = [
 const filter = ref('all')
 const loading = ref(true)
 const counts = ref({ mastered: 0, due: 0, stubborn: 0, total: 0 })
+// 顽固池当日可出题数：已扣掉单题每日 2 次的限制，入口题量按它算
+const stubbornAvailable = ref(0)
+const stubbornDesc = computed(() => {
+  if (counts.value.stubborn === 0) return '暂无顽固错题'
+  if (stubbornAvailable.value === 0) return '今日顽固题已达上限，明天再来'
+  return '最多 ' + Math.min(stubbornAvailable.value * 2, REVIEW_SESSION_LIMIT) + ' 题 · 错 3 次以上'
+})
 const items = ref([])
 
 const today = store.getTodayStr()
@@ -153,6 +162,28 @@ const buildItems = (rawList) => {
           if (q && q.id) byId.set(q.id, q)
         })
       })
+      // 题库正文改过而错题快照还是旧文：按 id 用题库校正快照，避免「列表新正文、快照旧正文」
+      const snapKey = (q) => JSON.stringify([q && q.content, q && q.options, q && q.answer, q && q.explanation])
+      let snapshotChanged = false
+      const nextSnapshots = (store.wrongQuestions || []).map((q) => {
+        const fresh = q && byId.get(q.id)
+        if (!fresh || snapKey(fresh) === snapKey(q)) return q
+        snapshotChanged = true
+        return {
+          ...q,
+          type: fresh.type,
+          content: fresh.content,
+          options: fresh.options,
+          answer: fresh.answer,
+          explanation: fresh.explanation,
+          tags: fresh.tags,
+          difficulty: fresh.difficulty
+        }
+      })
+      if (snapshotChanged) {
+        store.wrongQuestions = nextSnapshots
+        store.saveToStorage()
+      }
       return rawList.map((raw) => {
         const question = byId.get(raw.q) || null
         const subjectId = raw.s || getQuestionSubjectId(raw.q)
@@ -165,7 +196,7 @@ const buildItems = (rawList) => {
           lessonName: question ? (getQuestionLesson(question) || '未分课') : '未分课',
           pointName: question ? getQuestionPoint(question) : '',
           typeName: question ? (TYPE_NAMES[question.type] || question.type) : '题目',
-          difficultyName: question ? (DIFFICULTY_NAMES[question.difficulty] || '') : '',
+          difficultyName: question ? (difficultyNames[question.difficulty] || '未标注') : '',
           content: question ? question.content : '',
           o: !!raw.o,
           vr: !!raw.vr,
@@ -182,6 +213,7 @@ const refresh = () => {
   loading.value = true
   const rawList = getWrongBookEntries(store.reviewQueue, today)
   counts.value = countWrongBook(store.reviewQueue, today)
+  stubbornAvailable.value = getStubbornReviewItems(store.reviewQueue, today, Infinity).length
   buildItems(rawList)
     .then((list) => {
       items.value = list
@@ -215,7 +247,7 @@ onShow(refresh)
 
 const startReview = (pool) => {
   if (pool === 'due' && counts.value.due === 0) return
-  if (pool === 'stubborn' && counts.value.stubborn === 0) return
+  if (pool === 'stubborn' && stubbornAvailable.value === 0) return
   const url = pool === 'stubborn'
     ? '/packageQuiz/game/game?mode=review&pool=stubborn'
     : '/packageQuiz/game/game?mode=review&pool=wrong'
@@ -247,9 +279,9 @@ const goBack = () => {
 }
 .count-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .count-num { font-size: 24px; font-weight: bold; color: var(--c-ink); }
-.count-num.due { color: var(--c-brand); }
+.count-num.due { color: var(--c-brand-ink); }
 .count-num.stubborn { color: var(--c-error-text); }
-.count-label { margin-top: 2px; font-size: 11px; color: var(--c-ink-3); }
+.count-label { margin-top: 2px; font-size: 12px; color: var(--c-ink-3); }
 .actions { display: flex; gap: 10px; margin-bottom: 14px; }
 .action-btn {
   flex: 1;
@@ -258,17 +290,20 @@ const goBack = () => {
   background: var(--c-surface);
   border: 1px solid var(--c-line);
 }
-.action-btn.primary { background: var(--c-brand); border-color: var(--c-brand); }
+.action-btn.primary { background: var(--c-brand); border-color: var(--c-brand-ink); }
 .action-btn.disabled { opacity: 0.45; }
 .action-title { display: block; font-size: 14px; font-weight: bold; color: var(--c-ink); }
 /* 品牌底上的白字是跨主题固定前景，不随明暗切换 */
 .action-btn.primary .action-title { color: #fff; }
-.action-desc { display: block; margin-top: 3px; font-size: 11px; color: var(--c-ink-3); }
+.action-desc { display: block; margin-top: 3px; font-size: 12px; color: var(--c-ink-3); }
 .action-btn.primary .action-desc { color: rgba(255, 255, 255, 0.82); }
 .filters { display: flex; gap: 8px; margin-bottom: 10px; }
 .filter {
-  padding: 5px 12px;
-  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
   font-size: 12px;
   color: var(--c-ink-2);
   background: var(--c-surface);
@@ -283,15 +318,15 @@ const goBack = () => {
 .row-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .row-book { font-size: 12px; font-weight: bold; color: var(--c-ink-2); }
 .row-type {
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 6px;
   border-radius: 8px;
   background: var(--c-surface-3);
   color: var(--c-ink-2);
 }
-.row-stubborn { font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--c-error-bg); color: var(--c-error-text); }
-.row-mastered { font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--c-success-bg); color: var(--c-success-text); }
-.row-lesson { display: block; margin-top: 6px; font-size: 11px; color: var(--c-ink-3); }
+.row-stubborn { font-size: 12px; padding: 1px 6px; border-radius: 8px; background: var(--c-error-bg); color: var(--c-error-text); }
+.row-mastered { font-size: 12px; padding: 1px 6px; border-radius: 8px; background: var(--c-success-bg); color: var(--c-success-text); }
+.row-lesson { display: block; margin-top: 6px; font-size: 12px; color: var(--c-ink-3); }
 .row-stem {
   display: block;
   margin-top: 6px;
@@ -307,12 +342,12 @@ const goBack = () => {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--c-line);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--c-ink-3);
 }
 .row-wrong { color: var(--c-error-text); }
 .row-progress { color: var(--c-success-text); }
-.row-next { margin-left: auto; color: var(--c-brand); }
+.row-next { margin-left: auto; color: var(--c-brand-ink); }
 .back {
   margin-top: 20px;
   height: 42px;

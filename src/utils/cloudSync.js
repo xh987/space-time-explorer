@@ -37,6 +37,9 @@ import {
   setLayerDirtyHook,
   setLayerBaselineHook,
   isLayerDamaged,
+  probeLayerDamaged,
+  markStoreReload,
+  isAutoSaveMuted,
   STORAGE_KEYS
 } from './dataManager'
 import { DATA_EPOCH, isStaleEpoch } from './dataEpoch'
@@ -71,6 +74,8 @@ import { protectCollectionSnapshot, collectionResetAtOf } from './collectibles'
 import { getLocalDateKey } from './dailyQuiz'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
+// 待推送队列按标签各存一键：两个标签共用 ste_cloud_sync 时，后写的会把对方刚记的层覆盖掉
+const PENDING_PREFIX = 'ste_cloud_sync_pending_'
 const BIND_KEY = 'ste_sync_bind_account'
 const OWNER_KEY = 'ste_local_owner'
 const LAST_ACCOUNT_KEY = 'ste_local_last_account'
@@ -130,6 +135,7 @@ const DEVICE_SCOPED_KEYS = [
 
 // ==================== 模块状态 ====================
 
+const TAB_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 let syncState = loadSyncState()
 let initialized = false
 let applyingRemote = false   // 云端数据落地时抑制回推
@@ -143,7 +149,6 @@ const listeners = new Set()
 
 // 本标签页最近一次写入/看到的层内容，用于识别「存储已被其他标签改写」
 const tabWritten = {}
-const TAB_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 let channel = null
 
 function ensureCloud() {
@@ -155,14 +160,86 @@ function ensureCloud() {
   return true
 }
 
+function isLayerName(value) {
+  return LAYERS.some((entry) => entry.layer === value)
+}
+
+function listPendingKeys() {
+  try {
+    if (typeof uni !== 'undefined' && typeof uni.getStorageInfoSync === 'function') {
+      const info = uni.getStorageInfoSync()
+      if (info && Array.isArray(info.keys)) {
+        return info.keys.filter((k) => typeof k === 'string' && k.indexOf(PENDING_PREFIX) === 0)
+      }
+    }
+  } catch (e) { /* 枚举失败时退化为只看本标签 */ }
+  const keys = []
+  try {
+    if (typeof localStorage !== 'undefined' && localStorage) {
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i)
+        if (k && k.indexOf(PENDING_PREFIX) === 0) keys.push(k)
+      }
+    }
+  } catch (e) { /* 忽略 */ }
+  return keys
+}
+
+function readPendingKey(key) {
+  try {
+    const raw = storage.getItem(key)
+    if (!raw) return []
+    const arr = JSON.parse(raw)
+    if (!Array.isArray(arr)) return []
+    return arr.filter(isLayerName)
+  } catch (e) {
+    return []
+  }
+}
+
+// 所有标签的待推送层取并集：任一标签成功推送后会把该层从所有标签键里清掉
+function readAllPending() {
+  const set = new Set()
+  listPendingKeys().forEach((key) => {
+    readPendingKey(key).forEach((layer) => set.add(layer))
+  })
+  return set
+}
+
+function writeOwnPending(layers) {
+  const key = PENDING_PREFIX + TAB_ID
+  if (!layers || !layers.length) {
+    storage.removeItem(key)
+    return
+  }
+  storage.setItem(key, JSON.stringify(layers.slice()))
+}
+
+function clearTabPending(layer) {
+  listPendingKeys().forEach((key) => {
+    const list = readPendingKey(key)
+    if (!list.includes(layer)) return
+    const next = list.filter((l) => l !== layer)
+    if (!next.length) storage.removeItem(key)
+    else storage.setItem(key, JSON.stringify(next))
+  })
+}
+
+function clearAllTabPending() {
+  listPendingKeys().forEach((key) => storage.removeItem(key))
+}
+
 function loadSyncState() {
+  const pending = readAllPending()
   try {
     const raw = storage.getItem(SYNC_STATE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
+      // 旧版把 pending 存在共享键里：升级时并进来，避免丢标记
+      if (Array.isArray(parsed.pending)) parsed.pending.filter(isLayerName).forEach((l) => pending.add(l))
       return {
         lastSyncAt: parsed.lastSyncAt || {},
-        pending: Array.isArray(parsed.pending) ? parsed.pending : [],
+        pending: Array.from(pending),
         attempts: parsed.attempts && typeof parsed.attempts === 'object' ? parsed.attempts : {},
         stats: parsed.stats && typeof parsed.stats === 'object'
           ? {
@@ -175,11 +252,14 @@ function loadSyncState() {
   } catch (e) {
     console.warn('[CloudSync] 同步状态读取失败', e)
   }
-  return { lastSyncAt: {}, pending: [], attempts: {}, stats: { pushCycles: 0, lastPushAt: 0 } }
+  return { lastSyncAt: {}, pending: Array.from(pending), attempts: {}, stats: { pushCycles: 0, lastPushAt: 0 } }
 }
 
 function persistSyncState() {
-  storage.setItem(SYNC_STATE_KEY, JSON.stringify(syncState))
+  // 共享键只留同步时间/重试/统计，pending 写本标签自己的键，避免两个标签互相覆盖
+  const { pending, ...shared } = syncState
+  storage.setItem(SYNC_STATE_KEY, JSON.stringify(shared))
+  writeOwnPending(pending)
 }
 
 export function onSyncStateChange(fn) {
@@ -206,6 +286,8 @@ export function getSyncState() {
     attempts: { ...syncState.attempts },
     stats: { ...syncState.stats },
     revs,
+    // 损坏层：原文无法解析，同步时必须只读跳过，否则会被当成空档参与合并
+    damagedLayers: LAYERS.filter(({ key }) => probeLayerDamaged(key)).map(({ layer }) => layer),
     lastError
   }
 }
@@ -478,7 +560,7 @@ export function getBackupInfo() {
 /** 存档损坏检测：四层中任意一层存在但无法解析 */
 export function hasDamagedStorage() {
   return LAYERS.some(({ key }) => {
-    if (isLayerDamaged(key)) return true
+    if (probeLayerDamaged(key)) return true
     const raw = storage.getItem(key)
     if (!raw) return false
     try {
@@ -502,20 +584,24 @@ export function restoreFromBackup() {
   if (!info.restorable) return { success: false, error: '备份属于其他账号，已禁止跨账号恢复' }
 
   const safety = []
+  const safetyFailed = []
   LAYERS.forEach((entry) => {
     const current = composeLocalPayload(entry)
     if (!current.data || !Object.keys(current.data).length) return
-    try {
-      storage.setItem(`${RESTORE_SAFETY_PREFIX}${entry.key}`, JSON.stringify({
-        at: Date.now(),
-        owner: layerOwner(entry.key),
-        payload: current.data
-      }))
-      safety.push(entry.layer)
-    } catch (e) {
-      console.warn('[CloudSync] 恢复前回退点写入失败', entry.layer, e)
+    // storage.setItem 吞异常且无返回值：写入后必须回读确认，
+    // 否则回退点没写成功也照样逐层覆盖，恢复后就回不到恢复前了
+    const record = {
+      at: Date.now(),
+      owner: layerOwner(entry.key),
+      payload: current.data
     }
+    if (writeVerified(`${RESTORE_SAFETY_PREFIX}${entry.key}`, record)) safety.push(entry.layer)
+    else safetyFailed.push(entry.layer)
   })
+  if (safetyFailed.length) {
+    console.warn('[CloudSync] 恢复前回退点写入失败，已中止恢复', safetyFailed)
+    return { success: false, error: '恢复前回退点写入失败，已中止恢复，本机存档保持不变' }
+  }
 
   const restored = []
   LAYERS.forEach((entry) => {
@@ -531,6 +617,7 @@ export function restoreFromBackup() {
   if (!restored.length) return { success: false, error: '备份内容无法解析，未做任何修改' }
 
   syncState.pending = syncState.pending.filter((l) => !restored.includes(l))
+  restored.forEach((l) => clearTabPending(l))
   persistSyncState()
   reloadLocalStores()
   emitStateChange()
@@ -589,8 +676,9 @@ function layerOwner(key) {
 function recordStorageOwner(key) {
   const s = getSession()
   const owners = readOwnerMap()
-  // 匿名写入沿用数据来源（登出后仍属于上一个账号），没有来源才记为匿名
-  owners[key] = s ? s.account : (owners[key] || defaultOwner())
+  // 登出后的匿名写入必须记为匿名：若沿用上一个账号，
+  // 换号时会把这批匿名进度当成上一账号的层归档移走，形成跨账号串数据
+  owners[key] = s ? s.account : OWNER_ANONYMOUS
   writeOwnerMap(owners)
 }
 
@@ -598,18 +686,40 @@ function recordLayerOwner(key) {
   recordStorageOwner(key)
 }
 
-function archiveLiveLayer(owner, key) {
-  const raw = storage.getItem(key)
-  if (raw === null || raw === undefined) return false
+// 写后回读校验：storage 的写入异常会被吞掉，必须确认内容真的落盘
+function writeVerified(key, value) {
   try {
-    storage.setItem(archivedLayerKey(owner, key), raw)
-    return true
+    storage.setItem(key, JSON.stringify(value))
+    const back = storage.getItem(key)
+    if (back === null || back === undefined) return false
+    return JSON.stringify(JSON.parse(back)) === JSON.stringify(value)
   } catch (e) {
     return false
   }
 }
 
+// 归档当前层：storage.setItem 会吞掉写入异常且无返回值，必须回读确认真的写进去了。
+// 返回 false 时调用方绝不能删活动键，否则这一层就没副本了。
+function archiveLiveLayer(owner, key) {
+  const raw = storage.getItem(key)
+  if (raw === null || raw === undefined) return false
+  const targetKey = archivedLayerKey(owner, key)
+  try {
+    storage.setItem(targetKey, raw)
+  } catch (e) {
+    return false
+  }
+  const written = storage.getItem(targetKey)
+  if (written === null || written === undefined) return false
+  try {
+    return JSON.stringify(JSON.parse(written)) === JSON.stringify(JSON.parse(raw))
+  } catch (e) {
+    return written === raw
+  }
+}
+
 // 登录后把本地层切到目标账号：异账号层/扩展字段归档并移出活动键，本账号旧存档回填。
+// 归档全部成功后才开始删活动键；任一环归档失败就整体中止，原层保持不动。
 function switchLocalOwner(account, mergeLayers) {
   const owners = readOwnerMap()
   const archivedOwnerByLayer = {}
@@ -620,14 +730,34 @@ function switchLocalOwner(account, mergeLayers) {
     ...DEVICE_SCOPED_KEYS.map((key) => ({ key, layer: 'device' }))
   ]
 
-  allKeys.forEach(({ key, layer }) => {
+  // 第一阶段：只归档，不删任何活动键
+  const toMove = []
+  const movedOwners = {}
+  for (const { key, layer } of allKeys) {
     const owner = owners[key] || defaultOwner()
-    if (owner === account) return
-    if (storage.getItem(key) === null) return
-    archiveLiveLayer(owner, key)
+    if (owner === account) continue
+    if (storage.getItem(key) === null) continue
+    if (!archiveLiveLayer(owner, key)) return { ok: false, ownLayers: [] }
     archivedOwnerByLayer[layer] = owner
+    movedOwners[key] = owner
+    toMove.push(key)
+  }
+  // 第二阶段：归档确认完成后再移出活动键。
+  // 删完必须回读：删不掉的旧账号层若留在活动位，下面会被记成新账号归属，造成串数据。
+  // 部分删除失败时，把已删的键从归档副本写回，避免登录中止后活动位出现空档。
+  let removeFailed = false
+  toMove.forEach((key) => {
     storage.removeItem(key)
+    if (storage.getItem(key) !== null) removeFailed = true
   })
+  if (removeFailed) {
+    toMove.forEach((key) => {
+      if (storage.getItem(key) !== null) return
+      const snapshot = storage.getItem(archivedLayerKey(movedOwners[key], key))
+      if (snapshot !== null) storage.setItem(key, snapshot)
+    })
+    return { ok: false, ownLayers: [] }
+  }
 
   allKeys.forEach(({ key, layer }) => {
     if (mergeLayers && mergeLayers.has(layer)) {
@@ -661,7 +791,7 @@ function switchLocalOwner(account, mergeLayers) {
     if (storage.getItem(key) !== null) ownLayers.push(layer)
   })
   writeOwnerMap(next)
-  return ownLayers
+  return { ok: true, ownLayers }
 }
 
 function scanLocalLayers(account) {
@@ -809,6 +939,9 @@ function askMergeLocalProgress() {
 
 // 本地层切换后同步刷新内存中的 store，否则页面仍显示上一账号的进度
 function reloadLocalStores() {
+  // 先闭麦再回灌：loadFromStorage 会触发 store 订阅，若不闭麦本标签会立刻整层写回并广播，
+  // 和对端形成「保存-广播-重载」无限回环；同时开回灌窗口，闭麦期内的用户改动仍会补写
+  markStoreReload(1500)
   try { useGameStore().loadFromStorage() } catch (e) { /* store 未就绪 */ }
   try { useUserStore().loadFromStorage() } catch (e) { /* store 未就绪 */ }
   try {
@@ -836,6 +969,9 @@ function initChannel() {
       const msg = event.data
       if (!msg || msg.tabId === TAB_ID) return
       if (msg.type === 'layer-saved') {
+        // 这条广播是本标签上一次回灌后引发的回声：忽略，避免两端互相触发
+        if (msg.echo) return
+        if (isAutoSaveMuted()) return
         // 另一个标签写了本地存储：重新加载 store，避免本标签用旧内存状态整层覆盖
         scheduleStoreReload()
       } else if (msg.type === 'cloud-merged' && isLoggedIn()) {
@@ -1082,7 +1218,7 @@ function onLayerSaved(key) {
   if (!entry) return
   // 无论是否登录都记录归属：登出后匿名写入也不能把上一账号的层算成新账号的
   if (!applyingRemote) recordLayerOwner(key)
-  broadcast('layer-saved', { layer: entry.layer, key, remote: applyingRemote })
+  broadcast('layer-saved', { layer: entry.layer, key, remote: applyingRemote, echo: isAutoSaveMuted() })
   if (applyingRemote || !isLoggedIn()) return
   // 拉取云端后 reloadLocalStores 会触发 store 的自动保存（pinia 持久化插件），
   // 这类写回内容与 base 完全一致；若仍标记待同步，会和推送形成每 10 秒一次的循环。
@@ -1327,6 +1463,14 @@ async function pushLayer(layer) {
   const owner = layerOwner(entry.key)
   if (owner !== s.account) return false
 
+  // 损坏层不同步：readLocalLayer 解析失败会退化成空档，参与三方合并会把计数项结算成 0
+  // 并整层推上云。这里直接只读跳过，不合并、不写 meta、不动云端；恢复后下一轮同步自动重新对齐。
+  if (probeLayerDamaged(entry.key)) {
+    lastError = '本机存档损坏，该层已暂停同步'
+    emitStateChange()
+    return true
+  }
+
   const local = composeLocalPayload(entry)
   const meta = readLayerMeta(s.account, layer)
   let merged
@@ -1458,6 +1602,8 @@ async function pushLayer(layer) {
 
 function clearPending(layer, persistOnly) {
   syncState.pending = syncState.pending.filter((l) => l !== layer)
+  // 该层已与云端对齐：其他标签记的同层标记也一并清掉，否则它们会一直留在队列里
+  clearTabPending(layer)
   persistSyncState()
   emitStateChange()
 }
@@ -1483,6 +1629,7 @@ async function adoptCloudLayer(s, entry, cloud) {
   })
   syncState.lastSyncAt[entry.layer] = Date.now()
   syncState.pending = syncState.pending.filter((l) => l !== entry.layer)
+  clearTabPending(entry.layer)
   lastError = null
   persistSyncState()
   // 拉取后立刻刷新内存 store：否则后续任何一次 store 保存都会用旧内存内容覆盖刚落地的新数据
@@ -1501,6 +1648,13 @@ async function syncLayer(layer, options = {}) {
   const entry = LAYERS.find((l) => l.layer === layer)
   const s = getSession()
   if (!entry || !s) return
+
+  // 损坏层不参与同步（含强制推送/首绑并入）：只读保留云端值，恢复后下一轮再对齐
+  if (probeLayerDamaged(entry.key)) {
+    lastError = '本机存档损坏，该层已暂停同步'
+    emitStateChange()
+    return
+  }
 
   // 用户在首绑时明确选择「并入本机进度」的层，直接以本地为准上传
   if (forcePushLayers && forcePushLayers.has(layer)) {
@@ -1856,6 +2010,7 @@ export async function overwriteStudyDate(dateKey) {
   })
   syncState.lastSyncAt.user = Date.now()
   syncState.pending = syncState.pending.filter((l) => l !== 'user')
+  clearTabPending('user')
   persistSyncState()
   lastError = null
   reloadLocalStores()
@@ -1956,10 +2111,19 @@ export async function signIn(account, password, options = {}) {
 
   // 本地层切换：他人/匿名层归档后移出活动键，本账号旧存档回填；
   // 选择「并入本机进度」的层再把本机快照回填，随后强制以本地为准上传。
-  const ownLayers = switchLocalOwner(target, mergeLayers)
+  const switched = switchLocalOwner(target, mergeLayers)
+  if (!switched.ok) {
+    // 归档没写成功：不删活动键、不换归属，直接中止本次换号，上一账号的本地层原样保留
+    signOutAccount()
+    lastError = '本地存档归档失败，已中止换号，原层保持不变'
+    emitStateChange()
+    return { success: false, reason: 'archive' }
+  }
+  const ownLayers = switched.ownLayers
   writeLastAccount(target)
-  // 上一账号的待推送队列不能带到新账号
+  // 上一账号的待推送队列不能带到新账号（其他标签记的标记同样清掉）
   syncState.pending = []
+  clearAllTabPending()
   syncState.attempts = {}
   persistSyncState()
   reloadLocalStores()
@@ -1998,6 +2162,7 @@ export async function signOut() {
   // 换账号登录时按来源归档，保证不会把上一账号的层读成新账号的进度。
   clearOwnerMap()
   syncState.pending = []
+  clearAllTabPending()
   syncState.attempts = {}
   lastError = null
   persistSyncState()

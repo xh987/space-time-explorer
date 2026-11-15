@@ -2,7 +2,7 @@
  * 生物 / 化学学科（浙教版科学拆分）章节 / 词书 / 关卡配置 —— 自动生成，请勿手改
  * 生成脚本：scripts/gen_biochem_framework.py（规格：scripts/biochem_spec.py）
  *
- * 生物 5 册 33 节、化学 4 册 16 节；每学科「节」全局连续编号保证 levelId 跨册唯一；
+ * 生物 5 册 33 节、化学 4 册 19 节；每学科「节」全局连续编号保证 levelId 跨册唯一；
  * 章在书内重编号，章名沿用教材。
  */
 
@@ -13,11 +13,11 @@ export const biologyUnitGroups = subjectUnitGroupsCache.biology
 export const chemistryUnitGroups = subjectUnitGroupsCache.chemistry
 
 export const biologyVolumeConfig = {
-  upper: { id: 'upper', name: '七年级上册', shortName: '七上', chapterRange: [1, 5], prefix: '' },
-  lower: { id: 'lower', name: '七年级下册', shortName: '七下', chapterRange: [6, 9], prefix: '' },
-  grade8b: { id: 'grade8b', name: '八年级下册', shortName: '八下', chapterRange: [10, 13], prefix: '' },
-  grade9a: { id: 'grade9a', name: '九年级上册', shortName: '九上', chapterRange: [14, 19], prefix: '' },
-  grade9b: { id: 'grade9b', name: '九年级下册', shortName: '九下', chapterRange: [20, 33], prefix: '' },
+  upper: { id: 'upper', name: '七年级上册', shortName: '七上', chapterRange: [1, 5] },
+  lower: { id: 'lower', name: '七年级下册', shortName: '七下', chapterRange: [6, 9] },
+  grade8b: { id: 'grade8b', name: '八年级下册', shortName: '八下', chapterRange: [10, 13] },
+  grade9a: { id: 'grade9a', name: '九年级上册', shortName: '九上', chapterRange: [14, 19] },
+  grade9b: { id: 'grade9b', name: '九年级下册', shortName: '九下', chapterRange: [20, 33] },
 }
 
 export const biologyChapterNames = {
@@ -117,10 +117,10 @@ export const biologyBookEntries = [
 ]
 
 export const chemistryVolumeConfig = {
-  lower: { id: 'lower', name: '七年级下册', shortName: '七下', chapterRange: [1, 6], prefix: '' },
-  grade8a: { id: 'grade8a', name: '八年级上册', shortName: '八上', chapterRange: [17, 20], prefix: '' },
-  grade8b: { id: 'grade8b', name: '八年级下册', shortName: '八下', chapterRange: [8, 12], prefix: '' },
-  grade9a: { id: 'grade9a', name: '九年级上册', shortName: '九上', chapterRange: [13, 16], prefix: '' },
+  lower: { id: 'lower', name: '七年级下册', shortName: '七下', chapterRange: [1, 6] },
+  grade8a: { id: 'grade8a', name: '八年级上册', shortName: '八上', chapterRange: [17, 20] },
+  grade8b: { id: 'grade8b', name: '八年级下册', shortName: '八下', chapterRange: [8, 12] },
+  grade9a: { id: 'grade9a', name: '九年级上册', shortName: '九上', chapterRange: [13, 16] },
 }
 
 export const chemistryChapterNames = {
@@ -130,7 +130,6 @@ export const chemistryChapterNames = {
   '第4节': '探究物质组成的奥秘',
   '第5节': '用化学式表示物质',
   '第6节': '物质的变化与性质',
-  '第7节': '生活中的水溶液',
   '第8节': '空气的成分',
   '第9节': '燃烧的奥秘',
   '第10节': '化学反应中物质质量的关系',
@@ -166,7 +165,7 @@ export const chemistryBookEntries = [
     id: 'chemistry-8a', name: '八年级化学上册', subject: 'chemistry',
     grade: 'grade8', volume: 'grade8a', version: 'zhejiao',
     icon: '⚗️', color: '#C62828', description: '生活中的水溶液',
-    totalPoints: 12,
+    totalPoints: 4,
     chapters: ['八上第17节', '八上第18节', '八上第19节', '八上第20节'],
     chapterGroups: [
       { group: '第九单元', title: '溶液', sections: ['八上第17节', '八上第18节', '八上第19节', '八上第20节'] },

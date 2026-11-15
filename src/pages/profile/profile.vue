@@ -845,7 +845,7 @@
 
 <script setup>
 import { ref, computed, reactive, onMounted, onUnmounted } from 'vue'
-import { onShow } from '@dcloudio/uni-app'
+import { onShow, onHide, onUnload } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useSettingsStore } from '../../stores/settings'
 import { useUserStore, COIN_BADGES } from '../../stores/user'
@@ -875,7 +875,7 @@ import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle, layerOwnedBy } fro
 import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
 import { COLLECTIBLES } from '../../utils/contentCoinPolicy'
 import { collectionProgress as buildCollectionProgress } from '../../utils/collectibles'
-import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock'
+import { lockPageScroll, unlockPageScroll, resetPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
 import { getAnswerTotals } from '../../utils/metrics'
@@ -949,8 +949,16 @@ const displayTitleName = computed(() => {
   if (levelTitle.value) return levelTitle.value.name
   return equippedTitle.value ? equippedTitle.value.name : volumeTitleState.value.title
 })
-const openTitleSheet = () => { titleSheetOpen.value = true }
-const closeTitleSheet = () => { titleSheetOpen.value = false }
+const openTitleSheet = () => {
+  if (titleSheetOpen.value) return
+  titleSheetOpen.value = true
+  lockPageScroll()
+}
+const closeTitleSheet = () => {
+  if (!titleSheetOpen.value) return
+  titleSheetOpen.value = false
+  unlockPageScroll()
+}
 const pickTitle = (item) => {
   if (!item) return
   if (!item.complete) {
@@ -967,6 +975,15 @@ const pickTitle = (item) => {
   else useCardTitleSlot()
   uni.showToast({ title: same ? '已取消佩戴' : `已佩戴「${item.name}」`, icon: 'none' })
 }
+// 弹层（商店 / 资料编辑）开着时离开：卸载或 tabBar 切页都要把 H5 body 滚动锁释放，
+// 否则锁计数会带到其它页面、body 一直 overflow:hidden
+const releaseOverlays = () => {
+  showShop.value = false
+  profileEditorOpen.value = false
+  resetPageScroll()
+}
+onUnload(releaseOverlays)
+onHide(releaseOverlays)
 onShow(() => {
   refreshVolumeTitle()
   // 云同步可能改写设置层，进页时以 store 为准重新对齐音量；静态页走舒缓 BGM
@@ -1145,10 +1162,13 @@ const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
 // 金币商店：独立展示层，个人页只留入口
 const showShop = ref(false)
 const openShop = () => {
+  // 与称号半屏同口径的幂等开关：连点不重复 lockPageScroll，避免计数漂移后页面锁死
+  if (showShop.value) return
   showShop.value = true
   lockPageScroll()
 }
 const closeShop = () => {
+  if (!showShop.value) return
   showShop.value = false
   unlockPageScroll()
 }
@@ -1263,6 +1283,7 @@ const draftAvatar = ref('')
 const nickError = ref('')
 const nickCount = computed(() => Array.from(String(nickDraft.value || '').trim()).length)
 const openProfileEditor = () => {
+  if (profileEditorOpen.value) return
   nickDraft.value = userStore.nickname
   draftAvatar.value = userStore.avatar
   nickError.value = ''
@@ -1270,6 +1291,7 @@ const openProfileEditor = () => {
   lockPageScroll()
 }
 const closeProfileEditor = () => {
+  if (!profileEditorOpen.value) return
   profileEditorOpen.value = false
   unlockPageScroll()
 }
@@ -1307,23 +1329,28 @@ try {
   /* 首次启动还没落清单时显示待同步 */
 }
 
-const companionOwnedCount = computed(() => userStore.companionCards.owned.length)
+const companionOwnedCount = computed(() => countOwnedCards(userStore.companionCards.owned))
 const companionCardTotal = getCardPool().length
 const characterImage = (image) => `/static/companion/${image}.webp`
 let pendingDecay = null
 const captureSettle = (res) => {
   const result = (res && res.result) || {}
-  if (result.decayed > 0) pendingDecay = { dayDiff: result.dayDiff || 1, decayed: result.decayed }
+  if (result.decayed > 0) {
+    pendingDecay = { dayDiff: result.dayDiff || 1, decayed: result.decayed, date: todayKey() }
+  } else if (pendingDecay && pendingDecay.date !== todayKey()) {
+    // 隔天结算为 0：昨天的提示作废，不能第二天还回放旧的离开天数
+    pendingDecay = null
+  }
 }
 
 // 伙伴详情走独立页面：页面级滚动，不再依赖弹层里的垂直 scroll-view
 const openCompanion = () => {
   captureSettle(userStore.settleCompanion(todayKey(), hasComboMaster.value))
   let url = '/packageQuiz/companion/companion'
-  if (pendingDecay) {
+  if (pendingDecay && pendingDecay.date === todayKey()) {
     url += `?dd=${pendingDecay.dayDiff}&dc=${pendingDecay.decayed}`
-    pendingDecay = null
   }
+  pendingDecay = null
   uni.navigateTo({ url })
 }
 
@@ -1762,9 +1789,11 @@ const displayCaseItems = computed(() => {
   return rows.map(([levelId, item]) => {
     const parsed = parseLevelId(levelId) || {}
     const chapter = parsed.chapterNum || parsed.chapter || ''
+    // 生物/化学按「节」计，其余学科按「课」
+    const unit = parsed.subjectId === 'biology' || parsed.subjectId === 'chemistry' ? '节' : '课'
     return {
       key: levelId,
-      label: `${getSubjectLabel(parsed.subjectId || 'history')} · 第 ${chapter} 课`,
+      label: `${getSubjectLabel(parsed.subjectId || 'history')} · 第 ${chapter} ${unit}`,
       stars: item.stars || 0
     }
   })
@@ -1992,7 +2021,7 @@ const showDataStats = () => {
 .user-badge { font-size: $fsr-24; color: $c-white; display: block; margin-top: -$spr-24; margin-bottom: $spr-32; }
 .user-collection-badges { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -$spr-24; margin-bottom: $spr-32; }
 .user-collection-badge {
-  font-size: 22rpx; color: $c-white;
+  font-size: 24rpx; color: $c-white;
   padding: 4rpx 16rpx; margin: 4rpx;
   border-radius: $rr-pill;
   background: rgba(255, 255, 255, 0.18);
@@ -2036,20 +2065,20 @@ const showDataStats = () => {
 .profile-avatar-group { margin-bottom: $spr-24; }
 .profile-avatar-group-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12rpx; }
 .profile-avatar-group-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; }
-.profile-avatar-group-sub { font-size: 20rpx; color: $c-ink-3; }
+.profile-avatar-group-sub { font-size: 24rpx; color: $c-ink-3; }
 .profile-avatar-grid { display: flex; flex-wrap: wrap; gap: 12rpx; }
 .profile-avatar-cell {
   position: relative; width: calc((100% - 36rpx) / 4); box-sizing: border-box;
   padding: 10rpx 6rpx 8rpx; border-radius: 16rpx; background: $c-bg;
   border: 3rpx solid transparent; display: flex; flex-direction: column; align-items: center;
 }
-.profile-avatar-cell.active { border-color: $c-brand; background: $c-brand-soft; }
+.profile-avatar-cell.active { border-color: $c-brand-ink; background: $c-brand-soft; }
 .profile-avatar-cell.locked { opacity: 0.62; }
 .profile-avatar-img { width: 88rpx; height: 88rpx; border-radius: 50%; display: block; margin-bottom: 6rpx; }
-.profile-avatar-name { font-size: 20rpx; color: $c-gray-900; line-height: 1.2; }
-.profile-avatar-state { font-size: 18rpx; color: $c-ink-3; line-height: 1.3; margin-top: 2rpx; }
+.profile-avatar-name { font-size: 24rpx; color: $c-gray-900; line-height: 1.2; }
+.profile-avatar-state { font-size: 24rpx; color: $c-ink-3; line-height: 1.3; margin-top: 2rpx; }
 .profile-avatar-badge {
-  position: absolute; top: 4rpx; right: 4rpx; font-size: 16rpx;
+  position: absolute; top: 4rpx; right: 4rpx; font-size: 24rpx;
   color: $c-white; background: #b98b5e; border-radius: 8rpx; padding: 1rpx 6rpx;
 }
 .profile-avatar-reset {
@@ -2057,7 +2086,7 @@ const showDataStats = () => {
   display: flex; align-items: center; justify-content: center;
   font-size: $fsr-24; color: $c-ink-2; background: $c-bg; border: 3rpx solid transparent;
 }
-.profile-avatar-reset.active { border-color: $c-brand; color: $c-brand; }
+.profile-avatar-reset.active { border-color: $c-brand-ink; color: $c-brand-ink; }
 .profile-editor-actions { display: flex; gap: $spr-24; margin-top: $spr-16; }
 .profile-editor-cancel, .profile-editor-save {
   flex: 1; height: 84rpx; border-radius: $rr-pill;
@@ -2082,7 +2111,7 @@ const showDataStats = () => {
   font-size: 24rpx; color: $c-gold-ink; background: $c-gold-soft;
   border-radius: 8rpx; padding: 2rpx 10rpx; flex: none;
 }
-.title-name { font-size: $fsr-40; font-weight: bold; color: $c-brand; }
+.title-name { font-size: $fsr-40; font-weight: bold; color: $c-brand-ink; }
 .title-meta { display: flex; flex-direction: column; align-items: flex-end; gap: $spr-8; }
 .title-book { font-size: $fsr-28; color: $c-ink-3; }
 .title-stars { font-size: $fsr-24; color: $c-ink-3; }
@@ -2198,7 +2227,7 @@ const showDataStats = () => {
 .shop-slot-group:first-child { margin-top: 0; }
 .shop-slot-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4rpx; margin-bottom: 4rpx; }
 .shop-slot-name { font-size: $fsr-24; font-weight: bold; color: $c-ink-2; }
-.shop-slot-meta { font-size: 22rpx; color: $c-ink-3; }
+.shop-slot-meta { font-size: 24rpx; color: $c-ink-3; }
 .shop-group-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8rpx; }
 .shop-group-title { font-size: 26rpx; font-weight: bold; color: $c-ink; }
 .shop-group-meta { font-size: 24rpx; color: $c-ink-3; }
@@ -2232,7 +2261,7 @@ const showDataStats = () => {
 .collect-icon { font-size: 34rpx; line-height: 1; flex: none; }
 .collect-info { display: flex; flex-direction: column; gap: 2rpx; }
 .collect-name { font-size: 26rpx; font-weight: bold; color: $c-ink-2; }
-.collect-desc { font-size: 22rpx; color: $c-ink-3; }
+.collect-desc { font-size: 24rpx; color: $c-ink-3; }
 /* 伙伴单品缩略图：只显示该件在画布上的裁剪区，不合成全身 */
 .layer-thumb { position: relative; overflow: hidden; border-radius: 8rpx; background: $c-brand-soft; }
 .layer-thumb-img { position: absolute; display: block; }
@@ -2264,7 +2293,7 @@ const showDataStats = () => {
 /* 价格已独立成列，按钮只承担状态字 */
 .shop-btn-state { font-size: 24rpx; font-weight: bold; color: $c-warning-text; line-height: 1.2; }
 .shop-btn-state.poor { color: var(--c-ink-3); font-weight: normal; }
-.shop-btn.active .shop-btn-state { color: $c-brand; }
+.shop-btn.active .shop-btn-state { color: $c-brand-ink; }
 
 /* 学习伙伴：入口卡 */
 .companion-card {
@@ -2307,12 +2336,12 @@ const showDataStats = () => {
   border: 1px solid transparent;
 }
 .theme-seg-item.on {
-  background: $c-surface; border-color: $c-brand;
+  background: $c-surface; border-color: $c-brand-ink;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 .theme-seg-icon { font-size: 18px; line-height: 1.2; }
 .theme-seg-text { font-size: $fs-12; color: $c-ink-2; }
-.theme-seg-item.on .theme-seg-text { color: $c-brand; font-weight: bold; }
+.theme-seg-item.on .theme-seg-text { color: $c-brand-ink; font-weight: bold; }
 /* 声音卡：两条独立音量滑杆 */
 .sfx-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .sfx-label { width: 56px; flex: none; font-size: 26rpx; color: $c-ink-2; }
@@ -2346,7 +2375,7 @@ const showDataStats = () => {
   background: $c-gray-100; color: $c-gray-500; font-size: $fsr-28;
   transition: all $motion-base;
 }
-.radio-item.active { background: $c-brand; border-color: $c-brand; color: $c-white; }
+.radio-item.active { background: $c-brand; border-color: $c-brand-ink; color: $c-white; }
 .checkbox-row { display: flex; align-items: center; gap: $spr-24; }
 .checkbox-icon { font-size: $fsr-32; }
 .checkbox-text { font-size: $fsr-28; color: $c-gray-900; }
@@ -2366,10 +2395,10 @@ const showDataStats = () => {
 .menu-icon-text { font-size: $fsr-36; margin-right: $spr-40; width: 48rpx; height: 48rpx; text-align: center; color: $c-gray-600; }
 .menu-text { flex: 1; font-size: $fsr-32; color: $c-gray-900; }
 .menu-badge {
-  background: $c-error-text; color: $c-white; font-size: $fsr-24;
+  background: $c-error-text; color: $c-surface; font-size: $fsr-24;
   padding: 4rpx 14rpx; border-radius: $rr-pill; margin-right: $spr-16;
 }
-.atlas-badge { background: $c-brand; }
+.atlas-badge { background: $c-brand; color: $c-white; }
 .menu-arrow { font-size: $fsr-28; color: $c-gray-300; }
 
 .about-row {
@@ -2395,7 +2424,7 @@ const showDataStats = () => {
 .practice-btn {
   display: inline-flex; align-items: center;
   min-height: 44px; margin: -12px $spr-24 -12px 0;
-  color: $c-brand; font-size: $fsr-28;
+  color: $c-brand-ink; font-size: $fsr-28;
 }
 .wrong-rule-tip {
   display: block;
@@ -2428,10 +2457,10 @@ const showDataStats = () => {
 }
 .retry-paper-entry.disabled { opacity: 0.55; }
 .retry-paper-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.retry-paper-title { font-size: $fsr-28; font-weight: bold; color: $c-brand; line-height: 1.25; }
+.retry-paper-title { font-size: $fsr-28; font-weight: bold; color: $c-brand-ink; line-height: 1.25; }
 .retry-paper-desc { font-size: $fsr-24; color: $c-gray-500; line-height: 1.3; }
-.retry-paper-count { font-size: $fsr-24; color: $c-brand; margin-left: $spr-16; }
-.retry-paper-arrow { font-size: $fsr-32; color: $c-brand; margin-left: $spr-8; }
+.retry-paper-count { font-size: $fsr-24; color: $c-brand-ink; margin-left: $spr-16; }
+.retry-paper-arrow { font-size: $fsr-32; color: $c-brand-ink; margin-left: $spr-8; }
 .close-btn {
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
@@ -2462,7 +2491,7 @@ const showDataStats = () => {
 .wrong-item { background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; margin-bottom: $spr-16; }
 .wrong-item-header { display: flex; justify-content: space-between; margin-bottom: $spr-24; }
 .wrong-type-tag { font-size: $fsr-24; padding: 4rpx 12rpx; border-radius: $rr-16; }
-.wrong-type-tag.choice { background: $c-brand-soft; color: $c-brand; }
+.wrong-type-tag.choice { background: $c-brand-soft; color: $c-brand-ink; }
 .wrong-type-tag.judge { background: $c-warning-bg; color: $c-warning-text; }
 .wrong-type-tag.fill { background: $c-success-bg; color: $c-success-text; }
 .delete-btn {
@@ -2490,7 +2519,7 @@ const showDataStats = () => {
 .cause-dist-title { display: block; font-size: $fsr-24; color: $c-gray-500; line-height: 1.4; }
 .cause-dist-row { display: flex; flex-wrap: wrap; margin-top: $spr-8; }
 .cause-dist-item { display: flex; align-items: baseline; margin-right: $spr-24; }
-.cause-dist-label { font-size: $fsr-24; font-weight: bold; color: $c-brand; }
+.cause-dist-label { font-size: $fsr-24; font-weight: bold; color: $c-brand-ink; }
 .cause-dist-num { margin-left: $spr-8; font-size: $fsr-24; color: $c-gray-600; }
 /* 错因行：结论在左，出口在右；两个点击区都 ≥44px 高 */
 .wrong-cause-row {
@@ -2506,7 +2535,7 @@ const showDataStats = () => {
 }
 .wrong-cause-exit {
   min-height: 44px; line-height: 44px; padding: 0 $spr-24;
-  font-size: $fsr-24; font-weight: bold; color: $c-brand;
+  font-size: $fsr-24; font-weight: bold; color: $c-brand-ink;
 }
 
 /* 导入 */
@@ -2519,13 +2548,13 @@ const showDataStats = () => {
 .import-btns { display: flex; gap: $spr-24; margin-top: $spr-24; }
 .import-btn { flex: 1; text-align: center; padding: $spr-24; border-radius: $rr-24; font-size: $fsr-28; }
 .import-btn.merge { background: $c-brand; color: $c-white; }
-.import-btn.replace { background: $c-error-text; color: $c-white; }
+.import-btn.replace { background: $c-error-text; color: $c-surface; }
 
 /* 统计 */
 .stats-scroll { max-height: calc(70 * var(--vh1)); padding: $spr-24; }
 .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: $spr-16; margin-bottom: $spr-32; }
 .stat-card { background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; text-align: center; }
-.stat-num { font-size: $fsr-40; font-weight: bold; color: $c-brand; display: block; }
+.stat-num { font-size: $fsr-40; font-weight: bold; color: $c-brand-ink; display: block; }
 .stat-label { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; display: block; }
 .stats-detail { margin-top: $spr-24; }
 .detail-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; margin-bottom: $spr-16; display: block; }
