@@ -18,6 +18,7 @@ import {
   explainNode,
   hashSeed,
   isClarifiedScore,
+  medianSeconds,
   scoreChain,
   splitChainNodes
 } from '../src/utils/chainGame.js'
@@ -97,6 +98,14 @@ cases.forEach(([input, expect]) => {
   check(`计分 ${JSON.stringify(input)}`, scoreChain(input) === expect, String(scoreChain(input)))
 })
 check('2 分算理顺', isClarifiedScore(2) && !isClarifiedScore(1))
+
+// 4.1 单局时长中位：只看已完成局，偶数取中间两值平均
+check('中位空样本为 null', medianSeconds([]) === null)
+check('中位单样本', medianSeconds([88]) === 88)
+check('中位奇数个', medianSeconds([120, 60, 90]) === 90)
+check('中位偶数个', medianSeconds([60, 90, 120, 150]) === 105)
+check('中位忽略非法值', medianSeconds([90, -1, 'x', 30]) === 60)
+check('中位不受顺序影响', medianSeconds([150, 60, 90, 120]) === 105)
 
 // 5. 解释文案：只能来自卡面既有字段，不编造
 const allowed = new Set()

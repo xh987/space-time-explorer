@@ -212,3 +212,19 @@ export function scoreChain({ sortFirstTryOk, sortFinalOk, breakFirstTryOk }) {
 export function isClarifiedScore(score) {
   return Number(score) >= 2
 }
+
+/**
+ * 单局时长的中位数。
+ * 只接收已完成局的秒数；中途退出不进入这个列表。
+ * 偶数个取中间两个的平均值，空数组返回 null。
+ */
+export function medianSeconds(list) {
+  const values = (Array.isArray(list) ? list : [])
+    .map((value) => Number(value))
+    .filter((value) => Number.isFinite(value) && value >= 0)
+    .sort((a, b) => a - b)
+  if (!values.length) return null
+  const mid = Math.floor(values.length / 2)
+  if (values.length % 2) return values[mid]
+  return (values[mid - 1] + values[mid]) / 2
+}
