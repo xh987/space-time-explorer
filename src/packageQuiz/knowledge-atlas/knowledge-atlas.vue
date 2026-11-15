@@ -231,7 +231,9 @@
             <view class="foot-row">
               <button class="review-btn ghost" @click="openLinks(active)">关联课</button>
               <button class="review-btn" @click="goReview(active)">去复习本{{ unitOf(active.subject) }}</button>
+              <button v-if="chainAvailable" class="review-btn ghost chain-btn" @click="openChain(active)">理一理这一课</button>
             </view>
+            <text v-if="chainAvailable" class="chain-sub">已理顺 {{ chainClarified }}/{{ chainTotal }}</text>
           </view>
         </template>
       </view>
@@ -323,6 +325,7 @@ import { blockLabel, noteTextLength } from '@/utils/cardNotes'
 import { markDailyPlanTask } from '@/utils/dailyPlan'
 import {
   buildCardContent,
+  getCardItem,
   getMastery,
   hasCardMore,
   loadCardContent,
@@ -330,6 +333,8 @@ import {
   loadChapterTotals,
   totalOf
 } from '@/utils/cardContent'
+import { CHAIN_MIN_NODES, splitChainNodes } from '@/utils/chainGame'
+import { getChainClarifiedCount } from '@/utils/chainProgress'
 import CardFace from './card-face.vue'
 
 const store = useGameStore()
@@ -349,6 +354,9 @@ const activeContent = ref({ points: [], conclusion: '', tip: '', filePitfalls: [
 const totals = ref({})
 const highlightId = ref('')
 const sheetExpanded = ref(false)
+// 链排序入口：链节点数在卡面正文取到后再判，少于 3 个不显示入口
+const chainNodeCount = ref(0)
+const chainClarified = ref(getChainClarifiedCount())
 // 卡面笔记：编辑草稿与「摘录跳转」高亮块
 const noteDraft = ref(null)
 const focusBlock = ref('')
@@ -650,6 +658,16 @@ const activeSet = computed(() => {
   const group = titleState.value.groups[`${active.value.subject}:${active.value.volume}`]
   return group && group.complete ? group : null
 })
+// 链排序只在历史七上开放；节点不足 3 个的课不显示入口，也不出现灰按钮
+const chainAvailable = computed(() => !!(
+  active.value &&
+  active.value.subject === 'history' &&
+  active.value.volume === 'upper' &&
+  chainNodeCount.value >= CHAIN_MIN_NODES
+))
+const chainTotal = computed(() => state.value.cards.filter(
+  (card) => card.subject === 'history' && card.volume === 'upper'
+).length)
 const content = computed(() => activeContent.value)
 const activeHasMore = computed(() => (active.value ? hasCardMore(active.value, content.value) : false))
 const activeNotes = computed(() => {
@@ -669,11 +687,14 @@ async function openCard(card) {
   active.value = card
   highlightId.value = ''
   sheetExpanded.value = false
+  chainNodeCount.value = 0
   activeContent.value = buildCardContent(card, store.wrongQuestions)
   // 卡面正文按学科懒取：已缓存则立即返回；失败保持空内容走既有空态
   await loadCardContent(card.subject)
   if (!active.value || active.value.id !== card.id) return
   activeContent.value = buildCardContent(card, store.wrongQuestions)
+  chainClarified.value = getChainClarifiedCount()
+  chainNodeCount.value = splitChainNodes(getCardItem(card).process).length
   if (!card.unlock.done) return
   userStore.recordCardView(card.id)
   markDailyPlanTask('card')
@@ -687,6 +708,7 @@ function closeSheet() {
   active.value = null
   highlightId.value = ''
   sheetExpanded.value = false
+  chainNodeCount.value = 0
   noteDraft.value = null
   focusBlock.value = ''
 }
@@ -777,6 +799,11 @@ function openLinks(card) {
   uni.navigateTo({ url: `/packageQuiz/knowledge-links/knowledge-links?card=${card.subject}:${card.volume}:${card.chapter}` })
 }
 
+function openChain(card) {
+  if (!card) return
+  uni.navigateTo({ url: `/packageQuiz/chain/chain?card=${card.subject}:${card.volume}:${card.chapter}` })
+}
+
 function goChallenge(card) {
   const levelId = buildLevelId(card.chapter, 3, card.subject)
   uni.navigateTo({ url: `/packageQuiz/adventure-map/adventure-map?subject=${card.subject}&volume=${card.volume}&highlight=${levelId}` })
@@ -808,6 +835,7 @@ onLoad((options) => {
 
 onShow(() => {
   unlockCardsFromProgress(store, userStore)
+  chainClarified.value = getChainClarifiedCount()
 })
 
 loadChapterTotals().then((map) => {
@@ -1345,6 +1373,19 @@ loadChapterTotals().then((map) => {
 .review-btn.ghost {
   background: var(--c-brand-soft);
   color: var(--c-brand-ink);
+}
+/* 第三个按钮：一行放三个时收一点字号与左右内边距，避免换行 */
+.review-btn.chain-btn {
+  padding: 0 10rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+.chain-sub {
+  display: block;
+  margin-top: 8rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: var(--c-ink-3);
 }
 .review-btn::after {
   border: none;

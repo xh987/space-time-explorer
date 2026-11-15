@@ -154,6 +154,14 @@
           }
         },
         {
+          "path": "chain/chain",
+          "style": {
+            "navigationBarTitleText": "理一理这一课",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
           "path": "knowledge-links/knowledge-links",
           "style": {
             "navigationBarTitleText": "关联课",
