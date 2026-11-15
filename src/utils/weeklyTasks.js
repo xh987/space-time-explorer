@@ -5,13 +5,43 @@
  */
 import { getLocalDateKey, getLocalWeekKey } from './localDate'
 
-// 总计 300/周：45 + 65 + 90 + 100，难度越高占比越大
+// 8 条合计 300/周：20 + 25 + 30 + 35 + 40 + 45 + 50 + 55，越靠后越难
+export const WEEKLY_TOTAL_COINS = 300
+
+// 正确率任务的最小题量：低于该题量不判定，避免少量题刷出高正确率
+export const WEEKLY_ACCURACY_MIN_ANSWERS = 50
+
 export const WEEKLY_TASKS = [
-  { id: 'weekly_answer_30', title: '本周答题 30 道', desc: '任意模式累计作答', stat: 'answered', target: 30, reward: 45 },
-  { id: 'weekly_correct_20', title: '本周答对 20 道', desc: '任意模式累计答对', stat: 'correct', target: 20, reward: 65 },
-  { id: 'weekly_level_3', title: '本周通关 3 关', desc: '任意关卡达到通关标准', stat: 'levels', target: 3, reward: 90 },
-  { id: 'weekly_star_6', title: '本周累计 6 星', desc: '本周通关关卡星数合计', stat: 'stars', target: 6, reward: 100 }
+  { id: 'weekly_answer_60', title: '本周答题 60 道', desc: '任意模式累计作答', stat: 'answered', target: 60, reward: 20 },
+  { id: 'weekly_days_4', title: '本周学习 4 天', desc: '本周有作答记录的自然日', stat: 'activeDays', target: 4, reward: 25 },
+  { id: 'weekly_correct_45', title: '本周答对 45 道', desc: '任意模式累计答对', stat: 'correct', target: 45, reward: 30 },
+  { id: 'weekly_level_6', title: '本周通关 6 关', desc: '任意关卡达到通关标准', stat: 'levels', target: 6, reward: 35 },
+  { id: 'weekly_exam_3', title: '本周完成 3 次小卷或重练', desc: '限时小卷与错题重练各算一次', stat: 'examRuns', target: 3, reward: 40 },
+  { id: 'weekly_star_15', title: '本周累计 15 星', desc: '本周通关关卡星数合计', stat: 'stars', target: 15, reward: 45 },
+  { id: 'weekly_perfect_4', title: '本周满星通关 4 关', desc: '单关拿满 3 星', stat: 'threeStar', target: 4, reward: 50 },
+  { id: 'weekly_accuracy_70', title: '本周正确率 70%', desc: '本周作答满 50 题后按正确率判定', stat: 'accuracy', target: 70, reward: 55 }
 ]
+
+// 旧版 4 条周常：只用于换版当周把已领金币计入 300 总额，不参与新列表
+export const LEGACY_WEEKLY_REWARDS = {
+  weekly_answer_30: 45,
+  weekly_correct_20: 65,
+  weekly_level_3: 90,
+  weekly_star_6: 100
+}
+
+// 当前与旧版任务的奖励索引：已领金币一律按这里折算，未知 id 记 0
+const WEEKLY_REWARD_MAP = Object.assign(
+  {},
+  LEGACY_WEEKLY_REWARDS,
+  WEEKLY_TASKS.reduce((map, t) => { map[t.id] = t.reward; return map }, {})
+)
+
+// 本周已领金币：当前任务 + 旧版 legacy 一并计入，供 300 总额封顶与页面展示复用
+export function sumWeeklyClaimedCoins(claimedIds) {
+  if (!Array.isArray(claimedIds)) return 0
+  return claimedIds.reduce((sum, id) => sum + (WEEKLY_REWARD_MAP[id] || 0), 0)
+}
 
 // 周一起算；用本地年月日构造，避免 UTC 偏移把周一算成周日
 // 唯一实现见 utils/localDate.getLocalWeekKey，这里只保留旧导出名
@@ -68,12 +98,26 @@ export function getWeeklyStats(store, now = new Date()) {
   const levels = Object.values(store.levelProgress || {}).filter(
     (p) => p && p.completed && typeof p.completedAt === 'number' && p.completedAt >= bounds.start && p.completedAt < bounds.end
   )
+  const answered = answers.length + examAnswered
+  const correct = answers.filter((a) => a.isCorrect).length + examCorrect
+  // 学习天数：本周内有作答记录（含小卷/重练）的去重本地日期
+  const dayKeys = new Set()
+  answers.forEach((a) => dayKeys.add(getLocalDateKey(a.timestamp)))
+  exams.forEach((e) => dayKeys.add(getLocalDateKey(e.timestamp)))
+  // 正确率：不足最小题量一律记 0，避免少量题刷满
+  const accuracy = answered >= WEEKLY_ACCURACY_MIN_ANSWERS && answered > 0
+    ? Math.floor((correct / answered) * 100)
+    : 0
   return {
     bounds,
-    answered: answers.length + examAnswered,
-    correct: answers.filter((a) => a.isCorrect).length + examCorrect,
+    answered,
+    correct,
     levels: levels.length,
-    stars: levels.reduce((sum, p) => sum + (Number(p.stars) || 0), 0)
+    stars: levels.reduce((sum, p) => sum + (Number(p.stars) || 0), 0),
+    threeStar: levels.filter((p) => (Number(p.stars) || 0) >= 3).length,
+    activeDays: dayKeys.size,
+    examRuns: exams.length,
+    accuracy
   }
 }
 
@@ -110,15 +154,22 @@ export function getWeekStudyDays(store, lastStudyDate, now = new Date()) {
 
 export function buildWeeklyList(store, now = new Date()) {
   const stats = getWeeklyStats(store, now)
-  const claimed = new Set(store.weeklyClaimed || [])
+  const claimedIds = Array.isArray(store.weeklyClaimed) ? store.weeklyClaimed : []
+  const claimed = new Set(claimedIds)
+  // 旧版 4 条的已领金币也计入，换版当周不会因为 id 换了而重置额度
+  const claimedCoins = sumWeeklyClaimedCoins(claimedIds)
+  const remainingCoins = Math.max(0, WEEKLY_TOTAL_COINS - claimedCoins)
   const tasks = WEEKLY_TASKS.map((t) => {
     const current = Math.min(Number(stats[t.stat]) || 0, t.target)
     const done = current >= t.target
+    const isClaimed = claimed.has(t.id)
     return {
       ...t,
       current,
       done,
-      claimed: claimed.has(t.id),
+      claimed: isClaimed,
+      // 本周总额已用满：即使任务达成也不再显示可领
+      capBlocked: !isClaimed && done && t.reward > remainingCoins,
       percent: t.target > 0 ? Math.round((current / t.target) * 100) : 0
     }
   })
@@ -126,6 +177,8 @@ export function buildWeeklyList(store, now = new Date()) {
     weekKey: stats.bounds.key,
     weekRange: formatWeekRange(stats.bounds),
     tasks,
-    claimedCoins: tasks.filter((t) => t.claimed).reduce((s, t) => s + t.reward, 0)
+    claimedCoins,
+    remainingCoins,
+    totalCoins: WEEKLY_TOTAL_COINS
   }
 }

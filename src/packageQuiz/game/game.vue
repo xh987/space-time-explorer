@@ -755,13 +755,14 @@ async function persistDailyCompletion() {
   const setDate = dailySetDate.value || store.getTodayStr()
   const correct = Math.max(0, Math.min(Number(store.correctCount) || 0, total))
   // 连签只有一套：先走唯一入口 checkInToday 推进 store.streakDays（首页/成就口径），
-  // 每日一题状态只跟随这个天数，档位金币也按它发，三处不再各算一套
-  store.checkInToday()
+  // 每日一题状态只跟随这个天数，档位金币也按它发，三处不再各算一套。
+  // 只有本次真正推进（当天首次签到）才发里程碑金币，跨 0 点重复结算不会换日再发一次
+  const streakAdvanced = store.checkInToday()
   const state = completeDailyQuiz(setDate, userStore.userId, total, correct, store.streakDays)
   savePendingDailySettlement({ date: setDate, total, correct, userId: userStore.userId })
-  await grantDailyStreakRewards(state && state.streakDays)
+  const streakRewardText = streakAdvanced ? await grantDailyStreakRewards(state && state.streakDays) : ''
+  void streakRewardText
 }
-
 // 小卷/错题重练：跳过异常题只推进，不落答案记录（未答，不计对错）
 const skipExamBroken = () => {
   if (actionInFlight.value || examFinishing.value) return
@@ -1142,7 +1143,8 @@ const reportQuestionError = () => {
 // 每日一题连签奖励：发奖口径与连签判定统一在 utils/dailyStreak.js，
 // 每日计划签到与每日一题结算共用，保证里程碑金币按天只发一次
 async function grantDailyStreakRewards(streakDays) {
-  const rewardDate = dailySetDate.value || store.getTodayStr()
+  // 按「实际签到日」记账：跨 0 点结算昨天的题集时，不能再用题集日期占一个未来日期的额度
+  const rewardDate = store.getTodayStr()
   const granted = await grantDailyStreakCoins(store, streakDays, rewardDate)
   return granted > 0 ? '+' + granted + ' 金币' : ''
 }
@@ -1245,12 +1247,12 @@ const nextQuestion = async () => {
       const dailyTotal = questions.value.length
       const dailyDateKey = dailySetDate.value || store.getTodayStr()
       const dailyCorrect = Math.max(0, Math.min(Number(store.correctCount) || 0, dailyTotal))
-      store.checkInToday()
+      const streakAdvanced = store.checkInToday()
       const completedDaily = completeDailyQuiz(dailyDateKey, userStore.userId, dailyTotal, dailyCorrect, store.streakDays)
       // 与 persistDailyCompletion 同口径落盘待结算：最后一题恰为异常题被跳过时也走这里，
       // 跳转结果页前被杀仍能补发当日基础奖励
       savePendingDailySettlement({ date: dailyDateKey, total: dailyTotal, correct: dailyCorrect, userId: userStore.userId })
-      await grantDailyStreakRewards(completedDaily.streakDays)
+      if (streakAdvanced) await grantDailyStreakRewards(completedDaily.streakDays)
       const dailyParams = []
       dailyParams.push('mode=daily')
       dailyParams.push('correct=' + store.correctCount)
@@ -2660,13 +2662,13 @@ onUnload(() => {
   transition: border-color $motion-fast, background $motion-fast, opacity $motion-fast;
 }
 .judge-option.selected { border-color: $c-brand-ink; background: $c-brand-soft; }
-.judge-option.correct { border-color: $c-green; background: $c-green-soft; color: $c-green; }
-.judge-option.wrong { border-color: $c-red; background: $c-red-soft; color: $c-red; }
+.judge-option.correct { border-color: $c-green; background: $c-green-soft; color: var(--c-success-text); }
+.judge-option.wrong { border-color: $c-red; background: $c-red-soft; color: var(--c-error-text); }
 .judge-option.dim { opacity: 0.6; }
 .judge-icon { font-size: 28px; }
 .judge-state { position: absolute; top: $sp-8; right: 10px; font-size: $fs-16; font-weight: bold; }
-.judge-state.correct { color: $c-green; }
-.judge-state.wrong { color: $c-red; }
+.judge-state.correct { color: var(--c-success-text); }
+.judge-state.wrong { color: var(--c-error-text); }
 
 /* 填空题 */
 .fill-section {

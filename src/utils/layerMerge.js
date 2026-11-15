@@ -1445,8 +1445,11 @@ export function mergeLayerPayload(layer, base, local, remote) {
   // 否则「local===base 直接取云端」会把云端旧代际的收藏写回，等于白清。
   const epochDiff = layer === 'user'
     && collectionResetAtOf(l.companionCollection) !== collectionResetAtOf(r.companionCollection)
+  // 两端内容一致时结果必然就是该内容。base 可能因为「推送成功后本地写中断/写失败」而过期，
+  // 继续走计数合并（l + r - b）会把同一段增量结算两次；这里先短路，兜住非原子的写入缺口。
   let out
-  if (!merger) out = pickChanged(b, l, r)
+  if (deepEqual(l, r)) out = normalizeLayerPayload(layer, l)
+  else if (!merger) out = pickChanged(b, l, r)
   else if (!epochDiff && deepEqual(r, b) && !(layer === 'user' && collectionFragmentsDropped(l, r))) out = normalizeLayerPayload(layer, l)
   else if (!epochDiff && deepEqual(l, b) && !(layer === 'user' && collectionFragmentsDropped(r, l))) out = normalizeLayerPayload(layer, r)
   else out = normalizeLayerPayload(layer, merger(b, l, r))

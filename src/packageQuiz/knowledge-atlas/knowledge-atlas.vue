@@ -841,7 +841,8 @@ loadChapterTotals().then((map) => {
 .search-entry-ph {
   flex: 1;
   font-size: 26rpx;
-  color: var(--c-ink-4);
+  /* ink-4 在 surface 上深色只有 3.56，占位文字也要过 4.5 */
+  color: var(--c-ink-3);
 }
 .search-entry-go {
   font-size: 32rpx;
@@ -866,7 +867,8 @@ loadChapterTotals().then((map) => {
 }
 .hero-total {
   font-size: 26rpx;
-  color: var(--c-ink-3);
+  /* 卡片底上 12px 元信息：ink-3 在深色档只有 4.01，抬到 ink-2 */
+  color: var(--c-ink-2);
   margin-left: 4rpx;
 }
 .hero-label {
@@ -922,7 +924,7 @@ loadChapterTotals().then((map) => {
 .sec-count {
   margin-left: auto;
   font-size: 24rpx;
-  color: var(--c-brand-text);
+  color: var(--c-brand-ink);
 }
 .sec-chev {
   margin-left: 12rpx;
@@ -960,7 +962,7 @@ loadChapterTotals().then((map) => {
   padding: 4rpx 10rpx;
   border-radius: 999rpx;
   background: var(--c-surface-3);
-  color: var(--c-ink-3);
+  color: var(--c-ink-2);
   flex-shrink: 0;
 }
 .recent-mastery.m-mastered {
@@ -979,7 +981,12 @@ loadChapterTotals().then((map) => {
   color: var(--c-ink);
   line-height: 1.35;
   height: 70rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
 }
 .recent-state {
   display: block;
@@ -1011,15 +1018,15 @@ loadChapterTotals().then((map) => {
 .vol-count {
   margin-left: 10rpx;
   font-size: 24rpx;
-  color: var(--c-ink-4);
+  color: var(--c-ink-3);
 }
 .vol-set {
   margin-left: auto;
   font-size: 24rpx;
-  color: var(--c-ink-4);
+  color: var(--c-ink-3);
 }
 .vol-set.on {
-  color: var(--set-accent, #5a67d8);
+  color: var(--c-ink-2);
   font-weight: 600;
 }
 .chips {
@@ -1077,13 +1084,13 @@ loadChapterTotals().then((map) => {
   display: block;
   margin-top: 4rpx;
   font-size: 24rpx;
-  color: var(--c-brand-text);
+  color: var(--c-brand-ink);
 }
 .chip-lock {
   display: block;
   margin-top: 4rpx;
   font-size: 24rpx;
-  color: var(--c-ink-4);
+  color: var(--c-ink-2);
 }
 
 /* 页脚进度 */
@@ -1112,12 +1119,14 @@ loadChapterTotals().then((map) => {
 .footer-num {
   margin-left: 12rpx;
   font-size: 24rpx;
-  color: var(--c-ink-3);
+  /* 这行「1/299」实际是 .footer-num（footer-head 的 surface-3 底），深色只有 4.01 */
+  color: var(--c-ink-2);
 }
 .footer-chev {
   margin-left: auto;
   font-size: 24rpx;
-  color: var(--c-ink-3);
+  /* 与「掌握度」「1/299」同组：surface-3 上深色 4.01，抬到 ink-2 */
+  color: var(--c-ink-2);
 }
 .footer-body {
   margin-top: 18rpx;
@@ -1304,13 +1313,13 @@ loadChapterTotals().then((map) => {
 .sheet-toggle-text {
   font-size: 24rpx;
   font-weight: 600;
-  color: var(--c-brand-text);
+  color: var(--c-brand-ink);
 }
 .sheet-toggle-ico {
   margin-left: auto;
   font-size: 30rpx;
   line-height: 1;
-  color: var(--c-brand-text);
+  color: var(--c-brand-ink);
   transform: rotate(90deg);
   transition: transform 0.2s ease;
 }
@@ -1420,7 +1429,8 @@ loadChapterTotals().then((map) => {
   font-size: 24rpx;
   line-height: 88rpx;
   border-radius: 999rpx;
-  color: var(--c-ink-3);
+  /* surface-3 上深色只有 4.01；ink-2 到 6.18，未选中态仍然弱于选中态 */
+  color: var(--c-ink-2);
 }
 .vs-item.on {
   background: var(--c-surface);
@@ -1500,7 +1510,7 @@ loadChapterTotals().then((map) => {
 }
 .m-sum-item.s-untrained {
   background: var(--c-surface-3);
-  color: var(--c-ink-3);
+  color: var(--c-ink-2);
 }
 
 /* 热力网格：6 列，课多只纵向滚 */
@@ -1522,11 +1532,12 @@ loadChapterTotals().then((map) => {
 .m-num {
   font-size: 30rpx;
   font-weight: 700;
+  margin-top: 14rpx;
 }
 .m-due {
   position: absolute;
-  top: 4rpx;
-  right: 6rpx;
+  top: 2rpx;
+  right: 4rpx;
   font-size: 24rpx;
   line-height: 1;
   padding: 2rpx 5rpx;
@@ -1669,7 +1680,8 @@ loadChapterTotals().then((map) => {
 }
 .ls-btn.off {
   background: var(--c-surface-3);
-  color: var(--c-ink-4);
+  /* ink-4 在 surface-3 上深色仅 2.44、ink-3 也只有 4.01；抬到 ink-2 才过 4.5 */
+  color: var(--c-ink-2);
 }
 
 /* 卡面笔记编辑器 */

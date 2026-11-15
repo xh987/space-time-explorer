@@ -1,5 +1,9 @@
 <template>
   <view class="result-page">
+    <!-- 成绩未就绪时先盖住页面：无参数深链在跳转前不再露出 0 分/默认题量的假成绩 -->
+    <view v-if="!pageReady" class="result-loading-mask">
+      <text class="result-loading-text">正在读取本局成绩…</text>
+    </view>
     <!-- 导航栏组件 -->
     <NavBar :title="showCardModal ? '获得知识卡片' : '答题结果'" @back="goHome" />
 
@@ -352,7 +356,8 @@
         >
           返回地图
         </button>
-        <button v-if="!isExam" class="btn-default" @tap="goHome">
+        <!-- 每日一题主按钮已是「返回首页」，次级不再重复渲染同一入口 -->
+        <button v-if="!isExam && gameMode !== 'daily'" class="btn-default" @tap="goHome">
           返回首页
         </button>
       </view>
@@ -499,6 +504,8 @@ const urlCorrectCount = ref(null)
 const urlTotalQuestions = ref(null)
 const urlScore = ref(null)
 const urlChallengeStars = ref(null)
+// 成绩数据校验通过前不渲染正式内容，避免无参数深链先露出默认成绩
+const pageReady = ref(false)
 // 限时小卷：用时、未答数、组卷范围（再来一卷沿用）
 const examTimeUsed = ref(0)
 const examUnanswered = ref(0)
@@ -1002,6 +1009,7 @@ onLoad(async (options) => {
     }, 1500)
     return
   }
+  pageReady.value = true
 
   // 仅在本次答题有记录时发奖，避免刷新或回退重复结算；
   // 错题重练同样发奖：经验全额、金币按重打 20%，但不加伙伴被动、不重复累加统计
@@ -1469,9 +1477,14 @@ const copyShareText = (text) => {
 // 分享卡片
 const onShare = () => {
   const card = knowledgeCard.value
+  // Boss 关 / 未收录卡时没有卡片内容：明确提示，不再静默
+  if (!card) {
+    uni.showToast({ title: '本关暂无知识卡，暂不能分享', icon: 'none' })
+    return
+  }
   // 微信小程序分享：实际由 open-type="share" 触发 onShareAppMessage
   // #ifdef H5
-  if (card) {
+  {
     const title = card.title || ('时空印记 · 本' + unitWord.value + '知识卡')
     const text = `${title}\n${card.summary || ''}`.trim()
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
@@ -1486,7 +1499,7 @@ const onShare = () => {
     return
   }
   // #endif
-  console.log('分享知识卡片:', card && card.title)
+  console.log('分享知识卡片:', card.title)
 }
 
 // 跳过卡片直接继续 - Boss关卡也直接跳转地图
@@ -1562,7 +1575,8 @@ const onPrimaryAction = () => {
   }
   // 每日一题当天只能完成一次，结算后直接回首页，不再进入「再玩一次」
   if (gameMode.value === 'daily') {
-    goHome()
+    // 主按钮已取过 action 锁，这里不能再走 goHome 的二次取锁，否则 600ms 内点击全部失效
+    goHome(true)
     return
   }
   if (gameMode.value === 'level' && !isLevelPassed.value) {
@@ -1663,8 +1677,9 @@ const goMap = () => {
   })
 }
 
-const goHome = () => {
-  if (!beginAction()) return
+const goHome = (fromPrimary = false) => {
+  // 模板 @tap/@back 会把事件对象传进来，只有显式 true（主按钮已取锁）才跳过二次取锁
+  if (fromPrimary !== true && !beginAction()) return
   uni.switchTab({
     url: '/pages/index/index',
     success: () => { store.resetGame() },
@@ -1675,6 +1690,20 @@ const goHome = () => {
 
 <style lang="scss" scoped>
 .result-page { min-height: calc(100 * var(--vh1)); background: $c-bg; }
+/* 成绩未就绪的遮挡层：无参数深链在跳转前不露出默认成绩 */
+.result-loading-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $c-bg;
+}
+.result-loading-text { font-size: 26rpx; color: var(--c-ink-3); }
 
 /* Boss关卡获得卡片页面 */
 .get-card-section {

@@ -2,7 +2,7 @@
   <view
     class="card-face"
     :class="['tpl-' + detail.template, { 'cf-set': !!set }, frameClass, achFrameClass]"
-    :style="set ? { '--set-accent': set.accent } : null"
+    :style="set ? { '--set-accent': set.accent, '--set-ink': set.ink || set.accent } : null"
   >
     <!-- 套卡角标：只在卡面出现，列表课格不加 -->
     <text v-if="set" class="cf-set-badge">套</text>
@@ -426,7 +426,7 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
   min-width: 40rpx;
   padding: 4rpx 12rpx;
   border-radius: 0 24rpx 0 12rpx;
-  background: var(--set-accent);
+  background: var(--set-ink, var(--set-accent));
   color: #fff;
   font-size: 24rpx;
   line-height: 1.3;
@@ -468,7 +468,7 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
 .cf-tag {
   font-size: 24rpx;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--accent-soft);
   border-radius: 10rpx;
   padding: 2rpx 12rpx;
@@ -477,7 +477,7 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
 .cf-vol {
   margin-left: 8rpx;
   font-size: 24rpx;
-  color: var(--c-ink-4);
+  color: var(--c-ink-3);
 }
 .cf-state {
   margin-left: auto;
@@ -485,7 +485,7 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
   align-items: center;
   gap: 6rpx;
   font-size: 24rpx;
-  color: var(--c-ink-4);
+  color: var(--c-ink-3);
 }
 .cf-stars {
   color: var(--c-gold);
@@ -496,7 +496,7 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
   font-weight: 600;
 }
 .cf-collected {
-  color: var(--c-ink-4);
+  color: var(--c-ink-3);
 }
 
 .cf-name {
@@ -529,7 +529,8 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
   top: -6rpx;
   font-size: 24rpx;
   line-height: 1.5;
-  color: var(--c-gold-ink);
+  /* 浅色 gold-ink 在 gold-soft 上只有 4.4；paper-ink 深色仍是同色值，深色档不变 */
+  color: var(--c-paper-ink);
   background: var(--c-gold-soft);
   border-radius: 8rpx;
   padding: 0 10rpx;
@@ -558,7 +559,7 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
   margin-left: 8rpx;
   font-size: 24rpx;
   line-height: 1.5;
-  color: var(--c-gold-ink);
+  color: var(--c-paper-ink);
   background: var(--c-gold-soft);
   border-radius: 8rpx;
   padding: 0 8rpx;

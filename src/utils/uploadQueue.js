@@ -29,7 +29,9 @@ let lastTriggerAt = 0
 // 会话内单调递增，避免同一毫秒的两次触发生成相同 id 被 enqueue 当成重复包
 let packSeq = 0
 // 队列写盘失败时缓存已生成的增量包：下一轮沿用同一批包 id，避免新 id 绕过服务端去重
+// 内存缓冲同样要绑定账号，换号后不能把上一账号的包带进当前队列
 let unsavedBuilt = null
+let unsavedAccount = ''
 
 function readUnsaved(account) {
   try {
@@ -57,6 +59,7 @@ function writeUnsaved(account, built) {
 
 function clearUnsaved() {
   unsavedBuilt = null
+  unsavedAccount = ''
   try {
     storage.removeItem(UNSAVED_KEY)
   } catch (e) {
@@ -438,8 +441,10 @@ export async function triggerUpload(trigger) {
   const account = (identity && (identity.uid || identity.did)) || ''
   // 上一轮队列没写成功：沿用同一批包（含同一批 id 与 nextCursor），
   // 否则重新组包会换新 id，同一段增量会被服务端当成新包重复计数。
-  // 优先读落盘缓冲（重启后仍有效），且只认当前账号那批
-  const built = readUnsaved(account) || unsavedBuilt || buildPacks(trigger, identity)
+  // 优先读落盘缓冲（重启后仍有效），且只认当前账号那批；
+  // 内存缓冲也只在账号一致时复用，换号后重新组包
+  const memoryBuilt = unsavedAccount && unsavedAccount === account ? unsavedBuilt : null
+  const built = readUnsaved(account) || memoryBuilt || buildPacks(trigger, identity)
   const packs = built.packs
   let next = state
   packs.forEach((pack) => { next = enqueue(pack, next) })
@@ -448,6 +453,7 @@ export async function triggerUpload(trigger) {
   const queued = writeState(next)
   if (!queued) {
     unsavedBuilt = built
+    unsavedAccount = account
     writeUnsaved(account, built)
     return
   }

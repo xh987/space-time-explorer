@@ -230,7 +230,8 @@ export function normalizeReviewQueue(value, now = Date.now()) {
     if (!entry) return
     if (entry.g && now - entry.t > REVIEW_TOMBSTONE_DAYS * DAY_MS) return
     // 题面清理后题干/正确项变化会换键：旧键重映射到新键，新旧并存时按键合并
-    const targetKey = migrateReviewKey(key)
+    // 撞上现役题的旧键只在题号匹配时迁移，两道题各自保留排程与错次
+    const targetKey = migrateReviewKey(key, entry.q)
     const prev = items[targetKey]
     items[targetKey] = prev ? mergeOne(prev, entry) : entry
   })
@@ -323,7 +324,7 @@ export function seedWrongEntries(value, wrongQuestions, today, now = Date.now())
     if (!question || !question.id) return
     // 快照先按迁移表归一：老档里的错题 id 与题干可能都还是旧的
     const id = migrateQuestionId(question.id)
-    const key = migrateReviewKey(makeReviewKey(question))
+    const key = migrateReviewKey(makeReviewKey(question), id)
     if (!key) return
     const meta = getQuestionMeta({ ...question, id })
     const existingKey = norm.items[key] ? key : keyById.get(id)

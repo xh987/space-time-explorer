@@ -13,6 +13,10 @@ import { getDailyQuizState, getLocalDateKey, getQuestionSubjectById } from './da
 import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
 import { dataManager } from './dataManager'
+import { WEEKLY_TASKS } from './weeklyTasks'
+
+// 当前周常任务 id 集合：成就计数只认当前 8 条，旧版遗留 id 不参与
+const WEEKLY_TASK_IDS = new Set(WEEKLY_TASKS.map((t) => t.id))
 
 // 稀有度奖励表：结算时按此表合计发放，同一成就 id 只发一次
 export const ACHIEVEMENT_REWARDS = {
@@ -120,7 +124,7 @@ const SERIES_DEFS = {
     { id: 'weekly_1', name: '周常起步', description: '本周领取 1 个周常奖励', icon: '📌', rarity: 'common', metric: 'weeklyClaimedCount', target: 1 },
     { id: 'weekly_2', name: '周常常客', description: '本周领取 2 个周常奖励', icon: '📋', rarity: 'rare', metric: 'weeklyClaimedCount', target: 2 },
     { id: 'weekly_3', name: '周常达人', description: '本周领取 3 个周常奖励', icon: '📊', rarity: 'epic', metric: 'weeklyClaimedCount', target: 3 },
-    { id: 'weekly_4', name: '周常全清', description: '本周领取全部 4 个周常奖励', icon: '🗓️', rarity: 'epic', metric: 'weeklyClaimedCount', target: 4 }
+    { id: 'weekly_4', name: '周常全清', description: '本周领取全部 8 个周常奖励', icon: '🗓️', rarity: 'epic', metric: 'weeklyClaimedCount', target: 8 }
   ],
   cards: [
     { id: 'cards_10', name: '卡牌新秀', description: '收集 10 张知识卡', icon: '🃏', rarity: 'common', metric: 'companionCardsOwned', target: 10 },
@@ -715,7 +719,7 @@ export function calculateStats(store) {
     challengeStarsSum: challengeKeys.reduce((sum, key) => sum + toNumber(challengeStars[key]), 0),
     sprintBestCorrect: toNumber(sprintBest.bestCorrect),
     sprintBestCombo: toNumber(sprintBest.bestCombo),
-    weeklyClaimedCount: (store.weeklyClaimed || []).length,
+    weeklyClaimedCount: (store.weeklyClaimed || []).filter((id) => WEEKLY_TASK_IDS.has(id)).length,
     companionLevel: toNumber(user.companionLevel) || 1,
     companionExp: toNumber(user.companionExp),
     companionMood: toNumber(user.companionMood && user.companionMood.value),

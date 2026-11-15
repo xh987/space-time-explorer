@@ -545,12 +545,16 @@ export function protectCollectionSnapshot(cloudCollection, localCollection) {
   // 代际判废：本地已清零时，云端旧代际整层不得回写；反之云端已清零则直接采信云端
   if (l.collectionResetAt > c.collectionResetAt) return l
   if (c.collectionResetAt > l.collectionResetAt) return c
-  const owned = new Set(c.owned)
+  const cOwned = new Set(c.owned)
+  // 老云端行没有 base，整层采纳时本机新收集件可能还没上云：owned 必须取并集，
+  // 否则云端旧快照会把本机这段时间新抽到的件整批抹掉
+  const owned = Array.from(new Set([...c.owned, ...l.owned])).sort()
+  const gainedOwned = l.owned.some((id) => !cOwned.has(id))
   const exclusive = { ...c.exclusive }
   const refunded = { ...c.refunded }
   let refund = 0
   Object.keys(l.exclusive).forEach((id) => {
-    if (owned.has(id)) {
+    if (cOwned.has(id)) {
       // 云端已入册、本地还攒着该件专属：按台账差额折回通用残片，不能直接丢
       const item = COLLECT_BY_ID[id]
       if (!item) return
@@ -570,10 +574,10 @@ export function protectCollectionSnapshot(cloudCollection, localCollection) {
     if (!item) return
     refunded[id] = Math.min(exchangeCostOf(item.rarity), Math.max(refunded[id] || 0, l.refunded[id]))
   })
-  const spentLocal = l.owned.some((id) => !owned.has(id)) || exclusiveTotal(l) > exclusiveTotal(c)
+  const spentLocal = gainedOwned || exclusiveTotal(l) > exclusiveTotal(c)
   // 整层回灌时把同 id 的本地获得序号带回来，否则共享件序号被云端 0 覆盖、最近排序失真
   const ownedSeq = { ...c.ownedSeq }
-  c.owned.forEach((id) => {
+  owned.forEach((id) => {
     ownedSeq[id] = Math.max(
       clampInt(c.ownedSeq[id], 0, 999999, 0),
       clampInt(l.ownedSeq[id], 0, 999999, 0)
@@ -582,7 +586,8 @@ export function protectCollectionSnapshot(cloudCollection, localCollection) {
   // 保底计数没有 base 可算差值：本地有消费凭据就按本地（刚清零），否则取较大值保住已有进度
   return {
     ...c,
-    ownedSeq: disambiguateSeq(ownedSeq, c.owned),
+    owned,
+    ownedSeq: disambiguateSeq(ownedSeq, owned),
     fragments: clampInt((spentLocal ? l.fragments : Math.max(c.fragments, l.fragments)) + refund, 0, 999999, 0),
     exclusive,
     refunded,

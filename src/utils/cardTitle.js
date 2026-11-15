@@ -9,12 +9,13 @@ import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { canonicalCardId } from './cardIds'
 
 // 学科主色/浅底：25 册套共用这 5 组，不为每册单写皮肤
+// ink 为白字角标专用深色底（白字 ≥4.5:1），浅色主题不可直接用 accent 当角标底
 export const CARD_SET_SKINS = {
-  history: { accent: '#8B4513', tint: '#F8EFE6' },
-  geography: { accent: '#1E88E5', tint: '#EAF3FD' },
-  morality: { accent: '#2E7D32', tint: '#EAF4EA' },
-  biology: { accent: '#00897B', tint: '#E6F5F2' },
-  chemistry: { accent: '#C62828', tint: '#FBECEC' }
+  history: { accent: '#8B4513', tint: '#F8EFE6', ink: '#8B4513' },
+  geography: { accent: '#1E88E5', tint: '#EAF3FD', ink: '#1565C0' },
+  morality: { accent: '#2E7D32', tint: '#EAF4EA', ink: '#1B5E20' },
+  biology: { accent: '#00897B', tint: '#E6F5F2', ink: '#00695C' },
+  chemistry: { accent: '#C62828', tint: '#FBECEC', ink: '#B71C1C' }
 }
 
 const SUBJECT_TITLE_SUFFIX = '藏书家'
@@ -121,6 +122,7 @@ export function buildCardTitleState(owned, achievements = []) {
         complete,
         accent: skin.accent,
         tint: skin.tint,
+        ink: skin.ink,
         titleId: `set:${subject.id}:${volume.key}`
       }
       groups[group.key] = group

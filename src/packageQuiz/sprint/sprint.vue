@@ -1,5 +1,5 @@
 <template>
-  <view class="sprint-page">
+  <view class="sprint-page" :class="{ 'is-result': state === 'result' }">
     <view v-if="state === 'loading'" class="sprint-state">
       <text class="sprint-state-icon">⚡</text>
       <text class="sprint-state-text">正在准备题目…</text>
@@ -583,9 +583,26 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 .sprint-page {
   min-height: calc(100 * var(--vh1));
+  /* #ifdef H5 */
+  /* H5 自带 44px 页面标题栏（pages.json 已配 navigationBarTitleText），
+     再按 100vh 撑满会在三档状态下多出 44px 空白可滚动 */
+  min-height: calc(100 * var(--vh1) - 44px);
+  /* #endif */
   background: $c-bg;
   padding: $spr-32 $spr-24 $spr-48;
   box-sizing: border-box;
+}
+/* 结算态占满可视区并垂直居中：上下留白对称，不再让空白全堆在卡片下方 */
+.sprint-page.is-result {
+  min-height: calc(100 * var(--vh1));
+  /* #ifdef H5 */
+  min-height: calc(100 * var(--vh1) - 44px);
+  /* #endif */
+  /* 上下内边距取同值，保证居中后上下留白严格对称 */
+  padding-top: $spr-48;
+  padding-bottom: $spr-48;
+  display: flex;
+  flex-direction: column;
 }
 
 .sprint-state {
@@ -728,7 +745,10 @@ onUnmounted(() => {
 .sprint-feedback.wrong { color: $c-error-text; }
 
 .sprint-result {
-  min-height: calc(70 * var(--vh1));
+  /* 容器按结算卡内容高度收缩，再由 auto 外边距在页面里垂直居中；
+     卡片比可视区高时 auto 退化为 0，不会把顶部裁掉 */
+  min-height: 0;
+  margin: auto 0;
   display: flex;
   align-items: center;
   justify-content: center;

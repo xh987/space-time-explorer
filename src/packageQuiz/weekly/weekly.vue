@@ -19,6 +19,7 @@
         <view class="task-foot">
           <text class="task-num">{{ t.current }}/{{ t.target }}</text>
           <text v-if="t.claimed" class="state claimed">已领取</text>
+          <text v-else-if="t.capBlocked" class="state capped">本周额度已满</text>
           <view v-else-if="t.done" class="state btn" @tap="claim(t)">领取</view>
           <text v-else class="state">进行中</text>
         </view>
@@ -54,10 +55,11 @@ onUnmounted(stopDayWatch)
 const tasks = computed(() => view.value.tasks)
 const weekRange = computed(() => view.value.weekRange)
 const doneCount = computed(() => tasks.value.filter((t) => t.done).length)
-const claimedCoins = computed(() => tasks.value.filter((t) => t.claimed).reduce((s, t) => s + t.reward, 0))
+// 已领金币含旧版 legacy：换版当周不会因为任务 id 换了而显示偏低
+const claimedCoins = computed(() => view.value.claimedCoins)
 
 const claim = async (task) => {
-  if (!task.done || task.claimed) return
+  if (!task.done || task.claimed || task.capBlocked) return
   // 设备时间回拨：当前周键早于水位，明确提示而不是静默失败；
   // 当前周键更晚则是正常跨周，交给 claimWeeklyTask 先刷新再判
   const currentKey = getWeekKey()
@@ -66,8 +68,14 @@ const claim = async (task) => {
     return
   }
   const ok = await store.claimWeeklyTask(task.id)
-  if (ok) uni.showToast({ title: `+${task.reward} 金币`, icon: 'none' })
   view.value = buildWeeklyList(store)
+  if (ok) {
+    uni.showToast({ title: `+${task.reward} 金币`, icon: 'none' })
+  } else {
+    // 领取失败且本条已被总额封顶：给出明确原因，避免按钮点了没反应
+    const fresh = view.value.tasks.find((t) => t.id === task.id)
+    if (fresh && fresh.capBlocked) uni.showToast({ title: '本周额度已满', icon: 'none' })
+  }
 }
 </script>
 
@@ -172,6 +180,10 @@ const claim = async (task) => {
 
 .state.claimed {
   color: $c-gray-400;
+}
+
+.state.capped {
+  color: $c-warning;
 }
 
 .btn {

@@ -845,7 +845,7 @@
 
 <script setup>
 import { ref, computed, reactive, onMounted, onUnmounted } from 'vue'
-import { onShow, onHide, onUnload } from '@dcloudio/uni-app'
+import { onShow, onHide, onUnload, onBackPress } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useSettingsStore } from '../../stores/settings'
 import { useUserStore, COIN_BADGES } from '../../stores/user'
@@ -975,16 +975,39 @@ const pickTitle = (item) => {
   else useCardTitleSlot()
   uni.showToast({ title: same ? '已取消佩戴' : `已佩戴「${item.name}」`, icon: 'none' })
 }
-// 弹层（商店 / 资料编辑）开着时离开：卸载或 tabBar 切页都要把 H5 body 滚动锁释放，
+// 弹层（商店 / 资料编辑 / 称号半屏）开着时离开：卸载或 tabBar 切页都要把 H5 body 滚动锁释放，
 // 否则锁计数会带到其它页面、body 一直 overflow:hidden
 const releaseOverlays = () => {
   showShop.value = false
   profileEditorOpen.value = false
+  titleSheetOpen.value = false
   resetPageScroll()
 }
 onUnload(releaseOverlays)
-onHide(releaseOverlays)
+// 切后台只释放 body 滚动锁：资料编辑草稿与称号半屏状态保留，回前台由 onShow 重新补锁
+onHide(() => {
+  resetPageScroll()
+})
+onBackPress(() => {
+  if (titleSheetOpen.value) {
+    closeTitleSheet()
+    return true
+  }
+  if (showShop.value) {
+    closeShop()
+    return true
+  }
+  if (profileEditorOpen.value) {
+    closeProfileEditor()
+    return true
+  }
+  return false
+})
 onShow(() => {
+  // 从后台回来时弹层还在：补回滚动锁，避免半屏/商店下方的页面跟着滚
+  if (showShop.value || profileEditorOpen.value || titleSheetOpen.value) {
+    lockPageScroll()
+  }
   refreshVolumeTitle()
   // 云同步可能改写设置层，进页时以 store 为准重新对齐音量；静态页走舒缓 BGM
   applyAudioSettings()

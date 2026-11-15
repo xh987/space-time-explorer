@@ -70,8 +70,9 @@ import {
   normalizeLastVolume
 } from './layerMerge'
 import { normalizeSprintBest } from './sprintQuiz'
-import { protectCollectionSnapshot, collectionResetAtOf } from './collectibles'
+import { protectCollectionSnapshot, collectionResetAtOf, normalizeCollection } from './collectibles'
 import { getLocalDateKey } from './dailyQuiz'
+import { configureAudio } from './sfx'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
 // 待推送队列按标签各存一键：两个标签共用 ste_cloud_sync 时，后写的会把对方刚记的层覆盖掉
@@ -948,7 +949,10 @@ function reloadLocalStores() {
     const settingsStore = useSettingsStore()
     if (storage.getItem(STORAGE_KEYS.SETTINGS) !== null) settingsStore.loadFromStorage()
     else settingsStore.$patch(DEFAULT_SETTINGS)
-  } catch (e) { /* store 未就绪 */ }
+    // 音量引擎在模块级单例里，不会随 store 回灌自己更新：换号后必须按新账号设置重设，
+    // 否则会继续沿用上一账号的音量
+    configureAudio({ sfxVolume: settingsStore.sfxVolume, bgmVolume: settingsStore.bgmVolume })
+  } catch (e) { /* store 未就绪或音频引擎未初始化 */ }
   resetTabWritten()
 }
 
@@ -1588,13 +1592,16 @@ async function pushLayer(layer) {
     return true
   }
 
+  // 本地落地必须早于 meta：meta.base 的含义是「本机存储已经是这份内容」。
+  // 反过来先写 meta，一旦本地写失败/进程中断，下一轮会把旧的本地值当成改动，
+  // 用 base=云端结果做 l+r-b 计数合并，同一段增量被结算两次（或把水位回退）。
+  applyRemoteLayer(entry, result.data)
   writeLayerMeta(s.account, layer, {
     rev: result.rev,
     base: result.data,
     updatedAtByServer: result.updatedAtByServer,
     hash: contentHash(result.data)
   })
-  applyRemoteLayer(entry, result.data)
   reloadLocalStores()
   broadcast('cloud-merged', { layer })
   return true
@@ -1618,6 +1625,14 @@ async function adoptCloudLayer(s, entry, cloud) {
     const meta = readLayerMeta(s.account, entry.layer)
     payload = mergeLayerPayload(entry.layer, meta.base || {}, local.data, cloud.data)
     needPush = true
+  } else if (entry.layer === 'user' && !cloud.rev) {
+    // 老版本云端行没有 rev/base，只能整层取用：纯整层覆盖会丢掉本机新抽到、尚未上云的收集件，
+    // 所以收藏快照先按保护规则取并集（owned 并集 + 残片/台账/保底不回退），有变化再把合并结果推回云端
+    const guarded = protectCollectionSnapshot(cloud.data.companionCollection, local.data.companionCollection)
+    if (!deepEqual(guarded, normalizeCollection(cloud.data.companionCollection))) {
+      payload = { ...payload, companionCollection: guarded }
+      needPush = true
+    }
   }
   backupLocalLayer(entry.key, local.data)
   applyRemoteLayer(entry, payload)

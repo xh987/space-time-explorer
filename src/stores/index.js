@@ -14,7 +14,7 @@ import { getVolumeConfig } from '../utils/chapterConfig'
 import { hasAvailableLevelIds, isLevelAvailable } from '../utils/levelAvailability'
 import { getLocalDateKey, shiftLocalDateKey, toLocalDateKey } from '../utils/localDate'
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
-import { getWeekKey, WEEKLY_TASKS, getWeeklyStats, resolveWeeklyReset } from '../utils/weeklyTasks'
+import { getWeekKey, WEEKLY_TASKS, WEEKLY_TOTAL_COINS, getWeeklyStats, resolveWeeklyReset, sumWeeklyClaimedCoins } from '../utils/weeklyTasks'
 import {
   getAnswerRecordPolicy,
   isReplayLevelRun,
@@ -140,7 +140,19 @@ const LEGACY_LEVEL_KEY_MIGRATION = {
 }
 
 function migrateLegacyLevelKey(id) {
-  return LEGACY_LEVEL_KEY_MIGRATION[id] || id
+  const key = String(id || '')
+  const direct = LEGACY_LEVEL_KEY_MIGRATION[key]
+  if (direct) return direct
+  // 速通（-speed）与挑战（challenge:）共用同一套关卡键
+  if (key.endsWith('-speed')) {
+    const base = LEGACY_LEVEL_KEY_MIGRATION[key.slice(0, -6)]
+    if (base) return base + '-speed'
+  }
+  if (key.startsWith('challenge:')) {
+    const base = LEGACY_LEVEL_KEY_MIGRATION[key.slice(10)]
+    if (base) return 'challenge:' + base
+  }
+  return key
 }
 
 function migrateLegacyLevelProgress(progress) {
@@ -163,6 +175,24 @@ function migrateLegacyLevelProgress(progress) {
       bestScore: Math.max(Number(prev.bestScore) || 0, Number(item.bestScore) || 0),
       lastPlayed: Math.max(Number(prev.lastPlayed) || 0, Number(item.lastPlayed) || 0)
     }
+  })
+  return out
+}
+
+function migrateLegacyLevelSessions(sessions) {
+  const src = sessions && typeof sessions === 'object' ? sessions : {}
+  const out = {}
+  Object.keys(src).forEach((key) => {
+    const next = migrateLegacyLevelKey(key)
+    const prev = out[next]
+    if (prev === undefined) {
+      out[next] = src[key]
+      return
+    }
+    // 新旧键并存：保留开始时间较新的续答快照
+    const prevAt = Number(prev && prev.startedAt) || 0
+    const nextAt = Number(src[key] && src[key].startedAt) || 0
+    out[next] = nextAt >= prevAt ? src[key] : prev
   })
   return out
 }
@@ -259,7 +289,7 @@ export const useGameStore = defineStore('game', {
       unlockedChapters: saved.unlockedChapters || [],
       levelProgress: migrateLegacyLevelProgress(saved.levelProgress),
       // 未完成关卡的续答快照（按 levelId 存），老存档没有该字段时自动为空对象
-      levelSessions: (saved.levelSessions && typeof saved.levelSessions === 'object') ? saved.levelSessions : {},
+      levelSessions: migrateLegacyLevelSessions(saved.levelSessions),
       answerHistory: saved.answerHistory || [],
       questionStats: migrateQuestionStatMap(saved.questionStats),
       wrongQuestions: savedWrongQuestions,
@@ -1639,6 +1669,9 @@ export const useGameStore = defineStore('game', {
       // 周键未对齐（回拨 / 老存档未初始化）：不发放
       if (!this.weeklyKey || key !== this.weeklyKey) return false
       if (this.weeklyClaimed.includes(taskId)) return false
+      // 长期护栏：本周已领（含旧版 legacy 奖励）加本条不得超过 300，
+      // 换版当周旧 4 条与未来再扩容都靠这条兜住，不依赖发放侧自觉
+      if (sumWeeklyClaimedCoins(this.weeklyClaimed) + task.reward > WEEKLY_TOTAL_COINS) return false
       // 以领取当下的真实进度为准，避免跨周后页面还挂着上周的 done 状态
       const stats = getWeeklyStats(this)
       if ((Number(stats[task.stat]) || 0) < task.target) return false
@@ -1793,7 +1826,7 @@ export const useGameStore = defineStore('game', {
         unlockedLevels: mergeUnlockedLevels(saved.unlockedLevels),
         unlockedChapters: saved.unlockedChapters || [],
         levelProgress: migrateLegacyLevelProgress(saved.levelProgress),
-        levelSessions: (saved.levelSessions && typeof saved.levelSessions === 'object') ? saved.levelSessions : {},
+        levelSessions: migrateLegacyLevelSessions(saved.levelSessions),
         answerHistory: saved.answerHistory || [],
         questionStats: migrateQuestionStatMap(saved.questionStats),
         wrongQuestions: normalizeWrongQuestions(saved.wrongQuestions),

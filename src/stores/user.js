@@ -807,7 +807,9 @@ export const useUserStore = defineStore('user', {
       }
       userLayerDamaged = false
       const saved = dataManager.loadUser()
-      this.$patch({
+      // 直接赋值而不是 $patch：换账号后 companionCards / cardNotes / cardReview 等对象字段
+      // 必须被整体替换，$patch 的深合并会把上一账号的残片、退款台账、已有序号留在内存里
+      Object.assign(this, {
         userId: saved.userId || generateUserId(),
         nickname: saved.nickname || '时空探险家',
         avatar: saved.avatar || '',

@@ -67,9 +67,10 @@ export function refreshDailyPlan() {
   }
   if (view.all && !view.credited) {
     user.markDailyPlanCredited(today)
-    game.checkInToday()
-    // 只做每日计划、不做每日一题的日子也要拿连签里程碑金币；按自然日入账一次
-    grantDailyStreakCoins(game, game.streakDays, today).catch(() => {})
+    // 只有当天首次签到才发连签里程碑金币；重复进页面/跨日重算不再换日补发
+    if (game.checkInToday()) {
+      grantDailyStreakCoins(game, game.streakDays, today).catch(() => {})
+    }
     view.credited = true
   }
   return view

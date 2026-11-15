@@ -280,7 +280,7 @@ function goPractice() {
 }
 .weak-go {
   font-size: 24rpx;
-  color: var(--c-brand-text);
+  color: var(--c-brand-ink);
   padding: 8rpx 18rpx;
   background: var(--c-brand-soft);
   border-radius: 20rpx;
