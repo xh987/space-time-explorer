@@ -18,7 +18,8 @@ import { resolveFace } from './partnerCatalog'
 import { itemById } from './partnerItems'
 
 import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
-import { getLocalDateKey } from './localDate'
+import { getLocalDateKey, getLocalWeekKey } from './localDate'
+import { normalizeDailyStats, mergeDailyStats } from './dailyStats'
 import { normalizeReviewQueue, mergeReviewQueue } from './reviewQueue'
 import { ATLAS_SUBJECTS, ATLAS_TOTAL, listCompletedCardGroups } from './knowledgeAtlas'
 import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
@@ -620,6 +621,14 @@ export function normalizeLayerPayload(layer, payload) {
     data.examHistory = normalizeExamHistory(data.examHistory)
     data.weeklyKey = typeof data.weeklyKey === 'string' ? data.weeklyKey : ''
     data.weeklyClaimed = normalizeWeeklyClaimed(data.weeklyClaimed)
+    // 按日首通统计：清洗坏键/负数，保留 30 天滚动窗口
+    data.dailyStats = normalizeDailyStats(data.dailyStats)
+    // 落盘/云端归一：晚于当前周的周键夹回当前周；已领取记录保留（水印只前进不后退），
+    // 回拨后展示当前周进度但额度仍被已领占用
+    const normalizedWeekKey = getLocalWeekKey()
+    if (data.weeklyKey && normalizedWeekKey && data.weeklyKey > normalizedWeekKey) {
+      data.weeklyKey = normalizedWeekKey
+    }
     // 已读事件：老存档补空数组，排序保证跨端合并后深比较一致
     data.readEvents = unionList(data.readEvents).filter(v => typeof v === 'string').sort()
   }
@@ -1290,7 +1299,13 @@ function mergeGame(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
-  const mergedWeeklyKey = pickLaterDate(b.weeklyKey, l.weeklyKey, r.weeklyKey) || ''
+  const mergedWeeklyKeyRaw = pickLaterDate(b.weeklyKey, l.weeklyKey, r.weeklyKey) || ''
+  // 晚于当前周的周键（时钟前拨或旧版本遗留）不再写回本地，也不参与当前周额度，
+  // 否则云合并会把账号锁到未来日期
+  const currentWeekKey = getLocalWeekKey()
+  const mergedWeeklyKey = mergedWeeklyKeyRaw && currentWeekKey && mergedWeeklyKeyRaw > currentWeekKey
+    ? currentWeekKey
+    : mergedWeeklyKeyRaw
   // 错题删除不无条件优先：一端删了、另一端在 base 之后又答错，以更新的错答为准。
   // 只有另一端自 base 起没再改动过，才认这次删除（例如已掌握移出错题本）。
   const mergedWrongQuestions = mergeListById(
@@ -1369,11 +1384,15 @@ function mergeGame(base, local, remote) {
       mergeExamRecord,
       { sort: (x, y) => toNum(y.timestamp) - toNum(x.timestamp) }
     ).slice(0, 200),
+    // 按日首通统计：同一端取较大值（不累加）；各账号的桶都保留在本地，
+    // 上传云端前再按当前账号过滤，避免退出登录/换号时删本地学习数据
+    dailyStats: mergeDailyStats(b.dailyStats, l.dailyStats, r.dailyStats),
     weeklyKey: mergedWeeklyKey,
-    // 领取记录按周隔离：只合并与最终周键相同的那一端，跨周不串味
+    // 领取记录按周隔离：合并同周及更晚周键（时钟回拨遗留）的一端，上周旧账本不并入；
+    // 水印只前进不后退，回拨后不得重复领取
     weeklyClaimed: unionList(
       ...(mergedWeeklyKey
-        ? [b, l, r].filter((p) => typeof p.weeklyKey === 'string' && p.weeklyKey === mergedWeeklyKey).map((p) => p.weeklyClaimed)
+        ? [b, l, r].filter((p) => typeof p.weeklyKey === 'string' && p.weeklyKey >= mergedWeeklyKey).map((p) => p.weeklyClaimed)
         : [b, l, r].map((p) => p.weeklyClaimed))
     ).filter((v) => typeof v === 'string')
   }

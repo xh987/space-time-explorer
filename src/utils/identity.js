@@ -107,6 +107,34 @@ export async function getAccountUid() {
   }
 }
 
+// 账号归属（同步）：优先用会话里的 uid（不受手机号/邮箱等登录别名影响），
+// 没有 uid 时退回账号串的本地摘要。两者都拿不到时返回空串 = 不做账号隔离，
+// 读写都不过滤桶，宁可少隔离也不丢数据。
+export function getAccountScope() {
+  try {
+    const session = parse(storage.getItem(SESSION_KEY))
+    if (!session) return ''
+    const uid = session.uid ? String(session.uid).trim() : ''
+    if (uid) return 'uid_' + uid
+    const account = session.account ? String(session.account).trim().toLowerCase() : ''
+    if (!account) return ''
+    return 'acc_' + localHash(UID_SALT + account)
+  } catch (e) {
+    return ''
+  }
+}
+
+// 旧式账号作用域（只有账号串摘要，不含 uid）：用于识别升级前写入的旧桶
+export function getLegacyAccountScope() {
+  try {
+    const session = parse(storage.getItem(SESSION_KEY))
+    const account = session && session.account ? String(session.account).trim().toLowerCase() : ''
+    return account ? 'acc_' + localHash(UID_SALT + account) : ''
+  } catch (e) {
+    return ''
+  }
+}
+
 export async function resolveIdentity() {
   return { did: getDeviceId(), uid: await getAccountUid() }
 }

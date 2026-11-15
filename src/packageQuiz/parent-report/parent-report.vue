@@ -4,9 +4,10 @@
       <text class="head-title">学习周报</text>
       <text class="head-range">{{ rangeText }}</text>
 
-      <template v-if="answered === 0">
+      <!-- 生成条件与学习日同源：只要本周有学习行为（含重打/复习/小卷）就出周报，题数可以是 0 -->
+      <template v-if="days === 0">
         <view class="empty">
-          <text class="empty-title">本周还没有答题记录</text>
+          <text class="empty-title">本周还没有学习记录</text>
           <text class="empty-sub">答一道题就能生成这份周报</text>
           <button class="btn" @click="goPractice">去练一关</button>
         </view>
@@ -23,7 +24,7 @@
             <text class="stat-label">答题</text>
           </view>
           <view class="stat">
-            <text class="stat-num">{{ rate }}%</text>
+            <text class="stat-num">{{ rateText }}</text>
             <text class="stat-label">正确率</text>
           </view>
           <view class="stat">
@@ -57,18 +58,14 @@
 <script setup>
 import { computed } from 'vue'
 import { useGameStore } from '@/stores'
-import { useUserStore } from '@/stores/user'
 import { getCardPool } from '@/utils/companion'
-import { getWeekBounds, toDayKey } from '@/utils/weeklyTasks'
-import { getMergedDayStats, getMetricsDays } from '@/utils/metrics'
-import { getLocalDateKey } from '@/utils/dailyQuiz'
+import { getWeekBounds, getAnswerStatsInRange } from '@/utils/weeklyTasks'
 import { buildLevelId } from '@/utils/levelUtils'
 import { buildLessonMastery } from '@/utils/masteryHeat'
 
 const DAY = 86400000
 
 const store = useGameStore()
-const userStore = useUserStore()
 const poolMap = {}
 getCardPool().forEach((card) => { poolMap[card.id] = card })
 
@@ -82,46 +79,31 @@ function inRange(timestamp, start, end) {
   return typeof timestamp === 'number' && timestamp >= start && timestamp < end
 }
 
-// 按日计数：答题数/正确数读 ste_metrics_v1 的日汇总，metrics 缺失的日期用 answerHistory 补齐，
-// 不再回算最多 500 条的逐题历史，也不会因为只有今天几条记录就少算成 1 天
-const metricDays = getMetricsDays()
-
-function rangeStats(start, end) {
-  return getMergedDayStats(start, end, metricDays, store.answerHistory)
-}
-
-const weekStats = rangeStats(bounds.start, bounds.end)
+// 作答统计与周常同源（getAnswerStatsInRange）：学习天数与题数在同一份口径里算，
+// 不再单独读 metrics 日汇总，避免同一天周报与周常显示不同题数
+const weekStats = getAnswerStatsInRange(store, bounds.start, bounds.end)
 const answered = weekStats.answered
 const correct = weekStats.correct
 
-// 学习天数：有答题记录的日期 ∪ 签到日期 ∪ 最近学习日
-const days = (() => {
-  const startKey = getLocalDateKey(bounds.start)
-  const endKey = getLocalDateKey(bounds.end - 1)
-  const set = new Set()
-  ;(weekStats.keys || []).forEach((key) => {
-    if (key >= startKey && key <= endKey) set.add(key)
-  })
-  const lastKeys = Array.isArray(userStore.lastStudyDate) ? userStore.lastStudyDate : [userStore.lastStudyDate]
-  ;((store && store.checkInDates) || []).concat(lastKeys).forEach((value) => {
-    const key = toDayKey(value)
-    if (key && key >= startKey && key <= endKey) set.add(key)
-  })
-  return Math.min(7, set.size)
-})()
+// 学习天数：有作答即算（含旧关重打、错题重练与小卷），0 作答的空卷与纯签到不计
+const days = Math.min(7, weekStats.activeDays)
 
 const rate = answered ? Math.round((correct / answered) * 100) : 0
+// 题数为 0（例如当天只有重打/签到式学习）时不给「正确率 0%」，用占位避免误导
+const hasAnswers = answered > 0
+const rateText = hasAnswers ? `${rate}%` : '—'
 
 // 上周对照：本周进行中只比上周同期（周一至同一星期几）
 const lastBounds = getWeekBounds(new Date(now.getTime() - 7 * DAY))
 const compareStart = lastBounds.start
 const compareEnd = lastBounds.start + elapsedDays * DAY
-const lastStats = rangeStats(compareStart, compareEnd)
+const lastStats = getAnswerStatsInRange(store, compareStart, compareEnd)
 const lastAnswered = lastStats.answered
 const lastRate = lastAnswered ? Math.round((lastStats.correct / lastAnswered) * 100) : 0
 
 const compareText = (() => {
   if (!lastAnswered) return '上周无记录'
+  if (!hasAnswers) return '本周暂无有效作答，暂不与上周对比'
   const label = inProgress ? '对比上周同期' : '对比上周'
   const deltaAnswer = answered - lastAnswered
   const deltaRate = rate - lastRate
@@ -159,6 +141,7 @@ const weak = (() => {
 })()
 
 const summary = (() => {
+  if (!hasAnswers) return `这周学习 ${days} 天，还没有有效作答记录。`
   const head = `这周练了 ${days} 天、${answered} 道题，正确率 ${rate}%。`
   if (weak.length) return `${head}建议先补「${weak[0].name}」。`
   if (rate >= 90) return `${head}保持这个节奏。`
@@ -169,7 +152,7 @@ const rangeText = `${bounds.startDate.getMonth() + 1}月${bounds.startDate.getDa
 
 const textVersion = computed(() => {
   const lines = [`【学习周报】${rangeText}`]
-  lines.push(`学习 ${days} 天 · 答题 ${answered} 道 · 正确率 ${rate}%`)
+  lines.push(`学习 ${days} 天 · 答题 ${answered} 道 · 正确率 ${rateText}`)
   lines.push(compareText)
   if (weak.length) {
     lines.push('待加强：' + weak.slice(0, 2).map((item) => `${item.name} ${item.percent}%`).join('、'))

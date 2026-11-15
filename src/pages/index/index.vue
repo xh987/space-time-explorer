@@ -207,7 +207,7 @@
           <text class="task-icon">🎯</text>
           <view class="task-body">
             <text class="task-title">周常任务</text>
-            <text class="task-desc">本周已完成 {{ weeklyDone }}/{{ weeklyTotal }} 项 · 最高 300 金币</text>
+            <text class="task-desc">本周已完成 {{ weeklyDone }}/{{ weeklyTotal }} 项 · 最高 {{ WEEKLY_TOTAL_COINS }} 金币</text>
             <text class="task-meta">每周一 00:00 重置</text>
           </view>
           <view class="task-right">
@@ -260,7 +260,7 @@ import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../
 import { getLocalDateKey } from '../../utils/localDate'
 import { getDueReviewCount } from '../../utils/reviewQueue'
 import { refreshDailyPlan } from '../../utils/dailyPlan'
-import { buildWeeklyList } from '../../utils/weeklyTasks'
+import { buildWeeklyList, WEEKLY_TOTAL_COINS } from '../../utils/weeklyTasks'
 import { achievements as achievementList } from '../../utils/achievements'
 import { dataManager } from '../../utils/dataManager'
 import { getSyncState, onSyncStateChange } from '../../utils/cloudSync'
@@ -384,11 +384,16 @@ const recoverPendingGrant = async () => {
   return true
 }
 
+// weeklyTick：跨天/回前台时强制重算周常摘要
+const weeklyTick = ref(0)
 // 整夜挂在前台跨 0 点：重算今日一题与每日计划，避免昨天的「已完成」挡住新一天
 const stopDayWatch = onLocalDayChange(() => {
   refreshDailyState()
   refreshPlan()
   refreshSprintBest()
+  // 跨周时同步刷新周常摘要：入口计数与周常页保持同一周
+  store.refreshWeekly()
+  weeklyTick.value++
 })
 onUnmounted(stopDayWatch)
 
@@ -412,7 +417,10 @@ const dailyMixText = computed(() => {
 })
 
 // ===== 周常任务（入口前置，进度与周常页同源） =====
-const weeklySummary = computed(() => buildWeeklyList(store))
+const weeklySummary = computed(() => {
+  weeklyTick.value
+  return buildWeeklyList(store)
+})
 const weeklyDone = computed(() => weeklySummary.value.tasks.filter(t => t.done).length)
 const weeklyTotal = computed(() => weeklySummary.value.tasks.length)
 
@@ -436,6 +444,9 @@ onShow(() => {
   refreshDailyState()
   refreshPlan()
   refreshSprintBest()
+  // 回到前台可能已跨周：先归一当前周键，再重算周常摘要
+  store.refreshWeekly()
+  weeklyTick.value++
   // 回到首页时补判一次：云端恢复/登录可能发生在别的页面
   refreshUnlockFlags()
   // 首页卡片数按通关进度对齐，避免老存档/跨页进入时显示 0

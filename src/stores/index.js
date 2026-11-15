@@ -16,6 +16,13 @@ import { getLocalDateKey, shiftLocalDateKey, toLocalDateKey } from '../utils/loc
 import { normalizeSprintBest, mergeSprintBest, normalizeSprintBestByVolume, normalizeSprintCoinDate } from '../utils/sprintQuiz'
 import { getWeekKey, WEEKLY_TASKS, WEEKLY_TOTAL_COINS, getWeeklyStats, resolveWeeklyReset, sumWeeklyClaimedCoins } from '../utils/weeklyTasks'
 import {
+  loadDailyStats,
+  pruneDailyStats,
+  recordDailyAnswer,
+  recordDailyStudy,
+  recordDailyExam
+} from '../utils/dailyStats'
+import {
   getAnswerRecordPolicy,
   isReplayLevelRun,
   calcMidwayReward,
@@ -261,6 +268,12 @@ export const useGameStore = defineStore('game', {
       maxCombo: 0,
       answers: Array.isArray(saved.answers) ? saved.answers.filter(a => !!a) : [],
       currentLevelId: null,
+      // 本局续答快照归属的关卡键：只有由 startLevel 开出的关卡/速通/挑战/小卷才有，
+      // 随机与错因练习为 null，确保任何入口都不会把非关卡作答写进关卡续答快照
+      levelSessionKey: null,
+      // 按日首通统计（保留 30 天）：周常与家长周报都读这一份，
+      // answerHistory 只服务错题与复习，不再承担整周统计
+      dailyStats: loadDailyStats(saved),
       // 本局通关奖励档位：随存档落盘，进程在跳结果页前被杀也能按同一档位补结算
       lastLevelReward: (saved.lastLevelReward && typeof saved.lastLevelReward === 'object') ? saved.lastLevelReward : null,
       // 本局挑战奖励档位：同上，首次/升星全额，其余 20%
@@ -314,7 +327,7 @@ export const useGameStore = defineStore('game', {
       sprintBest: normalizeSprintBest(saved.sprintBest),
       sprintBestByVolume: normalizeSprintBestByVolume(saved.sprintBestByVolume),
       sprintCoinDate: normalizeSprintCoinDate(saved.sprintCoinDate),
-      // 周常：本周周键与已领取任务；老存档缺省为空，进入周常页时补齐本周
+      // 周常：本周周键与已领取任务；周键归一统一交给 refreshWeekly（归一结果会立即落盘）
       weeklyKey: typeof saved.weeklyKey === 'string' ? saved.weeklyKey : '',
       weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
       // 间隔重复/错题队列：老档补默认值，缺失的错题从 wrongQuestions 补种
@@ -405,6 +418,8 @@ export const useGameStore = defineStore('game', {
       this.wrongCount = 0
       this.combo = 0
       this.answers = []
+      // 非关卡局：不继承上一局的续答快照归属
+      this.levelSessionKey = null
       if (difficulty !== null) {
         this.currentDifficulty = difficulty
       }
@@ -443,7 +458,7 @@ export const useGameStore = defineStore('game', {
       return true
     },
 
-    answerQuestion(isCorrect, timeSpent, question, userAnswer) {
+    answerQuestion(isCorrect, timeSpent, question, userAnswer, levelId) {
       if (!question) {
         console.warn('answerQuestion: question is null, skipping')
         return
@@ -514,9 +529,16 @@ export const useGameStore = defineStore('game', {
         timestamp: answeredAt
       })
 
-      // 添加到答题历史：重打口径统一取自 levelReward
-      const isReplayRun = isReplayLevelRun(this.levelProgress, this.currentLevelId)
+      // 添加到答题历史：重打口径统一取自 levelReward；
+      // 关卡路径必须显式传 levelId，未显式传值时不回落到上一局关卡（随机/错因局会被误判成重打）
+      const isReplayRun = isReplayLevelRun(this.levelProgress, levelId)
       const answerPolicy = getAnswerRecordPolicy(isReplayRun)
+      // 按日首通统计：周常与周报都读这一份；重打只记学习日，不记周常题数
+      if (answerPolicy.weeklyEligible) {
+        recordDailyAnswer(this.dailyStats, isCorrect, answeredAt)
+      } else {
+        recordDailyStudy(this.dailyStats, answeredAt)
+      }
       // 更新题目统计（lesson 供掌握度热力在移除逐题历史后仍能聚合）
       const lessonKey = parseQuestionLesson(question.id, question.tags, question.lesson)
       const historyEntry = {
@@ -565,8 +587,9 @@ export const useGameStore = defineStore('game', {
       const userStore = useUserStore()
       if (answerPolicy.statsEligible) userStore.recordAnswer(isCorrect, this.getTodayStr())
 
-      // 关卡/速通/挑战统一保存续答快照（不额外写盘，复用本次保存）
-      if (this.currentLevelId) {
+      // 关卡/速通/挑战统一保存续答快照（不额外写盘，复用本次保存）；
+      // 随机与错题练习 levelSessionKey 为空，绝不写入关卡快照
+      if (this.levelSessionKey) {
         this.saveLevelSession(false)
       }
 
@@ -577,12 +600,15 @@ export const useGameStore = defineStore('game', {
     // 挑战可反复进入，若计入累计统计会把「答对 N 道题」类解锁提前刷满。
     // 每日一题、错题重练仍走各自原有口径，不受影响。
     recordChallengeAnswer(isCorrect, timeSpent, question, userAnswer) {
+      // 周常口径：挑战关不纳入周常（不写 answerHistory/examHistory），只记学习日与题级统计
       if (!question) return
       recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 挑战不累计 totalAnswered，但确实答过题：同步标记学习日，解锁当日出游
       useUserStore().markStudyDay(this.getTodayStr())
+      // 按日统计补记学习日：挑战不计题数，但周常「学习 N 天」与家长周报要看这一天
+      recordDailyStudy(this.dailyStats, Date.now())
       if (isCorrect) {
         this.correctCount++
         this.combo++
@@ -601,7 +627,7 @@ export const useGameStore = defineStore('game', {
         timestamp: Date.now()
       })
       // 挑战续答快照与关卡共用 levelSessions
-      if (this.currentLevelId) this.saveLevelSession(false)
+      if (this.levelSessionKey) this.saveLevelSession(false)
       // 挑战同样算一次真实作答：参与间隔重复排程
       const challengeReviewResult = applyReviewAnswer(
         this.reviewQueue, question, isCorrect, this.getTodayStr()
@@ -738,6 +764,12 @@ export const useGameStore = defineStore('game', {
       if (this.examHistory.length > MAX_EXAM_HISTORY) {
         this.examHistory = this.examHistory.slice(0, MAX_EXAM_HISTORY)
       }
+      // 按日统计：小卷/重练按实际作答计入当天题数，0 作答空卷不计（函数内部判定）
+      recordDailyExam(this.dailyStats, {
+        answered: entry.answered,
+        correct: entry.correct,
+        ts: entry.timestamp
+      })
       this.saveToStorage()
       return entry
     },
@@ -751,6 +783,7 @@ export const useGameStore = defineStore('game', {
       this.combo = 0
       this.answers = []
       this.currentLevelId = null
+      this.levelSessionKey = null
     },
 
     // ==================== 委托方法 ====================
@@ -984,6 +1017,8 @@ export const useGameStore = defineStore('game', {
 
     startLevel(levelId, questions) {
       this.currentLevelId = levelId
+      // 续答快照只归 startLevel 开出的局（关卡/速通/挑战/小卷），随机与错因练习不写
+      this.levelSessionKey = levelId
       // 普通关、速通（-speed）、挑战（challenge:...）共用同一套续答快照
       const session = this.levelSessions[levelId]
       const currentIds = (questions || []).map(q => (q && q.id) || null)
@@ -1007,8 +1042,9 @@ export const useGameStore = defineStore('game', {
       this.questions = questions
 
       if (restorable) {
-        // 续答：恢复已答记录、分数与连击，从下一道未答题继续
-        this.answers = session.answers
+        // 续答：恢复已答记录、分数与连击，从下一道未答题继续。
+        // answers 取副本，避免后续作答按引用改到落盘快照
+        this.answers = session.answers.slice()
         this.score = session.score || 0
         this.correctCount = session.correctCount || 0
         this.wrongCount = session.wrongCount || 0
@@ -1046,12 +1082,16 @@ export const useGameStore = defineStore('game', {
       return session.startedAt
     },
 
-    // 保存当前关卡的续答快照；persist=false 时复用调用方随后的写盘
+    // 保存当前关卡的续答快照；persist=false 时复用调用方随后的写盘。
+    // 只认 startLevel 登记的关卡键：随机/错因练习没有该键，任何页面调用都不会写进关卡快照
     saveLevelSession(persist = true) {
-      if (!this.currentLevelId) return
-      const prev = this.levelSessions[this.currentLevelId]
-      this.levelSessions[this.currentLevelId] = {
-        answers: this.answers,
+      const sessionKey = this.levelSessionKey
+      if (!sessionKey) return
+      const prev = this.levelSessions[sessionKey]
+      this.levelSessions[sessionKey] = {
+        // 存副本：快照不能与运行中的 answers 共用数组，
+        // 否则离开关卡后继续作答（如原地改 hash 切随机）会按引用改写快照
+        answers: this.answers.slice(),
         score: this.score,
         correctCount: this.correctCount,
         wrongCount: this.wrongCount,
@@ -1201,8 +1241,8 @@ export const useGameStore = defineStore('game', {
     },
 
     saveLevelProgress() {
-      if (this.currentLevelId) {
-        this.updateLevelProgress(this.currentLevelId, {
+      if (this.levelSessionKey) {
+        this.updateLevelProgress(this.levelSessionKey, {
           currentIndex: this.currentQuestionIndex
         })
       }
@@ -1274,8 +1314,10 @@ export const useGameStore = defineStore('game', {
     // 不写星级、不解锁关卡、不写关卡续答快照，也不改写已掌握标记。
     recordWrongReplayAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return
+      // 同一题在同一次重练里只计一次：metrics（总答题/当日）、答题历史、周常必须同源同值
+      const repeatedInRun = this.answers.some((a) => a && a.questionId === question.id)
       recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
-      recordAnswerMetric(isCorrect)
+      if (!repeatedInRun) recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       // 错题重练同样算今日学习，避免答过题却解锁不了出游
       useUserStore().markStudyDay(this.getTodayStr())
@@ -1298,18 +1340,46 @@ export const useGameStore = defineStore('game', {
         this.combo = 0
       }
 
+      const answeredAt = Date.now()
+      // 按日统计：同一次重练同一题只计一次；重练计入周常题数，重复作答只记学习日
+      if (!repeatedInRun) {
+        recordDailyAnswer(this.dailyStats, isCorrect, answeredAt)
+      } else {
+        recordDailyStudy(this.dailyStats, answeredAt)
+      }
+      // 同一次练习里同一题只记一次周常：本局已有同题作答时不再补答题历史
       this.answers.push({
         question: { ...question },
         questionId: question.id,
         userAnswer: userAnswer !== undefined ? userAnswer : null,
         isCorrect,
         timeSpent,
-        timestamp: Date.now()
+        timestamp: answeredAt
       })
+
+      // 周常口径：个人页「错题重练」计入本周答题数与正确数（P1-3）；
+      // 不写 examHistory，因此不计考试次数；不写 levelProgress，因此不计关卡与满星
+      if (!repeatedInRun) {
+        const lessonKey = parseQuestionLesson(question.id, question.tags, question.lesson)
+        this.answerHistory.unshift({
+          id: answeredAt.toString(36) + '-' + Math.random().toString(36).substr(2, 9),
+          questionId: question.id,
+          chapter: question.tags?.[0] || 'unknown',
+          lesson: lessonKey || '',
+          isCorrect,
+          userAnswer: userAnswer !== undefined ? userAnswer : null,
+          timeSpent,
+          timestamp: answeredAt,
+          firstClear: true
+        })
+        if (this.answerHistory.length > MAX_ANSWER_HISTORY) {
+          this.answerHistory = this.answerHistory.slice(0, MAX_ANSWER_HISTORY)
+        }
+      }
 
       // 错题重练属于「当日原题快速纠错」：推进错次，但答对不算掌握、不推进间隔
       const retryReviewResult = applyReviewAnswer(
-        this.reviewQueue, question, isCorrect, this.getTodayStr(), Date.now(), { kind: 'quick' }
+        this.reviewQueue, question, isCorrect, this.getTodayStr(), answeredAt, { kind: 'quick' }
       )
       this.reviewQueue = retryReviewResult.queue
       if (retryReviewResult.graduated) this.reviewGraduatedTotal += 1
@@ -1320,6 +1390,7 @@ export const useGameStore = defineStore('game', {
     // 间隔复习 / 顽固强化作答：题目可能是同类变式，排程始终落在原错题上。
     // payload: { key, question, originalQuestion, kind, degraded, isCorrect, timeSpent, userAnswer }
     recordReviewAnswer(payload) {
+      // 周常口径：间隔复习/顽固强化不纳入周常（不写 answerHistory/examHistory），维持既有行为
       const p = payload || {}
       const question = p.question
       if (!question || !question.id) return { graduated: false, state: null }
@@ -1332,6 +1403,8 @@ export const useGameStore = defineStore('game', {
       recordAnswerMetric(isCorrect)
       recordEvent('game', isCorrect ? 'answer-ok' : 'answer-no')
       useUserStore().markStudyDay(today)
+      // 按日统计补记学习日：间隔复习不计题数，但连续复习也要能推进「学习 N 天」
+      recordDailyStudy(this.dailyStats, answeredAt)
 
       if (isCorrect) {
         this.correctCount++
@@ -1614,6 +1687,7 @@ export const useGameStore = defineStore('game', {
 
     // 每日冲刺赛作答：只留错题本与用户累计答题/学习日，不写复习队列与答题历史
     recordSprintAnswer(isCorrect, question) {
+      // 周常口径：每日冲刺赛不纳入周常（不写 answerHistory/examHistory），只推进学习日与冲刺成绩
       // 冲刺赛单独完成也计入今日学习（出游门槛、学习天数、心情回补都看这个日键）。
       // 正常答题交给 recordAnswer 一并推进（它内部已处理学习日），不再先 markStudyDay，
       // 否则每题会整层写两次用户存档；只有题目对象异常时才单独补记学习日
@@ -1622,6 +1696,8 @@ export const useGameStore = defineStore('game', {
         userStore.markStudyDay(this.getTodayStr())
         return
       }
+      // 按日统计补记学习日：冲刺赛不计题数，但当天确有作答
+      recordDailyStudy(this.dailyStats, Date.now())
       if (!isCorrect) {
         const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
         if (existingIndex >= 0) {
@@ -1650,13 +1726,13 @@ export const useGameStore = defineStore('game', {
 
     // ==================== 周常 ====================
 
-    // 跨周判定：周键只向前推进。进入更晚一周才清空领取记录；
-    // 回拨到更早一周时保留水位与已领记录，由 claimWeeklyTask 拒绝领取。
+    // 跨周判定：进入更晚一周清空领取；时钟回拨只把周键夹回当前周、保留已领水印，
+    // 展示按当前周进度、额度仍按已领封顶；归一结果立即落盘，不等云合并再夹紧
     refreshWeekly() {
       const decision = resolveWeeklyReset(this.weeklyKey, getWeekKey())
-      if (!decision.reset) return false
+      if (decision.key === this.weeklyKey && !decision.reset) return false
+      if (decision.reset) this.weeklyClaimed = []
       this.weeklyKey = decision.key
-      this.weeklyClaimed = []
       this.saveToStorage()
       return true
     },
@@ -1666,22 +1742,43 @@ export const useGameStore = defineStore('game', {
       const task = WEEKLY_TASKS.find((t) => t.id === taskId)
       if (!task) return false
       const key = getWeekKey()
-      // 周键未对齐（回拨 / 老存档未初始化）：不发放
+      // 周键未对齐（老存档未初始化）：不发放；回拨已在 refreshWeekly/载入时归一到当前周
       if (!this.weeklyKey || key !== this.weeklyKey) return false
-      if (this.weeklyClaimed.includes(taskId)) return false
-      // 长期护栏：本周已领（含旧版 legacy 奖励）加本条不得超过 300，
+      // 双标签/另一标签刚领取：以落盘账本为准再判一次，避免各自按旧内存算出可领额度。
+      // 落盘周键晚于当前周（时钟前拨后回拨）时先把已领条目迁到当前周（同周取并集），
+      // 再统一按当前周判 includes 与 300 额度，保证同一真实周的已领总额不超过 300
+      try {
+        const saved = dataManager.loadGame()
+        const savedKey = saved && typeof saved.weeklyKey === 'string' ? saved.weeklyKey : ''
+        if (saved && savedKey && savedKey >= key && Array.isArray(saved.weeklyClaimed)) {
+          const latest = Array.from(new Set([...this.weeklyClaimed, ...saved.weeklyClaimed]))
+          // 键不同也要写回：本地不得残留未来周键
+          if (latest.length !== this.weeklyClaimed.length || savedKey !== key) {
+            this.weeklyClaimed = latest
+            this.weeklyKey = key
+            this.saveToStorage()
+          }
+        }
+      } catch (e) {
+        // 落盘读取失败时沿用内存账本，不阻断领取
+      }
+      if (this.weeklyClaimed.includes(taskId)) return 'already-claimed'
+      // 长期护栏：本周已领（含旧版 legacy 折算，唯一 id）加本条不得超过 300，
       // 换版当周旧 4 条与未来再扩容都靠这条兜住，不依赖发放侧自觉
-      if (sumWeeklyClaimedCoins(this.weeklyClaimed) + task.reward > WEEKLY_TOTAL_COINS) return false
+      if (Math.min(WEEKLY_TOTAL_COINS, sumWeeklyClaimedCoins(this.weeklyClaimed)) + task.reward > WEEKLY_TOTAL_COINS) return 'cap'
       // 以领取当下的真实进度为准，避免跨周后页面还挂着上周的 done 状态
       const stats = getWeeklyStats(this)
-      if ((Number(stats[task.stat]) || 0) < task.target) return false
-      // 两个标签同时点领取时，只有抢到账本的一侧发币；
-      // 若账本已记过（例如 weeklyClaimed 被旧存档覆盖），补记领取状态，避免按钮永远可点
+      if ((Number(stats[task.stat]) || 0) < task.target) return 'not-done'
+      // 两个标签同时点领取时，只有抢到账本的一侧发币。
+      // 账本已付过：视为本周已发放，补记已领并计入额度，页面按钮直接变「已领取」
       const grantId = `weekly:${key}:${taskId}`
       if (!(await claimGrant(grantId))) {
-        if (!this.weeklyClaimed.includes(taskId)) {
-          this.weeklyClaimed.push(taskId)
-          this.saveToStorage()
+        if (isGrantPaid(grantId)) {
+          if (!this.weeklyClaimed.includes(taskId)) {
+            this.weeklyClaimed.push(taskId)
+            this.saveToStorage()
+          }
+          return 'recorded'
         }
         return false
       }
@@ -1755,6 +1852,9 @@ export const useGameStore = defineStore('game', {
 
     // ==================== 持久化 ====================
     saveToStorage() {
+      // 按日统计随每次写盘做 30 天滚动裁剪；本地保留所有账号的桶（退出登录不删学习数据），
+      // 只在上传云端前用 filterAccountBuckets 过滤，避免把别的账号写进当前账号云端
+      pruneDailyStats(this.dailyStats)
       dataManager.saveGame({
         // 本局答题与奖励档位：跳结果页前被杀时，结算页重启后仍能按同一份数据补发
         answers: this.answers,
@@ -1796,6 +1896,7 @@ export const useGameStore = defineStore('game', {
         sprintCoinDate: this.sprintCoinDate,
         weeklyKey: this.weeklyKey,
         weeklyClaimed: this.weeklyClaimed,
+        dailyStats: this.dailyStats,
         reviewQueue: this.reviewQueue,
         examHistory: this.examHistory
       })
@@ -1844,9 +1945,10 @@ export const useGameStore = defineStore('game', {
         sprintBest: normalizeSprintBest(saved.sprintBest),
         sprintBestByVolume: normalizeSprintBestByVolume(saved.sprintBestByVolume),
         sprintCoinDate: normalizeSprintCoinDate(saved.sprintCoinDate),
-        // 周常：与 state() 保持同一字段集，回灌后不能残留上一账号/上一周的周键与已领取
+        // 周常：与 state() 保持同一字段集；周键归一交给 refreshWeekly，回灌后由它落盘
         weeklyKey: typeof saved.weeklyKey === 'string' ? saved.weeklyKey : '',
         weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
+        dailyStats: loadDailyStats(saved),
         reviewQueue: seedWrongEntries(
           normalizeReviewQueue(saved.reviewQueue),
           normalizeWrongQuestions(saved.wrongQuestions),

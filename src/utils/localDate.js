@@ -47,9 +47,9 @@ export function shiftLocalDateKey(dateKey, days) {
   return getLocalDateKey(d)
 }
 
-/** 本地自然周（周一为界）的键：该周周一的 YYYY-MM-DD */
+/** 本地自然周（周一为界）的键：该周周一的 YYYY-MM-DD；缺省取当前时间 */
 export function getLocalWeekKey(date) {
-  const key = toLocalDateKey(date)
+  const key = toLocalDateKey(date === undefined || date === null ? new Date() : date)
   const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key)
   if (!matched) return ''
   const d = new Date(Number(matched[1]), Number(matched[2]) - 1, Number(matched[3]))

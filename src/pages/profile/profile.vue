@@ -1013,6 +1013,8 @@ onShow(() => {
   applyAudioSettings()
   setBgmScene('calm')
   reportEnabled.value = isReportEnabled()
+  // 回到前台可能已跨周：先归一当前周账本，入口摘要与周常页同源
+  store.refreshWeekly()
   // 备份概况与损坏检测每次进入都重算：备份可能由登录覆盖写入
   refreshBackupState()
   // 进入个人页即按本地日结算：跨天衰减与每日次数重置，入口卡显示的是当天状态
@@ -1086,7 +1088,12 @@ const goAtlasFromNotes = () => {
 }
 
 // 周常任务：入口前置到个人页，进度按自然周派生
-const weeklySummary = computed(() => buildWeeklyList(store))
+// weeklyTick：跨天/回前台时强制重算，避免整夜挂着仍显示上周完成数
+const weeklyTick = ref(0)
+const weeklySummary = computed(() => {
+  weeklyTick.value
+  return buildWeeklyList(store)
+})
 const weeklyDone = computed(() => weeklySummary.value.tasks.filter(t => t.done).length)
 const weeklyTotal = computed(() => weeklySummary.value.tasks.length)
 const openWeeklyTasks = () => {
@@ -1118,8 +1125,8 @@ onMounted(async () => {
   }
 })
 
-// 周报口径的学习天数：答题历史日期 ∪ 签到日期 ∪ 最近学习日（冲刺只写最近学习日）
-const reportDays = computed(() => getWeekStudyDays(store, userStore.lastStudyDate))
+// 周报口径的学习天数：与周常 activeDays 同源，有作答即算（空卷不算）
+const reportDays = computed(() => getWeekStudyDays(store))
 
 // 学习数据上报：状态即时反映，关闭时停表并清空队列
 const reportEnabled = ref(isReportEnabled())
@@ -1512,7 +1519,12 @@ const fixingDate = ref(false)
 // 防误触：只有本机存档日期确实晚于真实今天时才提示与提供入口
 // dayTick 由跨天广播驱动，保证页面整夜挂着不重启时「今天」也会刷新
 const dayTick = ref(0)
-const onDayTick = () => { dayTick.value += 1 }
+const onDayTick = () => {
+  dayTick.value += 1
+  // 跨天广播也可能跨周：刷新周常摘要
+  store.refreshWeekly()
+  weeklyTick.value += 1
+}
 onMounted(() => { uni.$on('ste:day-change', onDayTick) })
 onUnmounted(() => { uni.$off('ste:day-change', onDayTick) })
 const realTodayKey = computed(() => {

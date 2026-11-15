@@ -830,7 +830,15 @@ const checkAnswer = () => {
         userAnswer: userAns
       })
     } else {
-      store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
+      // 取不到复习计划时也按复习口径记账（不计周常题数），不再回落到关卡答题
+      store.recordReviewAnswer({
+        question,
+        originalQuestion: question,
+        kind: 'original',
+        isCorrect: isCorrect.value,
+        timeSpent,
+        userAnswer: userAns
+      })
     }
   } else if (gameMode.value === 'wrong') {
     store.recordWrongReplayAnswer(isCorrect.value, timeSpent, question, userAns)
@@ -843,7 +851,14 @@ const checkAnswer = () => {
     // 挑战关独立口径：不进错题本、不计入用户累计答题统计
     store.recordChallengeAnswer(isCorrect.value, timeSpent, question, userAns)
   } else {
-    store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
+    // 关卡/速通显式传 levelId：中途退出时也能按「已通关重打」口径排除周常计数
+    store.answerQuestion(
+      isCorrect.value,
+      timeSpent,
+      question,
+      userAns,
+      (gameMode.value === 'level' || gameMode.value === 'speed') ? levelId.value : ''
+    )
   }
   // 每日计划：复习模式作答即算「复习到期题」
   if (gameMode.value === 'review') markDailyPlanTask('review')
@@ -900,7 +915,15 @@ const checkFillAnswer = () => {
         userAnswer: userAns
       })
     } else {
-      store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
+      // 取不到复习计划时也按复习口径记账（不计周常题数），不再回落到关卡答题
+      store.recordReviewAnswer({
+        question,
+        originalQuestion: question,
+        kind: 'original',
+        isCorrect: isCorrect.value,
+        timeSpent,
+        userAnswer: userAns
+      })
     }
   } else if (gameMode.value === 'wrong') {
     store.recordWrongReplayAnswer(isCorrect.value, timeSpent, question, userAns)
@@ -913,7 +936,14 @@ const checkFillAnswer = () => {
     // 挑战关独立口径：不进错题本、不计入用户累计答题统计
     store.recordChallengeAnswer(isCorrect.value, timeSpent, question, userAns)
   } else {
-    store.answerQuestion(isCorrect.value, timeSpent, question, userAns)
+    // 关卡/速通显式传 levelId：中途退出时也能按「已通关重打」口径排除周常计数
+    store.answerQuestion(
+      isCorrect.value,
+      timeSpent,
+      question,
+      userAns,
+      (gameMode.value === 'level' || gameMode.value === 'speed') ? levelId.value : ''
+    )
   }
   // 每日计划：复习模式作答即算「复习到期题」
   if (gameMode.value === 'review') markDailyPlanTask('review')
@@ -1778,6 +1808,12 @@ onLoad((options) => {
   levelId.value = options?.levelId || null
   subject.value = requestedSubject
   volume.value = options?.volume || ''
+  // 随机/错因/复习/每日/小卷等入口不继承上一局的关卡标识：
+  // 残留的 currentLevelId 与续答快照归属会让随机局写进旧关快照、并按旧关进度续答
+  if (mode !== 'level' && mode !== 'speed') {
+    store.currentLevelId = null
+    store.levelSessionKey = null
+  }
 
   // 深链兜底：levelId 为准校正学科与章节；chapter 与关卡不一致时回到该课第 1 关
   const parsedLevel = levelId.value ? parseLevelId(levelId.value) : null
@@ -1830,7 +1866,57 @@ function retryLoad() {
   uni.navigateBack({ fail: () => uni.reLaunch({ url: '/pages/index/index' }) })
 }
 
+// ==================== H5 原地改 hash 切 mode ====================
+// uni-app 在同一路由上改查询串不会重挂载页面：旧局会继续按上一模式作答，
+// 并把随机/错因局的作答写进上一关的续答快照。监听 hash 变化：
+// - 参数变化：解除续答快照归属并整页重载，按新参数重新初始化；
+// - 改成不带查询串的非法入口：同样清空归属，并直接回到默认随机入口；
+// - 切到其他路由（返回上一页等）：照旧忽略。
+const readGameHash = () => {
+  if (typeof window === 'undefined' || !window.location) return null
+  const hash = String(window.location.hash || '').replace(/^#/, '')
+  if (hash.indexOf('/packageQuiz/game/game') !== 0) return null
+  const qIndex = hash.indexOf('?')
+  return { query: qIndex >= 0 ? hash.slice(qIndex + 1) : '' }
+}
+let initialHashQuery = ''
+let detachHashGuard = null
+const attachHashModeGuard = () => {
+  if (typeof window === 'undefined' || !window.addEventListener) return
+  const initial = readGameHash()
+  if (!initial) return
+  initialHashQuery = initial.query || ''
+  // 非法入口：game 路由但不带任何参数。先清掉续答归属，再按默认随机入口重开，
+  // 避免「默认题组开一局、旧关快照还在」；重定向后带 mode=random，不会循环
+  if (!initialHashQuery) {
+    store.levelSessionKey = null
+    store.currentLevelId = null
+    initialHashQuery = 'mode=random'
+    uni.redirectTo({ url: '/packageQuiz/game/game?mode=random' })
+    return
+  }
+  const onHashChange = () => {
+    const info = readGameHash()
+    if (!info) return
+    if (info.query === initialHashQuery) return
+    // 旧局立即失去续答快照归属，随后的 onHide/nextQuestion 不再写盘
+    store.levelSessionKey = null
+    store.currentLevelId = null
+    if (!info.query) {
+      // 非法入口（game 路由但不带参数）：回到默认随机入口重新初始化
+      initialHashQuery = 'mode=random'
+      uni.redirectTo({ url: '/packageQuiz/game/game?mode=random' })
+      return
+    }
+    initialHashQuery = info.query
+    window.location.reload()
+  }
+  window.addEventListener('hashchange', onHashChange)
+  detachHashGuard = () => window.removeEventListener('hashchange', onHashChange)
+}
+
 onMounted(async () => {
+  attachHashModeGuard()
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', handleVisibilityChange)
   }
@@ -2291,6 +2377,9 @@ onMounted(async () => {
           count: count,
           shuffle: true
         })
+        // 随机练习/错因分析是独立一局：先清掉上一局残留的关卡标识，
+        // 避免被当成旧关重打（周常漏计）以及把随机局写进旧关续答快照
+        store.currentLevelId = null
         store.startGame(questions.value, isAdaptive ? store.currentDifficulty : null)
         claimRun(mode || 'random')
       }
@@ -2323,6 +2412,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  if (detachHashGuard) detachHashGuard()
   if (timerInterval.value) clearInterval(timerInterval.value)
   if (companionLineTimer) clearTimeout(companionLineTimer)
   if (companionTipTimer) clearTimeout(companionTipTimer)

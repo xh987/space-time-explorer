@@ -72,6 +72,9 @@ import {
 import { normalizeSprintBest } from './sprintQuiz'
 import { protectCollectionSnapshot, collectionResetAtOf, normalizeCollection } from './collectibles'
 import { getLocalDateKey } from './dailyQuiz'
+import { getLocalWeekKey } from './localDate'
+import { mergeDailyStats, normalizeDailyStats, filterAccountBuckets, adoptRemoteStats, overlayDailyStats } from './dailyStats'
+import { getAccountScope } from './identity'
 import { configureAudio } from './sfx'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
@@ -379,6 +382,9 @@ function snapshotPayload(value) {
 function composeLocalPayload(entry) {
   const local = readLocalLayer(entry.key)
   const payload = { ...(local.payload || {}) }
+  // 上传/合并基准只带当前账号的桶：本地仍保留其它账号的桶（退出登录不删数据），
+  // 但不能把它们写进当前账号的云端
+  if (entry.layer === 'game') payload.dailyStats = filterAccountBuckets(payload.dailyStats)
   EXTRA_BINDINGS.forEach((binding) => {
     if (binding.layer !== entry.layer) return
     const value = readExtraValue(binding)
@@ -393,12 +399,56 @@ function composeLocalPayload(entry) {
   }
 }
 
+// 备份恢复后、首次成功推送前：写盘与云端合并都以恢复值为准，不能被旧值按端取大抬回
+const DAILY_RESTORE_PENDING_KEY = 'ste_daily_restore_pending_v1'
+let suppressDailyMaxMerge = false
+
+function markDailyRestorePending(owner) {
+  try {
+    storage.setItem(DAILY_RESTORE_PENDING_KEY, JSON.stringify({ owner: owner || '', at: Date.now() }))
+  } catch (e) { /* 存储不可用时只是失去保护，不影响恢复本身 */ }
+}
+
+function isDailyRestorePending(owner) {
+  try {
+    const raw = storage.getItem(DAILY_RESTORE_PENDING_KEY)
+    if (!raw) return false
+    const parsed = JSON.parse(raw)
+    return !!parsed && (parsed.owner || '') === (owner || '')
+  } catch (e) {
+    return false
+  }
+}
+
+function clearDailyRestorePending() {
+  try { storage.removeItem(DAILY_RESTORE_PENDING_KEY) } catch (e) { /* ignore */ }
+}
+
 /**
  * 云端 payload 落地：四层写回原键，非四层字段写回各自键。
  */
-function applyRemoteLayer(entry, payload) {
+function applyRemoteLayer(entry, payload, options = {}) {
   const normalized = normalizeLayerPayload(entry.layer, payload)
+  if (entry.layer === 'game') {
+    const scope = getAccountScope()
+    const local = readLocalLayer(entry.key).payload
+    const localStats = normalizeDailyStats(local && local.dailyStats)
+    const hasField = payload && typeof payload === 'object' && Object.prototype.hasOwnProperty.call(payload, 'dailyStats')
+    if (!hasField) {
+      // 旧客户端/缺字段备份：保留本地已有统计，不能被写成空
+      normalized.dailyStats = localStats
+    } else {
+      const remote = adoptRemoteStats(payload.dailyStats, scope, localStats)
+      // 显式备份恢复只覆盖备份里出现的设备桶，其它设备桶保留；
+      // 普通同步落地与本地取并集，避免把断网期间的新作答冲掉
+      normalized.dailyStats = options.overwriteDaily
+        ? overlayDailyStats(localStats, remote)
+        : mergeDailyStats(localStats, remote)
+    }
+  }
   applyingRemote = true
+  // 备份恢复的这次写盘不参与「按端取大」：否则当前值会立刻把备份值抬回去
+  if (options.overwriteDaily && entry.layer === 'game') suppressDailyMaxMerge = true
   try {
     // 云端落地/备份恢复属于显式覆盖，允许写回被判损坏的层
     dataManager.saveLayer(entry.key, stripExtras(entry.layer, normalized), { force: true })
@@ -415,6 +465,7 @@ function applyRemoteLayer(entry, payload) {
     tabWritten[entry.key] = snapshotPayload(readLocalLayer(entry.key).payload)
   } finally {
     applyingRemote = false
+    suppressDailyMaxMerge = false
   }
 }
 
@@ -609,12 +660,13 @@ export function restoreFromBackup() {
     const backup = readLayerBackup(entry.key)
     if (!backup) return
     try {
-      applyRemoteLayer(entry, backup.payload)
+      applyRemoteLayer(entry, backup.payload, { overwriteDaily: true })
       restored.push(entry.layer)
     } catch (e) {
       console.warn('[CloudSync] 备份恢复失败', entry.layer, e)
     }
   })
+  if (restored.includes('game')) markDailyRestorePending(getAccountScope())
   if (!restored.length) return { success: false, error: '备份内容无法解析，未做任何修改' }
 
   syncState.pending = syncState.pending.filter((l) => !restored.includes(l))
@@ -1266,9 +1318,56 @@ function onLayerBaseline(key, data) {
  * 写前钩子：若共享 localStorage 里的层已被另一个标签改写，先把两边三方合并再落盘，
  * 避免后写标签用旧内存状态整层覆盖先写标签。
  */
+// 写盘前先把周常账本与落盘值对齐：
+// - 正常情况：写本条与落盘中较晚的周键，旧标签存盘不得把周键降回上一周；
+// - 检测到回拨（当前周早于任一侧周键）：一律写当前周并把已领条目迁过来，本地不残留未来周键；
+// - 本条已进入新的一周：旧周账本整层丢弃，避免跨周后复活上周已领。
+function mergeWeeklyLedgerOnSave(data, prev) {
+  if (!data || !prev) return data
+  const dataKey = typeof data.weeklyKey === 'string' ? data.weeklyKey : ''
+  const prevKey = typeof prev.weeklyKey === 'string' ? prev.weeklyKey : ''
+  if (!prevKey) return data
+  const dataIds = Array.isArray(data.weeklyClaimed) ? data.weeklyClaimed : []
+  const prevIds = Array.isArray(prev.weeklyClaimed) ? prev.weeklyClaimed : []
+  const currentKey = getLocalWeekKey()
+  // 回拨：任一侧周键晚于当前周，统一夹到当前周并把已领条目迁移过来
+  if (currentKey && ((dataKey && dataKey > currentKey) || prevKey > currentKey)) {
+    const mergedIds = Array.from(new Set([...dataIds, ...prevIds]))
+    if (dataKey === currentKey && mergedIds.length === dataIds.length) return data
+    return { ...data, weeklyKey: currentKey, weeklyClaimed: mergedIds }
+  }
+  // 本条已进入新周：落盘旧周账本丢弃（本周刚重置，不能复活上周已领）
+  if (dataKey && dataKey > prevKey) return data
+  // 本条更早（旧标签/老存档）：跟随落盘的更晚周键与其账本，不降键，也不把旧周已领并进新周
+  if (dataKey < prevKey) {
+    return { ...data, weeklyKey: prevKey, weeklyClaimed: prevIds }
+  }
+  // 同周：并集，避免旧标签整层覆盖另一标签的领取
+  const mergedIds = Array.from(new Set([...dataIds, ...prevIds]))
+  if (mergedIds.length === dataIds.length) return data
+  return { ...data, weeklyClaimed: mergedIds }
+}
+
+// 写盘前补齐按日统计：旧客户端或不带该字段的写入不能把本地已有统计清空，
+// 按端取较大值合并（同端重复推送不翻倍）
+function mergeDailyStatsOnSave(data, prev) {
+  if (!data || !prev) return data
+  // 备份恢复的写盘直接以恢复值为准，不做按端取大
+  if (suppressDailyMaxMerge) return data
+  // 本地写盘不删任何账号的桶（退出登录/换号都要保留），只与落盘值按端取大补齐
+  const merged = mergeDailyStats(data.dailyStats, prev.dailyStats)
+  if (!Object.keys(merged).length) return data
+  return { ...data, dailyStats: merged }
+}
+
 function onLayerBeforeSave(key, data, prev) {
   const entry = LAYERS.find((l) => l.key === key)
-  if (!entry || applyingRemote || !prev) {
+  if (!entry) return data
+  if (entry.layer === 'game') {
+    data = mergeWeeklyLedgerOnSave(data, prev)
+    data = mergeDailyStatsOnSave(data, prev)
+  }
+  if (applyingRemote || !prev) {
     tabWritten[key] = snapshotPayload(data)
     return data
   }
@@ -1533,6 +1632,11 @@ async function pushLayer(layer) {
     }
   }
 
+  if (layer === 'game' && isDailyRestorePending(getAccountScope())) {
+    // 备份恢复后的首次推送：按日统计直接采用恢复值，云端旧值不得按端取大把它抬回
+    merged = { ...merged, dailyStats: local.data.dailyStats }
+  }
+
   if (!cloud.stale && cloud.exists && deepEqual(merged, cloud.data)) {
     // 拉取云端期间本地可能又写了新数据：此时不能用旧的云端结果覆盖本地
     const after0 = composeLocalPayload(entry)
@@ -1563,6 +1667,7 @@ async function pushLayer(layer) {
     syncState.lastSyncAt[layer] = Date.now()
     lastError = null
     clearPending(layer, true)
+    if (layer === 'game') clearDailyRestorePending()
     return true
   }
 
@@ -1576,6 +1681,7 @@ async function pushLayer(layer) {
   lastError = null
   syncState.lastSyncAt[layer] = Date.now()
   clearPending(layer, false)
+  if (layer === 'game') clearDailyRestorePending()
 
   // 写入期间本地又有新答题：本地没回写云端结果，base 只能推进到本次推送的快照
   // （快照是本地与云端结果的共同祖先）；若写成云端结果，下一次合并会把本地新增算成负增量。
@@ -2136,6 +2242,8 @@ export async function signIn(account, password, options = {}) {
   }
   const ownLayers = switched.ownLayers
   writeLastAccount(target)
+  // 换号后恢复标记失效：不能让新账号的首次推送沿用上一个账号的恢复值
+  clearDailyRestorePending()
   // 上一账号的待推送队列不能带到新账号（其他标签记的标记同样清掉）
   syncState.pending = []
   clearAllTabPending()
@@ -2173,6 +2281,8 @@ export async function signIn(account, password, options = {}) {
 
 export async function signOut() {
   signOutAccount()
+  // 恢复标记只对当次登录有效：退出后清掉，避免下次登回旧账号时用本机值覆盖云端新数据
+  clearDailyRestorePending()
   // 清归属标记但不删本地数据：数据仍可匿名使用，来源由 ste_local_last_account 记录，
   // 换账号登录时按来源归档，保证不会把上一账号的层读成新账号的进度。
   clearOwnerMap()

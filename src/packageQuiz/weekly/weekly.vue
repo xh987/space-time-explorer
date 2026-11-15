@@ -17,7 +17,7 @@
           <view class="fill" :style="{ width: t.percent + '%' }"></view>
         </view>
         <view class="task-foot">
-          <text class="task-num">{{ t.current }}/{{ t.target }}</text>
+          <text class="task-num">{{ t.insufficient ? '未达 ' + t.minAnswers + ' 题' : t.current + '/' + t.target }}</text>
           <text v-if="t.claimed" class="state claimed">已领取</text>
           <text v-else-if="t.capBlocked" class="state capped">本周额度已满</text>
           <view v-else-if="t.done" class="state btn" @tap="claim(t)">领取</view>
@@ -34,7 +34,7 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
-import { buildWeeklyList, getWeekKey } from '../../utils/weeklyTasks'
+import { buildWeeklyList } from '../../utils/weeklyTasks'
 import { onLocalDayChange } from '../../utils/dayRollover'
 
 const store = useGameStore()
@@ -60,17 +60,20 @@ const claimedCoins = computed(() => view.value.claimedCoins)
 
 const claim = async (task) => {
   if (!task.done || task.claimed || task.capBlocked) return
-  // 设备时间回拨：当前周键早于水位，明确提示而不是静默失败；
-  // 当前周键更晚则是正常跨周，交给 claimWeeklyTask 先刷新再判
-  const currentKey = getWeekKey()
-  if (store.weeklyKey && currentKey < store.weeklyKey) {
-    uni.showToast({ title: '设备时间早于本周，暂不可领取', icon: 'none' })
-    return
-  }
-  const ok = await store.claimWeeklyTask(task.id)
+  // 时钟回拨已由 refreshWeekly / claimWeeklyTask 归一到当前周，这里不再拦截
+  const result = await store.claimWeeklyTask(task.id)
   view.value = buildWeeklyList(store)
-  if (ok) {
+  if (result === true) {
     uni.showToast({ title: `+${task.reward} 金币`, icon: 'none' })
+  } else if (result === 'already-claimed') {
+    // 账本里有但页面状态没跟上：刷新列表让按钮变「已领取」，避免点了没反应
+    uni.showToast({ title: '已领取过', icon: 'none' })
+  } else if (result === 'recorded') {
+    // 账本已发过：补记已领并计入额度，按钮已随列表刷新变「已领取」，不再额外提示
+  } else if (result === 'cap') {
+    uni.showToast({ title: '本周额度已满', icon: 'none' })
+  } else if (result === 'not-done') {
+    uni.showToast({ title: '任务还没完成', icon: 'none' })
   } else {
     // 领取失败且本条已被总额封顶：给出明确原因，避免按钮点了没反应
     const fresh = view.value.tasks.find((t) => t.id === task.id)

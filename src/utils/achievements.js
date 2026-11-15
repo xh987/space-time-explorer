@@ -13,7 +13,7 @@ import { getDailyQuizState, getLocalDateKey, getQuestionSubjectById } from './da
 import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
 import { dataManager } from './dataManager'
-import { WEEKLY_TASKS } from './weeklyTasks'
+import { WEEKLY_TASKS, getWeekKey, isAnsweredExam } from './weeklyTasks'
 
 // 当前周常任务 id 集合：成就计数只认当前 8 条，旧版遗留 id 不参与
 const WEEKLY_TASK_IDS = new Set(WEEKLY_TASKS.map((t) => t.id))
@@ -671,7 +671,8 @@ export function calculateStats(store) {
 
   // 新维度派生：只读现有结构，不写任何存档
   const cardReadDistinct = Object.keys(cardReview).filter((id) => toNumber(cardReview[id] && cardReview[id].views) > 0).length
-  const examCount = (store.examHistory || []).filter((item) => item && item.mode === 'exam').length
+  // 按卷计数只认实际作答的卷：0 答题的空卷不计入「廿卷」类成就
+  const examCount = (store.examHistory || []).filter((item) => item && item.mode === 'exam' && isAnsweredExam(item)).length
   const subjectCorrect = {}
   ATLAS_SUBJECTS.forEach((subject) => { subjectCorrect[subject.id] = 0 })
   Object.keys(questionStats).forEach((questionId) => {
@@ -719,7 +720,11 @@ export function calculateStats(store) {
     challengeStarsSum: challengeKeys.reduce((sum, key) => sum + toNumber(challengeStars[key]), 0),
     sprintBestCorrect: toNumber(sprintBest.bestCorrect),
     sprintBestCombo: toNumber(sprintBest.bestCombo),
-    weeklyClaimedCount: (store.weeklyClaimed || []).filter((id) => WEEKLY_TASK_IDS.has(id)).length,
+    // 周常领取数只统计当前周键的账本：跨周后旧周记录不参与成就判定，
+    // 同一 id 重复出现也只算一次
+    weeklyClaimedCount: store.weeklyKey === getWeekKey()
+      ? Array.from(new Set(store.weeklyClaimed || [])).filter((id) => WEEKLY_TASK_IDS.has(id)).length
+      : 0,
     companionLevel: toNumber(user.companionLevel) || 1,
     companionExp: toNumber(user.companionExp),
     companionMood: toNumber(user.companionMood && user.companionMood.value),

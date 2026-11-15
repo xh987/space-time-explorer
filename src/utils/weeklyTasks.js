@@ -1,9 +1,12 @@
 /**
- * 周常任务：按自然周（本地时区周一为界）派生进度，不新增统计字段。
- * 进度来源：answerHistory 的答题时间、levelProgress 的首次通关 completedAt / stars。
- * 旧关重打：completedAt 只写一次；本局答题记录标记 firstClear=false，不重复推进周常。
+ * 周常任务：按自然周（本地时区周一为界）派生进度。
+ * 进度来源：dailyStats（按日首通统计，保留 30 天）与 levelProgress 的首次通关 completedAt / stars。
+ * 只有本地缺失的日期才用 answerHistory/examHistory 一次性补齐，常态统计不依赖 500 条上限。
+ * 旧关重打：completedAt 只写一次；重打当天只记学习日，不推进答题数/答对数。
+ * 挑战关、每日冲刺赛、间隔复习按设计不纳入周常。
  */
 import { getLocalDateKey, getLocalWeekKey } from './localDate'
+import { getDailyRangeStats, resolveDailyStats } from './dailyStats'
 
 // 8 条合计 300/周：20 + 25 + 30 + 35 + 40 + 45 + 50 + 55，越靠后越难
 export const WEEKLY_TOTAL_COINS = 300
@@ -40,7 +43,17 @@ const WEEKLY_REWARD_MAP = Object.assign(
 // 本周已领金币：当前任务 + 旧版 legacy 一并计入，供 300 总额封顶与页面展示复用
 export function sumWeeklyClaimedCoins(claimedIds) {
   if (!Array.isArray(claimedIds)) return 0
-  return claimedIds.reduce((sum, id) => sum + (WEEKLY_REWARD_MAP[id] || 0), 0)
+  // 只按唯一条目折算：两端离线各领同一任务、合并后数组出现重复 id 时也只算一次
+  return Array.from(new Set(claimedIds)).reduce((sum, id) => sum + (WEEKLY_REWARD_MAP[id] || 0), 0)
+}
+
+// 小卷/重练卷是否实际作答：0 答题的空卷不计入学习日、完成次数等按卷口径
+export function isAnsweredExam(entry) {
+  if (!entry || typeof entry !== 'object') return false
+  const total = Math.max(0, Number(entry.total) || 0)
+  if (entry.answered === undefined || entry.answered === null) return total > 0
+  const answered = Number(entry.answered)
+  return Number.isFinite(answered) ? answered > 0 : total > 0
 }
 
 // 周一起算；用本地年月日构造，避免 UTC 偏移把周一算成周日
@@ -54,7 +67,8 @@ export function getWeekKey(date = new Date()) {
  * - 首次进入：建立本周
  * - 进入更晚一周：重置领取记录
  * - 同周：不变
- * - 回拨到更早一周：不重置、由调用方拒绝领取
+ * - 回拨到更早一周（含时钟前拨后拨回）：周键夹回当前周、已领条目随迁移保留，
+ *   本地不残留未来周键；额度按当前周封顶，下一自然周正常重置
  */
 export function resolveWeeklyReset(storedKey, currentKey) {
   const stored = typeof storedKey === 'string' ? storedKey : ''
@@ -62,7 +76,9 @@ export function resolveWeeklyReset(storedKey, currentKey) {
   if (!current) return { key: stored, reset: false, rollback: false }
   if (!stored) return { key: current, reset: true, rollback: false }
   if (current > stored) return { key: current, reset: true, rollback: false }
-  if (current < stored) return { key: stored, reset: false, rollback: true }
+  // 存储的周键晚于当前周：时钟前拨后回拨。周键夹回当前周，已领取条目迁到当前周继续封顶，
+  // 避免同一真实周重复领取；等真正进入下一自然周时再按新周重置
+  if (current < stored) return { key: current, reset: false, rollback: true }
   return { key: stored, reset: false, rollback: false }
 }
 
@@ -85,29 +101,26 @@ export function formatWeekRange(bounds) {
   return `${fmt(bounds.startDate)} - ${fmt(bounds.endDate)}`
 }
 
+// 作答统计（按时间范围）：周常进度与家长周报共用按日落盘的首通统计，
+// 不再读 answerHistory（最多 500 条），整周/上周同期不会随天数被截断。
+// 缺失日期会用现有历史一次性补齐（resolveDailyStats），夹具/老存档也按同一口径判定。
+// 学习天数「有作答即算」（含旧关重打、错题重练与小卷），0 作答的空卷排除；
+// 答题数/答对数只认首通记录（重打不推进周常）
+export function getAnswerStatsInRange(store, start, end) {
+  return getDailyRangeStats(resolveDailyStats(store), start, end)
+}
+
 export function getWeeklyStats(store, now = new Date()) {
   const bounds = getWeekBounds(now)
-  const answers = (store.answerHistory || []).filter(
-    (a) => a && a.firstClear !== false && typeof a.timestamp === 'number' && a.timestamp >= bounds.start && a.timestamp < bounds.end
-  )
-  const exams = (store.examHistory || []).filter(
-    (e) => e && typeof e.timestamp === 'number' && e.timestamp >= bounds.start && e.timestamp < bounds.end
-  )
-  const examAnswered = exams.reduce((sum, e) => sum + (Number(e.total) || 0), 0)
-  const examCorrect = exams.reduce((sum, e) => sum + (Number(e.correct) || 0), 0)
+  const base = getAnswerStatsInRange(store, bounds.start, bounds.end)
+  const answered = base.answered
+  const correct = base.correct
   const levels = Object.values(store.levelProgress || {}).filter(
     (p) => p && p.completed && typeof p.completedAt === 'number' && p.completedAt >= bounds.start && p.completedAt < bounds.end
   )
-  const answered = answers.length + examAnswered
-  const correct = answers.filter((a) => a.isCorrect).length + examCorrect
-  // 学习天数：本周内有作答记录（含小卷/重练）的去重本地日期
-  const dayKeys = new Set()
-  answers.forEach((a) => dayKeys.add(getLocalDateKey(a.timestamp)))
-  exams.forEach((e) => dayKeys.add(getLocalDateKey(e.timestamp)))
-  // 正确率：不足最小题量一律记 0，避免少量题刷满
-  const accuracy = answered >= WEEKLY_ACCURACY_MIN_ANSWERS && answered > 0
-    ? Math.floor((correct / answered) * 100)
-    : 0
+  // 正确率：不足最小题量一律记 0，避免少量题刷满；Eligible 供页面区分「题量不足」与「正确率 0」
+  const accuracyEligible = answered >= WEEKLY_ACCURACY_MIN_ANSWERS && answered > 0
+  const accuracy = accuracyEligible ? Math.floor((correct / answered) * 100) : 0
   return {
     bounds,
     answered,
@@ -115,9 +128,10 @@ export function getWeeklyStats(store, now = new Date()) {
     levels: levels.length,
     stars: levels.reduce((sum, p) => sum + (Number(p.stars) || 0), 0),
     threeStar: levels.filter((p) => (Number(p.stars) || 0) >= 3).length,
-    activeDays: dayKeys.size,
-    examRuns: exams.length,
-    accuracy
+    activeDays: base.activeDays,
+    examRuns: base.examRuns,
+    accuracy,
+    accuracyEligible
   }
 }
 
@@ -130,34 +144,22 @@ export function toDayKey(value) {
   return Number.isFinite(ts) ? getLocalDateKey(ts) : ''
 }
 
-// 周报学习天数：答题历史日期 ∪ 签到日期 ∪ 最近学习日 ∪ 小卷汇总日期
-export function getWeekStudyDays(store, lastStudyDate, now = new Date()) {
-  const bounds = getWeekBounds(now)
-  const startKey = getLocalDateKey(bounds.start)
-  const endKey = getLocalDateKey(bounds.end - 1)
-  const keys = new Set()
-  const lastKeys = Array.isArray(lastStudyDate) ? lastStudyDate : [lastStudyDate]
-  ;((store && store.checkInDates) || []).concat(lastKeys).forEach((value) => {
-    const key = toDayKey(value)
-    if (key && key >= startKey && key <= endKey) keys.add(key)
-  })
-  ;((store && store.answerHistory) || []).forEach((item) => {
-    if (item && item.timestamp >= bounds.start && item.timestamp < bounds.end) keys.add(getLocalDateKey(item.timestamp))
-  })
-  ;((store && store.examHistory) || []).forEach((item) => {
-    if (!item) return
-    const ts = typeof item.timestamp === 'number' ? item.timestamp : Date.parse(item.date)
-    if (Number.isFinite(ts) && ts >= bounds.start && ts < bounds.end) keys.add(getLocalDateKey(ts))
-  })
-  return keys.size
+// 周报学习天数：与周常 activeDays 同源——「有作答即算」，0 作答的空卷仍排除；
+// 签到与「最近学习日」不再额外计入，避免周报天数比周常进度多算
+export function getWeekStudyDays(store, now = new Date()) {
+  return getWeeklyStats(store, now).activeDays
 }
 
 export function buildWeeklyList(store, now = new Date()) {
   const stats = getWeeklyStats(store, now)
   const claimedIds = Array.isArray(store.weeklyClaimed) ? store.weeklyClaimed : []
-  const claimed = new Set(claimedIds)
-  // 旧版 4 条的已领金币也计入，换版当周不会因为 id 换了而重置额度
-  const claimedCoins = sumWeeklyClaimedCoins(claimedIds)
+  // 同周或存档周键更晚（时钟回拨）时的已领记录都算：水印只前进不后退，回拨后不得重复领取；
+  // 上周旧账本不参与本周展示与额度
+  const ledgerIds = store.weeklyKey && store.weeklyKey >= stats.bounds.key ? claimedIds : []
+  const claimed = new Set(ledgerIds)
+  // 旧版 4 条的已领金币也计入，换版当周不会因为 id 换了而重置额度；
+  // 已得金币由账本唯一条目推导并封顶 300（换号首绑并集不追发、不倒扣）
+  const claimedCoins = Math.min(WEEKLY_TOTAL_COINS, sumWeeklyClaimedCoins(ledgerIds))
   const remainingCoins = Math.max(0, WEEKLY_TOTAL_COINS - claimedCoins)
   const tasks = WEEKLY_TASKS.map((t) => {
     const current = Math.min(Number(stats[t.stat]) || 0, t.target)
@@ -168,8 +170,11 @@ export function buildWeeklyList(store, now = new Date()) {
       current,
       done,
       claimed: isClaimed,
-      // 本周总额已用满：即使任务达成也不再显示可领
+      // 本周总额已用满：本条奖励超过剩余额度就不再显示可领
       capBlocked: !isClaimed && done && t.reward > remainingCoins,
+      // 正确率任务在作答量不足阈值时给未达标占位，避免与「正确率 0%」同形
+      insufficient: t.stat === 'accuracy' && !stats.accuracyEligible,
+      minAnswers: t.stat === 'accuracy' ? WEEKLY_ACCURACY_MIN_ANSWERS : 0,
       percent: t.target > 0 ? Math.round((current / t.target) * 100) : 0
     }
   })
