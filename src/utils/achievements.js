@@ -14,6 +14,7 @@ import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
 import { dataManager } from './dataManager'
 import { WEEKLY_TASKS, getWeekKey, isAnsweredExam } from './weeklyTasks'
+import { getUnifiedAnswerTotals } from './metrics'
 
 // 当前周常任务 id 集合：成就计数只认当前 8 条，旧版遗留 id 不参与
 const WEEKLY_TASK_IDS = new Set(WEEKLY_TASKS.map((t) => t.id))
@@ -124,6 +125,8 @@ const SERIES_DEFS = {
     { id: 'weekly_1', name: '周常起步', description: '本周领取 1 个周常奖励', icon: '📌', rarity: 'common', metric: 'weeklyClaimedCount', target: 1 },
     { id: 'weekly_2', name: '周常常客', description: '本周领取 2 个周常奖励', icon: '📋', rarity: 'rare', metric: 'weeklyClaimedCount', target: 2 },
     { id: 'weekly_3', name: '周常达人', description: '本周领取 3 个周常奖励', icon: '📊', rarity: 'epic', metric: 'weeklyClaimedCount', target: 3 },
+    // 已知取舍：换版当周不可达——旧 4 条 legacy 任务已可占满 300 额度，
+    // 本周即使在旧档里领过 8 次，也不为新版 8 条凑数；下一自然周起按新任务统计。
     { id: 'weekly_4', name: '周常全清', description: '本周领取全部 8 个周常奖励', icon: '🗓️', rarity: 'epic', metric: 'weeklyClaimedCount', target: 8 }
   ],
   cards: [
@@ -622,14 +625,10 @@ export function calculateStats(store) {
   const questionStats = store.questionStats || {}
   const dailyState = getDailyQuizState(getLocalDateKey(new Date()))
 
-  const totalAnsweredAll = Math.max(
-    toNumber(user.totalAnswered),
-    history.length
-  )
-  const totalCorrectAll = Math.max(
-    toNumber(user.totalCorrect),
-    history.filter(a => a && a.isCorrect).length
-  )
+  // 累计答题/答对统一取「user 与 metrics 的较大值」，与首页、个人页同源
+  const answerTotals = getUnifiedAnswerTotals(user)
+  const totalAnsweredAll = toNumber(answerTotals.answered)
+  const totalCorrectAll = toNumber(answerTotals.correct)
 
   let completedLevels = 0
   let threeStarLevels = 0

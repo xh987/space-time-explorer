@@ -13,7 +13,7 @@
  * 用法（由 package.json 的 build:h5 自动调用）：
  *   node scripts/attach-pwa.mjs
  */
-import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
 import { dirname, join, resolve } from 'node:path'
@@ -50,6 +50,16 @@ for (const name of requiredIcons) {
   if (!existsSync(join(distIconDir, name))) fail(`产物中缺少图标：${name}`)
 }
 console.log(`[attach-pwa] ✓ 图标就位（${requiredIcons.length} 个）`)
+
+// 2.5 清掉 uni 从 src/static 原样拷来的 SW 模板副本。
+//     src/static/pwa/sw.js 是未注入的模板（BUILD_ASSETS 为空、VERSION 为手写值），
+//     若被误注册会以空清单接管并清掉离线包；真实 SW 只保留根目录 sw.js 一份。
+//     static/pwa/ 下的四个图标仍在用，只删这一个文件。
+const straySw = join(DIST, 'static', 'pwa', 'sw.js')
+if (existsSync(straySw)) {
+  rmSync(straySw)
+  console.log('[attach-pwa] - static/pwa/sw.js（模板副本）')
+}
 
 // 3. 校验 index.html 已注入 PWA 脚本与 meta
 const html = join(DIST, 'index.html')

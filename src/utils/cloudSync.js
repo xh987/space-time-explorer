@@ -405,16 +405,21 @@ let suppressDailyMaxMerge = false
 
 function markDailyRestorePending(owner) {
   try {
-    storage.setItem(DAILY_RESTORE_PENDING_KEY, JSON.stringify({ owner: owner || '', at: Date.now() }))
+    // 未登录恢复时 owner 为空：记下恢复前最后登录的账号，登录该账号后的首次推送才生效，
+    // 避免把未登录期间的恢复值套到别的账号上
+    storage.setItem(DAILY_RESTORE_PENDING_KEY, JSON.stringify({ owner: owner || '', lastAccount: readLastAccount() || '', at: Date.now() }))
   } catch (e) { /* 存储不可用时只是失去保护，不影响恢复本身 */ }
 }
 
-function isDailyRestorePending(owner) {
+function isDailyRestorePending(owner, account) {
   try {
     const raw = storage.getItem(DAILY_RESTORE_PENDING_KEY)
     if (!raw) return false
     const parsed = JSON.parse(raw)
-    return !!parsed && (parsed.owner || '') === (owner || '')
+    if (!parsed) return false
+    if (parsed.owner) return parsed.owner === (owner || '')
+    // 匿名恢复：按「恢复前最后登录账号」认定
+    return !!parsed.lastAccount && parsed.lastAccount === (account || '')
   } catch (e) {
     return false
   }
@@ -1498,10 +1503,18 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-async function writeWithVerify(s, entry, payload, startRev, roundBase) {
+async function writeWithVerify(s, entry, payload, startRev, roundBase, options = {}) {
   let data = payload
   let base = roundBase
   let rev = startRev
+  // 备份恢复的按日统计：每次因更高 rev 重合并后都要重新压回去，
+  // 否则 mergeLayerPayload 的按端取大会把恢复值抬回旧值
+  const restoreStats = options.dailyRestore || null
+  const applyRestore = (next) => {
+    if (!restoreStats || entry.layer !== 'game' || !next) return next
+    return { ...next, dailyStats: restoreStats }
+  }
+  const applied = () => !!restoreStats && !!data && deepEqual(data.dailyStats, restoreStats)
   for (let round = 0; round < MAX_WRITE_ROUNDS; round++) {
     const write = await writeCloudLayer(s, entry.layer, data, rev)
     if (!write.ok) return { ok: false, error: write.error }
@@ -1518,7 +1531,7 @@ async function writeWithVerify(s, entry, payload, startRev, roundBase) {
 
     if (read.rev > rev) {
       // 确有另一个写者写了更高版本：以刚读到的云端内容为新的 base，重新三方合并
-      data = mergeLayerPayload(entry.layer, base, data, read.data)
+      data = applyRestore(mergeLayerPayload(entry.layer, base, data, read.data))
       rev = read.rev + 1
       base = read.data
       continue
@@ -1530,26 +1543,26 @@ async function writeWithVerify(s, entry, payload, startRev, roundBase) {
       read = await fetchCloudLayer(s, entry.layer)
       if (read.error) return { ok: false, error: describeError(read.error) }
       if (read.exists && read.rev > rev) {
-        data = mergeLayerPayload(entry.layer, base, data, read.data)
+        data = applyRestore(mergeLayerPayload(entry.layer, base, data, read.data))
         rev = read.rev + 1
         base = read.data
         continue
       }
-      return { ok: true, rev, data, updatedAtByServer: read.exists ? read.updatedAtByServer : null }
+      return { ok: true, rev, data, restoredApplied: applied(), updatedAtByServer: read.exists ? read.updatedAtByServer : null }
     }
 
     // 同 rev：内容一致即成功；不一致说明同版本被并发改写，按冲突再合并一次
     if (contentHash(read.data) === contentHash(data)) {
-      return { ok: true, rev, data, updatedAtByServer: read.updatedAtByServer }
+      return { ok: true, rev, data, restoredApplied: applied(), updatedAtByServer: read.updatedAtByServer }
     }
     await wait(300)
     read = await fetchCloudLayer(s, entry.layer)
     if (read.error) return { ok: false, error: describeError(read.error) }
     if (read.exists && read.rev === rev && contentHash(read.data) === contentHash(data)) {
-      return { ok: true, rev, data, updatedAtByServer: read.updatedAtByServer }
+      return { ok: true, rev, data, restoredApplied: applied(), updatedAtByServer: read.updatedAtByServer }
     }
     if (read.exists) {
-      data = mergeLayerPayload(entry.layer, base, data, read.data)
+      data = applyRestore(mergeLayerPayload(entry.layer, base, data, read.data))
       rev = Math.max(rev, read.rev) + 1
       base = read.data
     }
@@ -1632,10 +1645,13 @@ async function pushLayer(layer) {
     }
   }
 
-  if (layer === 'game' && isDailyRestorePending(getAccountScope())) {
-    // 备份恢复后的首次推送：按日统计直接采用恢复值，云端旧值不得按端取大把它抬回
-    merged = { ...merged, dailyStats: local.data.dailyStats }
-  }
+  // 恢复优先：首次推送强制使用恢复后的按日统计。
+  // 已知取舍：换号/退出会清掉标记（见 signOut 与换号分支），此时尚未推送的恢复值失去优先，
+  // 只能等用户重新恢复一次。
+  const restoreStats = layer === 'game' && isDailyRestorePending(getAccountScope(), s.account)
+    ? (local.data.dailyStats || null)
+    : null
+  if (restoreStats) merged = { ...merged, dailyStats: restoreStats }
 
   if (!cloud.stale && cloud.exists && deepEqual(merged, cloud.data)) {
     // 拉取云端期间本地可能又写了新数据：此时不能用旧的云端结果覆盖本地
@@ -1667,12 +1683,13 @@ async function pushLayer(layer) {
     syncState.lastSyncAt[layer] = Date.now()
     lastError = null
     clearPending(layer, true)
-    if (layer === 'game') clearDailyRestorePending()
+    if (layer === 'game' && (!restoreStats || deepEqual(merged.dailyStats, restoreStats))) clearDailyRestorePending()
     return true
   }
 
-  const result = await writeWithVerify(s, entry, merged, startRev, roundBase)
+  const result = await writeWithVerify(s, entry, merged, startRev, roundBase, { dailyRestore: restoreStats })
   if (!result.ok) {
+    // 写失败：保留恢复标记，下次推送继续按恢复值写
     lastError = result.error
     emitStateChange()
     return false
@@ -1681,7 +1698,8 @@ async function pushLayer(layer) {
   lastError = null
   syncState.lastSyncAt[layer] = Date.now()
   clearPending(layer, false)
-  if (layer === 'game') clearDailyRestorePending()
+  // 只有恢复值真的落进云端才清标记；被云端更高版本覆盖时保留，供下次重试
+  if (layer === 'game' && (!restoreStats || result.restoredApplied)) clearDailyRestorePending()
 
   // 写入期间本地又有新答题：本地没回写云端结果，base 只能推进到本次推送的快照
   // （快照是本地与云端结果的共同祖先）；若写成云端结果，下一次合并会把本地新增算成负增量。

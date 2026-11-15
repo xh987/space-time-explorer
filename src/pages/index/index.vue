@@ -263,6 +263,7 @@ import { refreshDailyPlan } from '../../utils/dailyPlan'
 import { buildWeeklyList, WEEKLY_TOTAL_COINS } from '../../utils/weeklyTasks'
 import { achievements as achievementList } from '../../utils/achievements'
 import { dataManager } from '../../utils/dataManager'
+import { getUnifiedAnswerTotals } from '../../utils/metrics'
 import { getSyncState, onSyncStateChange } from '../../utils/cloudSync'
 import { normalizeSprintBest } from '../../utils/sprintQuiz'
 import { readSprintVolume, sprintVolumeKey, sprintVolumeLabel as getSprintVolumeLabel } from '../../utils/sprintVolume'
@@ -590,7 +591,9 @@ function reloadPage() {
 }
 
 // ===== 统计（读持久化的累计数据，不再依赖当前会话的 answers）=====
-const totalCorrect = computed(() => userStore.totalCorrect || 0)
+// 与个人页、成就同一口径：user 累计与 metrics 汇总取较大值。
+// 取大只会抬高答对数，配合下面的「旧口径已解锁」标记，已解锁状态不会回退
+const totalCorrect = computed(() => getUnifiedAnswerTotals(userStore).correct)
 
 // 口径切换兼容：升级后把「旧口径已解锁」永久记一次，之后只认答对口径，不回收既得。
 // 换机场景：本地空档时云端恢复还没回来，不能在那一瞬把结果写死（v1 的问题）。
@@ -636,15 +639,16 @@ function currentSyncAccount() {
 }
 
 function answeredTotal() {
-  let total = Number(userStore.totalAnswered) || 0
+  let userTotal = Number(userStore.totalAnswered) || 0
   try {
     // 云端落地后会刷新 store，但同步完成的瞬间可能还没刷新：以本地存档兜底
     const disk = dataManager.loadUser()
-    total = Math.max(total, Number(disk && disk.totalAnswered) || 0)
+    userTotal = Math.max(userTotal, Number(disk && disk.totalAnswered) || 0)
   } catch (e) {
     /* 存档读失败按 store 值 */
   }
-  return total
+  // 与个人页、成就同一口径：user 累计与 metrics 汇总取较大值
+  return getUnifiedAnswerTotals({ totalAnswered: userTotal }).answered
 }
 
 function hasPendingSession() {

@@ -878,7 +878,7 @@ import { collectionProgress as buildCollectionProgress } from '../../utils/colle
 import { lockPageScroll, unlockPageScroll, resetPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
-import { getAnswerTotals } from '../../utils/metrics'
+import { getUnifiedAnswerTotals } from '../../utils/metrics'
 import { questionBelongsToCard } from '../../utils/cardContent'
 import { getWrongCause, buildCauseContext, getCauseDistribution, CAUSE_META } from '../../utils/wrongCause'
 import { applyReportSwitch } from '../../utils/uploadQueue'
@@ -1502,8 +1502,9 @@ const importText = ref('')
 
 // 统计
 const showStatsPanel = ref(false)
-// 总答题数：独立累计字段（不受 answerHistory 500 条上限影响，含小卷）
-const answerTotals = ref({ answered: 0, correct: 0 })
+// 总答题数：独立累计字段（不受 answerHistory 500 条上限影响，含小卷）。
+// 取值与首页、成就一致：user 累计与 metrics 汇总取较大值，老档只有 user 时不会变小
+const answerTotals = ref(getUnifiedAnswerTotals(userStore))
 
 // ==================== 账号同步（账号由管理员发放） ====================
 // #ifdef H5 || MP-WEIXIN
@@ -1992,7 +1993,8 @@ const doImport = (merge) => {
 
 const showDataStats = () => {
   recordEvent('profile', 'stats')
-  answerTotals.value = getAnswerTotals()
+  // 与首页、成就同一口径：user 累计与 metrics 汇总取较大值
+  answerTotals.value = getUnifiedAnswerTotals(userStore)
   showStatsPanel.value = true
 }
 </script>

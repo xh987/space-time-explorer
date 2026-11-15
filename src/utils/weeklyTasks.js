@@ -3,7 +3,7 @@
  * 进度来源：dailyStats（按日首通统计，保留 30 天）与 levelProgress 的首次通关 completedAt / stars。
  * 只有本地缺失的日期才用 answerHistory/examHistory 一次性补齐，常态统计不依赖 500 条上限。
  * 旧关重打：completedAt 只写一次；重打当天只记学习日，不推进答题数/答对数。
- * 挑战关、每日冲刺赛、间隔复习按设计不纳入周常。
+ * 挑战关、每日冲刺赛、间隔复习计入学习天数，但不计入答题数、答对数与正确率分母。
  */
 import { getLocalDateKey, getLocalWeekKey } from './localDate'
 import { getDailyRangeStats, resolveDailyStats } from './dailyStats'
@@ -15,9 +15,9 @@ export const WEEKLY_TOTAL_COINS = 300
 export const WEEKLY_ACCURACY_MIN_ANSWERS = 50
 
 export const WEEKLY_TASKS = [
-  { id: 'weekly_answer_60', title: '本周答题 60 道', desc: '任意模式累计作答', stat: 'answered', target: 60, reward: 20 },
-  { id: 'weekly_days_4', title: '本周学习 4 天', desc: '本周有作答记录的自然日', stat: 'activeDays', target: 4, reward: 25 },
-  { id: 'weekly_correct_45', title: '本周答对 45 道', desc: '任意模式累计答对', stat: 'correct', target: 45, reward: 30 },
+  { id: 'weekly_answer_60', title: '本周答题 60 道', desc: '首通作答累计（不含重打）', stat: 'answered', target: 60, reward: 20 },
+  { id: 'weekly_days_4', title: '本周学习 4 天', desc: '有作答即计入（含挑战赛、冲刺赛、间隔复习）', stat: 'activeDays', target: 4, reward: 25 },
+  { id: 'weekly_correct_45', title: '本周答对 45 道', desc: '首通答对累计（不含重打）', stat: 'correct', target: 45, reward: 30 },
   { id: 'weekly_level_6', title: '本周通关 6 关', desc: '任意关卡达到通关标准', stat: 'levels', target: 6, reward: 35 },
   { id: 'weekly_exam_3', title: '本周完成 3 次小卷或重练', desc: '限时小卷与错题重练各算一次', stat: 'examRuns', target: 3, reward: 40 },
   { id: 'weekly_star_15', title: '本周累计 15 星', desc: '本周通关关卡星数合计', stat: 'stars', target: 15, reward: 45 },

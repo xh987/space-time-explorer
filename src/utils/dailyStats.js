@@ -107,6 +107,8 @@ export function pruneDailyStats(stats, now = Date.now()) {
 }
 
 // 只保留当前账号的桶（写云端前用）：匿名/老桶继续保留由当前账号收养。
+// 已知取舍：不属于当前账号的旧式 acc_ 桶会被上传过滤器剔除，不随当前账号上行，
+// 只能等对应账号自己上线同步；这是为避免换号串数据的既有代价，不在此处放宽。
 // owner 为空表示不做隔离，原样返回；本函数不修改入参，避免误删本地数据。
 export function filterAccountBuckets(stats, owner = getAccountScope()) {
   const normalized = normalizeDailyStats(stats)
@@ -167,6 +169,8 @@ export function adoptRemoteStats(stats, owner = getAccountScope(), localStats = 
       const bucketOwner = typeof day.owner === 'string' ? day.owner : ''
       const sameAccount = !bucketOwner || bucketOwner === 'anonymous' || bucketOwner === 'legacy' || bucketOwner === owner
       const legacySame = !!legacySelf && bucketOwner === legacySelf
+      // 已知取舍：这条「云端独有的旧式桶认作本账号」仍可能把历史上串进云端的异构 acc_ 桶
+      // 吞并进来（只有本机已有账号桶时才走），属既有残留的接受范围，不在此处进一步推断。
       const cloudOnlyOld = localHasAny && bucketOwner.indexOf('acc_') === 0 && !localOwners.has(bucketOwner)
       devices[deviceId] = (sameAccount || legacySame || cloudOnlyOld) ? { ...day, owner } : { ...day }
     })

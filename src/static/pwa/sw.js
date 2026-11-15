@@ -18,8 +18,10 @@
  * assets = 本次产物的 chunk 清单，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v1.7.6'
-const CACHE_NAME = `shikong-yinji-${VERSION}`
+const VERSION = 'v1.7.7'
+// 只承认本应用的缓存名前缀：activate 清理与旧清单搬运都按它过滤，别的应用缓存一律不碰
+const CACHE_PREFIX = 'shikong-yinji-'
+const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`
 // 本次构建的全部 js/css（构建时由 attach-pwa 注入）。
 // 它们与 index.html 一起构成外壳：缺一个 chunk，某个页面就会在离线时打不开。
 const BUILD_ASSETS = []
@@ -56,6 +58,10 @@ self.addEventListener('install', (event) => {
       // 逐个缓存：单个资源失败不阻塞整体安装（activate 后 ensureAssets 再补）
       const urls = PRECACHE_URLS.concat(BUILD_ASSETS.map((p) => './' + p))
       await Promise.all(urls.map((url) => precacheOne(cache, url)))
+      // 先把旧缓存里的清单留存为「上一版清单」，再写本代新清单。
+      // 顺序不能反：新清单一旦落进新缓存，旧清单就再也读不到了，
+      // 后续 pruneQuizAssets 会把 activate 刚搬过来的上一代分片当成过期内容删掉。
+      await preservePreviousManifest(cache)
       // 安装阶段新缓存里必然还没有外壳，只同步版本清单，绝不写 SHELL_VERSION_KEY。
       // 曾经在这里按「缓存里有没有外壳」决定要不要写版本号，但查的是刚建好的空缓存，
       // 结果每次升级都写成「版本号新、外壳旧」，后续 checkForUpdate 永远误判为最新。
@@ -64,6 +70,30 @@ self.addEventListener('install', (event) => {
     })()
   )
 })
+
+// 换壳时把上一代清单搬进新缓存（键固定为 PREV_MANIFEST_KEY）。
+// 新装用户没有任何旧缓存时直接返回；旧缓存读取失败只跳过，不阻塞安装。
+async function preservePreviousManifest(cache) {
+  try {
+    if (await cache.match(PREV_MANIFEST_KEY)) return
+    let oldText = ''
+    for (const key of await caches.keys()) {
+      if (key === CACHE_NAME || key.indexOf(CACHE_PREFIX) !== 0) continue
+      try {
+        const oldCache = await caches.open(key)
+        const res = await oldCache.match(MANIFEST_KEY)
+        if (!res) continue
+        const text = await res.text()
+        if (text) oldText = text
+      } catch (e) {
+        /* 单个旧缓存读不到不影响安装 */
+      }
+    }
+    if (oldText) await cache.put(PREV_MANIFEST_KEY, manifestResponse(oldText))
+  } catch (e) {
+    /* 没有旧清单时只保留当前一代，不影响安装 */
+  }
+}
 
 // 预缓存单个 URL：带上分享码去取，按「不带参数的 URL」落盘，
 // 这样运行时页面请求 ./assets/x.js 能直接命中（分享码只影响取数，不影响缓存键）。
@@ -81,10 +111,23 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keys = await caches.keys()
       const newCache = await caches.open(CACHE_NAME)
-      // 升级时保留旧外壳，避免已装用户在新 SW 生效后重复下载整包
-      for (const key of keys.filter((k) => k !== CACHE_NAME)) {
+      // 升级时保留旧外壳，避免已装用户在新 SW 生效后重复下载整包。
+      // 只清理本应用前缀的旧缓存：同源其他应用的缓存一律不动。
+      for (const key of keys.filter((k) => k !== CACHE_NAME && k.indexOf(CACHE_PREFIX) === 0)) {
         try {
           const oldCache = await caches.open(key)
+          // 上一代 chunk 清单：1.5.x 及更早的旧缓存没有这个键。
+          // 没有清单就搬不了外壳引用的 chunk，搬过去只会让用户白屏一次，
+          // 所以这类旧外壳整对丢弃，让新外壳直接接管。
+          const oldListRes = await oldCache.match(ASSET_LIST_KEY)
+          let oldList = []
+          if (oldListRes) {
+            try {
+              oldList = JSON.parse(await oldListRes.text()) || []
+            } catch (e) {
+              oldList = []
+            }
+          }
           // 外壳与版本号必须成对搬运，而且以旧外壳里真实写入的 SHELL_VER 为准。
           // 旧缓存已经是「外壳旧、版本号新」时整对丢弃，交给 syncShell/warmShellCache 重下，
           // 这样自锁态也能在本次激活后自愈。
@@ -92,7 +135,7 @@ self.addEventListener('activate', (event) => {
           const ver = await oldCache.match(SHELL_VERSION_KEY)
           const shellVer = shell ? await shellVersionOf(shell.clone()) : ''
           const verText = ver ? (await ver.text()).trim() : ''
-          if (shell && shellVer && shellVer === verText) {
+          if (shell && oldList.length && shellVer && shellVer === verText) {
             await newCache.put(SHELL_KEY, shell.clone())
             await newCache.put(SHELL_VERSION_KEY, versionResponse(shellVer))
           }
@@ -107,21 +150,12 @@ self.addEventListener('activate', (event) => {
           // 上一代 chunk 只搬「上一代清单里列出的、本次没有的」：
           // 旧外壳在后台更新完成前仍可能被导航命中，它的页面 chunk 必须还在。
           // 再往前代的 assets 随「上一代缓存名被删除」自然消失，不会无限堆积。
-          const oldListRes = await oldCache.match(ASSET_LIST_KEY)
-          if (oldListRes) {
-            let oldList = []
-            try {
-              oldList = JSON.parse(await oldListRes.text()) || []
-            } catch (e) {
-              oldList = []
-            }
-            const current = new Set(BUILD_ASSETS)
-            for (const rel of oldList) {
-              if (!rel || current.has(rel)) continue
-              const url = './' + rel
-              const hit = await oldCache.match(url, { ignoreSearch: true })
-              if (hit && !(await newCache.match(url, { ignoreSearch: true }))) await newCache.put(url, hit.clone())
-            }
+          const current = new Set(BUILD_ASSETS)
+          for (const rel of oldList) {
+            if (!rel || current.has(rel)) continue
+            const url = './' + rel
+            const hit = await oldCache.match(url, { ignoreSearch: true })
+            if (hit && !(await newCache.match(url, { ignoreSearch: true }))) await newCache.put(url, hit.clone())
           }
         } catch (e) {
           /* 旧缓存读取失败不影响激活 */

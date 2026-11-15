@@ -381,9 +381,12 @@ async function finish() {
       totalTime: totalTime.value
     })
     best.value = next
-    // 本册刷新纪录才发金币，且每天最多一次；两个标签同时刷新纪录时由账本互斥
+    // 本册刷新纪录才发金币，且每天最多一次；两个标签同时刷新纪录时由账本互斥。
+    // 先取到账本再写日期：账本写失败时日期保持不变，当天仍可重试，不会吞掉额度
     const today = store.getTodayStr()
-    const canPay = changed && store.claimSprintCoin(today) && await claimGrant(`sprint-record:${today}`)
+    const dateFree = store.sprintCoinDate !== today
+    const granted = changed && dateFree && await claimGrant(`sprint-record:${today}`)
+    const canPay = granted && store.claimSprintCoin(today)
     coinBlocked.value = changed && !canPay
     roundCoins.value = canPay ? SPRINT_RECORD_COINS : 0
     if (roundCoins.value > 0) {

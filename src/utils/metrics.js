@@ -162,6 +162,22 @@ export function recordAnswerMetric(isCorrect) {
 }
 
 // 累计答题/答对（含小卷、冲刺、挑战等所有走 recordAnswerMetric 的路径）
+// 累计答题/答对的唯一取值口径：user 累计与 metrics 汇总取较大值。
+// 首页、个人页、成就都读这一个函数，保证三处数字一致；取大不会把同一题重复累加。
+// 老档 metrics 没有累计字段时用 user 值播种，升级后显示的数字不会变小。
+// 剩余差异（按要求不改造写入路径）：
+// - 挑战关只写 metrics，不写 user.totalAnswered；
+// - 冲刺赛与同局重答只写 user，不写 metrics；
+// 因此两侧只能保证「不低于任一侧」，无法逐题严格相等，差额随这些模式的使用量累积。
+export function getUnifiedAnswerTotals(user) {
+  const state = readState() || emptyState()
+  seedAnswerTotals(state, user && user.totalAnswered, user && user.totalCorrect)
+  return {
+    answered: Math.max(Math.max(0, Number(user && user.totalAnswered) || 0), Math.max(0, Number(state.answeredAll) || 0)),
+    correct: Math.max(Math.max(0, Number(user && user.totalCorrect) || 0), Math.max(0, Number(state.correctAll) || 0))
+  }
+}
+
 export function getAnswerTotals() {
   const state = readState() || emptyState()
   seedAnswerTotals(state)
