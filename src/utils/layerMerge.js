@@ -354,7 +354,9 @@ export function normalizeCompanionMood(value) {
   return {
     value: clampInt(v.value, 0, 100, DEFAULT_COMPANION.companionMood.value),
     date: typeof v.date === 'string' ? v.date : '',
-    feeds: clampInt(v.feeds, 0, 2, 0)
+    // 每日喂养上限已从 2 收到 1（companion.js 的 FEED_MAX，本文件反向依赖不了它）：
+    // 老档同日的 feeds=2 必须按上限夹回，否则页面写「1/1」而 canFeed 为 false，当天少一次且显示矛盾
+    feeds: clampInt(v.feeds, 0, 1, 0)
   }
 }
 
@@ -392,7 +394,7 @@ const LAYER_PREFIX = {
   bottom: ['bot-'],
   shoes: ['shoe-'],
   gloves: ['glove-'],
-  headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-'],
+  headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-', 'headwear-'],
   bg: ['bg-'],
   hairColor: ['hc-']
 }
@@ -666,16 +668,31 @@ export function normalizeLayerPayload(layer, payload) {
 
 // ==================== 字段级合并 ====================
 
+// 本周升星水位：同周取较大新增星数（两端各升一次不叠加），跨周取较晚的一周
+function pickWeekStars(base, local, remote) {
+  const list = [toObject(base), toObject(local), toObject(remote)]
+    .map((o) => ({ week: typeof o.week === 'string' ? o.week : '', gained: Number(o.gained) || 0 }))
+    .filter((o) => o.week)
+  if (!list.length) return undefined
+  const week = list.reduce((latest, o) => (o.week > latest ? o.week : latest), '')
+  const gained = list
+    .filter((o) => o.week === week)
+    .reduce((max, o) => Math.max(max, o.gained), 0)
+  return { week, gained }
+}
+
 function mergeLevelProgress(base, local, remote) {
   const b = toObject(base)
   const l = toObject(local)
   const r = toObject(remote)
   const lastPlayed = maxNum(b.lastPlayed, l.lastPlayed, r.lastPlayed)
   const latest = toNum(l.lastPlayed) >= toNum(r.lastPlayed) ? l : r
+  const weekStars = pickWeekStars(b.weekStars, l.weekStars, r.weekStars)
   return {
     ...b,
     ...r,
     ...l,
+    ...(weekStars ? { weekStars } : {}),
     stars: maxNum(b.stars, l.stars, r.stars),
     bestScore: maxNum(b.bestScore, l.bestScore, r.bestScore),
     score: maxNum(b.score, l.score, r.score),

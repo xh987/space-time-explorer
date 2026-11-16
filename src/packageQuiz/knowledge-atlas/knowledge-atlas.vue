@@ -616,6 +616,12 @@ const recent = computed(() => {
 
 function resolveCard(item) {
   if (!item || typeof item.questionId !== 'string') return null
+  // 优先用写入侧归一化好的课次卡 id：化学八上补题 id 形如 chem-8a-sup-41301，
+  // 第三段是 sup 而不是课号，下面按题号解析的正则取不到课次；answerHistory/questionStats
+  // 落盘时已按 lesson 字段（补题自带 lesson=17/18/19/20）归一成「学科:册:课」
+  if (typeof item.lesson === 'string' && cardIndex.value[item.lesson]) return { id: item.lesson }
+  const stat = store.questionStats && store.questionStats[item.questionId]
+  if (stat && typeof stat.lesson === 'string' && cardIndex.value[stat.lesson]) return { id: stat.lesson }
   const m = /^(ls|wh|md|geo|bio|chem)-(\d[ab])-(\d+)-/.exec(item.questionId)
   if (!m) return null
   const subject = { ls: 'history', wh: 'history', md: 'morality', geo: 'geography', bio: 'biology', chem: 'chemistry' }[m[1]]

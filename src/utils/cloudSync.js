@@ -71,6 +71,8 @@ import {
 } from './layerMerge'
 import { normalizeSprintBest } from './sprintQuiz'
 import { protectCollectionSnapshot, collectionResetAtOf, normalizeCollection } from './collectibles'
+import { GRANT_LEDGER_KEY } from './grantLedger'
+import { GRANT_OUTBOX_KEY } from './levelReward'
 import { getLocalDateKey } from './dailyQuiz'
 import { getLocalWeekKey } from './localDate'
 import { mergeDailyStats, normalizeDailyStats, filterAccountBuckets, adoptRemoteStats, overlayDailyStats } from './dailyStats'
@@ -95,6 +97,9 @@ const POLL_INTERVAL_MS = 5 * 60 * 1000
 const MAX_PUSH_RETRIES = 5
 const FOREGROUND_MIN_INTERVAL_MS = 10000
 const MAX_WRITE_ROUNDS = 4
+// 单个云请求的最长等待：服务端半开连接时请求可能长期不返回，
+// 一旦挂住，flushing 不会复位，本会话所有自动推送都会被短路。
+const RPC_TIMEOUT_MS = 8000
 
 const DEFAULT_SETTINGS = {
   questionCount: 10,
@@ -429,6 +434,32 @@ function clearDailyRestorePending() {
   try { storage.removeItem(DAILY_RESTORE_PENDING_KEY) } catch (e) { /* ignore */ }
 }
 
+// 新设备「先恢复、后登录」：恢复时本机没有会话也没有上次账号，
+// 标记的 owner 与 lastAccount 都是空。登录时若直接清掉，恢复值就失去优先，
+// 首次推送会被云端按端取大抬回。这里把这份「无归属」的恢复标记认领给本次登录的账号。
+function adoptDailyRestorePending(account) {
+  try {
+    const raw = storage.getItem(DAILY_RESTORE_PENDING_KEY)
+    if (!raw) return
+    const parsed = JSON.parse(raw)
+    if (!parsed) return
+    if (parsed.owner) {
+      // 已有归属：不是本账号就不带过去
+      if (parsed.owner !== (account || '')) clearDailyRestorePending()
+      return
+    }
+    if (parsed.lastAccount) {
+      if (parsed.lastAccount !== (account || '')) clearDailyRestorePending()
+      return
+    }
+    storage.setItem(DAILY_RESTORE_PENDING_KEY, JSON.stringify({
+      owner: account || '',
+      lastAccount: account || '',
+      at: parsed.at || Date.now()
+    }))
+  } catch (e) { /* 存储不可用时只是失去保护，不影响登录 */ }
+}
+
 /**
  * 云端 payload 落地：四层写回原键，非四层字段写回各自键。
  */
@@ -456,7 +487,7 @@ function applyRemoteLayer(entry, payload, options = {}) {
   if (options.overwriteDaily && entry.layer === 'game') suppressDailyMaxMerge = true
   try {
     // 云端落地/备份恢复属于显式覆盖，允许写回被判损坏的层
-    dataManager.saveLayer(entry.key, stripExtras(entry.layer, normalized), { force: true })
+    const saved = dataManager.saveLayer(entry.key, stripExtras(entry.layer, normalized), { force: true })
     EXTRA_BINDINGS.forEach((binding) => {
       if (binding.layer !== entry.layer) return
       let value
@@ -468,6 +499,7 @@ function applyRemoteLayer(entry, payload, options = {}) {
       recordStorageOwner(binding.key)
     })
     tabWritten[entry.key] = snapshotPayload(readLocalLayer(entry.key).payload)
+    return saved !== false
   } finally {
     applyingRemote = false
     suppressDailyMaxMerge = false
@@ -642,6 +674,7 @@ export function restoreFromBackup() {
 
   const safety = []
   const safetyFailed = []
+  const safetyPayload = {}
   LAYERS.forEach((entry) => {
     const current = composeLocalPayload(entry)
     if (!current.data || !Object.keys(current.data).length) return
@@ -652,8 +685,10 @@ export function restoreFromBackup() {
       owner: layerOwner(entry.key),
       payload: current.data
     }
-    if (writeVerified(`${RESTORE_SAFETY_PREFIX}${entry.key}`, record)) safety.push(entry.layer)
-    else safetyFailed.push(entry.layer)
+    if (writeVerified(`${RESTORE_SAFETY_PREFIX}${entry.key}`, record)) {
+      safety.push(entry.layer)
+      safetyPayload[entry.layer] = record.payload
+    } else safetyFailed.push(entry.layer)
   })
   if (safetyFailed.length) {
     console.warn('[CloudSync] 恢复前回退点写入失败，已中止恢复', safetyFailed)
@@ -661,18 +696,54 @@ export function restoreFromBackup() {
   }
 
   const restored = []
+  const restoreFailed = []
+  const attempted = []
   LAYERS.forEach((entry) => {
     const backup = readLayerBackup(entry.key)
     if (!backup) return
+    attempted.push(entry)
     try {
-      applyRemoteLayer(entry, backup.payload, { overwriteDaily: true })
-      restored.push(entry.layer)
+      // 写失败（配额/被拒）时 saveLayer 返回 false：不能计入 restored，否则会谎报恢复成功
+      if (applyRemoteLayer(entry, backup.payload, { overwriteDaily: true }) === false) restoreFailed.push(entry.layer)
+      else restored.push(entry.layer)
     } catch (e) {
       console.warn('[CloudSync] 备份恢复失败', entry.layer, e)
+      restoreFailed.push(entry.layer)
     }
   })
+  if (restoreFailed.length) {
+    // 逐层写入失败：用恢复前回退点把已改的层写回去，保证不出现「一半新一半旧」
+    const rollbackFailed = []
+    attempted.forEach((entry) => {
+      try {
+        const payload = safetyPayload[entry.layer]
+        if (payload) {
+          if (applyRemoteLayer(entry, payload, { overwriteDaily: true }) === false) rollbackFailed.push(entry.layer)
+        } else {
+          storage.removeItem(entry.key)
+        }
+      } catch (e) {
+        rollbackFailed.push(entry.layer)
+      }
+    })
+    reloadLocalStores()
+    emitStateChange()
+    console.warn('[CloudSync] 备份恢复写入失败，已回滚', restoreFailed, '回滚失败', rollbackFailed)
+    return {
+      success: false,
+      error: rollbackFailed.length
+        ? `部分存档写入失败（可能存储已满），已尽力回滚，${rollbackFailed.length} 层可能仍是恢复后的内容`
+        : '部分存档写入失败（可能存储已满），已回滚到恢复前状态'
+    }
+  }
   if (restored.includes('game')) markDailyRestorePending(getAccountScope())
   if (!restored.length) return { success: false, error: '备份内容无法解析，未做任何修改' }
+
+  // 恢复后的存档与发奖账本必须同代：备份早于某次首通/每日一题结算时，账本里的占位仍在，
+  // 重打的新结算会被判「已发」并整笔清 0（经验与金币都不发），要等 7 天 TTL 才恢复。
+  // outbox 里的是恢复前的待补发记录，同样不能带进恢复后的存档。
+  try { storage.removeItem(GRANT_LEDGER_KEY) } catch (e) { /* 存储不可用时不影响恢复结果 */ }
+  try { storage.removeItem(GRANT_OUTBOX_KEY) } catch (e) { /* 同上 */ }
 
   syncState.pending = syncState.pending.filter((l) => !restored.includes(l))
   restored.forEach((l) => clearTabPending(l))
@@ -720,6 +791,58 @@ function writeLastAccount(account) {
 
 function archivedLayerKey(owner, key) {
   return `${LAYER_ARCHIVE_PREFIX}${encodeURIComponent(owner || OWNER_ANONYMOUS)}_${key}`
+}
+
+// 归档副本按账号累积（每账号每层一份），长期换号会无限增长并挤占存储配额。
+// 只保留最近使用的若干个账号；当前登录账号与上次登录账号永不裁剪。
+const ARCHIVE_INDEX_KEY = 'ste_layer_archive_index_v1'
+const MAX_ARCHIVE_OWNERS = 5
+const ARCHIVE_SCOPE_KEYS = [
+  ...LAYERS.map((entry) => entry.key),
+  ...EXTRA_BINDINGS.map((binding) => binding.key),
+  ...DEVICE_SCOPED_KEYS
+]
+
+function readArchiveIndex() {
+  try {
+    const raw = storage.getItem(ARCHIVE_INDEX_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw)
+    const owners = parsed && parsed.owners
+    return owners && typeof owners === 'object' ? { ...owners } : {}
+  } catch (e) {
+    return {}
+  }
+}
+
+function pruneArchivedOwners(owners) {
+  const names = Object.keys(owners)
+  if (names.length <= MAX_ARCHIVE_OWNERS) return owners
+  const session = getSession()
+  const keep = new Set()
+  ;[session && session.account, readLastAccount()].forEach((account) => {
+    if (account) keep.add(account)
+  })
+  names
+    .sort((a, b) => (Number(owners[b]) || 0) - (Number(owners[a]) || 0))
+    .slice(0, MAX_ARCHIVE_OWNERS)
+    .forEach((owner) => keep.add(owner))
+  names.forEach((owner) => {
+    if (keep.has(owner)) return
+    ARCHIVE_SCOPE_KEYS.forEach((key) => storage.removeItem(archivedLayerKey(owner, key)))
+    delete owners[owner]
+  })
+  return owners
+}
+
+function touchArchiveOwner(owner) {
+  if (!owner) return
+  const owners = readArchiveIndex()
+  owners[owner] = Date.now()
+  const pruned = pruneArchivedOwners(owners)
+  try {
+    storage.setItem(ARCHIVE_INDEX_KEY, JSON.stringify({ owners: pruned }))
+  } catch (e) { /* 索引写失败只失去裁剪能力，不影响归档本身 */ }
 }
 
 // 归属缺省值：登出后按「上一个账号」判定，从未登录过则视为匿名
@@ -770,15 +893,20 @@ function archiveLiveLayer(owner, key) {
   const written = storage.getItem(targetKey)
   if (written === null || written === undefined) return false
   try {
-    return JSON.stringify(JSON.parse(written)) === JSON.stringify(JSON.parse(raw))
+    if (JSON.stringify(JSON.parse(written)) !== JSON.stringify(JSON.parse(raw))) return false
   } catch (e) {
-    return written === raw
+    if (written !== raw) return false
   }
+  touchArchiveOwner(owner)
+  return true
 }
 
 // 登录后把本地层切到目标账号：异账号层/扩展字段归档并移出活动键，本账号旧存档回填。
 // 归档全部成功后才开始删活动键；任一环归档失败就整体中止，原层保持不动。
-function switchLocalOwner(account, mergeLayers) {
+// options.sameAccount：本次登录与本机上次绑定的账号相同。登出期间写入的匿名层仍是本账号
+// 在这台设备上的进度沿革，必须保留活动键交给三方合并；归档删掉会让活动位回落到默认存档。
+function switchLocalOwner(account, mergeLayers, options = {}) {
+  const sameAccount = !!options.sameAccount
   const owners = readOwnerMap()
   const archivedOwnerByLayer = {}
   const ownLayers = []
@@ -794,6 +922,7 @@ function switchLocalOwner(account, mergeLayers) {
   for (const { key, layer } of allKeys) {
     const owner = owners[key] || defaultOwner()
     if (owner === account) continue
+    if (owner === OWNER_ANONYMOUS && sameAccount && readLastAccount() === account) continue
     if (storage.getItem(key) === null) continue
     if (!archiveLiveLayer(owner, key)) return { ok: false, ownLayers: [] }
     archivedOwnerByLayer[layer] = owner
@@ -865,6 +994,20 @@ function scanLocalLayers(account) {
   return result
 }
 
+// 冷启动补修：已登录但本机四层没有一层属于该账号（登录中途被杀），补跑一次换号。
+// 有任意一层已归属当前账号时不介入，避免把正常的部分归属覆盖掉。
+function repairOwnerAfterRestore(account) {
+  if (!account) return false
+  const scan = scanLocalLayers(account)
+  if (scan.own.length || (!scan.anonymous.length && !scan.foreign.length)) return false
+  // 与 signIn 一致：本机上次绑定的就是该账号时，登出期间写入的匿名层保留活动键，交给三方合并
+  const switched = switchLocalOwner(account, null, { sameAccount: readBoundAccount() === account })
+  if (!switched.ok) return false
+  writeLastAccount(account)
+  reloadLocalStores()
+  return true
+}
+
 // ==================== 同步通道（RPC 优先，直连回退） ====================
 
 const VAULT_READ_RPC = 'sync_vault_read'
@@ -872,6 +1015,34 @@ const VAULT_WRITE_RPC = 'sync_vault_upsert'
 
 function errorCodeOf(error) {
   return error && error.code ? String(error.code) : ''
+}
+
+// 给云请求套一个超时：超时按网络错误处理，调用方已有的失败分支会保留 pending 并复位 flushing。
+function withTimeout(promise, ms, label) {
+  return new Promise((resolve, reject) => {
+    let settled = false
+    const timer = setTimeout(() => {
+      if (settled) return
+      settled = true
+      const err = new Error(`${label || 'request'} timeout after ${ms}ms`)
+      err.code = 'TIMEOUT'
+      reject(err)
+    }, ms)
+    Promise.resolve(promise).then(
+      (value) => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (err) => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        reject(err)
+      }
+    )
+  })
 }
 
 // 停用/不存在账号：服务端返回 42501，SDK 可能包成 DATABASE_42501
@@ -897,7 +1068,7 @@ async function callVaultRpc(name, params) {
     return { error: { code: 'PGRST202', message: 'rpc unavailable' } }
   }
   try {
-    const res = await cloud.database.rpc(name, params)
+    const res = await withTimeout(cloud.database.rpc(name, params), RPC_TIMEOUT_MS, name)
     return res || { error: { code: 'PGRST202', message: 'empty rpc response' } }
   } catch (e) {
     return { error: e }
@@ -925,12 +1096,16 @@ function handleAccountDisabled(error) {
 }
 
 async function readVaultRowDirect(s, layer) {
-  const { data, error } = await cloud.database
-    .from(TABLE)
-    .select('cipher,iv,updated_at')
-    .eq('vault_key', s.vaultKey)
-    .eq('layer', layer)
-    .maybeSingle()
+  const { data, error } = await withTimeout(
+    cloud.database
+      .from(TABLE)
+      .select('cipher,iv,updated_at')
+      .eq('vault_key', s.vaultKey)
+      .eq('layer', layer)
+      .maybeSingle(),
+    RPC_TIMEOUT_MS,
+    'vault row read'
+  )
   if (error) {
     handleAccountDisabled(error)
     return { error }
@@ -1247,6 +1422,9 @@ export async function initCloudSync() {
   emitStateChange()
 
   if (s) {
+    // 登录流程在「云端已有进度，是否覆盖」弹窗处被杀时，会话已落盘但本地层归属还没切换：
+    // 之后每次启动都因归属不符静默跳过推送。这里补跑一次换号，把归属修正到当前账号。
+    repairOwnerAfterRestore(s.account)
     // 登录态账号：1.6.6 一次性清零收藏（未登录账号不触发，本机匿名档不受影响）
     applyV166CollectionReset()
     // 恢复会话后校验一次账号状态（停用/不存在才踢；网络类失败一律不动）
@@ -1442,8 +1620,10 @@ async function fetchCloudLayer(s, layer) {
     exists: true,
     rev: unpacked.rev,
     epoch: unpacked.epoch,
-    // 旧代际整体失效：不参与合并，由新档覆盖
-    stale: isStaleEpoch(unpacked.epoch),
+    // 只有「明确低于当前代际」才算旧代际；密文里没有 _epoch（更老的客户端写入）按 0 处理，
+    // 不能整层判废——否则旧设备新产生的答题记录会在下次同步时被无声丢弃。
+    // 这类行走正常的按 rev 三方合并，写回时由 packPayload 补上当前代际。
+    stale: unpacked.epoch > 0 && isStaleEpoch(unpacked.epoch),
     data: unpacked.data,
     updatedAtByServer: row.updated_at,
     updatedAt: row.updated_at
@@ -1470,18 +1650,22 @@ async function writeCloudLayer(s, layer, payload, rev) {
   }
   if (!isRpcUnavailableError(rpc.error)) return { ok: false, error: describeError(rpc.error) }
   // B 阶段未部署/旧产物：静默回退直连，且只写一次
-  const { error } = await cloud.database
-    .from(TABLE)
-    .upsert(
-      {
-        vault_key: s.vaultKey,
-        layer,
-        cipher: encrypted.cipher,
-        iv: encrypted.iv,
-        updated_at: new Date().toISOString()
-      },
-      { onConflict: 'vault_key,layer' }
-    )
+  const { error } = await withTimeout(
+    cloud.database
+      .from(TABLE)
+      .upsert(
+        {
+          vault_key: s.vaultKey,
+          layer,
+          cipher: encrypted.cipher,
+          iv: encrypted.iv,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: 'vault_key,layer' }
+      ),
+    RPC_TIMEOUT_MS,
+    'vault row write'
+  )
   if (error) {
     handleAccountDisabled(error)
     return { ok: false, error: describeError(error) }
@@ -1503,6 +1687,31 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+// 恢复优先只覆盖备份里实际出现的「日期+设备」桶：整份替换会把另一端在此期间产生的
+// 同日其它设备桶一并丢掉（另一端 120 的按日统计被压回恢复时点的 30）。
+function applyRestoreStats(mergedStats, restoreStats) {
+  return overlayDailyStats(mergedStats, restoreStats)
+}
+
+// 恢复值是否已经落进这份内容：恢复涉及的每个日期+设备桶都不低于恢复值
+function restoreStatsApplied(stats, restoreStats) {
+  const target = normalizeDailyStats(stats)
+  const source = normalizeDailyStats(restoreStats)
+  return Object.keys(source).every((key) => {
+    const devices = target[key] && target[key].devices
+    if (!devices) return false
+    return Object.keys(source[key].devices).every((deviceId) => {
+      const a = devices[deviceId]
+      const b = source[key].devices[deviceId]
+      if (!a) return false
+      return (Number(a.answered) || 0) >= (Number(b.answered) || 0)
+        && (Number(a.correct) || 0) >= (Number(b.correct) || 0)
+        && (Number(a.exams) || 0) >= (Number(b.exams) || 0)
+        && (!!a.studied || !b.studied)
+    })
+  })
+}
+
 async function writeWithVerify(s, entry, payload, startRev, roundBase, options = {}) {
   let data = payload
   let base = roundBase
@@ -1512,14 +1721,19 @@ async function writeWithVerify(s, entry, payload, startRev, roundBase, options =
   const restoreStats = options.dailyRestore || null
   const applyRestore = (next) => {
     if (!restoreStats || entry.layer !== 'game' || !next) return next
-    return { ...next, dailyStats: restoreStats }
+    return { ...next, dailyStats: applyRestoreStats(next.dailyStats, restoreStats) }
   }
-  const applied = () => !!restoreStats && !!data && deepEqual(data.dailyStats, restoreStats)
+  const applied = () => !!restoreStats && restoreStatsApplied(data && data.dailyStats, restoreStats)
   for (let round = 0; round < MAX_WRITE_ROUNDS; round++) {
     const write = await writeCloudLayer(s, entry.layer, data, rev)
     if (!write.ok) return { ok: false, error: write.error }
     let read = await fetchCloudLayer(s, entry.layer)
-    if (read.error) return { ok: false, error: describeError(read.error) }
+    if (read.error) {
+      // 写入已被服务端接受（write.ok），回读失败不能当成写失败：
+      // 否则 base 不推进，下一轮仍用旧 base 做 local + remote - base，把已上云的增量再加一次。
+      if (isAccountDisabledError(read.error)) return { ok: false, error: describeError(read.error) }
+      return { ok: true, rev, data, restoredApplied: applied(), updatedAtByServer: null, readbackFailed: true }
+    }
     if (read.decryptError) return { ok: false, error: '云端数据无法解密，可能是密码已重置，请联系管理员' }
 
     if (read.stale) {
@@ -1541,7 +1755,11 @@ async function writeWithVerify(s, entry, payload, startRev, roundBase, options =
       // 读落后：延迟后重读，仍落后则视为写入已生效，留给下一次同步用 rev 对比
       await wait(400)
       read = await fetchCloudLayer(s, entry.layer)
-      if (read.error) return { ok: false, error: describeError(read.error) }
+      if (read.error) {
+        if (isAccountDisabledError(read.error)) return { ok: false, error: describeError(read.error) }
+        // 同上：本次写入已被接受，只是确认读失败；按成功推进 base，避免重复计数
+        return { ok: true, rev, data, restoredApplied: applied(), updatedAtByServer: null, readbackFailed: true }
+      }
       if (read.exists && read.rev > rev) {
         data = applyRestore(mergeLayerPayload(entry.layer, base, data, read.data))
         rev = read.rev + 1
@@ -1651,7 +1869,8 @@ async function pushLayer(layer) {
   const restoreStats = layer === 'game' && isDailyRestorePending(getAccountScope(), s.account)
     ? (local.data.dailyStats || null)
     : null
-  if (restoreStats) merged = { ...merged, dailyStats: restoreStats }
+  // 只把备份里出现的桶压回恢复值，另一端其它设备桶继续保留
+  if (restoreStats) merged = { ...merged, dailyStats: applyRestoreStats(merged.dailyStats, restoreStats) }
 
   if (!cloud.stale && cloud.exists && deepEqual(merged, cloud.data)) {
     // 拉取云端期间本地可能又写了新数据：此时不能用旧的云端结果覆盖本地
@@ -1683,7 +1902,7 @@ async function pushLayer(layer) {
     syncState.lastSyncAt[layer] = Date.now()
     lastError = null
     clearPending(layer, true)
-    if (layer === 'game' && (!restoreStats || deepEqual(merged.dailyStats, restoreStats))) clearDailyRestorePending()
+    if (layer === 'game' && (!restoreStats || restoreStatsApplied(cloud.data.dailyStats, restoreStats))) clearDailyRestorePending()
     return true
   }
 
@@ -1739,14 +1958,28 @@ function clearPending(layer, persistOnly) {
   emitStateChange()
 }
 
+// 旧版客户端最后写入云端时不认识后加的字段：整层采纳会让 normalizeLayerPayload
+// 把这些字段补成默认空值（卡面笔记变 {}、主题与重复金币日帽丢失、每日计划领取标记被打回 false），
+// 且同时写成本机与云端的新基线。这里只补云端缺失的顶层字段，已有字段仍以云端为准。
+function fillMissingFields(cloudData, localData) {
+  const out = { ...(cloudData || {}) }
+  let changed = false
+  Object.keys(localData || {}).forEach((key) => {
+    if (Object.prototype.hasOwnProperty.call(out, key)) return
+    out[key] = localData[key]
+    changed = true
+  })
+  return { data: out, changed }
+}
+
 async function adoptCloudLayer(s, entry, cloud) {
   const local = composeLocalPayload(entry)
+  const meta = readLayerMeta(s.account, entry.layer)
   let payload = cloud.data
   let needPush = false
   // 代际判废：云端还停在清零前的旧代际时，不得整层覆盖本地新一代收藏。
   // 否则「本地无改动 → 直接采信云端」这条快路径会把清零后的旧收藏写回来。
   if (entry.layer === 'user' && collectionResetAtOf(cloud.data) < collectionResetAtOf(local.data)) {
-    const meta = readLayerMeta(s.account, entry.layer)
     payload = mergeLayerPayload(entry.layer, meta.base || {}, local.data, cloud.data)
     needPush = true
   } else if (entry.layer === 'user' && !cloud.rev) {
@@ -1755,6 +1988,15 @@ async function adoptCloudLayer(s, entry, cloud) {
     const guarded = protectCollectionSnapshot(cloud.data.companionCollection, local.data.companionCollection)
     if (!deepEqual(guarded, normalizeCollection(cloud.data.companionCollection))) {
       payload = { ...payload, companionCollection: guarded }
+      needPush = true
+    }
+  }
+  // 有同步基线才说明本地这份是该账号在本机的旧内容，可用来补云端缺失字段；
+  // 首次绑定（无 base）时保持整层云端优先，避免把新设备默认值写进云端。
+  if (meta.base) {
+    const filled = fillMissingFields(payload, local.data)
+    if (filled.changed) {
+      payload = filled.data
       needPush = true
     }
   }
@@ -2161,6 +2403,7 @@ function describeError(error) {
   if (!error) return null
   if (isAccountDisabledError(error)) return '账号已停用或没有权限访问云端数据，请联系管理员'
   if (error.code === '42P01') return '云端数据表不存在，请联系应用管理员'
+  if (errorCodeOf(error) === 'TIMEOUT' || /timeout/i.test(String(error.message || ''))) return '网络超时，稍后自动重试'
   const msg = error.message || '同步失败'
   if (/network|fetch|Failed/i.test(msg)) return '网络异常，稍后自动重试'
   return msg
@@ -2250,7 +2493,7 @@ export async function signIn(account, password, options = {}) {
 
   // 本地层切换：他人/匿名层归档后移出活动键，本账号旧存档回填；
   // 选择「并入本机进度」的层再把本机快照回填，随后强制以本地为准上传。
-  const switched = switchLocalOwner(target, mergeLayers)
+  const switched = switchLocalOwner(target, mergeLayers, { sameAccount: !firstBind })
   if (!switched.ok) {
     // 归档没写成功：不删活动键、不换归属，直接中止本次换号，上一账号的本地层原样保留
     signOutAccount()
@@ -2260,8 +2503,10 @@ export async function signIn(account, password, options = {}) {
   }
   const ownLayers = switched.ownLayers
   writeLastAccount(target)
-  // 换号后恢复标记失效：不能让新账号的首次推送沿用上一个账号的恢复值
-  clearDailyRestorePending()
+  // 换号后恢复标记失效：不能让新账号的首次推送沿用上一个账号的恢复值。
+  // 但「新设备先恢复后登录」时标记本来就没有归属（owner/lastAccount 为空），
+  // 这里认领给本次登录账号，而不是直接清掉。
+  adoptDailyRestorePending(target)
   // 上一账号的待推送队列不能带到新账号（其他标签记的标记同样清掉）
   syncState.pending = []
   clearAllTabPending()
@@ -2297,7 +2542,28 @@ export async function signIn(account, password, options = {}) {
   return { success: true, mergedLayers: mergeLayers ? Array.from(mergeLayers) : [] }
 }
 
+// 退出登录前按当前账号归档四层与扩展字段：登出后任意一次落盘会把归属改成匿名，
+// 再登回同一账号时若本机找不到该账号副本，switchLocalOwner 会腾空活动位、回落到默认存档
+// （id/昵称/等级/金币/经验/累计答题全丢）。归档失败不影响退出，仅失去一层兜底。
+function archiveAccountLayers() {
+  const s = getSession()
+  const account = s ? s.account : readLastAccount()
+  if (!account || account === OWNER_ANONYMOUS) return
+  const owners = readOwnerMap()
+  const keys = [
+    ...LAYERS.map((entry) => entry.key),
+    ...EXTRA_BINDINGS.map((binding) => binding.key)
+  ]
+  keys.forEach((key) => {
+    if ((owners[key] || defaultOwner()) !== account) return
+    if (storage.getItem(key) === null) return
+    if (!archiveLiveLayer(account, key)) console.warn('[CloudSync] 退出登录前归档失败', key)
+  })
+}
+
 export async function signOut() {
+  // 先归档再清会话/归属：清完之后再写就找不到当前账号了
+  archiveAccountLayers()
   signOutAccount()
   // 恢复标记只对当次登录有效：退出后清掉，避免下次登回旧账号时用本机值覆盖云端新数据
   clearDailyRestorePending()

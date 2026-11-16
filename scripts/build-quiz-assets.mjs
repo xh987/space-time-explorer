@@ -132,7 +132,10 @@ for (const item of bookMap) {
       chapter = /^\d+$/.test(first) ? Number(first) : 0
     }
     if (!chapter) {
-      const tag = (q.tags || []).find((t) => typeof t === 'string' && /^第\d+[课节]$/.test(t))
+      // 与上面按 tag 计题的规则对齐：允许「八上第17节」这类带册前缀的写法。
+      // 之前只认裸「第N课/节」，化学八上 3 道 sup 题（无 lesson、题号第三段是 sup）
+      // 因此落入 kpChapterFallback=0，知识点与按课聚合都被跳过。
+      const tag = (q.tags || []).find((t) => typeof t === 'string' && /^(?:[^\d第]*)?第\d+[课节]$/.test(t))
       chapter = tag ? Number(tag.replace(/\D/g, '')) : kpChapterFallback
     }
     record.push(chapter)
@@ -185,6 +188,10 @@ const kpBuf = Buffer.from(kpText, 'utf8')
 const kpGz = gzipSync(kpBuf, { level: 9 })
 const kpBr = brotliCompressSync(kpBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
 writeFileSync(join(SEARCH_DIR, 'kp-index.json'), kpBuf)
+// 预压缩产物随源文件一起落盘：宿主开启 gzip_static/brotli_static 时直接下发，
+// 否则检索页会按明文 894 KB 传输（比 br 大约 4.3 倍）。
+writeFileSync(join(SEARCH_DIR, 'kp-index.json.gz'), kpGz)
+writeFileSync(join(SEARCH_DIR, 'kp-index.json.br'), kpBr)
 console.log(
   `[quiz-assets] 检索索引 kp-index.json：${kpQuestions} 题 / ${kpLabels.size} 标签 / ${kpV.length} 块，` +
   `raw ${kpBuf.length} B / gzip ${kpGz.length} B / br ${kpBr.length} B，生成耗时 ${kpMs.toFixed(1)} ms`
@@ -236,10 +243,13 @@ if (existsSync(CARDS_DIR)) {
 const graphText = JSON.stringify({ t: [...graphTags.keys()], n: graphNodes })
 const graphBuf = Buffer.from(graphText, 'utf8')
 const graphGz = gzipSync(graphBuf, { level: 9 })
+const graphBr = brotliCompressSync(graphBuf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
 writeFileSync(join(GRAPH_DIR, 'atlas-graph.json'), graphBuf)
+writeFileSync(join(GRAPH_DIR, 'atlas-graph.json.gz'), graphGz)
+writeFileSync(join(GRAPH_DIR, 'atlas-graph.json.br'), graphBr)
 console.log(
   `[quiz-assets] 关联索引 atlas-graph.json：${graphNodes.length} 卡 / ${graphTags.size} 标签，` +
-  `raw ${graphBuf.length} B / gzip ${graphGz.length} B`
+  `raw ${graphBuf.length} B / gzip ${graphGz.length} B / br ${graphBr.length} B`
 )
 
 rows.sort((a, b) => b[3] - a[3])

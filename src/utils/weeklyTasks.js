@@ -1,6 +1,6 @@
 /**
  * 周常任务：按自然周（本地时区周一为界）派生进度。
- * 进度来源：dailyStats（按日首通统计，保留 30 天）与 levelProgress 的首次通关 completedAt / stars。
+ * 进度来源：dailyStats（按日答题统计，保留 30 天）与 levelProgress 的首次通关 completedAt / stars。
  * 只有本地缺失的日期才用 answerHistory/examHistory 一次性补齐，常态统计不依赖 500 条上限。
  * 旧关重打：completedAt 只写一次；重打当天只记学习日，不推进答题数/答对数。
  * 挑战关、每日冲刺赛、间隔复习计入学习天数，但不计入答题数、答对数与正确率分母。
@@ -15,14 +15,14 @@ export const WEEKLY_TOTAL_COINS = 300
 export const WEEKLY_ACCURACY_MIN_ANSWERS = 50
 
 export const WEEKLY_TASKS = [
-  { id: 'weekly_answer_60', title: '本周答题 60 道', desc: '首通作答累计（不含重打）', stat: 'answered', target: 60, reward: 20 },
+  { id: 'weekly_answer_60', title: '本周答题 60 道', desc: '答题累计（含小卷、错题重练与随机练习）', stat: 'answered', target: 60, reward: 20 },
   { id: 'weekly_days_4', title: '本周学习 4 天', desc: '有作答即计入（含挑战赛、冲刺赛、间隔复习）', stat: 'activeDays', target: 4, reward: 25 },
-  { id: 'weekly_correct_45', title: '本周答对 45 道', desc: '首通答对累计（不含重打）', stat: 'correct', target: 45, reward: 30 },
+  { id: 'weekly_correct_45', title: '本周答对 45 道', desc: '答对累计（含小卷、错题重练与随机练习）', stat: 'correct', target: 45, reward: 30 },
   { id: 'weekly_level_6', title: '本周通关 6 关', desc: '任意关卡达到通关标准', stat: 'levels', target: 6, reward: 35 },
   { id: 'weekly_exam_3', title: '本周完成 3 次小卷或重练', desc: '限时小卷与错题重练各算一次', stat: 'examRuns', target: 3, reward: 40 },
   { id: 'weekly_star_15', title: '本周累计 15 星', desc: '本周通关关卡星数合计', stat: 'stars', target: 15, reward: 45 },
   { id: 'weekly_perfect_4', title: '本周满星通关 4 关', desc: '单关拿满 3 星', stat: 'threeStar', target: 4, reward: 50 },
-  { id: 'weekly_accuracy_70', title: '本周正确率 70%', desc: '本周作答满 50 题后按正确率判定', stat: 'accuracy', target: 70, reward: 55 }
+  { id: 'weekly_accuracy_70', title: '本周正确率 70%', desc: '本周答题累计满 50 题后按正确率判定', stat: 'accuracy', target: 70, reward: 55 }
 ]
 
 // 旧版 4 条周常：只用于换版当周把已领金币计入 300 总额，不参与新列表
@@ -101,11 +101,11 @@ export function formatWeekRange(bounds) {
   return `${fmt(bounds.startDate)} - ${fmt(bounds.endDate)}`
 }
 
-// 作答统计（按时间范围）：周常进度与家长周报共用按日落盘的首通统计，
+// 作答统计（按时间范围）：周常进度与历史补齐共用按日落盘的答题统计，
 // 不再读 answerHistory（最多 500 条），整周/上周同期不会随天数被截断。
 // 缺失日期会用现有历史一次性补齐（resolveDailyStats），夹具/老存档也按同一口径判定。
 // 学习天数「有作答即算」（含旧关重打、错题重练与小卷），0 作答的空卷排除；
-// 答题数/答对数只认首通记录（重打不推进周常）
+// 答题数/答对数按实际作答累计（小卷与错题重练卷计入；已通关关卡重打只记学习日）
 export function getAnswerStatsInRange(store, start, end) {
   return getDailyRangeStats(resolveDailyStats(store), start, end)
 }
@@ -115,9 +115,24 @@ export function getWeeklyStats(store, now = new Date()) {
   const base = getAnswerStatsInRange(store, bounds.start, bounds.end)
   const answered = base.answered
   const correct = base.correct
-  const levels = Object.values(store.levelProgress || {}).filter(
-    (p) => p && p.completed && typeof p.completedAt === 'number' && p.completedAt >= bounds.start && p.completedAt < bounds.end
-  )
+  // 关卡类：本周首次通关的关卡按当前星数计；本周升星的老关按本周新增星数计（不重复计历史星）
+  let levels = 0
+  let starSum = 0
+  let threeStar = 0
+  Object.values(store.levelProgress || {}).forEach((p) => {
+    if (!p) return
+    const completedThisWeek = p.completed &&
+      typeof p.completedAt === 'number' &&
+      p.completedAt >= bounds.start &&
+      p.completedAt < bounds.end
+    const ws = p.weekStars
+    const improvedThisWeek = !!(ws && ws.week === bounds.key && Number(ws.gained) > 0)
+    if (!completedThisWeek && !improvedThisWeek) return
+    const current = Number(p.stars) || 0
+    levels += 1
+    starSum += completedThisWeek ? current : Math.min(Number(ws.gained) || 0, current)
+    if (current >= 3) threeStar += 1
+  })
   // 正确率：不足最小题量一律记 0，避免少量题刷满；Eligible 供页面区分「题量不足」与「正确率 0」
   const accuracyEligible = answered >= WEEKLY_ACCURACY_MIN_ANSWERS && answered > 0
   const accuracy = accuracyEligible ? Math.floor((correct / answered) * 100) : 0
@@ -125,9 +140,9 @@ export function getWeeklyStats(store, now = new Date()) {
     bounds,
     answered,
     correct,
-    levels: levels.length,
-    stars: levels.reduce((sum, p) => sum + (Number(p.stars) || 0), 0),
-    threeStar: levels.filter((p) => (Number(p.stars) || 0) >= 3).length,
+    levels,
+    stars: starSum,
+    threeStar,
     activeDays: base.activeDays,
     examRuns: base.examRuns,
     accuracy,

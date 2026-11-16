@@ -664,7 +664,9 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   let guaranteed = ''
   if (epicDue) {
     collectible = rollCollectible(collection.owned, { subject: targetSubject, forceRarity: 'epic', rand })
-    if (collectible) guaranteed = 'epic'
+    // 史诗及以上全部拥有点时 roll 会向下兜底出普通/稀有：只有真出「至少史诗」才算触发保底，
+    // 否则按实际品质展示、保底计数保留，避免「史诗保底 · 普通」这种自相矛盾
+    if (collectible && RARITY_AT_LEAST_EPIC.includes(collectible.rarity)) guaranteed = 'epic'
   } else if (pityDue) {
     collectible = rollCollectible(collection.owned, { subject: targetSubject, anyRarity: true, rand })
     if (collectible) guaranteed = 'pity'
@@ -717,7 +719,8 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
 
   // 保底计数：免费与付费同口径，每次出游都读写
   collection.pity = isNew ? 0 : Math.min(COLLECT_PITY_LIMIT, collection.pity + 1)
-  if (guaranteed === 'epic' || (isNew && RARITY_AT_LEAST_EPIC.includes(collectible.rarity))) {
+  // 只有真拿到史诗及以上才清史诗保底计数；兜底到普通/稀有时不清，下一次出游仍按保底判
+  if (isNew && RARITY_AT_LEAST_EPIC.includes(collectible.rarity)) {
     collection.epicPity = 0
   } else {
     collection.epicPity = Math.min(COLLECT_EPIC_PITY_LIMIT, collection.epicPity + 1)

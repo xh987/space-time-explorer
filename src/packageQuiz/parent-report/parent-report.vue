@@ -277,12 +277,16 @@ function goPractice() {
 }
 .btn {
   margin: 18rpx 0 0;
+  /* 999rpx 圆角是设计口径（胶囊按钮），不改；
+     文字被切是因为内容宽正好等于按钮宽、左右 padding 为 0，
+     这里补左右内边距把字移出圆弧，高度抬到 44px 触达基线 */
+  padding: 0 40rpx;
   font-size: 26rpx;
   color: #ffffff;
   background: var(--c-brand);
   border-radius: 999rpx;
-  line-height: 76rpx;
-  height: 76rpx;
+  line-height: 88rpx;
+  height: 88rpx;
 }
 .btn::after {
   border: none;

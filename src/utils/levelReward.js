@@ -126,7 +126,8 @@ export function calcMidwayReward(mode, answered, correct, expRate = 1) {
   if (mode === 'cause') {
     return {
       exp: total * CAUSE_EXP_PER_QUESTION + right * CAUSE_EXP_PER_CORRECT,
-      coins: Math.round((5 + right * 5) * REPLAY_COIN_RATE)
+      // 0 答对不发币：round(5×20%) 会取整成 1，白送且占用重复金币日帽
+      coins: right > 0 ? Math.round((5 + right * 5) * REPLAY_COIN_RATE) : 0
     }
   }
   // 随机练习与完整结算同口径（首通 60%），不再中途按 100% 先发、结算只给 60%
@@ -136,7 +137,7 @@ export function calcMidwayReward(mode, answered, correct, expRate = 1) {
   const rate = Math.max(0, Number(expRate) || 0)
   return {
     exp: Math.round((10 + right * 10) * rate),
-    coins: Math.round((5 + right * 5) * coinRate)
+    coins: right > 0 ? Math.round((5 + right * 5) * coinRate) : 0
   }
 }
 

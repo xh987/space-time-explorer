@@ -368,7 +368,9 @@ function saveLayer(key, data, options = {}) {
     _dataVersion: CURRENT_DATA_VERSION,
     _updatedAt: Date.now()
   }
-  storage.setItem(key, JSON.stringify(toSave))
+  // storage.setItem 写失败（配额/被拒）时返回 false，调用方据此判断是否真的落盘
+  const saved = storage.setItem(key, JSON.stringify(toSave)) !== false
+  if (!saved) return false
   if (_layerSavedHook) {
     try {
       _layerSavedHook(key)

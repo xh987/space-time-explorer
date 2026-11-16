@@ -5,7 +5,7 @@
  * 按自然日入账一次，避免只在每日一题发奖导致只做计划的日子永久漏发。
  */
 
-import { claimGrant } from './grantLedger'
+import { claimGrant, markGrantPaid, releaseGrant } from './grantLedger'
 
 export const DAILY_STREAK_COINS = { 3: 30, 7: 100, 14: 200 }
 const DAILY_STREAK_BONUS_COINS = 100
@@ -26,7 +26,15 @@ export async function grantDailyStreakCoins(gameStore, streakDays, dateKey) {
   const coins = getDailyStreakCoins(streakDays)
   if (coins <= 0 || !gameStore) return 0
   const day = dateKey || gameStore.getTodayStr()
-  if (!(await claimGrant(`dailystreak:${day}`))) return 0
-  gameStore.addCoins(coins)
+  const id = `dailystreak:${day}`
+  if (!(await claimGrant(id))) return 0
+  try {
+    gameStore.addCoins(coins)
+  } catch (e) {
+    // 入账失败：撤销占位，同一天还能再试一次
+    releaseGrant(id)
+    throw e
+  }
+  markGrantPaid(id)
   return coins
 }

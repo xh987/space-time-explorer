@@ -97,8 +97,10 @@ const storage = {
         __signature: signature
       }
       uni.setStorageSync(key, JSON.stringify(wrapped))
+      return true
     } catch (e) {
       console.error('Storage setItem failed:', e)
+      return false
     }
   },
   removeItem(key) {

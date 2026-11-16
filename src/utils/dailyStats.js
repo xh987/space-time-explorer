@@ -1,5 +1,5 @@
 /**
- * 按日首通统计（按账号 + 按端分桶）：每个账号的每个设备在每天各记一条计数，
+ * 按日答题统计（按账号 + 按端分桶）：每个账号的每个设备在每天各记一条计数，
  * 合并时按端覆盖、跨端求和。
  *
  * 账号处理：本地存档保留所有账号的桶（退出登录/换号都不删学习数据），
@@ -7,7 +7,7 @@
  *
  * 结构：dailyStats['YYYY-MM-DD'] = { devices: { [deviceId]: { owner, answered, correct, studied, exams, backfill? } } }
  * - owner：账号作用域（getAccountScope），空串/legacy/anonymous 视为匿名，可在登录后收养
- * - answered/correct：首通答题数与答对数（重打只置 studied，不计题数）
+ * - answered/correct：答题数与答对数（小卷与错题重练卷一并计入；已通关关卡重打只置 studied）
  * - studied：当天是否有真实作答（含旧关重打、挑战、复习、冲刺、小卷）
  * - exams：当天结算的小卷/重练次数（0 作答空卷不计）
  * - backfill：由历史回填生成的桶，跨端合并时与真实桶取较大值，不相加（避免两端各补一次翻倍）
@@ -207,7 +207,7 @@ function deviceDay(stats, ts, deviceId) {
   return day
 }
 
-// 首通作答：答题数与答对数计入周常；studied 同时置位（有作答即算学习日）
+// 作答：答题数与答对数计入周常；studied 同时置位（有作答即算学习日）
 export function recordDailyAnswer(stats, isCorrect, ts = Date.now(), deviceId) {
   if (!stats || typeof stats !== 'object') return stats
   const day = deviceDay(stats, ts, deviceId)
@@ -227,7 +227,8 @@ export function recordDailyStudy(stats, ts = Date.now(), deviceId) {
   return stats
 }
 
-// 小卷/重练结算：0 作答的空卷不计学习日与完成次数，与周常口径一致
+// 小卷/重练结算：0 作答的空卷不计学习日与完成次数，与周常口径一致；
+// 小卷与错题重练卷都按实际作答推进答题数/答对数/正确率
 export function recordDailyExam(stats, payload = {}) {
   if (!stats || typeof stats !== 'object') return stats
   const answered = Math.max(0, Number(payload.answered) || 0)
@@ -360,6 +361,7 @@ export function backfillDailyStats(store, now = Date.now(), existing = null) {
     const answered = Math.min(total > 0 ? total : raw, Math.max(0, raw || 0))
     if (answered <= 0) return
     added[key] = added[key] || emptyDay()
+    // 小卷与错题重练卷同样补答题数/答对数，口径与 recordExamSummary 一致
     added[key].answered += answered
     added[key].correct += Math.min(answered, Math.max(0, Number(item.correct) || 0))
     added[key].exams += 1

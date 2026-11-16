@@ -18,7 +18,7 @@
  * assets = 本次产物的 chunk 清单，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v1.7.7'
+const VERSION = 'v1.7.8'
 // 只承认本应用的缓存名前缀：activate 清理与旧清单搬运都按它过滤，别的应用缓存一律不碰
 const CACHE_PREFIX = 'shikong-yinji-'
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`
@@ -66,6 +66,10 @@ self.addEventListener('install', (event) => {
       // 曾经在这里按「缓存里有没有外壳」决定要不要写版本号，但查的是刚建好的空缓存，
       // 结果每次升级都写成「版本号新、外壳旧」，后续 checkForUpdate 永远误判为最新。
       await storeVersion(cache, false)
+      // version.json 没拉到（离线/超时/跨版本被拒）时新缓存里没有清单，
+      // 激活后离线取清单会回 504、已下载册按名取不到；用上一版清单兜底
+      await adoptPreviousManifest(cache)
+      await pruneStaleAssets(cache)
       await self.skipWaiting()
     })()
   )
@@ -76,15 +80,26 @@ self.addEventListener('install', (event) => {
 async function preservePreviousManifest(cache) {
   try {
     if (await cache.match(PREV_MANIFEST_KEY)) return
+    // 多个旧缓存并存时（连续两次升级未激活、或上次 activate 迁移失败保留了旧缓存），
+    // caches.keys() 的顺序不保证；原来「读到哪份算哪份」可能把很旧的清单当上一版，
+    // 随后 prune 会把真正的上一代分片删掉。这里按版本号从新到旧挑第一份可读清单。
+    // 版本号相同的多次构建（缓存名带构建哈希）无法比较先后，取列表中后出现的那份。
+    const decorated = (await caches.keys())
+      .map((key, index) => ({ key, index }))
+      .filter((item) => item.key !== CACHE_NAME && item.key.indexOf(CACHE_PREFIX) === 0)
+      .map((item) => ({ ...item, version: cacheSemver(item.key) }))
+      .sort((a, b) => compareCacheVersionDesc(a, b))
     let oldText = ''
-    for (const key of await caches.keys()) {
-      if (key === CACHE_NAME || key.indexOf(CACHE_PREFIX) !== 0) continue
+    for (const item of decorated) {
       try {
-        const oldCache = await caches.open(key)
+        const oldCache = await caches.open(item.key)
         const res = await oldCache.match(MANIFEST_KEY)
         if (!res) continue
         const text = await res.text()
-        if (text) oldText = text
+        if (text) {
+          oldText = text
+          break
+        }
       } catch (e) {
         /* 单个旧缓存读不到不影响安装 */
       }
@@ -92,6 +107,68 @@ async function preservePreviousManifest(cache) {
     if (oldText) await cache.put(PREV_MANIFEST_KEY, manifestResponse(oldText))
   } catch (e) {
     /* 没有旧清单时只保留当前一代，不影响安装 */
+  }
+}
+
+// 缓存名形如 shikong-yinji-v1.7.7-9d7a9ef0；只取版本主体三段数字，
+// 构建哈希不参与比较（哈希无序，按数字比会把旧构建误判成更新）。
+function cacheSemver(name) {
+  const m = /(\d+)\.(\d+)\.(\d+)/.exec(String(name).slice(CACHE_PREFIX.length))
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null
+}
+
+function compareCacheVersionDesc(a, b) {
+  const va = a.version
+  const vb = b.version
+  if (va && vb) {
+    for (let i = 0; i < 3; i++) {
+      if (va[i] !== vb[i]) return vb[i] - va[i]
+    }
+    // 同版本：后出现的缓存更可能是较新一代构建
+    return b.index - a.index
+  }
+  if (va) return -1
+  if (vb) return 1
+  return b.index - a.index
+}
+
+// 安装时 version.json 没拉到：用刚留存的上一版清单顶上，保证离线仍有清单可用。
+async function adoptPreviousManifest(cache) {
+  try {
+    if (await cache.match(MANIFEST_KEY)) return
+    const prev = await cache.match(PREV_MANIFEST_KEY)
+    if (prev) await cache.put(MANIFEST_KEY, prev.clone())
+  } catch (e) {
+    /* 兜底失败不影响安装 */
+  }
+}
+
+// 同名缓存重装（同一版本重新构建）时，上一份产物的 chunk 不会自己消失，
+// 缓存会只增不减。这里按本次 BUILD_ASSETS 清掉本代没有的 assets；
+// 上一代清单里列出的 chunk 保留，离线回退仍可用。
+async function pruneStaleAssets(cache) {
+  try {
+    if (!BUILD_ASSETS.length) return
+    const keep = new Set(BUILD_ASSETS.map((p) => '/' + String(p).replace(/^\.?\//, '')))
+    try {
+      const prev = await cache.match(PREV_MANIFEST_KEY)
+      if (prev) {
+        const data = JSON.parse(await prev.text())
+        for (const rel of (data && data.assets) || []) {
+          if (rel) keep.add('/' + String(rel).replace(/^\.?\//, ''))
+        }
+      }
+    } catch (e) {
+      /* 上一版清单解析失败时只按本代清单清理 */
+    }
+    for (const req of await cache.keys()) {
+      const pathname = new URL(req.url).pathname
+      if (pathname.indexOf('/assets/') === -1) continue
+      if (keep.has(pathname)) continue
+      await cache.delete(req)
+    }
+  } catch (e) {
+    /* 清理失败不影响安装 */
   }
 }
 
@@ -114,6 +191,10 @@ self.addEventListener('activate', (event) => {
       // 升级时保留旧外壳，避免已装用户在新 SW 生效后重复下载整包。
       // 只清理本应用前缀的旧缓存：同源其他应用的缓存一律不动。
       for (const key of keys.filter((k) => k !== CACHE_NAME && k.indexOf(CACHE_PREFIX) === 0)) {
+        // 只有整份搬运成功才删旧缓存：配额耗尽（QuotaExceededError）等失败时
+        // 新缓存可能只搬了一部分，删掉旧缓存会让已下载册与上一代 chunk 当场丢失。
+        // 搬运失败就保留旧缓存当退路，下次激活再试。
+        let migrated = false
         try {
           const oldCache = await caches.open(key)
           // 上一代 chunk 清单：1.5.x 及更早的旧缓存没有这个键。
@@ -157,10 +238,11 @@ self.addEventListener('activate', (event) => {
             const hit = await oldCache.match(url, { ignoreSearch: true })
             if (hit && !(await newCache.match(url, { ignoreSearch: true }))) await newCache.put(url, hit.clone())
           }
+          migrated = true
         } catch (e) {
-          /* 旧缓存读取失败不影响激活 */
+          /* 旧缓存读取/搬运失败不影响激活；保留旧缓存，不删 */
         }
-        await caches.delete(key)
+        if (migrated) await caches.delete(key)
       }
       await self.clients.claim()
       await ensureAssets()
@@ -283,24 +365,35 @@ self.addEventListener('message', (event) => {
 })
 
 async function handleNavigate(event) {
-  const cache = await caches.open(CACHE_NAME)
-  // 忽略 ?sharecode= 等查询参数：同一份外壳可服务所有带参数的导航链接，离线才能秒开
-  const cached = await cache.match(SHELL_KEY, { ignoreSearch: true })
-  if (cached) {
-    // 先返回缓存，后台检查版本；下载不阻塞首屏
-    event.waitUntil(checkForUpdate(cache))
-    return cached
-  }
-
+  // Cache Storage 不可用（配额耗尽/被禁用）时 caches.open 会抛错：
+  // 不能让 respondWith 的 Promise reject，否则浏览器直接按网络错误处理、整站白屏。
+  // 这里降级成纯网络访问，连网络也失败才回离线页。
   try {
-    const res = await fetch(event.request, { cache: 'no-cache' })
-    if (res && res.ok) {
-      const put = cache.put(SHELL_KEY, res.clone()).catch(() => {})
-      event.waitUntil(Promise.all([put, storeVersion(cache)]))
+    const cache = await caches.open(CACHE_NAME)
+    // 忽略 ?sharecode= 等查询参数：同一份外壳可服务所有带参数的导航链接，离线才能秒开
+    const cached = await cache.match(SHELL_KEY, { ignoreSearch: true })
+    if (cached) {
+      // 先返回缓存，后台检查版本；下载不阻塞首屏
+      event.waitUntil(checkForUpdate(cache))
+      return cached
     }
-    return res
+
+    try {
+      const res = await fetch(event.request, { cache: 'no-cache' })
+      if (res && res.ok) {
+        const put = cache.put(SHELL_KEY, res.clone()).catch(() => {})
+        event.waitUntil(Promise.all([put, storeVersion(cache)]))
+      }
+      return res
+    } catch (e) {
+      return offlinePage()
+    }
   } catch (e) {
-    return offlinePage()
+    try {
+      return await fetch(event.request)
+    } catch (err) {
+      return offlinePage()
+    }
   }
 }
 
@@ -345,8 +438,10 @@ async function syncShell(cache) {
     const shell = await fetch(SHELL_URL, { cache: 'no-cache' })
     if (shell && shell.ok) {
       const fetchedVer = await shellVersionOf(shell.clone())
-      // 下到的整包确实是目标版本才落盘；旧内容/半截内容一律不写，下次导航重试
-      if (!fetchedVer || fetchedVer === remote) {
+      // 下到的整包必须带版本标记且等于目标版本才落盘。
+      // 没有标记（半截页/占位符/被改写的页面）一律不写，否则会把「无版本」的
+      // 外壳当成新外壳落进缓存，之后 readCachedShellVersion 返回空、永远判不出最新。
+      if (fetchedVer && fetchedVer === remote) {
         await cache.put(SHELL_KEY, shell.clone())
         await cache.put(SHELL_VERSION_KEY, versionResponse(remote))
         updated = true
@@ -538,30 +633,43 @@ function fetchWithTimeout(url, ms, options) {
 }
 
 async function cacheFirst(req) {
-  const cache = await caches.open(CACHE_NAME)
-  const hit = await cache.match(req)
-  if (hit) return hit
+  // Cache Storage 抛错时降级成直接走网络，不能把 reject 抛给 respondWith
   try {
+    const cache = await caches.open(CACHE_NAME)
+    const hit = await cache.match(req)
+    if (hit) return hit
     const res = await fetch(req)
     if (res && res.ok) cache.put(req, res.clone()).catch(() => {})
     return res
   } catch (e) {
-    return new Response('', { status: 504, statusText: 'Offline' })
+    try {
+      return await fetch(req)
+    } catch (err) {
+      return new Response('', { status: 504, statusText: 'Offline' })
+    }
   }
 }
 
 async function staleWhileRevalidate(req) {
-  const cache = await caches.open(CACHE_NAME)
-  const hit = await cache.match(req)
-  const network = fetch(req)
-    .then((res) => {
-      if (res && res.ok) cache.put(req, res.clone()).catch(() => {})
-      return res
-    })
-    .catch(() => null)
-  if (hit) return hit
-  const res = await network
-  return res || new Response('', { status: 504, statusText: 'Offline' })
+  try {
+    const cache = await caches.open(CACHE_NAME)
+    const hit = await cache.match(req)
+    const network = fetch(req)
+      .then((res) => {
+        if (res && res.ok) cache.put(req, res.clone()).catch(() => {})
+        return res
+      })
+      .catch(() => null)
+    if (hit) return hit
+    const res = await network
+    return res || new Response('', { status: 504, statusText: 'Offline' })
+  } catch (e) {
+    try {
+      return await fetch(req)
+    } catch (err) {
+      return new Response('', { status: 504, statusText: 'Offline' })
+    }
+  }
 }
 
 function offlinePage() {

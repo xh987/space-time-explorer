@@ -324,7 +324,7 @@
 import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { onLoad, onUnload, onHide, onShow, onBackPress } from '@dcloudio/uni-app'
 import { isSubjectVisible, SUBJECT_UNAVAILABLE_TIP } from '../../utils/subjectVisibility'
-import { buildChapterTag } from '../../utils/levelUtils'
+import { buildChapterTag, buildBossLevelQuestions } from '../../utils/levelUtils'
 import { useGameStore, beginRun, isActiveRun } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, getVolumeLoadError, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
@@ -1224,6 +1224,47 @@ const closeReviewSummary = () => {
   uni.navigateBack({ fail: () => uni.redirectTo({ url: '/pages/index/index' }) })
 }
 
+// 关卡/速通结算：写星级、completed、解锁下一关与章节印；结算页与「答满后离开」兜底共用同一段
+const settleLevelRun = () => {
+  const total = questions.value.length
+  const stars = resolveLevelStars(total)
+  const chapterIds = getChapterLevelIds(levelId.value)
+  const chapterWasCleared = isChapterClearedByStars(chapterIds)
+  store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score, store.correctCount, store.maxCombo, gameMode.value === 'speed' ? 'speed' : 'level')
+  // 本局已结算：清掉本机剩余秒数，下一局从整段开始
+  if (gameMode.value === 'speed') store.clearSpeedRemainingLocal(levelId.value + '-speed')
+  if (!chapterWasCleared && isChapterClearedByStars(chapterIds)) {
+    const gotSeal = grantCollectible(userStore, 'seal-chapter')
+    uni.showToast({
+      title: gotSeal ? '章节点亮 · 获得「章节印」' : '章节点亮 · 图鉴收录',
+      icon: 'none'
+    })
+  }
+  return stars
+}
+
+// 结算页参数：正常跳转与离开兜底必须同源，否则补发的结算页数据会与关卡不一致
+const buildResultUrl = (starsForResult) => {
+  const params = []
+  if (starsForResult !== null && starsForResult !== undefined) params.push('stars=' + starsForResult)
+  params.push('mode=' + gameMode.value)
+  if (levelId.value) params.push('levelId=' + levelId.value)
+  if (fromCause.value) params.push('from=cause')
+  if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
+  params.push('subject=' + subject.value)
+  if (volume.value) params.push('volume=' + volume.value)
+  params.push('correct=' + store.correctCount)
+  params.push('total=' + questions.value.length)
+  params.push('answered=' + answeredTotal())
+  params.push('score=' + store.score)
+  // maxCombo 只在内存里，刷新/补开结算页会归零：随 URL 一起带过去，保证结算页同源
+  params.push('combo=' + (store.maxCombo || 0))
+  // 判断是否是boss关卡（第3关）
+  const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
+  if (isBossLevel) params.push('isBoss=1')
+  return '/packageQuiz/result/result?' + params.join('&')
+}
+
 // 统一结算跳转：先落盘待打开标记，跳转失败时分两级兜底，
 // 避免「奖励档位已算、结果页没打开」导致首通/升星奖励丢失
 const goResultPage = (url) => {
@@ -1289,6 +1330,8 @@ const nextQuestion = async () => {
       dailyParams.push('total=' + dailyTotal)
       dailyParams.push('answered=' + answeredTotal())
       dailyParams.push('score=' + store.score)
+      // 同关卡口径：最高连击随 URL 走，刷新结算页不再丢这一行
+      dailyParams.push('combo=' + (store.maxCombo || 0))
       // 把题集日期带到结算页：跨 0 点完成时按题集日期取中途账本，不按当天
       dailyParams.push('dset=' + encodeURIComponent(dailySetDate.value || store.getTodayStr()))
       hasNavigatedToResult.value = true
@@ -1309,21 +1352,7 @@ const nextQuestion = async () => {
     }
     let levelResultStars = null
     if ((gameMode.value === 'level' || gameMode.value === 'speed') && levelId.value) {
-      const total = questions.value.length
-      const stars = resolveLevelStars(total)
-      levelResultStars = stars
-      const chapterIds = getChapterLevelIds(levelId.value)
-      const chapterWasCleared = isChapterClearedByStars(chapterIds)
-      store.completeLevel(levelId.value.replace('-speed', ''), stars, store.score, store.correctCount, store.maxCombo, gameMode.value === 'speed' ? 'speed' : 'level')
-      // 本局已结算：清掉本机剩余秒数，下一局从整段开始
-      if (gameMode.value === 'speed') store.clearSpeedRemainingLocal(levelId.value + '-speed')
-      if (!chapterWasCleared && isChapterClearedByStars(chapterIds)) {
-        const gotSeal = grantCollectible(userStore, 'seal-chapter')
-        uni.showToast({
-          title: gotSeal ? '章节点亮 · 获得「章节印」' : '章节点亮 · 图鉴收录',
-          icon: 'none'
-        })
-      }
+      levelResultStars = settleLevelRun()
     }
     // 挑战关：只记录自身最佳星级，不写关卡进度、不写星级到 levelProgress、不解锁
     const challengeStars = gameMode.value === 'challenge'
@@ -1334,23 +1363,8 @@ const nextQuestion = async () => {
       // 挑战已结算：清掉续答快照，下次挑战从第 1 题开始
       store.clearLevelSession(store.currentLevelId)
     }
-    const params = []
     const starsForResult = challengeStars !== null ? challengeStars : levelResultStars
-    if (starsForResult !== null) params.push('stars=' + starsForResult)
-    params.push('mode=' + gameMode.value)
-    if (levelId.value) params.push('levelId=' + levelId.value)
-    if (fromCause.value) params.push('from=cause')
-    if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
-    params.push('subject=' + subject.value)
-    if (volume.value) params.push('volume=' + volume.value)
-    params.push('correct=' + store.correctCount)
-    params.push('total=' + questions.value.length)
-    params.push('answered=' + answeredTotal())
-    params.push('score=' + store.score)
-    // 判断是否是boss关卡（第3关）
-    const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
-    if (isBossLevel) params.push('isBoss=1')
-    goResultPage('/packageQuiz/result/result?' + params.join('&'))
+    goResultPage(buildResultUrl(starsForResult))
   } else {
     currentIndex.value++
     store.currentQuestionIndex = currentIndex.value
@@ -1617,9 +1631,12 @@ const finishSpeedByTimeout = () => {
     clearInterval(timerInterval.value)
     timerInterval.value = null
   }
+  // 超时结算同样把星级带到结算页，否则结算页只能按正确率回退判定每日计划
+  let timeoutStars = null
   if (levelId.value) {
     const total = questions.value.length
     const stars = resolveLevelStars(total)
+    timeoutStars = stars
     const chapterIds = getChapterLevelIds(levelId.value)
     const chapterWasCleared = isChapterClearedByStars(chapterIds)
     // 中途超时也要带正确数/连击，否则 completeLevel 内 Math.max(0, undefined) 会把进度写成 NaN
@@ -1636,6 +1653,7 @@ const finishSpeedByTimeout = () => {
     }
   }
   const params = ['mode=speed']
+  if (timeoutStars !== null) params.push('stars=' + timeoutStars)
   if (levelId.value) params.push('levelId=' + levelId.value)
   if (chapter.value) params.push('chapter=' + encodeURIComponent(chapter.value))
   params.push('subject=' + subject.value)
@@ -1643,6 +1661,7 @@ const finishSpeedByTimeout = () => {
   params.push('correct=' + store.correctCount)
   params.push('total=' + questions.value.length)
   params.push('score=' + store.score)
+  params.push('combo=' + (store.maxCombo || 0))
   const isBossLevel = levelId.value && (parseLevelId(levelId.value).level === 3)
   if (isBossLevel) params.push('isBoss=1')
   goResultPage('/packageQuiz/result/result?' + params.join('&'))
@@ -2263,9 +2282,22 @@ onMounted(async () => {
         const loaded = loaderVolume
           ? await loadQuestionsByVolume(parsedForLoad.subjectId, loaderVolume, { silent: true })
           : []
-        const baseQuestions = loaded && loaded.length
+        const levelQuestions = loaded && loaded.length
           ? getLevelQuestions(levelId.value, loaded)
           : []
+        // Boss 关与地图入口同口径注入本课错题：刷新/深链直进也要得到同一套题组，
+        // 否则「答第 1 题前刷新」会让错题注入消失、注入提示归零
+        const baseQuestions = levelQuestions.length && parsedForLoad.level === 3
+          ? buildBossLevelQuestions(
+              levelId.value,
+              levelQuestions,
+              loaded,
+              store.wrongQuestions,
+              store.levelProgress && store.levelProgress[levelId.value]
+                ? store.levelProgress[levelId.value].stars
+                : 0
+            )
+          : levelQuestions
         // Boss 关快照含错题注入：优先按快照题号复原，避免错题池变化导致续答快照对不上
         let fallbackQuestions = baseQuestions
         const pendingLevel = store.levelSessions && store.levelSessions[levelId.value]
@@ -2473,7 +2505,24 @@ onBackPress(() => {
   return true
 })
 
+// 答满全部题但没走到结算页就离开（H5 浏览器返回、系统返回出栈、强制关闭）：
+// 补写星级/通关/解锁，并留下待打开结算页的标记，下次启动按该 url 补发经验与金币
+const settleAnsweredLevelOnLeave = () => {
+  if (hasNavigatedToResult.value || exitSettled.value) return
+  if (gameMode.value !== 'level' && gameMode.value !== 'speed') return
+  if (!levelId.value || !questions.value.length) return
+  if (runTakenOver()) return
+  if (answeredTotal() < questions.value.length) return
+  const stars = settleLevelRun()
+  savePendingResult(buildResultUrl(stars))
+  // 已按整局口径结算：后面的中途奖励兜底不再按已答题补发差额，避免同一批题发两次
+  hasNavigatedToResult.value = true
+  exitSettled.value = true
+}
+
 onUnload(() => {
+  // 兜底：答满未结算就先补结算，否则星级、解锁与首通奖励要等下次进关才补
+  settleAnsweredLevelOnLeave()
   persistModeSession()
   flushSfx()
   // 回静态页恢复舒缓音乐

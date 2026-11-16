@@ -126,6 +126,8 @@ function etagFor(stat, encoding) {
 }
 
 function send(res, status, body, headers) {
+  // 响应可能已经发出（例如流回调里的异常），此时再写头会抛 ERR_HTTP_HEADERS_SENT 打崩进程
+  if (res.headersSent || res.writableEnded) return
   res.writeHead(status, {
     'Content-Type': 'text/plain; charset=utf-8',
     'Cache-Control': 'no-store',
@@ -172,9 +174,19 @@ function serveFile(req, res, filePath) {
       return res.end()
     }
 
+    // 先确认能读到内容再写 200：stat 成功但 open 失败（权限、EMFILE、文件被替换）时
+    // 若已经发出 200，浏览器会把 0 字节内容按该路径的缓存策略存下来；
+    // assets/ 下是一年 immutable，必须回错误状态且不缓存。
+    let fd
+    try {
+      fd = fs.openSync(choice.file, 'r')
+    } catch (e) {
+      return send(res, 503, 'Service Unavailable')
+    }
     res.writeHead(200, headers)
-    const stream = fs.createReadStream(choice.file)
-    stream.on('error', () => res.end())
+    const stream = fs.createReadStream(choice.file, { fd })
+    // 头已发出，流错误只能中断连接，不能回写错误状态
+    stream.on('error', () => res.destroy())
     stream.pipe(res)
   } catch (e) {
     send(res, 500, 'Internal Error')

@@ -185,7 +185,7 @@
           <text>答错 {{ safeWrongCount }} 题</text>
           <text>正确率 {{ accuracy }}%</text>
         </view>
-        <text v-if="(store.maxCombo || 0) > 1" class="combo-info">最高连击: {{ store.maxCombo || 0 }}</text>
+        <text v-if="displayMaxCombo > 1" class="combo-info">最高连击: {{ displayMaxCombo }}</text>
 
         <!-- 关卡结算：星级紧随分数（保持逐颗点亮） -->
         <template v-if="gameMode === 'level'">
@@ -273,25 +273,28 @@
         </view>
         <view v-if="showReview" class="review-list">
           <view
-            v-for="(record, index) in answerRecords"
+            v-for="(row, index) in reviewRows"
             :key="index"
             class="review-item"
-            :class="{ 'review-correct': record.isCorrect, 'review-wrong': !record.isCorrect }"
+            :class="row.missing ? '' : (row.record.isCorrect ? 'review-correct' : 'review-wrong')"
           >
             <view class="review-header">
               <text class="review-index">{{ index + 1 }}</text>
               <text class="review-status">
-                {{ record.isCorrect ? '正确' : '错误' }}
+                {{ row.missing ? '已答' : (row.record.isCorrect ? '正确' : '错误') }}
               </text>
             </view>
-            <view v-if="record.question" class="review-body">
-              <text class="review-question">{{ record.question.content }}</text>
-              <view v-if="!record.isCorrect" class="review-answer-info">
-                <text class="your-answer">你的答案: {{ formatUserAnswer(record) }}</text>
-                <text class="correct-answer-text">正确答案: {{ formatCorrectAnswer(record.question) }}</text>
+            <view v-if="row.missing" class="review-body">
+              <text class="review-question">本题在本次进入前已作答，逐题记录不跨会话保留</text>
+            </view>
+            <view v-else-if="row.record.question" class="review-body">
+              <text class="review-question">{{ row.record.question.content }}</text>
+              <view v-if="!row.record.isCorrect" class="review-answer-info">
+                <text class="your-answer">你的答案: {{ formatUserAnswer(row.record) }}</text>
+                <text class="correct-answer-text">正确答案: {{ formatCorrectAnswer(row.record.question) }}</text>
               </view>
-              <text v-if="record.question.explanation" class="review-explanation">
-                {{ record.question.explanation }}
+              <text v-if="row.record.question.explanation" class="review-explanation">
+                {{ row.record.question.explanation }}
               </text>
             </view>
           </view>
@@ -504,6 +507,8 @@ const urlCorrectCount = ref(null)
 const urlTotalQuestions = ref(null)
 const urlScore = ref(null)
 const urlChallengeStars = ref(null)
+// 最高连击：store.maxCombo 是内存字段，刷新/补开结算页会归零，URL 里带一份兜底
+const urlMaxCombo = ref(null)
 // 成绩数据校验通过前不渲染正式内容，避免无参数深链先露出默认成绩
 const pageReady = ref(false)
 // 限时小卷：用时、未答数、组卷范围（再来一卷沿用）
@@ -522,6 +527,21 @@ const cardContentMissing = ref(false)
 const CARD_READY_WAIT_MS = 600
 
 const answerRecords = computed(() => store.answers || [])
+// 每日一题续答：前段作答的逐题记录不在本机（dailyQuiz 只落盘题量与答对数），
+// 按已答总量补占位行，避免回顾只从本次进入后的题开始、看起来像前段记录丢了
+const reviewRows = computed(() => {
+  const records = answerRecords.value
+  const total = Math.max(Number(answeredParam.value) || 0, records.length)
+  const missing = gameMode.value === 'daily' ? Math.max(0, total - records.length) : 0
+  const rows = []
+  for (let i = 0; i < missing; i++) rows.push({ missing: true })
+  records.forEach((record) => rows.push({ record }))
+  return rows
+})
+// 最高连击：URL 参数优先（同一局刷新不变），没有再退回内存
+const displayMaxCombo = computed(() => (
+  typeof urlMaxCombo.value === 'number' ? urlMaxCombo.value : (store.maxCombo || 0)
+))
 
 // ==================== 限时小卷 ====================
 const isExam = computed(() => gameMode.value === 'exam')
@@ -978,6 +998,8 @@ onLoad(async (options) => {
   if (!isNaN(parsedScore)) urlScore.value = parsedScore
   const parsedChallengeStars = parseInt(options?.stars)
   if (!isNaN(parsedChallengeStars)) urlChallengeStars.value = parsedChallengeStars
+  const parsedCombo = parseInt(options?.combo)
+  if (!isNaN(parsedCombo)) urlMaxCombo.value = Math.max(0, parsedCombo)
   if (gameMode.value === 'exam' || gameMode.value === 'retry') {
     const parsedTimeUsed = parseInt(options?.timeUsed)
     const parsedUnanswered = parseInt(options?.unanswered)
@@ -1327,7 +1349,15 @@ const updateGameStats = () => {
   }
 
   // 每日计划：闯关/速通通关即算「闯 1 关」
-  if ((gameMode.value === 'level' || gameMode.value === 'speed') && levelStars.value >= 1) {
+  // 速通不能用 levelStars（该 computed 对非 level 模式恒为 0），按本局落盘星级或正确率判定
+  const passedForDailyPlan = gameMode.value === 'level'
+    ? levelStars.value >= 1
+    : (gameMode.value === 'speed'
+        ? (typeof urlChallengeStars.value === 'number' && !isNaN(urlChallengeStars.value)
+            ? urlChallengeStars.value >= 1
+            : accuracy.value >= 50)
+        : false)
+  if (passedForDailyPlan) {
     markDailyPlanTask('level')
   }
 
@@ -1336,10 +1366,15 @@ const updateGameStats = () => {
     store.perfectAccuracyRounds = (store.perfectAccuracyRounds || 0) + 1
   }
 
-  // 快速答题统计：答题数量 >= 10 且总用时 <= 120秒（2分钟）
-  if (store.answers.length >= 10) {
+  // 快速答题统计：整局答题数 >= 10 且平均每题 <= 12 秒（120 秒 / 10 题）
+  // 每日一题续答时前段逐题用时没有落盘，只按本段已知用时折算上限：
+  // 既不让续答局整局漏记，也不给没记录的前段凭空记 0 秒
+  const observedAnswers = store.answers.length
+  const runAnswered = Math.max(observedAnswers, Number(answeredParam.value) || 0)
+  if (runAnswered >= 10 && observedAnswers > 0) {
     const totalTime = store.answers.reduce((sum, a) => sum + (a.timeSpent || 0), 0)
-    if (totalTime <= 120) {
+    const timeLimit = observedAnswers >= runAnswered ? 120 : (120 * observedAnswers) / runAnswered
+    if (totalTime <= timeLimit) {
       store.fastRounds = (store.fastRounds || 0) + 1
     }
   }

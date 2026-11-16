@@ -5,6 +5,11 @@
     </view>
 
     <view v-if="loading" class="state"><text class="state-text">正在整理这课的关联…</text></view>
+    <!-- 图谱取不到与「课卡不存在」是两回事：前者可重试，不能把用户误导成入参无效 -->
+    <view v-else-if="loadError" class="state">
+      <text class="state-text">关联图谱加载失败</text>
+      <button class="state-btn" @click="retryLoad">点击重试</button>
+    </view>
     <view v-else-if="!center" class="state"><text class="state-text">没有找到这张课卡</text></view>
 
     <template v-else>
@@ -59,8 +64,29 @@ function loadGraph() {
 const nodes = ref(null)
 const rev = ref({})
 const loading = ref(true)
+const loadError = ref(false)
 const centerId = ref('')
 const stack = ref([])
+
+// 加载失败置错误态并给重试入口；重试要丢弃上次的失败 Promise，否则会一直复用同一个 null
+function load() {
+  loading.value = true
+  loadError.value = false
+  loadGraph().then((data) => {
+    if (!data) {
+      loading.value = false
+      loadError.value = true
+      return
+    }
+    buildIndex(data)
+    loading.value = false
+  })
+}
+
+function retryLoad() {
+  graphTask = null
+  load()
+}
 
 // 深链直进且页内栈为空时，系统返回兜底到选册页
 onBackPress(() => {
@@ -190,10 +216,7 @@ function resolveEntry(options) {
 
 onLoad((options) => {
   centerId.value = resolveEntry(options)
-  loadGraph().then((data) => {
-    buildIndex(data)
-    loading.value = false
-  })
+  load()
 })
 </script>
 
@@ -302,5 +325,18 @@ onLoad((options) => {
 .state-text {
   font-size: 28rpx;
   color: var(--c-ink-3);
+}
+.state-btn {
+  margin-top: 24rpx;
+  padding: 0 48rpx;
+  min-height: 88rpx;
+  line-height: 88rpx;
+  font-size: 28rpx;
+  color: #ffffff;
+  background: var(--c-brand);
+  border-radius: 999rpx;
+}
+.state-btn::after {
+  border: none;
 }
 </style>

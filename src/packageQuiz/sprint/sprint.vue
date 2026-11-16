@@ -139,7 +139,7 @@
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
 import { onLoad, onShow, onHide, onBackPress } from '@dcloudio/uni-app'
-import { useGameStore } from '../../stores'
+import { useGameStore, beginRun } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import {
   buildVolumeSprintQuestions,
@@ -156,7 +156,7 @@ import { getLoaderVolume } from '../quizKit/quizPrefetch'
 import { calculateStats, checkAchievements } from '../../utils/achievements'
 import { readSprintVolume, takeSprintPick, saveSprintVolume, sprintVolumeKey, sprintVolumeLabel } from '../../utils/sprintVolume'
 import { getImageUrl } from '../../utils/questionConfig'
-import { claimGrant } from '../../utils/grantLedger'
+import { claimGrant, markGrantPaid, releaseGrant } from '../../utils/grantLedger'
 import SettleConfetti from '../../components/SettleConfetti.vue'
 import { playAnswer, playReward, playAchievement, setBgmScene, flushSfx } from '../../utils/sfx'
 
@@ -385,12 +385,22 @@ async function finish() {
     // 先取到账本再写日期：账本写失败时日期保持不变，当天仍可重试，不会吞掉额度
     const today = store.getTodayStr()
     const dateFree = store.sprintCoinDate !== today
-    const granted = changed && dateFree && await claimGrant(`sprint-record:${today}`)
+    const grantId = `sprint-record:${today}`
+    const granted = changed && dateFree && await claimGrant(grantId)
     const canPay = granted && store.claimSprintCoin(today)
     coinBlocked.value = changed && !canPay
     roundCoins.value = canPay ? SPRINT_RECORD_COINS : 0
+    // 占到账本却没发成（写日期失败）：撤销占位，当天重试仍可领取
+    if (granted && !canPay) releaseGrant(grantId)
     if (roundCoins.value > 0) {
-      userStore.addCoins(roundCoins.value)
+      try {
+        userStore.addCoins(roundCoins.value)
+      } catch (e) {
+        releaseGrant(grantId)
+        throw e
+      }
+      // 入账成功才置 paid，供其他标签/重启判定当天已发
+      markGrantPaid(grantId)
       playReward()
       uni.showToast({ title: `本册新纪录 +${roundCoins.value} 金币`, icon: 'none' })
     }
@@ -460,6 +470,9 @@ async function startRun() {
     }
     // 清掉上一轮会话计数
     store.resetGame()
+    // 与其他入口一致领取 runId：resetGame 会清答题页的 levelSessionKey，
+    // 只有换了 runId，答题页回到前台时才能识别出「本局已被顶掉」
+    beginRun('sprint')
     questions.value = list
     index.value = 0
     combo.value = 0

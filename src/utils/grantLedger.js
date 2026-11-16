@@ -12,8 +12,13 @@
  */
 
 const LEDGER_KEY = 'ste_grant_ledger_v1'
+// 备份恢复时账本必须与存档同代清空，供 cloudSync 复用同一个键名
+export const GRANT_LEDGER_KEY = LEDGER_KEY
 const LOCK_PREFIX = 'ste_grant_lock_'
 const TTL_MS = 7 * 24 * 60 * 60 * 1000
+// 周常键的保护周期不是 7 天：dailyStats 保留 30 天，回拨 2–4 周后仍能算出该周进度。
+// 若旧占位按 7 天被后续写盘 prune，同一周 300 可被重领；保留 35 天覆盖整个 30 天窗口。
+const WEEKLY_TTL_MS = 35 * 24 * 60 * 60 * 1000
 // 占位超过这个时长仍未入账，视为「上次进程死在入账前」的死占位，允许接手
 const DEAD_PLACEHOLDER_MS = 60000
 
@@ -39,12 +44,16 @@ function writeLedger(map) {
   }
 }
 
+function ttlFor(id) {
+  return String(id).indexOf('weekly:') >= 0 ? WEEKLY_TTL_MS : TTL_MS
+}
+
 function prune(map, now) {
   const next = {}
   Object.keys(map).forEach((id) => {
     const entry = map[id]
     const at = Number(entry && entry.at) || 0
-    if (at && now - at <= TTL_MS) next[id] = entry
+    if (at && now - at <= ttlFor(id)) next[id] = entry
   })
   return next
 }

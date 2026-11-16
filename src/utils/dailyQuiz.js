@@ -382,57 +382,94 @@ export function completeDailyQuiz(today, identity, answeredCount, correctCount, 
   return writeState(state)
 }
 
+// 待结算记录最多保留 7 天、7 条：按日分行后不再互相覆盖，冷启动会逐条补发
+const PENDING_SETTLEMENT_TTL_MS = 7 * 24 * 60 * 60 * 1000
+const PENDING_SETTLEMENT_MAX = 7
+
+function normalizePendingEntry(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  const date = typeof raw.date === 'string' ? raw.date : ''
+  const total = Math.max(0, Math.floor(Number(raw.total) || 0))
+  const correct = Math.max(0, Math.min(total, Math.floor(Number(raw.correct) || 0)))
+  if (!date || total <= 0) return null
+  return {
+    date,
+    total,
+    correct,
+    userId: typeof raw.userId === 'string' ? raw.userId : '',
+    at: Number(raw.at) || 0
+  }
+}
+
+// 读取全部待结算记录：存储是 { [date]: entry }；旧档单条结构按单条 map 兼容
+function readPendingMap(now = Date.now()) {
+  try {
+    const raw = uni.getStorageSync(PENDING_SETTLEMENT_KEY)
+    if (!raw) return {}
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!parsed || typeof parsed !== 'object') return {}
+    const source = parsed.date ? { [parsed.date]: parsed } : parsed
+    const next = {}
+    Object.keys(source).forEach((date) => {
+      const entry = normalizePendingEntry(source[date])
+      if (!entry) return
+      if (entry.at && now - entry.at > PENDING_SETTLEMENT_TTL_MS) return
+      next[entry.date] = entry
+    })
+    return next
+  } catch (e) {
+    return {}
+  }
+}
+
+function writePendingMap(map) {
+  try {
+    const dates = Object.keys(map)
+    if (!dates.length) {
+      uni.removeStorageSync(PENDING_SETTLEMENT_KEY)
+      return true
+    }
+    uni.setStorageSync(PENDING_SETTLEMENT_KEY, JSON.stringify(map))
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
 /**
  * 记录「已答完、待结算」的每日一题奖励。
  * 只存题集日/题量/答对数，冷启动时由 store 按同一公式补发。
+ * 按日期分槽：前一天未 flush 的记录不会被新一天覆盖。
  */
 export function savePendingDailySettlement(settlement) {
-  const src = settlement && typeof settlement === 'object' ? settlement : {}
-  const date = typeof src.date === 'string' ? src.date : ''
-  const total = Math.max(0, Math.floor(Number(src.total) || 0))
-  if (!date || total <= 0) return null
-  const correct = Math.max(0, Math.min(total, Math.floor(Number(src.correct) || 0)))
-  const userId = typeof src.userId === 'string' ? src.userId : ''
-  const entry = { date, total, correct, userId, at: Date.now() }
-  try {
-    uni.setStorageSync(PENDING_SETTLEMENT_KEY, JSON.stringify(entry))
-  } catch (e) {
-    return null
-  }
-  return entry
+  const entry = normalizePendingEntry({
+    ...(settlement && typeof settlement === 'object' ? settlement : {}),
+    at: Date.now()
+  })
+  if (!entry) return null
+  const map = readPendingMap()
+  map[entry.date] = entry
+  // 超出上限只留最近的几条，避免长期未启动时无限堆积
+  const dates = Object.keys(map).sort((a, b) => (map[b].at || 0) - (map[a].at || 0))
+  dates.slice(PENDING_SETTLEMENT_MAX).forEach((date) => { delete map[date] })
+  return writePendingMap(map) ? entry : null
 }
 
+/** 取最早的一条待结算记录（冷启动逐条补发，避免新记录把旧记录顶掉） */
 export function readPendingDailySettlement() {
-  try {
-    const raw = uni.getStorageSync(PENDING_SETTLEMENT_KEY)
-    if (!raw) return null
-    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
-    if (!parsed || typeof parsed !== 'object') return null
-    const date = typeof parsed.date === 'string' ? parsed.date : ''
-    const total = Math.max(0, Math.floor(Number(parsed.total) || 0))
-    const correct = Math.max(0, Math.min(total, Math.floor(Number(parsed.correct) || 0)))
-    if (!date || total <= 0) return null
-    return {
-      date,
-      total,
-      correct,
-      userId: typeof parsed.userId === 'string' ? parsed.userId : '',
-      at: Number(parsed.at) || 0
-    }
-  } catch (e) {
-    return null
-  }
+  const map = readPendingMap()
+  const dates = Object.keys(map).sort((a, b) => (map[a].at || 0) - (map[b].at || 0))
+  return dates.length ? map[dates[0]] : null
 }
 
 /** 只清指定题集日的待结算记录，避免误清新一天的 */
 export function clearPendingDailySettlement(date) {
-  const pending = readPendingDailySettlement()
-  if (!pending) return false
-  if (date && pending.date !== date) return false
-  try {
-    uni.removeStorageSync(PENDING_SETTLEMENT_KEY)
-  } catch (e) {
-    return false
+  const map = readPendingMap()
+  const dates = Object.keys(map)
+  if (!dates.length) return false
+  if (date) {
+    if (!map[date]) return false
+    delete map[date]
   }
-  return true
+  return writePendingMap(map)
 }

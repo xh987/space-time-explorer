@@ -150,7 +150,10 @@ export const useUserStore = defineStore('user', {
   actions: {
     // 添加经验值
     addExp(amount) {
-      this.exp += amount
+      // 入参自防御：NaN/负数/小数不写进存档（当前调用点都是正整数，这里防外部篡改与回归）
+      const delta = Math.max(0, Math.round(Number(amount) || 0))
+      if (!delta) return { leveledUp: false }
+      this.exp += delta
       const newLevel = this.levelForExp(this.exp)
       if (newLevel > this.level) {
         this.level = newLevel
@@ -288,7 +291,10 @@ export const useUserStore = defineStore('user', {
 
     // 添加金币
     addCoins(amount) {
-      this.coins = toNum(this.coins) + toNum(amount)
+      // 入参自防御：NaN/负数/小数不写进存档；扣费一律走 transactLayer，不靠负数入参
+      const delta = Math.max(0, Math.round(Number(amount) || 0))
+      if (!delta) return
+      this.coins = toNum(this.coins) + delta
       this.saveToStorage()
     },
 

@@ -13,11 +13,8 @@ import { getDailyQuizState, getLocalDateKey, getQuestionSubjectById } from './da
 import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
 import { dataManager } from './dataManager'
-import { WEEKLY_TASKS, getWeekKey, isAnsweredExam } from './weeklyTasks'
+import { getWeekKey, isAnsweredExam } from './weeklyTasks'
 import { getUnifiedAnswerTotals } from './metrics'
-
-// 当前周常任务 id 集合：成就计数只认当前 8 条，旧版遗留 id 不参与
-const WEEKLY_TASK_IDS = new Set(WEEKLY_TASKS.map((t) => t.id))
 
 // 稀有度奖励表：结算时按此表合计发放，同一成就 id 只发一次
 export const ACHIEVEMENT_REWARDS = {
@@ -74,7 +71,7 @@ const SERIES_DEFS = {
     { id: 'total_100', name: '勤学苦练', description: '累计答题 150 题', icon: '📝', rarity: 'common', metric: 'totalAnsweredAll', target: 150 },
     { id: 'total_500', name: '学海无涯', description: '累计答题 500 题', icon: '🎓', rarity: 'rare', metric: 'totalAnsweredAll', target: 500 },
     { id: 'answer_1500', name: '题海行者', description: '累计答题 1500 题', icon: '🧗', rarity: 'epic', metric: 'totalAnsweredAll', target: 1500 },
-    { id: 'answer_3000', name: '万题归一', description: '累计答题 3000 题', icon: '🌌', rarity: 'legendary', metric: 'totalAnsweredAll', target: 3000 },
+    { id: 'answer_3000', name: '行至三千', description: '累计答题 3000 题', icon: '🌌', rarity: 'legendary', metric: 'totalAnsweredAll', target: 3000 },
     { id: 'answer_4500', name: '题海巡航', description: '累计答题 4500 题', icon: '🛰️', rarity: 'epic', metric: 'totalAnsweredAll', target: 4500 },
     { id: 'answer_6000', name: '半程题海', description: '累计答题 6000 题', icon: '🌊', rarity: 'epic', metric: 'totalAnsweredAll', target: 6000 },
     { id: 'answer_9000', name: '题海领航', description: '累计答题 9000 题', icon: '🧭', rarity: 'legendary', metric: 'totalAnsweredAll', target: 9000 },
@@ -87,7 +84,7 @@ const SERIES_DEFS = {
     { id: 'master_scholar', name: '学霸', description: '累计答对 500 题', icon: '📚', rarity: 'epic', metric: 'totalCorrectAll', target: 500 },
     { id: 'correct_1200', name: '千题斩', description: '累计答对 1200 题', icon: '🗡️', rarity: 'epic', metric: 'totalCorrectAll', target: 1200 },
     { id: 'correct_2500', name: '答对如流', description: '累计答对 2500 题', icon: '🌊', rarity: 'legendary', metric: 'totalCorrectAll', target: 2500 },
-    { id: 'correct_3500', name: '答对三千', description: '累计答对 3500 题', icon: '🎯', rarity: 'epic', metric: 'totalCorrectAll', target: 3500 },
+    { id: 'correct_3500', name: '答对三千五', description: '累计答对 3500 题', icon: '🎯', rarity: 'epic', metric: 'totalCorrectAll', target: 3500 },
     { id: 'correct_5000', name: '答对五千', description: '累计答对 5000 题', icon: '🏹', rarity: 'epic', metric: 'totalCorrectAll', target: 5000 },
     { id: 'correct_7000', name: '答对七千', description: '累计答对 7000 题', icon: '🛡️', rarity: 'legendary', metric: 'totalCorrectAll', target: 7000 },
     { id: 'correct_9000', name: '答对九千', description: '累计答对 9000 题', icon: '👑', rarity: 'legendary', metric: 'totalCorrectAll', target: 9000 }
@@ -167,8 +164,8 @@ const SERIES_DEFS = {
     { id: 'outing_250', name: '旅途两百五', description: '完成 250 次伙伴出游', icon: '🌍', rarity: 'legendary', metric: 'companionOutings', target: 250 }
   ],
   study: [
-    { id: 'study_3', name: '三日之约', description: '累计学习 5 天', icon: '📅', rarity: 'common', metric: 'studyDays', target: 5 },
-    { id: 'study_7', name: '一周坚持', description: '累计学习 10 天', icon: '🗓️', rarity: 'common', metric: 'studyDays', target: 10 },
+    { id: 'study_3', name: '五日之约', description: '累计学习 5 天', icon: '📅', rarity: 'common', metric: 'studyDays', target: 5 },
+    { id: 'study_7', name: '十日坚持', description: '累计学习 10 天', icon: '🗓️', rarity: 'common', metric: 'studyDays', target: 10 },
     { id: 'study_14', name: '半月不辍', description: '累计学习 14 天', icon: '🌗', rarity: 'rare', metric: 'studyDays', target: 14 },
     { id: 'study_30', name: '月度学者', description: '累计学习 30 天', icon: '🌕', rarity: 'rare', metric: 'studyDays', target: 30 },
     { id: 'study_60', name: '两月耕耘', description: '累计学习 60 天', icon: '🌾', rarity: 'epic', metric: 'studyDays', target: 60 },
@@ -720,9 +717,10 @@ export function calculateStats(store) {
     sprintBestCorrect: toNumber(sprintBest.bestCorrect),
     sprintBestCombo: toNumber(sprintBest.bestCombo),
     // 周常领取数只统计当前周键的账本：跨周后旧周记录不参与成就判定，
-    // 同一 id 重复出现也只算一次
+    // 同一 id 重复出现也只算一次。与周常页同一口径，含旧版 legacy 4 条：
+    // 换版当周旧档已领 4 条时显示 4/8，而不是按新 id 过滤后的 0
     weeklyClaimedCount: store.weeklyKey === getWeekKey()
-      ? Array.from(new Set(store.weeklyClaimed || [])).filter((id) => WEEKLY_TASK_IDS.has(id)).length
+      ? Array.from(new Set(store.weeklyClaimed || [])).length
       : 0,
     companionLevel: toNumber(user.companionLevel) || 1,
     companionExp: toNumber(user.companionExp),

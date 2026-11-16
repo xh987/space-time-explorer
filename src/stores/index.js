@@ -533,7 +533,7 @@ export const useGameStore = defineStore('game', {
       // 关卡路径必须显式传 levelId，未显式传值时不回落到上一局关卡（随机/错因局会被误判成重打）
       const isReplayRun = isReplayLevelRun(this.levelProgress, levelId)
       const answerPolicy = getAnswerRecordPolicy(isReplayRun)
-      // 按日首通统计：周常与周报都读这一份；重打只记学习日，不记周常题数
+      // 按日答题统计：周常与周报都读这一份；已通关关卡重打只记学习日
       if (answerPolicy.weeklyEligible) {
         recordDailyAnswer(this.dailyStats, isCorrect, answeredAt)
       } else {
@@ -764,7 +764,8 @@ export const useGameStore = defineStore('game', {
       if (this.examHistory.length > MAX_EXAM_HISTORY) {
         this.examHistory = this.examHistory.slice(0, MAX_EXAM_HISTORY)
       }
-      // 按日统计：小卷/重练按实际作答计入当天题数，0 作答空卷不计（函数内部判定）
+      // 按日统计：小卷/重练按实际作答计入当天题数，0 作答空卷不计（函数内部判定）；
+      // 只要作答就计入周常答题数/答对数，重练卷不再按 mode 排除
       recordDailyExam(this.dailyStats, {
         answered: entry.answered,
         correct: entry.correct,
@@ -819,11 +820,20 @@ export const useGameStore = defineStore('game', {
 
     updateLevelProgress(levelId, progress) {
       const existing = this.levelProgress[levelId] || {}
-      this.levelProgress[levelId] = {
+      const next = {
         ...existing,
         ...progress,
         lastPlayed: Date.now()
       }
+      // correctCount / maxCombo 是「历史最佳」：中途退出写入的是本局低分，
+      // 直接覆盖会把旧最佳改小，之后 completeLevel 的 Math.max 也救不回来，这里只升不降
+      if (progress && progress.correctCount !== undefined) {
+        next.correctCount = Math.max(Number(existing.correctCount) || 0, Number(progress.correctCount) || 0)
+      }
+      if (progress && progress.maxCombo !== undefined) {
+        next.maxCombo = Math.max(Number(existing.maxCombo) || 0, Number(progress.maxCombo) || 0)
+      }
+      this.levelProgress[levelId] = next
       this.saveToStorage()
     },
 
@@ -858,6 +868,17 @@ export const useGameStore = defineStore('game', {
 
       // completedAt 只在首次通关时写入，重打不覆盖，周常以它作为首次通关时间
       const completedAt = existing.completedAt || (firstClear ? Date.now() : undefined)
+      // 本周升星水位：老关本周从 2 星打到 3 星也要算进周常关卡类任务。
+      // 只用本局新增星数（同一周内累加），不把历史星数重复算进本周
+      const weekKey = getWeekKey()
+      let weekStars = existing.weekStars
+      if (starRaised) {
+        const gained = Math.max(1, newStars - prevStars)
+        weekStars = {
+          week: weekKey,
+          gained: (weekStars && weekStars.week === weekKey ? Number(weekStars.gained) || 0 : 0) + gained
+        }
+      }
       this.levelProgress[cleanLevelId] = {
         ...existing,
         stars: newStars,
@@ -866,7 +887,8 @@ export const useGameStore = defineStore('game', {
         score: newBestScore,
         correctCount: newBestCorrect,
         maxCombo: newBestCombo,
-        ...(completedAt ? { completedAt } : {})
+        ...(completedAt ? { completedAt } : {}),
+        ...(weekStars ? { weekStars } : {})
       }
 
       // 重打旧关：把本局答题历史标记为非首次通关，周常答题/答对不再重复推进
@@ -959,7 +981,13 @@ export const useGameStore = defineStore('game', {
       }
       // 有登记表时只解锁真实存在的关卡；本册已无后续关卡则不再解锁占位课
       if (!hasRegistry) {
-        this.unlockLevel(buildLevelId(chapter + 1, 1, subjectId))
+        // 没有地图登记表（刷新/深链/PWA 恢复直进关卡）时按本课关序推进：
+        // 完成第 1/2 关应解锁本课下一关，不能直接跳「下一课第 1 关」，
+        // 否则本课第 2/3 关一直锁着，玩家可以绕过它们打下一课
+        const blindNext = level < 3
+          ? buildLevelId(chapter, level + 1, subjectId)
+          : buildLevelId(chapter + 1, 1, subjectId)
+        this.unlockLevel(blindNext)
       } else if (foundNext) {
         this.unlockLevel(nextLevelId)
       }
@@ -1496,7 +1524,8 @@ export const useGameStore = defineStore('game', {
       const userStore = useUserStore()
       const today = this.getTodayStr()
       const correct = Math.max(0, Number(correctCount) || 0)
-      const requested = Math.round((5 + correct * 5) * REPLAY_COIN_RATE)
+      // 0 答对不发币：round(5×20%) 会取整成 1，白送且占用重复金币日帽
+      const requested = correct > 0 ? Math.round((5 + correct * 5) * REPLAY_COIN_RATE) : 0
       const cap = consumeRepeatCoinsShared(requested, today, userStore.repeatCoinDaily, this.countAnsweredOn(today))
       if (cap.next) userStore.repeatCoinDaily = cap.next
       if (cap.granted > 0) this.addCoins(cap.granted)
@@ -1551,7 +1580,7 @@ export const useGameStore = defineStore('game', {
 
     // 错题重练卷作答：只推进错题卷自己的排程规则（applyRetryAnswer），
     // 与小卷 recordExamAnswer、关卡 answerQuestion、错题重练 recordWrongReplayAnswer 互不调用。
-    // 口径：计今日学习日与累计答题数；不计周常、不发奖励、不写关卡快照。
+    // 逐题只记学习日与累计答题数；周常题数在结算时由 recordExamSummary 汇总计入一次。
     recordRetryAnswer(isCorrect, timeSpent, question, userAnswer) {
       if (!question || !question.id) return { graduated: false }
       recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
@@ -1793,13 +1822,28 @@ export const useGameStore = defineStore('game', {
         console.error('[Weekly] 奖励入账失败:', e)
         return false
       }
+      // 已入账：账本置 paid，另一标签/重启后据 isGrantPaid 直接补记「已领取」，
+      // 不再停留在 paid=false 的死占位（旧实现成功后从不 mark，recorded 分支不可达）
+      markGrantPaid(grantId)
       return true
     },
 
     // ==================== 每日一题 ====================
 
-    // 冷启动补发：答完最后一题后进程被杀，基础奖励不依赖结果页
+    // 冷启动补发：答完最后一题后进程被杀，基础奖励不依赖结果页。
+    // 待结算记录按日分槽（最多 7 条），一次启动逐条补完，避免只发最早一条、其余拖到下个启动
     async flushPendingDailyReward() {
+      let flushed = false
+      for (let i = 0; i < 7; i++) {
+        const done = await this.flushPendingDailyRewardOnce()
+        if (!done) break
+        flushed = true
+      }
+      return flushed
+    },
+
+    // 补发最早的一条待结算记录；返回 true 表示该条已处理完、可以继续下一条
+    async flushPendingDailyRewardOnce() {
       const pending = readPendingDailySettlement()
       if (!pending) return false
       // 待结算记录按账号隔离：换号后不把上一账号的奖励发到当前账号
@@ -1810,7 +1854,7 @@ export const useGameStore = defineStore('game', {
       if (!(await claimGrant(id))) {
         if (isGrantPaid(id)) {
           clearPendingDailySettlement(pending.date)
-          return false
+          return true
         }
         // 占位很新：另一个标签正在发这一份，保留记录等它入账（或下次启动接手）。
         // 年龄为负（系统时间回拨、占位在未来）按死占位处理，否则会永远让路

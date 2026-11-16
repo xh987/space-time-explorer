@@ -5,6 +5,12 @@ node_modules/
 dist/
 unpackage/
 
+# 由 build-quiz-assets 每次构建生成，不入库
+src/static/search/kp-index.json.gz
+src/static/search/kp-index.json.br
+src/static/graph/atlas-graph.json.gz
+src/static/graph/atlas-graph.json.br
+
 # Secrets & signing
 *.keystore
 *证书*.txt

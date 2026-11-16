@@ -217,7 +217,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import {
@@ -231,6 +231,7 @@ import {
 import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
 import AchievementUnlock from '../../components/AchievementUnlock.vue'
 import EmptyState from '../../components/EmptyState.vue'
+import { onLocalDayChange } from '../../utils/dayRollover'
 
 const RARITY_KEYS = ['common', 'rare', 'epic', 'legendary']
 
@@ -242,6 +243,8 @@ const rarityFilter = ref('all')
 const achievementQueue = ref([])
 
 onShow(() => {
+  // 先对齐周键：跨周后 weeklyClaimed 归零，周常系列进度必须与周常页同时翻篇
+  store.refreshWeekly()
   stats.value = calculateStats(store)
   // 成就墙兜底入口：非结算路径新增的可解锁成就，同样逐个提示；超过 3 条由浮层汇总
   const unlocked = checkAchievements(store.achievements, stats.value)
@@ -255,6 +258,13 @@ onShow(() => {
     achievementQueue.value = unlocked.map(ach => ach.id)
   }
 })
+
+// 页面整夜挂着不离开时，周一 00:00 后周常进度要跟着新周重置，不能停在上一周
+const stopDayWatch = onLocalDayChange(() => {
+  store.refreshWeekly()
+  stats.value = calculateStats(store)
+})
+onUnmounted(stopDayWatch)
 
 const goWeekly = () => {
   uni.navigateTo({ url: '/packageQuiz/weekly/weekly' })
@@ -711,10 +721,13 @@ const emptyCopy = computed(() => {
 .series-next {
   margin-top: 6rpx;
   font-size: 24rpx;
+  line-height: 1.35;
   color: $c-brand-ink;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* 单行 + 省略号会把「已答 0/50」这类关键数字截掉：
+     改为按可用宽度换行，卡片高度由内容决定（同一行卡片 flex 拉伸对齐） */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
 }
 
 .series-card .fill { background: $c-brand; }

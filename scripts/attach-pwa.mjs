@@ -13,10 +13,10 @@
  * 用法（由 package.json 的 build:h5 自动调用）：
  *   node scripts/attach-pwa.mjs
  */
-import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -33,6 +33,30 @@ function fail(msg) {
 
 if (!existsSync(DIST)) fail(`产物目录不存在：${DIST}，请先执行 uni build`)
 if (!existsSync(DIST_ASSETS)) fail(`产物中缺少 assets 目录：${DIST_ASSETS}（多 chunk 构建未生效？）`)
+
+// 检索/关联索引的预压缩变体由 build-quiz-assets.mjs 生成，uni build 原样拷进 dist。
+// 绕过 build-quiz-assets（例如只跑 uni build）时它们会缺席或为空，线上就会退回明文下发且无提示。
+// 这里在部署前直接拦住；build:h5 / publish:prep 的链路里该脚本一定先跑，正常构建不会命中。
+const REQUIRED_PRECOMPRESSED = [
+  'static/search/kp-index.json.gz',
+  'static/search/kp-index.json.br',
+  'static/graph/atlas-graph.json.gz',
+  'static/graph/atlas-graph.json.br'
+]
+const missingPrecompressed = REQUIRED_PRECOMPRESSED.filter((rel) => {
+  const p = join(DIST, rel)
+  try {
+    return !existsSync(p) || statSync(p).size === 0
+  } catch (e) {
+    return true
+  }
+})
+if (missingPrecompressed.length) {
+  fail(
+    `缺少预压缩产物（应由 build-quiz-assets 生成，缺失或为空）：${missingPrecompressed.map((rel) => join(DIST, rel)).join('；')}。` +
+    '请执行 npm run build:h5（或先 node scripts/build-quiz-assets.mjs）后重试。'
+  )
+}
 
 // 1. 拷贝根级 PWA 文件
 for (const name of ROOT_FILES) {
@@ -342,13 +366,34 @@ const assetFiles = readdirSync(DIST_ASSETS)
   .sort()
 if (!assetFiles.length) fail('assets 目录下没有任何 js/css，多 chunk 构建可能失败')
 
+// 固定名静态素材（图片/字体）在 SW 里同样走 cacheFirst，URL 不带内容哈希。
+// 只改素材、不动 js/css 时，版本号若不变，老用户的图片会永久停在旧缓存。
+// 这里把它们的「路径 + 内容哈希」并入版本号；只算内容、不算 mtime，
+// 素材不变则版本号不变，不会让每次构建都触发全量重下。
+const STATIC_BINARY = /\.(png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i
+const staticAssetFiles = []
+function collectStaticAssets(dir) {
+  for (const ent of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, ent.name)
+    if (ent.isDirectory()) collectStaticAssets(p)
+    else if (ent.isFile() && STATIC_BINARY.test(ent.name)) staticAssetFiles.push(p)
+  }
+}
+const distStatic = join(DIST, 'static')
+if (existsSync(distStatic)) collectStaticAssets(distStatic)
+staticAssetFiles.sort()
+
 // index.html 参与哈希时用固定占位代替版本号，避免「哈希包含自身」的循环
-const lines = [`index.html:${sha256(htmlBuf)}`, ...assetFiles.map((f) => `assets/${f}:${sha256(readFileSync(join(DIST_ASSETS, f)))}`)]
+const lines = [
+  `index.html:${sha256(htmlBuf)}`,
+  ...assetFiles.map((f) => `assets/${f}:${sha256(readFileSync(join(DIST_ASSETS, f)))}`),
+  ...staticAssetFiles.map((p) => `${relative(DIST, p).split(sep).join('/')}:${sha256(readFileSync(p))}`)
+]
 const buildVersion = sha256(lines.join('\n')).slice(0, 12)
 const finalText = htmlText.split(VER_TOKEN).join(buildVersion)
 const finalBuf = Buffer.from(finalText, 'utf8')
 writeFileSync(html, finalBuf)
-console.log(`[attach-pwa] ✓ 外壳版本 ${buildVersion} 已回填 index.html（清单 ${assetFiles.length} 个 assets）`)
+console.log(`[attach-pwa] ✓ 外壳版本 ${buildVersion} 已回填 index.html（清单 ${assetFiles.length} 个 assets + ${staticAssetFiles.length} 个静态素材）`)
 
 // 入口资源：index.html 里 <script type="module"> 与 <link rel="stylesheet"> 指向的文件，
 // 写入 version.json 便于排查「首屏到底加载了什么」，SW 侧按 assets 全量预缓存。

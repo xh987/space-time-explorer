@@ -30,6 +30,7 @@ try {
 } catch (e) {
   rmSync(NEXT, { recursive: true, force: true })
   console.error('[prepare-deploy] 拷贝失败，deploy-site 未改动：', (e && e.message) || e)
+  console.error('[prepare-deploy] 若有另一个 prepare-deploy 在同目录并发执行（影子目录 .deploy-site.next 冲突），本次即为安全失败：deploy-site 保持原样，请串行重试。')
   process.exit(1)
 }
 
@@ -49,6 +50,7 @@ try {
   }
   rmSync(NEXT, { recursive: true, force: true })
   console.error('[prepare-deploy] 替换失败，已保留上一份 deploy-site：', (e && e.message) || e)
+  console.error('[prepare-deploy] 若有另一个 prepare-deploy 在同目录并发执行（影子目录 .deploy-site.next/.deploy-site.prev 冲突），本次即为安全失败：deploy-site 保持原样，请串行重试。')
   process.exit(1)
 }
 if (hasPrev) {
