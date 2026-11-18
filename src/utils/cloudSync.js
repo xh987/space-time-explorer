@@ -92,6 +92,9 @@ const LAYER_META_PREFIX = 'ste_sync_layer_meta_v2_'
 const SYNC_CHANNEL = 'ste_cloud_sync_v1'
 const OWNER_ANONYMOUS = '__anonymous__'
 const TABLE = 'sync_vault'
+// C1 手动同步：本机数据为唯一权威，关闭全部自动云端触发。
+// 登录/换号/首绑仍走各自的一次性云流程；写盘只记 pending，由用户点「备份到云」时统一推送。
+const AUTO_SYNC_ENABLED = false
 const PUSH_DEBOUNCE_MS = 3000
 const POLL_INTERVAL_MS = 5 * 60 * 1000
 const MAX_PUSH_RETRIES = 5
@@ -1427,12 +1430,16 @@ export async function initCloudSync() {
     repairOwnerAfterRestore(s.account)
     // 登录态账号：1.6.6 一次性清零收藏（未登录账号不触发，本机匿名档不受影响）
     applyV166CollectionReset()
-    // 恢复会话后校验一次账号状态（停用/不存在才踢；网络类失败一律不动）
-    ensureAccountActive(s.account)
     // 恢复会话时把本机数据归属补齐到该账号（老版本升级后没有归属标记）
     if (!readLastAccount()) writeLastAccount(s.account)
-    // 启动后静默合并一次（拉取其他设备的新数据 / 补推本地未同步变更）
-    setTimeout(() => { syncAllLayers() }, 1500)
+    // C1 手动模式：启动只恢复本地会话，不做账号校验、不自动拉取/推送。
+    // 账号停用校验、四层同步都推迟到用户显式点「备份到云 / 从云恢复」。
+    if (AUTO_SYNC_ENABLED) {
+      // 恢复会话后校验一次账号状态（停用/不存在才踢；网络类失败一律不动）
+      ensureAccountActive(s.account)
+      // 启动后静默合并一次（拉取其他设备的新数据 / 补推本地未同步变更）
+      setTimeout(() => { syncAllLayers() }, 1500)
+    }
   }
 }
 
@@ -1571,11 +1578,15 @@ function onLayerBeforeSave(key, data, prev) {
 }
 
 function schedulePush() {
+  // C1 手动模式：写盘只累积 pending，不启动任何自动推送定时器
+  if (!AUTO_SYNC_ENABLED) return
   if (pushTimer) clearTimeout(pushTimer)
   pushTimer = setTimeout(() => { pushPending() }, PUSH_DEBOUNCE_MS)
 }
 
 async function flushPending() {
+  // C1 手动模式：切后台/断网恢复都不自动推；仅显式备份会调用 pushLayer
+  if (!AUTO_SYNC_ENABLED) return
   if (pushTimer) {
     clearTimeout(pushTimer)
     pushTimer = null
@@ -2177,8 +2188,10 @@ async function pushPending() {
 /**
  * 生命周期触发：切回前台做一次全量合并；切后台/退出页面把待同步队列推掉。
  * 未登录时全部短路，不产生任何云请求。
+ * C1 手动模式：不挂任何生命周期监听，避免切前台/切后台/断网恢复自动点亮窗口。
  */
 function bindLifecycle() {
+  if (!AUTO_SYNC_ENABLED) return
   if (typeof window === 'undefined' || typeof document === 'undefined') return
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') foregroundSync()
@@ -2196,6 +2209,7 @@ function bindLifecycle() {
 }
 
 function foregroundSync() {
+  if (!AUTO_SYNC_ENABLED) return
   if (!isLoggedIn() || !cloud) return
   // 切回前台补一次账号状态检查（受 60s 最小间隔与失败退避约束，不阻塞同步）
   const session = getSession()
@@ -2208,6 +2222,7 @@ function foregroundSync() {
 }
 
 function startPolling() {
+  if (!AUTO_SYNC_ENABLED) return
   if (pollTimer || typeof setInterval === 'undefined') return
   pollTimer = setInterval(() => {
     // 答题页挂起的停用踢人：离开答题页后由这条兜底路径执行
@@ -2235,6 +2250,109 @@ export async function syncNow() {
   }
   await syncAllLayers()
   return { success: !lastError, error: lastError }
+}
+
+/**
+ * C1 手动备份：把当前本机四层逐层推送到云端。
+ * 复用 pushLayer 的三方合并：本机新增进度不会丢，云端已有内容也不会被整层盲覆盖。
+ * 不做任何自动重试；失败由用户再次点击触发。
+ */
+export async function backupAllLayersToCloud() {
+  if (!ensureCloud()) return { success: false, error: lastError || '云服务不可用' }
+  const s = getSession()
+  if (!s || !isLoggedIn()) return { success: false, error: '未登录' }
+
+  // 手动操作才做一次账号校验：停用/不存在的账号不允许再写云端
+  await ensureAccountActive(s.account)
+  if (!getSession()) return { success: false, error: '账号已停用，已退出登录' }
+
+  // 归属不是当前账号的层不能上传，避免把别人的进度写成自己的云端初始数据；
+  // 尚未落盘的层没有归属标记，按当前账号处理
+  const foreign = LAYERS.find((entry) => {
+    const owner = layerOwner(entry.key)
+    return owner && owner !== s.account
+  })
+  if (foreign) {
+    return { success: false, error: `本机「${foreign.layer}」存档不属于当前账号，请重新登录后再备份` }
+  }
+
+  const layers = []
+  for (const entry of LAYERS) {
+    let ok = false
+    try {
+      ok = await pushLayer(entry.layer)
+    } catch (e) {
+      console.error('[CloudSync] 手动备份异常', entry.layer, e)
+      ok = false
+    }
+    if (!ok) {
+      return { success: false, error: lastError || `「${entry.layer}」备份失败`, layers }
+    }
+    layers.push(entry.layer)
+  }
+
+  try { dataManager.markBackupDone() } catch (e) { /* 提醒时间写失败不影响备份结果 */ }
+  return { success: true, layers, at: Date.now() }
+}
+
+/**
+ * C1 手动恢复：先用云端四层覆盖本机，失败则回滚到恢复前快照。
+ * 恢复前把本机四层各存一份到「本机备份」槽，个人页的「从备份恢复」可直接退回。
+ * 复用 adoptCloudLayer 的字段补全与代际保护，不改合并算法。
+ */
+export async function restoreAllLayersFromCloud() {
+  if (!ensureCloud()) return { success: false, error: lastError || '云服务不可用' }
+  const s = getSession()
+  if (!s || !isLoggedIn()) return { success: false, error: '未登录' }
+
+  await ensureAccountActive(s.account)
+  if (!getSession()) return { success: false, error: '账号已停用，已退出登录' }
+
+  // 先只读拉取，确认云端确实有数据再动本机；避免云端为空时白覆盖一次
+  const rows = []
+  for (const entry of LAYERS) {
+    let cloud
+    try {
+      cloud = await fetchCloudLayer(s, entry.layer)
+    } catch (e) {
+      return { success: false, error: '网络异常，未做任何修改' }
+    }
+    if (cloud.error) return { success: false, error: describeError(cloud.error) }
+    if (cloud.decryptError) {
+      return { success: false, error: '云端数据无法解密，可能是密码已重置，请联系管理员' }
+    }
+    if (cloud.exists) rows.push({ entry, cloud })
+  }
+  if (!rows.length) return { success: false, error: '云端没有可恢复的数据' }
+
+  // 覆盖前快照：四层都先落到 BACKUP_PREFIX，恢复失败或恢复后不满意都能退回
+  LAYERS.forEach((entry) => {
+    try {
+      const local = composeLocalPayload(entry)
+      backupLocalLayer(entry.key, local.data)
+    } catch (e) {
+      console.warn('[CloudSync] 恢复前快照失败', entry.layer, e)
+    }
+  })
+
+  const layers = []
+  try {
+    for (const { entry, cloud } of rows) {
+      await adoptCloudLayer(s, entry, cloud)
+      layers.push(entry.layer)
+    }
+  } catch (e) {
+    console.error('[CloudSync] 云端恢复中断，回滚本机快照', e)
+    const rollback = restoreFromBackup()
+    return {
+      success: false,
+      error: rollback && rollback.success
+        ? '恢复中断，已回滚到恢复前快照'
+        : '恢复中断，且回滚失败，请用本机导出备份恢复'
+    }
+  }
+
+  return { success: true, layers, at: Date.now() }
 }
 
 /**

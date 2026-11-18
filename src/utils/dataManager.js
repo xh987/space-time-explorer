@@ -242,6 +242,50 @@ function saveMeta(meta) {
   notifyLayerDirty('settings')
 }
 
+// 备份提醒：本地独立键，不写进 settings 层，避免提醒本身产生待备份改动
+const BACKUP_REMINDER_KEY = 'ste_backup_reminder_v1'
+
+function readBackupReminder() {
+  try {
+    const raw = storage.getItem(BACKUP_REMINDER_KEY)
+    const parsed = raw ? JSON.parse(raw) : null
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch (e) {
+    return {}
+  }
+}
+
+function writeBackupReminder(record) {
+  try {
+    storage.setItem(BACKUP_REMINDER_KEY, JSON.stringify(record))
+  } catch (e) { /* 提醒时间写失败不影响备份本身 */ }
+}
+
+/** 备份提醒判定所需信息：建档时间、上次成功备份、上次提醒 */
+export function getBackupReminderInfo() {
+  const meta = getMeta()
+  const record = readBackupReminder()
+  return {
+    createdAt: Number(meta.createdAt) || 0,
+    lastBackupAt: Number(record.lastBackupAt) || 0,
+    lastReminderAt: Number(record.lastReminderAt) || 0
+  }
+}
+
+/** 本地导出或手动云备份成功后调用，重置一个月提醒周期 */
+export function markBackupDone() {
+  const record = readBackupReminder()
+  record.lastBackupAt = Date.now()
+  writeBackupReminder(record)
+}
+
+/** 提醒弹出后调用，保证一个月最多提醒一次 */
+export function markBackupReminderShown() {
+  const record = readBackupReminder()
+  record.lastReminderAt = Date.now()
+  writeBackupReminder(record)
+}
+
 // 读取层原始 payload（去掉内部字段），供写前合并判断「存储里的内容是否已被其他标签改写」
 function readLayerPayloadRaw(key) {
   try {
@@ -682,6 +726,7 @@ export function exportToFile() {
   const filePath = `${uni.env.USER_DATA_PATH}/${fileName}`
   try {
     fs.writeFileSync(filePath, jsonStr, 'utf8')
+    markBackupDone()
     return { success: true, filePath, fileName, size: jsonStr.length }
   } catch (e) {
     return { success: false, error: e.message }
@@ -697,6 +742,7 @@ export function exportToFile() {
   a.download = fileName
   a.click()
   URL.revokeObjectURL(url)
+  markBackupDone()
   return { success: true, fileName }
   // #endif
 
@@ -907,6 +953,9 @@ export const dataManager = {
   exportAllData,
   exportToFile,
   importFromData,
+  markBackupDone,
+  getBackupReminderInfo,
+  markBackupReminderShown,
 
   // 清理
   cleanupOldData,

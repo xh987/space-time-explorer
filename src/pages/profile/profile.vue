@@ -223,6 +223,20 @@
     </view>
 
 
+    <!-- 本机备份：主路径放在账号同步之前，换机/清缓存前先导出 -->
+    <view class="settings-card backup-primary-card">
+      <text class="card-title">💾 本机备份</text>
+      <text class="backup-primary-warning">换机、清缓存或卸载都会丢档，请先导出备份文件。</text>
+      <view class="backup-primary-btn" @tap="exportData">
+        <text class="backup-primary-btn-text">导出备份文件</text>
+      </view>
+      <view class="backup-primary-links">
+        <text class="backup-primary-link" @tap="showImportDialog">导入备份</text>
+        <text v-if="backupInfo.restorable" class="backup-primary-link" @tap="onRestoreBackup">从备份恢复</text>
+      </view>
+      <text class="backup-primary-last">{{ backupLastText }}</text>
+    </view>
+
     <!-- 账号同步（登录后跨设备同步答题数据）：主列表层 -->
     <!-- #ifdef H5 || MP-WEIXIN -->
     <view class="settings-card">
@@ -252,7 +266,7 @@
 
       <!-- 未登录：账号密码登录（账号由管理员发放，无注册入口） -->
       <view v-if="!syncState.loggedIn" class="cloud-form">
-        <text class="cloud-hint">登录后答题记录、闯关进度会加密同步到云端，换设备登录同一账号即可恢复。不登录也能正常单机使用。本机首次登录某账号时以云端数据为准，原有本机数据会保留一份备份。</text>
+        <text class="cloud-hint">登录/换号时会做一次云端对齐；日常不会自动同步，多端也不再自动一致。之后请用「备份到云 / 从云恢复」手动操作，换机或清缓存前先备份。</text>
 
         <view class="field">
           <text class="field-label">账号</text>
@@ -280,21 +294,27 @@
           <text class="cloud-status-value">{{ syncState.user && syncState.user.account ? syncState.user.account : '已登录' }}</text>
         </view>
         <view class="cloud-status-row">
-          <text class="cloud-status-label">上次同步</text>
+          <text class="cloud-status-label">上次云端操作</text>
           <text class="cloud-status-value">{{ lastSyncText }}</text>
         </view>
         <view class="cloud-status-row" v-if="syncState.pending.length > 0">
-          <text class="cloud-status-label">待同步</text>
+          <text class="cloud-status-label">未备份改动</text>
           <text class="cloud-status-value">{{ syncState.pending.length }} 项</text>
         </view>
         <view class="cloud-login-btns">
-          <view class="cloud-btn sync" @tap="onSyncNow">
-            <text class="cloud-btn-text">立即同步</text>
+          <view class="cloud-btn sync" @tap="onBackupCloud">
+            <text class="cloud-btn-text">备份到云</text>
+          </view>
+        </view>
+        <view class="cloud-login-btns cloud-login-btns-second">
+          <view class="cloud-btn restore" @tap="onRestoreCloud">
+            <text class="cloud-btn-text">从云恢复</text>
           </view>
           <view class="cloud-btn logout" @tap="onSignOut">
             <text class="cloud-btn-text">退出登录</text>
           </view>
         </view>
+        <text class="cloud-manual-note">当前为手动备份模式：日常不再自动同步，仅在登录/换号时对齐一次。本机数据是日常唯一权威，多端不会自动一致；换机、清缓存或卸载前，请先「备份到云」或在下方「数据备份」导出 JSON。</text>
       </view>
 
       <text v-if="syncState.lastError" class="cloud-error">{{ syncState.lastError }}</text>
@@ -366,16 +386,6 @@
     <!-- 数据管理 -->
     <view class="menu-section">
       <text class="section-title">💾 数据管理</text>
-      <view class="menu-item" @tap="exportData">
-        <text class="menu-icon-text">📤</text>
-        <text class="menu-text">导出备份</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" @tap="showImportDialog">
-        <text class="menu-icon-text">📥</text>
-        <text class="menu-text">导入备份</text>
-        <text class="menu-arrow">›</text>
-      </view>
       <view class="menu-item" @tap="showDataStats">
         <text class="menu-icon-text">📊</text>
         <text class="menu-text">数据统计</text>
@@ -383,7 +393,7 @@
       </view>
       <view class="menu-item" @tap="toggleReportSwitch">
         <text class="menu-icon-text">📡</text>
-        <text class="menu-text">学习数据上报 · {{ reportEnabled ? '已开启' : '已关闭' }}</text>
+        <text class="menu-text">学习数据上报 · 已暂停（手动备份模式）</text>
         <text class="menu-arrow">›</text>
       </view>
     </view>
@@ -881,14 +891,12 @@ import { countAllNotes } from '../../utils/cardNotes'
 import { getUnifiedAnswerTotals } from '../../utils/metrics'
 import { questionBelongsToCard } from '../../utils/cardContent'
 import { getWrongCause, buildCauseContext, getCauseDistribution, CAUSE_META } from '../../utils/wrongCause'
-import { applyReportSwitch } from '../../utils/uploadQueue'
-import { isReportEnabled } from '../../utils/collectionConfig'
 import { recordEvent } from '../../utils/eventLog'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildChapterTag, parseLevelId } from '../../utils/levelUtils'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
-import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate, getBackupInfo, restoreFromBackup, hasDamagedStorage } from '../../utils/cloudSync'
+import { getSyncState, onSyncStateChange, signIn, signOut, backupAllLayersToCloud, restoreAllLayersFromCloud, overwriteStudyDate, getBackupInfo, restoreFromBackup, hasDamagedStorage } from '../../utils/cloudSync'
 // #endif
 
 const store = useGameStore()
@@ -1012,11 +1020,11 @@ onShow(() => {
   // 云同步可能改写设置层，进页时以 store 为准重新对齐音量；静态页走舒缓 BGM
   applyAudioSettings()
   setBgmScene('calm')
-  reportEnabled.value = isReportEnabled()
   // 回到前台可能已跨周：先归一当前周账本，入口摘要与周常页同源
   store.refreshWeekly()
   // 备份概况与损坏检测每次进入都重算：备份可能由登录覆盖写入
   refreshBackupState()
+  refreshBackupReminder()
   // 进入个人页即按本地日结算：跨天衰减与每日次数重置，入口卡显示的是当天状态
   captureSettle(userStore.settleCompanion(store.getTodayStr(), store.achievements.includes('combo_master')))
   // 知识卡答题解锁：只补卡与成套记录，不发金币
@@ -1128,22 +1136,13 @@ onMounted(async () => {
 // 周报口径的学习天数：与周常 activeDays 同源，有作答即算（空卷不算）
 const reportDays = computed(() => getWeekStudyDays(store))
 
-// 学习数据上报：状态即时反映，关闭时停表并清空队列
-const reportEnabled = ref(isReportEnabled())
+// 学习数据上报：手动备份模式下已关闭自动上报，入口只做说明
 const toggleReportSwitch = () => {
-  const enabled = reportEnabled.value
   uni.showModal({
     title: '学习数据上报',
-    content: '按天汇总答题数与学习时长，写入本机账号绑定的数据表。不含姓名、笔记与题目原文。',
-    confirmText: enabled ? '关闭上报' : '开启上报',
-    cancelText: '取消',
-    success: (res) => {
-      if (!res.confirm) return
-      const next = !enabled
-      applyReportSwitch(next)
-      reportEnabled.value = next
-      uni.showToast({ title: next ? '已开启上报' : '已关闭上报', icon: 'none' })
-    }
+    content: '当前为手动备份模式，学习数据不会再自动上报。若后续需要恢复上报，请联系管理员。',
+    showCancel: false,
+    confirmText: '知道了'
   })
 }
 
@@ -1541,6 +1540,18 @@ const futureStudyDate = computed(() => {
 const backupInfo = ref(getBackupInfo())
 const storageDamaged = ref(hasDamagedStorage())
 const restoring = ref(false)
+const backupReminder = ref(dataManager.getBackupReminderInfo())
+
+const refreshBackupReminder = () => {
+  backupReminder.value = dataManager.getBackupReminderInfo()
+}
+
+const backupLastText = computed(() => {
+  const at = backupReminder.value.lastBackupAt
+  if (!at) return '还没有导出过备份'
+  const days = Math.floor((Date.now() - at) / 86400000)
+  return days <= 0 ? '今天已导出备份' : `上次导出备份 ${days} 天前`
+})
 
 const backupTimeText = computed(() => {
   const at = backupInfo.value.at
@@ -1563,7 +1574,7 @@ const refreshBackupState = () => {
 }
 
 const lastSyncText = computed(() => {
-  if (!syncState.value.lastSyncAt) return '尚未同步'
+  if (!syncState.value.lastSyncAt) return '尚未云端操作'
   const d = new Date(syncState.value.lastSyncAt)
   const pad = (n) => String(n).padStart(2, '0')
   return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`
@@ -1684,45 +1695,71 @@ const onRestoreBackup = () => {
         uni.showToast({ title: '已从备份恢复', icon: 'success' })
         return
       }
-      // 云端是否同步由用户决定：默认不动云端
+      // 云端是否备份由用户决定：默认不动云端
       uni.showModal({
         title: '已恢复',
-        content: '本机存档已恢复。是否现在把恢复后的进度同步到云端？',
-        confirmText: '立即同步',
+        content: '本机存档已恢复。是否现在把恢复后的进度备份到云端？',
+        confirmText: '备份到云',
         cancelText: '稍后',
         success: async (r2) => {
           if (!r2.confirm) {
-            uni.showToast({ title: '已恢复，未同步云端', icon: 'none' })
+            uni.showToast({ title: '已恢复，未备份云端', icon: 'none' })
             return
           }
           let sr
           try {
-            sr = await syncNow()
+            sr = await backupAllLayersToCloud()
           } catch (e) {
             sr = { success: false, error: describeCloudError(e) }
           }
-          uni.showToast({ title: sr.success ? '已同步到云端' : (sr.error || '同步失败'), icon: 'none' })
+          uni.showToast({ title: sr.success ? '已备份到云' : (sr.error || '备份失败'), icon: 'none' })
         }
       })
     }
   })
 }
 
-const onSyncNow = async () => {
+const onBackupCloud = async () => {
   let r
   try {
-    r = await syncNow()
+    r = await backupAllLayersToCloud()
   } catch (e) {
-    console.error('[Profile] 同步异常', e)
+    console.error('[Profile] 云端备份异常', e)
     r = { success: false, error: describeCloudError(e) }
   }
-  uni.showToast({ title: r.success ? '同步完成' : (r.error || '同步失败'), icon: 'none' })
+  uni.showToast({ title: r.success ? '已备份到云' : (r.error || '备份失败'), icon: 'none', duration: 2500 })
+}
+
+const onRestoreCloud = () => {
+  uni.showModal({
+    title: '从云恢复',
+    content: '将用云端备份覆盖本机四层数据。恢复前会自动把当前本机存档另存为回退点，可在下方「从备份恢复」找回。多端不会自动同步，确定继续吗？',
+    success: async (res) => {
+      if (!res.confirm) return
+      let r
+      try {
+        r = await restoreAllLayersFromCloud()
+      } catch (e) {
+        console.error('[Profile] 云端恢复异常', e)
+        r = { success: false, error: describeCloudError(e) }
+      }
+      if (r.success) {
+        uni.showModal({
+          title: '恢复完成',
+          content: `已从云端恢复 ${r.layers.length} 层数据。如需退回恢复前状态，请用下方「从备份恢复」。`,
+          showCancel: false
+        })
+      } else {
+        uni.showToast({ title: r.error || '恢复失败', icon: 'none', duration: 3000 })
+      }
+    }
+  })
 }
 
 const onSignOut = () => {
   uni.showModal({
     title: '退出登录',
-    content: '退出后将停止云端同步，本地数据仍可正常使用。确定退出吗？',
+    content: '退出后本机数据仍可正常使用，但云端备份不会自动更新。确定退出吗？',
     success: async (res) => {
       if (res.confirm) await signOut()
     }
@@ -1946,13 +1983,22 @@ const startRetryPaper = () => {
 const exportData = () => {
   const result = dataManager.exportToFile()
   if (result.success) {
+    refreshBackupReminder()
     uni.showModal({
       title: '备份成功',
-      content: `文件已保存：${result.fileName || result.filePath}\n请妥善保管备份文件，可用于数据恢复或换机迁移。`,
+      content: `文件已保存：${result.fileName || result.filePath}\n换机、清缓存或卸载前请保留这个文件；没备份会丢档。`,
       showCancel: false
     })
   } else {
-    uni.showToast({ title: '导出失败：' + result.error, icon: 'none' })
+    uni.showModal({
+      title: '备份失败',
+      content: `${result.error || '未知错误'}\n可以检查存储空间后重试。`,
+      confirmText: '重试',
+      cancelText: '取消',
+      success: (res) => {
+        if (res.confirm) exportData()
+      }
+    })
   }
 }
 
@@ -2605,13 +2651,17 @@ const showDataStats = () => {
 .cloud-hint { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .cloud-footnote { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .cloud-login-btns { display: flex; gap: $spr-40; }
+.cloud-login-btns-second { margin-top: $spr-24; }
 .cloud-btn { flex: 1; text-align: center; padding: $spr-40 0; border-radius: $rr-24; }
 .cloud-btn.wechat { background: $c-success-text; }
 .cloud-btn.phone { background: $c-brand; }
 .cloud-btn.sync { background: $c-brand; }
+.cloud-btn.restore { background: $c-gray-100; }
 .cloud-btn.logout { background: $c-gray-100; }
 .cloud-btn-text { font-size: $fsr-28; color: $c-white; }
+.cloud-btn.restore .cloud-btn-text { color: $c-gray-500; }
 .cloud-btn.logout .cloud-btn-text { color: $c-gray-500; }
+.cloud-manual-note { display: block; margin-top: $spr-24; font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .cloud-logged { display: flex; flex-direction: column; gap: $spr-16; }
 .cloud-status-row { display: flex; justify-content: space-between; align-items: center; }
 .cloud-status-label { font-size: $fsr-28; color: $c-gray-500; }
@@ -2625,6 +2675,13 @@ const showDataStats = () => {
 .date-warning-btn-text { font-size: $fsr-28; color: $c-white; }
 /* 本机备份概况与恢复入口 */
 .backup-panel { display: flex; flex-direction: column; gap: $spr-16; margin-top: $spr-24; padding: $spr-24; border: 1rpx solid $c-gray-200; border-radius: $rr-24; background: $c-surface; }
+.backup-primary-card { border: 1rpx solid rgba(90, 103, 216, 0.18); background: rgba(90, 103, 216, 0.04); }
+.backup-primary-warning { display: block; margin-top: $spr-16; font-size: $fsr-24; line-height: 1.5; color: $c-gray-500; }
+.backup-primary-btn { margin-top: $spr-24; padding: $spr-40 0; border-radius: $rr-24; background: $c-brand; text-align: center; }
+.backup-primary-btn-text { font-size: $fsr-28; font-weight: 600; color: $c-white; }
+.backup-primary-links { display: flex; gap: $spr-40; margin-top: $spr-24; }
+.backup-primary-link { font-size: 26rpx; color: $c-brand; }
+.backup-primary-last { display: block; margin-top: $spr-16; font-size: $fsr-24; color: $c-gray-500; }
 .backup-line { font-size: $fsr-24; color: $c-gray-900; }
 .backup-note { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 

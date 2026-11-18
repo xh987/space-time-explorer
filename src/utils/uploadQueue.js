@@ -26,6 +26,9 @@ let timer = null
 let sending = false
 let attached = false
 let lastTriggerAt = 0
+// C1 手动同步：关闭全部自动上报触发（30 分钟 tick、切前台/后台、pagehide）。
+// 队列与本地增量生成逻辑保留；后续如需恢复上报，把开关改 true 即可。
+const AUTO_UPLOAD_ENABLED = false
 // 会话内单调递增，避免同一毫秒的两次触发生成相同 id 被 enqueue 当成重复包
 let packSeq = 0
 // 队列写盘失败时缓存已生成的增量包：下一轮沿用同一批包 id，避免新 id 绕过服务端去重
@@ -432,6 +435,7 @@ export function clearUploadQueue() {
  * @param {'tick'|'hide'|'open'} trigger
  */
 export async function triggerUpload(trigger) {
+  if (!AUTO_UPLOAD_ENABLED) return
   if (!isReportEnabled()) return
   const now = Date.now()
   if (now - lastTriggerAt < UPLOAD_RULES.dedupeWindowMs) return
@@ -464,6 +468,7 @@ export async function triggerUpload(trigger) {
 }
 
 export function startUploadTimer() {
+  if (!AUTO_UPLOAD_ENABLED) return
   if (timer || UPLOAD_RULES.tickMs <= 0 || !isReportEnabled()) return
   timer = setInterval(() => {
     triggerUpload('tick')
@@ -488,6 +493,7 @@ export function initUploadQueue(options) {
   } catch (e) {
     /* 忽略 */
   }
+  if (!AUTO_UPLOAD_ENABLED) return
   if (attached || typeof document === 'undefined') return
   attached = true
   const onVisibility = () => {
@@ -508,11 +514,13 @@ export function initUploadQueue(options) {
 }
 
 export function onAppForeground() {
+  if (!AUTO_UPLOAD_ENABLED) return
   startUploadTimer()
   triggerUpload('open')
 }
 
 export function onAppBackground() {
+  if (!AUTO_UPLOAD_ENABLED) return
   stopUploadTimer()
   triggerUpload('hide')
 }

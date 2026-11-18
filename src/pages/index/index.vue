@@ -40,6 +40,10 @@
               <text class="resource-num">{{ store.user.coins }}</text>
               <text class="resource-unit">金币</text>
             </view>
+            <view class="backup-entry" @tap="openBackupSheet">
+              <text class="backup-entry-icon">💾</text>
+              <text class="backup-entry-text">备份</text>
+            </view>
           </view>
         </view>
 
@@ -77,6 +81,16 @@
             </view>
           </view>
         </view>
+      </view>
+
+      <!-- 备份提醒：超过一个月没备份时，首屏直接给出丢档风险与入口 -->
+      <view v-if="backupOverdue" class="backup-banner" @tap="openBackupSheet">
+        <text class="backup-banner-icon">💾</text>
+        <view class="backup-banner-body">
+          <text class="backup-banner-title">该备份了</text>
+          <text class="backup-banner-desc">{{ backupOverdueText }}，换机/清缓存会丢档</text>
+        </view>
+        <text class="backup-banner-action">去备份</text>
       </view>
 
       <!-- 首屏主行动：继续最近未通关的课 -->
@@ -262,7 +276,7 @@ import { getDueReviewCount } from '../../utils/reviewQueue'
 import { refreshDailyPlan } from '../../utils/dailyPlan'
 import { buildWeeklyList, WEEKLY_TOTAL_COINS } from '../../utils/weeklyTasks'
 import { achievements as achievementList } from '../../utils/achievements'
-import { dataManager } from '../../utils/dataManager'
+import { dataManager, getBackupReminderInfo } from '../../utils/dataManager'
 import { getUnifiedAnswerTotals } from '../../utils/metrics'
 import { getSyncState, onSyncStateChange } from '../../utils/cloudSync'
 import { normalizeSprintBest } from '../../utils/sprintQuiz'
@@ -291,6 +305,64 @@ function openAtlas() {
 
 const isReady = ref(false)
 const loadError = ref(false)
+
+// ===== 本地备份：首屏常驻入口 + 一个月未备份提醒 =====
+const BACKUP_REMIND_INTERVAL_MS = 30 * 24 * 60 * 60 * 1000
+const backupReminder = ref(getBackupReminderInfo())
+
+function refreshBackupReminder() {
+  backupReminder.value = getBackupReminderInfo()
+}
+
+const backupOverdue = computed(() => {
+  const info = backupReminder.value
+  const base = info.lastBackupAt || info.createdAt
+  return !!base && Date.now() - base >= BACKUP_REMIND_INTERVAL_MS
+})
+
+const backupOverdueText = computed(() => {
+  const at = backupReminder.value.lastBackupAt
+  if (!at) return '还没有备份过'
+  const days = Math.max(1, Math.floor((Date.now() - at) / 86400000))
+  return `上次备份 ${days} 天前`
+})
+
+function runHomeExport() {
+  let result
+  try {
+    result = dataManager.exportToFile()
+  } catch (e) {
+    result = { success: false, error: e && e.message ? e.message : '未知错误' }
+  }
+  if (result.success) {
+    refreshBackupReminder()
+    uni.showModal({
+      title: '备份成功',
+      content: `已保存：${result.fileName || result.filePath}\n换机、清缓存或卸载前请保留这个文件。`,
+      showCancel: false
+    })
+    return
+  }
+  uni.showModal({
+    title: '备份失败',
+    content: `${result.error || '未知错误'}\n可以检查存储空间后重试。`,
+    confirmText: '重试',
+    cancelText: '取消',
+    success: (res) => {
+      if (res.confirm) runHomeExport()
+    }
+  })
+}
+
+function openBackupSheet() {
+  uni.showActionSheet({
+    itemList: ['导出本地备份', '去个人页管理备份'],
+    success: (res) => {
+      if (res.tapIndex === 0) runHomeExport()
+      else uni.switchTab({ url: '/pages/profile/profile' })
+    }
+  })
+}
 
 // ===== 每日一题（独立存储，与关卡体系隔离） =====
 const dailyState = ref(getDailyQuizState(store.getTodayStr()))
@@ -344,6 +416,7 @@ onShow(async () => {
     }
   }
   refreshDailyState()
+  refreshBackupReminder()
 })
 
 // 结算 outbox：账本先占、入账后清；启动时还在就说明奖励没发完，补记账后按记录金额补发
@@ -944,13 +1017,23 @@ onMounted(async () => {
 .nickname { font-size: $fsr-28; line-height: 1.25; font-weight: bold; color: $c-gray-900; }
 .level { font-size: 24rpx; line-height: 1.25; color: $c-gray-500; margin-top: 2rpx; }
 
-.resources { display: flex; align-items: center; }
+.resources { display: flex; align-items: center; gap: 16rpx; }
 .resource-item {
   display: flex;
   align-items: baseline;
   gap: 4rpx;
   color: $c-gold-ink;
 }
+.backup-entry {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(90, 103, 216, 0.1);
+}
+.backup-entry-icon { font-size: 22rpx; line-height: 1; }
+.backup-entry-text { font-size: 22rpx; line-height: 1; color: $c-brand; font-weight: 600; }
 .resource-icon { width: 28rpx; height: 28rpx; align-self: center; }
 /* 大数字 + 小单位 */
 .resource-num {
@@ -1004,6 +1087,21 @@ onMounted(async () => {
 .companion-banner.is-broken {
   background: $c-warning-bg;
 }
+.backup-banner {
+  display: flex;
+  align-items: center;
+  gap: $spr-16;
+  padding: $spr-24;
+  margin-bottom: $spr-16;
+  border-radius: $rr-card;
+  background: rgba(90, 103, 216, 0.08);
+  border: 1rpx solid rgba(90, 103, 216, 0.18);
+}
+.backup-banner-icon { font-size: 34rpx; line-height: 1; }
+.backup-banner-body { flex: 1; min-width: 0; }
+.backup-banner-title { display: block; font-size: $fsr-28; font-weight: 600; color: $c-ink; }
+.backup-banner-desc { display: block; margin-top: 4rpx; font-size: 24rpx; line-height: 1.4; color: $c-ink-3; }
+.backup-banner-action { flex-shrink: 0; font-size: 26rpx; font-weight: 600; color: $c-brand; }
 .companion-banner-img {
   width: 36px;
   height: 52px;

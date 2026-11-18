@@ -1,33 +1,46 @@
 <script>
 import { initCloudSync } from './utils/cloudSync'
-import { consumeStorageDamageNotice } from './utils/dataManager'
+import { consumeStorageDamageNotice, getBackupReminderInfo, markBackupReminderShown } from './utils/dataManager'
 import { preloadChapterConfig } from './utils/chapterConfigRuntime'
 import { applyTheme } from './utils/theme'
 import { useUserStore } from './stores/user'
 import { useGameStore } from './stores'
 import { initMetrics, onAppShow, onAppHide } from './utils/metrics'
 import { recordEvent } from './utils/eventLog'
-import { initUploadQueue, onAppForeground, onAppBackground, applyReportSwitch } from './utils/uploadQueue'
-import { isReportEnabled } from './utils/collectionConfig'
+import { initUploadQueue, onAppForeground, onAppBackground } from './utils/uploadQueue'
 import { touchTrial } from './utils/trial'
 import { initLocalDayClock, onLocalDayChange, checkLocalDayChange } from './utils/dayRollover'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 // #endif
 
-// 设置内开关：默认开启，无告知弹窗；任意页面 uni.$emit('ste:report-settings') 打开
+// 设置内开关：手动备份模式下已暂停自动上报，入口只做说明
 function showReportSettings() {
-  const enabled = isReportEnabled()
   uni.showModal({
     title: '学习数据上报',
-    content: '按天汇总答题数与学习时长，写入本应用的统计数据表。不含姓名、笔记与题目原文。',
-    confirmText: enabled ? '关闭上报' : '开启上报',
-    cancelText: '取消',
+    content: '当前为手动备份模式，学习数据不会再自动上报。若后续需要恢复上报，请联系管理员。',
+    showCancel: false,
+    confirmText: '知道了'
+  })
+}
+
+// 备份提醒：一个月最多一次。新用户建档不足一个月不催；已有存档且超过一个月没备份才提示。
+const BACKUP_REMIND_INTERVAL_MS = 30 * 24 * 60 * 60 * 1000
+
+function maybeRemindBackup() {
+  const info = getBackupReminderInfo()
+  const now = Date.now()
+  if (!info.lastBackupAt && info.createdAt && now - info.createdAt < BACKUP_REMIND_INTERVAL_MS) return
+  if (info.lastBackupAt && now - info.lastBackupAt < BACKUP_REMIND_INTERVAL_MS) return
+  if (info.lastReminderAt && now - info.lastReminderAt < BACKUP_REMIND_INTERVAL_MS) return
+  markBackupReminderShown()
+  uni.showModal({
+    title: '该备份了',
+    content: '已超过一个月没有备份。换机、清缓存或卸载会丢档，请先导出备份或备份到云；日常不会自动同步。',
+    confirmText: '去备份',
+    cancelText: '稍后',
     success: (res) => {
-      if (!res.confirm) return
-      const next = !enabled
-      applyReportSwitch(next)
-      uni.showToast({ title: next ? '已开启上报' : '已关闭上报', icon: 'none' })
+      if (res.confirm) uni.switchTab({ url: '/pages/profile/profile' })
     }
   })
 }
@@ -69,7 +82,7 @@ export default {
     } catch (e) {
       console.warn('[companion] illustration refund skipped:', e)
     }
-    // 云服务：恢复上次登录（本机保存的是派生密钥），并按需静默同步一次
+    // 云服务：只恢复上次登录的本地会话；手动备份模式下不做任何启动云请求
     initCloudSync()
     // 存档损坏：本次启动只提示一次，说明原文已旁路备份、不会被空档覆盖
     const damage = consumeStorageDamageNotice()
@@ -86,6 +99,8 @@ export default {
     // 首屏渲染后再预取「最近打开的册」，进关不等网络；失败静默，不影响启动
     prefetchLastBook()
     // #endif
+    // 手动备份模式：一个月最多提醒一次，避免换机/清缓存前没有备份
+    setTimeout(maybeRemindBackup, 2600)
     // 关卡名/单元组为答题链路数据，启动后异步预取，首屏不依赖
     preloadChapterConfig()
     // 最小验证埋点：旧存档回算近似日数据（标派生），新数据由前台计时与答题计数累加
