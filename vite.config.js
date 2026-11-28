@@ -21,6 +21,8 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    // H5 启动需要 await IndexedDB 预加载（main.js 顶层 await），目标需支持 TLA
+    target: 'es2022',
     minify: 'terser',
     terserOptions: {
       compress: {

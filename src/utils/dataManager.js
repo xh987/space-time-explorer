@@ -6,6 +6,16 @@
 import { storage, getRawItem, quarantineRaw, consumeStorageDamageNotice as consumeRawDamageNotice, QUARANTINE_PREFIX } from './cloudbase'
 import { mergeReviewQueue } from './reviewQueue'
 import { migrateQuestionId } from './reviewKeyMigration'
+import { LAYER_NAME_BY_KEY } from './storage/core.js'
+import {
+  isStorageReady,
+  isIdbStorage,
+  getLayerRaw as engineGetLayerRaw,
+  setLayer as engineSetLayer,
+  transactLayerInStorage,
+  getMeta as engineGetMeta,
+  saveMeta as engineSaveMeta
+} from './storage/engine.js'
 
 // 本会话内已确认损坏的层：原文未变前一律不写回，避免空档覆盖用户进度
 const damagedLayers = new Map()
@@ -22,6 +32,8 @@ export function consumeStorageDamageNotice() {
 }
 
 function rawStillDamaged(key) {
+  // IndexedDB 模式没有原始字符串可判定，结构化数据由事务保证完整性
+  if (isIdbStorage()) return false
   const corrupt = damagedLayers.get(key)
   if (corrupt === undefined) return false
   if (getRawItem(key) === corrupt) return true
@@ -39,6 +51,7 @@ export function isLayerDamaged(key) {
  * 未读过的层（study 最典型）不会触发懒标记，只查 isLayerDamaged 会漏保护。
  */
 export function probeLayerDamaged(key) {
+  if (isIdbStorage()) return false
   if (rawStillDamaged(key)) return true
   const rawItem = getRawItem(key)
   if (!rawItem) return false
@@ -200,6 +213,28 @@ function migrateData(data, fromVersion) {
  * 获取/初始化元数据
  */
 function getMeta() {
+  // 存储层就绪后元数据跟随新后端；为空才走下面的默认值初始化
+  if (isStorageReady()) {
+    const stored = engineGetMeta()
+    if (stored) {
+      return {
+        dataVersion: stored.dataVersion || 1,
+        createdAt: stored.createdAt || Date.now(),
+        lastBackupAt: stored.lastBackupAt || null,
+        bookVersions: stored.bookVersions || {},
+        appVersion: stored.appVersion || '1.0.0'
+      }
+    }
+    const fresh = {
+      dataVersion: CURRENT_DATA_VERSION,
+      createdAt: Date.now(),
+      lastBackupAt: null,
+      bookVersions: { ...BOOK_CONTENT_VERSIONS },
+      appVersion: '1.0.0'
+    }
+    saveMeta(fresh)
+    return fresh
+  }
   // 原文是否存在单独看：storage.getItem 解析失败会返回 null，
   // 不能据此当成「首次使用」新建回写，否则词书版本与上次备份时间会被清掉
   let rawExists = false
@@ -238,13 +273,26 @@ function getMeta() {
 }
 
 function saveMeta(meta) {
-  storage.setItem(STORAGE_KEYS.META, JSON.stringify(meta))
+  if (isStorageReady()) {
+    engineSaveMeta(meta)
+  } else {
+    storage.setItem(STORAGE_KEYS.META, JSON.stringify(meta))
+  }
   notifyLayerDirty('settings')
 }
 
 // 读取层原始 payload（去掉内部字段），供写前合并判断「存储里的内容是否已被其他标签改写」
 function readLayerPayloadRaw(key) {
   try {
+    if (isStorageReady()) {
+      const layerName = LAYER_NAME_BY_KEY[key]
+      if (layerName) {
+        const payload = engineGetLayerRaw(layerName)
+        if (!payload) return null
+        const { _dataVersion, _updatedAt, ...rest } = payload
+        return rest
+      }
+    }
     const raw = storage.getItem(key)
     if (!raw) return null
     const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
@@ -299,9 +347,29 @@ function normalizeGameData(data) {
 /**
  * 加载指定层级的数据
  */
+function normalizeStoredLayer(parsed) {
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
+  const version = parsed._dataVersion || 1
+  if (version < CURRENT_DATA_VERSION) {
+    const { _dataVersion, _updatedAt, ...migrated } = migrateData(parsed, version) || {}
+    return migrated
+  }
+  const { _dataVersion, _updatedAt, ...data } = parsed
+  return data
+}
+
 function loadLayer(key, defaultValue = {}) {
   // 已确认损坏且原文未变：继续按空档返回给界面，但绝不触发写回
   if (rawStillDamaged(key)) return defaultValue
+  if (isStorageReady()) {
+    const layerName = LAYER_NAME_BY_KEY[key]
+    if (layerName) {
+      const stored = engineGetLayerRaw(layerName)
+      if (!stored) return defaultValue
+      const copy = typeof structuredClone === 'function' ? structuredClone(stored) : JSON.parse(JSON.stringify(stored))
+      return normalizeStoredLayer(copy) || defaultValue
+    }
+  }
   const rawItem = getRawItem(key)
   if (!rawItem) return defaultValue
   let raw = null
@@ -368,7 +436,12 @@ function saveLayer(key, data, options = {}) {
     _dataVersion: CURRENT_DATA_VERSION,
     _updatedAt: Date.now()
   }
-  storage.setItem(key, JSON.stringify(toSave))
+  const layerName = LAYER_NAME_BY_KEY[key]
+  if (isStorageReady() && layerName) {
+    engineSetLayer(layerName, toSave)
+  } else {
+    storage.setItem(key, JSON.stringify(toSave))
+  }
   if (_layerSavedHook) {
     try {
       _layerSavedHook(key)
@@ -484,6 +557,33 @@ export function transactLayer(key, updater) {
   // 损坏层不参与事务写，避免读空后把原文覆盖掉
   if (rawStillDamaged(key)) {
     return { ok: false, reason: 'damaged', data: {}, result: {} }
+  }
+  if (isStorageReady()) {
+    const layerName = LAYER_NAME_BY_KEY[key]
+    if (layerName) {
+      const outcome = transactLayerInStorage(layerName, (payload) => {
+        const output = updater(payload)
+        if (!output || !output.data) return output
+        return {
+          ...output,
+          data: {
+            ...output.data,
+            _dataVersion: CURRENT_DATA_VERSION,
+            _updatedAt: Date.now()
+          }
+        }
+      })
+      if (outcome.ok) {
+        syncTxHooks(key, outcome.data)
+      } else if (outcome.reason === 'abort' && _layerBaselineHook) {
+        try {
+          _layerBaselineHook(key, outcome.data)
+        } catch (e) {
+          console.warn('[DataManager] layer baseline hook failed:', e)
+        }
+      }
+      return outcome
+    }
   }
   for (let attempt = 0; attempt < 4; attempt++) {
     const rawBefore = storage.getItem(key)

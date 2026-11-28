@@ -31,3 +31,7 @@ npm-debug.log*
 # Temp
 .claude/
 trae*.log
+
+# Local dev artifacts
+.local/
+outputs/

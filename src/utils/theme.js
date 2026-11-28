@@ -3,6 +3,8 @@
  * 只负责解析与落地：把 data-theme 写到 html 上，并同步 PWA 的 theme-color。
  * 颜色本身全部在 styles/theme.scss 里，由 CSS 变量覆盖。
  */
+import { getLayer } from './storage/engine.js'
+
 export const THEME_MODES = ['system', 'light', 'dark']
 export const THEME_OPTIONS = [
   { value: 'system', label: '跟随系统', icon: '🌗' },
@@ -88,11 +90,20 @@ export function currentThemeMode() {
 export function applyStoredTheme() {
   // #ifdef H5
   try {
-    const raw = window.localStorage.getItem('ste_user_profile')
-    let saved = raw ? JSON.parse(raw) : null
-    // 存档是签名包装的 {__signedData, __signature}，必须解包后再取字段
-    if (saved && saved.__signedData !== undefined) {
-      saved = typeof saved.__signedData === 'string' ? JSON.parse(saved.__signedData) : saved.__signedData
+    // 存储层就绪后以内存层为准；未就绪时回退到旧 localStorage 签名存档
+    let saved = null
+    try {
+      saved = getLayer('user')
+    } catch (e) {
+      saved = null
+    }
+    if (!saved) {
+      const raw = window.localStorage.getItem('ste_user_profile')
+      saved = raw ? JSON.parse(raw) : null
+      // 存档是签名包装的 {__signedData, __signature}，必须解包后再取字段
+      if (saved && saved.__signedData !== undefined) {
+        saved = typeof saved.__signedData === 'string' ? JSON.parse(saved.__signedData) : saved.__signedData
+      }
     }
     return applyTheme(saved && saved.themeMode ? saved.themeMode : 'system')
   } catch (e) {

@@ -43,6 +43,8 @@ import {
   STORAGE_KEYS
 } from './dataManager'
 import { DATA_EPOCH, isStaleEpoch } from './dataEpoch'
+import { LAYER_NAME_BY_KEY } from './storage/core.js'
+import { isIdbStorage, getLayerRaw } from './storage/engine.js'
 import { useUserStore } from '../stores/user'
 import { useGameStore } from '../stores/index'
 import { useSettingsStore } from '../stores/settings'
@@ -306,6 +308,14 @@ function emitStateChange() {
 // ==================== 本地层读写（四层 + 非四层字段） ====================
 
 function readLocalLayer(key) {
+  // IndexedDB 模式下四层已不在 localStorage，直接从存储层内存镜像读
+  if (isIdbStorage()) {
+    const layerName = LAYER_NAME_BY_KEY[key]
+    const parsed = layerName ? getLayerRaw(layerName) : null
+    if (!parsed) return { updatedAt: 0, payload: null }
+    const { _dataVersion, _updatedAt, ...payload } = parsed
+    return { updatedAt: _updatedAt || 0, payload }
+  }
   const raw = storage.getItem(key)
   if (!raw) return { updatedAt: 0, payload: null }
   try {
