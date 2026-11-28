@@ -35,10 +35,20 @@
     "modules": {},
     "distribute": {
       "android": {
+        "packagename": "com.spacetime.imprint",
         "permissions": [
           "<uses-permission android:name=\"android.permission.INTERNET\" />",
           "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />"
         ]
+      },
+      "icons": {
+        "android": {
+          "mdpi": "static/app-icons/android-48.png",
+          "hdpi": "static/app-icons/android-72.png",
+          "xhdpi": "static/app-icons/android-96.png",
+          "xxhdpi": "static/app-icons/android-144.png",
+          "xxxhdpi": "static/app-icons/android-192.png"
+        }
       },
       "ios": {
         "dSYMs": false
