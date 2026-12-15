@@ -1,5 +1,12 @@
 {
   "第1节": {
+    "images": [
+      {
+        "src": "media/story/biology-7a-01-cell-structure-layered.webp",
+        "caption": "显微镜的圆视野里，洋葱表皮排成整齐的小格子，每格中央都有一个更深的核。",
+        "credit": "示意图"
+      }
+    ],
     "open": "一滴池水里藏着无数会动的小点，它们和树叶、皮肤一样，都是生命最小的砖块吗？",
     "close": "原来细胞是生命最小的单位，显微镜让我们看清了这层砖块。",
     "figure": {

@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "contentVersion": 2026121503,
-  "publishedAt": "2026-12-15T21:12:39.737+08:00",
+  "publishedAt": "2026-12-15T21:28:07.715+08:00",
   "versionName": "2.1.4",
   "versionCode": 2014,
   "content": {
     "url": "content/content-pack-2026121503.zip",
-    "sha256": "e461dbcd86e2df1ccf5c101a962f3e9fe152aae22500f8ee1c6c3c7b58fc340d",
-    "size": 965743,
-    "entries": 19,
-    "uncompressed": 3370940
+    "sha256": "bc066884dce4c9b73ff9ce55f0f120c4170a3f1819e909467ad35babb384e55a",
+    "size": 1103522,
+    "entries": 22,
+    "uncompressed": 3567343
   },
   "apk": null,
   "files": [
     {
       "path": "config/image-overrides.json",
-      "sha256": "dd172cf34f737f7ce4dc52c87a81d664f149f011116f206390c20c5d94b87970"
+      "sha256": "d837ece2d7c313ebc0b431fab95f0f379f074d4b572bb681c91f887d214262d2"
     },
     {
       "path": "quiz/biology-grade7-lower.86fd71fb37.json",
@@ -62,12 +62,24 @@
       "sha256": "6bb4f567f8d5ec930f016ea9b9e8ada4b54d1fc941c996ee912491aa90087fd5"
     },
     {
+      "path": "story-intros/biology-7a.json",
+      "sha256": "24d46cd0a6c84b9a4e385c2219c94ad22023caf56c997eefa8ecf256c15533cd"
+    },
+    {
       "path": "story-intros/biology-9a.json",
       "sha256": "c512034c775764953035bafad30e49a1b0f05643ce48fc375a61ed637f460530"
     },
     {
+      "path": "story-intros/biology-9b.json",
+      "sha256": "d89d8dac4232173de89f5ec003ba3664a2924d12f41c322ef13a737fced3b114"
+    },
+    {
       "path": "story-intros/geography-7a.json",
-      "sha256": "b609b8ae009f9a5a36ed63228f926504dbaf729d002cb88164920ae0a65eb3ef"
+      "sha256": "2d26ba084b4073577bfdd1ef6b766b59a25777c2e5e420205e3d8c030da34f35"
+    },
+    {
+      "path": "story-intros/history-7a.json",
+      "sha256": "a6fcb49857c6c54fa7420bcf857910c9ea42822f9de302991bf4f50431094b27"
     },
     {
       "path": "story-intros/history-8a.json",

@@ -3,13 +3,13 @@
   "contentVersion": 2026121503,
   "apkVersion": 2014,
   "apkVersionName": "2.1.4",
-  "publishedAt": "2026-12-15T21:12:39.737+08:00",
-  "notes": "题库修正（7 册分片，12604→12602）+ 引子配图：历史41课、地理15课、生物18节启用 B 层次版（3 张）",
+  "publishedAt": "2026-12-15T21:28:07.715+08:00",
+  "notes": "引子配图 B 层次版 6 张（历史七上9/14课、地理七上5/13课、生物七上1节/九下26节）；同包含 2026121502 题库修正 7 册分片，累计配图 9 张",
   "packages": {
     "content": {
       "url": "content/content-pack-2026121503.zip",
-      "sha256": "e461dbcd86e2df1ccf5c101a962f3e9fe152aae22500f8ee1c6c3c7b58fc340d",
-      "size": 965743
+      "sha256": "bc066884dce4c9b73ff9ce55f0f120c4170a3f1819e909467ad35babb384e55a",
+      "size": 1103522
     },
     "apk": {
       "url": "apk/spacetime-2.1.4-2014.apk",
