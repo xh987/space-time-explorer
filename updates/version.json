@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "contentVersion": 2026121501,
-  "apkVersion": 2013,
-  "apkVersionName": "2.1.3",
+  "apkVersion": 2014,
+  "apkVersionName": "2.1.4",
   "publishedAt": "2026-12-15T15:20:00.729+08:00",
-  "notes": "内容修正：地理七上、道法八上/八下/九上 10 道题干泄露题（考点与答案不变）",
+  "notes": "剧情引子支持多图与朗读（兼容旧 figure 字段）；内容包与 2026121501 相同，contentVersion 未变",
   "packages": {
     "content": {
       "url": "content/content-pack-2026121501.zip",
@@ -12,9 +12,9 @@
       "size": 598800
     },
     "apk": {
-      "url": "apk/spacetime-2.1.3-2013.apk",
-      "sha256": "1f72487b424f72cdd00855e35177289c7677ae104ef12d10dc0299d50718b009",
-      "size": 14126119
+      "url": "apk/spacetime-2.1.4-2014.apk",
+      "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+      "size": 14139420
     }
   }
 }
