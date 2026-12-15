@@ -4,7 +4,7 @@
   "apkVersion": 2014,
   "apkVersionName": "2.1.4",
   "publishedAt": "2026-12-15T16:12:42+08:00",
-  "notes": "内容修正：地理七上、道法八上/八下/九上 10 道题干泄露题（考点与答案不变）",
+  "notes": "剧情引子支持多图与朗读（兼容旧 figure 字段）；内容包与 2026121501 相同，contentVersion 未变",
   "packages": {
     "content": {
       "url": "content/content-pack-2026121501.zip",
