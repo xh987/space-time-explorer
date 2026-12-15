@@ -7,6 +7,7 @@
     "check-version": "node scripts/check-version.mjs",
     "check-pack": "node scripts/check-content-pack.mjs",
     "check-chain": "node scripts/check-chain-process.mjs && node scripts/chain-selftest.mjs",
+    "selftest:story": "node scripts/story-media-selftest.mjs",
     "selftest:phase3": "node scripts/cloud-health-selftest.mjs && node scripts/report-share-selftest.mjs && npm run check-chain",
     "audit:coverage": "node scripts/content-coverage.mjs",
     "audit:corrections": "node scripts/audit-quiz-corrections.mjs",
