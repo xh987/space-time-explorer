@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2026121502,
+  "publishedAt": "2026-12-15T17:03:39.339+08:00",
+  "versionName": "2.1.4",
+  "versionCode": 2014,
+  "content": {
+    "url": "content/content-pack-2026121502.zip",
+    "sha256": "685542eac277407b1520c548df0edc9007ab28e6c97a1c79629c0b134b9cad4f",
+    "size": 687257,
+    "entries": 10,
+    "uncompressed": 2499746
+  },
+  "apk": null,
+  "files": [
+    {
+      "path": "quiz/biology-grade7-lower.86fd71fb37.json",
+      "sha256": "86fd71fb37546723622c1052680914aaf5b248c6d2c9788fca694b97b2c20a4a"
+    },
+    {
+      "path": "quiz/biology-grade9-lower.b15c7169e8.json",
+      "sha256": "b15c7169e8b588b3864ab0264fd0328b37fac605b5ddaad1ec149f98a906fecb"
+    },
+    {
+      "path": "quiz/biology-grade9-upper.d20be45baa.json",
+      "sha256": "d20be45baacd6e0858727c74d00f21a84c10aa96d0d6adeb999ab48b586fd024"
+    },
+    {
+      "path": "quiz/geography-grade7-upper.2a81054ee1.json",
+      "sha256": "2a81054ee10326b8999f91904ffa83e0b16de0a94aac6b2c58da5e4a416dbd28"
+    },
+    {
+      "path": "quiz/manifest.json",
+      "sha256": "4d5aa702a5a4e1cfe33117da46f4ca526e720cf5f82333c6da0129ad9ef21069"
+    },
+    {
+      "path": "quiz/morality-grade8-lower.6697bf2bab.json",
+      "sha256": "6697bf2babfbee73a15dbbcb3e64d521a374b3228ff5770bdf4bbaf0de2af8c8"
+    },
+    {
+      "path": "quiz/morality-grade8-upper.115a8565c4.json",
+      "sha256": "115a8565c4f65bf1544232b66eb553ec908db07324059dd3aef1629d2da8b85f"
+    },
+    {
+      "path": "search/kp-index.json",
+      "sha256": "20e5c13064138ebf0e92d8ce6c395b4dfab38d6f7df37fe167dd869c6b539ea3"
+    }
+  ]
+}
