@@ -14,7 +14,7 @@
 |---|---|
 | versionName / versionCode | 2.1.3 / 2013 |
 | contentVersion | 2026121501 |
-| 内容包 | `content/content-pack-2026121501.zip`，8 个条目，598,800 B（zip），sha256 `1d610f14…1775` |
+| 内容包 | `content/content-pack-2026121501.zip`，8 个条目，598,800 B（zip），sha256 `3b598f95…ece5` |
 | APK | `apk/spacetime-2.1.3-2013.apk`，14,126,119 B，sha256 `1f72487b…b009` |
 
 版本口径以 `reports/dev/20261215_版本规则说明.md` 为准；发布步骤见 `reports/dev/20261215_发布操作手册.md`。

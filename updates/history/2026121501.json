@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "contentVersion": 2026121501,
-  "publishedAt": "2026-12-15T14:40:22.261+08:00",
+  "publishedAt": "2026-12-15T15:20:00.729+08:00",
   "versionName": "2.1.3",
   "versionCode": 2013,
   "content": {
     "url": "content/content-pack-2026121501.zip",
-    "sha256": "1d610f147c10e3d1f346cc721b1c09c82464a491ab2e47d63b0aa1c5ac0e1775",
+    "sha256": "3b598f95e55779a0084c3a8222aa6f2a7b68fe18a8c415b7371facd91a23ece5",
     "size": 598800,
     "entries": 8,
     "uncompressed": 2160276
@@ -19,7 +19,7 @@
     },
     {
       "path": "quiz/manifest.json",
-      "sha256": "b3c4cb924c6fa0d9294bef94618b53fed4b2d202f60f6960cc2cae8c87148941"
+      "sha256": "2dfa027e368ff99c6773a4daaadb925411a12a4df3edf23a7a927cda0a28b8ab"
     },
     {
       "path": "quiz/morality-grade8-lower.b8dadca28e.json",
