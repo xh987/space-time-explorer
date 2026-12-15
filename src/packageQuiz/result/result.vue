@@ -264,6 +264,7 @@
           <text class="story-close-label">📖 本{{ unitWord }}收束 · {{ chapter }}</text>
         </view>
         <text class="story-close-text">{{ storyCloseText }}</text>
+        <StoryNarration v-if="storyNarrationClose" class="story-close-narration" :src="storyNarrationClose" label="听收束" />
       </view>
       </template>
 
@@ -409,6 +410,8 @@ import { prefetchNextLevelBook, getConfigVolume, isMapVolume } from '../quizKit/
 import { findNextLevelAfter } from '../../utils/smartAnalysis'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
+import { normalizeStoryNarration } from '../../utils/storyMedia'
+import StoryNarration from '../../components/StoryNarration.vue'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
 import { unlockCardsFromProgress, buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
@@ -536,6 +539,7 @@ const retryRemaining = ref(0)
 const volumeTitleInfo = ref(null)
 const storyCloseText = ref('')
 const storyCloseLoading = ref(false)
+const storyNarrationClose = ref('')
 // 知识卡正文：未就绪时弹窗最多等 600ms，超时按空态出，可在卡内重试
 const cardContentWaiting = ref(false)
 const cardContentMissing = ref(false)
@@ -954,6 +958,7 @@ const loadStoryClose = async () => {
     const intro = getStoryIntro(subject.value, volume.value, chapter.value)
     if (!intro || !intro.close) return
     storyCloseText.value = intro.close
+    storyNarrationClose.value = normalizeStoryNarration(intro).close
     markStoryCloseSeen(chapter.value, volume.value, subject.value)
   } finally {
     storyCloseLoading.value = false
@@ -2404,6 +2409,7 @@ const goHome = (fromPrimary = false) => {
 .story-close-head { display: flex; align-items: center; justify-content: space-between; gap: $sp-12; margin-bottom: $sp-8; }
 .story-close-label { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; display: block; }
 .story-close-text { font-size: $fs-16; color: $c-gray-900; line-height: 1.7; display: block; }
+.story-close-narration { margin-top: $sp-12; }
 
 /* 懒加载占位：收束卡片骨架 / 知识卡片骨架 / 离线兜底 */
 .story-close-skeleton { min-height: 84px; }
