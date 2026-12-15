@@ -13,6 +13,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { normalizeStoryMedia } from '../src/utils/storyMedia.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = join(ROOT, 'src', 'data')
@@ -113,8 +114,9 @@ if (existsSync(introDir)) {
     let image = 0
     let voice = 0
     for (const item of Object.values(data)) {
-      if (item && item.image && item.image.src) image += 1
-      if (item && item.voice) voice += 1
+      const media = normalizeStoryMedia(item)
+      if (media.images.length) image += 1
+      if (media.narration.open || media.narration.close) voice += 1
     }
     intros.set(key, { count: Object.keys(data).length, image, voice })
   }
