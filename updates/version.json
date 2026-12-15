@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 2026120116,
+  "contentVersion": 2026121501,
   "apkVersion": 2013,
   "apkVersionName": "2.1.3",
-  "publishedAt": "2026-12-03T17:45:58.886+08:00",
+  "publishedAt": "2026-12-15T14:40:22.261+08:00",
   "notes": "2.1.3：首页今日任务第一格闯关化（全册通关后可设 10/15/20/30 题目标）；主按钮「继续」直达下一关；伙伴新藏品庆祝特效与音效；智能推荐重做（1-3 条，接复习/薄弱点/错题/关卡/久未练习）；形象保持旧分层星芽（layered）",
   "packages": {
     "content": {
-      "url": "content/content-pack-2026120116.zip",
-      "sha256": "52a9e6a38d95a26d1b3cbc3dd76d602cec98b065c2c9694db6ab9a7814ce929e",
-      "size": 3266747
+      "url": "content/content-pack-2026121501.zip",
+      "sha256": "1d610f147c10e3d1f346cc721b1c09c82464a491ab2e47d63b0aa1c5ac0e1775",
+      "size": 598800
     },
     "apk": {
       "url": "apk/spacetime-2.1.3-2013.apk",

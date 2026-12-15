@@ -13,8 +13,8 @@
 | 字段 | 当前值 |
 |---|---|
 | versionName / versionCode | 2.1.3 / 2013 |
-| contentVersion | 2026120116 |
-| 内容包 | `content/content-pack-2026120116.zip`，93 个条目，3,266,747 B（zip），sha256 `52a9e6a3…929e` |
+| contentVersion | 2026121501 |
+| 内容包 | `content/content-pack-2026121501.zip`，8 个条目，598,800 B（zip），sha256 `1d610f14…1775` |
 | APK | `apk/spacetime-2.1.3-2013.apk`，14,126,119 B，sha256 `1f72487b…b009` |
 
 版本口径以 `reports/dev/20261215_版本规则说明.md` 为准；发布步骤见 `reports/dev/20261215_发布操作手册.md`。
@@ -193,14 +193,14 @@ npm run publish:content -- \
 - `version.json` 最多 **2 MB**；
 - 上传目录里的 zip 总数最多 **3 个**，超出会被平台预检拒绝（`SOURCE_ARTIFACT_PRECHECK_FAILED`）。
 
-当前内容包 93 个条目、解压约 10.26 MB，离上限很远。旧内容包请移到 `.local/content-archive/`，保持 `updates/content/` 只有一个当前包。
+本次增量包 8 个条目、解压约 2.06 MB；2.1.3 全量基准包为 93 个条目、解压约 10.26 MB，均离上限很远。旧内容包请移到 `.local/content-archive/`，保持 `updates/content/` 只有一个当前包。
 
 ## 7. version.json 字段
 
 | 字段 | 说明 |
 | --- | --- |
 | `schemaVersion` | 清单结构版本，当前固定 `1` |
-| `contentVersion` | 内容版本号，递增整数；由发布脚本 `+1`，不要手改 |
+| `contentVersion` | 内容版本号，`YYYYMMDDNN`；由发布脚本按当天日期顺延，不要手改 |
 | `apkVersion` | Android `versionCode`，必须与 APK 真实值一致；大于本机才提示 |
 | `apkVersionName` | 展示用版本名，如 `2.1.3` |
 | `publishedAt` | 发布时间（展示/排查用） |

@@ -6,7 +6,7 @@
  *   1. 重建题库分片（调用 scripts/build-quiz-assets.mjs，可用 --no-build 跳过）
  *   2. 对比 src/static 中可热更新的内容与上一次发布基线（.local/content-baseline/）
  *   3. 把变更文件按站点 static/ 结构打成内容包 zip
- *   4. 计算 zip / APK 的 sha256 与大小，写回 updates/version.json（contentVersion +1）
+ *   4. 计算 zip / APK 的 sha256 与大小，写回 updates/version.json（contentVersion 按当天日期顺延）
  *   5. 更新基线快照，供下次对比
  *
  * 配图热更：
@@ -131,6 +131,20 @@ function formatSize(bytes) {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
   return `${(bytes / 1024 / 1024).toFixed(2)} MB`
+}
+
+/**
+ * contentVersion 采用「当天日期 + 两位序号」：
+ * 2026-12-15 的第一次发布为 2026121501，同一天再发为 2026121502。
+ * 若旧值已经大于等于当天日期段（例如系统时间回拨），仍保证严格 +1。
+ */
+function nextContentVersion(oldVersion) {
+  const now = new Date()
+  const dateCode = Number(
+    `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
+  )
+  const todayBase = dateCode * 100
+  return Math.max(oldVersion + 1, todayBase + 1)
 }
 
 function readJson(file, label) {
@@ -357,7 +371,7 @@ function main() {
   // 覆盖清单与上次已发布的不一致（新增、删除或 APK 换代清空）时也要发新包
   const snapshotChanged = assetOverrides.join('\n') !== prevPublishedOverrides.join('\n')
   const publishContent = full || changed.length > 0 || assetsChanged || snapshotChanged
-  const nextVersion = publishContent ? oldVersion + 1 : oldVersion
+  const nextVersion = publishContent ? nextContentVersion(oldVersion) : oldVersion
 
   if (!publishContent && !opts.apk) {
     console.log('[publish] 没有检测到内容变更，未生成内容包。')

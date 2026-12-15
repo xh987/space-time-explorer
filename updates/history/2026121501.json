@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2026121501,
+  "publishedAt": "2026-12-15T14:40:22.261+08:00",
+  "versionName": "2.1.3",
+  "versionCode": 2013,
+  "content": {
+    "url": "content/content-pack-2026121501.zip",
+    "sha256": "1d610f147c10e3d1f346cc721b1c09c82464a491ab2e47d63b0aa1c5ac0e1775",
+    "size": 598800,
+    "entries": 8,
+    "uncompressed": 2160276
+  },
+  "apk": null,
+  "files": [
+    {
+      "path": "quiz/geography-grade7-upper.4bb245022b.json",
+      "sha256": "4bb245022b774db083288658cd24436213dc80bb16a5bb6ba3e6dafb931172df"
+    },
+    {
+      "path": "quiz/manifest.json",
+      "sha256": "b3c4cb924c6fa0d9294bef94618b53fed4b2d202f60f6960cc2cae8c87148941"
+    },
+    {
+      "path": "quiz/morality-grade8-lower.b8dadca28e.json",
+      "sha256": "b8dadca28e7af064b152c91716113112f0612555cd33a3407356b807c9c49dda"
+    },
+    {
+      "path": "quiz/morality-grade8-upper.8e365e8a2d.json",
+      "sha256": "8e365e8a2dbe3ef81f8c4ed21f34e1575c95de40262727edc4717972e043f8a6"
+    },
+    {
+      "path": "quiz/morality-grade9-upper.ff1d2df727.json",
+      "sha256": "ff1d2df727eb5409f489ffcc1fdb1cf28ed769a983ffdf69be54cb6fbc7abadd"
+    },
+    {
+      "path": "search/kp-index.json",
+      "sha256": "203481a61c37ead44b7b0b9752526896413ebf9e7dae95dc04d2b63d0739ee44"
+    }
+  ]
+}

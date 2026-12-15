@@ -12,7 +12,7 @@
  *   - versionName 使用 MAJOR.MINOR.PATCH；
  *   - versionCode 是单调递增的发布序号，不从 versionName 推导；
  *     当前基线 2.1.3 = 2013，下一版至少 2014；
- *   - contentVersion 是递增整数，由 publish-content 自动 +1，不手工编辑。
+ *   - contentVersion 采用「当天日期 + 两位序号」，由 publish-content 自动顺延，不手工编辑。
  *
  * 用法：
  *   node scripts/check-version.mjs
@@ -32,7 +32,7 @@ const VERSION_FILE = join(ROOT, 'updates', 'version.json')
 // 2.1.3 的实际 versionCode；任何新版本都必须严格大于它
 const BASE_VERSION_NAME = '2.1.3'
 const BASE_VERSION_CODE = 2013
-const BASE_CONTENT_VERSION = 2026120116
+const BASE_CONTENT_VERSION = 2026121501
 
 const args = new Set(process.argv.slice(2))
 if (args.has('--help') || args.has('-h')) {
@@ -44,7 +44,7 @@ updates/version.json 的版本口径。任何不一致都会以非 0 退出。
 当前规则：
   versionName    MAJOR.MINOR.PATCH
   versionCode    单调发布序号，2.1.3 = ${BASE_VERSION_CODE}，下一版 >= ${BASE_VERSION_CODE + 1}
-  contentVersion 递增整数，当前基线 ${BASE_CONTENT_VERSION}，由发布脚本 +1`)
+  contentVersion 当天日期+两位序号，当前基线 ${BASE_CONTENT_VERSION}，由发布脚本顺延`)
   process.exit(0)
 }
 
