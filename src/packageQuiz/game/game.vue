@@ -20,12 +20,27 @@
             <text class="story-label">📖 剧情引子</text>
           </view>
           <text class="story-chapter">{{ chapter }}</text>
-          <view v-if="storyFigure.src" class="story-figure">
-            <image class="story-figure-img" :src="storyFigure.src" mode="aspectFit" @tap="previewStoryFigure" />
-            <text v-if="storyFigure.caption" class="story-figure-cap">{{ storyFigure.caption }}</text>
-            <text v-if="storyFigure.credit" class="story-figure-credit">{{ storyFigure.credit }}</text>
+          <view v-if="storyImages.length" class="story-figures">
+            <view v-for="(figure, index) in storyImages" :key="figure.src" class="story-figure">
+              <!-- #ifdef H5 -->
+              <img
+                class="story-figure-img"
+                :src="figure.src"
+                :alt="figure.caption || '剧情配图'"
+                loading="lazy"
+                decoding="async"
+                @click="previewStoryImage(index)"
+              />
+              <!-- #endif -->
+              <!-- #ifndef H5 -->
+              <image class="story-figure-img" :src="figure.src" mode="aspectFit" lazy-load @tap="previewStoryImage(index)" />
+              <!-- #endif -->
+              <text v-if="figure.caption" class="story-figure-cap">{{ figure.caption }}</text>
+              <text v-if="figure.credit" class="story-figure-credit">{{ figure.credit }}</text>
+            </view>
           </view>
           <text class="story-text">{{ storyOpenText }}</text>
+          <StoryNarration v-if="storyNarration.open" :src="storyNarration.open" />
           <view v-if="storyClues.length" class="story-clues">
             <text class="story-clues-title">线索</text>
             <view v-for="(clue, index) in storyClues" :key="index" class="story-clue">
@@ -406,6 +421,8 @@ import { pickWeakPracticeQuestions } from '../../utils/weakPoints'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildScopedPools, getChapterVolume } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
+import { normalizeStoryMedia } from '../../utils/storyMedia'
+import StoryNarration from '../../components/StoryNarration.vue'
 import { getImageUrl, getBundledImageUrl } from '../../utils/questionConfig'
 import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
 import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_THRESHOLD, WRONG_RETRY_LIMIT } from '../../utils/constants'
@@ -559,14 +576,26 @@ const armBossTip = () => {
 }
 const storyOpenText = ref('')
 const storyClues = ref([])
-const storyFigure = ref({ src: '', caption: '', credit: '' })
+const storyImages = ref([])
+const storyNarration = ref({ open: '', close: '' })
 const dismissStoryOpen = () => {
   showStoryOpen.value = false
 }
-const previewStoryFigure = () => {
-  const src = storyFigure.value.src
-  if (!src) return
-  uni.previewImage({ urls: [src], current: src })
+const previewStoryImage = (index) => {
+  const urls = storyImages.value.map((item) => item.src).filter(Boolean)
+  if (!urls.length) return
+  uni.previewImage({ urls, current: urls[index] || urls[0] })
+}
+// H5 原生 <img> 不会像 uni <image> 那样自动补 router.base：按 baseURI 解析，兼容子目录部署
+function resolveStoryImageSrc(src) {
+  // #ifdef H5
+  try {
+    if (typeof document !== 'undefined' && document.baseURI && /^\/static\//.test(src)) {
+      return new URL(src.slice(1), document.baseURI).href
+    }
+  } catch (e) {}
+  // #endif
+  return src
 }
 
 // ===== 学习伙伴：进度行挂件 / 顶部台词 / 反馈区台词 =====
@@ -2567,18 +2596,17 @@ onMounted(async () => {
       await loadStoryBook(subject.value, volume.value)
       const intro = getStoryIntro(subject.value, volume.value, chapter.value)
       storyClues.value = []
-      storyFigure.value = { src: '', caption: '', credit: '' }
+      storyImages.value = []
+      storyNarration.value = { open: '', close: '' }
       if (intro) {
         storyOpenText.value = intro.open
         storyClues.value = Array.isArray(intro.clues) ? intro.clues : []
-        const figure = intro.figure
-        if (figure && figure.src) {
-          storyFigure.value = {
-            src: getImageUrl(figure.src),
-            caption: figure.caption || '',
-            credit: figure.credit || ''
-          }
-        }
+        const media = normalizeStoryMedia(intro)
+        storyImages.value = media.images.map((figure) => ({
+          ...figure,
+          src: resolveStoryImageSrc(getImageUrl(figure.src))
+        }))
+        storyNarration.value = media.narration
         showStoryOpen.value = true
       }
     }
@@ -3281,6 +3309,9 @@ onUnload(() => {
 .story-head { display: flex; align-items: center; justify-content: space-between; gap: $sp-12; }
 .story-label { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; }
 .story-chapter { font-size: $fs-14; color: $c-gray-500; }
+.story-figures {
+  display: flex; flex-direction: column; gap: $sp-8;
+}
 .story-figure {
   display: flex; flex-direction: column; gap: $sp-4;
   border-radius: $r-12; overflow: hidden;
@@ -3288,6 +3319,7 @@ onUnload(() => {
 }
 .story-figure-img {
   display: block; width: 100%; height: 168px;
+  object-fit: contain; object-position: center;
 }
 .story-figure-cap {
   padding: 0 $sp-8;
