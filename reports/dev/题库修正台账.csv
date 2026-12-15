@@ -190,7 +190,7 @@ ls-8b-63-1-q021,history,history-grade8-lower,63,choice,yes,,,存在，待人工�
 ls-8b-63-904,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
 ls-8b-63-909,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
 ls-8b-63-tl02,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
-ls-8b-65-1-q003,history,history-grade8-lower,65,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
+ls-8b-65-1-q003,history,history-grade8-lower,65,choice,no,,,已删除,已删除（用户决定）,reports/dev/20261201_历史化学全量复核.md,2026-12-15 用户决定删除：设问口径二义（C 公私合营 / D 和平赎买）
 ls-8b-65-904,history,history-grade8-lower,65,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
 ls-8b-65-tl01,history,history-grade8-lower,65,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
 ls-8b-66-1-q024,history,history-grade8-lower,66,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
@@ -259,7 +259,7 @@ md-8b-38-009,morality,morality-grade8-lower,38,choice,yes,,,存在，待人工�
 md-8b-38-010,morality,morality-grade8-lower,38,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
 md-8b-39-006,morality,morality-grade8-lower,39,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
 md-8b-39-014,morality,morality-grade8-lower,39,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
-md-8b-39-901,morality,morality-grade8-lower,39,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
+md-8b-39-901,morality,morality-grade8-lower,39,choice,no,,,已删除,已删除（用户决定）,reports/dev/20261201_地理生物道法全量复核.md,2026-12-15 用户决定删除：选项 C 为残句，改写后与 A 双正确
 md-8b-42-008,morality,morality-grade8-lower,42,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
 md-8b-43-005,morality,morality-grade8-lower,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
 md-8b-43-006,morality,morality-grade8-lower,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,

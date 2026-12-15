@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "contentVersion": 2026121502,
-  "publishedAt": "2026-12-15T17:03:39.339+08:00",
+  "publishedAt": "2026-12-15T18:21:41.602+08:00",
   "versionName": "2.1.4",
   "versionCode": 2014,
   "content": {
     "url": "content/content-pack-2026121502.zip",
-    "sha256": "685542eac277407b1520c548df0edc9007ab28e6c97a1c79629c0b134b9cad4f",
-    "size": 687257,
-    "entries": 10,
-    "uncompressed": 2499746
+    "sha256": "25b35f3753e3636c4c6ca3f5285473d3b629a3b892d4565b09b2a503f997ee31",
+    "size": 844321,
+    "entries": 13,
+    "uncompressed": 3200773
   },
   "apk": null,
   "files": [
@@ -30,12 +30,24 @@
       "sha256": "2a81054ee10326b8999f91904ffa83e0b16de0a94aac6b2c58da5e4a416dbd28"
     },
     {
-      "path": "quiz/manifest.json",
-      "sha256": "4d5aa702a5a4e1cfe33117da46f4ca526e720cf5f82333c6da0129ad9ef21069"
+      "path": "quiz/history-grade8-lower.1d113121b9.index.json",
+      "sha256": "1d113121b91421dc563c08f912f1c52d41b27cce405b13eb5f8ae14c231c0099"
     },
     {
-      "path": "quiz/morality-grade8-lower.6697bf2bab.json",
-      "sha256": "6697bf2babfbee73a15dbbcb3e64d521a374b3228ff5770bdf4bbaf0de2af8c8"
+      "path": "quiz/history-grade8-lower.513958a6d3.json",
+      "sha256": "513958a6d35204b5c78d5a5b173835da378adf2c9ddd6e75b6e9e83fe609e57f"
+    },
+    {
+      "path": "quiz/manifest.json",
+      "sha256": "333b16bf718797bc3640113251118b8fa8551aae36ebcdfe1c261011e8426626"
+    },
+    {
+      "path": "quiz/morality-grade8-lower.23f4e0e089.json",
+      "sha256": "23f4e0e089fbef02d08485ef80ebfb49a19594d774b1dcd7ef14c656355beae1"
+    },
+    {
+      "path": "quiz/morality-grade8-lower.e33076f3c6.index.json",
+      "sha256": "e33076f3c678a013b6d14c0ca36604e47fdbc8a4146273e788e90073f7207451"
     },
     {
       "path": "quiz/morality-grade8-upper.115a8565c4.json",
@@ -43,7 +55,7 @@
     },
     {
       "path": "search/kp-index.json",
-      "sha256": "20e5c13064138ebf0e92d8ce6c395b4dfab38d6f7df37fe167dd869c6b539ea3"
+      "sha256": "6bb4f567f8d5ec930f016ea9b9e8ada4b54d1fc941c996ee912491aa90087fd5"
     }
   ]
 }
