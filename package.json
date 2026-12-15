@@ -4,6 +4,7 @@
   "scripts": {
     "dev:h5": "node scripts/build-quiz-assets.mjs && DEV_PORT=5273 uni",
     "check-quiz": "node scripts/check-quiz.mjs",
+    "check-version": "node scripts/check-version.mjs",
     "build:h5": "node scripts/check-quiz.mjs && node scripts/build-quiz-assets.mjs && uni build && node scripts/attach-pwa.mjs",
     "quiz:assets": "node scripts/build-quiz-assets.mjs",
     "dev:mp-weixin": "uni -p mp-weixin",
