@@ -219,4 +219,5 @@ npm run publish:content -- \
 - App 不做签名校验绕过，安装确认始终交给 Android 系统安装器。
 - 更新源必须 HTTPS；内容包与 APK 都会被原生层按 sha256 校验，校验失败直接丢弃。
 - 内容包解压到应用私有目录 `filesDir/content/v<contentVersion>/`，只保留当前版本。
-- `publish:prep` / `publish:verify` 目前仍依赖仓库外的 `deploy-kit` 实现，干净克隆会报「未找到自检实现」；在补齐之前，按发布手册里的手工校验命令验收。
+- 发布前自检与线上验收已在仓库内实现：`npm run preflight`、`node deploy-kit/verify-online.mjs`；内容包结构门禁可用 `npm run check-pack -- <zip>`。
+- 正式发布后，`scripts/publish-content.mjs` 会写 `updates/history/<contentVersion>.json`（条目、hash、包体），该文件应随仓库保留，用于审计与回滚。

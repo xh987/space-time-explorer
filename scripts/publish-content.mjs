@@ -45,6 +45,7 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { checkContentPack, formatReport, LIMITS } from './check-content-pack.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const STATIC_DIR = join(ROOT, 'src', 'static')
@@ -57,6 +58,7 @@ const CONTENT_DIR = join(UPDATES_DIR, 'content')
 const BASELINE_DIR = join(ROOT, '.local', 'content-baseline')
 const BASELINE_FILES_DIR = join(BASELINE_DIR, 'files')
 const BASELINE_META = join(BASELINE_DIR, 'meta.json')
+const RELEASE_HISTORY_DIR = join(UPDATES_DIR, 'history')
 const IMAGE_STATE_DIR = join(ROOT, '.local', 'image-overrides')
 const IMAGE_STATE_FILE = join(IMAGE_STATE_DIR, 'state.json')
 
@@ -458,6 +460,24 @@ function main() {
     console.warn('[publish] 警告：src/data 题库源有变更，但 static/quiz 分片没变，可能跳过了分片重建（去掉 --no-build 或先运行 npm run quiz:assets）。')
   }
 
+  // 发布前门禁：先按文本大小估算，真正 zip 生成后还会再检查一次
+  let estimatedBytes = 0
+  for (const rel of packFiles) {
+    if (rel === OVERRIDE_REL) estimatedBytes += Buffer.byteLength(imageOverrideText)
+    else if (rel === AUDIO_OVERRIDE_REL) estimatedBytes += Buffer.byteLength(audioOverrideText)
+    else if (rel === 'quiz/manifest.json' && partialManifestText) estimatedBytes += Buffer.byteLength(partialManifestText)
+    else if (existsSync(join(STATIC_DIR, rel))) estimatedBytes += statSync(join(STATIC_DIR, rel)).size
+  }
+  if (packFiles.length > LIMITS.maxEntries) {
+    fail(`预计 zip 条目 ${packFiles.length} 超过上限 ${LIMITS.maxEntries}`)
+  }
+  if (estimatedBytes > LIMITS.maxUncompressed) {
+    fail(`预计解压总量 ${formatSize(estimatedBytes)} 超过上限 ${formatSize(LIMITS.maxUncompressed)}`)
+  }
+  if (publishContent) {
+    console.log(`[publish] 预计 ${packFiles.length} 个文件 / ${formatSize(estimatedBytes)}（未压缩）`)
+  }
+
   if (opts.dryRun) {
     if (publishContent) {
       console.log(`[publish] dry-run：未写入任何文件；正式发布将生成 content/content-pack-${nextVersion}.zip，contentVersion ${oldVersion} → ${nextVersion}`)
@@ -472,6 +492,7 @@ function main() {
   let zipName = ''
   let zipSha = ''
   let zipSize = 0
+  let packGate = null
   if (publishContent) {
     mkdirSync(CONTENT_DIR, { recursive: true })
     zipName = `content-pack-${nextVersion}.zip`
@@ -495,6 +516,18 @@ function main() {
     }
     zipSha = sha256File(zipPath)
     zipSize = statSync(zipPath).size
+
+    const zipCount = readdirSync(CONTENT_DIR).filter((name) => name.endsWith('.zip')).length
+    if (zipCount > 3) {
+      rmSync(zipPath, { force: true })
+      fail(`updates/content/ 下已有 ${zipCount} 个 zip，平台预检最多 3 个；请先把旧包移到 .local/content-archive/`)
+    }
+    packGate = checkContentPack({ zipPath })
+    if (!packGate.ok) {
+      rmSync(zipPath, { force: true })
+      fail(`内容包门禁失败：\n${formatReport(packGate)}`)
+    }
+    console.log(`[publish] 内容包门禁通过：${packGate.stats.entries} 条目 / ${formatSize(packGate.stats.uncompressed)}（解压）`)
   }
 
   // 2) APK（可选）
@@ -536,6 +569,39 @@ function main() {
   if (opts.notes != null) nextData.notes = opts.notes
   if (apkUpdated) nextData.packages.apk = apkPackage
   writeFileSync(VERSION_FILE, JSON.stringify(nextData, null, 2) + '\n')
+
+  // 3.1) 发布记录：条目、hash、包体，供审计/回滚（不入内容包）
+  if (publishContent) {
+    mkdirSync(RELEASE_HISTORY_DIR, { recursive: true })
+    const history = {
+      schemaVersion: 1,
+      contentVersion: nextVersion,
+      publishedAt: nextData.publishedAt,
+      versionName: versionData.apkVersionName || null,
+      versionCode: versionData.apkVersion != null ? versionData.apkVersion : null,
+      content: {
+        url: `content/${zipName}`,
+        sha256: zipSha,
+        size: zipSize,
+        entries: packGate ? packGate.stats.entries : null,
+        uncompressed: packGate ? packGate.stats.uncompressed : null
+      },
+      apk: apkUpdated ? apkPackage : null,
+      files: packFiles.map((rel) => {
+        let hash = null
+        if (rel === OVERRIDE_REL) hash = sha256(Buffer.from(imageOverrideText))
+        else if (rel === AUDIO_OVERRIDE_REL) hash = sha256(Buffer.from(audioOverrideText))
+        else if (rel === 'quiz/manifest.json' && partialManifestText) hash = sha256(Buffer.from(partialManifestText))
+        else if (existsSync(join(STATIC_DIR, rel))) hash = sha256File(join(STATIC_DIR, rel))
+        return { path: rel, sha256: hash }
+      })
+    }
+    writeFileSync(
+      join(RELEASE_HISTORY_DIR, `${nextVersion}.json`),
+      JSON.stringify(history, null, 2) + '\n'
+    )
+    console.log(`[publish] 发布记录：updates/history/${nextVersion}.json`)
+  }
 
   // 4) 更新基线快照（只在内容包发布时推进）
   if (publishContent) {
