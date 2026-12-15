@@ -765,10 +765,21 @@ export function exportAllData() {
   return exportData
 }
 
+/** UTF-8 字符串转 base64（Capacitor Filesystem 写文本用） */
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str)
+  let binary = ''
+  const chunk = 0x8000
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk))
+  }
+  return btoa(binary)
+}
+
 /**
- * 导出数据为文件（APP端保存到本地）
+ * 导出数据为文件（APP端保存到本地；Capacitor 壳写原生文件并调起分享）
  */
-export function exportToFile() {
+export async function exportToFile() {
   const data = exportAllData()
   const jsonStr = JSON.stringify(data, null, 2)
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
@@ -787,6 +798,32 @@ export function exportToFile() {
   // #endif
 
   // #ifdef H5
+  // Capacitor 套壳：WebView 不处理 a.download，改为写原生文件并调起系统分享
+  const { isNativeShell } = await import('./nativeShell.js')
+  if (isNativeShell()) {
+    try {
+      const { Filesystem, Directory } = await import('@capacitor/filesystem')
+      const written = await Filesystem.writeFile({
+        path: fileName,
+        data: toBase64Utf8(jsonStr),
+        directory: Directory.External,
+        recursive: true
+      })
+      // 用户取消分享不算导出失败：文件已经落在应用外部目录
+      try {
+        const { Share } = await import('@capacitor/share')
+        await Share.share({
+          title: '时空印记备份',
+          text: '时空印记备份文件',
+          url: written.uri,
+          dialogTitle: '导出备份'
+        })
+      } catch (e) { /* 无分享目标或用户取消 */ }
+      return { success: true, fileName, filePath: written.uri, size: jsonStr.length }
+    } catch (e) {
+      return { success: false, error: e.message || '导出失败' }
+    }
+  }
   // H5端下载文件
   const blob = new Blob([jsonStr], { type: 'application/json' })
   const url = URL.createObjectURL(blob)

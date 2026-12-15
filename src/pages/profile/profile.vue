@@ -154,12 +154,6 @@
         <text v-if="reportDays > 0" class="menu-badge atlas-badge">本周 {{ reportDays }} 天</text>
         <text class="menu-arrow">›</text>
       </view>
-      <view class="menu-item" @tap="openOfflineBooks">
-        <text class="menu-icon-text">📥</text>
-        <text class="menu-text">离线题库</text>
-        <text v-if="offlineBooks > 0" class="menu-badge atlas-badge">已可离线 {{ offlineBooks }} 册</text>
-        <text class="menu-arrow">›</text>
-      </view>
       <view class="menu-item" @tap="openKnowledgeAtlas">
         <view class="app-icon icon-atlas menu-icon-text"></view>
         <text class="menu-text">知识图鉴</text>
@@ -226,7 +220,7 @@
     <!-- 账号同步（登录后跨设备同步答题数据）：主列表层 -->
     <!-- #ifdef H5 || MP-WEIXIN -->
     <view class="settings-card">
-      <text class="card-title">☁️ 账号同步</text>
+      <text class="card-title">{{ standalone ? '💾 本机数据' : '☁️ 账号同步' }}</text>
 
       <!-- 本机学习日期晚于今天：给出可见提示与修正入口 -->
       <view v-if="futureStudyDate" class="date-warning">
@@ -246,10 +240,13 @@
         <text class="backup-line">最近备份 {{ backupTimeText }} · {{ backupInfo.layers }} 层 · {{ backupInfo.bytes }} 字节</text>
         <text class="backup-note">{{ backupNote }}</text>
         <view v-if="backupInfo.restorable" class="date-warning-btn" :class="{ disabled: restoring }" @tap="onRestoreBackup">
-          <text class="date-warning-btn-text">{{ restoring ? '恢复中…' : '从备份恢复' }}</text>
+          <text class="date-warning-btn-text">{{ restoring ? '恢复中…' : '从本机回退点恢复' }}</text>
         </view>
+        <text v-if="backupInfo.restorable" class="backup-scope-hint">这里恢复的是本机自动备份/回退点，不是导出的存档文件；换机迁移请用下方「导入备份」选择 .json 文件。</text>
       </view>
 
+      <!-- 云端模式的登录/账号状态；单机模式整体收起，只保留上方本机备份 -->
+      <template v-if="!standalone">
       <!-- 未登录：账号密码登录（账号由管理员发放，无注册入口） -->
       <view v-if="!syncState.loggedIn" class="cloud-form">
         <text class="cloud-hint">登录后答题记录、闯关进度会加密同步到云端，换设备登录同一账号即可恢复。不登录也能正常单机使用。本机首次登录某账号时以云端数据为准，原有本机数据会保留一份备份。</text>
@@ -298,6 +295,7 @@
       </view>
 
       <text v-if="syncState.lastError" class="cloud-error">{{ syncState.lastError }}</text>
+      </template>
     </view>
     <!-- #endif -->
 
@@ -363,6 +361,15 @@
         <text class="collapse-arrow" :class="{ open: showAdvanced }">›</text>
       </view>
       <view v-if="showAdvanced" class="advanced-body">
+    <!-- 应用更新：内容包与 APK 都从同一份 version.json 检查 -->
+    <view class="menu-section">
+      <text class="section-title">🔄 应用更新</text>
+      <view class="menu-item" @tap="checkAppUpdate">
+        <text class="menu-icon-text">📲</text>
+        <text class="menu-text">检查更新</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
     <!-- 数据管理 -->
     <view class="menu-section">
       <text class="section-title">💾 数据管理</text>
@@ -381,7 +388,7 @@
         <text class="menu-text">数据统计</text>
         <text class="menu-arrow">›</text>
       </view>
-      <view class="menu-item" @tap="toggleReportSwitch">
+      <view class="menu-item" v-if="!standalone" @tap="toggleReportSwitch">
         <text class="menu-icon-text">📡</text>
         <text class="menu-text">学习数据上报 · {{ reportEnabled ? '已开启' : '已关闭' }}</text>
         <text class="menu-arrow">›</text>
@@ -400,8 +407,20 @@
         <text class="about-value">{{ quizVersion || '待同步' }}</text>
       </view>
       <view class="about-row">
+        <text class="about-label">内容包</text>
+        <text class="about-value">{{ contentPackVersion || '包内资源' }}</text>
+      </view>
+      <view class="about-row">
         <text class="about-label">内容</text>
         <text class="about-value">知识卡 {{ ATLAS_TOTAL }} 张 · {{ getCardPackGroups().length }} 册</text>
+      </view>
+      <view class="about-row about-row-col">
+        <text class="about-label">答题音乐</text>
+        <text class="about-value">李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0</text>
+      </view>
+      <view class="about-row about-row-col">
+        <text class="about-label">平时音乐</text>
+        <text class="about-value">Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名</text>
       </view>
     </view>
       </view>
@@ -415,6 +434,12 @@
           <text class="close-btn" @tap="showImportPanel = false">✕</text>
         </view>
         <view class="import-content">
+          <!-- 优先选文件：WebView 原生 input[type=file]，不依赖额外 Capacitor 插件 -->
+          <view class="import-file-row" @tap="pickBackupFile">
+            <text class="import-file-btn">📂 选择存档文件（.json）</text>
+            <text v-if="importFileName" class="import-file-name">{{ importFileName }}</text>
+          </view>
+          <text class="import-or">或直接粘贴备份 JSON：</text>
           <textarea class="import-textarea" v-model="importText" placeholder="请粘贴备份JSON数据" />
           <view class="import-btns">
             <view class="import-btn merge" @tap="doImport(true)">
@@ -425,53 +450,6 @@
             </view>
           </view>
         </view>
-      </view>
-    </view>
-
-    <!-- 数据统计弹窗 -->
-    <view v-if="showStatsPanel" class="popup-mask" @tap="showStatsPanel = false">
-      <view class="popup-bottom" @tap.stop>
-        <view class="popup-header">
-          <text class="popup-title">数据统计</text>
-          <text class="close-btn" @tap="showStatsPanel = false">✕</text>
-        </view>
-        <scroll-view scroll-y class="stats-scroll">
-          <view class="stats-grid">
-            <view class="stat-card">
-              <text class="stat-num">{{ answerTotals.answered }}</text>
-              <text class="stat-label">总答题数</text>
-            </view>
-            <view class="stat-card">
-              <text class="stat-num">{{ store.completedChapters.length }}</text>
-              <text class="stat-label">已完成章节</text>
-            </view>
-            <view class="stat-card">
-              <text class="stat-num">{{ Object.keys(store.levelProgress).length }}</text>
-              <text class="stat-label">已闯关数</text>
-            </view>
-            <view class="stat-card">
-              <text class="stat-num">{{ store.achievements.length }}</text>
-              <text class="stat-label">获得成就</text>
-            </view>
-            <view class="stat-card">
-              <text class="stat-num">{{ store.wrongQuestions.length }}</text>
-              <text class="stat-label">待攻克错题</text>
-            </view>
-            <view class="stat-card">
-              <text class="stat-num">{{ store.user.coins }}</text>
-              <text class="stat-label">金币总数</text>
-            </view>
-          </view>
-          <view class="stats-detail">
-            <text class="detail-title">📈 答题趋势（最近7天）</text>
-            <view class="trend-bars">
-              <view v-for="(day, i) in last7Days" :key="i" class="trend-bar">
-                <view class="trend-fill" :style="{ height: day.percent + '%' }"></view>
-                <text class="trend-label">{{ day.label }}</text>
-              </view>
-            </view>
-          </view>
-        </scroll-view>
       </view>
     </view>
 
@@ -878,7 +856,6 @@ import { collectionProgress as buildCollectionProgress } from '../../utils/colle
 import { lockPageScroll, unlockPageScroll, resetPageScroll } from '../../utils/scrollLock'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { countAllNotes } from '../../utils/cardNotes'
-import { getUnifiedAnswerTotals } from '../../utils/metrics'
 import { questionBelongsToCard } from '../../utils/cardContent'
 import { getWrongCause, buildCauseContext, getCauseDistribution, CAUSE_META } from '../../utils/wrongCause'
 import { applyReportSwitch } from '../../utils/uploadQueue'
@@ -888,8 +865,15 @@ import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildChapterTag, parseLevelId } from '../../utils/levelUtils'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
-import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate, getBackupInfo, restoreFromBackup, hasDamagedStorage } from '../../utils/cloudSync'
+import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate } from '../../utils/cloudSync'
 // #endif
+import { isStandaloneMode } from '../../utils/standalone'
+import { checkForUpdates } from '../../utils/appUpdate/updater'
+import { isUpdaterSupported } from '../../utils/appUpdate/native'
+import { getActiveContentVersion } from '../../utils/appUpdate/contentStore'
+import { getLocalBackupInfo, restoreLocalBackup, hasLocalDamagedStorage, ensureLocalBackup } from '../../utils/localBackup'
+
+const standalone = isStandaloneMode()
 
 const store = useGameStore()
 const settingsStore = useSettingsStore()
@@ -1009,13 +993,14 @@ onShow(() => {
     lockPageScroll()
   }
   refreshVolumeTitle()
-  // 云同步可能改写设置层，进页时以 store 为准重新对齐音量；静态页走舒缓 BGM
+  // 云同步可能改写设置层，进页时以 store 为准重新对齐音量；静态页走 lofi
   applyAudioSettings()
-  setBgmScene('calm')
+  setBgmScene('lofi')
   reportEnabled.value = isReportEnabled()
   // 回到前台可能已跨周：先归一当前周账本，入口摘要与周常页同源
   store.refreshWeekly()
-  // 备份概况与损坏检测每次进入都重算：备份可能由登录覆盖写入
+  // 备份概况与损坏检测每次进入都重算：单机模式顺带补齐当天的本机快照
+  ensureLocalBackup()
   refreshBackupState()
   // 进入个人页即按本地日结算：跨天衰减与每日次数重置，入口卡显示的是当天状态
   captureSettle(userStore.settleCompanion(store.getTodayStr(), store.achievements.includes('combo_master')))
@@ -1104,26 +1089,9 @@ const openParentReport = () => {
   uni.navigateTo({ url: '/packageQuiz/parent-report/parent-report' })
 }
 
-const openOfflineBooks = () => {
-  uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
-}
-
 const openWrongBook = () => {
   uni.navigateTo({ url: '/packageQuiz/wrong-book/wrong-book' })
 }
-
-// 已可离线册数：直接数 SW 缓存里的分册文件（不含 .index），与离线页同口径
-const offlineBooks = ref(0)
-onMounted(async () => {
-  try {
-    const keys = (await caches.keys()).filter((k) => k.indexOf('shikong-yinji-') === 0)
-    if (!keys.length) return
-    const cache = await caches.open(keys[0])
-    offlineBooks.value = (await cache.keys()).filter((r) => r.url.indexOf('/static/quiz/') !== -1 && r.url.indexOf('.index.') === -1).length
-  } catch (e) {
-    /* 无 Cache Storage 时保持 0 */
-  }
-})
 
 // 周报口径的学习天数：与周常 activeDays 同源，有作答即算（空卷不算）
 const reportDays = computed(() => getWeekStudyDays(store))
@@ -1359,6 +1327,22 @@ try {
   /* 首次启动还没落清单时显示待同步 */
 }
 
+// 已安装内容包版本：启动时由 main.js 读取本地标记，检查更新后刷新显示
+const contentPackVersion = ref(getActiveContentVersion())
+
+// 设置页手动检查：内容包与 APK 的结果提示由 updater 统一处理
+const checkAppUpdate = async () => {
+  if (!isUpdaterSupported()) {
+    uni.showToast({ title: '仅 Android 客户端支持应用内更新', icon: 'none' })
+    return
+  }
+  try {
+    await checkForUpdates({ manual: true })
+  } finally {
+    contentPackVersion.value = getActiveContentVersion()
+  }
+}
+
 const companionOwnedCount = computed(() => countOwnedCards(userStore.companionCards.owned))
 const companionCardTotal = getCardPool().length
 const characterImage = (image) => `/static/companion/${image}.webp`
@@ -1499,12 +1483,8 @@ const showAdvanced = ref(false)
 // 导入
 const showImportPanel = ref(false)
 const importText = ref('')
+const importFileName = ref('')
 
-// 统计
-const showStatsPanel = ref(false)
-// 总答题数：独立累计字段（不受 answerHistory 500 条上限影响，含小卷）。
-// 取值与首页、成就一致：user 累计与 metrics 汇总取较大值，老档只有 user 时不会变小
-const answerTotals = ref(getUnifiedAnswerTotals(userStore))
 
 // ==================== 账号同步（账号由管理员发放） ====================
 // #ifdef H5 || MP-WEIXIN
@@ -1537,9 +1517,9 @@ const futureStudyDate = computed(() => {
   return typeof d === 'string' && d > realTodayKey.value
 })
 
-// 本机备份概况与恢复
-const backupInfo = ref(getBackupInfo())
-const storageDamaged = ref(hasDamagedStorage())
+// 本机备份概况与恢复（纯本机实现，不依赖账号 / 云端）
+const backupInfo = ref(getLocalBackupInfo())
+const storageDamaged = ref(hasLocalDamagedStorage())
 const restoring = ref(false)
 
 const backupTimeText = computed(() => {
@@ -1551,15 +1531,18 @@ const backupTimeText = computed(() => {
 })
 const backupNote = computed(() => {
   if (backupInfo.value.restorable) {
-    return '备份是首次登录覆盖本机前自动留下的。恢复只还原本机存档，不改账号绑定、不写云端；恢复前会先把当前存档另存一份回退点。'
+    return '本机每天首次启动会自动备份一次。恢复只还原本机存档，不改账号绑定、不写云端；恢复前会先把当前存档另存一份回退点。'
+  }
+  if (backupInfo.value.reason === 'empty') {
+    return '最近备份是空档（没有真实学习进度），已禁止恢复。本机会在有进度时重新生成有效备份；换机迁移请用下方「导入备份」选择存档文件。'
   }
   if (backupInfo.value.reason === 'foreign') return '该备份属于其他账号，跨账号恢复没有意义，已不提供入口。'
   return '该备份无法确认归属账号，登录状态下不提供恢复入口。'
 })
 
 const refreshBackupState = () => {
-  backupInfo.value = getBackupInfo()
-  storageDamaged.value = hasDamagedStorage()
+  backupInfo.value = getLocalBackupInfo()
+  storageDamaged.value = hasLocalDamagedStorage()
 }
 
 const lastSyncText = computed(() => {
@@ -1660,8 +1643,8 @@ const onFixStudyDate = async () => {
 const onRestoreBackup = () => {
   if (restoring.value || !backupInfo.value.restorable) return
   uni.showModal({
-    title: '从备份恢复',
-    content: `将用 ${backupInfo.value.layers} 层备份覆盖本机当前存档。恢复前会先把当前存档另存为回退点；只恢复存档数据，不改账号绑定，也不会写云端。是否继续？`,
+    title: '从本机回退点恢复',
+    content: `将用本机自动备份（${backupInfo.value.layers} 层）覆盖当前存档。\n这是本机回退点，不是导出的存档文件；换机迁移请用「导入备份」选择 .json 文件。\n恢复前会先把当前有效存档另存为回退点，只改本机，不写云端。是否继续？`,
     confirmText: '继续恢复',
     cancelText: '取消',
     success: (res) => {
@@ -1669,7 +1652,7 @@ const onRestoreBackup = () => {
       restoring.value = true
       let r
       try {
-        r = restoreFromBackup()
+        r = restoreLocalBackup()
       } catch (e) {
         console.error('[Profile] 备份恢复异常', e)
         r = { success: false, error: describeCloudError(e) }
@@ -1677,11 +1660,15 @@ const onRestoreBackup = () => {
       restoring.value = false
       refreshBackupState()
       if (!r.success) {
-        uni.showToast({ title: r.error || '恢复失败', icon: 'none' })
+        if (r.reason === 'empty') {
+          uni.showModal({ title: '备份为空，已拒绝恢复', content: r.error, showCancel: false })
+        } else {
+          uni.showToast({ title: r.error || '恢复失败', icon: 'none' })
+        }
         return
       }
       if (!syncState.value.loggedIn) {
-        uni.showToast({ title: '已从备份恢复', icon: 'success' })
+        uni.showToast({ title: '已从本机回退点恢复', icon: 'success' })
         return
       }
       // 云端是否同步由用户决定：默认不动云端
@@ -1736,9 +1723,11 @@ onMounted(() => {
   questionType.value = store.questionType || ''
   useAdaptive.value = store.useAdaptive || false
   // #ifdef H5 || MP-WEIXIN
-  syncState.value = getSyncState()
+  if (!standalone) {
+    syncState.value = getSyncState()
+    unsubscribeSync = onSyncStateChange((s) => { syncState.value = s })
+  }
   refreshBackupState()
-  unsubscribeSync = onSyncStateChange((s) => { syncState.value = s })
   // #endif
   // 伙伴页点未拥有装扮时，回个人页直接打开金币商店
   uni.$on('ste:open-shop', openShop)
@@ -1835,26 +1824,6 @@ const displayCaseItems = computed(() => {
   })
 })
 
-// 最近7天答题统计（日期键走本地时区，不用 toISOString 的 UTC 日期）
-const last7Days = computed(() => {
-  const days = []
-  const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(realTodayKey.value || '')
-  const base = matched
-    ? new Date(Number(matched[1]), Number(matched[2]) - 1, Number(matched[3]))
-    : new Date()
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i)
-    const dateStr = getLocalDateKey(d)
-    const count = store.answerHistory.filter(h => getLocalDateKey(h.timestamp) === dateStr).length
-    days.push({
-      label: `${d.getMonth() + 1}/${d.getDate()}`,
-      count,
-      percent: Math.min(100, count * 10)
-    })
-  }
-  return days
-})
-
 const typeLabel = (type) => typeNames[type] || type
 
 const saveSettings = () => {
@@ -1943,8 +1912,8 @@ const startRetryPaper = () => {
 
 // ==================== 数据管理 ====================
 
-const exportData = () => {
-  const result = dataManager.exportToFile()
+const exportData = async () => {
+  const result = await dataManager.exportToFile()
   if (result.success) {
     uni.showModal({
       title: '备份成功',
@@ -1958,44 +1927,122 @@ const exportData = () => {
 
 const showImportDialog = () => {
   importText.value = ''
+  importFileName.value = ''
   showImportPanel.value = true
+}
+
+// WebView 原生文件选择：不新增 Capacitor 插件，H5 / APK 内均可直接选 .json
+const pickBackupFile = () => {
+  // #ifdef H5
+  try {
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.accept = '.json,application/json,text/plain'
+    // 部分 WebView 要求元素在文档中才能唤起选择器
+    input.style.position = 'fixed'
+    input.style.left = '-9999px'
+    input.style.width = '1px'
+    input.style.height = '1px'
+    document.body.appendChild(input)
+    const cleanup = () => {
+      try { document.body.removeChild(input) } catch (e) { /* 已移除 */ }
+    }
+    input.onchange = () => {
+      const file = input.files && input.files[0]
+      if (!file) {
+        cleanup()
+        return
+      }
+      const reader = new FileReader()
+      reader.onload = () => {
+        importText.value = String(reader.result || '')
+        importFileName.value = file.name
+        cleanup()
+        if (!importText.value.trim()) {
+          uni.showModal({ title: '导入失败', content: '选中的文件内容为空', showCancel: false })
+        }
+      }
+      reader.onerror = () => {
+        cleanup()
+        uni.showModal({ title: '导入失败', content: '读取文件失败，请重试或改用粘贴导入', showCancel: false })
+      }
+      reader.readAsText(file)
+    }
+    input.click()
+  } catch (e) {
+    uni.showToast({ title: '无法打开文件选择器，请改用粘贴导入', icon: 'none' })
+  }
+  // #endif
+  // #ifndef H5
+  uni.showToast({ title: '当前平台请粘贴 JSON 导入', icon: 'none' })
+  // #endif
+}
+
+const summarizeImport = (data) => {
+  const user = (data && data.user) || {}
+  const game = (data && data.game) || {}
+  const study = (data && data.study) || {}
+  const answers = Math.max(
+    Number(user.totalAnswered) || 0,
+    Array.isArray(game.answerHistory) ? game.answerHistory.length : 0
+  )
+  const wrong = Array.isArray(game.wrongQuestions) ? game.wrongQuestions.length : 0
+  const records = Array.isArray(study.bookStudyRecords) ? study.bookStudyRecords.length : 0
+  const layers = ['user', 'study', 'game', 'settings'].filter((key) => data && data[key]).length
+  return { layers, answers, wrong, records }
 }
 
 const doImport = (merge) => {
   if (!importText.value.trim()) {
-    uni.showToast({ title: '请输入备份数据', icon: 'none' })
+    uni.showToast({ title: '请选择存档文件或粘贴备份数据', icon: 'none' })
     return
   }
+  let data
   try {
-    const data = JSON.parse(importText.value.trim())
-    uni.showModal({
-      title: merge ? '确认合并导入' : '确认覆盖导入',
-      content: merge ? '合并模式：保留本地数据，导入数据补充' : '覆盖模式：将完全替换当前所有数据',
-      success: (res) => {
-        if (res.confirm) {
-          const result = dataManager.importFromData(data, { merge })
-          if (result.success) {
-            // 重新加载所有 store
-            store.loadFromStorage()
-            userStore.loadFromStorage()
-            uni.showToast({ title: '导入成功，请重启应用', icon: 'success' })
-            showImportPanel.value = false
-          } else {
-            uni.showToast({ title: '导入失败：' + result.error, icon: 'none' })
-          }
-        }
-      }
-    })
+    data = JSON.parse(importText.value.trim())
   } catch (e) {
-    uni.showToast({ title: '数据格式错误', icon: 'none' })
+    uni.showModal({ title: '导入失败', content: 'JSON 格式错误，无法解析该存档文件', showCancel: false })
+    return
   }
+  const summary = summarizeImport(data)
+  if (summary.layers === 0) {
+    uni.showModal({
+      title: '导入失败',
+      content: '文件里没有可识别的存档层（user / study / game / settings）',
+      showCancel: false
+    })
+    return
+  }
+  // 上一个确认弹窗关闭后再弹结果，避免同帧连续 showModal 被吞掉
+  const showResult = (title, content) => {
+    setTimeout(() => uni.showModal({ title, content, showCancel: false }), 80)
+  }
+  uni.showModal({
+    title: merge ? '确认合并导入' : '确认覆盖导入',
+    content: (merge ? '合并模式：保留本地数据，导入数据补充' : '覆盖模式：将完全替换当前所有数据') +
+      `\n导入档包含：${summary.layers} 层 · 答题 ${summary.answers} 条 · 错题 ${summary.wrong} 条 · 学习记录 ${summary.records} 条`,
+    success: (res) => {
+      if (!res.confirm) return
+      const result = dataManager.importFromData(data, { merge })
+      if (result.success) {
+        // 重新加载所有 store
+        store.loadFromStorage()
+        userStore.loadFromStorage()
+        showImportPanel.value = false
+        showResult(
+          '导入成功',
+          `已${merge ? '合并' : '覆盖'}导入 ${summary.layers} 层存档\n答题 ${summary.answers} 条 · 错题 ${summary.wrong} 条 · 学习记录 ${summary.records} 条\n请重启应用以完全生效。`
+        )
+      } else {
+        showResult('导入失败', result.error || '未知错误')
+      }
+    }
+  })
 }
 
 const showDataStats = () => {
   recordEvent('profile', 'stats')
-  // 与首页、成就同一口径：user 累计与 metrics 汇总取较大值
-  answerTotals.value = getUnifiedAnswerTotals(userStore)
-  showStatsPanel.value = true
+  uni.navigateTo({ url: '/packageQuiz/learning-report/learning-report' })
 }
 </script>
 
@@ -2445,6 +2492,9 @@ const showDataStats = () => {
 .about-row:last-of-type { border-bottom: none; }
 .about-label { font-size: $fsr-28; color: $c-gray-500; }
 .about-value { font-size: $fsr-28; color: $c-gray-900; font-weight: bold; }
+/* 曲目署名较长：标签与值上下排列，避免小屏被挤成一行截断 */
+.about-row-col { flex-direction: column; align-items: flex-start; gap: $spr-8; }
+.about-row-col .about-value { line-height: 1.5; }
 
 /* 弹窗 */
 .popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
@@ -2577,6 +2627,14 @@ const showDataStats = () => {
 
 /* 导入 */
 .import-content { padding: $spr-24; }
+.import-file-row {
+  display: flex; align-items: center; gap: $spr-16;
+  padding: $spr-16 $spr-24; border: 1rpx dashed $c-brand;
+  border-radius: $rr-24; margin-bottom: $spr-16;
+}
+.import-file-btn { font-size: $fsr-28; color: $c-brand; }
+.import-file-name { flex: 1; font-size: $fsr-24; color: $c-gray-500; text-align: right; word-break: break-all; }
+.import-or { display: block; font-size: $fsr-24; color: $c-gray-500; margin-bottom: $spr-16; }
 .import-textarea {
   width: 100%; height: 300rpx; border: 1rpx solid $c-gray-300;
   border-radius: $rr-24; padding: $spr-16; font-size: $fsr-24;
@@ -2586,19 +2644,6 @@ const showDataStats = () => {
 .import-btn { flex: 1; text-align: center; padding: $spr-24; border-radius: $rr-24; font-size: $fsr-28; }
 .import-btn.merge { background: $c-brand; color: $c-white; }
 .import-btn.replace { background: $c-error-text; color: $c-surface; }
-
-/* 统计 */
-.stats-scroll { max-height: calc(70 * var(--vh1)); padding: $spr-24; }
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: $spr-16; margin-bottom: $spr-32; }
-.stat-card { background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; text-align: center; }
-.stat-num { font-size: $fsr-40; font-weight: bold; color: $c-brand-ink; display: block; }
-.stat-label { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; display: block; }
-.stats-detail { margin-top: $spr-24; }
-.detail-title { font-size: $fsr-28; font-weight: bold; color: $c-gray-900; margin-bottom: $spr-16; display: block; }
-.trend-bars { display: flex; align-items: flex-end; justify-content: space-around; height: 200rpx; }
-.trend-bar { display: flex; flex-direction: column; align-items: center; flex: 1; }
-.trend-fill { width: 40rpx; background: $grad-brand-diag; border-radius: $rr-16 $rr-16 0 0; min-height: 4rpx; }
-.trend-label { font-size: $fsr-24; color: $c-gray-500; margin-top: $spr-8; }
 
 /* 云同步 */
 .cloud-login { display: flex; flex-direction: column; gap: $spr-40; }
@@ -2627,6 +2672,7 @@ const showDataStats = () => {
 .backup-panel { display: flex; flex-direction: column; gap: $spr-16; margin-top: $spr-24; padding: $spr-24; border: 1rpx solid $c-gray-200; border-radius: $rr-24; background: $c-surface; }
 .backup-line { font-size: $fsr-24; color: $c-gray-900; }
 .backup-note { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
+.backup-scope-hint { display: block; font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; margin-top: $spr-8; }
 
 /* 账号表单 */
 .cloud-form { display: flex; flex-direction: column; gap: $spr-40; }

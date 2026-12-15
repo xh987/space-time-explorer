@@ -220,10 +220,39 @@
               :notes="activeNotes"
               :can-note="true"
               :focus-block="focusBlock"
+              :prereqs="activePrereqs"
               @note="openNote"
+              @open-card="openPrereqCard"
             />
           </view>
           <view class="sheet-foot">
+            <!-- 分子搭建试点：只在化学七下 3 个知识点的卡上出现，复用卡面半屏，不新造入口 -->
+            <view v-if="activeMoleculePuzzles.length" class="molecule-entry" @click="moleculeOpen = true">
+              <text class="molecule-entry-ico">🧩</text>
+              <view class="molecule-entry-body">
+                <text class="molecule-entry-title">动手拼一拼 · {{ activeMoleculePuzzles[0].formula }}</text>
+                <text class="molecule-entry-sub">{{ activeMoleculePuzzles.length }} 个分子模型 · 可重试可跳过</text>
+              </view>
+              <text class="molecule-entry-arrow">›</text>
+            </view>
+            <!-- 时间轴排序试点：只在历史试点的 4 组事件所属课出现，同样复用卡面半屏 -->
+            <view v-if="activeTimelinePuzzles.length" class="molecule-entry" @click="timelineOpen = true">
+              <text class="molecule-entry-ico">⏳</text>
+              <view class="molecule-entry-body">
+                <text class="molecule-entry-title">排一排 · {{ activeTimelinePuzzles[0].title }}</text>
+                <text class="molecule-entry-sub">{{ activeTimelinePuzzles[0].events.length }} 个事件 · 可重排可跳过</text>
+              </view>
+              <text class="molecule-entry-arrow">›</text>
+            </view>
+            <!-- 地形剖面判读试点：只在试点的 5 个地理知识点卡片上出现，复用卡面半屏 -->
+            <view v-if="activeTerrainPuzzles.length" class="molecule-entry" @click="terrainOpen = true">
+              <text class="molecule-entry-ico">⛰️</text>
+              <view class="molecule-entry-body">
+                <text class="molecule-entry-title">看一眼 · 地形剖面判读</text>
+                <text class="molecule-entry-sub">{{ activeTerrainPuzzles.length }} 道判读题 · 可重试可跳过</text>
+              </view>
+              <text class="molecule-entry-arrow">›</text>
+            </view>
             <view v-if="activeHasMore" class="sheet-toggle" @click="toggleSheet">
               <text class="sheet-toggle-text">{{ sheetExpanded ? '收起细节' : '展开更多 · 关键信息与线索' }}</text>
               <text class="sheet-toggle-ico" :class="{ open: sheetExpanded }">›</text>
@@ -238,6 +267,24 @@
         </template>
       </view>
     </view>
+    <!-- 分子搭建：叠在卡面半屏之上，关闭后回到原卡，不影响图鉴浏览 -->
+    <MoleculeBuilder
+      v-if="moleculeOpen && activeMoleculePuzzles.length"
+      :puzzles="activeMoleculePuzzles"
+      @close="moleculeOpen = false"
+    />
+    <!-- 时间轴排序：同样叠在卡面半屏之上，关闭后回到原卡 -->
+    <TimelineSorter
+      v-if="timelineOpen && activeTimelinePuzzles.length"
+      :sets="activeTimelinePuzzles"
+      @close="timelineOpen = false"
+    />
+    <!-- 地形剖面判读：同样叠在卡面半屏之上，关闭后回到原卡 -->
+    <TerrainProfiler
+      v-if="terrainOpen && activeTerrainPuzzles.length"
+      :puzzles="activeTerrainPuzzles"
+      @close="terrainOpen = false"
+    />
     <!-- 限时小卷组卷半屏：学科 → 按册/按学科 → 开始 -->
     <view v-if="examSheetOpen" class="mask" @click="closeExamSheet">
       <view class="sheet exam-sheet" @click.stop>
@@ -335,7 +382,14 @@ import {
 } from '@/utils/cardContent'
 import { CHAIN_MIN_NODES, splitChainNodes } from '@/utils/chainGame'
 import { getChainClarifiedCount } from '@/utils/chainProgress'
+import { loadPrereqIndex, describeCard } from '@/utils/prereq'
 import CardFace from './card-face.vue'
+import MoleculeBuilder from '../molecule-kit/molecule-builder.vue'
+import { getMoleculePuzzles } from '../molecule-kit/molecule-puzzles'
+import TimelineSorter from '../timeline-sort/timeline-sorter.vue'
+import { getTimelineSequencePuzzles } from '../timeline-sort/timeline-sequence-puzzles'
+import TerrainProfiler from '../terrain-profile/terrain-profiler.vue'
+import { getTerrainProfilePuzzles } from '../terrain-profile/terrain-profile-puzzles'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -354,6 +408,8 @@ const activeContent = ref({ points: [], conclusion: '', tip: '', filePitfalls: [
 const totals = ref({})
 const highlightId = ref('')
 const sheetExpanded = ref(false)
+// 前置知识：打开卡时按需拉取，只保留当前卡的结果
+const activePrereqs = ref([])
 // 链排序入口：链节点数在卡面正文取到后再判，少于 3 个不显示入口
 const chainNodeCount = ref(0)
 const chainClarified = ref(getChainClarifiedCount())
@@ -361,6 +417,27 @@ const chainClarified = ref(getChainClarifiedCount())
 const noteDraft = ref(null)
 const focusBlock = ref('')
 let focusTimer = null
+// 分子搭建试点：当前卡所属节的模型列表，空数组时卡面不出现入口
+const moleculeOpen = ref(false)
+const activeMoleculePuzzles = computed(() => {
+  const card = active.value
+  if (!card) return []
+  return getMoleculePuzzles({ subject: card.subject, volume: card.volume, chapter: card.chapter })
+})
+// 时间轴排序试点：当前卡所属课的事件组，空数组时卡面不出现入口
+const timelineOpen = ref(false)
+const activeTimelinePuzzles = computed(() => {
+  const card = active.value
+  if (!card) return []
+  return getTimelineSequencePuzzles({ subject: card.subject, volume: card.volume, chapter: card.chapter })
+})
+// 地形剖面判读试点：当前卡所属课有试点题时，卡面底部出现入口
+const terrainOpen = ref(false)
+const activeTerrainPuzzles = computed(() => {
+  const card = active.value
+  if (!card) return []
+  return getTerrainProfilePuzzles({ subject: card.subject, volume: card.volume, chapter: card.chapter })
+})
 
 // 掌握度视图
 const view = ref('atlas')
@@ -687,7 +764,9 @@ async function openCard(card) {
   active.value = card
   highlightId.value = ''
   sheetExpanded.value = false
+  moleculeOpen.value = false
   chainNodeCount.value = 0
+  activePrereqs.value = []
   activeContent.value = buildCardContent(card, store.wrongQuestions)
   // 卡面正文按学科懒取：已缓存则立即返回；失败保持空内容走既有空态
   await loadCardContent(card.subject)
@@ -698,6 +777,12 @@ async function openCard(card) {
   if (!card.unlock.done) return
   userStore.recordCardView(card.id)
   markDailyPlanTask('card')
+  // 前置配置同样按需拉取：只影响这一块，失败时保持空数组，卡面其余内容照常
+  loadPrereqIndex().then((index) => {
+    if (!active.value || active.value.id !== card.id) return
+    const edges = (index && index[card.id]) || []
+    activePrereqs.value = edges.map((edge) => describeCard(edge.from)).filter(Boolean)
+  })
   const conclusion = await loadCardConclusion(card)
   if (active.value && active.value.id === card.id) {
     activeContent.value = { ...activeContent.value, conclusion }
@@ -709,8 +794,23 @@ function closeSheet() {
   highlightId.value = ''
   sheetExpanded.value = false
   chainNodeCount.value = 0
+  activePrereqs.value = []
   noteDraft.value = null
   focusBlock.value = ''
+  moleculeOpen.value = false
+}
+
+// 点前置知识里的课卡：直接换成那一张卡；换卡后把半屏正文滚回顶部，避免停在上一张的底部
+function openPrereqCard(cardId) {
+  const card = cardIndex.value[cardId]
+  if (!card) return
+  openCard(card).then(() => {
+    nextTick(() => {
+      if (typeof document === 'undefined') return
+      const body = document.querySelector('.sheet-body')
+      if (body) body.scrollTop = 0
+    })
+  })
 }
 
 // 点块右侧「记」：带出已有笔记，保存时同卡同块直接覆盖
@@ -1326,6 +1426,44 @@ loadChapterTotals().then((map) => {
 }
 .sheet-foot {
   padding-top: 10rpx;
+}
+/* 分子搭建入口：卡面底部的试点模块，与「展开更多」同宽，独占一行 */
+.molecule-entry {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  min-height: 88rpx;
+  box-sizing: border-box;
+  padding: 10rpx 20rpx;
+  margin-bottom: 10rpx;
+  background: var(--c-brand-soft);
+  border-radius: 16rpx;
+}
+.molecule-entry-ico {
+  font-size: 30rpx;
+}
+.molecule-entry-body {
+  flex: 1;
+  min-width: 0;
+}
+.molecule-entry-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--c-brand-ink);
+}
+.molecule-entry-sub {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 22rpx;
+  color: var(--c-ink-3);
+}
+.molecule-entry-arrow {
+  font-size: 32rpx;
+  color: var(--c-brand-ink);
+}
+.molecule-entry:active {
+  opacity: 0.82;
 }
 .sheet-toggle {
   display: flex;

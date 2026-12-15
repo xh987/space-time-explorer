@@ -7,8 +7,10 @@
  */
 
 import { parseQuestionLesson } from './masteryHeat'
+import { readContentText, onContentChanged } from './appUpdate/contentStore'
 
 const INDEX_URL = './static/search/kp-index.json'
+const INDEX_CONTENT_PATH = 'search/kp-index.json'
 
 const SUBJECT_NAMES = {
   history: '历史',
@@ -103,15 +105,26 @@ function buildIndex(raw) {
   }
 }
 
+/** 优先读内容包，缺失或解析失败回落内置索引 */
+async function fetchKpIndexRaw() {
+  const localText = await readContentText(INDEX_CONTENT_PATH)
+  if (localText) {
+    try {
+      return JSON.parse(localText)
+    } catch (e) {
+      /* 内容包索引损坏时继续用内置资源 */
+    }
+  }
+  const res = await fetch(INDEX_URL, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`索引下载失败：HTTP ${res.status}`)
+  return res.json()
+}
+
 /** 拉取并缓存索引（进搜索页才调用） */
 export function loadKpIndex() {
   if (index) return Promise.resolve(index)
   if (loading) return loading
-  loading = fetch(INDEX_URL, { cache: 'no-cache' })
-    .then((res) => {
-      if (!res.ok) throw new Error(`索引下载失败：HTTP ${res.status}`)
-      return res.json()
-    })
+  loading = fetchKpIndexRaw()
     .then((raw) => {
       index = buildIndex(raw)
       return index
@@ -122,6 +135,12 @@ export function loadKpIndex() {
     })
   return loading
 }
+
+// 内容包切换后清掉已建好的索引，下次进搜索页按新内容重建
+onContentChanged(() => {
+  index = null
+  loading = null
+})
 
 /**
  * 检索：标签全等 > 标签前缀 > 题干摘要子串

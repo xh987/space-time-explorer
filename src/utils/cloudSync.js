@@ -78,6 +78,7 @@ import { getLocalWeekKey } from './localDate'
 import { mergeDailyStats, normalizeDailyStats, filterAccountBuckets, adoptRemoteStats, overlayDailyStats } from './dailyStats'
 import { getAccountScope } from './identity'
 import { configureAudio } from './sfx'
+import { hasLayerProgress, isRestorableLayerPayload } from './progressGuard'
 
 const SYNC_STATE_KEY = 'ste_cloud_sync'
 // 待推送队列按标签各存一键：两个标签共用 ste_cloud_sync 时，后写的会把对方刚记的层覆盖掉
@@ -557,6 +558,18 @@ function writeBoundAccount(account) {
 
 function backupLocalLayer(key, payload) {
   if (!payload) return
+  const entry = LAYERS.find((item) => item.key === key)
+  const existing = readLayerBackup(key)
+  // 空档不覆盖已有的有效备份：历史版本首次登录前会留下空快照，
+  // 后续任何一次「拉云端前先备份本机」都不能把它盖成空档，否则恢复入口会失效。
+  if (
+    entry &&
+    !isRestorableLayerPayload(entry.layer, payload) &&
+    existing &&
+    isRestorableLayerPayload(entry.layer, existing.payload)
+  ) {
+    return
+  }
   try {
     // owner 用于恢复时判断备份是否属于当前账号，避免跨账号回填
     storage.setItem(`${BACKUP_PREFIX}${key}`, JSON.stringify({
@@ -607,20 +620,28 @@ export function getBackupInfo() {
     if (b) items.push({ layer: entry.layer, ...b })
   })
   if (!items.length) {
-    return { hasBackup: false, at: 0, layers: 0, bytes: 0, restorable: false, reason: 'none' }
+    return { hasBackup: false, at: 0, layers: 0, bytes: 0, meaningfulLayers: 0, restorable: false, reason: 'none' }
   }
   const currentOwner = layerOwner(STORAGE_KEYS.USER)
   const foreign = items.filter((i) => i.owner && i.owner !== currentOwner)
   const unknown = items.filter((i) => !i.owner)
   const loggedIn = !!getSession()
-  const restorable = foreign.length === 0 && (!loggedIn || unknown.length === 0)
+  const learningLayers = items.filter(
+    (i) => i.layer !== 'settings' && isRestorableLayerPayload(i.layer, i.payload)
+  ).length
+  // 空档备份（常见于旧版首次登录前的自动快照）一律不给恢复入口
+  const hasContent = learningLayers > 0
+  const restorable = hasContent && foreign.length === 0 && (!loggedIn || unknown.length === 0)
   return {
     hasBackup: true,
     at: Math.max(...items.map((i) => i.at)),
     layers: items.length,
     bytes: items.reduce((n, i) => n + i.bytes, 0),
+    meaningfulLayers: learningLayers,
     restorable,
-    reason: foreign.length ? 'foreign' : (unknown.length && loggedIn ? 'unknown-owner' : '')
+    reason: !hasContent
+      ? 'empty'
+      : (foreign.length ? 'foreign' : (unknown.length && loggedIn ? 'unknown-owner' : ''))
   }
 }
 
@@ -648,13 +669,30 @@ export function hasDamagedStorage() {
 export function restoreFromBackup() {
   const info = getBackupInfo()
   if (!info.hasBackup) return { success: false, error: '本机没有可用的备份' }
-  if (!info.restorable) return { success: false, error: '备份属于其他账号，已禁止跨账号恢复' }
+  if (!info.restorable) {
+    if (info.reason === 'empty') {
+      return { success: false, reason: 'empty', error: '这份备份是空档（没有真实学习进度），已拒绝恢复，本机存档保持不变' }
+    }
+    return { success: false, error: '备份属于其他账号，已禁止跨账号恢复' }
+  }
+
+  // 只恢复备份中确实有内容的层；空层不参与，避免空档抹掉本机数据
+  const restorable = []
+  LAYERS.forEach((entry) => {
+    const backup = readLayerBackup(entry.key)
+    if (!backup) return
+    if (!isRestorableLayerPayload(entry.layer, backup.payload)) return
+    restorable.push({ entry, backup })
+  })
+  if (!restorable.length) {
+    return { success: false, reason: 'empty', error: '备份内容为空或无法识别，已拒绝恢复' }
+  }
 
   const safety = []
   const safetyFailed = []
   LAYERS.forEach((entry) => {
     const current = composeLocalPayload(entry)
-    if (!current.data || !Object.keys(current.data).length) return
+    if (!current.data || !isRestorableLayerPayload(entry.layer, current.data)) return
     // storage.setItem 吞异常且无返回值：写入后必须回读确认，
     // 否则回退点没写成功也照样逐层覆盖，恢复后就回不到恢复前了
     const record = {
@@ -671,9 +709,7 @@ export function restoreFromBackup() {
   }
 
   const restored = []
-  LAYERS.forEach((entry) => {
-    const backup = readLayerBackup(entry.key)
-    if (!backup) return
+  restorable.forEach(({ entry, backup }) => {
     try {
       applyRemoteLayer(entry, backup.payload, { overwriteDaily: true })
       restored.push(entry.layer)
@@ -689,7 +725,7 @@ export function restoreFromBackup() {
   persistSyncState()
   reloadLocalStores()
   emitStateChange()
-  return { success: true, restored, safety, at: info.at, bytes: info.bytes }
+  return { success: true, restored, skipped: LAYERS.length - restored.length, safety, at: info.at, bytes: info.bytes }
 }
 
 // ==================== 本地归属（账号隔离） ====================
@@ -1580,6 +1616,41 @@ async function writeWithVerify(s, entry, payload, startRev, roundBase, options =
   return { ok: false, error: '同步冲突重试失败，稍后自动重试', rev }
 }
 
+// ==================== 空档护栏 ====================
+
+// null：本会话尚未表态；'cloud'：以云端为准；'allow'：用户明确允许上传空档
+let emptyOverwritePolicy = null
+
+function askEmptyOverwrite() {
+  return new Promise((resolve) => {
+    if (typeof uni === 'undefined' || typeof uni.showModal !== 'function') {
+      emptyOverwritePolicy = 'cloud'
+      resolve(false)
+      return
+    }
+    uni.showModal({
+      title: '本机存档为空',
+      content: '云端仍有学习进度。上传空档会清空云端记录。\n建议选择「以云端为准」，把云端进度拉回本机；只有确认要清空云端时才选「仍要上传空档」。',
+      confirmText: '仍要上传空档',
+      cancelText: '以云端为准',
+      success: (res) => {
+        emptyOverwritePolicy = res.confirm ? 'allow' : 'cloud'
+        resolve(!!res.confirm)
+      },
+      fail: () => {
+        emptyOverwritePolicy = 'cloud'
+        resolve(false)
+      }
+    })
+  })
+}
+
+async function resolveEmptyOverwrite() {
+  if (emptyOverwritePolicy === 'allow') return true
+  if (emptyOverwritePolicy === 'cloud') return false
+  return askEmptyOverwrite()
+}
+
 async function pushLayer(layer) {
   const entry = LAYERS.find((l) => l.layer === layer)
   const s = getSession()
@@ -1617,6 +1688,23 @@ async function pushLayer(layer) {
     lastError = '云端数据无法解密，可能是密码已重置，请联系管理员'
     emitStateChange()
     return false
+  }
+
+  // 空档护栏：本机该层没有任何真实进度，而云端有内容时，绝不自动推送空档。
+  // 默认以云端为准把数据拉回本机；只有用户显式确认「仍要上传空档」才继续合并。
+  if (
+    cloud.exists &&
+    !cloud.stale &&
+    hasLayerProgress(layer, cloud.data) &&
+    !hasLayerProgress(layer, local.data)
+  ) {
+    const allowEmptyOverwrite = await resolveEmptyOverwrite()
+    if (!allowEmptyOverwrite) {
+      lastError = '本机该层为空，已阻止空档覆盖云端，正在以云端数据恢复本机'
+      emitStateChange()
+      await adoptCloudLayer(s, entry, cloud)
+      return false
+    }
   }
 
   let roundBase = null
@@ -2193,6 +2281,8 @@ export async function signIn(account, password, options = {}) {
   }
 
   lastError = null
+  // 换号后重新判断空档护栏，不沿用上一个账号的确认结果
+  emptyOverwritePolicy = null
 
   const target = r.session.account
   // 本机首次登录该账号 → 云端优先，避免新设备上的空白初始数据覆盖云端进度
@@ -2309,6 +2399,8 @@ export async function signIn(account, password, options = {}) {
 
 export async function signOut() {
   signOutAccount()
+  // 退出后不再沿用上一个账号的空档覆盖确认
+  emptyOverwritePolicy = null
   // 恢复标记只对当次登录有效：退出后清掉，避免下次登回旧账号时用本机值覆盖云端新数据
   clearDailyRestorePending()
   // 清归属标记但不删本地数据：数据仍可匿名使用，来源由 ste_local_last_account 记录，

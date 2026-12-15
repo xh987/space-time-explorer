@@ -466,11 +466,6 @@ export function genericRate() {
   return GENERIC_TO_EXCLUSIVE_RATE
 }
 
-export function fragmentsFromDup(rarity) {
-  const conf = COLLECT_RARITIES[rarity]
-  return conf ? conf.dupFragments : 0
-}
-
 export function exclusiveOf(collection, id) {
   return normalizeCollection(collection).exclusive[id] || 0
 }
@@ -644,7 +639,7 @@ export function collectionProgress(collection) {
 /**
  * 按「每次出游」口径掷档位：
  * 普通 8% / 稀有 4.5% / 史诗 2% / 传说 0.4% / 神话 0.1%，合计 15%；
- * 未命中（85%）返回空串，由调用方转重复件。
+ * 未命中（85%）返回空串，由调用方转「空手 + 残片」。
  */
 function pickRarity(rand) {
   const roll = rand() * 100
@@ -698,44 +693,24 @@ function pickPoolByRarity(rarity, poolOf, preferUp = false) {
  * 抽 1 件未拥有收集品：
  * - 按五档概率掷档（每次出游口径），掷空即本次不出新件；
  * - 该档当前无未拥有件时，降级到最近有货的档（先向下、再向上），不白抽；
- * - 指定学科时优先在该学科内抽，学科已抽空则回退到其它学科；
+ * - 指定学科时只在该学科内抽：该学科已集齐就本次不出新，绝不串到别的学科；
  * - forceRarity 用于史诗保底，优先取该档及以上（保证「至少史诗」）；
  * - anyRarity 用于出新保底；
- * - 全图鉴集齐返回 null，由调用方转重复件。
+ * - 全图鉴集齐返回 null，由调用方转「空手 + 残片」。
  */
 export function rollCollectible(owned, options = {}) {
   const { subject = '', forceRarity = '', anyRarity = false, rand = Math.random } = options
   const ownedSet = new Set(toArray(owned))
-  const subjectMissing = subject && COLLECTIBLES.some((item) => item.subject === subject && !ownedSet.has(item.id))
-  const scopeOf = (inSubject) => (item) => !ownedSet.has(item.id) && (!inSubject || item.subject === subject)
-  const poolOf = (inSubject) => (rarity) => collectiblesOfRarity(rarity).filter(scopeOf(inSubject))
+  const scopedOf = (item) => !ownedSet.has(item.id) && (!subject || item.subject === subject)
+  const poolOf = (rarity) => collectiblesOfRarity(rarity).filter(scopedOf)
   if (anyRarity) {
-    const pool = COLLECTIBLES.filter(scopeOf(subjectMissing))
+    const pool = COLLECTIBLES.filter(scopedOf)
     if (pool.length) return pickFromPool(pool, rand)
   }
   const rolled = forceRarity || pickRarity(rand)
   if (!rolled) return null
-  const pool = pickPoolByRarity(rolled, poolOf(subjectMissing), !!forceRarity)
-  if (pool) return pickFromPool(pool, rand)
-  if (subjectMissing) {
-    const rest = pickPoolByRarity(rolled, poolOf(false), !!forceRarity)
-    if (rest) return pickFromPool(rest, rand)
-  }
-  return null
-}
-
-/**
- * 重复件：优先同稀有度的已拥有件，没有则任意已拥有件；未拥有任何件时返回 null。
- * excludeId 用于避免连续两次抽到同一件（还有别的已拥有件时才排除）。
- */
-export function rollDuplicate(owned, rarity = '', rand = Math.random, excludeId = '') {
-  const ownedSet = new Set(toArray(owned))
-  if (!ownedSet.size) return null
-  const withoutLast = (pool) => (excludeId && pool.length > 1 ? pool.filter((item) => item.id !== excludeId) : pool)
-  const sameRarity = COLLECTIBLES.filter((item) => ownedSet.has(item.id) && (!rarity || item.rarity === rarity))
-  if (sameRarity.length) return pickFromPool(withoutLast(sameRarity), rand)
-  const any = COLLECTIBLES.filter((item) => ownedSet.has(item.id))
-  return pickFromPool(withoutLast(any), rand)
+  const pool = pickPoolByRarity(rolled, poolOf, !!forceRarity)
+  return pool ? pickFromPool(pool, rand) : null
 }
 
 // 历史遗留的学科定向值（knowledge-atlas 册组键）在归一化时视为未指定

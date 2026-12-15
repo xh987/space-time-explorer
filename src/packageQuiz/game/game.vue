@@ -16,9 +16,41 @@
       <!-- 剧情引子：本课第 1 关展示，题目已加载但先显示卡片，可跳过 -->
       <view v-if="showStoryOpen" class="story-overlay">
         <view class="story-card">
-          <text class="story-label">📖 剧情引子</text>
+          <view class="story-head">
+            <text class="story-label">📖 剧情引子</text>
+          </view>
           <text class="story-chapter">{{ chapter }}</text>
+          <view v-if="storyFigure.src" class="story-figure">
+            <image class="story-figure-img" :src="storyFigure.src" mode="aspectFit" @tap="previewStoryFigure" />
+            <text v-if="storyFigure.caption" class="story-figure-cap">{{ storyFigure.caption }}</text>
+            <text v-if="storyFigure.credit" class="story-figure-credit">{{ storyFigure.credit }}</text>
+          </view>
           <text class="story-text">{{ storyOpenText }}</text>
+          <view v-if="storyClues.length" class="story-clues">
+            <text class="story-clues-title">线索</text>
+            <view v-for="(clue, index) in storyClues" :key="index" class="story-clue">
+              <text class="story-clue-index">{{ index + 1 }}</text>
+              <text class="story-clue-text">{{ clue }}</text>
+            </view>
+          </view>
+          <!-- 分子搭建试点：只在本节有模型时出现，和「开始答题」并列，可随时跳过 -->
+          <view v-if="storyMoleculePuzzles.length" class="story-puzzle-link" @tap="openStoryMolecule">
+            <text class="story-puzzle-ico">🧩</text>
+            <text class="story-puzzle-text">动手拼一拼 · {{ storyMoleculePuzzles.length > 1 ? storyMoleculePuzzles.length + ' 个分子模型' : storyMoleculePuzzles[0].formula }}</text>
+            <text class="story-puzzle-arrow">›</text>
+          </view>
+          <!-- 时间轴排序试点：历史相关课才有，和「开始答题」并列，可随时跳过 -->
+          <view v-if="storyTimelinePuzzles.length" class="story-puzzle-link" @tap="openStoryTimeline">
+            <text class="story-puzzle-ico">⏳</text>
+            <text class="story-puzzle-text">排一排 · 时间轴顺序</text>
+            <text class="story-puzzle-arrow">›</text>
+          </view>
+          <!-- 地形剖面判读试点：地理相关课才有，同样和「开始答题」并列，可随时跳过 -->
+          <view v-if="storyTerrainPuzzles.length" class="story-puzzle-link" @tap="openStoryTerrain">
+            <text class="story-puzzle-ico">⛰️</text>
+            <text class="story-puzzle-text">看一眼 · 地形剖面判读</text>
+            <text class="story-puzzle-arrow">›</text>
+          </view>
           <view class="story-actions">
             <button class="story-start-btn" @tap="dismissStoryOpen">开始答题</button>
             <text class="story-skip-btn" @tap="dismissStoryOpen">跳过</text>
@@ -26,15 +58,36 @@
         </view>
       </view>
 
+      <!-- 分子搭建：叠在引子卡上方，关闭后回到引子卡，不改变答题流程 -->
+      <MoleculeBuilder
+        v-if="moleculeOpen && storyMoleculePuzzles.length"
+        :puzzles="storyMoleculePuzzles"
+        @close="moleculeOpen = false"
+      />
+
+      <!-- 时间轴排序：同样叠在引子卡上方，关闭后回到引子卡，不改变答题流程 -->
+      <TimelineSorter
+        v-if="timelineOpen && storyTimelinePuzzles.length"
+        :sets="storyTimelinePuzzles"
+        @close="timelineOpen = false"
+      />
+
+      <!-- 地形剖面判读：同样叠在引子卡上方，关闭后回到引子卡，不改变答题流程 -->
+      <TerrainProfiler
+        v-if="terrainOpen && storyTerrainPuzzles.length"
+        :puzzles="storyTerrainPuzzles"
+        @close="terrainOpen = false"
+      />
+
       <!-- 0 题兜底：按原因区分未下载 / 下载失败 / 内容准备中，杜绝 1/0 白屏 -->
       <view v-if="questions.length === 0" class="empty-wrap">
         <EmptyState
           v-if="emptyKind === 'not-downloaded'"
-          emoji="📥"
+          emoji="📡"
           title="本册未下载"
-          desc="当前网络不可用，这一册还没有保存到本机"
-          action-text="去下载"
-          @action="goOfflineBooks"
+          desc="当前网络不可用，这一册还没有保存到本机，请联网后重试"
+          action-text="重试"
+          @action="retryLoad"
         />
         <EmptyState
           v-else-if="emptyKind === 'failed'"
@@ -64,6 +117,12 @@
         <text v-if="gameMode === 'exam' || gameMode === 'retry'" class="exam-submit" @tap="confirmSubmitExam">交卷</text>
         <!-- 连击改为进度行内的小标记：不再占一整条横栏，把首屏高度让给伙伴 -->
         <text v-if="!examStyle && combo >= 2" class="combo-pill">{{ combo }} 连击</text>
+      </view>
+
+      <!-- 每日复习：今天额度与积压分开显示，做完今天即可，积压顺延 -->
+      <view v-if="gameMode === 'review' && reviewCountsDaily" class="review-quota-hint">
+        <text>今天 {{ reviewSessionLimit }} 题 · 积压 {{ reviewBacklog }}</text>
+        <text class="review-quota-sub">做完今日额度即可，剩余自动顺延</text>
       </view>
 
       <!-- 伙伴：钉在导航栏右侧，答题后页面滚到解析也不掉出视线；台词从左侧浮出 -->
@@ -232,6 +291,17 @@
           <text class="card-lookup-text">📖 看本{{ unitWord }}知识卡</text>
           <text class="card-lookup-hint">已定位到本{{ unitWord }}易错点 ›</text>
         </view>
+        <!-- 前置缺口：这题卡在哪一节、那节要求能说清什么；点一下直达那张知识卡 -->
+        <view v-if="!isCorrect && prereqHint" class="prereq-hint" @tap="openPrereqCard">
+          <view class="prereq-hint-main">
+            <view class="prereq-hint-top">
+              <text class="prereq-hint-tag">前置：{{ prereqHint.card.chapterTag }}</text>
+              <text class="prereq-hint-name">{{ prereqHint.card.name }}</text>
+            </view>
+            <text v-if="prereqHint.mastery" class="prereq-hint-mastery">要能说清：{{ prereqHint.mastery }}</text>
+          </view>
+          <text class="prereq-hint-arrow">›</text>
+        </view>
       </view>
 
       <!-- 底部固定操作区 -->
@@ -310,7 +380,7 @@
           <view class="review-summary-row">
             <text>答对 {{ reviewSummary.correct }} 题</text>
             <text>清理 {{ reviewSummary.cleared }} 题</text>
-            <text>今日还剩 {{ reviewSummary.remaining }} 题</text>
+            <text>顺延 {{ reviewSummary.remaining }} 题</text>
           </view>
           <text v-if="reviewSummary.coinText" class="review-summary-coin">{{ reviewSummary.coinText }}</text>
           <button class="review-summary-btn" @tap="closeReviewSummary">完成</button>
@@ -330,12 +400,13 @@ import { useUserStore } from '../../stores/user'
 import { loadAllQuestions, loadQuestionsBySubject, loadQuestionsByVolume, getVolumeLoadError, filterQuestions, getLevelQuestions, typeNames, difficultyNames, calculateStars, filterUnlockedQuestions, parseLevelId, buildLevelId } from '../quizKit/questionLoader'
 import { getLoaderVolume, getConfigVolume } from '../quizKit/quizPrefetch'
 import { getDailyQuizState, ensureDailyQuestionIds, saveDailyProgress, completeDailyQuiz, savePendingDailySettlement, DAILY_QUIZ_MIX, getQuestionSubjectById } from '../../utils/dailyQuiz'
-import { getDueReviewItems, getStubbornReviewItems, REVIEW_SESSION_LIMIT, RETRY_SIZE, RETRY_MIN_SIZE, RETRY_SECONDS, RETRY_SESSION_KEY } from '../../utils/reviewQueue'
+import { getDueReviewItems, getStubbornReviewItems, getReviewDailyStats, REVIEW_SESSION_LIMIT, RETRY_SIZE, RETRY_MIN_SIZE, RETRY_SECONDS, RETRY_SESSION_KEY } from '../../utils/reviewQueue'
 import { buildReviewPlans } from '../../utils/reviewVariant'
+import { pickWeakPracticeQuestions } from '../../utils/weakPoints'
 import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { buildScopedPools, getChapterVolume } from '../../utils/learnedScope'
 import { getStoryIntro, loadStoryBook } from '../../utils/storyIntro'
-import { getImageUrl } from '../../utils/questionConfig'
+import { getImageUrl, getBundledImageUrl } from '../../utils/questionConfig'
 import { calculateComboBonus, calculateScore } from '../../utils/scoreUtils'
 import { BASE_POINTS, ANIMATION_DURATION, TIMER_WARNING_THRESHOLD, TIMER_DANGER_THRESHOLD, WRONG_RETRY_LIMIT } from '../../utils/constants'
 import { useNavBar } from '../../composables/useNavBar'
@@ -345,6 +416,12 @@ import { pickCompanionLine } from '../../utils/companionLines'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
 import { isRepeatCoinRun, REPEAT_COIN_DAILY_CAP } from '../../utils/repeatCoinCap'
 import EmptyState from '../../components/EmptyState.vue'
+import MoleculeBuilder from '../molecule-kit/molecule-builder.vue'
+import { getMoleculePuzzles } from '../molecule-kit/molecule-puzzles'
+import TimelineSorter from '../timeline-sort/timeline-sorter.vue'
+import { getTimelineSequencePuzzles } from '../timeline-sort/timeline-sequence-puzzles'
+import TerrainProfiler from '../terrain-profile/terrain-profiler.vue'
+import { getTerrainProfilePuzzles } from '../terrain-profile/terrain-profile-puzzles'
 import {
   getChallengeQuestions,
   getChallengeKey,
@@ -359,6 +436,7 @@ import { requireLearningAccess } from '../../utils/trial'
 import { buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion } from '../../utils/cardContent'
+import { loadPrereqHint, prereqCardUrl } from '../../utils/prereq'
 import { buildExamPaper, buildExamSessionId, EXAM_SECONDS, EXAM_POINTS_PER_QUESTION, formatExamTime } from '../../utils/examPaper'
 import { playAnswer, setBgmScene, flushSfx } from '../../utils/sfx'
 
@@ -401,6 +479,8 @@ const midwayRunKey = ref('')
 const dailySetDate = ref('')
 // 配图加载失败时切换为占位，不再展示破图
 const imageLoadFailed = ref(false)
+// 内容包覆盖图损坏时先换回内置原图，内置图也失败才显示占位
+const imageUseBundled = ref(false)
 const isCorrect = ref(false)
 // 本地 combo 用于 UI 动画（进度行连击标记与伙伴反应），store.combo 用于持久化
 const combo = ref(0)
@@ -424,6 +504,11 @@ const fillAnswer = ref('')
 // 间隔重复复习：本次会话的题键、开始时到期总数、页内极短结算
 const reviewSessionKeys = ref([])
 const reviewTotalDue = ref(0)
+// 本次复习额度与积压：首页显示同一口径，做题页只做提醒
+const reviewSessionLimit = ref(REVIEW_SESSION_LIMIT)
+const reviewBacklog = ref(0)
+// 只有首页「每日复习」入口计入每日额度；错题本的顽固/错题复习不占额度
+const reviewCountsDaily = ref(true)
 const reviewSummary = ref(null)
 // 复习会话逐题计划：变式题回写原错题，原题校验只认原题
 const reviewPlans = ref([])
@@ -439,6 +524,21 @@ const examTimeText = computed(() => formatExamTime(timeRemaining.value))
 
 // 剧情引子（本课第 1 关）：每次进入都显示，跳过只关闭卡片
 const showStoryOpen = ref(false)
+// 分子搭建试点：从引子卡进入，关闭后回到引子卡，不影响答题与计时
+const moleculeOpen = ref(false)
+const openStoryMolecule = () => {
+  moleculeOpen.value = true
+}
+// 时间轴排序试点：同样从引子卡进入，不影响答题与计时
+const timelineOpen = ref(false)
+const openStoryTimeline = () => {
+  timelineOpen.value = true
+}
+// 地形剖面判读试点：同样从引子卡进入，不影响答题与计时
+const terrainOpen = ref(false)
+const openStoryTerrain = () => {
+  terrainOpen.value = true
+}
 const bossInjectCount = ref(0)
 // 注入提示只在进场时露一次，不常驻：到点收起后不再占任何高度
 const bossTipVisible = ref(false)
@@ -458,8 +558,15 @@ const armBossTip = () => {
   }, BOSS_TIP_MS)
 }
 const storyOpenText = ref('')
+const storyClues = ref([])
+const storyFigure = ref({ src: '', caption: '', credit: '' })
 const dismissStoryOpen = () => {
   showStoryOpen.value = false
+}
+const previewStoryFigure = () => {
+  const src = storyFigure.value.src
+  if (!src) return
+  uni.previewImage({ urls: [src], current: src })
 }
 
 // ===== 学习伙伴：进度行挂件 / 顶部台词 / 反馈区台词 =====
@@ -578,6 +685,7 @@ const gameTitle = computed(() => {
   if (gameMode.value === 'level') return `关卡挑战${count}`
   if (gameMode.value === 'daily') return `每日挑战${count}`
   if (gameMode.value === 'wrong') return `错题重练${count}`
+  if (gameMode.value === 'weak') return `薄弱点练习${count}`
   if (gameMode.value === 'review') return `今日复习${count}`
   if (gameMode.value === 'exam') return `限时小卷${count}`
   if (gameMode.value === 'retry') return `错题重练卷${count}`
@@ -603,6 +711,38 @@ watch(currentQuestion, (q) => {
   chapter.value = (Array.isArray(q.tags) && q.tags[0]) || ''
   volume.value = ''
 })
+
+// 前置缺口：答错且当前题有跨章前置时才展示，取前置卡掌握标准的第一条。
+// 按题切换即清空，异步返回后比对题号，避免上一题的前置提示串到下一题。
+const prereqHint = ref(null)
+let prereqHintSeq = 0
+
+const loadPrereqHintForCurrent = () => {
+  const q = currentQuestion.value
+  if (!q) return
+  const cardId = parseQuestionLesson(q.id, q.tags, q.lesson)
+  if (!cardId) return
+  const seq = ++prereqHintSeq
+  loadPrereqHint(cardId)
+    .then((hint) => {
+      if (seq !== prereqHintSeq) return
+      if (!showResult.value || isCorrect.value) return
+      prereqHint.value = hint
+    })
+    .catch(() => {})
+}
+
+watch([showResult, currentIndex], () => {
+  prereqHintSeq += 1
+  prereqHint.value = null
+  if (showResult.value && !isCorrect.value) loadPrereqHintForCurrent()
+})
+
+const openPrereqCard = () => {
+  const hint = prereqHint.value
+  if (!hint) return
+  uni.navigateTo({ url: prereqCardUrl(hint.card) })
+}
 
 const progress = computed(() => {
   if (questions.value.length === 0) return 0
@@ -630,6 +770,8 @@ const currentReviewPlan = computed(() => {
 const reviewKindLabel = computed(() => {
   const plan = currentReviewPlan.value
   if (!plan) return ''
+  // 每日复习只出原题：变式留到错题本强化，不在这里挤占额度
+  if (plan.variantDeferred) return '原题校验'
   if (plan.degraded) return '原题校验 · 暂无同类变式'
   if (plan.kind === 'variant') return '同类变式'
   if (plan.isWrong) return '原题校验'
@@ -648,7 +790,8 @@ const figureMaxWidth = (() => {
 
 const questionImageUrl = computed(() => {
   const q = currentQuestion.value
-  return q && q.image ? getImageUrl(q.image) : ''
+  if (!q || !q.image) return ''
+  return imageUseBundled.value ? getBundledImageUrl(q.image) : getImageUrl(q.image)
 })
 
 // 有宽高时提前占位，避免图片加载完成后把选项顶下去
@@ -668,6 +811,14 @@ const previewQuestionImage = () => {
 }
 
 const handleImageError = () => {
+  const q = currentQuestion.value
+  if (q && q.image && !imageUseBundled.value) {
+    const bundled = getBundledImageUrl(q.image)
+    if (bundled !== questionImageUrl.value) {
+      imageUseBundled.value = true
+      return
+    }
+  }
   imageLoadFailed.value = true
 }
 
@@ -825,7 +976,9 @@ const checkAnswer = () => {
         originalQuestion: plan.originalQuestion,
         kind: plan.kind,
         degraded: plan.degraded,
+        graduateOnMax: plan.graduateOnMax,
         isCorrect: isCorrect.value,
+        countDaily: reviewCountsDaily.value,
         timeSpent,
         userAnswer: userAns
       })
@@ -836,6 +989,7 @@ const checkAnswer = () => {
         originalQuestion: question,
         kind: 'original',
         isCorrect: isCorrect.value,
+        countDaily: reviewCountsDaily.value,
         timeSpent,
         userAnswer: userAns
       })
@@ -910,7 +1064,9 @@ const checkFillAnswer = () => {
         originalQuestion: plan.originalQuestion,
         kind: plan.kind,
         degraded: plan.degraded,
+        graduateOnMax: plan.graduateOnMax,
         isCorrect: isCorrect.value,
+        countDaily: reviewCountsDaily.value,
         timeSpent,
         userAnswer: userAns
       })
@@ -921,6 +1077,7 @@ const checkFillAnswer = () => {
         originalQuestion: question,
         kind: 'original',
         isCorrect: isCorrect.value,
+        countDaily: reviewCountsDaily.value,
         timeSpent,
         userAnswer: userAns
       })
@@ -1212,7 +1369,9 @@ const openReviewSummary = () => {
   reviewSummary.value = {
     correct: store.correctCount,
     cleared,
-    remaining: Math.max(0, reviewTotalDue.value - reviewSessionKeys.value.length),
+    remaining: reviewCountsDaily.value
+      ? reviewBacklog.value
+      : Math.max(0, reviewTotalDue.value - reviewSessionKeys.value.length),
     coinText
   }
   hasNavigatedToResult.value = true
@@ -1266,6 +1425,31 @@ const nextQuestion = async () => {
         timerInterval.value = null
       }
       openReviewSummary()
+      return
+    }
+    // 薄弱点练习：页内收尾，不发奖励；本次作答已经写进题目统计，错误率会立即下降
+    if (gameMode.value === 'weak') {
+      if (timerInterval.value) {
+        clearInterval(timerInterval.value)
+        timerInterval.value = null
+      }
+      const weakTotal = questions.value.length
+      const weakCorrect = Math.max(0, Math.min(Number(store.correctCount) || 0, weakTotal))
+      hasNavigatedToResult.value = true
+      uni.showModal({
+        title: '薄弱点练习完成',
+        content: `答对 ${weakCorrect}/${weakTotal} 题。本次作答已计入该知识点的错误率统计。`,
+        showCancel: false,
+        confirmText: '完成',
+        success: () => {
+          store.resetGame()
+          uni.navigateBack({ fail: () => uni.redirectTo({ url: '/packageQuiz/weak-points/weak-points' }) })
+        },
+        fail: () => {
+          store.resetGame()
+          uni.navigateBack({ fail: () => uni.redirectTo({ url: '/packageQuiz/weak-points/weak-points' }) })
+        }
+      })
       return
     }
     // 每日一题：独立连签状态照旧落盘，随后进入正常结算链路（金币/经验由结果页发放）
@@ -1361,6 +1545,7 @@ const nextQuestion = async () => {
     showResult.value = false
     isCorrect.value = false
     imageLoadFailed.value = false
+    imageUseBundled.value = false
     questionStartTime.value = Date.now()
     // 本题推进完成，放开下一题的作答/跳过入口；不复位会让「跳过本题」从第二道起失效
     actionInFlight.value = false
@@ -1428,8 +1613,9 @@ const settleMidwayReward = () => {
   if (exitSettled.value || hasNavigatedToResult.value) return
   exitSettled.value = true
   if (answeredTotal() <= 0) return
-  // 挑战关不进错题本、不计累计统计，中途也不发奖，完成时统一结算；复习与限时小卷同样不发奖励
-  if (gameMode.value === 'challenge' || gameMode.value === 'review' || gameMode.value === 'exam' || gameMode.value === 'retry') return
+  // 挑战关不进错题本、不计累计统计，中途也不发奖，完成时统一结算；
+  // 复习、薄弱点练习与限时小卷同样不发奖励
+  if (gameMode.value === 'challenge' || gameMode.value === 'review' || gameMode.value === 'weak' || gameMode.value === 'exam' || gameMode.value === 'retry') return
   const mode = gameMode.value
   const rewardMode = (mode === 'random' && fromCause.value) ? 'cause' : mode
   const runKey = (mode === 'level' || mode === 'speed')
@@ -1517,8 +1703,8 @@ const requestExit = () => {
     })
     return
   }
-  // 复习每题已落盘，退出即走，不弹奖励确认
-  if (gameMode.value === 'review') {
+  // 复习/薄弱点练习每题已落盘，退出即走，不弹奖励确认
+  if (gameMode.value === 'review' || gameMode.value === 'weak') {
     leaveGame()
     return
   }
@@ -1559,6 +1745,24 @@ const subject = ref('history')
 // 生物/化学的课次单位是「节」，卡面与错题文案跟随学科，避免同屏「节」「本课」混用
 const unitWord = computed(() => (subject.value === 'biology' || subject.value === 'chemistry' ? '节' : '课'))
 const volume = ref('')
+// 本节可用的分子模型：只认化学七下的 5 个试点知识点，其余学科/册为空
+const storyMoleculePuzzles = computed(() => getMoleculePuzzles({
+  subject: subject.value,
+  volume: getConfigVolume(subject.value, volume.value),
+  chapter: chapter.value
+}))
+// 本课可用的时间轴排序题：只认历史试点的 4 组，其余学科/册为空
+const storyTimelinePuzzles = computed(() => getTimelineSequencePuzzles({
+  subject: subject.value,
+  volume: getConfigVolume(subject.value, volume.value),
+  chapter: chapter.value
+}))
+// 本课可用的地形剖面题：只认地理试点的 5 道，其余学科/册为空
+const storyTerrainPuzzles = computed(() => getTerrainProfilePuzzles({
+  subject: subject.value,
+  volume: getConfigVolume(subject.value, volume.value),
+  chapter: chapter.value
+}))
 
 // ==================== 本课知识卡（答错原地复习） ====================
 const cardSheetOpen = ref(false)
@@ -1847,10 +2051,6 @@ function describeEmptyKind(subjectId, volumeKey) {
   return offline ? 'not-downloaded' : 'failed'
 }
 
-function goOfflineBooks() {
-  uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
-}
-
 function retryLoad() {
   // 原地重开当前答题页（SPA 内 redirectTo）：不整页刷新、不白屏，重跑取数与初始化
   const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
@@ -2114,6 +2314,40 @@ onMounted(async () => {
     store.resetGame()
     claimRun('wrong')
     loading.value = false
+  } else if (mode === 'weak') {
+    // 薄弱点练习：按知识点标签抽一轮，先出错过/练过的题，再补没练过的
+    const label = decodeURIComponent(options.kp || '')
+    const weakSubject = options.subject || subject.value
+    const limit = Math.min(20, Math.max(5, parseInt(options.limit, 10) || 10))
+    if (!label) {
+      loading.value = false
+      uni.showToast({ title: '缺少知识点参数', icon: 'none' })
+      setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
+      return
+    }
+    try {
+      const pool = await loadQuestionsBySubject(weakSubject)
+      const wrongIds = new Set((store.wrongQuestions || []).map(q => q && q.id).filter(Boolean))
+      const picked = pickWeakPracticeQuestions(pool || [], label, wrongIds, store.questionStats, limit)
+      if (!picked.length) {
+        loading.value = false
+        uni.showToast({ title: '这个知识点暂无题目', icon: 'none' })
+        setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
+        return
+      }
+      subject.value = weakSubject
+      chapter.value = (Array.isArray(picked[0].tags) && picked[0].tags[0]) || ''
+      store.resetGame()
+      store.startGame(picked)
+      claimRun('weak')
+      questions.value = [...picked]
+      currentIndex.value = 0
+      loading.value = false
+    } catch (err) {
+      console.error('[Weak] 题库加载失败:', err)
+      loading.value = false
+      uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
+    }
   } else if (mode === 'review') {
     // 间隔复习/顽固强化：最多 20 题；错题优先出同类变式，变式池为空才降级为原题
     // 掌握度热力可带 subject+chapter 只看本课（课号在学科内唯一，忽略册）
@@ -2124,6 +2358,22 @@ onMounted(async () => {
     const scopeSubject = options.subject || ''
     const scopeChapter = options.chapter ? Number(options.chapter) : 0
     const scoped = !!(scopeSubject && scopeChapter)
+    // 每日复习额度只约束首页「复习」入口；错题本顽固强化/错题复习是独立练习，不占额度
+    const isDailyReview = reviewPool === 'due'
+    const dailyStats = isDailyReview
+      ? getReviewDailyStats(store.reviewQueue, today, store.reviewAnsweredToday)
+      : null
+    if (isDailyReview && dailyStats.remaining <= 0) {
+      loading.value = false
+      uni.showToast({
+        title: dailyStats.backlog > 0 ? '今天复习已完成，剩余明天继续' : '今天没有到期复习',
+        icon: 'none'
+      })
+      setTimeout(() => uni.navigateBack(), ANIMATION_DURATION.NAVIGATE_BACK)
+      return
+    }
+    const sessionLimit = isDailyReview ? dailyStats.remaining : REVIEW_SESSION_LIMIT
+    reviewCountsDaily.value = isDailyReview
     // 队列只存题 id：优先用答题统计里落库的课键，sup 等旧号再用错题标签补课号
     const tagsById = new Map()
     const lessonById = new Map()
@@ -2169,7 +2419,10 @@ onMounted(async () => {
           })
         })
         // 会话计划：错题先出原题校验（o=0）再出同类变式；w=0 的普通复习题维持原题
-        const plans = buildReviewPlans(dueAll, byId, pools, REVIEW_SESSION_LIMIT)
+        // 每日复习只出今日剩余额度，超出部分留作积压顺延
+        const plans = buildReviewPlans(dueAll, byId, pools, sessionLimit, {
+          includeVariants: !isDailyReview
+        })
         if (plans.length === 0) {
           loading.value = false
           uni.showToast({ title: '题库加载失败，请重试', icon: 'none' })
@@ -2178,6 +2431,11 @@ onMounted(async () => {
         reviewPlans.value = plans
         reviewSessionKeys.value = [...new Set(plans.map(plan => plan.key))]
         reviewTotalDue.value = dueAll.length
+        reviewSessionLimit.value = plans.length
+        // 每日复习与首页同一口径：额度之外的到期条目即积压
+        reviewBacklog.value = isDailyReview && dailyStats
+          ? dailyStats.backlog
+          : Math.max(0, dueAll.length - reviewSessionKeys.value.length)
         reviewSummary.value = null
         reviewSettled.value = null
         const list = plans.map(plan => plan.question)
@@ -2308,8 +2566,19 @@ onMounted(async () => {
     if (parsedLevel && parsedLevel.level === 1) {
       await loadStoryBook(subject.value, volume.value)
       const intro = getStoryIntro(subject.value, volume.value, chapter.value)
+      storyClues.value = []
+      storyFigure.value = { src: '', caption: '', credit: '' }
       if (intro) {
         storyOpenText.value = intro.open
+        storyClues.value = Array.isArray(intro.clues) ? intro.clues : []
+        const figure = intro.figure
+        if (figure && figure.src) {
+          storyFigure.value = {
+            src: getImageUrl(figure.src),
+            caption: figure.caption || '',
+            credit: figure.credit || ''
+          }
+        }
         showStoryOpen.value = true
       }
     }
@@ -2437,14 +2706,14 @@ onShow(() => {
     exitSupersededRun()
     return
   }
-  // 从「离线册」下载完返回：空态下重载一次，否则仍停在「本册未下载」。
+  // 回到本页时若仍停在空态，重载一次，避免一直停在「本册未下载」。
   // 首次进入与已下载态（有题）不会走到这里，不多发请求
   if (!loading.value && questions.value.length === 0 && emptyKind.value) {
     retryLoad()
     return
   }
-  // 答题/闯关场景切到有节奏的 BGM
-  setBgmScene('rhythm')
+  // 答题/闯关场景切到《钟》
+  setBgmScene('bell')
   if (examStyle.value) {
     tickExamRemaining()
     return
@@ -2476,8 +2745,8 @@ onBackPress(() => {
 onUnload(() => {
   persistModeSession()
   flushSfx()
-  // 回静态页恢复舒缓音乐
-  setBgmScene('calm')
+  // 回静态页恢复 lofi
+  setBgmScene('lofi')
   // 兜底：小程序侧系统返回/强制关闭无法弹确认，也按已答题结算，避免统计写了奖励没发
   settleMidwayReward()
   if (timerInterval.value) {
@@ -2536,6 +2805,16 @@ onUnload(() => {
   border-radius: $r-6; transition: width $motion-slow ease;
 }
 .progress-text { font-size: $fs-14; color: $c-gray-500; min-width: 50px; text-align: right; }
+/* 每日复习额度提示：今天要做的题与积压分开，避免用户以为必须清空 */
+.review-quota-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 $sp-16 $sp-8;
+  font-size: $fs-12;
+  color: $c-ink-2;
+}
+.review-quota-sub { font-size: $fs-12; color: $c-gray-500; }
 /* 连击小标记：留在进度行内，不新增纵向高度 */
 .combo-pill {
   flex: none;
@@ -2827,6 +3106,43 @@ onUnload(() => {
 .card-lookup-text { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; }
 .card-lookup-hint { font-size: $fs-12; color: $c-gray-500; }
 
+/* 前置缺口：两行——卡在哪一节 / 那节要求能说清什么；点击直达前置卡 */
+.prereq-hint {
+  margin-top: $sp-8;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  padding: 10px $sp-16;
+  background: $c-surface;
+  border: 1px solid $c-gray-100;
+  border-radius: $r-12;
+}
+.prereq-hint-main { flex: 1; min-width: 0; }
+.prereq-hint-top { display: flex; align-items: center; gap: $sp-8; min-width: 0; }
+.prereq-hint-tag { flex-shrink: 0; font-size: $fs-12; font-weight: bold; color: $c-brand-ink; }
+.prereq-hint-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: $fs-12;
+  color: $c-gray-600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prereq-hint-mastery {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  font-size: $fs-12;
+  line-height: 1.45;
+  color: $c-gray-500;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.prereq-hint-arrow { flex-shrink: 0; font-size: 18px; line-height: 1; color: $c-brand-ink; }
+.prereq-hint:active { opacity: 0.82; }
+
 /* 半屏卡面：只盖下半屏，不挡当前题与解析 */
 .card-sheet-overlay {
   position: fixed; left: 0; right: 0; top: 0; bottom: 0;
@@ -2950,6 +3266,8 @@ onUnload(() => {
 }
 .story-card {
   width: 100%; max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
   background: $c-surface; border-radius: $r-20;
   padding: $sp-24 $sp-20;
   box-shadow: $shadow-2;
@@ -2960,9 +3278,49 @@ onUnload(() => {
   0% { transform: scale(0.9); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
+.story-head { display: flex; align-items: center; justify-content: space-between; gap: $sp-12; }
 .story-label { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; }
 .story-chapter { font-size: $fs-14; color: $c-gray-500; }
-.story-text { font-size: $fs-18; color: $c-gray-900; line-height: 1.8; margin: $sp-8 0 $sp-12; }
+.story-figure {
+  display: flex; flex-direction: column; gap: $sp-4;
+  border-radius: $r-12; overflow: hidden;
+  background: rgba(0, 0, 0, 0.04);
+}
+.story-figure-img {
+  display: block; width: 100%; height: 168px;
+}
+.story-figure-cap {
+  padding: 0 $sp-8;
+  font-size: $fs-12; color: $c-gray-600; line-height: 1.5;
+}
+.story-figure-credit {
+  padding: 0 $sp-8 $sp-8;
+  font-size: 10px; color: $c-gray-500;
+}
+.story-text { font-size: $fs-18; color: $c-gray-900; line-height: 1.8; margin: $sp-8 0 0; }
+.story-clues {
+  display: flex; flex-direction: column; gap: $sp-4;
+  padding: $sp-8 $sp-12; border-radius: $r-12;
+  background: rgba(0, 0, 0, 0.04);
+}
+.story-clues-title { font-size: $fs-12; color: $c-gray-500; letter-spacing: 1px; }
+.story-clue { display: flex; align-items: flex-start; gap: $sp-8; }
+.story-clue-index {
+  flex: none; width: 18px; height: 18px; border-radius: 50%;
+  font-size: 11px; line-height: 18px; text-align: center;
+  color: $c-white; background: $c-brand-ink;
+}
+.story-clue-text { flex: 1; font-size: $fs-14; color: $c-gray-900; line-height: 1.6; }
+/* 分子搭建入口：引子卡内的次要入口，不抢「开始答题」的主按钮位 */
+.story-puzzle-link {
+  display: flex; align-items: center; gap: $sp-8;
+  padding: $sp-12 $sp-16;
+  background: $c-brand-soft; border-radius: $r-12;
+}
+.story-puzzle-ico { font-size: $fs-16; }
+.story-puzzle-text { flex: 1; font-size: $fs-14; font-weight: 600; color: $c-brand-ink; }
+.story-puzzle-arrow { font-size: $fs-18; color: $c-brand-ink; }
+.story-puzzle-link:active { opacity: 0.8; }
 .story-actions { display: flex; align-items: center; justify-content: space-between; gap: $sp-16; }
 .story-start-btn {
   flex: 1; background: $c-brand;

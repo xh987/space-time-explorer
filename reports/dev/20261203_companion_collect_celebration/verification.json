@@ -1,0 +1,74 @@
+{
+  "cases": {
+    "common": {
+      "call": {
+        "ok": true
+      },
+      "mid": {
+        "stage": true,
+        "cls": "outing-stage tier-common",
+        "pointerEvents": "none",
+        "title": "发现「燧石火种」",
+        "sub": "普通 · 本周第 1 件 · 经验 +13",
+        "shortSfxCount": 1,
+        "toast": ""
+      },
+      "after": {
+        "stage": false,
+        "cls": "",
+        "pointerEvents": "",
+        "title": "",
+        "sub": "",
+        "shortSfxCount": 1,
+        "toast": ""
+      }
+    },
+    "mythic": {
+      "call": {
+        "ok": true
+      },
+      "mid": {
+        "stage": true,
+        "cls": "outing-stage tier-mythic",
+        "pointerEvents": "none",
+        "title": "发现「东方红一号模型」",
+        "sub": "神话 · 本周第 2 件 · 经验 +13",
+        "shortSfxCount": 3,
+        "toast": ""
+      },
+      "after": {
+        "stage": false,
+        "cls": "",
+        "pointerEvents": "",
+        "title": "",
+        "sub": "",
+        "shortSfxCount": 3,
+        "toast": ""
+      }
+    },
+    "duplicate": {
+      "call": {
+        "ok": true
+      },
+      "mid": {
+        "stage": false,
+        "cls": "",
+        "pointerEvents": "",
+        "title": "",
+        "sub": "",
+        "shortSfxCount": 0,
+        "toast": "已拥有该藏品，未重复计入"
+      },
+      "after": {
+        "stage": false,
+        "cls": "",
+        "pointerEvents": "",
+        "title": "",
+        "sub": "",
+        "shortSfxCount": 0,
+        "toast": "已拥有该藏品，未重复计入"
+      }
+    }
+  },
+  "pageLoaded": true
+}

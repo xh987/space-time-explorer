@@ -7,7 +7,9 @@ import { chapterNames, unitGroups, getVolumeConfig, getChapterNames, parseLevelI
 import { buildLevelId, buildChapterTag, getChapterNumber } from './levelUtils'
 import { isSubjectVisible } from './subjectVisibility'
 import { getLearnedChapterKeys } from './learnedScope'
-import { getDueReviewItems } from './reviewQueue'
+import { getDueReviewItems, getReviewDailyStats, getQuestionSubjectId } from './reviewQueue'
+import { buildWeakPointsFromWrong, subjectNameOf } from './weakPoints'
+import { getLocalDateKey } from './localDate'
 
 /**
  * 按章节统计答题数据（公共函数）
@@ -402,6 +404,35 @@ export function findNextIncompleteLevel(store) {
   return null
 }
 
+/**
+ * 某一关通关后的「继续闯关」目标：同科同册顺序往后，第一个已解锁且未通关的关卡。
+ * 不再把当前关（或更早的关）当成继续目标：重新打旧关时也不会被送回原地。
+ * 已通关的后续关直接跳过；到册末会自然跨到下一册（由 buildRecommendTarget 定位册别）。
+ * 找不到可继续的关卡时返回 null，调用方回落到地图。
+ */
+export function findNextLevelAfter(store, levelId) {
+  if (!store || !levelId) return null
+  const parsed = parseLevelId(String(levelId).replace(/-speed$/, ''))
+  if (!parsed.chapter || !parsed.level) return null
+  const unlocked = Array.isArray(store.unlockedLevels) ? store.unlockedLevels : []
+  const progress = store.levelProgress || {}
+  // 每课固定 3 关；最多扫 80 个候选，兜住配置里尚未覆盖的占位课
+  let chapter = parsed.chapter
+  let level = parsed.level
+  for (let guard = 0; guard < 80; guard++) {
+    level += 1
+    if (level > 3) {
+      chapter += 1
+      level = 1
+    }
+    const id = buildLevelId(chapter, level, parsed.subjectId)
+    if (!unlocked.includes(id)) continue
+    if (progress[id] && progress[id].completed) continue
+    return buildRecommendTarget(parsed.subjectId, chapter, level, 'next')
+  }
+  return null
+}
+
 // 全部通关兜底：复习最近玩过的那一关，不再一律回第 1 课（末关通关后会被送回已通关的第 1 关）
 function getAllClearTarget(store) {
   const progress = store.levelProgress || {}
@@ -467,6 +498,342 @@ export function recommendNextLevel(store) {
     return getDefaultTarget(store, true)
   }
   return getProgressTarget(store, scope) || getAllClearTarget(store) || getDefaultTarget(store, false)
+}
+
+// ==================== 首页「下一步做什么」推荐 ====================
+// 组合已有能力：到期复习 / 薄弱知识点重练 / 错题本 / 未通关关卡 / 久未练习的学科。
+// 只读 store，不改答题、复习与金币结算；展示/点击反馈只用于降权，避免同一条常驻。
+
+const RECOMMEND_FEEDBACK_KEY = 'ste_recommend_state_v1'
+const RECOMMEND_MAX = 3
+const DAY_MS = 24 * 60 * 60 * 1000
+
+function readRecommendStorage(key) {
+  try {
+    if (typeof uni === 'undefined') return null
+    return uni.getStorageSync(key)
+  } catch (e) {
+    return null
+  }
+}
+
+function writeRecommendStorage(key, value) {
+  try {
+    if (typeof uni === 'undefined') return
+    uni.setStorageSync(key, value)
+  } catch (e) {
+    /* 反馈写失败不影响推荐 */
+  }
+}
+
+function emptyFeedback() {
+  return { v: 1, topDates: {}, clicked: {} }
+}
+
+export function readRecommendFeedback() {
+  const raw = readRecommendStorage(RECOMMEND_FEEDBACK_KEY)
+  let parsed = raw
+  try {
+    if (typeof raw === 'string') parsed = JSON.parse(raw)
+  } catch (e) {
+    parsed = null
+  }
+  // 兼容个别平台把 setStorageSync 的值包成 { type, data } 的形态
+  if (parsed && parsed.data !== undefined && parsed.topDates === undefined) {
+    try {
+      parsed = typeof parsed.data === 'string' ? JSON.parse(parsed.data) : parsed.data
+    } catch (e) {
+      parsed = null
+    }
+  }
+  if (!parsed || typeof parsed !== 'object') return emptyFeedback()
+  return {
+    v: 1,
+    topDates: parsed.topDates && typeof parsed.topDates === 'object' ? parsed.topDates : {},
+    clicked: parsed.clicked && typeof parsed.clicked === 'object' ? parsed.clicked : {}
+  }
+}
+
+function daysBetween(fromKey, toKey) {
+  if (!fromKey || !toKey) return 0
+  const from = new Date(`${fromKey}T00:00:00`)
+  const to = new Date(`${toKey}T00:00:00`)
+  if (isNaN(from.getTime()) || isNaN(to.getTime())) return 0
+  return Math.max(0, Math.round((to - from) / DAY_MS))
+}
+
+function tsDayKey(ts) {
+  const value = Number(ts) || 0
+  return value > 0 ? getLocalDateKey(value) : ''
+}
+
+// 展示疲劳：近 3 天当过第一名、或刚点过，都降权；只影响排序，不删候选
+function feedbackPenalty(key, feedback, today) {
+  if (!key || !feedback) return 0
+  let penalty = 0
+  const dates = Array.isArray(feedback.topDates[key]) ? feedback.topDates[key] : []
+  dates.forEach((date) => {
+    if (date && date < today && daysBetween(date, today) <= 3) penalty += 8
+  })
+  const clickedAt = Number(feedback.clicked[key]) || 0
+  if (clickedAt > 0) {
+    const hours = (Date.now() - clickedAt) / 3600000
+    if (hours < 24) penalty += 32
+    else if (hours < 72) penalty += 14
+  }
+  return penalty
+}
+
+export function markRecommendShown(list, today) {
+  if (!Array.isArray(list) || list.length === 0) return
+  const key = list[0] && list[0].key
+  if (!key || !today) return
+  const feedback = readRecommendFeedback()
+  const dates = Array.isArray(feedback.topDates[key]) ? feedback.topDates[key].slice() : []
+  if (!dates.includes(today)) {
+    dates.push(today)
+    feedback.topDates[key] = dates.slice(-4)
+    writeRecommendStorage(RECOMMEND_FEEDBACK_KEY, feedback)
+  }
+}
+
+export function markRecommendClicked(key) {
+  if (!key) return
+  const feedback = readRecommendFeedback()
+  feedback.clicked[key] = Date.now()
+  // 只保留最近 20 个点击键，避免反馈无限增长
+  const keys = Object.keys(feedback.clicked)
+  if (keys.length > 20) {
+    keys.sort((a, b) => feedback.clicked[b] - feedback.clicked[a])
+      .slice(20)
+      .forEach((old) => { delete feedback.clicked[old] })
+  }
+  writeRecommendStorage(RECOMMEND_FEEDBACK_KEY, feedback)
+}
+
+// 某学科最近一次真实活动：关卡时间戳与题目作答时间取大
+function lastActivityOfSubject(store, subjectId) {
+  let latest = 0
+  const progress = (store && store.levelProgress) || {}
+  Object.keys(progress).forEach((id) => {
+    const parsed = parseLevelId(id)
+    if (!parsed || parsed.subjectId !== subjectId) return
+    const item = progress[id] || {}
+    latest = Math.max(latest, Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+  })
+  const stats = (store && store.questionStats) || {}
+  Object.keys(stats).forEach((qid) => {
+    if (getQuestionSubjectId(qid) !== subjectId) return
+    latest = Math.max(latest, Number(stats[qid] && stats[qid].lastAnswered) || 0)
+  })
+  return latest
+}
+
+// 薄弱点最近练过没有：同知识点的错题/作答时间取大
+function weakPointLastTouched(store, label) {
+  let latest = 0
+  const wrong = Array.isArray(store && store.wrongQuestions) ? store.wrongQuestions : []
+  const stats = (store && store.questionStats) || {}
+  wrong.forEach((q) => {
+    if (!q || !Array.isArray(q.tags) || !q.tags.includes(label)) return
+    const stat = stats[q.id] || {}
+    latest = Math.max(
+      latest,
+      Number(q.lastWrongTime) || 0,
+      Number(stat.lastAnswered) || 0
+    )
+  })
+  return latest
+}
+
+function levelCandidate(target, icon, title, score) {
+  if (!target) return null
+  return {
+    key: 'level:' + target.levelId,
+    icon,
+    title,
+    meta: target.desc,
+    score,
+    action: { type: 'level', target }
+  }
+}
+
+// 最近一局没做完的关卡：优先让用户接着上次的进度，而不是跳到更后面的关
+function findResumeTarget(store) {
+  const progress = (store && store.levelProgress) || {}
+  let best = null
+  Object.keys(progress).forEach((id) => {
+    const parsed = parseLevelId(id)
+    if (!parsed || !parsed.chapter || !parsed.level) return
+    if (!isSubjectVisible(parsed.subjectId)) return
+    const item = progress[id] || {}
+    if (item.completed) return
+    if (!(Number(item.currentIndex) > 0)) return
+    const time = Math.max(Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+    if (!best || time > best.time) best = { parsed, time }
+  })
+  if (!best) return null
+  return buildRecommendTarget(best.parsed.subjectId, best.parsed.chapter, best.parsed.level, 'resume')
+}
+
+/**
+ * 生成首页 1-3 条可直接执行的建议。
+ * @param {Object} store Pinia game store
+ * @param {Object} options { today, totalCorrect, reviewStats, feedback }
+ * @returns {Array} 按优先级降序的推荐项
+ */
+export function buildHomeRecommendations(store, options = {}) {
+  if (!store) return []
+  const today = options.today || (typeof store.getTodayStr === 'function' ? store.getTodayStr() : getLocalDateKey())
+  const totalCorrect = Math.max(0, Number(options.totalCorrect) || 0)
+  const feedback = options.feedback || emptyFeedback()
+  const reviewStats = options.reviewStats || getReviewDailyStats(
+    store.reviewQueue,
+    today,
+    typeof store.reviewAnsweredToday === 'number' ? store.reviewAnsweredToday : 0
+  )
+  const scopeKeys = getLearnedChapterKeys(store)
+  const progress = store.levelProgress || {}
+  const candidates = []
+  const usedLevelIds = new Set()
+
+  const pushLevel = (candidate) => {
+    if (!candidate || !candidate.action || !candidate.action.target) return
+    const levelId = candidate.action.target.levelId
+    if (usedLevelIds.has(levelId)) return
+    usedLevelIds.add(levelId)
+    candidates.push(candidate)
+  }
+
+  // 1) 到期复习：时间敏感，最高优先；今天额度做完就不再出现
+  if (reviewStats && reviewStats.remaining > 0) {
+    candidates.push({
+      key: 'review',
+      icon: '🔁',
+      title: `复习到期 ${reviewStats.remaining} 题`,
+      meta: reviewStats.backlog > 0 ? `积压 ${reviewStats.backlog} 题` : '间隔重复 · 今天清一轮',
+      score: 100 + Math.min(20, reviewStats.remaining),
+      action: { type: 'review' }
+    })
+  }
+
+  // 2) 薄弱知识点：错误率高且最近没练的优先；已掌握（错误率很低）不再推荐
+  const weakList = buildWeakPointsFromWrong(store.wrongQuestions, store.questionStats)
+  const weak = weakList.find((item) => isSubjectVisible(item.subject)
+    && !(item.errorRate <= 0.15 && item.attempts >= 5))
+  if (weak) {
+    const lastTouched = weakPointLastTouched(store, weak.label)
+    const hours = lastTouched > 0 ? (Date.now() - lastTouched) / 3600000 : Infinity
+    const recencyPenalty = hours < 24 ? 28 : (hours < 72 ? 12 : 0)
+    candidates.push({
+      key: `weak:${weak.subject}|${weak.label}`,
+      icon: '🎯',
+      title: `重练薄弱点 · ${weak.label}`,
+      meta: `${weak.subjectName} · 错 ${weak.wrong}/${weak.attempts}`,
+      score: 72 + Math.round(weak.errorRate * 20) + Math.min(5, weak.wrong)
+        + (weak.wrong >= 3 ? 6 : 0) - recencyPenalty,
+      action: { type: 'weak', subject: weak.subject, kp: weak.label }
+    })
+  } else if (Array.isArray(store.wrongQuestions) && store.wrongQuestions.length > 0) {
+    // 没有可重练的知识点时，直接开一轮错题重练
+    candidates.push({
+      key: 'wrong-book',
+      icon: '📕',
+      title: `错题重练 · ${store.wrongQuestions.length} 题`,
+      meta: '从错题本抽一轮',
+      score: 64,
+      action: { type: 'wrong' }
+    })
+  }
+
+  // 3) 未通关关卡：优先接着最近没做完的那关，其次已解锁的下一关。
+  // 完全没学过且答题不足 10 道时，不把默认解锁的 1-1 包装成「继续」，交给下面的兜底文案
+  const next = (scopeKeys.size > 0 || totalCorrect >= 10)
+    ? (findResumeTarget(store) || findNextIncompleteLevel(store))
+    : null
+  if (next) {
+    const item = progress[next.levelId] || {}
+    const time = Math.max(Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+    const hours = time > 0 ? (Date.now() - time) / 3600000 : Infinity
+    const recencyPenalty = hours < 24 ? 35 : (hours < 72 ? 15 : 0)
+    pushLevel(levelCandidate(
+      next,
+      '🗺️',
+      `继续 ${next.chapterTag} 第${next.level}关`,
+      58 - recencyPenalty
+    ))
+  }
+
+  // 4) 最近没碰过的已学学科：按天数抬分，学过一次就会重新计时
+  if (scopeKeys.size > 0) {
+    const subjects = new Set()
+    scopeKeys.forEach((key) => { subjects.add(String(key).split('|')[0]) })
+    let staleBest = null
+    subjects.forEach((subjectId) => {
+      if (!isSubjectVisible(subjectId)) return
+      const last = lastActivityOfSubject(store, subjectId)
+      const days = last > 0 ? daysBetween(tsDayKey(last), today) : 7
+      if (days < 3) return
+      // 该学科里最近动过的一关；没有时间戳时取课次最高的一关
+      let chosen = null
+      let chosenTime = -1
+      Object.keys(progress).forEach((id) => {
+        const parsed = parseLevelId(id)
+        if (!parsed || parsed.subjectId !== subjectId || !parsed.chapter || !parsed.level) return
+        const item = progress[id] || {}
+        const time = Math.max(Number(item.lastPlayed) || 0, Number(item.completedAt) || 0)
+        const higher = chosen && (parsed.chapter > chosen.chapter
+          || (parsed.chapter === chosen.chapter && parsed.level > chosen.level))
+        if (time > chosenTime || (time === chosenTime && (!chosen || higher))) {
+          chosen = parsed
+          chosenTime = time
+        }
+      })
+      if (!chosen) return
+      const target = buildRecommendTarget(subjectId, chosen.chapter, chosen.level, 'stale')
+      if (!target) return
+      const candidate = levelCandidate(
+        target,
+        '🧭',
+        `${subjectNameOf(subjectId)} ${Math.min(days, 99)} 天没练`,
+        30 + Math.min(14, days)
+      )
+      if (candidate && (!staleBest || candidate.score > staleBest.score)) staleBest = candidate
+    })
+    pushLevel(staleBest)
+  }
+
+  // 5) 数据不足兜底：始终给一个能点的入口，不留空白
+  if (candidates.length === 0) {
+    const fallback = recommendNextLevel(store) || buildRecommendTarget('history', 1, 1, 'start')
+    if (fallback) {
+      candidates.push({
+        key: 'onboard:' + fallback.levelId,
+        icon: '🚀',
+        title: totalCorrect < 10
+          ? '先做几题，我再推荐'
+          : (fallback.reason === 'all-clear' ? '复习一关保持手感' : '从第一关热身'),
+        meta: fallback.desc,
+        score: 80,
+        action: { type: 'level', target: fallback }
+      })
+    } else {
+      candidates.push({
+        key: 'onboard:volume',
+        icon: '🚀',
+        title: '先去选一册开始练习',
+        meta: '答几题后这里会出现针对性建议',
+        score: 80,
+        action: { type: 'volume-select' }
+      })
+    }
+  }
+
+  const ranked = candidates
+    .map((item) => ({ ...item, score: item.score - feedbackPenalty(item.key, feedback, today) }))
+    .sort((a, b) => (b.score - a.score) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+
+  return ranked.slice(0, RECOMMEND_MAX)
 }
 
 /**

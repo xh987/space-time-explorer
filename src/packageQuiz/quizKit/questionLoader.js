@@ -12,6 +12,7 @@ import { getBookEntry, getSubjectVolumes, getBookAvailability } from './quizBook
 
 // #ifdef H5
 import { loadBookAsset, loadBookIndex, getBookAssetError, getBookIndexError } from './quizAssetLoader'
+import { onContentChanged } from '../../utils/appUpdate/contentStore'
 // #endif
 // #ifndef H5
 import { loadStaticBook } from './quizStaticData'
@@ -28,6 +29,16 @@ const questionCache = {
   biology: {},
   chemistry: {}
 }
+
+// #ifdef H5
+// 内容包切换后，题目聚合缓存也要失效，否则页面仍拿到旧数组
+function resetQuestionCache() {
+  Object.keys(questionCache).forEach((subject) => {
+    questionCache[subject] = {}
+  })
+}
+onContentChanged(resetQuestionCache)
+// #endif
 
 async function readBook(subjectId, volume, options = {}) {
   // #ifdef H5

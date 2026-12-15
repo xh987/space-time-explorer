@@ -11,9 +11,15 @@ import { initUploadQueue, onAppForeground, onAppBackground, applyReportSwitch } 
 import { isReportEnabled } from './utils/collectionConfig'
 import { touchTrial } from './utils/trial'
 import { initLocalDayClock, onLocalDayChange, checkLocalDayChange } from './utils/dayRollover'
+import { isStandaloneMode } from './utils/standalone'
+import { ensureLocalBackup } from './utils/localBackup'
+import { sfx } from './utils/sfx'
+import { scheduleUpdateCheck } from './utils/appUpdate/updater'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
 // #endif
+
+const STANDALONE = isStandaloneMode()
 
 // 设置内开关：默认开启，无告知弹窗；任意页面 uni.$emit('ste:report-settings') 打开
 function showReportSettings() {
@@ -69,8 +75,13 @@ export default {
     } catch (e) {
       console.warn('[companion] illustration refund skipped:', e)
     }
-    // 云服务：恢复上次登录（本机保存的是派生密钥），并按需静默同步一次
-    initCloudSync()
+    // 云服务：单机模式完全不初始化同步；否则恢复上次登录并按需静默同步一次
+    if (STANDALONE) {
+      // 单机：每天首次启动留一份本机四层快照，个人页「本机备份」始终可用
+      try { ensureLocalBackup() } catch (e) { console.warn('[backup] local snapshot skipped:', e) }
+    } else {
+      initCloudSync()
+    }
     // 存档损坏：本次启动只提示一次，说明原文已旁路备份、不会被空档覆盖
     const damage = consumeStorageDamageNotice()
     if (damage) {
@@ -86,6 +97,8 @@ export default {
     // 首屏渲染后再预取「最近打开的册」，进关不等网络；失败静默，不影响启动
     prefetchLastBook()
     // #endif
+    // 应用内更新：内容包静默更新；APK 有更高版本才提示。原生壳之外自动跳过
+    scheduleUpdateCheck()
     // 关卡名/单元组为答题链路数据，启动后异步预取，首屏不依赖
     preloadChapterConfig()
     // 最小验证埋点：旧存档回算近似日数据（标派生），新数据由前台计时与答题计数累加
@@ -94,17 +107,19 @@ export default {
     } catch (e) {
       console.warn('[metrics] init failed:', e)
     }
-    // 增量上报队列：仅初始化与生命周期挂载；开关关闭时只停不发
-    try {
-      initUploadQueue({ store: useGameStore(), userStore: useUserStore(), appVersion: __APP_VERSION__ })
-    } catch (e) {
-      console.warn('[upload] init failed:', e)
-    }
-    // 上报开关：默认开启、静默；设置内的关闭出口走全局事件
-    try {
-      uni.$on('ste:report-settings', showReportSettings)
-    } catch (e) {
-      /* 事件挂载失败不影响启动 */
+    // 增量上报队列：单机模式不初始化、不上报；否则仅初始化与生命周期挂载
+    if (!STANDALONE) {
+      try {
+        initUploadQueue({ store: useGameStore(), userStore: useUserStore(), appVersion: __APP_VERSION__ })
+      } catch (e) {
+        console.warn('[upload] init failed:', e)
+      }
+      // 上报开关：默认开启、静默；设置内的关闭出口走全局事件
+      try {
+        uni.$on('ste:report-settings', showReportSettings)
+      } catch (e) {
+        /* 事件挂载失败不影响启动 */
+      }
     }
     // 确保首次启动时正确跳转到首页
     const pages = getCurrentPages()
@@ -114,19 +129,23 @@ export default {
   },
   onShow() {
     console.log('App Show')
+    // 小程序/App 端回前台：从暂停位置续播 BGM（H5 由 sfx 内部的 visibilitychange 兜底，重复调用幂等）
+    sfx.onForeground()
     // 挂起期间定时器可能被冻结：回到前台先补一次跨天判定
     checkLocalDayChange()
     // 跨天后回到前台也算一个新的使用日
     touchTrial()
     onAppShow()
     recordEvent('app', 'show')
-    onAppForeground()
+    if (!STANDALONE) onAppForeground()
   },
   onHide() {
     console.log('App Hide')
+    // 小程序/App 端切后台：立即收掉 BGM 与音效，不在后台残留声音
+    sfx.onBackground()
     onAppHide()
     recordEvent('app', 'hide')
-    onAppBackground()
+    if (!STANDALONE) onAppBackground()
   }
 }
 </script>
@@ -173,36 +192,36 @@ view, text, image, scroll-view, swiper, button, input, textarea, navigator {
 }
 
 .icon-chapter {
-  -webkit-mask-image: url('./static/icons/icon-chapter.svg');
-  mask-image: url('./static/icons/icon-chapter.svg');
+  -webkit-mask-image: var(--icon-chapter, url('./static/icons/icon-chapter.svg'));
+  mask-image: var(--icon-chapter, url('./static/icons/icon-chapter.svg'));
 }
 .icon-level {
-  -webkit-mask-image: url('./static/icons/icon-level.svg');
-  mask-image: url('./static/icons/icon-level.svg');
+  -webkit-mask-image: var(--icon-level, url('./static/icons/icon-level.svg'));
+  mask-image: var(--icon-level, url('./static/icons/icon-level.svg'));
 }
 .icon-atlas {
-  -webkit-mask-image: url('./static/icons/icon-atlas.svg');
-  mask-image: url('./static/icons/icon-atlas.svg');
+  -webkit-mask-image: var(--icon-atlas, url('./static/icons/icon-atlas.svg'));
+  mask-image: var(--icon-atlas, url('./static/icons/icon-atlas.svg'));
 }
 .icon-lock {
-  -webkit-mask-image: url('./static/icons/icon-lock.svg');
-  mask-image: url('./static/icons/icon-lock.svg');
+  -webkit-mask-image: var(--icon-lock, url('./static/icons/icon-lock.svg'));
+  mask-image: var(--icon-lock, url('./static/icons/icon-lock.svg'));
 }
 .icon-star {
-  -webkit-mask-image: url('./static/icons/icon-star.svg');
-  mask-image: url('./static/icons/icon-star.svg');
+  -webkit-mask-image: var(--icon-star, url('./static/icons/icon-star.svg'));
+  mask-image: var(--icon-star, url('./static/icons/icon-star.svg'));
 }
 .icon-timer {
-  -webkit-mask-image: url('./static/icons/icon-timer.svg');
-  mask-image: url('./static/icons/icon-timer.svg');
+  -webkit-mask-image: var(--icon-timer, url('./static/icons/icon-timer.svg'));
+  mask-image: var(--icon-timer, url('./static/icons/icon-timer.svg'));
 }
 .icon-coin {
-  -webkit-mask-image: url('./static/icons/icon-coin.svg');
-  mask-image: url('./static/icons/icon-coin.svg');
+  -webkit-mask-image: var(--icon-coin, url('./static/icons/icon-coin.svg'));
+  mask-image: var(--icon-coin, url('./static/icons/icon-coin.svg'));
 }
 .icon-exp {
-  -webkit-mask-image: url('./static/icons/icon-exp.svg');
-  mask-image: url('./static/icons/icon-exp.svg');
+  -webkit-mask-image: var(--icon-exp, url('./static/icons/icon-exp.svg'));
+  mask-image: var(--icon-exp, url('./static/icons/icon-exp.svg'));
 }
 
 /* ===== 画布高度单位：1% 可视画布高 =====

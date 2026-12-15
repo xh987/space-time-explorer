@@ -260,7 +260,9 @@
         <view class="skeleton-line skeleton-short"></view>
       </view>
       <view v-if="storyCloseText" class="story-close-card">
-        <text class="story-close-label">📖 本{{ unitWord }}收束 · {{ chapter }}</text>
+        <view class="story-close-head">
+          <text class="story-close-label">📖 本{{ unitWord }}收束 · {{ chapter }}</text>
+        </view>
         <text class="story-close-text">{{ storyCloseText }}</text>
       </view>
       </template>
@@ -293,6 +295,21 @@
               <text v-if="record.question.explanation" class="review-explanation">
                 {{ record.question.explanation }}
               </text>
+              <!-- 错题前置缺口：能定位到前置课时才出现，点一下直达那张知识卡 -->
+              <view
+                v-if="!record.isCorrect && prereqHints[record.question.id]"
+                class="review-prereq"
+                @tap="openPrereqCard(prereqHints[record.question.id].card)"
+              >
+                <view class="review-prereq-main">
+                  <view class="review-prereq-top">
+                    <text class="review-prereq-tag">前置：{{ prereqHints[record.question.id].card.chapterTag }}</text>
+                    <text class="review-prereq-name">{{ prereqHints[record.question.id].card.name }}</text>
+                  </view>
+                  <text v-if="prereqHints[record.question.id].mastery" class="review-prereq-mastery">要能说清：{{ prereqHints[record.question.id].mastery }}</text>
+                </view>
+                <text class="review-prereq-arrow">›</text>
+              </view>
             </view>
           </view>
         </view>
@@ -389,12 +406,15 @@ import { buildExpRunKey, resolveRepeatExpRate, consumeDailyRepeatExp, refundDail
 import { typeNames, parseLevelId } from '../../utils/questionConfig'
 import { loadQuestionsBySubject, loadQuestionsByVolume, getLevelQuestions, getUnitGroups, getChapterLevels } from '../quizKit/questionLoader'
 import { prefetchNextLevelBook, getConfigVolume, isMapVolume } from '../quizKit/quizPrefetch'
+import { findNextLevelAfter } from '../../utils/smartAnalysis'
 import { getVolumeTitle, getVolumeLabel, saveLastVolumeTitle } from '../../utils/volumeTitle'
 import { getStoryIntro, hasSeenStoryClose, markStoryCloseSeen, isChapterStoryCompleted, loadStoryBook } from '../../utils/storyIntro'
 import { checkAchievements, calculateStats, rarityConfig } from '../../utils/achievements'
 import { unlockCardsFromProgress, buildCardUnlockState } from '../../utils/cardUnlock'
 import { markDailyPlanTask } from '../../utils/dailyPlan'
 import { buildCardContent, loadCardContent, cardContentVersion, isCardContentReady } from '../../utils/cardContent'
+import { loadPrereqHint, prereqCardUrl } from '../../utils/prereq'
+import { parseQuestionLesson } from '../../utils/masteryHeat'
 import { getMetricDayStats } from '../../utils/metrics'
 import { buildChapterTag } from '../../utils/levelUtils'
 import { grantCollectible } from '../../utils/contentCoinPolicy'
@@ -522,6 +542,37 @@ const cardContentMissing = ref(false)
 const CARD_READY_WAIT_MS = 600
 
 const answerRecords = computed(() => store.answers || [])
+
+// 错题前置提示：只给本局答错的题补「卡在哪一节 / 那节要求什么」，按题号去重后一次取回
+const prereqHints = ref({})
+
+const loadReviewPrereqs = async () => {
+  const byId = {}
+  answerRecords.value.forEach((record) => {
+    if (!record || record.isCorrect || !record.question || !record.question.id) return
+    if (!byId[record.question.id]) byId[record.question.id] = record.question
+  })
+  const ids = Object.keys(byId)
+  if (!ids.length) return
+  const entries = await Promise.all(ids.map(async (id) => {
+    const question = byId[id]
+    const cardId = parseQuestionLesson(id, question.tags, question.lesson)
+    const hint = cardId ? await loadPrereqHint(cardId) : null
+    return [id, hint]
+  }))
+  const map = {}
+  entries.forEach(([id, hint]) => {
+    if (hint) map[id] = hint
+  })
+  prereqHints.value = map
+}
+
+onMounted(loadReviewPrereqs)
+
+const openPrereqCard = (card) => {
+  const url = prereqCardUrl(card)
+  if (url) uni.navigateTo({ url })
+}
 
 // ==================== 限时小卷 ====================
 const isExam = computed(() => gameMode.value === 'exam')
@@ -1583,6 +1634,21 @@ const onPrimaryAction = () => {
     retryLevel()
     return
   }
+  // 通关后的「继续闯关」：直接进入下一个已解锁且未通关的关卡。
+  // 之前统一回地图并高亮刚打完的那一关，重打旧关或跨课时会停在更前面的关卡上，
+  // 看起来就像「继续闯关跳回去了」；找不到可继续的关卡（已追平/末关）才回地图。
+  if (gameMode.value === 'level' && isLevelPassed.value && levelId.value) {
+    const nextTarget = findNextLevelAfter(store, levelId.value)
+    if (nextTarget) {
+      const params = ['subject=' + nextTarget.subject, 'volume=' + nextTarget.volume, 'levelId=' + nextTarget.levelId]
+      uni.redirectTo({
+        url: '/packageQuiz/adventure-map/adventure-map?' + params.join('&'),
+        success: () => { store.resetGame() },
+        fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
+      })
+      return
+    }
+  }
   playAgain()
 }
 
@@ -2253,6 +2319,43 @@ const goHome = (fromPrimary = false) => {
   font-size: $fs-14; color: $c-gray-500; line-height: 1.5; padding: $sp-8 $sp-12;
   background: $c-brand-soft; border-radius: $r-8; border-left: 3px solid $c-brand; display: block;
 }
+/* 错题前置：两行——前置课次 / 该课掌握标准；整块可点，直达知识卡 */
+.review-prereq {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  min-height: 44px;
+  box-sizing: border-box;
+  margin-top: $sp-8;
+  padding: 8px $sp-12;
+  background: $c-surface;
+  border: 1px solid $c-gray-100;
+  border-radius: $r-8;
+}
+.review-prereq-main { flex: 1; min-width: 0; }
+.review-prereq-top { display: flex; align-items: center; gap: $sp-8; min-width: 0; }
+.review-prereq-tag { flex-shrink: 0; font-size: $fs-12; font-weight: bold; color: $c-brand-ink; }
+.review-prereq-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: $fs-12;
+  color: $c-gray-600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.review-prereq-mastery {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  font-size: $fs-12;
+  line-height: 1.45;
+  color: $c-gray-500;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.review-prereq-arrow { flex-shrink: 0; font-size: 18px; line-height: 1; color: $c-brand-ink; }
+.review-prereq:active { opacity: 0.82; }
 
 .achievement-section { background: $c-surface; border-radius: $r-16; padding: $sp-20; margin-bottom: $sp-20; }
 .achievement-title {
@@ -2298,7 +2401,8 @@ const goHome = (fromPrimary = false) => {
   padding: $sp-16 $sp-20;
   box-shadow: $shadow-1;
 }
-.story-close-label { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; display: block; margin-bottom: $sp-8; }
+.story-close-head { display: flex; align-items: center; justify-content: space-between; gap: $sp-12; margin-bottom: $sp-8; }
+.story-close-label { font-size: $fs-14; font-weight: bold; color: $c-brand-ink; display: block; }
 .story-close-text { font-size: $fs-16; color: $c-gray-900; line-height: 1.7; display: block; }
 
 /* 懒加载占位：收束卡片骨架 / 知识卡片骨架 / 离线兜底 */

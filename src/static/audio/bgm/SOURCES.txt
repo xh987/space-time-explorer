@@ -1,0 +1,21 @@
+BGM 素材来源与许可（wt-dev / src/static/audio/bgm）
+
+lofi.m4a —— 平时（探索 / 首页 / 关卡 / 图鉴 / 个人页 / 结算）
+  原曲：Lofi Beat Loop Schmoop
+  作者：Seth_Makes_Sounds
+  来源：https://freesound.org/people/Seth_Makes_Sounds/sounds/722425/
+  下载：https://cdn.freesound.org/previews/722/722425_13228046-hq.mp3（站点公开 hq 预览，128 kbps）
+  许可：Creative Commons 0 1.0（CC0，公有领域贡献，可商用、无需署名）
+        https://creativecommons.org/publicdomain/zero/1.0/
+  加工：取 0.0–60.0s（原曲 30.0s 循环单元的 2 个周期），接缝 0.25s 等功率重叠，单声道 AAC-LC 96 kbps。
+
+bell.m4a —— 答题 / 闯关 / 冲刺（李斯特《钟》La Campanella）
+  原作：Franz Liszt, Grandes études de Paganini, S.141 No.3 "La Campanella"（作曲 1851，公版）
+  演奏：Nano Yozakura（DTM/MML 制作，Salamander Grand Piano 6.0 音源，无效果器渲染）
+  来源：IMSLP（Petrucci Music Library）乐谱页 PMLP2569 的 Synthesized/MIDI 录音
+        https://imslp.org/wiki/Grandes_%C3%A9tudes_de_Paganini,_S.141_(Liszt,_Franz)
+        音频：https://s9.imslp.org/files/imglnks/usimg/4/46/IMSLP993038-PMLP2569-LA-CAMPANELLA_01loops_00h04m43s_Noct-SalamanderGrandPiano6.0_noeffect.mp3
+  许可：Creative Commons Attribution 3.0（CC BY 3.0，可商用，需署名 Nano Yozakura）
+        https://creativecommons.org/licenses/by/3.0/
+  加工：取原录音 8.0–69.2s（约 60s），接缝 1.2s 等功率重叠，单声道 AAC-LC 96 kbps。
+        该曲在应用内以 0.35 的场景增益播放（约 -9dB），低于平时 BGM。

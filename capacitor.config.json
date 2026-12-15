@@ -1,0 +1,8 @@
+{
+  "appId": "com.spacetime.imprint",
+  "appName": "时空印记",
+  "webDir": "dist/build/h5",
+  "android": {
+    "backgroundColor": "#F4F5FA"
+  }
+}

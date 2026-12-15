@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "subject": "all",
+  "edges": [
+    {
+      "from": "chemistry:lower:1",
+      "to": "chemistry:grade8a:18",
+      "strength": "hard",
+      "reason": "溶解度和饱和溶液讨论的是溶质微粒进入溶剂微粒间隙的限度，先理解分子运动与分子间隙，才能解释溶解、饱和与结晶。"
+    },
+    {
+      "from": "chemistry:lower:3",
+      "to": "chemistry:grade8b:10",
+      "strength": "hard",
+      "reason": "质量守恒的微观依据是原子种类、数目、质量都不变，必须先建立原子模型和原子不可再分的认识。"
+    },
+    {
+      "from": "chemistry:lower:4",
+      "to": "chemistry:grade8b:8",
+      "strength": "hard",
+      "reason": "空气的主要成分要按单质和化合物来识别，氧气、氮气、二氧化碳的归类依赖元素与物质分类。"
+    },
+    {
+      "from": "chemistry:lower:5",
+      "to": "chemistry:grade8b:10",
+      "strength": "hard",
+      "reason": "化学方程式用化学式表示反应物和生成物，写方程式和配平前必须先会写化学式、看化合价。"
+    },
+    {
+      "from": "chemistry:lower:5",
+      "to": "chemistry:grade9a:16",
+      "strength": "hard",
+      "reason": "盐的化学式（如 Na₂CO₃、CaCO₃）和复分解反应的生成物都要靠化合价书写，化学式不过关就判不了反应。"
+    },
+    {
+      "from": "chemistry:lower:6",
+      "to": "chemistry:grade8b:12",
+      "strength": "soft",
+      "reason": "二氧化碳与水生成碳酸，要先能按“是否生成新物质”判断这是化学变化，理解碳酸不稳定才有落点。"
+    },
+    {
+      "from": "chemistry:lower:6",
+      "to": "chemistry:grade8b:9",
+      "strength": "soft",
+      "reason": "燃烧是化学变化，先区分物理变化与化学变化，才能把燃烧、灭火和“新物质”对应起来。"
+    },
+    {
+      "from": "chemistry:grade8a:17",
+      "to": "chemistry:grade9a:13",
+      "strength": "hard",
+      "reason": "酸碱性描述的是水溶液中电离出的 H⁺ 或 OH⁻，没有溶液、溶质与溶剂的前置概念，酸碱定义会悬空。"
+    },
+    {
+      "from": "chemistry:grade8a:18",
+      "to": "chemistry:grade9a:16",
+      "strength": "hard",
+      "reason": "复分解反应能否发生要看是否生成沉淀，沉淀判断依赖溶解性（溶解度），溶解度不过关就选不出反应。"
+    },
+    {
+      "from": "chemistry:grade8a:19",
+      "to": "chemistry:grade9a:14",
+      "strength": "soft",
+      "reason": "浓硫酸与稀硫酸的性质差异、酸溶液的强弱都跟浓度有关，先有溶质质量分数的概念才能说清“浓”和“稀”。"
+    },
+    {
+      "from": "chemistry:grade8b:9",
+      "to": "chemistry:grade8b:12",
+      "strength": "soft",
+      "reason": "用二氧化碳灭火依据的仍是不燃烧、不支持燃烧和隔绝氧气，建立在燃烧三条件之上。"
+    },
+    {
+      "from": "chemistry:grade8b:10",
+      "to": "chemistry:grade9a:15",
+      "strength": "hard",
+      "reason": "碱与二氧化碳、与酸的反应都要写成配平的化学方程式，质量守恒和方程式书写是前置。"
+    },
+    {
+      "from": "chemistry:grade8b:12",
+      "to": "chemistry:grade9a:15",
+      "strength": "hard",
+      "reason": "氢氧化钠、氢氧化钙吸收二氧化碳的反应，要先认识二氧化碳与水、与碱反应的性质，否则只会背现象。"
+    },
+    {
+      "from": "chemistry:lower:3",
+      "to": "chemistry:grade9a:13",
+      "strength": "soft",
+      "reason": "酸碱电离出离子的说法要用到原子结构、原子核与电性知识，原子模型是理解电离的底层支点。"
+    },
+    {
+      "from": "geography:upper:2",
+      "to": "geography:upper:4",
+      "strength": "soft",
+      "reason": "地图上借助经纬网定向、定位，先掌握经纬线与经纬度，才读得懂带经纬网的地图。"
+    },
+    {
+      "from": "geography:upper:3",
+      "to": "geography:upper:13",
+      "strength": "hard",
+      "reason": "太阳直射点移动造成热量带差异，是划分世界气候类型、解释气候分布的根本原因。"
+    },
+    {
+      "from": "geography:upper:5",
+      "to": "geography:grade8a:44",
+      "strength": "soft",
+      "reason": "等高线判读是把立体地形压到平面图上的方法，读中国地势三级阶梯图之前必须先会判读地形图。"
+    },
+    {
+      "from": "geography:upper:2",
+      "to": "geography:grade8a:41",
+      "strength": "hard",
+      "reason": "描述我国半球位置、纬度位置和四至点都要用经纬度与东西半球划分，没有经纬网就无法定位。"
+    },
+    {
+      "from": "geography:upper:9",
+      "to": "geography:lower:28",
+      "strength": "hard",
+      "reason": "日本位于板块交界处，先懂板块构造与火山地震带，才能解释日本多火山地震。"
+    },
+    {
+      "from": "geography:upper:13",
+      "to": "geography:grade8a:45",
+      "strength": "hard",
+      "reason": "中国气候类型是世界气候判读方法的具体应用，先会看气温曲线和降水柱状图，才判得出季风气候。"
+    },
+    {
+      "from": "geography:upper:13",
+      "to": "geography:lower:22",
+      "strength": "soft",
+      "reason": "温带海洋性气候的特征与判读，建立在世界气候类型分布规律之上。"
+    },
+    {
+      "from": "geography:upper:14",
+      "to": "geography:grade8a:42",
+      "strength": "hard",
+      "reason": "人口密度、人口分布的概念先在世界尺度建立，才理解我国人口分布与胡焕庸线。"
+    },
+    {
+      "from": "geography:upper:17",
+      "to": "geography:grade8b:74",
+      "strength": "soft",
+      "reason": "“发展中国家”“南北对话”等概念先在世界尺度建立，才能理解中国在世界中的位置与国际合作。"
+    },
+    {
+      "from": "geography:upper:12",
+      "to": "geography:grade8a:48",
+      "strength": "soft",
+      "reason": "水资源来自大气降水，先懂降水的时空分布，才能理解我国水资源南多北少与南水北调。"
+    },
+    {
+      "from": "geography:grade8a:45",
+      "to": "geography:grade8b:61",
+      "strength": "hard",
+      "reason": "秦岭—淮河一线的划分依据是气温和降水（温度带、干湿地区），不先学中国气候就背不下四大地理区域界线。"
+    },
+    {
+      "from": "geography:grade8a:44",
+      "to": "geography:grade8a:51",
+      "strength": "soft",
+      "reason": "地形决定耕地、草场分布，山地、平原、高原的差异是农业类型与布局的自然基础。"
+    },
+    {
+      "from": "geography:grade8a:45",
+      "to": "geography:grade8a:51",
+      "strength": "soft",
+      "reason": "热量与水分条件决定熟制和耕地类型（水田或旱地），农业布局要以气候为前提。"
+    },
+    {
+      "from": "geography:grade8a:49",
+      "to": "geography:grade8a:52",
+      "strength": "hard",
+      "reason": "钢铁、煤炭等工业基地的布局依托矿产资源分布，先懂矿产，才说清工业基地为何在此。"
+    },
+    {
+      "from": "geography:grade8a:47",
+      "to": "geography:grade8a:51",
+      "strength": "soft",
+      "reason": "耕地、草地的分布决定种植业与畜牧业的分布，土地资源是农业布局的前提。"
+    },
+    {
+      "from": "geography:grade8a:46",
+      "to": "geography:grade8a:48",
+      "strength": "soft",
+      "reason": "河流湖泊是水资源的主要载体，南水北调调的是河湖水，先懂水系才能理解水资源调配。"
+    },
+    {
+      "from": "geography:grade8a:46",
+      "to": "geography:grade8b:73",
+      "strength": "soft",
+      "reason": "三江源被称为“中华水塔”，正因它是长江、黄河、澜沧江的源头，先认识长江黄河才理解其地位。"
+    },
+    {
+      "from": "geography:grade8a:45",
+      "to": "geography:grade8b:70",
+      "strength": "soft",
+      "reason": "西北地区干旱、以灌溉农业为主，依据的是降水量和干湿地区划分，先学中国气候才能解释。"
+    },
+    {
+      "from": "geography:grade8a:45",
+      "to": "geography:grade8a:54",
+      "strength": "soft",
+      "reason": "台风、寒潮是气温、降水等气候要素的极端表现，先懂气候特征才能分析自然灾害成因。"
+    },
+    {
+      "from": "history:upper:4",
+      "to": "history:upper:9",
+      "strength": "soft",
+      "reason": "秦朝用郡县制取代分封制，先理解分封制下诸侯的权利与弊端，才明白秦为何推行郡县、加强中央集权。"
+    },
+    {
+      "from": "history:upper:6",
+      "to": "history:upper:9",
+      "strength": "soft",
+      "reason": "商鞅变法使秦国富国强兵，是秦最终统一六国的实力基础。"
+    },
+    {
+      "from": "history:upper:7",
+      "to": "history:upper:12",
+      "strength": "hard",
+      "reason": "汉武帝“尊崇儒术”尊的是孔子开创的儒家，先懂百家争鸣中儒家的主张，才理解大一统的思想措施。"
+    },
+    {
+      "from": "history:upper:9",
+      "to": "history:lower:28",
+      "strength": "hard",
+      "reason": "北宋“杯酒释兵权”、重文轻武是在秦朝确立的中央集权框架上继续加强，先懂郡县制与中央集权，才看得懂宋初制度。"
+    },
+    {
+      "from": "history:upper:9",
+      "to": "history:lower:34",
+      "strength": "soft",
+      "reason": "秦设丞相统率百官，明朝废丞相是皇权与相权长期矛盾的延续，先懂秦制才理解明初改制。"
+    },
+    {
+      "from": "history:upper:18",
+      "to": "history:lower:31",
+      "strength": "hard",
+      "reason": "东晋南朝江南开发、北人南迁带来劳动力和技术，是“经济重心南移”的前提；不先学江南开发，南移就成了空话。"
+    },
+    {
+      "from": "history:lower:21",
+      "to": "history:lower:28",
+      "strength": "soft",
+      "reason": "科举制创立于隋，北宋扩大科举取士、重文轻武，先懂科举的运行才理解宋朝的用人政策。"
+    },
+    {
+      "from": "history:lower:21",
+      "to": "history:lower:34",
+      "strength": "soft",
+      "reason": "八股取士是科举制的僵化形态，先懂科举考试的内容与作用，才理解明朝如何用八股控制思想。"
+    },
+    {
+      "from": "history:lower:24",
+      "to": "history:lower:28",
+      "strength": "soft",
+      "reason": "唐末藩镇割据导致武将专权、政权分裂，宋初收兵权、重文轻武正是针对这一教训。"
+    },
+    {
+      "from": "history:lower:31",
+      "to": "history:lower:39",
+      "strength": "soft",
+      "reason": "经济重心南移带来商品经济繁荣，明清高产作物、晋商徽商与资本主义萌芽在此基础上发展。"
+    },
+    {
+      "from": "history:lower:38",
+      "to": "history:grade8a:41",
+      "strength": "hard",
+      "reason": "清朝闭关锁国使中国错失工业文明、落后于世界，是鸦片战争爆发的深层背景；不先学闭关政策，就看不懂战争为何不可避免。"
+    },
+    {
+      "from": "history:grade9a:85",
+      "to": "history:grade9a:90",
+      "strength": "soft",
+      "reason": "拜占庭帝国是罗马帝国的延续，其《查士丁尼法典》承袭罗马法，先懂罗马共和国与帝国才理解拜占庭。"
+    },
+    {
+      "from": "history:grade9a:88",
+      "to": "history:grade9a:93",
+      "strength": "soft",
+      "reason": "西欧庄园经济解体、农奴人身束缚松动，才出现租地农场和雇佣关系，这是资本主义萌芽的前提。"
+    },
+    {
+      "from": "history:grade9a:89",
+      "to": "history:grade9a:94",
+      "strength": "soft",
+      "reason": "中世纪城市自治孕育了市民阶层和大学，为文艺复兴提供了社会与人才基础。"
+    },
+    {
+      "from": "history:grade9a:95",
+      "to": "history:grade9a:97",
+      "strength": "soft",
+      "reason": "新航路开辟使贸易中心转移、资产阶级力量壮大，为英国资产阶级革命准备了经济和阶级条件。"
+    },
+    {
+      "from": "history:grade9a:97",
+      "to": "history:grade9a:100",
+      "strength": "hard",
+      "reason": "英国资产阶级统治的确立为资本主义发展扫清障碍，是工业革命首先发生在英国的政治前提。"
+    },
+    {
+      "from": "history:grade9a:98",
+      "to": "history:grade9b:104",
+      "strength": "soft",
+      "reason": "美国独立后北方资本主义与南方种植园经济的矛盾延续发展，最终引发南北战争。"
+    },
+    {
+      "from": "history:grade9a:101",
+      "to": "history:grade9b:110",
+      "strength": "hard",
+      "reason": "列宁以马克思主义为指导发动十月革命，先懂《共产党宣言》的基本主张，才理解革命的理想与目标。"
+    },
+    {
+      "from": "history:grade9a:100",
+      "to": "history:grade9b:106",
+      "strength": "soft",
+      "reason": "第二次工业革命是在第一次工业革命机器生产的基础上，科学与技术进一步结合。"
+    },
+    {
+      "from": "history:grade9b:106",
+      "to": "history:grade9b:109",
+      "strength": "hard",
+      "reason": "第二次工业革命后帝国主义国家争夺殖民地和市场，矛盾激化，是一战爆发的经济根源。"
+    },
+    {
+      "from": "history:grade9b:111",
+      "to": "history:grade9b:115",
+      "strength": "soft",
+      "reason": "凡尔赛体系对德国的严惩与民族复仇情绪，为法西斯势力崛起和二战埋下祸根。"
+    },
+    {
+      "from": "history:grade9b:112",
+      "to": "history:grade9b:119",
+      "strength": "hard",
+      "reason": "苏联模式（高度集中的计划经济与政治体制）的弊端长期积累，是苏联改革受挫直至解体的根源。"
+    },
+    {
+      "from": "history:grade9b:119",
+      "to": "history:grade9b:122",
+      "strength": "soft",
+      "reason": "苏联解体标志两极格局结束，世界才走向“一超多强”的多极化趋势。"
+    },
+    {
+      "from": "history:grade9b:116",
+      "to": "history:grade9b:121",
+      "strength": "hard",
+      "reason": "第二次世界大战的惨痛教训直接推动联合国成立，先懂二战才理解战后国际组织的建立。"
+    },
+    {
+      "from": "history:grade9b:103",
+      "to": "history:grade9b:110",
+      "strength": "soft",
+      "reason": "1861年农奴制改革保留大量封建残余，社会矛盾未解，为俄国革命埋下伏笔。"
+    },
+    {
+      "from": "biology:upper:1",
+      "to": "biology:lower:6",
+      "strength": "hard",
+      "reason": "细胞是生物体结构和功能的基本单位，细胞分裂、分化才形成组织、器官和系统，先认识细胞才懂结构层次。"
+    },
+    {
+      "from": "biology:upper:1",
+      "to": "biology:grade9a:19",
+      "strength": "hard",
+      "reason": "基因和染色体位于细胞核内，先认识细胞核等结构，才理解遗传物质在哪里、如何传递。"
+    },
+    {
+      "from": "biology:upper:5",
+      "to": "biology:grade9b:23",
+      "strength": "soft",
+      "reason": "生态因素、生物对环境的适应先在生物多样性中建立，九年级再深入分析生物与环境的关系。"
+    },
+    {
+      "from": "biology:lower:9",
+      "to": "biology:grade9b:29",
+      "strength": "hard",
+      "reason": "传染病由细菌、病毒等病原体引起，先认识微生物的结构与生殖，才理解传染病的传播途径。"
+    },
+    {
+      "from": "biology:lower:9",
+      "to": "biology:grade9b:30",
+      "strength": "soft",
+      "reason": "抗体、疫苗针对的是特定病原体，先懂细菌病毒等微生物，才理解免疫与计划免疫。"
+    },
+    {
+      "from": "biology:grade8b:12",
+      "to": "biology:grade9a:15",
+      "strength": "soft",
+      "reason": "激素分泌后随血液运输到全身，先懂血液循环，才理解激素如何作用于靶器官。"
+    },
+    {
+      "from": "biology:grade8b:10",
+      "to": "biology:grade9b:32",
+      "strength": "soft",
+      "reason": "九年级“人的运动系统和保健”在八年级关节、骨骼肌的基础上，进一步讲骨的结构与运动损伤防护。"
+    },
+    {
+      "from": "biology:grade9a:17",
+      "to": "biology:grade9b:20",
+      "strength": "soft",
+      "reason": "米勒实验的化学进化假说，在九年级扩展到地球演化与原始海洋的生命起源。"
+    },
+    {
+      "from": "biology:grade9a:18",
+      "to": "biology:grade9b:21",
+      "strength": "soft",
+      "reason": "自然选择与化石证据在九年级延伸为进化趋势（如始祖鸟），先懂达尔文才读得懂进化线索。"
+    },
+    {
+      "from": "biology:grade9a:19",
+      "to": "biology:grade9b:22",
+      "strength": "hard",
+      "reason": "基因、染色体是DNA和基因工程的基础，先懂基因在哪里、如何控制性状，才理解DNA与变异。"
+    },
+    {
+      "from": "morality:upper:2",
+      "to": "morality:lower:16",
+      "strength": "soft",
+      "reason": "自尊建立在正确的自我认识与自我评价之上，先会认识自我，才谈得上自尊与知耻。"
+    },
+    {
+      "from": "morality:upper:3",
+      "to": "morality:grade9b:64",
+      "strength": "soft",
+      "reason": "“学会学习”是终身学习和生涯规划的基础，先懂为什么学、怎么学，才理解毕业季的选择。"
+    },
+    {
+      "from": "morality:upper:6",
+      "to": "morality:grade8a:27",
+      "strength": "soft",
+      "reason": "网上交友的自我保护，需要先建立网络生活与媒介素养的认识，才分得清网络交往的风险。"
+    },
+    {
+      "from": "morality:upper:10",
+      "to": "morality:lower:15",
+      "strength": "soft",
+      "reason": "保持身心健康要先掌握情绪调节的方法，七年级下册才进一步区分情绪与情感。"
+    },
+    {
+      "from": "morality:upper:4",
+      "to": "morality:lower:21",
+      "strength": "soft",
+      "reason": "孝亲敬长从家庭责任出发，延伸到中华传统美德中的“孝”，先懂家庭之爱才理解传统美德。"
+    },
+    {
+      "from": "morality:lower:14",
+      "to": "morality:lower:16",
+      "strength": "soft",
+      "reason": "悦纳青春期的身体与心理变化，是形成自尊、知耻的前提。"
+    },
+    {
+      "from": "morality:lower:19",
+      "to": "morality:grade9a:55",
+      "strength": "soft",
+      "reason": "仁爱、诚信、和合等核心思想理念是中华文化的根，先懂传统思想，才理解文化自信。"
+    },
+    {
+      "from": "morality:lower:23",
+      "to": "morality:grade8b:39",
+      "strength": "soft",
+      "reason": "民法典规定的民事权利是公民基本权利的具体落点，先懂民事权利，才理解宪法上的基本权利。"
+    },
+    {
+      "from": "morality:grade8b:37",
+      "to": "morality:grade8b:41",
+      "strength": "hard",
+      "reason": "人民代表大会制度是宪法确立的根本政治制度，先懂宪法的根本法地位，才理解我国政治制度从何而来。"
+    },
+    {
+      "from": "morality:grade8b:41",
+      "to": "morality:grade8b:43",
+      "strength": "hard",
+      "reason": "人民代表大会制度是理解人大性质与职权的制度前提，先懂制度，才懂国家权力机关如何产生和运行。"
+    },
+    {
+      "from": "morality:grade8b:37",
+      "to": "morality:grade8b:48",
+      "strength": "soft",
+      "reason": "人民法院、人民检察院的审判权、检察权由宪法规定，先懂宪法与国家机构的关系，才理解司法机关。"
+    },
+    {
+      "from": "morality:grade8b:37",
+      "to": "morality:grade9a:54",
+      "strength": "hard",
+      "reason": "宪法是全面依法治国的根本依据，先懂宪法至上，才理解法治中国、法治政府建设。"
+    },
+    {
+      "from": "morality:grade8b:41",
+      "to": "morality:grade9a:53",
+      "strength": "hard",
+      "reason": "人民代表大会制度是人民当家作主的制度载体，先懂这一制度，才理解全过程人民民主。"
+    },
+    {
+      "from": "morality:grade8b:49",
+      "to": "morality:grade9a:54",
+      "strength": "soft",
+      "reason": "九年级“建设法治中国”是八年级“全面依法治国”的展开，先有法治体系框架，才理解法治政府与法治意识。"
+    },
+    {
+      "from": "morality:grade9a:55",
+      "to": "morality:grade9b:59",
+      "strength": "soft",
+      "reason": "中华文化与文化自信是理解世界文化多样性、交流互鉴的立足点。"
+    },
+    {
+      "from": "morality:grade9a:58",
+      "to": "morality:grade9b:60",
+      "strength": "soft",
+      "reason": "中国梦与人类命运共同体相通，先有中国梦的立场，才理解中国为何倡导命运共同体。"
+    },
+    {
+      "from": "morality:grade9b:59",
+      "to": "morality:grade9b:62",
+      "strength": "soft",
+      "reason": "经济全球化是对外开放、“引进来走出去”的时代背景，先懂全球化，才理解中国的开放战略。"
+    }
+  ]
+}

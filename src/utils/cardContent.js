@@ -13,6 +13,7 @@
  *     "intro": "一句话导读",
  *     "points": [{ "title": "核心考点标题", "detail": "一两句解释" }],
  *     "conclusion": "一句话关键结论",
+ *     "mastery": ["能说清……", "能判断……"],
  *     "pitfalls": ["本课最常见的易错提示"],
  *     "time": ["约170万年前", { "label": "北京人", "time": "约70-20万年前", "detail": "天然火 · 群居" }],
  *     "place": "云南元谋 · 北京周口店",
@@ -39,6 +40,8 @@ import { ref } from 'vue'
 import { getStoryIntro, loadStoryBook } from './storyIntro'
 import { buildChapterTag } from './levelUtils'
 import { parseQuestionLesson } from './masteryHeat'
+import { getImageUrl } from './questionConfig'
+import { readContentText, onContentChanged } from './appUpdate/contentStore'
 
 // 学科 → 运行时分片；历史拆两个文件（七-八年级 / 九上九下），共 6 个文件
 const SHARD_FILES = {
@@ -96,6 +99,8 @@ function mergeContentFile(target, mod) {
 const CARD_CONTENT = {}
 const loadedSubjects = new Set()
 const loadingSubjects = new Map()
+// 内容包切换代际：切换后旧分片即使晚到也不再合并
+let contentEpoch = 0
 
 // 异步写入后递增，供卡面 computed 重新取数
 export const cardContentVersion = ref(0)
@@ -115,14 +120,26 @@ export function loadCardContent(subject) {
   if (!files || !files.length) return Promise.resolve(false)
   if (loadedSubjects.has(key)) return Promise.resolve(true)
   if (loadingSubjects.has(key)) return loadingSubjects.get(key)
+  const epoch = contentEpoch
   const task = Promise.all(files.map(async (name) => {
+    // 内容包优先；缺失或损坏时回落到随包 static/cards/
+    const localText = await readContentText('cards/' + name)
+    if (localText) {
+      try {
+        return JSON.parse(localText)
+      } catch (e) {
+        /* 内容包文件异常，继续走包内资源 */
+      }
+    }
     const res = await fetch(`${SHARD_BASE}${name}`, { cache: 'no-cache' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     return res.json()
   })).then((list) => {
-    list.forEach((data) => mergeContentFile(CARD_CONTENT, data))
-    loadedSubjects.add(key)
-    cardContentVersion.value++
+    if (epoch === contentEpoch) {
+      list.forEach((data) => mergeContentFile(CARD_CONTENT, data))
+      loadedSubjects.add(key)
+      cardContentVersion.value++
+    }
     return true
   }).catch(() => false).finally(() => {
     loadingSubjects.delete(key)
@@ -130,6 +147,17 @@ export function loadCardContent(subject) {
   loadingSubjects.set(key, task)
   return task
 }
+
+/** 内容包切换：清掉学科分片缓存，卡面 computed 通过版本号重新取数 */
+function resetCardContentCache() {
+  contentEpoch++
+  Object.keys(CARD_CONTENT).forEach((key) => { delete CARD_CONTENT[key] })
+  loadedSubjects.clear()
+  loadingSubjects.clear()
+  cardContentVersion.value++
+}
+
+onContentChanged(resetCardContentCache)
 
 /**
  * 题 → 归属（学科 / 册 / 课）。统一走 parseQuestionLesson：explicit lesson 优先，
@@ -336,10 +364,12 @@ export function getCardDetail(card) {
   const item = getCardItem(card)
   const template = subjectTemplate(card)
   const figure = figureInfo(item.figure)
+  const figureMeta = item.figure && typeof item.figure === 'object' && !Array.isArray(item.figure) ? item.figure : {}
+  const figureSrc = figure.src ? getImageUrl(figure.src) : ''
   const facts = []
   if (asText(item.place)) facts.push({ label: template === 'world' ? '流域' : '地点', value: asText(item.place) })
   if (asText(item.people)) facts.push({ label: template === 'world' ? '代表' : '人物', value: asText(item.people) })
-  if (figure.text) facts.push({ label: '图示', value: figure.text })
+  if (figure.text && !figureSrc) facts.push({ label: '图示', value: figure.text })
 
   const rail = template === 'history' || template === 'world' ? buildRail(item) : []
   const formulas = template === 'chemistry' ? buildFormulas(item) : []
@@ -351,7 +381,12 @@ export function getCardDetail(card) {
       ? buildSteps(item)
       : []
   const pair = template === 'biology' ? figure.pair : []
-  const map = template === 'geography' && figure.src ? { src: figure.src, label: figure.text } : null
+  const map = template === 'geography' && figureSrc
+    ? { src: figureSrc, label: figure.text, credit: asText(figureMeta.credit) }
+    : null
+  const media = figureSrc && template !== 'geography'
+    ? { src: figureSrc, caption: figure.text || asText(figureMeta.caption), credit: asText(figureMeta.credit) }
+    : null
   const chips = template === 'politics' ? textList(item.tags) : []
 
   const extra = [
@@ -377,8 +412,10 @@ export function getCardDetail(card) {
     safety,
     pair,
     map,
+    figure: media,
     chips,
     judge,
+    mastery: textList(item.mastery),
     extra,
     tags: textList(item.tags),
     related: textList(item.related),
@@ -397,6 +434,7 @@ export function hasCardMore(card, content) {
     detail.safety ||
     detail.pair.length ||
     detail.map ||
+    detail.figure ||
     detail.chips.length ||
     detail.judge.length ||
     detail.extra.length ||

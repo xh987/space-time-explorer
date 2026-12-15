@@ -45,6 +45,17 @@
       <view class="cf-concl"><text class="cf-concl-text">{{ content.conclusion }}</text></view>
     </view>
 
+    <!-- 默认层：掌握标准（数据里有才出现，位于结论与易错点之间） -->
+    <view v-if="detail.mastery.length" class="cf-block">
+      <view class="cf-lab">掌握标准</view>
+      <view class="cf-mastery">
+        <view v-for="(line, index) in detail.mastery" :key="index" class="cf-mastery-item">
+          <text class="cf-mastery-mark">✓</text>
+          <text class="cf-mastery-text">{{ line }}</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 默认层：易错点 -->
     <view class="cf-block">
       <view class="cf-lab red">易错点</view>
@@ -68,8 +79,34 @@
       </view>
     </view>
 
+    <!-- 前置知识：只出现在配置了跨章依赖的卡上，点击切到对应课卡 -->
+    <view v-if="prereqs.length" class="cf-block">
+      <view class="cf-lab">前置知识</view>
+      <view class="cf-prereqs">
+        <view
+          v-for="item in prereqs"
+          :key="item.id"
+          class="cf-prereq"
+          @click.stop="emit('open-card', item.id)"
+        >
+          <text class="cf-prereq-tag">{{ item.chapterTag }}</text>
+          <text class="cf-prereq-name">{{ item.name }}</text>
+          <text class="cf-prereq-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 其余字段收进展开区，展开入口由半屏底部固定显示 -->
     <view v-if="expanded" class="cf-more">
+      <!-- 真实素材：非地理学科统一插图，图注与来源许可随图显示 -->
+      <view v-if="detail.figure && detail.figure.src" class="cf-block">
+        <view class="cf-lab">真实素材</view>
+        <view class="cf-figure">
+          <image class="cf-figure-img" :src="detail.figure.src" mode="aspectFit" @click.stop="previewFigure" />
+          <text v-if="detail.figure.caption" class="cf-figure-cap">{{ detail.figure.caption }}</text>
+          <text v-if="detail.figure.credit" class="cf-figure-credit">{{ detail.figure.credit }}</text>
+        </view>
+      </view>
       <!-- 历史 / 中国史：关键信息 → 演进线索 -->
       <template v-if="detail.template === 'history'">
         <view v-if="detail.facts.length" class="cf-block">
@@ -180,6 +217,7 @@
             <image v-if="detail.map.src" class="cf-map-img" :src="detail.map.src" mode="aspectFill" />
             <text v-if="detail.map.label" class="cf-map-label">{{ detail.map.label }}</text>
           </view>
+          <text v-if="detail.map.credit" class="cf-figure-credit">{{ detail.map.credit }}</text>
         </view>
         <view v-if="detail.steps.length" class="cf-block">
           <view class="cf-lab">{{ detail.steps.length >= 3 ? '读图三步' : '读图线索' }}</view>
@@ -360,10 +398,12 @@ const props = defineProps({
   // 本卡笔记：{ [blockId]: { text, at } }；canNote=false 时不出现「记」
   notes: { type: Object, default: () => ({}) },
   canNote: { type: Boolean, default: false },
-  focusBlock: { type: String, default: '' }
+  focusBlock: { type: String, default: '' },
+  // 前置知识卡：[{ id, chapterTag, name }]，空数组时整块不出现
+  prereqs: { type: Array, default: () => [] }
 })
 
-const emit = defineEmits(['note'])
+const emit = defineEmits(['note', 'open-card'])
 
 const noteCount = computed(() => countCardNotes(props.notes))
 // 生物/化学的课次单位是「节」，卡面文字跟随学科，避免与页面的「节」混用
@@ -377,6 +417,11 @@ function hasNote(blockId) {
 }
 function askNote(blockId) {
   emit('note', blockId)
+}
+function previewFigure() {
+  const src = detail.value.figure && detail.value.figure.src
+  if (!src) return
+  uni.previewImage({ urls: [src], current: src })
 }
 
 const detail = computed(() => {
@@ -640,6 +685,32 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
   color: var(--accent-ink);
 }
 
+/* 掌握标准：逐条可核对的短句，勾选符号不随内容换行缩进 */
+.cf-mastery {
+  margin-top: 8rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.cf-mastery-item {
+  display: flex;
+  gap: 10rpx;
+  line-height: 1.5;
+}
+.cf-mastery-mark {
+  flex: 0 0 auto;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.cf-mastery-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: var(--c-ink-2);
+}
+
 .cf-wrong {
   margin-top: 8rpx;
   display: flex;
@@ -699,6 +770,46 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
 
 .cf-more {
   margin-top: 4rpx;
+}
+
+/* 前置知识：卡面默认层可见，与易错点同宽，点击切卡 */
+.cf-prereqs {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+.cf-prereq {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-height: 88rpx;
+  box-sizing: border-box;
+  padding: 0 16rpx;
+  background: var(--accent-soft);
+  border-radius: 14rpx;
+}
+.cf-prereq:active { opacity: 0.82; }
+.cf-prereq-tag {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.cf-prereq-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 24rpx;
+  color: var(--c-ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cf-prereq-arrow {
+  flex-shrink: 0;
+  font-size: 30rpx;
+  line-height: 1;
+  color: var(--accent);
 }
 
 /* 关键信息 */
@@ -898,6 +1009,30 @@ const achFrameClass = computed(() => bestFrameClass(gameStore.achievements))
   background: rgba(255, 255, 255, 0.82);
   border-radius: 8rpx;
   padding: 2rpx 10rpx;
+}
+/* 真实素材：实物照片 + 图注 + 来源许可 */
+.cf-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+.cf-figure-img {
+  display: block;
+  width: 100%;
+  height: 320rpx;
+  border-radius: 14rpx;
+  background: var(--art-plate);
+}
+.cf-figure-cap {
+  font-size: 24rpx;
+  line-height: 1.55;
+  color: var(--c-ink-2);
+}
+.cf-figure-credit {
+  font-size: 20rpx;
+  line-height: 1.4;
+  color: var(--c-ink-3);
 }
 
 /* 观点链 */

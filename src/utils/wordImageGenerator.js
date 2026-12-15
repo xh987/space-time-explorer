@@ -4,6 +4,8 @@
  * 共覆盖322个词条
  */
 
+import { getImageUrl } from './questionConfig'
+
 export const wordImageConfig = {
   'history-7a-01-0000': { type: 'image', src: '/static/images/history/word-history-7a-01-0000.jpg' },
   'history-7a-01-0001': { type: 'text', text: '云南元谋县', color: '#2E7D32', bgColor: '#E8F5E9', fontSize: 72 },
@@ -330,7 +332,13 @@ export const wordImageConfig = {
 }
 
 export function getWordImageConfig(wordId) {
-  return wordImageConfig[wordId] || null
+  const item = wordImageConfig[wordId]
+  if (!item) return null
+  // 图片路径统一走 getImageUrl：内容包有覆盖用覆盖图，否则回落内置
+  if (item.type === 'image' && item.src) {
+    return { ...item, src: getImageUrl(item.src) }
+  }
+  return item
 }
 
 export function hasWordImage(wordId) {

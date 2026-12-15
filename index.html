@@ -60,14 +60,31 @@
           head.appendChild(l)
         }
 
-        addLink('manifest', './manifest.webmanifest' + q)
-        addLink('apple-touch-icon', './static/pwa/apple-touch-icon.png' + q, { sizes: '180x180' })
-        addLink('icon', './static/pwa/icon-192.png' + q, { type: 'image/png', sizes: '192x192' })
+        // Capacitor 套壳内不注册 SW：WebView 直接读本地资源，SW 只会留下旧缓存与更新提示。
+        // 桥接脚本可能晚于首屏注入，所以同时用 Capacitor 默认地址兜底判断。
+        function inNativeShell() {
+          try {
+            if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function') {
+              return !!window.Capacitor.isNativePlatform()
+            }
+          } catch (e) {}
+          return (location.protocol === 'https:' && location.hostname === 'localhost' && !location.port) ||
+            location.protocol === 'capacitor:'
+        }
 
         var secure = location.protocol === 'https:' ||
           location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+
+        // 壳内不打包 manifest / PWA 图标，避免 WebView 发起必然 404 的请求
+        if (!inNativeShell()) {
+          addLink('manifest', './manifest.webmanifest' + q)
+          addLink('apple-touch-icon', './static/pwa/apple-touch-icon.png' + q, { sizes: '180x180' })
+          addLink('icon', './static/pwa/icon-192.png' + q, { type: 'image/png', sizes: '192x192' })
+        }
+
         if ('serviceWorker' in navigator && secure) {
           window.addEventListener('load', function () {
+            if (inNativeShell()) return
             // updateViaCache: 'none'：sw.js 自身绕过 HTTP 缓存，避免最长 24 小时才检查一次更新
             regPromise = navigator.serviceWorker.register('./sw.js' + q, { updateViaCache: 'none' })
             regPromise.then(function (reg) {

@@ -33,6 +33,9 @@ import chemistry9a from '../data/story-intros/chemistry-9a.json'
 
 import { buildLevelId } from './levelUtils'
 import { notifyLayerDirty } from './dataManager'
+// #ifdef H5
+import { readContentText, onContentChanged } from './appUpdate/contentStore'
+// #endif
 
 export const STORY_CLOSE_KEY = 'ste_story_closes'
 
@@ -85,24 +88,40 @@ export function loadStoryBook(subjectId, volume) {
   if (!book) return Promise.resolve(null)
   if (STORY_BOOK_DATA[book.key]) return Promise.resolve(STORY_BOOK_DATA[book.key])
   if (!storyBookLoading[book.key]) {
-    storyBookLoading[book.key] = fetch('./static/story-intros/' + book.key + '.json', { cache: 'default' })
-      .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status)
-        return res.json()
-      })
-      .then((data) => {
-        if (!data || typeof data !== 'object') throw new Error('bad story data')
-        STORY_BOOK_DATA[book.key] = data
-        return data
-      })
-      .catch((err) => {
-        storyBookLoading[book.key] = null
-        console.warn('[storyIntro] 引子加载失败，按无剧情处理：', err && err.message)
-        return null
-      })
+    storyBookLoading[book.key] = (async () => {
+      // 内容包优先；没有包或文件缺失时回落到随包 static/story-intros/
+      const localText = await readContentText('story-intros/' + book.key + '.json')
+      if (localText) {
+        try {
+          const localData = JSON.parse(localText)
+          if (localData && typeof localData === 'object') {
+            STORY_BOOK_DATA[book.key] = localData
+            return localData
+          }
+        } catch (e) {
+          /* 内容包文件异常，继续走包内资源 */
+        }
+      }
+      const res = await fetch('./static/story-intros/' + book.key + '.json', { cache: 'default' })
+      if (!res.ok) throw new Error('HTTP ' + res.status)
+      const data = await res.json()
+      if (!data || typeof data !== 'object') throw new Error('bad story data')
+      STORY_BOOK_DATA[book.key] = data
+      return data
+    })().catch((err) => {
+      storyBookLoading[book.key] = null
+      console.warn('[storyIntro] 引子加载失败，按无剧情处理：', err && err.message)
+      return null
+    })
   }
   return storyBookLoading[book.key]
 }
+
+// 内容包切换后丢弃已读引子，下次按新文案加载
+onContentChanged(() => {
+  Object.keys(STORY_BOOK_DATA).forEach((key) => { delete STORY_BOOK_DATA[key] })
+  Object.keys(storyBookLoading).forEach((key) => { delete storyBookLoading[key] })
+})
 // #endif
 
 // 学科 → 册配置 key（地图页传入的 volume）

@@ -84,6 +84,36 @@
         <text class="continue-cta-text">{{ continueLabel }}</text>
       </view>
 
+      <!-- 今日任务：紧凑进度条，承担提示职责，视觉权重低于下方主功能入口 -->
+      <view class="four-card" :class="{ all: fourTasks.done === fourTasks.total }">
+        <view class="four-head">
+          <text class="four-title">今日任务</text>
+          <text class="four-progress" :class="{ all: fourTasks.done === fourTasks.total }">{{ fourTasks.done }}/{{ fourTasks.total }}</text>
+        </view>
+        <view class="four-grid">
+          <view
+            v-for="item in fourTasks.items"
+            :key="item.key"
+            class="four-item"
+            :class="{ done: item.done }"
+            @tap="handleFourTask(item.key)"
+            @longpress="handleFourTaskLongPress(item)"
+          >
+            <view class="four-top">
+              <text class="four-icon">{{ item.icon }}</text>
+              <text class="four-name">{{ item.shortTitle }}</text>
+              <text
+                v-if="item.key === 'daily' && item.mode === 'answer'"
+                class="four-gear"
+                @tap.stop="openDailyAnswerGoalPicker"
+              >⚙</text>
+              <text class="four-check" :class="{ on: item.done }">{{ item.done ? '✓' : '○' }}</text>
+            </view>
+            <text class="four-status" :class="{ done: item.done }">{{ item.meta }} · {{ item.status }}</text>
+          </view>
+        </view>
+      </view>
+
       <!-- 知识图鉴：收集与复习的固定入口，首页首屏可见 -->
       <view class="atlas-entry" @tap="openAtlas">
         <text class="atlas-entry-icon">🎴</text>
@@ -105,16 +135,23 @@
               <text class="grid-desc">{{ completedLevelCount }} 关已通关</text>
             </view>
           </view>
-          <view class="grid-item grid-item-recommend" :class="{ locked: !isRecommendUnlocked }" @tap="handleModuleClick('recommend')">
-            <text class="grid-icon">🤖</text>
-            <view class="grid-body">
-              <text class="grid-title">智能推荐</text>
-              <text class="grid-desc" v-if="isRecommendUnlocked">{{ recommendDescText }}</text>
+          <view class="grid-item grid-item-recommend">
+            <view class="rec-head">
+              <text class="rec-icon">🤖</text>
+              <text class="rec-title">智能推荐</text>
             </view>
-            <!-- 锁定遮罩 -->
-            <view v-if="!isRecommendUnlocked" class="lock-overlay">
-              <view class="app-icon icon-lock lock-icon"></view>
-              <text class="lock-hint">{{ recommendUnlockHint }}</text>
+            <view class="rec-list">
+              <view
+                v-for="(item, index) in recommendations"
+                :key="item.key"
+                class="rec-row"
+                :class="{ primary: index === 0 }"
+                @tap.stop="handleRecommendClick(item)"
+              >
+                <text class="rec-row-icon">{{ item.icon }}</text>
+                <text class="rec-row-label">{{ item.title }}</text>
+                <text class="rec-row-arrow">›</text>
+              </view>
             </view>
           </view>
         </view>
@@ -170,7 +207,7 @@
           <view class="plan-strip">
             <view class="plan-cell" :class="{ on: planState.review }" @tap.stop="handlePlanCell('review')">
               <text class="plan-mark">{{ planState.review ? '✓' : '○' }}</text>
-              <text>{{ planState.reviewDue > 0 ? '复习' : '无到期' }}</text>
+              <text>{{ planState.reviewDue > 0 ? '复习' : (planState.reviewBacklog > 0 ? '今日已完成' : '无到期') }}</text>
             </view>
             <view class="plan-cell" :class="{ on: planState.level }" @tap.stop="handlePlanCell('level')">
               <text class="plan-mark">{{ planState.level ? '✓' : '○' }}</text>
@@ -182,9 +219,9 @@
             </view>
             <text class="plan-streak">🔥 连续 {{ store.streakDays || 0 }} 天</text>
           </view>
-          <view v-if="reviewDueCount > 0" class="review-entry" @tap.stop="handleReview">
-            <text class="review-entry-text">🔁 今日复习 {{ reviewDueCount }} 题</text>
-            <text class="review-entry-action">去复习 ›</text>
+          <view v-if="reviewStats.due > 0 || reviewStats.answered > 0" class="review-entry" @tap.stop="handleReview">
+            <text class="review-entry-text">🔁 今天 {{ reviewStats.todayTotal }} 题 · 积压 {{ reviewStats.backlog }}</text>
+            <text class="review-entry-action">{{ reviewStats.remaining > 0 ? '去复习 ›' : '今日已完成' }}</text>
           </view>
         </view>
 
@@ -226,19 +263,6 @@
 
       <!-- 4. 底部统计已移除：数字信息收进个人页资源摘要，首页不再重复 -->
 
-      <!-- 暂无可推荐关卡：沿用推荐入口的空态提示，改为带插画的浮层 -->
-      <view v-if="recommendEmptyVisible" class="recommend-empty-mask" @tap="closeRecommendEmpty">
-        <view class="recommend-empty-panel" @tap.stop>
-          <EmptyState
-            image="/static/art/empty/no-recommend.webp"
-            title="暂无可推荐关卡"
-            desc="当前没有可定位的关次，先去探险模式完成一关吧"
-            action-text="去探险"
-            @action="goAdventureFromEmpty"
-          />
-        </view>
-      </view>
-
     </template>
   </view>
 </template>
@@ -248,17 +272,26 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
-import { streakState } from '../../utils/companion'
+import { streakState, FEED_MAX, OUTING_MAX } from '../../utils/companion'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
-import { getSubjectLabel } from '../../utils/volumeTitle'
+import { getSubjectLabel, getLastVolumeTitle } from '../../utils/volumeTitle'
 import { resolveLevelTitle, getLevelFrame, isMaxLevel } from '../../utils/levelIdentity'
+import { getVolumeConfig } from '../../utils/questionConfig'
+import { buildLevelId, parseLevelId, buildChapterTag } from '../../utils/levelUtils'
+import { isSubjectVisible } from '../../utils/subjectVisibility'
+import {
+  getDailyAnswerGoal,
+  setDailyAnswerGoal,
+  DAILY_ANSWER_GOAL_OPTIONS,
+  countAnswersOnDay
+} from '../../utils/dailyAnswerGoal'
 import { THEME_CLASS } from '../../utils/shop'
 import { getDailyQuizState, getDailyComposition, DAILY_QUIZ_TOTAL } from '../../utils/dailyQuiz'
 import { getLocalDateKey } from '../../utils/localDate'
-import { getDueReviewCount } from '../../utils/reviewQueue'
+import { getReviewDailyStats } from '../../utils/reviewQueue'
 import { refreshDailyPlan } from '../../utils/dailyPlan'
 import { buildWeeklyList, WEEKLY_TOTAL_COINS } from '../../utils/weeklyTasks'
 import { achievements as achievementList } from '../../utils/achievements'
@@ -267,11 +300,17 @@ import { getUnifiedAnswerTotals } from '../../utils/metrics'
 import { getSyncState, onSyncStateChange } from '../../utils/cloudSync'
 import { normalizeSprintBest } from '../../utils/sprintQuiz'
 import { readSprintVolume, sprintVolumeKey, sprintVolumeLabel as getSprintVolumeLabel } from '../../utils/sprintVolume'
-import { recommendNextLevel } from '../../utils/smartAnalysis'
+import {
+  buildHomeRecommendations,
+  readRecommendFeedback,
+  markRecommendShown,
+  markRecommendClicked
+} from '../../utils/smartAnalysis'
 import { useNavBar } from '../../composables/useNavBar'
-import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
+import { ATLAS_TOTAL, ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
 import { unlockCardsFromProgress, countOwnedCards } from '../../utils/cardUnlock'
 import { requireLearningAccess } from '../../utils/trial'
+import { isStandaloneMode } from '../../utils/standalone'
 import { readPendingResult, readGrantOutbox, clearGrantOutbox, clearPendingResult } from '../../utils/levelReward'
 import { claimGrant, takeOverGrant, markGrantPaid, isGrantPaid, grantAge } from '../../utils/grantLedger'
 import { onLocalDayChange } from '../../utils/dayRollover'
@@ -308,21 +347,215 @@ function handleDailyQuiz() {
   uni.navigateTo({ url: '/packageQuiz/game/game?mode=daily' })
 }
 
-// 间隔重复：只读本地队列，有到期题时在每日一题卡内显示第二行
-const reviewDueCount = computed(() => getDueReviewCount(store.reviewQueue, store.getTodayStr()))
+// 间隔重复：今日额度 + 积压。做完今日额度即算完成，积压自动顺延
+const reviewStats = computed(() => getReviewDailyStats(
+  store.reviewQueue,
+  store.getTodayStr(),
+  store.reviewAnsweredToday
+))
 
 function handleReview() {
+  if (reviewStats.value.remaining <= 0) {
+    uni.showToast({
+      title: reviewStats.value.backlog > 0 ? '今天复习已完成，剩余明天继续' : '今天没有到期复习',
+      icon: 'none'
+    })
+    return
+  }
   uni.navigateTo({ url: '/packageQuiz/game/game?mode=review' })
 }
 
+// ===== 当前答题册 / 册内关卡进度 =====
+// 「当前答题册」只认最后一次真实打开的册：ste_last_volume（探险地图与结算页写入）。
+// 没有该快照时沿用冲刺册口径（ste_sprint_volume -> ste_last_volume -> 历史七上）。
+// 「已通关最后一关」只读 store.levelProgress，按 ATLAS 课次顺序展开本册「每课 3 关」。
+function resolveCurrentStudyVolume() {
+  const pick = (subject, volume) => {
+    if (!subject || !volume) return null
+    if (!isSubjectVisible(subject)) return null
+    const config = getVolumeConfig(subject) || {}
+    if (!config[volume]) return null
+    return { subject, volume }
+  }
+  const last = getLastVolumeTitle()
+  const fromLast = last && pick(last.subject, last.volume)
+  if (fromLast) return fromLast
+  const sprint = readSprintVolume()
+  return pick(sprint.subject, sprint.volume) || { subject: 'history', volume: 'upper' }
+}
+
+const currentStudyVolume = ref(resolveCurrentStudyVolume())
+const dailyAnswerGoal = ref(getDailyAnswerGoal())
+const fourTick = ref(0)
+
+function refreshStudyVolume() {
+  currentStudyVolume.value = resolveCurrentStudyVolume()
+}
+
+function refreshDailyAnswerGoal() {
+  dailyAnswerGoal.value = getDailyAnswerGoal()
+}
+
+const levelBook = computed(() => {
+  fourTick.value
+  const subject = currentStudyVolume.value.subject
+  const volume = currentStudyVolume.value.volume
+  const subjectEntry = ATLAS_SUBJECTS.find(item => item.id === subject)
+  const chapters = (subjectEntry && subjectEntry.chapters[volume]) || []
+  const config = getVolumeConfig(subject) || {}
+  const volumeItem = config[volume] || {}
+  const ids = []
+  chapters.forEach((chapter) => {
+    for (let level = 1; level <= 3; level++) {
+      ids.push(buildLevelId(chapter, level, subject))
+    }
+  })
+  const progress = store.levelProgress || {}
+  const today = store.getTodayStr()
+  const completedIds = new Set()
+  let clearedToday = false
+  ids.forEach((id) => {
+    const item = progress[id]
+    if (!item || !item.completed) return
+    completedIds.add(id)
+    const time = Math.max(Number(item.completedAt) || 0, Number(item.lastPlayed) || 0)
+    if (time && getLocalDateKey(time) === today) clearedToday = true
+  })
+  let lastCompletedIndex = -1
+  ids.forEach((id, index) => {
+    if (completedIds.has(id)) lastCompletedIndex = index
+  })
+  let nextIndex = lastCompletedIndex + 1
+  while (nextIndex < ids.length && completedIds.has(ids[nextIndex])) nextIndex += 1
+  return {
+    subject,
+    volume,
+    volumeName: volumeItem.shortName || volumeItem.name || volume,
+    total: ids.length,
+    completed: completedIds.size,
+    clearedToday,
+    nextId: nextIndex < ids.length ? ids[nextIndex] : '',
+    allClear: ids.length > 0 && completedIds.size >= ids.length
+  }
+})
+
+// ===== 今日四件事：复习 / 闯关或答题 / 喂饼干 / 伙伴出游 =====
+// 只读伙伴与每日状态，不新增存档字段、不改原有任务链路。
+const todayAnswered = computed(() => {
+  fourTick.value
+  return countAnswersOnDay(store.answerHistory, store.getTodayStr())
+})
+const feedToday = computed(() => {
+  fourTick.value
+  const today = store.getTodayStr()
+  const mood = userStore.companionMood || {}
+  return mood.date === today ? Math.max(0, Number(mood.feeds) || 0) : 0
+})
+const outingToday = computed(() => {
+  fourTick.value
+  const today = store.getTodayStr()
+  const exp = userStore.companionExpedition || {}
+  if (exp.date !== today) return 0
+  return Math.max(0, Number(exp.freeUsed) || 0) + Math.max(0, Number(exp.paidUsed) || 0)
+})
+const fourTasks = computed(() => {
+  fourTick.value
+  const today = store.getTodayStr()
+  const reviewDone = reviewStats.value.remaining <= 0
+  const reviewStatus = reviewDone
+    ? (reviewStats.value.answered > 0 ? '完成' : '无到期')
+    : `还差 ${reviewStats.value.remaining} 题`
+  // 本册还有未通关关卡：「答题」格改成「闯关」，直接展示本册进度并进入下一关。
+  // 全册通关后切回「答题」，题量按可配置目标与当日实际答题数判定。
+  const book = levelBook.value
+  const goal = dailyAnswerGoal.value
+  const answered = todayAnswered.value
+  let dailyItem
+  if (book.total > 0 && book.completed < book.total) {
+    const remaining = book.total - book.completed
+    dailyItem = {
+      key: 'daily',
+      icon: '⚔️',
+      shortTitle: '闯关',
+      meta: `${book.completed}/${book.total}`,
+      done: book.clearedToday,
+      status: book.clearedToday ? '今日已闯' : `还差${remaining}关`,
+      mode: 'level'
+    }
+  } else {
+    const done = answered >= goal
+    dailyItem = {
+      key: 'daily',
+      icon: '📆',
+      shortTitle: '答题',
+      meta: `${Math.min(answered, goal)}/${goal}`,
+      done,
+      status: done ? '完成' : `还差${goal - answered}题`,
+      mode: 'answer'
+    }
+  }
+  const feedDone = feedToday.value >= FEED_MAX
+  const outingDone = outingToday.value >= 1
+  let outingStatus = '还差 1 次'
+  if (outingDone) outingStatus = '完成'
+  else if (userStore.lastStudyDate !== today) outingStatus = '先答题'
+  else if (feedToday.value < 1) outingStatus = '先喂饼干'
+  const items = [
+    { key: 'review', icon: '🔁', shortTitle: '复习', meta: `${reviewStats.value.answered}/20`, done: reviewDone, status: reviewStatus },
+    dailyItem,
+    { key: 'feed', icon: '🍪', shortTitle: '喂饼干', meta: `${Math.min(feedToday.value, FEED_MAX)}/${FEED_MAX}`, done: feedDone, status: feedDone ? '完成' : '还差 1 次' },
+    { key: 'outing', icon: '🎒', shortTitle: '出游', meta: `${Math.min(outingToday.value, OUTING_MAX)}/${OUTING_MAX}`, done: outingDone, status: outingStatus }
+  ]
+  return { items, done: items.filter(item => item.done).length, total: items.length }
+})
+
+function handleFourTask(kind) {
+  if (kind === 'review') {
+    handleReview()
+    return
+  }
+  if (kind === 'daily') {
+    // 有未通关关卡时，「闯关」格直接进下一关；全册通关后才回到每日答题
+    if (levelBook.value.total > 0 && levelBook.value.completed < levelBook.value.total) {
+      handleContinue()
+      return
+    }
+    handleDailyQuiz()
+    return
+  }
+  // 喂饼干与出游都在学习伙伴页完成，入口不重复实现业务
+  uni.navigateTo({ url: '/packageQuiz/companion/companion' })
+}
+
+function openDailyAnswerGoalPicker() {
+  if (!(levelBook.value.total > 0 && levelBook.value.completed >= levelBook.value.total)) return
+  uni.showActionSheet({
+    itemList: DAILY_ANSWER_GOAL_OPTIONS.map(n => `${n} 题`),
+    success: (res) => {
+      const value = DAILY_ANSWER_GOAL_OPTIONS[res.tapIndex]
+      if (!value) return
+      setDailyAnswerGoal(value)
+      refreshDailyAnswerGoal()
+      fourTick.value += 1
+    }
+  })
+}
+
+function handleFourTaskLongPress(item) {
+  if (item && item.key === 'daily' && item.mode === 'answer') {
+    openDailyAnswerGoalPicker()
+  }
+}
+
+
 // ===== 每日计划：三格 =====
-const planState = ref({ review: false, level: false, card: false, done: 0, all: false, reviewDue: 0, unlockedCards: 0 })
+const planState = ref({ review: false, level: false, card: false, done: 0, all: false, reviewDue: 0, reviewToday: 0, reviewBacklog: 0, unlockedCards: 0 })
 function refreshPlan() {
   planState.value = refreshDailyPlan()
 }
 function handlePlanCell(kind) {
   if (kind === 'review') {
-    if (reviewDueCount.value > 0) handleReview()
+    if (planState.value.reviewDue > 0 || planState.value.reviewBacklog > 0) handleReview()
     return
   }
   if (kind === 'card') {
@@ -344,6 +577,10 @@ onShow(async () => {
     }
   }
   refreshDailyState()
+  refreshStudyVolume()
+  refreshDailyAnswerGoal()
+  // 回到首页时重新读推荐反馈：刚点过/刚做完的项会降权，排序随行为变化
+  recommendFeedback.value = readRecommendFeedback()
 })
 
 // 结算 outbox：账本先占、入账后清；启动时还在就说明奖励没发完，补记账后按记录金额补发
@@ -392,6 +629,9 @@ const stopDayWatch = onLocalDayChange(() => {
   refreshDailyState()
   refreshPlan()
   refreshSprintBest()
+  refreshStudyVolume()
+  refreshDailyAnswerGoal()
+  fourTick.value += 1
   // 跨周时同步刷新周常摘要：入口计数与周常页保持同一周
   store.refreshWeekly()
   weeklyTick.value++
@@ -445,6 +685,9 @@ onShow(() => {
   refreshDailyState()
   refreshPlan()
   refreshSprintBest()
+  refreshStudyVolume()
+  refreshDailyAnswerGoal()
+  fourTick.value += 1
   // 回到前台可能已跨周：先归一当前周键，再重算周常摘要
   store.refreshWeekly()
   weeklyTick.value++
@@ -539,7 +782,7 @@ const warmBgm = () => {
   import('../../utils/sfx')
     .then((m) => {
       m.sfx.unlock()
-      m.setBgmScene('calm')
+      m.setBgmScene('lofi')
     })
     .catch(() => {})
 }
@@ -556,27 +799,39 @@ onMounted(() => {
   window.addEventListener('touchstart', warmBgm, { capture: true, passive: true })
 })
 
-// ===== 首屏主行动：与智能推荐共用「下一未通关」口径 =====
-const recommendTarget = computed(() => recommendNextLevel(store))
-const continueTarget = recommendTarget
+// ===== 首屏主行动：只认当前答题册的下一关 =====
+const continueTarget = computed(() => levelBook.value)
 
 const continueLabel = computed(() => {
-  const t = continueTarget.value
-  if (!t) return '开始第 1 课'
-  if (t.reason === 'all-clear') return '全部通关 · 复习第 1 课'
-  const prefix = t.subject === 'history' ? '' : getSubjectLabel(t.subject)
-  return '继续' + prefix + t.chapterTag
+  const book = continueTarget.value
+  if (!book.total) return '去探险地图'
+  if (book.allClear) return '本册已通关 · 打开本册地图'
+  const parsed = book.nextId ? parseLevelId(book.nextId) : null
+  if (!parsed || !parsed.chapter) return '去探险地图'
+  const chapterTag = buildChapterTag(parsed.chapter, parsed.subjectId)
+  const volumeName = (book.subject === 'history' ? '' : getSubjectLabel(book.subject)) + book.volumeName
+  if (book.completed === 0) return `开始第一关 · ${volumeName} ${chapterTag}`
+  return `下一关 · ${volumeName} ${chapterTag} 第${parsed.level}关`
 })
 
 function handleContinue() {
   // 试用门禁统一在 game.vue 局内判一次，入口不再重复弹窗
-  const t = continueTarget.value
-  const url = '/packageQuiz/adventure-map/adventure-map?subject=' + (t ? t.subject : 'history')
-    + '&volume=' + (t ? t.volume : 'upper')
-    + '&chapter=' + encodeURIComponent(t ? t.chapterTag : '第1课')
-    + '&levelId=' + (t ? t.levelId : '1-1')
+  const book = continueTarget.value
+  if (!book.total || book.allClear || !book.nextId) {
+    // 全册通关/无法定位时回到本册地图，至少让用户能复习旧关，不能点了没反应
+    uni.navigateTo({
+      url: '/packageQuiz/adventure-map/adventure-map?subject=' + book.subject + '&volume=' + book.volume,
+      fail: () => uni.showToast({ title: '暂时无法打开关卡', icon: 'none' })
+    })
+    return
+  }
+  const parsed = parseLevelId(book.nextId)
+  const chapterTag = buildChapterTag(parsed.chapter, parsed.subjectId)
   uni.navigateTo({
-    url: url,
+    url: '/packageQuiz/adventure-map/adventure-map?subject=' + book.subject
+      + '&volume=' + book.volume
+      + '&chapter=' + encodeURIComponent(chapterTag)
+      + '&levelId=' + book.nextId,
     fail: () => uni.showToast({ title: '暂时无法打开关卡', icon: 'none' })
   })
 }
@@ -627,13 +882,16 @@ function readUnlockFlags() {
 }
 
 const unlockFlags = ref(readUnlockFlags())
-// 本次启动已完成的同步基线：只有同步时间前进，才说明这一启动真正拉过云端
-const syncBaseline = Number(getSyncState().lastSyncAt) || 0
+const STANDALONE = isStandaloneMode()
+// 云端模式：本次启动已完成的同步基线，只有同步时间前进，才说明这一启动真正拉过云端
+// 单机模式没有云端数据会到达，定稿只看本机进度，不读同步状态
+const syncBaseline = STANDALONE ? 0 : (Number(getSyncState().lastSyncAt) || 0)
 let syncSeen = false
-// 定稿时对应的账号，用于识别登录/换号后需要重新定稿
+// 定稿时对应的账号，用于识别登录/换号后需要重新定稿（单机模式恒为空）
 let unlockAccount = unlockFlags.value.account || ''
 
 function currentSyncAccount() {
+  if (STANDALONE) return ''
   const state = getSyncState()
   return (state && state.user && state.user.account) || ''
 }
@@ -685,9 +943,12 @@ function refreshUnlockFlags() {
       changed = true
     }
   })
-  const synced = syncSeen || (Number(getSyncState().lastSyncAt) || 0) > syncBaseline
-  // 数据到位才定稿：本地有答题数、本次同步过、或本机根本没有待恢复的会话
-  if (answered > 0 || synced || (!account && !hasPendingSession())) {
+  const synced = STANDALONE ? false : (syncSeen || (Number(getSyncState().lastSyncAt) || 0) > syncBaseline)
+  // 数据到位才定稿：单机模式只按本地答题数；云端模式再看本次同步或本机有无待恢复会话
+  const dataReady = STANDALONE
+    ? answered > 0
+    : (answered > 0 || synced || (!account && !hasPendingSession()))
+  if (dataReady) {
     flags.settled = true
     flags.account = account
     flags.at = Date.now()
@@ -698,10 +959,12 @@ function refreshUnlockFlags() {
 }
 
 refreshUnlockFlags()
-const offSyncWatch = onSyncStateChange((state) => {
-  if ((Number(state && state.lastSyncAt) || 0) > syncBaseline) syncSeen = true
-  refreshUnlockFlags()
-})
+const offSyncWatch = STANDALONE
+  ? () => {}
+  : onSyncStateChange((state) => {
+    if ((Number(state && state.lastSyncAt) || 0) > syncBaseline) syncSeen = true
+    refreshUnlockFlags()
+  })
 watch(() => userStore.totalAnswered, () => refreshUnlockFlags())
 onUnmounted(offSyncWatch)
 
@@ -717,17 +980,6 @@ const completedLevelCount = computed(() => {
 
 // 探险模式：主线功能，默认解锁
 const isAdventureUnlocked = computed(() => true)
-
-// 智能推荐：答对10道解锁（升级前已解锁的按持久化标记保留）
-const isRecommendUnlocked = computed(() => {
-  return !!unlockFlags.value.recommend || totalCorrect.value >= 10
-})
-
-const recommendUnlockHint = computed(() => {
-  var remaining = 10 - totalCorrect.value
-  if (remaining <= 0) return '即将解锁...'
-  return '答对' + remaining + '道题解锁'
-})
 
 // 历史时间轴：答对30道解锁（升级前已解锁的按持久化标记保留）
 const isTimelineUnlocked = computed(() => {
@@ -751,21 +1003,64 @@ const geoUnlockHint = computed(() => {
   return '答对' + remaining + '道题解锁'
 })
 
-// ===== 智能推荐 =====
-// 推荐结果落到册、课、关三级；无可用目标时返回 null，由卡片显示空态
-const recommendEmptyVisible = ref(false)
+// ===== 智能推荐：1-3 条可直接执行的「下一步」 =====
+// 候选来自已有能力：到期复习、薄弱点重练、错题本、未通关关卡、久未练习的学科。
+const recommendFeedback = ref(readRecommendFeedback())
 
-const recommendDescText = computed(() => {
-  return recommendTarget.value ? recommendTarget.value.desc : '暂无可推荐关卡'
-})
+const recommendations = computed(() => buildHomeRecommendations(store, {
+  today: store.getTodayStr(),
+  totalCorrect: totalCorrect.value,
+  reviewStats: reviewStats.value,
+  feedback: recommendFeedback.value
+}))
 
-function closeRecommendEmpty() {
-  recommendEmptyVisible.value = false
+// 只记录「当天第一名」用于次日降权；今天记录不参与今天排序，避免自激
+watch(recommendations, (list) => {
+  markRecommendShown(list, store.getTodayStr())
+}, { immediate: true })
+
+function openRecommendLevel(target) {
+  if (!target) return
+  uni.navigateTo({
+    url: '/packageQuiz/adventure-map/adventure-map?subject=' + target.subject
+      + '&volume=' + target.volume
+      + '&chapter=' + encodeURIComponent(target.chapterTag)
+      + '&levelId=' + target.levelId,
+    fail: () => uni.showToast({ title: '暂时无法打开关卡', icon: 'none' })
+  })
 }
 
-function goAdventureFromEmpty() {
-  recommendEmptyVisible.value = false
-  uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
+function handleRecommendClick(item) {
+  if (!item || !item.action) return
+  markRecommendClicked(item.key)
+  recommendFeedback.value = readRecommendFeedback()
+  const action = item.action
+  if (action.type === 'review') {
+    handleReview()
+    return
+  }
+  if (action.type === 'weak') {
+    store.resetGame()
+    uni.navigateTo({
+      url: '/packageQuiz/game/game?mode=weak&subject=' + encodeURIComponent(action.subject)
+        + '&kp=' + encodeURIComponent(action.kp) + '&limit=10',
+      fail: () => uni.showToast({ title: '暂时无法打开练习', icon: 'none' })
+    })
+    return
+  }
+  if (action.type === 'wrong') {
+    store.resetGame()
+    uni.navigateTo({
+      url: '/packageQuiz/game/game?mode=wrong&limit=10',
+      fail: () => uni.showToast({ title: '暂时无法打开错题练习', icon: 'none' })
+    })
+    return
+  }
+  if (action.type === 'volume-select') {
+    uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
+    return
+  }
+  if (action.type === 'level') openRecommendLevel(action.target)
 }
 
 // ===== 模块点击处理 =====
@@ -775,26 +1070,6 @@ function handleModuleClick(module) {
       // 试用门禁统一在 game.vue 局内判一次，入口不再重复弹窗
       uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
       break
-    case 'recommend': {
-      if (!isRecommendUnlocked.value) {
-        showLockTip(recommendUnlockHint.value)
-        return
-      }
-      const target = recommendTarget.value
-      if (!target) {
-        recommendEmptyVisible.value = true
-        return
-      }
-      // 复用现有 volume / chapter / levelId 参数，直达地图并进入该关
-      uni.navigateTo({
-        url: '/packageQuiz/adventure-map/adventure-map?subject=' + target.subject
-          + '&volume=' + target.volume
-          + '&chapter=' + encodeURIComponent(target.chapterTag)
-          + '&levelId=' + target.levelId,
-        fail: () => uni.showToast({ title: '暂时无法打开关卡', icon: 'none' })
-      })
-      break
-    }
     case 'timeline':
       if (!isTimelineUnlocked.value) {
         showLockTip(timelineUnlockHint.value)
@@ -1137,6 +1412,58 @@ onMounted(async () => {
   white-space: nowrap;
 }
 
+/* ===== 今日任务：一条紧凑进度条，信息让位给下方主功能入口 ===== */
+.four-card {
+  margin-bottom: $spr-16;
+  padding: 12rpx 12rpx 10rpx;
+  border-radius: 16rpx;
+  background: $c-gray-50;
+  box-shadow: none;
+}
+.four-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4rpx;
+}
+.four-title { font-size: 22rpx; font-weight: 600; color: $c-gray-500; }
+.four-progress { font-size: 22rpx; font-weight: 600; color: $c-gray-500; font-variant-numeric: tabular-nums; }
+.four-progress.all { color: $c-gray-400; font-weight: 600; }
+.four-grid { display: flex; flex-wrap: nowrap; }
+.four-item {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6rpx 8rpx;
+  border-radius: 10rpx;
+  background: transparent;
+  border: none;
+  transition: background $motion-fast ease;
+}
+.four-item + .four-item { border-left: 1rpx solid $c-gray-200; }
+.four-item.done { background: transparent; }
+.four-top { display: flex; align-items: center; gap: 2rpx; min-width: 0; }
+.four-icon { font-size: 24rpx; line-height: 1.2; }
+.four-name { font-size: 21rpx; font-weight: 600; color: $c-gray-900; white-space: nowrap; }
+.four-gear { margin-left: auto; padding: 0 2rpx; font-size: 18rpx; line-height: 1.2; color: $c-gray-400; }
+.four-gear + .four-check { margin-left: 2rpx; }
+.four-check { margin-left: auto; font-size: 18rpx; color: $c-gray-300; }
+.four-check.on { color: $c-success-text; font-weight: bold; }
+.four-status {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 18rpx;
+  color: $c-gray-500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.four-status.done { color: $c-gray-400; }
+/* 4/4 时进一步收敛：去掉底色和彩色，只留一行轻量进度 */
+.four-card.all { background: transparent; padding-top: 4rpx; padding-bottom: 0; }
+.four-card.all .four-item { opacity: 0.62; }
+.four-card.all .four-check.on { color: $c-gray-400; }
+
 /* ===== 3. 宫格功能区（横向紧凑卡，2×2 首屏完整） ===== */
 .grid-section { margin-bottom: $spr-24; }
 
@@ -1173,6 +1500,38 @@ onMounted(async () => {
 .grid-body { flex: 1; min-width: 0; }
 .grid-title { font-size: 26rpx; line-height: 1.3; font-weight: bold; color: $c-gray-900; display: block; }
 .grid-desc { font-size: 24rpx; line-height: 1.3; color: $c-gray-500; display: block; margin-top: 4rpx; }
+
+/* 智能推荐：卡内 1-3 条可直达的下一步，标题弱化、高度与其它宫格接近 */
+.grid-item-recommend {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 10rpx $spr-16 8rpx;
+}
+.rec-head { display: flex; align-items: center; gap: 6rpx; margin-bottom: 2rpx; }
+.rec-icon { font-size: 24rpx; line-height: 1.2; }
+.rec-title { font-size: 22rpx; line-height: 1.2; color: $c-gray-500; font-weight: 600; }
+.rec-list { display: flex; flex-direction: column; }
+.rec-row {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  min-height: 48rpx;
+  padding: 0 2rpx;
+}
+.rec-row-icon { font-size: 24rpx; line-height: 1.2; flex-shrink: 0; }
+.rec-row-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  line-height: 1.25;
+  color: $c-gray-600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rec-row.primary .rec-row-label { color: $c-brand-ink; font-weight: 600; }
+.rec-row-arrow { font-size: 26rpx; line-height: 1.2; color: $c-gray-300; flex-shrink: 0; }
 
 /* 锁定遮罩 */
 .lock-overlay {

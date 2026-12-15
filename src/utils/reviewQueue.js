@@ -1,25 +1,36 @@
 /**
  * 间隔重复排程（纯本地）
  *
- * v2 目标：支撑「错题闭环」。
- * - 间隔 1 / 3 / 7 / 30 天；答对升档、答错回档 0。
+ * v3 目标：把「每日复习」从全量复发改成有限额度 + 递增间隔。
+ * - 只有答错过的题（w>0）或明确标记需要巩固的题（f=1）才进队列；
+ *   第一次就答对、也没被标记的题不再占复习位。
+ * - 间隔 1 / 3 / 7 / 15 / 30 天：答错回 1 天（明天再见），答对逐级拉长。
+ * - 每日固定额度 REVIEW_DAILY_LIMIT 题；超出部分留作积压，按到期日、
+ *   错次、最近作答的固定优先级取题，不随机。
  * - 错题记录带错次、首错/最近错题日、原题/变式通过标记与最近轨迹。
  * - 错题毕业：原题答对 + 同知识点变式答对；变式池为空时降级为
  *   「原题在两个不同日期各答对 1 次」。
- * - 非错题（w=0）沿用旧口径：最高档连对两次出队。
+ * - 非错题（w=0，通常来自明确标记 f=1）最高档连对两次出队。
  *
- * 向后兼容：旧记录 { q, b, d, p, t, g } 只补默认值，不删旧字段、不重算 d。
+ * 迁移：v2 存档读入时一次性重算：
+ * - w=0 且未标记、未毕业的条目直接移出（不占复习位）；
+ * - 老档最高档 b=3 映射到新档 b=4，保持 30 天间隔不缩短；
+ * - 到期日按「最近作答日 + 当前档间隔」重算，只会推后不会提前，
+ *   并带 v=3 版本标记，重复执行不会再次推后。
  */
 
 import { migrateReviewKey, migrateQuestionId } from './reviewKeyMigration'
 import { getLocalDateKey as dateKeyOf } from './localDate'
 
-export const REVIEW_BOX_DAYS = [1, 3, 7, 30]
-export const REVIEW_MAX_BOX = 3
+// 下标 0 给答错（明天再见），1..4 给连续答对：3 / 7 / 15 / 30 天
+export const REVIEW_BOX_DAYS = [1, 3, 7, 15, 30]
+export const REVIEW_MAX_BOX = 4
 export const REVIEW_GRADUATE_PASS = 2
-export const REVIEW_SESSION_LIMIT = 20
+// 每日复习固定上限：20 题。约 5-8 分钟可完成，做完即算完成当天复习
+export const REVIEW_DAILY_LIMIT = 20
+export const REVIEW_SESSION_LIMIT = REVIEW_DAILY_LIMIT
 export const REVIEW_TOMBSTONE_DAYS = 90
-export const REVIEW_VERSION = 2
+export const REVIEW_VERSION = 3
 // 错 3 次及以上未毕业 → 顽固池；单题每天最多出现 2 次
 export const REVIEW_STUBBORN_WRONG = 3
 export const REVIEW_STUBBORN_DAILY_LIMIT = 2
@@ -64,12 +75,36 @@ export function normalizeReviewStem(text) {
 export function getQuestionAnswerText(question) {
   const q = question || {}
   if (typeof q.answerText === 'string' && q.answerText) return q.answerText
-  if (q.type === 'judge') return q.answer ? '正确' : '错误'
+  if (q.type === 'judge') {
+    const truth = q.answer === true || q.answer === 1 || q.answer === 'true' || q.answer === '正确'
+    return truth ? '正确' : '错误'
+  }
   if (q.type === 'choice' && Array.isArray(q.options) && q.options[q.answer] !== undefined) {
     return String(q.options[q.answer])
   }
   if (Array.isArray(q.answer)) return q.answer.join('/')
   return q.answer === undefined || q.answer === null ? '' : String(q.answer)
+}
+
+/**
+ * 把作答值还原成可读文本，供错题本展示「当时选了什么」。
+ * 题型未知或选项缺失时原样转字符串，保证不吞信息。
+ */
+export function getQuestionUserAnswerText(question, userAnswer) {
+  if (userAnswer === undefined || userAnswer === null || userAnswer === '') return ''
+  const q = question || {}
+  if (q.type === 'judge') {
+    const truth = userAnswer === true || userAnswer === 'true' || userAnswer === 1 || userAnswer === '正确'
+    return truth ? '正确' : '错误'
+  }
+  if (q.type === 'choice' && Array.isArray(q.options)) {
+    const idx = Number(userAnswer)
+    if (Number.isInteger(idx) && idx >= 0 && q.options[idx] !== undefined) {
+      return `${String.fromCharCode(65 + idx)}. ${String(q.options[idx])}`
+    }
+  }
+  if (Array.isArray(userAnswer)) return userAnswer.join(' / ')
+  return String(userAnswer)
 }
 
 function hashString(str) {
@@ -177,6 +212,8 @@ function normalizeEntry(raw) {
   const t = Math.max(0, Number(raw.t) || 0)
   const g = raw.g === true || raw.g === 1 ? 1 : 0
   const d = isDateStr(raw.d) ? raw.d : ''
+  // f=1：用户明确标记「需要巩固」，即使从没答错也保留复习位
+  const f = raw.f === true || raw.f === 1 ? 1 : 0
   const meta = getQuestionMeta({ id: q })
 
   // 老档没有 w：最近一次答错（b=0 且未毕业）按错 1 次起算；其余按 0
@@ -214,8 +251,41 @@ function normalizeEntry(raw) {
     x,
     o,
     vr,
+    f,
     h: normalizeTrace(raw.h)
   }
+}
+
+/**
+ * v2 → v3 迁移：只保留「错过 / 明确标记 / 已毕业」的条目，并按新间隔重算到期日。
+ * 幂等：结果带 v=3，normalizeReviewQueue 只在旧版本上调用一次。
+ */
+function migrateReviewItems(queue, now) {
+  const today = dateKeyOf(now)
+  const items = {}
+  Object.keys(queue.items || {}).forEach((key) => {
+    const raw = queue.items[key]
+    if (!raw) return
+    const entry = { ...raw }
+    const wrong = (Number(entry.w) || 0) > 0
+    // 第一次就答对、也没被标记的题：直接移出复习队列（毕业墓碑保留，不占复习位）
+    if (!entry.g && !wrong && !entry.f) return
+    if (entry.g) {
+      entry.d = ''
+      items[key] = entry
+      return
+    }
+    // 老档最高档 b=3 对应旧 30 天；新档 30 天是 b=4，迁移时补上一档
+    const oldBox = Math.min(REVIEW_MAX_BOX, Math.max(0, Number(entry.b) || 0))
+    const box = oldBox >= 3 ? REVIEW_MAX_BOX : oldBox
+    entry.b = box
+    // 到期日 = 最近作答日 + 当前档间隔；已有更晚的到期日不提前，避免迁移把题变密
+    const last = dateKeyOf(entry.t) || today
+    const computed = addDays(last, REVIEW_BOX_DAYS[box])
+    if (!entry.d || (computed && entry.d < computed)) entry.d = computed || today
+    items[key] = entry
+  })
+  return { v: REVIEW_VERSION, items }
 }
 
 /**
@@ -223,6 +293,7 @@ function normalizeEntry(raw) {
  */
 export function normalizeReviewQueue(value, now = Date.now()) {
   const src = value && typeof value === 'object' ? value : {}
+  const sourceVersion = Number(src.v) || 1
   const items = {}
   const rawItems = src.items && typeof src.items === 'object' ? src.items : {}
   Object.keys(rawItems).forEach((key) => {
@@ -235,7 +306,9 @@ export function normalizeReviewQueue(value, now = Date.now()) {
     const prev = items[targetKey]
     items[targetKey] = prev ? mergeOne(prev, entry) : entry
   })
-  return { v: REVIEW_VERSION, items }
+  const normalized = { v: REVIEW_VERSION, items }
+  // 旧版存档只迁移一次；v3 队列重复读不会再次推后到期日
+  return sourceVersion < REVIEW_VERSION ? migrateReviewItems(normalized, now) : normalized
 }
 
 /**
@@ -284,6 +357,7 @@ function mergeOne(a, b) {
     x: xList.length ? xList.sort()[xList.length - 1] : '',
     o: Math.max(a.o || 0, b.o || 0),
     vr: Math.max(a.vr || 0, b.vr || 0),
+    f: Math.max(a.f || 0, b.f || 0),
     h: mergeTrace(a.h, b.h)
   }
 }
@@ -359,6 +433,7 @@ export function seedWrongEntries(value, wrongQuestions, today, now = Date.now())
       x: dateKeyOf(question.lastWrongTime || now) || todayKey,
       o: 0,
       vr: 0,
+      f: 0,
       h: []
     }
     keyById.set(id, key)
@@ -399,6 +474,7 @@ export function masterReviewQuestion(value, questionId, question, now = Date.now
       x: dateKeyOf(now),
       o: 1,
       vr: 0,
+      f: 0,
       h: []
     }
   }
@@ -425,6 +501,7 @@ function applyWrong(base, todayKey, now, kind) {
     x: todayKey,
     o: 0,
     vr: 0,
+    f: base.f === 1 ? 1 : 0,
     h: appendTrace(base.h, { d: todayKey, c: 0, k: kind === 'variant' ? 'v' : 'o' })
   }
 }
@@ -469,11 +546,15 @@ export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.
         x: '',
         o: 0,
         vr: 0,
+        f: 0,
         h: []
       }
   base.s = base.s || meta.s
   base.v = base.v || meta.v
   base.q = base.q || question.id
+  // 明确标记需要巩固的题：即使第一次就答对也保留复习位
+  const flagged = options.needConsolidate === true || base.f === 1
+  base.f = flagged ? 1 : 0
 
   // 当日原题快速纠错：只当次有效，不算掌握、不动间隔
   if (kind === 'quick') {
@@ -486,6 +567,11 @@ export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.
     const next = { ...base, t: now }
     norm.items[key] = next
     return { queue: norm, key, graduated: false, state: next }
+  }
+
+  // 第一次就答对、且没被标记需要巩固：不占复习位，直接返回不落队列
+  if (!prev && isCorrect && !flagged) {
+    return { queue: norm, key, graduated: false, state: null }
   }
 
   if (!isCorrect) {
@@ -540,9 +626,11 @@ export function applyReviewAnswer(queue, question, isCorrect, today, now = Date.
       }
     }
   } else {
-    // 错题：原题答对先记 o，等变式通过才毕业
+    // 错题：原题答对先记 o，等变式通过才毕业；每日复习不出变式时，
+    // 用 graduateOnMax 允许「最高档 30 天后再答对一次」直接毕业
+    const graduate = options.graduateOnMax === true && base.b >= REVIEW_MAX_BOX
     next = { ...base, o: 1, b: Math.min(REVIEW_MAX_BOX, base.b + 1), t: now }
-    if (next.vr === 1) {
+    if (next.vr === 1 || graduate) {
       next.g = 1
       next.d = ''
       next.p = REVIEW_GRADUATE_PASS
@@ -566,13 +654,20 @@ export function applyRetryAnswer(queue, question, isCorrect, today, now = Date.n
 }
 
 // ==================== 复习出口 ====================
+// 固定优先级：到期越早越先；同一天到期时错次多的先；再按最近作答早的；
+// 最后用键兜底，保证超上限取题时结果稳定，不随机。
 function sortDue(a, b) {
   if (a.d !== b.d) return a.d < b.d ? -1 : 1
-  return a.t - b.t
+  const wa = Number(a.w) || 0
+  const wb = Number(b.w) || 0
+  if (wa !== wb) return wb - wa
+  if (a.t !== b.t) return a.t - b.t
+  if (a.key === b.key) return 0
+  return a.key < b.key ? -1 : 1
 }
 
 /**
- * 到期条目：只取 due <= today 的，按到期日、最近作答升序；默认上限 20。
+ * 到期条目：只取 due <= today 的，按固定优先级升序；默认上限 20。
  */
 export function getDueReviewItems(queue, today, limit = REVIEW_SESSION_LIMIT) {
   const norm = normalizeReviewQueue(queue)
@@ -587,6 +682,26 @@ export function getDueReviewItems(queue, today, limit = REVIEW_SESSION_LIMIT) {
 
 export function getDueReviewCount(queue, today) {
   return getDueReviewItems(queue, today, Infinity).length
+}
+
+/**
+ * 每日复习额度：今日计划 = 已做 + 今天还可做的，最多 REVIEW_DAILY_LIMIT 题；
+ * 超出部分为积压，做完今日额度即算完成当天复习，剩余自动顺延。
+ */
+export function getReviewDailyStats(queue, today, answeredToday = 0) {
+  const due = getDueReviewCount(queue, today)
+  const answered = Math.max(0, Math.round(Number(answeredToday) || 0))
+  const remaining = Math.max(0, Math.min(due, REVIEW_DAILY_LIMIT - answered))
+  const todayTotal = Math.min(REVIEW_DAILY_LIMIT, answered + remaining)
+  const backlog = Math.max(0, due - remaining)
+  return {
+    due,
+    answered,
+    remaining,
+    todayTotal,
+    backlog,
+    done: remaining === 0
+  }
 }
 
 function todayAttempts(entry, todayKey) {

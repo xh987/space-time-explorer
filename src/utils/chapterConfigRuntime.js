@@ -5,6 +5,7 @@
  * 小程序：由条件编译静态导入包内数据，行为与改造前一致。
  */
 import { reactive } from 'vue'
+import { readContentText, onContentChanged } from './appUpdate/contentStore'
 
 // 必须响应式：H5 数据在首屏渲染之后才落地，computed 若先读到空缓存会一直沿用旧值。
 // 深度响应式保证 applyChapterExtra 的就地写入（Object.assign / length 重置 / push）能触发重算。
@@ -26,6 +27,8 @@ export const subjectUnitGroupsCache = reactive({
 function applyChapterExtra(data) {
   if (!data) return
   Object.keys(chapterLevelNamesCache).forEach((subject) => {
+    // 重新应用时先清空旧键，避免内容包删掉的关卡名继续残留
+    Object.keys(chapterLevelNamesCache[subject]).forEach((key) => { delete chapterLevelNamesCache[subject][key] })
     Object.assign(chapterLevelNamesCache[subject], (data.levelNames || {})[subject] || {})
   })
   Object.keys(subjectUnitGroupsCache).forEach((subject) => {
@@ -68,21 +71,35 @@ export function preloadChapterConfig() {
   if (preloadPromise) return preloadPromise
 
   // #ifdef H5
-  preloadPromise = fetch('./static/config/chapter-extra.json', { cache: 'default' })
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      return res.json()
-    })
-    .then((data) => {
-      applyChapterExtra(data)
-      return true
-    })
-    .catch((err) => {
-      console.warn('[chapterConfig] 扩展配置加载失败：', err && err.message)
-      preloadPromise = null
-      return false
-    })
+  preloadPromise = (async () => {
+    // 内容包优先；缺失或损坏时回落到随包 static/config/chapter-extra.json
+    const localText = await readContentText('config/chapter-extra.json')
+    if (localText) {
+      try {
+        applyChapterExtra(JSON.parse(localText))
+        return true
+      } catch (e) {
+        /* 内容包文件异常，继续走包内资源 */
+      }
+    }
+    const res = await fetch('./static/config/chapter-extra.json', { cache: 'default' })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    applyChapterExtra(await res.json())
+    return true
+  })().catch((err) => {
+    console.warn('[chapterConfig] 扩展配置加载失败：', err && err.message)
+    preloadPromise = null
+    return false
+  })
   // #endif
 
   return preloadPromise
 }
+
+// #ifdef H5
+// 内容包切换后重新预取一次章节扩展配置（缓存清空在 applyChapterExtra 内完成）
+onContentChanged(() => {
+  preloadPromise = null
+  preloadChapterConfig()
+})
+// #endif

@@ -51,6 +51,7 @@ import {
   seedWrongEntries,
   masterReviewQuestion,
   countWrongBook,
+  getQuestionUserAnswerText,
 } from '../utils/reviewQueue'
 import { parseQuestionLesson } from '../utils/masteryHeat'
 import { getCardPool } from '../utils/companion'
@@ -243,6 +244,16 @@ function detectAchievementRewardVersion(saved) {
   return hasUserProgress ? 1 : ACHIEVEMENT_REWARD_VERSION
 }
 
+// 每日复习已做计数：只认今天；跨天自动归零，不进复习队列本身
+function normalizeReviewDaily(raw, today) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const sameDay = src.date === today
+  return {
+    date: sameDay ? today : '',
+    count: sameDay ? Math.max(0, Math.round(Number(src.count) || 0)) : 0
+  }
+}
+
 export const useGameStore = defineStore('game', {
   state: () => {
     const saved = dataManager.loadGame()
@@ -332,6 +343,8 @@ export const useGameStore = defineStore('game', {
       weeklyClaimed: Array.isArray(saved.weeklyClaimed) ? saved.weeklyClaimed.slice() : [],
       // 间隔重复/错题队列：老档补默认值，缺失的错题从 wrongQuestions 补种
       reviewQueue: initialReviewQueue,
+      // 今日已完成的复习题数：达到每日上限即算完成当天复习
+      reviewDaily: normalizeReviewDaily(saved.reviewDaily, getLocalDateKey()),
       // 复习毕业累计：老存档按当前 g=1 条目数初始化，之后每次毕业 +1
       reviewGraduatedTotal: Number(saved.reviewGraduatedTotal) > 0
         ? Number(saved.reviewGraduatedTotal)
@@ -346,6 +359,13 @@ export const useGameStore = defineStore('game', {
 
     // 错题本三个数：已掌握 / 待复习（含逾期）/ 顽固
     reviewBookCounts: (state) => countWrongBook(state.reviewQueue, getLocalDateKey()),
+
+    // 今天已完成的复习题数；跨天读取自动为 0
+    reviewAnsweredToday: (state) => (
+      state.reviewDaily && state.reviewDaily.date === getLocalDateKey()
+        ? Math.max(0, Number(state.reviewDaily.count) || 0)
+        : 0
+    ),
 
     progress: (state) => {
       if (state.questions.length === 0) return 0
@@ -480,10 +500,14 @@ export const useGameStore = defineStore('game', {
         this.combo = 0
         if (question) {
           const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
+          const lastUserAnswer = userAnswer !== undefined ? userAnswer : null
+          const lastUserAnswerText = getQuestionUserAnswerText(question, lastUserAnswer)
           if (existingIndex >= 0) {
             const wrongQ = this.wrongQuestions[existingIndex]
             wrongQ.wrongCount = (wrongQ.wrongCount || 1) + 1
             wrongQ.lastWrongTime = Date.now()
+            wrongQ.lastUserAnswer = lastUserAnswer
+            wrongQ.lastUserAnswerText = lastUserAnswerText
             this.wrongQuestions.splice(existingIndex, 1)
             this.wrongQuestions.unshift(wrongQ)
           } else {
@@ -491,7 +515,9 @@ export const useGameStore = defineStore('game', {
               ...question,
               wrongCount: 1,
               firstWrongTime: Date.now(),
-              lastWrongTime: Date.now()
+              lastWrongTime: Date.now(),
+              lastUserAnswer,
+              lastUserAnswerText
             })
           }
           // 已标记掌握的题再次答错，重新回到错题本（移出已掌握名单）
@@ -573,7 +599,7 @@ export const useGameStore = defineStore('game', {
       }
       this.questionStats[question.id].lastAnswered = Date.now()
 
-      // 间隔重复：首次作答入队，之后按对错升降档；与本次作答共用一次写盘
+      // 间隔重复：首次答错才入队；第一次就答对的题不占复习位，之后按对错升降档
       const reviewResult = applyReviewAnswer(
         this.reviewQueue, question, isCorrect, this.getTodayStr()
       )
@@ -680,10 +706,14 @@ export const useGameStore = defineStore('game', {
 
       if (!isCorrect) {
         const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
+        const lastUserAnswer = userAnswer !== undefined ? userAnswer : null
+        const lastUserAnswerText = getQuestionUserAnswerText(question, lastUserAnswer)
         if (existingIndex >= 0) {
           const wrongQ = this.wrongQuestions[existingIndex]
           wrongQ.wrongCount = (wrongQ.wrongCount || 1) + 1
           wrongQ.lastWrongTime = answeredAt
+          wrongQ.lastUserAnswer = lastUserAnswer
+          wrongQ.lastUserAnswerText = lastUserAnswerText
           this.wrongQuestions.splice(existingIndex, 1)
           this.wrongQuestions.unshift(wrongQ)
         } else {
@@ -691,7 +721,9 @@ export const useGameStore = defineStore('game', {
             ...question,
             wrongCount: 1,
             firstWrongTime: answeredAt,
-            lastWrongTime: answeredAt
+            lastWrongTime: answeredAt,
+            lastUserAnswer,
+            lastUserAnswerText
           })
         }
         if (this.masteredQuestionIds.length) {
@@ -735,6 +767,7 @@ export const useGameStore = defineStore('game', {
         x: day,
         o: 0,
         vr: 0,
+        f: 1,
         h: Array.isArray(prev && prev.h) ? prev.h : []
       }
       this.reviewQueue = queue
@@ -944,9 +977,31 @@ export const useGameStore = defineStore('game', {
       let foundNext = true
       const hasRegistry = hasAvailableLevelIds()
       if (hasRegistry) {
+        // 关卡登记表只覆盖地图当前加载的这一册，不能拿它判断「下一课是否有题」：
+        // 册末最后一关的下一关在另一册，若按占位课跳过就永远解锁不了下一册第 1 关。
+        // 同册内继续按登记表跳过无题课；一旦跨到另一册，就以课次配置为准直接解锁。
+        const volumeOfChapter = (num) => {
+          const config = getVolumeConfig(subjectId) || {}
+          for (const key of Object.keys(config)) {
+            const range = config[key] && config[key].chapterRange
+            if (range && num >= range[0] && num <= range[1]) return key
+          }
+          return ''
+        }
+        const currentVolume = volumeOfChapter(chapter)
+        foundNext = false
         let guard = 0
-        while (!isLevelAvailable(nextLevelId) && guard < 80) {
+        while (guard < 80) {
           guard++
+          if (isLevelAvailable(nextLevelId)) {
+            foundNext = true
+            break
+          }
+          const nextVolume = volumeOfChapter(nextChapterNum)
+          if (nextVolume && nextVolume !== currentVolume) {
+            foundNext = true
+            break
+          }
           if (nextLevelNum < 3) {
             nextLevelNum++
           } else {
@@ -955,7 +1010,6 @@ export const useGameStore = defineStore('game', {
           }
           nextLevelId = buildLevelId(nextChapterNum, nextLevelNum, subjectId)
         }
-        foundNext = isLevelAvailable(nextLevelId)
       }
       // 有登记表时只解锁真实存在的关卡；本册已无后续关卡则不再解锁占位课
       if (!hasRegistry) {
@@ -1398,6 +1452,13 @@ export const useGameStore = defineStore('game', {
       const isCorrect = !!p.isCorrect
       const today = this.getTodayStr()
       const answeredAt = Date.now()
+      // 每日复习额度只统计「每日复习」入口；错题本里的顽固强化是独立练习，不占额度
+      if (p.countDaily !== false) {
+        if (!this.reviewDaily || this.reviewDaily.date !== today) {
+          this.reviewDaily = { date: today, count: 0 }
+        }
+        this.reviewDaily.count += 1
+      }
 
       recordLessonAnswer(question.id, isCorrect, undefined, question.tags, question.lesson)
       recordAnswerMetric(isCorrect)
@@ -1441,12 +1502,20 @@ export const useGameStore = defineStore('game', {
       this.questionStats[question.id].lastAnswered = answeredAt
 
       if (!isCorrect) {
-        // 变式答错记在原题头上，错题本不因变式另开一条
+        // 变式答错记在原题头上，错题本不因变式另开一条；
+        // 只有答的是原题本身时才记录「当时选了什么」，避免把变式的选项贴到原题上
+        const answerFromTarget = target.id === question.id
+        const lastUserAnswer = answerFromTarget && p.userAnswer !== undefined ? p.userAnswer : null
+        const lastUserAnswerText = answerFromTarget ? getQuestionUserAnswerText(question, lastUserAnswer) : ''
         const existingIndex = this.wrongQuestions.findIndex(q => q && q.id === target.id)
         if (existingIndex >= 0) {
           const wrongQ = this.wrongQuestions[existingIndex]
           wrongQ.wrongCount = (wrongQ.wrongCount || 1) + 1
           wrongQ.lastWrongTime = answeredAt
+          if (answerFromTarget) {
+            wrongQ.lastUserAnswer = lastUserAnswer
+            wrongQ.lastUserAnswerText = lastUserAnswerText
+          }
           this.wrongQuestions.splice(existingIndex, 1)
           this.wrongQuestions.unshift(wrongQ)
         } else {
@@ -1454,7 +1523,8 @@ export const useGameStore = defineStore('game', {
             ...target,
             wrongCount: 1,
             firstWrongTime: answeredAt,
-            lastWrongTime: answeredAt
+            lastWrongTime: answeredAt,
+            ...(answerFromTarget ? { lastUserAnswer, lastUserAnswerText } : {})
           })
         }
         if (this.masteredQuestionIds.length) {
@@ -1467,6 +1537,7 @@ export const useGameStore = defineStore('game', {
         this.reviewQueue, target, isCorrect, today, answeredAt, {
           kind: p.kind === 'variant' ? 'variant' : 'original',
           degraded: !!p.degraded,
+          graduateOnMax: !!p.graduateOnMax,
           key: p.key || undefined
         }
       )
@@ -1600,10 +1671,14 @@ export const useGameStore = defineStore('game', {
       }
       const existingIndex = this.wrongQuestions.findIndex(q => q.id === question.id)
       if (!isCorrect) {
+        const lastUserAnswer = userAnswer !== undefined ? userAnswer : null
+        const lastUserAnswerText = getQuestionUserAnswerText(question, lastUserAnswer)
         if (existingIndex >= 0) {
           const wrongQ = this.wrongQuestions[existingIndex]
           wrongQ.wrongCount = (wrongQ.wrongCount || 1) + 1
           wrongQ.lastWrongTime = answeredAt
+          wrongQ.lastUserAnswer = lastUserAnswer
+          wrongQ.lastUserAnswerText = lastUserAnswerText
           this.wrongQuestions.splice(existingIndex, 1)
           this.wrongQuestions.unshift(wrongQ)
         } else {
@@ -1611,7 +1686,9 @@ export const useGameStore = defineStore('game', {
             ...question,
             wrongCount: 1,
             firstWrongTime: answeredAt,
-            lastWrongTime: answeredAt
+            lastWrongTime: answeredAt,
+            lastUserAnswer,
+            lastUserAnswerText
           })
         }
         if (this.masteredQuestionIds.length) {
@@ -1898,6 +1975,7 @@ export const useGameStore = defineStore('game', {
         weeklyClaimed: this.weeklyClaimed,
         dailyStats: this.dailyStats,
         reviewQueue: this.reviewQueue,
+        reviewDaily: this.reviewDaily,
         examHistory: this.examHistory
       })
     },
@@ -1954,6 +2032,7 @@ export const useGameStore = defineStore('game', {
           normalizeWrongQuestions(saved.wrongQuestions),
           getLocalDateKey()
         ),
+        reviewDaily: normalizeReviewDaily(saved.reviewDaily, getLocalDateKey()),
         reviewGraduatedTotal: Number(saved.reviewGraduatedTotal) > 0
           ? Number(saved.reviewGraduatedTotal)
           : countReviewGraduates(saved.reviewQueue),

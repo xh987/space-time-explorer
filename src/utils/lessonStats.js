@@ -65,6 +65,11 @@ export function recordLessonAnswer(questionId, isCorrect, timestamp, tags, expli
   return true
 }
 
+// 只读导出：学情报告按日/按学科聚合，不触发回填与裁剪
+export function getLessonStatsDays() {
+  return readAll().days || {}
+}
+
 // 升级当天：当日桶为空时用 answerHistory 回填一次
 export function getLessonDay(dayKey, history) {
   const data = readAll()

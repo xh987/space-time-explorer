@@ -18,7 +18,7 @@
  * assets = 本次产物的 chunk 清单，books = 各册当前的文件名/哈希/字节数。
  */
 
-const VERSION = 'v1.8.0-dev.1'
+const VERSION = 'v2.0.0'
 // 只承认本应用的缓存名前缀：activate 清理与旧清单搬运都按它过滤，别的应用缓存一律不碰
 const CACHE_PREFIX = 'shikong-yinji-'
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`

@@ -9,6 +9,7 @@ unpackage/
 
 # Secrets & signing
 *.keystore
+keystore.properties
 *证书*.txt
 证书备份/
 
@@ -35,3 +36,10 @@ trae*.log
 # Local dev artifacts
 .local/
 outputs/
+
+# Temp scratch dirs
+.tmp_*/
+
+# Build artifacts (APK / content zip)
+updates/apk/*.apk
+updates/content/*.zip

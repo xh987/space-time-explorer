@@ -18,11 +18,11 @@
       <view v-if="questions.length === 0" class="volume-empty-banner">
         <EmptyState
           v-if="emptyKind === 'not-downloaded'"
-          emoji="📥"
+          emoji="📡"
           title="本册未下载"
-          desc="当前网络不可用，这一册还没有保存到本机"
-          action-text="去下载"
-          @action="goOfflineBooks"
+          desc="当前网络不可用，这一册还没有保存到本机，请联网后重试"
+          action-text="重试"
+          @action="retryLoad"
         />
         <EmptyState
           v-else-if="emptyKind === 'failed'"
@@ -495,7 +495,7 @@ const persistVolumeTitle = () => {
 
 // 从结算页返回时星数已更新，同步个人页称号快照
 onShow(persistVolumeTitle)
-// 从「离线册」下载完返回：空态下重取一次，否则仍停在「本册未下载」
+// 回到本页时若仍停在空态/加载失败，重取一次
 onShow(() => {
   if (!isLoading.value && emptyKind.value) loadData()
 })
@@ -739,10 +739,6 @@ const describeEmptyKind = (subjectId, volumeKey) => {
   if (!err) return ''
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false
   return offline ? 'not-downloaded' : 'failed'
-}
-
-const goOfflineBooks = () => {
-  uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
 }
 
 // 推荐直达：URL 带 levelId 时，加载完当前册题库后直接进入该关

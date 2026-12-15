@@ -388,10 +388,10 @@
       "sha256": "2bbc820233f8512e147e58fef661856f6b9228a09e6b968fd821f77372c33af7"
     },
     "geo-map/geo7b-18-03_rice.webp": {
-      "bytes": 20458,
+      "bytes": 17666,
       "width": 1000,
       "height": 650,
-      "sha256": "93b88d435a449b35736093af58674b93b76cc320fd5168d679abbf6cf47c6b16"
+      "sha256": "38b411c13063025e6d53a3c2625e77ea2eb11d73d83d7c3ab8c037dc915a26d7"
     },
     "geo-map/geo7b-19-01_regions.webp": {
       "bytes": 30310,
@@ -532,10 +532,10 @@
       "sha256": "55ddc4c693f653dc14c0535018b26949a94e54f1d07c68082f1c6e732fe826cd"
     },
     "geo-map/history-timeline/hist-8a-60-01_zhengmian.webp": {
-      "bytes": 35204,
+      "bytes": 19850,
       "width": 1000,
       "height": 650,
-      "sha256": "e08cad2ed395f7d2fd4220787a956e950518bee4cf8aca37e6c5b32b6b77da61"
+      "sha256": "9aef7e79999251d60b2a3b4c1c2530e5ac481a7e6061d94e0eb6d8d89232a3ed"
     },
     "geo-map/history-timeline/hist-9a-98-01_independence.webp": {
       "bytes": 32718,

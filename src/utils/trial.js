@@ -18,6 +18,7 @@
 
 import { isLoggedIn } from './accountAuth'
 import { getLocalDateKey } from './localDate'
+import { isStandaloneMode } from './standalone'
 
 const TRIAL_KEY = 'ste_trial_v1'
 const TRIAL_DAYS = 7
@@ -85,7 +86,7 @@ export function touchTrial(now = new Date()) {
   return rec
 }
 
-/** 只读判定：day = 第几个使用日；locked = 已过 7 天且当前无登录会话 */
+/** 只读判定：day = 第几个使用日；locked = 已过 7 天且当前无登录会话（单机模式永不锁定） */
 export function getTrialInfo(now = new Date()) {
   const rec = readRecord() || freshRecord(trialDayKey(now))
   const loggedIn = isLoggedIn()
@@ -94,7 +95,7 @@ export function getTrialInfo(now = new Date()) {
     day,
     trialDays: TRIAL_DAYS,
     remain: Math.max(0, TRIAL_DAYS - day),
-    locked: day > TRIAL_DAYS && !loggedIn,
+    locked: !isStandaloneMode() && day > TRIAL_DAYS && !loggedIn,
     loggedIn,
     firstDay: rec.firstDay,
     countedDay: rec.countedDay

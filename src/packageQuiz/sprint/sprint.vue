@@ -545,8 +545,8 @@ onLoad(() => {
 
 // 从选册页返回：应用临时选择，回到启动面板等待开始
 onShow(() => {
-  // 答题/冲刺场景切到有节奏的 BGM
-  setBgmScene('rhythm')
+  // 答题/冲刺场景切到《钟》
+  setBgmScene('bell')
   // 从后台回来：先续跑被暂停的计时，再处理选册返回
   resumeRunTimer()
   const pick = takeSprintPick()
@@ -558,10 +558,10 @@ onShow(() => {
 })
 
 onHide(() => {
-  // 离开页面：暂停计时并收掉未播完的反馈音，音乐回到舒缓场景
+  // 离开页面：暂停计时并收掉未播完的反馈音，音乐回到 lofi
   pauseRunTimer()
   flushSfx()
-  setBgmScene('calm')
+  setBgmScene('lofi')
 })
 
 // H5 下切标签不触发 onHide 时同样按可见性暂停恢复

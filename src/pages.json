@@ -34,6 +34,13 @@
         "navigationBarTitleText": "地理探索图谱",
         "navigationStyle": "custom"
       }
+    },
+    {
+      "path": "pages/update/update",
+      "style": {
+        "navigationBarTitleText": "应用更新",
+        "navigationStyle": "custom"
+      }
     }
   ],
   "globalStyle": {
@@ -178,9 +185,9 @@
           }
         },
         {
-          "path": "offline-books/offline-books",
+          "path": "learning-report/learning-report",
           "style": {
-            "navigationBarTitleText": "离线题库",
+            "navigationBarTitleText": "学情报告",
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }
@@ -189,6 +196,14 @@
           "path": "wrong-book/wrong-book",
           "style": {
             "navigationBarTitleText": "错题本",
+            "navigationBarBackgroundColor": "#5A67D8",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "weak-points/weak-points",
+          "style": {
+            "navigationBarTitleText": "薄弱点重练",
             "navigationBarBackgroundColor": "#5A67D8",
             "navigationBarTextStyle": "white"
           }

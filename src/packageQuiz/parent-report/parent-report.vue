@@ -35,6 +35,18 @@
 
         <text class="compare">{{ compareText }}</text>
 
+        <!-- 掌握标准达标：按课看本周正确率，数据只读本机作答记录 -->
+        <view class="mastery">
+          <text class="weak-title">掌握标准达标</text>
+          <text class="mastery-line">达标 {{ masteryWeek.done }} 课 / 本周练了 {{ masteryWeek.total }} 课</text>
+          <view v-if="masteryWeek.missed.length" class="mastery-missed">
+            <text class="mastery-missed-title">未达标：</text>
+            <text v-for="item in masteryWeek.missed" :key="item.id" class="mastery-missed-row">{{ item.name }} {{ item.percent }}%</text>
+          </view>
+          <text v-else-if="masteryWeek.total" class="mastery-all">本周练过的课都达标了</text>
+          <text class="mastery-tip">口径：一课本周答对次数 ÷ 作答次数 ≥ 80% 算达标，含复习与错题重练；数据取自本机本周答题记录。</text>
+        </view>
+
         <view class="weak">
           <text class="weak-title">最需要练的课</text>
           <view v-for="item in weak" :key="item.id" class="weak-row" @click="goDrill(item)">
@@ -62,6 +74,8 @@ import { getCardPool } from '@/utils/companion'
 import { getWeekBounds, getAnswerStatsInRange } from '@/utils/weeklyTasks'
 import { buildLevelId } from '@/utils/levelUtils'
 import { buildLessonMastery } from '@/utils/masteryHeat'
+import { getLessonDay } from '@/utils/lessonStats'
+import { getLocalDateKey } from '@/utils/localDate'
 
 const DAY = 86400000
 
@@ -117,6 +131,45 @@ const addedCards = Object.keys(store.levelProgress || {}).filter((id) => {
   return item && item.completed && inRange(item.completedAt, bounds.start, bounds.end)
 }).length
 
+// 掌握标准达标：按课聚合本周「作答次数 / 答对次数」。
+// 课级计数来自 lessonStats 的按日分桶（保留 60 天，答题时统一写入，含复习、重练与小卷）；
+// 只读，不改题库、不动间隔重复队列。本周正确率 ≥80% 记达标，未达标的课最多列 5 条。
+const masteryWeek = (() => {
+  const map = {}
+  for (let i = 0; i < 7; i += 1) {
+    const ts = bounds.start + i * DAY
+    if (ts >= bounds.end) break
+    const rows = getLessonDay(getLocalDateKey(ts), store.answerHistory)
+    rows.forEach((row) => {
+      if (!row || !row.k) return
+      if (!map[row.k]) map[row.k] = { answered: 0, correct: 0 }
+      map[row.k].answered += Number(row.n) || 0
+      map[row.k].correct += Number(row.c) || 0
+    })
+  }
+  const lessons = Object.keys(map).map((key) => {
+    const row = map[key]
+    const card = poolMap[key]
+    const ratio = row.answered > 0 ? row.correct / row.answered : 0
+    return {
+      id: key,
+      name: card ? card.name : key.split(':').slice(-1)[0],
+      answered: row.answered,
+      percent: Math.round(ratio * 100),
+      done: row.answered > 0 && ratio >= 0.8
+    }
+  }).filter((item) => item.answered > 0)
+  const missed = lessons
+    .filter((item) => !item.done)
+    .sort((a, b) => a.percent - b.percent || b.answered - a.answered)
+    .slice(0, 5)
+  return {
+    total: lessons.length,
+    done: lessons.filter((item) => item.done).length,
+    missed
+  }
+})()
+
 // 最薄弱课：累计口径，只取作答 ≥3 题的课
 const weak = (() => {
   // 与掌握度热力同一套题号解析（含 ls-7-choice-5 这类靠标签补课号的旧题）
@@ -156,6 +209,10 @@ const textVersion = computed(() => {
   lines.push(compareText)
   if (weak.length) {
     lines.push('待加强：' + weak.slice(0, 2).map((item) => `${item.name} ${item.percent}%`).join('、'))
+  }
+  lines.push(`掌握标准达标 ${masteryWeek.done} / ${masteryWeek.total} 课`)
+  if (masteryWeek.missed.length) {
+    lines.push('未达标：' + masteryWeek.missed.map((item) => `${item.name} ${item.percent}%`).join('、'))
   }
   lines.push(addedCards ? `新增知识卡 ${addedCards} 张` : '本周没有新增知识卡')
   return lines.join('\n')
@@ -233,6 +290,44 @@ function goPractice() {
 }
 .weak {
   margin-top: 16rpx;
+}
+.mastery {
+  margin-top: 16rpx;
+}
+.mastery-line {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--c-brand-ink);
+}
+.mastery-missed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6rpx 12rpx;
+  margin-top: 8rpx;
+}
+.mastery-missed-title {
+  font-size: 24rpx;
+  color: var(--c-ink-3);
+}
+.mastery-missed-row {
+  font-size: 24rpx;
+  color: var(--c-ink-2);
+}
+.mastery-all {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--c-success-text);
+}
+.mastery-tip {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.55;
+  color: var(--c-ink-4);
 }
 .weak-title {
   font-size: 24rpx;

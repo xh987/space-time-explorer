@@ -91,16 +91,20 @@ export function pickVariant(original, pool, options = {}) {
 }
 
 /**
- * 组复习会话：错题先出原题校验（o=0）再出同类变式；普通题（w=0）维持原题。
+ * 组复习会话：默认错题先出原题校验（o=0）再出同类变式；普通题（w=0）维持原题。
  * 同一会话内已出过的题不再当变式，避免一题两现；超过上限不拆散「原题 + 变式」对。
+ * includeVariants=false 时每个到期条目只出一题（每日复习用），保证「今天 20 题」
+ * 等于消耗 20 个到期条目，积压数字与首页一致；错题仍可在错题本里做变式强化。
  *
  * @param {Array} items 到期/顽固队列条目（含 key/q/w/o）
  * @param {Map} questionById 题号 → 题目
  * @param {Object} poolBySubject 学科 → 题目池
  * @param {number} limit 会话题量上限
+ * @param {{ includeVariants?: boolean }} options 是否穿插同类变式，默认 true
  * @returns {Array<{question:Object, originalQuestion:Object, kind:string, key:string, degraded:boolean, isWrong:boolean}>}
  */
-export function buildReviewPlans(items, questionById, poolBySubject, limit = 20) {
+export function buildReviewPlans(items, questionById, poolBySubject, limit = 20, options = {}) {
+  const includeVariants = options.includeVariants !== false
   const plans = []
   const used = new Set((items || []).map(item => item.q))
   const getQuestion = (id) => {
@@ -117,14 +121,17 @@ export function buildReviewPlans(items, questionById, poolBySubject, limit = 20)
     if (!original) continue
     const adds = []
     const wrongTimes = Number(item.w) || 0
-    if (wrongTimes === 0) {
+    if (wrongTimes === 0 || !includeVariants) {
       adds.push({
         question: original,
         originalQuestion: original,
         kind: 'original',
         key: item.key,
         degraded: false,
-        isWrong: false
+        // 每日复习不出变式时，错题按正常间隔升到最高档后再答对一次毕业
+        graduateOnMax: wrongTimes > 0 && !includeVariants,
+        variantDeferred: wrongTimes > 0 && !includeVariants,
+        isWrong: wrongTimes > 0
       })
     } else {
       const picked = pickVariant(original, getPool(getQuestionSubjectId(item.q)), { usedIds: used })

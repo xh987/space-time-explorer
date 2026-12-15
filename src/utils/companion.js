@@ -18,14 +18,12 @@ import {
   normalizeTargetSubject,
   collectibleById,
   exchangeCostOf,
-  fragmentsFromDup,
   pickExclusiveTarget,
   addExclusive,
   refundExclusiveOnOwned,
   genericExchangeCostOf,
   genericRate,
   rollCollectible,
-  rollDuplicate,
   markOwnedSeq
 } from './collectibles'
 import { getLocalDateKey, getLocalWeekKey } from './localDate'
@@ -54,6 +52,8 @@ export const FEED_MAX = 1
 // 每日上限 3 次（免费 1 + 付费 2），等级不再增加次数
 export const OUTING_COSTS = [0, 30, 50]
 export const OUTING_MAX = 3
+// 没出新件时的通用残片：固定 2 片，配合「本次没有发现新藏品」的明确文案
+const OUTING_MISS_FRAGMENTS = 2
 // 史诗保底：出到这三档都算「已出史诗及以上」，计数清零
 const RARITY_AT_LEAST_EPIC = ['epic', 'legendary', 'mythic']
 export const DECAY_MAX_DAYS = 5
@@ -610,13 +610,16 @@ export function feedCompanion(user, todayKey, expectedSlot) {
 /**
  * 出游：expectedSlot 是点击时 UI 看到的已用次数+1。
  * 双条件：当日已答题 + 今日已喂 >=1。
- * 一次出游产出 1 件旅途收藏品；免费与付费同一规则：
+ * 一次出游产出 1 件旅途收藏品或空手残片；免费与付费同一规则：
  *   - 每次出游按稀有度表掷档（普通 8% / 稀有 4.5% / 史诗 2% / 传说 0.4% / 神话 0.1%），
- *     合计 15% 出新件，其余 85% 掉残片：专属每次 +1（优先进度最高的未拥有件），
- *     通用按重复到的件的档位 1/2/4/8/15；
+ *     合计 15% 出新件；
+ *   - 其余 85% 是明确的「空手」结果：不再发放重复藏品，
+ *     固定给通用残片 ×2；定向学科还有未集齐的藏品时，再给该学科目标 1 片专属残片，
+ *     定向不会串到别的学科；
  *   - 掷中的档位当前无未拥有件时，降级到最近有货的档，不白抽；
+ *   - 定向学科只在本科内出新件；本科集齐后本次直接按空手处理，不会串到别的学科；
  *   - 连续 15 次未出新件，下一次必出新件；连续 30 次未出史诗及以上，下一次强制史诗档。
- * 不再产出知识卡与金币；经验保留（基础 +5、新件 +8、重复 +2），仍受日帽 60 限制。
+ * 经验保留（基础 +5、新件 +8、空手 +2），仍受日帽 60 限制。
  */
 export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random) {
   const settled = settleCompanion(user, todayKey)
@@ -673,7 +676,6 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   }
 
   let isNew = false
-  let dup = null
   let fragmentsGained = 0
   let exclusiveGained = 0
   let exclusiveTarget = null
@@ -692,21 +694,11 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
     moodGain = 10
     expGain = 5 + 8
   } else {
-    // 通用残片：抽到的正是已拥有的那件，按该件档位转通用（避免连续两次同一件）
-    const lastDupId = u.companionExpedition.last && u.companionExpedition.last.result === 'dup'
-      ? u.companionExpedition.last.id
-      : ''
-    dup = rollDuplicate(collection.owned, '', rand, lastDupId)
-    if (dup) {
-      fragmentsGained = fragmentsFromDup(dup.rarity)
-      collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
-    } else {
-      // 空图鉴（没有任何可重复件）时兜底：至少给 1 片通用残片，避免整次出游只剩不可见的专属进度
-      fragmentsGained = fragmentsFromDup('common')
-      collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
-    }
-    // 专属残片：每次没出新都掉 1 片，优先进度最高的未拥有件（空图鉴也保底有收获）
-    exclusiveTarget = pickExclusiveTarget(collection, targetSubject) || pickExclusiveTarget(collection)
+    // 空手：不塞重复藏品，固定给通用残片，并给定向学科的专属残片。
+    // 定向时只在该学科里找专属目标；该学科已集齐则只给通用残片，绝不串到别的学科。
+    fragmentsGained = OUTING_MISS_FRAGMENTS
+    collection.fragments = Math.min(999999, collection.fragments + fragmentsGained)
+    exclusiveTarget = pickExclusiveTarget(collection, targetSubject)
     if (exclusiveTarget) {
       exclusiveGained = addExclusive(collection.exclusive, exclusiveTarget, 1)
       exclusiveProgress = collection.exclusive[exclusiveTarget.id] || 0
@@ -727,8 +719,8 @@ export function outingCompanion(user, todayKey, expectedSlot, rand = Math.random
   u.companionMood.value = clamp(u.companionMood.value + moodGain, 0, 100)
   const expRes = addExpCapped(u, expGain, todayKey)
 
-  const outcome = isNew ? 'new' : 'dup'
-  const resultItem = isNew ? collectible : dup
+  const outcome = isNew ? 'new' : 'fragments'
+  const resultItem = isNew ? collectible : null
   const rarity = resultItem ? resultItem.rarity : ''
   u.companionExpedition.seq = (Number(u.companionExpedition.seq) || 0) + 1
   u.companionExpedition.last = {

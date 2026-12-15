@@ -1,9 +1,10 @@
 {
   "name": "space-time-explorer-uniapp",
-  "version": "1.8.0-dev.1",
+  "version": "2.1.3",
   "scripts": {
     "dev:h5": "node scripts/build-quiz-assets.mjs && DEV_PORT=5273 uni",
-    "build:h5": "node scripts/build-quiz-assets.mjs && uni build && node scripts/attach-pwa.mjs",
+    "check-quiz": "node scripts/check-quiz.mjs",
+    "build:h5": "node scripts/check-quiz.mjs && node scripts/build-quiz-assets.mjs && uni build && node scripts/attach-pwa.mjs",
     "quiz:assets": "node scripts/build-quiz-assets.mjs",
     "dev:mp-weixin": "uni -p mp-weixin",
     "build:mp-weixin": "node scripts/strip-quiz-assets.mjs && uni build -p mp-weixin && cp src/.wbapp_nfGTdHVKi6DFOH1qDxvGOC.privacy.json dist/build/mp-weixin/",
@@ -11,9 +12,11 @@
     "build:app": "uni build -p app",
     "dev:app-android": "uni -p app-android",
     "build:app-android": "uni build -p app-android",
+    "cap:sync": "node scripts/cap-sync.mjs",
     "deploy:prepare": "npm run build:h5 && node scripts/prepare-deploy.mjs",
     "deploy:serve": "node scripts/serve-site.cjs",
     "serve:dev": "PORT=8830 SITE_ROOT=dist/build/h5 node scripts/serve-site.cjs",
+    "publish:content": "node scripts/publish-content.mjs",
     "publish:prep": "node scripts/devline-guard.mjs publish:prep && npm run deploy:prepare && node scripts/preflight-publish.mjs",
     "publish:verify": "node scripts/devline-guard.mjs publish:verify && node deploy-kit/verify-online.mjs",
     "publish:park": "node scripts/devline-guard.mjs publish:park && node scripts/park-publish-dirs.mjs",
@@ -21,6 +24,12 @@
     "publish:unpark": "node scripts/park-publish-dirs.mjs --restore"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3",
     "@dcloudio/uni-app": "3.0.0-4010520240507001",
     "@dcloudio/uni-app-plus": "3.0.0-4010520240507001",
     "@dcloudio/uni-components": "3.0.0-4010520240507001",

@@ -41,6 +41,7 @@ const MIME = {
   '.ttf': 'font/ttf',
   '.mp3': 'audio/mpeg',
   '.mp4': 'video/mp4',
+  '.m4a': 'audio/mp4',
   '.txt': 'text/plain; charset=utf-8'
 }
 

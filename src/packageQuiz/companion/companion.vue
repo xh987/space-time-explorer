@@ -2,7 +2,7 @@
   <view class="companion-page" :class="themeSkinClass">
     <view class="companion-body">
       <view class="companion-head">
-        <image class="companion-head-avatar" src="/static/companion/guide-avatar.webp" mode="aspectFill" />
+        <image class="companion-head-avatar" :src="companionHeadAvatar" mode="aspectFill" />
         <view class="companion-head-info">
           <text class="companion-name">星芽 · 学习伙伴</text>
           <text class="companion-sub">Lv.{{ userStore.companionLevel }} {{ companionLevelTitle }} · {{ companionMoodText }}<text v-if="userStore.companionLevel >= 10"> · 已满级</text></text>
@@ -16,13 +16,23 @@
         <text class="companion-notice-close" @tap="decayNotice = ''">✕</text>
       </view>
 
-      <view class="companion-hero-wrap" :class="{ 'is-away': outingUsed > 0 }" @tap="pokeHero">
+      <view class="companion-hero-wrap" :class="{ 'is-away': outingUsed > 0 }" @tap="onHeroTap">
         <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
-          <PartnerAvatar :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
+          <PartnerAvatar v-if="useLayered" :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
+          <CompanionStage v-else :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
         </view>
-        <text v-if="heroPoked" class="companion-hero-heart">❤</text>
+        <text v-if="useLayered && heroPoked" class="companion-hero-heart">❤</text>
         <text v-if="wornOutfitName" class="companion-hero-tag">当前形象 · {{ wornOutfitName }}</text>
         <text class="companion-hero-status">{{ expeditionStatusText }}</text>
+      </view>
+      <view v-if="!useLayered" class="companion-faces" :class="{ dim: figureTheme !== 'school' }">
+        <text
+          v-for="f in faceOptions"
+          :key="f.key"
+          class="companion-face-chip"
+          :class="{ on: facePick === f.key }"
+          @tap="facePick = facePick === f.key ? '' : f.key"
+        >{{ f.label }}</text>
       </view>
 
       <view class="companion-bars">
@@ -87,7 +97,7 @@
           <text v-if="!collectionRecent.length" class="collection-entry-empty">还没发现收藏品，出游带一件回来</text>
         </view>
         <view class="companion-tip">
-          <text>每次出游按稀有度概率出新（合计 15%），未出新掉专属 +1 与按档通用残片；免费与付费同一规则。连续 15 次未出新必出一件。</text>
+          <text>每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片 ×2 与定向学科专属残片 +1。连续 15 次没出新必出一件。</text>
         </view>
       </view>
 
@@ -120,13 +130,15 @@
           </view>
           <view class="partner-mini">
             <text class="partner-mini-label">答题页预览</text>
-            <PartnerAvatar :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+            <PartnerAvatar v-if="useLayered" :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+            <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '56px', height: '56px' }" />
           </view>
         </view>
         <!-- 吸顶小预览：只占固定高度，列表从它下方开始，不抢滑动起始点 -->
         <view class="partner-sticky">
           <view class="partner-sticky-main" @tap="openPreview">
-            <PartnerAvatar :w="40" :h="56" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+            <PartnerAvatar v-if="useLayered" :w="40" :h="56" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+            <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '44px', height: '44px' }" />
             <view class="partner-sticky-info">
               <text class="partner-sticky-title">{{ tryOnCount ? '试穿 ' + tryOnCount + ' 件' : '当前形象' }}</text>
               <text class="partner-sticky-sub">{{ tryOnCount ? '合计 ' + tryOnTotal + ' 金币' : (wornOutfitName || '点下方配饰开始搭配') }}</text>
@@ -221,7 +233,8 @@
 
     <!-- 右下角小预览：只占 64px 触控区，点开可看整体；不挡列表滑动 -->
     <view v-if="!previewOpen" class="partner-float" :class="{ 'with-trybar': tryOnCount > 0 }" @tap="openPreview">
-      <PartnerAvatar :w="44" :h="60" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+      <PartnerAvatar v-if="useLayered" :w="44" :h="60" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+      <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '48px', height: '48px' }" />
       <text v-if="tryOnCount" class="partner-float-tag">{{ tryOnCount }}</text>
     </view>
     <view v-if="previewOpen" class="partner-preview-mask" @tap="closePreview">
@@ -229,18 +242,22 @@
         <view class="partner-preview-close" @tap="closePreview">✕</view>
         <text class="partner-preview-title">当前试穿</text>
         <view class="partner-preview-stage">
-          <PartnerAvatar :w="260" :h="360" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
+          <!-- 新 AI 立绘模式：直接显示当前主题整套立绘，和主形象一致；分层 2D 模式沿用旧小人 -->
+          <PartnerAvatar v-if="useLayered" :w="260" :h="360" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
+          <PartnerFigure v-else :w="260" :h="360" :mood="userStore.companionMood.value" :express="facePick" :theme="figureTheme" />
         </view>
+        <text v-if="!useLayered" class="partner-preview-model">整体效果示意 · 按当前搭配展示对应整套立绘</text>
         <text class="partner-preview-meta">{{ tryOnCount ? ('试穿 ' + tryOnCount + ' 件 · 合计 ' + tryOnTotal + ' 金币') : (wornOutfitName || '还没有试穿，点配饰即可预览') }}</text>
         <text class="partner-preview-tip">点击空白处或右上角关闭</text>
       </view>
     </view>
 
+    <!-- 新藏品庆祝层：只在真正出新件时渲染；pointer-events 交给页面，1-2 秒内自动收尾 -->
     <view
       v-if="outingShow"
       class="outing-stage"
       :class="[outingTierClass, { 'is-simple': outingSimple }]"
-      @tap="skipOuting"
+      aria-hidden="true"
     >
       <view class="outing-flash"></view>
       <view class="outing-halo"></view>
@@ -259,7 +276,6 @@
       <view class="outing-copy">
         <text class="outing-title">{{ outingTitle }}</text>
         <text class="outing-sub">{{ outingSub }}</text>
-        <text class="outing-skip">点击任意处跳过</text>
       </view>
     </view>
   </view>
@@ -298,10 +314,40 @@ import { playCardReveal } from '../../utils/sfx'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import { countOwnedCards } from '../../utils/cardUnlock'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import PartnerFigure from '../../components/PartnerFigure.vue'
+import CompanionStage from '../../components/CompanionStage.vue'
+import { getImageUrl } from '../../utils/questionConfig'
+import { companionStyle, FIGURE_STYLE_LAYERED } from '../../utils/companionStyle'
+import { resolveFigureTheme } from '../../utils/companionThemeMap'
 
 const store = useGameStore()
 const userStore = useUserStore()
 const themeSkinClass = computed(() => THEME_CLASS[userStore.activeThemeSkin] || '')
+
+// 表情手动切换（空字符串 = 跟随心情）
+const facePick = ref('')
+const faceOptions = [
+  { key: 'happy', label: '开心' },
+  { key: 'thinking', label: '思考' },
+  { key: 'surprised', label: '惊讶' },
+  { key: 'sad', label: '低落' }
+]
+// 形象开关（内容包热更）：ai = 新 AI 立绘，layered = 旧分层 2D
+const useLayered = computed(() => companionStyle.value === FIGURE_STYLE_LAYERED)
+// 旧形象点立绘：弹一下 + 冒一颗心，600ms 后复位；AI 立绘的手势由 CompanionStage 接管
+const heroPoked = ref(false)
+let heroPokeTimer = null
+const pokeHero = () => {
+  heroPoked.value = true
+  if (heroPokeTimer) clearTimeout(heroPokeTimer)
+  heroPokeTimer = setTimeout(() => {
+    heroPoked.value = false
+    heroPokeTimer = null
+  }, 600)
+}
+const onHeroTap = () => {
+  if (useLayered.value) pokeHero()
+}
 
 const todayKey = () => store.getTodayStr()
 const hasComboMaster = computed(() => store.achievements.includes('combo_master'))
@@ -314,12 +360,21 @@ const companionMoodText = computed(() => {
   }
   return moodLabel(userStore.companionMood.value)
 })
+const companionHeadAvatar = computed(() => (
+  useLayered.value ? '/static/companion/guide-avatar.webp' : getImageUrl('partner-art/head-happy.webp')
+))
 const companionMoodFace = computed(() => {
   const v = userStore.companionMood.value
-  if (v < 20) return '/static/companion/guide-tired.webp'
-  if (v < 40) return '/static/companion/guide-low.webp'
-  if (v >= 80) return '/static/companion/guide-happy.webp'
-  return '/static/companion/guide-calm.webp'
+  // 旧形象使用原来那套 guide 表情，保证切回后与旧版一致
+  if (useLayered.value) {
+    if (v < 20) return '/static/companion/guide-tired.webp'
+    if (v < 40) return '/static/companion/guide-low.webp'
+    if (v >= 80) return '/static/companion/guide-happy.webp'
+    return '/static/companion/guide-calm.webp'
+  }
+  if (v < 40) return getImageUrl('partner-art/head-sad.webp')
+  if (v >= 80) return getImageUrl('partner-art/head-happy.webp')
+  return getImageUrl('partner-art/head-thinking.webp')
 })
 const companionGroupState = computed(() => groupProgress(userStore))
 const companionUnlockGroups = computed(() => CARD_PACK_GROUPS.map((g) => {
@@ -447,6 +502,9 @@ const isTrying = (slot, id) => Boolean(tryOnMap.value[slot]) && tryOnMap.value[s
 const tryOnEntries = computed(() => tryOnItems.value.map((entry) => ({ slot: entry.slot, id: entry.item.id })))
 const composedTryOn = computed(() => composeTryOnLayers(lookLayers.value, tryOnEntries.value))
 const previewLayers = computed(() => composedTryOn.value.layers)
+// 整套立绘主题：槽位→主题映射由内容包配置驱动（utils/companionThemeMap + companion-theme-map.json），
+// 同一件物品只归属一个主题；同时命中按 themePriority 取第一个，未命中回落校服
+const figureTheme = computed(() => resolveFigureTheme(previewLayers.value))
 // 被试穿件按互斥规则暂时隐藏的已穿件：只用于界面标记，存储不变
 const hiddenByTryOn = computed(() => new Set(composedTryOn.value.removed.map((r) => r.itemId)))
 const isHiddenByTryOn = (id) => hiddenByTryOn.value.has(id)
@@ -568,34 +626,43 @@ const wornOutfitName = computed(() => {
   return ''
 })
 const companionExpLeft = computed(() => Math.max(0, companionNextExp.value - userStore.companionExp))
+// 残片文案带上学科简称，直接看出定向有没有生效
+const subjectShortOf = (subjectId) => {
+  const item = COLLECT_SUBJECTS.find((s) => s.id === subjectId)
+  return item ? item.short : ''
+}
 const expeditionStatusText = computed(() => {
   if (outingUsed.value <= 0) return '今天还没出门 · 点我一下'
   const last = userStore.companionExpedition.last || {}
-  // 重复件不是新发现：按结果分别描述，避免状态行把重复件也说成「发现 1 件收藏」
+  // 空手残片不是新发现：明确说这次没带回藏品
+  if (last.result === 'fragments') return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近空手带回残片`
+  // 老存档的重复件结果：按旧口径描述
   if (last.result === 'dup') return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近带回重复件`
   if (last.id) return `今日已出游 ${outingUsed.value}/${outingMax.value} 次 · 最近发现 1 件收藏`
   return `今日已出游 ${outingUsed.value}/${outingMax.value} 次`
 })
-// 点立绘：弹一下 + 冒一颗心，600ms 后复位
-const heroPoked = ref(false)
-let heroPokeTimer = null
-const pokeHero = () => {
-  heroPoked.value = true
-  if (heroPokeTimer) clearTimeout(heroPokeTimer)
-  heroPokeTimer = setTimeout(() => {
-    heroPoked.value = false
-    heroPokeTimer = null
-  }, 600)
-}
 // 跨天结算只发生一次，进入页面时把结果讲给用户
 const decayNotice = ref('')
 
 const lastOutingText = computed(() => {
   const last = userStore.companionExpedition.last
-  if (!last || !last.id) return ''
+  if (!last) return ''
+  // 新口径的空手结果没有藏品 id，也要能展示
+  if (last.result === 'fragments') {
+    const parts = []
+    if (last.fragments) parts.push(`通用残片 +${last.fragments}`)
+    if (last.exclusive) {
+      const target = last.exclusiveId ? collectibleById(last.exclusiveId) : null
+      const subject = target ? subjectShortOf(target.subject) : ''
+      parts.push(`${subject ? subject + '·' : ''}${target ? `「${target.name}」` : ''}专属残片 +${last.exclusive}`)
+    }
+    return `没有发现新藏品${parts.length ? ' · ' + parts.join(' · ') : ''} · 经验 +${last.exp || 0}`
+  }
+  if (!last.id) return ''
   const item = collectibleById(last.id)
   const name = item ? item.name : '收集品'
   if (last.result === 'new') return `发现「${name}」· 经验 +${last.exp || 0}`
+  // 老存档的重复件结果：按旧口径展示
   if (last.result === 'dup') {
     const parts = []
     if (last.fragments) parts.push(`通用残片 +${last.fragments}`)
@@ -636,7 +703,6 @@ onLoad((options) => {
 })
 
 onUnmounted(() => {
-  if (heroPokeTimer) clearTimeout(heroPokeTimer)
   if (outingTimer) clearTimeout(outingTimer)
   uni.$off('ste:day-change', onDayChange)
   // 试穿只在本页内存，离开页面即清空
@@ -692,13 +758,14 @@ const prefersReducedMotion = (() => {
   return false
 })()
 const outingSimple = lowEnd || prefersReducedMotion
-const OUTING_DURATION = { common: 1200, rare: 1800, epic: 2800, legendary: 3600, mythic: 4600 }
-const OUTING_PARTICLES = { common: 0, rare: 6, epic: 10, legendary: 14, mythic: 18 }
+// 新藏品庆祝：一两秒内自动收尾，不接管触摸、不打断后续操作。
+// 高稀有度稍长一档，普通/稀有保持克制。
+const OUTING_DURATION = { common: 1200, rare: 1400, epic: 1700, legendary: 1900, mythic: 2100 }
+const OUTING_PARTICLES = { common: 0, rare: 4, epic: 8, legendary: 12, mythic: 16 }
 const outingShow = ref(false)
 const outingResult = ref({})
 const outingImageFailed = ref(false)
 let outingTimer = null
-let outingShownAt = 0
 const outingTierClass = computed(() => `tier-${outingResult.value.rarity || 'common'}`)
 const outingParticles = computed(() => (outingSimple ? 0 : OUTING_PARTICLES[outingResult.value.rarity] || 0))
 // 粒子只做确定性分布，避免每帧随机导致重排
@@ -717,9 +784,9 @@ const outingImage = computed(() => {
 const outingTitle = computed(() => {
   const result = outingResult.value
   const item = result.collectible
-  if (item) return result.isNew ? `发现「${item.name}」` : `重复发现「${item.name}」`
-  // 没有整件但确实带回残片时，标题按实际产出说话
-  if (result.fragmentsGained || result.exclusiveGained) return '带回了一些残片'
+  if (item) return `发现「${item.name}」`
+  // 没出新时明确告诉玩家「这次空手」，只带回残片
+  if (result.fragmentsGained || result.exclusiveGained) return '这次没有发现新藏品'
   return '这次没有带回东西'
 })
 const outingSub = computed(() => {
@@ -731,9 +798,10 @@ const outingSub = computed(() => {
     if (result.guaranteed === 'epic') parts.push('史诗保底')
     parts.push(`本周第 ${result.newCount || 1} 件`)
   } else {
-    if (result.fragmentsGained) parts.push(`通用残片 +${result.fragmentsGained}`)
+    if (result.fragmentsGained) parts.push(`通用残片 ×${result.fragmentsGained}`)
     if (result.exclusiveGained && result.exclusiveTarget) {
-      parts.push(`「${result.exclusiveTarget.name}」专属 +${result.exclusiveGained}`)
+      const subject = subjectShortOf(result.exclusiveTarget.subject)
+      parts.push(`${subject ? subject + '·' : ''}「${result.exclusiveTarget.name}」专属残片 +${result.exclusiveGained}`)
     }
   }
   parts.push(`经验 +${result.exp || 0}`)
@@ -746,18 +814,35 @@ const closeOuting = () => {
   outingTimer = null
   outingShow.value = false
 }
-const skipOuting = () => {
-  if (!outingShow.value) return
-  if (Date.now() - outingShownAt < 200) return
-  closeOuting()
+// 重复/空手：不触发庆祝，只给一条不挡操作的轻提示，保留残片与经验反馈
+const notifyNoNew = (result) => {
+  if (!result || result.ok === false) return
+  if (!result.isNew && result.collectible) {
+    uni.showToast({ title: '已拥有该藏品，未重复计入', icon: 'none', duration: 1600 })
+    return
+  }
+  const parts = []
+  if (result.fragmentsGained) parts.push(`通用残片 +${result.fragmentsGained}`)
+  if (result.exclusiveGained && result.exclusiveTarget) {
+    const subject = subjectShortOf(result.exclusiveTarget.subject)
+    parts.push(`${subject ? subject + '·' : ''}「${result.exclusiveTarget.name}」专属碎片 +${result.exclusiveGained}`)
+  }
+  parts.push(`经验 +${result.exp || 0}`)
+  uni.showToast({ title: `没有新藏品 · ${parts.join(' · ')}`, icon: 'none', duration: 1800 })
 }
 const playOuting = (result) => {
+  // 严格判定：只有本次真正新入册（isNew 且带 collectible）才庆祝；
+  // 重复获得、收藏册里已点亮、空手残片都不触发。
+  const isNew = !!(result && result.isNew === true && result.collectible)
+  if (!isNew) {
+    notifyNoNew(result)
+    return
+  }
   outingResult.value = result
   outingImageFailed.value = false
-  outingShownAt = Date.now()
   outingShow.value = true
-  // 翻卡即按稀有度出声，与收集页共用同一套抽卡音效接口
-  if (result && result.collectible) playCardReveal(result.rarity)
+  // 翻卡即按稀有度出声，与收集页共用同一套抽卡音效接口；音量跟随设置里的音效开关
+  playCardReveal(result.rarity)
   if (outingTimer) clearTimeout(outingTimer)
   const duration = OUTING_DURATION[result.rarity] || OUTING_DURATION.common
   outingTimer = setTimeout(closeOuting, duration)
@@ -878,6 +963,19 @@ const goShop = () => {
   background: rgba(0, 0, 0, 0.55); color: $c-white;
   font-size: 24rpx; padding: 6rpx $spr-16; border-radius: $rr-pill;
 }
+.companion-faces {
+  display: flex; justify-content: center; gap: $spr-8;
+  width: fit-content; margin: 0 auto $spr-16; padding: 6rpx;
+  border-radius: $rr-pill; background: var(--c-paper-2);
+  box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.06);
+}
+.companion-face-chip {
+  font-size: 22rpx; color: var(--c-ink-3);
+  padding: 6rpx 18rpx; border-radius: $rr-pill;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.companion-face-chip.on { background: var(--c-brand); color: #fff; }
+.companion-faces.dim .companion-face-chip { opacity: 0.4; }
 @keyframes companion-hero-poke {
   0%, 100% { transform: translateY(0) scale(1); }
   40% { transform: translateY(-2%) scale(1.05); }
@@ -974,6 +1072,7 @@ const goShop = () => {
 .companion-outfit-state { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
 /* 自由搭配：横向 chips + 44×64 小预览 */
 .partner-mini { display: flex; align-items: center; gap: 8rpx; }
+.partner-ai-head { display: block; border-radius: 50%; background: $c-surface; }
 /* 吸顶预览：固定 64px 高，纯 sticky，不读滚动位置、不触发布局重排 */
 .partner-wardrobe { padding-bottom: 110px; }
 .partner-wardrobe.has-trybar { padding-bottom: 176px; }
@@ -1034,6 +1133,7 @@ const goShop = () => {
 .partner-preview-stage { height: 360px; display: flex; align-items: center; justify-content: center; }
 .partner-preview-meta { font-size: 24rpx; color: $c-gray-600; margin-top: 8px; text-align: center; }
 .partner-preview-tip { font-size: 24rpx; color: $c-gray-400; margin-top: 6px; }
+.partner-preview-model { font-size: 22rpx; color: $c-gray-400; margin-top: 6px; text-align: center; }
 .partner-mini-label { font-size: 24rpx; color: $c-gray-400; }
 .partner-trybar {
   display: flex; align-items: center; gap: 12rpx;
@@ -1107,21 +1207,22 @@ const goShop = () => {
 }
 .collection-entry-empty { font-size: $fsr-24; color: $c-gray-500; line-height: 1.6; }
 
-/* 出游五档演出：普通 1.2s / 稀有 1.8s / 史诗 2.8s / 传说 3.6s / 神话 4.6s。
-   只动 transform/opacity；低端机与「减少动态效果」走 is-simple（时长不变、去粒子与震动）。 */
+/* 新藏品庆祝：普通 1.2s / 稀有 1.4s / 史诗 1.7s / 传说 1.9s / 神话 2.1s（--dur 只驱动特效）。
+   只做一层透明浮层，pointer-events: none —— 不挡点击、不锁滚动、不压暗页面；
+   只动 transform/opacity；低端机与「减少动态效果」走 is-simple（去粒子与震动）。 */
 .outing-stage {
   position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1010;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(12, 16, 24, 0.9);
+  background: transparent;
+  pointer-events: none;
   overflow: hidden;
   --dur: 1200ms;
-  animation: outing-fade 200ms ease-out both;
+  animation: outing-fade 160ms ease-out both;
 }
-.tier-rare { --dur: 1800ms; }
-.tier-epic { --dur: 2800ms; }
-.tier-legendary { --dur: 3600ms; }
-.tier-mythic { --dur: 4600ms; }
+.tier-rare { --dur: 1400ms; }
+.tier-epic { --dur: 1700ms; }
+.tier-legendary { --dur: 1900ms; }
+.tier-mythic { --dur: 2100ms; }
 .tier-epic { animation: outing-fade 200ms ease-out both, outing-shake-soft var(--dur) ease-out both; }
 .tier-legendary { animation: outing-fade 200ms ease-out both, outing-shake var(--dur) ease-out both; }
 .tier-mythic { animation: outing-fade 200ms ease-out both, outing-shake var(--dur) ease-out both; }
@@ -1246,21 +1347,25 @@ const goShop = () => {
 .outing-copy {
   position: relative; margin-top: $spr-40;
   display: flex; flex-direction: column; align-items: center;
-  animation: outing-copy-in 300ms ease-out both;
-  animation-delay: calc(var(--dur) * 0.5);
+  text-align: center;
+  padding: 14rpx 32rpx;
+  max-width: 84%;
+  border-radius: 28rpx;
+  background: rgba(12, 16, 24, 0.72);
+  animation: outing-copy-in 220ms ease-out both;
+  animation-delay: 180ms;
 }
-.outing-title { font-size: $fsr-36; font-weight: bold; color: $c-white; }
-.outing-sub { margin-top: $spr-8; font-size: $fsr-24; color: rgba(255, 255, 255, 0.78); }
-.outing-skip { margin-top: $spr-24; font-size: 24rpx; color: rgba(255, 255, 255, 0.45); }
+.outing-title { max-width: 620rpx; font-size: $fsr-36; font-weight: bold; color: $c-white; word-break: break-all; }
+.outing-sub { margin-top: $spr-8; max-width: 620rpx; font-size: $fsr-24; color: rgba(255, 255, 255, 0.86); word-break: break-all; }
 
-/* 简化版：时长不变，去掉粒子、光柱与震动，只保留淡入与缩放 */
-.is-simple { animation: outing-fade 200ms ease-out both; }
+/* 简化版：去掉粒子、光柱与震动，只保留淡入与缩放 */
+.is-simple { animation: outing-fade 160ms ease-out both; }
 .is-simple .outing-particle,
 .is-simple .outing-beam,
 .is-simple .outing-burst,
 .is-simple .outing-flash { display: none; }
 .is-simple .outing-card { animation: outing-card-simple var(--dur) ease-out both; }
-.is-simple .outing-copy { animation-delay: calc(var(--dur) * 0.3); }
+.is-simple .outing-copy { animation-delay: 120ms; }
 
 @keyframes outing-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes outing-halo {

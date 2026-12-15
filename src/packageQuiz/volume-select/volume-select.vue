@@ -24,7 +24,7 @@
       <!-- 索引失败：区分未下载 / 加载失败，避免把「没下载」显示成 0 进度 -->
       <view v-if="!isLoading && indexState" class="index-tip">
         <text class="index-tip-text">{{ indexState === 'not-downloaded' ? '本学科还有 ' + indexFailedCount + ' 册索引未下载，进度暂不可用' : '本学科还有 ' + indexFailedCount + ' 册索引加载失败，进度暂不可用' }}</text>
-        <text class="index-tip-action" @tap="handleIndexAction">{{ indexState === 'not-downloaded' ? '去下载' : '重试' }}</text>
+        <text class="index-tip-action" @tap="handleIndexAction">重试</text>
       </view>
 
       <!-- 加载中 -->
@@ -391,10 +391,6 @@ const loadData = async () => {
 }
 
 function handleIndexAction() {
-  if (indexState.value === 'not-downloaded') {
-    uni.navigateTo({ url: '/packageQuiz/offline-books/offline-books' })
-    return
-  }
   loadData()
 }
 
@@ -474,7 +470,7 @@ onPageScroll((e) => {
   revealVisibleCovers()
 })
 
-// 从「离线册」下载完返回：索引状态还没清就重取一次，避免仍显示「进度未下载」
+// 回到本页时索引仍未就绪就重取一次，避免一直停在未下载提示
 onShow(() => {
   if (indexState.value) loadData()
 })

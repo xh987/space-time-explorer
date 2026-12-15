@@ -10,6 +10,7 @@
  * 小程序端不读网络清单，由 quizStaticData.js 继续走静态导入（见 questionLoader）。
  */
 import { getBookEntry } from './quizBooks'
+import { readContentText, onContentChanged, isContentPackActive } from '../../utils/appUpdate/contentStore'
 
 const IS_H5 = process.env.UNI_PLATFORM === 'h5'
 const ASSET_BASE = IS_H5 ? './static/quiz/' : '/static/quiz/'
@@ -33,6 +34,8 @@ let manifest = null
 let manifestLoading = null
 let offlinePrompted = false
 let lastBookPrefetchScheduled = false
+// 内容包切换代际：切换后旧请求即使晚到也不再写回内存缓存
+let contentEpoch = 0
 // 最近一次加载失败原因：页面据此区分「未下载 / 下载失败」，而不是把空数组一律当内容缺失
 const bookError = new Map()
 const indexError = new Map()
@@ -93,6 +96,25 @@ function pickManifest(raw) {
   return raw.books && typeof raw.books === 'object' ? raw : null
 }
 
+/**
+ * 内容包里的 quiz/manifest.json 是增量覆盖：只替换它列出的册，
+ * 没列的册继续用包内清单，方便只发一册的更新包。
+ */
+function mergeManifests(base, extra) {
+  if (!extra) return base
+  if (!base) return extra
+  const books = Object.assign({}, base.books || {})
+  Object.keys(extra.books || {}).forEach((id) => {
+    if (extra.books[id] && typeof extra.books[id] === 'object') books[id] = extra.books[id]
+  })
+  return Object.assign({}, base, extra, { books })
+}
+
+async function readContentManifest() {
+  const text = await readContentText('quiz/manifest.json')
+  return text ? pickManifest(text) : null
+}
+
 // 远端清单：no-store + 1.5s 超时，避免 HTTP 缓存/弱网把旧清单留一整天
 function fetchManifestRemote() {
   const run = async () => {
@@ -135,17 +157,25 @@ async function fetchManifest() {
 export function getManifest() {
   if (manifest) return Promise.resolve(manifest)
   if (manifestLoading) return manifestLoading
-  manifestLoading = fetchManifest()
-    .then((data) => {
-      if (!data) throw new QuizAssetError('manifest', '版本清单不可用')
+  const epoch = contentEpoch
+  const loading = {}
+  loading.promise = (async () => {
+    // 内容包优先：包内清单覆盖同 id 的册，其余仍用包内资源清单
+    const base = await fetchManifest()
+    const content = await readContentManifest()
+    const data = pickManifest(mergeManifests(base, content))
+    if (!data) throw new QuizAssetError('manifest', '版本清单不可用')
+    // 期间内容包已切换：旧清单只返回给当前调用方，不再写回全局缓存
+    if (epoch === contentEpoch) {
       manifest = data
       writeStorage(LOCAL_MANIFEST_KEY, data)
-      return data
-    })
-    .catch((err) => {
-      manifestLoading = null
-      throw err
-    })
+    }
+    return data
+  })().catch((err) => {
+    if (manifestLoading === loading.promise) manifestLoading = null
+    throw err
+  })
+  manifestLoading = loading.promise
   return manifestLoading
 }
 
@@ -177,6 +207,8 @@ function manifestVersion(raw) {
  */
 export async function refreshQuizDataIfStale() {
   if (!IS_H5) return { updated: false }
+  // 已启用内容包时，题库清单以内容包为准：不再拿构建产物的 version.json 覆盖它
+  if (isContentPackActive()) return { updated: false, source: 'content' }
   if (isDirectLevelEntry()) return { updated: false, deferred: true }
   const remote = await fetchManifestRemote()
   // 远端旧清单没有 version（老部署 / 纯静态备用清单）：无法判断新旧，
@@ -220,6 +252,16 @@ function notifyUnavailable(err) {
 }
 
 async function readShard(file, controller) {
+  // 内容包优先；文件缺失/损坏时回落到随 APK 打包的 static/quiz/
+  const localText = await readContentText('quiz/' + file)
+  if (localText) {
+    try {
+      const localArr = JSON.parse(localText)
+      if (Array.isArray(localArr)) return localArr
+    } catch (e) {
+      /* 内容包文件异常：继续走包内资源 */
+    }
+  }
   let res
   try {
     res = await fetch(ASSET_BASE + file, {
@@ -243,7 +285,7 @@ async function readShard(file, controller) {
   return arr
 }
 
-async function downloadBook(entry, controller) {
+async function downloadBook(entry, controller, epoch) {
   const data = await getManifest()
   const item = data.books[entry.id]
   if (!item || !item.f) throw new QuizAssetError('missing-asset', `清单中没有该册：${entry.id}`)
@@ -251,8 +293,10 @@ async function downloadBook(entry, controller) {
   let primaryErr = null
   try {
     const arr = await readShard(item.f, controller)
-    memory.set(entry.id, arr)
-    writeStorage(LAST_VOLUME_KEY, { subject: entry.subject, volume: entry.volume })
+    if (epoch === contentEpoch) {
+      memory.set(entry.id, arr)
+      writeStorage(LAST_VOLUME_KEY, { subject: entry.subject, volume: entry.volume })
+    }
     return arr
   } catch (err) {
     if (err && err.code === 'aborted') throw err
@@ -266,7 +310,7 @@ async function downloadBook(entry, controller) {
   if (prevItem && prevItem.f && prevItem.f !== item.f) {
     try {
       const arr = await readShard(prevItem.f, controller)
-      memory.set(entry.id, arr)
+      if (epoch === contentEpoch) memory.set(entry.id, arr)
       return arr
     } catch (e) {
       /* 旧分片也不可用，抛主错误 */
@@ -294,7 +338,8 @@ function fetchBook(subject, volume, prefetch = false) {
 
   const controller = typeof AbortController === 'function' ? new AbortController() : null
   const task = { controller, userRequested: !prefetch }
-  task.promise = downloadBook(entry, controller).then(
+  const epoch = contentEpoch
+  task.promise = downloadBook(entry, controller, epoch).then(
     (arr) => {
       bookError.delete(entry.id)
       return arr
@@ -365,6 +410,7 @@ export async function loadBookIndex(subject, volume, { silent = false } = {}) {
   if (running) return running
 
   const task = (async () => {
+    const epoch = contentEpoch
     try {
       const data = await getManifest()
       const item = data.books[entry.id]
@@ -372,11 +418,23 @@ export async function loadBookIndex(subject, volume, { silent = false } = {}) {
         noteAssetError(indexError, entry.id, new QuizAssetError('missing-asset', `清单中没有该册索引：${entry.id}`))
         return {}
       }
-      const res = await fetch(ASSET_BASE + item.i, { cache: 'default' })
-      if (!res.ok) throw new QuizAssetError('offline', `册索引下载失败：HTTP ${res.status}`)
-      const obj = await res.json()
-      const counts = (obj && obj.counts) || {}
-      indexMemory.set(entry.id, counts)
+      let counts = null
+      const localText = await readContentText('quiz/' + item.i)
+      if (localText) {
+        try {
+          const localObj = JSON.parse(localText)
+          if (localObj && localObj.counts) counts = localObj.counts
+        } catch (e) {
+          /* 内容包索引异常：回落到包内资源 */
+        }
+      }
+      if (!counts) {
+        const res = await fetch(ASSET_BASE + item.i, { cache: 'default' })
+        if (!res.ok) throw new QuizAssetError('offline', `册索引下载失败：HTTP ${res.status}`)
+        const obj = await res.json()
+        counts = (obj && obj.counts) || {}
+      }
+      if (epoch === contentEpoch) indexMemory.set(entry.id, counts)
       indexError.delete(entry.id)
       return counts
     } catch (err) {
@@ -428,3 +486,22 @@ export function prefetchLastBook() {
     setTimeout(run, 1200)
   }
 }
+
+/**
+ * 内容包切换后清空题库缓存：旧请求用 contentEpoch 拦住，新的取册会按新内容重新下载/读取。
+ * 已在答题中的页面持有自己的数组引用，不受影响。
+ */
+function resetQuizAssetCache() {
+  contentEpoch++
+  memory.clear()
+  indexMemory.clear()
+  inflight.clear()
+  indexInflight.clear()
+  manifest = null
+  manifestLoading = null
+  offlinePrompted = false
+  bookError.clear()
+  indexError.clear()
+}
+
+onContentChanged(resetQuizAssetCache)

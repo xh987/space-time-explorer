@@ -1,0 +1,117 @@
+{
+  "fallbackTheme": "school",
+  "themePriority": [
+    "festival",
+    "winter",
+    "outing"
+  ],
+  "slots": {
+    "hair": {
+      "hair-short": "school",
+      "hair-wave": "school",
+      "hair-pony": "school",
+      "hair-short2": "school",
+      "hair-pony2": "school",
+      "hair-buns": "school",
+      "hair-braid": "school",
+      "hair-long": "school",
+      "hair-galaxy": "school"
+    },
+    "hairColor": {
+      "hc-ink": "school",
+      "hc-chestnut": "school",
+      "hc-honey": "school",
+      "hc-mint": "school",
+      "hc-silver": "school",
+      "hc-flame": "school",
+      "hc-mist": "school",
+      "hc-violet": "school"
+    },
+    "headwear": {
+      "hat-beret": "winter",
+      "hat-crown": "festival",
+      "hat-phones": "school",
+      "hat-hood": "winter",
+      "hat-cap": "outing",
+      "hat-beret2": "winter",
+      "headband-bunny": "festival",
+      "hat-graduate": "school",
+      "headset-cat": "school",
+      "helm-knight": "festival",
+      "crown-cards": "festival",
+      "crown-atlas": "festival",
+      "headwear-fivecrown": "festival"
+    },
+    "ear": {
+      "ear-stud": "school",
+      "ear-hoop": "festival",
+      "ear-wing": "school",
+      "ear-chain": "festival",
+      "ear-peak": "school",
+      "ear-day300": "school"
+    },
+    "face": {
+      "face-mark": "school"
+    },
+    "mouth": {
+      "mouth-smile": "school",
+      "mouth-press": "school",
+      "mouth-laugh": "school",
+      "mouth-pout": "school"
+    },
+    "beard": {
+      "beard-stache": "school",
+      "beard-goatee": "school",
+      "beard-full": "school",
+      "beard-long": "school"
+    },
+    "glasses": {
+      "glass-round": "school",
+      "glass-square": "school",
+      "glass-sun": "outing",
+      "glass-star": "school",
+      "face-glasses": "school"
+    },
+    "mask": {
+      "mask-eye": "school",
+      "mask-butterfly": "school",
+      "mask-full": "school",
+      "mask-companion": "school",
+      "face-mask": "school"
+    },
+    "top": {
+      "top-tee": "outing",
+      "top-tunic": "festival",
+      "top-robe": "festival",
+      "top-jacket": "winter"
+    },
+    "bottom": {
+      "bot-pants": "winter",
+      "bot-skirt": "outing",
+      "bot-cargo": "outing"
+    },
+    "shoes": {
+      "shoe-sneaker": "outing",
+      "shoe-boot": "winter",
+      "shoe-tall": "winter"
+    },
+    "gloves": {
+      "glove-knit": "winter",
+      "glove-bracelet": "school",
+      "glove-ring": "festival"
+    },
+    "back": {
+      "back-pack": "outing",
+      "back-cape": "winter",
+      "back-halo": "festival",
+      "back-expedition": "outing"
+    },
+    "bg": {
+      "bg-dawn": "school",
+      "bg-forest": "school",
+      "bg-night": "school",
+      "bg-paper": "school"
+    }
+  },
+  "_note": "伙伴整套立绘主题映射：槽位 → 主题。改完发布内容包即可热更，无需改代码/发 APK。fallbackTheme 为未命中时的回落主题；themePriority 为同时命中多个主题时的优先级（靠前优先）。同一件物品只归属一个主题。"
+}

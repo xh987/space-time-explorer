@@ -128,7 +128,7 @@
     "type": "judge",
     "content": "小明认为初中阶段把学习成绩搞好就行，社团活动和集体事务不必参加。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "初中阶段的成长包括学习、交往、实践等多个方面，只重视成绩而拒绝社团和集体事务，会限制能力与品格的发展；合理安排参与，并不会必然影响学习。",
     "difficulty": 2,
     "tags": [
@@ -531,7 +531,7 @@
     "type": "judge",
     "content": "中学时代是人生发展的新阶段，对一个人的成长具有重要影响。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "中学阶段在知识、能力、品格和价值观方面都快速发展，是人生发展的重要阶段；这一判断符合教材对这一阶段定位的表述。",
     "difficulty": 1,
     "tags": [
@@ -777,7 +777,7 @@
     "options": [
       "全面客观地认识了自己",
       "只看到不足而忽视优点，属于片面认识",
-      "对自己的评价比较客观",
+      "能虚心接受他人的所有评价",
       "完全符合他人评价"
     ],
     "answer": 1,
@@ -998,7 +998,7 @@
     "type": "judge",
     "content": "小华认为接纳自己就意味着不必再改正缺点。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "接纳自己是承认现状，不等于放弃成长；改正缺点与接纳自己并不矛盾，二者都指向更好的自我发展。",
     "difficulty": 3,
     "tags": [
@@ -1218,7 +1218,7 @@
     "type": "judge",
     "content": "认识自己既需要自我评价，也要参考他人的意见，才能更全面。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "自我评价和他人评价各有局限，两者结合能减少片面性，这一判断符合认识自己的基本要求。",
     "difficulty": 2,
     "tags": [
@@ -1420,7 +1420,7 @@
     "type": "judge",
     "content": "小丽认为梦想只要想得美好，便会自动实现。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "梦想的实现需要长期努力和行动，愿望本身不会自动变成现实；把梦想理解为自动实现，会削弱行动的必要性。",
     "difficulty": 1,
     "tags": [
@@ -1662,7 +1662,7 @@
     "type": "judge",
     "content": "学习不只发生在课堂上，离开学校后也需要继续学习。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "学习贯穿人的一生，既发生在课堂，也发生在实践和生活中；离开学校后仍需持续学习以适应变化，这一判断符合终身学习的要求。",
     "difficulty": 2,
     "tags": [
@@ -1883,7 +1883,7 @@
     "type": "judge",
     "content": "小敏认为梦想与现实之间虽有距离，但持续努力能够逐步缩小这一距离。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "梦想与现实存在距离，持续努力和行动能够逐步缩小距离；这一判断肯定了努力在连接梦想与现实中的作用。",
     "difficulty": 4,
     "tags": [
@@ -2087,7 +2087,7 @@
     "type": "judge",
     "content": "小刚认为与父母发生矛盾时，主动沟通比长期冷战更有利于解决问题。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "主动沟通有助于减少误解、化解矛盾，而长期冷战会让误解积累、情感疏远；这一判断符合处理亲子冲突的要求。",
     "difficulty": 1,
     "tags": [
@@ -2291,7 +2291,7 @@
     "type": "judge",
     "content": "小华认为家务劳动只是父母的事，子女只需要专心学习。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "家庭成员都应承担力所能及的家务，这既是责任分担，也有助于培养自理能力和家庭责任感；学习与分担家务可以合理安排。",
     "difficulty": 3,
     "tags": [
@@ -2534,7 +2534,7 @@
     "type": "judge",
     "content": "小丽认为孝亲敬长就是要听从父母，不能有自己的想法。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "孝亲敬长强调尊重和关爱，并不等于放弃独立判断；在尊重父母的同时表达自己的想法，通过沟通达成理解，才是恰当的做法。",
     "difficulty": 4,
     "tags": [
@@ -2738,7 +2738,7 @@
     "type": "judge",
     "content": "小刚上课玩手机被老师暂时收走，他认为老师故意针对自己，从此不再听这门课。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "老师收走手机是维持课堂秩序、履行管理职责，并非针对某个学生；因一次管理就放弃整门课程，受损的是自己的学习。",
     "difficulty": 1,
     "tags": [
@@ -2942,7 +2942,7 @@
     "type": "judge",
     "content": "小丽被老师误认为抄袭，她课后带着草稿说明过程，老师了解后向她道了歉。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "面对误会，小丽没有顶撞也没有沉默，而是用事实说明情况，使老师了解真相并纠正判断，这是理性沟通、维护师生关系的做法。",
     "difficulty": 3,
     "tags": [
@@ -3167,7 +3167,7 @@
     "type": "judge",
     "content": "小明认为良好的师生关系就是学生服从老师安排，不能提出不同意见。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "良好师生关系建立在人格平等与相互尊重之上，学生可以在合适场合表达不同意见；把服从等同于良好关系，忽视了沟通与平等。",
     "difficulty": 4,
     "tags": [
@@ -3371,7 +3371,7 @@
     "type": "judge",
     "content": "小可说好朋友就该替自己保守秘密，即使朋友做了违反校规的事也不能说。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "友谊需要信任，但不能没有原则；涉及违反规则甚至违法的事情，替朋友隐瞒不是保护，而是让双方都承担更大后果。",
     "difficulty": 1,
     "tags": [
@@ -3531,7 +3531,7 @@
   {
     "id": "md-7a-7-022",
     "type": "choice",
-    "content": "小雯所在班级有共同目标、明确分工和班级公约，同学们各司其职。这说明集体具有",
+    "content": "小雯所在班级的同学各司其职、按约定行事，班级事务井然有序。这说明集体具有",
     "options": [
       "共同目标、分工与规则",
       "完全自由、不受约束",
@@ -3637,7 +3637,7 @@
     "type": "judge",
     "content": "小舟发现好友最近常逃课，他多次劝说无效后，把情况告诉了班主任。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "劝说无效后向老师反映，是出于对朋友负责，也守住了原则底线；真正的友谊不是包庇错误，而是帮助朋友回到正确轨道。",
     "difficulty": 3,
     "tags": [
@@ -4045,7 +4045,7 @@
     "type": "judge",
     "content": "小晨转学后在新班级主动介绍自己、参加班会，逐渐觉得自己属于这个集体。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "主动参与、敞开心扉能让成员在共同活动中被接纳，逐步形成对集体的归属感，这是融入集体的表现。",
     "difficulty": 1,
     "tags": [
@@ -4270,7 +4270,7 @@
     "type": "judge",
     "content": "小杰认为集体建设是班干部的事，自己只要不捣乱就算尽到责任。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "美好集体需要每个成员共同参与、共同维护，不捣乱只是底线，主动关心事务、贡献智慧才是共建。",
     "difficulty": 3,
     "tags": [
@@ -4494,7 +4494,7 @@
     "type": "judge",
     "content": "小凡认为集体规则束缚自由，只要不被发现就可以不遵守。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "集体规则维护集体秩序和成员共同利益，遵守规则是成员的基本责任；以不被发现为侥幸，既损害集体也损害自己。",
     "difficulty": 4,
     "tags": [
@@ -4761,7 +4761,7 @@
     "type": "judge",
     "content": "小安把每天的学习和锻炼安排得井井有条，他说生命短暂更要珍惜每一天。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "认识到生命短暂而珍惜当下、认真安排生活，是对生命的积极态度，符合珍爱生命的要求。",
     "difficulty": 1,
     "tags": [
@@ -4942,7 +4942,7 @@
     "type": "judge",
     "content": "小宇常熬夜刷手机，他认为自己年轻，身体扛得住。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "年轻不是透支健康的理由，长期熬夜损害身体，爱护身体要养成规律作息；侥幸心理可能带来难以挽回的后果。",
     "difficulty": 3,
     "tags": [
@@ -5184,7 +5184,7 @@
     "type": "judge",
     "content": "小北认为生命只属于自己，怎么过与别人无关。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "个人生命与家庭、他人和社会紧密相连，珍惜生命既是权利也是对亲人与社会的责任；把生命看作与他人无关的私事，是片面的。",
     "difficulty": 4,
     "tags": [
@@ -5387,7 +5387,7 @@
     "type": "judge",
     "content": "小勇瞒着家长和同学，独自到野外水域游泳，认为水不深不会有事。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "野外水域水下情况复杂、缺少救援保障，独自下水极易发生溺水；瞒着家长和同学更使危险难以被及时发现，这是典型的安全意识缺失。",
     "difficulty": 1,
     "tags": [
@@ -5631,7 +5631,7 @@
     "type": "judge",
     "content": "小安闻到家中浓烈的燃气味，他先开窗通风、关闭阀门，再到室外拨打求助电话。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "燃气泄漏时应先通风、关阀，避免产生火花，并到室外求助；小安的处理顺序符合安全要求，能有效降低爆炸和中毒风险。",
     "difficulty": 3,
     "tags": [
@@ -5852,7 +5852,7 @@
     "type": "judge",
     "content": "小北认为事故只会发生在别人身上，自己不会遇到。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "事故不会因为主观侥幸而避开任何人，忽视风险恰恰会降低防范意识、增加出事概率；安全需要时时警惕而非盲目自信。",
     "difficulty": 4,
     "tags": [
@@ -5930,13 +5930,13 @@
     "content": "现代意义上的健康，包括",
     "options": [
       "只有身体没有疾病",
-      "身体健康和心理健康两个方面",
+      "身体健康、心理健康和良好的社会适应",
       "只有情绪保持愉快",
       "只有学习成绩良好"
     ],
     "answer": 1,
-    "answerText": "身体健康和心理健康两个方面",
-    "explanation": "健康是身体与心理的完好状态，两个方面相互影响、缺一不可；只把健康看作无病、情绪好或成绩好，都是片面的。",
+    "answerText": "身体健康、心理健康和良好的社会适应",
+    "explanation": "现代健康观认为，健康是身体、心理和社会适应都处于良好状态，三者相互影响；只把健康看作无病、情绪好或成绩好，都是片面的。",
     "difficulty": 1,
     "tags": [
       "第10课",
@@ -6075,7 +6075,7 @@
     "type": "judge",
     "content": "小然每天按时睡觉、坚持晨跑，上课时精神饱满。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "规律作息和适度运动有助于恢复体力、提高学习效率，小然的状态说明健康的生活方式对身心有积极作用。",
     "difficulty": 1,
     "tags": [
@@ -6278,7 +6278,7 @@
     "type": "judge",
     "content": "小宇常熬夜刷手机，认为年轻身体扛得住，白天困了补一觉就行。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "长期熬夜会打乱作息、损害身体机能，补觉难以完全弥补；年轻不是透支健康的理由，规律作息才是保持健康的基础。",
     "difficulty": 3,
     "tags": [
@@ -6481,7 +6481,7 @@
     "type": "judge",
     "content": "小北认为心理上的困扰忍一忍就会过去，不需要寻求帮助。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "心理困扰若长期压抑可能加重并影响生活，及时向家长、老师或专业人士求助才是负责任的做法；一味忍耐并非解决之道。",
     "difficulty": 4,
     "tags": [
@@ -6643,7 +6643,7 @@
     "type": "judge",
     "content": "小凯认为目标定得越高越好，越宏大越能激励自己。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "目标应切合自身实际并具体可行，脱离条件的目标难以落地，反而容易带来挫败；宏大不等于有效，可行才有意义。",
     "difficulty": 1,
     "tags": [
@@ -6747,7 +6747,7 @@
     ],
     "answer": 1,
     "answerText": "长远目标通过阶段目标逐步实现",
-    "explanation": "长远目标提供方向，阶段目标把它拆解为可完成的任务，逐步推进；取消阶段、视其对或与日常无关，都会使长远目标落空。",
+    "explanation": "长远目标提供方向，阶段目标把它拆解为可完成的任务，逐步推进；取消阶段目标、把两者对立或认为与日常无关，都会使长远目标落空。",
     "difficulty": 2,
     "tags": [
       "第11课",
@@ -6803,7 +6803,7 @@
     "type": "judge",
     "content": "小舟想提高写作水平，他把学期目标拆成每周练习两篇的具体任务。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "把长远目标分解为可执行的阶段任务，能让目标落地并便于检验进展，小舟的做法符合确立和实现目标的要求。",
     "difficulty": 3,
     "tags": [
@@ -6962,7 +6962,7 @@
     "type": "judge",
     "content": "小北制定了详细的目标，却没有落实到每天的行动中。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "目标需要行动来支撑，只制定不执行，目标就无法实现；把计划停留在纸面上，实际上等于没有目标。",
     "difficulty": 4,
     "tags": [
@@ -7284,7 +7284,7 @@
     "type": "judge",
     "content": "小然考试失利后，认真分析错题并调整了复习计划。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "面对失利不逃避、不沉溺于情绪，而是分析原因并改进方法，体现了积极的人生态度，也有助于下一次取得进步。",
     "difficulty": 3,
     "tags": [
@@ -7385,7 +7385,7 @@
       "低估了顺境的价值",
       "否认了逆境的存在",
       "把逆境与成功建立了必然联系",
-      "忽视了个人努力"
+      "否认了逆境对人的磨炼"
     ],
     "answer": 2,
     "answerText": "把逆境与成功建立了必然联系",
@@ -7422,7 +7422,7 @@
     "type": "judge",
     "content": "小北认为自己的消极态度是性格决定的，无法改变。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "人生态度可以通过自我反思、环境支持和持续实践逐步调整，把它视为不可改变的性格，会放弃成长的可能。",
     "difficulty": 4,
     "tags": [
@@ -7562,7 +7562,7 @@
     "type": "judge",
     "content": "小安是班级图书管理员，每天认真整理书籍、帮助同学借阅，受到大家认可。",
     "answer": true,
-    "answerText": "对",
+    "answerText": "正确",
     "explanation": "在平凡岗位上认真尽责、为他人提供帮助，就是在创造价值；小安的经历说明平凡的事也能体现人生的意义。",
     "difficulty": 1,
     "tags": [
@@ -7701,7 +7701,7 @@
     "type": "judge",
     "content": "小北认为成名成家，人生才算有价值。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "成名成家只是少数人的路径，认真生活、尽责工作、关爱他人都能创造价值；用单一标准衡量，会否定多数人的努力。",
     "difficulty": 3,
     "tags": [
@@ -7838,7 +7838,7 @@
     "type": "judge",
     "content": "小凡认为人生价值只属于取得成功的人，普通人谈不上价值。",
     "answer": false,
-    "answerText": "错",
+    "answerText": "错误",
     "explanation": "价值不在于是否取得显赫成功，而在于是否尽责、是否对他人和社会有所贡献；普通人同样可以在平凡生活中实现价值。",
     "difficulty": 4,
     "tags": [
@@ -7938,7 +7938,7 @@
       "把他人评价当作唯一依据",
       "没有认真准备竞选演讲稿",
       "忽视了自身的兴趣与特长",
-      "过分在意同学的议论与看法"
+      "完全没有听取他人的意见"
     ],
     "answer": 0,
     "answerText": "把他人评价当作唯一依据",
@@ -8630,7 +8630,7 @@
     "options": [
       "改变目标说明他做事没有毅力",
       "受伤之后就不能再有梦想",
-      "目标一旦确定就不应再作改变",
+      "兴趣不能作为选择人生目标的依据",
       "目标可随认识和条件调整"
     ],
     "answer": 3,

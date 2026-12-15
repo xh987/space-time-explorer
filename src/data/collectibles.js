@@ -13,14 +13,15 @@ export const COLLECT_SUBJECTS = [
 ]
 
 // weight = 单次出游命中该档的百分比（口径是「每次出游」，不是「出新内」）；
-// 五档合计 15%，其余 85% 不出新件，转专属/通用残片。
-// dupFragments = 重复到已拥有件时转的通用残片；exchange = 专属残片兑换整件的需求。
+// 五档合计 15%，其余 85% 不出新件：不再塞重复藏品，改为「空手 + 残片」，
+// 强调「没发现新东西」而不是「又抽到一件重复的」。
+// exchange = 专属残片兑换整件的需求。
 export const COLLECT_RARITIES = {
-  common: { key: 'common', label: '普通', weight: 8, dupFragments: 1, exchange: 24 },
-  rare: { key: 'rare', label: '稀有', weight: 4.5, dupFragments: 2, exchange: 42 },
-  epic: { key: 'epic', label: '史诗', weight: 2, dupFragments: 4, exchange: 72 },
-  legendary: { key: 'legendary', label: '传说', weight: 0.4, dupFragments: 8, exchange: 135 },
-  mythic: { key: 'mythic', label: '神话', weight: 0.1, dupFragments: 15, exchange: 270 }
+  common: { key: 'common', label: '普通', weight: 8, exchange: 24 },
+  rare: { key: 'rare', label: '稀有', weight: 4.5, exchange: 42 },
+  epic: { key: 'epic', label: '史诗', weight: 2, exchange: 72 },
+  legendary: { key: 'legendary', label: '传说', weight: 0.4, exchange: 135 },
+  mythic: { key: 'mythic', label: '神话', weight: 0.1, exchange: 270 }
 }
 
 // 通用残片换专属 3:1；通用直接换整件 = 专属需求 × 3
