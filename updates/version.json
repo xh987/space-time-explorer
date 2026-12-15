@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 2026121501,
+  "contentVersion": 2026121502,
   "apkVersion": 2014,
   "apkVersionName": "2.1.4",
-  "publishedAt": "2026-12-15T16:12:42+08:00",
-  "notes": "剧情引子支持多图与朗读（兼容旧 figure 字段）；内容包与 2026121501 相同，contentVersion 未变",
+  "publishedAt": "2026-12-15T21:08:16.920+08:00",
+  "notes": "引子配图：历史41课、地理15课、生物18节启用 B 层次版（3 张）",
   "packages": {
     "content": {
-      "url": "content/content-pack-2026121501.zip",
-      "sha256": "3b598f95e55779a0084c3a8222aa6f2a7b68fe18a8c415b7371facd91a23ece5",
-      "size": 598800
+      "url": "content/content-pack-2026121502.zip",
+      "sha256": "faecf237cff48748f1db7a3dd92eddfab691c210fdf23b8cd7817121828b7f0c",
+      "size": 121444
     },
     "apk": {
       "url": "apk/spacetime-2.1.4-2014.apk",

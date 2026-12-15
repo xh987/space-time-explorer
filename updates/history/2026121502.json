@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2026121502,
+  "publishedAt": "2026-12-15T21:08:16.920+08:00",
+  "versionName": "2.1.4",
+  "versionCode": 2014,
+  "content": {
+    "url": "content/content-pack-2026121502.zip",
+    "sha256": "faecf237cff48748f1db7a3dd92eddfab691c210fdf23b8cd7817121828b7f0c",
+    "size": 121444,
+    "entries": 6,
+    "uncompressed": 170167
+  },
+  "apk": null,
+  "files": [
+    {
+      "path": "config/image-overrides.json",
+      "sha256": "a120466b62fffdcef7efbff118c82b104b0a44512f9e58cd8b630deff348933f"
+    },
+    {
+      "path": "story-intros/biology-9a.json",
+      "sha256": "c512034c775764953035bafad30e49a1b0f05643ce48fc375a61ed637f460530"
+    },
+    {
+      "path": "story-intros/geography-7a.json",
+      "sha256": "b609b8ae009f9a5a36ed63228f926504dbaf729d002cb88164920ae0a65eb3ef"
+    },
+    {
+      "path": "story-intros/history-8a.json",
+      "sha256": "65a79010878989f57416f2544df6d15137c9f2dd34f6e32d09a7fbfe9e033e6e"
+    }
+  ]
+}
