@@ -9,6 +9,9 @@ unpackage/
 
 # Secrets & signing
 *.keystore
+*.jks
+*.p12
+*.pfx
 keystore.properties
 *证书*.txt
 证书备份/
@@ -22,6 +25,7 @@ keystore.properties
 Thumbs.db
 
 # Env
+.env
 .env.local
 .env.*.local
 
@@ -37,8 +41,21 @@ trae*.log
 .local/
 outputs/
 
+# Deploy site（由 scripts/prepare-deploy.mjs 生成）
+deploy-site/
+.deploy-site.next/
+.deploy-site.prev/
+
 # Temp scratch dirs
 .tmp_*/
+
+# Android build output / local SDK config
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+*.aab
 
 # Build artifacts (APK / content zip)
 updates/apk/*.apk

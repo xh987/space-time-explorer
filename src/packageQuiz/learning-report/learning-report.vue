@@ -139,8 +139,10 @@
         <text class="rule-tip">三档规则：答满 3 题才判定。薄弱＝正确率低于 60%，或仍有 3 道以上未毕业错题在队；模糊＝正确率 60%–84%，或正确率虽高但仍有 1–2 道错题在队；掌握＝正确率 85% 及以上且没有未毕业错题在队。</text>
       </view>
 
-      <view class="footer-note">报告只读本机存档，不上传题目原文与笔记。</view>
+      <button class="primary-btn" :disabled="exporting" @tap="exportImage">{{ exporting ? '生成中…' : '保存 / 分享报告图' }}</button>
+      <view class="footer-note">报告只读本机存档，不上传题目原文与笔记；导出图不含姓名。</view>
     </template>
+    <canvas canvas-id="reportShareCanvas" id="reportShareCanvas" class="share-canvas"></canvas>
   </view>
 </template>
 
@@ -157,6 +159,7 @@ import {
   KP_MIN_ATTEMPTS,
   KP_MAX_TILES
 } from '../../utils/learningReport'
+import { buildLearningReportCard, exportReportCard, presentReportCard } from '../../utils/reportShare'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -218,6 +221,27 @@ function handleKp(item) {
 
 function goPractice() {
   uni.navigateTo({ url: '/packageQuiz/volume-select/volume-select' })
+}
+
+const exporting = ref(false)
+
+async function exportImage() {
+  if (exporting.value || !report.value) return
+  exporting.value = true
+  uni.showLoading({ title: '生成图片中…', mask: true })
+  try {
+    const filePath = await exportReportCard(buildLearningReportCard(report.value))
+    uni.hideLoading()
+    const result = await presentReportCard(filePath)
+    if (!result.success && result.error && result.error !== '已取消') {
+      uni.showToast({ title: result.error, icon: 'none' })
+    }
+  } catch (err) {
+    uni.hideLoading()
+    uni.showToast({ title: (err && err.message) || '生成失败', icon: 'none' })
+  } finally {
+    exporting.value = false
+  }
 }
 </script>
 
@@ -430,6 +454,14 @@ function goPractice() {
   font-size: 28rpx;
 }
 .primary-btn::after { border: none; }
+.share-canvas {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 750px;
+  height: 1000px;
+  pointer-events: none;
+}
 
 .footer-note {
   padding: 12rpx 4rpx 0;

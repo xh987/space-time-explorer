@@ -61,15 +61,18 @@
 
         <text class="summary">{{ summary }}</text>
 
-        <button class="btn" @click="copyText">复制文字版</button>
+        <button class="btn" :disabled="exporting" @click="exportImage">{{ exporting ? '生成中…' : '保存 / 分享周报图' }}</button>
+        <button class="btn secondary" @click="copyText">复制文字版</button>
       </template>
     </view>
+    <canvas canvas-id="reportShareCanvas" id="reportShareCanvas" class="share-canvas"></canvas>
   </view>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useGameStore } from '@/stores'
+import { buildParentReportCard, exportReportCard, presentReportCard } from '@/utils/reportShare'
 import { getCardPool } from '@/utils/companion'
 import { getWeekBounds, getAnswerStatsInRange } from '@/utils/weeklyTasks'
 import { buildLevelId } from '@/utils/levelUtils'
@@ -224,6 +227,38 @@ function copyText() {
     success: () => uni.showToast({ title: '已复制', icon: 'none' }),
     fail: () => uni.showToast({ title: '复制失败', icon: 'none' })
   })
+}
+
+const exporting = ref(false)
+
+async function exportImage() {
+  if (exporting.value) return
+  exporting.value = true
+  uni.showLoading({ title: '生成图片中…', mask: true })
+  try {
+    const model = buildParentReportCard({
+      rangeText,
+      days,
+      answered,
+      rateText,
+      addedCards,
+      masteryDone: masteryWeek.done,
+      masteryTotal: masteryWeek.total,
+      weak,
+      summary
+    })
+    const filePath = await exportReportCard(model)
+    uni.hideLoading()
+    const result = await presentReportCard(filePath)
+    if (!result.success && result.error && result.error !== '已取消') {
+      uni.showToast({ title: result.error, icon: 'none' })
+    }
+  } catch (err) {
+    uni.hideLoading()
+    uni.showToast({ title: (err && err.message) || '生成失败', icon: 'none' })
+  } finally {
+    exporting.value = false
+  }
 }
 
 function goDrill(item) {
@@ -381,6 +416,19 @@ function goPractice() {
 }
 .btn::after {
   border: none;
+}
+.btn.secondary {
+  margin-top: 12rpx;
+  color: var(--c-brand-ink);
+  background: var(--c-surface-2, #f1f3f8);
+}
+.share-canvas {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 750px;
+  height: 1000px;
+  pointer-events: none;
 }
 .empty {
   display: flex;

@@ -1,0 +1,2399 @@
+diff --git a/deploy-kit/preflight-check.mjs b/deploy-kit/preflight-check.mjs
+new file mode 100644
+index 0000000..99eaad8
+--- /dev/null
++++ b/deploy-kit/preflight-check.mjs
+@@ -0,0 +1,178 @@
++#!/usr/bin/env node
++/**
++ * preflight-check.mjs — 发布前自检（仓库内实现，替代仓库外脚本）
++ *
++ * 覆盖：
++ *   1. 版本口径（调用 scripts/check-version.mjs）
++ *   2. 必需文件与目录
++ *   3. deploy-site 产物（可用 --skip-site 跳过）
++ *   4. version.json 结构、体积、APK 字段
++ *   5. 本地内容包结构门禁 + 与 version.json 的 hash/size 对比
++ *   6. 本地 APK 与 version.json 的 hash/size 对比
++ *   7. updates/content 的 zip 数量
++ *   8. 开发种子文件、config JSON 可解析、知识索引存在
++ *
++ * 用法：
++ *   node scripts/preflight-publish.mjs
++ *   node deploy-kit/preflight-check.mjs --skip-site
++ *   node deploy-kit/preflight-check.mjs --quiet
++ */
++import { execFileSync } from 'node:child_process'
++import { createHash } from 'node:crypto'
++import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
++import { dirname, join, resolve } from 'node:path'
++import { fileURLToPath } from 'node:url'
++import { checkContentPack, formatReport, LIMITS } from '../scripts/check-content-pack.mjs'
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
++const UPDATES = join(ROOT, 'updates')
++const VERSION_FILE = join(UPDATES, 'version.json')
++const CONTENT_DIR = join(UPDATES, 'content')
++const APK_DIR = join(UPDATES, 'apk')
++const SITE_DIR = join(ROOT, 'deploy-site')
++
++const args = new Set(process.argv.slice(2))
++const skipSite = args.has('--skip-site')
++const quiet = args.has('--quiet')
++
++const results = []
++function record(level, name, detail = '') {
++  results.push({ level, name, detail })
++  if (!quiet) {
++    const tag = level === 'PASS' ? '[ OK ]' : level === 'WARN' ? '[WARN]' : '[FAIL]'
++    console.log(`${tag} ${name}${detail ? ` — ${detail}` : ''}`)
++  }
++}
++function pass(name, detail) { record('PASS', name, detail) }
++function warn(name, detail) { record('WARN', name, detail) }
++function fail(name, detail) { record('FAIL', name, detail) }
++function sha256(file) { return createHash('sha256').update(readFileSync(file)).digest('hex') }
++function sizeOf(file) { try { return statSync(file).size } catch (e) { return 0 } }
++
++// 1) 版本口径
++try {
++  execFileSync(process.execPath, [join(ROOT, 'scripts', 'check-version.mjs'), '--quiet'], { cwd: ROOT, stdio: 'pipe' })
++  pass('版本口径', 'check-version 通过')
++} catch (err) {
++  const detail = err && err.stdout ? String(err.stdout).trim() : 'check-version 失败'
++  fail('版本口径', detail)
++}
++
++// 2) 必需文件
++const required = [
++  'package.json',
++  'src/manifest.json',
++  'android/app/build.gradle',
++  'updates/version.json',
++  'updates/README.md',
++  'scripts/check-version.mjs',
++  'src/static/quiz/manifest.json',
++  'src/static/search/kp-index.json'
++]
++for (const rel of required) {
++  if (existsSync(join(ROOT, rel))) pass(`文件存在：${rel}`)
++  else fail(`缺少文件：${rel}`)
++}
++
++// 3) deploy-site
++if (skipSite) {
++  warn('deploy-site', '已按 --skip-site 跳过')
++} else if (existsSync(join(SITE_DIR, 'index.html')) && sizeOf(join(SITE_DIR, 'index.html')) > 0) {
++  pass('deploy-site/index.html', `${sizeOf(join(SITE_DIR, 'index.html'))} B`)
++} else {
++  fail('deploy-site/index.html', '不存在或为空；先运行 npm run publish:prep')
++}
++if (existsSync(SITE_DIR)) {
++  const seeds = readdirSync(SITE_DIR).filter((name) => /^dev-seed/i.test(name))
++  if (seeds.length) fail('deploy-site 开发种子文件', seeds.join(', '))
++  else pass('deploy-site 无 dev-seed 文件')
++}
++
++// 4) version.json
++let versionData = null
++if (!existsSync(VERSION_FILE)) {
++  fail('version.json', '不存在')
++} else {
++  if (sizeOf(VERSION_FILE) > LIMITS.maxManifest) fail('version.json 体积', `${sizeOf(VERSION_FILE)} B > 2 MB`)
++  else pass('version.json 体积', `${sizeOf(VERSION_FILE)} B`)
++  try {
++    versionData = JSON.parse(readFileSync(VERSION_FILE, 'utf8'))
++    if (!Number.isFinite(Number(versionData.contentVersion))) fail('contentVersion', '不是数字')
++    else pass('contentVersion', String(versionData.contentVersion))
++    if (!Number.isFinite(Number(versionData.apkVersion))) fail('apkVersion', '不是数字')
++    else pass('apkVersion', String(versionData.apkVersion))
++    if (!versionData.apkVersionName) fail('apkVersionName', '缺失')
++    else pass('apkVersionName', String(versionData.apkVersionName))
++  } catch (err) {
++    fail('version.json 解析', err.message)
++  }
++}
++
++// 5) 本地内容包
++if (versionData && versionData.packages && versionData.packages.content) {
++  const content = versionData.packages.content
++  const localZip = content.url ? join(UPDATES, String(content.url).replace(/^\/+/, '')) : null
++  if (localZip && existsSync(localZip)) {
++    const gate = checkContentPack({ zipPath: localZip, versionFile: VERSION_FILE })
++    if (gate.ok) pass('内容包门禁', `${gate.stats.entries} 条目 / ${gate.stats.zipSize} B`)
++    else {
++      fail('内容包门禁', gate.errors.join('; '))
++      if (!quiet) console.log(formatReport(gate))
++    }
++  } else {
++    warn('本地内容包', 'version.json 指向的 zip 不在本地；如果只上传不保留本地包，可忽略')
++  }
++}
++
++// 6) 本地 APK
++if (versionData && versionData.packages && versionData.packages.apk) {
++  const apk = versionData.packages.apk
++  const localApk = apk.url ? join(UPDATES, String(apk.url).replace(/^\/+/, '')) : null
++  if (localApk && existsSync(localApk)) {
++    const actualSize = sizeOf(localApk)
++    if (apk.size != null && Number(apk.size) !== actualSize) fail('APK size', `${apk.size} != ${actualSize}`)
++    else pass('APK size', `${actualSize} B`)
++    if (apk.sha256 && sha256(localApk) !== apk.sha256) fail('APK sha256', '与 version.json 不一致')
++    else pass('APK sha256', '一致')
++  } else {
++    warn('本地 APK', 'version.json 指向的 APK 不在本地；如果只上传不保留本地包，可忽略')
++  }
++}
++
++// 7) content zip 数量
++if (existsSync(CONTENT_DIR)) {
++  const zips = readdirSync(CONTENT_DIR).filter((name) => name.endsWith('.zip'))
++  if (zips.length > 3) fail('updates/content zip 数量', `${zips.length} > 3`)
++  else pass('updates/content zip 数量', `${zips.length} / 3`)
++}
++
++// 8) config JSON 可解析
++const configDir = join(ROOT, 'src', 'static', 'config')
++if (existsSync(configDir)) {
++  const files = readdirSync(configDir).filter((name) => name.endsWith('.json'))
++  let bad = 0
++  for (const name of files) {
++    try { JSON.parse(readFileSync(join(configDir, name), 'utf8')) } catch (e) { bad += 1; fail(`config JSON：${name}`, e.message) }
++  }
++  if (!bad) pass('config JSON', `${files.length} 个可解析`)
++}
++
++// 9) 知识索引与题库清单
++for (const [rel, label] of [
++  ['src/static/search/kp-index.json', '知识索引'],
++  ['src/static/quiz/manifest.json', '题库清单']
++]) {
++  const file = join(ROOT, rel)
++  if (!existsSync(file) || sizeOf(file) === 0) fail(label, `${rel} 不存在或为空`)
++  else pass(label, `${sizeOf(file)} B`)
++}
++
++// 汇总
++const failures = results.filter((item) => item.level === 'FAIL')
++const warnings = results.filter((item) => item.level === 'WARN')
++console.log(`\n[preflight] 通过 ${results.filter((item) => item.level === 'PASS').length} / 警告 ${warnings.length} / 失败 ${failures.length}`)
++if (failures.length) {
++  console.error('[preflight] 未通过，按上面的 [FAIL] 项修复后重试')
++  process.exit(1)
++}
++console.log('[preflight] 通过')
+diff --git a/deploy-kit/verify-online.mjs b/deploy-kit/verify-online.mjs
+index 19d0c13..ee9b079 100644
+--- a/deploy-kit/verify-online.mjs
++++ b/deploy-kit/verify-online.mjs
+@@ -1,17 +1,246 @@
+-// package.json 的 publish:verify 从工程根执行 `node deploy-kit/verify-online.mjs`。
+-// 真正的线上验收实现在工作区根的 deploy-kit/verify-online.mjs，本文件只转发参数与退出码。
+-import { existsSync } from 'node:fs'
+-import { spawnSync } from 'node:child_process'
+-import { dirname, join } from 'node:path'
++#!/usr/bin/env node
++/**
++ * verify-online.mjs — 线上更新源验收（仓库内实现）
++ *
++ * 检查：
++ *   - 线上 version.json 可访问、可解析、体积 <= 2 MB
++ *   - 内容包可下载、sha256/size 与清单一致、结构/包体门禁通过
++ *   - APK 可访问、size 与清单一致（可选 --hash-apk 校验 sha256）
++ *   - 线上版本与本地 updates/version.json 的差异提示
++ *
++ * 用法：
++ *   node deploy-kit/verify-online.mjs
++ *   node deploy-kit/verify-online.mjs --base https://example.com/
++ *   node deploy-kit/verify-online.mjs --hash-apk
++ *   node deploy-kit/verify-online.mjs --local updates/version.json --quiet
++ */
++import { createHash } from 'node:crypto'
++import { execFileSync } from 'node:child_process'
++import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { dirname, join, resolve } from 'node:path'
+ import { fileURLToPath } from 'node:url'
++import { checkContentPack, formatReport, LIMITS } from '../scripts/check-content-pack.mjs'
+ 
+-const HERE = dirname(fileURLToPath(import.meta.url))
+-const target = join(HERE, '..', '..', '..', 'deploy-kit', 'verify-online.mjs')
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
++const CONFIG_FILE = join(ROOT, 'src', 'utils', 'appUpdate', 'config.js')
++const LOCAL_VERSION = join(ROOT, 'updates', 'version.json')
++const args = process.argv.slice(2)
+ 
+-if (!existsSync(target)) {
+-  console.error(`[verify] 未找到验收实现：${target}`)
++let base = ''
++let localFile = LOCAL_VERSION
++let timeoutMs = 30000
++let hashApk = false
++let quiet = false
++
++for (let i = 0; i < args.length; i += 1) {
++  const arg = args[i]
++  if (arg === '--help' || arg === '-h') {
++    console.log('用法：node deploy-kit/verify-online.mjs [--base <url>] [--local <version.json>] [--timeout <ms>] [--hash-apk] [--quiet]')
++    process.exit(0)
++  } else if (arg === '--base') base = args[++i] || ''
++  else if (arg === '--local') localFile = resolve(process.cwd(), args[++i] || '')
++  else if (arg === '--timeout') timeoutMs = Number(args[++i]) || timeoutMs
++  else if (arg === '--hash-apk') hashApk = true
++  else if (arg === '--quiet') quiet = true
++  else {
++    console.error(`[verify] 未知参数：${arg}`)
++    process.exit(1)
++  }
++}
++
++if (!base && existsSync(CONFIG_FILE)) {
++  const text = readFileSync(CONFIG_FILE, 'utf8')
++  const match = text.match(/UPDATE_BASE_URL\s*=\s*['"]([^'"]+)['"]/)
++  if (match) base = match[1]
++}
++if (!base) {
++  console.error('[verify] 找不到 UPDATE_BASE_URL；请用 --base 指定')
+   process.exit(1)
+ }
++base = base.replace(/\/+$/, '')
++
++const errors = []
++const warnings = []
++function ok(name, detail = '') { if (!quiet) console.log(`[ OK ] ${name}${detail ? ` — ${detail}` : ''}`) }
++function warn(name, detail = '') { warnings.push(`${name}${detail ? `：${detail}` : ''}`); if (!quiet) console.log(`[WARN] ${name}${detail ? ` — ${detail}` : ''}`) }
++function fail(name, detail = '') { errors.push(`${name}${detail ? `：${detail}` : ''}`); if (!quiet) console.log(`[FAIL] ${name}${detail ? ` — ${detail}` : ''}`) }
++
++async function fetchWithTimeout(url, options = {}) {
++  const controller = new AbortController()
++  const timer = setTimeout(() => controller.abort(), timeoutMs)
++  try {
++    return await fetch(url, { ...options, signal: controller.signal })
++  } finally {
++    clearTimeout(timer)
++  }
++}
++
++/**
++ * 某些 CI/代理环境里 Node fetch 不走 HTTP_PROXY，会 Connect Timeout；
++ * 这时回退到系统 curl（macOS/Linux 默认自带）。
++ */
++function curl(url, { method = 'GET' } = {}) {
++  const args = method === 'HEAD'
++    ? ['-fsSIL', '--max-time', String(Math.ceil(timeoutMs / 1000)), url]
++    : ['-fsSL', '--max-time', String(Math.ceil(timeoutMs / 1000)), url]
++  return execFileSync('curl', args, {
++    encoding: method === 'HEAD' ? 'utf8' : null,
++    maxBuffer: 1024 * 1024 * 600
++  })
++}
++
++function hasProxy() {
++  return Boolean(process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy)
++}
++
++async function getBuffer(url) {
++  if (hasProxy()) {
++    try { return Buffer.from(curl(url)) } catch (e) { /* 继续尝试 fetch */ }
++  }
++  try {
++    const res = await fetchWithTimeout(url)
++    if (!res.ok) throw new Error(`HTTP ${res.status}`)
++    return Buffer.from(await res.arrayBuffer())
++  } catch (fetchErr) {
++    try {
++      return Buffer.from(curl(url))
++    } catch (curlErr) {
++      throw new Error(`fetch: ${fetchErr.message}; curl: ${(curlErr && curlErr.message) || curlErr}`)
++    }
++  }
++}
++
++async function getHeaders(url) {
++  if (hasProxy()) {
++    try {
++      const text = String(curl(url, { method: 'HEAD' }))
++      const match = text.match(/content-length:\s*(\d+)/i)
++      return { status: 200, contentLength: match ? Number(match[1]) : NaN }
++    } catch (e) { /* 继续尝试 fetch */ }
++  }
++  try {
++    const res = await fetchWithTimeout(url, { method: 'HEAD' })
++    if (!res.ok) throw new Error(`HTTP ${res.status}`)
++    return { status: res.status, contentLength: Number(res.headers.get('content-length')) }
++  } catch (fetchErr) {
++    try {
++      const text = String(curl(url, { method: 'HEAD' }))
++      const match = text.match(/content-length:\s*(\d+)/i)
++      return { status: 200, contentLength: match ? Number(match[1]) : NaN }
++    } catch (curlErr) {
++      throw new Error(`fetch: ${fetchErr.message}; curl: ${(curlErr && curlErr.message) || curlErr}`)
++    }
++  }
++}
++
++function sha256(buffer) {
++  return createHash('sha256').update(buffer).digest('hex')
++}
+ 
+-const r = spawnSync(process.execPath, [target, ...process.argv.slice(2)], { stdio: 'inherit' })
+-process.exit(r.status === null ? 1 : r.status)
++function resolveUrl(pathOrUrl) {
++  if (!pathOrUrl) return ''
++  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
++  return `${base}/${String(pathOrUrl).replace(/^\/+/, '')}`
++}
++
++function formatSize(bytes) {
++  if (bytes < 1024) return `${bytes} B`
++  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
++  return `${(bytes / 1024 / 1024).toFixed(2)} MB`
++}
++
++let localData = null
++if (existsSync(localFile)) {
++  try { localData = JSON.parse(readFileSync(localFile, 'utf8')) } catch (e) { warn('本地 version.json', `解析失败：${e.message}`) }
++}
++
++let remoteData = null
++try {
++  const url = `${base}/version.json?t=${Date.now()}`
++  const buffer = await getBuffer(url)
++  const text = buffer.toString('utf8')
++  if (buffer.length > LIMITS.maxManifest) fail('线上 version.json 体积', `${buffer.length} B > 2 MB`)
++  else ok('线上 version.json 体积', `${buffer.length} B`)
++  remoteData = JSON.parse(text)
++  ok('线上 version.json 解析', `contentVersion ${remoteData.contentVersion} / apkVersion ${remoteData.apkVersion}`)
++} catch (err) {
++  fail('线上 version.json', (err && err.message) || String(err))
++}
++
++if (remoteData) {
++  if (!Number.isFinite(Number(remoteData.contentVersion))) fail('线上 contentVersion', '不是数字')
++  if (!Number.isFinite(Number(remoteData.apkVersion))) fail('线上 apkVersion', '不是数字')
++  if (localData) {
++    if (Number(remoteData.contentVersion) !== Number(localData.contentVersion)) {
++      warn('contentVersion 差异', `线上 ${remoteData.contentVersion} / 本地 ${localData.contentVersion}`)
++    }
++    if (Number(remoteData.apkVersion) !== Number(localData.apkVersion)) {
++      warn('apkVersion 差异', `线上 ${remoteData.apkVersion} / 本地 ${localData.apkVersion}`)
++    }
++  }
++}
++
++const tmpDir = mkdtempSync(join(tmpdir(), 'ste-verify-'))
++try {
++  // 内容包
++  const content = remoteData && remoteData.packages && remoteData.packages.content
++  if (!content || !content.url) {
++    warn('内容包', '清单没有 packages.content.url，跳过')
++  } else {
++    const contentUrl = resolveUrl(content.url)
++    try {
++      const buffer = await getBuffer(contentUrl)
++      if (buffer.length > LIMITS.maxZip) fail('内容包体积', `${formatSize(buffer.length)} > 512 MB`)
++      else ok('内容包下载', `${formatSize(buffer.length)}`)
++      if (content.size != null && Number(content.size) !== buffer.length) {
++        fail('内容包 size', `清单 ${content.size} / 实际 ${buffer.length}`)
++      } else ok('内容包 size', '一致')
++      const actualSha = sha256(buffer)
++      if (content.sha256 && content.sha256 !== actualSha) fail('内容包 sha256', '与清单不一致')
++      else ok('内容包 sha256', '一致')
++      const zipPath = join(tmpDir, 'content-pack.zip')
++      writeFileSync(zipPath, buffer)
++      const gate = checkContentPack({ zipPath })
++      if (!gate.ok) fail('内容包门禁', gate.errors.join('; '))
++      else ok('内容包门禁', `${gate.stats.entries} 条目 / ${formatSize(gate.stats.uncompressed)} 解压`)
++      if (!quiet && !gate.ok) console.log(formatReport(gate))
++    } catch (err) {
++      fail('内容包下载', (err && err.message) || String(err))
++    }
++  }
++
++  // APK
++  const apk = remoteData && remoteData.packages && remoteData.packages.apk
++  if (!apk || !apk.url) {
++    warn('APK', '清单没有 packages.apk.url，跳过')
++  } else {
++    const apkUrl = resolveUrl(apk.url)
++    try {
++      const head = await getHeaders(apkUrl)
++      const length = head.contentLength
++      if (Number.isFinite(length) && apk.size != null && Number(apk.size) !== length) {
++        fail('APK size', `清单 ${apk.size} / 实际 ${length}`)
++      } else ok('APK size', Number.isFinite(length) ? formatSize(length) : '未知')
++      if (hashApk) {
++        const buffer = await getBuffer(apkUrl)
++        if (apk.sha256 && sha256(buffer) !== apk.sha256) fail('APK sha256', '与清单不一致')
++        else ok('APK sha256', '一致')
++      }
++    } catch (err) {
++      fail('APK 检查', (err && err.message) || String(err))
++    }
++  }
++} finally {
++  rmSync(tmpDir, { recursive: true, force: true })
++}
++
++if (warnings.length && !quiet) {
++  console.log(`[verify] 警告 ${warnings.length} 项`)
++}
++if (errors.length) {
++  console.error(`[verify] 失败 ${errors.length} 项：`)
++  for (const error of errors) console.error(`  - ${error}`)
++  process.exit(1)
++}
++console.log('[verify] 线上验收通过')
+diff --git a/package.json b/package.json
+index 7c8d3be..d4dd2e5 100644
+--- a/package.json
++++ b/package.json
+@@ -5,6 +5,12 @@
+     "dev:h5": "node scripts/build-quiz-assets.mjs && DEV_PORT=5273 uni",
+     "check-quiz": "node scripts/check-quiz.mjs",
+     "check-version": "node scripts/check-version.mjs",
++    "check-pack": "node scripts/check-content-pack.mjs",
++    "audit:coverage": "node scripts/content-coverage.mjs",
++    "audit:corrections": "node scripts/audit-quiz-corrections.mjs",
++    "audit:sample": "node scripts/audit-quiz-sample.mjs",
++    "audit:content": "node scripts/content-coverage.mjs && node scripts/audit-quiz-corrections.mjs && node scripts/audit-quiz-sample.mjs",
++    "preflight": "node scripts/preflight-publish.mjs",
+     "build:h5": "node scripts/check-quiz.mjs && node scripts/build-quiz-assets.mjs && uni build && node scripts/attach-pwa.mjs",
+     "quiz:assets": "node scripts/build-quiz-assets.mjs",
+     "dev:mp-weixin": "uni -p mp-weixin",
+@@ -18,6 +24,7 @@
+     "deploy:serve": "node scripts/serve-site.cjs",
+     "serve:dev": "PORT=8830 SITE_ROOT=dist/build/h5 node scripts/serve-site.cjs",
+     "publish:content": "node scripts/publish-content.mjs",
++    "release:content": "node scripts/check-quiz.mjs && node scripts/publish-content.mjs",
+     "publish:prep": "node scripts/devline-guard.mjs publish:prep && npm run deploy:prepare && node scripts/preflight-publish.mjs",
+     "publish:verify": "node scripts/devline-guard.mjs publish:verify && node deploy-kit/verify-online.mjs",
+     "publish:park": "node scripts/devline-guard.mjs publish:park && node scripts/park-publish-dirs.mjs",
+diff --git a/reports/content/coverage.csv b/reports/content/coverage.csv
+new file mode 100644
+index 0000000..d6ae71c
+--- /dev/null
++++ b/reports/content/coverage.csv
+@@ -0,0 +1,26 @@
++subject,book,volume,lessons,questions,min_per_lesson,max_per_lesson,avg_per_lesson,points,cards,intros,intro_images,intro_voices,prereq_in,choice,judge,fill
++history,history-grade7-complete,grade7a,20,1028,49,55,51.4,435,20,20,0,0,3,742,240,46
++history,history-grade7-lower,grade7b,20,975,43,61,48.8,261,20,20,0,0,7,718,219,38
++history,history-grade8-upper,grade8a,20,1189,56,62,59.5,340,20,20,0,0,1,941,204,44
++history,history-grade8-lower,grade8b,20,1221,58,63,61.0,719,20,20,0,0,0,950,209,62
++history,world-history-grade9-upper,grade9a,21,788,36,39,37.5,216,21,21,0,0,5,663,111,14
++history,world-history-grade9-lower,grade9b,22,844,37,40,38.4,248,22,22,0,0,9,702,125,17
++morality,morality-grade7-upper,morality7a,13,439,33,34,33.8,75,13,13,0,0,0,385,54,0
++morality,morality-grade7-lower,morality7b,11,397,35,37,36.1,64,11,11,0,0,4,344,47,6
++morality,morality-grade8-upper,morality8a,12,437,35,37,36.4,103,12,12,0,0,1,381,50,6
++morality,morality-grade8-lower,morality8b,14,537,34,40,38.4,121,14,14,0,0,4,458,68,11
++morality,morality-grade9-upper,morality9a,8,292,35,37,36.5,209,8,8,0,0,4,254,35,3
++morality,morality-grade9-lower,morality9b,7,245,34,36,35.0,173,7,7,0,0,4,218,25,2
++geography,geography-grade7-upper,grade7a,17,614,34,37,36.1,117,17,17,0,0,2,513,76,25
++geography,geography-grade7-lower,grade7b,13,480,35,39,36.9,112,13,13,0,0,2,403,59,18
++geography,geography-grade8-upper,grade8a,15,493,31,34,32.9,117,15,15,0,0,11,428,55,10
++geography,geography-grade8-lower,grade8b,14,504,33,39,36.0,85,14,14,0,0,4,418,64,22
++biology,biology-grade7-upper,grade7a,5,182,35,37,36.4,55,5,5,0,0,0,153,21,8
++biology,biology-grade7-lower,grade7b,4,170,41,45,42.5,48,4,4,0,0,1,142,17,11
++biology,biology-grade8-lower,grade8b,4,163,39,42,40.8,54,4,4,0,0,0,135,19,9
++biology,biology-grade9-upper,grade9a,6,252,38,44,42.0,72,6,6,0,0,2,205,32,15
++biology,biology-grade9-lower,grade9b,14,541,37,40,38.6,136,14,14,0,0,7,428,76,37
++chemistry,chemistry-grade7-lower,grade7b,6,299,42,63,49.8,60,6,6,0,0,0,217,47,35
++chemistry,chemistry-grade8-upper,grade8a,4,123,30,31,30.8,31,4,4,0,0,1,77,24,22
++chemistry,chemistry-grade8-lower,grade8b,5,212,40,44,42.4,49,5,5,0,0,6,165,31,16
++chemistry,chemistry-grade9-upper,grade9a,4,179,44,47,44.8,46,4,4,0,0,7,148,20,11
+diff --git a/reports/content/coverage.md b/reports/content/coverage.md
+new file mode 100644
+index 0000000..83d4262
+--- /dev/null
++++ b/reports/content/coverage.md
+@@ -0,0 +1,116 @@
++# 内容覆盖清单
++
++> 由 `scripts/content-coverage.mjs` 从 `src/data`、`src/static` 生成；只读统计，不含运行时行为。
++
++## 总览
++
++| 指标 | 数值 |
++|---|---:|
++| 册数 | 25 |
++| 课数 | 299 |
++| 题量 | 12604 |
++| 知识卡 | 299 |
++| 剧情引子 | 299 |
++| 引子配图 | 0 |
++| 引子朗读 | 0 |
++| 先修边 | 85 |
++
++## 按学科
++
++| 学科 | 册 | 课 | 题 | 知识卡 | 引子 |
++|---|---:|---:|---:|---:|---:|
++| 历史 | 6 | 123 | 6045 | 123 | 123 |
++| 道法 | 6 | 65 | 2347 | 65 | 65 |
++| 地理 | 4 | 59 | 2091 | 59 | 59 |
++| 生物 | 5 | 33 | 1308 | 33 | 33 |
++| 化学 | 4 | 19 | 813 | 19 | 19 |
++
++## 按册
++
++| 册 | 学科 | 课 | 题 | 每课最少 | 每课平均 | 知识点 | 知识卡 | 引子 | 引子图 | 引子朗读 | 先修入度 |
++|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
++| history-grade7-complete | 历史 | 20 | 1028 | 49 | 51.4 | 435 | 20 | 20 | 0 | 0 | 3 |
++| history-grade7-lower | 历史 | 20 | 975 | 43 | 48.8 | 261 | 20 | 20 | 0 | 0 | 7 |
++| history-grade8-upper | 历史 | 20 | 1189 | 56 | 59.5 | 340 | 20 | 20 | 0 | 0 | 1 |
++| history-grade8-lower | 历史 | 20 | 1221 | 58 | 61.0 | 719 | 20 | 20 | 0 | 0 | 0 |
++| world-history-grade9-upper | 历史 | 21 | 788 | 36 | 37.5 | 216 | 21 | 21 | 0 | 0 | 5 |
++| world-history-grade9-lower | 历史 | 22 | 844 | 37 | 38.4 | 248 | 22 | 22 | 0 | 0 | 9 |
++| morality-grade7-upper | 道法 | 13 | 439 | 33 | 33.8 | 75 | 13 | 13 | 0 | 0 | 0 |
++| morality-grade7-lower | 道法 | 11 | 397 | 35 | 36.1 | 64 | 11 | 11 | 0 | 0 | 4 |
++| morality-grade8-upper | 道法 | 12 | 437 | 35 | 36.4 | 103 | 12 | 12 | 0 | 0 | 1 |
++| morality-grade8-lower | 道法 | 14 | 537 | 34 | 38.4 | 121 | 14 | 14 | 0 | 0 | 4 |
++| morality-grade9-upper | 道法 | 8 | 292 | 35 | 36.5 | 209 | 8 | 8 | 0 | 0 | 4 |
++| morality-grade9-lower | 道法 | 7 | 245 | 34 | 35.0 | 173 | 7 | 7 | 0 | 0 | 4 |
++| geography-grade7-upper | 地理 | 17 | 614 | 34 | 36.1 | 117 | 17 | 17 | 0 | 0 | 2 |
++| geography-grade7-lower | 地理 | 13 | 480 | 35 | 36.9 | 112 | 13 | 13 | 0 | 0 | 2 |
++| geography-grade8-upper | 地理 | 15 | 493 | 31 | 32.9 | 117 | 15 | 15 | 0 | 0 | 11 |
++| geography-grade8-lower | 地理 | 14 | 504 | 33 | 36.0 | 85 | 14 | 14 | 0 | 0 | 4 |
++| biology-grade7-upper | 生物 | 5 | 182 | 35 | 36.4 | 55 | 5 | 5 | 0 | 0 | 0 |
++| biology-grade7-lower | 生物 | 4 | 170 | 41 | 42.5 | 48 | 4 | 4 | 0 | 0 | 1 |
++| biology-grade8-lower | 生物 | 4 | 163 | 39 | 40.8 | 54 | 4 | 4 | 0 | 0 | 0 |
++| biology-grade9-upper | 生物 | 6 | 252 | 38 | 42.0 | 72 | 6 | 6 | 0 | 0 | 2 |
++| biology-grade9-lower | 生物 | 14 | 541 | 37 | 38.6 | 136 | 14 | 14 | 0 | 0 | 7 |
++| chemistry-grade7-lower | 化学 | 6 | 299 | 42 | 49.8 | 60 | 6 | 6 | 0 | 0 | 0 |
++| chemistry-grade8-upper | 化学 | 4 | 123 | 30 | 30.8 | 31 | 4 | 4 | 0 | 0 | 1 |
++| chemistry-grade8-lower | 化学 | 5 | 212 | 40 | 42.4 | 49 | 5 | 5 | 0 | 0 | 6 |
++| chemistry-grade9-upper | 化学 | 4 | 179 | 44 | 44.8 | 46 | 4 | 4 | 0 | 0 | 7 |
++
++## 需要关注
++
++- history-grade7-complete：引子无配图
++- history-grade7-complete：引子无朗读
++- history-grade7-lower：引子无配图
++- history-grade7-lower：引子无朗读
++- history-grade8-upper：引子无配图
++- history-grade8-upper：引子无朗读
++- history-grade8-lower：引子无配图
++- history-grade8-lower：引子无朗读
++- world-history-grade9-upper：引子无配图
++- world-history-grade9-upper：引子无朗读
++- world-history-grade9-lower：引子无配图
++- world-history-grade9-lower：引子无朗读
++- morality-grade7-upper：引子无配图
++- morality-grade7-upper：引子无朗读
++- morality-grade7-lower：引子无配图
++- morality-grade7-lower：引子无朗读
++- morality-grade8-upper：引子无配图
++- morality-grade8-upper：引子无朗读
++- morality-grade8-lower：引子无配图
++- morality-grade8-lower：引子无朗读
++- morality-grade9-upper：引子无配图
++- morality-grade9-upper：引子无朗读
++- morality-grade9-lower：引子无配图
++- morality-grade9-lower：引子无朗读
++- geography-grade7-upper：引子无配图
++- geography-grade7-upper：引子无朗读
++- geography-grade7-lower：引子无配图
++- geography-grade7-lower：引子无朗读
++- geography-grade8-upper：引子无配图
++- geography-grade8-upper：引子无朗读
++- geography-grade8-lower：引子无配图
++- geography-grade8-lower：引子无朗读
++- biology-grade7-upper：引子无配图
++- biology-grade7-upper：引子无朗读
++- biology-grade7-lower：引子无配图
++- biology-grade7-lower：引子无朗读
++- biology-grade8-lower：引子无配图
++- biology-grade8-lower：引子无朗读
++- biology-grade9-upper：引子无配图
++- biology-grade9-upper：引子无朗读
++- biology-grade9-lower：引子无配图
++- biology-grade9-lower：引子无朗读
++- chemistry-grade7-lower：引子无配图
++- chemistry-grade7-lower：引子无朗读
++- chemistry-grade8-upper：引子无配图
++- chemistry-grade8-upper：引子无朗读
++- chemistry-grade8-lower：引子无配图
++- chemistry-grade8-lower：引子无朗读
++- chemistry-grade9-upper：引子无配图
++- chemistry-grade9-upper：引子无朗读
++
++## 口径
++
++- 题量、课数、知识点、题型、难度：来自 `src/data/*.json`（以 `quiz-book-map.json` 登记的 25 册为准）。
++- 知识卡：来自 `src/static/cards/*.json`；按学科 + 册映射（七上/七下对应 upper/lower）。
++- 引子：来自 `src/static/story-intros/*.json`；按册文件统计条目数，配图/朗读按字段是否存在统计。
++- 先修入度：来自 `src/static/config/prereq.json` 的 `edges[].to`，按学科+册计数。
+diff --git a/reports/content/quiz-sample-20261215.csv b/reports/content/quiz-sample-20261215.csv
+new file mode 100644
+index 0000000..39388ed
+--- /dev/null
++++ b/reports/content/quiz-sample-20261215.csv
+@@ -0,0 +1,201 @@
++id,subject,book,volume,lesson,type,difficulty,content,options,verdict,suggested_answer,note
++bio-7b-6-004,biology,biology-grade7-lower,grade7b,6,choice,2,人体的血液属于,上皮组织 | 结缔组织 | 肌肉组织 | 神经组织,,,
++bio-7b-7-020,biology,biology-grade7-lower,grade7b,7,choice,2,胚胎发育初期，胚胎所需的营养物质主要来自,卵细胞中的卵黄 | 母体的乳汁 | 胎盘的直接供应 | 空气中的氧,,,
++bio-7b-sup-23015,biology,biology-grade7-lower,grade7b,9,choice,4,统计显示，用显微镜观察并经染色后，细菌细胞内看不到成形的细胞核，而酵母菌细胞内能清楚地看到细胞核；两者都具有细胞壁、细胞膜和细胞质。据此比较，最合理的结论是,细菌没有成形的细胞核，酵母菌有细胞核 | 细菌和酵母菌的细胞内都没有细胞壁 | 酵母菌是原核生物，细菌是真核生物 | 酵母菌细胞内有叶绿体，能制造有机物,,,
++bio-7a-4-007,biology,biology-grade7-upper,grade7a,4,choice,1,生物分类等级由大到小的正确顺序是,种、属、科、目、纲、门、界 | 界、门、纲、目、科、属、种 | 界、门、目、纲、科、属、种 | 界、纲、门、科、目、属、种,,,
++bio-7a-4-011,biology,biology-grade7-upper,grade7a,4,choice,2,了解一种生物的分类地位，可以帮助我们,确定这种生物的具体年龄 | 知道这种生物生活的确切地点 | 预测这种生物每天需要的食物量 | 推断它的亲缘关系和进化上的联系,,,
++bio-7a-5-028,biology,biology-grade7-upper,grade7a,5,choice,2,造成生物多样性面临威胁的主要原因是,栖息地破坏和环境污染 | 建立自然保护区 | 人工繁育珍稀动物 | 制定保护法律,,,
++bio-8b-10-009,biology,biology-grade8-lower,grade8b,10,choice,1,成年人全身的骨共有,500块 | 105块 | 306块 | 206块,,,
++bio-8b-11-016,biology,biology-grade8-lower,grade8b,11,choice,2,龋齿形成的主要原因是,牙齿受到外力撞击 | 缺乏维生素C | 刷牙次数过多 | 口腔微生物分解糖类产酸，腐蚀牙釉质,,,
++bio-8b-13-901,biology,biology-grade8-lower,grade8b,13,choice,3,某患者尿液中出现大量泡沫，检查显示尿蛋白偏高，医生应该重点检查,膀胱的储尿功能 | 肾小球的滤过作用 | 尿道的排尿通道 | 输尿管的蠕动,,,
++bio-9b-20-006,biology,biology-grade9-lower,grade9b,20,choice,1,化学进化假说认为，原始生命是,由外星微生物迁移来的 | 由神创造出来的 | 由非生命物质经漫长化学演化形成的 | 由现代生物退化来的,,,
++bio-9b-23-023,biology,biology-grade9-lower,grade9b,23,choice,2,海洋中不同深度分布着不同的藻类，主要受什么因素影响,洋流方向 | 光照强度 | 天敌数量 | 海水盐度,,,
++bio-9b-29-005,biology,biology-grade9-lower,grade9b,29,choice,4,在青霉素作用实验中，纸片周围清晰区越大，说明,该处青霉素浓度越高，抑菌作用越强 | 纸片本身能杀死细菌 | 该处细菌的耐药性较强 | 该处细菌繁殖越快,,,
++bio-9b-31-005,biology,biology-grade9-lower,grade9b,31,choice,1,下列属于致癌因素的是,充足睡眠带来的休息 | 霉变食物中的黄曲霉毒素 | 适量运动产生的热量 | 新鲜蔬菜中的维生素,,,
++bio-9b-31-015,biology,biology-grade9-lower,grade9b,31,judge,2,多吃新鲜蔬菜水果、少吃腌制和烧烤食物，有助于降低患癌风险。,,,,
++bio-9b-31-021,biology,biology-grade9-lower,grade9b,31,choice,2,下列因素中，属于化学致癌因素的是,某些病毒 | 黄曲霉素 | 电离辐射 | 紫外线,,,
++bio-9b-31-902,biology,biology-grade9-lower,grade9b,31,fill,3,糖尿病患者控制血糖，除按时用药外，饮食上应该减少____的摄入。,,,,
++bio-9b-33-025,biology,biology-grade9-lower,grade9b,33,choice,1,远离毒品最有效的做法是,与吸毒者密切交往 | 出于好奇尝试一次 | 提高警惕，坚决拒绝尝试 | 认为偶尔使用不会成瘾,,,
++bio-9a-16-023,biology,biology-grade9-upper,grade9a,16,choice,2,植物根系向水分充足处生长，属于,向水性 | 向光性 | 感性运动 | 反射,,,
++bio-9a-16-025,biology,biology-grade9-upper,grade9a,16,choice,2,植物横放后根向地生长，这对植物的意义是,有利于根系吸收水分和无机盐 | 使叶片接受更多光照 | 促进茎的加粗 | 促进花的开放,,,
++bio-9a-17-015,biology,biology-grade9-upper,grade9a,17,judge,2,原始大气中含有大量氧气，原始生命一出现就能进行有氧呼吸。,,,,
++bio-9a-sup-41001,biology,biology-grade9-upper,grade9a,14,choice,3,神经元的结构特点与其传导兴奋的功能相适应，主要表现在,没有细胞核，代谢旺盛 | 有细胞体和许多突起，突起便于接受和传导兴奋 | 细胞体很大，能储存大量营养 | 突起很短，减少能量消耗,,,
++chem-7b-1-005,chemistry,chemistry-grade7-lower,grade7b,1,choice,3,用注射器分别压缩空气和水，空气容易被压缩而水很难被压缩，这说明,气体分子间的空隙比液体大 | 气体分子的体积比液体小 | 气体分子间没有引力 | 液体分子不在运动,,,
++chem-7b-1-015,chemistry,chemistry-grade7-lower,grade7b,1,judge,2,分子之间存在引力和斥力，当分子间距离增大时，引力起主要作用。,,,,
++chem-7b-5-024,chemistry,chemistry-grade7-lower,grade7b,5,choice,2,已知镁为+2价、氯为-1价，氯化镁的化学式是,Mg2Cl2 | Mg2Cl | MgCl | MgCl2,,,
++chem-7b-6-901,chemistry,chemistry-grade7-lower,grade7b,6,choice,3,海边盐场要把海水中的食盐提取出来，若当地日照充足、风力较大，适合采用的做法是,向海水中加更多食盐 | 把海水加热到沸腾后冷却 | 用滤纸直接过滤海水 | 把海水引入盐田，靠日晒风吹蒸发水分,,,
++chem-7b-sup-31004,chemistry,chemistry-grade7-lower,grade7b,3,choice,4,据测定，某原子的核电荷数为17，核外电子分三层排布，最外层有7个电子。据此可知该原子在化学反应中容易,得到7个电子 | 失去1个电子 | 得到1个电子 | 失去7个电子,,,
++chem-8b-12-027,chemistry,chemistry-grade8-lower,grade8b,12,choice,1,生石灰的化学式是,CO2 | CaCO3 | Ca(OH)2 | CaO,,,
++chem-8b-8-014,chemistry,chemistry-grade8-lower,grade8b,8,choice,2,下列反应中，属于化合反应的是,过氧化氢分解生成水和氧气 | 高锰酸钾受热后分解 | 硫在氧气中燃烧生成二氧化硫 | 水通电分解生成氢气和氧气,,,
++chem-8b-sup-29006,chemistry,chemistry-grade8-lower,grade8b,8,judge,4,实验数据显示，硫在氧气中燃烧发出蓝紫色火焰并生成有刺激性气味的气体，说明硫燃烧属于分解反应。,,,,
++chem-8b-sup-29023,chemistry,chemistry-grade8-lower,grade8b,11,choice,4,据监测统计，北方某城市采暖期的细颗粒物浓度平均为夏季的两倍多，同期燃煤量也大幅增加。据此分析，这一现象反映的主要原因是,夏季气温高，细颗粒物在高温下被分解 | 采暖期燃煤量增加，排放的烟尘使细颗粒物浓度升高 | 采暖期空气对流更强，把污染物带到近地面 | 细颗粒物浓度与燃煤量无关，只由风速决定,,,
++chem-8a-sup-28004,chemistry,chemistry-grade8-upper,grade8a,20,choice,4,实验数据显示，某同学配制100克溶质质量分数为10%的氯化钠溶液，称取氯化钠和量取水读数都正确，但把量好的水倒入烧杯时洒出少量。据此推断，所配溶液的溶质质量分数,无法判断 | 偏小 | 不变 | 偏大,,,
++chem-8a-sup-33027,chemistry,chemistry-grade8-upper,grade8a,18,judge,2,对大多数固体物质来说，升温后其饱和溶液并未变成不饱和溶液，反而会析出晶体。,,,,
++chem-9a-13-006,chemistry,chemistry-grade9-upper,grade9a,13,choice,2,用紫甘蓝汁液检验白醋和肥皂水的酸碱性，主要依据是,汁液在酸性和碱性溶液中显示不同颜色 | 汁液能中和酸和碱 | 汁液能使溶液产生沉淀 | 汁液能改变溶液的pH,,,
++chem-9a-16-005,chemistry,chemistry-grade9-upper,grade9a,16,choice,1,碳酸钠的俗称是,纯碱 | 烧碱 | 小苏打 | 熟石灰,,,
++chem-9a-sup-41512,chemistry,chemistry-grade9-upper,grade9a,16,choice,3,碳酸钠与稀盐酸反应产生气泡，这一现象说明,碳酸钠与盐酸反应生成氧气 | 碳酸盐能与酸反应生成二氧化碳 | 碳酸钠能使盐酸变浑浊 | 碳酸钠与盐酸不发生反应,,,
++geo-7b-19-19,geography,geography-grade7-lower,grade7b,19,choice,3,印度小麦主要分布在降水较少的西北部，主要原因是,小麦较耐旱 | 西北部土壤贫瘠 | 西北部热量不足 | 小麦喜高温多雨,,,
++geo-7b-20-27,geography,geography-grade7-lower,grade7b,20,choice,2,俄罗斯亚洲部分自西向东的河流依次是,勒拿河、叶尼塞河、鄂毕河 | 叶尼塞河、鄂毕河、勒拿河 | 鄂毕河、勒拿河、叶尼塞河 | 鄂毕河、叶尼塞河、勒拿河,,,
++geo-7b-24-22,geography,geography-grade7-lower,grade7b,24,judge,1,美国本土位于北美洲。,,,,
++geo-7b-25-10,geography,geography-grade7-lower,grade7b,25,choice,1,巴西的首都是,巴西利亚 | 圣保罗 | 萨尔瓦多 | 里约热内卢,,,
++geo-7b-26-06,geography,geography-grade7-lower,grade7b,26,choice,1,七大洲中，跨经度最广的是,南美洲 | 亚洲 | 南极洲 | 非洲,,,
++geo-7b-28-01,geography,geography-grade7-lower,grade7b,28,choice,2,图1为日本位置与领土组成示意。日本面积最大的岛屿是,四国 | 北海道 | 本州 | 九州,,,
++geo-7b-30-19,geography,geography-grade7-lower,grade7b,30,choice,2,南极上空臭氧空洞的形成主要与人类排放的什么物质有关,二氧化硫 | 氮气 | 氟氯烃类物质 | 二氧化碳,,,
++geo-7b-sup-14034,geography,geography-grade7-lower,grade7b,29,choice,4,据统计，澳大利亚中部平原地下水丰富但含盐量较高，当地多把井水用于牲畜饮用。据此评价大自流盆地对农业的主要作用是,为水稻种植提供充足的灌溉水源 | 为畜牧业提供水源，但不宜发展灌溉种植 | 使中部平原成为小麦的主要集中产区 | 彻底解决西部高原地区的缺水问题,,,
++geo-7a-10-q04,geography,geography-grade7-upper,grade7a,10,choice,1,风向是指,海浪推进的方向 | 风吹来的方向 | 风吹去的方向 | 云移动的方向,,,
++geo-7a-11-26,geography,geography-grade7-upper,grade7a,11,choice,1,北半球陆地上，一年中气温最低的月份通常是,10月 | 1月 | 7月 | 4月,,,
++geo-7a-2-26,geography,geography-grade7-upper,grade7a,2,choice,1,在地球仪上，东经的代号是,E | W | N | S,,,
++geo-7a-4-q01,geography,geography-grade7-upper,grade7a,4,choice,1,地图的基本要素是,比例尺、方向、图例 | 经线、纬线、赤道 | 山地、平原、高原 | 气温、降水、风向,,,
++geo-7a-8-q14,geography,geography-grade7-upper,grade7a,8,judge,1,同学说：平原海拔一般不超过200米，地面起伏小。这个说法是否正确？,,,,
++geo-7a-9-28,geography,geography-grade7-upper,grade7a,9,choice,2,我国台湾岛多火山和地震，主要原因是它位于,板块内部稳定区 | 亚欧板块与太平洋板块交界附近 | 印度洋板块内部 | 非洲板块与美洲板块交界,,,
++geo-7a-9-q08,geography,geography-grade7-upper,grade7a,9,choice,1,下列海陆变化主要由人类活动直接造成的是,红海面积不断扩大 | 珠穆朗玛峰顶发现海洋生物化石 | 喜马拉雅山脉不断升高 | 荷兰围海造陆扩大国土面积,,,
++geo-7a-sup-13010,geography,geography-grade7-upper,grade7a,3,choice,4,观测数据表明，北京比同纬度的乌鲁木齐更早迎来日出。据此可知，造成两地时间差异的根本原因是,地球公转使昼夜长短变化 | 地球自西向东自转，东边地点先看到日出 | 两地纬度不同，昼长不同 | 地球是不透明的球体,,,
++geo-7a-sup-13037,geography,geography-grade7-upper,grade7a,10,choice,4,据记载，某地近30年每年7月平均降水量都在150毫米以上，而今年7月某日突降暴雨。据此可知，前者与后者分别描述的是,气候与气候 | 天气与气候 | 气候与天气 | 天气与天气,,,
++geo-8b-65-10,geography,geography-grade8-lower,grade8b,65,choice,2,北京城市发展中出现的突出问题不包括,人口密度大 | 草原退化严重 | 住房紧张 | 交通拥堵,,,
++geo-8b-67-10,geography,geography-grade8-lower,grade8b,67,choice,2,长江三角洲地区经济发展的有利条件不包括,矿产资源十分丰富 | 水陆交通便利 | 科技人才集中 | 地理位置优越,,,
++geo-8b-67-15,geography,geography-grade8-lower,grade8b,67,choice,2,长江三角洲地区发展面临的主要环境问题是,水污染和大气污染 | 冰川退缩 | 沙尘暴频发 | 土地荒漠化,,,
++geo-8b-67-22,geography,geography-grade8-lower,grade8b,67,choice,1,长江三角洲位于,珠江入海口附近 | 黄河下游地区 | 渤海沿岸地区 | 长江入海口附近,,,
++geo-8b-68-07,geography,geography-grade8-lower,grade8b,68,choice,1,香港经济的主要支柱产业是,水稻种植业 | 金融、贸易和物流 | 石油开采业 | 钢铁和煤炭工业,,,
++geo-8b-68-19,geography,geography-grade8-lower,grade8b,68,judge,1,香港回归祖国的时间是1997年7月1日。,,,,
++geo-8b-69-14,geography,geography-grade8-lower,grade8b,69,choice,2,与台湾岛隔海相望的省级行政区域是,广东省 | 福建省 | 海南省 | 浙江省,,,
++geo-8b-sup-16048,geography,geography-grade8-lower,grade8b,74,choice,4,统计数据显示，我国制造业增加值约占全球的三成，连续多年居世界首位，但高端芯片和工业软件仍大量依赖进口。据此评价，我国工业发展的现状是,以农产品出口为主，工业比重很低 | 规模较小，但技术水平已全面领先 | 已经完全实现高端环节的自主可控 | 规模居世界前列，但部分关键技术受制于人,,,
++geo-8a-41-13,geography,geography-grade8-upper,grade8a,41,choice,2,我国共有34个省级行政区，其中数量最少的一类是,省 | 特别行政区 | 自治区 | 直辖市,,,
++geo-8a-43-13,geography,geography-grade8-upper,grade8a,43,choice,1,云南、四川等地彝族群众在农历六月点燃火把、载歌载舞的节日是,傣族泼水节 | 彝族火把节 | 蒙古族那达慕大会 | 壮族三月三歌节,,,
++geo-8a-46-28,geography,geography-grade8-upper,grade8a,46,choice,1,我国五大淡水湖中，位于湖南省的是,巢湖 | 洞庭湖 | 鄱阳湖 | 太湖,,,
++geo-8a-48-26,geography,geography-grade8-upper,grade8a,48,choice,2,我国用水量最大的部门是,生态补水 | 农业 | 工业 | 生活用水,,,
++geo-8a-51-18,geography,geography-grade8-upper,grade8a,51,choice,3,在山区发展农业，可能引发的生态问题是,草场扩大，土地荒漠化减轻 | 湿地增加，生物多样性上升 | 植被破坏，水土流失加剧 | 水位下降，洪涝灾害减少,,,
++geo-8a-52-09,geography,geography-grade8-upper,grade8a,52,choice,1,我国南方重要的高新技术产业城市是,深圳 | 鞍山 | 大同 | 克拉玛依,,,
++geo-8a-53-21,geography,geography-grade8-upper,grade8a,53,judge,1,在各种运输方式中，速度最快、运价最高的是铁路运输。,,,,
++geo-8a-55-09,geography,geography-grade8-upper,grade8a,55,choice,2,在超市购物时，最环保的做法是,自带布袋重复使用 | 每次多要塑料袋 | 选择多层包装商品 | 使用一次性纸杯盛装,,,
++ls-7a-11-001,history,history-grade7-complete,grade7a,11,choice,1,西汉初年，社会经济凋敝，其主要原因是,自然灾害连续发生 | 诸侯国割据混战 | 秦末战乱长期破坏 | 匈奴大举南下,,,
++ls-7a-12-012,history,history-grade7-complete,grade7a,12,choice,3,汉武帝把铸币权收归中央、统一铸造五铢钱，其重要作用是,削弱中央对地方的控制 | 控制经济命脉，增加中央财政收入 | 便利诸侯私自铸造货币 | 促进商业完全自由发展,,,
++ls-7a-12-909,history,history-grade7-complete,grade7a,12,judge,3,汉武帝颁布推恩令，目的是消灭诸侯王。,,,,
++ls-7a-16-q008-c,history,history-grade7-complete,grade7a,16,choice,2,赤壁之战的典故有（  ）等。,建业 | 曹丕 | 伏击 | 草船借箭,,,
++ls-7a-17-905,history,history-grade7-complete,grade7a,17,choice,3,西晋灭亡后江南得到开发，其重要条件是,海外贸易高度发达 | 北方人口大量南迁 | 南方政权统一全国 | 南方没有发生战乱,,,
++ls-7a-18-tl01,history,history-grade7-complete,grade7a,18,choice,2,图1中①所示东晋建立时，北方正处于,十六国分裂割据 | 统一安定局面 | 南北朝对峙 | 唐朝鼎盛时期,,,
++ls-7a-20-905,history,history-grade7-complete,grade7a,20,choice,3,魏晋南北朝时期书法艺术成就突出，从社会背景看主要因为,国家长期统一安定 | 科举考试重视书法 | 士人重视个性表达 | 造纸术尚未普及,,,
++ls-7a-20-q003,history,history-grade7-complete,grade7a,20,choice,1,被称为书圣的是？,颜真卿 | 锺繇 | 王羲之 | 柳公权,,,
++ls-7a-9-902,history,history-grade7-complete,grade7a,9,fill,3,秦朝要使全国车辆都能在同一条道路上顺利通行，应当统一____的宽度。,,,,
++ls-7a-sup-0028,history,history-grade7-complete,grade7a,3,choice,2,通过推举贤德之人担任部落联盟首领的制度叫什么？,禅让制 | 世袭制 | 分封制 | 郡县制,,,
++ls-7a-sup-1192,history,history-grade7-complete,grade7a,8,judge,2,司母戊鼎是迄今世界上出土的最重的青铜器。,,,,
++ls-7a-sup-1342,history,history-grade7-complete,grade7a,15,choice,1,华佗创编了什么医学体操？,太极拳 | 八段锦 | 易筋经 | 五禽戏,,,
++ls-7a-sup-2007,history,history-grade7-complete,grade7a,7,choice,4,战国时期，儒家主张德治仁政，法家主张以法治国，道家主张无为而治。三家主张不同，共同背景是,秦朝统一后需要巩固政权 | 社会大变革，诸侯需要治国方案 | 佛教传入冲击传统思想 | 各家主张已经完全一致,,,
++ls-7a-sup-2037,history,history-grade7-complete,grade7a,17,judge,4,西晋时期北方少数民族内迁，是因为中原政权强制迁移，内迁各族与汉族相处融洽，从未发生冲突。,,,,
++ls-7a-sup-2071,history,history-grade7-complete,grade7a,2,judge,4,半坡人居住半地穴式房屋，主要是因为当地气候潮湿多雨。,,,,
++ls-7a-sup-2081,history,history-grade7-complete,grade7a,4,choice,3,如果西周诸侯不服从周王调遣，按照分封制，周王最可能采取的措施是,放弃共主地位 | 让诸侯改为世袭 | 继续增封土地 | 收回封地或出兵征讨,,,
++ls-7b-24-2-c008,history,history-grade7-lower,grade7b,24,choice,2,五代十国时期，为北宋统一奠定基础的是哪个政权的改革？,后周 | 后梁 | 后唐 | 后晋,,,
++ls-7b-30-1-c009,history,history-grade7-lower,grade7b,30,choice,1,元朝时，山东、山西、河北地区由哪个机构直接管辖？,中书省 | 行省 | 枢密院 | 宣政院,,,
++ls-7b-30-904,history,history-grade7-lower,grade7b,30,choice,2,元朝设置宣政院管理西藏，其历史意义是,元朝放弃对藏管理 | 西藏由地方自主管理 | 西藏正式纳入中央管辖 | 西藏成为完全独立政权,,,
++ls-7b-32-2-j001,history,history-grade7-lower,grade7b,32,judge,2,活字印刷术的发明大大提高了印刷效率，促进了文化的传播。,,,,
++ls-7b-33-3-c002,history,history-grade7-lower,grade7b,33,choice,3,中国三大发明传入欧洲后，对欧洲产生的深远影响不包括,火药推动了欧洲军事变革 | 指南针促进了新航路的开辟 | 使欧洲直接进入了工业革命时期 | 印刷术促进了文艺复兴的传播,,,
++ls-7b-34-1-j001,history,history-grade7-lower,grade7b,34,judge,1,明朝是朱元璋于1368年在应天府建立的。,,,,
++ls-7b-34-2-c007,history,history-grade7-lower,grade7b,34,choice,2,明朝与蒙古达成隆庆和议是在（）,1449年 | 1571年 | 1521年 | 1644年,,,
++ls-7b-35-2-c008,history,history-grade7-lower,grade7b,35,choice,2,下列关于郑和下西洋的叙述，正确的是（）,郑和下西洋是为了进行海外殖民扩张 | 郑和下西洋增进了中国与亚非各国的友好往来 | 郑和下西洋促进了明朝经济的持续发展 | 郑和下西洋到达了欧洲,,,
++ls-7b-35-901,history,history-grade7-lower,grade7b,35,choice,3,明成祖要宣扬国威并加强与海外诸国的往来，应当采取什么做法？,派庞大的船队远航并赏赐各国 | 严禁沿海商人出海贸易 | 只在边境设置榷场通商 | 允许民间自组船队远洋,,,
++ls-7b-36-2-c007,history,history-grade7-lower,grade7b,36,choice,2,明朝灭亡的根本原因在于,明朝中后期的政治腐败与社会矛盾激化 | 清军的强大攻势 | 李自成起义的打击 | 张居正改革失败,,,
++ls-7b-38-1-c009,history,history-grade7-lower,grade7b,38,choice,1,白莲教起义被公认为,清朝建立的开端 | 清朝走向衰落的转折点 | 太平天国运动的前奏 | 明朝灭亡的标志,,,
++ls-7b-38-1-c010,history,history-grade7-lower,grade7b,38,choice,1,清朝文化专制的表现之一是,提倡尊孔读经 | 废除科举制 | 大力发展科学技术 | 鼓励言论自由,,,
++ls-7b-39-906,history,history-grade7-lower,grade7b,39,choice,4,清朝前期经济总量可观，却未能走向近代化，关键在于,人口数量其实十分稀少 | 自然资源十分匮乏 | 对外贸易完全停滞 | 制度与技术双重落后,,,
++ls-7b-sup-40138,history,history-grade7-lower,grade7b,36,judge,3,李自成起义提出“均田免赋”，得到农民拥护。,,,,
++ls-7b-sup-7084,history,history-grade7-lower,grade7b,34,fill,2,明太祖废除丞相、权分六部，其根本目的是防止____威胁皇权。,,,,
++ls-8b-62-1-q010,history,history-grade8-lower,grade8b,62,choice,1,中国人民志愿军跨过鸭绿江入朝作战的时间是？,1950年6月 | 1950年10月 | 1951年1月 | 1952年3月,,,
++ls-8b-63-1-q022,history,history-grade8-lower,grade8b,63,choice,2,土地改革摧毁的封建土地制度在中国存在了多少年？,一千多年 | 三千多年 | 两千多年 | 五百多年,,,
++ls-8b-64-1-q005,history,history-grade8-lower,grade8b,64,choice,2,一五计划期间建成的连接长江南北的交通大动脉是？,南京长江大桥 | 武汉长江大桥 | 重庆长江大桥 | 九江长江大桥,,,
++ls-8b-66-1-q017,history,history-grade8-lower,grade8b,66,choice,2,中共八大指出党和人民的主要任务是？,集中力量发展社会生产力 | 开展'大跃进'运动 | 进行'文化大革命' | 继续进行阶级斗争,,,
++ls-8b-66-1-q030,history,history-grade8-lower,grade8b,66,choice,4,分析材料：'宁可少活二十年，拼命也要拿下大油田。'这句话体现了什么精神？,享乐主义精神 | 个人主义精神 | 艰苦奋斗、无私奉献精神 | 保守主义精神,,,
++ls-8b-67-tl03,history,history-grade8-lower,grade8b,67,choice,2,图1中③所示三中全会与②相比，说明,仍以阶级斗争为纲 | 仅停留在理论讨论 | 完成三大改造 | 实现历史性转折,,,
++ls-8b-68-1-j004,history,history-grade8-lower,grade8b,68,judge,2,家庭联产承包责任制使农民获得了土地所有权。,,,,
++ls-8b-68-1-q005,history,history-grade8-lower,grade8b,68,choice,2,中共十四大明确提出我国经济体制改革的目标是？,建立社会主义市场经济体制 | 完善人民公社制度 | 发展个体经济 | 建立社会主义计划经济体制,,,
++ls-8b-73-1-q014,history,history-grade8-lower,grade8b,73,choice,1,'一国两制'中的'一国'是指？,一个中国，即中华人民共和国 | 两个中国，各自独立 | 一个中国，即中华民国 | 一中一台，互不隶属,,,
++ls-8b-73-1-q028,history,history-grade8-lower,grade8b,73,choice,1,澳门回归后，其区旗上的图案是？,莲花 | 梅花 | 紫荆花 | 牡丹花,,,
++ls-8b-76-1-q029,history,history-grade8-lower,grade8b,76,choice,3,新时代中国特色大国外交的局限性不包括？,面临复杂国际环境挑战 | 部分国家对中国崛起存在误解 | 中国已主导国际事务 | 地区热点问题影响外交环境,,,
++ls-8b-77-1-q024,history,history-grade8-lower,grade8b,77,choice,3,袁隆平与屠呦呦科技成就的相同点是？,都获得了诺贝尔奖 | 都属于航天领域 | 都解决了人类重大健康问题 | 都获得国家最高科学技术奖,,,
++ls-8b-77-910,history,history-grade8-lower,grade8b,77,judge,2,1970年我国成功发射第一颗人造地球卫星东方红一号，成为世界上第五个能独立发射人造卫星的国家。,,,,
++ls-8b-78-1-q025,history,history-grade8-lower,grade8b,78,choice,1,'双百'方针对新中国文化事业的积极影响是？,促进了文学艺术的繁荣发展 | 导致文化混乱 | 压制了创作自由 | 阻碍了科技进步,,,
++ls-8b-79-1-q022,history,history-grade8-lower,grade8b,79,choice,2,我国住房制度改革的目的是什么？,提高商品房销售价格 | 改善居住条件，促进房地产健康发展 | 恢复计划经济福利分房制度 | 严格限制人口跨地区流动,,,
++ls-8b-79-1-q031,history,history-grade8-lower,grade8b,79,choice,3,下列社会生活变化按时间先后顺序排列，正确的是？,总体小康—票证时代—全面建成小康社会 | 票证时代—全面建成小康社会—总体小康 | 票证时代—总体小康—全面建成小康社会 | 全面建成小康社会—票证时代—总体小康,,,
++ls-8b-sup-9005,history,history-grade8-lower,grade8b,61,choice,4,据史料记载，政协一届全体会议通过了国旗、国歌、首都、纪年等决议，还选举产生了中央人民政府委员会。据此说明这次会议的职权是,代行全国人大职权 | 仅负责确定国旗国歌 | 只是统一战线组织 | 行使最高审判权力,,,
++ls-8b-sup-9078,history,history-grade8-lower,grade8b,68,fill,3,农村改革在坚持土地集体所有的前提下，把土地的____交给农户，这一做法体现出所有权与实际支配权的分离。,,,,
++ls-8b-sup-9118,history,history-grade8-lower,grade8b,73,judge,4,材料显示，港澳回归后原有社会制度不变、居民生活如常。这说明一国两制方针具有现实可行性。,,,,
++ls-8a-43-906,history,history-grade8-upper,grade8a,43,choice,4,1856年天京事变后，太平天国由盛转衰，这一事件说明,农民阶级局限难以克服 | 必然源于军事失误 | 列强干涉扭转战争局势 | 清政府实力迅速增强,,,
++ls-8a-44-1-q019,history,history-grade8-upper,grade8a,44,choice,2,洋务运动的根本目的是什么？,维护清朝封建统治 | 学习西方政治制度 | 推翻帝国主义 | 发展资本主义,,,
++ls-8a-44-1-q030,history,history-grade8-upper,grade8a,44,choice,2,洋务运动时期，'中体西用'的含义是？,中学为用，西学为体 | 只学中学课程 | 中学为体，西学为用 | 只学西学技术,,,
++ls-8a-44-909,history,history-grade8-upper,grade8a,44,judge,2,洋务运动失败的标志是北洋舰队在甲午中日战争中全军覆没。,,,,
++ls-8a-45-1-q002,history,history-grade8-upper,grade8a,45,choice,1,甲午中日战争后签订的不平等条约是什么？,《南京条约》 | 《辛丑条约》 | 《马关条约》 | 《北京条约》,,,
++ls-8a-49-1-q008,history,history-grade8-upper,grade8a,49,choice,3,下列关于辛亥革命历史意义的表述，不正确的是？,推翻了清朝的统治 | 结束了两千多年的封建君主专制制度 | 使民主共和观念深入人心 | 实现了中华民族的独立和解放,,,
++ls-8a-49-907,history,history-grade8-upper,grade8a,49,choice,4,比较辛亥革命与太平天国运动，两者的共同点是,都建立资产阶级政权 | 都提出反帝革命纲领 | 都得到列强大力支持 | 都未改变社会性质,,,
++ls-8a-49-tl02,history,history-grade8-upper,grade8a,49,choice,2,图1中②所示各省独立，对清朝统治的影响是,加强清朝中央集权 | 巩固满洲贵族地位 | 使清朝统治迅速瓦解 | 促成洋务运动兴起,,,
++ls-8a-50-903,history,history-grade8-upper,grade8a,50,judge,4,若革命党人在清帝退位后立即把政权让给袁世凯，就能保住共和制度不受破坏。,,,,
++ls-8a-52-1-q024,history,history-grade8-upper,grade8a,52,choice,2,新文化运动前期与后期的主要内容有何不同？,前期宣传马克思主义，后期宣传民主科学 | 前后期内容完全相同 | 前期宣传民主科学，后期宣传马克思主义 | 前期宣传民主科学，后期宣传传统文化,,,
++ls-8a-53-1-q016,history,history-grade8-upper,grade8a,53,choice,1,五四运动期间，哪一阶级开始作为独立的政治力量登上历史舞台？,农民阶级 | 资产阶级 | 工人阶级 | 地主阶级,,,
++ls-8a-54-1-q029,history,history-grade8-upper,grade8a,54,choice,2,李大钊系统介绍马克思主义的代表性文章是？,《布尔什维主义的胜利》 | 《庶民的胜利》 | 《我的马克思主义观》 | 《文学改良刍议》,,,
++ls-8a-58-1-q006,history,history-grade8-upper,grade8a,58,choice,2,九一八事变后，东北人民的抗日斗争有哪些？,只有正规军进行了抵抗 | 东北人民和未撤走的东北军组织抗日义勇军抵抗 | 东北人民完全没有抵抗 | 只有共产党进行了抵抗,,,
++ls-8a-58-1-q029,history,history-grade8-upper,grade8a,58,choice,4,一二九运动对推动抗日民族统一战线形成的作用，下列表述错误的是？,促进了全国抗日救亡运动新高潮的到来 | 宣传了停止内战、一致抗日的主张 | 推动了国民党内部抗日派力量的增长 | 直接建立了抗日民族统一战线,,,
++ls-8a-58-901,history,history-grade8-upper,grade8a,58,choice,3,1931年九一八事变后，日军迅速侵占东北。若你是东北军中的爱国将领，面对不抵抗命令，应当,服从命令撤入关内，不予抵抗 | 投降日军以求自保 | 解散部队回乡务农 | 率部就地抵抗，并组织民众自卫,,,
++ls-8a-sup-40205,history,history-grade8-upper,grade8a,42,choice,3,英法联军火烧圆明园，最能说明,中国军队进行了顽强抵抗 | 侵略者野蛮掠夺，清政府腐败无能 | 列强尊重中国文化遗产 | 清政府主动放弃北京城,,,
++ls-8a-sup-8015,history,history-grade8-upper,grade8a,43,choice,4,据记载，太平天国定都天京后颁布《天朝田亩制度》，提出有田同耕、有饭同食。据此可知，这一纲领反映的诉求是,保障地主收租的权利 | 发展资本主义工商业 | 农民对土地与平均的渴望 | 建立近代民主共和制度,,,
++ls-8a-sup-8047,history,history-grade8-upper,grade8a,47,judge,4,有材料称，《辛丑条约》的巨额赔款加重了人民负担。这表明清政府此后更加依赖列强并加紧搜刮民众。,,,,
++ls-8a-sup-8085,history,history-grade8-upper,grade8a,53,fill,2,五四运动后期，上海等地工人举行政治罢工并成为运动主力，这说明中国____开始登上政治舞台。,,,,
++ls-9b-108-904,history,world-history-grade9-lower,grade9b,108,choice,4,巴尔扎克在《人间喜剧》中描写贵族、资产阶级、工人与农民的处境，自称要做时代的记录者。据此分析，这部作品的特点是,歌颂骑士阶层的理想 | 以神话解释社会变迁 | 以文学反映社会现实 | 追求形式的怪异新奇,,,
++wh-9b-102-202,history,world-history-grade9-lower,grade9b,102,choice,1,被誉为「南美的解放者」的是？,玻利瓦尔和圣马丁 | 章西女王和甘地 | 林肯和华盛顿 | 拿破仑和克伦威尔,,,
++wh-9b-103-205,history,world-history-grade9-lower,grade9b,103,judge,1,1861年俄国颁布法令废除农奴制。,对 | 错,,,
++wh-9b-104-205,history,world-history-grade9-lower,grade9b,104,judge,1,1861年美国内战爆发。,对 | 错,,,
++wh-9b-109-205,history,world-history-grade9-lower,grade9b,109,choice,2,萨拉热窝事件在第一次世界大战中的作用是？,成为战争结束的标志 | 成为战争爆发的根本原因 | 成为战争的导火线 | 决定战争性质的因素,,,
++wh-9b-109-226,history,world-history-grade9-lower,grade9b,109,choice,3,一战中坦克、飞机等新式武器首次大规模使用，这说明,科技应用于军事，战争更加残酷 | 战争又回到冷兵器时代 | 新式武器由民间组织研发 | 各国自愿放弃使用新武器,,,
++wh-9b-113-208,history,world-history-grade9-lower,grade9b,113,choice,1,埃及民族独立运动由哪个政党领导？,国大党 | 华夫脱党 | 青年土耳其党 | 国民党,,,
++wh-9b-114-214,history,world-history-grade9-lower,grade9b,114,choice,2,罗斯福新政的实质是？,改变资本主义制度的革命 | 建立社会主义制度 | 废除私有制 | 维护资本主义制度前提下的政策调整,,,
++wh-9b-116-212,history,world-history-grade9-lower,grade9b,116,choice,2,诺曼底登陆的重要意义是？,标志第二次世界大战全面爆发 | 开辟亚洲第二战场 | 使苏联退出战争 | 开辟欧洲第二战场，加速德国灭亡,,,
++wh-9b-116-216,history,world-history-grade9-lower,grade9b,116,choice,2,第二次世界大战结束的标志是？,1945年9月2日日本签署投降书 | 1945年5月8日德国投降 | 1945年8月美国投下原子弹 | 1945年2月雅尔塔会议召开,,,
++wh-9b-121-210,history,world-history-grade9-lower,grade9b,121,choice,2,世界贸易组织的主要职能是？,维护国际和平与安全 | 发行统一的国际货币 | 促进贸易自由化，解决贸易争端 | 分配全球殖民地,,,
++wh-9b-123-203,history,world-history-grade9-lower,grade9b,123,choice,3,互联网对社会生活的主要影响是？,只影响娱乐活动 | 取代了学校教育的作用 | 消除各国文化差异 | 推动信息交流与经济方式变革,,,
++wh-9b-123-220,history,world-history-grade9-lower,grade9b,123,choice,1,20世纪90年代，随着万维网出现而迅速普及、连接全球计算机网络的技术是,互联网 | 电报 | 电话 | 广播,,,
++ls-9a-82-801,history,world-history-grade9-upper,grade9a,82,choice,4,《汉谟拉比法典》规定：毁坏他人奴隶的眼睛只需赔偿奴隶身价的一半，而伤害自由民的眼睛则要同样毁掉伤害者的眼睛。据此可以推断，这部法典,已经彻底废除了奴隶制度 | 对所有社会成员一视同仁 | 以维护奴隶主利益为核心 | 由全体居民共同制定,,,
++ls-9a-99-904,history,world-history-grade9-upper,grade9a,99,choice,4,1793年法国面临外敌入侵与国内叛乱，雅各宾派实行限价、征兵和恐怖统治，短期内稳住了局势，但打击面过宽，最终失去支持而被推翻。据此评价这一政策,非常措施毫无作用 | 恐怖统治得到全民支持 | 雅各宾派主动交出权力 | 救急措施同时激化矛盾,,,
++wh-9a-100-204,history,world-history-grade9-upper,grade9a,100,choice,3,第一次工业革命与新航路开辟的共同作用是？,都使欧洲人口大幅减少 | 都直接废除了封建制度 | 都推动世界市场的形成与发展 | 都使亚洲成为工业中心,,,
++wh-9a-81-110,history,world-history-grade9-upper,grade9a,81,choice,2,古埃及人制作木乃伊，用防腐技术保存尸体。这一做法最能反映他们？,已经掌握冶铁和铸造技术 | 相信来世并具备一定防腐医学知识 | 建立了完备的民主政治制度 | 以航海贸易为主要生计,,,
++wh-9a-81-120,history,world-history-grade9-upper,grade9a,81,choice,2,古埃及、古代两河流域、古代印度三地文明都依托大河发展农业，但政治与文化特征不同。下列比较最合理的是？,三地都实行公民大会民主，差异只在文字 | 三地都起源于地中海岛屿，制度完全相同 | 都依托河流农业，但王权、法典、种姓各有侧重 | 三地都以佛教为国教，且都废除等级,,,
++wh-9a-81-123,history,world-history-grade9-upper,grade9a,81,choice,2,古埃及象形文字的主要特点是,用字母拼写语音 | 用数字记录账目 | 用线条表示时间 | 用图形符号表达事物和概念,,,
++wh-9a-84-205,history,world-history-grade9-upper,grade9a,84,judge,2,雅典民主政治在伯里克利时期达到高峰，但妇女、奴隶和外邦人仍被排除在公民大会之外。,对 | 错,,,
++wh-9a-91-219,history,world-history-grade9-upper,grade9a,91,choice,1,班田收授法的内容是,国家把土地定期分给公民耕种 | 贵族把土地永久卖给农民 | 农民可以自由买卖土地 | 土地归寺庙占有使用,,,
++wh-9a-95-211,history,world-history-grade9-upper,grade9a,95,choice,2,新航路开辟使世界开始连为一个整体，主要因为？,各地生产水平完全一致 | 各国都采用了同一社会制度 | 世界语言统一为同一种 | 各大洲之间的直接联系建立起来,,,
++wh-9a-96-215,history,world-history-grade9-upper,grade9a,96,choice,2,殖民者日记记录了据点贸易的商品与数量。该史料最适合研究？,殖民地人口的精确统计 | 殖民贸易的商品结构 | 非洲部落的宗教信仰 | 欧洲工业革命的技术细节,,,
++wh-9a-97-tl04,history,world-history-grade9-upper,grade9a,97,choice,2,图1中④所指的1689年《权利法案》确立了,共和制 | 君主专制 | 总统制 | 君主立宪制,,,
++wh-9a-98-205,history,world-history-grade9-upper,grade9a,98,judge,3,1775年来克星顿枪声标志美国独立战争爆发。,对 | 错,,,
++wh-9a-99-219,history,world-history-grade9-upper,grade9a,99,choice,1,法国大革命期间被处死的国王是？,路易十六 | 詹姆士二世 | 路易十四 | 查理一世,,,
++md-7b-15-024,morality,morality-grade7-lower,morality7b,15,choice,2,关于情绪与情感的联系，下列说法正确的是,情绪和情感是完全相同的概念 | 情绪越强烈情感就越稳定 | 情感产生后不会再受情绪影响 | 情感伴随着情绪反应逐渐积累和发展,,,
++md-7b-17-001,morality,morality-grade7-lower,morality7b,17,choice,1,自信是指,对他人能力的盲目崇拜 | 对自己缺点的无限放大 | 人对自身力量的确信 | 对身边的事满不在乎,,,
++md-7b-22-016,morality,morality-grade7-lower,morality7b,22,choice,1,各级政府建设儿童活动场所、落实未成年人医疗保障，这属于,家庭保护 | 政府保护 | 社会保护 | 学校保护,,,
++md-7b-24-018,morality,morality-grade7-lower,morality7b,24,judge,3,网络空间不是法外之地，在网上也要遵守法律。,正确 | 错误,,,
++md-7b-sup-17003,morality,morality-grade7-lower,morality7b,16,choice,4,材料显示，小组讨论中小琪的方案被同学否定，她没有争吵，而是说明理由并接受合理建议；当有人拿她的身材开玩笑时，她平静地表示不能接受，要求对方停止。这则材料表明，小琪,用回避冲突的方式换取表面和气 | 把自尊建立在他人的赞美之上 | 既能维护自身尊严又能尊重他人 | 过分在意他人评价而失去自我,,,
++md-7b-sup-17006,morality,morality-grade7-lower,morality7b,20,choice,4,材料显示，班级讨论是否设置无作业日时，赞成和反对的同学各自陈述理由，最后综合双方意见形成试行方案。这一过程表明，中华人文精神中的和而不同强调,用多数意见压服少数意见 | 承认差异并通过协商求得共识 | 回避分歧以维持表面一致 | 坚持己见直到对方让步,,,
++md-7a-11-009,morality,morality-grade7-upper,morality7a,11,choice,2,长远目标与阶段目标的关系是,阶段目标可以随意取消 | 长远目标通过阶段目标逐步实现 | 两者彼此对立 | 长远目标与日常无关,,,
++md-7a-11-012,morality,morality-grade7-upper,morality7a,11,judge,3,小舟想提高写作水平，他把学期目标拆成每周练习两篇的具体任务。,,,,
++md-7a-11-026,morality,morality-grade7-upper,morality7a,11,choice,2,小安对编程很感兴趣，课余坚持学习并参加比赛，逐渐确立了从事人工智能研究的目标。这说明,参加比赛一定能获得成功 | 兴趣可以成为确立人生目标的重要参考 | 兴趣与人生目标毫无关系 | 只有成绩好的学生才有目标,,,
++md-7a-12-904,morality,morality-grade7-upper,morality7a,12,choice,4,同桌获得市级比赛一等奖，小雯由衷祝贺，并向她请教准备经验。对小雯的做法评价恰当的是,向获奖同学请教显得自己很差 | 别人的成绩与自己毫无关系 | 祝贺只是客套，不必当真 | 欣赏他人并见贤思齐助成长,,,
++md-7a-13-013,morality,morality-grade7-upper,morality7a,13,choice,3,在日常生活中实现人生价值，较合适的做法是,认真完成分内事，主动帮助他人 | 等待重大机会再行动 | 把责任推给他人承担 | 只做能被人看见的事,,,
++md-7a-5-007,morality,morality-grade7-upper,morality7a,5,choice,2,老师批评学生上课讲话，其主要目的是,发泄个人情绪、树立权威 | 让学生在全班面前难堪 | 帮助学生认识并改正不当行为 | 证明自己比学生更有道理,,,
++md-7a-7-022,morality,morality-grade7-upper,morality7a,7,choice,2,小雯所在班级的同学各司其职、按约定行事，班级事务井然有序。这说明集体具有,共同目标、分工与规则 | 完全自由、不受约束 | 成员之间没有联系 | 只由班主任决定一切,,,
++md-8b-38-107,morality,morality-grade8-lower,morality8b,38,choice,1,宪法确认和保障公民的基本权利，因此宪法被称为,公民权利的保障书 | 国家机关的工作手册 | 公民义务的清单 | 社会道德的宣传册,,,
++md-8b-41-005,morality,morality-grade8-lower,morality8b,41,choice,1,我国的一项基本政治制度，是发扬社会主义民主的重要形式。这一制度是,中国共产党领导的多党合作和政治协商制度 | 民族区域自治制度这一基本政治制度 | 基层群众自治制度这一基本政治制度 | 人民代表大会制度这一根本政治制度,,,
++md-8b-41-101,morality,morality-grade8-lower,morality8b,41,choice,2,某县举行县人大代表选举，选民依法投票选出代表。这体现人民代表大会制度,只适用于中央一级的人大 | 由政协委员投票产生人大代表 | 人大代表由行政机关任命 | 是人民当家作主的重要制度保障,,,
++md-8b-43-904,morality,morality-grade8-lower,morality8b,43,choice,4,每年全国人大都要审查批准国家预算。这一程序的意义在于,使行政机关自行决定财政预算 | 减少人大代表对财政了解 | 取消审计机关预算监督 | 使财政收支受权力机关监督,,,
++md-8b-44-901,morality,morality-grade8-lower,morality8b,44,choice,4,某法律经全国人大表决通过后，由国家主席签署主席令公布施行。这一程序说明,国家主席依法公布法律 | 国家主席行使最高立法权 | 法律未经公布即生效 | 主席可拒绝公布法律,,,
++md-8b-46-101,morality,morality-grade8-lower,morality8b,46,choice,1,中央军事委员会领导全国武装力量。这说明中央军委,只领导地方武装力量 | 是国务院的下属机构 | 是最高军事领导机关 | 是国家监察机关,,,
++md-8b-47-903,morality,morality-grade8-lower,morality8b,47,choice,4,某国企管理人员利用职务便利收受回扣，被监委调查。这说明监察对象包括,只有政府机关工作人员 | 仅限国有企业普通职工 | 行使公权力的公职人员 | 只有中共党员,,,
++md-8b-sup-19023,morality,morality-grade8-lower,morality8b,42,judge,4,据某市统计数据显示，民营经济贡献了该市六成以上的税收和八成以上的城镇就业。这说明非公有制经济是社会主义市场经济的重要组成部分。,,,,
++md-8a-26-007,morality,morality-grade8-upper,morality8a,26,choice,2,在图书馆里，即使没有管理员巡查，读者也能自觉保持安静。这主要说明,保持安静是个人习惯，与图书馆规则并无关联 | 他律比自律更重要，没有处罚就没人会守规则 | 没有监督就可以不守规则，安静只是碰巧没人说话 | 自律使人把规则内化为自觉行动，不依赖外部监督,,,
++md-8a-26-015,morality,morality-grade8-upper,morality8a,26,choice,2,有人说「社会秩序是自然形成的，和规则没有关系」。对此正确的判断是,秩序完全靠道德自觉即可，制定规则反而多此一举 | 规则越多秩序越差，减少规则才能恢复自然秩序 | 秩序只与经济发展水平有关，规则的作用可以忽略 | 社会秩序需要规则明确内容并保障实现，离不开规则,,,
++md-8a-26-904,morality,morality-grade8-upper,morality8a,26,choice,4,小宇参加社区图书整理，学会了分类上架，也更愿意主动帮助读者。这说明,服务社会也是自我成长 | 参加志愿活动会耽误学习 | 只有成绩好才算有出息 | 志愿服务应当获得报酬,,,
++md-8a-27-113,morality,morality-grade8-upper,morality8a,27,choice,4,某班级开展“网络文明公约”征集活动，同学们提出不传谣、不网暴、保护个人信息等建议。这一活动有助于,引导学生增强网络规则意识，共同营造清朗网络空间 | 限制学生上网，使他们不再使用网络 | 让学生把公约贴在墙上，实际问题就自动解决 | 鼓励学生互相监督，随意公开他人的隐私,,,
++md-8a-30-102,morality,morality-grade8-upper,morality8a,30,judge,2,法律主要依靠社会舆论和公民自觉遵守，不需要国家强制力保证实施。,,,,
++md-8a-35-109,morality,morality-grade8-upper,morality8a,35,choice,2,某地遭遇洪灾，人民子弟兵第一时间转移群众。这体现人民军队,保卫人民生命财产安全 | 只承担作战任务 | 追求社会关注 | 替代地方政府,,,
++md-8a-36-029,morality,morality-grade8-upper,morality8a,36,choice,3,某中学生在网上回答陌生人关于“某军事基地具体位置”的提问。这一做法,体现了乐于助人，应当继续详细回答 | 属于言论自由，任何部门都无权管理 | 可能泄露国家秘密，应当拒绝回答并及时举报 | 只是普通聊天，不会产生任何影响,,,
++md-9b-59-903,morality,morality-grade9-lower,morality9b,59,choice,4,经济全球化使各国相互依存加深，也使风险跨国传导。这要求各国,关起门来发展本国经济 | 取消国际经济组织作用 | 加强合作共同应对风险 | 只维护本国短期利益,,,
++md-9b-62-015,morality,morality-grade9-lower,morality9b,62,choice,4,某国限制芯片出口，我国企业加快自主研发并取得突破。这说明,挑战可以转化为发展动力 | 自主创新没有意义 | 挑战只会造成损失 | 国际市场不再重要,,,
++md-9b-62-029,morality,morality-grade9-lower,morality9b,62,choice,3,我国企业在新能源领域取得技术突破后，与多国合作建设电站、共享相关技术。这说明,国际合作会削弱本国优势 | 新能源只适合发达国家 | 中国发展成果可以惠及世界 | 技术输出会损害本国利益,,,
++md-9b-63-030,morality,morality-grade9-lower,morality9b,63,choice,4,国际志愿者项目中，中外青年对环保方案意见不同，经过反复讨论形成兼顾各方的方案。这说明走向世界需要,坚持己见、拒绝作出调整 | 回避分歧、放弃共同目标 | 由参与人数多的一方决定 | 平等对话、协商合作的意识和能力,,,
++md-9a-51-020,morality,morality-grade9-upper,morality9a,51,judge,4,从包产到户到自由贸易试验区，我国每次重大改革都带来发展跃升。,正确 | 错误,,,
++md-9a-52-001,morality,morality-grade9-upper,morality9a,52,choice,1,某企业从代工生产转向自主研发芯片。这说明,创新主要靠运气和天赋 | 创新只指科技创新 | 创新是引领发展的第一动力 | 创新与企业发展无关,,,
++md-9a-53-018,morality,morality-grade9-upper,morality9a,53,choice,1,我国社会主义民主的本质是,少数人掌握权力 | 政府单独决策 | 专家决定一切 | 人民当家作主,,,
++md-9a-56-020,morality,morality-grade9-upper,morality9a,56,choice,4,某地发展生态旅游，既保护环境又带动就业。对材料的理解是,生态优势可以转化为发展优势 | 旅游收入难以弥补环境成本 | 保护环境不能带来收益 | 生态与发展相互对立,,,
++md-9a-56-029,morality,morality-grade9-upper,morality9a,56,choice,3,某市推行公交优先、建设自行车专用道，鼓励市民绿色出行，交通拥堵和尾气排放有所下降。这体现,为了环保应当禁止一切机动车上路 | 出行方式与资源环境问题没有关系 | 倡导绿色低碳生活方式，有利于节约资源、保护环境 | 绿色出行只是口号，对环境影响很小,,,
+diff --git "a/reports/dev/20261215_\345\206\205\345\256\271\351\227\255\347\216\257\346\211\247\350\241\214\350\256\260\345\275\225.md" "b/reports/dev/20261215_\345\206\205\345\256\271\351\227\255\347\216\257\346\211\247\350\241\214\350\256\260\345\275\225.md"
+new file mode 100644
+index 0000000..cf74608
+--- /dev/null
++++ "b/reports/dev/20261215_\345\206\205\345\256\271\351\227\255\347\216\257\346\211\247\350\241\214\350\256\260\345\275\225.md"
+@@ -0,0 +1,191 @@
++# 内容闭环执行记录（第二阶段）
++
++- 执行日期：2026-12-15
++- 基准：`main` / 2.1.3，contentVersion 2026120116（工作区已包含第一阶段产物）
++- 约束：未 push、未打远端 tag、未写任何密钥；只改本地工作区
++- 对照：`reports/dev/20261215_下一阶段开发规划.md` 第二阶段 B1–B5
++
++---
++
++## 1. 本阶段完成内容
++
++### B1 题库修正台账
++
++- 新增 `scripts/audit-quiz-corrections.mjs`：从 4 份复核/抽检/去重报告提取题目 ID，核对当前题库。
++- 生成 `reports/dev/题库修正台账.csv`。
++- 结果：
++
++| 状态 | 数量 | 含义 |
++|---|---:|---|
++| 存在，待人工核对修正 | 229 | 题还在，答案/解析是否已按报告改对，需要人工盲解确认 |
++| 保留 | 34 | 去重清单要求保留的题，当前都存在 |
++| 已删除 | 34 | 去重清单要求删除的题，当前都不在题库（与 12,638→12,604 一致） |
++| 未删除（需处理） | 0 | 无 |
++| 缺失（需核对） | 1 | `ls-8b-73-909` 在 12-01 报告中被列出，但当前题库找不到；需确认是否已改号/合并 |
++
++- 说明：脚本不能判断“答案是否改对”，只核对题目是否存在、去重清单是否执行。`human_status` 列留给人工填写。
++- 抽查：此前手工核对过 `ls-7a-6-907`、`chem-9a-sup-30016`、`ls-7b-30-2-c004` 等 6 个硬错误 ID，当前答案/解析均已修正；但因为没有台账，过程不可追溯。现在至少有了逐条状态。
++
++### B2 内容覆盖清单
++
++- 新增 `scripts/content-coverage.mjs`，输出：
++  - `reports/content/coverage.md`
++  - `reports/content/coverage.csv`
++- 实测总数与 `check-quiz` 一致：
++
++| 指标 | 数值 |
++|---|---:|
++| 册 | 25 |
++| 课 | 299 |
++| 题 | 12,604 |
++| 知识卡 | 299 |
++| 剧情引子 | 299 |
++| 引子配图 | 0 |
++| 引子朗读 | 0 |
++| 先修边 | 85 |
++
++- 分学科：历史 6 册/123 课/6,045 题；道法 6 册/65 课/2,347 题；地理 4 册/59 课/2,091 题；生物 5 册/33 课/1,308 题；化学 4 册/19 课/813 题。
++- 关注项共 50 条，全部是“引子无配图 / 无朗读”；没有“知识卡 < 课数”“引子 < 课数”“单课 < 10 题”的问题。
++- 结论：**题量与课级覆盖不是短板；引子媒体是明确空白，但需要改代码 + 发 APK，不能只靠内容包**（当前渲染层不读 image/voice 字段）。
++
++### B3 分层抽检
++
++- 新增 `scripts/audit-quiz-sample.mjs`，固定种子 `20261215`，按学科→册→题型分层抽 200 题。
++- 输出 `reports/content/quiz-sample-20261215.csv`（不含答案，供盲解；`verdict`、`suggested_answer`、`note` 空白待填）。
++- 分布：历史 95、道法 37、地理 33、生物 21、化学 14；25 册每册至少 1 题。
++- 需要人工完成：盲解 200 题 → 填写 verdict → 统计硬错误率与 Wilson 区间 → 回填台账。脚本只负责抽样与记录。
++
++### B4 热更白名单与发布门禁
++
++- 新增 `scripts/check-content-pack.mjs`：
++  - 条目上限 20,000；
++  - 解压上限 1 GB；
++  - zip 上限 512 MB；
++  - 根目录只允许 `quiz/ config/ cards/ story-intros/ search/`；
++  - 拒绝绝对路径、`..`、反斜杠、`__MACOSX/`、`.gz/.br`；
++  - 可选与 `updates/version.json` 对比 sha256/size。
++- `scripts/publish-content.mjs` 接入：
++  - 发布前按文本大小估算条目与解压体积，超限直接失败；
++  - zip 生成后再跑一次真实门禁，失败删除 zip 并退出；
++  - `updates/content/` zip 数量超过 3 个时失败；
++  - 通过后打印条目数与解压大小。
++- 白名单仍是 `IMAGE_DIRS` / `AUDIO_DIR` 常量；本次没有改成配置化，避免扩大改动面。新增媒体目录仍需改脚本，已写入 `updates/README.md`。
++- 实测：
++  - 线上包 93 条目 / 9.78 MB 解压 / 3.12 MB zip，通过；
++  - 构造 `static/a.json` 的错误 zip，被正确拒绝（根目录不允许）。
++
++### B5 发布流程自动化
++
++- `scripts/publish-content.mjs` 新增发布记录：`updates/history/<contentVersion>.json`，包含：
++  - contentVersion、publishedAt、versionName/versionCode；
++  - 内容包 url、sha256、size、条目数、解压大小；
++  - APK 信息（如本次带 `--apk`）；
++  - 每个被打包文件的 path 与 sha256。
++- 新增 npm 脚本：
++  - `release:content`：先 `check-quiz`，再发布；
++  - `check-pack`：单包门禁；
++  - `audit:coverage` / `audit:corrections` / `audit:sample` / `audit:content`。
++- 在临时副本中做了一次真实发布演练（不污染工作区）：改 1 个引子文件 → 生成 `content-pack-2026120117.zip`（2 条目、6.7 KB）→ 门禁通过 → 写入 `updates/history/2026120117.json`。
++
++### deploy-kit 可替代实现（原 A1 阻塞优先处理）
++
++- 新增 `deploy-kit/preflight-check.mjs`：版本、必需文件、deploy-site、version.json、内容包、APK、config JSON、知识索引等检查。
++- 重写 `deploy-kit/verify-online.mjs`：线上 version.json、内容包下载/hash/结构、APK size 校验；Node fetch 失败时自动回退系统 `curl`（本环境即如此）。
++- 修正 `scripts/preflight-publish.mjs` 的路径：现在指向仓库内 `deploy-kit/preflight-check.mjs`，不再解析到 `/deploy-kit`。
++- 文档同步：`updates/README.md`、`reports/dev/20261215_发布操作手册.md` 已更新。
++
++---
++
++## 2. 验证结果
++
++| 验证 | 命令 | 结果 |
++|---|---|---|
++| 版本口径 | `node scripts/check-version.mjs` | OK |
++| 题库体检 | `node scripts/check-quiz.mjs` | 25 册 / 12,604 题 / 0 问题 |
++| 覆盖清单 | `node scripts/content-coverage.mjs` | 25/299/12,604；卡 299；引子 299（图 0，朗读 0） |
++| 修正台账 | `node scripts/audit-quiz-corrections.mjs` | 298 个 ID；34 删除已验证；1 个待核对 |
++| 抽检样本 | `node scripts/audit-quiz-sample.mjs` | 200 题；25 册全覆盖 |
++| 包体门禁（线上包） | `node scripts/check-content-pack.mjs /tmp/content-pack-2026120116.zip` | 通过；93 条目 / 9.78 MB 解压 |
++| 包体门禁（错误包） | 构造 `static/a.json` | 正确拒绝，退出 1 |
++| 发布会话 | 临时副本 `publish-content --no-build` | 门禁通过；history 正常写入 |
++| 线上验收 | `node deploy-kit/verify-online.mjs` | 通过：version.json 844 B、内容包 3.12 MB/hash 一致、APK 13.47 MB |
++| 发布前自检 | `node scripts/preflight-publish.mjs --skip-site` | 通过（本地无 zip/APK 时给出 WARN） |
++| 完整 preflight | 临时创建 `deploy-site/index.html` 后运行 | 通过 19 项 / 警告 2 项（本地 zip/APK 不在）/ 失败 0 |
++
++> `preflight` 不加 `--skip-site` 会失败，因为当前工作区没有 `deploy-site/`（未跑 `npm run deploy:prepare`，也没有 `node_modules`）；这是预期行为，不是脚本错误。
++
++---
++
++## 3. 产物清单
++
++| 文件 | 类型 |
++|---|---|
++| `scripts/content-coverage.mjs` | 新增 |
++| `scripts/audit-quiz-corrections.mjs` | 新增 |
++| `scripts/audit-quiz-sample.mjs` | 新增 |
++| `scripts/check-content-pack.mjs` | 新增 |
++| `deploy-kit/preflight-check.mjs` | 新增 |
++| `deploy-kit/verify-online.mjs` | 重写 |
++| `scripts/preflight-publish.mjs` | 修改（路径） |
++| `scripts/publish-content.mjs` | 修改（门禁、history） |
++| `package.json` | 修改（audit/preflight/release 脚本） |
++| `updates/README.md` | 修改（门禁、history、deploy-kit 状态） |
++| `reports/dev/20261215_发布操作手册.md` | 修改（验收命令、阻塞状态） |
++| `reports/content/coverage.md` | 生成 |
++| `reports/content/coverage.csv` | 生成 |
++| `reports/content/quiz-sample-20261215.csv` | 生成 |
++| `reports/dev/题库修正台账.csv` | 生成 |
++| `reports/dev/20261215_内容闭环执行记录.md` | 新增（本文） |
++| `reports/dev/20261215_内容闭环.patch` | 新增（基于第一阶段提交的增量 patch） |
++
++---
++
++## 4. 本机验证命令
++
++```bash
++# 版本 / 题库
++node scripts/check-version.mjs
++node scripts/check-quiz.mjs
++
++# 内容闭环
++node scripts/content-coverage.mjs
++node scripts/audit-quiz-corrections.mjs
++node scripts/audit-quiz-sample.mjs
++
++# 包体门禁
++npm run check-pack -- updates/content/content-pack-<version>.zip
++
++# 发布前自检（有 deploy-site 时去掉 --skip-site）
++node scripts/preflight-publish.mjs --skip-site
++
++# 线上验收（需要网络；Node fetch 不通时脚本会自动用 curl）
++node deploy-kit/verify-online.mjs
++
++# 发布内容（会真正改 version.json / 生成 zip / 写 history，先 dry-run）
++npm run release:content -- --dry-run --no-build
++npm run release:content -- --notes "..."
++```
++
++盲解流程：
++
++```bash
++# 1. 把 reports/content/quiz-sample-20261215.csv 交给人工盲解
++# 2. 回填 verdict（pass/fail）、suggested_answer、note
++# 3. 需要对照答案时重新生成带答案版本
++node scripts/audit-quiz-sample.mjs --with-answer
++```
++
++---
++
++## 5. 仍然阻塞
++
++| 阻塞 | 影响 | 下一步 |
++|---|---|---|
++| 人工盲解未完成 | 200 题样本只有题目，没有 verdict；硬错误率未知 | 人工完成 B3，回填 CSV |
++| 229 条“待人工核对修正” | 台账只能证明题存在，不能证明答案已改对 | 按报告逐条复核 / 抽样确认 |
++| `ls-8b-73-909` 缺失 | 12-01 报告列出的 ID 在当前题库找不到 | 确认是否改号/合并；若为报告笔误则台账备注 |
++| 57 条“系统性文字替换”政策未定 | 不能批量回退，误改风险高 | 教研确认保留/重写/回退口径 |
++| 引子 0 图 0 朗读 | 需要改渲染代码并发 APK，不是纯内容包 | 单独立项（B6/C 阶段） |
++| 没有正式 keystore / 真机 | 不能产出签名 APK、不能覆盖安装验证 | 用户本机配置证书与设备 |
++| `publish:prep` / `publish:verify` 仍受分支护栏限制 | 当前 `main` 不在 `devline-guard` 允许列表 | 先拍板 2.x 发布分支；临时用 `npm run preflight` 与 `node deploy-kit/verify-online.mjs` |
++| 当前环境无写权限 | 不能 push / 打远端 tag | 用户在有权限机器执行 |
+diff --git "a/reports/dev/20261215_\345\217\221\345\270\203\346\223\215\344\275\234\346\211\213\345\206\214.md" "b/reports/dev/20261215_\345\217\221\345\270\203\346\223\215\344\275\234\346\211\213\345\206\214.md"
+index 4d8ecbc..82dbab9 100644
+--- "a/reports/dev/20261215_\345\217\221\345\270\203\346\223\215\344\275\234\346\211\213\345\206\214.md"
++++ "b/reports/dev/20261215_\345\217\221\345\270\203\346\223\215\344\275\234\346\211\213\345\206\214.md"
+@@ -260,13 +260,22 @@ sha256sum /tmp/pack.zip
+ curl -fsSI "$BASE/apk/spacetime-<versionName>-<versionCode>.apk" | head -8
+ ```
+ 
+-如果本仓库的 `deploy-kit/` 已补齐，可改用：
++仓库内已提供可运行的验收：
+ 
+ ```bash
+-npm run publish:verify
++# 线上验收：version.json + 内容包 hash/结构 + APK size
++node deploy-kit/verify-online.mjs
++
++# 发布前自检：版本、必需文件、deploy-site、内容包/APK 清单
++npm run preflight
++# 没有 deploy-site 时可先跳过产物检查
++node deploy-kit/preflight-check.mjs --skip-site
++
++# 单独校验某个内容包
++npm run check-pack -- updates/content/content-pack-<contentVersion>.zip
+ ```
+ 
+-**当前阻塞**：`scripts/preflight-publish.mjs` 与 `deploy-kit/verify-online.mjs` 只是转发壳，真实实现在仓库外，干净克隆会报「未找到自检实现」。在补齐前使用上面的手工校验。
++也可以继续用上面的手工 `curl`/`sha256sum` 做交叉验证。
+ 
+ ---
+ 
+@@ -312,7 +321,7 @@ Android 不允许 `versionCode` 回退。正确做法是发一个更高 `version
+ |---|---|---|
+ | 当前环境没有仓库写权限 | 不能 push / 打远端 tag / 改远端分支 | 本地产物 + patch 交回，由用户在有权限的机器执行 |
+ | 没有正式 keystore 与密码 | 不能产出可发布的签名 APK | 用户在本机按第 1 节配置 |
+-| `deploy-kit` 实现不在仓库 | `publish:prep` / `publish:verify` 不可用 | 先用手工校验；后续把实现收进仓库 |
++| `deploy-kit` 实现已补进仓库 | `publish:prep` / `publish:verify` 仍受 `devline-guard` 分支限制 | 用 `npm run preflight`、`node deploy-kit/verify-online.mjs` 直接运行；或先拍板 2.x 发布分支 |
+ | 没有连接真机 | 覆盖安装、老 WebView、分享取消未验证 | 发布前至少做一台真机回归 |
+ | `publish:content --dry-run` 不构建题库 | 改题后直接 dry-run 可能看到旧分片 | 先跑 `npm run quiz:assets` |
+ 
+diff --git "a/reports/dev/20261215_\345\267\245\347\250\213\345\244\215\344\275\215\346\211\247\350\241\214\350\256\260\345\275\225.md" "b/reports/dev/20261215_\345\267\245\347\250\213\345\244\215\344\275\215\346\211\247\350\241\214\350\256\260\345\275\225.md"
+index 6bf38bf..5a26494 100644
+--- "a/reports/dev/20261215_\345\267\245\347\250\213\345\244\215\344\275\215\346\211\247\350\241\214\350\256\260\345\275\225.md"
++++ "b/reports/dev/20261215_\345\267\245\347\250\213\345\244\215\344\275\215\346\211\247\350\241\214\350\256\260\345\275\225.md"
+@@ -4,6 +4,8 @@
+ - 基准：`main` / `ba999d8`，2.1.3（versionCode 2013，contentVersion 2026120116）。
+ - 本文记录：分支/tag 方案、试合并结果、`.gitignore` 核对、改动文件、需要用户在本机执行的命令、仍然阻塞的事项。
+ 
++> 2026-12-15 更新：`deploy-kit` 的预检与线上验收已在仓库内补齐（见 `reports/dev/20261215_内容闭环执行记录.md`），本文第 5 节中「deploy-kit 实现不在仓库」一项已解除。
++
+ ---
+ 
+ ## 1. 分支与 tag
+diff --git "a/reports/dev/\351\242\230\345\272\223\344\277\256\346\255\243\345\217\260\350\264\246.csv" "b/reports/dev/\351\242\230\345\272\223\344\277\256\346\255\243\345\217\260\350\264\246.csv"
+new file mode 100644
+index 0000000..41132ee
+--- /dev/null
++++ "b/reports/dev/\351\242\230\345\272\223\344\277\256\346\255\243\345\217\260\350\264\246.csv"
+@@ -0,0 +1,299 @@
++id,subject,book,lesson,type,present,delete_listed,keep_listed,status,human_status,reports,note
++bio-7a-1-021,biology,biology-grade7-upper,1,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7a-1-030,biology,biology-grade7-upper,1,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7a-2-002,biology,biology-grade7-upper,2,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7a-2-017,biology,biology-grade7-upper,2,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7a-2-027,biology,biology-grade7-upper,2,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7a-5-002,biology,biology-grade7-upper,5,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++bio-7a-5-010,biology,biology-grade7-upper,5,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++bio-7a-sup-42002,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++bio-7b-7-005,biology,biology-grade7-lower,7,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++bio-7b-7-019,biology,biology-grade7-lower,7,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7b-7-027,biology,biology-grade7-lower,7,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++bio-7b-8-018,biology,biology-grade7-lower,8,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7b-9-001,biology,biology-grade7-lower,9,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++bio-7b-9-026,biology,biology-grade7-lower,9,choice,yes,,yes,保留,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++bio-7b-sup-23006,biology,biology-grade7-lower,7,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-7b-sup-40805,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++bio-7b-sup-40813,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++bio-7b-sup-40815,,,,,no,yes,yes,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++bio-8b-10-027,biology,biology-grade8-lower,10,choice,yes,,yes,保留,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++bio-8b-12-014,biology,biology-grade8-lower,12,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++bio-8b-12-018,biology,biology-grade8-lower,12,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++bio-8b-13-006,biology,biology-grade8-lower,13,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++bio-8b-sup-24004,biology,biology-grade8-lower,10,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-8b-sup-40913,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++bio-9a-15-001,biology,biology-grade9-upper,15,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9a-sup-25017,biology,biology-grade9-upper,18,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_题库盲解抽样复核.md,
++bio-9b-22-001,biology,biology-grade9-lower,22,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-23-020,biology,biology-grade9-lower,23,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-23-021,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++bio-9b-24-015,biology,biology-grade9-lower,24,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-24-020,biology,biology-grade9-lower,24,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-24-021,biology,biology-grade9-lower,24,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-25-015,biology,biology-grade9-lower,25,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-25-021,biology,biology-grade9-lower,25,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-25-027,biology,biology-grade9-lower,25,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-26-018,biology,biology-grade9-lower,26,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-26-020,biology,biology-grade9-lower,26,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++bio-9b-27-017,biology,biology-grade9-lower,27,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-28-018,biology,biology-grade9-lower,28,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-30-002,biology,biology-grade9-lower,30,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-30-019,biology,biology-grade9-lower,30,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++bio-9b-31-004,biology,biology-grade9-lower,31,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-31-010,biology,biology-grade9-lower,31,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-31-026,biology,biology-grade9-lower,31,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-32-013,biology,biology-grade9-lower,32,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-32-021,,,,,no,yes,,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++bio-9b-sup-26008,biology,biology-grade9-lower,21,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-sup-26019,biology,biology-grade9-lower,24,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-sup-26022,biology,biology-grade9-lower,25,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-sup-26032,biology,biology-grade9-lower,27,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++bio-9b-sup-26052,biology,biology-grade9-lower,32,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++chem-8a-sup-33029,chemistry,chemistry-grade8-upper,18,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-8a-sup-33045,chemistry,chemistry-grade8-upper,19,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-8b-10-004,chemistry,chemistry-grade8-lower,10,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-8b-10-029,chemistry,chemistry-grade8-lower,10,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-8b-10-030,chemistry,chemistry-grade8-lower,10,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-8b-8-027,chemistry,chemistry-grade8-lower,8,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-8b-sup-29007,chemistry,chemistry-grade8-lower,8,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-8b-sup-29009,chemistry,chemistry-grade8-lower,9,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++chem-9a-sup-30016,chemistry,chemistry-grade9-upper,14,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_题库盲解抽样复核.md,
++geo-7a-1-q17,geography,geography-grade7-upper,1,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-7a-1-q22,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-7a-11-q11,geography,geography-grade7-upper,11,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-11-q24,geography,geography-grade7-upper,11,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-12-902,geography,geography-grade7-upper,12,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-12-q20,geography,geography-grade7-upper,12,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-7a-14-q10,geography,geography-grade7-upper,14,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-7a-16-901,geography,geography-grade7-upper,16,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-16-q06,geography,geography-grade7-upper,16,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-4-q20,geography,geography-grade7-upper,4,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-5-25,geography,geography-grade7-upper,5,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-5-q07,geography,geography-grade7-upper,5,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-7a-5-q08,geography,geography-grade7-upper,5,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-7a-7-q18,geography,geography-grade7-upper,7,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-9-q20,geography,geography-grade7-upper,9,choice,yes,,yes,保留,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-7a-sup-13051,geography,geography-grade7-upper,13,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7a-sup-13064,geography,geography-grade7-upper,16,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7b-19-02,geography,geography-grade7-lower,19,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-7b-19-05,geography,geography-grade7-lower,19,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7b-19-24,geography,geography-grade7-lower,19,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7b-19-26,geography,geography-grade7-lower,19,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7b-20-02,geography,geography-grade7-lower,20,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-7b-21-901,geography,geography-grade7-lower,21,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7b-22-02,geography,geography-grade7-lower,22,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-7b-22-902,geography,geography-grade7-lower,22,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7b-28-03,geography,geography-grade7-lower,28,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-7b-28-10,,,,,no,yes,,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-7b-28-28,geography,geography-grade7-lower,28,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-7b-30-07,geography,geography-grade7-lower,30,choice,yes,,yes,保留,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-7b-sup-40416,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-7b-sup-40418,,,,,no,yes,yes,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-8a-42-17,geography,geography-grade8-upper,42,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-42-28,geography,geography-grade8-upper,42,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8a-44-03,geography,geography-grade8-upper,44,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8a-45-04,geography,geography-grade8-upper,45,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-45-05,geography,geography-grade8-upper,45,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-45-29,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-46-24,geography,geography-grade8-upper,46,choice,yes,,yes,保留,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-8a-47-15,geography,geography-grade8-upper,47,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8a-48-03,geography,geography-grade8-upper,48,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-48-04,geography,geography-grade8-upper,48,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-48-22,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-48-23,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-51-05,geography,geography-grade8-upper,51,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-51-06,geography,geography-grade8-upper,51,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-51-25,geography,geography-grade8-upper,51,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-52-02,geography,geography-grade8-upper,52,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8a-53-09,geography,geography-grade8-upper,53,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-53-27,geography,geography-grade8-upper,53,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-8a-sup-15026,geography,geography-grade8-upper,52,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8a-sup-40506,,,,,no,yes,,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++geo-8b-62-03,,,,,no,yes,yes,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-62-04,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-62-05,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-62-22,geography,geography-grade8-lower,62,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-62-23,geography,geography-grade8-lower,62,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-63-09,geography,geography-grade8-lower,63,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-63-23,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-66-02,geography,geography-grade8-lower,66,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-66-03,geography,geography-grade8-lower,66,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-66-05,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-66-06,geography,geography-grade8-lower,66,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8b-66-08,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-66-22,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-67-07,geography,geography-grade8-lower,67,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8b-69-10,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-69-24,geography,geography-grade8-lower,69,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-73-02,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-73-22,geography,geography-grade8-lower,73,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++geo-8b-sup-16002,geography,geography-grade8-lower,61,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++geo-8b-sup-16006,geography,geography-grade8-lower,62,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++ls-7a-16-904,history,history-grade7-complete,16,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7a-16-q002,history,history-grade7-complete,16,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7a-6-907,history,history-grade7-complete,6,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_题库盲解抽样复核.md,
++ls-7a-sup-1026,history,history-grade7-complete,2,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7a-sup-1056,history,history-grade7-complete,3,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7a-sup-2035,history,history-grade7-complete,15,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7a-sup-2113,history,history-grade7-complete,9,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-21-3-01,history,history-grade7-lower,21,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-23-1-04,history,history-grade7-lower,23,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-24-2-j004,history,history-grade7-lower,24,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-25-1-j002,history,history-grade7-lower,25,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-25-2-c001,history,history-grade7-lower,25,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-25-3-c002,history,history-grade7-lower,25,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-27-2-c004,history,history-grade7-lower,27,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-27-3-c004,history,history-grade7-lower,27,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-28-2-c003,history,history-grade7-lower,28,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-28-3-c003,history,history-grade7-lower,28,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-30-2-c004,history,history-grade7-lower,30,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_题库盲解抽样复核.md,
++ls-7b-30-3-c001,history,history-grade7-lower,30,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-33-2-c002,history,history-grade7-lower,33,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-37-1-c009,history,history-grade7-lower,37,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-37-2-c006,history,history-grade7-lower,37,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-sup-7065,history,history-grade7-lower,31,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-7b-sup-7095,history,history-grade7-lower,36,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-41-1-q020,history,history-grade8-upper,41,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-41-1-q022,history,history-grade8-upper,41,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-42-1-q018,history,history-grade8-upper,42,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-42-908,history,history-grade8-upper,42,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-43-1-q008,history,history-grade8-upper,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-43-1-q026,history,history-grade8-upper,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-43-1-q029,history,history-grade8-upper,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-44-908,history,history-grade8-upper,44,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-47-1-q008,history,history-grade8-upper,47,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-47-1-q023,history,history-grade8-upper,47,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-48-1-q008,history,history-grade8-upper,48,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-49-1-q020,history,history-grade8-upper,49,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-50-1-q030,history,history-grade8-upper,50,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-51-1-q018,history,history-grade8-upper,51,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-51-1-q024,history,history-grade8-upper,51,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-51-1-q025,history,history-grade8-upper,51,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-54-1-q026,history,history-grade8-upper,54,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-58-1-q002,history,history-grade8-upper,58,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-58-908,history,history-grade8-upper,58,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-59-1-j003,history,history-grade8-upper,59,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-59-1-q031,history,history-grade8-upper,59,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-60-908,history,history-grade8-upper,60,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8a-sup-40245,history,history-grade8-upper,55,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-61-1-q028,history,history-grade8-lower,61,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-62-1-q022,history,history-grade8-lower,62,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-62-909,history,history-grade8-lower,62,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-1-j001,history,history-grade8-lower,63,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-1-q003,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-1-q005,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-1-q006,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-1-q010,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-1-q019,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-1-q021,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-904,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-909,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-63-tl02,history,history-grade8-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-65-1-q003,history,history-grade8-lower,65,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-65-904,history,history-grade8-lower,65,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-65-tl01,history,history-grade8-lower,65,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-66-1-q024,history,history-grade8-lower,66,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-66-1-q025,history,history-grade8-lower,66,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-67-909,history,history-grade8-lower,67,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-68-1-q006,history,history-grade8-lower,68,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-68-1-q011,history,history-grade8-lower,68,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-68-1-q029,history,history-grade8-lower,68,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-68-906,history,history-grade8-lower,68,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-68-908,history,history-grade8-lower,68,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-70-909,history,history-grade8-lower,70,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-71-910,history,history-grade8-lower,71,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-72-1-q017,history,history-grade8-lower,72,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-72-907,history,history-grade8-lower,72,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-73-1-q023,history,history-grade8-lower,73,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-73-909,,,,,no,,,缺失（需核对）,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-74-911,history,history-grade8-lower,74,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-75-1-q025,history,history-grade8-lower,75,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-76-1-q014,history,history-grade8-lower,76,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-77-908,history,history-grade8-lower,77,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-78-1-q002,history,history-grade8-lower,78,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-78-1-q007,history,history-grade8-lower,78,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-78-1-q013,history,history-grade8-lower,78,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-78-1-q016,history,history-grade8-lower,78,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-78-1-q021,history,history-grade8-lower,78,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-80-1-q014,history,history-grade8-lower,80,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-80-908,history,history-grade8-lower,80,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-sup-9026,history,history-grade8-lower,63,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-sup-9046,history,history-grade8-lower,65,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-sup-9059,history,history-grade8-lower,66,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-sup-9060,history,history-grade8-lower,66,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-sup-9074,history,history-grade8-lower,68,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-sup-9080,history,history-grade8-lower,68,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-8b-sup-9088,history,history-grade8-lower,69,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-9a-86-902,history,world-history-grade9-upper,86,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-9a-91-903,history,world-history-grade9-upper,91,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++ls-9a-92-902,history,world-history-grade9-upper,92,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md;reports/dev/20261201_题库盲解抽样复核.md,
++ls-9b-116-908,history,world-history-grade9-lower,116,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++md-7a-11-903,morality,morality-grade7-upper,11,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-7a-2-005,morality,morality-grade7-upper,2,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-7b-16-005,morality,morality-grade7-lower,16,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-7b-16-020,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++md-7b-17-002,,,,,no,yes,,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++md-7b-17-020,morality,morality-grade7-lower,17,choice,yes,,yes,保留,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++md-7b-18-002,morality,morality-grade7-lower,18,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-7b-18-020,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++md-7b-19-003,morality,morality-grade7-lower,19,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-7b-22-014,morality,morality-grade7-lower,22,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-7b-23-020,morality,morality-grade7-lower,23,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_题库盲解抽样复核.md,
++md-7b-24-022,morality,morality-grade7-lower,24,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++md-7b-24-902,morality,morality-grade7-lower,24,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-7b-sup-17019,morality,morality-grade7-lower,21,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-25-102,morality,morality-grade8-upper,25,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-30-109,morality,morality-grade8-upper,30,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++md-8a-31-004,morality,morality-grade8-upper,31,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-31-017,morality,morality-grade8-upper,31,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-32-025,morality,morality-grade8-upper,32,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-33-110,morality,morality-grade8-upper,33,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-34-007,morality,morality-grade8-upper,34,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-35-002,morality,morality-grade8-upper,35,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-35-102,morality,morality-grade8-upper,35,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-sup-18019,morality,morality-grade8-upper,32,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8a-sup-18023,morality,morality-grade8-upper,36,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-37-014,morality,morality-grade8-lower,37,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-38-009,morality,morality-grade8-lower,38,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-38-010,morality,morality-grade8-lower,38,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-39-006,morality,morality-grade8-lower,39,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-39-014,morality,morality-grade8-lower,39,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-39-901,morality,morality-grade8-lower,39,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-42-008,morality,morality-grade8-lower,42,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-43-005,morality,morality-grade8-lower,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-43-006,morality,morality-grade8-lower,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-43-007,morality,morality-grade8-lower,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-43-009,morality,morality-grade8-lower,43,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-44-003,morality,morality-grade8-lower,44,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-8b-44-104,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++md-8b-46-901,morality,morality-grade8-lower,46,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-47-102,morality,morality-grade8-lower,47,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-8b-47-103,morality,morality-grade8-lower,47,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-8b-47-108,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++md-8b-47-902,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++md-8b-48-002,morality,morality-grade8-lower,48,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-8b-48-101,,,,,no,yes,,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++md-8b-49-014,morality,morality-grade8-lower,49,judge,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-50-001,morality,morality-grade8-lower,50,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-8b-50-101,,,,,no,yes,yes,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++md-8b-50-102,morality,morality-grade8-lower,50,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-8b-sup-19020,morality,morality-grade8-lower,41,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_题库盲解抽样复核.md,
++md-9a-51-011,morality,morality-grade9-upper,51,choice,yes,,yes,保留,,reports/dev/20261202_题库真重复清理.md,
++md-9a-51-025,morality,morality-grade9-upper,51,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-9a-52-905,morality,morality-grade9-upper,52,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-9a-55-003,morality,morality-grade9-upper,55,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-9a-56-903,morality,morality-grade9-upper,56,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-9a-58-013,,,,,no,yes,,已删除,,reports/dev/20261202_题库真重复清理.md,
++md-9a-sup-20007,morality,morality-grade9-upper,54,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_地理生物道法全量复核.md,
++md-9b-63-001,morality,morality-grade9-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++md-9b-63-017,morality,morality-grade9-lower,63,choice,yes,,,存在，待人工核对修正,,reports/dev/20261202_题库真重复清理.md,
++md-9b-65-002,,,,,no,yes,,已删除,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++md-9b-65-018,morality,morality-grade9-lower,65,choice,yes,,yes,保留,,reports/dev/20261201_地理生物道法全量复核.md;reports/dev/20261202_题库真重复清理.md,
++md-9b-sup-21006,morality,morality-grade9-lower,64,fill,yes,,,存在，待人工核对修正,,reports/dev/20261201_题库盲解抽样复核.md,
++wh-9a-84-202,history,world-history-grade9-upper,84,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++wh-9a-84-204,history,world-history-grade9-upper,84,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++wh-9a-84-209,history,world-history-grade9-upper,84,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++wh-9a-84-210,history,world-history-grade9-upper,84,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++wh-9a-91-213,history,world-history-grade9-upper,91,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
++wh-9a-97-221,history,world-history-grade9-upper,97,choice,yes,,,存在，待人工核对修正,,reports/dev/20261201_历史化学全量复核.md,
+diff --git a/scripts/audit-quiz-corrections.mjs b/scripts/audit-quiz-corrections.mjs
+new file mode 100644
+index 0000000..be4e8f4
+--- /dev/null
++++ b/scripts/audit-quiz-corrections.mjs
+@@ -0,0 +1,169 @@
++#!/usr/bin/env node
++/**
++ * audit-quiz-corrections.mjs — 题库修正台账生成（只读 + 输出 CSV）
++ *
++ * 从历史复核/抽检/去重报告中提取题目 ID，核对当前题库：
++ *   - 题目是否还存在
++ *   - 去重清单要求删除的题是否已删除
++ *   - 去重清单要求保留的题是否还在
++ *
++ * 注意：脚本只能核对“题目是否存在/是否被删”，不能判断答案是否已按建议改对；
++ * 这部分保留 human_status 列，由人工盲解/复核后填写。
++ *
++ * 用法：
++ *   node scripts/audit-quiz-corrections.mjs
++ *   node scripts/audit-quiz-corrections.mjs --out reports/dev/题库修正台账.csv
++ */
++import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
++import { dirname, join, resolve } from 'node:path'
++import { fileURLToPath } from 'node:url'
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
++const DEFAULT_OUT = join(ROOT, 'reports', 'dev', '题库修正台账.csv')
++const ID_RE = /\b(?:ls|md|geo|bio|chem|wh)-[0-9][a-z0-9]*(?:-[a-z0-9]+){1,4}\b/g
++
++const REPORTS = [
++  'reports/dev/20261201_历史化学全量复核.md',
++  'reports/dev/20261201_地理生物道法全量复核.md',
++  'reports/dev/20261201_题库盲解抽样复核.md',
++  'reports/dev/20261202_题库真重复清理.md'
++]
++
++const args = process.argv.slice(2)
++let outFile = DEFAULT_OUT
++for (let i = 0; i < args.length; i += 1) {
++  if (args[i] === '--out') outFile = resolve(process.cwd(), args[++i] || '')
++  else if (args[i] === '--help' || args[i] === '-h') {
++    console.log('用法：node scripts/audit-quiz-corrections.mjs [--out <csv>]')
++    process.exit(0)
++  }
++}
++
++function readJson(file, label) {
++  try {
++    return JSON.parse(readFileSync(file, 'utf8'))
++  } catch (err) {
++    console.error(`[ledger] ${label} 读取失败：${file}（${err.message}）`)
++    process.exit(1)
++  }
++}
++
++function lessonOf(q) {
++  const explicit = Number(q.lesson)
++  if (Number.isInteger(explicit) && explicit > 0) return explicit
++  const parts = String(q.id || '').split('-')
++  if (parts[2] && /^\d+$/.test(parts[2])) return Number(parts[2])
++  const tag = (q.tags || []).find((item) => /^(?:[^\d第]*)?第\d+[课节]$/.test(String(item)))
++  return tag ? Number(String(tag).replace(/\D/g, '')) : 0
++}
++
++const bookMap = readJson(join(ROOT, 'src', 'packageQuiz', 'quizKit', 'quiz-book-map.json'), 'quiz-book-map.json')
++const index = new Map()
++for (const book of bookMap) {
++  const data = readJson(join(ROOT, 'src', 'data', book.source), book.source)
++  for (const q of data) {
++    index.set(String(q.id), {
++      id: String(q.id),
++      subject: book.subject,
++      book: book.id,
++      lesson: lessonOf(q),
++      type: q.type || '',
++      answer: q.answer,
++      answerText: q.answerText || ''
++    })
++  }
++}
++
++const entries = new Map()
++for (const report of REPORTS) {
++  const full = join(ROOT, report)
++  if (!existsSync(full)) continue
++  const text = readFileSync(full, 'utf8')
++  for (const line of text.split(/\r?\n/)) {
++    const ids = [...new Set(line.match(ID_RE) || [])]
++    if (!ids.length) continue
++
++    let deleteIds = []
++    let keepIds = []
++    const cells = line.split('|').map((cell) => cell.trim())
++    const isDuplicateReport = report.includes('题库真重复清理')
++    if (isDuplicateReport && cells.length >= 6 && (cells[3] || '').match(ID_RE) && (cells[4] || '').match(ID_RE)) {
++      // 去重表：| # | 册/课 | 删除 | 保留 | 理由 |
++      // split('|') 后第 0 项为空，删除/保留分别是第 3、4 项
++      deleteIds = [...new Set((cells[3] || '').match(ID_RE) || [])]
++      keepIds = [...new Set((cells[4] || '').match(ID_RE) || [])]
++    } else if (isDuplicateReport && /删除|移除/.test(line) && !/保留/.test(line)) {
++      deleteIds = ids
++    } else if (isDuplicateReport && /保留/.test(line) && !/删除|移除/.test(line)) {
++      keepIds = ids
++    } else {
++      for (const id of ids) {
++        const item = entries.get(id) || { id, reports: new Set(), deleteListed: false, keepListed: false }
++        item.reports.add(report)
++        entries.set(id, item)
++      }
++      continue
++    }
++    if (!deleteIds.length && !keepIds.length) continue
++
++    for (const id of deleteIds) {
++      const item = entries.get(id) || { id, reports: new Set(), deleteListed: false, keepListed: false }
++      item.reports.add(report)
++      item.deleteListed = true
++      entries.set(id, item)
++    }
++    for (const id of keepIds) {
++      const item = entries.get(id) || { id, reports: new Set(), deleteListed: false, keepListed: false }
++      item.reports.add(report)
++      item.keepListed = true
++      entries.set(id, item)
++    }
++  }
++}
++
++const rows = []
++for (const id of [...entries.keys()].sort()) {
++  const meta = entries.get(id)
++  const current = index.get(id)
++  let status = ''
++  if (meta.deleteListed) status = current ? '未删除（需处理）' : '已删除'
++  else if (meta.keepListed) status = current ? '保留' : '缺失（需处理）'
++  else status = current ? '存在，待人工核对修正' : '缺失（需核对）'
++  rows.push({
++    id,
++    subject: current ? current.subject : '',
++    book: current ? current.book : '',
++    lesson: current ? current.lesson : '',
++    type: current ? current.type : '',
++    present: current ? 'yes' : 'no',
++    deleteListed: meta.deleteListed ? 'yes' : '',
++    keepListed: meta.keepListed ? 'yes' : '',
++    status,
++    humanStatus: '',
++    reports: [...meta.reports].join(';'),
++    note: meta.deleteListed && current ? '去重清单要求删除，但当前仍存在' : ''
++  })
++}
++
++function csv(value) {
++  const text = String(value == null ? '' : value)
++  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
++}
++
++const header = ['id', 'subject', 'book', 'lesson', 'type', 'present', 'delete_listed', 'keep_listed', 'status', 'human_status', 'reports', 'note']
++const lines = [header.join(',')]
++for (const row of rows) {
++  lines.push([
++    row.id, row.subject, row.book, row.lesson, row.type, row.present,
++    row.deleteListed, row.keepListed, row.status, row.humanStatus, row.reports, row.note
++  ].map(csv).join(','))
++}
++
++mkdirSync(dirname(outFile), { recursive: true })
++writeFileSync(outFile, `${lines.join('\n')}\n`)
++
++const counts = {}
++for (const row of rows) counts[row.status] = (counts[row.status] || 0) + 1
++console.log(`[ledger] 报告 ${REPORTS.length} 份，提取题目 ID ${rows.length} 个`)
++for (const [status, count] of Object.entries(counts)) console.log(`[ledger] ${status}：${count}`)
++console.log(`[ledger] 输出：${outFile}`)
+diff --git a/scripts/audit-quiz-sample.mjs b/scripts/audit-quiz-sample.mjs
+new file mode 100644
+index 0000000..ef0ee47
+--- /dev/null
++++ b/scripts/audit-quiz-sample.mjs
+@@ -0,0 +1,210 @@
++#!/usr/bin/env node
++/**
++ * audit-quiz-sample.mjs — 分层抽检样本生成（只读 + CSV）
++ *
++ * 按「学科 → 册 → 题型」分层，固定种子抽取固定数量题目，供人工盲解。
++ * 默认 200 题，种子 20261215；输出不含答案，避免先看答案。
++ *
++ * 用法：
++ *   node scripts/audit-quiz-sample.mjs
++ *   node scripts/audit-quiz-sample.mjs --count 200 --seed 20261215
++ *   node scripts/audit-quiz-sample.mjs --with-answer
++ */
++import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
++import { dirname, join, resolve } from 'node:path'
++import { fileURLToPath } from 'node:url'
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
++const BOOK_MAP = join(ROOT, 'src', 'packageQuiz', 'quizKit', 'quiz-book-map.json')
++const DEFAULT_OUT = join(ROOT, 'reports', 'content')
++const SUBJECT_LABEL = { history: '历史', morality: '道法', geography: '地理', biology: '生物', chemistry: '化学' }
++
++const args = process.argv.slice(2)
++let count = 200
++let seed = 20261215
++let outDir = DEFAULT_OUT
++let withAnswer = false
++for (let i = 0; i < args.length; i += 1) {
++  if (args[i] === '--count') count = Number(args[++i])
++  else if (args[i] === '--seed') seed = Number(args[++i])
++  else if (args[i] === '--out') outDir = resolve(process.cwd(), args[++i] || '')
++  else if (args[i] === '--with-answer') withAnswer = true
++  else if (args[i] === '--help' || args[i] === '-h') {
++    console.log('用法：node scripts/audit-quiz-sample.mjs [--count 200] [--seed 20261215] [--out <dir>] [--with-answer]')
++    process.exit(0)
++  }
++}
++if (!Number.isInteger(count) || count <= 25) {
++  console.error('[sample] count 必须是大于 25 的整数（保证每册至少 1 题）')
++  process.exit(1)
++}
++
++function readJson(file, label) {
++  try {
++    return JSON.parse(readFileSync(file, 'utf8'))
++  } catch (err) {
++    console.error(`[sample] ${label} 读取失败：${file}（${err.message}）`)
++    process.exit(1)
++  }
++}
++
++function lessonOf(q) {
++  const explicit = Number(q.lesson)
++  if (Number.isInteger(explicit) && explicit > 0) return explicit
++  const parts = String(q.id || '').split('-')
++  if (parts[2] && /^\d+$/.test(parts[2])) return Number(parts[2])
++  const tag = (q.tags || []).find((item) => /^(?:[^\d第]*)?第\d+[课节]$/.test(String(item)))
++  return tag ? Number(String(tag).replace(/\D/g, '')) : 0
++}
++
++function hashString(text) {
++  let hash = 2166136261
++  for (let i = 0; i < text.length; i += 1) {
++    hash ^= text.charCodeAt(i)
++    hash = Math.imul(hash, 16777619)
++  }
++  return hash >>> 0
++}
++
++function mulberry32(seedValue) {
++  let a = seedValue >>> 0
++  return function next() {
++    a += 0x6D2B79F5
++    let t = a
++    t = Math.imul(t ^ (t >>> 15), t | 1)
++    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
++    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
++  }
++}
++
++function allocate(total, items, minEach = 1) {
++  if (total < items.length * minEach) {
++    throw new Error(`无法分配 ${total} 题到 ${items.length} 个分组（每组至少 ${minEach}）`)
++  }
++  const result = new Map(items.map((item) => [item.key, minEach]))
++  let remaining = total - items.length * minEach
++  const weightSum = items.reduce((sum, item) => sum + item.weight, 0) || 1
++  const raw = items.map((item) => ({ key: item.key, value: (remaining * item.weight) / weightSum }))
++  let used = 0
++  for (const item of raw) {
++    const give = Math.min(Math.floor(item.value), (items.find((x) => x.key === item.key).max || Infinity) - minEach)
++    result.set(item.key, result.get(item.key) + Math.max(0, give))
++    used += Math.max(0, give)
++  }
++  const remainders = raw
++    .map((item) => ({ ...item, rest: item.value - Math.floor(item.value) }))
++    .sort((a, b) => b.rest - a.rest)
++  let left = remaining - used
++  let cursor = 0
++  while (left > 0 && remainders.length) {
++    const item = remainders[cursor % remainders.length]
++    const max = items.find((x) => x.key === item.key).max
++    if (result.get(item.key) < max) {
++      result.set(item.key, result.get(item.key) + 1)
++      left -= 1
++    }
++    cursor += 1
++    if (cursor > remainders.length * 1000) break
++  }
++  return result
++}
++
++function shuffle(list, rand) {
++  const copy = [...list]
++  for (let i = copy.length - 1; i > 0; i -= 1) {
++    const j = Math.floor(rand() * (i + 1))
++    ;[copy[i], copy[j]] = [copy[j], copy[i]]
++  }
++  return copy
++}
++
++function csv(value) {
++  const text = String(value == null ? '' : value)
++  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
++}
++
++const bookMap = readJson(BOOK_MAP, 'quiz-book-map.json')
++const books = bookMap.map((book) => {
++  const data = readJson(join(ROOT, 'src', 'data', book.source), book.source)
++  return {
++    ...book,
++    data,
++    byType: data.reduce((acc, q) => {
++      const type = q.type || 'unknown'
++      ;(acc[type] = acc[type] || []).push(q)
++      return acc
++    }, {})
++  }
++})
++
++const subjectItems = Object.keys(SUBJECT_LABEL)
++  .map((subject) => {
++    const rows = books.filter((book) => book.subject === subject)
++    return { key: subject, weight: rows.reduce((sum, book) => sum + book.data.length, 0), max: rows.reduce((sum, book) => sum + book.data.length, 0) }
++  })
++  .filter((item) => item.weight > 0)
++
++const subjectQuota = allocate(count, subjectItems, 1)
++const picked = []
++
++for (const subject of subjectItems.map((item) => item.key)) {
++  const subjectBooks = books.filter((book) => book.subject === subject)
++  const bookQuota = allocate(
++    subjectQuota.get(subject),
++    subjectBooks.map((book) => ({ key: book.id, weight: book.data.length, max: book.data.length })),
++    1
++  )
++  for (const book of subjectBooks) {
++    const quota = bookQuota.get(book.id)
++    const types = Object.keys(book.byType)
++    const typeItems = types.map((type) => ({ key: type, weight: book.byType[type].length, max: book.byType[type].length }))
++    const typeQuota = allocate(quota, typeItems, 0)
++    const rand = mulberry32(hashString(`${seed}:${book.id}`))
++    for (const type of types) {
++      const take = typeQuota.get(type)
++      if (!take) continue
++      const pool = shuffle(book.byType[type], rand).slice(0, take)
++      for (const q of pool) {
++        picked.push({
++          id: q.id,
++          subject,
++          subjectLabel: SUBJECT_LABEL[subject],
++          book: book.id,
++          volume: book.volume,
++          lesson: lessonOf(q),
++          type: q.type || '',
++          difficulty: q.difficulty || '',
++          content: q.content || q.question || '',
++          options: Array.isArray(q.options) ? q.options.join(' | ') : '',
++          answer: q.answer,
++          answerText: q.answerText || '',
++          explanation: q.explanation || ''
++        })
++      }
++    }
++  }
++}
++
++picked.sort((a, b) => a.subject.localeCompare(b.subject) || a.book.localeCompare(b.book) || String(a.id).localeCompare(String(b.id)))
++
++const header = ['id', 'subject', 'book', 'volume', 'lesson', 'type', 'difficulty', 'content', 'options', 'verdict', 'suggested_answer', 'note']
++if (withAnswer) header.push('answer', 'answer_text', 'explanation')
++const lines = [header.join(',')]
++for (const row of picked) {
++  const cells = [row.id, row.subject, row.book, row.volume, row.lesson, row.type, row.difficulty, row.content, row.options, '', '', '']
++  if (withAnswer) cells.push(row.answer, row.answerText, row.explanation)
++  lines.push(cells.map(csv).join(','))
++}
++
++mkdirSync(outDir, { recursive: true })
++const suffix = withAnswer ? '-answer' : ''
++const outFile = join(outDir, `quiz-sample-${seed}${suffix}.csv`)
++writeFileSync(outFile, `${lines.join('\n')}\n`)
++
++console.log(`[sample] 种子 ${seed}，抽取 ${picked.length} 题（目标 ${count}）`)
++for (const subject of subjectItems.map((item) => item.key)) {
++  const rows = picked.filter((item) => item.subject === subject)
++  console.log(`[sample] ${SUBJECT_LABEL[subject]}：${rows.length} 题 / ${new Set(rows.map((item) => item.book)).size} 册`)
++}
++console.log(`[sample] 输出：${outFile}`)
++console.log('[sample] 盲解后填写 verdict（pass/fail）与 suggested_answer，再运行 --with-answer 生成对照表')
+diff --git a/scripts/check-content-pack.mjs b/scripts/check-content-pack.mjs
+new file mode 100644
+index 0000000..68df58b
+--- /dev/null
++++ b/scripts/check-content-pack.mjs
+@@ -0,0 +1,199 @@
++#!/usr/bin/env node
++/**
++ * check-content-pack.mjs — 内容包结构与包体门禁
++ *
++ * 只读检查：
++ *   - zip 条目数 <= 20,000
++ *   - 解压总量 <= 1 GB
++ *   - zip 文件 <= 512 MB
++ *   - zip 根目录只能是 quiz/ config/ cards/ story-intros/ search/
++ *   - 不允许绝对路径、..、反斜杠、__MACOSX
++ *   - 可选：与 updates/version.json 的 content sha256/size 对比
++ *
++ * 用法：
++ *   node scripts/check-content-pack.mjs
++ *   node scripts/check-content-pack.mjs updates/content/content-pack-2026120116.zip
++ *   node scripts/check-content-pack.mjs --version updates/version.json <zip>
++ *
++ * 退出码：0 通过；1 失败。
++ */
++import { createHash } from 'node:crypto'
++import { execFileSync } from 'node:child_process'
++import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
++import { dirname, join, resolve, basename } from 'node:path'
++import { fileURLToPath } from 'node:url'
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
++const DEFAULT_DIR = join(ROOT, 'updates', 'content')
++export const LIMITS = {
++  maxEntries: 20000,
++  maxUncompressed: 1024 * 1024 * 1024,
++  maxZip: 512 * 1024 * 1024,
++  maxManifest: 2 * 1024 * 1024
++}
++export const ALLOWED_ROOTS = ['quiz', 'config', 'cards', 'story-intros', 'search']
++
++function sha256File(file) {
++  return createHash('sha256').update(readFileSync(file)).digest('hex')
++}
++
++function parseZipListing(zipPath) {
++  let text = ''
++  try {
++    text = execFileSync('unzip', ['-l', zipPath], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
++  } catch (err) {
++    throw new Error(`无法读取 zip（需要系统 unzip）：${(err && err.message) || err}`)
++  }
++  const entries = []
++  for (const line of text.split(/\r?\n/)) {
++    if (!/^\s*\d+\s+/.test(line)) continue
++    const match = line.match(/^\s*(\d+)\s+\S+\s+\S+\s+(.+?)\s*$/)
++    if (!match) continue
++    const name = match[2].replace(/\\/g, '/')
++    if (!name || name === 'Name') continue
++    entries.push({ name, size: Number(match[1]) })
++  }
++  return entries
++}
++
++export function checkContentPack({ zipPath, versionFile = null, limits = {} } = {}) {
++  const cfg = { ...LIMITS, ...limits }
++  const errors = []
++  const warnings = []
++  const stats = { entries: 0, files: 0, directories: 0, uncompressed: 0, zipSize: 0 }
++
++  if (!zipPath || !existsSync(zipPath) || !statSync(zipPath).isFile()) {
++    return { ok: false, errors: [`内容包不存在：${zipPath}`], warnings, stats }
++  }
++
++  const zipSize = statSync(zipPath).size
++  stats.zipSize = zipSize
++  if (zipSize > cfg.maxZip) {
++    errors.push(`zip 体积 ${zipSize} B 超过上限 ${cfg.maxZip} B（512 MB）`)
++  }
++
++  let entries
++  try {
++    entries = parseZipListing(zipPath)
++  } catch (err) {
++    return { ok: false, errors: [err.message], warnings, stats }
++  }
++
++  stats.entries = entries.length
++  for (const entry of entries) {
++    stats.uncompressed += entry.size
++    if (entry.name.endsWith('/')) stats.directories += 1
++    else stats.files += 1
++
++    if (entry.name.startsWith('/') || /^[a-zA-Z]:\//.test(entry.name)) {
++      errors.push(`绝对路径不允许：${entry.name}`)
++    }
++    if (entry.name.split('/').includes('..')) {
++      errors.push(`路径越界不允许：${entry.name}`)
++    }
++    if (entry.name.startsWith('__MACOSX/')) {
++      errors.push(`不应包含 macOS 元数据：${entry.name}`)
++    }
++    if (entry.name.includes('\\')) {
++      errors.push(`不应包含反斜杠路径：${entry.name}`)
++    }
++    const root = entry.name.replace(/\/$/, '').split('/')[0]
++    if (root && !ALLOWED_ROOTS.includes(root)) {
++      errors.push(`zip 根目录不允许出现 ${root}/：${entry.name}（只允许 ${ALLOWED_ROOTS.join('/ ')}/）`)
++    }
++    if (/\.(gz|br)$/i.test(entry.name)) {
++      errors.push(`内容包不应包含预压缩文件：${entry.name}`)
++    }
++  }
++
++  if (stats.entries > cfg.maxEntries) {
++    errors.push(`zip 条目 ${stats.entries} 超过上限 ${cfg.maxEntries}`)
++  }
++  if (stats.uncompressed > cfg.maxUncompressed) {
++    errors.push(`解压总量 ${stats.uncompressed} B 超过上限 ${cfg.maxUncompressed} B（1 GB）`)
++  }
++
++  if (versionFile) {
++    if (!existsSync(versionFile)) {
++      errors.push(`版本清单不存在：${versionFile}`)
++    } else {
++      const manifestSize = statSync(versionFile).size
++      if (manifestSize > cfg.maxManifest) {
++        errors.push(`version.json 体积 ${manifestSize} B 超过上限 ${cfg.maxManifest} B（2 MB）`)
++      }
++      try {
++        const versionData = JSON.parse(readFileSync(versionFile, 'utf8'))
++        const content = versionData && versionData.packages && versionData.packages.content
++        if (!content || !content.url) {
++          warnings.push('version.json 没有 packages.content.url，跳过内容包 hash 对比')
++        } else if (basename(content.url) === basename(zipPath)) {
++          const actualSha = sha256File(zipPath)
++          if (content.sha256 && content.sha256 !== actualSha) {
++            errors.push(`内容包 sha256 不一致：version.json ${content.sha256}，实际 ${actualSha}`)
++          }
++          if (content.size != null && Number(content.size) !== zipSize) {
++            errors.push(`内容包 size 不一致：version.json ${content.size}，实际 ${zipSize}`)
++          }
++        } else {
++          warnings.push(`zip 文件名与 version.json 的 content.url 不一致（${basename(content.url)}），跳过 hash 对比`)
++        }
++      } catch (err) {
++        errors.push(`version.json 不是合法 JSON：${err.message}`)
++      }
++    }
++  }
++
++  return { ok: errors.length === 0, errors, warnings, stats }
++}
++
++export function formatReport(result) {
++  const lines = []
++  lines.push(`[check-pack] 条目 ${result.stats.entries}（文件 ${result.stats.files} / 目录 ${result.stats.directories}）`)
++  lines.push(`[check-pack] 解压 ${(result.stats.uncompressed / 1024 / 1024).toFixed(2)} MB，zip ${(result.stats.zipSize / 1024 / 1024).toFixed(2)} MB`)
++  for (const warning of result.warnings) lines.push(`[check-pack] 警告：${warning}`)
++  for (const error of result.errors) lines.push(`[check-pack] 错误：${error}`)
++  lines.push(result.ok ? '[check-pack] 通过' : '[check-pack] 失败')
++  return lines.join('\n')
++}
++
++function defaultZip() {
++  if (!existsSync(DEFAULT_DIR)) return null
++  const zips = readdirSync(DEFAULT_DIR).filter((name) => name.endsWith('.zip')).sort()
++  return zips.length ? join(DEFAULT_DIR, zips[zips.length - 1]) : null
++}
++
++const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
++if (isMain) {
++  const args = process.argv.slice(2)
++  let zipPath = null
++  let versionFile = null
++  for (let i = 0; i < args.length; i += 1) {
++    const arg = args[i]
++    if (arg === '--help' || arg === '-h') {
++      console.log('用法：node scripts/check-content-pack.mjs [zip] [--version <version.json>]')
++      process.exit(0)
++    } else if (arg === '--version') {
++      versionFile = resolve(process.cwd(), args[++i] || '')
++    } else if (arg.startsWith('--version=')) {
++      versionFile = resolve(process.cwd(), arg.slice('--version='.length))
++    } else if (!arg.startsWith('--')) {
++      zipPath = resolve(process.cwd(), arg)
++    } else {
++      console.error(`[check-pack] 未知参数：${arg}`)
++      process.exit(1)
++    }
++  }
++  if (!zipPath) zipPath = defaultZip()
++  if (!zipPath) {
++    console.error('[check-pack] 找不到内容包；请传入 zip 路径，或先生成 updates/content/*.zip')
++    process.exit(1)
++  }
++  if (!versionFile) {
++    const candidate = join(ROOT, 'updates', 'version.json')
++    if (existsSync(candidate)) versionFile = candidate
++  }
++  const result = checkContentPack({ zipPath, versionFile })
++  console.log(`[check-pack] 检查：${zipPath}`)
++  console.log(formatReport(result))
++  process.exit(result.ok ? 0 : 1)
++}
+diff --git a/scripts/content-coverage.mjs b/scripts/content-coverage.mjs
+new file mode 100644
+index 0000000..047254c
+--- /dev/null
++++ b/scripts/content-coverage.mjs
+@@ -0,0 +1,275 @@
++#!/usr/bin/env node
++/**
++ * content-coverage.mjs — 内容覆盖清单（只读）
++ *
++ * 从题库源、知识卡、剧情引子、知识索引、先修配置生成：
++ *   reports/content/coverage.md
++ *   reports/content/coverage.csv
++ *
++ * 用法：
++ *   node scripts/content-coverage.mjs
++ *   node scripts/content-coverage.mjs --out reports/content
++ */
++import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
++import { dirname, join, resolve } from 'node:path'
++import { fileURLToPath } from 'node:url'
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
++const DATA_DIR = join(ROOT, 'src', 'data')
++const STATIC_DIR = join(ROOT, 'src', 'static')
++const BOOK_MAP = join(ROOT, 'src', 'packageQuiz', 'quizKit', 'quiz-book-map.json')
++const PREREQ = join(STATIC_DIR, 'config', 'prereq.json')
++const DEFAULT_OUT = join(ROOT, 'reports', 'content')
++
++const args = process.argv.slice(2)
++let outDir = DEFAULT_OUT
++for (let i = 0; i < args.length; i += 1) {
++  if (args[i] === '--out') outDir = resolve(process.cwd(), args[++i] || '')
++  else if (args[i] === '--help' || args[i] === '-h') {
++    console.log('用法：node scripts/content-coverage.mjs [--out <dir>]')
++    process.exit(0)
++  }
++}
++
++const SUBJECT_LABEL = {
++  history: '历史',
++  morality: '道法',
++  geography: '地理',
++  biology: '生物',
++  chemistry: '化学'
++}
++const LEVEL_WORDS = new Set(['识记', '理解', '应用', '分析', '分析评价', '综合', '创造', '核心概念', '基础知识'])
++
++function readJson(file, label) {
++  try {
++    return JSON.parse(readFileSync(file, 'utf8'))
++  } catch (err) {
++    console.error(`[coverage] ${label} 读取失败：${file}（${err.message}）`)
++    process.exit(1)
++  }
++}
++
++function lessonOf(q) {
++  const explicit = Number(q.lesson)
++  if (Number.isInteger(explicit) && explicit > 0) return explicit
++  const parts = String(q.id || '').split('-')
++  if (parts[2] && /^\d+$/.test(parts[2])) return Number(parts[2])
++  const tag = (q.tags || []).find((item) => /^(?:[^\d第]*)?第\d+[课节]$/.test(String(item)))
++  return tag ? Number(String(tag).replace(/\D/g, '')) : 0
++}
++
++function pointOf(q) {
++  const tags = Array.isArray(q.tags) ? q.tags : []
++  return tags.slice(1).filter((tag) => tag && !LEVEL_WORDS.has(String(tag)) && !/^第\d+[课节]$/.test(String(tag)))
++}
++
++function volumeKey(volume) {
++  if (volume.endsWith('7a')) return 'upper'
++  if (volume.endsWith('7b')) return 'lower'
++  const match = String(volume).match(/(\d)([ab])$/)
++  return match ? `grade${match[1]}${match[2]}` : String(volume)
++}
++
++function introKey(volume) {
++  const match = String(volume).match(/(\d)([ab])$/)
++  return match ? `${match[1]}${match[2]}` : String(volume)
++}
++
++function cardFilesFor(subject) {
++  if (subject === 'history') return ['history.json', 'history-grade9.json']
++  if (subject === 'morality') return ['politics.json']
++  return [`${subject}.json`]
++}
++
++const bookMap = readJson(BOOK_MAP, 'quiz-book-map.json')
++const prereq = existsSync(PREREQ) ? readJson(PREREQ, 'prereq.json') : { edges: [] }
++const prereqIn = new Map()
++for (const edge of prereq.edges || []) {
++  const key = String(edge.to || '').split(':').slice(0, 2).join(':')
++  prereqIn.set(key, (prereqIn.get(key) || 0) + 1)
++}
++
++const cards = new Map()
++for (const subject of Object.keys(SUBJECT_LABEL)) {
++  for (const file of cardFilesFor(subject)) {
++    const full = join(STATIC_DIR, 'cards', file)
++    if (!existsSync(full)) continue
++    const data = readJson(full, file)
++    for (const [key, value] of Object.entries(data.volumes || {})) {
++      const count = value.cards && typeof value.cards === 'object'
++        ? Object.keys(value.cards).length
++        : Array.isArray(value.cards) ? value.cards.length : 0
++      cards.set(`${data.subject || subject}:${key}`, (cards.get(`${data.subject || subject}:${key}`) || 0) + count)
++    }
++  }
++}
++
++const intros = new Map()
++const introDir = join(STATIC_DIR, 'story-intros')
++if (existsSync(introDir)) {
++  for (const file of readdirSync(introDir).filter((name) => name.endsWith('.json'))) {
++    const data = readJson(join(introDir, file), file)
++    const key = file.replace('.json', '')
++    let image = 0
++    let voice = 0
++    for (const item of Object.values(data)) {
++      if (item && item.image && item.image.src) image += 1
++      if (item && item.voice) voice += 1
++    }
++    intros.set(key, { count: Object.keys(data).length, image, voice })
++  }
++}
++
++const books = []
++for (const book of bookMap) {
++  const data = readJson(join(DATA_DIR, book.source), book.source)
++  const lessons = new Map()
++  const points = new Set()
++  const types = {}
++  const difficulty = {}
++  for (const q of data) {
++    const lesson = lessonOf(q)
++    lessons.set(lesson, (lessons.get(lesson) || 0) + 1)
++    for (const point of pointOf(q)) points.add(point)
++    types[q.type || 'unknown'] = (types[q.type || 'unknown'] || 0) + 1
++    difficulty[q.difficulty || 0] = (difficulty[q.difficulty || 0] || 0) + 1
++  }
++  const perLesson = Array.from(lessons.values())
++  const cardKey = `${book.subject}:${volumeKey(book.volume)}`
++  const intro = intros.get(`${book.subject}-${introKey(book.volume)}`) || { count: 0, image: 0, voice: 0 }
++  const prereqKey = `${book.subject}:${volumeKey(book.volume)}`
++  books.push({
++    subject: book.subject,
++    subjectLabel: SUBJECT_LABEL[book.subject] || book.subject,
++    id: book.id,
++    volume: book.volume,
++    lessons: lessons.size,
++    questions: data.length,
++    minPerLesson: perLesson.length ? Math.min(...perLesson) : 0,
++    maxPerLesson: perLesson.length ? Math.max(...perLesson) : 0,
++    avgPerLesson: perLesson.length ? (data.length / lessons.size).toFixed(1) : '0',
++    points: points.size,
++    types,
++    difficulty,
++    cards: cards.get(cardKey) || 0,
++    introCount: intro.count,
++    introImage: intro.image,
++    introVoice: intro.voice,
++    prereqIn: prereqIn.get(prereqKey) || 0
++  })
++}
++
++const totals = books.reduce(
++  (acc, book) => {
++    acc.books += 1
++    acc.lessons += book.lessons
++    acc.questions += book.questions
++    acc.cards += book.cards
++    acc.intros += book.introCount
++    acc.introImage += book.introImage
++    acc.introVoice += book.introVoice
++    return acc
++  },
++  { books: 0, lessons: 0, questions: 0, cards: 0, intros: 0, introImage: 0, introVoice: 0 }
++)
++
++const bySubject = {}
++for (const book of books) {
++  const item = bySubject[book.subject] || { label: book.subjectLabel, books: 0, lessons: 0, questions: 0, cards: 0, intros: 0 }
++  item.books += 1
++  item.lessons += book.lessons
++  item.questions += book.questions
++  item.cards += book.cards
++  item.intros += book.introCount
++  bySubject[book.subject] = item
++}
++
++const flags = []
++for (const book of books) {
++  if (book.cards < book.lessons) flags.push(`${book.id}：知识卡 ${book.cards} < 课数 ${book.lessons}`)
++  if (book.introCount < book.lessons) flags.push(`${book.id}：引子 ${book.introCount} < 课数 ${book.lessons}`)
++  if (book.introImage === 0) flags.push(`${book.id}：引子无配图`)
++  if (book.introVoice === 0) flags.push(`${book.id}：引子无朗读`)
++  if (book.minPerLesson < 10) flags.push(`${book.id}：单课题量最低 ${book.minPerLesson}`)
++  if (book.points < book.lessons) flags.push(`${book.id}：知识点 ${book.points} < 课数 ${book.lessons}`)
++}
++
++const lines = []
++lines.push('# 内容覆盖清单')
++lines.push('')
++lines.push('> 由 `scripts/content-coverage.mjs` 从 `src/data`、`src/static` 生成；只读统计，不含运行时行为。')
++lines.push('')
++lines.push('## 总览')
++lines.push('')
++lines.push('| 指标 | 数值 |')
++lines.push('|---|---:|')
++lines.push(`| 册数 | ${totals.books} |`)
++lines.push(`| 课数 | ${totals.lessons} |`)
++lines.push(`| 题量 | ${totals.questions} |`)
++lines.push(`| 知识卡 | ${totals.cards} |`)
++lines.push(`| 剧情引子 | ${totals.intros} |`)
++lines.push(`| 引子配图 | ${totals.introImage} |`)
++lines.push(`| 引子朗读 | ${totals.introVoice} |`)
++lines.push(`| 先修边 | ${(prereq.edges || []).length} |`)
++lines.push('')
++lines.push('## 按学科')
++lines.push('')
++lines.push('| 学科 | 册 | 课 | 题 | 知识卡 | 引子 |')
++lines.push('|---|---:|---:|---:|---:|---:|')
++for (const [subject, item] of Object.entries(bySubject)) {
++  lines.push(`| ${item.label} | ${item.books} | ${item.lessons} | ${item.questions} | ${item.cards} | ${item.intros} |`)
++}
++lines.push('')
++lines.push('## 按册')
++lines.push('')
++lines.push('| 册 | 学科 | 课 | 题 | 每课最少 | 每课平均 | 知识点 | 知识卡 | 引子 | 引子图 | 引子朗读 | 先修入度 |')
++lines.push('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
++for (const book of books) {
++  lines.push(`| ${book.id} | ${book.subjectLabel} | ${book.lessons} | ${book.questions} | ${book.minPerLesson} | ${book.avgPerLesson} | ${book.points} | ${book.cards} | ${book.introCount} | ${book.introImage} | ${book.introVoice} | ${book.prereqIn} |`)
++}
++lines.push('')
++lines.push('## 需要关注')
++lines.push('')
++if (!flags.length) lines.push('- 无')
++else for (const flag of flags) lines.push(`- ${flag}`)
++lines.push('')
++lines.push('## 口径')
++lines.push('')
++lines.push('- 题量、课数、知识点、题型、难度：来自 `src/data/*.json`（以 `quiz-book-map.json` 登记的 25 册为准）。')
++lines.push('- 知识卡：来自 `src/static/cards/*.json`；按学科 + 册映射（七上/七下对应 upper/lower）。')
++lines.push('- 引子：来自 `src/static/story-intros/*.json`；按册文件统计条目数，配图/朗读按字段是否存在统计。')
++lines.push('- 先修入度：来自 `src/static/config/prereq.json` 的 `edges[].to`，按学科+册计数。')
++
++const csvHeader = ['subject', 'book', 'volume', 'lessons', 'questions', 'min_per_lesson', 'max_per_lesson', 'avg_per_lesson', 'points', 'cards', 'intros', 'intro_images', 'intro_voices', 'prereq_in', 'choice', 'judge', 'fill']
++const csvRows = [csvHeader.join(',')]
++for (const book of books) {
++  csvRows.push([
++    book.subject,
++    book.id,
++    book.volume,
++    book.lessons,
++    book.questions,
++    book.minPerLesson,
++    book.maxPerLesson,
++    book.avgPerLesson,
++    book.points,
++    book.cards,
++    book.introCount,
++    book.introImage,
++    book.introVoice,
++    book.prereqIn,
++    book.types.choice || 0,
++    book.types.judge || 0,
++    book.types.fill || 0
++  ].join(','))
++}
++
++mkdirSync(outDir, { recursive: true })
++writeFileSync(join(outDir, 'coverage.md'), `${lines.join('\n')}\n`)
++writeFileSync(join(outDir, 'coverage.csv'), `${csvRows.join('\n')}\n`)
++
++console.log(`[coverage] ${totals.books} 册 / ${totals.lessons} 课 / ${totals.questions} 题`)
++console.log(`[coverage] 知识卡 ${totals.cards} / 引子 ${totals.intros}（图 ${totals.introImage}，朗读 ${totals.introVoice}）`)
++console.log(`[coverage] 输出：${join(outDir, 'coverage.md')}`)
++console.log(`[coverage] 输出：${join(outDir, 'coverage.csv')}`)
++if (flags.length) console.log(`[coverage] 关注项 ${flags.length} 条，见 coverage.md`)
+diff --git a/scripts/preflight-publish.mjs b/scripts/preflight-publish.mjs
+index 451331b..bbc7785 100644
+--- a/scripts/preflight-publish.mjs
++++ b/scripts/preflight-publish.mjs
+@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path'
+ import { fileURLToPath } from 'node:url'
+ 
+ const HERE = dirname(fileURLToPath(import.meta.url))
+-const target = join(HERE, '..', '..', '..', 'deploy-kit', 'preflight-check.mjs')
++const target = join(HERE, '..', 'deploy-kit', 'preflight-check.mjs')
+ 
+ if (!existsSync(target)) {
+   console.error(`[preflight] 未找到自检实现：${target}`)
+diff --git a/scripts/publish-content.mjs b/scripts/publish-content.mjs
+index 92e10d5..c3bdebf 100644
+--- a/scripts/publish-content.mjs
++++ b/scripts/publish-content.mjs
+@@ -45,6 +45,7 @@ import {
+ import { tmpdir } from 'node:os'
+ import { dirname, join, resolve } from 'node:path'
+ import { fileURLToPath } from 'node:url'
++import { checkContentPack, formatReport, LIMITS } from './check-content-pack.mjs'
+ 
+ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+ const STATIC_DIR = join(ROOT, 'src', 'static')
+@@ -57,6 +58,7 @@ const CONTENT_DIR = join(UPDATES_DIR, 'content')
+ const BASELINE_DIR = join(ROOT, '.local', 'content-baseline')
+ const BASELINE_FILES_DIR = join(BASELINE_DIR, 'files')
+ const BASELINE_META = join(BASELINE_DIR, 'meta.json')
++const RELEASE_HISTORY_DIR = join(UPDATES_DIR, 'history')
+ const IMAGE_STATE_DIR = join(ROOT, '.local', 'image-overrides')
+ const IMAGE_STATE_FILE = join(IMAGE_STATE_DIR, 'state.json')
+ 
+@@ -458,6 +460,24 @@ function main() {
+     console.warn('[publish] 警告：src/data 题库源有变更，但 static/quiz 分片没变，可能跳过了分片重建（去掉 --no-build 或先运行 npm run quiz:assets）。')
+   }
+ 
++  // 发布前门禁：先按文本大小估算，真正 zip 生成后还会再检查一次
++  let estimatedBytes = 0
++  for (const rel of packFiles) {
++    if (rel === OVERRIDE_REL) estimatedBytes += Buffer.byteLength(imageOverrideText)
++    else if (rel === AUDIO_OVERRIDE_REL) estimatedBytes += Buffer.byteLength(audioOverrideText)
++    else if (rel === 'quiz/manifest.json' && partialManifestText) estimatedBytes += Buffer.byteLength(partialManifestText)
++    else if (existsSync(join(STATIC_DIR, rel))) estimatedBytes += statSync(join(STATIC_DIR, rel)).size
++  }
++  if (packFiles.length > LIMITS.maxEntries) {
++    fail(`预计 zip 条目 ${packFiles.length} 超过上限 ${LIMITS.maxEntries}`)
++  }
++  if (estimatedBytes > LIMITS.maxUncompressed) {
++    fail(`预计解压总量 ${formatSize(estimatedBytes)} 超过上限 ${formatSize(LIMITS.maxUncompressed)}`)
++  }
++  if (publishContent) {
++    console.log(`[publish] 预计 ${packFiles.length} 个文件 / ${formatSize(estimatedBytes)}（未压缩）`)
++  }
++
+   if (opts.dryRun) {
+     if (publishContent) {
+       console.log(`[publish] dry-run：未写入任何文件；正式发布将生成 content/content-pack-${nextVersion}.zip，contentVersion ${oldVersion} → ${nextVersion}`)
+@@ -472,6 +492,7 @@ function main() {
+   let zipName = ''
+   let zipSha = ''
+   let zipSize = 0
++  let packGate = null
+   if (publishContent) {
+     mkdirSync(CONTENT_DIR, { recursive: true })
+     zipName = `content-pack-${nextVersion}.zip`
+@@ -495,6 +516,18 @@ function main() {
+     }
+     zipSha = sha256File(zipPath)
+     zipSize = statSync(zipPath).size
++
++    const zipCount = readdirSync(CONTENT_DIR).filter((name) => name.endsWith('.zip')).length
++    if (zipCount > 3) {
++      rmSync(zipPath, { force: true })
++      fail(`updates/content/ 下已有 ${zipCount} 个 zip，平台预检最多 3 个；请先把旧包移到 .local/content-archive/`)
++    }
++    packGate = checkContentPack({ zipPath })
++    if (!packGate.ok) {
++      rmSync(zipPath, { force: true })
++      fail(`内容包门禁失败：\n${formatReport(packGate)}`)
++    }
++    console.log(`[publish] 内容包门禁通过：${packGate.stats.entries} 条目 / ${formatSize(packGate.stats.uncompressed)}（解压）`)
+   }
+ 
+   // 2) APK（可选）
+@@ -537,6 +570,39 @@ function main() {
+   if (apkUpdated) nextData.packages.apk = apkPackage
+   writeFileSync(VERSION_FILE, JSON.stringify(nextData, null, 2) + '\n')
+ 
++  // 3.1) 发布记录：条目、hash、包体，供审计/回滚（不入内容包）
++  if (publishContent) {
++    mkdirSync(RELEASE_HISTORY_DIR, { recursive: true })
++    const history = {
++      schemaVersion: 1,
++      contentVersion: nextVersion,
++      publishedAt: nextData.publishedAt,
++      versionName: versionData.apkVersionName || null,
++      versionCode: versionData.apkVersion != null ? versionData.apkVersion : null,
++      content: {
++        url: `content/${zipName}`,
++        sha256: zipSha,
++        size: zipSize,
++        entries: packGate ? packGate.stats.entries : null,
++        uncompressed: packGate ? packGate.stats.uncompressed : null
++      },
++      apk: apkUpdated ? apkPackage : null,
++      files: packFiles.map((rel) => {
++        let hash = null
++        if (rel === OVERRIDE_REL) hash = sha256(Buffer.from(imageOverrideText))
++        else if (rel === AUDIO_OVERRIDE_REL) hash = sha256(Buffer.from(audioOverrideText))
++        else if (rel === 'quiz/manifest.json' && partialManifestText) hash = sha256(Buffer.from(partialManifestText))
++        else if (existsSync(join(STATIC_DIR, rel))) hash = sha256File(join(STATIC_DIR, rel))
++        return { path: rel, sha256: hash }
++      })
++    }
++    writeFileSync(
++      join(RELEASE_HISTORY_DIR, `${nextVersion}.json`),
++      JSON.stringify(history, null, 2) + '\n'
++    )
++    console.log(`[publish] 发布记录：updates/history/${nextVersion}.json`)
++  }
++
+   // 4) 更新基线快照（只在内容包发布时推进）
+   if (publishContent) {
+     rmSync(BASELINE_FILES_DIR, { recursive: true, force: true })
+diff --git a/updates/README.md b/updates/README.md
+index 45adaf6..13ee778 100644
+--- a/updates/README.md
++++ b/updates/README.md
+@@ -219,4 +219,5 @@ npm run publish:content -- \
+ - App 不做签名校验绕过，安装确认始终交给 Android 系统安装器。
+ - 更新源必须 HTTPS；内容包与 APK 都会被原生层按 sha256 校验，校验失败直接丢弃。
+ - 内容包解压到应用私有目录 `filesDir/content/v<contentVersion>/`，只保留当前版本。
+-- `publish:prep` / `publish:verify` 目前仍依赖仓库外的 `deploy-kit` 实现，干净克隆会报「未找到自检实现」；在补齐之前，按发布手册里的手工校验命令验收。
++- 发布前自检与线上验收已在仓库内实现：`npm run preflight`、`node deploy-kit/verify-online.mjs`；内容包结构门禁可用 `npm run check-pack -- <zip>`。
++- 正式发布后，`scripts/publish-content.mjs` 会写 `updates/history/<contentVersion>.json`（条目、hash、包体），该文件应随仓库保留，用于审计与回滚。

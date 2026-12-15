@@ -11,6 +11,11 @@
 /** 可玩的最少节点数：少于 3 个节点的课不显示入口 */
 export const CHAIN_MIN_NODES = 3
 
+/** 是否有未结算的一局：用于退出确认，避免中途退出被当成完成 */
+export function isChainRoundActive(state = {}) {
+  return Number(state.startedAt) > 0 && !state.finished && !state.settleVisible
+}
+
 /** 断点干扰项与正确项的字数差距上限（相对正确项长度） */
 export const CHAIN_LENGTH_TOLERANCE = 0.3
 

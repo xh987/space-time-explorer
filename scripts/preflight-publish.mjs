@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const target = join(HERE, '..', '..', '..', 'deploy-kit', 'preflight-check.mjs')
+const target = join(HERE, '..', 'deploy-kit', 'preflight-check.mjs')
 
 if (!existsSync(target)) {
   console.error(`[preflight] 未找到自检实现：${target}`)

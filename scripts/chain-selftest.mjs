@@ -17,6 +17,7 @@ import {
   checkSortOrder,
   explainNode,
   hashSeed,
+  isChainRoundActive,
   isClarifiedScore,
   medianSeconds,
   scoreChain,
@@ -98,6 +99,12 @@ cases.forEach(([input, expect]) => {
   check(`计分 ${JSON.stringify(input)}`, scoreChain(input) === expect, String(scoreChain(input)))
 })
 check('2 分算理顺', isClarifiedScore(2) && !isClarifiedScore(1))
+
+// 4.1 退出确认只在「已开始、未结算」时触发
+check('未开始不确认退出', !isChainRoundActive({ startedAt: 0, finished: false, settleVisible: false }))
+check('进行中要确认退出', isChainRoundActive({ startedAt: 1, finished: false, settleVisible: false }))
+check('已结算不再确认退出', !isChainRoundActive({ startedAt: 1, finished: true, settleVisible: true }))
+check('结算弹层打开时不算进行中', !isChainRoundActive({ startedAt: 1, finished: false, settleVisible: true }))
 
 // 4.1 单局时长中位：只看已完成局，偶数取中间两值平均
 check('中位空样本为 null', medianSeconds([]) === null)
