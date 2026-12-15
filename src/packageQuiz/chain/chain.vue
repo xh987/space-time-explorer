@@ -10,6 +10,7 @@
         <text class="hint">{{ hint }}</text>
         <text class="progress">已理顺 {{ clarified }}/{{ lessonTotal }}</text>
       </view>
+      <text class="local-note">本机进度 · 不随账号同步</text>
     </view>
 
     <view v-if="loading" class="state"><text class="state-text">正在整理这一课的链路…</text></view>
@@ -165,6 +166,7 @@ import {
   checkSortOrder,
   explainNode,
   hashSeed,
+  isChainRoundActive,
   isClarifiedScore,
   scoreChain,
   splitChainNodes
@@ -172,6 +174,7 @@ import {
 import {
   getChainClarifiedCount,
   getChainLessonState,
+  recordChainAbandon,
   recordChainFinish,
   recordChainStart
 } from '@/utils/chainProgress'
@@ -217,6 +220,9 @@ const settleVisible = ref(false)
 const score = ref(0)
 const durationText = ref('')
 const startedAt = ref(0)
+const sortStartedAt = ref(0)
+const breakStartedAt = ref(0)
+const finished = ref(false)
 
 let revealTimer = null
 let hintTimer = null
@@ -242,10 +248,50 @@ const sortButton = computed(() => {
 })
 const showOrigin = computed(() => revealed.value && sortTries.value >= 2 && !sortFinalOk.value)
 const originText = computed(() => (typeof item.value.process === 'string' ? item.value.process : ''))
+const roundActive = computed(() => isChainRoundActive({
+  startedAt: startedAt.value,
+  finished: finished.value,
+  settleVisible: settleVisible.value
+}))
+
+function leavePage() {
+  if (getCurrentPages().length > 1) uni.navigateBack()
+  else uni.redirectTo({ url: '/packageQuiz/volume-select/volume-select' })
+}
+
+function phaseSeconds() {
+  const now = Date.now()
+  return {
+    seconds: Math.max(0, Math.round((now - startedAt.value) / 1000)),
+    sortSec: sortStartedAt.value ? Math.max(0, Math.round(((breakStartedAt.value || now) - sortStartedAt.value) / 1000)) : 0,
+    breakSec: breakStartedAt.value ? Math.max(0, Math.round((now - breakStartedAt.value) / 1000)) : 0
+  }
+}
+
+function abandonRound() {
+  if (!roundActive.value) return
+  finished.value = true
+  recordChainAbandon({ cardId: card.value.id, phase: phase.value, ...phaseSeconds() })
+  recordEvent('chain', 'abandon')
+}
 
 onBackPress(() => {
   if (settleVisible.value) {
     settleVisible.value = false
+    return true
+  }
+  if (roundActive.value) {
+    uni.showModal({
+      title: '退出本局？',
+      content: '本局还没有结算，退出后不会计入成绩；已进入次数会保留。',
+      confirmText: '退出',
+      cancelText: '继续',
+      success: (res) => {
+        if (!res.confirm) return
+        abandonRound()
+        leavePage()
+      }
+    })
     return true
   }
   if (getCurrentPages().length > 1) return false
@@ -325,6 +371,9 @@ function startRound() {
   poolOrder.value = puzzle.pool
   slots.value = new Array(puzzle.count).fill(null)
   startedAt.value = Date.now()
+  sortStartedAt.value = startedAt.value
+  breakStartedAt.value = 0
+  finished.value = false
   recordChainStart(card.value.id)
   recordEvent('chain', 'start')
 }
@@ -404,6 +453,7 @@ function confirmSort() {
 
 function startBreak() {
   phase.value = 'break'
+  breakStartedAt.value = Date.now()
   breakPuzzle.value = buildBreakPuzzle({
     cardId: card.value.id,
     nodes: nodes.value,
@@ -455,6 +505,9 @@ function finishRound() {
     sortFinalOk: sortFinalOk.value,
     breakFirstTryOk: breakFirstTryOk.value
   })
+  const sortSec = sortStartedAt.value ? Math.max(0, Math.round((breakStartedAt.value - sortStartedAt.value) / 1000)) : 0
+  const breakSec = breakStartedAt.value ? Math.max(0, Math.round((Date.now() - breakStartedAt.value) / 1000)) : 0
+  const retries = sortTries.value + breakWrongTexts.value.length
   // 结算前先取一次旧值：只在「首次达到 2 分」时才应该让 X +1
   const before = getChainLessonState(card.value.id).clarified
   recordChainFinish({
@@ -462,7 +515,10 @@ function finishRound() {
     score: finalScore,
     seconds,
     sortFirstTry: sortFirstTryOk.value,
-    breakFirstTry: breakFirstTryOk.value
+    breakFirstTry: breakFirstTryOk.value,
+    sortSec,
+    breakSec,
+    retries
   })
   const after = getChainLessonState(card.value.id).clarified
   if (!before && after && isClarifiedScore(finalScore)) {
@@ -471,6 +527,7 @@ function finishRound() {
   score.value = finalScore
   durationText.value = formatDuration(seconds)
   settleVisible.value = true
+  finished.value = true
   recordEvent('chain', 'finish')
 }
 
@@ -539,7 +596,14 @@ onShow(() => {
   clarified.value = getChainClarifiedCount()
 })
 
-onUnload(clearTimers)
+onUnload(() => {
+  if (roundActive.value && card.value) {
+    finished.value = true
+    recordChainAbandon({ cardId: card.value.id, phase: phase.value, ...phaseSeconds() })
+    recordEvent('chain', 'abandon-unload')
+  }
+  clearTimers()
+})
 onUnmounted(clearTimers)
 </script>
 
@@ -601,6 +665,12 @@ onUnmounted(clearTimers)
   flex-shrink: 0;
   font-size: 24rpx;
   color: var(--c-brand-ink);
+}
+.local-note {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: var(--c-ink-4);
 }
 
 /* 中区：内容多时只滚这里，底部按钮始终可见 */

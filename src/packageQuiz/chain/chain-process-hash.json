@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256",
+  "scope": "history:upper",
+  "lessonCount": 20,
+  "lessons": {
+    "history:upper:1": {
+      "nodes": 3,
+      "sha256": "86a184472f0930da1cd104c6a998bcf25fd5f0d8abfe7d3a13721cada582993a"
+    },
+    "history:upper:10": {
+      "nodes": 4,
+      "sha256": "1bac37adedfe298976bfb630aad53d778a413cb7fd95d18dcdf29af582f8dd2e"
+    },
+    "history:upper:11": {
+      "nodes": 4,
+      "sha256": "577bfc17eb1092bab4a34ac8b98fab72f45299ff7ca0591b2f44d1e3376c2427"
+    },
+    "history:upper:12": {
+      "nodes": 5,
+      "sha256": "00b15c9fead2e13266a86e4577c68189d69c31fd8988bb55bb9fe63b324e204e"
+    },
+    "history:upper:13": {
+      "nodes": 5,
+      "sha256": "0853ecf3605f353b1abdba971948280aba3a1224351185de4cf7b0742722d564"
+    },
+    "history:upper:14": {
+      "nodes": 5,
+      "sha256": "cdfdaa4f994437d9e7741af41b1c66302557773898c16ac9daafc03efcd7c252"
+    },
+    "history:upper:15": {
+      "nodes": 5,
+      "sha256": "a5bf7fcf282a64cd1fd522b51a26484193184d992365567db6a9f0c0fced8892"
+    },
+    "history:upper:16": {
+      "nodes": 6,
+      "sha256": "3992dd4241ad413c0cdfff97c9d240d40cf2ea198f921de7958466a9782be0a2"
+    },
+    "history:upper:17": {
+      "nodes": 7,
+      "sha256": "709a4285397cf4afe5e48b24208a6582d6c7591e1113000ec8e0e926d4f39ad2"
+    },
+    "history:upper:18": {
+      "nodes": 6,
+      "sha256": "a8734572424298df95fd13d58f28aaa12d19750972751cd2e911038bc4962c09"
+    },
+    "history:upper:19": {
+      "nodes": 6,
+      "sha256": "14131204937b3441ab5bf0565668ee71913d829c7dd9b60061b2759c9364e8f7"
+    },
+    "history:upper:2": {
+      "nodes": 3,
+      "sha256": "5626347f4a89b664fc1ed0c5048c1b5cacb55775b977f65f67f1b0952dfbeed9"
+    },
+    "history:upper:20": {
+      "nodes": 5,
+      "sha256": "cfbe359ae075bc261819cbc890ea8e48960d0d7e77c460778b92a29516c4e1e1"
+    },
+    "history:upper:3": {
+      "nodes": 3,
+      "sha256": "c9dcd272cf11506d927a65f7016b3b28a45e656d00261a62070a87219dee25d8"
+    },
+    "history:upper:4": {
+      "nodes": 4,
+      "sha256": "3fc80078aa4d8b70da3e3d716c58d30a8dfdbc3c6d4a85f462a1bafcdb31f87f"
+    },
+    "history:upper:5": {
+      "nodes": 4,
+      "sha256": "2d2f67b2e764aa540ad6d41e1491bb83577f6ab596d1de604f1c847abab647a3"
+    },
+    "history:upper:6": {
+      "nodes": 4,
+      "sha256": "5c61542628c8dc398f6b4039365e4d3490f085a9bff8e6b904ff1cf0ec4ebd08"
+    },
+    "history:upper:7": {
+      "nodes": 4,
+      "sha256": "28ac912b6dd811f70ed2148e7055dbf03135d49c267268ebddc4d1f8ea336dc9"
+    },
+    "history:upper:8": {
+      "nodes": 4,
+      "sha256": "85df29bc5edde18b1195a08c463e25a3e03f42719acd72aa4941217d942ed16a"
+    },
+    "history:upper:9": {
+      "nodes": 5,
+      "sha256": "056b82d73ccd2d4f3a86622143b22f81841f37ba36c12ec46e33a460a2c6c2bf"
+    }
+  }
+}

@@ -63,6 +63,7 @@ export function normalizeChainState(raw) {
       tries: num(row.tries),
       firstAt: num(row.firstAt),
       lastAt: num(row.lastAt),
+      abandonAt: num(row.abandonAt),
       clarified: !!row.clarified,
       recent: recentMap(row.recent)
     }
@@ -74,9 +75,14 @@ export function normalizeChainState(raw) {
     out.days[key] = {
       starts: num(row.starts),
       finishes: num(row.finishes),
+      abandons: num(row.abandons),
       sortFirstTry: num(row.sortFirstTry),
       breakOk: num(row.breakOk),
       activeSec: num(row.activeSec),
+      abandonSec: num(row.abandonSec),
+      sortSec: num(row.sortSec),
+      breakSec: num(row.breakSec),
+      retries: num(row.retries),
       secs: secList(row.secs)
     }
   })
@@ -137,14 +143,26 @@ function writeChainState(state) {
 
 function lessonOf(state, cardId) {
   if (!state.lessons[cardId]) {
-    state.lessons[cardId] = { best: 0, tries: 0, firstAt: 0, lastAt: 0, clarified: false, recent: {} }
+    state.lessons[cardId] = { best: 0, tries: 0, firstAt: 0, lastAt: 0, abandonAt: 0, clarified: false, recent: {} }
   }
   return state.lessons[cardId]
 }
 
 function dayOf(state, key) {
   if (!state.days[key]) {
-    state.days[key] = { starts: 0, finishes: 0, sortFirstTry: 0, breakOk: 0, activeSec: 0, secs: [] }
+    state.days[key] = {
+      starts: 0,
+      finishes: 0,
+      abandons: 0,
+      sortFirstTry: 0,
+      breakOk: 0,
+      activeSec: 0,
+      abandonSec: 0,
+      sortSec: 0,
+      breakSec: 0,
+      retries: 0,
+      secs: []
+    }
   }
   return state.days[key]
 }
@@ -171,7 +189,16 @@ export function recordChainStart(cardId, now) {
  * 只有结算的局才进 secs；中途退出停在 starts，不拉低中位。
  * clarified 一旦为 true 不再回落；重复玩只更新 best，不重复计「已理顺」。
  */
-export function recordChainFinish({ cardId, score, seconds, sortFirstTry, breakFirstTry }, now) {
+export function recordChainFinish({
+  cardId,
+  score,
+  seconds,
+  sortFirstTry,
+  breakFirstTry,
+  sortSec,
+  breakSec,
+  retries
+}, now) {
   const ts = Number(now) || Date.now()
   const state = readChainState()
   const lesson = lessonOf(state, cardId)
@@ -182,11 +209,39 @@ export function recordChainFinish({ cardId, score, seconds, sortFirstTry, breakF
   day.finishes += 1
   if (sortFirstTry) day.sortFirstTry += 1
   if (breakFirstTry) day.breakOk += 1
+  day.sortSec += Math.max(0, Math.round(num(sortSec)))
+  day.breakSec += Math.max(0, Math.round(num(breakSec)))
+  day.retries += Math.max(0, Math.round(num(retries)))
   const elapsed = Math.max(0, Math.round(num(seconds)))
   day.activeSec += elapsed
   if (!Array.isArray(day.secs)) day.secs = []
   day.secs.push(elapsed)
   if (day.secs.length > CHAIN_MAX_ROUND_SECS) day.secs = day.secs.slice(-CHAIN_MAX_ROUND_SECS)
+  return writeChainState(state)
+}
+
+/**
+ * 中途退出：只记观测字段，不写成绩、不拉低中位。
+ * 同一局可能同时触发 onBackPress 与 onUnload，调用方用 finished 标记去重。
+ */
+export function recordChainAbandon({ cardId, seconds, phase, sortSec, breakSec }, now) {
+  const ts = Number(now) || Date.now()
+  const state = readChainState()
+  const lesson = lessonOf(state, cardId)
+  lesson.abandonAt = ts
+  lesson.lastAt = ts
+  const day = dayOf(state, getLocalDateKey(ts))
+  day.abandons += 1
+  const elapsed = Math.max(0, Math.round(num(seconds)))
+  day.abandonSec += elapsed
+  const sortElapsed = sortSec == null
+    ? (phase === 'sort' ? elapsed : 0)
+    : Math.max(0, Math.round(num(sortSec)))
+  const breakElapsed = breakSec == null
+    ? (phase === 'break' ? elapsed : 0)
+    : Math.max(0, Math.round(num(breakSec)))
+  day.sortSec += sortElapsed
+  day.breakSec += breakElapsed
   return writeChainState(state)
 }
 
@@ -201,13 +256,25 @@ export function getChainClarifiedCount() {
 /** 单课进度（结算页与入口展示用） */
 export function getChainLessonState(cardId) {
   const state = readChainState()
-  return state.lessons[cardId] || { best: 0, tries: 0, firstAt: 0, lastAt: 0, clarified: false, recent: {} }
+  return state.lessons[cardId] || { best: 0, tries: 0, firstAt: 0, lastAt: 0, abandonAt: 0, clarified: false, recent: {} }
 }
 
 /** 某日统计（判据采集用，只读） */
 export function getChainDay(key) {
   const state = readChainState()
-  return state.days[key || getLocalDateKey()] || { starts: 0, finishes: 0, sortFirstTry: 0, breakOk: 0, activeSec: 0, secs: [] }
+  return state.days[key || getLocalDateKey()] || {
+    starts: 0,
+    finishes: 0,
+    abandons: 0,
+    sortFirstTry: 0,
+    breakOk: 0,
+    activeSec: 0,
+    abandonSec: 0,
+    sortSec: 0,
+    breakSec: 0,
+    retries: 0,
+    secs: []
+  }
 }
 
 /**

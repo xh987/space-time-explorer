@@ -247,6 +247,7 @@
 
       <!-- 云端模式的登录/账号状态；单机模式整体收起，只保留上方本机备份 -->
       <template v-if="!standalone">
+      <text v-if="CLOUD_SYNC_EXPERIMENTAL" class="cloud-experimental">实验功能：跨设备同步尚未完成 2.x 双设备验证，建议同时保留本机备份。</text>
       <!-- 未登录：账号密码登录（账号由管理员发放，无注册入口） -->
       <view v-if="!syncState.loggedIn" class="cloud-form">
         <text class="cloud-hint">登录后答题记录、闯关进度会加密同步到云端，换设备登录同一账号即可恢复。不登录也能正常单机使用。本机首次登录某账号时以云端数据为准，原有本机数据会保留一份备份。</text>
@@ -277,6 +278,10 @@
           <text class="cloud-status-value">{{ syncState.user && syncState.user.account ? syncState.user.account : '已登录' }}</text>
         </view>
         <view class="cloud-status-row">
+          <text class="cloud-status-label">状态</text>
+          <text class="cloud-status-value" :class="'cloud-tone-' + syncHealth.tone">{{ syncHealth.label }}</text>
+        </view>
+        <view class="cloud-status-row">
           <text class="cloud-status-label">上次同步</text>
           <text class="cloud-status-value">{{ lastSyncText }}</text>
         </view>
@@ -284,6 +289,7 @@
           <text class="cloud-status-label">待同步</text>
           <text class="cloud-status-value">{{ syncState.pending.length }} 项</text>
         </view>
+        <text class="cloud-health-detail">{{ syncHealth.detail }}</text>
         <view class="cloud-login-btns">
           <view class="cloud-btn sync" @tap="onSyncNow">
             <text class="cloud-btn-text">立即同步</text>
@@ -866,6 +872,7 @@ import { buildChapterTag, parseLevelId } from '../../utils/levelUtils'
 import EmptyState from '../../components/EmptyState.vue'
 // #ifdef H5 || MP-WEIXIN
 import { getSyncState, onSyncStateChange, signIn, signOut, syncNow, overwriteStudyDate } from '../../utils/cloudSync'
+import { getCloudSyncHealth, CLOUD_SYNC_EXPERIMENTAL } from '../../utils/cloudSyncHealth'
 // #endif
 import { isStandaloneMode } from '../../utils/standalone'
 import { checkForUpdates } from '../../utils/appUpdate/updater'
@@ -1489,6 +1496,7 @@ const importFileName = ref('')
 // ==================== 账号同步（账号由管理员发放） ====================
 // #ifdef H5 || MP-WEIXIN
 const syncState = ref({ loggedIn: false, user: null, lastSyncAt: null, pending: [], lastError: null })
+const syncHealth = computed(() => getCloudSyncHealth(syncState.value))
 let unsubscribeSync = null
 
 const account = ref('')
@@ -2648,6 +2656,12 @@ const showDataStats = () => {
 /* 云同步 */
 .cloud-login { display: flex; flex-direction: column; gap: $spr-40; }
 .cloud-hint { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
+.cloud-experimental { display: block; font-size: $fsr-24; color: $c-warning-text; line-height: 1.5; }
+.cloud-health-detail { display: block; font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
+.cloud-tone-ok { color: $c-success-text; }
+.cloud-tone-warning { color: $c-warning-text; }
+.cloud-tone-danger { color: $c-warning-text; }
+.cloud-tone-muted { color: $c-gray-500; }
 .cloud-footnote { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .cloud-login-btns { display: flex; gap: $spr-40; }
 .cloud-btn { flex: 1; text-align: center; padding: $spr-40 0; border-radius: $rr-24; }
