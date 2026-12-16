@@ -1,13 +1,13 @@
 {
-  "version": "vc2a3cd51",
-  "generatedAt": "2026-12-15T10:21:39.733Z",
+  "version": "v5dbdcd11",
+  "generatedAt": "2026-12-16T10:42:44.246Z",
   "books": {
     "history-grade7-complete": {
-      "f": "history-grade7-complete.e128038da1.json",
-      "h": "e128038da1",
-      "b": 469323,
-      "gz": 126870,
-      "br": 91133,
+      "f": "history-grade7-complete.ec278b1e6e.json",
+      "h": "ec278b1e6e",
+      "b": 469326,
+      "gz": 126882,
+      "br": 91160,
       "i": "history-grade7-complete.b9c4161f57.index.json",
       "ib": 283
     },
@@ -39,11 +39,11 @@
       "ib": 292
     },
     "world-history-grade9-upper": {
-      "f": "world-history-grade9-upper.b6460fc5d9.json",
-      "h": "b6460fc5d9",
-      "b": 476612,
-      "gz": 128699,
-      "br": 100348,
+      "f": "world-history-grade9-upper.e6e75da7c6.json",
+      "h": "e6e75da7c6",
+      "b": 476552,
+      "gz": 128695,
+      "br": 100332,
       "i": "world-history-grade9-upper.c471e14cde.index.json",
       "ib": 308
     },
@@ -84,29 +84,29 @@
       "ib": 180
     },
     "morality-grade8-lower": {
-      "f": "morality-grade8-lower.23f4e0e089.json",
-      "h": "23f4e0e089",
-      "b": 391470,
-      "gz": 90968,
-      "br": 68319,
+      "f": "morality-grade8-lower.f5519dca44.json",
+      "h": "f5519dca44",
+      "b": 391419,
+      "gz": 90959,
+      "br": 68343,
       "i": "morality-grade8-lower.e33076f3c6.index.json",
       "ib": 208
     },
     "morality-grade9-upper": {
-      "f": "morality-grade9-upper.ff1d2df727.json",
-      "h": "ff1d2df727",
-      "b": 198142,
-      "gz": 53191,
-      "br": 42988,
+      "f": "morality-grade9-upper.20152e087d.json",
+      "h": "20152e087d",
+      "b": 198082,
+      "gz": 53190,
+      "br": 43010,
       "i": "morality-grade9-upper.77d55c12be.index.json",
       "ib": 124
     },
     "morality-grade9-lower": {
-      "f": "morality-grade9-lower.e3a37c802c.json",
-      "h": "e3a37c802c",
-      "b": 156679,
-      "gz": 42782,
-      "br": 35198,
+      "f": "morality-grade9-lower.a2a7063c42.json",
+      "h": "a2a7063c42",
+      "b": 156589,
+      "gz": 42778,
+      "br": 35194,
       "i": "morality-grade9-lower.2e53853e5d.index.json",
       "ib": 110
     },
@@ -120,29 +120,29 @@
       "ib": 241
     },
     "geography-grade7-lower": {
-      "f": "geography-grade7-lower.d8973aae62.json",
-      "h": "d8973aae62",
-      "b": 241453,
-      "gz": 59189,
-      "br": 46645,
+      "f": "geography-grade7-lower.cfee56415d.json",
+      "h": "cfee56415d",
+      "b": 241336,
+      "gz": 59176,
+      "br": 46643,
       "i": "geography-grade7-lower.b42f2a1857.index.json",
       "ib": 194
     },
     "geography-grade8-upper": {
-      "f": "geography-grade8-upper.2f8e7d11c8.json",
-      "h": "2f8e7d11c8",
-      "b": 266429,
-      "gz": 67137,
-      "br": 53588,
+      "f": "geography-grade8-upper.a730142ead.json",
+      "h": "a730142ead",
+      "b": 266090,
+      "gz": 67108,
+      "br": 53574,
       "i": "geography-grade8-upper.6a6953bced.index.json",
       "ib": 222
     },
     "geography-grade8-lower": {
-      "f": "geography-grade8-lower.86609195d8.json",
-      "h": "86609195d8",
-      "b": 255745,
-      "gz": 62688,
-      "br": 49820,
+      "f": "geography-grade8-lower.e1259091d9.json",
+      "h": "e1259091d9",
+      "b": 254965,
+      "gz": 62611,
+      "br": 49763,
       "i": "geography-grade8-lower.609508596c.index.json",
       "ib": 208
     },

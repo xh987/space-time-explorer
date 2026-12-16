@@ -132,8 +132,9 @@ for (const item of bookMap) {
       chapter = /^\d+$/.test(first) ? Number(first) : 0
     }
     if (!chapter) {
-      const tag = (q.tags || []).find((t) => typeof t === 'string' && /^第\d+[课节]$/.test(t))
-      chapter = tag ? Number(tag.replace(/\D/g, '')) : kpChapterFallback
+      // 兼容「第17节」「八上第17节」等写法，且只取「第N」中的数字
+      const tag = (q.tags || []).find((t) => typeof t === 'string' && /第(\d+)[课节]$/.test(t))
+      chapter = tag ? Number(tag.match(/第(\d+)[课节]$/)[1]) : kpChapterFallback
     }
     record.push(chapter)
     if (!kpBlocks.has(prefix)) {
