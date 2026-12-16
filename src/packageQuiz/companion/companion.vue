@@ -18,7 +18,7 @@
 
       <view class="companion-hero-wrap" :class="{ 'is-away': outingUsed > 0 }" @tap="onHeroTap">
         <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
-          <PartnerAvatar v-if="useLayered" :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
+          <Xingya3DAvatar v-if="useLayered" :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" />
           <CompanionStage v-else :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
         </view>
         <text v-if="useLayered && heroPoked" class="companion-hero-heart">❤</text>
@@ -314,6 +314,7 @@ import { playCardReveal } from '../../utils/sfx'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import { countOwnedCards } from '../../utils/cardUnlock'
 import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import Xingya3DAvatar from '../../components/Xingya3DAvatar.vue'
 import PartnerFigure from '../../components/PartnerFigure.vue'
 import CompanionStage from '../../components/CompanionStage.vue'
 import { getImageUrl } from '../../utils/questionConfig'

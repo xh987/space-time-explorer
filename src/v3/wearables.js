@@ -1,0 +1,367 @@
+/** 6 槽 3D 配件装配（由原型 src/v3/wearables.ts 转译）。 */
+import * as THREE from 'three'
+import { ITEM_MAP, resolveLook } from './catalog.js'
+
+const VIEW_RANK = { head: 0, bust: 1, full: 2 }
+
+export function itemAnchor(slot) {
+  const anchors = {
+    headwear: 'crown', glasses: 'face', mask: 'face', top: 'torso',
+    back: 'back', tool: 'right-hand', badge: 'chest', bg: 'stage'
+  }
+  return anchors[slot]
+}
+
+export function outfitColor(topId) {
+  const colors = {
+    'history-robe': '#5f9e83',
+    'geography-jacket': '#5c9fbd',
+    'morality-vest': '#d18475',
+    'biology-coat': '#72a96b',
+    'chemistry-robe': '#8c7eb6'
+  }
+  return (topId && colors[topId]) || '#68ad91'
+}
+
+function standard(color, options = {}) {
+  return new THREE.MeshStandardMaterial({ color, roughness: 0.68, metalness: 0.03, ...options })
+}
+
+function add(parent, name, geometry, mat, position = [0, 0, 0]) {
+  const object = new THREE.Mesh(geometry, mat)
+  object.name = name
+  object.position.set(...position)
+  object.castShadow = true
+  object.receiveShadow = true
+  parent.add(object)
+  return object
+}
+
+function sphere(parent, name, position, scale, mat) {
+  const object = add(parent, name, new THREE.SphereGeometry(1, 22, 15), mat, position)
+  object.scale.set(...scale)
+  return object
+}
+
+function box(parent, name, position, size, mat) {
+  return add(parent, name, new THREE.BoxGeometry(...size), mat, position)
+}
+
+function cylinder(parent, name, position, radiusTop, radiusBottom, height, mat, segments = 24) {
+  return add(parent, name, new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments), mat, position)
+}
+
+function tube(parent, points, radius, mat, name = 'soft-tube') {
+  const curve = new THREE.CatmullRomCurve3(points.map((point) => new THREE.Vector3(...point)))
+  return add(parent, name, new THREE.TubeGeometry(curve, 20, radius, 7, false), mat)
+}
+
+function ring(parent, name, position, radius, thickness, mat) {
+  return add(parent, name, new THREE.TorusGeometry(radius, thickness, 8, 30), mat, position)
+}
+
+function iconLeaf(parent, color, position, scale = 1) {
+  const leaf = sphere(parent, 'leaf-icon', position, [0.055 * scale, 0.115 * scale, 0.018 * scale], standard(color))
+  leaf.rotation.z = -0.55
+  return leaf
+}
+
+function buildHeadwear(item, color, deep) {
+  const group = new THREE.Group()
+  group.position.set(0, 4.02, 0)
+  const cloth = standard(color)
+  const dark = standard(deep)
+  const gold = standard('#d3ad64', { metalness: 0.35, roughness: 0.4 })
+
+  if (item.id === 'geography-hat') {
+    cylinder(group, 'wide-brim', [0, 0, 0.02], 0.72, 0.76, 0.055, cloth, 40)
+    cylinder(group, 'crown', [0, 0.13, 0], 0.34, 0.39, 0.24, cloth, 32)
+    cylinder(group, 'hat-band', [0, 0.075, 0], 0.392, 0.397, 0.065, dark, 32)
+    ring(group, 'compass-hat-pin', [0.25, 0.08, 0.35], 0.055, 0.012, gold)
+  } else if (item.id === 'morality-beret' || item.id === 'chemistry-beret') {
+    const beret = sphere(group, 'beret', [0.035, 0.055, 0], [0.57, 0.18, 0.51], cloth)
+    beret.rotation.z = -0.08
+    cylinder(group, 'beret-band', [0, -0.035, 0], 0.43, 0.45, 0.07, dark, 32)
+    sphere(group, 'beret-stem', [0.08, 0.225, 0], [0.045, 0.045, 0.04], dark)
+    if (item.id === 'chemistry-beret') {
+      for (let axis = 0; axis < 3; axis += 1) {
+        const orbit = ring(group, `atom-orbit-${axis}`, [0.27, 0.12, 0.43], 0.13, 0.009, gold)
+        orbit.scale.y = 0.48
+        orbit.rotation.z = axis * Math.PI / 3
+      }
+      sphere(group, 'atom-core', [0.27, 0.12, 0.44], [0.032, 0.032, 0.018], gold)
+    } else {
+      iconLeaf(group, '#e2bd68', [0.29, 0.09, 0.46], 0.8)
+    }
+  } else if (item.id === 'biology-leafhat') {
+    sphere(group, 'soft-cap', [0, 0.04, 0], [0.55, 0.22, 0.5], cloth)
+    cylinder(group, 'cap-brim', [0, -0.055, 0.28], 0.43, 0.46, 0.045, dark, 32).scale.z = 0.62
+    iconLeaf(group, '#b8dc8d', [0.25, 0.25, 0.28], 1.35)
+    iconLeaf(group, '#8ac875', [0.13, 0.22, 0.32], 0.9)
+  } else {
+    sphere(group, 'scholar-cap', [0, 0.035, 0], [0.57, 0.22, 0.52], cloth)
+    cylinder(group, 'scholar-band', [0, -0.055, 0], 0.47, 0.48, 0.075, dark, 32)
+    box(group, 'gold-cloud-base', [0, 0.035, 0.515], [0.19, 0.035, 0.025], gold)
+    tube(group, [[-0.11, 0.06, 0.51], [-0.04, 0.12, 0.54], [0.03, 0.06, 0.54], [0.11, 0.11, 0.51]], 0.012, gold, 'cloud-scroll')
+  }
+  return group
+}
+
+function buildGlasses(item, color, deep) {
+  const group = new THREE.Group()
+  const frame = standard(item.id.includes('goggles') ? deep : '#665348', { metalness: 0.28, roughness: 0.36 })
+  const lens = standard(item.id.includes('goggles') ? color : '#d8eee8', {
+    transparent: true, opacity: 0.28, roughness: 0.16, metalness: 0.08,
+    side: THREE.DoubleSide, depthWrite: false
+  })
+  const isSquare = item.id === 'morality-glasses'
+  const isLab = item.id === 'biology-goggles' || item.id === 'chemistry-goggles'
+  for (const side of [-1, 1]) {
+    const x = side * 0.285
+    if (isSquare) {
+      box(group, `square-lens-${side}`, [x, 3.18, 0.835], [0.235, 0.19, 0.018], lens)
+      const top = box(group, `square-top-${side}`, [x, 3.28, 0.85], [0.26, 0.018, 0.022], frame)
+      const bottom = box(group, `square-bottom-${side}`, [x, 3.08, 0.85], [0.26, 0.018, 0.022], frame)
+      const outer = box(group, `square-outer-${side}`, [x + side * 0.125, 3.18, 0.85], [0.018, 0.2, 0.022], frame)
+      const inner = box(group, `square-inner-${side}`, [x - side * 0.125, 3.18, 0.85], [0.018, 0.2, 0.022], frame)
+      top.rotation.z = bottom.rotation.z = outer.rotation.z = inner.rotation.z = 0
+    } else {
+      const rim = ring(group, `round-rim-${side}`, [x, 3.18, 0.84], isLab ? 0.19 : 0.165, isLab ? 0.025 : 0.014, frame)
+      rim.scale.y = isLab ? 0.82 : 1
+      const glass = add(group, `lens-${side}`, new THREE.CircleGeometry(isLab ? 0.175 : 0.15, 30), lens, [x, 3.18, 0.842])
+      glass.scale.y = isLab ? 0.82 : 1
+    }
+    tube(group, [[side * 0.43, 3.2, 0.81], [side * 0.57, 3.22, 0.61], [side * 0.61, 3.18, 0.25]], 0.012, frame, `temple-${side}`)
+  }
+  tube(group, [[-0.12, 3.2, 0.85], [0, 3.23, 0.875], [0.12, 3.2, 0.85]], 0.013, frame, 'glasses-bridge')
+  if (isLab) {
+    tube(group, [[-0.47, 3.22, 0.76], [-0.58, 3.28, 0.25], [-0.48, 3.32, -0.28]], 0.025, standard(color), 'goggle-strap-left')
+    tube(group, [[0.47, 3.22, 0.76], [0.58, 3.28, 0.25], [0.48, 3.32, -0.28]], 0.025, standard(color), 'goggle-strap-right')
+  }
+  return group
+}
+
+function buildTop(item, color, deep) {
+  const group = new THREE.Group()
+  const cloth = standard(color)
+  const dark = standard(deep)
+  const cream = standard('#f6eddc')
+  const gold = standard('#cba45d', { metalness: 0.25, roughness: 0.42 })
+  if (item.id === 'morality-vest') {
+    for (const side of [-1, 1]) {
+      const panel = box(group, `vest-panel-${side}`, [side * 0.205, 2.43, 0.475], [0.28, 0.65, 0.055], cloth)
+      panel.rotation.z = side * -0.055
+    }
+  }
+  tube(group, [[-0.28, 2.77, 0.48], [-0.17, 2.60, 0.52], [-0.055, 2.53, 0.51]], 0.035, item.id === 'history-robe' ? cream : cloth, 'collar-left')
+  tube(group, [[0.28, 2.77, 0.48], [0.17, 2.60, 0.52], [0.055, 2.53, 0.51]], 0.035, item.id === 'history-robe' ? cream : cloth, 'collar-right')
+  if (item.id === 'biology-coat' || item.id === 'chemistry-robe') {
+    box(group, 'tie', [0, 2.55, 0.535], [0.065, 0.28, 0.025], item.id === 'biology-coat' ? dark : standard('#42577c'))
+    for (let index = 0; index < 3; index += 1) sphere(group, `coat-button-${index}`, [0.17, 2.40 - index * 0.18, 0.51], [0.025, 0.025, 0.014], gold)
+  } else if (item.id === 'geography-jacket') {
+    box(group, 'orange-zip', [0, 2.38, 0.525], [0.025, 0.63, 0.022], standard('#e79b52'))
+    box(group, 'map-pocket', [0.23, 2.25, 0.515], [0.2, 0.18, 0.045], dark)
+  } else {
+    for (let index = 0; index < 3; index += 1) sphere(group, `robe-button-${index}`, [-0.13, 2.48 - index * 0.19, 0.525], [0.027, 0.027, 0.014], gold)
+  }
+  return group
+}
+
+function buildBack(item, color, deep) {
+  const group = new THREE.Group()
+  const cloth = standard(color)
+  const dark = standard(deep)
+  const leather = standard('#806047')
+  const cream = standard('#f2e7cd')
+  group.position.set(0.18, 2.42, -0.36)
+
+  if (item.id === 'history-scrollpack') {
+    box(group, 'scroll-pack-body', [0, 0, 0], [0.72, 0.78, 0.25], cloth)
+    box(group, 'scroll-pack-flap', [0, 0.28, 0.15], [0.75, 0.25, 0.08], dark)
+    for (const side of [-1, 1]) {
+      const roll = cylinder(group, `scroll-roll-${side}`, [side * 0.23, 0.03, -0.18], 0.09, 0.09, 0.92, cream, 20)
+      roll.rotation.z = 0.08 * side
+      cylinder(group, `scroll-end-${side}`, [side * 0.23, 0.50, -0.18], 0.095, 0.095, 0.035, leather, 20)
+    }
+  } else if (item.id === 'geography-backpack') {
+    box(group, 'hiking-pack', [0, 0, 0], [0.72, 0.82, 0.34], cloth)
+    box(group, 'pack-pocket', [0, -0.19, 0.20], [0.5, 0.3, 0.12], dark)
+    const bedroll = cylinder(group, 'bedroll', [0, 0.49, 0], 0.14, 0.14, 0.76, cream, 24)
+    bedroll.rotation.z = Math.PI / 2
+    tube(group, [[-0.3, 0.32, 0.19], [0.3, 0.32, 0.19]], 0.025, leather, 'pack-strap')
+  } else if (item.id === 'morality-satchel') {
+    const bag = box(group, 'messenger-bag', [0.43, -0.15, 0.04], [0.46, 0.43, 0.2], leather)
+    bag.rotation.z = -0.08
+    box(group, 'satchel-flap', [0.43, 0.01, 0.16], [0.47, 0.18, 0.06], cloth)
+    tube(group, [[-0.3, 0.43, 0.18], [0.02, 0.12, 0.28], [0.36, -0.03, 0.23]], 0.025, leather, 'messenger-strap')
+  } else if (item.id === 'biology-leafpack') {
+    box(group, 'specimen-frame', [0, 0, 0], [0.67, 0.76, 0.2], dark)
+    box(group, 'observation-box', [0, 0.02, 0.14], [0.51, 0.55, 0.08], standard('#cfe8d5', { transparent: true, opacity: 0.55, roughness: 0.2 }))
+    iconLeaf(group, '#9bd17f', [0, 0.03, 0.21], 1.8)
+    cylinder(group, 'specimen-tube', [0.39, -0.02, 0.02], 0.055, 0.055, 0.52, cream, 16)
+  } else {
+    box(group, 'reagent-rack', [0, 0, 0], [0.76, 0.65, 0.25], cloth)
+    for (const side of [-1, 0, 1]) {
+      const flask = cylinder(group, `tube-${side}`, [side * 0.22, 0.06, 0.17], 0.065, 0.075, 0.4, standard(side === 0 ? '#9ed9ce' : '#c5b4e3', { transparent: true, opacity: 0.75 }), 18)
+      cylinder(group, `tube-cap-${side}`, [side * 0.22, 0.29, 0.17], 0.07, 0.07, 0.06, dark, 18)
+      flask.rotation.z = side * 0.06
+    }
+  }
+  for (const side of [-1, 1]) {
+    tube(group, [[side * 0.27, 0.36, 0.16], [side * 0.43, -0.02, 0.35], [side * 0.34, -0.37, 0.30]], 0.027, leather, `shoulder-strap-${side}`)
+  }
+  return group
+}
+
+function buildTool(item, color, deep) {
+  const group = new THREE.Group()
+  group.position.set(0.72, 1.78, 0.42)
+  group.rotation.z = -0.12
+  const gold = standard('#c89d52', { metalness: 0.4, roughness: 0.36 })
+  const cream = standard('#fff2d7')
+  const dark = standard(deep)
+  const glass = standard('#bfe6e1', { transparent: true, opacity: 0.62, roughness: 0.16 })
+
+  if (item.id === 'history-scroll') {
+    const paper = box(group, 'open-scroll', [0, 0.03, 0], [0.43, 0.57, 0.025], cream)
+    paper.rotation.z = 0.06
+    for (const y of [-0.28, 0.34]) {
+      const rod = cylinder(group, 'scroll-rod', [0, y, 0.01], 0.035, 0.035, 0.54, gold, 16)
+      rod.rotation.z = Math.PI / 2
+    }
+    for (let line = 0; line < 4; line += 1) box(group, `scroll-text-${line}`, [0, 0.16 - line * 0.09, 0.02], [0.28 - (line % 2) * 0.07, 0.012, 0.008], standard('#9c8a68'))
+  } else if (item.id === 'geography-compass') {
+    add(group, 'compass-body', new THREE.CylinderGeometry(0.22, 0.22, 0.07, 32), gold).rotation.x = Math.PI / 2
+    add(group, 'compass-face', new THREE.CircleGeometry(0.18, 32), cream, [0, 0, 0.041])
+    ring(group, 'compass-ring', [0, 0, 0.05], 0.195, 0.018, gold)
+    const needle = box(group, 'compass-needle', [0, 0, 0.06], [0.035, 0.25, 0.012], standard(color))
+    needle.rotation.z = -0.55
+    ring(group, 'compass-handle', [0, 0.27, 0], 0.055, 0.014, gold)
+  } else if (item.id === 'morality-book') {
+    box(group, 'notebook', [0, 0, 0], [0.4, 0.54, 0.09], standard(color))
+    box(group, 'book-pages', [0.025, -0.015, 0.052], [0.34, 0.47, 0.025], cream)
+    tube(group, [[-0.14, 0.13, 0.075], [-0.03, 0.13, 0.078], [0.08, 0.13, 0.075]], 0.009, gold, 'book-title-line')
+    for (let line = 0; line < 3; line += 1) box(group, `book-line-${line}`, [0.02, 0.04 - line * 0.08, 0.071], [0.23, 0.012, 0.008], standard('#ac9d83'))
+  } else if (item.id === 'biology-lens') {
+    cylinder(group, 'microscope-base', [0, -0.28, 0], 0.22, 0.25, 0.08, dark, 24)
+    tube(group, [[0, -0.24, 0], [0.12, -0.02, 0], [0.08, 0.23, 0]], 0.045, standard(color), 'microscope-arm')
+    const barrel = cylinder(group, 'microscope-barrel', [-0.04, 0.18, 0.04], 0.065, 0.085, 0.3, cream, 20)
+    barrel.rotation.z = -0.35
+    cylinder(group, 'microscope-lens', [-0.09, 0.02, 0.04], 0.04, 0.05, 0.09, gold, 18)
+    box(group, 'specimen-stage', [-0.03, -0.04, 0.03], [0.25, 0.035, 0.18], dark)
+  } else {
+    const flask = add(group, 'conical-flask', new THREE.ConeGeometry(0.19, 0.43, 26), glass, [0, -0.05, 0])
+    flask.rotation.x = Math.PI
+    cylinder(group, 'flask-neck', [0, 0.22, 0], 0.065, 0.075, 0.2, glass, 20)
+    cylinder(group, 'flask-rim', [0, 0.33, 0], 0.08, 0.08, 0.035, gold, 20)
+    add(group, 'star-potion', new THREE.SphereGeometry(0.07, 16, 12), standard('#8f7ac8', { emissive: '#6d5aa8', emissiveIntensity: 0.3 }), [0, -0.12, 0.03])
+  }
+  return group
+}
+
+function buildBadge(item, color) {
+  const group = new THREE.Group()
+  group.position.set(0.22, 2.34, 0.64)
+  group.scale.setScalar(1.2)
+  const gold = standard('#cba35c', { metalness: 0.42, roughness: 0.35 })
+  const enamel = standard(color)
+  add(group, 'badge-disc', new THREE.CylinderGeometry(0.13, 0.13, 0.035, 28), gold).rotation.x = Math.PI / 2
+  add(group, 'badge-enamel', new THREE.CircleGeometry(0.102, 28), enamel, [0, 0, 0.021])
+  if (item.id === 'history-badge') {
+    ring(group, 'bronze-time-ring', [0, 0, 0.032], 0.065, 0.009, gold)
+    box(group, 'clock-hand', [0.018, 0.018, 0.038], [0.012, 0.085, 0.009], gold).rotation.z = -0.5
+  } else if (item.id === 'geography-badge') {
+    const mountain = add(group, 'mountain-icon', new THREE.ConeGeometry(0.065, 0.1, 3), gold, [0, 0, 0.035])
+    mountain.rotation.z = Math.PI
+  } else if (item.id === 'morality-badge') {
+    tube(group, [[-0.065, 0.025, 0.035], [0, -0.055, 0.035], [0.065, 0.025, 0.035]], 0.009, gold, 'scale-icon')
+    box(group, 'scale-beam', [0, 0.035, 0.035], [0.13, 0.01, 0.01], gold)
+  } else if (item.id === 'biology-badge') {
+    iconLeaf(group, '#d7e8b3', [0, 0, 0.04], 0.8)
+  } else {
+    for (let axis = 0; axis < 3; axis += 1) {
+      const orbit = ring(group, `atom-badge-orbit-${axis}`, [0, 0, 0.035], 0.067, 0.007, gold)
+      orbit.scale.y = 0.43
+      orbit.rotation.z = axis * Math.PI / 3
+    }
+  }
+  return group
+}
+
+export function buildWearable(item, context) {
+  const color = item.color || context.themeColor
+  const deep = context.themeDeep
+  let object
+  switch (item.slot) {
+    case 'headwear': object = buildHeadwear(item, color, deep); break
+    case 'glasses': case 'mask': object = buildGlasses(item, color, deep); break
+    case 'top': object = buildTop(item, color, deep); break
+    case 'back': object = buildBack(item, color, deep); break
+    case 'tool': object = buildTool(item, color, deep); break
+    case 'badge': object = buildBadge(item, color); break
+    default: object = new THREE.Group()
+  }
+  object.name = `wear-${item.id}`
+  object.userData.itemId = item.id
+  object.userData.slot = item.slot
+  object.userData.visibility = item.visibility
+  return object
+}
+
+export class WearableRig {
+  constructor() {
+    this.root = new THREE.Group()
+    this.root.name = 'wardrobe-wearables'
+    this.view = 'full'
+    this.look = {}
+  }
+
+  applyLook(look) {
+    this.look = resolveLook(look)
+    const slots = ['headwear', 'glasses', 'mask', 'top', 'back', 'tool', 'badge']
+    for (const slot of slots) {
+      const id = this.look[slot]
+      const item = id ? ITEM_MAP.get(id) : undefined
+      const previous = this.root.children.find((child) => child.userData.slot === slot)
+      if (previous && (!item || previous.userData.itemId !== item.id)) this.remove(previous)
+      if (!item) continue
+      let object = this.root.children.find((child) => child.userData.slot === slot)
+      if (!object) {
+        object = buildWearable(item, { themeColor: item.color, themeDeep: item.color })
+        this.root.add(object)
+      }
+      object.visible = VIEW_RANK[item.visibility] <= VIEW_RANK[this.view]
+    }
+  }
+
+  setView(view) {
+    this.view = view
+    this.root.children.forEach((object) => {
+      const visibility = object.userData.visibility
+      if (visibility) object.visible = VIEW_RANK[visibility] <= VIEW_RANK[view]
+    })
+  }
+
+  getBackgroundTheme() {
+    const id = this.look.bg
+    return id ? ITEM_MAP.get(id)?.theme : undefined
+  }
+
+  remove(child) {
+    child.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return
+      object.geometry.dispose()
+      const materials = Array.isArray(object.material) ? object.material : [object.material]
+      materials.forEach((mat) => mat.dispose())
+    })
+    this.root.remove(child)
+  }
+
+  clear() {
+    [...this.root.children].forEach((child) => this.remove(child))
+  }
+
+  dispose() {
+    this.clear()
+  }
+}
