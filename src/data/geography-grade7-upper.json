@@ -3466,7 +3466,11 @@
       "天气",
       "多变的天气",
       "理解"
-    ]
+    ],
+    "image": "geo-map/q13_weather_symbols.webp",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "geo-7a-11-25",

@@ -753,7 +753,11 @@
       "基础知识",
       "识记"
     ],
-    "answerText": "质子数"
+    "answerText": "质子数",
+    "image": "media/chemistry/chem-7b-3-008_atomic-structure.webp",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "chem-7b-3-009",
@@ -2519,7 +2523,11 @@
       "基础知识",
       "理解"
     ],
-    "answerText": "不同种类的原子"
+    "answerText": "不同种类的原子",
+    "image": "media/chemistry/chem-7b-2-022_molecule-model.webp",
+    "figureNo": "图1",
+    "imageWidth": 1000,
+    "imageHeight": 650
   },
   {
     "id": "chem-7b-2-023",

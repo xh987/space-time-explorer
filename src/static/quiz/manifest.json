@@ -1,22 +1,22 @@
 {
-  "version": "v5dbdcd11",
-  "generatedAt": "2026-12-16T10:42:44.246Z",
+  "version": "v934f4c36",
+  "generatedAt": "2026-12-16T11:08:16.949Z",
   "books": {
     "history-grade7-complete": {
-      "f": "history-grade7-complete.ec278b1e6e.json",
-      "h": "ec278b1e6e",
-      "b": 469326,
-      "gz": 126882,
-      "br": 91160,
+      "f": "history-grade7-complete.97bc993186.json",
+      "h": "97bc993186",
+      "b": 475032,
+      "gz": 129296,
+      "br": 92609,
       "i": "history-grade7-complete.b9c4161f57.index.json",
       "ib": 283
     },
     "history-grade7-lower": {
-      "f": "history-grade7-lower.d79d1870db.json",
-      "h": "d79d1870db",
-      "b": 489356,
-      "gz": 124846,
-      "br": 95494,
+      "f": "history-grade7-lower.19c95df8ab.json",
+      "h": "19c95df8ab",
+      "b": 489689,
+      "gz": 124990,
+      "br": 95683,
       "i": "history-grade7-lower.e981b7f6f4.index.json",
       "ib": 292
     },
@@ -30,29 +30,29 @@
       "ib": 292
     },
     "history-grade8-lower": {
-      "f": "history-grade8-lower.513958a6d3.json",
-      "h": "513958a6d3",
-      "b": 701210,
-      "gz": 156499,
-      "br": 118974,
+      "f": "history-grade8-lower.0eed8f1257.json",
+      "h": "0eed8f1257",
+      "b": 701439,
+      "gz": 156617,
+      "br": 119030,
       "i": "history-grade8-lower.1d113121b9.index.json",
       "ib": 292
     },
     "world-history-grade9-upper": {
-      "f": "world-history-grade9-upper.e6e75da7c6.json",
-      "h": "e6e75da7c6",
-      "b": 476552,
-      "gz": 128695,
-      "br": 100332,
+      "f": "world-history-grade9-upper.aab556c39e.json",
+      "h": "aab556c39e",
+      "b": 476442,
+      "gz": 128920,
+      "br": 100782,
       "i": "world-history-grade9-upper.c471e14cde.index.json",
       "ib": 308
     },
     "world-history-grade9-lower": {
-      "f": "world-history-grade9-lower.4273009005.json",
-      "h": "4273009005",
-      "b": 501381,
-      "gz": 124612,
-      "br": 95619,
+      "f": "world-history-grade9-lower.7a25ec07a5.json",
+      "h": "7a25ec07a5",
+      "b": 500334,
+      "gz": 124934,
+      "br": 95872,
       "i": "world-history-grade9-lower.8d3bcf471d.index.json",
       "ib": 342
     },
@@ -111,11 +111,11 @@
       "ib": 110
     },
     "geography-grade7-upper": {
-      "f": "geography-grade7-upper.2a81054ee1.json",
-      "h": "2a81054ee1",
-      "b": 359664,
-      "gz": 92710,
-      "br": 74896,
+      "f": "geography-grade7-upper.59cc245c1a.json",
+      "h": "59cc245c1a",
+      "b": 359761,
+      "gz": 92826,
+      "br": 74848,
       "i": "geography-grade7-upper.c9be31aab5.index.json",
       "ib": 241
     },
@@ -192,11 +192,11 @@
       "ib": 208
     },
     "chemistry-grade7-lower": {
-      "f": "chemistry-grade7-lower.2df0f61f07.json",
-      "h": "2df0f61f07",
-      "b": 155124,
-      "gz": 35924,
-      "br": 28683,
+      "f": "chemistry-grade7-lower.5daf1560de.json",
+      "h": "5daf1560de",
+      "b": 155354,
+      "gz": 36177,
+      "br": 28772,
       "i": "chemistry-grade7-lower.2044137f11.index.json",
       "ib": 90
     },
