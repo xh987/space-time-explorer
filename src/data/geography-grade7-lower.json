@@ -21,7 +21,8 @@
     ],
     "image": "geo-map/geo7b-18-01_regions.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-18-02",
@@ -45,7 +46,8 @@
     ],
     "image": "geo-map/geo7b-18-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-18-03",
@@ -69,7 +71,8 @@
     ],
     "image": "geo-map/geo7b-18-03_rice.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-18-25",
@@ -700,7 +703,8 @@
     ],
     "image": "geo-map/geo7b-19-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-19-03",
@@ -723,7 +727,8 @@
     ],
     "image": "geo-map/geo7b-19-03_industry.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-19-04",
@@ -1314,7 +1319,8 @@
     ],
     "image": "geo-map/geo7b-20-01_regions.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-20-02",
@@ -1338,7 +1344,8 @@
     ],
     "image": "geo-map/geo7b-20-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-20-03",
@@ -1362,7 +1369,8 @@
     ],
     "image": "geo-map/geo7b-20-03_resources.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-20-28",
@@ -1951,7 +1959,8 @@
     ],
     "image": "geo-map/geo7b-21-01_regions.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-21-29",
@@ -1995,7 +2004,8 @@
     ],
     "image": "geo-map/geo7b-21-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-21-03",
@@ -2019,7 +2029,8 @@
     ],
     "image": "geo-map/geo7b-21-03_oil.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-21-04",
@@ -2675,7 +2686,8 @@
     ],
     "image": "geo-map/geo7b-22-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-22-03",
@@ -2698,7 +2710,8 @@
     ],
     "image": "geo-map/geo7b-22-03_sectors.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-22-04",
@@ -3283,7 +3296,8 @@
     ],
     "image": "geo-map/geo7b-23-01_regions.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-23-02",
@@ -3306,7 +3320,8 @@
     ],
     "image": "geo-map/geo7b-23-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-23-03",
@@ -3330,7 +3345,8 @@
     ],
     "image": "geo-map/geo7b-23-03_minerals.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-24-28",
@@ -3925,7 +3941,8 @@
     ],
     "image": "geo-map/geo7b-24-01_regions.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-25-29",
@@ -3969,7 +3986,8 @@
     ],
     "image": "geo-map/geo7b-24-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-24-03",
@@ -3993,7 +4011,8 @@
     ],
     "image": "geo-map/geo7b-24-03_belts.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-24-04",
@@ -4599,7 +4618,8 @@
     ],
     "image": "geo-map/geo7b-25-01_regions.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-27-26",
@@ -4643,7 +4663,8 @@
     ],
     "image": "geo-map/geo7b-25-02_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-25-03",
@@ -4667,7 +4688,8 @@
     ],
     "image": "geo-map/geo7b-25-03_exports.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-25-04",
@@ -5255,7 +5277,8 @@
     ],
     "image": "geo-map/geo7b-26-01_asia_terrain.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-26-02",
@@ -5279,7 +5302,8 @@
     ],
     "image": "geo-map/geo7b-26-02_asia_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-26-03",
@@ -5303,7 +5327,8 @@
     ],
     "image": "geo-map/geo7b-26-03_asia_rivers.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-28-28",
@@ -5894,7 +5919,8 @@
     ],
     "image": "geo-map/geo7b-27-01_asia_pop.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-29-29",
@@ -5939,7 +5965,8 @@
     ],
     "image": "geo-map/geo7b-27-02_asia_econ.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-27-03",
@@ -6555,7 +6582,8 @@
     ],
     "image": "geo-map/geo7b-28-01_japan_location.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-28-02",
@@ -6579,7 +6607,8 @@
     ],
     "image": "geo-map/q02_climate_oceanic.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-28-03",
@@ -6603,7 +6632,8 @@
     ],
     "image": "geo-map/geo7b-28-03_japan_industry.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-28-04",
@@ -7023,7 +7053,8 @@
     ],
     "image": "geo-map/geo7b-29-01_au_terrain.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-29-02",
@@ -7047,7 +7078,8 @@
     ],
     "image": "geo-map/geo7b-29-02_au_sheep.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图2"
   },
   {
     "id": "geo-7b-29-03",
@@ -7070,7 +7102,8 @@
     ],
     "image": "geo-map/q03_climate_savanna.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-29-04",
@@ -7504,7 +7537,8 @@
     ],
     "image": "geo-map/geo7b-30-01_polar_compare.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图1"
   },
   {
     "id": "geo-7b-30-02",
@@ -7548,7 +7582,8 @@
     ],
     "image": "geo-map/geo7b-30-03_polar_climate.webp",
     "imageWidth": 1000,
-    "imageHeight": 650
+    "imageHeight": 650,
+    "figureNo": "图3"
   },
   {
     "id": "geo-7b-30-04",

@@ -709,7 +709,8 @@
     "image": "geo-map/geo8b-62-02_precip.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "济南"
+    "answerText": "济南",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-62-27",
@@ -1276,7 +1277,8 @@
     "image": "geo-map/geo8b-63-02_grain.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "上升"
+    "answerText": "上升",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-63-28",
@@ -1905,7 +1907,8 @@
     "image": "geo-map/geo8b-64-02_measures.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "退耕还林还草"
+    "answerText": "退耕还林还草",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-64-23",
@@ -2581,7 +2584,8 @@
     "image": "geo-map/geo8b-65-01_terrain.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "山地"
+    "answerText": "山地",
+    "figureNo": "图1"
   },
   {
     "id": "geo-8b-65-02",
@@ -3201,7 +3205,8 @@
     "image": "geo-map/geo8b-66-02_climate_sh.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "6月"
+    "answerText": "6月",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-66-03",
@@ -3844,7 +3849,8 @@
     "image": "geo-map/geo8b-67-02_industry.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "第三产业"
+    "answerText": "第三产业",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-67-03",
@@ -5142,7 +5148,8 @@
     "image": "geo-map/geo8b-69-01_terrain.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "西部平原"
+    "answerText": "西部平原",
+    "figureNo": "图1"
   },
   {
     "id": "geo-8b-69-02",
@@ -5165,7 +5172,8 @@
     "image": "geo-map/geo8b-69-02_exports.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "电子零组件"
+    "answerText": "电子零组件",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-69-03",
@@ -5778,7 +5786,8 @@
     "image": "geo-map/geo8b-70-02_precip_line.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "下降"
+    "answerText": "下降",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-72-29",
@@ -6487,7 +6496,8 @@
     "image": "geo-map/geo8b-71-02_energy_pie.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "石油"
+    "answerText": "石油",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-71-03",
@@ -7040,7 +7050,8 @@
     "image": "geo-map/geo8b-72-02_climate_ls.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "18℃"
+    "answerText": "18℃",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-72-03",
@@ -7519,7 +7530,8 @@
     "image": "geo-map/geo8b-73-01_sources.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "长江源区"
+    "answerText": "长江源区",
+    "figureNo": "图1"
   },
   {
     "id": "geo-8b-73-03",
@@ -7926,7 +7938,8 @@
     "image": "geo-map/geo8b-74-01_trade.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "上升"
+    "answerText": "上升",
+    "figureNo": "图1"
   },
   {
     "id": "geo-8b-74-02",
@@ -7950,7 +7963,8 @@
     "image": "geo-map/geo8b-74-02_world_share.webp",
     "imageWidth": 1000,
     "imageHeight": 650,
-    "answerText": "制造业增加值"
+    "answerText": "制造业增加值",
+    "figureNo": "图2"
   },
   {
     "id": "geo-8b-74-03",

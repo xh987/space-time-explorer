@@ -1,6 +1,6 @@
 {
-  "version": "v934f4c36",
-  "generatedAt": "2026-12-16T11:08:16.949Z",
+  "version": "v6b0b3638",
+  "generatedAt": "2026-12-16T11:14:08.331Z",
   "books": {
     "history-grade7-complete": {
       "f": "history-grade7-complete.97bc993186.json",
@@ -21,20 +21,20 @@
       "ib": 292
     },
     "history-grade8-upper": {
-      "f": "history-grade8-upper.270595f66d.json",
-      "h": "270595f66d",
-      "b": 655877,
-      "gz": 147580,
-      "br": 111354,
+      "f": "history-grade8-upper.f33f7ebb25.json",
+      "h": "f33f7ebb25",
+      "b": 656099,
+      "gz": 147877,
+      "br": 111655,
       "i": "history-grade8-upper.45968fcff2.index.json",
       "ib": 292
     },
     "history-grade8-lower": {
-      "f": "history-grade8-lower.0eed8f1257.json",
-      "h": "0eed8f1257",
-      "b": 701439,
-      "gz": 156617,
-      "br": 119030,
+      "f": "history-grade8-lower.ae13ebd3bf.json",
+      "h": "ae13ebd3bf",
+      "b": 701758,
+      "gz": 157001,
+      "br": 119416,
       "i": "history-grade8-lower.1d113121b9.index.json",
       "ib": 292
     },
@@ -111,38 +111,38 @@
       "ib": 110
     },
     "geography-grade7-upper": {
-      "f": "geography-grade7-upper.59cc245c1a.json",
-      "h": "59cc245c1a",
-      "b": 359761,
-      "gz": 92826,
-      "br": 74848,
+      "f": "geography-grade7-upper.53da631728.json",
+      "h": "53da631728",
+      "b": 359635,
+      "gz": 93311,
+      "br": 75366,
       "i": "geography-grade7-upper.c9be31aab5.index.json",
       "ib": 241
     },
     "geography-grade7-lower": {
-      "f": "geography-grade7-lower.cfee56415d.json",
-      "h": "cfee56415d",
-      "b": 241336,
-      "gz": 59176,
-      "br": 46643,
+      "f": "geography-grade7-lower.40bdf992f0.json",
+      "h": "40bdf992f0",
+      "b": 241966,
+      "gz": 59241,
+      "br": 46714,
       "i": "geography-grade7-lower.b42f2a1857.index.json",
       "ib": 194
     },
     "geography-grade8-upper": {
-      "f": "geography-grade8-upper.a730142ead.json",
-      "h": "a730142ead",
-      "b": 266090,
-      "gz": 67108,
-      "br": 53574,
+      "f": "geography-grade8-upper.53f71e2376.json",
+      "h": "53f71e2376",
+      "b": 267308,
+      "gz": 67665,
+      "br": 54037,
       "i": "geography-grade8-upper.6a6953bced.index.json",
       "ib": 222
     },
     "geography-grade8-lower": {
-      "f": "geography-grade8-lower.e1259091d9.json",
-      "h": "e1259091d9",
-      "b": 254965,
-      "gz": 62611,
-      "br": 49763,
+      "f": "geography-grade8-lower.1f247c6359.json",
+      "h": "1f247c6359",
+      "b": 255217,
+      "gz": 62673,
+      "br": 49830,
       "i": "geography-grade8-lower.609508596c.index.json",
       "ib": 208
     },
