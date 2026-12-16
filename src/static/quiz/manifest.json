@@ -1,6 +1,6 @@
 {
-  "version": "v574a702c",
-  "generatedAt": "2026-12-16T11:58:15.976Z",
+  "version": "vc0a056bf",
+  "generatedAt": "2026-12-16T12:00:48.544Z",
   "books": {
     "history-grade7-complete": {
       "f": "history-grade7-complete.a7a1300f3b.json",
@@ -102,11 +102,11 @@
       "ib": 124
     },
     "morality-grade9-lower": {
-      "f": "morality-grade9-lower.a2a7063c42.json",
-      "h": "a2a7063c42",
-      "b": 156589,
-      "gz": 42778,
-      "br": 35194,
+      "f": "morality-grade9-lower.ec55f031ec.json",
+      "h": "ec55f031ec",
+      "b": 154156,
+      "gz": 42624,
+      "br": 35128,
       "i": "morality-grade9-lower.2e53853e5d.index.json",
       "ib": 110
     },
