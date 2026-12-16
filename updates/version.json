@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 2026121502,
+  "contentVersion": 2026121503,
   "apkVersion": 2014,
   "apkVersionName": "2.1.4",
-  "publishedAt": "2026-12-15T18:21:41.602+08:00",
-  "notes": "题库收口：229 条台账裁决；改写 5 条轻度泄题题干、补 2 条填空可接受答案；按用户决定删除口径二义/残句 2 题（12604→12602）",
+  "publishedAt": "2026-12-16T18:32:29.779+08:00",
+  "notes": "引子配图 B 层次版 6 张（历史七上9/14课、地理七上5/13课、生物七上1节/九下26节）；同包含 2026121502 题库修正 7 册分片，累计配图 9 张",
   "packages": {
     "content": {
-      "url": "content/content-pack-2026121502.zip",
-      "sha256": "25b35f3753e3636c4c6ca3f5285473d3b629a3b892d4565b09b2a503f997ee31",
-      "size": 844321
+      "url": "content/content-pack-2026121503.zip",
+      "sha256": "ab5300f16ae2ee2bc3928b5b29a600444c418ae784093be3530fe9a46f2dd6e0",
+      "size": 1103522
     },
     "apk": {
       "url": "apk/spacetime-2.1.4-2014.apk",
