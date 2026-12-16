@@ -1,6 +1,6 @@
 {
-  "version": "vc0a056bf",
-  "generatedAt": "2026-12-16T12:00:48.544Z",
+  "version": "v7f66fe05",
+  "generatedAt": "2026-12-16T12:05:05.703Z",
   "books": {
     "history-grade7-complete": {
       "f": "history-grade7-complete.a7a1300f3b.json",
@@ -66,11 +66,11 @@
       "ib": 185
     },
     "morality-grade7-lower": {
-      "f": "morality-grade7-lower.857f48161a.json",
-      "h": "857f48161a",
-      "b": 245925,
-      "gz": 69705,
-      "br": 56692,
+      "f": "morality-grade7-lower.2dbd63e29d.json",
+      "h": "2dbd63e29d",
+      "b": 244458,
+      "gz": 69778,
+      "br": 56859,
       "i": "morality-grade7-lower.2470e3734d.index.json",
       "ib": 166
     },
@@ -84,20 +84,20 @@
       "ib": 180
     },
     "morality-grade8-lower": {
-      "f": "morality-grade8-lower.f5519dca44.json",
-      "h": "f5519dca44",
-      "b": 391419,
-      "gz": 90959,
-      "br": 68343,
+      "f": "morality-grade8-lower.a75ac8caa8.json",
+      "h": "a75ac8caa8",
+      "b": 389358,
+      "gz": 90897,
+      "br": 68387,
       "i": "morality-grade8-lower.e33076f3c6.index.json",
       "ib": 208
     },
     "morality-grade9-upper": {
-      "f": "morality-grade9-upper.20152e087d.json",
-      "h": "20152e087d",
-      "b": 198082,
-      "gz": 53190,
-      "br": 43010,
+      "f": "morality-grade9-upper.905a64923c.json",
+      "h": "905a64923c",
+      "b": 196522,
+      "gz": 53106,
+      "br": 43005,
       "i": "morality-grade9-upper.77d55c12be.index.json",
       "ib": 124
     },
@@ -120,11 +120,11 @@
       "ib": 241
     },
     "geography-grade7-lower": {
-      "f": "geography-grade7-lower.40bdf992f0.json",
-      "h": "40bdf992f0",
-      "b": 241966,
-      "gz": 59241,
-      "br": 46714,
+      "f": "geography-grade7-lower.b885e2211e.json",
+      "h": "b885e2211e",
+      "b": 241426,
+      "gz": 59299,
+      "br": 46734,
       "i": "geography-grade7-lower.b42f2a1857.index.json",
       "ib": 194
     },
@@ -138,11 +138,11 @@
       "ib": 222
     },
     "geography-grade8-lower": {
-      "f": "geography-grade8-lower.1f247c6359.json",
-      "h": "1f247c6359",
-      "b": 255217,
-      "gz": 62673,
-      "br": 49830,
+      "f": "geography-grade8-lower.51885fb7af.json",
+      "h": "51885fb7af",
+      "b": 254548,
+      "gz": 62783,
+      "br": 49891,
       "i": "geography-grade8-lower.609508596c.index.json",
       "ib": 208
     },
