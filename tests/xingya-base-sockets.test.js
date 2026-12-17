@@ -9,19 +9,21 @@ import {
   rootPositionToSocketLocal, createSocketRig, validateSocketMap
 } from '../src/v3/base-sockets.js'
 
-test('47 个固定点位覆盖头脸/躯干/四肢/配件，父子链和局部坐标闭合', () => {
+test('49 个固定点位覆盖头脸/躯干/四肢/配件，父子链和局部坐标闭合', () => {
   const result = validateSocketMap()
   assert.deepEqual(result.errors, [])
-  assert.equal(result.count, 47)
-  assert.equal(SOCKET_NAMES.length, 47)
+  assert.equal(result.count, 49)
+  assert.equal(SOCKET_NAMES.length, 49)
   assert.equal(contract.counts.actualBonesIncluded, 24)
-  assert.equal(contract.counts.actualNodesWrittenToGlb, 47)
+  assert.equal(contract.counts.actualNodesWrittenToGlb, 49)
   assert.match(contract.status, /procedural-rebuild/)
   assert.equal(getSocket('footL').parent, 'ankleL')
   assert.equal(getSocket('earringL').parent, 'earL')
   assert.equal(getSocket('ringL').parent, 'handL')
   assert.equal(getSocket('backpack').parent, 'back')
-  assert.deepEqual(socketLineage('ringR'), ['root', 'hip', 'spine', 'chest', 'shoulderR', 'upperArmR', 'elbowR', 'wristR', 'handR', 'ringR'])
+  assert.deepEqual(socketLineage('fingerRingR'), ['root', 'hip', 'spine', 'chest', 'shoulderR', 'upperArmR', 'elbowR', 'wristR', 'handR', 'fingerRingR'])
+  assert.equal(getSocket('fingerRingL').kind, 'empty')
+  assert.equal(getSocket('ringL').confidence, 'legacy-palm-root-deprecated')
   assert.deepEqual(socketLineage('footL'), ['root', 'hip', 'thighL', 'kneeL', 'ankleL', 'footL'])
 })
 
@@ -34,9 +36,9 @@ test('旧根坐标只转换一次为父局部坐标，避免二次叠加', () =>
   assert.throws(() => getSocket('earX'), /未知星芽点位/)
 })
 
-test('运行时预览 rig 创建47个Group空节点，不伪装成Bone', () => {
+test('v1 运行时预览 rig 为49个契约点创建Group空节点，不伪装成Bone', () => {
   const rig = createSocketRig(THREE)
-  assert.equal(rig.nodes.size, 47)
+  assert.equal(rig.nodes.size, 49)
   let groups = 0
   rig.root.traverse((object) => {
     if (object.userData.socket) {
@@ -46,7 +48,7 @@ test('运行时预览 rig 创建47个Group空节点，不伪装成Bone', () => {
       assert.equal(object.userData.actualBone, false)
     }
   })
-  assert.equal(groups, 47)
+  assert.equal(groups, 49)
   rig.root.updateMatrixWorld(true)
   for (const [name, node] of rig.nodes) {
     const world = new THREE.Vector3().setFromMatrixPosition(node.matrixWorld)

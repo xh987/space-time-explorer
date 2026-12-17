@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17T16:35:23.546Z",
+  "generatedAt": "2026-12-17T17:07:09.167Z",
   "viewport": {
     "width": 430,
     "height": 932
   },
   "url": "http://127.0.0.1:4173/design/xingya-base-v2/preview-v2.html?shot=1",
-  "glbBytes": 758672,
+  "glbBytes": 839336,
   "renderer": "Chromium SwiftShader WebGL; not a real-device GPU test",
   "errors": [],
   "shots": [
@@ -100,6 +100,16 @@
       "angle": "left"
     },
     {
+      "file": "item-back-pack-buckle-front.png",
+      "view": "buckle",
+      "angle": "front"
+    },
+    {
+      "file": "item-back-pack-buckle-left.png",
+      "view": "buckle",
+      "angle": "left"
+    },
+    {
       "file": "item-shoe-sneaker-foot-front.png",
       "view": "foot",
       "angle": "front"
@@ -117,9 +127,9 @@
   ],
   "stats": {
     "bones": 24,
-    "sockets": 47,
-    "triangles": 19740,
-    "activeId": "none"
+    "sockets": 49,
+    "triangles": 21420,
+    "activeId": "glove-ring"
   },
   "measurements": {
     "bounds": {
@@ -209,6 +219,16 @@
         -0.24205860946490776,
         3.4464824372755185,
         0.42999999999999994
+      ],
+      "fingerRingL": [
+        -0.25452124114178837,
+        3.39806051236865,
+        0.48
+      ],
+      "fingerRingR": [
+        -0.63,
+        1.37,
+        0.48
       ],
       "footL": [
         0.32,
@@ -848,43 +868,220 @@
       }
     }
   },
+  "backpackFit": {
+    "report": [
+      {
+        "side": "R",
+        "buckleWorld": [
+          -0.3799494444848775,
+          2.0639804883923567,
+          0.28990275870306037
+        ],
+        "buckleNormal": [
+          -0.46394056941575645,
+          0.09256949749666461,
+          0.8810164789511027
+        ],
+        "buckleLift": 0.043,
+        "frameInnerDistanceFromCoat": 0.06599999999999999,
+        "fallbackSamples": 0,
+        "crossesBodyMidline": false,
+        "samples": [
+          {
+            "world": [
+              -0.25,
+              2.4699999999999998,
+              -0.375
+            ],
+            "surface": "pack-top-anchor"
+          },
+          {
+            "world": [
+              -0.33623903657931603,
+              2.5032141294139536,
+              -0.2580268541984627
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              -0.32,
+              2.7350000405311587,
+              -0.2
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              -0.39,
+              2.7350000405311587,
+              0
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              -0.43,
+              2.7350000405311587,
+              0.16
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              -0.37738529084135286,
+              2.514554668654678,
+              0.25089616250321284
+            ],
+            "surface": "skinned-upperArmR"
+          },
+          {
+            "world": [
+              -0.4129885292561791,
+              2.3833754072384696,
+              0.2104499557396036
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              -0.3932184872706759,
+              2.2234559481486977,
+              0.24908818828402074
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              -0.37623791992955147,
+              2.063239932412383,
+              0.2828546268714515
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              -0.36123791992955145,
+              1.9132399324123832,
+              0.3065142673705176
+            ],
+            "surface": "body_1"
+          }
+        ]
+      },
+      {
+        "side": "L",
+        "buckleWorld": [
+          0.3797601042191651,
+          2.063968933354191,
+          0.28997582225802954
+        ],
+        "buckleNormal": [
+          0.45953730742244486,
+          0.0923007756788524,
+          0.8833493249536174
+        ],
+        "buckleLift": 0.043,
+        "frameInnerDistanceFromCoat": 0.06599999999999999,
+        "fallbackSamples": 0,
+        "crossesBodyMidline": false,
+        "samples": [
+          {
+            "world": [
+              0.25,
+              2.4699999999999998,
+              -0.375
+            ],
+            "surface": "pack-top-anchor"
+          },
+          {
+            "world": [
+              0.3360091335035002,
+              2.5032036755952602,
+              -0.25806067275330413
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              0.32,
+              2.7350000405311587,
+              -0.2
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              0.386208112680825,
+              2.978507301149017,
+              -0.006481461879405508
+            ],
+            "surface": "skinned-upperArmL"
+          },
+          {
+            "world": [
+              0.43034303037592947,
+              2.957119839033101,
+              0.17680947144766146
+            ],
+            "surface": "skinned-upperArmL"
+          },
+          {
+            "world": [
+              0.4232228951175674,
+              2.523388650981939,
+              0.1834244831857464
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              0.4132228951175674,
+              2.383388650981939,
+              0.21063891857396705
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              0.3929836659296891,
+              2.223450624227882,
+              0.24959993536216632
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              0.37608380575978556,
+              2.06323052714876,
+              0.2829090276584006
+            ],
+            "surface": "body_1"
+          },
+          {
+            "world": [
+              0.36108380575978555,
+              1.9132305271487597,
+              0.3063857829774284
+            ],
+            "surface": "body_1"
+          }
+        ]
+      }
+    ],
+    "oldStrapsHidden": true,
+    "newStraps": 2,
+    "newBuckles": 2
+  },
+  "ringBinding": {
+    "socket": "fingerRingL",
+    "parent": "fingerRingL"
+  },
   "notes": [
     "front = +Z; left camera at +X; right camera at -X",
     "visibilityCheck records all part states after hiding one part; hidden node/mesh must be false",
-    "ring is palm-root approximation; dynamic walking and real-device rendering not validated"
-  ],
-  "glbSha256": "380fdf1694cc1db7668108b9b3d8e08766119dfc5d9ee43e165786158c1691a8",
-  "testResults": {
-    "command": "npm run test:xingya",
-    "passed": 68,
-    "failed": 0,
-    "total": 68
-  },
-  "v1Comparison": {
-    "source": "browser normalized v1 preview; Box3 of skinned? v1 Mesh",
-    "min": [
-      -0.9583882778895738,
-      0,
-      -0.901198581822894
-    ],
-    "max": [
-      0.9583882778895738,
-      4.15,
-      0.9011985818228939
-    ],
-    "pupilReferenceY": 3.1,
-    "shoulderReferenceY": 2.7
-  },
-  "v2Comparison": {
-    "min": [
-      -0.9269999670982361,
-      -1.4901159195446212e-9,
-      -0.8690127325057984
-    ],
-    "max": [
-      0.9269999670982361,
-      4.158551693856716,
-      0.7099999783933163
-    ]
-  }
+    "ring uses fingerRingL empty socket under existing hand bone; no new finger bone or weight change",
+    "backpack fit assertions require zero fallback samples, no midline crossing, two straps/buckles and frame clearance >=0.004",
+    "dynamic walking and real-device rendering not validated"
+  ]
 }

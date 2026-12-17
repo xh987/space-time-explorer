@@ -48,7 +48,8 @@ pair('upperArm', (side) => `shoulder${side}`, { x: 0.55, y: 2.68, z: 0.06 }, { k
 pair('elbow', (side) => `upperArm${side}`, { x: 0.73, y: 2.08, z: 0.14 }, { kind: 'bone', confidence: 'estimated', source: 'lower-arm-bone' })
 pair('wrist', (side) => `elbow${side}`, { x: 0.63, y: 1.56, z: 0.36 }, { kind: 'bone', confidence: 'estimated', source: 'hand-or-lower-arm-bone', note: '当前双手在外套口袋附近，必须依据源骨架/真实手腕修正。' })
 pair('hand', (side) => `wrist${side}`, { x: 0.60, y: 1.40, z: 0.46 }, { kind: 'bone', confidence: 'estimated', source: 'hand-bone' })
-pair('ring', (side) => `hand${side}`, { x: 0.60, y: 1.33, z: 0.43 }, { kind: 'empty', confidence: 'hand-root-approved-by-scope', source: 'palm-root-no-finger-bones', mutex: 'ring', note: '无手指骨；戒指是环绕下手掌的 hand-root 近似，不声称逐指节佩戴。' })
+pair('ring', (side) => `hand${side}`, { x: 0.60, y: 1.33, z: 0.43 }, { kind: 'empty', confidence: 'legacy-palm-root-deprecated', source: 'palm-root-compatibility', mutex: 'ring', note: '保留给旧版手掌根近似和 v1 数据；新戒指应使用 fingerRingL/R。' })
+pair('fingerRing', (side) => `hand${side}`, { x: 0.63, y: 1.37, z: 0.48 }, { kind: 'empty', confidence: 'rebuilt-proximal-finger-root', source: 'procedural-finger-geometry', mutex: 'ring', note: '中指近节商品空节点，不是新增骨骼；父级为 handL/R，bind 零旋转。戒指环需绕局部 Y 轴（Torus rotation.x=π/2）。手指网格继续刚性绑定现有 hand 骨，不改变24关节蒙皮结构。' })
 pair('handheld', (side) => `hand${side}`, { x: 0.62, y: 1.43, z: 0.56 }, { kind: 'empty', confidence: 'estimated', mutex: 'handheld', note: '手持物根；握持旋转和手指姿态需按商品另行校准。' })
 pair('thigh', 'hip', { x: 0.285, y: 1.34, z: 0.02 }, { kind: 'bone', confidence: 'estimated', source: 'thigh-bone' })
 pair('knee', (side) => `thigh${side}`, { x: 0.30, y: 0.92, z: 0.03 }, { kind: 'bone', confidence: 'estimated', source: 'shin-bone' })
@@ -108,14 +109,14 @@ const required = [
   'shoulderL', 'shoulderR', 'chest', 'back', 'waist', 'hip',
   'upperArmL', 'upperArmR', 'elbowL', 'elbowR', 'wristL', 'wristR', 'handL', 'handR',
   'thighL', 'thighR', 'kneeL', 'kneeR', 'ankleL', 'ankleR', 'footL', 'footR',
-  'glasses', 'earringL', 'earringR', 'necklace', 'backpack', 'cape', 'handheldL', 'handheldR', 'ringL', 'ringR'
+  'glasses', 'earringL', 'earringR', 'necklace', 'backpack', 'cape', 'handheldL', 'handheldR', 'ringL', 'ringR', 'fingerRingL', 'fingerRingR'
 ]
 const missing = required.filter(name => !sockets[name])
 if (missing.length) throw new Error(`缺少必需点位：${missing.join(', ')}`)
 
 const output = {
   schema: 'xingya.base-socket-map/v2',
-  status: 'procedural-rebuild; xingya-base-v2.glb contains 24 bones and 47 socket nodes; original v1 GLB unchanged',
+  status: 'procedural-rebuild; xingya-base-v2.glb contains 24 bones and 49 socket nodes; original v1 GLB unchanged',
   coordinateSystem: {
     units: 'model-unit; not asserted as meter',
     root: 'feet center y=0',
@@ -133,7 +134,7 @@ const output = {
   parentRules: {
     'head/face/hat/hair/sprout/ears/glasses/mouth': 'head; facial surface anchors may be direct head-mesh measurements but runtime representation is an empty node',
     'chest/back/necklace/shoulders': 'spine/chest or chest surface; never parent accessories to geometry vertices',
-    'arm chain': 'shoulder -> upperArm -> elbow -> wrist -> hand -> ring/handheld',
+    'arm chain': 'shoulder -> upperArm -> elbow -> wrist -> hand -> fingerRing/ring/handheld',
     'leg chain': 'hip -> thigh -> knee -> ankle -> foot',
     'back chain': 'chest -> back -> backpack/cape',
     v1: 'all sockets may be baked as root-space empty transforms only for the current static pose; do not claim skeletal following'
@@ -147,12 +148,12 @@ const output = {
   },
   futureSourceRefinement: [
     '若后续取得原始 .blend/FBX/命名 glTF，应核对真实骨骼 rest matrix、关节旋转和权重；不得用源文件覆盖已固定的商品 ID，除非同时提供迁移层。',
-    '当前 v2 是刚性蒙皮、无动画；行走、抬臂、坐下和手指握持仍需动画与权重验收。戒指仅为 hand-root 近似。',
+    '当前 v2 是刚性蒙皮、无动画；行走、抬臂、坐下和手指握持仍需动画与权重验收。fingerRingL/R 是 hand 骨下的指根空节点，不是独立指骨；手指不能单独弯曲。',
     '当前耳廓为程序化几何；正式商品若需耳垂/耳骨精确佩戴，应按最终美术模型复核 earringL/R。',
     '当前使用新建顶点色与无 UV 材质；旧 2048 手绘贴图、UV 染色和表情 morph 未迁移。若要求 v1 外观完全一致，需另做 UV/图集适配。',
     '帽饰试点通过隐藏 hood/sprout 避免穿插；正式帽子若保留帽兜或嫩芽，需要按每件商品做开孔、碰撞和显隐声明。'
   ],
-  counts: { sockets: Object.keys(sockets).length, required: required.length, actualBonesIncluded: 24, actualNodesWrittenToGlb: 47 },
+  counts: { sockets: Object.keys(sockets).length, required: required.length, actualBonesIncluded: 24, actualNodesWrittenToGlb: 49 },
   sockets
 }
 const serialized = JSON.stringify(output, null, 2) + '\n'

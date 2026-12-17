@@ -11,7 +11,7 @@ const ITEM_SOCKET = {
   'hat-cap': 'hat', 'hat-graduate': 'hat',
   'back-pack': 'backpack',
   'glass-round': 'glasses', 'glass-square': 'glasses', 'glass-sun': 'glasses',
-  'glove-ring': 'ringL', 'ear-stud': 'earringL'
+  'glove-ring': 'fingerRingL', 'ear-stud': 'earringL'
 }
 const EARS = new Set(['ear-stud', 'ear-hoop', 'ear-wing', 'ear-chain', 'ear-peak', 'ear-day300'])
 const SHOES = new Set(['shoe-sneaker', 'shoe-boot', 'shoe-tall'])
@@ -68,30 +68,115 @@ function reparentPreserveWorld(object, parent) {
   object.matrixAutoUpdate = true
 }
 
-function fitBackpackStraps(object) {
-  // 旧肩带使用旧帽兜/躯干的绝对轮廓；连带调节扣一起移除，避免留下空中碎片。
+function fitBackpackStraps(object, base) {
+  // 旧肩带/调节扣按 v1 轮廓烘焙，整套隐藏；v2 新肩带从包体锚点沿外套表面生成。
   for (const child of object.children) {
     if (child.name.startsWith('shoulder-strap-') || child.name.startsWith('strap-adjuster-')) child.visible = false
   }
+  object.updateWorldMatrix(true, false)
+  base.root.updateMatrixWorld(true)
+  const surfaces = []
+  base.root.traverse((child) => {
+    if (!child.isMesh) return
+    if (child.name === 'body_1' || /^skinned-(upperArm|elbow)[LR]$/.test(child.name)) surfaces.push(child)
+  })
+  const raycaster = new THREE.Raycaster()
+  const origin = new THREE.Vector3()
+  const direction = new THREE.Vector3()
+  const normalMatrix = new THREE.Matrix3()
+  const strapRadius = 0.026
+  const surfaceOffset = strapRadius + 0.009
+
+  function hitSurface(start, dir) {
+    raycaster.set(start, dir.clone().normalize())
+    raycaster.far = 4
+    const hit = raycaster.intersectObjects(surfaces, false)[0]
+    if (!hit?.face) return null
+    const normal = hit.face.normal.clone().applyMatrix3(normalMatrix.getNormalMatrix(hit.object.matrixWorld)).normalize()
+    return { point: hit.point.clone(), normal, object: hit.object.name }
+  }
+  function front(x, y) {
+    const hit = hitSurface(origin.set(x, y, 2), direction.set(0, 0, -1))
+    if (hit) return hit
+    return { point: new THREE.Vector3(x, y, 0.25), normal: new THREE.Vector3(0, 0, 1), object: 'fallback-front' }
+  }
+  function back(x, y) {
+    const hit = hitSurface(origin.set(x, y, -2), direction.set(0, 0, 1))
+    if (hit) return hit
+    return { point: new THREE.Vector3(x, y, -0.24), normal: new THREE.Vector3(0, 0, -1), object: 'fallback-back' }
+  }
+  function top(x, z) {
+    const hit = hitSurface(origin.set(x, 3.2, z), direction.set(0, -1, 0))
+    if (hit) return hit
+    return { point: new THREE.Vector3(x, 2.70, z), normal: new THREE.Vector3(0, 1, 0), object: 'fallback-top' }
+  }
+  function toPackLocal(hit) {
+    const world = hit.point.clone().addScaledVector(hit.normal, surfaceOffset)
+    return { world, local: object.worldToLocal(world.clone()), surfacePoint: hit.point.clone(), normal: hit.normal.clone(), surface: hit.object }
+  }
+
   const material = new THREE.MeshStandardMaterial({ color: '#493a31', roughness: 0.82 })
   const buckleMaterial = new THREE.MeshStandardMaterial({ color: '#d0ae67', metalness: 0.35, roughness: 0.38 })
+  const fitReport = []
   for (const side of [-1, 1]) {
-    // 背包根位于 z=-0.52；以下是包根局部坐标，转换到世界后前胸 z≈0.45…0.58。
-    const points = [
-      [side * 0.23, 0.27, 0.80], [side * 0.38, 0.43, 1.02],
-      [side * 0.43, 0.32, 1.10], [side * 0.43, 0.08, 1.08],
-      [side * 0.40, -0.18, 1.04], [side * 0.37, -0.34, 1.00]
-    ].map(p => new THREE.Vector3(...p))
-    const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal')
-    const strap = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.027, 8, false), material)
-    strap.name = `v2-shoulder-strap-${side}`
-    strap.castShadow = true
+    const tag = side > 0 ? 'L' : 'R'
+    const samples = []
+    const add = (hit) => { const sample = toPackLocal(hit); samples.push(sample); return sample }
+    // 从包顶 → 后背 → 肩顶 → 前胸 → 腰侧 → 包底，形成连续受力路径。
+    samples.push({ local: new THREE.Vector3(side * 0.25, 0.24, 0.145), world: object.localToWorld(new THREE.Vector3(side * 0.25, 0.24, 0.145)), normal: new THREE.Vector3(0, 0, 1), surface: 'pack-top-anchor' })
+    add(back(side * 0.32, 2.50))
+    // 靠内的三个点落在外套顶帽范围内；外侧由肩袖交点接续，避免射线落到腰侧。
+    add(top(side * 0.32, -0.20))
+    add(top(side * 0.39, 0))
+    add(top(side * 0.43, 0.16))
+    const frontSamples = [
+      [0.40, 2.52], [0.39, 2.38], [0.37, 2.22], [0.36, 2.06], [0.345, 1.91]
+    ]
+    for (const [x, y] of frontSamples) add(front(side * x, y))
+    const strap = new THREE.Group()
+    strap.name = `v2-shoulder-strap-${tag}`
+    const curve = new THREE.CatmullRomCurve3(samples.map(s => s.local), false, 'centripetal', 0.35)
+    const shoulder = new THREE.Mesh(new THREE.TubeGeometry(curve, 72, strapRadius, 8, false), material)
+    shoulder.name = `v2-main-shoulder-${tag}`
+    shoulder.castShadow = true
+    strap.add(shoulder)
+    // 不追加绕行腰侧的下固定带：当前外套/手臂之间没有稳定的可见通道，
+    // 被身体遮挡后会在背面形成孤立短段。主肩带以前胸调节扣后的带尾结束。
     object.add(strap)
-    const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.088, 0.024), buckleMaterial)
-    buckle.name = `v2-strap-adjuster-${side}`
-    buckle.position.set(side * 0.415, -0.10, 1.075)
+
+    // 方框扣由四根细杆组成，带子从中间穿过；法线对齐外套，避免实体扣压进衣服。
+    const buckleSample = samples.find(s => Math.abs(s.world.y - 2.06) < 0.04 && s.world.z > 0) || samples[8]
+    const buckle = new THREE.Group()
+    buckle.name = `v2-strap-adjuster-${tag}`
+    const bar = (name, position, size) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), buckleMaterial)
+      mesh.name = name
+      mesh.position.fromArray(position)
+      buckle.add(mesh)
+    }
+    // 局部 Z 是外套法线；框条在带体前方，中间留空让深棕色肩带穿过。
+    bar('buckle-top', [0, 0.061, 0.030], [0.108, 0.014, 0.014])
+    bar('buckle-bottom', [0, -0.061, 0.030], [0.108, 0.014, 0.014])
+    bar('buckle-left', [-0.047, 0, 0.030], [0.014, 0.110, 0.014])
+    bar('buckle-right', [0.047, 0, 0.030], [0.014, 0.110, 0.014])
+    const normal = buckleSample.normal.clone().normalize()
+    const orientation = new THREE.Matrix4().lookAt(normal, new THREE.Vector3(), new THREE.Vector3(0, 1, 0))
+    buckle.quaternion.setFromRotationMatrix(orientation)
+    const buckleAnchor = buckleSample.surfacePoint || buckleSample.world
+    const buckleLift = strapRadius + 0.017
+    const buckleWorld = buckleAnchor.clone().addScaledVector(normal, buckleLift)
+    buckle.position.copy(object.worldToLocal(buckleWorld.clone()))
     object.add(buckle)
+    const frameInnerDistance = buckleLift + 0.030 - 0.014 / 2
+    fitReport.push({
+      side: tag, buckleWorld: buckleWorld.toArray(), buckleNormal: normal.toArray(),
+      buckleLift, frameInnerDistanceFromCoat: frameInnerDistance,
+      fallbackSamples: samples.filter(s => s.surface.startsWith('fallback')).length,
+      crossesBodyMidline: samples.some(s => Math.sign(s.world.x) !== side),
+      samples: samples.map(s => ({ world: s.world.toArray(), surface: s.surface }))
+    })
   }
+  object.userData.v2StrapFit = fitReport
 }
 
 function detachPairPart(root, childName, side) {
@@ -156,12 +241,12 @@ export function mountLegacyOnV2(item, object, base) {
   }
 
   if (id === 'glove-ring') {
-    const ring = base.sockets.get('ringL')
+    const ring = base.sockets.get('fingerRingL') || base.sockets.get('ringL')
     ring.add(object)
     object.position.set(0, 0, 0)
     object.quaternion.identity()
     object.scale.setScalar(1)
-    object.userData.v2Socket = 'ringL'
+    object.userData.v2Socket = ring === base.sockets.get('fingerRingL') ? 'fingerRingL' : 'ringL'
     mounts.push(object)
     return mounts
   }
@@ -177,7 +262,7 @@ export function mountLegacyOnV2(item, object, base) {
   } else if (id === 'back-pack') {
     object.position.z += 0.18
     object.position.y -= 0.06
-    fitBackpackStraps(object)
+    fitBackpackStraps(object, base)
     object.userData.v2Fit = 'pack fitted to rebuilt coat; old straps/buckles replaced'
   }
   return mounts

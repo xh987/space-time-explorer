@@ -1,14 +1,15 @@
 {
   "output": "src/static/xingya-base-v2.glb",
-  "bytes": 758672,
+  "bytes": 839336,
   "actualBones": 24,
-  "nodes": 49,
-  "socketNodes": 48,
-  "triangles": 19740,
-  "vertices": 12822,
+  "nodes": 51,
+  "socketNodes": 49,
+  "extraPartNodes": 1,
+  "triangles": 21420,
+  "vertices": 13992,
   "meshBuckets": 28,
   "materials": 1,
   "textures": 0,
   "vertexColors": true,
-  "note": "Procedural approximation. Eyes/mouth are separate node geometries; no facial blendshapes or finger bones."
+  "note": "Procedural approximation. Eyes/mouth are separate node geometries; no facial blendshapes or finger bones. fingerRingL/R are empty sockets under handL/R, not bones."
 }

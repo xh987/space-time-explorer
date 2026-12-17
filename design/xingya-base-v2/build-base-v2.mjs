@@ -193,7 +193,13 @@ for (const side of [-1, 1]) {
   cylinderBetween(`elbow${side > 0 ? 'L' : 'R'}`, elbow, wrist, 0.205, 0.17, C.green, 18)
   ellipsoid(`elbow${side > 0 ? 'L' : 'R'}`, 'elbow-joint-fill', elbow, [0.207, 0.207, 0.207], C.green, 18, 12)
   ellipsoid(`wrist${side > 0 ? 'L' : 'R'}`, 'coat-cuff', wrist, [0.18, 0.12, 0.17], C.greenLight, 18, 12)
-  ellipsoid(`hand${side > 0 ? 'L' : 'R'}`, 'mitten-hand', [side * 0.60, 1.43, 0.43], [0.145, 0.17, 0.115], C.skin, 18, 12)
+  const handTag = side > 0 ? 'L' : 'R'
+  ellipsoid(`hand${handTag}`, 'palm', [side * 0.60, 1.45, 0.42], [0.137, 0.13, 0.108], C.skin, 18, 12)
+  // 四根短指只补 silhouette；仍全部属于现有 hand 骨，不增加指骨关节或权重层。
+  for (const [offset, length, radius] of [[-0.086, 0.105, 0.034], [-0.029, 0.125, 0.037], [0.030, 0.118, 0.036], [0.087, 0.096, 0.033]]) {
+    ellipsoid(`hand${handTag}`, `finger-${offset}`, [side * 0.60 + offset, 1.345, 0.49], [radius, length, radius * 1.06], C.skin, 12, 8, [-0.48, 0, 0])
+  }
+  ellipsoid(`hand${handTag}`, 'thumb', [side * 0.47, 1.43, 0.47], [0.047, 0.085, 0.047], C.skin, 12, 8, [-0.55, 0, side * 0.35])
 }
 
 // 头、脸、眼、嘴、耳：全部独立节点，不再共享原手绘贴图。
@@ -341,10 +347,10 @@ const glb = shareIdenticalSkins(Buffer.from(arrayBuffer))
 fs.writeFileSync(OUT, glb)
 const manifest = {
   output: 'src/static/xingya-base-v2.glb', bytes: fs.statSync(OUT).size,
-  actualBones: bones.length, nodes: nodes.size + 1, socketNodes: nodes.size,
+  actualBones: bones.length, nodes: nodes.size + 1, socketNodes: Object.keys(sockets).length, extraPartNodes: nodes.size - Object.keys(sockets).length,
   triangles: Math.round(totalTriangles), vertices: totalVertices, meshBuckets: partBuckets.size,
   materials: 1, textures: 0, vertexColors: true,
-  note: 'Procedural approximation. Eyes/mouth are separate node geometries; no facial blendshapes or finger bones.'
+  note: 'Procedural approximation. Eyes/mouth are separate node geometries; no facial blendshapes or finger bones. fingerRingL/R are empty sockets under handL/R, not bones.'
 }
 fs.writeFileSync(path.join(HERE, 'build-manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
 console.log(JSON.stringify(manifest, null, 2))

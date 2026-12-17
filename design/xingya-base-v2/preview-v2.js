@@ -36,7 +36,7 @@ const equipmentHidden = new Set()
 const PARTS = ['body', 'head', 'face', 'hair', 'hood', 'sprout', 'earL', 'earR', 'eyeL', 'eyeR', 'mouth']
 const ITEMS = [
   ['none', '无商品 / 基础模型'], ['hat-cap', '鸭舌帽'], ['hat-graduate', '学士帽'],
-  ['ear-stud', '圆珠耳钉（双）'], ['glove-ring', '手掌根戒指 L'],
+  ['ear-stud', '圆珠耳钉（双）'], ['glove-ring', '指根戒指 L'],
   ['back-pack', '双肩包'], ['shoe-sneaker', '帆布鞋（双）']
 ]
 const facts = document.getElementById('facts')
@@ -93,9 +93,9 @@ function makeRing() {
   const group = new THREE.Group(); group.name = 'wear-glove-ring'
   const gold = new THREE.MeshStandardMaterial({ color: '#d6ad5c', metalness: 0.5, roughness: 0.3 })
   const gem = new THREE.MeshStandardMaterial({ color: '#bfe7df', metalness: 0.1, roughness: 0.2 })
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.018, 9, 32), gold)
-  ring.name = 'hand-root-ring-band'; ring.rotation.x = Math.PI / 2; ring.scale.z = 0.84; group.add(ring)
-  const stone = new THREE.Mesh(new THREE.OctahedronGeometry(0.034, 0), gem); stone.position.set(0, 0, 0.128); group.add(stone)
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.008, 9, 28), gold)
+  ring.name = 'finger-root-ring-band'; ring.rotation.x = Math.PI / 2 - 0.48; ring.scale.y = 1.08; group.add(ring)
+  const stone = new THREE.Mesh(new THREE.OctahedronGeometry(0.017, 0), gem); stone.position.set(0, 0.032, 0.047); group.add(stone)
   return group
 }
 async function selectItem(id) {
@@ -122,7 +122,7 @@ async function selectItem(id) {
   function collect(o) { if (o.isMesh) all.push(o); o.children.forEach(collect) }
   collect(object)
   wear.traverse(o => { if (o.isMesh && !all.includes(o)) all.push(o) })
-  document.getElementById('detail').innerHTML = `<span class="badge">${id}</span><dl><dt>binding</dt><dd>${id === 'ear-stud' ? 'earringL/R' : id === 'shoe-sneaker' ? 'footL/R' : id === 'glove-ring' ? 'ringL / hand-root approximation' : id === 'back-pack' ? 'backpack' : 'hat'}</dd><dt>world</dt><dd>bind pose preserved; screenshot is static</dd></dl>真机与行走动态未验证。`
+  document.getElementById('detail').innerHTML = `<span class="badge">${id}</span><dl><dt>binding</dt><dd>${id === 'ear-stud' ? 'earringL/R' : id === 'shoe-sneaker' ? 'footL/R' : id === 'glove-ring' ? 'fingerRingL / empty socket under hand bone' : id === 'back-pack' ? 'backpack' : 'hat'}</dd><dt>world</dt><dd>bind pose preserved; screenshot is static</dd></dl>真机与行走动态未验证。`
   base.root.updateMatrixWorld(true); scene.updateMatrixWorld(true); renderer.render(scene, camera)
 }
 itemsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => selectItem(b.dataset.item)))
@@ -132,9 +132,10 @@ const VIEWS = {
   bust: { target: [0, 2.45, 0], height: 2.65, minWidth: 2.0 },
   full: { target: [0, 1.95, 0], height: 5.0, minWidth: 2.2 },
   ear: { target: [0, 3.15, 0.48], height: 1.45, minWidth: 1.55 },
-  hand: { target: [0.60, 1.43, 0.43], height: 0.82, minWidth: 0.72 },
+  hand: { target: [0.61, 1.38, 0.47], height: 0.52, minWidth: 0.46 },
   foot: { target: [0, 0.35, 0.10], height: 1.15, minWidth: 1.25 },
-  pack: { target: [0, 2.30, -0.20], height: 1.85, minWidth: 1.35 }
+  pack: { target: [0, 2.30, -0.20], height: 1.85, minWidth: 1.35 },
+  buckle: { target: [0.36, 2.06, 0.25], height: 0.52, minWidth: 0.38 }
 }
 if (new URLSearchParams(location.search).has('shot')) document.body.classList.add('shot-mode')
 let view = 'full', angle = 'front'
@@ -155,7 +156,28 @@ new ResizeObserver(() => { renderer.setSize(stage.clientWidth, stage.clientHeigh
 window.__V2__ = {
   ready: true, THREE, base, scene, camera, renderer, controls, selectItem, resetParts, setPart: (p, v) => setBasePartVisible(base, p, v),
   pose: (name) => { poseTest(base, name); renderer.render(scene, camera) },
-  setView: (v, a = 'front') => { view = v; angle = a; applyCamera() },
+  setView: (v, a = 'front') => {
+    view = v; angle = a
+    if (v === 'buckle') {
+      const buckle = activeObject?.getObjectByName('v2-strap-adjuster-L')
+      if (buckle) {
+        buckle.updateWorldMatrix(true, false)
+        controls.target.setFromMatrixPosition(buckle.matrixWorld)
+        const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(buckle.getWorldQuaternion(new THREE.Quaternion())).normalize()
+        const viewDirection = a === 'left'
+          ? normal.clone().add(new THREE.Vector3(0.8, 0.12, 0)).normalize()
+          : normal.clone().add(new THREE.Vector3(0, 0.12, 0)).normalize()
+        camera.position.copy(controls.target).addScaledVector(viewDirection, 2)
+        camera.lookAt(controls.target)
+        const h = 0.46, aspect = stage.clientWidth / stage.clientHeight
+        camera.left = -h * aspect / 2; camera.right = h * aspect / 2; camera.top = h / 2; camera.bottom = -h / 2
+        camera.updateProjectionMatrix(); controls.update()
+        document.getElementById('view-label').textContent = `BUCKLE / ${a.toUpperCase()}`
+        return
+      }
+    }
+    applyCamera()
+  },
   capture: () => { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png') },
   stats: () => ({ bones: base.bones.size, sockets: base.sockets.size, triangles: triangleCount, activeId }),
   measure: () => {
@@ -177,7 +199,7 @@ window.__V2__ = {
         min: box.min.toArray(), max: box.max.toArray()
       }
     }
-    return { bounds: { min: bounds.min.toArray(), max: bounds.max.toArray() }, points: Object.fromEntries(['head', 'hat', 'hair', 'sprout', 'face', 'eyeL', 'eyeR', 'mouth', 'earL', 'earR', 'earringL', 'earringR', 'shoulderL', 'handL', 'ringL', 'footL', 'backpack'].map(name => [name, point(name)])), parts }
+    return { bounds: { min: bounds.min.toArray(), max: bounds.max.toArray() }, points: Object.fromEntries(['head', 'hat', 'hair', 'sprout', 'face', 'eyeL', 'eyeR', 'mouth', 'earL', 'earR', 'earringL', 'earringR', 'shoulderL', 'handL', 'ringL', 'fingerRingL', 'fingerRingR', 'footL', 'backpack'].map(name => [name, point(name)])), parts }
   }
 }
 applyCamera(); renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera) }); document.documentElement.dataset.ready = 'true'

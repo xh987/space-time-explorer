@@ -19,6 +19,23 @@ function readGlbJson(buffer) {
   throw new Error('no JSON chunk')
 }
 const gltf = readGlbJson(bytes)
+function readAccessorUint16(index) {
+  const accessor = gltf.accessors[index]
+  const view = gltf.bufferViews[accessor.bufferView]
+  let offset = (view.byteOffset || 0) + (accessor.byteOffset || 0)
+  // GLB JSON 后紧跟 BIN chunk；直接定位 BIN，不依赖 JSON 长度猜测。
+  let cursor = 12, binOffset = 0
+  while (cursor < bytes.length) {
+    const length = bytes.readUInt32LE(cursor)
+    const type = bytes.toString('ascii', cursor + 4, cursor + 8)
+    if (type === 'BIN\0') { binOffset = cursor + 8; break }
+    cursor += 8 + length
+  }
+  offset += binOffset
+  const result = []
+  for (let i = 0; i < accessor.count * 4; i++) result.push(bytes.readUInt16LE(offset + i * 2))
+  return result
+}
 
 test('zip 中的 v1 与当前 v1 完全一致，v2 是独立重建文件', () => {
   const v1 = readFileSync(new URL('../src/static/xingya-base.glb', import.meta.url))
@@ -28,7 +45,7 @@ test('zip 中的 v1 与当前 v1 完全一致，v2 是独立重建文件', () =>
   assert.ok(bytes.length > 100000)
 })
 
-test('v2 GLB 含24骨/47固定点/独立部件/蒙皮，单材质且无外部贴图', () => {
+test('v2 GLB 含24骨/49固定点/独立部件/蒙皮，单材质且无外部贴图', () => {
   assert.equal(gltf.skins.length, 1, '所有 skinned mesh 共享同一份24关节 skin')
   assert.equal(gltf.skins[0].joints.length, 24)
   assert.equal(gltf.animations, undefined)
@@ -46,7 +63,41 @@ test('v2 GLB 含24骨/47固定点/独立部件/蒙皮，单材质且无外部贴
   assert.ok(positions.count > 0)
 })
 
-test('v2 几何预算约1.28万顶点/1.97万三角形，不超过24k三角形', () => {
+test('fingerRing 只是 hand 下的空节点，不增加 skin joint；手部权重仍为单骨 hand', () => {
+  const jointNames = gltf.skins[0].joints.map(index => gltf.nodes[index].name)
+  assert.equal(jointNames.length, 24)
+  assert.ok(!jointNames.includes('fingerRingL'))
+  assert.ok(!jointNames.includes('fingerRingR'))
+  for (const side of ['L', 'R']) {
+    const handNodeIndex = gltf.nodes.findIndex(n => n.name === `skinned-hand${side}`)
+    const mesh = gltf.meshes[gltf.nodes[handNodeIndex].mesh]
+    const primitive = mesh.primitives[0]
+    const joints = readAccessorUint16(primitive.attributes.JOINTS_0)
+    const handIndex = jointNames.indexOf(`hand${side}`)
+    assert.ok(handIndex >= 0)
+    for (let vertex = 0; vertex < gltf.accessors[primitive.attributes.POSITION].count; vertex++) {
+      assert.equal(joints[vertex * 4], handIndex)
+      assert.equal(joints[vertex * 4 + 1], 0)
+    }
+  }
+})
+
+test('glove-ring 挂载到 fingerRingL，而不是旧手掌根 ringL', async () => {
+  const { mountLegacyOnV2 } = await import('../src/v3/base-v2.js')
+  const hand = new THREE.Bone(); hand.name = 'handL'
+  const finger = new THREE.Group(); finger.name = 'fingerRingL'
+  const palm = new THREE.Group(); palm.name = 'ringL'
+  hand.add(finger, palm)
+  const object = new THREE.Group()
+  const base = { sockets: new Map([['fingerRingL', finger], ['ringL', palm]]) }
+  const mounts = mountLegacyOnV2({ id: 'glove-ring', slot: 'gloves' }, object, base)
+  assert.equal(mounts[0], object)
+  assert.equal(object.parent, finger)
+  assert.equal(object.userData.v2Socket, 'fingerRingL')
+  assert.deepEqual(object.position.toArray(), [0, 0, 0])
+})
+
+test('v2 几何预算约1.4万顶点/2.14万三角形，不超过24k三角形', () => {
   let triangles = 0
   let vertices = 0
   for (const mesh of gltf.meshes) {
@@ -85,8 +136,8 @@ test('部件显隐同时作用于节点和 rig 下的 skinned mesh，鞋类隐�
   assert.equal(root.getObjectByName('skinned-footR').visible, true)
 })
 
-test('47点契约仍闭合，耳/戒指/脚使用重建后的新坐标', () => {
-  assert.equal(Object.keys(SOCKET_MAP).length, 47)
+test('49点契约仍闭合，耳/指根戒指/脚使用重建后的新坐标', () => {
+  assert.equal(Object.keys(SOCKET_MAP).length, 49)
   assert.equal(contract.counts.actualBonesIncluded, 24)
   assert.deepEqual(SOCKET_MAP.earL.worldPosition, [0.6, 3.17, 0.51])
   assert.deepEqual(SOCKET_MAP.earR.worldPosition, [-0.6, 3.17, 0.51])
@@ -94,6 +145,10 @@ test('47点契约仍闭合，耳/戒指/脚使用重建后的新坐标', () => {
   assert.deepEqual(SOCKET_MAP.earringR.localPosition, [-0.06, -0.04, 0.07])
   assert.deepEqual(SOCKET_MAP.mouth.worldPosition, [0, 2.68, 0.56])
   assert.equal(SOCKET_MAP.ringL.worldPosition[1], 1.33)
+  assert.deepEqual(SOCKET_MAP.fingerRingL.parent, 'handL')
+  assert.deepEqual(SOCKET_MAP.fingerRingL.localPosition, [0.03, -0.03, 0.02])
+  assert.deepEqual(SOCKET_MAP.fingerRingR.localPosition, [-0.03, -0.03, 0.02])
+  assert.equal(SOCKET_MAP.fingerRingL.kind, 'empty')
   assert.equal(SOCKET_MAP.footL.worldPosition[0], 0.32)
   assert.deepEqual(rootPositionToSocketLocal('footL', [0.32, 0, 0]), [0, -0.1, -0.14])
   const hatOffset = rootPositionToSocketLocal('hat', [0, 3.85, 0.045])
