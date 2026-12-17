@@ -1,0 +1,1848 @@
+{
+  "width": 430,
+  "height": 932,
+  "errors": [],
+  "source": "final body/face browser capture; PNG originals converted to WebP q82",
+  "shots": [
+    {
+      "id": "top-tee",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/top-tee-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.026,
+          1.869,
+          -0.086
+        ],
+        "max": [
+          1.026,
+          2.846,
+          0.86
+        ],
+        "size": [
+          2.053,
+          0.977,
+          0.945
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "top-tee",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/top-tee-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.026,
+          1.869,
+          -0.086
+        ],
+        "max": [
+          1.026,
+          2.846,
+          0.86
+        ],
+        "size": [
+          2.053,
+          0.977,
+          0.945
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "top-tee",
+      "view": "bust",
+      "angle": "front",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/top-tee-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.026,
+          1.869,
+          -0.086
+        ],
+        "max": [
+          1.026,
+          2.846,
+          0.86
+        ],
+        "size": [
+          2.053,
+          0.977,
+          0.945
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.4175000000000004,
+          10
+        ],
+        "target": [
+          0,
+          2.3575,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "top-tee",
+      "view": "bust",
+      "angle": "side",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/top-tee-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.026,
+          1.869,
+          -0.086
+        ],
+        "max": [
+          1.026,
+          2.846,
+          0.86
+        ],
+        "size": [
+          2.053,
+          0.977,
+          0.945
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.417499999999999,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          2.3575,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "top-tunic",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/top-tunic-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.006,
+          1.52,
+          -0.127
+        ],
+        "max": [
+          1.006,
+          2.806,
+          0.872
+        ],
+        "size": [
+          2.012,
+          1.286,
+          0.999
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "top-tunic",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/top-tunic-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.006,
+          1.52,
+          -0.127
+        ],
+        "max": [
+          1.006,
+          2.806,
+          0.872
+        ],
+        "size": [
+          2.012,
+          1.286,
+          0.999
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "top-tunic",
+      "view": "bust",
+      "angle": "front",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/top-tunic-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.006,
+          1.52,
+          -0.127
+        ],
+        "max": [
+          1.006,
+          2.806,
+          0.872
+        ],
+        "size": [
+          2.012,
+          1.286,
+          0.999
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.2230000000000008,
+          10
+        ],
+        "target": [
+          0,
+          2.1630000000000003,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "top-tunic",
+      "view": "bust",
+      "angle": "side",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/top-tunic-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -1.006,
+          1.52,
+          -0.127
+        ],
+        "max": [
+          1.006,
+          2.806,
+          0.872
+        ],
+        "size": [
+          2.012,
+          1.286,
+          0.999
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.2229999999999994,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          2.1630000000000003,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-pants",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/bot-pants-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.55,
+          0.12,
+          -0.288
+        ],
+        "max": [
+          0.55,
+          1.535,
+          0.338
+        ],
+        "size": [
+          1.1,
+          1.415,
+          0.625
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-pants",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/bot-pants-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.55,
+          0.12,
+          -0.288
+        ],
+        "max": [
+          0.55,
+          1.535,
+          0.338
+        ],
+        "size": [
+          1.1,
+          1.415,
+          0.625
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-pants",
+      "view": "full",
+      "angle": "front",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/bot-pants-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.55,
+          0.12,
+          -0.288
+        ],
+        "max": [
+          0.55,
+          1.535,
+          0.338
+        ],
+        "size": [
+          1.1,
+          1.415,
+          0.625
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          0.8875000000000006,
+          10
+        ],
+        "target": [
+          0,
+          0.8275,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-pants",
+      "view": "full",
+      "angle": "side",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/bot-pants-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.55,
+          0.12,
+          -0.288
+        ],
+        "max": [
+          0.55,
+          1.535,
+          0.338
+        ],
+        "size": [
+          1.1,
+          1.415,
+          0.625
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          0.8874999999999992,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          0.8275,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-skirt",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/bot-skirt-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.722,
+          1.154,
+          -0.844
+        ],
+        "max": [
+          0.722,
+          1.715,
+          0.924
+        ],
+        "size": [
+          1.444,
+          0.561,
+          1.768
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-skirt",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/bot-skirt-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.722,
+          1.154,
+          -0.844
+        ],
+        "max": [
+          0.722,
+          1.715,
+          0.924
+        ],
+        "size": [
+          1.444,
+          0.561,
+          1.768
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-skirt",
+      "view": "full",
+      "angle": "front",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/bot-skirt-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.722,
+          1.154,
+          -0.844
+        ],
+        "max": [
+          0.722,
+          1.715,
+          0.924
+        ],
+        "size": [
+          1.444,
+          0.561,
+          1.768
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          1.4945000000000004,
+          10
+        ],
+        "target": [
+          0,
+          1.4344999999999999,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-skirt",
+      "view": "full",
+      "angle": "side",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/bot-skirt-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.722,
+          1.154,
+          -0.844
+        ],
+        "max": [
+          0.722,
+          1.715,
+          0.924
+        ],
+        "size": [
+          1.444,
+          0.561,
+          1.768
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          1.494499999999999,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          1.4344999999999999,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-cargo",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/bot-cargo-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.612,
+          0.12,
+          -0.3
+        ],
+        "max": [
+          0.612,
+          1.54,
+          0.35
+        ],
+        "size": [
+          1.224,
+          1.42,
+          0.649
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-cargo",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/bot-cargo-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.612,
+          0.12,
+          -0.3
+        ],
+        "max": [
+          0.612,
+          1.54,
+          0.35
+        ],
+        "size": [
+          1.224,
+          1.42,
+          0.649
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-cargo",
+      "view": "full",
+      "angle": "front",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/bot-cargo-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.612,
+          0.12,
+          -0.3
+        ],
+        "max": [
+          0.612,
+          1.54,
+          0.35
+        ],
+        "size": [
+          1.224,
+          1.42,
+          0.649
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          0.8900000000000007,
+          10
+        ],
+        "target": [
+          0,
+          0.8300000000000001,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "bot-cargo",
+      "view": "full",
+      "angle": "side",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/bot-cargo-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.612,
+          0.12,
+          -0.3
+        ],
+        "max": [
+          0.612,
+          1.54,
+          0.35
+        ],
+        "size": [
+          1.224,
+          1.42,
+          0.649
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          0.8899999999999992,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          0.8300000000000001,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-sneaker",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/shoe-sneaker-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.558,
+          0,
+          -0.24
+        ],
+        "max": [
+          0.558,
+          0.383,
+          0.52
+        ],
+        "size": [
+          1.116,
+          0.383,
+          0.76
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-sneaker",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/shoe-sneaker-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.558,
+          0,
+          -0.24
+        ],
+        "max": [
+          0.558,
+          0.383,
+          0.52
+        ],
+        "size": [
+          1.116,
+          0.383,
+          0.76
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-sneaker",
+      "view": "full",
+      "angle": "front",
+      "shot": "shoes",
+      "file": "design/xingya-old-batch2/screenshots/shoe-sneaker-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.558,
+          0,
+          -0.24
+        ],
+        "max": [
+          0.558,
+          0.383,
+          0.52
+        ],
+        "size": [
+          1.116,
+          0.383,
+          0.76
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          0.2515000000000006,
+          10
+        ],
+        "target": [
+          0,
+          0.1915,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-sneaker",
+      "view": "full",
+      "angle": "side",
+      "shot": "shoes",
+      "file": "design/xingya-old-batch2/screenshots/shoe-sneaker-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.558,
+          0,
+          -0.24
+        ],
+        "max": [
+          0.558,
+          0.383,
+          0.52
+        ],
+        "size": [
+          1.116,
+          0.383,
+          0.76
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          0.2514999999999991,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          0.1915,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-boot",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/shoe-boot-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.58,
+          0,
+          -0.255
+        ],
+        "max": [
+          0.58,
+          0.747,
+          0.525
+        ],
+        "size": [
+          1.16,
+          0.747,
+          0.78
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-boot",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/shoe-boot-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.58,
+          0,
+          -0.255
+        ],
+        "max": [
+          0.58,
+          0.747,
+          0.525
+        ],
+        "size": [
+          1.16,
+          0.747,
+          0.78
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-boot",
+      "view": "full",
+      "angle": "front",
+      "shot": "shoes",
+      "file": "design/xingya-old-batch2/screenshots/shoe-boot-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.58,
+          0,
+          -0.255
+        ],
+        "max": [
+          0.58,
+          0.747,
+          0.525
+        ],
+        "size": [
+          1.16,
+          0.747,
+          0.78
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          0.4335000000000006,
+          10
+        ],
+        "target": [
+          0,
+          0.3735,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-boot",
+      "view": "full",
+      "angle": "side",
+      "shot": "shoes",
+      "file": "design/xingya-old-batch2/screenshots/shoe-boot-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.58,
+          0,
+          -0.255
+        ],
+        "max": [
+          0.58,
+          0.747,
+          0.525
+        ],
+        "size": [
+          1.16,
+          0.747,
+          0.78
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          0.4334999999999991,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          0.3735,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-tall",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/shoe-tall-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.611,
+          0,
+          -0.284
+        ],
+        "max": [
+          0.611,
+          1.125,
+          0.53
+        ],
+        "size": [
+          1.222,
+          1.125,
+          0.814
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-tall",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/shoe-tall-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.611,
+          0,
+          -0.284
+        ],
+        "max": [
+          0.611,
+          1.125,
+          0.53
+        ],
+        "size": [
+          1.222,
+          1.125,
+          0.814
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-tall",
+      "view": "full",
+      "angle": "front",
+      "shot": "shoes",
+      "file": "design/xingya-old-batch2/screenshots/shoe-tall-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.611,
+          0,
+          -0.284
+        ],
+        "max": [
+          0.611,
+          1.125,
+          0.53
+        ],
+        "size": [
+          1.222,
+          1.125,
+          0.814
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          0.6225000000000006,
+          10
+        ],
+        "target": [
+          0,
+          0.5625,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "shoe-tall",
+      "view": "full",
+      "angle": "side",
+      "shot": "shoes",
+      "file": "design/xingya-old-batch2/screenshots/shoe-tall-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.611,
+          0,
+          -0.284
+        ],
+        "max": [
+          0.611,
+          1.125,
+          0.53
+        ],
+        "size": [
+          1.222,
+          1.125,
+          0.814
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          0.6224999999999992,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          0.5625,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-knit",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/glove-knit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.841,
+          1.205,
+          0.3
+        ],
+        "max": [
+          0.841,
+          1.645,
+          0.56
+        ],
+        "size": [
+          1.681,
+          0.44,
+          0.26
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-knit",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/glove-knit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.841,
+          1.205,
+          0.3
+        ],
+        "max": [
+          0.841,
+          1.645,
+          0.56
+        ],
+        "size": [
+          1.681,
+          0.44,
+          0.26
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-knit",
+      "view": "bust",
+      "angle": "front",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/glove-knit-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.841,
+          1.205,
+          0.3
+        ],
+        "max": [
+          0.841,
+          1.645,
+          0.56
+        ],
+        "size": [
+          1.681,
+          0.44,
+          0.26
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          1.4850000000000005,
+          10
+        ],
+        "target": [
+          0,
+          1.425,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-knit",
+      "view": "bust",
+      "angle": "side",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/glove-knit-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.841,
+          1.205,
+          0.3
+        ],
+        "max": [
+          0.841,
+          1.645,
+          0.56
+        ],
+        "size": [
+          1.681,
+          0.44,
+          0.26
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          1.4849999999999992,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          1.425,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-bracelet",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/glove-bracelet-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.802,
+          1.458,
+          -0.162
+        ],
+        "max": [
+          0.802,
+          1.795,
+          0.507
+        ],
+        "size": [
+          1.603,
+          0.337,
+          0.669
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-bracelet",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch2/screenshots/glove-bracelet-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.802,
+          1.458,
+          -0.162
+        ],
+        "max": [
+          0.802,
+          1.795,
+          0.507
+        ],
+        "size": [
+          1.603,
+          0.337,
+          0.669
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-bracelet",
+      "view": "bust",
+      "angle": "front",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/glove-bracelet-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.802,
+          1.458,
+          -0.162
+        ],
+        "max": [
+          0.802,
+          1.795,
+          0.507
+        ],
+        "size": [
+          1.603,
+          0.337,
+          0.669
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          1.6865000000000003,
+          10
+        ],
+        "target": [
+          0,
+          1.6264999999999998,
+          0.19999999999999998
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glove-bracelet",
+      "view": "bust",
+      "angle": "side",
+      "shot": "body",
+      "file": "design/xingya-old-batch2/screenshots/glove-bracelet-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.802,
+          1.458,
+          -0.162
+        ],
+        "max": [
+          0.802,
+          1.795,
+          0.507
+        ],
+        "size": [
+          1.603,
+          0.337,
+          0.669
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          1.6864999999999992,
+          8.604228440844963e-16
+        ],
+        "target": [
+          0,
+          1.6265,
+          0.19999999999999998
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    }
+  ]
+}
