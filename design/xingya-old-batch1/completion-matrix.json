@@ -1,0 +1,4097 @@
+{
+  "scope": "65 unique legacy IDs; 60 coins + 5 achievements",
+  "coordinate": "feet y=0; pupil y=3.10; hood top≈4.09; face +z; back -z; static no skeleton",
+  "summary": {
+    "已做": 10,
+    "可复用": 12,
+    "待定": 17,
+    "不做": 26,
+    "hasGeometry": 38,
+    "approvedExact": 2
+  },
+  "commits": {
+    "baseline": "31d6921",
+    "firstBatch": "0bb5a51",
+    "bodyFaceAndPreview": "e2f6cef",
+    "hatCandidates": "a1fa0d3",
+    "finalCodeAndThumbnails": "267e6d7",
+    "bodyScreenshots": "482c8c6",
+    "faceScreenshots": "7f8f279",
+    "hatScreenshots": "1e5b845",
+    "note": "codeCommit/screenshotCommit 由各路径最后一次本地提交生成；矩阵与集成文档的最终提交见 git log。"
+  },
+  "records": [
+    {
+      "id": "glass-round",
+      "name": "圆框眼镜",
+      "group": "第一批",
+      "price": 160,
+      "condition": "",
+      "commerceSlot": "glasses",
+      "state": "已做",
+      "reason": "瞳孔同心、双框/镜腿完整；静态前侧视通过，真机未验证。",
+      "batch": "B1",
+      "shape": "深棕细圆框、浅蓝透明镜片、独立鼻托与直镜腿；金属铰链。",
+      "hasGeometry": true,
+      "renderPolicy": "approved-exact",
+      "codeCommit": "0bb5a51",
+      "screenshotCommit": "e2f6cef",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch1/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "glasses",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "color": "#3f3935",
+        "lensColor": "#b9e2ec",
+        "lensOpacity": 0.34,
+        "centerX": 0.285,
+        "radius": 0.151,
+        "tube": 0.012,
+        "z": 0.858,
+        "bridgeY": 0.026,
+        "templeEndZ": 0.02
+      },
+      "thumbnail": "src/static/xingya-thumbs/glass-round.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch1/screenshots",
+        "extension": "png",
+        "front": "design/xingya-old-batch1/screenshots/glass-round-front.png",
+        "side": "design/xingya-old-batch1/screenshots/glass-round-side.png",
+        "fit-front": "design/xingya-old-batch1/screenshots/glass-round-fit-front.png",
+        "fit-side": "design/xingya-old-batch1/screenshots/glass-round-fit-side.png"
+      }
+    },
+    {
+      "id": "glass-square",
+      "name": "方框眼镜",
+      "group": "第一批",
+      "price": 240,
+      "condition": "",
+      "commerceSlot": "glasses",
+      "state": "已做",
+      "reason": "瞳孔同心、双框/镜腿完整；静态前侧视通过，真机未验证。",
+      "batch": "B1",
+      "shape": "深棕圆角方框、较宽镜面、金色铰链与鼻托；与圆框轮廓不同。",
+      "hasGeometry": true,
+      "renderPolicy": "approved-exact",
+      "codeCommit": "0bb5a51",
+      "screenshotCommit": "e2f6cef",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch1/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "glasses",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "color": "#403b38",
+        "lensColor": "#b9e2ec",
+        "lensOpacity": 0.32,
+        "centerX": 0.285,
+        "width": 0.242,
+        "height": 0.184,
+        "corner": 0.035,
+        "frame": 0.014,
+        "depth": 0.022,
+        "z": 0.862,
+        "bridgeY": 0.025,
+        "templeEndZ": 0.02
+      },
+      "thumbnail": "src/static/xingya-thumbs/glass-square.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch1/screenshots",
+        "extension": "png",
+        "front": "design/xingya-old-batch1/screenshots/glass-square-front.png",
+        "side": "design/xingya-old-batch1/screenshots/glass-square-side.png",
+        "fit-front": "design/xingya-old-batch1/screenshots/glass-square-fit-front.png",
+        "fit-side": "design/xingya-old-batch1/screenshots/glass-square-fit-side.png"
+      }
+    },
+    {
+      "id": "back-pack",
+      "name": "双肩包",
+      "group": "第一批",
+      "price": 380,
+      "condition": "",
+      "commerceSlot": "back",
+      "state": "可复用",
+      "reason": "包体、口袋和双肩带完整；肩带与厚外套仍有局部穿插，动态未验证。",
+      "batch": "B1",
+      "shape": "棕色圆角布包、前外置口袋、双侧袋、横束带、提手与双肩带；背面朝外。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "0bb5a51",
+      "screenshotCommit": "e2f6cef",
+      "root": [
+        0,
+        2.29,
+        -0.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch1/fit-parameters.json",
+      "parameters": {
+        "anchor": "back",
+        "slot": "back",
+        "visibility": "full",
+        "color": "#9a683d",
+        "position": [
+          0,
+          2.29,
+          -0.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "width": 0.66,
+        "height": 0.62,
+        "depth": 0.3,
+        "topY": 2.6,
+        "bottomY": 1.98,
+        "rearZ": -0.94,
+        "strapRadius": 0.026,
+        "shoulderX": 0.39,
+        "shoulderY": 2.69
+      },
+      "thumbnail": "src/static/xingya-thumbs/back-pack.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch1/screenshots",
+        "extension": "png",
+        "front": "design/xingya-old-batch1/screenshots/back-pack-front.png",
+        "side": "design/xingya-old-batch1/screenshots/back-pack-side.png",
+        "fit-front": "design/xingya-old-batch1/screenshots/back-pack-fit-front.png",
+        "fit-side": "design/xingya-old-batch1/screenshots/back-pack-fit-side.png"
+      }
+    },
+    {
+      "id": "hat-cap",
+      "name": "鸭舌帽",
+      "group": "第一批",
+      "price": 160,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "待定",
+      "reason": "帽壳、出芽孔和识别件可用，但帽兜/头发/嫩芽同Mesh；仍有穿插或悬缝，需拆分层或专用形变。",
+      "batch": "B1",
+      "shape": "蓝灰六片式低帽壳、深蓝帽箍、前伸弧形帽檐、白色侧标与顶部出芽孔。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "0bb5a51",
+      "screenshotCommit": "e2f6cef",
+      "root": [
+        0,
+        3.94,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch1/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "color": "#6389b5",
+        "position": [
+          0,
+          3.94,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "crownRadius": 0.66,
+        "crownDepth": 0.77,
+        "crownHeight": 0.3,
+        "bandHeight": 0.16,
+        "brimLength": 0.31,
+        "brimWidth": 0.8,
+        "brimZ": 0.62,
+        "brimY": -0.078,
+        "brimDrop": 0.055,
+        "sproutHoleRadius": 0.19
+      },
+      "thumbnail": "src/static/xingya-thumbs/hat-cap.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch1/screenshots",
+        "extension": "png",
+        "front": "design/xingya-old-batch1/screenshots/hat-cap-front.png",
+        "side": "design/xingya-old-batch1/screenshots/hat-cap-side.png",
+        "fit-front": "design/xingya-old-batch1/screenshots/hat-cap-fit-front.png",
+        "fit-side": "design/xingya-old-batch1/screenshots/hat-cap-fit-side.png"
+      }
+    },
+    {
+      "id": "hat-graduate",
+      "name": "学士帽",
+      "group": "第一批",
+      "price": 420,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "待定",
+      "reason": "帽壳、出芽孔和识别件可用，但帽兜/头发/嫩芽同Mesh；仍有穿插或悬缝，需拆分层或专用形变。",
+      "batch": "B1",
+      "shape": "藏青帽壳＋独立方形学位板、金色流苏与真实出芽孔；不是鸭舌帽换色。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "0bb5a51",
+      "screenshotCommit": "e2f6cef",
+      "root": [
+        0,
+        3.95,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch1/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "color": "#293858",
+        "position": [
+          0,
+          3.95,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "capRadius": 0.62,
+        "capDepth": 0.72,
+        "capHeight": 0.28,
+        "boardSize": 0.88,
+        "boardThickness": 0.055,
+        "boardY": 0.29,
+        "boardZ": -0.04,
+        "boardTiltX": -0.035,
+        "tasselX": 0.34,
+        "tasselZ": 0.25,
+        "sproutHoleRadius": 0.18,
+        "sproutHoleZ": -0.04
+      },
+      "thumbnail": "src/static/xingya-thumbs/hat-graduate.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch1/screenshots",
+        "extension": "png",
+        "front": "design/xingya-old-batch1/screenshots/hat-graduate-front.png",
+        "side": "design/xingya-old-batch1/screenshots/hat-graduate-side.png",
+        "fit-front": "design/xingya-old-batch1/screenshots/hat-graduate-fit-front.png",
+        "fit-side": "design/xingya-old-batch1/screenshots/hat-graduate-fit-side.png"
+      }
+    },
+    {
+      "id": "hat-beret",
+      "name": "贝雷帽",
+      "group": "A-帽饰",
+      "price": 140,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "可复用",
+      "reason": "帽形、格纹/冠尖/宝石等识别件成立，有出芽孔或开放冠圈；嫩芽仍可能穿插，需帽兜拆分后终验。",
+      "batch": "A",
+      "shape": "红色扁椭圆呢帽、深色帽箍、小顶柄与出芽孔；无帽檐。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        4,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "fit-preview",
+        "color": "#c85b58",
+        "position": [
+          0,
+          4,
+          0.1
+        ],
+        "bandColor": "#873b43",
+        "stemColor": "#71343b",
+        "radiusX": 0.68,
+        "radiusY": 0.23,
+        "radiusZ": 0.64,
+        "bandRadius": 0.63,
+        "bandTube": 0.035,
+        "bandY": -0.026,
+        "tiltZ": -0.08,
+        "sproutHoleRadius": 0.2,
+        "caveat": "红色扁圆贝雷帽与小帽茎；帽顶有真实出芽孔。嫩芽与帽绳未隐藏；本件只做静态前顶/额前避让，仍可能与叶片或帽绳穿插。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/hat-beret.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/hat-beret-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/hat-beret-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/hat-beret-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/hat-beret-fit-side.webp"
+      }
+    },
+    {
+      "id": "hat-crown",
+      "name": "小皇冠",
+      "group": "A-帽饰",
+      "price": 260,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "可复用",
+      "reason": "帽形、格纹/冠尖/宝石等识别件成立，有出芽孔或开放冠圈；嫩芽仍可能穿插，需帽兜拆分后终验。",
+      "batch": "A",
+      "shape": "三尖开放式金冠、前弧冠圈、红色宝石与上下金边；不封头顶。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        3.98,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "fit-preview",
+        "color": "#e0b34f",
+        "position": [
+          0,
+          3.98,
+          0.1
+        ],
+        "metalColor": "#c38b36",
+        "gemColor": "#c85d55",
+        "bandRadius": 0.57,
+        "bandDepthScale": 0.96,
+        "bandHeight": 0.16,
+        "bandY": 0.025,
+        "arc": 1.08,
+        "centerHeight": 0.43,
+        "sideHeight": 0.32,
+        "pointZ": 0.52,
+        "caveat": "三尖金冠只沿帽兜前弧放置，开放式冠圈不压眉。开放式结构不覆盖头顶中心，但基础帽兜和嫩芽均不能独立隐藏；固定姿态，不跟随头部运动。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/hat-crown.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/hat-crown-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/hat-crown-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/hat-crown-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/hat-crown-fit-side.webp"
+      }
+    },
+    {
+      "id": "hat-phones",
+      "name": "耳机",
+      "group": "A-帽饰",
+      "price": 180,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "待定",
+      "reason": "耳罩、头梁与猫耳存在，但侧视连接和侧向包裹不足，需重做连接弧与耳点。",
+      "batch": "A",
+      "shape": "浅蓝头梁＋圆角矩形耳罩、浅色软垫与细滑块；无猫耳。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        3.96,
+        0.04
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "fit-preview",
+        "color": "#86c9e8",
+        "position": [
+          0,
+          3.96,
+          0.04
+        ],
+        "bandColor": "#35465e",
+        "cushionColor": "#263448",
+        "accentColor": "#d5f0f8",
+        "earX": 0.65,
+        "earY": 3.3,
+        "earZ": 0.25,
+        "cupX": 0.84,
+        "cupY": 3.32,
+        "cupZ": 0.34,
+        "cupWidth": 0.18,
+        "cupHeight": 0.38,
+        "cupDepth": 0.3,
+        "caveat": "耳罩挂点为 x≈±0.65、y≈3.30、z≈0.25；实测同高度帽兜外侧约 x=±0.9，故壳体中心外移到 x≈±0.84、z≈0.34，内侧仍可能嵌入帽兜。前顶头梁不跟随头部运动，嫩芽未隐藏。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/hat-phones.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/hat-phones-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/hat-phones-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/hat-phones-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/hat-phones-fit-side.webp"
+      }
+    },
+    {
+      "id": "hat-hood",
+      "name": "兜帽",
+      "group": "A-帽饰",
+      "price": 160,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "待定",
+      "reason": "帽兜厚环曾压到眼部，骑士盔盔壳比例/位置不可上架；需重做外轮廓与锚点。",
+      "batch": "A",
+      "shape": "深蓝外叠帽兜、开放前脸厚环、后脑壳体与下颌侧绑带；不是封脸面罩。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        3.92,
+        0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "provisional",
+        "color": "#61788f",
+        "position": [
+          0,
+          3.92,
+          0.02
+        ],
+        "edgeColor": "#40566e",
+        "seamColor": "#8da2b4",
+        "ringCenterY": -0.38,
+        "ringRadiusX": 0.9,
+        "ringTopY": 0.45,
+        "ringBottomY": -0.94,
+        "ringSideZ": 0.48,
+        "ringTopZ": 0.7,
+        "ringBottomZ": 0.82,
+        "ringTube": 0.075,
+        "shellBackY": 3.56,
+        "shellBackZ": -0.88,
+        "shellBulge": 0.09,
+        "integrationDecision": "pending-base-hood",
+        "caveat": "一体式大帽兜的外叠试验件：只做椭圆开口厚边、后壳和下颌两侧固定带，没有封住脸部的面板。绿色原帽兜不能独立隐藏或换色，仍可能从开口/边缘露出；嫩芽与帽绳也不能独立隐藏。是否以此外叠方案上架，或等基础帽兜拆分后替换，仍需待定。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/hat-hood.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/hat-hood-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/hat-hood-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/hat-hood-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/hat-hood-fit-side.webp"
+      }
+    },
+    {
+      "id": "hat-beret2",
+      "name": "格纹贝雷帽",
+      "group": "A-帽饰",
+      "price": 240,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "可复用",
+      "reason": "帽形、格纹/冠尖/宝石等识别件成立，有出芽孔或开放冠圈；嫩芽仍可能穿插，需帽兜拆分后终验。",
+      "batch": "A",
+      "shape": "深色大贝雷帽，米色纵横格线与帽顶小柄；格纹为独立几何线条。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        4,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "fit-preview",
+        "color": "#29476f",
+        "position": [
+          0,
+          4,
+          0.1
+        ],
+        "bandColor": "#182b49",
+        "stemColor": "#14243d",
+        "plaidColor": "#91b8d2",
+        "plaidCrossColor": "#c1d6df",
+        "radiusX": 0.68,
+        "radiusY": 0.23,
+        "radiusZ": 0.64,
+        "bandRadius": 0.63,
+        "bandTube": 0.035,
+        "bandY": -0.026,
+        "tiltZ": 0.07,
+        "sproutHoleRadius": 0.2,
+        "caveat": "深蓝底加浅蓝交叉凸线格纹，帽顶有真实出芽孔。旧 PNG 本体偏锈红并有三道浅色装饰，与本次“深蓝格纹”要求不同，本模型以本次要求为准。嫩芽与帽绳未隐藏；本件只做静态前顶/额前避让，仍可能与叶片或帽绳穿插。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/hat-beret2.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/hat-beret2-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/hat-beret2-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/hat-beret2-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/hat-beret2-fit-side.webp"
+      }
+    },
+    {
+      "id": "headband-bunny",
+      "name": "兔耳发箍",
+      "group": "A-帽饰",
+      "price": 320,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "可复用",
+      "reason": "兔耳、粉色内耳与细发箍识别完整；开放结构不覆盖头顶，仍需检查帽兜弧面和嫩芽。",
+      "batch": "A",
+      "shape": "细发箍＋两只长兔耳，粉色内耳独立嵌片；不使用耳机耳罩。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        3.94,
+        0.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "fit-preview",
+        "color": "#bd6251",
+        "position": [
+          0,
+          3.94,
+          0.08
+        ],
+        "earColor": "#f3ead8",
+        "innerEarColor": "#eab4bd",
+        "bandRadius": 0.035,
+        "earX": 0.23,
+        "earBaseY": 0.24,
+        "earZ": 0.54,
+        "earWidth": 0.2,
+        "earHeight": 0.37,
+        "caveat": "米色长兔耳与粉色内耳、陶红色发箍；耳朵位于前额上方，不是真实骨骼。开放式结构不覆盖头顶中心，但基础帽兜和嫩芽均不能独立隐藏；固定姿态，不跟随头部运动。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/headband-bunny.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/headband-bunny-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/headband-bunny-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/headband-bunny-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/headband-bunny-fit-side.webp"
+      }
+    },
+    {
+      "id": "headset-cat",
+      "name": "猫耳耳机",
+      "group": "A-帽饰",
+      "price": 560,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "待定",
+      "reason": "耳罩、头梁与猫耳存在，但侧视连接和侧向包裹不足，需重做连接弧与耳点。",
+      "batch": "A",
+      "shape": "大椭圆耳罩＋三角猫耳和粉色内耳、双侧滑块；区别于浅蓝耳机。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        3.96,
+        0.06
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "fit-preview",
+        "color": "#293b63",
+        "position": [
+          0,
+          3.96,
+          0.06
+        ],
+        "innerEarColor": "#e8aeba",
+        "cushionColor": "#1d2945",
+        "accentColor": "#6680ad",
+        "earBaseY": 0.25,
+        "earBaseZ": 0.5,
+        "earWidth": 0.27,
+        "earHeight": 0.29,
+        "earX": 0.65,
+        "earY": 3.3,
+        "earZ": 0.25,
+        "cupX": 0.79,
+        "cupY": 3.39,
+        "cupZ": 0.3,
+        "cupWidth": 0.19,
+        "cupHeight": 0.39,
+        "cupDepth": 0.29,
+        "caveat": "深蓝猫耳耳机，三角猫耳与粉色内耳独立成型；耳罩为帽兜前外侧近似挂点，可能局部嵌入，头梁和耳朵不随头部运动。嫩芽与帽绳未隐藏；本件只做静态前顶/额前避让，仍可能与叶片或帽绳穿插。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/headset-cat.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/headset-cat-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/headset-cat-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/headset-cat-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/headset-cat-fit-side.webp"
+      }
+    },
+    {
+      "id": "helm-knight",
+      "name": "骑士头盔",
+      "group": "A-帽饰",
+      "price": 720,
+      "condition": "",
+      "commerceSlot": "headwear",
+      "state": "待定",
+      "reason": "帽兜厚环曾压到眼部，骑士盔盔壳比例/位置不可上架；需重做外轮廓与锚点。",
+      "batch": "A",
+      "shape": "灰蓝盔壳、银色眉条与颊脊、金色额饰、顶部红缨及出芽孔。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "1e5b845",
+      "root": [
+        0,
+        3.84,
+        0.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch4/fit-parameters.json",
+      "parameters": {
+        "anchor": "crown",
+        "slot": "headwear",
+        "visibility": "head",
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesSprout": false,
+        "hidesBaseHood": false,
+        "baseHoodHandling": "single-fixed-mesh-cannot-hide-independently",
+        "status": "provisional",
+        "color": "#93a4b8",
+        "position": [
+          0,
+          3.84,
+          0.08
+        ],
+        "bandColor": "#293b5c",
+        "silverColor": "#d4dde3",
+        "goldColor": "#d8af55",
+        "plumeColor": "#b95343",
+        "radiusX": 0.78,
+        "radiusY": 0.47,
+        "radiusZ": 0.74,
+        "domeCenterZ": 0.04,
+        "sproutHoleRadius": 0.18,
+        "integrationDecision": "pending-base-hood",
+        "caveat": "灰蓝盔壳、深蓝额带、银条、金铆钉与红色盔缨；只覆盖头顶和两侧，不封脸、不压眼。盔顶有真实出芽孔，但嫩芽/帽绳仍可能与红缨或盔壳穿插。基础绿色一体式帽兜无法独立隐藏，护颊也可能陷入帽兜；本件是否正式回架应与 hat-hood 一起待定，或待帽兜可拆分后重做贴合。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/helm-knight.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch4/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch4/screenshots/helm-knight-front.webp",
+        "side": "design/xingya-old-batch4/screenshots/helm-knight-side.webp",
+        "fit-front": "design/xingya-old-batch4/screenshots/helm-knight-fit-front.webp",
+        "fit-side": "design/xingya-old-batch4/screenshots/helm-knight-fit-side.webp"
+      }
+    },
+    {
+      "id": "glass-sun",
+      "name": "墨镜",
+      "group": "B-眼镜",
+      "price": 340,
+      "condition": "",
+      "commerceSlot": "glasses",
+      "state": "已做",
+      "reason": "深色镜片、双框、高光和镜腿齐全；静态可复用，真机未验证。",
+      "batch": "B",
+      "shape": "更大的深色方圆形镜片、近乎不透明的蓝黑镜片、浅色反光条与粗镜腿。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "glasses",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#252b3d",
+        "lensColor": "#17233d",
+        "lensOpacity": 0.88,
+        "highlightColor": "#a9bed4",
+        "centerX": 0.292,
+        "width": 0.286,
+        "height": 0.218,
+        "corner": 0.055,
+        "frame": 0.018,
+        "depth": 0.022,
+        "bridgeY": 0.035,
+        "templeX": 0.63,
+        "templeZ": 0.47,
+        "dimensions": {
+          "width": 1.28,
+          "height": 0.24,
+          "depth": 0.43,
+          "lensWidth": 0.286,
+          "lensHeight": 0.218
+        },
+        "caveat": "深色大框与反光为程序化材质；镜腿终止于帽兜前外侧近似挂点，侧视可能局部没入帽兜。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/glass-sun.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/glass-sun-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/glass-sun-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/glass-sun-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/glass-sun-fit-side.webp"
+      }
+    },
+    {
+      "id": "mask-eye",
+      "name": "半脸眼罩",
+      "group": "B-面具",
+      "price": 220,
+      "condition": "",
+      "commerceSlot": "mask",
+      "state": "已做",
+      "reason": "眼孔与瞳孔基本对齐，轮廓/固定带独立；正式面具/眼镜互斥仍需接入。",
+      "batch": "B",
+      "shape": "紫色双眼弧形眼罩、眼孔、眉部装饰线与侧向固定带；不是眼镜框。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "mask",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": true,
+        "color": "#493a78",
+        "edgeColor": "#30284f",
+        "accent": "#7562a2",
+        "outline": [
+          [
+            -0.55,
+            0.015
+          ],
+          [
+            -0.47,
+            0.17
+          ],
+          [
+            -0.32,
+            0.225
+          ],
+          [
+            -0.17,
+            0.19
+          ],
+          [
+            -0.07,
+            0.12
+          ],
+          [
+            0,
+            0.105
+          ],
+          [
+            0.07,
+            0.12
+          ],
+          [
+            0.17,
+            0.19
+          ],
+          [
+            0.32,
+            0.225
+          ],
+          [
+            0.47,
+            0.17
+          ],
+          [
+            0.55,
+            0.015
+          ],
+          [
+            0.46,
+            -0.12
+          ],
+          [
+            0.31,
+            -0.16
+          ],
+          [
+            0.16,
+            -0.115
+          ],
+          [
+            0.06,
+            -0.065
+          ],
+          [
+            0,
+            -0.055
+          ],
+          [
+            -0.06,
+            -0.065
+          ],
+          [
+            -0.16,
+            -0.115
+          ],
+          [
+            -0.31,
+            -0.16
+          ],
+          [
+            -0.46,
+            -0.12
+          ]
+        ],
+        "eyeX": 0.285,
+        "eyeY": 0,
+        "eyeRX": 0.105,
+        "eyeRY": 0.073,
+        "thickness": 0.014,
+        "surfaceOffset": 0.05,
+        "dimensions": {
+          "width": 1.1,
+          "height": 0.39,
+          "depth": 0.08,
+          "eyeOpening": [
+            0.21,
+            0.146
+          ]
+        },
+        "caveat": "开孔与曲面为静态近似；hidesGlasses/hidesMouth 仅为声明，实际卸镜、嘴部显隐及表情联动需接入层处理。 窄款眼罩只覆盖眼周，不遮嘴；两侧固定带止于帽兜前外侧近似点。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/mask-eye.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/mask-eye-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/mask-eye-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/mask-eye-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/mask-eye-fit-side.webp"
+      }
+    },
+    {
+      "id": "mask-butterfly",
+      "name": "蝴蝶面具",
+      "group": "B-面具",
+      "price": 320,
+      "condition": "",
+      "commerceSlot": "mask",
+      "state": "已做",
+      "reason": "眼孔与瞳孔基本对齐，轮廓/固定带独立；正式面具/眼镜互斥仍需接入。",
+      "batch": "B",
+      "shape": "蝶翼形双眼里面具，金色轮廓、紫色翅片与中间珠饰。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "mask",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": true,
+        "color": "#5a4386",
+        "edgeColor": "#34294f",
+        "accent": "#8b6fb2",
+        "gold": "#d6ad5c",
+        "outline": [
+          [
+            -0.08,
+            0.1
+          ],
+          [
+            -0.18,
+            0.16
+          ],
+          [
+            -0.32,
+            0.245
+          ],
+          [
+            -0.49,
+            0.285
+          ],
+          [
+            -0.56,
+            0.245
+          ],
+          [
+            -0.55,
+            0.08
+          ],
+          [
+            -0.51,
+            -0.1
+          ],
+          [
+            -0.4,
+            -0.205
+          ],
+          [
+            -0.27,
+            -0.18
+          ],
+          [
+            -0.15,
+            -0.105
+          ],
+          [
+            -0.06,
+            -0.055
+          ],
+          [
+            0,
+            -0.075
+          ],
+          [
+            0.06,
+            -0.055
+          ],
+          [
+            0.15,
+            -0.105
+          ],
+          [
+            0.27,
+            -0.18
+          ],
+          [
+            0.4,
+            -0.205
+          ],
+          [
+            0.51,
+            -0.1
+          ],
+          [
+            0.55,
+            0.08
+          ],
+          [
+            0.56,
+            0.245
+          ],
+          [
+            0.49,
+            0.285
+          ],
+          [
+            0.32,
+            0.245
+          ],
+          [
+            0.18,
+            0.16
+          ],
+          [
+            0.08,
+            0.1
+          ],
+          [
+            0,
+            0.12
+          ]
+        ],
+        "eyeX": 0.265,
+        "eyeY": -0.005,
+        "eyeRX": 0.094,
+        "eyeRY": 0.066,
+        "beadRadius": 0.043,
+        "thickness": 0.014,
+        "surfaceOffset": 0.05,
+        "dimensions": {
+          "width": 1.12,
+          "height": 0.49,
+          "depth": 0.09,
+          "eyeOpening": [
+            0.188,
+            0.132
+          ]
+        },
+        "caveat": "开孔与曲面为静态近似；hidesGlasses/hidesMouth 仅为声明，实际卸镜、嘴部显隐及表情联动需接入层处理。 蝶翼轮廓、翅脉与中央金珠为独立几何；翅脉避开真实眼孔，但侧视仍需检查与帽兜的穿插。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/mask-butterfly.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/mask-butterfly-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/mask-butterfly-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/mask-butterfly-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/mask-butterfly-fit-side.webp"
+      }
+    },
+    {
+      "id": "mask-full",
+      "name": "全脸面罩",
+      "group": "B-面具",
+      "price": 460,
+      "condition": "",
+      "commerceSlot": "mask",
+      "state": "可复用",
+      "reason": "全脸轮廓、眼孔、嘴栅/星纹齐全；hidesGlasses/hidesMouth 尚未被场景消费。",
+      "batch": "B",
+      "shape": "深蓝全脸面具，眼孔、鼻梁、嘴部格栅与金色边纹。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "mask",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": true,
+        "hidesGlasses": true,
+        "color": "#293653",
+        "edgeColor": "#1b2439",
+        "accent": "#8da0bd",
+        "centerY": -0.12,
+        "radiusX": 0.515,
+        "radiusY": 0.58,
+        "eyeX": 0.265,
+        "eyeY": 0,
+        "eyeRX": 0.102,
+        "eyeRY": 0.066,
+        "mouthY": -0.39,
+        "mouthWidth": 0.32,
+        "mouthHeight": 0.075,
+        "grilleBars": 4,
+        "thickness": 0.016,
+        "surfaceOffset": 0.05,
+        "dimensions": {
+          "width": 1.03,
+          "height": 1.18,
+          "depth": 0.09,
+          "eyeOpening": [
+            0.204,
+            0.132
+          ],
+          "mouthGrille": [
+            0.32,
+            0.075
+          ]
+        },
+        "caveat": "开孔与曲面为静态近似；hidesGlasses/hidesMouth 仅为声明，实际卸镜、嘴部显隐及表情联动需接入层处理。 深蓝全脸片覆盖至下巴，嘴部为横向格栅孔与四根竖栏；表情仍可能从孔中局部可见，因此按“遮住主要嘴部”声明 hidesMouth。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/mask-full.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/mask-full-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/mask-full-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/mask-full-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/mask-full-fit-side.webp"
+      }
+    },
+    {
+      "id": "mask-companion",
+      "name": "同行面罩",
+      "group": "B-面具",
+      "price": 0,
+      "condition": "伙伴经验达到 4000",
+      "commerceSlot": "mask",
+      "state": "可复用",
+      "reason": "全脸轮廓、眼孔、嘴栅/星纹齐全；hidesGlasses/hidesMouth 尚未被场景消费。",
+      "batch": "B",
+      "shape": "同行成就全脸面具，紫色底、金星与三点成就纹、嘴栅；与普通款装饰不同。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "mask",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": true,
+        "hidesGlasses": true,
+        "color": "#3e315f",
+        "edgeColor": "#29223f",
+        "gold": "#e0b95f",
+        "starY": 0.39,
+        "starOuter": 0.088,
+        "starInner": 0.039,
+        "centerY": -0.12,
+        "radiusX": 0.515,
+        "radiusY": 0.58,
+        "eyeX": 0.265,
+        "eyeY": 0,
+        "eyeRX": 0.104,
+        "eyeRY": 0.068,
+        "dotRadius": 0.022,
+        "thickness": 0.016,
+        "surfaceOffset": 0.05,
+        "dimensions": {
+          "width": 1.03,
+          "height": 1.2,
+          "depth": 0.09,
+          "eyeOpening": [
+            0.208,
+            0.136
+          ],
+          "star": [
+            0.176,
+            0.176
+          ]
+        },
+        "caveat": "开孔与曲面为静态近似；hidesGlasses/hidesMouth 仅为声明，实际卸镜、嘴部显隐及表情联动需接入层处理。 同行面罩以紫色曲面、顶部金星和三点金饰还原旧标识；嘴部被实体面罩遮住，未做独立嘴孔。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/mask-companion.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/mask-companion-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/mask-companion-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/mask-companion-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/mask-companion-fit-side.webp"
+      }
+    },
+    {
+      "id": "beard-stache",
+      "name": "小胡子",
+      "group": "B-胡子",
+      "price": 140,
+      "condition": "",
+      "commerceSlot": "beard",
+      "state": "已做",
+      "reason": "避开当前嘴部，八字胡与下巴撮分别建模；表情联动未验证。",
+      "batch": "B",
+      "shape": "深色八字胡，左右曲线在人中下方分开；避开现有嘴部。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "beard",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#5b3d2c",
+        "accent": "#8a6245",
+        "mustacheY": -0.285,
+        "mustacheWidth": 0.34,
+        "mustacheHeight": 0.095,
+        "thickness": 0.016,
+        "surfaceOffset": 0.038,
+        "mouthTreatment": "clear",
+        "mouthClearanceY": 2.761,
+        "dimensions": {
+          "width": 0.68,
+          "height": 0.128,
+          "depth": 0.05,
+          "worldTopY": 2.883,
+          "worldBottomY": 2.761
+        },
+        "caveat": "基础模型没有下颌骨骼；曲面只贴合当前静态头模，不跟随嘴型或下颌运动。 小胡子整体位于张嘴表情上缘之上； clearance 按现有嘴型 y≈2.60–2.72 预留，仍需逐表情检查。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/beard-stache.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/beard-stache-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/beard-stache-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/beard-stache-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/beard-stache-fit-side.webp"
+      }
+    },
+    {
+      "id": "beard-goatee",
+      "name": "山羊胡",
+      "group": "B-胡子",
+      "price": 200,
+      "condition": "",
+      "commerceSlot": "beard",
+      "state": "已做",
+      "reason": "避开当前嘴部，八字胡与下巴撮分别建模；表情联动未验证。",
+      "batch": "B",
+      "shape": "八字胡＋下巴独立山羊撮，下颌长度与短络腮不同。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "beard",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#5b3d2c",
+        "accent": "#8a6245",
+        "mustacheY": -0.285,
+        "mustacheWidth": 0.34,
+        "mustacheHeight": 0.095,
+        "chinTopY": -0.58,
+        "chinBottomY": -0.77,
+        "chinWidth": 0.158,
+        "thickness": 0.016,
+        "surfaceOffset": 0.038,
+        "mouthTreatment": "clear",
+        "mouthClearanceY": 2.58,
+        "dimensions": {
+          "width": 0.68,
+          "height": 0.56,
+          "depth": 0.06,
+          "worldTopY": 2.883,
+          "worldBottomY": 2.324
+        },
+        "caveat": "基础模型没有下颌骨骼；曲面只贴合当前静态头模，不跟随嘴型或下颌运动。 小胡子与下巴山羊胡分离，下巴片上缘位于张嘴表情下缘之下；大笑时仍需静态验收。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/beard-goatee.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/beard-goatee-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/beard-goatee-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/beard-goatee-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/beard-goatee-fit-side.webp"
+      }
+    },
+    {
+      "id": "beard-full",
+      "name": "络腮胡",
+      "group": "B-胡子",
+      "price": 280,
+      "condition": "",
+      "commerceSlot": "beard",
+      "state": "可复用",
+      "reason": "有嘴部避让和不同长度/毛流；正式接入需处理与商品嘴型、表情和帽兜的优先级。",
+      "batch": "B",
+      "shape": "宽颊短络腮＋上唇胡，沿脸缘覆盖下颌并留嘴部区域。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "beard",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#5b3d2c",
+        "accent": "#8a6245",
+        "outline": [
+          [
+            -0.47,
+            -0.16
+          ],
+          [
+            -0.46,
+            -0.3
+          ],
+          [
+            -0.39,
+            -0.43
+          ],
+          [
+            -0.32,
+            -0.56
+          ],
+          [
+            -0.22,
+            -0.67
+          ],
+          [
+            -0.1,
+            -0.73
+          ],
+          [
+            0,
+            -0.755
+          ],
+          [
+            0.1,
+            -0.73
+          ],
+          [
+            0.22,
+            -0.67
+          ],
+          [
+            0.32,
+            -0.56
+          ],
+          [
+            0.39,
+            -0.43
+          ],
+          [
+            0.46,
+            -0.3
+          ],
+          [
+            0.47,
+            -0.16
+          ],
+          [
+            0.36,
+            -0.215
+          ],
+          [
+            0.25,
+            -0.27
+          ],
+          [
+            0.13,
+            -0.285
+          ],
+          [
+            0,
+            -0.255
+          ],
+          [
+            -0.13,
+            -0.285
+          ],
+          [
+            -0.25,
+            -0.27
+          ],
+          [
+            -0.36,
+            -0.215
+          ]
+        ],
+        "mouthX": 0,
+        "mouthY": -0.43,
+        "mouthRX": 0.145,
+        "mouthRY": 0.105,
+        "thickness": 0.018,
+        "surfaceOffset": 0.04,
+        "mouthTreatment": "elliptical-opening",
+        "dimensions": {
+          "width": 0.94,
+          "height": 0.606,
+          "depth": 0.07,
+          "worldTopY": 2.946,
+          "worldBottomY": 2.34,
+          "mouthOpening": [
+            0.29,
+            0.21
+          ]
+        },
+        "caveat": "基础模型没有下颌骨骼；曲面只贴合当前静态头模，不跟随嘴型或下颌运动。 嘴部为真实椭圆几何开孔而非黑色贴片；开孔按现有最大嘴型留量，表情超出该范围时可能露出胡须边缘。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/beard-full.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/beard-full-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/beard-full-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/beard-full-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/beard-full-fit-side.webp"
+      }
+    },
+    {
+      "id": "beard-long",
+      "name": "岁月长须",
+      "group": "B-胡子",
+      "price": 0,
+      "condition": "累计学习 365 天",
+      "commerceSlot": "beard",
+      "state": "可复用",
+      "reason": "有嘴部避让和不同长度/毛流；正式接入需处理与商品嘴型、表情和帽兜的优先级。",
+      "batch": "B",
+      "shape": "长尖须＋纵向毛流和上唇胡，长度到胸前；不是短络腮换色。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "beard",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#5b3d2c",
+        "accent": "#8a6245",
+        "outline": [
+          [
+            -0.45,
+            -0.17
+          ],
+          [
+            -0.44,
+            -0.31
+          ],
+          [
+            -0.38,
+            -0.45
+          ],
+          [
+            -0.33,
+            -0.58
+          ],
+          [
+            -0.27,
+            -0.72
+          ],
+          [
+            -0.2,
+            -0.86
+          ],
+          [
+            -0.12,
+            -0.99
+          ],
+          [
+            0,
+            -1.1
+          ],
+          [
+            0.12,
+            -0.99
+          ],
+          [
+            0.2,
+            -0.86
+          ],
+          [
+            0.27,
+            -0.72
+          ],
+          [
+            0.33,
+            -0.58
+          ],
+          [
+            0.38,
+            -0.45
+          ],
+          [
+            0.44,
+            -0.31
+          ],
+          [
+            0.45,
+            -0.17
+          ],
+          [
+            0.35,
+            -0.22
+          ],
+          [
+            0.24,
+            -0.275
+          ],
+          [
+            0.12,
+            -0.29
+          ],
+          [
+            0,
+            -0.26
+          ],
+          [
+            -0.12,
+            -0.29
+          ],
+          [
+            -0.24,
+            -0.275
+          ],
+          [
+            -0.35,
+            -0.22
+          ]
+        ],
+        "mouthX": 0,
+        "mouthY": -0.43,
+        "mouthRX": 0.142,
+        "mouthRY": 0.103,
+        "thickness": 0.018,
+        "surfaceOffset": 0.04,
+        "mouthTreatment": "elliptical-opening",
+        "dimensions": {
+          "width": 0.9,
+          "height": 0.942,
+          "depth": 0.08,
+          "worldTopY": 2.935,
+          "worldBottomY": 1.993,
+          "mouthOpening": [
+            0.284,
+            0.206
+          ]
+        },
+        "caveat": "基础模型没有下颌骨骼；曲面只贴合当前静态头模，不跟随嘴型或下颌运动。 长须比络腮胡更长、下摆更窄；head 特写可能裁掉 y≈2.0 的最长下摆，且下端接近衣领/上身，需 head/bust/full 三档检查构图与穿插。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/beard-long.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/beard-long-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/beard-long-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/beard-long-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/beard-long-fit-side.webp"
+      }
+    },
+    {
+      "id": "bot-pants",
+      "name": "长裤",
+      "group": "B-下衣",
+      "price": 150,
+      "condition": "",
+      "commerceSlot": "bottom",
+      "state": "可复用",
+      "reason": "双裤腿和腰头可复用；腰胯被基础长外套遮挡，无腿骨，仅静态站姿。",
+      "batch": "B",
+      "shape": "深蓝双裤腿、腰头与裤脚；无裙褶或工装袋。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        1.36,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "hips",
+        "slot": "bottom",
+        "visibility": "full",
+        "color": "#465e7d",
+        "position": [
+          0,
+          1.36,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "centerX": 0.285,
+        "waistY": 0.08,
+        "waistWidth": 0.84,
+        "waistHeight": 0.19,
+        "waistDepth": 0.51,
+        "legTopY": 0.02,
+        "legBottomY": -1.24,
+        "legTopRadius": 0.265,
+        "legBottomRadius": 0.225,
+        "legDepthScale": 1.18,
+        "legZ": 0.025,
+        "cuffHeight": 0.075,
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 两条裤腿彼此独立，裤管中心固定在 x=±0.285；没有髋/膝弯曲。基础 GLB 的长衣摆可能遮住腰胯与大腿上段。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/bot-pants.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/bot-pants-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/bot-pants-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/bot-pants-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/bot-pants-fit-side.webp"
+      }
+    },
+    {
+      "id": "bot-skirt",
+      "name": "短裙",
+      "group": "B-下衣",
+      "price": 170,
+      "condition": "",
+      "commerceSlot": "bottom",
+      "state": "待定",
+      "reason": "工装袋/褶裙存在，但侧视与外套/腰胯有明显悬空或脱离，需按真实轮廓重做腰线和前后深度。",
+      "batch": "B",
+      "shape": "粉色高腰褶裙，12 个独立裙褶与微喇下摆；不是裤腿几何。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        1.56,
+        0.04
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "hips",
+        "slot": "bottom",
+        "visibility": "full",
+        "color": "#d75b8d",
+        "position": [
+          0,
+          1.56,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "waistY": 0.08,
+        "hemY": -0.4,
+        "waistRadiusX": 0.42,
+        "waistRadiusZ": 0.7,
+        "hemRadiusX": 0.68,
+        "hemRadiusZ": 0.84,
+        "pleats": 12,
+        "pleatDepth": 0.032,
+        "waistbandHeight": 0.12,
+        "hemBandHeight": 0.065,
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 微喇裙摆和褶线为固定网格；裙下腿足仍保持站立姿态。基础 GLB 的长衣摆可能遮住裙腰。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/bot-skirt.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/bot-skirt-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/bot-skirt-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/bot-skirt-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/bot-skirt-fit-side.webp"
+      }
+    },
+    {
+      "id": "bot-cargo",
+      "name": "工装裤",
+      "group": "B-下衣",
+      "price": 190,
+      "condition": "",
+      "commerceSlot": "bottom",
+      "state": "待定",
+      "reason": "工装袋/褶裙存在，但侧视与外套/腰胯有明显悬空或脱离，需按真实轮廓重做腰线和前后深度。",
+      "batch": "B",
+      "shape": "军绿双裤腿、外侧立体工装袋、袋盖与扣具；区别于纯色长裤。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        1.36,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "hips",
+        "slot": "bottom",
+        "visibility": "full",
+        "color": "#77844e",
+        "position": [
+          0,
+          1.36,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "centerX": 0.29,
+        "waistY": 0.08,
+        "waistWidth": 0.86,
+        "waistHeight": 0.2,
+        "waistDepth": 0.53,
+        "legTopY": 0.02,
+        "legBottomY": -1.24,
+        "legTopRadius": 0.275,
+        "legBottomRadius": 0.238,
+        "legDepthScale": 1.18,
+        "legZ": 0.025,
+        "cuffHeight": 0.085,
+        "pocketX": 0.245,
+        "pocketY": -0.36,
+        "pocketZ": 0.025,
+        "pocketWidth": 0.105,
+        "pocketHeight": 0.3,
+        "pocketDepth": 0.31,
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 侧袋固定在左右裤腿外侧，裤管不会随腿部运动；袋盖与扣具仅作外观。基础 GLB 的长衣摆可能遮住腰胯与部分侧袋。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/bot-cargo.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/bot-cargo-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/bot-cargo-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/bot-cargo-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/bot-cargo-fit-side.webp"
+      }
+    },
+    {
+      "id": "shoe-sneaker",
+      "name": "帆布鞋",
+      "group": "B-鞋",
+      "price": 120,
+      "condition": "",
+      "commerceSlot": "shoes",
+      "state": "已做",
+      "reason": "左右成对、鞋底 y=0，低帮/短靴/高筒及装饰差异明确；脚踝无骨，动态与真机未验证。",
+      "batch": "B",
+      "shape": "蓝面白鞋底的低帮帆布鞋，鞋头、鞋带与鞋眼独立。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "feet",
+        "slot": "shoes",
+        "visibility": "full",
+        "color": "#f0efe7",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "centerX": 0.32,
+        "footWidth": 0.45,
+        "footLength": 0.76,
+        "footCenterZ": 0.14,
+        "outsoleHeight": 0.07,
+        "midsoleHeight": 0.08,
+        "upperBottomY": 0.12,
+        "upperHeight": 0.22,
+        "collarY": 0.34,
+        "laceCount": 3,
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 左右鞋以 x=±0.32 镜像，鞋底最低 y=0；鞋帮不随脚踝活动。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/shoe-sneaker.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/shoe-sneaker-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/shoe-sneaker-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/shoe-sneaker-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/shoe-sneaker-fit-side.webp"
+      }
+    },
+    {
+      "id": "shoe-boot",
+      "name": "短靴",
+      "group": "B-鞋",
+      "price": 150,
+      "condition": "",
+      "commerceSlot": "shoes",
+      "state": "已做",
+      "reason": "左右成对、鞋底 y=0，低帮/短靴/高筒及装饰差异明确；脚踝无骨，动态与真机未验证。",
+      "batch": "B",
+      "shape": "棕色及踝短靴、厚底、靴口与侧面松紧/缝线；鞋帮高于运动鞋。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "feet",
+        "slot": "shoes",
+        "visibility": "full",
+        "color": "#684837",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "centerX": 0.32,
+        "footWidth": 0.46,
+        "footLength": 0.77,
+        "footCenterZ": 0.14,
+        "outsoleHeight": 0.1,
+        "upperBottomY": 0.16,
+        "upperHeight": 0.25,
+        "shaftBottomY": 0.34,
+        "shaftTopY": 0.66,
+        "shaftRadius": 0.225,
+        "shaftZ": 0.02,
+        "shaftDepthScale": 1.08,
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 短靴筒顶约 y=0.66；左右镜像、鞋底接地，不随脚踝弯曲。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/shoe-boot.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/shoe-boot-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/shoe-boot-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/shoe-boot-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/shoe-boot-fit-side.webp"
+      }
+    },
+    {
+      "id": "shoe-tall",
+      "name": "长靴",
+      "group": "B-鞋",
+      "price": 180,
+      "condition": "",
+      "commerceSlot": "shoes",
+      "state": "已做",
+      "reason": "左右成对、鞋底 y=0，低帮/短靴/高筒及装饰差异明确；脚踝无骨，动态与真机未验证。",
+      "batch": "B",
+      "shape": "黑色及膝高筒靴、双绑带、扣具与厚底；不是短靴拉长换色。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "feet",
+        "slot": "shoes",
+        "visibility": "full",
+        "color": "#3f414d",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "centerX": 0.32,
+        "footWidth": 0.47,
+        "footLength": 0.78,
+        "footCenterZ": 0.14,
+        "outsoleHeight": 0.105,
+        "upperBottomY": 0.16,
+        "upperHeight": 0.26,
+        "shaftBottomY": 0.35,
+        "shaftTopY": 1.1,
+        "shaftRadiusTop": 0.255,
+        "shaftRadiusBottom": 0.225,
+        "shaftZ": 0.02,
+        "shaftDepthScale": 1.08,
+        "strapYs": [
+          0.82,
+          1.02
+        ],
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 长靴筒顶约 y=1.10；左右镜像、鞋底接地，膝部与脚踝均无变形。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/shoe-tall.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/shoe-tall-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/shoe-tall-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/shoe-tall-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/shoe-tall-fit-side.webp"
+      }
+    },
+    {
+      "id": "ear-stud",
+      "name": "圆珠耳钉",
+      "group": "C-耳饰",
+      "price": 140,
+      "condition": "",
+      "commerceSlot": "ear",
+      "state": "待定",
+      "reason": "几何和左右镜像完整，但没有真实耳骨/耳垂；当前挂在帽兜前外侧，部分角度被遮或悬空。",
+      "batch": "C",
+      "shape": "左右金珠耳座＋小珍珠，最短贴耳结构。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "ear",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#d6ad5c",
+        "gemColor": "#fff0c4",
+        "earX": 0.6,
+        "earY": 0.07,
+        "earZ": 0.51,
+        "yaw": 0.28,
+        "tilt": 0.04,
+        "radius": 0.032,
+        "studRadius": 0.03,
+        "surfaceLift": 0.009,
+        "dimensions": {
+          "width": 0.08,
+          "height": 0.08,
+          "depth": 0.05,
+          "anchorX": 0.6,
+          "anchorWorldY": 3.17,
+          "anchorZ": 0.51
+        },
+        "caveat": "基础模型没有独立耳骨/耳点；挂点是帽兜前外侧的静态近似，并非真实耳廓，需前视、45° 与侧视共同验收。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/ear-stud.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/ear-stud-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/ear-stud-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/ear-stud-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/ear-stud-fit-side.webp"
+      }
+    },
+    {
+      "id": "ear-hoop",
+      "name": "月牙耳环",
+      "group": "C-耳饰",
+      "price": 220,
+      "condition": "",
+      "commerceSlot": "ear",
+      "state": "待定",
+      "reason": "几何和左右镜像完整，但没有真实耳骨/耳垂；当前挂在帽兜前外侧，部分角度被遮或悬空。",
+      "batch": "C",
+      "shape": "左右椭圆环＋顶部金珠与浅蓝耳座；环形轮廓区别于耳钉。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "ear",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#d6ad5c",
+        "gemColor": "#fff0c4",
+        "earX": 0.6,
+        "earY": 0.075,
+        "earZ": 0.51,
+        "yaw": 0.28,
+        "tilt": -0.03,
+        "radius": 0.058,
+        "tube": 0.009,
+        "earScale": 0.84,
+        "surfaceLift": 0.022,
+        "dimensions": {
+          "width": 0.11,
+          "height": 0.15,
+          "depth": 0.06,
+          "anchorX": 0.6,
+          "anchorWorldY": 3.175,
+          "anchorZ": 0.51
+        },
+        "caveat": "基础模型没有独立耳骨/耳点；挂点是帽兜前外侧的静态近似，并非真实耳廓，需前视、45° 与侧视共同验收。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/ear-hoop.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/ear-hoop-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/ear-hoop-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/ear-hoop-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/ear-hoop-fit-side.webp"
+      }
+    },
+    {
+      "id": "ear-wing",
+      "name": "羽骨耳翼",
+      "group": "C-耳饰",
+      "price": 320,
+      "condition": "",
+      "commerceSlot": "ear",
+      "state": "待定",
+      "reason": "几何和左右镜像完整，但没有真实耳骨/耳垂；当前挂在帽兜前外侧，部分角度被遮或悬空。",
+      "batch": "C",
+      "shape": "左右金色耳座＋单片长羽与凸起羽脉；不是多片羽毛拼装。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "ear",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#d6ad5c",
+        "accent": "#f0cf7b",
+        "gemColor": "#d6ad5c",
+        "earX": 0.6,
+        "earY": -0.015,
+        "earZ": 0.51,
+        "yaw": 0.28,
+        "tilt": 0,
+        "featherLength": 0.16,
+        "featherWidth": 0.058,
+        "earScale": 0.84,
+        "surfaceLift": 0.022,
+        "dimensions": {
+          "width": 0.13,
+          "height": 0.23,
+          "depth": 0.06,
+          "anchorX": 0.6,
+          "anchorWorldY": 3.085,
+          "anchorZ": 0.51
+        },
+        "caveat": "基础模型没有独立耳骨/耳点；挂点是帽兜前外侧的静态近似，并非真实耳廓，需前视、45° 与侧视共同验收。 羽片为左右镜像的硬质金属近似，不随头部次级运动摆动。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/ear-wing.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/ear-wing-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/ear-wing-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/ear-wing-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/ear-wing-fit-side.webp"
+      }
+    },
+    {
+      "id": "ear-chain",
+      "name": "星垂长耳线",
+      "group": "C-耳饰",
+      "price": 460,
+      "condition": "",
+      "commerceSlot": "ear",
+      "state": "待定",
+      "reason": "几何和左右镜像完整，但没有真实耳骨/耳垂；当前挂在帽兜前外侧，部分角度被遮或悬空。",
+      "batch": "C",
+      "shape": "左右耳座、短耳线、三角坠与独立珍珠；吊坠层次区别于羽翼。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "ear",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#d6ad5c",
+        "accent": "#f0cf7b",
+        "gemColor": "#fff0c4",
+        "earX": 0.6,
+        "earY": 0.105,
+        "earZ": 0.51,
+        "yaw": 0.28,
+        "tilt": 0,
+        "chainDrop": 0.105,
+        "pendantWidth": 0.07,
+        "pendantHeight": 0.055,
+        "pearlRadius": 0.024,
+        "surfaceLift": 0.018,
+        "dimensions": {
+          "width": 0.1,
+          "height": 0.23,
+          "depth": 0.06,
+          "anchorX": 0.6,
+          "anchorWorldY": 3.205,
+          "anchorZ": 0.51
+        },
+        "caveat": "基础模型没有独立耳骨/耳点；挂点是帽兜前外侧的静态近似，并非真实耳廓，需前视、45° 与侧视共同验收。 耳线、三角坠与珍珠均为静态连接，不做链条物理摆动。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/ear-chain.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/ear-chain-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/ear-chain-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/ear-chain-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/ear-chain-fit-side.webp"
+      }
+    },
+    {
+      "id": "ear-peak",
+      "name": "登峰耳羽",
+      "group": "C-耳饰",
+      "price": 0,
+      "condition": "答满 2500 题且正确率 ≥95%",
+      "commerceSlot": "ear",
+      "state": "待定",
+      "reason": "几何和左右镜像完整，但没有真实耳骨/耳垂；当前挂在帽兜前外侧，部分角度被遮或悬空。",
+      "batch": "C",
+      "shape": "成就羽链：长羽、羽脉、短链与珍珠，比普通羽翼多一条垂坠。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "ear",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#d6ad5c",
+        "accent": "#f0cf7b",
+        "gemColor": "#fff0c4",
+        "earX": 0.6,
+        "earY": 0.01,
+        "earZ": 0.51,
+        "yaw": 0.28,
+        "tilt": 0,
+        "featherLength": 0.13,
+        "featherWidth": 0.048,
+        "chainDrop": 0.055,
+        "pearlRadius": 0.023,
+        "earScale": 0.9,
+        "surfaceLift": 0.022,
+        "dimensions": {
+          "width": 0.12,
+          "height": 0.24,
+          "depth": 0.06,
+          "anchorX": 0.6,
+          "anchorWorldY": 3.11,
+          "anchorZ": 0.51
+        },
+        "caveat": "基础模型没有独立耳骨/耳点；挂点是帽兜前外侧的静态近似，并非真实耳廓，需前视、45° 与侧视共同验收。 登峰耳羽与垂珠为静态金属/珍珠组合，不包含成就解锁逻辑。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/ear-peak.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/ear-peak-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/ear-peak-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/ear-peak-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/ear-peak-fit-side.webp"
+      }
+    },
+    {
+      "id": "ear-day300",
+      "name": "三百日垂饰",
+      "group": "C-耳饰",
+      "price": 0,
+      "condition": "连续打卡 300 天",
+      "commerceSlot": "ear",
+      "state": "待定",
+      "reason": "几何和左右镜像完整，但没有真实耳骨/耳垂；当前挂在帽兜前外侧，部分角度被遮或悬空。",
+      "batch": "C",
+      "shape": "三百日单环垂饰：长耳线、椭圆环与中央珠心；不是双环或星片。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "267e6d7",
+      "screenshotCommit": "7f8f279",
+      "root": [
+        0,
+        3.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch3/fit-parameters.json",
+      "parameters": {
+        "anchor": "face",
+        "slot": "ear",
+        "visibility": "head",
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "hidesMouth": false,
+        "hidesGlasses": false,
+        "color": "#d6ad5c",
+        "accent": "#f0cf7b",
+        "gemColor": "#fff0c4",
+        "earX": 0.6,
+        "earY": 0.105,
+        "earZ": 0.51,
+        "yaw": 0.28,
+        "tilt": 0,
+        "chainDrop": 0.09,
+        "ringRadius": 0.043,
+        "tube": 0.008,
+        "earScale": 0.84,
+        "surfaceLift": 0.022,
+        "dimensions": {
+          "width": 0.1,
+          "height": 0.23,
+          "depth": 0.06,
+          "anchorX": 0.6,
+          "anchorWorldY": 3.205,
+          "anchorZ": 0.51
+        },
+        "caveat": "基础模型没有独立耳骨/耳点；挂点是帽兜前外侧的静态近似，并非真实耳廓，需前视、45° 与侧视共同验收。 三百日圆环与中心珠为纪念坠饰的程序化近似，不包含成就状态。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/ear-day300.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch3/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch3/screenshots/ear-day300-front.webp",
+        "side": "design/xingya-old-batch3/screenshots/ear-day300-side.webp",
+        "fit-front": "design/xingya-old-batch3/screenshots/ear-day300-fit-front.webp",
+        "fit-side": "design/xingya-old-batch3/screenshots/ear-day300-fit-side.webp"
+      }
+    },
+    {
+      "id": "glove-knit",
+      "name": "针织手套",
+      "group": "C-手饰",
+      "price": 140,
+      "condition": "",
+      "commerceSlot": "gloves",
+      "state": "可复用",
+      "reason": "连指手套/腕环坠珠已建模；无手腕骨，仅匹配当前站姿，不随手臂动作。",
+      "batch": "C",
+      "shape": "橙色连指手套，独立拇指、翻边袖口与针织凸纹；左右成对。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        1.43,
+        0.43
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "wrist",
+        "slot": "gloves",
+        "visibility": "full",
+        "color": "#df7b55",
+        "position": [
+          0,
+          1.43,
+          0.43
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "centerX": 0.6,
+        "handY": -0.02,
+        "handRadiusX": 0.16,
+        "handRadiusY": 0.205,
+        "handRadiusZ": 0.13,
+        "cuffY": 0.17,
+        "cuffWidth": 0.245,
+        "cuffHeight": 0.09,
+        "cuffDepth": 0.205,
+        "thumbX": 0.14,
+        "thumbY": 0.015,
+        "caveat": "GLB 无手腕和手指骨骼；手部坐标参考 x≈±0.48–0.70、y≈1.35–1.56、z≈0.30–0.55 的静态末端，壳层略前移外扩。连指手套仅匹配该站立姿态，不跟随手势。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/glove-knit.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/glove-knit-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/glove-knit-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/glove-knit-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/glove-knit-fit-side.webp"
+      }
+    },
+    {
+      "id": "glove-bracelet",
+      "name": "手环",
+      "group": "C-手饰",
+      "price": 160,
+      "condition": "",
+      "commerceSlot": "gloves",
+      "state": "可复用",
+      "reason": "连指手套/腕环坠珠已建模；无手腕骨，仅匹配当前站姿，不随手臂动作。",
+      "batch": "C",
+      "shape": "金色双环腕饰＋浅蓝坠珠与小星饰，不做连指手套。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        1.66,
+        0.16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "wrist",
+        "slot": "gloves",
+        "visibility": "full",
+        "color": "#f0be4e",
+        "position": [
+          0,
+          1.66,
+          0.16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "centerX": 0.63,
+        "ringRadius": 0.135,
+        "ringTube": 0.027,
+        "ringScaleX": 1.06,
+        "ringScaleY": 2.05,
+        "beadY": -0.145,
+        "beadZ": 0.29,
+        "beadRadius": 0.057,
+        "caveat": "GLB 无手腕骨骼；腕环中心由静态前臂外推至 y≈1.66、x=±0.63，并放大前后半径、略向前移。浅蓝坠珠固定在环前，不参与手部动作。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/glove-bracelet.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/glove-bracelet-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/glove-bracelet-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/glove-bracelet-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/glove-bracelet-fit-side.webp"
+      }
+    },
+    {
+      "id": "glove-ring",
+      "name": "戒指",
+      "group": "C-手饰",
+      "price": 180,
+      "condition": "",
+      "commerceSlot": "gloves",
+      "state": "待定",
+      "reason": "没有手指/指根锚点，不能用腕环冒充戒指；需手部模型与指根节点。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "top-tee",
+      "name": "短袖",
+      "group": "C-上衣",
+      "price": 160,
+      "condition": "",
+      "commerceSlot": "top",
+      "state": "待定",
+      "reason": "衣片、短袖/长袖与门襟独立，但被基础长外套大面积遮挡；需拆外套或建立完整躯干服装层。",
+      "batch": "C",
+      "shape": "蓝色短袖上衣、圆领、袖口与胸前小扣饰；衣片按躯干曲面生成。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        2.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "torso",
+        "slot": "top",
+        "visibility": "bust",
+        "color": "#3f9fd2",
+        "position": [
+          0,
+          2.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "panelBottom": -0.43,
+        "panelTop": 0.38,
+        "halfWidthBottom": 0.36,
+        "halfWidthTop": 0.405,
+        "neckHalfWidth": 0.175,
+        "neckDepth": 0.115,
+        "panelCurvature": 0.48,
+        "frontProfile": [
+          [
+            -0.46,
+            0.61
+          ],
+          [
+            -0.15,
+            0.565
+          ],
+          [
+            0,
+            0.55
+          ],
+          [
+            0.1,
+            0.7
+          ],
+          [
+            0.28,
+            0.79
+          ],
+          [
+            0.4,
+            0.84
+          ]
+        ],
+        "collarRadius": 0.022,
+        "hemRadius": 0.014,
+        "sleeveStart": [
+          0.62,
+          0.31,
+          0.2
+        ],
+        "sleeveEnd": [
+          0.76,
+          -0.02,
+          0.26
+        ],
+        "sleeveRadiusStart": 0.21,
+        "sleeveRadiusEnd": 0.18,
+        "sleeveDepthScale": 0.95,
+        "cuffLength": 0.075,
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 前胸薄壳与短袖按肩臂外侧固定，抬臂时袖口不会跟随。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/top-tee.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/top-tee-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/top-tee-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/top-tee-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/top-tee-fit-side.webp"
+      }
+    },
+    {
+      "id": "top-tunic",
+      "name": "长衫",
+      "group": "C-上衣",
+      "price": 200,
+      "condition": "",
+      "commerceSlot": "top",
+      "state": "待定",
+      "reason": "衣片、短袖/长袖与门襟独立，但被基础长外套大面积遮挡；需拆外套或建立完整躯干服装层。",
+      "batch": "C",
+      "shape": "绿色长衫、长袖、交叠门襟、腰带与下摆开衩；不是 T 恤换色。",
+      "hasGeometry": true,
+      "renderPolicy": "design-preview-only",
+      "codeCommit": "e2f6cef",
+      "screenshotCommit": "482c8c6",
+      "root": [
+        0,
+        2.25,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parameterFile": "design/xingya-old-batch2/fit-parameters.json",
+      "parameters": {
+        "anchor": "torso",
+        "slot": "top",
+        "visibility": "bust",
+        "color": "#49b88d",
+        "position": [
+          0,
+          2.25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "panelBottom": -0.72,
+        "panelTop": 0.4,
+        "halfWidthBottom": 0.43,
+        "halfWidthTop": 0.415,
+        "neckHalfWidth": 0.18,
+        "neckDepth": 0.105,
+        "panelCurvature": 0.46,
+        "frontProfile": [
+          [
+            -0.76,
+            0.62
+          ],
+          [
+            -0.45,
+            0.6
+          ],
+          [
+            -0.15,
+            0.565
+          ],
+          [
+            0,
+            0.55
+          ],
+          [
+            0.12,
+            0.71
+          ],
+          [
+            0.3,
+            0.8
+          ],
+          [
+            0.42,
+            0.85
+          ]
+        ],
+        "collarRadius": 0.024,
+        "hemRadius": 0.015,
+        "sleeveStart": [
+          0.62,
+          0.32,
+          0.2
+        ],
+        "elbow": [
+          0.7,
+          -0.18,
+          0.16
+        ],
+        "sleeveEnd": [
+          0.78,
+          -0.66,
+          0.28
+        ],
+        "sleeveRadiusStart": 0.21,
+        "elbowRadius": 0.18,
+        "sleeveRadiusEnd": 0.15,
+        "sleeveDepthScale": 0.95,
+        "cuffLength": 0.09,
+        "centerSeamTop": 0.25,
+        "centerSeamBottom": -0.57,
+        "ventHeight": 0.16,
+        "caveat": "GLB 为无骨骼单 Mesh；本件按静态站立姿态实测剖面与合理外推定位，不随四肢运动。 长衣摆与长袖为固定壳体；手肘和袖口只匹配当前下垂姿态。"
+      },
+      "thumbnail": "src/static/xingya-thumbs/top-tunic.webp",
+      "screenshots": {
+        "directory": "design/xingya-old-batch2/screenshots",
+        "extension": "webp",
+        "front": "design/xingya-old-batch2/screenshots/top-tunic-front.webp",
+        "side": "design/xingya-old-batch2/screenshots/top-tunic-side.webp",
+        "fit-front": "design/xingya-old-batch2/screenshots/top-tunic-fit-front.webp",
+        "fit-side": "design/xingya-old-batch2/screenshots/top-tunic-fit-side.webp"
+      }
+    },
+    {
+      "id": "hair-short",
+      "name": "短发",
+      "group": "C-发型",
+      "price": 180,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-wave",
+      "name": "波浪",
+      "group": "C-发型",
+      "price": 200,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-pony",
+      "name": "马尾",
+      "group": "C-发型",
+      "price": 240,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-short2",
+      "name": "齐耳短发",
+      "group": "C-发型",
+      "price": 240,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-pony2",
+      "name": "高马尾",
+      "group": "C-发型",
+      "price": 320,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-buns",
+      "name": "双丸子",
+      "group": "C-发型",
+      "price": 420,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-braid",
+      "name": "侧编发",
+      "group": "C-发型",
+      "price": 560,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-long",
+      "name": "及腰长发",
+      "group": "C-发型",
+      "price": 720,
+      "condition": "",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hair-galaxy",
+      "name": "星海长发",
+      "group": "C-发型",
+      "price": 0,
+      "condition": "累计答题 4500 题",
+      "commerceSlot": "hair",
+      "state": "不做",
+      "reason": "保留原2D前后发片；GLB已有固定头发且无独立发骨/发模，硬加会双重头发。若未来3D化需先拆发层。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-ink",
+      "name": "墨黑",
+      "group": "C-发色",
+      "price": 60,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-chestnut",
+      "name": "栗棕",
+      "group": "C-发色",
+      "price": 60,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-honey",
+      "name": "蜜金",
+      "group": "C-发色",
+      "price": 80,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-mint",
+      "name": "薄荷",
+      "group": "C-发色",
+      "price": 80,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-silver",
+      "name": "雪银",
+      "group": "C-发色",
+      "price": 100,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-flame",
+      "name": "焰红",
+      "group": "C-发色",
+      "price": 120,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-mist",
+      "name": "雾蓝",
+      "group": "C-发色",
+      "price": 160,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "hc-violet",
+      "name": "星紫",
+      "group": "C-发色",
+      "price": 200,
+      "condition": "",
+      "commerceSlot": "hairColor",
+      "state": "不做",
+      "reason": "保留原2D CSS发色滤镜；3D无独立头发材质/UV分区，不能把滤镜套到整个模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "mouth-smile",
+      "name": "微笑",
+      "group": "C-嘴型",
+      "price": 120,
+      "condition": "",
+      "commerceSlot": "mouth",
+      "state": "不做",
+      "reason": "保留现有mood表情；商品嘴型应转为表情状态，并定义与胡子/面具的优先级，不叠加3D嘴。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "mouth-press",
+      "name": "抿嘴",
+      "group": "C-嘴型",
+      "price": 160,
+      "condition": "",
+      "commerceSlot": "mouth",
+      "state": "不做",
+      "reason": "保留现有mood表情；商品嘴型应转为表情状态，并定义与胡子/面具的优先级，不叠加3D嘴。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "mouth-laugh",
+      "name": "大笑",
+      "group": "C-嘴型",
+      "price": 220,
+      "condition": "",
+      "commerceSlot": "mouth",
+      "state": "不做",
+      "reason": "保留现有mood表情；商品嘴型应转为表情状态，并定义与胡子/面具的优先级，不叠加3D嘴。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "mouth-pout",
+      "name": "嘟嘴",
+      "group": "C-嘴型",
+      "price": 300,
+      "condition": "",
+      "commerceSlot": "mouth",
+      "state": "不做",
+      "reason": "保留现有mood表情；商品嘴型应转为表情状态，并定义与胡子/面具的优先级，不叠加3D嘴。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "face-mark",
+      "name": "面纹",
+      "group": "C-其他",
+      "price": 190,
+      "condition": "",
+      "commerceSlot": "face",
+      "state": "不做",
+      "reason": "保留原2D贴花；需要脸部UV或投影贴花，不能用侧视会穿帮的悬空平面。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "bg-dawn",
+      "name": "晨曦",
+      "group": "C-其他",
+      "price": 80,
+      "condition": "",
+      "commerceSlot": "bg",
+      "state": "不做",
+      "reason": "本来就是CSS渐变背景；保留渐变或转场景底色，不需要3D模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "bg-forest",
+      "name": "林间",
+      "group": "C-其他",
+      "price": 80,
+      "condition": "",
+      "commerceSlot": "bg",
+      "state": "不做",
+      "reason": "本来就是CSS渐变背景；保留渐变或转场景底色，不需要3D模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "bg-night",
+      "name": "星夜",
+      "group": "C-其他",
+      "price": 100,
+      "condition": "",
+      "commerceSlot": "bg",
+      "state": "不做",
+      "reason": "本来就是CSS渐变背景；保留渐变或转场景底色，不需要3D模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    },
+    {
+      "id": "bg-paper",
+      "name": "素纸",
+      "group": "C-其他",
+      "price": 60,
+      "condition": "",
+      "commerceSlot": "bg",
+      "state": "不做",
+      "reason": "本来就是CSS渐变背景；保留渐变或转场景底色，不需要3D模型。",
+      "batch": "C",
+      "shape": null,
+      "hasGeometry": false,
+      "renderPolicy": "retain-existing-2d-css",
+      "codeCommit": null,
+      "screenshotCommit": null,
+      "root": null,
+      "rotation": null,
+      "scale": null,
+      "parameterFile": null,
+      "parameters": null,
+      "thumbnail": null,
+      "screenshots": null
+    }
+  ]
+}
