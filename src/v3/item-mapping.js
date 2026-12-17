@@ -31,6 +31,20 @@ export const EXACT_MODEL_IDS = Object.freeze([
   'hat-graduate'
 ])
 
+// 设计预览可以构建 ITEM_MAP 中的候选模型；只有进入此集合的旧 ID 才允许
+// 从正式旧商品数据直接精确驱动。每批截图/参数验收后再扩充。
+export const APPROVED_LEGACY_IDS = new Set([
+  'glass-round', 'glass-square', 'back-pack', 'hat-cap', 'hat-graduate'
+])
+
+export const DESIGN_CANDIDATE_IDS = new Set([
+  'glass-sun', 'top-tee', 'top-tunic', 'bot-pants', 'bot-skirt', 'bot-cargo',
+  'shoe-sneaker', 'shoe-boot', 'shoe-tall', 'glove-knit', 'glove-bracelet',
+  'ear-stud', 'ear-hoop', 'ear-wing', 'ear-chain', 'ear-peak', 'ear-day300',
+  'beard-stache', 'beard-goatee', 'beard-full', 'beard-long',
+  'mask-eye', 'mask-butterfly', 'mask-full', 'mask-companion'
+])
+
 // 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，
 // 不会因此把正式背景 ID 误标为精确模型。
 export const NON_3D_SLOTS = new Set([
@@ -59,7 +73,7 @@ export function themeCatalogRows() {
 
 export function createItemMapping({ achievementIds = null } = {}) {
   const formal = formalCatalogRows().map((item) => {
-    const hasModel = MODEL_ITEMS.has(item.id)
+    const hasModel = MODEL_ITEMS.has(item.id) && (!DESIGN_CANDIDATE_IDS.has(item.id) || APPROVED_LEGACY_IDS.has(item.id))
     // 学科 35 件与 P1 九件都在 v3/catalog 的模型注册表中（含 5 个学科远景背景）；
     // 其余头饰/眼镜/上衣/背饰正式件暂无独立模型，走同学科主题替代。
     let renderStatus = RENDER_SUPPORT.NOT_3D

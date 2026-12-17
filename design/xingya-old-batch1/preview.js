@@ -2,14 +2,29 @@ import * as THREE from 'three'
 import { XingyaScene } from '/src/v3/scene.js'
 import { ITEM_MAP } from '/src/v3/catalog.js'
 import { LEGACY_DESIGNS } from '/src/v3/legacy-design.js'
+import { BODY_DESIGNS } from '/src/v3/legacy-body-design.js'
+import { FACE_DESIGNS } from '/src/v3/legacy-face-design.js'
 
-const ITEMS = [
-  { id: 'glass-round', name: '圆框眼镜', slot: 'glasses', shot: 'face' },
-  { id: 'glass-square', name: '方框眼镜', slot: 'glasses', shot: 'face' },
-  { id: 'back-pack', name: '双肩包', slot: 'back', shot: 'pack' },
-  { id: 'hat-cap', name: '鸭舌帽', slot: 'headwear', shot: 'hat' },
-  { id: 'hat-graduate', name: '学士帽', slot: 'headwear', shot: 'hat' }
-]
+const NAMES = {
+  'glass-round': '圆框眼镜', 'glass-square': '方框眼镜', 'back-pack': '双肩包',
+  'hat-cap': '鸭舌帽', 'hat-graduate': '学士帽',
+  'top-tee': '短袖T恤', 'top-tunic': '长袖上衣', 'bot-pants': '长裤',
+  'bot-skirt': '粉色褶裙', 'bot-cargo': '工装裤', 'shoe-sneaker': '运动鞋',
+  'shoe-boot': '短靴', 'shoe-tall': '高筒靴', 'glove-knit': '针织手套',
+  'glove-bracelet': '手环', 'glass-sun': '太阳镜', 'ear-stud': '金珠耳钉',
+  'ear-hoop': '圆环耳饰', 'ear-wing': '羽翼耳饰', 'ear-chain': '长链耳饰',
+  'ear-peak': '成就羽链', 'ear-day300': '三百日耳饰', 'beard-stache': '八字胡',
+  'beard-goatee': '山羊胡', 'beard-full': '络腮胡', 'beard-long': '长须',
+  'mask-eye': '眼罩', 'mask-butterfly': '蝶翼面具', 'mask-full': '深蓝全脸面具',
+  'mask-companion': '同行面具'
+}
+const DESIGNS = { ...LEGACY_DESIGNS, ...BODY_DESIGNS, ...FACE_DESIGNS }
+const ITEMS = Object.entries(DESIGNS).map(([id, fit]) => ({
+  id, name: NAMES[id] || id, slot: fit.slot, visibility: fit.visibility,
+  shot: ['glasses', 'mask', 'ear', 'beard'].includes(fit.slot) ? 'face'
+    : fit.slot === 'headwear' ? 'hat' : fit.slot === 'back' ? 'pack' : fit.slot === 'shoes' ? 'shoes' : 'body',
+  caveat: fit.caveat || ''
+}))
 
 const params = new URLSearchParams(location.search)
 const stage = document.querySelector('#stage')
@@ -20,7 +35,7 @@ const root = document.querySelector('#stage-card')
 if (params.has('capture')) document.body.classList.add('capture-mode')
 const requestedId = params.get('id')
 const state = {
-  id: LEGACY_DESIGNS[requestedId] ? requestedId : 'glass-round',
+  id: DESIGNS[requestedId] ? requestedId : 'glass-round',
   view: ['head', 'bust', 'full'].includes(params.get('view')) ? params.get('view') : 'head',
   angle: ['front', 'quarter', 'side'].includes(params.get('angle')) ? params.get('angle') : 'front',
   shot: params.get('shot') || ''
@@ -67,7 +82,7 @@ function vector(value) {
 }
 
 function renderFit() {
-  const fit = LEGACY_DESIGNS[state.id]
+  const fit = DESIGNS[state.id]
   const item = itemDefinition(state.id)
   document.querySelector('#fit-title').textContent = state.id
   document.querySelector('#stage-item-name').textContent = item.name
@@ -78,6 +93,7 @@ function renderFit() {
     row('scale', vector(fit.scale)),
     row('取景', fit.visibility),
     row('颜色', fit.color),
+    row('限制', fit.caveat || '静态站立近似；真机未验证'),
     row('镜头', `${state.view} / ${state.angle}`)
   )
   document.querySelectorAll('#view-buttons button').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view))
@@ -130,8 +146,9 @@ function applyCamera() {
     applyThumbnailCamera()
   } else if (params.has('capture') && !state.shot) {
     const full = state.view === 'full'
-    const targetY = full ? 2.30 : 3.08
-    const height = full ? 5.05 : 3.82
+    const bust = state.view === 'bust'
+    const targetY = full ? 2.30 : bust ? 2.70 : 3.08
+    const height = full ? 5.05 : bust ? 2.65 : 3.82
     const direction = state.angle === 'side' ? { x: 1, z: 0 } : { x: 0, z: 1 }
     scene.controls.target.set(0, targetY, 0)
     scene.camera.position.set(direction.x * 10, targetY + 0.08, direction.z * 10)
@@ -143,17 +160,16 @@ function applyCamera() {
     scene.controls.update()
   }
   if (state.shot) {
-    const shots = {
-      face: { target: [0, 3.10, 0.35], height: 0.88, cameraY: 3.22 },
-      hat: { target: [0, 4.08, 0.02], height: 1.18, cameraY: 4.28 },
-      pack: { target: [0, 2.40, -0.05], height: 1.48, cameraY: 2.65 }
-    }
-    const shot = shots[state.shot]
+    const bounds = objectBounds()
+    const min = bounds?.min || [0, 2.8, 0]
+    const max = bounds?.max || [0, 3.4, 0.8]
+    const center = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, 0.2]
+    const sizeY = Math.max(0.55, max[1] - min[1] + 0.34)
     const direction = state.angle === 'side' ? { x: 1, z: 0 } : { x: 0, z: 1 }
-    scene.controls.target.set(...shot.target)
-    scene.camera.position.set(direction.x * 10, shot.cameraY, direction.z * 10)
+    scene.controls.target.set(...center)
+    scene.camera.position.set(direction.x * 10, center[1] + 0.06, direction.z * 10)
     const aspect = stage.clientWidth / stage.clientHeight
-    const height = Math.max(shot.height, (state.shot === 'pack' ? 1.65 : 1.0) / aspect)
+    const height = Math.max(sizeY, 1.35 / aspect)
     scene.camera.left = -height * aspect / 2
     scene.camera.right = height * aspect / 2
     scene.camera.top = height / 2
@@ -165,13 +181,23 @@ function applyCamera() {
   updateBounds()
 }
 
+const WEAR_SLOTS = ['headwear', 'glasses', 'mask', 'ear', 'beard', 'top', 'back', 'bottom', 'shoes', 'gloves', 'tool', 'badge', 'bg']
+
+function isolatedLook(id, slot) {
+  const look = { mood: 'happy' }
+  for (const key of WEAR_SLOTS) look[key] = null
+  if (id) look[slot] = id
+  return look
+}
+
 async function selectItem(id) {
   state.id = id
   state.shot = ''
   renderList()
   renderFit()
   if (!scene) return
-  scene.setLook({ [itemDefinition(id).slot]: id, mood: 'happy' })
+  const item = itemDefinition(id)
+  scene.setLook(isolatedLook(id, item.slot))
   scene.setWardrobeView(state.view)
   await wait(4)
   applyCamera()
@@ -213,7 +239,7 @@ renderList()
 renderFit()
 
 try {
-  scene = new XingyaScene(stage, { mood: 'happy', outfit: 'base', view: state.view, angle: state.angle }, { wardrobe: true })
+  scene = new XingyaScene(stage, { mood: 'happy', outfit: 'base', view: state.view, angle: state.angle }, { wardrobe: true, hideCompanionAccessories: true })
   // 固定呼吸与摆动，截图才有可复现性。
   const originalAnimate = scene.animate
   scene.animate = () => {
@@ -227,7 +253,7 @@ try {
   const poll = async () => {
     if (stage.dataset.ready === 'true' && scene.avatar) {
       const item = itemDefinition(state.id)
-      scene.setLook({ [item.slot]: state.id, mood: 'happy' })
+      scene.setLook(isolatedLook(state.id, item.slot))
       scene.setWardrobeView(state.view)
       await wait(6)
       applyCamera()

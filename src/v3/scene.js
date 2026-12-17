@@ -189,7 +189,7 @@ export class XingyaScene {
       this.scene.add(this.avatar)
       this.accessories = buildStarSproutAccessories()
       const compass = this.accessories.root.getObjectByName('seed-compass')
-      if (compass) compass.visible = !this.wardrobeMode || !this.look?.badge
+      if (compass) compass.visible = !this.settings.hideCompanionAccessories && (!this.wardrobeMode || !this.look?.badge)
       this.accessories.setMood(this.options.mood)
       this.avatar.add(this.accessories.root)
       this.avatar.add(this.wearables.root)
@@ -281,7 +281,7 @@ export class XingyaScene {
     xingyaDebug.look = { ...look }
     this.wearables.applyLook(look)
     const compass = this.accessories?.root.getObjectByName('seed-compass')
-    if (compass) compass.visible = !this.wardrobeMode || !look.badge
+    if (compass) compass.visible = !this.settings.hideCompanionAccessories && (!this.wardrobeMode || !look.badge)
     this.applyTopColor()
   }
 

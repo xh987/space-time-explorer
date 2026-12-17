@@ -10,6 +10,7 @@
  */
 
 import { lookForTheme, resolveLook, ITEM_MAP } from './catalog.js'
+import { APPROVED_LEGACY_IDS, DESIGN_CANDIDATE_IDS } from './item-mapping.js'
 
 const THEME_ALIASES = {
   his: 'history', history: 'history',
@@ -55,7 +56,8 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
         resolutions.push({ slot, formalId, modelId: null, status: 'suppressed-by-mask' })
         continue
       }
-      if (ITEM_MAP.has(formalId)) {
+      const isSupported = ITEM_MAP.has(formalId) && (!DESIGN_CANDIDATE_IDS.has(formalId) || APPROVED_LEGACY_IDS.has(formalId))
+      if (isSupported) {
         look[slot] = formalId
         resolutions.push({ slot, formalId, modelId: formalId, status: 'exact' })
       } else {

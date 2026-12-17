@@ -13,6 +13,8 @@ const OUT = process.env.XINGYA_OUT || path.join(__dirname, 'screenshots')
 const THUMBS = path.join(ROOT, 'src/static/xingya-thumbs')
 const BASE = process.env.XINGYA_URL || 'http://127.0.0.1:4173/design/xingya-old-batch1/preview.html'
 const CHROME = process.env.XINGYA_CHROME || '/opt/google/chrome/chrome'
+const ONLY_IDS = (process.env.XINGYA_IDS || '').split(',').map((id) => id.trim()).filter(Boolean)
+const SKIP_THUMBS = process.env.XINGYA_SKIP_THUMBS === '1'
 fs.mkdirSync(OUT, { recursive: true })
 fs.mkdirSync(THUMBS, { recursive: true })
 
@@ -27,9 +29,11 @@ function pngSize(buffer) {
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('response', (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`) })
+  await page.route('**/@vite/client*', (route) => route.fulfill({ contentType: 'application/javascript', body: 'export {}' }))
   await page.goto(`${BASE}?capture=1`, { waitUntil: 'domcontentloaded' })
   await page.waitForFunction(() => document.documentElement.dataset.ready === 'true', { timeout: 45000 })
-  const items = await page.evaluate(() => window.__FITTING__.items)
+  const allItems = await page.evaluate(() => window.__FITTING__.items)
+  const items = ONLY_IDS.length ? allItems.filter((item) => ONLY_IDS.includes(item.id)) : allItems
   const manifest = { width: 430, height: 932, errors, shots: [] }
 
   async function capture(id, view, angle, shot, suffix) {
@@ -52,12 +56,13 @@ function pngSize(buffer) {
   }
 
   for (const item of items) {
-    const view = item.slot === 'back' ? 'full' : 'head'
+    const view = ['back', 'bottom', 'shoes'].includes(item.slot) ? 'full' : ['top', 'gloves', 'beard'].includes(item.slot) ? 'bust' : 'head'
     await capture(item.id, view, 'front', '', 'front')
     await capture(item.id, view, 'side', '', 'side')
     await capture(item.id, view, 'front', item.shot, 'fit-front')
     await capture(item.id, view, 'side', item.shot, 'fit-side')
 
+    if (SKIP_THUMBS) continue
     await page.evaluate(async ({ id, view }) => {
       await window.__FITTING__.selectItem(id)
       window.__FITTING__.setView(view)

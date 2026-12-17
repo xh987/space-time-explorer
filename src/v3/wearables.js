@@ -2,6 +2,8 @@
 import * as THREE from 'three'
 import { ITEM_MAP, resolveLook } from './catalog.js'
 import { buildLegacyModel } from './legacy-models.js'
+import { buildBodyLegacyModel } from './legacy-body-models.js'
+import { buildFaceLegacyModel } from './legacy-face-models.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
 
@@ -510,7 +512,15 @@ function buildBackground(item, color) {
 export function buildWearable(item, context = {}) {
   const color = item.color || context.themeColor || (item.slot === 'top' ? outfitColor(item.id) : '#cba45d')
   const deep = context.themeDeep || color
-  let object
+  const extended = buildBodyLegacyModel(item) || buildFaceLegacyModel(item)
+  let object = extended
+  if (object) {
+    object.name = `wear-${item.id}`
+    object.userData.itemId = item.id
+    object.userData.slot = item.slot
+    object.userData.visibility = item.visibility
+    return object
+  }
   switch (item.slot) {
     case 'headwear': object = buildHeadwear(item, color, deep); break
     case 'glasses': case 'mask': object = buildGlasses(item, color, deep); break
@@ -538,7 +548,7 @@ export class WearableRig {
 
   applyLook(look) {
     this.look = resolveLook(look)
-    const slots = ['headwear', 'glasses', 'mask', 'top', 'back', 'tool', 'badge', 'bg']
+    const slots = ['headwear', 'glasses', 'mask', 'ear', 'beard', 'top', 'back', 'bottom', 'shoes', 'gloves', 'tool', 'badge', 'bg']
     for (const slot of slots) {
       const id = this.look[slot]
       const item = id ? ITEM_MAP.get(id) : undefined

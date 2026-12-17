@@ -153,6 +153,12 @@ export const THEMES = themeSeeds.map(({ seeds, ...theme }) => ({
 
 export const ALL_ITEMS = THEMES.flatMap((theme) => theme.items)
 
+import { LEGACY_DESIGNS } from './legacy-design.js'
+import { BODY_DESIGNS } from './legacy-body-design.js'
+import { FACE_DESIGNS } from './legacy-face-design.js'
+
+const EXTENDED_DESIGNS = { ...LEGACY_DESIGNS, ...BODY_DESIGNS, ...FACE_DESIGNS }
+
 // 正式衣橱复用同一商品 ID 的 3D 外观。价格/成就仍以 utils/partnerItems.js 为唯一来源，
 // 这里只补充渲染所需的槽位和取景级别，不另设收费或解锁配置。
 export const LEGACY_3D_VISIBILITY = {
@@ -170,13 +176,14 @@ export const LEGACY_3D_VISIBILITY = {
   'glass-square': 'head',
   'back-pack': 'full',
   'hat-cap': 'head',
-  'hat-graduate': 'head'
+  'hat-graduate': 'head',
+  ...Object.fromEntries(Object.entries(EXTENDED_DESIGNS).map(([id, fit]) => [id, fit.visibility]))
 }
 
 export const LEGACY_3D_ITEMS = Object.entries(LEGACY_3D_VISIBILITY).map(([id, visibility]) => ({
   id,
   theme: 'legacy',
-  slot: id.startsWith('crown-') || id === 'headwear-fivecrown' ? 'headwear' : id.startsWith('glass-') ? 'glasses' : id.startsWith('top-') ? 'top' : 'back',
+  slot: EXTENDED_DESIGNS[id]?.slot || (id.startsWith('crown-') || id === 'headwear-fivecrown' ? 'headwear' : id.startsWith('glass-') ? 'glasses' : id.startsWith('top-') ? 'top' : 'back'),
   name: id,
   price: undefined,
   visibility,
@@ -215,7 +222,7 @@ export function toggleItem(look, item) {
 export function resolveLook(look, extraItems = ALL_ITEMS) {
   const next = { ...look }
   const known = new Set([...ITEM_MAP.values(), ...extraItems].map((item) => item.id))
-  for (const slot of SLOT_ORDER) {
+  for (const slot of [...SLOT_ORDER, 'ear', 'beard', 'bottom', 'shoes', 'gloves']) {
     const id = next[slot]
     if (id && !known.has(id)) delete next[slot]
   }
@@ -227,7 +234,7 @@ export function visibleLayers(look, view) {
   const resolved = resolveLook(look)
   const viewRank = { head: 0, bust: 1, full: 2 }
   const rank = viewRank[view]
-  return SLOT_ORDER.filter((slot) => {
+  return [...SLOT_ORDER, 'ear', 'beard', 'bottom', 'shoes', 'gloves'].filter((slot) => {
     const id = resolved[slot]
     if (!id) return false
     const item = ITEM_MAP.get(id)

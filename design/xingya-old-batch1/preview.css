@@ -29,7 +29,7 @@ h1 span { display: inline-block; margin-left: 10px; padding: 4px 9px; border: 1p
 .workspace { display: grid; grid-template-columns: 218px minmax(430px, 1fr) 280px; gap: 20px; padding-top: 22px; }
 .panel { padding: 16px 0; }
 .panel-label { margin: 0 0 14px; color: var(--muted); font: 600 10px/1.4 ui-monospace, monospace; letter-spacing: .12em; }
-.item-list { display: grid; gap: 8px; }
+.item-list { display: grid; gap: 8px; max-height: 66vh; overflow-y: auto; padding-right: 5px; }
 .item-button { display: grid; grid-template-columns: 28px 1fr; gap: 9px; align-items: center; width: 100%; padding: 12px 10px; border: 1px solid transparent; border-radius: 5px; background: rgba(255,255,255,.32); text-align: left; transition: background .16s, border-color .16s; }
 .item-button:hover { background: rgba(255,255,255,.7); }
 .item-button.active { border-color: var(--ink); background: rgba(255,255,255,.84); }
