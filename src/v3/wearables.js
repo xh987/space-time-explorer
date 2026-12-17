@@ -18,7 +18,9 @@ export function outfitColor(topId) {
     'geography-jacket': '#5c9fbd',
     'morality-vest': '#d18475',
     'biology-coat': '#72a96b',
-    'chemistry-robe': '#8c7eb6'
+    'chemistry-robe': '#8c7eb6',
+    'top-robe': '#7661b8',
+    'top-jacket': '#d67b50'
   }
   return (topId && colors[topId]) || '#68ad91'
 }
@@ -73,7 +75,32 @@ function buildHeadwear(item, color, deep) {
   const dark = standard(deep)
   const gold = standard('#d3ad64', { metalness: 0.35, roughness: 0.4 })
 
-  if (item.id === 'geography-hat') {
+  if (item.id === 'crown-cards' || item.id === 'crown-atlas' || item.id === 'headwear-fivecrown') {
+    group.position.y = 4.16
+    group.scale.setScalar(0.94)
+    const crownGold = standard(item.id === 'crown-atlas' ? '#d8b45f' : '#e2b957', { metalness: 0.48, roughness: 0.3 })
+    cylinder(group, 'crown-base', [0, -0.035, 0], 0.43, 0.46, 0.18, crownGold, 36)
+    cylinder(group, 'crown-rim', [0, -0.12, 0], 0.465, 0.465, 0.065, gold, 36)
+    // 原版为三尖王冠；三个宽尖齿沿前额排列，避免被帽兜吞掉。
+    for (let index = 0; index < 3; index += 1) {
+      const angle = -0.72 + index * 0.72
+      const x = Math.sin(angle) * 0.35
+      const z = Math.cos(angle) * 0.31
+      const height = index === 1 ? 0.4 : 0.32
+      const point = add(group, `crown-point-${index}`, new THREE.ConeGeometry(0.17, height, 4), crownGold, [x, 0.16, z])
+      point.rotation.y = Math.PI / 4
+      sphere(group, `crown-pearl-${index}`, [x, 0.16 + height / 2 + 0.025, z], [0.035, 0.035, 0.035], standard('#fff1c7', { metalness: 0.15 }))
+    }
+    const gemColors = item.id === 'headwear-fivecrown'
+      ? ['#b66a46', '#4c91bd', '#8c74b5', '#5b9c68', '#c45d58']
+      : item.id === 'crown-cards' ? ['#fff0bc', '#d86763', '#526f9e'] : ['#f4e6bd']
+    gemColors.forEach((gemColor, index) => {
+      const x = (index - (gemColors.length - 1) / 2) * 0.17
+      const gem = add(group, `crown-gem-${index}`, new THREE.OctahedronGeometry(item.id === 'headwear-fivecrown' ? 0.055 : 0.085, 0), standard(gemColor, { metalness: 0.18, roughness: 0.25 }), [x, -0.035, 0.425])
+      gem.scale.z = 0.45
+    })
+    if (item.id === 'crown-atlas') box(group, 'atlas-book-mark', [0, -0.025, 0.438], [0.18, 0.075, 0.025], standard('#f7eed7'))
+  } else if (item.id === 'geography-hat') {
     cylinder(group, 'wide-brim', [0, 0, 0.02], 0.72, 0.76, 0.055, cloth, 40)
     cylinder(group, 'crown', [0, 0.13, 0], 0.34, 0.39, 0.24, cloth, 32)
     cylinder(group, 'hat-band', [0, 0.075, 0], 0.392, 0.397, 0.065, dark, 32)
@@ -116,6 +143,28 @@ function buildGlasses(item, color, deep) {
   })
   const isSquare = item.id === 'morality-glasses'
   const isLab = item.id === 'biology-goggles' || item.id === 'chemistry-goggles'
+  if (item.id === 'glass-star') {
+    const starGold = standard('#e8bd58', { metalness: 0.42, roughness: 0.3 })
+    for (const side of [-1, 1]) {
+      const shape = new THREE.Shape()
+      for (let index = 0; index < 10; index += 1) {
+        const radius = index % 2 === 0 ? 0.18 : 0.085
+        const angle = Math.PI / 2 + index * Math.PI / 5
+        const x = Math.cos(angle) * radius
+        const y = Math.sin(angle) * radius
+        if (index === 0) shape.moveTo(x, y)
+        else shape.lineTo(x, y)
+      }
+      shape.closePath()
+      const star = add(group, `star-frame-${side}`, new THREE.ExtrudeGeometry(shape, { depth: 0.025, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.006, bevelSegments: 2 }), starGold, [side * 0.285, 3.19, 0.825])
+      const gem = add(group, `star-lens-${side}`, new THREE.CircleGeometry(0.067, 20), standard('#bfe5df', { transparent: true, opacity: 0.7, roughness: 0.15 }), [side * 0.285, 3.19, 0.858])
+      gem.scale.y = 1.05
+      tube(group, [[side * 0.43, 3.2, 0.81], [side * 0.57, 3.22, 0.61], [side * 0.61, 3.18, 0.25]], 0.012, starGold, `star-temple-${side}`)
+      star.rotation.z = side * 0.06
+    }
+    tube(group, [[-0.11, 3.22, 0.85], [0, 3.25, 0.87], [0.11, 3.22, 0.85]], 0.012, starGold, 'star-bridge')
+    return group
+  }
   for (const side of [-1, 1]) {
     const x = side * 0.285
     if (isSquare) {
@@ -153,6 +202,20 @@ function buildTop(item, color, deep) {
       panel.rotation.z = side * -0.055
     }
   }
+  if (item.id === 'top-robe') {
+    box(group, 'robe-center-panel', [0, 2.35, 0.535], [0.22, 0.78, 0.035], standard('#a18be0'))
+    box(group, 'robe-collar-left', [-0.12, 2.68, 0.55], [0.16, 0.32, 0.035], standard('#584598')).rotation.z = -0.34
+    box(group, 'robe-collar-right', [0.12, 2.68, 0.55], [0.16, 0.32, 0.035], standard('#584598')).rotation.z = 0.34
+    for (let index = 0; index < 3; index += 1) sphere(group, `robe-gold-button-${index}`, [0.075, 2.52 - index * 0.2, 0.565], [0.023, 0.023, 0.012], gold)
+  } else if (item.id === 'top-jacket') {
+    for (const side of [-1, 1]) {
+      box(group, `jacket-front-${side}`, [side * 0.16, 2.39, 0.525], [0.25, 0.67, 0.045], cloth)
+      const lapel = box(group, `jacket-lapel-${side}`, [side * 0.19, 2.67, 0.555], [0.13, 0.28, 0.035], dark)
+      lapel.rotation.z = side * 0.36
+      box(group, `jacket-pocket-${side}`, [side * 0.2, 2.2, 0.557], [0.17, 0.12, 0.025], dark)
+    }
+    box(group, 'jacket-open-zip', [0, 2.36, 0.56], [0.025, 0.66, 0.018], standard('#f0c08b'))
+  }
   tube(group, [[-0.28, 2.77, 0.48], [-0.17, 2.60, 0.52], [-0.055, 2.53, 0.51]], 0.035, item.id === 'history-robe' ? cream : cloth, 'collar-left')
   tube(group, [[0.28, 2.77, 0.48], [0.17, 2.60, 0.52], [0.055, 2.53, 0.51]], 0.035, item.id === 'history-robe' ? cream : cloth, 'collar-right')
   if (item.id === 'biology-coat' || item.id === 'chemistry-robe') {
@@ -175,7 +238,44 @@ function buildBack(item, color, deep) {
   const cream = standard('#f2e7cd')
   group.position.set(0.18, 2.42, -0.36)
 
-  if (item.id === 'history-scrollpack') {
+  if (item.id === 'back-cape') {
+    group.position.set(0, 2.52, -0.64)
+    const shape = new THREE.Shape()
+    shape.moveTo(-0.31, 0.35)
+    shape.lineTo(0.31, 0.35)
+    shape.lineTo(0.57, -0.68)
+    shape.lineTo(0.31, -0.82)
+    shape.lineTo(0, -0.72)
+    shape.lineTo(-0.31, -0.82)
+    shape.lineTo(-0.57, -0.68)
+    shape.closePath()
+    const cape = add(group, 'cape-cloth', new THREE.ExtrudeGeometry(shape, { depth: 0.035, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.01, bevelSegments: 2 }), standard('#5d477f', { side: THREE.DoubleSide, roughness: 0.86 }))
+    cape.rotation.x = -0.08
+    for (const x of [-0.28, 0, 0.28]) tube(group, [[x * 0.7, 0.27, 0.05], [x, -0.25, 0.07], [x * 1.45, -0.67, 0.06]], 0.012, standard('#7d64a0'), 'cape-fold')
+    cylinder(group, 'cape-collar', [0, 0.36, 0.08], 0.34, 0.34, 0.09, standard('#493664'), 30)
+  } else if (item.id === 'back-halo') {
+    group.position.set(0, 4.5, -0.28)
+    const halo = standard('#f3c85d', { emissive: '#d79b2f', emissiveIntensity: 0.55, metalness: 0.25, roughness: 0.28 })
+    const ringMesh = ring(group, 'halo-ring', [0, 0, 0], 0.43, 0.045, halo)
+    ringMesh.scale.y = 0.32
+    const inner = ring(group, 'halo-inner-light', [0, 0, 0.01], 0.43, 0.012, standard('#fff0a6', { emissive: '#ffd875', emissiveIntensity: 0.8 }))
+    inner.scale.y = 0.32
+    for (let index = 0; index < 8; index += 1) {
+      const angle = index * Math.PI / 4
+      sphere(group, `halo-spark-${index}`, [Math.cos(angle) * 0.53, Math.sin(angle) * 0.18, 0], [0.025, 0.025, 0.025], halo)
+    }
+  } else if (item.id === 'back-expedition') {
+    group.position.z = -0.64
+    box(group, 'expedition-body', [0, 0, 0], [0.78, 0.82, 0.32], standard('#8a6040'))
+    box(group, 'expedition-top', [0, 0.31, 0.18], [0.8, 0.22, 0.09], standard('#4f8176'))
+    box(group, 'expedition-pocket', [0, -0.15, 0.21], [0.36, 0.34, 0.11], standard('#6d4932'))
+    box(group, 'expedition-flap', [0, 0.03, 0.27], [0.39, 0.13, 0.05], leather)
+    box(group, 'expedition-clasp', [0, 0.04, 0.31], [0.09, 0.16, 0.035], standard('#d9b45e', { metalness: 0.35 }))
+    for (const side of [-1, 1]) {
+      box(group, `expedition-side-pocket-${side}`, [side * 0.32, -0.09, 0.19], [0.16, 0.45, 0.1], standard('#426d63'))
+      tube(group, [[side * 0.19, 0.4, 0.08], [side * 0.18, 0.59, 0.06], [0, 0.63, 0.05]], 0.032, leather, `expedition-handle-${side}`)
+    }
+  } else if (item.id === 'history-scrollpack') {
     box(group, 'scroll-pack-body', [0, 0, 0], [0.72, 0.78, 0.25], cloth)
     box(group, 'scroll-pack-flap', [0, 0.28, 0.15], [0.75, 0.25, 0.08], dark)
     for (const side of [-1, 1]) {
@@ -208,7 +308,8 @@ function buildBack(item, color, deep) {
     }
   }
   for (const side of [-1, 1]) {
-    tube(group, [[side * 0.27, 0.36, 0.16], [side * 0.43, -0.02, 0.35], [side * 0.34, -0.37, 0.30]], 0.027, leather, `shoulder-strap-${side}`)
+    // 肩带只覆盖肩背到腋下，不能沿帽兜延伸到头顶。
+    tube(group, [[side * 0.25, 0.34, 0.10], [side * 0.34, 0.04, 0.22], [side * 0.31, -0.28, 0.18]], 0.024, leather, `shoulder-strap-${side}`)
   }
   return group
 }
@@ -288,9 +389,9 @@ function buildBadge(item, color) {
   return group
 }
 
-export function buildWearable(item, context) {
-  const color = item.color || context.themeColor
-  const deep = context.themeDeep
+export function buildWearable(item, context = {}) {
+  const color = item.color || context.themeColor || (item.slot === 'top' ? outfitColor(item.id) : '#cba45d')
+  const deep = context.themeDeep || color
   let object
   switch (item.slot) {
     case 'headwear': object = buildHeadwear(item, color, deep); break

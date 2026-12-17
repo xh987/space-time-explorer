@@ -146,7 +146,32 @@ export const THEMES = themeSeeds.map(({ seeds, ...theme }) => ({
 }))
 
 export const ALL_ITEMS = THEMES.flatMap((theme) => theme.items)
-export const ITEM_MAP = new Map(ALL_ITEMS.map((item) => [item.id, item]))
+
+// 正式衣橱复用同一商品 ID 的 3D 外观。价格/成就仍以 utils/partnerItems.js 为唯一来源，
+// 这里只补充渲染所需的槽位和取景级别，不另设收费或解锁配置。
+const LEGACY_3D_VISIBILITY = {
+  'crown-cards': 'head',
+  'crown-atlas': 'head',
+  'headwear-fivecrown': 'head',
+  'glass-star': 'head',
+  'top-robe': 'bust',
+  'top-jacket': 'bust',
+  'back-cape': 'head',
+  'back-halo': 'head',
+  'back-expedition': 'head'
+}
+
+export const LEGACY_3D_ITEMS = Object.entries(LEGACY_3D_VISIBILITY).map(([id, visibility]) => ({
+  id,
+  theme: 'legacy',
+  slot: id.startsWith('crown-') || id === 'headwear-fivecrown' ? 'headwear' : id.startsWith('glass-') ? 'glasses' : id.startsWith('top-') ? 'top' : 'back',
+  name: id,
+  price: undefined,
+  visibility,
+  color: undefined
+}))
+
+export const ITEM_MAP = new Map([...ALL_ITEMS, ...LEGACY_3D_ITEMS].map((item) => [item.id, item]))
 
 export function themeById(id) {
   return THEMES.find((theme) => theme.id === id) || THEMES[0]
@@ -177,7 +202,7 @@ export function toggleItem(look, item) {
 
 export function resolveLook(look, extraItems = ALL_ITEMS) {
   const next = { ...look }
-  const known = new Set([...ALL_ITEMS, ...extraItems].map((item) => item.id))
+  const known = new Set([...ITEM_MAP.values(), ...extraItems].map((item) => item.id))
   for (const slot of SLOT_ORDER) {
     const id = next[slot]
     if (id && !known.has(id)) delete next[slot]

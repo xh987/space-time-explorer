@@ -514,7 +514,7 @@ const tryOnMiniHint = computed(() => {
   return small.length ? `${small.join('、')} 答题页不显示` : ''
 })
 const chipState = (slot, item) => {
-  if (isTrying(slot, item.id)) return `试穿中 · ${item.price} 金币`
+  if (isTrying(slot, item.id)) return item.achievement ? '试穿中 · 成就解锁' : `试穿中 · ${item.price} 金币`
   if (isWorn(slot, item.id)) return isHiddenByTryOn(item.id) ? '试穿中隐藏' : '使用中'
   if (layerOwned(item.id)) return '已拥有'
   return item.achievement ? '成就解锁' : item.price + ' 金币'
@@ -583,11 +583,12 @@ const pickLayer = (slot, item) => {
   }
   if (isWorn(slot, item.id)) return
   if (!layerOwned(item.id)) {
-    if (item.achievement) {
-      uni.showToast({ title: `成就解锁 · ${item.condition}`, icon: 'none' })
-      return
-    }
+    // 金币与成就商品都可先预览；试穿只存在本页内存，不写拥有权。
+    // 成就商品仍不能购买，正式穿戴必须等 layerOwnedBy 校验通过。
     addTryOn(slot, item)
+    if (item.achievement) {
+      uni.showToast({ title: `试穿预览 · 达成成就后解锁：${item.condition}`, icon: 'none' })
+    }
     return
   }
   const res = userStore.wearPartnerLayer(slot, item.id, layerOwned(item.id))

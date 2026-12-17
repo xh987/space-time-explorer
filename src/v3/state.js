@@ -9,9 +9,9 @@ export const DEFAULT_XINGYA_OPTIONS = {
 }
 
 export const VIEW_FRAMING = {
-  full: { targetY: 2.12, height: 4.85 },
-  bust: { targetY: 2.98, height: 3.35 },
-  head: { targetY: 3.34, height: 2.36 }
+  full: { targetY: 2.18, height: 5.15 },
+  bust: { targetY: 3.02, height: 3.45 },
+  head: { targetY: 3.43, height: 2.55 }
 }
 
 export function resolveViewHeight(view, aspect) {
