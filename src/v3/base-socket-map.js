@@ -1,7 +1,7 @@
 // 由 design/xingya-base-v2/build-socket-map.cjs 生成，请勿手改。
 export default {
-  "schema": "xingya.base-socket-map/v2-draft",
-  "status": "blocked-by-source-mesh; no nodes or bones were written to xingya-base.glb",
+  "schema": "xingya.base-socket-map/v2",
+  "status": "procedural-rebuild; xingya-base-v2.glb contains 24 bones and 47 socket nodes; original v1 GLB unchanged",
   "coordinateSystem": {
     "units": "model-unit; not asserted as meter",
     "root": "feet center y=0",
@@ -11,15 +11,18 @@ export default {
     "handedness": "right-handed three.js",
     "rotation": "Euler XYZ radians; all bind rotations identity",
     "scale": "socket nodes must remain [1,1,1]; item scale belongs to item root",
-    "worldPosition": "reference in normalized-avatar root at height 4.15; not parent-local",
-    "localPosition": "translation relative to virtual parent in bind pose",
+    "worldPosition": "reference in normalized-avatar root; v1 normalized height 4.15 and v2 measured height 4.1586; not parent-local",
+    "localPosition": "translation relative to parent in bind pose",
     "nominalLandmarks": {
       "pupilY": 3.1,
-      "shoulderY": 2.7,
-      "hoodTopNominalY": 4.09,
-      "glbMeshTopAfterCurrentNormalizationY": 4.15
+      "eyeCenterY": 3.115,
+      "shoulderSocketY": 2.68,
+      "shoulderMeshApproxY": 2.62,
+      "v1MeshTopY": 4.15,
+      "v2HoodTopY": 4.1359,
+      "v2SproutTopY": 4.1586
     },
-    "discrepancy": "handoff hood top 4.09 and current GLB mesh max 4.15 differ by 0.06; source owner must confirm measurement landmark/version."
+    "discrepancy": "历史交接口径帽兜顶4.09与v1总高4.15相差0.06；v2为视觉近似重建，以上坐标是固定设计契约和实测几何，不再声称已由原始骨骼或源模型确认。"
   },
   "parentRules": {
     "head/face/hat/hair/sprout/ears/glasses/mouth": "head; facial surface anchors may be direct head-mesh measurements but runtime representation is an empty node",
@@ -32,26 +35,29 @@ export default {
   "mutexRules": {
     "eyewear": "glasses and full-face masks must resolve one visible face-wear layer; mask hidesGlasses declaration alone is insufficient",
     "back-accessory": "backpack and cape share back space; default one unless explicit layering approval",
-    "headwear": "hat and hood/hair visibility must be resolved per item; sprout is independent and never hidden implicitly by hat socket",
+    "headwear": "hat/hood/hair visibility is item policy; cap/graduate pilots explicitly hide hood and sprout, while manual part toggles remain available",
     "handheld": "one item per hand; ring and handheld may coexist only after grip/finger validation",
     "expression": "mouth, beard and full-face mask share expression/jaw policy; not a transform-only mutex"
   },
-  "sourceRequirements": [
-    "Original .blend preferred, or FBX/glTF with separately named Head/Hair/Hood/Body/UpperClothes/LowerClothes/HandL/R/FootL/R objects and exact bind transforms.",
-    "For animation: skin weights and at least head/neck, upper/lower arm, hand, thigh/shin/foot bones; for ring and grip, individual finger bones or explicit hand-root fallback approval.",
-    "For ears: separate external ear geometry or an explicitly approved hood/ear attachment surface; current estimated ear points are not anatomy.",
-    "Keep original UVs and 2048 diffuse/ORM/normal textures unless new UVs/material slots are delivered; any cut must be on a real hidden seam with cap/inner surface, not a guessed triangle boundary.",
-    "Confirm whether hood top is 4.09 or 4.15 and confirm eye/mouth landmarks; current values are design-contract/reference values."
+  "futureSourceRefinement": [
+    "若后续取得原始 .blend/FBX/命名 glTF，应核对真实骨骼 rest matrix、关节旋转和权重；不得用源文件覆盖已固定的商品 ID，除非同时提供迁移层。",
+    "当前 v2 是刚性蒙皮、无动画；行走、抬臂、坐下和手指握持仍需动画与权重验收。戒指仅为 hand-root 近似。",
+    "当前耳廓为程序化几何；正式商品若需耳垂/耳骨精确佩戴，应按最终美术模型复核 earringL/R。",
+    "当前使用新建顶点色与无 UV 材质；旧 2048 手绘贴图、UV 染色和表情 morph 未迁移。若要求 v1 外观完全一致，需另做 UV/图集适配。",
+    "帽饰试点通过隐藏 hood/sprout 避免穿插；正式帽子若保留帽兜或嫩芽，需要按每件商品做开孔、碰撞和显隐声明。"
   ],
   "counts": {
     "sockets": 47,
     "required": 43,
-    "actualBonesIncluded": 0,
-    "actualNodesWrittenToGlb": 0
+    "actualBonesIncluded": 24,
+    "actualNodesWrittenToGlb": 47
   },
   "sockets": {
     "root": {
       "parent": null,
+      "lineage": [
+        "root"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -87,6 +93,10 @@ export default {
     },
     "feet": {
       "parent": "root",
+      "lineage": [
+        "root",
+        "feet"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -122,6 +132,10 @@ export default {
     },
     "hip": {
       "parent": "root",
+      "lineage": [
+        "root",
+        "hip"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -157,6 +171,11 @@ export default {
     },
     "waist": {
       "parent": "hip",
+      "lineage": [
+        "root",
+        "hip",
+        "waist"
+      ],
       "kind": "surface",
       "localPosition": [
         0,
@@ -192,6 +211,11 @@ export default {
     },
     "spine": {
       "parent": "hip",
+      "lineage": [
+        "root",
+        "hip",
+        "spine"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -227,6 +251,12 @@ export default {
     },
     "chest": {
       "parent": "spine",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -262,6 +292,13 @@ export default {
     },
     "neck": {
       "parent": "chest",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -297,6 +334,14 @@ export default {
     },
     "head": {
       "parent": "neck",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -332,6 +377,15 @@ export default {
     },
     "hood": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "hood"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -361,12 +415,21 @@ export default {
         -0.02
       ],
       "mutexGroup": null,
-      "confidence": "blocked-source",
-      "source": "separate-hood-mesh",
-      "note": "只有帽兜成为独立网格并可独立显隐后才可使用。"
+      "confidence": "rebuilt-separated",
+      "source": "independent-hood-mesh",
+      "note": "v2 帽兜是独立节点；戴帽时由装备策略隐藏，不影响头发和脸。"
     },
     "hat": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "hat"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -402,6 +465,15 @@ export default {
     },
     "hair": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "hair"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -431,12 +503,21 @@ export default {
         0.06
       ],
       "mutexGroup": null,
-      "confidence": "blocked-source",
-      "source": "separate-hair-mesh",
+      "confidence": "rebuilt-separated",
+      "source": "independent-hair-mesh",
       "note": "发型挂载/显隐点，不是发丝骨骼。"
     },
     "sprout": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "sprout"
+      ],
       "kind": "empty",
       "localPosition": [
         0.02,
@@ -472,16 +553,25 @@ export default {
     },
     "face": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "face"
+      ],
       "kind": "surface",
       "localPosition": [
         0,
         0.28,
-        0.8
+        0.64
       ],
       "worldPosition": [
         0,
         3.1,
-        0.82
+        0.66
       ],
       "rotation": [
         0,
@@ -498,25 +588,34 @@ export default {
       "v1FallbackPosition": [
         0,
         3.1,
-        0.82
+        0.66
       ],
       "mutexGroup": null,
-      "confidence": "nominal-pupil",
-      "source": "head-face-surface",
-      "note": "面部配件基准；瞳孔 3.10 是既定口径，不是本次从贴图重新测得。"
+      "confidence": "rebuilt-face-surface",
+      "source": "procedural-face-front",
+      "note": "面部表面参考；商品镜片/面具可沿 +Z 另加厚度偏移。瞳孔沿用 3.10 口径。"
     },
     "eyeL": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "eyeL"
+      ],
       "kind": "surface",
       "localPosition": [
-        0.285,
-        0.28,
-        0.82
+        0.275,
+        0.295,
+        0.655
       ],
       "worldPosition": [
-        0.285,
-        3.1,
-        0.84
+        0.275,
+        3.115,
+        0.675
       ],
       "rotation": [
         0,
@@ -531,27 +630,36 @@ export default {
       "orientation": "bind-identity; +Z forward; +Y up; +X character-left",
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
-        0.285,
-        3.1,
-        0.84
+        0.275,
+        3.115,
+        0.675
       ],
       "mutexGroup": null,
-      "confidence": "nominal-pupil",
-      "source": "eye-surface-or-head-uv",
+      "confidence": "rebuilt-eye-surface",
+      "source": "independent-eye-geometry",
       "note": ""
     },
     "eyeR": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "eyeR"
+      ],
       "kind": "surface",
       "localPosition": [
-        -0.285,
-        0.28,
-        0.82
+        -0.275,
+        0.295,
+        0.655
       ],
       "worldPosition": [
-        -0.285,
-        3.1,
-        0.84
+        -0.275,
+        3.115,
+        0.675
       ],
       "rotation": [
         0,
@@ -566,27 +674,36 @@ export default {
       "orientation": "bind-identity; +Z forward; +Y up; +X character-left",
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
-        -0.285,
-        3.1,
-        0.84
+        -0.275,
+        3.115,
+        0.675
       ],
       "mutexGroup": null,
-      "confidence": "nominal-pupil",
-      "source": "eye-surface-or-head-uv",
+      "confidence": "rebuilt-eye-surface",
+      "source": "independent-eye-geometry",
       "note": ""
     },
     "mouth": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "mouth"
+      ],
       "kind": "surface",
       "localPosition": [
         0,
         -0.14,
-        0.82
+        0.54
       ],
       "worldPosition": [
         0,
         2.68,
-        0.84
+        0.56
       ],
       "rotation": [
         0,
@@ -603,25 +720,34 @@ export default {
       "v1FallbackPosition": [
         0,
         2.68,
-        0.84
+        0.56
       ],
       "mutexGroup": null,
-      "confidence": "estimated",
-      "source": "mouth-node-or-expression-contract",
-      "note": "现程序嘴约在 2.68；表情切换与下颌联动需另接。"
+      "confidence": "rebuilt-mouth-node",
+      "source": "independent-mouth-geometry",
+      "note": "嘴部独立网格前表面；尚无表情 blendshape 或下颌骨骼。"
     },
     "earL": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL"
+      ],
       "kind": "surface",
       "localPosition": [
-        0.64,
-        0.3,
-        0.41
+        0.6,
+        0.35,
+        0.49
       ],
       "worldPosition": [
-        0.64,
-        3.12,
-        0.43
+        0.6,
+        3.17,
+        0.51
       ],
       "rotation": [
         0,
@@ -636,27 +762,36 @@ export default {
       "orientation": "bind-identity; +Z forward; +Y up; +X character-left",
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
-        0.64,
-        3.12,
-        0.43
+        0.6,
+        3.17,
+        0.51
       ],
       "mutexGroup": null,
-      "confidence": "blocked-source",
-      "source": "external-ear-or-explicit-hood-anchor",
-      "note": "当前 GLB 没有可辨认独立耳廓；数值是帽兜前外侧候选，不可当成真实耳骨。"
+      "confidence": "rebuilt-procedural-ear",
+      "source": "independent-outer-ear-mesh",
+      "note": "v2 已有独立耳廓；耳饰点在其前外侧，仍不是头骨解剖耳骨。"
     },
     "earR": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earR"
+      ],
       "kind": "surface",
       "localPosition": [
-        -0.64,
-        0.3,
-        0.41
+        -0.6,
+        0.35,
+        0.49
       ],
       "worldPosition": [
-        -0.64,
-        3.12,
-        0.43
+        -0.6,
+        3.17,
+        0.51
       ],
       "rotation": [
         0,
@@ -671,17 +806,26 @@ export default {
       "orientation": "bind-identity; +Z forward; +Y up; +X character-left",
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
-        -0.64,
-        3.12,
-        0.43
+        -0.6,
+        3.17,
+        0.51
       ],
       "mutexGroup": null,
-      "confidence": "blocked-source",
-      "source": "external-ear-or-explicit-hood-anchor",
-      "note": "当前 GLB 没有可辨认独立耳廓；数值是帽兜前外侧候选，不可当成真实耳骨。"
+      "confidence": "rebuilt-procedural-ear",
+      "source": "independent-outer-ear-mesh",
+      "note": "v2 已有独立耳廓；耳饰点在其前外侧，仍不是头骨解剖耳骨。"
     },
     "glasses": {
       "parent": "head",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "glasses"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -717,16 +861,26 @@ export default {
     },
     "earringL": {
       "parent": "earL",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earringL"
+      ],
       "kind": "empty",
       "localPosition": [
-        0.03,
+        0.06,
         -0.04,
-        0.03
+        0.07
       ],
       "worldPosition": [
-        0.67,
-        3.08,
-        0.46
+        0.66,
+        3.13,
+        0.58
       ],
       "rotation": [
         0,
@@ -741,27 +895,37 @@ export default {
       "orientation": "bind-identity; +Z forward; +Y up; +X character-left",
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
-        0.67,
-        3.08,
-        0.46
+        0.66,
+        3.13,
+        0.58
       ],
       "mutexGroup": "earring-L",
-      "confidence": "blocked-source",
+      "confidence": "rebuilt-procedural-ear",
       "source": null,
-      "note": "父节点是 earL/earR；局部偏移只用于吊坠，不复制耳点。"
+      "note": "pair 的 x 必须是正数，由助手按 L/R 乘符号；父节点是 earL/earR。旧耳饰根平移归零，保留旋转/尺度。"
     },
     "earringR": {
       "parent": "earR",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earR",
+        "earringR"
+      ],
       "kind": "empty",
       "localPosition": [
-        1.31,
+        -0.06,
         -0.04,
-        0.03
+        0.07
       ],
       "worldPosition": [
-        0.67,
-        3.08,
-        0.46
+        -0.66,
+        3.13,
+        0.58
       ],
       "rotation": [
         0,
@@ -776,17 +940,24 @@ export default {
       "orientation": "bind-identity; +Z forward; +Y up; +X character-left",
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
-        0.67,
-        3.08,
-        0.46
+        -0.66,
+        3.13,
+        0.58
       ],
       "mutexGroup": "earring-R",
-      "confidence": "blocked-source",
+      "confidence": "rebuilt-procedural-ear",
       "source": null,
-      "note": "父节点是 earL/earR；局部偏移只用于吊坠，不复制耳点。"
+      "note": "pair 的 x 必须是正数，由助手按 L/R 乘符号；父节点是 earL/earR。旧耳饰根平移归零，保留旋转/尺度。"
     },
     "necklace": {
       "parent": "chest",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "necklace"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -822,6 +993,13 @@ export default {
     },
     "shoulderL": {
       "parent": "chest",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderL"
+      ],
       "kind": "bone",
       "localPosition": [
         0.55,
@@ -857,6 +1035,13 @@ export default {
     },
     "shoulderR": {
       "parent": "chest",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderR"
+      ],
       "kind": "bone",
       "localPosition": [
         -0.55,
@@ -892,6 +1077,14 @@ export default {
     },
     "upperArmL": {
       "parent": "shoulderL",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderL",
+        "upperArmL"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -927,6 +1120,14 @@ export default {
     },
     "upperArmR": {
       "parent": "shoulderR",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderR",
+        "upperArmR"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -962,6 +1163,15 @@ export default {
     },
     "elbowL": {
       "parent": "upperArmL",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderL",
+        "upperArmL",
+        "elbowL"
+      ],
       "kind": "bone",
       "localPosition": [
         0.18,
@@ -997,6 +1207,15 @@ export default {
     },
     "elbowR": {
       "parent": "upperArmR",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderR",
+        "upperArmR",
+        "elbowR"
+      ],
       "kind": "bone",
       "localPosition": [
         -0.18,
@@ -1032,6 +1251,16 @@ export default {
     },
     "wristL": {
       "parent": "elbowL",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderL",
+        "upperArmL",
+        "elbowL",
+        "wristL"
+      ],
       "kind": "bone",
       "localPosition": [
         -0.1,
@@ -1067,6 +1296,16 @@ export default {
     },
     "wristR": {
       "parent": "elbowR",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderR",
+        "upperArmR",
+        "elbowR",
+        "wristR"
+      ],
       "kind": "bone",
       "localPosition": [
         0.1,
@@ -1102,6 +1341,17 @@ export default {
     },
     "handL": {
       "parent": "wristL",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderL",
+        "upperArmL",
+        "elbowL",
+        "wristL",
+        "handL"
+      ],
       "kind": "bone",
       "localPosition": [
         -0.03,
@@ -1137,6 +1387,17 @@ export default {
     },
     "handR": {
       "parent": "wristR",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderR",
+        "upperArmR",
+        "elbowR",
+        "wristR",
+        "handR"
+      ],
       "kind": "bone",
       "localPosition": [
         0.03,
@@ -1172,16 +1433,28 @@ export default {
     },
     "ringL": {
       "parent": "handL",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderL",
+        "upperArmL",
+        "elbowL",
+        "wristL",
+        "handL",
+        "ringL"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
-        -0.01,
-        0.15
+        -0.07,
+        -0.03
       ],
       "worldPosition": [
         0.6,
-        1.39,
-        0.61
+        1.33,
+        0.43
       ],
       "rotation": [
         0,
@@ -1197,26 +1470,38 @@ export default {
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
         0.6,
-        1.39,
-        0.61
+        1.33,
+        0.43
       ],
       "mutexGroup": "ring-L",
-      "confidence": "blocked-source",
-      "source": "finger-bone-or-accepted-hand-root",
-      "note": "没有手指节点时只能作为手掌正面近似，不得声称戒指已正确戴在手指上。"
+      "confidence": "hand-root-approved-by-scope",
+      "source": "palm-root-no-finger-bones",
+      "note": "无手指骨；戒指是环绕下手掌的 hand-root 近似，不声称逐指节佩戴。"
     },
     "ringR": {
       "parent": "handR",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderR",
+        "upperArmR",
+        "elbowR",
+        "wristR",
+        "handR",
+        "ringR"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
-        -0.01,
-        0.15
+        -0.07,
+        -0.03
       ],
       "worldPosition": [
         -0.6,
-        1.39,
-        0.61
+        1.33,
+        0.43
       ],
       "rotation": [
         0,
@@ -1232,16 +1517,28 @@ export default {
       "v1FallbackParent": "normalized-avatar-root",
       "v1FallbackPosition": [
         -0.6,
-        1.39,
-        0.61
+        1.33,
+        0.43
       ],
       "mutexGroup": "ring-R",
-      "confidence": "blocked-source",
-      "source": "finger-bone-or-accepted-hand-root",
-      "note": "没有手指节点时只能作为手掌正面近似，不得声称戒指已正确戴在手指上。"
+      "confidence": "hand-root-approved-by-scope",
+      "source": "palm-root-no-finger-bones",
+      "note": "无手指骨；戒指是环绕下手掌的 hand-root 近似，不声称逐指节佩戴。"
     },
     "handheldL": {
       "parent": "handL",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderL",
+        "upperArmL",
+        "elbowL",
+        "wristL",
+        "handL",
+        "handheldL"
+      ],
       "kind": "empty",
       "localPosition": [
         0.02,
@@ -1277,6 +1574,18 @@ export default {
     },
     "handheldR": {
       "parent": "handR",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "shoulderR",
+        "upperArmR",
+        "elbowR",
+        "wristR",
+        "handR",
+        "handheldR"
+      ],
       "kind": "empty",
       "localPosition": [
         -0.02,
@@ -1312,6 +1621,11 @@ export default {
     },
     "thighL": {
       "parent": "hip",
+      "lineage": [
+        "root",
+        "hip",
+        "thighL"
+      ],
       "kind": "bone",
       "localPosition": [
         0.285,
@@ -1347,6 +1661,11 @@ export default {
     },
     "thighR": {
       "parent": "hip",
+      "lineage": [
+        "root",
+        "hip",
+        "thighR"
+      ],
       "kind": "bone",
       "localPosition": [
         -0.285,
@@ -1382,6 +1701,12 @@ export default {
     },
     "kneeL": {
       "parent": "thighL",
+      "lineage": [
+        "root",
+        "hip",
+        "thighL",
+        "kneeL"
+      ],
       "kind": "bone",
       "localPosition": [
         0.015,
@@ -1417,6 +1742,12 @@ export default {
     },
     "kneeR": {
       "parent": "thighR",
+      "lineage": [
+        "root",
+        "hip",
+        "thighR",
+        "kneeR"
+      ],
       "kind": "bone",
       "localPosition": [
         -0.015,
@@ -1452,6 +1783,13 @@ export default {
     },
     "ankleL": {
       "parent": "kneeL",
+      "lineage": [
+        "root",
+        "hip",
+        "thighL",
+        "kneeL",
+        "ankleL"
+      ],
       "kind": "bone",
       "localPosition": [
         0.02,
@@ -1487,6 +1825,13 @@ export default {
     },
     "ankleR": {
       "parent": "kneeR",
+      "lineage": [
+        "root",
+        "hip",
+        "thighR",
+        "kneeR",
+        "ankleR"
+      ],
       "kind": "bone",
       "localPosition": [
         -0.02,
@@ -1522,6 +1867,14 @@ export default {
     },
     "footL": {
       "parent": "ankleL",
+      "lineage": [
+        "root",
+        "hip",
+        "thighL",
+        "kneeL",
+        "ankleL",
+        "footL"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -1557,6 +1910,14 @@ export default {
     },
     "footR": {
       "parent": "ankleR",
+      "lineage": [
+        "root",
+        "hip",
+        "thighR",
+        "kneeR",
+        "ankleR",
+        "footR"
+      ],
       "kind": "bone",
       "localPosition": [
         0,
@@ -1592,6 +1953,13 @@ export default {
     },
     "back": {
       "parent": "chest",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "back"
+      ],
       "kind": "surface",
       "localPosition": [
         0,
@@ -1627,6 +1995,14 @@ export default {
     },
     "backpack": {
       "parent": "back",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "back",
+        "backpack"
+      ],
       "kind": "empty",
       "localPosition": [
         0,
@@ -1662,6 +2038,14 @@ export default {
     },
     "cape": {
       "parent": "back",
+      "lineage": [
+        "root",
+        "hip",
+        "spine",
+        "chest",
+        "back",
+        "cape"
+      ],
       "kind": "empty",
       "localPosition": [
         0,

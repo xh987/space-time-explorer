@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星芽 Base v2 · 分件与点位验收</title>
+<link rel="stylesheet" href="/design/xingya-base-v2/preview.css"></head>
+<body class="v2">
+<header class="topbar"><a class="brand" href="/design/xingya-base-v2/基础模型v2点位规范.md">XINGYA / BASE V2</a><span class="branch">procedural rebuild · 24 bones · 47 sockets</span><span class="status live">GLB LOADED · V1 FALLBACK KEPT</span></header>
+<main>
+<section class="intro"><p class="kicker">REBUILD 0.2 / VISUAL APPROXIMATION</p><h1>拆开帽兜，留下骨架。</h1><p class="lede">这是以旧 GLB 和截图为参考的程序化重建，不是原模型逐顶点拆分。可独立显隐帽兜、头发、嫩芽、脸、眼和嘴；商品通过固定 socket 重定向。</p><div class="facts" id="facts"><span>loading…</span></div></section>
+<section class="workspace"><div class="stage-wrap"><div id="stage"></div><div class="stage-label"><span id="view-label">FRONT / +Z</span><span>V2 · FEET y=0 · +X LEFT</span></div>
+<div class="view-controls"><button data-view="head">头脸</button><button data-view="bust">肩背</button><button data-view="full" class="active">全身</button><span class="divider"></span><button data-angle="front" class="active">前</button><button data-angle="left">左</button><button data-angle="right">右</button><button data-angle="back">后</button><button id="capture">保存 PNG</button></div></div>
+<aside class="inspector"><p class="label">01 / 独立部件</p><div id="parts" class="groups"></div><p class="label">02 / 试点商品</p><div id="items" class="socket-list"></div><p class="label">03 / 点位与状态</p><div id="detail" class="detail">选择部件或商品。</div></aside></section>
+<section class="block-note"><p class="label">BINDING / 绑定边界</p><div><h2>刚性骨骼用于站姿与后续四肢动作；商品仍需逐件美术验收。</h2><p>无手指骨，戒指使用 hand-root；帽兜、头发、嫩芽和耳廓是独立几何节点，不参与蒙皮。当前没有面部 blendshape，旧表情系统暂未迁移到 v2。</p></div></section>
+</main><script type="module" src="/design/xingya-base-v2/preview-v2.js"></script></body></html>

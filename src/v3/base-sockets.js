@@ -1,8 +1,8 @@
 /**
- * 星芽基础模型 v2 · 固定点位契约（草案）。
+ * 星芽基础模型 v2 · 固定点位契约。
  *
- * 这些数据来自 design/xingya-base-v2/socket-map.json。当前 GLB 没有骨骼，
- * 也没有写入任何 socket 节点；createSocketRig 只用于预览和静态 v1 兼容。
+ * 数据来自 design/xingya-base-v2/socket-map.json。v2 GLB 含 24 骨和 47 个
+ * 同名 socket/bone 节点；createSocketRig 仍只用于旧 v1 的静态预览兼容。
  * 坐标是 normalizeAvatar 后的根空间：脚底 y=0、+Y 向上、+Z 为脸朝向、
  * +X 为角色左侧。父局部坐标只在 bind 姿态、单位旋转/缩放下成立。
  */
@@ -57,8 +57,8 @@ export function applyV1Fallback(object, name) {
 }
 
 /**
- * 创建纯 THREE.Group 空节点。bone 类型在源骨架未到位前也只是“骨骼候选”，
- * userData.actualBone 永远为 false；不得把它描述成可驱动皮肤的骨骼。
+ * 为旧 v1 创建纯 THREE.Group 空节点。这里的 bone 类型只是语义候选，
+ * actualBone=false；v2 的真实 Bone 由 loadBaseV2 从 GLB 收集。
  */
 export function createSocketRig(THREE, options = {}) {
   const root = new THREE.Group()

@@ -4,20 +4,20 @@
   <base href="/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>星芽 Base v2 · 点位契约预览（阻塞）</title>
+  <title>星芽 Base v1 · 47点契约旧预览</title>
   <link rel="stylesheet" href="/design/xingya-base-v2/preview.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="/design/xingya-base-v2/基础模型v2点位规范.md">XINGYA / BASE V2</a>
     <span class="branch">design/xingya-base-v2</span>
-    <span class="status">SOURCE BLOCKED · 未生成 v2 GLB</span>
+    <a class="status" href="/design/xingya-base-v2/preview-v2.html" style="background:#dce8c4;color:#365232">打开已重建的 v2 预览 →</a>
   </header>
   <main>
     <section class="intro">
-      <p class="kicker">SOCKET MAP / 47 POINTS / DRAFT 0.1</p>
-      <h1>先把位置约定下来，<br>再动那一个 Mesh。</h1>
-      <p class="lede">当前显示原始 GLB 与运行时草案空节点。<strong>没有一根实际骨骼，也没有修改模型节点。</strong>耳、手、腿、足与躯干数值待源骨架或分件模型确认。</p>
+      <p class="kicker">V1 REFERENCE / 47 ROOT-SPACE GROUPS</p>
+      <h1>旧模型保留回退，<br>新模型走 v2 预览。</h1>
+      <p class="lede">此页只显示原始 v1 GLB 与运行时 Group，<strong>不代表 v2 骨骼或分件。</strong>已重建的 v2 含 24 骨、47 个同名节点和独立帽兜/头发/嫩芽，请打开右上角新预览。</p>
       <div class="facts"><span>13,188 vertices</span><span>18,824 triangles</span><span>1 material</span><span>0 skins</span></div>
     </section>
     <section class="workspace">
@@ -43,8 +43,8 @@
       </aside>
     </section>
     <section class="block-note">
-      <p class="label">WHY STOP / 为什么没有硬拆</p>
-      <div><h2>位置焊接后是单一连通体；索引块把脸和头发连在一起，UV 又被左右区域复用。</h2><p>这意味着不能用节点、材质、骨骼、UV 岛或简单高度阈值可靠恢复帽兜、头发、脸和身体。继续切分可能产生破面、丢失贴图或在抬臂时撕裂。需要原始 <code>.blend</code>，或带语义对象/骨架与绑定变换的 FBX/glTF。</p></div>
+      <p class="label">V1 KEEP / 为什么保留旧页</p>
+      <div><h2>v1 原文件不变，正式伙伴页仍使用 v1；v2 当前是独立重建与试穿验证入口。</h2><p>旧 GLB 位置焊接后是单一连通体，不能靠 UV 岛或索引块可靠恢复语义部件。v2 因此是视觉近似重建，不是原网格拆分；旧表情、UV 染色和完整商品生命周期尚未迁移。</p></div>
     </section>
   </main>
   <script type="module" src="/design/xingya-base-v2/preview.js"></script>

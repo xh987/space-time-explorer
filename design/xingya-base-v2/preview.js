@@ -105,7 +105,7 @@ function selectSocket(name) {
   const blocked = spec.confidence === 'blocked-source'
   detail.innerHTML = `<span class="badge ${blocked ? 'blocked' : ''}">${spec.kind} / ${spec.confidence}</span>
     <dl><dt>parent</dt><dd>${spec.parent || 'root'}</dd><dt>local</dt><dd>[${spec.localPosition.join(', ')}]</dd><dt>world</dt><dd>[${spec.worldPosition.join(', ')}]</dd><dt>mutex</dt><dd>${spec.mutexGroup || '—'}</dd><dt>source</dt><dd>${spec.source || 'runtime empty'}</dd></dl>
-    ${spec.note || '固定命名；坐标待源模型复核。'}<br><strong>actualBone=false</strong>`
+    ${spec.note || '固定命名；v1 静态参考坐标。'}<br><strong>v1 preview: actualBone=false；v2 GLB 骨骼见 preview-v2</strong>`
 }
 document.getElementById('groups').innerHTML = Object.entries(GROUPS).map(([key, [label]]) => `<button type="button" data-group="${key}" class="${key === 'all' ? 'active' : ''}">${label}</button>`).join('')
 document.querySelectorAll('#groups button').forEach(button => button.addEventListener('click', () => setGroup(button.dataset.group)))
