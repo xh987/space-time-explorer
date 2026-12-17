@@ -31,9 +31,9 @@ test('未建模的同槽商品显式标记为主题回退，已回架旧件保�
   assert.equal(result.look.headwear, 'geography-hat')
   assert.equal(result.look.glasses, 'glass-round')
   assert.equal(result.look.top, 'geography-jacket')
-  assert.equal(result.look.back, 'back-pack')
-  // 未传 tool/badge 时，主舞台用当前学科套装做空装扮橱窗预览（不代表拥有）
-  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'exact', 'theme-fallback', 'exact', 'empty-theme-preset', 'empty-theme-preset'])
+  assert.equal(result.look.back, 'geography-backpack')
+  // 背包仍是设计候选，正式穿戴回退学科包；两副眼镜已批准精确渲染。
+  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'exact', 'theme-fallback', 'theme-fallback', 'empty-theme-preset', 'empty-theme-preset'])
   assert.equal(result.resolutions[0].formalId, 'hat-beret')
 })
 

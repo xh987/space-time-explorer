@@ -160,6 +160,9 @@ import { HAT_DESIGNS } from './legacy-hat-design.js'
 
 const EXTENDED_DESIGNS = { ...LEGACY_DESIGNS, ...BODY_DESIGNS, ...FACE_DESIGNS, ...HAT_DESIGNS }
 
+// 仅本任务有完整参数表与本地 WebP 的 38 件；不包含已有 P1/学科模型。
+export const LEGACY_DESIGN_IDS = Object.freeze(Object.keys(EXTENDED_DESIGNS))
+
 // 正式衣橱复用同一商品 ID 的 3D 外观。价格/成就仍以 utils/partnerItems.js 为唯一来源，
 // 这里只补充渲染所需的槽位和取景级别，不另设收费或解锁配置。
 export const LEGACY_3D_VISIBILITY = {

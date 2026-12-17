@@ -101,7 +101,9 @@ test('两款贝雷帽颜色与格纹识别不同，出芽口是真实开孔', ()
       const y = position.getY(index)
       const z = position.getZ(index)
       assert.ok(x * x + z * z > 0.01, `${id} 帽顶不能被顶点封死`)
-      if (Math.abs(y - holeY) < 1e-4 && Math.abs(Math.hypot(x, z) - fit.sproutHoleRadius) < 1e-4) {
+      const ellipseRadius = Math.hypot(x / fit.radiusX, z / fit.radiusZ) * fit.radiusX
+      if (Math.abs(y - holeY) < 1e-4 &&
+          Math.abs(ellipseRadius - fit.sproutHoleRadius) < 1e-3) {
         boundaryVertices += 1
       }
     }
@@ -209,7 +211,8 @@ test('骑士盔保留灰蓝盔壳、额带、金饰与红缨，不封眼且不�
   const holeY = Math.cos(thetaStart) * fit.radiusY
   let edge = 0
   for (let index = 0; index < position.count; index += 1) {
-    if (Math.abs(position.getY(index) - holeY) < 1e-4) edge += 1
+    const localY = position.getY(index) * dome.scale.y
+    if (Math.abs(localY - holeY) < 1e-4) edge += 1
   }
   assert.ok(edge >= 24, '骑士盔必须有真实出芽孔')
 })

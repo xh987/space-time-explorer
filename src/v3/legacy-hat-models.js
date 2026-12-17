@@ -318,12 +318,11 @@ function buildPhones(fit, rootPosition) {
 function hoodRimPoint(fit, angle) {
   const s = Math.sin(angle)
   const c = Math.cos(angle)
-  const lower = Math.max(0, -s)
-  return [
-    c * fit.ringRadiusX,
-    fit.ringCenterY + s * fit.ringRadiusY,
-    0.34 + 0.44 * lower * lower
-  ]
+  const vertical = s >= 0 ? fit.ringTopY : fit.ringBottomY
+  const z = s >= 0
+    ? THREE.MathUtils.lerp(fit.ringSideZ, fit.ringTopZ, s ** 0.65)
+    : THREE.MathUtils.lerp(fit.ringSideZ, fit.ringBottomZ, (-s) ** 0.65)
+  return [c * fit.ringRadiusX, vertical * Math.abs(s) ** 0.72, z]
 }
 
 function hoodBackShellGeometry(fit) {

@@ -59,7 +59,7 @@ export const FACE_DESIGNS = {
     tilt: 0.04,
     radius: 0.032,
     studRadius: 0.03,
-    surfaceLift: 0.012,
+    surfaceLift: 0.009,
     dimensions: { width: 0.08, height: 0.08, depth: 0.05, anchorX: 0.6, anchorWorldY: 3.17, anchorZ: 0.51 },
     caveat: NO_EAR_CAVEAT
   }),
@@ -110,7 +110,7 @@ export const FACE_DESIGNS = {
     pendantWidth: 0.07,
     pendantHeight: 0.055,
     pearlRadius: 0.024,
-    surfaceLift: 0.022,
+    surfaceLift: 0.018,
     dimensions: { width: 0.1, height: 0.23, depth: 0.06, anchorX: 0.6, anchorWorldY: 3.205, anchorZ: 0.51 },
     caveat: `${NO_EAR_CAVEAT} 耳线、三角坠与珍珠均为静态连接，不做链条物理摆动。`
   }),

@@ -33,8 +33,6 @@
       "frame": 0.018,
       "depth": 0.022,
       "bridgeY": 0.035,
-      "zBase": 0.895,
-      "zDrop": 0.12,
       "templeX": 0.63,
       "templeZ": 0.47,
       "dimensions": {
@@ -75,7 +73,8 @@
       "yaw": 0.28,
       "tilt": 0.04,
       "radius": 0.032,
-      "surfaceLift": 0.012,
+      "studRadius": 0.03,
+      "surfaceLift": 0.009,
       "dimensions": {
         "width": 0.08,
         "height": 0.08,
@@ -204,7 +203,7 @@
       "pendantWidth": 0.07,
       "pendantHeight": 0.055,
       "pearlRadius": 0.024,
-      "surfaceLift": 0.022,
+      "surfaceLift": 0.018,
       "dimensions": {
         "width": 0.1,
         "height": 0.23,
@@ -513,7 +512,7 @@
     "beard-long": {
       "anchor": "face",
       "slot": "beard",
-      "visibility": "bust",
+      "visibility": "head",
       "position": [
         0,
         3.1,
@@ -641,7 +640,7 @@
           0.206
         ]
       },
-      "caveat": "基础模型没有下颌骨骼；曲面只贴合当前静态头模，不跟随嘴型或下颌运动。 长须比络腮胡更长、下摆更窄；下端可能接近衣领/上身，需 bust/full 两档检查穿插。"
+      "caveat": "基础模型没有下颌骨骼；曲面只贴合当前静态头模，不跟随嘴型或下颌运动。 长须比络腮胡更长、下摆更窄；head 特写可能裁掉 y≈2.0 的最长下摆，且下端接近衣领/上身，需 head/bust/full 三档检查构图与穿插。"
     },
     "mask-eye": {
       "anchor": "face",
@@ -931,9 +930,9 @@
       "color": "#293653",
       "edgeColor": "#1b2439",
       "accent": "#8da0bd",
-      "centerY": -0.055,
+      "centerY": -0.12,
       "radiusX": 0.515,
-      "radiusY": 0.475,
+      "radiusY": 0.58,
       "eyeX": 0.265,
       "eyeY": 0,
       "eyeRX": 0.102,
@@ -946,7 +945,7 @@
       "surfaceOffset": 0.05,
       "dimensions": {
         "width": 1.03,
-        "height": 0.95,
+        "height": 1.18,
         "depth": 0.09,
         "eyeOpening": [
           0.204,
@@ -986,9 +985,9 @@
       "starY": 0.39,
       "starOuter": 0.088,
       "starInner": 0.039,
-      "centerY": -0.055,
+      "centerY": -0.12,
       "radiusX": 0.515,
-      "radiusY": 0.475,
+      "radiusY": 0.58,
       "eyeX": 0.265,
       "eyeY": 0,
       "eyeRX": 0.104,
@@ -998,7 +997,7 @@
       "surfaceOffset": 0.05,
       "dimensions": {
         "width": 1.03,
-        "height": 1.06,
+        "height": 1.2,
         "depth": 0.09,
         "eyeOpening": [
           0.208,

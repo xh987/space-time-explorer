@@ -5,8 +5,7 @@
  */
 import { HAIR_COLORS, BACKGROUNDS, minSizeOf } from './partnerCatalog'
 import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL } from './knowledgeAtlas'
-import { ALL_ITEMS } from '../v3/catalog'
-import { LEGACY_3D_IDS as DESIGNED_LEGACY_IDS } from '../v3/legacy-design'
+import { ALL_ITEMS, LEGACY_DESIGN_IDS } from '../v3/catalog'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
 export const SLOT_NAMES = {
@@ -281,7 +280,9 @@ export function itemsOfSlot(slot) {
     }
     // 小尺寸档不发请求的件，商店/换装页要在购买前说清
     item.minSize = themeVisibility ? THEME_MIN_SIZE[themeVisibility] : minSizeOf(item.id)
-    if (DESIGNED_LEGACY_IDS.includes(item.id)) item.thumbImage = `/static/xingya-thumbs/${item.id}.webp`
+    if (LEGACY_DESIGN_IDS.includes(item.id)) {
+      item.thumbImage = `/static/xingya-thumbs/${item.id}.webp`
+    }
     if (ITEM_CROP[row[0]]) item.thumbCrop = ITEM_CROP[row[0]]
     return item
   })

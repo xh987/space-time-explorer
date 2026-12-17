@@ -1,9 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as THREE from 'three'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { LEGACY_DESIGNS, LEGACY_3D_IDS } from '../src/v3/legacy-design.js'
 import { buildLegacyModel } from '../src/v3/legacy-models.js'
-import { ITEM_MAP, LEGACY_3D_VISIBILITY } from '../src/v3/catalog.js'
+import { ITEM_MAP, LEGACY_3D_VISIBILITY, LEGACY_DESIGN_IDS } from '../src/v3/catalog.js'
 
 const expected = ['glass-round', 'glass-square', 'back-pack', 'hat-cap', 'hat-graduate']
 
@@ -61,6 +63,32 @@ test('两顶帽子都有真实出芽口，方板完整且流苏独立', () => {
   const graduate = buildLegacyModel(ITEM_MAP.get('hat-graduate'))
   assert.ok(graduate.getObjectByName('graduate-square-board-with-sprout-slot'))
   assert.ok(graduate.getObjectByName('graduate-tassel'))
+})
+
+test('38 件设计商品都有真实可解码的 176×176 WebP 货架图', () => {
+  assert.equal(LEGACY_DESIGN_IDS.length, 38)
+  for (const id of LEGACY_DESIGN_IDS) {
+    const url = new URL(`../src/static/xingya-thumbs/${id}.webp`, import.meta.url)
+    const buffer = readFileSync(fileURLToPath(url))
+    assert.equal(buffer.toString('ascii', 0, 4), 'RIFF', `${id} 缺 RIFF 头`)
+    assert.equal(buffer.toString('ascii', 8, 12), 'WEBP', `${id} 不是 WebP`)
+    const chunk = buffer.toString('ascii', 12, 16)
+    let width
+    let height
+    if (chunk === 'VP8X') {
+      width = 1 + buffer.readUIntLE(24, 3)
+      height = 1 + buffer.readUIntLE(27, 3)
+    } else if (chunk === 'VP8 ') {
+      width = buffer.readUInt16LE(26) & 0x3fff
+      height = buffer.readUInt16LE(28) & 0x3fff
+    } else if (chunk === 'VP8L') {
+      const bits = buffer.readUInt32LE(21)
+      width = (bits & 0x3fff) + 1
+      height = ((bits >> 14) & 0x3fff) + 1
+    }
+    assert.equal(width, 176, `${id} 宽度`)
+    assert.equal(height, 176, `${id} 高度`)
+  }
 })
 
 test('所有第一批几何顶点有限、世界包围盒有效且不超头顶取景', () => {

@@ -24,20 +24,20 @@ export const EXACT_MODEL_IDS = Object.freeze([
   'back-cape',
   'back-halo',
   'back-expedition',
+  // 仅两副眼镜通过当前静态贴合验收；背包与两顶帽子保留为候选，
+  // 不进入正式精确渲染，避免把悬缝/穿插件当成已完成商品。
   'glass-round',
-  'glass-square',
-  'back-pack',
-  'hat-cap',
-  'hat-graduate'
+  'glass-square'
 ])
 
 // 设计预览可以构建 ITEM_MAP 中的候选模型；只有进入此集合的旧 ID 才允许
 // 从正式旧商品数据直接精确驱动。每批截图/参数验收后再扩充。
 export const APPROVED_LEGACY_IDS = new Set([
-  'glass-round', 'glass-square', 'back-pack', 'hat-cap', 'hat-graduate'
+  'glass-round', 'glass-square'
 ])
 
 export const DESIGN_CANDIDATE_IDS = new Set([
+  'back-pack', 'hat-cap', 'hat-graduate',
   'glass-sun', 'top-tee', 'top-tunic', 'bot-pants', 'bot-skirt', 'bot-cargo',
   'shoe-sneaker', 'shoe-boot', 'shoe-tall', 'glove-knit', 'glove-bracelet',
   'ear-stud', 'ear-hoop', 'ear-wing', 'ear-chain', 'ear-peak', 'ear-day300',

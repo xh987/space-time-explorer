@@ -15,6 +15,7 @@ const BASE = process.env.XINGYA_URL || 'http://127.0.0.1:4173/design/xingya-old-
 const CHROME = process.env.XINGYA_CHROME || '/opt/google/chrome/chrome'
 const ONLY_IDS = (process.env.XINGYA_IDS || '').split(',').map((id) => id.trim()).filter(Boolean)
 const SKIP_THUMBS = process.env.XINGYA_SKIP_THUMBS === '1'
+const THUMBS_ONLY = process.env.XINGYA_THUMBS_ONLY === '1'
 fs.mkdirSync(OUT, { recursive: true })
 fs.mkdirSync(THUMBS, { recursive: true })
 
@@ -56,11 +57,13 @@ function pngSize(buffer) {
   }
 
   for (const item of items) {
-    const view = ['back', 'bottom', 'shoes'].includes(item.slot) ? 'full' : ['top', 'gloves', 'beard'].includes(item.slot) ? 'bust' : 'head'
-    await capture(item.id, view, 'front', '', 'front')
-    await capture(item.id, view, 'side', '', 'side')
-    await capture(item.id, view, 'front', item.shot, 'fit-front')
-    await capture(item.id, view, 'side', item.shot, 'fit-side')
+    const view = ['back', 'bottom', 'shoes'].includes(item.slot) || item.id === 'helm-knight' ? 'full' : ['top', 'gloves', 'beard'].includes(item.slot) ? 'bust' : 'head'
+    if (!THUMBS_ONLY) {
+      await capture(item.id, view, 'front', '', 'front')
+      await capture(item.id, view, 'side', '', 'side')
+      await capture(item.id, view, 'front', item.shot, 'fit-front')
+      await capture(item.id, view, 'side', item.shot, 'fit-side')
+    }
 
     if (SKIP_THUMBS) continue
     await page.evaluate(async ({ id, view }) => {
@@ -69,28 +72,56 @@ function pngSize(buffer) {
       window.__FITTING__.thumbnailCamera()
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     }, { id: item.id, view })
-    const thumb = await page.evaluate(async () => await window.__FITTING__.capture())
-    const full = Buffer.from(thumb.split(',')[1], 'base64')
-    // 用浏览器 canvas 双线性缩到 176×176，保持透明/米白底与完整轮廓。
-    const resized = await page.evaluate(async (data) => {
-      const image = new Image()
-      image.src = data
-      await image.decode()
+    const resized = await page.evaluate(async ({ id }) => {
+      const fitting = window.__FITTING__
+      const scene = fitting.scene()
+      const renderer = scene.renderer
+      // 货架图只展示商品本身；基础帽兜/外套会遮住耳饰并抢走近景主体。
+      // 商品挂在 avatar 下，因此只隐藏基础 GLB 与教学附件，不能隐藏 avatar。
+      // 穿戴关系仍由 screenshots/*-front/side/fit-* 完整保留。
+      const hiddenRoots = []
+      for (const child of scene.avatar.children) {
+        if (child !== scene.wearables.root && child.visible) {
+          child.visible = false
+          hiddenRoots.push(child)
+        }
+      }
+      const itemRoot = scene.wearables.root.getObjectByName(`wear-${id}`)
+      const hiddenStraps = []
+      if (id === 'back-pack' && itemRoot) {
+        for (const child of itemRoot.children) {
+          if (child.name.startsWith('shoulder-strap-') && child.visible) {
+            child.visible = false
+            hiddenStraps.push(child)
+          }
+        }
+      }
+      const oldWidth = renderer.domElement.width / renderer.getPixelRatio()
+      const oldHeight = renderer.domElement.height / renderer.getPixelRatio()
+      const oldPixelRatio = renderer.getPixelRatio()
+      renderer.setPixelRatio(1)
+      renderer.setSize(512, 512, false)
+      fitting.thumbnailCamera()
+      scene.controls.update()
+      renderer.render(scene.scene, scene.camera)
+      const source = renderer.domElement
       const canvas = document.createElement('canvas')
       canvas.width = 176
       canvas.height = 176
       const context = canvas.getContext('2d')
       context.fillStyle = '#eef0e6'
       context.fillRect(0, 0, 176, 176)
-      const scale = Math.min(176 / image.width, 176 / image.height)
-      const width = image.width * scale
-      const height = image.height * scale
-      context.drawImage(image, (176 - width) / 2, (176 - height) / 2, width, height)
-      return canvas.toDataURL('image/webp', 0.86)
-    }, thumb)
+      context.drawImage(source, 0, 0, 512, 512, 0, 0, 176, 176)
+      renderer.setPixelRatio(oldPixelRatio)
+      renderer.setSize(oldWidth, oldHeight, false)
+      hiddenStraps.forEach((child) => { child.visible = true })
+      hiddenRoots.forEach((child) => { child.visible = true })
+      fitting.setView(fitting.state.view)
+      return canvas.toDataURL('image/webp', 0.88)
+    }, { id: item.id })
     fs.writeFileSync(path.join(THUMBS, `${item.id}.webp`), Buffer.from(resized.split(',')[1], 'base64'))
   }
-  fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2))
+  if (!THUMBS_ONLY) fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2))
   await browser.close()
   if (errors.length) {
     console.error(errors)
