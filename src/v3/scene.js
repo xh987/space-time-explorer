@@ -11,12 +11,19 @@ import { buildStarSproutAccessories, normalizeAvatar } from './model-character.j
 import { DEFAULT_XINGYA_OPTIONS, VIEW_FRAMING, cameraDirection, resolveViewHeight } from './state.js'
 import { WearableRig, outfitColor } from './wearables.js'
 import { ITEM_MAP } from './catalog.js'
+import { currentBaseVersion } from './base-select.js'
+import { loadBaseV2 } from './base-v2.js'
+import { V2Wardrobe } from './v2-mount.js'
 
 const GLB_PATH = 'static/xingya-base.glb'
+const GLB_V2_PATH = 'static/xingya-base-v2.glb'
 const MASK_PATH = 'static/xingya-mask.png'
 
-// dispose 自测用：window.__xingya3d 暴露场景生命周期与网格计数，便于 DevTools 核对无残留。
-export const xingyaDebug = { created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full', instances: new Set() }
+// dispose 自测用：window.__xingya3d 暴露场景生命周期、基础模型版本与网格计数，便于 DevTools 核对无残留。
+export const xingyaDebug = {
+  created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full', instances: new Set(),
+  base: { requested: 'v1', active: 'v1', fallback: false, error: null, sockets: 0 }
+}
 if (typeof window !== 'undefined') window.__xingya3d = xingyaDebug
 
 function assetUrl(path) {
@@ -58,6 +65,10 @@ export class XingyaScene {
     this.elapsed = 0
     this.lastFrameTime = performance.now()
     this.disposed = false
+    // 默认 v1；只有 ?xingyaBase=v2、本地开关或显式 options.baseVersion 才请求 v2。
+    this.base = { requested: currentBaseVersion(this.options), active: 'v1', fallback: false, error: null, sockets: 0 }
+    xingyaDebug.base = this.base
+    this.baseV2 = null
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8))
@@ -166,7 +177,51 @@ export class XingyaScene {
     this.scene.add(this.atmosphere)
   }
 
+  markReady() {
+    xingyaDebug.meshes = countMeshes(this.scene)
+    this.container.dataset.ready = 'true'
+    this.container.dataset.baseVersion = this.base.active
+    this.container.classList.add('is-ready')
+    this.renderer.domElement.dataset.ready = 'true'
+    this.renderer.domElement.dataset.baseVersion = this.base.active
+    if (typeof this.settings.onReady === 'function') this.settings.onReady()
+  }
+
+  /**
+   * 资源选择：默认 v1；显式 v2 失败时自动回退 v1，不白屏、不阻断伙伴页。
+   * 回退原因写入 window.__xingya3d.base，便于浏览器/DevTools 核对。
+   */
   async loadAvatar() {
+    this.container.dataset.baseVersion = this.base.requested
+    if (this.base.requested === 'v2') {
+      try {
+        await this.loadAvatarV2()
+        return
+      } catch (error) {
+        if (this.disposed) return
+        this.base.fallback = true
+        this.base.error = error?.message || String(error)
+        this.base.active = 'v1'
+        console.error('星芽 v2 基础模型加载失败，自动回退 v1', error)
+        // 清理 v2 半成品，避免残留在场景里叠在 v1 上。
+        if (this.avatar) {
+          this.scene.remove(this.avatar)
+          this.disposeObject(this.avatar)
+          this.avatar = null
+        }
+        this.accessories = null
+        this.baseV2 = null
+        // 回退到 v1 时必须恢复原 WearableRig，避免把 socket 挂点层挂到 v1 根节点。
+        this.wearables.dispose()
+        this.wearables = new WearableRig()
+      }
+    }
+    await this.loadAvatarV1()
+  }
+
+  async loadAvatarV1() {
+    this.base.active = 'v1'
+    this.container.dataset.baseVersion = 'v1'
     try {
       await this.loadUVMask()
       const gltf = await this.loader.loadAsync(assetUrl(GLB_PATH))
@@ -198,17 +253,38 @@ export class XingyaScene {
         this.wearables.applyLook(this.look)
         this.applyTopColor()
       }
-      xingyaDebug.meshes = countMeshes(this.scene)
-      this.container.dataset.ready = 'true'
-      this.container.classList.add('is-ready')
-      this.renderer.domElement.dataset.ready = 'true'
-      if (typeof this.settings.onReady === 'function') this.settings.onReady()
+      this.markReady()
     } catch (error) {
       if (this.disposed) return
       this.container.dataset.ready = 'error'
       console.error('星芽 GLB 加载失败', error)
       if (typeof this.settings.onError === 'function') this.settings.onError(error)
     }
+  }
+
+  async loadAvatarV2() {
+    // v2 自带 sprout/mouth/face 独立节点，不再叠加 v1 程序件；根高度已按 4.15 口径重建，禁止二次 normalize。
+    const base = await loadBaseV2(assetUrl(GLB_V2_PATH))
+    if (this.disposed) {
+      this.disposeObject(base.root)
+      return
+    }
+    const wrapper = new THREE.Group()
+    wrapper.name = 'v2-avatar-wrapper'
+    wrapper.add(base.root)
+    this.avatar = wrapper
+    this.baseV2 = base
+    this.scene.add(wrapper)
+    this.accessories = null
+    // v1 的 UV 换装纹理对 v2 无意义，直接换成 socket 挂点层；v1 原 WearableRig 保持不变。
+    this.wearables.dispose()
+    this.wearables = new V2Wardrobe(base)
+    wrapper.add(this.wearables.root)
+    this.applyOutfit(this.options.outfit)
+    if (this.look) this.wearables.applyLook(this.look)
+    this.base.active = 'v2'
+    this.base.sockets = base.sockets.size
+    this.markReady()
   }
 
   async loadUVMask() {
@@ -292,6 +368,8 @@ export class XingyaScene {
   }
 
   applyTopColor() {
+    // v2 无贴图/UV，顶点色是唯一外观来源；套 v1 蒙版会洗掉顶点色，这里明确跳过。
+    if (this.base.active === 'v2') return
     const topId = this.look?.top
     if (!topId) {
       this.appliedTopId = undefined
