@@ -156,8 +156,9 @@ export const ALL_ITEMS = THEMES.flatMap((theme) => theme.items)
 import { LEGACY_DESIGNS } from './legacy-design.js'
 import { BODY_DESIGNS } from './legacy-body-design.js'
 import { FACE_DESIGNS } from './legacy-face-design.js'
+import { HAT_DESIGNS } from './legacy-hat-design.js'
 
-const EXTENDED_DESIGNS = { ...LEGACY_DESIGNS, ...BODY_DESIGNS, ...FACE_DESIGNS }
+const EXTENDED_DESIGNS = { ...LEGACY_DESIGNS, ...BODY_DESIGNS, ...FACE_DESIGNS, ...HAT_DESIGNS }
 
 // 正式衣橱复用同一商品 ID 的 3D 外观。价格/成就仍以 utils/partnerItems.js 为唯一来源，
 // 这里只补充渲染所需的槽位和取景级别，不另设收费或解锁配置。

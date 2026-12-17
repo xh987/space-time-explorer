@@ -4,6 +4,7 @@ import { ITEM_MAP, resolveLook } from './catalog.js'
 import { buildLegacyModel } from './legacy-models.js'
 import { buildBodyLegacyModel } from './legacy-body-models.js'
 import { buildFaceLegacyModel } from './legacy-face-models.js'
+import { buildHatLegacyModel } from './legacy-hat-models.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
 
@@ -512,7 +513,7 @@ function buildBackground(item, color) {
 export function buildWearable(item, context = {}) {
   const color = item.color || context.themeColor || (item.slot === 'top' ? outfitColor(item.id) : '#cba45d')
   const deep = context.themeDeep || color
-  const extended = buildBodyLegacyModel(item) || buildFaceLegacyModel(item)
+  const extended = buildLegacyModel(item) || buildBodyLegacyModel(item) || buildFaceLegacyModel(item) || buildHatLegacyModel(item)
   let object = extended
   if (object) {
     object.name = `wear-${item.id}`

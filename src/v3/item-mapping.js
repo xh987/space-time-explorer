@@ -42,7 +42,9 @@ export const DESIGN_CANDIDATE_IDS = new Set([
   'shoe-sneaker', 'shoe-boot', 'shoe-tall', 'glove-knit', 'glove-bracelet',
   'ear-stud', 'ear-hoop', 'ear-wing', 'ear-chain', 'ear-peak', 'ear-day300',
   'beard-stache', 'beard-goatee', 'beard-full', 'beard-long',
-  'mask-eye', 'mask-butterfly', 'mask-full', 'mask-companion'
+  'mask-eye', 'mask-butterfly', 'mask-full', 'mask-companion',
+  'hat-beret', 'hat-crown', 'hat-phones', 'hat-hood', 'hat-beret2',
+  'headband-bunny', 'headset-cat', 'helm-knight'
 ])
 
 // 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，
