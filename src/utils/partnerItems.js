@@ -5,7 +5,7 @@
  */
 import { HAIR_COLORS, BACKGROUNDS, minSizeOf } from './partnerCatalog'
 import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL } from './knowledgeAtlas'
-import { ALL_ITEMS } from '../v3/catalog'
+import { ALL_ITEMS, ITEM_MAP as CATALOG_ITEM_MAP } from '../v3/catalog'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
 export const SLOT_NAMES = {
@@ -280,6 +280,9 @@ export function itemsOfSlot(slot) {
     }
     // 小尺寸档不发请求的件，商店/换装页要在购买前说清
     item.minSize = themeVisibility ? THEME_MIN_SIZE[themeVisibility] : minSizeOf(item.id)
+    // 已在 3D 衣柜注册的正式商品：货架/橱窗优先用渲染出的真实正面小图，
+    // 缺图时才回退到上面的学科色块或旧 2D 立绘。
+    if (CATALOG_ITEM_MAP.has(item.id)) item.thumbImage = `/static/xingya-thumbs/${item.id}.webp`
     if (ITEM_CROP[row[0]]) item.thumbCrop = ITEM_CROP[row[0]]
     return item
   })

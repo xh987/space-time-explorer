@@ -1,0 +1,59 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { ALL_ITEMS, LEGACY_3D_ITEMS } from '../src/v3/catalog.js'
+import { WARDROBE_SLOTS, LEGACY_LAYER_ITEMS, itemById } from '../src/utils/partnerItems.js'
+import { shelfItemsOfSlot } from '../src/utils/partnerShelf.js'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const THUMB_DIR = path.join(ROOT, 'src/static/xingya-thumbs')
+const OFFICIAL = [...ALL_ITEMS, ...LEGACY_3D_ITEMS]
+const BUDGET = 500 * 1024
+
+const thumbPath = (id) => path.join(THUMB_DIR, `${id}.webp`)
+
+test('正式商品（35 学科 + 9 P1）都有缩略图文件且为 WebP', () => {
+  assert.equal(OFFICIAL.length, 44)
+  for (const item of OFFICIAL) {
+    const file = thumbPath(item.id)
+    assert.ok(fs.existsSync(file), `缺少缩略图：${item.id}`)
+    const buf = fs.readFileSync(file)
+    assert.equal(buf.subarray(0, 4).toString('ascii'), 'RIFF', `${item.id} 不是 RIFF 容器`)
+    assert.equal(buf.subarray(8, 12).toString('ascii'), 'WEBP', `${item.id} 不是 WebP`)
+    assert.ok(buf.length > 400, `${item.id} 缩略图过小，疑似空图`)
+  }
+})
+
+test('缩略图总量控制在 500KB 以内', () => {
+  const files = fs.readdirSync(THUMB_DIR).filter((name) => name.endsWith('.webp'))
+  const total = files.reduce((sum, name) => sum + fs.statSync(path.join(THUMB_DIR, name)).size, 0)
+  assert.equal(files.length, 44)
+  assert.ok(total <= BUDGET, `缩略图合计 ${total} B，超过 500KB`)
+})
+
+test('货架正式商品都用图片，未建模旧件保留显式回退', () => {
+  const shelf = WARDROBE_SLOTS.flatMap((slot) => shelfItemsOfSlot(slot))
+  assert.equal(shelf.length, 44)
+  for (const item of shelf) {
+    assert.equal(item.thumbImage, `/static/xingya-thumbs/${item.id}.webp`, `${item.id} 未走图片缩略图`)
+    assert.ok(fs.existsSync(thumbPath(item.id)), `${item.id} 图片路径不存在`)
+  }
+  // 未建模旧件不算正式商品：仍保留旧 2D 立绘，避免出现空缩略图
+  for (const item of LEGACY_LAYER_ITEMS) {
+    assert.equal(item.thumbImage, undefined)
+    assert.ok(item.thumb && item.thumb.endsWith('.png'), `${item.id} 缺少显式回退立绘`)
+  }
+  // 色块回退只留给既无 3D 图也无旧立绘的条目（发色/背景渐变），不再落到正式商品上
+  const colorOnly = WARDROBE_SLOTS.flatMap((slot) => shelfItemsOfSlot(slot)).filter((item) => !item.thumbImage)
+  assert.equal(colorOnly.length, 0)
+})
+
+test('itemById 能取到缩略图字段，9 件 P1 按正式 ID 命中', () => {
+  for (const id of ['crown-cards', 'crown-atlas', 'headwear-fivecrown', 'glass-star', 'top-robe', 'top-jacket', 'back-cape', 'back-halo', 'back-expedition']) {
+    const item = itemById(id)
+    assert.ok(item, `${id} 不在商品目录`)
+    assert.equal(item.thumbImage, `/static/xingya-thumbs/${id}.webp`)
+  }
+})

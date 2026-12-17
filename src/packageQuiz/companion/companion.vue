@@ -165,7 +165,8 @@
                 >
                   <text v-if="isTrying(row.slot, item.id)" class="partner-chip-tag">试穿</text>
                   <view class="partner-chip-thumb">
-                    <view v-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
+                    <image v-if="item.thumbImage" class="partner-thumb-fill" :src="item.thumbImage" mode="aspectFit" />
+                    <view v-else-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
                     <view v-else-if="item.color" class="partner-swatch" :style="{ backgroundColor: item.color }"></view>
                     <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
                   </view>
@@ -1224,6 +1225,7 @@ const goShop = () => {
   border-radius: 8px; background: $c-surface;
 }
 .partner-thumb-img { position: absolute; display: block; max-width: none; }
+.partner-thumb-fill { display: block; width: 100%; height: 100%; }
 .partner-swatch { width: 100%; height: 100%; border-radius: 8px; }
 .partner-chip-name { font-size: 24rpx; color: $c-gray-900; margin-top: 4rpx; }
 .partner-chip-state { font-size: 24rpx; color: $c-gray-400; }
