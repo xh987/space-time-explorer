@@ -5,39 +5,89 @@
  * 同一根空间契约里，因此迁移时用 `socket.attach()` 保留 bind 姿态的世界变换，
  * 不重算商品坐标，避免二次位移。
  *
- * 本轮只把 9 件 P1 商品和 2 件已精确建模的眼镜挂到 v2 socket；
- * 其余正式商品仍按根空间渲染，审计表标记为「需改/会断」，不强行适配。
+ * 本轮把可代码适配的商品全部挂到 v2 socket：P1 9 件、5 件背包、5 件手持、
+ * 5 枚徽章、5 副眼镜、5 件头饰、5 件学科上衣；只有 7 件上衣（2 件 P1 + 5 件学科）
+ * 因 v2 无 UV/贴图染色能力，衣身颜色仍需等模型侧更新。
  */
 import * as THREE from 'three'
 import { buildWearable } from './wearables.js'
 import { ITEM_MAP, resolveLook, SLOT_ORDER } from './catalog.js'
-import { setBasePartVisible } from './base-v2.js'
+import { setBasePartVisible, fitBackpackStraps } from './base-v2.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
 
-/** 已适配 v2 socket 的正式商品 ID（9 件 P1 + history/morality 两件精确眼镜）。 */
+/** 已适配 v2 socket 的正式商品 ID（34 件；5 件上衣与 5 个背景不在此表）。 */
 export const V2_SOCKET_BY_ITEM = Object.freeze({
+  // P1 9 件
   'crown-cards': 'hat',
   'crown-atlas': 'hat',
   'headwear-fivecrown': 'hat',
   'glass-star': 'glasses',
-  'history-glasses': 'glasses',
-  'morality-glasses': 'glasses',
   'top-robe': 'chest',
   'top-jacket': 'chest',
+  'history-robe': 'chest',
+  'geography-jacket': 'chest',
+  'morality-vest': 'chest',
+  'biology-coat': 'chest',
+  'chemistry-robe': 'chest',
   'back-cape': 'back',
   'back-halo': 'back',
-  'back-expedition': 'back'
+  'back-expedition': 'back',
+  // 学科头饰 5 件
+  'history-cap': 'hat',
+  'geography-hat': 'hat',
+  'morality-beret': 'hat',
+  'biology-leafhat': 'hat',
+  'chemistry-beret': 'hat',
+  // 学科眼镜 5 件（含已有 2 件精确眼镜）
+  'history-glasses': 'glasses',
+  'geography-glasses': 'glasses',
+  'morality-glasses': 'glasses',
+  'biology-goggles': 'glasses',
+  'chemistry-goggles': 'glasses',
+  // 学科背包 5 件
+  'history-scrollpack': 'backpack',
+  'geography-backpack': 'backpack',
+  'morality-satchel': 'backpack',
+  'biology-leafpack': 'backpack',
+  'chemistry-flaskpack': 'backpack',
+  // 学科手持 5 件（角色左手 +X 侧）
+  'history-scroll': 'handL',
+  'geography-compass': 'handL',
+  'morality-book': 'handL',
+  'biology-lens': 'handL',
+  'chemistry-flask': 'handL',
+  // 学科徽章 5 件
+  'history-badge': 'chest',
+  'geography-badge': 'chest',
+  'morality-badge': 'chest',
+  'biology-badge': 'chest',
+  'chemistry-badge': 'chest'
 })
+
+/** 需要按 v2 外套表面重生成肩带的背包（挎包保留自带斜挎带）。 */
+const V2_STRAP_FIT_ITEMS = new Set([
+  'history-scrollpack', 'geography-backpack', 'biology-leafpack', 'chemistry-flaskpack'
+])
 
 /**
  * 挂到 socket 后的版式微调（模型坐标，bind 姿态）。
- * v2 外套背面比 v1 更靠前：披风/远征包需向 +Z 收 0.08/0.12 才贴背，
- * 数值由 430 宽侧视截图实测，仅对 v2 生效，v1 路径不变。
+ * v2 外套背面比 v1 更靠前：披风/远征包向 +Z 收 0.08/0.12 才贴背；
+ * 学科背包同时去掉 v1 为旧立绘保留的 x=0.18 偏置，收 0.08 并下移 0.20，
+ * 避免被 v2 更大的帽兜整块遮住（挎包保持髋部高度，只去偏置和收深度）。
+ * 数值由 430 宽侧视/背面截图实测，仅对 v2 生效，v1 路径不变。
  */
 export const V2_SOCKET_OFFSET = Object.freeze({
   'back-cape': [0, 0, 0.08],
-  'back-expedition': [0, 0, 0.12]
+  'back-expedition': [0, 0, 0.12],
+  'history-scrollpack': [-0.18, -0.2, 0.08],
+  'geography-backpack': [-0.18, -0.2, 0.08],
+  'morality-satchel': [-0.18, 0, 0.08],
+  'biology-leafpack': [-0.18, -0.2, 0.08],
+  'chemistry-flaskpack': [-0.18, -0.2, 0.08],
+  // v2 帽兜曲面更高更圆，软贝雷帽需下移 0.06 才落座；硬帽（学士帽/宽檐帽/叶帽）保持原高度。
+  'morality-beret': [0, -0.06, 0],
+  'chemistry-beret': [0, -0.06, 0]
 })
 
 /** 穿戴后需要隐藏的 v2 基础件（帽兜/嫩芽是独立节点，可按件避让）。 */
@@ -102,6 +152,9 @@ export class V2Wardrobe {
       object.userData.v2Socket = socketName
       usedSocket = socketName
       this.mounted += 1
+      // 背包挂到 socket 后，旧肩带按 v1 轮廓烘焙会与 v2 外套穿插：
+      // 隐藏旧肩带，按 v2 外套/手臂表面重新生成（与 P1 远征包共用同一套拟合）。
+      if (V2_STRAP_FIT_ITEMS.has(item.id)) fitBackpackStraps(object, this.base)
     } else {
       object.userData.v2Socket = null
       this.rootSpace += 1

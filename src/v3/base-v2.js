@@ -68,7 +68,7 @@ function reparentPreserveWorld(object, parent) {
   object.matrixAutoUpdate = true
 }
 
-function fitBackpackStraps(object, base) {
+export function fitBackpackStraps(object, base) {
   // 旧肩带/调节扣按 v1 轮廓烘焙，整套隐藏；v2 新肩带从包体锚点沿外套表面生成。
   for (const child of object.children) {
     if (child.name.startsWith('shoulder-strap-') || child.name.startsWith('strap-adjuster-')) child.visible = false

@@ -11,7 +11,9 @@ function fakeBase() {
     ['hat', [0, 4, 0.02]],
     ['glasses', [0, 3.1, 0.88]],
     ['chest', [0, 2.18, 0.02]],
-    ['back', [0, 2.3, -0.47]]
+    ['back', [0, 2.3, -0.47]],
+    ['backpack', [0, 2.29, -0.7]],
+    ['handL', [0.6, 1.4, 0.46]]
   ]) {
     const socket = new THREE.Group()
     socket.name = name
@@ -38,14 +40,19 @@ test('基础模型版本选择：默认 v1，URL/本地开关显式启用 v2，�
   assert.equal(resolveBaseVersion({ option: 'bad', stored: 'v2' }), 'v1')
 })
 
-test('V2Wardrobe 把 9 件 P1 与 2 件精确眼镜挂到 socket，并保持 bind 世界位置', () => {
+test('V2Wardrobe 把可代码适配的 39 件挂到 socket，并保持 bind 世界位置', () => {
   const adapted = Object.keys(V2_SOCKET_BY_ITEM)
-  assert.equal(adapted.length, 11)
-  for (const id of ['crown-cards', 'crown-atlas', 'headwear-fivecrown', 'glass-star', 'history-glasses', 'morality-glasses', 'top-robe', 'top-jacket', 'back-cape', 'back-halo', 'back-expedition']) {
+  assert.equal(adapted.length, 39)
+  for (const id of ['crown-cards', 'crown-atlas', 'headwear-fivecrown', 'glass-star', 'history-glasses', 'morality-glasses', 'top-robe', 'top-jacket', 'back-cape', 'back-halo', 'back-expedition',
+    'history-scrollpack', 'geography-backpack', 'morality-satchel', 'biology-leafpack', 'chemistry-flaskpack',
+    'history-scroll', 'geography-compass', 'morality-book', 'biology-lens', 'chemistry-flask',
+    'history-badge', 'geography-badge', 'morality-badge', 'biology-badge', 'chemistry-badge',
+    'history-cap', 'geography-hat', 'morality-beret', 'biology-leafhat', 'chemistry-beret',
+    'geography-glasses', 'biology-goggles', 'chemistry-goggles']) {
     assert.ok(adapted.includes(id), `${id} 应已适配`)
   }
   const covers = new Set(Object.values(V2_SOCKET_BY_ITEM))
-  for (const socket of ['hat', 'glasses', 'chest', 'back']) assert.ok(covers.has(socket))
+  for (const socket of ['hat', 'glasses', 'chest', 'back', 'backpack', 'handL']) assert.ok(covers.has(socket))
 
   const base = fakeBase()
   const wardrobe = new V2Wardrobe(base)
@@ -82,8 +89,8 @@ test('未适配商品仍按根空间渲染并在 stats 中标记，取景切换�
   const base = fakeBase()
   const wardrobe = new V2Wardrobe(base)
   base.scene.add(wardrobe.root)
-  wardrobe.applyLook({ tool: 'history-scroll', badge: 'history-badge' })
-  assert.equal(wardrobe.stats().rootSpace, 2)
+  wardrobe.applyLook({ bg: 'history-bg' })
+  assert.equal(wardrobe.stats().rootSpace, 1)
   assert.equal(wardrobe.stats().mounted, 0)
   for (const record of wardrobe.slots.values()) assert.equal(record.object.parent, wardrobe.root)
   wardrobe.setView('head')
@@ -95,7 +102,7 @@ test('未适配商品仍按根空间渲染并在 stats 中标记，取景切换�
   assert.equal(wardrobe.root.children.length, 0)
 })
 
-test('v2 版式微调只作用于披风/远征包，并保持其余 P1 件原世界坐标', () => {
+test('v2 版式微调只作用于背包/披风/远征包，并保持眼镜原世界坐标', () => {
   const base = fakeBase()
   const wardrobe = new V2Wardrobe(base)
   base.scene.add(wardrobe.root)
@@ -112,5 +119,41 @@ test('v2 版式微调只作用于披风/远征包，并保持其余 P1 件原世
   // 眼镜不加偏移：世界变换与 v1 根空间一致（星镜组自身 y=-0.09）。
   const world = glasses.getWorldPosition(new THREE.Vector3())
   assert.ok(Math.abs(world.y + 0.09) < 1e-9, `glasses world y=${world.y}`)
+  wardrobe.dispose()
+})
+
+test('5 件背包挂 backpack socket 并重建肩带；手持随 handL、徽章随 chest 运动', () => {
+  const base = fakeBase()
+  const wardrobe = new V2Wardrobe(base)
+  base.scene.add(wardrobe.root)
+
+  wardrobe.applyLook({ back: 'history-scrollpack' })
+  const pack = wardrobe.slots.get('back').object
+  assert.equal(pack.parent, base.sockets.get('backpack'))
+  assert.equal(pack.userData.v2Socket, 'backpack')
+  // v1 旧肩带隐藏，新肩带与调节扣按 v2 表面生成。
+  const oldStraps = pack.children.filter((child) => child.name.startsWith('shoulder-strap-'))
+  assert.ok(oldStraps.length >= 2)
+  assert.ok(oldStraps.every((child) => child.visible === false))
+  assert.ok(pack.children.some((child) => child.name === 'v2-shoulder-strap-L'))
+  assert.ok(pack.children.some((child) => child.name === 'v2-shoulder-strap-R'))
+
+  wardrobe.applyLook({ tool: 'history-scroll' })
+  const tool = wardrobe.slots.get('tool').object
+  assert.equal(tool.parent, base.sockets.get('handL'))
+  const toolBefore = tool.getWorldPosition(new THREE.Vector3())
+  base.sockets.get('handL').rotation.z = -0.8
+  base.sockets.get('handL').updateWorldMatrix(true, true)
+  const toolAfter = tool.getWorldPosition(new THREE.Vector3())
+  assert.ok(toolBefore.distanceTo(toolAfter) > 0.1, '抬手后手持物应世界位移')
+
+  wardrobe.applyLook({ badge: 'history-badge' })
+  const badge = wardrobe.slots.get('badge').object
+  assert.equal(badge.parent, base.sockets.get('chest'))
+  const badgeBefore = badge.getWorldPosition(new THREE.Vector3())
+  base.sockets.get('chest').rotation.y = 0.5
+  base.sockets.get('chest').updateWorldMatrix(true, true)
+  const badgeAfter = badge.getWorldPosition(new THREE.Vector3())
+  assert.ok(badgeBefore.distanceTo(badgeAfter) > 0.1, '转体后徽章应世界位移')
   wardrobe.dispose()
 })
