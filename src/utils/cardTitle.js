@@ -7,6 +7,7 @@
  */
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { canonicalCardId } from './cardIds'
+import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
 // 学科主色/浅底：25 册套共用这 5 组，不为每册单写皮肤
 // ink 为白字角标专用深色底（白字 ≥4.5:1），浅色主题不可直接用 accent 当角标底
@@ -72,7 +73,23 @@ export const ACHIEVEMENT_TITLES = [
   { id: 'ach:exam_1', kind: 'achievement', name: '首卷', short: '首卷', icon: '📄', accent: '#2E7D32', tint: '#EAF4EA', achievement: 'exam_1', requirement: '完成第一份限时小卷' }
 ]
 
-const ALL_TITLE_MAP = new Map([...CARD_TITLES, ...ACHIEVEMENT_TITLES].map((item) => [item.id, item]))
+// 学科外观套装称号：集满该科 6 件外观（4 衣帽/背饰 + 手持 + 学科制霸徽章）解锁。
+// 与收藏册边框、学科背景共用 subjectSuits 的同一判定，不新增成就或存档字段。
+export const SUIT_TITLES = SUBJECT_SUITS.map((suit) => ({
+  id: `suit:${suit.id}`,
+  kind: 'suit',
+  subject: suit.id,
+  subjectName: suit.name,
+  name: suit.title,
+  short: suit.title,
+  icon: suit.icon,
+  accent: suit.accent,
+  tint: suit.tint,
+  frameClass: suit.frameClass,
+  requirement: `集满${suit.shortName || suit.name}科 6 件外观（含学科制霸徽章）`
+}))
+
+const ALL_TITLE_MAP = new Map([...CARD_TITLES, ...ACHIEVEMENT_TITLES, ...SUIT_TITLES].map((item) => [item.id, item]))
 
 export function listCardTitles() {
   return CARD_TITLES.slice()
@@ -86,9 +103,10 @@ export function getCardTitle(id) {
  * 套卡状态：按「学科:册」给出 owned/total、是否集齐、还差几张。
  * groups 供图鉴册头与课格套框使用，bySubject 供称号半屏分组。
  */
-export function buildCardTitleState(owned, achievements = []) {
+export function buildCardTitleState(owned, achievements = [], outfitOwned = []) {
   const ownedSet = new Set(Array.isArray(owned) ? owned.filter((id) => typeof id === 'string').map(canonicalCardId) : [])
   const achievementSet = new Set(Array.isArray(achievements) ? achievements.filter((id) => typeof id === 'string') : [])
+  const outfitOwnedSet = Array.isArray(outfitOwned) ? outfitOwned.filter((id) => typeof id === 'string') : []
   const groups = {}
   const bySubject = []
 
@@ -183,27 +201,51 @@ export function buildCardTitleState(owned, achievements = []) {
     titlesById[title.id] = title
   })
 
+  // 学科外观套装称号：拥有金币件 + 学科制霸成就实时推导
+  const suitTitles = SUIT_TITLES.map((base) => {
+    const suit = SUBJECT_SUITS.find((entry) => entry.id === base.subject)
+    const progress = suitProgress(suit, { owned: outfitOwnedSet, achievements: [...achievementSet] })
+    return {
+      ...base,
+      total: progress.requiredCount,
+      owned: progress.ownedCount,
+      remaining: progress.remaining,
+      complete: progress.complete,
+      progress
+    }
+  })
+  suitTitles.forEach((title) => {
+    titles.push(title)
+    titlesById[title.id] = title
+  })
+
   return {
     groups,
     bySubject,
     achievementTitles,
+    suitTitles,
     titles,
     titlesById,
-    totalTitles: CARD_TITLE_TOTAL + ACHIEVEMENT_TITLES.length,
+    totalTitles: CARD_TITLE_TOTAL + ACHIEVEMENT_TITLES.length + SUIT_TITLES.length,
     unlockedTitles: bySubject.reduce(
       (sum, item) => sum + (item.title.complete ? 1 : 0) + item.volumes.filter((v) => v.complete).length,
       0
     ) + achievementTitles.filter((item) => item.complete).length
+      + suitTitles.filter((item) => item.complete).length
   }
 }
 
-export function isCardTitleUnlocked(id, owned, achievements = []) {
+export function isCardTitleUnlocked(id, owned, achievements = [], outfitOwned = []) {
   const title = getCardTitle(id)
   if (!title) return false
   if (title.kind === 'achievement') {
     return Array.isArray(achievements) && achievements.includes(title.achievement)
   }
-  const state = buildCardTitleState(owned, achievements)
+  if (title.kind === 'suit') {
+    const suit = SUBJECT_SUITS.find((entry) => entry.id === title.subject)
+    return suitProgress(suit, { owned: Array.isArray(outfitOwned) ? outfitOwned : [], achievements: Array.isArray(achievements) ? achievements : [] }).complete
+  }
+  const state = buildCardTitleState(owned, achievements, outfitOwned)
   if (title.kind === 'subject') {
     const row = state.bySubject.find((item) => item.subject === title.subject)
     return !!(row && row.title.complete)

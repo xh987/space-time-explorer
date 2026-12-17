@@ -13,11 +13,26 @@
         </view>
       </view>
 
-      <view v-for="section in sections" :key="section.id" class="collection-section" :class="{ 'is-complete': section.completed }">
+      <view
+        v-for="section in sections"
+        :key="section.id"
+        class="collection-section"
+        :class="[
+          { 'is-complete': section.completed },
+          suitStateOf(section.id) ? suitStateOf(section.id).frameClass : '',
+          { 'is-suit-complete': suitStateOf(section.id) && suitStateOf(section.id).complete }
+        ]"
+      >
         <view class="collection-section-head" @tap="toggleSection(section.id)">
           <view class="collection-section-main">
             <text class="collection-section-title">{{ section.name }}</text>
             <text class="collection-section-count">{{ section.owned }}/{{ section.total }}</text>
+            <text
+              v-if="suitStateOf(section.id)"
+              class="collection-suit-chip"
+              :class="{ 'is-on': suitStateOf(section.id).complete }"
+              :style="suitStateOf(section.id).complete ? { color: suitStateOf(section.id).accent, borderColor: suitStateOf(section.id).accent, background: suitStateOf(section.id).tint } : null"
+            >✨ {{ suitStateOf(section.id).complete ? suitStateOf(section.id).title : '外观 ' + suitStateOf(section.id).ownedCount + '/' + suitStateOf(section.id).requiredCount }}</text>
           </view>
           <text class="collection-section-state">{{ section.completed ? '已集齐' : (expanded[section.id] ? '收起' : '展开') }}</text>
         </view>
@@ -103,12 +118,28 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useUserStore } from '../../stores/user'
+import { useGameStore } from '../../stores'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET, collectiblesOfSubject } from '../../data/collectibles'
 import { collectionProgress, exchangeCostOf, rarityLabel, weeklyProgress } from '../../utils/collectibles'
+import { subjectSuitState } from '../../utils/subjectSuits'
 import { getLocalDateKey } from '../../utils/localDate'
 import { playCardReveal } from '../../utils/sfx'
 
 const userStore = useUserStore()
+const gameStore = useGameStore()
+
+// 五学科外观套装进度：收藏册学科 id（his/geo/mor/bio/che）通过 collectionSubjectId 桥接
+const suitStateByCollectionId = computed(() => {
+  const list = subjectSuitState({
+    owned: (userStore.companionOutfits && userStore.companionOutfits.owned) || [],
+    achievements: gameStore.achievements || []
+  })
+  return list.reduce((map, row) => {
+    map[row.collectionSubjectId] = row
+    return map
+  }, {})
+})
+const suitStateOf = (sectionId) => suitStateByCollectionId.value[sectionId] || null
 
 const total = COLLECT_TOTAL
 const progress = computed(() => collectionProgress(userStore.companionCollection))
@@ -332,6 +363,29 @@ const doConvert = () => {
 .collection-section.is-complete {
   border: 2rpx solid $c-brand;
   box-shadow: 0 0 0 4rpx $c-brand-soft, $shadow-1;
+}
+/* 学科外观套装边框：集满该科 6 件外观后，在藏品边框外再套一层学科色描边 */
+.collection-section.is-suit-complete {
+  outline: 4rpx solid var(--suit-accent, #d8b25c);
+  outline-offset: 3rpx;
+}
+.collection-section.suit-frame-history { --suit-accent: #326c59; }
+.collection-section.suit-frame-geography { --suit-accent: #326f8b; }
+.collection-section.suit-frame-morality { --suit-accent: #9d514b; }
+.collection-section.suit-frame-biology { --suit-accent: #477a47; }
+.collection-section.suit-frame-chemistry { --suit-accent: #5e528b; }
+.collection-suit-chip {
+  margin-left: 12rpx;
+  padding: 2rpx 14rpx;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: #9aa0a6;
+  border: 2rpx solid #dcdfe3;
+  border-radius: 999rpx;
+  white-space: nowrap;
+}
+.collection-suit-chip.is-on {
+  font-weight: bold;
 }
 .collection-section-head {
   display: flex;

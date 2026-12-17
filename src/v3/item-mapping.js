@@ -26,20 +26,18 @@ export const EXACT_MODEL_IDS = Object.freeze([
   'back-expedition'
 ])
 
-// 这些槽位在 GLB 上尚无独立挂点；3D 主形象不叠加旧 PNG 层。
+// 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，
+// 不会因此把正式背景 ID 误标为精确模型。
 export const NON_3D_SLOTS = new Set([
   'hair', 'hairColor', 'ear', 'face', 'mouth', 'beard', 'mask',
   'bottom', 'shoes', 'gloves', 'bg'
 ])
 
-// 五学科徽章当前只有主题解锁文案，没有正式成就 ID，不能伪装为已接入的成就商品。
-const THEME_BADGE_ACHIEVEMENT = {
-  'history-badge': null,
-  'geography-badge': null,
-  'morality-badge': null,
-  'biology-badge': null,
-  'chemistry-badge': null
-}
+// 五学科 35 件已全部升格为正式商品 ID：
+// - 25 件衣帽/背饰/手持走金币（accessStatus=formal-catalog）
+// - 5 枚徽章绑定现有「学科制霸」成就（accessStatus=achievement）
+// - 5 个场景背景绑定「集满本科 6 件」套装解锁（accessStatus=suit-unlock）
+// 成就绑定本身以 partnerItems.js 的 ACHIEVEMENT_UNLOCK 为唯一来源。
 
 export function formalCatalogRows() {
   const ids = []
@@ -56,15 +54,25 @@ export function themeCatalogRows() {
 
 export function createItemMapping({ achievementIds = null } = {}) {
   const formal = formalCatalogRows().map((item) => {
-    const exact = EXACT_MODEL_IDS.includes(item.id)
     const hasModel = MODEL_ITEMS.has(item.id)
+    // 学科 35 件与 P1 九件都在 v3/catalog 的模型注册表中（含 5 个学科远景背景）；
+    // 其余头饰/眼镜/上衣/背饰正式件暂无独立模型，走同学科主题替代。
     let renderStatus = RENDER_SUPPORT.NOT_3D
-    if (exact && hasModel) renderStatus = RENDER_SUPPORT.EXACT
+    if (hasModel) renderStatus = RENDER_SUPPORT.EXACT
     else if (['headwear', 'glasses', 'top', 'back'].includes(item.slot)) renderStatus = RENDER_SUPPORT.THEME_FALLBACK
-    if (item.slot === 'bg') renderStatus = RENDER_SUPPORT.NOT_3D
 
-    let achievementStatus = item.achievement ? 'linked' : item.price === 0 ? 'missing-definition' : 'coins'
+    let achievementStatus = item.achievement
+      ? 'linked'
+      : item.suitUnlock
+        ? 'suit-unlock'
+        : item.price === 0 ? 'missing-definition' : 'coins'
     if (item.achievement && achievementIds && !achievementIds.has(item.achievement)) achievementStatus = 'unknown-achievement'
+
+    const accessStatus = item.achievement
+      ? 'achievement'
+      : item.suitUnlock
+        ? 'suit-unlock'
+        : 'formal-catalog'
 
     return {
       formalId: item.id,
@@ -76,6 +84,7 @@ export function createItemMapping({ achievementIds = null } = {}) {
       condition: item.condition || '',
       achievementStatus,
       renderStatus,
+      accessStatus,
       source: 'formal'
     }
   })
@@ -92,8 +101,9 @@ export function createItemMapping({ achievementIds = null } = {}) {
       price: item.price,
       achievement: null,
       condition: item.unlock || '',
-      achievementStatus: isBadge ? THEME_BADGE_ACHIEVEMENT[item.id] === null ? 'definition-needed' : 'linked' : item.price === 0 ? 'definition-needed' : 'coins',
-      renderStatus: item.slot === 'bg' ? RENDER_SUPPORT.NOT_3D : item.slot === 'tool' || isBadge ? RENDER_SUPPORT.PREVIEW_ONLY : RENDER_SUPPORT.EXACT,
+      achievementStatus: isBadge || item.price === 0 ? 'definition-needed' : 'coins',
+      renderStatus: !MODEL_ITEMS.has(item.id) ? RENDER_SUPPORT.NOT_3D : RENDER_SUPPORT.EXACT,
+      accessStatus: item.slot === 'tool' || isBadge ? RENDER_SUPPORT.PREVIEW_ONLY : 'prototype-only',
       source: 'theme-prototype'
     }
   })
@@ -110,9 +120,14 @@ export function mappingSummary(rows) {
     exact: count((row) => row.renderStatus === RENDER_SUPPORT.EXACT),
     themeFallback: count((row) => row.renderStatus === RENDER_SUPPORT.THEME_FALLBACK),
     not3d: count((row) => row.renderStatus === RENDER_SUPPORT.NOT_3D),
-    previewOnly: count((row) => row.renderStatus === RENDER_SUPPORT.PREVIEW_ONLY),
+    previewOnly: count((row) => row.accessStatus === RENDER_SUPPORT.PREVIEW_ONLY || row.renderStatus === RENDER_SUPPORT.PREVIEW_ONLY),
+    prototypeOnly: count((row) => row.accessStatus === 'prototype-only'),
     achievementLinked: count((row) => row.achievementStatus === 'linked'),
     definitionNeeded: count((row) => row.achievementStatus === 'definition-needed' || row.achievementStatus === 'missing-definition'),
-    unknownAchievement: count((row) => row.achievementStatus === 'unknown-achievement')
+    unknownAchievement: count((row) => row.achievementStatus === 'unknown-achievement'),
+    // 正式化后的获取方式分布
+    accessAchievement: count((row) => row.accessStatus === 'achievement'),
+    suitUnlock: count((row) => row.accessStatus === 'suit-unlock'),
+    formalCatalog: count((row) => row.accessStatus === 'formal-catalog')
   }
 }

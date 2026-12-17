@@ -1,0 +1,1441 @@
+{
+  "startedAt": "2026-12-17T07:22:18.060Z",
+  "base": "http://127.0.0.1:4174/#/packageQuiz/companion/companion",
+  "items": [
+    {
+      "id": "history-cap",
+      "slot": "headwear",
+      "theme": "history",
+      "name": "青衿学士冠",
+      "price": 200,
+      "shots": [
+        "history-cap-full.png",
+        "history-cap-side.png",
+        "history-cap-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "headwear",
+        "itemId": "history-cap",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 44,
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "tool": "history-scroll",
+          "badge": "history-badge"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "history-glasses",
+      "slot": "glasses",
+      "theme": "history",
+      "name": "史官明镜",
+      "price": 180,
+      "shots": [
+        "history-glasses-full.png",
+        "history-glasses-side.png",
+        "history-glasses-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "glasses",
+        "itemId": "history-glasses",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 51,
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "glasses": "history-glasses",
+          "tool": "history-scroll",
+          "badge": "history-badge"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "history-robe",
+      "slot": "top",
+      "theme": "history",
+      "name": "青衿研学服",
+      "price": 240,
+      "shots": [
+        "history-robe-full.png",
+        "history-robe-side.png",
+        "history-robe-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "top",
+        "itemId": "history-robe",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 56,
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "glasses": "history-glasses",
+          "top": "history-robe",
+          "tool": "history-scroll",
+          "badge": "history-badge"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "history-scrollpack",
+      "slot": "back",
+      "theme": "history",
+      "name": "卷轴行囊",
+      "price": 240,
+      "shots": [
+        "history-scrollpack-full.png",
+        "history-scrollpack-side.png",
+        "history-scrollpack-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "back",
+        "itemId": "history-scrollpack",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 64,
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "glasses": "history-glasses",
+          "top": "history-robe",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "history-scroll",
+      "slot": "tool",
+      "theme": "history",
+      "name": "山河卷轴",
+      "price": 120,
+      "shots": [
+        "history-scroll-full.png",
+        "history-scroll-side.png",
+        "history-scroll-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "tool",
+        "itemId": "history-scroll",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 64,
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "glasses": "history-glasses",
+          "top": "history-robe",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "history-badge",
+      "slot": "badge",
+      "theme": "history",
+      "name": "青铜时序徽",
+      "price": 0,
+      "shots": [
+        "history-badge-full.png",
+        "history-badge-side.png",
+        "history-badge-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "badge",
+        "itemId": "history-badge",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 64,
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "glasses": "history-glasses",
+          "top": "history-robe",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "history-bg",
+      "slot": "bg",
+      "theme": "history",
+      "name": "编年史卷",
+      "price": 0,
+      "shots": [
+        "history-bg-full.png",
+        "history-bg-side.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "bg",
+        "itemId": "history-bg",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 77,
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "glasses": "history-glasses",
+          "top": "history-robe",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge",
+          "bg": "history-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "geography-hat",
+      "slot": "headwear",
+      "theme": "geography",
+      "name": "经纬宽檐帽",
+      "price": 220,
+      "shots": [
+        "geography-hat-full.png",
+        "geography-hat-side.png",
+        "geography-hat-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "headwear",
+        "itemId": "geography-hat",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 77,
+        "look": {
+          "mood": "happy",
+          "headwear": "geography-hat",
+          "glasses": "history-glasses",
+          "top": "history-robe",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge",
+          "bg": "history-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "geography-glasses",
+      "slot": "glasses",
+      "theme": "geography",
+      "name": "极光护目镜",
+      "price": 200,
+      "shots": [
+        "geography-glasses-full.png",
+        "geography-glasses-side.png",
+        "geography-glasses-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "glasses",
+        "itemId": "geography-glasses",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 77,
+        "look": {
+          "mood": "happy",
+          "headwear": "geography-hat",
+          "glasses": "geography-glasses",
+          "top": "history-robe",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge",
+          "bg": "history-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "geography-jacket",
+      "slot": "top",
+      "theme": "geography",
+      "name": "山河冲锋衣",
+      "price": 220,
+      "shots": [
+        "geography-jacket-full.png",
+        "geography-jacket-side.png",
+        "geography-jacket-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "top",
+        "itemId": "geography-jacket",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 76,
+        "look": {
+          "mood": "happy",
+          "headwear": "geography-hat",
+          "glasses": "geography-glasses",
+          "top": "geography-jacket",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge",
+          "bg": "history-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "geography-backpack",
+      "slot": "back",
+      "theme": "geography",
+      "name": "地形考察包",
+      "price": 240,
+      "shots": [
+        "geography-backpack-full.png",
+        "geography-backpack-side.png",
+        "geography-backpack-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "back",
+        "itemId": "geography-backpack",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 74,
+        "look": {
+          "mood": "happy",
+          "headwear": "geography-hat",
+          "glasses": "geography-glasses",
+          "top": "geography-jacket",
+          "back": "geography-backpack",
+          "tool": "history-scroll",
+          "badge": "history-badge",
+          "bg": "history-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "geography-compass",
+      "slot": "tool",
+      "theme": "geography",
+      "name": "星轨罗盘",
+      "price": 120,
+      "shots": [
+        "geography-compass-full.png",
+        "geography-compass-side.png",
+        "geography-compass-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "tool",
+        "itemId": "geography-compass",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 72,
+        "look": {
+          "mood": "happy",
+          "headwear": "geography-hat",
+          "glasses": "geography-glasses",
+          "top": "geography-jacket",
+          "back": "geography-backpack",
+          "tool": "geography-compass",
+          "badge": "history-badge",
+          "bg": "history-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "geography-badge",
+      "slot": "badge",
+      "theme": "geography",
+      "name": "经纬探索徽",
+      "price": 0,
+      "shots": [
+        "geography-badge-full.png",
+        "geography-badge-side.png",
+        "geography-badge-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "badge",
+        "itemId": "geography-badge",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 73,
+        "look": {
+          "mood": "happy",
+          "headwear": "geography-hat",
+          "glasses": "geography-glasses",
+          "top": "geography-jacket",
+          "back": "geography-backpack",
+          "tool": "geography-compass",
+          "badge": "geography-badge",
+          "bg": "history-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "geography-bg",
+      "slot": "bg",
+      "theme": "geography",
+      "name": "云海等高线",
+      "price": 0,
+      "shots": [
+        "geography-bg-full.png",
+        "geography-bg-side.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "bg",
+        "itemId": "geography-bg",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 68,
+        "look": {
+          "mood": "happy",
+          "headwear": "geography-hat",
+          "glasses": "geography-glasses",
+          "top": "geography-jacket",
+          "back": "geography-backpack",
+          "tool": "geography-compass",
+          "badge": "geography-badge",
+          "bg": "geography-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "morality-beret",
+      "slot": "headwear",
+      "theme": "morality",
+      "name": "明德贝雷帽",
+      "price": 180,
+      "shots": [
+        "morality-beret-full.png",
+        "morality-beret-side.png",
+        "morality-beret-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "headwear",
+        "itemId": "morality-beret",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 68,
+        "look": {
+          "mood": "happy",
+          "headwear": "morality-beret",
+          "glasses": "geography-glasses",
+          "top": "geography-jacket",
+          "back": "geography-backpack",
+          "tool": "geography-compass",
+          "badge": "geography-badge",
+          "bg": "geography-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "morality-glasses",
+      "slot": "glasses",
+      "theme": "morality",
+      "name": "思辨平光镜",
+      "price": 180,
+      "shots": [
+        "morality-glasses-full.png",
+        "morality-glasses-side.png",
+        "morality-glasses-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "glasses",
+        "itemId": "morality-glasses",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 74,
+        "look": {
+          "mood": "happy",
+          "headwear": "morality-beret",
+          "glasses": "morality-glasses",
+          "top": "geography-jacket",
+          "back": "geography-backpack",
+          "tool": "geography-compass",
+          "badge": "geography-badge",
+          "bg": "geography-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "morality-vest",
+      "slot": "top",
+      "theme": "morality",
+      "name": "议事员马甲",
+      "price": 200,
+      "shots": [
+        "morality-vest-full.png",
+        "morality-vest-side.png",
+        "morality-vest-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "top",
+        "itemId": "morality-vest",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 77,
+        "look": {
+          "mood": "happy",
+          "headwear": "morality-beret",
+          "glasses": "morality-glasses",
+          "top": "morality-vest",
+          "back": "geography-backpack",
+          "tool": "geography-compass",
+          "badge": "geography-badge",
+          "bg": "geography-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "morality-satchel",
+      "slot": "back",
+      "theme": "morality",
+      "name": "倾听邮差包",
+      "price": 200,
+      "shots": [
+        "morality-satchel-full.png",
+        "morality-satchel-side.png",
+        "morality-satchel-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "back",
+        "itemId": "morality-satchel",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 76,
+        "look": {
+          "mood": "happy",
+          "headwear": "morality-beret",
+          "glasses": "morality-glasses",
+          "top": "morality-vest",
+          "back": "morality-satchel",
+          "tool": "geography-compass",
+          "badge": "geography-badge",
+          "bg": "geography-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "morality-book",
+      "slot": "tool",
+      "theme": "morality",
+      "name": "明德手记",
+      "price": 120,
+      "shots": [
+        "morality-book-full.png",
+        "morality-book-side.png",
+        "morality-book-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "tool",
+        "itemId": "morality-book",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 77,
+        "look": {
+          "mood": "happy",
+          "headwear": "morality-beret",
+          "glasses": "morality-glasses",
+          "top": "morality-vest",
+          "back": "morality-satchel",
+          "tool": "morality-book",
+          "badge": "geography-badge",
+          "bg": "geography-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "morality-badge",
+      "slot": "badge",
+      "theme": "morality",
+      "name": "天平责任徽",
+      "price": 0,
+      "shots": [
+        "morality-badge-full.png",
+        "morality-badge-side.png",
+        "morality-badge-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "badge",
+        "itemId": "morality-badge",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 81,
+        "look": {
+          "mood": "happy",
+          "headwear": "morality-beret",
+          "glasses": "morality-glasses",
+          "top": "morality-vest",
+          "back": "morality-satchel",
+          "tool": "morality-book",
+          "badge": "morality-badge",
+          "bg": "geography-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "morality-bg",
+      "slot": "bg",
+      "theme": "morality",
+      "name": "晨光议事厅",
+      "price": 0,
+      "shots": [
+        "morality-bg-full.png",
+        "morality-bg-side.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "bg",
+        "itemId": "morality-bg",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 86,
+        "look": {
+          "mood": "happy",
+          "headwear": "morality-beret",
+          "glasses": "morality-glasses",
+          "top": "morality-vest",
+          "back": "morality-satchel",
+          "tool": "morality-book",
+          "badge": "morality-badge",
+          "bg": "morality-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "biology-leafhat",
+      "slot": "headwear",
+      "theme": "biology",
+      "name": "萌芽观察帽",
+      "price": 200,
+      "shots": [
+        "biology-leafhat-full.png",
+        "biology-leafhat-side.png",
+        "biology-leafhat-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "headwear",
+        "itemId": "biology-leafhat",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 86,
+        "look": {
+          "mood": "happy",
+          "headwear": "biology-leafhat",
+          "glasses": "morality-glasses",
+          "top": "morality-vest",
+          "back": "morality-satchel",
+          "tool": "morality-book",
+          "badge": "morality-badge",
+          "bg": "morality-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "biology-goggles",
+      "slot": "glasses",
+      "theme": "biology",
+      "name": "显微护目镜",
+      "price": 200,
+      "shots": [
+        "biology-goggles-full.png",
+        "biology-goggles-side.png",
+        "biology-goggles-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "glasses",
+        "itemId": "biology-goggles",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 82,
+        "look": {
+          "mood": "happy",
+          "headwear": "biology-leafhat",
+          "glasses": "biology-goggles",
+          "top": "morality-vest",
+          "back": "morality-satchel",
+          "tool": "morality-book",
+          "badge": "morality-badge",
+          "bg": "morality-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "biology-coat",
+      "slot": "top",
+      "theme": "biology",
+      "name": "细胞实验服",
+      "price": 240,
+      "shots": [
+        "biology-coat-full.png",
+        "biology-coat-side.png",
+        "biology-coat-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "top",
+        "itemId": "biology-coat",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 81,
+        "look": {
+          "mood": "happy",
+          "headwear": "biology-leafhat",
+          "glasses": "biology-goggles",
+          "top": "biology-coat",
+          "back": "morality-satchel",
+          "tool": "morality-book",
+          "badge": "morality-badge",
+          "bg": "morality-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "biology-leafpack",
+      "slot": "back",
+      "theme": "biology",
+      "name": "标本采集包",
+      "price": 220,
+      "shots": [
+        "biology-leafpack-full.png",
+        "biology-leafpack-side.png",
+        "biology-leafpack-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "back",
+        "itemId": "biology-leafpack",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 82,
+        "look": {
+          "mood": "happy",
+          "headwear": "biology-leafhat",
+          "glasses": "biology-goggles",
+          "top": "biology-coat",
+          "back": "biology-leafpack",
+          "tool": "morality-book",
+          "badge": "morality-badge",
+          "bg": "morality-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "biology-lens",
+      "slot": "tool",
+      "theme": "biology",
+      "name": "便携显微镜",
+      "price": 120,
+      "shots": [
+        "biology-lens-full.png",
+        "biology-lens-side.png",
+        "biology-lens-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "tool",
+        "itemId": "biology-lens",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 81,
+        "look": {
+          "mood": "happy",
+          "headwear": "biology-leafhat",
+          "glasses": "biology-goggles",
+          "top": "biology-coat",
+          "back": "biology-leafpack",
+          "tool": "biology-lens",
+          "badge": "morality-badge",
+          "bg": "morality-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "biology-badge",
+      "slot": "badge",
+      "theme": "biology",
+      "name": "叶脉观察徽",
+      "price": 0,
+      "shots": [
+        "biology-badge-full.png",
+        "biology-badge-side.png",
+        "biology-badge-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "badge",
+        "itemId": "biology-badge",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 75,
+        "look": {
+          "mood": "happy",
+          "headwear": "biology-leafhat",
+          "glasses": "biology-goggles",
+          "top": "biology-coat",
+          "back": "biology-leafpack",
+          "tool": "biology-lens",
+          "badge": "biology-badge",
+          "bg": "morality-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "biology-bg",
+      "slot": "bg",
+      "theme": "biology",
+      "name": "温室标本墙",
+      "price": 0,
+      "shots": [
+        "biology-bg-full.png",
+        "biology-bg-side.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "bg",
+        "itemId": "biology-bg",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 72,
+        "look": {
+          "mood": "happy",
+          "headwear": "biology-leafhat",
+          "glasses": "biology-goggles",
+          "top": "biology-coat",
+          "back": "biology-leafpack",
+          "tool": "biology-lens",
+          "badge": "biology-badge",
+          "bg": "biology-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "chemistry-beret",
+      "slot": "headwear",
+      "theme": "chemistry",
+      "name": "元素贝雷帽",
+      "price": 220,
+      "shots": [
+        "chemistry-beret-full.png",
+        "chemistry-beret-side.png",
+        "chemistry-beret-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "headwear",
+        "itemId": "chemistry-beret",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 75,
+        "look": {
+          "mood": "happy",
+          "headwear": "chemistry-beret",
+          "glasses": "biology-goggles",
+          "top": "biology-coat",
+          "back": "biology-leafpack",
+          "tool": "biology-lens",
+          "badge": "biology-badge",
+          "bg": "biology-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "chemistry-goggles",
+      "slot": "glasses",
+      "theme": "chemistry",
+      "name": "光谱护目镜",
+      "price": 200,
+      "shots": [
+        "chemistry-goggles-full.png",
+        "chemistry-goggles-side.png",
+        "chemistry-goggles-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "glasses",
+        "itemId": "chemistry-goggles",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 75,
+        "look": {
+          "mood": "happy",
+          "headwear": "chemistry-beret",
+          "glasses": "chemistry-goggles",
+          "top": "biology-coat",
+          "back": "biology-leafpack",
+          "tool": "biology-lens",
+          "badge": "biology-badge",
+          "bg": "biology-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "chemistry-robe",
+      "slot": "top",
+      "theme": "chemistry",
+      "name": "星蓝实验袍",
+      "price": 260,
+      "shots": [
+        "chemistry-robe-full.png",
+        "chemistry-robe-side.png",
+        "chemistry-robe-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "top",
+        "itemId": "chemistry-robe",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 75,
+        "look": {
+          "mood": "happy",
+          "headwear": "chemistry-beret",
+          "glasses": "chemistry-goggles",
+          "top": "chemistry-robe",
+          "back": "biology-leafpack",
+          "tool": "biology-lens",
+          "badge": "biology-badge",
+          "bg": "biology-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "chemistry-flaskpack",
+      "slot": "back",
+      "theme": "chemistry",
+      "name": "试剂收纳包",
+      "price": 260,
+      "shots": [
+        "chemistry-flaskpack-full.png",
+        "chemistry-flaskpack-side.png",
+        "chemistry-flaskpack-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "back",
+        "itemId": "chemistry-flaskpack",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 78,
+        "look": {
+          "mood": "happy",
+          "headwear": "chemistry-beret",
+          "glasses": "chemistry-goggles",
+          "top": "chemistry-robe",
+          "back": "chemistry-flaskpack",
+          "tool": "biology-lens",
+          "badge": "biology-badge",
+          "bg": "biology-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "chemistry-flask",
+      "slot": "tool",
+      "theme": "chemistry",
+      "name": "星光锥形瓶",
+      "price": 120,
+      "shots": [
+        "chemistry-flask-full.png",
+        "chemistry-flask-side.png",
+        "chemistry-flask-bust.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "tool",
+        "itemId": "chemistry-flask",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 77,
+        "look": {
+          "mood": "happy",
+          "headwear": "chemistry-beret",
+          "glasses": "chemistry-goggles",
+          "top": "chemistry-robe",
+          "back": "chemistry-flaskpack",
+          "tool": "chemistry-flask",
+          "badge": "biology-badge",
+          "bg": "biology-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "chemistry-badge",
+      "slot": "badge",
+      "theme": "chemistry",
+      "name": "元素周期徽",
+      "price": 0,
+      "shots": [
+        "chemistry-badge-full.png",
+        "chemistry-badge-side.png",
+        "chemistry-badge-head.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "badge",
+        "itemId": "chemistry-badge",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 79,
+        "look": {
+          "mood": "happy",
+          "headwear": "chemistry-beret",
+          "glasses": "chemistry-goggles",
+          "top": "chemistry-robe",
+          "back": "chemistry-flaskpack",
+          "tool": "chemistry-flask",
+          "badge": "chemistry-badge",
+          "bg": "biology-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    },
+    {
+      "id": "chemistry-bg",
+      "slot": "bg",
+      "theme": "chemistry",
+      "name": "光谱实验室",
+      "price": 0,
+      "shots": [
+        "chemistry-bg-full.png",
+        "chemistry-bg-side.png"
+      ],
+      "wear": {
+        "ok": true,
+        "slot": "bg",
+        "itemId": "chemistry-bg",
+        "cost": 0,
+        "removed": []
+      },
+      "lookOk": true,
+      "stats": {
+        "active": 1,
+        "created": 1,
+        "disposed": 0,
+        "instances": 1,
+        "meshes": 90,
+        "look": {
+          "mood": "happy",
+          "headwear": "chemistry-beret",
+          "glasses": "chemistry-goggles",
+          "top": "chemistry-robe",
+          "back": "chemistry-flaskpack",
+          "tool": "chemistry-flask",
+          "badge": "chemistry-badge",
+          "bg": "chemistry-bg"
+        },
+        "view": "full"
+      },
+      "ok": true
+    }
+  ],
+  "ui": {
+    "error": "page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('.partner-trybar') to be visible\n",
+    "previewError": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('.partner-float').first()\n    - locator resolved to <uni-view data-v-745a9fa1=\"\" class=\"partner-float\">…</uni-view>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n"
+  },
+  "collection": {
+    "count": 5,
+    "suitComplete": 4,
+    "frames": [
+      "suit-frame-history",
+      "suit-frame-geography",
+      "suit-frame-morality",
+      "suit-frame-biology",
+      "suit-frame-chemistry"
+    ],
+    "chips": [
+      "✨ 青衿学士",
+      "✨ 山河行者",
+      "✨ 明德议事官",
+      "✨ 万物观察师",
+      "✨ 外观 5/6"
+    ]
+  },
+  "profile": {
+    "groups": [
+      {
+        "title": "🎖 等级称号",
+        "items": 11
+      },
+      {
+        "title": "🏺 历史",
+        "items": 7
+      },
+      {
+        "title": "🌍 地理",
+        "items": 5
+      },
+      {
+        "title": "⚖️ 道德与法治",
+        "items": 7
+      },
+      {
+        "title": "🧬 生物",
+        "items": 6
+      },
+      {
+        "title": "⚗️ 化学",
+        "items": 5
+      },
+      {
+        "title": "🏅 成就称号",
+        "items": 5
+      },
+      {
+        "title": "✨ 学科外观称号",
+        "items": 5
+      }
+    ],
+    "suitGroup": {
+      "title": "✨ 学科外观称号",
+      "items": 5
+    },
+    "suitNames": [
+      "🏺 青衿学士",
+      "🧭 山河行者",
+      "⚖️ 明德议事官",
+      "🌿 万物观察师",
+      "⚗️ 元素炼金师"
+    ]
+  },
+  "consoleErrors": [
+    "The script has an unsupported MIME type ('text/html')."
+  ],
+  "pageErrors": [],
+  "pinia": {
+    "keys": [
+      "game",
+      "user"
+    ]
+  },
+  "finishedAt": "2026-12-17T07:30:25.333Z",
+  "summary": {
+    "items": 35,
+    "ok": 35,
+    "lookMatched": 35,
+    "pageErrors": 0,
+    "consoleErrors": 1
+  }
+}

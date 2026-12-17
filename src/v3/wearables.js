@@ -237,6 +237,10 @@ function buildBack(item, color, deep) {
   const leather = standard('#806047')
   const cream = standard('#f2e7cd')
   group.position.set(0.18, 2.42, -0.36)
+  if (['history-scrollpack', 'geography-backpack', 'morality-satchel', 'biology-leafpack', 'chemistry-flaskpack'].includes(item.id)) {
+    // 与 P1 远征包共用后背深度，避免包体嵌入厚外套和帽兜。
+    group.position.z = -0.64
+  }
 
   if (item.id === 'back-cape') {
     group.position.set(0, 2.52, -0.64)
@@ -372,11 +376,22 @@ function buildBadge(item, color) {
     ring(group, 'bronze-time-ring', [0, 0, 0.032], 0.065, 0.009, gold)
     box(group, 'clock-hand', [0.018, 0.018, 0.038], [0.012, 0.085, 0.009], gold).rotation.z = -0.5
   } else if (item.id === 'geography-badge') {
-    const mountain = add(group, 'mountain-icon', new THREE.ConeGeometry(0.065, 0.1, 3), gold, [0, 0, 0.035])
-    mountain.rotation.z = Math.PI
+    for (const [side, x, height] of [[-1, -0.035, 0.085], [1, 0.035, 0.115]]) {
+      const peak = add(group, `mountain-peak-${side < 0 ? 'left' : 'right'}`, new THREE.ConeGeometry(0.047, height, 3), gold, [x, -0.005, 0.035])
+      peak.rotation.z = Math.PI
+      peak.rotation.y = side * 0.18
+    }
+    tube(group, [[-0.07, -0.052, 0.04], [0, -0.035, 0.04], [0.07, -0.052, 0.04]], 0.006, gold, 'contour-line')
   } else if (item.id === 'morality-badge') {
-    tube(group, [[-0.065, 0.025, 0.035], [0, -0.055, 0.035], [0.065, 0.025, 0.035]], 0.009, gold, 'scale-icon')
-    box(group, 'scale-beam', [0, 0.035, 0.035], [0.13, 0.01, 0.01], gold)
+    box(group, 'scale-post', [0, -0.005, 0.035], [0.011, 0.105, 0.011], gold)
+    box(group, 'scale-beam', [0, 0.04, 0.035], [0.14, 0.011, 0.011], gold)
+    box(group, 'scale-base', [0, -0.058, 0.035], [0.085, 0.012, 0.012], gold)
+    for (const side of [-1, 1]) {
+      const label = side < 0 ? 'left' : 'right'
+      tube(group, [[side * 0.059, 0.036, 0.038], [side * 0.059, -0.018, 0.038]], 0.005, gold, `scale-chain-${label}`)
+      const pan = ring(group, `scale-pan-${label}`, [side * 0.059, -0.03, 0.04], 0.026, 0.007, gold)
+      pan.scale.y = 0.38
+    }
   } else if (item.id === 'biology-badge') {
     iconLeaf(group, '#d7e8b3', [0, 0, 0.04], 0.8)
   } else {
@@ -385,6 +400,102 @@ function buildBadge(item, color) {
       orbit.scale.y = 0.43
       orbit.rotation.z = axis * Math.PI / 3
     }
+  }
+  return group
+}
+
+function buildBackground(item, color) {
+  const group = new THREE.Group()
+  const accent = standard(color, {
+    transparent: true, opacity: 0.2, depthWrite: false,
+    side: THREE.DoubleSide, roughness: 1
+  })
+  const gold = standard('#b99b58', {
+    transparent: true, opacity: 0.24, depthWrite: false,
+    side: THREE.DoubleSide, roughness: 1
+  })
+  const pale = standard('#f6f0dc', {
+    transparent: true, opacity: 0.34, depthWrite: false,
+    side: THREE.DoubleSide, roughness: 1
+  })
+  const backdrop = (object) => {
+    object.castShadow = false
+    object.receiveShadow = false
+    object.renderOrder = -10
+    return object
+  }
+  const addBackdrop = (name, geometry, material, position) => backdrop(add(group, name, geometry, material, position))
+
+  if (item.id === 'history-bg') {
+    addBackdrop('backdrop-scroll', new THREE.BoxGeometry(0.58, 2.35, 0.025), pale, [-1.32, 2.55, -1.7])
+    for (const x of [-1.63, -1.01]) addBackdrop('scroll-rod', new THREE.CylinderGeometry(0.035, 0.035, 2.5, 12), gold, [x, 2.55, -1.68])
+    for (let index = 0; index < 4; index += 1) {
+      addBackdrop('scroll-ink-line', new THREE.BoxGeometry(0.34 - index * 0.035, 0.018, 0.012), accent, [-1.32, 3.1 - index * 0.28, -1.66])
+    }
+    addBackdrop('distant-city', new THREE.BoxGeometry(1.25, 0.48, 0.04), accent, [1.12, 0.62, -1.55])
+    for (let index = 0; index < 4; index += 1) {
+      addBackdrop('city-crenel', new THREE.BoxGeometry(0.16, 0.18, 0.04), accent, [0.62 + index * 0.32, 0.94, -1.54])
+    }
+    tube(group, [[0.35, 1.1, -1.62], [0.75, 1.55, -1.62], [1.1, 1.18, -1.62], [1.55, 1.68, -1.62]], 0.018, accent, 'distant-mountain')
+  } else if (item.id === 'geography-bg') {
+    for (let line = 0; line < 5; line += 1) {
+      const points = []
+      for (let step = 0; step <= 8; step += 1) {
+        const x = -1.8 + step * 0.45
+        points.push([x, 1.15 + line * 0.52 + Math.sin(step * 0.85 + line) * 0.16, -1.65])
+      }
+      const contour = tube(group, points, 0.009, accent, line === 0 ? 'backdrop-contours' : `contour-${line}`)
+      backdrop(contour)
+    }
+    for (const [x, height] of [[-1.1, 0.9], [1.12, 1.2]]) {
+      const mountain = addBackdrop('distant-peak', new THREE.ConeGeometry(0.48, height, 3), accent, [x, 0.65 + height / 2, -1.72])
+      mountain.rotation.y = 0.35
+    }
+    tube(group, [[-1.45, 3.55, -1.5], [-0.7, 3.85, -1.5], [0.1, 3.55, -1.5], [0.9, 3.78, -1.5], [1.48, 3.42, -1.5]], 0.012, gold, 'flight-route')
+  } else if (item.id === 'morality-bg') {
+    addBackdrop('backdrop-arch', new THREE.BoxGeometry(0.11, 2.65, 0.08), accent, [-1.02, 2.05, -1.65])
+    addBackdrop('arch-column-right', new THREE.BoxGeometry(0.11, 2.65, 0.08), accent, [1.02, 2.05, -1.65])
+    const arch = addBackdrop('arch-top', new THREE.TorusGeometry(1.02, 0.05, 8, 36, Math.PI), accent, [0, 3.32, -1.65])
+    arch.rotation.z = 0
+    for (const x of [-1.02, 1.02]) {
+      addBackdrop('arch-base', new THREE.BoxGeometry(0.34, 0.12, 0.12), gold, [x, 0.72, -1.62])
+    }
+    for (const side of [-1, 1]) {
+      tube(group, [[side * 1.28, 1.1, -1.45], [side * 1.42, 1.75, -1.45], [side * 1.3, 2.35, -1.45]], 0.018, gold, 'olive-branch')
+      for (let index = 0; index < 3; index += 1) {
+        const leaf = sphere(group, 'olive-leaf', [side * (1.23 + index * 0.055), 1.4 + index * 0.28, -1.43], [0.055, 0.13, 0.018], accent)
+        leaf.rotation.z = side * 0.65
+        backdrop(leaf)
+      }
+    }
+  } else if (item.id === 'biology-bg') {
+    for (const [x, y, scale, rotation] of [[-1.38, 2.55, 1.8, -0.5], [1.38, 1.65, 1.45, 0.55], [1.25, 3.55, 1.1, -0.25]]) {
+      const leaf = sphere(group, x < 0 ? 'backdrop-leaves' : 'specimen-leaf', [x, y, -1.62], [0.16 * scale, 0.42 * scale, 0.025], accent)
+      leaf.rotation.z = rotation
+      backdrop(leaf)
+      tube(group, [[x, y - 0.34 * scale, -1.57], [x, y + 0.34 * scale, -1.57]], 0.009, gold, 'leaf-vein')
+    }
+    for (const [x, y, radius] of [[-1.22, 3.72, 0.22], [1.35, 2.85, 0.17]]) {
+      backdrop(ring(group, 'cell-membrane', [x, y, -1.55], radius, 0.012, gold))
+      backdrop(sphere(group, 'cell-nucleus', [x + 0.04, y - 0.02, -1.53], [radius * 0.28, radius * 0.28, 0.018], accent))
+    }
+  } else if (item.id === 'chemistry-bg') {
+    for (let index = 0; index < 7; index += 1) {
+      addBackdrop(index === 0 ? 'backdrop-grid' : 'grid-vertical', new THREE.BoxGeometry(0.009, 3.8, 0.012), accent, [-1.65 + index * 0.55, 2.45, -1.75])
+    }
+    for (let index = 0; index < 6; index += 1) {
+      addBackdrop('grid-horizontal', new THREE.BoxGeometry(3.35, 0.009, 0.012), accent, [0, 0.75 + index * 0.62, -1.75])
+    }
+    for (const [x, y, scale] of [[-1.3, 2.95, 1], [1.32, 3.45, 0.75]]) {
+      for (let axis = 0; axis < 3; axis += 1) {
+        const orbit = ring(group, 'background-atom-orbit', [x, y, -1.55], 0.25 * scale, 0.009, gold)
+        orbit.rotation.x = axis * Math.PI / 3
+        backdrop(orbit)
+      }
+    }
+    addBackdrop('distant-flask-neck', new THREE.BoxGeometry(0.12, 0.42, 0.04), pale, [1.3, 1.22, -1.5])
+    const flask = addBackdrop('distant-flask-body', new THREE.ConeGeometry(0.3, 0.55, 4), pale, [1.3, 0.83, -1.5])
+    flask.rotation.z = Math.PI
   }
   return group
 }
@@ -400,6 +511,7 @@ export function buildWearable(item, context = {}) {
     case 'back': object = buildBack(item, color, deep); break
     case 'tool': object = buildTool(item, color, deep); break
     case 'badge': object = buildBadge(item, color); break
+    case 'bg': object = buildBackground(item, color); break
     default: object = new THREE.Group()
   }
   object.name = `wear-${item.id}`
@@ -419,7 +531,7 @@ export class WearableRig {
 
   applyLook(look) {
     this.look = resolveLook(look)
-    const slots = ['headwear', 'glasses', 'mask', 'top', 'back', 'tool', 'badge']
+    const slots = ['headwear', 'glasses', 'mask', 'top', 'back', 'tool', 'badge', 'bg']
     for (const slot of slots) {
       const id = this.look[slot]
       const item = id ? ITEM_MAP.get(id) : undefined

@@ -1,0 +1,37 @@
+/**
+ * 伙伴货架展示层：只决定“货架上陈列什么”，不参与拥有权、穿戴与渲染。
+ *
+ * 调试期只展示已在 3D 分层目录（v3/catalog.js）落地的件；
+ * 旧配饰不删除、不改 owned / wearing 数据，只在货架副本上标记 deprecated。
+ * 一键恢复：把 SHELF_ONLY_NEW_LAYERS 改为 false，旧配饰立即回到货架。
+ *
+ * 注意：伙伴页、答题页、结算页的穿戴渲染走 partnerCatalog.js 的 layerStack
+ * 与 v3 的 look 映射，不读取本文件，因此不会被这里的过滤影响。
+ */
+import { ITEM_MAP } from '../v3/catalog.js'
+import { itemsOfSlot, LEGACY_LAYER_ITEMS } from './partnerItems.js'
+
+export const SHELF_ONLY_NEW_LAYERS = true
+
+// 新分层件 = 已在 3D 分层目录注册、可进入新外观链路的商品 ID
+export function isNewLayerItem(id) {
+  return Boolean(id) && ITEM_MAP.has(id)
+}
+
+// 货架副本统一带上 deprecated 标记；原目录对象不被改写
+export function markShelfItem(item) {
+  return { ...item, deprecated: !isNewLayerItem(item.id) }
+}
+
+export function shelfItemsOfSlot(slot, { onlyNewLayers = SHELF_ONLY_NEW_LAYERS } = {}) {
+  const rows = itemsOfSlot(slot).map(markShelfItem)
+  return onlyNewLayers ? rows.filter((item) => !item.deprecated) : rows
+}
+
+// 老档案迁移来的 face-glasses / face-mask：原本只对拥有者回显，调试期同样不上架
+export function shelfLegacyItemsOfSlot(slot, owned = [], { onlyNewLayers = SHELF_ONLY_NEW_LAYERS } = {}) {
+  const rows = (LEGACY_LAYER_ITEMS || [])
+    .filter((item) => item.slot === slot && Array.isArray(owned) && owned.includes(item.id))
+    .map((item) => ({ ...item, deprecated: true }))
+  return onlyNewLayers ? [] : rows
+}

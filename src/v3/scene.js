@@ -16,7 +16,7 @@ const GLB_PATH = 'static/xingya-base.glb'
 const MASK_PATH = 'static/xingya-mask.png'
 
 // dispose 自测用：window.__xingya3d 暴露场景生命周期与网格计数，便于 DevTools 核对无残留。
-export const xingyaDebug = { created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full' }
+export const xingyaDebug = { created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full', instances: new Set() }
 if (typeof window !== 'undefined') window.__xingya3d = xingyaDebug
 
 function assetUrl(path) {
@@ -97,6 +97,7 @@ export class XingyaScene {
     this.animate()
     xingyaDebug.created += 1
     xingyaDebug.active += 1
+    xingyaDebug.instances.add(this)
     void this.loadAvatar()
   }
 
@@ -412,6 +413,7 @@ export class XingyaScene {
     this.disposed = true
     xingyaDebug.active -= 1
     xingyaDebug.disposed += 1
+    xingyaDebug.instances.delete(this)
     cancelAnimationFrame(this.frame)
     this.resizeObserver.disconnect()
     this.controls.dispose()

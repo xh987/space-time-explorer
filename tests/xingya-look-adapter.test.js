@@ -32,7 +32,8 @@ test('未建模的同槽商品显式标记为主题回退，而不是冒充精�
   assert.equal(result.look.glasses, 'geography-glasses')
   assert.equal(result.look.top, 'geography-jacket')
   assert.equal(result.look.back, 'geography-backpack')
-  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'theme-fallback', 'theme-fallback', 'theme-fallback', 'preview-only', 'preview-only'])
+  // 未传 tool/badge 时，主舞台用当前学科套装做空装扮橱窗预览（不代表拥有）
+  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'theme-fallback', 'theme-fallback', 'theme-fallback', 'empty-theme-preset', 'empty-theme-preset'])
   assert.equal(result.resolutions[0].formalId, 'hat-beret')
 })
 
@@ -46,6 +47,44 @@ test('未知 ID、面具互斥和空装扮均安全', () => {
   const empty = layersToLook({}, mood, 'biology')
   assert.equal(empty.headwear, 'biology-leafhat')
   assert.equal(empty.tool, 'biology-lens')
+})
+
+test('五学科手持与徽章已是正式 ID：显式穿戴时精确驱动并标记 exact', () => {
+  const pairs = [
+    ['history-scroll', 'history-badge'],
+    ['geography-compass', 'geography-badge'],
+    ['morality-book', 'morality-badge'],
+    ['biology-lens', 'biology-badge'],
+    ['chemistry-flask', 'chemistry-badge']
+  ]
+  for (const [tool, badge] of pairs) {
+    const result = adaptLayers({ tool, badge }, mood, 'history')
+    assert.equal(result.look.tool, tool)
+    assert.equal(result.look.badge, badge)
+    for (const [slot, id] of [['tool', tool], ['badge', badge]]) {
+      const resolution = result.resolutions.find((row) => row.slot === slot)
+      assert.equal(resolution.modelId, id)
+      assert.equal(resolution.formalId, id)
+      assert.equal(resolution.status, 'exact')
+    }
+  }
+})
+
+test('未知手持或徽章 ID 安全回退到当前学科预览，不把未知 ID 传入场景', () => {
+  const result = adaptLayers({ tool: 'future-tool', badge: 'future-badge' }, mood, 'biology')
+  assert.equal(result.look.tool, 'biology-lens')
+  assert.equal(result.look.badge, 'biology-badge')
+  assert.ok(result.resolutions.filter((row) => row.slot === 'tool' || row.slot === 'badge').every((row) => row.status === 'theme-fallback'))
+})
+
+test('场景背景只在显式传入有效原型 ID 时启用，不随学科主题自动覆盖 P1 背景', () => {
+  const explicit = adaptLayers({ bg: 'history-bg' }, mood, 'geography')
+  assert.equal(explicit.look.bg, 'history-bg')
+  assert.equal(explicit.resolutions.find((row) => row.slot === 'bg').status, 'exact')
+  const implicit = adaptLayers({}, mood, 'history')
+  assert.equal(implicit.look.bg, undefined)
+  const unknown = adaptLayers({ bg: 'future-bg' }, mood, 'history')
+  assert.equal(unknown.look.bg, undefined)
 })
 
 test('心情区间沿用已验收的 20/40/80 分界', () => {

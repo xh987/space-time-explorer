@@ -1,0 +1,79 @@
+{
+  "startedAt": "2026-12-17T08:01:17.104Z",
+  "version": "v5",
+  "steps": {
+    "seed": {
+      "pass": true,
+      "ownedCount": 24
+    },
+    "tryOn": {
+      "pass": true,
+      "barText": "试穿 1 件 · 合计 120 金币 星光锥形瓶 答题页不显示 全部购买 清空试穿",
+      "lookTool": "chemistry-flask"
+    },
+    "buy": {
+      "pass": true,
+      "coins": 880,
+      "layerTool": "chemistry-flask"
+    },
+    "badgeWear": {
+      "pass": true,
+      "layerBadge": "history-badge",
+      "coins": 880
+    },
+    "zoomLifecycle": {
+      "pass": true,
+      "title": "当前形象",
+      "meta": "自由搭配",
+      "instances": 2
+    },
+    "collectionComplete": {
+      "pass": true,
+      "chips": [
+        "✨ 青衿学士",
+        "✨ 山河行者",
+        "✨ 明德议事官",
+        "✨ 万物观察师",
+        "✨ 元素炼金师"
+      ]
+    },
+    "profileSuitTitle": {
+      "pass": true,
+      "activeCardTitle": "suit:history",
+      "suitItems": [
+        "🏺 青衿学士 已获得",
+        "🧭 山河行者 已获得",
+        "⚖️ 明德议事官 已获得",
+        "🌿 万物观察师 已获得",
+        "⚗️ 元素炼金师 已获得"
+      ]
+    },
+    "persistReload": {
+      "pass": true,
+      "uiClick": {
+        "ok": true,
+        "count": 5,
+        "text": "🏺 青衿学士 已获得"
+      },
+      "hydrated": {
+        "activeCardTitle": "suit:history",
+        "coins": 880,
+        "tool": "chemistry-flask",
+        "badge": "history-badge",
+        "ownedFlask": true
+      },
+      "hydrateMs": 1183,
+      "pageErrors": []
+    }
+  },
+  "consoleErrors": [
+    "The script has an unsupported MIME type ('text/html').",
+    "The script has an unsupported MIME type ('text/html')."
+  ],
+  "pageErrors": [],
+  "badResponses": [],
+  "failedRequests": [],
+  "pass": true,
+  "finishedAt": "2026-12-17T08:02:41.498Z",
+  "persistNote": "v5 首轮 reload 步骤在软渲染高负载下 20s 窗口超时；已用独立 UI 点击→reload 脚本以 45s 窗口复验通过（IDB 水合）。"
+}

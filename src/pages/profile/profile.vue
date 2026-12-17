@@ -114,6 +114,22 @@
               </view>
             </view>
           </view>
+          <view v-if="titleState.suitTitles && titleState.suitTitles.length" class="ts-group">
+            <text class="ts-group-title">✨ 学科外观称号</text>
+            <view class="ts-grid">
+              <view
+                v-for="item in titleState.suitTitles"
+                :key="item.id"
+                class="ts-item"
+                :class="{ on: item.complete, equipped: userStore.activeLevelTitle === LEVEL_TITLE_OFF && userStore.activeCardTitle === item.id }"
+                :style="item.complete ? { '--ts-accent': item.accent, '--ts-tint': item.tint } : null"
+                @tap="pickTitle(item)"
+              >
+                <text class="ts-name">{{ item.icon }} {{ item.short }}</text>
+                <text class="ts-state">{{ item.complete ? (userStore.activeLevelTitle === LEVEL_TITLE_OFF && userStore.activeCardTitle === item.id ? '佩戴中' : '已获得') : '外观 ' + item.owned + '/' + item.total }}</text>
+              </view>
+            </view>
+          </view>
         </view>
       </view>
     </view>
@@ -193,7 +209,7 @@
     <!-- 学习伙伴：入口卡片，点开弹层，不新增页面 -->
     <view class="companion-card" @tap="openCompanion">
       <view class="companion-entry-avatar">
-        <PartnerAvatar :w="44" :h="64" view="head" :mood="userStore.companionMood.value" round />
+        <XingyaThumb :w="44" :h="64" view="head" round />
       </view>
       <view class="companion-entry-info">
         <text class="card-title companion-entry-title">🌱 学习伙伴</text>
@@ -853,9 +869,10 @@ import {
   moodLabel,
   companionTitleFor
 } from '../../utils/companion'
-import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import XingyaThumb from '../../components/XingyaThumb.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
-import { WARDROBE_SLOTS, SLOT_NAMES, itemsOfSlot, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
+import { WARDROBE_SLOTS, SLOT_NAMES, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
+import { shelfItemsOfSlot } from '../../utils/partnerShelf'
 import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
 import { COLLECTIBLES } from '../../utils/contentCoinPolicy'
 import { collectionProgress as buildCollectionProgress } from '../../utils/collectibles'
@@ -924,7 +941,7 @@ const refreshVolumeTitle = () => {
 
 // 收藏称号：25 册 + 5 学科，只读 owned；佩戴最多 1 个，空串回落到星数称号
 const titleSheetOpen = ref(false)
-const titleState = computed(() => buildCardTitleState(userStore.companionCards.owned, store.achievements))
+const titleState = computed(() => buildCardTitleState(userStore.companionCards.owned, store.achievements, userStore.companionOutfits.owned))
 const equippedTitle = computed(() => {
   const id = userStore.activeCardTitle
   if (!id) return null
@@ -1180,16 +1197,17 @@ const closeShop = () => {
 // 商店分组汇总：入口与组头统一展示「已拥有/总数」
 const ownedBadgeCount = computed(() => shopItems.filter((i) => isOwned(i.id)).length)
 const ownedCharacterCount = computed(() => companionCharacters.value.filter((i) => i.owned).length)
-// 伙伴单品：按 15 个槽位分组陈列；分母只算在售件，不把旧版 id 并进来
+// 伙伴单品：按 15 个槽位分组陈列；分母只算在售件，不把旧版 id 并进来。
+// 展示过滤只影响货架，旧配饰的 owned / wearing 与渲染仍走原数据。
 const layerShopGroups = computed(() => WARDROBE_SLOTS.map((slot) => {
-  const items = itemsOfSlot(slot).map((item) => ({ ...item, slotName: SLOT_NAMES[slot] }))
+  const items = shelfItemsOfSlot(slot).map((item) => ({ ...item, slotName: SLOT_NAMES[slot] }))
   return {
     slot,
     name: SLOT_NAMES[slot],
     items,
     owned: items.filter((i) => layerItemOwned(i.id)).length
   }
-}))
+}).filter((group) => group.items.length > 0))
 const layerShopItems = computed(() => layerShopGroups.value.reduce((list, group) => list.concat(group.items), []))
 const ownedLayerCount = computed(() => layerShopItems.value.filter((i) => layerItemOwned(i.id)).length)
 const layerItemOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)

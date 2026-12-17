@@ -130,14 +130,14 @@
           </view>
           <view class="partner-mini">
             <text class="partner-mini-label">答题页预览</text>
-            <PartnerAvatar v-if="useLayered" :w="56" :h="80" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+            <XingyaThumb v-if="useLayered" :w="56" :h="80" view="head" />
             <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '56px', height: '56px' }" />
           </view>
         </view>
         <!-- 吸顶小预览：只占固定高度，列表从它下方开始，不抢滑动起始点 -->
         <view class="partner-sticky">
           <view class="partner-sticky-main" @tap="openPreview">
-            <PartnerAvatar v-if="useLayered" :w="40" :h="56" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+            <XingyaThumb v-if="useLayered" :w="40" :h="56" view="head" />
             <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '44px', height: '44px' }" />
             <view class="partner-sticky-info">
               <text class="partner-sticky-title">{{ tryOnCount ? '试穿 ' + tryOnCount + ' 件' : '当前形象' }}</text>
@@ -187,6 +187,15 @@
         </view>
       </view>
 
+      <!-- 五学科 35 件正式外观：套装进度 + 逐件试穿/穿戴，复用上方 pickLayer 流程 -->
+      <SubjectSuitPanel
+        :owned="userStore.companionOutfits.owned"
+        :achievements="store.achievements"
+        :layers="lookLayers"
+        :try-on="tryOnMap"
+        @pick="pickLayer"
+      />
+
       <view class="companion-section">
         <view class="companion-section-head">
           <view class="companion-section-label">
@@ -233,17 +242,25 @@
 
     <!-- 右下角小预览：只占 64px 触控区，点开可看整体；不挡列表滑动 -->
     <view v-if="!previewOpen" class="partner-float" :class="{ 'with-trybar': tryOnCount > 0 }" @tap="openPreview">
-      <PartnerAvatar v-if="useLayered" :w="44" :h="60" view="head" :mood="userStore.companionMood.value" :layers="previewLayers" />
+      <XingyaThumb v-if="useLayered" :w="44" :h="60" view="head" />
       <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '48px', height: '48px' }" />
       <text v-if="tryOnCount" class="partner-float-tag">{{ tryOnCount }}</text>
     </view>
     <view v-if="previewOpen" class="partner-preview-mask" @tap="closePreview">
       <view class="partner-preview-panel" @tap.stop>
         <view class="partner-preview-close" @tap="closePreview">✕</view>
-        <text class="partner-preview-title">当前试穿</text>
+        <text class="partner-preview-title">{{ tryOnCount > 0 ? '当前试穿' : '当前形象' }}</text>
         <view class="partner-preview-stage">
-          <!-- 新 AI 立绘模式：直接显示当前主题整套立绘，和主形象一致；分层 2D 模式沿用旧小人 -->
-          <PartnerAvatar v-if="useLayered" :w="260" :h="360" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" />
+          <!-- 分层模式：放大预览同样挂实时 3D 舞台，试穿/穿戴逐件反映；场景关闭即 dispose -->
+          <Xingya3DAvatar
+            v-if="useLayered"
+            :w="300"
+            :h="360"
+            view="full"
+            :mood="userStore.companionMood.value"
+            :layers="previewLayers"
+            :theme="targetSubjectItem.id"
+          />
           <PartnerFigure v-else :w="260" :h="360" :mood="userStore.companionMood.value" :express="facePick" :theme="figureTheme" />
         </view>
         <text v-if="!useLayered" class="partner-preview-model">整体效果示意 · 按当前搭配展示对应整套立绘</text>
@@ -306,15 +323,17 @@ import {
   companionTitleFor,
   DECAY_MAX_DAYS
 } from '../../utils/companion'
-import { WARDROBE_SLOTS, SLOT_NAMES, LEGACY_LAYER_ITEMS, itemsOfSlot, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
+import { WARDROBE_SLOTS, SLOT_NAMES, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
+import { shelfItemsOfSlot, shelfLegacyItemsOfSlot } from '../../utils/partnerShelf'
 import { moodCurveOf, personaOutingCoinPercent } from '../../utils/companionPersona'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET } from '../../data/collectibles'
 import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel, weeklyProgress } from '../../utils/collectibles'
 import { playCardReveal } from '../../utils/sfx'
 import { lookHasLayers } from '../../utils/partnerCatalog'
 import { countOwnedCards } from '../../utils/cardUnlock'
-import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import XingyaThumb from '../../components/XingyaThumb.vue'
 import Xingya3DAvatar from '../../components/Xingya3DAvatar.vue'
+import SubjectSuitPanel from '../../components/SubjectSuitPanel.vue'
 import PartnerFigure from '../../components/PartnerFigure.vue'
 import CompanionStage from '../../components/CompanionStage.vue'
 import { getImageUrl } from '../../utils/questionConfig'
@@ -362,7 +381,7 @@ const companionMoodText = computed(() => {
   return moodLabel(userStore.companionMood.value)
 })
 const companionHeadAvatar = computed(() => (
-  useLayered.value ? '/static/companion/guide-avatar.webp' : getImageUrl('partner-art/head-happy.webp')
+  useLayered.value ? '/static/xingya-front-face.png' : getImageUrl('partner-art/head-happy.webp')
 ))
 const companionMoodFace = computed(() => {
   const v = userStore.companionMood.value
@@ -489,7 +508,16 @@ const passiveActive = computed(() => userStore.companionPassive.unlocked)
 const coinBonusPercent = computed(() => Math.round(passiveBonus(userStore) * 100))
 const characterImage = (image) => `/static/companion/${image}.webp`
 const lookLayers = computed(() => userStore.companionOutfits.layers || {})
-const lookActive = computed(() => lookHasLayers(lookLayers.value))
+// 旧 15 槽的已知 ID 走 partnerCatalog 校验；五学科 35 件使用 tool/badge 等扩展槽，
+// 由正式目录 itemById 判定，否则只穿新件时放大预览底部会误报「还没有试穿」。
+const lookActive = computed(() => {
+  const layers = lookLayers.value
+  if (lookHasLayers(layers)) return true
+  return WARDROBE_SLOTS.some((slot) => {
+    const id = layers[slot]
+    return Boolean(id) && Boolean(itemById(id))
+  })
+})
 // 试穿：只存在本页内存，不写 layers / wearing，也不进存档与云同步；退出页面随组件销毁
 const previewOpen = ref(false)
 const openPreview = () => { previewOpen.value = true }
@@ -514,19 +542,24 @@ const tryOnMiniHint = computed(() => {
   return small.length ? `${small.join('、')} 答题页不显示` : ''
 })
 const chipState = (slot, item) => {
-  if (isTrying(slot, item.id)) return item.achievement ? '试穿中 · 成就解锁' : `试穿中 · ${item.price} 金币`
+  if (isTrying(slot, item.id)) {
+    if (item.achievement) return '试穿中 · 成就解锁'
+    if (item.suitUnlock) return '试穿中 · 套装解锁'
+    return `试穿中 · ${item.price} 金币`
+  }
   if (isWorn(slot, item.id)) return isHiddenByTryOn(item.id) ? '试穿中隐藏' : '使用中'
   if (layerOwned(item.id)) return '已拥有'
-  return item.achievement ? '成就解锁' : item.price + ' 金币'
+  if (item.achievement) return '成就解锁'
+  if (item.suitUnlock) return '集满本科解锁'
+  return item.price + ' 金币'
 }
-// 老档案迁走的 face-glasses / face-mask 只有拥有者才在 chip 里回显
+// 老档案迁走的 face-glasses / face-mask 原本只对拥有者回显；
+// 调试期货架展示层统一过滤旧配饰，穿戴与渲染仍读原 layers。
 const wardrobeRows = computed(() => WARDROBE_SLOTS.map((slot) => {
-  const items = itemsOfSlot(slot).slice()
-  LEGACY_LAYER_ITEMS.forEach((item) => {
-    if (item.slot === slot && userStore.companionOutfits.owned.includes(item.id)) items.push(item)
-  })
+  const items = shelfItemsOfSlot(slot)
+  shelfLegacyItemsOfSlot(slot, userStore.companionOutfits.owned).forEach((item) => items.push(item))
   return { slot, name: SLOT_NAMES[slot], items }
-}))
+}).filter((row) => row.items.length > 0))
 // 已拥有 = 金币买过 ∪ 绑定成就已达成（成就型不出售）
 const layerOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)
 const isWorn = (slot, id) => lookLayers.value[slot] === id
@@ -583,11 +616,13 @@ const pickLayer = (slot, item) => {
   }
   if (isWorn(slot, item.id)) return
   if (!layerOwned(item.id)) {
-    // 金币与成就商品都可先预览；试穿只存在本页内存，不写拥有权。
-    // 成就商品仍不能购买，正式穿戴必须等 layerOwnedBy 校验通过。
+    // 金币、成就与套装解锁件都可先预览；试穿只存在本页内存，不写拥有权。
+    // 成就/套装件不能购买，正式穿戴必须等 layerOwnedBy 校验通过。
     addTryOn(slot, item)
     if (item.achievement) {
       uni.showToast({ title: `试穿预览 · 达成成就后解锁：${item.condition}`, icon: 'none' })
+    } else if (item.suitUnlock) {
+      uni.showToast({ title: `试穿预览 · ${item.condition || '集满本学科 6 件后解锁'}`, icon: 'none' })
     }
     return
   }
@@ -610,7 +645,7 @@ const buyAllTryOn = () => {
   const res = userStore.buyPartnerLayers(entries)
   if (!res.ok) {
     if (res.reason === 'poor') poorToast(res.cost || total)
-    else if (res.reason === 'locked') uni.showToast({ title: '含成就解锁件，无法购买', icon: 'none' })
+    else if (res.reason === 'locked') uni.showToast({ title: '含成就/套装解锁件，无法购买', icon: 'none' })
     else uni.showToast({ title: '购买未完成，金币未变', icon: 'none' })
     return
   }

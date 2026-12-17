@@ -1,10 +1,12 @@
 /**
- * 正式 15 槽 + 0-100 心情 → 3D look + mood enum 的只读映射层。
+ * 正式 17 槽（含五学科新增 tool/badge）+ 0-100 心情 → 3D look + mood enum 的只读映射层。
  *
  * 心情校准依据 utils/companionPersona.js：答题最多回补到 60，喂食一次 +25。
  * 商品原则：已建模的正式 ID 原样保留；未建模的头饰/眼镜/上衣/背饰才使用
  * 当前学科主题件，并在 resolutions 中明确标记 theme-fallback。
- * tool/badge 尚未进入正式衣橱，仅作为主题预览件，不代表玩家已拥有。
+ * 五学科 35 件（含 tool/badge/bg）已升格为正式商品 ID；未显式穿戴时，
+ * 主舞台仍用当前学科套装做空装扮橱窗预览，状态标记为 empty-theme-preset，
+ * 该预览不代表玩家已拥有，拥有/购买/穿戴以 utils/partnerItems.js 与 store 为准。
  */
 
 import { lookForTheme, resolveLook, ITEM_MAP } from './catalog.js'
@@ -63,14 +65,36 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
     }
   }
 
-  // 正式端尚无 tool/badge 槽：明确标记为预览，不写入拥有权或购买状态。
+  // tool/badge 已是正式槽位：显式传入有效正式 ID 时精确穿戴；
+  // 未传时主舞台用当前学科套装件做空装扮橱窗预览（不代表拥有）。
   for (const slot of ['tool', 'badge']) {
-    look[slot] = preset[slot]
-    resolutions.push({ slot, formalId: source[slot] || null, modelId: preset[slot], status: 'preview-only' })
+    const requestedId = source[slot]
+    const requested = requestedId ? ITEM_MAP.get(requestedId) : null
+    if (requested && requested.slot === slot) {
+      look[slot] = requestedId
+      resolutions.push({ slot, formalId: requestedId, modelId: requestedId, status: 'exact' })
+    } else {
+      look[slot] = preset[slot]
+      resolutions.push({
+        slot,
+        formalId: requestedId || null,
+        modelId: preset[slot],
+        status: requestedId ? 'theme-fallback' : 'empty-theme-preset'
+      })
+    }
+  }
+
+  // 场景背景不随学科套装自动套用；只有显式选择有效正式背景时才进入场景。
+  const backgroundId = source.bg
+  const background = backgroundId ? ITEM_MAP.get(backgroundId) : null
+  if (background && background.slot === 'bg') {
+    look.bg = backgroundId
+    resolutions.push({ slot: 'bg', formalId: backgroundId, modelId: backgroundId, status: 'exact' })
+  } else if (backgroundId) {
+    resolutions.push({ slot: 'bg', formalId: backgroundId, modelId: null, status: 'not-3d' })
   }
 
   delete look.mask
-  delete look.bg
   return { look: resolveLook(look), theme: themeId, resolutions }
 }
 

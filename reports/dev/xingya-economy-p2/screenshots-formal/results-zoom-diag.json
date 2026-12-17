@@ -1,0 +1,141 @@
+{
+  "summary": {
+    "trace1First": {
+      "mask": true,
+      "ready": false,
+      "stageOpacity": "0",
+      "fallback": 1,
+      "canvas": {
+        "w": 540,
+        "h": 648,
+        "cw": 300,
+        "ch": 360
+      },
+      "instances": 2,
+      "meta": "还没有试穿，点配饰即可预览",
+      "t": 61
+    },
+    "trace1ReadyAt": 6563,
+    "trace1FallbackSeen": true,
+    "trace1Last": {
+      "mask": true,
+      "ready": true,
+      "stageOpacity": "0",
+      "fallback": 0,
+      "canvas": {
+        "w": 540,
+        "h": 648,
+        "cw": 300,
+        "ch": 360
+      },
+      "instances": 2,
+      "meta": "还没有试穿，点配饰即可预览",
+      "t": 6563
+    },
+    "trace2ReadyAt": 5453,
+    "trace2Last": {
+      "mask": true,
+      "ready": true,
+      "stageOpacity": "0",
+      "fallback": 0,
+      "canvas": {
+        "w": 540,
+        "h": 648,
+        "cw": 300,
+        "ch": 360
+      },
+      "instances": 2,
+      "meta": "还没有试穿，点配饰即可预览",
+      "t": 5453
+    },
+    "logs": [
+      "[warning] [vue-router]: importing from 'vue-router/dist/vue-router.esm-bundler.js' is deprecated. Use 'vue-router' directly.",
+      "[error] The script has an unsupported MIME type ('text/html').",
+      "[warning] [PWA] Service Worker 注册失败: SecurityError: Failed to register a ServiceWorker for scope ('http://127.0.0.1:4174/') with script ('http://127.0.0.1:4174/sw.js?sharecode=NIIFM7FMD2'): The script has an unsupported MIME type ('text/html').",
+      "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "trace1": [
+    {
+      "mask": true,
+      "ready": false,
+      "stageOpacity": "0",
+      "fallback": 1,
+      "canvas": {
+        "w": 540,
+        "h": 648,
+        "cw": 300,
+        "ch": 360
+      },
+      "instances": 2,
+      "meta": "还没有试穿，点配饰即可预览",
+      "t": 61
+    },
+    {
+      "mask": true,
+      "ready": true,
+      "stageOpacity": "0",
+      "fallback": 0,
+      "canvas": {
+        "w": 540,
+        "h": 648,
+        "cw": 300,
+        "ch": 360
+      },
+      "instances": 2,
+      "meta": "还没有试穿，点配饰即可预览",
+      "t": 6563
+    }
+  ],
+  "trace2": [
+    {
+      "mask": true,
+      "ready": false,
+      "stageOpacity": "0",
+      "fallback": 1,
+      "canvas": {
+        "w": 540,
+        "h": 648,
+        "cw": 300,
+        "ch": 360
+      },
+      "instances": 2,
+      "meta": "还没有试穿，点配饰即可预览",
+      "t": 3
+    },
+    {
+      "mask": true,
+      "ready": true,
+      "stageOpacity": "0",
+      "fallback": 0,
+      "canvas": {
+        "w": 540,
+        "h": 648,
+        "cw": 300,
+        "ch": 360
+      },
+      "instances": 2,
+      "meta": "还没有试穿，点配饰即可预览",
+      "t": 5453
+    }
+  ],
+  "allLogs": [
+    "[debug] [vite] connecting...",
+    "[debug] [vite] connected.",
+    "[warning] [vue-router]: importing from 'vue-router/dist/vue-router.esm-bundler.js' is deprecated. Use 'vue-router' directly.",
+    "[error] The script has an unsupported MIME type ('text/html').",
+    "[log] App Launch",
+    "[log] [Persist] Store \"game\" loaded from storage",
+    "[log] [Persist] Store \"user\" loaded from storage",
+    "[log] First launch, ensuring home page is loaded",
+    "[log] App Show",
+    "[warning] [PWA] Service Worker 注册失败: SecurityError: Failed to register a ServiceWorker for scope ('http://127.0.0.1:4174/') with script ('http://127.0.0.1:4174/sw.js?sharecode=NIIFM7FMD2'): The script has an unsupported MIME type ('text/html').",
+    "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[warning] [.WebGL-0x134054c3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ]
+}

@@ -15,7 +15,7 @@
  *   - 其余标量：本地相对 base 有改动就取本地，否则取远端。
  */
 import { resolveFace } from './partnerCatalog'
-import { itemById } from './partnerItems'
+import { itemById, WARDROBE_SLOTS } from './partnerItems'
 
 import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
 import { getLocalDateKey, getLocalWeekKey } from './localDate'
@@ -400,9 +400,20 @@ const LAYER_PREFIX = {
 export function normalizeCompanionLayers(value) {
   const v = toObject(value)
   const out = {}
-  Object.keys(LAYER_PREFIX).forEach((key) => {
+  // 槽位以正式目录 WARDROBE_SLOTS 为准（含五学科新增的 tool/badge）。
+  // 老分层件继续走前缀白名单；五学科 ID 共用学科前缀跨多个槽
+  // （如 history- 同时是帽/镜/衣/背/手持/徽章/背景），不能再靠前缀判槽，
+  // 改为以正式注册表的 slot 归属做精确校验。
+  WARDROBE_SLOTS.forEach((key) => {
     const id = typeof v[key] === 'string' ? v[key] : ''
-    out[key] = LAYER_PREFIX[key].some((prefix) => id.startsWith(prefix)) ? id : ''
+    if (!id) {
+      out[key] = ''
+      return
+    }
+    const prefixes = LAYER_PREFIX[key] || []
+    const item = itemById(id)
+    const exactSlotValid = Boolean(item && item.slot === key)
+    out[key] = exactSlotValid || prefixes.some((prefix) => id.startsWith(prefix)) ? id : ''
   })
   // 老档案：脸饰槽里的眼镜/口罩迁到独立槽位，一次性且幂等，不写版本号
   if (out.face === 'face-glasses') {
@@ -444,7 +455,9 @@ export function normalizeCompanionOutfits(value) {
     const id = layers[key]
     if (!id) return
     const item = itemById(id)
-    if (!owned.includes(id) && !(item && item.achievement)) layers[key] = ''
+    // 成就件（徽章）与套装解锁件（学科背景）同属「非金币拥有」的合法目录件，
+    // 真正的达成/集齐校验在穿戴动作 layerOwnedBy 与 store 层完成。
+    if (!owned.includes(id) && !(item && (item.achievement || item.suitUnlock))) layers[key] = ''
   })
   // 历史冲突组合（面罩+眼镜、全脸面具+嘴胡）在读取时就清掉，
   // 让存储与界面一致，而不是只在渲染层隐藏。

@@ -2,7 +2,7 @@
   <view class="companion-mascot" :class="mascotClass">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
-    <PartnerAvatar :w="56" :h="80" view="head" :mood="mascotMood" round />
+    <XingyaThumb :w="56" :h="80" view="head" round />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
@@ -10,9 +10,9 @@
 
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import PartnerAvatar from './PartnerAvatar.vue'
+import XingyaThumb from './XingyaThumb.vue'
 
-const props = defineProps({
+defineProps({
   mood: { type: Number, default: 60 },
   combo: { type: Number, default: 0 }
 })
@@ -42,12 +42,6 @@ const IDLE_MS = 1800
 
 const reaction = ref('')
 const idle = ref(false)
-// 统一骨架：表情跟随答题反馈，不再走独立表情图
-const mascotMood = computed(() => {
-  if (reaction.value === 'wrong' || reaction.value === 'soothe') return 20
-  if (reaction.value === 'correct' || reaction.value === 'combo20') return 90
-  return props.mood
-})
 let timer = null
 let idleTimer = null
 let idleOffTimer = null

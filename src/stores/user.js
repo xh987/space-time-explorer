@@ -349,7 +349,8 @@ export const useUserStore = defineStore('user', {
     // 佩戴收藏/成就称号：最多 1 个，传空串取消
     equipCardTitle(titleId, achievements = []) {
       const id = typeof titleId === 'string' ? titleId : ''
-      if (id && !isCardTitleUnlocked(id, this.companionCards.owned, achievements)) return false
+      const outfitOwned = (this.companionOutfits && this.companionOutfits.owned) || []
+      if (id && !isCardTitleUnlocked(id, this.companionCards.owned, achievements, outfitOwned)) return false
       if (this.activeCardTitle === id) return true
       this.activeCardTitle = id
       this.saveToStorage()

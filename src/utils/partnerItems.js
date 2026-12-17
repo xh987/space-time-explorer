@@ -5,6 +5,8 @@
  */
 import { HAIR_COLORS, BACKGROUNDS, minSizeOf } from './partnerCatalog'
 import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL } from './knowledgeAtlas'
+import { ALL_ITEMS } from '../v3/catalog'
+import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
 export const SLOT_NAMES = {
   hair: '发型',
@@ -21,6 +23,8 @@ export const SLOT_NAMES = {
   shoes: '鞋',
   gloves: '手饰',
   back: '背饰',
+  tool: '手持',
+  badge: '徽章',
   bg: '背景'
 }
 
@@ -125,6 +129,9 @@ export const BACK = [
   ['back-expedition', '远征背包', 0]
 ]
 
+export const TOOL = []
+export const BADGE = []
+
 export const SLOT_ITEMS = {
   hair: HAIR,
   hairColor: HAIR_COLORS,
@@ -140,10 +147,38 @@ export const SLOT_ITEMS = {
   shoes: SHOES,
   gloves: GLOVES,
   back: BACK,
+  tool: TOOL,
+  badge: BADGE,
   bg: BACKGROUNDS
 }
 
-export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'top', 'bottom', 'shoes', 'gloves', 'back', 'bg']
+// 五学科 35 件正式商品：ID 与 src/v3/catalog.js 一一对应，直接并入对应槽位。
+// 行结构沿用 [id, name, price]；背景行第 4 列放渐变底色（货架色块用）。
+// 徽章 price=0 且在 ACHIEVEMENT_UNLOCK 绑定现有学科制霸成就；
+// 背景 price=0 且标记 suitUnlock，集满本科 6 件后解锁（见 subjectSuits.js）。
+const THEME_SCENE_CSS = {
+  history: 'linear-gradient(155deg,#e8efdc 0%,#d6e4ce 52%,#ead9bb 100%)',
+  geography: 'linear-gradient(155deg,#dceff1 0%,#cfe6dc 50%,#ecdfbf 100%)',
+  morality: 'linear-gradient(155deg,#f4e8d8 0%,#eedfdc 55%,#e4e9d9 100%)',
+  biology: 'linear-gradient(155deg,#e7f0d9 0%,#d4e9d5 55%,#f0e6c8 100%)',
+  chemistry: 'linear-gradient(155deg,#ebe5f3 0%,#dfe8ef 55%,#f2e4d5 100%)'
+}
+ALL_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) return
+  if (item.slot === 'bg') {
+    SLOT_ITEMS.bg.push([item.id, item.name, 0, THEME_SCENE_CSS[item.theme] || item.color])
+  } else {
+    SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+  }
+})
+
+export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'top', 'bottom', 'shoes', 'gloves', 'back', 'tool', 'badge', 'bg']
+
+// 3D 取景级别 -> 货架 chip 最小显示尺寸（与 v3/catalog.js visibility 对齐）
+const THEME_MIN_SIZE = { head: 56, bust: 72, full: 327 }
+const THEME_VISIBILITY = new Map(ALL_ITEMS.map((item) => [item.id, item.visibility]))
+// 套装背景按学科归属，供 layerOwnedBy 做「集满本科」派生解锁
+const SUIT_BG = new Map(SUBJECT_SUITS.map((suit) => [suit.backgroundId, suit.id]))
 
 // 成就型配饰：达成即拥有、商店不可买（复用在用成就，不新增解锁字段）
 const ACHIEVEMENT_UNLOCK = {
@@ -156,7 +191,13 @@ const ACHIEVEMENT_UNLOCK = {
   'glass-star': { achievement: 'star_888', condition: `${ATLAS_LEVEL_TOTAL} 个关卡全部三星` },
   'mask-companion': { achievement: 'companion_exp4000', condition: '伙伴经验达到 4000' },
   'back-expedition': { achievement: 'challenge_star_150', condition: '挑战关累计 150 星' },
-  'headwear-fivecrown': { achievement: 'subject_balance_1000', condition: '五个学科各答对 1000 题' }
+  'headwear-fivecrown': { achievement: 'subject_balance_1000', condition: '五个学科各答对 1000 题' },
+  // 五学科徽章：复用现有「学科制霸」成就（通关该学科全部册别），不新增成就/数值
+  'history-badge': { achievement: 'subject_history', condition: '通关历史全部册别，达成「历史制霸」' },
+  'geography-badge': { achievement: 'subject_geography', condition: '通关地理全部册别，达成「地理制霸」' },
+  'morality-badge': { achievement: 'subject_morality', condition: '通关道德与法治全部册别，达成「道德与法治制霸」' },
+  'biology-badge': { achievement: 'subject_biology', condition: '通关生物全部册别，达成「生物制霸」' },
+  'chemistry-badge': { achievement: 'subject_chemistry', condition: '通关化学全部册别，达成「化学制霸」' }
 }
 
 // 老档案 id：face-glasses / face-mask 迁到独立槽后继续可穿，不重复上架
@@ -215,8 +256,30 @@ export function itemsOfSlot(slot) {
       item.achievement = unlock.achievement
       item.condition = unlock.condition
     }
+    // 五学科正式商品：补主题、解锁类型与色块（无独立 2D 货架图时用学科色）
+    const themeVisibility = THEME_VISIBILITY.get(item.id)
+    if (themeVisibility) {
+      const v3Item = ALL_ITEMS.find((entry) => entry.id === item.id)
+      item.theme = v3Item.theme
+      item.kind = v3Item.kind
+      item.color = v3Item.color
+      if (item.kind === 'suit') {
+        item.suitUnlock = item.theme
+        item.condition = v3Item.unlock
+      }
+      if (item.kind === 'achievement' && !item.condition) item.condition = v3Item.unlock
+    }
+    // 套装背景：单卖关闭，按「集满本科 6 件」派生解锁
+    if (SUIT_BG.has(item.id)) {
+      item.kind = 'suit'
+      item.suitUnlock = SUIT_BG.get(item.id)
+      if (!item.condition) {
+        const suit = SUBJECT_SUITS.find((entry) => entry.backgroundId === item.id)
+        item.condition = suit ? `集齐${suit.shortName || suit.name}科 6 件外观后解锁` : '集齐本学科套装后解锁'
+      }
+    }
     // 小尺寸档不发请求的件，商店/换装页要在购买前说清
-    item.minSize = minSizeOf(item.id)
+    item.minSize = themeVisibility ? THEME_MIN_SIZE[themeVisibility] : minSizeOf(item.id)
     if (ITEM_CROP[row[0]]) item.thumbCrop = ITEM_CROP[row[0]]
     return item
   })
@@ -227,11 +290,17 @@ export function itemsOfSlot(slot) {
 WARDROBE_SLOTS.forEach(itemsOfSlot)
 LEGACY_LAYER_ITEMS.forEach((item) => { ITEM_MAP[item.id] = item })
 
-// 已拥有 = 金币买过 ∪ 绑定成就已达成
+// 已拥有 = 金币买过 ∪ 绑定成就已达成 ∪ 套装背景随「集满本科」派生解锁
 export function layerOwnedBy(id, owned, achievements) {
   if (Array.isArray(owned) && owned.includes(id)) return true
   const unlock = ACHIEVEMENT_UNLOCK[id]
-  return Boolean(unlock && Array.isArray(achievements) && achievements.includes(unlock.achievement))
+  if (unlock && Array.isArray(achievements) && achievements.includes(unlock.achievement)) return true
+  const suitId = SUIT_BG.get(id)
+  if (suitId) {
+    const suit = SUBJECT_SUITS.find((entry) => entry.id === suitId)
+    return Boolean(suit && suitProgress(suit, { owned, achievements }).complete)
+  }
+  return false
 }
 
 export function thumbStyle(item, size) {

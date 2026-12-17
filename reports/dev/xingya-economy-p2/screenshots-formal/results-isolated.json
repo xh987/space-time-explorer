@@ -1,0 +1,1214 @@
+{
+  "startedAt": "2026-12-17T07:31:38.081Z",
+  "items": [
+    {
+      "id": "history-cap",
+      "slot": "headwear",
+      "theme": "history",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-history-cap-full.png",
+          "bytes": 201499
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-history-cap-side.png",
+          "bytes": 181103
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-history-cap-head.png",
+          "bytes": 269905
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "headwear": "history-cap"
+      },
+      "meshes": 33,
+      "ok": true
+    },
+    {
+      "id": "history-glasses",
+      "slot": "glasses",
+      "theme": "history",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-history-glasses-full.png",
+          "bytes": 203906
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-history-glasses-side.png",
+          "bytes": 181844
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-history-glasses-head.png",
+          "bytes": 268272
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "glasses": "history-glasses"
+      },
+      "meshes": 36,
+      "ok": true
+    },
+    {
+      "id": "history-robe",
+      "slot": "top",
+      "theme": "history",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-history-robe-full.png",
+          "bytes": 213745
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-history-robe-side.png",
+          "bytes": 189426
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-history-robe-bust.png",
+          "bytes": 258586
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "top": "history-robe"
+      },
+      "meshes": 34,
+      "ok": true
+    },
+    {
+      "id": "history-scrollpack",
+      "slot": "back",
+      "theme": "history",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-history-scrollpack-full.png",
+          "bytes": 201527
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-history-scrollpack-side.png",
+          "bytes": 179484
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-history-scrollpack-bust.png",
+          "bytes": 236734
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "back": "history-scrollpack"
+      },
+      "meshes": 37,
+      "ok": true
+    },
+    {
+      "id": "history-scroll",
+      "slot": "tool",
+      "theme": "history",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-history-scroll-full.png",
+          "bytes": 200949
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-history-scroll-side.png",
+          "bytes": 179313
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-history-scroll-bust.png",
+          "bytes": 236362
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "tool": "history-scroll"
+      },
+      "meshes": 36,
+      "ok": true
+    },
+    {
+      "id": "history-badge",
+      "slot": "badge",
+      "theme": "history",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-history-badge-full.png",
+          "bytes": 200044
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-history-badge-side.png",
+          "bytes": 177498
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-history-badge-head.png",
+          "bytes": 260835
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "badge": "history-badge"
+      },
+      "meshes": 33,
+      "ok": true
+    },
+    {
+      "id": "history-bg",
+      "slot": "bg",
+      "theme": "history",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-history-bg-full.png",
+          "bytes": 211869
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-history-bg-side.png",
+          "bytes": 191234
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-history-bg-bust.png",
+          "bytes": 237732
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-history-bg-head.png",
+          "bytes": 259645
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "bg": "history-bg"
+      },
+      "meshes": 42,
+      "ok": true
+    },
+    {
+      "id": "geography-hat",
+      "slot": "headwear",
+      "theme": "geography",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-geography-hat-full.png",
+          "bytes": 206445
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-geography-hat-side.png",
+          "bytes": 182478
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-geography-hat-head.png",
+          "bytes": 271240
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "headwear": "geography-hat"
+      },
+      "meshes": 33,
+      "ok": true
+    },
+    {
+      "id": "geography-glasses",
+      "slot": "glasses",
+      "theme": "geography",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-geography-glasses-full.png",
+          "bytes": 204318
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-geography-glasses-side.png",
+          "bytes": 181172
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-geography-glasses-head.png",
+          "bytes": 270310
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "glasses": "geography-glasses"
+      },
+      "meshes": 36,
+      "ok": true
+    },
+    {
+      "id": "geography-jacket",
+      "slot": "top",
+      "theme": "geography",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-geography-jacket-full.png",
+          "bytes": 212443
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-geography-jacket-side.png",
+          "bytes": 188045
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-geography-jacket-bust.png",
+          "bytes": 253326
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "top": "geography-jacket"
+      },
+      "meshes": 33,
+      "ok": true
+    },
+    {
+      "id": "geography-backpack",
+      "slot": "back",
+      "theme": "geography",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-geography-backpack-full.png",
+          "bytes": 200294
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-geography-backpack-side.png",
+          "bytes": 178960
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-geography-backpack-bust.png",
+          "bytes": 237047
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "back": "geography-backpack"
+      },
+      "meshes": 35,
+      "ok": true
+    },
+    {
+      "id": "geography-compass",
+      "slot": "tool",
+      "theme": "geography",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-geography-compass-full.png",
+          "bytes": 203573
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-geography-compass-side.png",
+          "bytes": 181659
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-geography-compass-bust.png",
+          "bytes": 236980
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "tool": "geography-compass"
+      },
+      "meshes": 34,
+      "ok": true
+    },
+    {
+      "id": "geography-badge",
+      "slot": "badge",
+      "theme": "geography",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-geography-badge-full.png",
+          "bytes": 201381
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-geography-badge-side.png",
+          "bytes": 177563
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-geography-badge-head.png",
+          "bytes": 258550
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "badge": "geography-badge"
+      },
+      "meshes": 34,
+      "ok": true
+    },
+    {
+      "id": "geography-bg",
+      "slot": "bg",
+      "theme": "geography",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-geography-bg-full.png",
+          "bytes": 221098
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-geography-bg-side.png",
+          "bytes": 201157
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-geography-bg-bust.png",
+          "bytes": 237537
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-geography-bg-head.png",
+          "bytes": 263105
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "bg": "geography-bg"
+      },
+      "meshes": 37,
+      "ok": true
+    },
+    {
+      "id": "morality-beret",
+      "slot": "headwear",
+      "theme": "morality",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-morality-beret-full.png",
+          "bytes": 205011
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-morality-beret-side.png",
+          "bytes": 181505
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-morality-beret-head.png",
+          "bytes": 269142
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "headwear": "morality-beret"
+      },
+      "meshes": 33,
+      "ok": true
+    },
+    {
+      "id": "morality-glasses",
+      "slot": "glasses",
+      "theme": "morality",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-morality-glasses-full.png",
+          "bytes": 201682
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-morality-glasses-side.png",
+          "bytes": 180057
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-morality-glasses-head.png",
+          "bytes": 261557
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "glasses": "morality-glasses"
+      },
+      "meshes": 42,
+      "ok": true
+    },
+    {
+      "id": "morality-vest",
+      "slot": "top",
+      "theme": "morality",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-morality-vest-full.png",
+          "bytes": 209607
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-morality-vest-side.png",
+          "bytes": 185839
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-morality-vest-bust.png",
+          "bytes": 249506
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "top": "morality-vest"
+      },
+      "meshes": 36,
+      "ok": true
+    },
+    {
+      "id": "morality-satchel",
+      "slot": "back",
+      "theme": "morality",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-morality-satchel-full.png",
+          "bytes": 203471
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-morality-satchel-side.png",
+          "bytes": 179885
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-morality-satchel-bust.png",
+          "bytes": 236711
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "back": "morality-satchel"
+      },
+      "meshes": 34,
+      "ok": true
+    },
+    {
+      "id": "morality-book",
+      "slot": "tool",
+      "theme": "morality",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-morality-book-full.png",
+          "bytes": 201293
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-morality-book-side.png",
+          "bytes": 179071
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-morality-book-bust.png",
+          "bytes": 236952
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "tool": "morality-book"
+      },
+      "meshes": 35,
+      "ok": true
+    },
+    {
+      "id": "morality-badge",
+      "slot": "badge",
+      "theme": "morality",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-morality-badge-full.png",
+          "bytes": 199181
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-morality-badge-side.png",
+          "bytes": 177370
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-morality-badge-head.png",
+          "bytes": 260597
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "badge": "morality-badge"
+      },
+      "meshes": 38,
+      "ok": true
+    },
+    {
+      "id": "morality-bg",
+      "slot": "bg",
+      "theme": "morality",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-morality-bg-full.png",
+          "bytes": 226763
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-morality-bg-side.png",
+          "bytes": 199532
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-morality-bg-bust.png",
+          "bytes": 236175
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-morality-bg-head.png",
+          "bytes": 260565
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "bg": "morality-bg"
+      },
+      "meshes": 42,
+      "ok": true
+    },
+    {
+      "id": "biology-leafhat",
+      "slot": "headwear",
+      "theme": "biology",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-biology-leafhat-full.png",
+          "bytes": 205334
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-biology-leafhat-side.png",
+          "bytes": 182325
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-biology-leafhat-head.png",
+          "bytes": 270804
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "headwear": "biology-leafhat"
+      },
+      "meshes": 33,
+      "ok": true
+    },
+    {
+      "id": "biology-goggles",
+      "slot": "glasses",
+      "theme": "biology",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-biology-goggles-full.png",
+          "bytes": 204814
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-biology-goggles-side.png",
+          "bytes": 182159
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-biology-goggles-head.png",
+          "bytes": 271426
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "glasses": "biology-goggles"
+      },
+      "meshes": 38,
+      "ok": true
+    },
+    {
+      "id": "biology-coat",
+      "slot": "top",
+      "theme": "biology",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-biology-coat-full.png",
+          "bytes": 212411
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-biology-coat-side.png",
+          "bytes": 188744
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-biology-coat-bust.png",
+          "bytes": 254217
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "top": "biology-coat"
+      },
+      "meshes": 35,
+      "ok": true
+    },
+    {
+      "id": "biology-leafpack",
+      "slot": "back",
+      "theme": "biology",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-biology-leafpack-full.png",
+          "bytes": 201254
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-biology-leafpack-side.png",
+          "bytes": 179182
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-biology-leafpack-bust.png",
+          "bytes": 237394
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "back": "biology-leafpack"
+      },
+      "meshes": 35,
+      "ok": true
+    },
+    {
+      "id": "biology-lens",
+      "slot": "tool",
+      "theme": "biology",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-biology-lens-full.png",
+          "bytes": 203157
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-biology-lens-side.png",
+          "bytes": 180571
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-biology-lens-bust.png",
+          "bytes": 236204
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "tool": "biology-lens"
+      },
+      "meshes": 34,
+      "ok": true
+    },
+    {
+      "id": "biology-badge",
+      "slot": "badge",
+      "theme": "biology",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-biology-badge-full.png",
+          "bytes": 199110
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-biology-badge-side.png",
+          "bytes": 176949
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-biology-badge-head.png",
+          "bytes": 258709
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "badge": "biology-badge"
+      },
+      "meshes": 32,
+      "ok": true
+    },
+    {
+      "id": "biology-bg",
+      "slot": "bg",
+      "theme": "biology",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-biology-bg-full.png",
+          "bytes": 225449
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-biology-bg-side.png",
+          "bytes": 193505
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-biology-bg-bust.png",
+          "bytes": 238014
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-biology-bg-head.png",
+          "bytes": 262561
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "bg": "biology-bg"
+      },
+      "meshes": 39,
+      "ok": true
+    },
+    {
+      "id": "chemistry-beret",
+      "slot": "headwear",
+      "theme": "chemistry",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-chemistry-beret-full.png",
+          "bytes": 205968
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-chemistry-beret-side.png",
+          "bytes": 183217
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-chemistry-beret-head.png",
+          "bytes": 272075
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "headwear": "chemistry-beret"
+      },
+      "meshes": 36,
+      "ok": true
+    },
+    {
+      "id": "chemistry-goggles",
+      "slot": "glasses",
+      "theme": "chemistry",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-chemistry-goggles-full.png",
+          "bytes": 204040
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-chemistry-goggles-side.png",
+          "bytes": 181913
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-chemistry-goggles-head.png",
+          "bytes": 271044
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "glasses": "chemistry-goggles"
+      },
+      "meshes": 38,
+      "ok": true
+    },
+    {
+      "id": "chemistry-robe",
+      "slot": "top",
+      "theme": "chemistry",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-chemistry-robe-full.png",
+          "bytes": 212213
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-chemistry-robe-side.png",
+          "bytes": 188340
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-chemistry-robe-bust.png",
+          "bytes": 254895
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "top": "chemistry-robe"
+      },
+      "meshes": 35,
+      "ok": true
+    },
+    {
+      "id": "chemistry-flaskpack",
+      "slot": "back",
+      "theme": "chemistry",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-chemistry-flaskpack-full.png",
+          "bytes": 201225
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-chemistry-flaskpack-side.png",
+          "bytes": 178606
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-chemistry-flaskpack-bust.png",
+          "bytes": 235691
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "back": "chemistry-flaskpack"
+      },
+      "meshes": 38,
+      "ok": true
+    },
+    {
+      "id": "chemistry-flask",
+      "slot": "tool",
+      "theme": "chemistry",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-chemistry-flask-full.png",
+          "bytes": 202284
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-chemistry-flask-side.png",
+          "bytes": 180448
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-chemistry-flask-bust.png",
+          "bytes": 237945
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "tool": "chemistry-flask"
+      },
+      "meshes": 33,
+      "ok": true
+    },
+    {
+      "id": "chemistry-badge",
+      "slot": "badge",
+      "theme": "chemistry",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-chemistry-badge-full.png",
+          "bytes": 200215
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-chemistry-badge-side.png",
+          "bytes": 177362
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-chemistry-badge-head.png",
+          "bytes": 259000
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "badge": "chemistry-badge"
+      },
+      "meshes": 34,
+      "ok": true
+    },
+    {
+      "id": "chemistry-bg",
+      "slot": "bg",
+      "theme": "chemistry",
+      "shots": [
+        {
+          "view": "full",
+          "angle": "front",
+          "file": "iso-chemistry-bg-full.png",
+          "bytes": 229422
+        },
+        {
+          "view": "full",
+          "angle": "side",
+          "file": "iso-chemistry-bg-side.png",
+          "bytes": 213022
+        },
+        {
+          "view": "bust",
+          "angle": "front",
+          "file": "iso-chemistry-bg-bust.png",
+          "bytes": 236401
+        },
+        {
+          "view": "head",
+          "angle": "front",
+          "file": "iso-chemistry-bg-head.png",
+          "bytes": 261968
+        }
+      ],
+      "appliedLook": {
+        "mood": "happy",
+        "bg": "chemistry-bg"
+      },
+      "meshes": 50,
+      "ok": true
+    }
+  ],
+  "suits": [
+    {
+      "theme": "history",
+      "look": {
+        "mood": "happy",
+        "headwear": "history-cap",
+        "glasses": "history-glasses",
+        "top": "history-robe",
+        "back": "history-scrollpack",
+        "tool": "history-scroll",
+        "badge": "history-badge",
+        "bg": "history-bg"
+      },
+      "frontBytes": 227625,
+      "sideBytes": 205778,
+      "ok": true
+    },
+    {
+      "theme": "geography",
+      "look": {
+        "mood": "happy",
+        "headwear": "geography-hat",
+        "glasses": "geography-glasses",
+        "top": "geography-jacket",
+        "back": "geography-backpack",
+        "tool": "geography-compass",
+        "badge": "geography-badge",
+        "bg": "geography-bg"
+      },
+      "frontBytes": 241884,
+      "sideBytes": 218724,
+      "ok": true
+    },
+    {
+      "theme": "morality",
+      "look": {
+        "mood": "happy",
+        "headwear": "morality-beret",
+        "glasses": "morality-glasses",
+        "top": "morality-vest",
+        "back": "morality-satchel",
+        "tool": "morality-book",
+        "badge": "morality-badge",
+        "bg": "morality-bg"
+      },
+      "frontBytes": 235045,
+      "sideBytes": 209305,
+      "ok": true
+    },
+    {
+      "theme": "biology",
+      "look": {
+        "mood": "happy",
+        "headwear": "biology-leafhat",
+        "glasses": "biology-goggles",
+        "top": "biology-coat",
+        "back": "biology-leafpack",
+        "tool": "biology-lens",
+        "badge": "biology-badge",
+        "bg": "biology-bg"
+      },
+      "frontBytes": 242252,
+      "sideBytes": 207209,
+      "ok": true
+    },
+    {
+      "theme": "chemistry",
+      "look": {
+        "mood": "happy",
+        "headwear": "chemistry-beret",
+        "glasses": "chemistry-goggles",
+        "top": "chemistry-robe",
+        "back": "chemistry-flaskpack",
+        "tool": "chemistry-flask",
+        "badge": "chemistry-badge",
+        "bg": "chemistry-bg"
+      },
+      "frontBytes": 246081,
+      "sideBytes": 229042,
+      "ok": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "The script has an unsupported MIME type ('text/html')."
+  ],
+  "finishedAt": "2026-12-17T07:42:19.301Z",
+  "summary": {
+    "items": 35,
+    "ok": 35,
+    "smallShots": [],
+    "pageErrors": 0,
+    "consoleErrors": 1
+  }
+}

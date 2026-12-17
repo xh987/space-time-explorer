@@ -55,7 +55,7 @@
       <!-- 学习伙伴：断签提醒 / 连续天数，当天答题后自动消失 -->
       <view v-if="showBreakBanner" class="companion-banner is-broken" @tap="handleContinue">
         <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
-          <PartnerAvatar :w="36" :h="52" view="head" :mood="20" round />
+          <XingyaThumb :w="36" :h="52" view="head" round />
         </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">昨天没等到你</text>
@@ -65,7 +65,7 @@
       </view>
       <view v-else-if="showStreakStrip" class="companion-banner is-streak">
         <view class="companion-banner-img" :class="{ 'is-poked': poked }" @tap.stop="pokeCompanion">
-          <PartnerAvatar :w="36" :h="52" view="head" :mood="userStore.companionMood.value" round />
+          <XingyaThumb :w="36" :h="52" view="head" round />
         </view>
         <view class="companion-banner-body">
           <text class="companion-banner-title">连续 {{ companionStreak.streak }} 天 · 默契 Lv.{{ userStore.companionLevel }}</text>
@@ -112,6 +112,18 @@
             <text class="four-status" :class="{ done: item.done }">{{ item.meta }} · {{ item.status }}</text>
           </view>
         </view>
+      </view>
+
+      <!-- 学习伙伴：首页正式入口，经 uni 路由进入 /packageQuiz/companion/companion（喂养 / 出游 / 装扮衣橱） -->
+      <view class="companion-entry" @tap="openCompanion">
+        <view class="companion-entry-avatar">
+          <XingyaThumb :w="40" :h="58" view="head" round />
+        </view>
+        <view class="companion-entry-body">
+          <text class="companion-entry-title">🌱 学习伙伴 · 装扮衣橱</text>
+          <text class="companion-entry-desc">喂饼干、伙伴出游与装扮衣橱，3D 外观随具体商品切换</text>
+        </view>
+        <text class="companion-entry-arrow">›</text>
       </view>
 
       <!-- 知识图鉴：收集与复习的固定入口，首页首屏可见 -->
@@ -273,7 +285,7 @@ import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { streakState, FEED_MAX, OUTING_MAX } from '../../utils/companion'
-import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import XingyaThumb from '../../components/XingyaThumb.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import EmptyState from '../../components/EmptyState.vue'
@@ -326,6 +338,11 @@ const atlasOwnedCount = computed(() => countOwnedCards(userStore.companionCards 
 
 function openAtlas() {
   uni.navigateTo({ url: '/packageQuiz/knowledge-atlas/knowledge-atlas' })
+}
+
+// 学习伙伴装扮页：首页正式入口，路由已在 pages.json 的 packageQuiz 分包注册
+function openCompanion() {
+  uni.navigateTo({ url: '/packageQuiz/companion/companion' })
 }
 
 const isReady = ref(false)
@@ -1405,6 +1422,40 @@ onMounted(async () => {
   color: var(--c-paper-ink-2);
 }
 .atlas-entry-arrow { font-size: 40rpx; color: var(--c-paper-arrow); }
+
+/* 学习伙伴正式入口卡：与知识图鉴入口同一卡片语言，首页直达伙伴装扮页 */
+.companion-entry {
+  display: flex;
+  align-items: center;
+  gap: $spr-16;
+  padding: $spr-16 $spr-24;
+  margin-bottom: $spr-16;
+  border-radius: $rr-card;
+  background: linear-gradient(135deg, rgba(90, 103, 216, 0.1) 0%, var(--c-surface) 78%);
+  box-shadow: $shadow-card;
+}
+.companion-entry-avatar {
+  width: 40px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.companion-entry-body { flex: 1; min-width: 0; }
+.companion-entry-title {
+  display: block;
+  font-size: $fsr-32;
+  font-weight: bold;
+  color: var(--c-paper-ink);
+}
+.companion-entry-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: $fsr-24;
+  color: var(--c-paper-ink-2);
+}
+.companion-entry-arrow { font-size: 40rpx; color: var(--c-paper-arrow); }
 .continue-cta-text {
   font-size: $fsr-28;
   font-weight: bold;
@@ -1705,6 +1756,7 @@ onMounted(async () => {
 }
 .skin-ink .user-header,
 .skin-ink .atlas-entry,
+.skin-ink .companion-entry,
 .skin-ink .grid-item,
 .skin-ink .task-item,
 .skin-ink .secondary-entry {
@@ -1715,6 +1767,7 @@ onMounted(async () => {
 }
 .skin-mist .user-header,
 .skin-mist .atlas-entry,
+.skin-mist .companion-entry,
 .skin-mist .grid-item,
 .skin-mist .task-item,
 .skin-mist .secondary-entry {
@@ -1725,6 +1778,7 @@ onMounted(async () => {
 }
 .skin-bamboo .user-header,
 .skin-bamboo .atlas-entry,
+.skin-bamboo .companion-entry,
 .skin-bamboo .grid-item,
 .skin-bamboo .task-item,
 .skin-bamboo .secondary-entry {
@@ -1735,6 +1789,7 @@ onMounted(async () => {
 }
 .skin-star .user-header,
 .skin-star .atlas-entry,
+.skin-star .companion-entry,
 .skin-star .grid-item,
 .skin-star .task-item,
 .skin-star .secondary-entry {
@@ -1753,6 +1808,7 @@ onMounted(async () => {
   .companion-banner { padding: 16rpx 24rpx; margin-bottom: 8rpx; }
   .continue-cta { height: 72rpx; margin-bottom: 8rpx; }
   .atlas-entry { padding: 12rpx 24rpx; margin-bottom: 8rpx; }
+  .companion-entry { padding: 12rpx 24rpx; margin-bottom: 8rpx; }
   .grid-section { margin-bottom: 12rpx; }
   .grid-row { gap: 8rpx; margin-bottom: 8rpx; }
   .grid-item { min-height: 100rpx; padding: 8rpx 16rpx; }

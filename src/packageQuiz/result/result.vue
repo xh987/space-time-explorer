@@ -235,7 +235,7 @@
         :class="{ 'is-levelup': companionSettle.levelBefore < companionSettle.levelAfter }"
       >
         <view class="companion-settle-img">
-          <PartnerAvatar :w="72" :h="105" view="bust" :mood="companionSettle.mood" round />
+          <XingyaThumb :w="72" :h="105" view="bust" round />
         </view>
         <view class="companion-settle-body">
           <view class="companion-settle-head">
@@ -400,7 +400,7 @@ import SettleConfetti from '../../components/SettleConfetti.vue'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
 import { passiveBonus, COMPANION_DAILY_EXP_CAP } from '../../utils/companion'
-import PartnerAvatar from '../../components/PartnerAvatar.vue'
+import XingyaThumb from '../../components/XingyaThumb.vue'
 import { pickCompanionLine } from '../../utils/companionLines'
 import { getSettlementPolicy, DAILY_PER_QUESTION_EXP, DAILY_PER_CORRECT_EXP, DAILY_PER_QUESTION_COINS, DAILY_PER_CORRECT_COINS, clearPendingResult, writeGrantOutbox, clearGrantOutbox } from '../../utils/levelReward'
 import { buildExpRunKey, resolveRepeatExpRate, consumeDailyRepeatExp, refundDailyRepeatExp, isRepeatExpMode, CAUSE_EXP_PER_QUESTION, CAUSE_EXP_PER_CORRECT } from '../../utils/expReward'
