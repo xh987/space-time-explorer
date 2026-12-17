@@ -88,20 +88,27 @@ nodes.set('body', bodyNode)
 rig.updateMatrixWorld(true)
 
 const partBuckets = new Map()
-function colorGeometry(geometry, color) {
+function colorGeometry(geometry, color, dyeRole = 0) {
   const c = new THREE.Color(color)
   const count = geometry.attributes.position.count
   const colors = new Float32Array(count * 3)
-  for (let i = 0; i < count; i++) colors.set([c.r, c.g, c.b], i * 3)
+  // dye_role 导出为 _DYE_ROLE，GLTFLoader 加载为 _dye_role。
+  // 每顶点一个字节：0=不染，1=衣身主色，2=深色镶边，3=浅色袖口/镶边。
+  const roles = new Uint8Array(count)
+  for (let i = 0; i < count; i++) {
+    colors.set([c.r, c.g, c.b], i * 3)
+    roles[i] = dyeRole
+  }
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+  geometry.setAttribute('dye_role', new THREE.BufferAttribute(roles, 1))
   geometry.deleteAttribute('uv')
   return geometry
 }
-function queue(bucket, geometry, color) {
+function queue(bucket, geometry, color, dyeRole = 0) {
   const g = geometry
   // 所有来源统一为索引几何，避免 toNonIndexed 把顶点数放大到三角形数的三倍。
   if (!g.index) g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i))
-  colorGeometry(g, color)
+  colorGeometry(g, color, dyeRole)
   if (!partBuckets.has(bucket)) partBuckets.set(bucket, [])
   partBuckets.get(bucket).push(g)
 }
@@ -111,19 +118,19 @@ function transformed(geometry, position, scale, rotation) {
   geometry.applyMatrix4(matrix)
   return geometry
 }
-function ellipsoid(bucket, name, position, scale, color, segments = 20, rings = 14, rotation) {
+function ellipsoid(bucket, name, position, scale, color, segments = 20, rings = 14, rotation, dyeRole = 0) {
   const g = new THREE.SphereGeometry(1, segments, rings)
   g.name = name
-  queue(bucket, transformed(g, position, scale, rotation), color)
+  queue(bucket, transformed(g, position, scale, rotation), color, dyeRole)
 }
-function box(bucket, name, position, size, color, radius = 0, rotation) {
+function box(bucket, name, position, size, color, radius = 0, rotation, dyeRole = 0) {
   const g = radius > 0
     ? new (class extends THREE.BoxGeometry {}) (...size)
     : new THREE.BoxGeometry(...size)
   // 圆角由后续统一法线与小尺寸视觉弱化；避免额外 RoundedBox 依赖与面数。
-  queue(bucket, transformed(g, position, [1, 1, 1], rotation), color)
+  queue(bucket, transformed(g, position, [1, 1, 1], rotation), color, dyeRole)
 }
-function cylinderBetween(bucket, a, b, rA, rB, color, radial = 16) {
+function cylinderBetween(bucket, a, b, rA, rB, color, radial = 16, dyeRole = 0) {
   const start = V(a), end = V(b)
   const direction = end.clone().sub(start)
   const length = direction.length()
@@ -131,13 +138,13 @@ function cylinderBetween(bucket, a, b, rA, rB, color, radial = 16) {
   const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
   const matrix = new THREE.Matrix4().compose(start.add(end).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1))
   g.applyMatrix4(matrix)
-  queue(bucket, g, color)
+  queue(bucket, g, color, dyeRole)
 }
-function tube(bucket, points, radius, color, segments = 24, radial = 7, closed = false) {
+function tube(bucket, points, radius, color, segments = 24, radial = 7, closed = false, dyeRole = 0) {
   const curve = new THREE.CatmullRomCurve3(points.map(V), closed, 'centripetal')
-  queue(bucket, new THREE.TubeGeometry(curve, segments, radius, radial, closed), color)
+  queue(bucket, new THREE.TubeGeometry(curve, segments, radius, radial, closed), color, dyeRole)
 }
-function loft(bucket, profile, radial, color) {
+function loft(bucket, profile, radial, color, dyeRole = 0) {
   const positions = [], indices = []
   for (const [y, rx, rz, z = 0] of profile) {
     for (let i = 0; i < radial; i++) {
@@ -167,16 +174,17 @@ function loft(bucket, profile, radial, color) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
   g.setIndex(indices)
   g.computeVertexNormals()
-  queue(bucket, g, color)
+  queue(bucket, g, color, dyeRole)
 }
 
 // 身体：绿色长外套与袖管、奶白裤腿、棕色靴；颜色参照 v1 实机截图。
-loft('body', [[1.14, 0.66, 0.43], [1.48, 0.59, 0.40], [2.10, 0.51, 0.35], [2.55, 0.46, 0.31], [2.70, 0.53, 0.32]], 24, C.green)
-box('body', 'coat-front-seam', [0, 1.88, 0.405], [0.018, 1.43, 0.018], C.greenDark)
+// dyeRole: 1 主衣身，2 深色镶边，3 浅色袖口；金扣/纽扣保持独立颜色。
+loft('body', [[1.14, 0.66, 0.43], [1.48, 0.59, 0.40], [2.10, 0.51, 0.35], [2.55, 0.46, 0.31], [2.70, 0.53, 0.32]], 24, C.green, 1)
+box('body', 'coat-front-seam', [0, 1.88, 0.405], [0.018, 1.43, 0.018], C.greenDark, 0, undefined, 2)
 for (const y of [2.43, 2.08, 1.72]) ellipsoid('body', 'coat-button', [0, y, 0.405], [0.065, 0.065, 0.027], C.creamLight, 16, 10)
 for (const side of [-1, 1]) {
-  box('body', 'patch-pocket', [side * 0.43, 1.48, 0.385], [0.28, 0.31, 0.09], C.green, 0.05)
-  box('body', 'pocket-top', [side * 0.43, 1.63, 0.438], [0.27, 0.035, 0.025], C.greenDark)
+  box('body', 'patch-pocket', [side * 0.43, 1.48, 0.385], [0.28, 0.31, 0.09], C.green, 0.05, undefined, 1)
+  box('body', 'pocket-top', [side * 0.43, 1.63, 0.438], [0.27, 0.035, 0.025], C.greenDark, 0, undefined, 2)
 }
 loft('hip', [[0.68, 0.56, 0.34], [1.30, 0.57, 0.35], [1.38, 0.50, 0.32]], 20, C.cream)
 
@@ -189,10 +197,10 @@ for (const side of [-1, 1]) {
   ellipsoid(`foot${side > 0 ? 'L' : 'R'}`, 'base-boot-sole', [x, 0.045, 0.16], [0.255, 0.045, 0.40], C.sole, 18, 10)
   // 袖管分上下两段，肩点与肘点对应真实骨骼。
   const shoulder = [side * 0.52, 2.62, 0.04], elbow = [side * 0.72, 2.08, 0.14], wrist = [side * 0.63, 1.61, 0.33]
-  cylinderBetween(`upperArm${side > 0 ? 'L' : 'R'}`, shoulder, elbow, 0.235, 0.205, C.green, 18)
-  cylinderBetween(`elbow${side > 0 ? 'L' : 'R'}`, elbow, wrist, 0.205, 0.17, C.green, 18)
-  ellipsoid(`elbow${side > 0 ? 'L' : 'R'}`, 'elbow-joint-fill', elbow, [0.207, 0.207, 0.207], C.green, 18, 12)
-  ellipsoid(`wrist${side > 0 ? 'L' : 'R'}`, 'coat-cuff', wrist, [0.18, 0.12, 0.17], C.greenLight, 18, 12)
+  cylinderBetween(`upperArm${side > 0 ? 'L' : 'R'}`, shoulder, elbow, 0.235, 0.205, C.green, 18, 1)
+  cylinderBetween(`elbow${side > 0 ? 'L' : 'R'}`, elbow, wrist, 0.205, 0.17, C.green, 18, 1)
+  ellipsoid(`elbow${side > 0 ? 'L' : 'R'}`, 'elbow-joint-fill', elbow, [0.207, 0.207, 0.207], C.green, 18, 12, undefined, 1)
+  ellipsoid(`wrist${side > 0 ? 'L' : 'R'}`, 'coat-cuff', wrist, [0.18, 0.12, 0.17], C.greenLight, 18, 12, undefined, 3)
   const handTag = side > 0 ? 'L' : 'R'
   ellipsoid(`hand${handTag}`, 'palm', [side * 0.60, 1.45, 0.42], [0.137, 0.13, 0.108], C.skin, 18, 12)
   // 四根短指只补 silhouette；仍全部属于现有 hand 骨，不增加指骨关节或权重层。

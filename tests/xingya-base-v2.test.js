@@ -63,6 +63,19 @@ test('v2 GLB 含24骨/49固定点/独立部件/蒙皮，单材质且无外部贴
   assert.ok(positions.count > 0)
 })
 
+test('GLB 实际导出 _DYE_ROLE 单字节属性，至少覆盖外套和左右袖管', () => {
+  const primitives = gltf.meshes.flatMap(mesh => mesh.primitives)
+  const dyed = primitives.filter(p => p.attributes._DYE_ROLE !== undefined)
+  assert.ok(dyed.length >= 7, `dyed primitives=${dyed.length}`)
+  for (const primitive of dyed) {
+    const accessor = gltf.accessors[primitive.attributes._DYE_ROLE]
+    assert.equal(accessor.componentType, 5121, 'UNSIGNED_BYTE')
+    assert.equal(accessor.type, 'SCALAR')
+    assert.ok(accessor.count > 0)
+  }
+  assert.equal(gltf.materials.length >= 1 && gltf.materials.length <= 2, true)
+})
+
 test('fingerRing 只是 hand 下的空节点，不增加 skin joint；手部权重仍为单骨 hand', () => {
   const jointNames = gltf.skins[0].joints.map(index => gltf.nodes[index].name)
   assert.equal(jointNames.length, 24)
@@ -154,6 +167,96 @@ test('49点契约仍闭合，耳/指根戒指/脚使用重建后的新坐标', (
   const hatOffset = rootPositionToSocketLocal('hat', [0, 3.85, 0.045])
   assert.ok(Math.abs(hatOffset[1] + 0.15) < 1e-9)
   assert.ok(Math.abs(hatOffset[2] - 0.025) < 1e-9)
+})
+
+test('49点名称/坐标/父链与已验收的89f8f5d完全一致，新增商品适配不改socket', () => {
+  const expected = JSON.parse(readFileSync(new URL('../design/xingya-base-v2/socket-map.json', import.meta.url), 'utf8'))
+  assert.equal(expected.counts.sockets, 49)
+  assert.equal(Object.keys(expected.sockets).length, 49)
+  for (const [name, point] of Object.entries(expected.sockets)) {
+    assert.equal(point.parent, SOCKET_MAP[name].parent, `${name} parent`)
+    assert.deepEqual(point.localPosition, SOCKET_MAP[name].localPosition, `${name} localPosition`)
+    assert.deepEqual(point.worldPosition, SOCKET_MAP[name].worldPosition, `${name} worldPosition`)
+    assert.deepEqual(point.quaternion, SOCKET_MAP[name].quaternion, `${name} quaternion`)
+  }
+})
+
+test('七件上衣只染衣身/镶边/袖口，不染皮肤、头发、帽兜或纽扣；可无损复位', async () => {
+  const { applyBaseTopColor, resetBaseTopColor, TOP_DYE_COLORS } = await import('../src/v3/base-v2.js')
+  const root = new THREE.Group()
+  const body = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial())
+  body.name = 'body_1'
+  const positions = new Float32Array([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3])
+  const colors = new Float32Array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 0.9, 0.8])
+  body.geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+  body.geometry.setAttribute('color', new THREE.BufferAttribute(colors.slice(), 3))
+  body.geometry.setAttribute('_dye_role', new THREE.BufferAttribute(new Uint8Array([1, 2, 3, 0]), 1))
+  const skinColor = new Float32Array([0.9, 0.7, 0.5])
+  const skin = new THREE.Mesh(new THREE.BufferGeometry(), body.material)
+  skin.geometry.setAttribute('color', new THREE.BufferAttribute(skinColor.slice(), 3))
+  root.add(body, skin)
+  const base = { root }
+  const original = colors.slice()
+  const beforeSkin = skin.geometry.attributes.color.array.slice()
+  const report = applyBaseTopColor(base, '#5f9e83')
+  assert.equal(report.affectedVertices, 3)
+  assert.ok(report.meshes >= 1)
+  const dyed = body.geometry.attributes.color.array
+  assert.notDeepEqual([...dyed.slice(0, 3)], [...original.slice(0, 3)])
+  assert.notDeepEqual([...dyed.slice(3, 6)], [...original.slice(3, 6)])
+  assert.notDeepEqual([...dyed.slice(6, 9)], [...original.slice(6, 9)])
+  assert.deepEqual([...dyed.slice(9, 12)], [...original.slice(9, 12)], 'role=0 的纽扣/装饰不变')
+  assert.deepEqual([...skin.geometry.attributes.color.array], [...beforeSkin])
+  applyBaseTopColor(base, '#d67b50')
+  assert.equal(base.userData.topDyeColor, 'd67b50', '重复染色基于原始色，不连续相乘')
+  resetBaseTopColor(base)
+  assert.deepEqual([...body.geometry.attributes.color.array], [...original])
+  assert.equal(base.userData.topDyeColor, null)
+  assert.deepEqual(Object.keys(TOP_DYE_COLORS).sort(), [
+    'biology-coat', 'chemistry-robe', 'geography-jacket', 'history-robe',
+    'morality-vest', 'top-jacket', 'top-robe'
+  ])
+})
+
+test('五个学科帽挂hat并使用重烘局部参数；保留帽兜、隐藏嫩芽，地理帽加宽帽冠', async () => {
+  const { mountLegacyOnV2 } = await import('../src/v3/base-v2.js')
+  const root = new THREE.Group()
+  const hat = new THREE.Group(); hat.name = 'hat'
+  const sprout = new THREE.Group(); sprout.name = 'sprout'
+  const hood = new THREE.Group(); hood.name = 'hood'
+  root.add(hat, sprout, hood)
+  const base = { root, sockets: new Map([['hat', hat]]) }
+  const expected = {
+    'history-cap': [0, 0.24, -0.02],
+    'geography-hat': [0, 0.16, 0],
+    'morality-beret': [0, 0.24, -0.01],
+    'biology-leafhat': [0, 0.24, 0],
+    'chemistry-beret': [0, 0.24, -0.01]
+  }
+  for (const [id, position] of Object.entries(expected)) {
+    const object = new THREE.Group()
+    object.position.set(0, 4.02, 0)
+    if (id === 'geography-hat') {
+      const crown = new THREE.Group(); crown.name = 'crown'; crown.scale.setScalar(1)
+      const band = new THREE.Group(); band.name = 'hat-band'; band.scale.setScalar(1)
+      object.add(crown, band)
+    }
+    mountLegacyOnV2({ id, slot: 'headwear' }, object, base)
+    assert.equal(object.parent, hat, id)
+    assert.deepEqual(object.position.toArray(), position, id)
+    assert.equal(object.userData.v2Fit.coordinate, 'local-to-hat')
+    assert.equal(object.userData.v2Fit.policy, 'keep-hood-hide-sprout')
+    assert.equal(object.getObjectByName(`v2-hood-seat-${id}`)?.isMesh, true, `${id} 贴合帽座`)
+    assert.equal(object.children.filter(child => child.name === `v2-hood-seat-${id}`).length, 1)
+    assert.equal(sprout.visible, false, id)
+    assert.equal(hood.visible, true, `${id} 不隐藏帽兜`)
+    if (id === 'geography-hat') {
+      assert.equal(object.getObjectByName('crown').scale.x, 1.38)
+      assert.equal(object.getObjectByName('hat-band').scale.z, 1.38)
+    }
+    object.removeFromParent()
+    sprout.visible = true
+  }
 })
 
 test('资源选择器默认/非法版本使用 v1，显式 v2 才返回新 GLB；尚未接入正式场景自动降级', async () => {

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { loadBaseV2, mountLegacyOnV2, setBasePartVisible, setBaseFootwearHidden, poseTest } from '/src/v3/base-v2.js'
+import { loadBaseV2, mountLegacyOnV2, setBasePartVisible, setBaseFootwearHidden, poseTest, resetBaseTopColor } from '/src/v3/base-v2.js'
 import { buildWearable } from '/src/v3/wearables.js'
 import { ITEM_MAP } from '/src/v3/catalog.js'
 
@@ -37,7 +37,14 @@ const PARTS = ['body', 'head', 'face', 'hair', 'hood', 'sprout', 'earL', 'earR',
 const ITEMS = [
   ['none', '无商品 / 基础模型'], ['hat-cap', '鸭舌帽'], ['hat-graduate', '学士帽'],
   ['ear-stud', '圆珠耳钉（双）'], ['glove-ring', '指根戒指 L'],
-  ['back-pack', '双肩包'], ['shoe-sneaker', '帆布鞋（双）']
+  ['back-pack', '双肩包'], ['shoe-sneaker', '帆布鞋（双）'],
+  ['history-robe', '历史 · 长袍染色'], ['geography-jacket', '地理 · 夹克染色'],
+  ['morality-vest', '道法 · 背心染色'], ['biology-coat', '生物 · 外套染色'],
+  ['chemistry-robe', '化学 · 长袍染色'], ['top-robe', '基础 · 长袍染色'],
+  ['top-jacket', '基础 · 夹克染色'],
+  ['history-cap', '历史 · 学科帽'], ['geography-hat', '地理 · 宽檐帽'],
+  ['morality-beret', '道法 · 贝雷帽'], ['biology-leafhat', '生物 · 叶帽'],
+  ['chemistry-beret', '化学 · 贝雷帽']
 ]
 const facts = document.getElementById('facts')
 let triangleCount = 0, meshCount = 0
@@ -80,6 +87,7 @@ function clearItem() {
   }
   activeObject = null
   activeMounts = []
+  resetBaseTopColor(base)
   setBaseFootwearHidden(base, false)
   for (const part of equipmentHidden) {
     if (!hidden.has(part)) {
@@ -116,6 +124,11 @@ async function selectItem(id) {
     partsEl.querySelector('[data-part="hood"]')?.classList.remove('active')
     partsEl.querySelector('[data-part="sprout"]')?.classList.remove('active')
   }
+  if (object.userData.v2Fit?.policy === 'keep-hood-hide-sprout') {
+    setBasePartVisible(base, 'sprout', false)
+    equipmentHidden.add('sprout')
+    partsEl.querySelector('[data-part="sprout"]')?.classList.remove('active')
+  }
   if (id === 'shoe-sneaker') setBaseFootwearHidden(base, true)
   // 成对迁移后原空壳被隐藏，但子节点已转移到 socket；保留引用用于资源释放。
   const all = []
@@ -135,7 +148,9 @@ const VIEWS = {
   hand: { target: [0.61, 1.38, 0.47], height: 0.52, minWidth: 0.46 },
   foot: { target: [0, 0.35, 0.10], height: 1.15, minWidth: 1.25 },
   pack: { target: [0, 2.30, -0.20], height: 1.85, minWidth: 1.35 },
-  buckle: { target: [0.36, 2.06, 0.25], height: 0.52, minWidth: 0.38 }
+  buckle: { target: [0.36, 2.06, 0.25], height: 0.52, minWidth: 0.38 },
+  'top-detail': { target: [0, 2.34, 0.28], height: 1.12, minWidth: 1.18 },
+  'hat-detail': { target: [0, 4.03, 0.08], height: 0.88, minWidth: 1.22 }
 }
 if (new URLSearchParams(location.search).has('shot')) document.body.classList.add('shot-mode')
 let view = 'full', angle = 'front'

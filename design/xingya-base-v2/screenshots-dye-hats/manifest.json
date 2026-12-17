@@ -1,0 +1,418 @@
+{
+  "generatedAt": "2026-12-17T18:13:31.531Z",
+  "sourceCommit": "working-tree-after-89f8f5d",
+  "viewport": [
+    430,
+    932
+  ],
+  "errors": [],
+  "shots": [
+    "history-robe-front.png",
+    "history-robe-detail.png",
+    "geography-jacket-front.png",
+    "geography-jacket-detail.png",
+    "morality-vest-front.png",
+    "morality-vest-detail.png",
+    "biology-coat-front.png",
+    "biology-coat-detail.png",
+    "chemistry-robe-front.png",
+    "chemistry-robe-detail.png",
+    "top-robe-front.png",
+    "top-robe-detail.png",
+    "top-jacket-front.png",
+    "top-jacket-detail.png",
+    "history-cap-front.png",
+    "history-cap-left.png",
+    "history-cap-detail.png",
+    "geography-hat-front.png",
+    "geography-hat-left.png",
+    "geography-hat-detail.png",
+    "morality-beret-front.png",
+    "morality-beret-left.png",
+    "morality-beret-detail.png",
+    "biology-leafhat-front.png",
+    "biology-leafhat-left.png",
+    "biology-leafhat-detail.png",
+    "chemistry-beret-front.png",
+    "chemistry-beret-left.png",
+    "chemistry-beret-detail.png"
+  ],
+  "topReport": {
+    "history-robe": {
+      "color": "5f9e83"
+    },
+    "geography-jacket": {
+      "color": "5c9fbd"
+    },
+    "morality-vest": {
+      "color": "d18475"
+    },
+    "biology-coat": {
+      "color": "72a96b"
+    },
+    "chemistry-robe": {
+      "color": "8c7eb6"
+    },
+    "top-robe": {
+      "color": "7661b8"
+    },
+    "top-jacket": {
+      "color": "d67b50"
+    }
+  },
+  "hatReport": {
+    "history-cap": {
+      "parent": "hat",
+      "localPosition": [
+        0,
+        0.24,
+        -0.02
+      ],
+      "fit": {
+        "position": [
+          0,
+          0.24,
+          -0.02
+        ],
+        "hideSprout": true,
+        "seat": [
+          0.57,
+          0.18,
+          0.55
+        ],
+        "policy": "keep-hood-hide-sprout",
+        "socket": "hat",
+        "coordinate": "local-to-hat"
+      },
+      "seat": {
+        "scale": [
+          0.57,
+          0.18,
+          0.55
+        ],
+        "localPosition": [
+          0,
+          -0.14,
+          -0.02
+        ]
+      },
+      "worldBounds": {
+        "min": [
+          -0.57,
+          4.055000000000001,
+          -0.5700000000000001
+        ],
+        "max": [
+          0.57,
+          4.495,
+          0.5549591779708862
+        ]
+      },
+      "hoodVisible": true,
+      "sproutVisible": false
+    },
+    "geography-hat": {
+      "parent": "hat",
+      "localPosition": [
+        0,
+        0.16,
+        0
+      ],
+      "fit": {
+        "position": [
+          0,
+          0.16,
+          0
+        ],
+        "crownScaleXZ": 1.38,
+        "hideSprout": true,
+        "seat": [
+          0.62,
+          0.17,
+          0.6
+        ],
+        "policy": "keep-hood-hide-sprout",
+        "socket": "hat",
+        "coordinate": "local-to-hat"
+      },
+      "seat": {
+        "scale": [
+          0.62,
+          0.17,
+          0.6
+        ],
+        "localPosition": [
+          0,
+          -0.14,
+          -0.02
+        ]
+      },
+      "worldBounds": {
+        "min": [
+          -0.7599999904632568,
+          4.0200000000000005,
+          -0.7199999904632568
+        ],
+        "max": [
+          0.7599999904632568,
+          4.409999997317791,
+          0.7999999904632569
+        ]
+      },
+      "hoodVisible": true,
+      "sproutVisible": false
+    },
+    "morality-beret": {
+      "parent": "hat",
+      "localPosition": [
+        0,
+        0.24,
+        -0.01
+      ],
+      "fit": {
+        "position": [
+          0,
+          0.24,
+          -0.01
+        ],
+        "hideSprout": true,
+        "seat": [
+          0.58,
+          0.17,
+          0.55
+        ],
+        "policy": "keep-hood-hide-sprout",
+        "socket": "hat",
+        "coordinate": "local-to-hat"
+      },
+      "seat": {
+        "scale": [
+          0.58,
+          0.17,
+          0.55
+        ],
+        "localPosition": [
+          0,
+          -0.14,
+          -0.02
+        ]
+      },
+      "worldBounds": {
+        "min": [
+          -0.58,
+          4.070273851568727,
+          -0.56
+        ],
+        "max": [
+          0.6144490962745741,
+          4.519726148431273,
+          0.54
+        ]
+      },
+      "hoodVisible": true,
+      "sproutVisible": false
+    },
+    "biology-leafhat": {
+      "parent": "hat",
+      "localPosition": [
+        0,
+        0.24,
+        0
+      ],
+      "fit": {
+        "position": [
+          0,
+          0.24,
+          0
+        ],
+        "hideSprout": true,
+        "seat": [
+          0.58,
+          0.18,
+          0.55
+        ],
+        "policy": "keep-hood-hide-sprout",
+        "socket": "hat",
+        "coordinate": "local-to-hat"
+      },
+      "seat": {
+        "scale": [
+          0.58,
+          0.18,
+          0.55
+        ],
+        "localPosition": [
+          0,
+          -0.14,
+          -0.02
+        ]
+      },
+      "worldBounds": {
+        "min": [
+          -0.58,
+          4.0600000000000005,
+          -0.55
+        ],
+        "max": [
+          0.58,
+          4.6609513569469225,
+          0.5852000051736832
+        ]
+      },
+      "hoodVisible": true,
+      "sproutVisible": false
+    },
+    "chemistry-beret": {
+      "parent": "hat",
+      "localPosition": [
+        0,
+        0.24,
+        -0.01
+      ],
+      "fit": {
+        "position": [
+          0,
+          0.24,
+          -0.01
+        ],
+        "hideSprout": true,
+        "seat": [
+          0.58,
+          0.17,
+          0.55
+        ],
+        "policy": "keep-hood-hide-sprout",
+        "socket": "hat",
+        "coordinate": "local-to-hat"
+      },
+      "seat": {
+        "scale": [
+          0.58,
+          0.17,
+          0.55
+        ],
+        "localPosition": [
+          0,
+          -0.14,
+          -0.02
+        ]
+      },
+      "worldBounds": {
+        "min": [
+          -0.58,
+          4.070273851568727,
+          -0.56
+        ],
+        "max": [
+          0.6144490962745741,
+          4.519726148431273,
+          0.54
+        ]
+      },
+      "hoodVisible": true,
+      "sproutVisible": false
+    }
+  },
+  "attrs": {
+    "roles": {
+      "hood_1": {
+        "0": 1448
+      },
+      "hair_1": {
+        "0": 1788
+      },
+      "sprout_1": {
+        "0": 507
+      },
+      "face_1": {
+        "0": 1146
+      },
+      "eyeL_1": {
+        "0": 994
+      },
+      "eyeR_1": {
+        "0": 994
+      },
+      "mouth_1": {
+        "0": 119
+      },
+      "earL_1": {
+        "0": 434
+      },
+      "earR_1": {
+        "0": 434
+      },
+      "body_1": {
+        "0": 561,
+        "1": 170,
+        "2": 72
+      },
+      "skinned-hip": {
+        "0": 62
+      },
+      "skinned-thighR": {
+        "0": 112
+      },
+      "skinned-kneeR": {
+        "0": 112
+      },
+      "skinned-ankleR": {
+        "0": 100
+      },
+      "skinned-footR": {
+        "0": 482
+      },
+      "skinned-upperArmR": {
+        "1": 112
+      },
+      "skinned-elbowR": {
+        "1": 359
+      },
+      "skinned-wristR": {
+        "3": 247
+      },
+      "skinned-handR": {
+        "0": 832
+      },
+      "skinned-thighL": {
+        "0": 112
+      },
+      "skinned-kneeL": {
+        "0": 112
+      },
+      "skinned-ankleL": {
+        "0": 100
+      },
+      "skinned-footL": {
+        "0": 482
+      },
+      "skinned-upperArmL": {
+        "1": 112
+      },
+      "skinned-elbowL": {
+        "1": 359
+      },
+      "skinned-wristL": {
+        "3": 247
+      },
+      "skinned-handL": {
+        "0": 832
+      },
+      "skinned-head": {
+        "0": 551
+      }
+    },
+    "dyedVertices": 1678
+  },
+  "tests": {
+    "command": "npm run test:xingya",
+    "passed": 74,
+    "failed": 0,
+    "total": 74
+  },
+  "notes": [
+    "Tops use _dye_role vertex colors; legacy collar/buttons remain visible.",
+    "Subject hats keep hood and temporarily hide sprout; each has a colored v2-hood-seat mesh.",
+    "Static bind-pose validation only; dynamic arm/head movement and real-device GPU unverified."
+  ]
+}
