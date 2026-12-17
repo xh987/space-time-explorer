@@ -1,0 +1,1479 @@
+{
+  "width": 430,
+  "height": 932,
+  "errors": [],
+  "shots": [
+    {
+      "id": "hat-beret",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-beret-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.887,
+          -0.54
+        ],
+        "max": [
+          0.695,
+          4.294,
+          0.74
+        ],
+        "size": [
+          1.373,
+          0.407,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-beret",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-beret-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.887,
+          -0.54
+        ],
+        "max": [
+          0.695,
+          4.294,
+          0.74
+        ],
+        "size": [
+          1.373,
+          0.407,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-beret",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-beret-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.887,
+          -0.54
+        ],
+        "max": [
+          0.695,
+          4.294,
+          0.74
+        ],
+        "size": [
+          1.373,
+          0.407,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          -1.734723475976807e-18,
+          4.150499999999999,
+          10
+        ],
+        "target": [
+          0.008499999999999952,
+          4.0905,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-beret",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-beret-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.887,
+          -0.54
+        ],
+        "max": [
+          0.695,
+          4.294,
+          0.74
+        ],
+        "size": [
+          1.373,
+          0.407,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          10.00000000000001,
+          4.1505,
+          -2.7755575615628914e-17
+        ],
+        "target": [
+          0.008499999999999952,
+          4.0905,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-crown",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-crown-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.549,
+          3.944,
+          0.33
+        ],
+        "max": [
+          0.549,
+          4.522,
+          0.731
+        ],
+        "size": [
+          1.098,
+          0.578,
+          0.401
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-crown",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-crown-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.549,
+          3.944,
+          0.33
+        ],
+        "max": [
+          0.549,
+          4.522,
+          0.731
+        ],
+        "size": [
+          1.098,
+          0.578,
+          0.401
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-crown",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-crown-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.549,
+          3.944,
+          0.33
+        ],
+        "max": [
+          0.549,
+          4.522,
+          0.731
+        ],
+        "size": [
+          1.098,
+          0.578,
+          0.401
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          4.293000000000001,
+          10
+        ],
+        "target": [
+          0,
+          4.2330000000000005,
+          0.20000000000000007
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-crown",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-crown-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.549,
+          3.944,
+          0.33
+        ],
+        "max": [
+          0.549,
+          4.522,
+          0.731
+        ],
+        "size": [
+          1.098,
+          0.578,
+          0.401
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          4.292999999999999,
+          9.43689570931383e-16
+        ],
+        "target": [
+          0,
+          4.2330000000000005,
+          0.20000000000000007
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-phones",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-phones-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.964,
+          3.127,
+          -0.083
+        ],
+        "max": [
+          0.964,
+          4.394,
+          0.49
+        ],
+        "size": [
+          1.928,
+          1.267,
+          0.573
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-phones",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-phones-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.964,
+          3.127,
+          -0.083
+        ],
+        "max": [
+          0.964,
+          4.394,
+          0.49
+        ],
+        "size": [
+          1.928,
+          1.267,
+          0.573
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-phones",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-phones-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.964,
+          3.127,
+          -0.083
+        ],
+        "max": [
+          0.964,
+          4.394,
+          0.49
+        ],
+        "size": [
+          1.928,
+          1.267,
+          0.573
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.8205000000000005,
+          10
+        ],
+        "target": [
+          0,
+          3.7605,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-phones",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-phones-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.964,
+          3.127,
+          -0.083
+        ],
+        "max": [
+          0.964,
+          4.394,
+          0.49
+        ],
+        "size": [
+          1.928,
+          1.267,
+          0.573
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.820499999999999,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          3.7605,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-hood",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-hood-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.975,
+          2.867,
+          -0.86
+        ],
+        "max": [
+          0.975,
+          4.444,
+          0.915
+        ],
+        "size": [
+          1.95,
+          1.577,
+          1.775
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-hood",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-hood-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.975,
+          2.867,
+          -0.86
+        ],
+        "max": [
+          0.975,
+          4.444,
+          0.915
+        ],
+        "size": [
+          1.95,
+          1.577,
+          1.775
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-hood",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-hood-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.975,
+          2.867,
+          -0.86
+        ],
+        "max": [
+          0.975,
+          4.444,
+          0.915
+        ],
+        "size": [
+          1.95,
+          1.577,
+          1.775
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.7155000000000005,
+          10
+        ],
+        "target": [
+          0,
+          3.6555,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-hood",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-hood-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.975,
+          2.867,
+          -0.86
+        ],
+        "max": [
+          0.975,
+          4.444,
+          0.915
+        ],
+        "size": [
+          1.95,
+          1.577,
+          1.775
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.715499999999999,
+          9.159339953157541e-16
+        ],
+        "target": [
+          0,
+          3.6555,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-beret2",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-beret2-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.694,
+          3.893,
+          -0.54
+        ],
+        "max": [
+          0.678,
+          4.34,
+          0.74
+        ],
+        "size": [
+          1.372,
+          0.447,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-beret2",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/hat-beret2-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.694,
+          3.893,
+          -0.54
+        ],
+        "max": [
+          0.678,
+          4.34,
+          0.74
+        ],
+        "size": [
+          1.372,
+          0.447,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-beret2",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-beret2-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.694,
+          3.893,
+          -0.54
+        ],
+        "max": [
+          0.678,
+          4.34,
+          0.74
+        ],
+        "size": [
+          1.372,
+          0.447,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          4.1765,
+          10.000000000000002
+        ],
+        "target": [
+          -0.007999999999999952,
+          4.1165,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "hat-beret2",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/hat-beret2-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.694,
+          3.893,
+          -0.54
+        ],
+        "max": [
+          0.678,
+          4.34,
+          0.74
+        ],
+        "size": [
+          1.372,
+          0.447,
+          1.28
+        ]
+      },
+      "camera": {
+        "position": [
+          10.000000000000014,
+          4.176500000000001,
+          -5.828670879282072e-16
+        ],
+        "target": [
+          -0.007999999999999952,
+          4.1165,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headband-bunny",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/headband-bunny-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.642,
+          3.74,
+          0.349
+        ],
+        "max": [
+          0.642,
+          4.57,
+          0.659
+        ],
+        "size": [
+          1.285,
+          0.83,
+          0.31
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headband-bunny",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/headband-bunny-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.642,
+          3.74,
+          0.349
+        ],
+        "max": [
+          0.642,
+          4.57,
+          0.659
+        ],
+        "size": [
+          1.285,
+          0.83,
+          0.31
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headband-bunny",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/headband-bunny-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.642,
+          3.74,
+          0.349
+        ],
+        "max": [
+          0.642,
+          4.57,
+          0.659
+        ],
+        "size": [
+          1.285,
+          0.83,
+          0.31
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          4.215000000000001,
+          10
+        ],
+        "target": [
+          0,
+          4.155,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headband-bunny",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/headband-bunny-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.642,
+          3.74,
+          0.349
+        ],
+        "max": [
+          0.642,
+          4.57,
+          0.659
+        ],
+        "size": [
+          1.285,
+          0.83,
+          0.31
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          4.214999999999999,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          4.155,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headset-cat",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/headset-cat-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.914,
+          3.192,
+          0.155
+        ],
+        "max": [
+          0.914,
+          4.531,
+          0.641
+        ],
+        "size": [
+          1.828,
+          1.339,
+          0.486
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headset-cat",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/headset-cat-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.914,
+          3.192,
+          0.155
+        ],
+        "max": [
+          0.914,
+          4.531,
+          0.641
+        ],
+        "size": [
+          1.828,
+          1.339,
+          0.486
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headset-cat",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/headset-cat-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.914,
+          3.192,
+          0.155
+        ],
+        "max": [
+          0.914,
+          4.531,
+          0.641
+        ],
+        "size": [
+          1.828,
+          1.339,
+          0.486
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.9215,
+          10
+        ],
+        "target": [
+          0,
+          3.8614999999999995,
+          0.20000000000000018
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "headset-cat",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/headset-cat-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.914,
+          3.192,
+          0.155
+        ],
+        "max": [
+          0.914,
+          4.531,
+          0.641
+        ],
+        "size": [
+          1.828,
+          1.339,
+          0.486
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.9214999999999987,
+          1.0824674490095276e-15
+        ],
+        "target": [
+          0,
+          3.8614999999999995,
+          0.2000000000000002
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "helm-knight",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/helm-knight-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.897,
+          3.292,
+          -0.62
+        ],
+        "max": [
+          0.897,
+          4.571,
+          0.904
+        ],
+        "size": [
+          1.795,
+          1.279,
+          1.524
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "helm-knight",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch4/screenshots/helm-knight-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.897,
+          3.292,
+          -0.62
+        ],
+        "max": [
+          0.897,
+          4.571,
+          0.904
+        ],
+        "size": [
+          1.795,
+          1.279,
+          1.524
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "helm-knight",
+      "view": "full",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/helm-knight-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.897,
+          3.292,
+          -0.62
+        ],
+        "max": [
+          0.897,
+          4.571,
+          0.904
+        ],
+        "size": [
+          1.795,
+          1.279,
+          1.524
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.9915000000000007,
+          10
+        ],
+        "target": [
+          0,
+          3.9315,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "helm-knight",
+      "view": "full",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch4/screenshots/helm-knight-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.897,
+          3.292,
+          -0.62
+        ],
+        "max": [
+          0.897,
+          4.571,
+          0.904
+        ],
+        "size": [
+          1.795,
+          1.279,
+          1.524
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.9914999999999994,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          3.9315,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    }
+  ]
+}
