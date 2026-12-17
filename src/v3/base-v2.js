@@ -15,6 +15,115 @@ const ITEM_SOCKET = {
 }
 const EARS = new Set(['ear-stud', 'ear-hoop', 'ear-wing', 'ear-chain', 'ear-peak', 'ear-day300'])
 const SHOES = new Set(['shoe-sneaker', 'shoe-boot', 'shoe-tall'])
+const SUBJECT_HATS = new Set(['history-cap', 'geography-hat', 'morality-beret', 'biology-leafhat', 'chemistry-beret'])
+// 通用头饰根节点原本位于 y=4.02；reparent 后以下是相对 hat(4.00,0,0.02)
+// 的最终局部坐标，不是再次叠加的世界坐标。帽兜外壳顶约 4.136。
+const SUBJECT_HAT_FIT = Object.freeze({
+  'history-cap': { position: [0, 0.24, -0.02], hideSprout: true, seat: [0.57, 0.18, 0.55] },
+  'geography-hat': { position: [0, 0.16, 0.00], crownScaleXZ: 1.38, hideSprout: true, seat: [0.62, 0.17, 0.60] },
+  'morality-beret': { position: [0, 0.24, -0.01], hideSprout: true, seat: [0.58, 0.17, 0.55] },
+  'biology-leafhat': { position: [0, 0.24, 0.00], hideSprout: true, seat: [0.58, 0.18, 0.55] },
+  'chemistry-beret': { position: [0, 0.24, -0.01], hideSprout: true, seat: [0.58, 0.17, 0.55] }
+})
+const SUBJECT_HAT_COLORS = Object.freeze({
+  'history-cap': '#5f9e83', 'geography-hat': '#5c9fbd', 'morality-beret': '#d18475',
+  'biology-leafhat': '#72a96b', 'chemistry-beret': '#8c7eb6'
+})
+
+/** 帽兜比 v1 更高更圆：补一个同色浅帽座填充帽冠与帽兜顶面之间的空隙。 */
+function addHoodSeat(object, id, fit) {
+  const geometry = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2)
+  const material = new THREE.MeshStandardMaterial({
+    color: SUBJECT_HAT_COLORS[id], roughness: 0.86, metalness: 0.01
+  })
+  const seat = new THREE.Mesh(geometry, material)
+  seat.name = `v2-hood-seat-${id}`
+  seat.scale.fromArray(fit.seat)
+  seat.position.set(0, -0.14, -0.02)
+  seat.castShadow = true
+  object.add(seat)
+  object.userData.v2Seat = { scale: fit.seat, localPosition: seat.position.toArray() }
+}
+
+/** 与 wearables.outfitColor 保持一致；放在这里避免适配器反向依赖整个商品系统。 */
+export const TOP_DYE_COLORS = Object.freeze({
+  'history-robe': '#5f9e83',
+  'geography-jacket': '#5c9fbd',
+  'morality-vest': '#d18475',
+  'biology-coat': '#72a96b',
+  'chemistry-robe': '#8c7eb6',
+  'top-robe': '#7661b8',
+  'top-jacket': '#d67b50'
+})
+
+const originalVertexColors = new WeakMap()
+
+/**
+ * 用 GLB 的 _DYE_ROLE（加载后为 _dye_role）重建衣身 COLOR_0。
+ * role=1 主衣身，2 深色镶边，3 浅色袖口/镶边；0 与其余顶点原样保留。
+ * color=null 恢复模型原始配色。重复调用不会在上一次结果上继续相乘。
+ */
+export function applyBaseTopColor(base, color) {
+  if (!base?.root) throw new Error('applyBaseTopColor 需要 loadBaseV2 返回的 base')
+  const reset = color == null
+  const main = reset ? null : new THREE.Color(color)
+  const dark = main?.clone().multiplyScalar(0.72)
+  const light = main?.clone().lerp(new THREE.Color('#fff9e8'), 0.32)
+  let affectedVertices = 0
+  let meshes = 0
+  base.root.traverse((object) => {
+    if (!object.isMesh) return
+    const geometry = object.geometry
+    const colorAttribute = geometry?.getAttribute('color')
+    const roles = geometry?.getAttribute('_dye_role')
+    if (!colorAttribute || !roles) return
+    const count = Math.min(colorAttribute.count, roles.count)
+    let colors = colorAttribute
+    if (!(colors.array instanceof Float32Array)) {
+      const normalizedScale = colors.normalized ? (colors.array instanceof Uint8Array ? 255 : 65535) : 1
+      const values = new Float32Array(colors.count * 3)
+      for (let i = 0; i < colors.count; i++) {
+        values[i * 3] = colors.getX(i) / normalizedScale
+        values[i * 3 + 1] = colors.getY(i) / normalizedScale
+        values[i * 3 + 2] = colors.getZ(i) / normalizedScale
+      }
+      colors = new THREE.BufferAttribute(values, 3)
+      geometry.setAttribute('color', colors)
+    }
+    let original = originalVertexColors.get(geometry)
+    if (!original) {
+      original = new Float32Array(colors.array)
+      originalVertexColors.set(geometry, original)
+    }
+    let touched = false
+    for (let i = 0; i < count; i++) {
+      const role = roles.getX(i)
+      if (role < 1 || role > 3) continue
+      const palette = role === 1 ? main : role === 2 ? dark : light
+      if (!reset && !palette) continue
+      colors.setXYZ(
+        i,
+        reset ? original[i * 3] : palette.r,
+        reset ? original[i * 3 + 1] : palette.g,
+        reset ? original[i * 3 + 2] : palette.b
+      )
+      touched = true
+      affectedVertices += 1
+    }
+    if (touched) {
+      colors.needsUpdate = true
+      meshes += 1
+    }
+  })
+  base.root.updateMatrixWorld(true)
+  base.userData ||= {}
+  base.userData.topDyeColor = reset ? null : new THREE.Color(color).getHexString()
+  return { color: base.userData.topDyeColor, affectedVertices, meshes }
+}
+
+export function resetBaseTopColor(base) {
+  return applyBaseTopColor(base, null)
+}
 
 /** 正式场景默认仍为 v1；v2 需显式选择。非法值也回退 v1。 */
 export function resolveBaseAsset(version = 'v1') {
@@ -250,7 +359,9 @@ export function mountLegacyOnV2(item, object, base) {
     mounts.push(object)
     return mounts
   }
-  addSingle(ITEM_SOCKET[id] || ({ top: 'chest', bottom: 'hip', gloves: 'handL', tool: 'handR' }[item.slot] || 'chest'))
+  if (item.slot === 'top') applyBaseTopColor(base, TOP_DYE_COLORS[id] || item.color || null)
+  const fallbackSocket = { top: 'chest', bottom: 'hip', gloves: 'handL', tool: 'handR' }[item.slot] || 'chest'
+  addSingle(ITEM_SOCKET[id] || (SUBJECT_HATS.has(id) ? 'hat' : fallbackSocket))
   if (id === 'hat-cap') {
     object.position.y -= 0.15
     object.position.z += 0.025
@@ -259,6 +370,25 @@ export function mountLegacyOnV2(item, object, base) {
     object.position.y -= 0.13
     object.position.z += 0.02
     object.userData.v2Fit = 'lowered-to-rebuilt-hair; sprout hidden by equipment policy'
+  } else if (SUBJECT_HATS.has(id)) {
+    const fit = SUBJECT_HAT_FIT[id]
+    // 旧 group.position.y=4.02 是根空间坐标；hat 已位于 y=4.00，
+    // 因此这里直接设置最终局部位置，不能在旧值上继续累加。
+    object.position.fromArray(fit.position)
+    object.rotation.set(0, 0, 0)
+    object.scale.setScalar(1)
+    addHoodSeat(object, id, fit)
+    if (fit.crownScaleXZ) {
+      for (const name of ['crown', 'hat-band']) {
+        const part = object.getObjectByName(name)
+        if (part) {
+          part.scale.x *= fit.crownScaleXZ
+          part.scale.z *= fit.crownScaleXZ
+        }
+      }
+    }
+    object.userData.v2Fit = { ...fit, policy: 'keep-hood-hide-sprout', socket: 'hat', coordinate: 'local-to-hat' }
+    if (fit.hideSprout) setBasePartVisible(base, 'sprout', false)
   } else if (id === 'back-pack') {
     object.position.z += 0.18
     object.position.y -= 0.06
