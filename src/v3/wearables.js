@@ -163,6 +163,8 @@ function buildGlasses(item, color, deep) {
       star.rotation.z = side * 0.06
     }
     tube(group, [[-0.11, 3.22, 0.85], [0, 3.25, 0.87], [0.11, 3.22, 0.85]], 0.012, starGold, 'star-bridge')
+    // 镜片中心 3.19 高于瞳孔实测 3.10，整组下移 0.09 才能让星形镜片对准瞳孔、不压眉。
+    group.position.y = -0.09
     return group
   }
   for (const side of [-1, 1]) {
@@ -243,7 +245,9 @@ function buildBack(item, color, deep) {
   }
 
   if (item.id === 'back-cape') {
-    group.position.set(0, 2.52, -0.64)
+    // 原 z=-0.64 让披风整体离背、侧视像悬空细杆；收 0.06 贴住背部曲面，
+    // 顶边下移到 2.81 与肩点齐平（原 2.87 高于肩线）。
+    group.position.set(0, 2.46, -0.58)
     const shape = new THREE.Shape()
     shape.moveTo(-0.31, 0.35)
     shape.lineTo(0.31, 0.35)
@@ -258,18 +262,21 @@ function buildBack(item, color, deep) {
     for (const x of [-0.28, 0, 0.28]) tube(group, [[x * 0.7, 0.27, 0.05], [x, -0.25, 0.07], [x * 1.45, -0.67, 0.06]], 0.012, standard('#7d64a0'), 'cape-fold')
     cylinder(group, 'cape-collar', [0, 0.36, 0.08], 0.34, 0.34, 0.09, standard('#493664'), 30)
   } else if (item.id === 'back-halo') {
-    group.position.set(0, 4.5, -0.28)
+    // 嫩芽叶片顶到 4.52，光环中心 4.5、半高 0.14 会与叶片穿插；
+    // 上移到叶片顶部以上并压扁，前视叶片完整落在环下方，侧视环与茎叶前后分离。
+    group.position.set(0, 4.62, -0.28)
     const halo = standard('#f3c85d', { emissive: '#d79b2f', emissiveIntensity: 0.55, metalness: 0.25, roughness: 0.28 })
-    const ringMesh = ring(group, 'halo-ring', [0, 0, 0], 0.43, 0.045, halo)
-    ringMesh.scale.y = 0.32
-    const inner = ring(group, 'halo-inner-light', [0, 0, 0.01], 0.43, 0.012, standard('#fff0a6', { emissive: '#ffd875', emissiveIntensity: 0.8 }))
-    inner.scale.y = 0.32
+    const ringMesh = ring(group, 'halo-ring', [0, 0, 0], 0.4, 0.045, halo)
+    ringMesh.scale.y = 0.24
+    const inner = ring(group, 'halo-inner-light', [0, 0, 0.01], 0.4, 0.012, standard('#fff0a6', { emissive: '#ffd875', emissiveIntensity: 0.8 }))
+    inner.scale.y = 0.24
     for (let index = 0; index < 8; index += 1) {
       const angle = index * Math.PI / 4
-      sphere(group, `halo-spark-${index}`, [Math.cos(angle) * 0.53, Math.sin(angle) * 0.18, 0], [0.025, 0.025, 0.025], halo)
+      sphere(group, `halo-spark-${index}`, [Math.cos(angle) * 0.5, Math.sin(angle) * 0.135, 0], [0.025, 0.025, 0.025], halo)
     }
   } else if (item.id === 'back-expedition') {
-    group.position.z = -0.64
+    // 原 x=0.18 使包体偏右、z=-0.64 在侧视里与背部留空；居中并贴近背部曲面（y 2.4 处背面 z≈-0.53）。
+    group.position.set(0, 2.38, -0.56)
     box(group, 'expedition-body', [0, 0, 0], [0.78, 0.82, 0.32], standard('#8a6040'))
     box(group, 'expedition-top', [0, 0.31, 0.18], [0.8, 0.22, 0.09], standard('#4f8176'))
     box(group, 'expedition-pocket', [0, -0.15, 0.21], [0.36, 0.34, 0.11], standard('#6d4932'))
