@@ -23,7 +23,12 @@ export const EXACT_MODEL_IDS = Object.freeze([
   'top-jacket',
   'back-cape',
   'back-halo',
-  'back-expedition'
+  'back-expedition',
+  'glass-round',
+  'glass-square',
+  'back-pack',
+  'hat-cap',
+  'hat-graduate'
 ])
 
 // 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，

@@ -155,7 +155,7 @@ export const ALL_ITEMS = THEMES.flatMap((theme) => theme.items)
 
 // 正式衣橱复用同一商品 ID 的 3D 外观。价格/成就仍以 utils/partnerItems.js 为唯一来源，
 // 这里只补充渲染所需的槽位和取景级别，不另设收费或解锁配置。
-const LEGACY_3D_VISIBILITY = {
+export const LEGACY_3D_VISIBILITY = {
   'crown-cards': 'head',
   'crown-atlas': 'head',
   'headwear-fivecrown': 'head',
@@ -164,7 +164,13 @@ const LEGACY_3D_VISIBILITY = {
   'top-jacket': 'bust',
   'back-cape': 'head',
   'back-halo': 'head',
-  'back-expedition': 'head'
+  'back-expedition': 'head',
+  // 旧件回架第一批：真实程序化模型，参数见 legacy-design.js。
+  'glass-round': 'head',
+  'glass-square': 'head',
+  'back-pack': 'full',
+  'hat-cap': 'head',
+  'hat-graduate': 'head'
 }
 
 export const LEGACY_3D_ITEMS = Object.entries(LEGACY_3D_VISIBILITY).map(([id, visibility]) => ({

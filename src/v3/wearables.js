@@ -1,6 +1,7 @@
 /** 6 槽 3D 配件装配（由原型 src/v3/wearables.ts 转译）。 */
 import * as THREE from 'three'
 import { ITEM_MAP, resolveLook } from './catalog.js'
+import { buildLegacyModel } from './legacy-models.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
 
@@ -69,6 +70,8 @@ function iconLeaf(parent, color, position, scale = 1) {
 }
 
 function buildHeadwear(item, color, deep) {
+  const legacy = buildLegacyModel(item)
+  if (legacy) return legacy
   const group = new THREE.Group()
   group.position.set(0, 4.02, 0)
   const cloth = standard(color)
@@ -135,6 +138,8 @@ function buildHeadwear(item, color, deep) {
 }
 
 function buildGlasses(item, color, deep) {
+  const legacy = buildLegacyModel(item)
+  if (legacy) return legacy
   const group = new THREE.Group()
   const frame = standard(item.id.includes('goggles') ? deep : '#665348', { metalness: 0.28, roughness: 0.36 })
   const lens = standard(item.id.includes('goggles') ? color : '#d8eee8', {
@@ -231,6 +236,8 @@ function buildTop(item, color, deep) {
 }
 
 function buildBack(item, color, deep) {
+  const legacy = buildLegacyModel(item)
+  if (legacy) return legacy
   const group = new THREE.Group()
   const cloth = standard(color)
   const dark = standard(deep)

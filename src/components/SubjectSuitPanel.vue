@@ -40,7 +40,9 @@
           @tap="onPick(entry.item)"
         >
           <view class="ssp-piece-top">
+            <image v-if="entry.item.thumbImage" class="ssp-thumb" :src="entry.item.thumbImage" mode="aspectFit" />
             <view
+              v-else
               class="ssp-swatch"
               :style="entry.item.bg ? { backgroundImage: entry.item.bg } : { backgroundColor: entry.item.color || row.suit.accent }"
             ></view>
@@ -219,6 +221,14 @@ const onPick = (item) => {
   background-size: cover;
   background-position: center;
   border: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+.ssp-thumb {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 10rpx;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+  background: #f7f5ee;
 }
 .ssp-piece-name {
   flex: 1;

@@ -26,14 +26,14 @@ test('九件 P1 正式 ID 全部原样保留', () => {
   }
 })
 
-test('未建模的同槽商品显式标记为主题回退，而不是冒充精确模型', () => {
+test('未建模的同槽商品显式标记为主题回退，已回架旧件保持精确 ID', () => {
   const result = adaptLayers({ headwear: 'hat-beret', glasses: 'glass-round', top: 'top-tee', back: 'back-pack' }, mood, 'geography')
   assert.equal(result.look.headwear, 'geography-hat')
-  assert.equal(result.look.glasses, 'geography-glasses')
+  assert.equal(result.look.glasses, 'glass-round')
   assert.equal(result.look.top, 'geography-jacket')
-  assert.equal(result.look.back, 'geography-backpack')
+  assert.equal(result.look.back, 'back-pack')
   // 未传 tool/badge 时，主舞台用当前学科套装做空装扮橱窗预览（不代表拥有）
-  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'theme-fallback', 'theme-fallback', 'theme-fallback', 'empty-theme-preset', 'empty-theme-preset'])
+  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'exact', 'theme-fallback', 'exact', 'empty-theme-preset', 'empty-theme-preset'])
   assert.equal(result.resolutions[0].formalId, 'hat-beret')
 })
 

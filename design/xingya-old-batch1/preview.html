@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星芽旧件工房 · 3D 贴合预览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23263d38'/%3E%3Cpath d='M16 25V13M16 17C9 17 7 11 7 8c6 0 9 3 9 9Zm0-3c0-6 4-9 10-9 0 6-4 9-10 9Z' stroke='%23b8d5bd' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/design/xingya-old-batch1/preview.css">
+</head>
+<body>
+  <main class="atelier">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">XINGYA / LEGACY FITTING ROOM</p>
+        <h1>旧件工房 <span>第一批</span></h1>
+      </div>
+      <p class="coordinates">脚底 0 · 瞳孔 3.10 · 肩线 2.70<br>面朝 +Z · 背面 −Z</p>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel item-panel">
+        <p class="panel-label">01 / 选择旧件</p>
+        <div id="item-list" class="item-list"></div>
+        <p class="panel-note">全部为程序化几何，不使用旧 PNG 贴片。</p>
+      </aside>
+
+      <section class="stage-card" id="stage-card">
+        <div id="stage" class="stage" aria-label="星芽三维试穿舞台"></div>
+        <div class="stage-topline">
+          <span id="stage-item-name">圆框眼镜</span>
+          <span id="stage-status">正在加载 GLB…</span>
+        </div>
+        <div class="stage-bottomline">
+          <div class="segmented" id="view-buttons" aria-label="取景范围">
+            <button data-view="head" type="button">头部</button>
+            <button data-view="bust" type="button">胸像</button>
+            <button data-view="full" type="button">全身</button>
+          </div>
+          <div class="segmented" id="angle-buttons" aria-label="观察角度">
+            <button data-angle="front" type="button">前视</button>
+            <button data-angle="quarter" type="button">45°</button>
+            <button data-angle="side" type="button">侧视</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel fit-panel">
+        <p class="panel-label">02 / 落地参数</p>
+        <h2 id="fit-title">glass-round</h2>
+        <dl id="fit-data"></dl>
+        <p class="panel-label detail-label">03 / 贴合检查</p>
+        <div class="shot-buttons">
+          <button type="button" data-shot="face">眼镜特写</button>
+          <button type="button" data-shot="hat">帽饰特写</button>
+          <button type="button" data-shot="pack">肩背特写</button>
+        </div>
+        <pre id="bounds">等待模型…</pre>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="/design/xingya-old-batch1/preview.js"></script>
+</body>
+</html>

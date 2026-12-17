@@ -1,0 +1,907 @@
+{
+  "width": 430,
+  "height": 932,
+  "errors": [],
+  "shots": [
+    {
+      "id": "glass-round",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/glass-round-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.934,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.266,
+          0.895
+        ],
+        "size": [
+          1.211,
+          0.333,
+          0.878
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "glass-round",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/glass-round-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.934,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.266,
+          0.895
+        ],
+        "size": [
+          1.211,
+          0.333,
+          0.878
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "glass-round",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch1/screenshots/glass-round-fit-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.934,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.266,
+          0.895
+        ],
+        "size": [
+          1.211,
+          0.333,
+          0.878
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.220000000000001,
+          10
+        ],
+        "target": [
+          0,
+          3.1,
+          0.35
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    },
+    {
+      "id": "glass-round",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch1/screenshots/glass-round-fit-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.934,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.266,
+          0.895
+        ],
+        "size": [
+          1.211,
+          0.333,
+          0.878
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.2199999999999998,
+          -4.440892098500626e-16
+        ],
+        "target": [
+          0,
+          3.1,
+          0.35
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    },
+    {
+      "id": "glass-square",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/glass-square-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.993,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.206,
+          0.899
+        ],
+        "size": [
+          1.211,
+          0.213,
+          0.882
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "glass-square",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/glass-square-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.993,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.206,
+          0.899
+        ],
+        "size": [
+          1.211,
+          0.213,
+          0.882
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "glass-square",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch1/screenshots/glass-square-fit-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.993,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.206,
+          0.899
+        ],
+        "size": [
+          1.211,
+          0.213,
+          0.882
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.220000000000001,
+          10
+        ],
+        "target": [
+          0,
+          3.1,
+          0.35
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    },
+    {
+      "id": "glass-square",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch1/screenshots/glass-square-fit-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.606,
+          2.993,
+          0.018
+        ],
+        "max": [
+          0.606,
+          3.206,
+          0.899
+        ],
+        "size": [
+          1.211,
+          0.213,
+          0.882
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.2199999999999998,
+          -4.440892098500626e-16
+        ],
+        "target": [
+          0,
+          3.1,
+          0.35
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    },
+    {
+      "id": "back-pack",
+      "view": "full",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/back-pack-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.668,
+          1.98,
+          -0.956
+        ],
+        "max": [
+          0.668,
+          2.765,
+          0.938
+        ],
+        "size": [
+          1.335,
+          0.785,
+          1.894
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.3800000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      }
+    },
+    {
+      "id": "back-pack",
+      "view": "full",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/back-pack-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.668,
+          1.98,
+          -0.956
+        ],
+        "max": [
+          0.668,
+          2.765,
+          0.938
+        ],
+        "size": [
+          1.335,
+          0.785,
+          1.894
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.3800000000000003,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.3,
+          0
+        ],
+        "zoom": 1,
+        "left": -1.1649678111587982,
+        "right": 1.1649678111587982,
+        "top": 2.525,
+        "bottom": -2.525
+      }
+    },
+    {
+      "id": "back-pack",
+      "view": "full",
+      "angle": "front",
+      "shot": "pack",
+      "file": "design/xingya-old-batch1/screenshots/back-pack-fit-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.668,
+          1.98,
+          -0.956
+        ],
+        "max": [
+          0.668,
+          2.765,
+          0.938
+        ],
+        "size": [
+          1.335,
+          0.785,
+          1.894
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.65,
+          9.999999999999998
+        ],
+        "target": [
+          0,
+          2.4,
+          -0.05000000000000001
+        ],
+        "zoom": 1,
+        "left": -0.825,
+        "right": 0.825,
+        "top": 1.7881395348837208,
+        "bottom": -1.7881395348837208
+      }
+    },
+    {
+      "id": "back-pack",
+      "view": "full",
+      "angle": "side",
+      "shot": "pack",
+      "file": "design/xingya-old-batch1/screenshots/back-pack-fit-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.668,
+          1.98,
+          -0.956
+        ],
+        "max": [
+          0.668,
+          2.765,
+          0.938
+        ],
+        "size": [
+          1.335,
+          0.785,
+          1.894
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.650000000000001,
+          -9.575673587391975e-16
+        ],
+        "target": [
+          0,
+          2.4,
+          -0.05000000000000001
+        ],
+        "zoom": 1,
+        "left": -0.825,
+        "right": 0.825,
+        "top": 1.7881395348837208,
+        "bottom": -1.7881395348837208
+      }
+    },
+    {
+      "id": "hat-cap",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/hat-cap-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.807,
+          -0.791
+        ],
+        "max": [
+          0.678,
+          4.239,
+          0.926
+        ],
+        "size": [
+          1.356,
+          0.433,
+          1.717
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "hat-cap",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/hat-cap-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.807,
+          -0.791
+        ],
+        "max": [
+          0.678,
+          4.239,
+          0.926
+        ],
+        "size": [
+          1.356,
+          0.433,
+          1.717
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "hat-cap",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch1/screenshots/hat-cap-fit-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.807,
+          -0.791
+        ],
+        "max": [
+          0.678,
+          4.239,
+          0.926
+        ],
+        "size": [
+          1.356,
+          0.433,
+          1.717
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          4.28,
+          10
+        ],
+        "target": [
+          0,
+          4.08,
+          0.020000000000000025
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    },
+    {
+      "id": "hat-cap",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch1/screenshots/hat-cap-fit-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.678,
+          3.807,
+          -0.791
+        ],
+        "max": [
+          0.678,
+          4.239,
+          0.926
+        ],
+        "size": [
+          1.356,
+          0.433,
+          1.717
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          4.280000000000001,
+          2.1510571102112408e-16
+        ],
+        "target": [
+          0,
+          4.08,
+          0.020000000000000028
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    },
+    {
+      "id": "hat-graduate",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/hat-graduate-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.638,
+          3.716,
+          -0.741
+        ],
+        "max": [
+          0.638,
+          4.301,
+          0.741
+        ],
+        "size": [
+          1.276,
+          0.585,
+          1.482
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "hat-graduate",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch1/screenshots/hat-graduate-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.638,
+          3.716,
+          -0.741
+        ],
+        "max": [
+          0.638,
+          4.301,
+          0.741
+        ],
+        "size": [
+          1.276,
+          0.585,
+          1.482
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      }
+    },
+    {
+      "id": "hat-graduate",
+      "view": "head",
+      "angle": "front",
+      "shot": "hat",
+      "file": "design/xingya-old-batch1/screenshots/hat-graduate-fit-front.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.638,
+          3.716,
+          -0.741
+        ],
+        "max": [
+          0.638,
+          4.301,
+          0.741
+        ],
+        "size": [
+          1.276,
+          0.585,
+          1.482
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          4.28,
+          10
+        ],
+        "target": [
+          0,
+          4.08,
+          0.020000000000000028
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    },
+    {
+      "id": "hat-graduate",
+      "view": "head",
+      "angle": "side",
+      "shot": "hat",
+      "file": "design/xingya-old-batch1/screenshots/hat-graduate-fit-side.png",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.638,
+          3.716,
+          -0.741
+        ],
+        "max": [
+          0.638,
+          4.301,
+          0.741
+        ],
+        "size": [
+          1.276,
+          0.585,
+          1.482
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          4.280000000000001,
+          2.1510571102112408e-16
+        ],
+        "target": [
+          0,
+          4.08,
+          0.020000000000000028
+        ],
+        "zoom": 1,
+        "left": -0.5,
+        "right": 0.5,
+        "top": 1.083720930232558,
+        "bottom": -1.083720930232558
+      }
+    }
+  ]
+}
