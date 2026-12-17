@@ -6,17 +6,23 @@
  * 不重算商品坐标，避免二次位移。
  *
  * 本轮把可代码适配的商品全部挂到 v2 socket：P1 9 件、5 件背包、5 件手持、
- * 5 枚徽章、5 副眼镜、5 件头饰、5 件学科上衣；只有 7 件上衣（2 件 P1 + 5 件学科）
- * 因 v2 无 UV/贴图染色能力，衣身颜色仍需等模型侧更新。
+ * 5 枚徽章、5 副眼镜、5 件头饰、5 件学科上衣。新 GLB 提供 `_DYE_ROLE` 顶点属性后，
+ * 7 件上衣改由 `applyBaseTopColor` 给主衣身/镶边/袖口分区换色，并可重置回模型原色。
  */
 import * as THREE from 'three'
 import { buildWearable } from './wearables.js'
 import { ITEM_MAP, resolveLook, SLOT_ORDER } from './catalog.js'
-import { setBasePartVisible, fitBackpackStraps } from './base-v2.js'
+import {
+  applyBaseTopColor, resetBaseTopColor, TOP_DYE_COLORS,
+  mountLegacyOnV2, setBasePartVisible, fitBackpackStraps
+} from './base-v2.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
 
-/** 已适配 v2 socket 的正式商品 ID（34 件；5 件上衣与 5 个背景不在此表）。 */
+/** 5 件学科帽：交给 base-v2 的帽型拟合（帽座、缩放、隐藏嫩芽）。 */
+const SUBJECT_HAT_IDS = new Set(['history-cap', 'geography-hat', 'morality-beret', 'biology-leafhat', 'chemistry-beret'])
+
+/** 已适配 v2 socket 的正式商品 ID（39 件；5 个背景按设计留在舞台层）。 */
 export const V2_SOCKET_BY_ITEM = Object.freeze({
   // P1 9 件
   'crown-cards': 'hat',
@@ -84,10 +90,7 @@ export const V2_SOCKET_OFFSET = Object.freeze({
   'geography-backpack': [-0.18, -0.2, 0.08],
   'morality-satchel': [-0.18, 0, 0.08],
   'biology-leafpack': [-0.18, -0.2, 0.08],
-  'chemistry-flaskpack': [-0.18, -0.2, 0.08],
-  // v2 帽兜曲面更高更圆，软贝雷帽需下移 0.06 才落座；硬帽（学士帽/宽檐帽/叶帽）保持原高度。
-  'morality-beret': [0, -0.06, 0],
-  'chemistry-beret': [0, -0.06, 0]
+  'chemistry-flaskpack': [-0.18, -0.2, 0.08]
 })
 
 /** 穿戴后需要隐藏的 v2 基础件（帽兜/嫩芽是独立节点，可按件避让）。 */
@@ -135,6 +138,11 @@ export class V2Wardrobe {
       }
       record.object.visible = (VIEW_RANK[item.visibility] ?? 2) <= (VIEW_RANK[this.view] ?? 2)
     }
+    // 上衣换色直接改基础模型 COLOR_0（_DYE_ROLE 分区）；每次从原始顶点色重算，
+    // 反复换色不会累积变暗，脱掉上衣则恢复模型原色。
+    const top = this.slots.get('top')
+    if (top) applyBaseTopColor(this.base, TOP_DYE_COLORS[top.item.id] || top.item.color || null)
+    else resetBaseTopColor(this.base)
   }
 
   create(item) {
@@ -145,7 +153,14 @@ export class V2Wardrobe {
     const socketName = item.slot === 'bg' ? null : V2_SOCKET_BY_ITEM[item.id]
     const socket = socketName ? this.base.sockets.get(socketName) : null
     let usedSocket = null
-    if (socket) {
+    const hidden = []
+    if (socket && SUBJECT_HAT_IDS.has(item.id)) {
+      // 新模型按高帽兜重烘：交给 base-v2 设帽座、缩放并隐藏嫩芽。
+      mountLegacyOnV2(item, object, this.base)
+      usedSocket = 'hat'
+      this.mounted += 1
+      hidden.push('sprout')
+    } else if (socket) {
       socket.attach(object)
       const offset = V2_SOCKET_OFFSET[item.id]
       if (offset) object.position.add(new THREE.Vector3(...offset))
@@ -159,9 +174,7 @@ export class V2Wardrobe {
       object.userData.v2Socket = null
       this.rootSpace += 1
     }
-    const hidden = []
-    for (const part of V2_HIDE_ON_WEAR[item.id] || []) {
-      if (setBasePartVisible(this.base, part, false)) hidden.push(part)
+    for (const part of V2_HIDE_ON_WEAR[item.id] || []) {      if (setBasePartVisible(this.base, part, false)) hidden.push(part)
     }
     return { item, object, socket: usedSocket, hidden, visibility: item.visibility }
   }
@@ -198,8 +211,11 @@ export class V2Wardrobe {
     this.clear()
   }
 
-  /** 调试/审计用：当前挂点与根空间回退统计。 */
+  /** 调试/审计用：当前挂点、根空间回退与上衣染色状态。 */
   stats() {
-    return { slots: [...this.slots.keys()], mounted: this.mounted, rootSpace: this.rootSpace }
+    return {
+      slots: [...this.slots.keys()], mounted: this.mounted, rootSpace: this.rootSpace,
+      dye: this.base?.userData?.topDyeColor || null
+    }
   }
 }

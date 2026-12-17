@@ -65,7 +65,7 @@ test('V2Wardrobe 把可代码适配的 39 件挂到 socket，并保持 bind 世�
   assert.ok(Math.abs(world.x) < 1e-9)
   assert.ok(Math.abs(world.y - 4.16) < 1e-9, `crown y=${world.y}`)
   assert.ok(Math.abs(world.z) < 1e-9)
-  assert.deepEqual(wardrobe.stats(), { slots: ['headwear'], mounted: 1, rootSpace: 0 })
+  assert.deepEqual(wardrobe.stats(), { slots: ['headwear'], mounted: 1, rootSpace: 0, dye: null })
 })
 
 test('同槽替换会释放旧挂件并重新挂到 socket，不叠加残留', () => {  const base = fakeBase()
@@ -119,6 +119,23 @@ test('v2 版式微调只作用于背包/披风/远征包，并保持眼镜原世
   // 眼镜不加偏移：世界变换与 v1 根空间一致（星镜组自身 y=-0.09）。
   const world = glasses.getWorldPosition(new THREE.Vector3())
   assert.ok(Math.abs(world.y + 0.09) < 1e-9, `glasses world y=${world.y}`)
+  wardrobe.dispose()
+})
+
+test('v2 上衣切换会调用 _DYE_ROLE 染色并在脱衣时复位', () => {
+  const base = fakeBase()
+  const wardrobe = new V2Wardrobe(base)
+  base.scene.add(wardrobe.root)
+  wardrobe.applyLook({ top: 'top-robe' })
+  assert.equal(wardrobe.stats().dye, '7661b8')
+  wardrobe.applyLook({ top: 'geography-jacket' })
+  assert.equal(wardrobe.stats().dye, '5c9fbd')
+  // 反复换色仍按调色板取值，不累积。
+  wardrobe.applyLook({ top: 'top-robe' })
+  wardrobe.applyLook({ top: 'geography-jacket' })
+  assert.equal(wardrobe.stats().dye, '5c9fbd')
+  wardrobe.applyLook({})
+  assert.equal(wardrobe.stats().dye, null)
   wardrobe.dispose()
 })
 
