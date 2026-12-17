@@ -1,0 +1,2767 @@
+{
+  "width": 430,
+  "height": 932,
+  "errors": [],
+  "shots": [
+    {
+      "id": "glass-sun",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/glass-sun-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.641,
+          2.987,
+          0.465
+        ],
+        "max": [
+          0.641,
+          3.213,
+          0.915
+        ],
+        "size": [
+          1.281,
+          0.226,
+          0.45
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glass-sun",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/glass-sun-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.641,
+          2.987,
+          0.465
+        ],
+        "max": [
+          0.641,
+          3.213,
+          0.915
+        ],
+        "size": [
+          1.281,
+          0.226,
+          0.45
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glass-sun",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/glass-sun-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.641,
+          2.987,
+          0.465
+        ],
+        "max": [
+          0.641,
+          3.213,
+          0.915
+        ],
+        "size": [
+          1.281,
+          0.226,
+          0.45
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.1,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "glass-sun",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/glass-sun-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.641,
+          2.987,
+          0.465
+        ],
+        "max": [
+          0.641,
+          3.213,
+          0.915
+        ],
+        "size": [
+          1.281,
+          0.226,
+          0.45
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1599999999999993,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          3.1,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-stud",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-stud-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.636,
+          3.139,
+          0.498
+        ],
+        "max": [
+          0.636,
+          3.201,
+          0.549
+        ],
+        "size": [
+          1.272,
+          0.062,
+          0.052
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-stud",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-stud-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.636,
+          3.139,
+          0.498
+        ],
+        "max": [
+          0.636,
+          3.201,
+          0.549
+        ],
+        "size": [
+          1.272,
+          0.062,
+          0.052
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-stud",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-stud-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.636,
+          3.139,
+          0.498
+        ],
+        "max": [
+          0.636,
+          3.201,
+          0.549
+        ],
+        "size": [
+          1.272,
+          0.062,
+          0.052
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.2300000000000004,
+          10
+        ],
+        "target": [
+          0,
+          3.17,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-stud",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-stud-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.636,
+          3.139,
+          0.498
+        ],
+        "max": [
+          0.636,
+          3.201,
+          0.549
+        ],
+        "size": [
+          1.272,
+          0.062,
+          0.052
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.229999999999999,
+          9.159339953157541e-16
+        ],
+        "target": [
+          0,
+          3.17,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-hoop",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-hoop-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.654,
+          3.086,
+          0.507
+        ],
+        "max": [
+          0.654,
+          3.231,
+          0.549
+        ],
+        "size": [
+          1.308,
+          0.145,
+          0.042
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-hoop",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-hoop-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.654,
+          3.086,
+          0.507
+        ],
+        "max": [
+          0.654,
+          3.231,
+          0.549
+        ],
+        "size": [
+          1.308,
+          0.145,
+          0.042
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-hoop",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-hoop-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.654,
+          3.086,
+          0.507
+        ],
+        "max": [
+          0.654,
+          3.231,
+          0.549
+        ],
+        "size": [
+          1.308,
+          0.145,
+          0.042
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.2185000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.1585,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-hoop",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-hoop-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.654,
+          3.086,
+          0.507
+        ],
+        "max": [
+          0.654,
+          3.231,
+          0.549
+        ],
+        "size": [
+          1.308,
+          0.145,
+          0.042
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.2184999999999993,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          3.1585,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-wing",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-wing-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.653,
+          3.062,
+          0.511
+        ],
+        "max": [
+          0.653,
+          3.224,
+          0.545
+        ],
+        "size": [
+          1.307,
+          0.162,
+          0.034
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-wing",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-wing-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.653,
+          3.062,
+          0.511
+        ],
+        "max": [
+          0.653,
+          3.224,
+          0.545
+        ],
+        "size": [
+          1.307,
+          0.162,
+          0.034
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-wing",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-wing-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.653,
+          3.062,
+          0.511
+        ],
+        "max": [
+          0.653,
+          3.224,
+          0.545
+        ],
+        "size": [
+          1.307,
+          0.162,
+          0.034
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.2030000000000003,
+          10
+        ],
+        "target": [
+          0,
+          3.143,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-wing",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-wing-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.653,
+          3.062,
+          0.511
+        ],
+        "max": [
+          0.653,
+          3.224,
+          0.545
+        ],
+        "size": [
+          1.307,
+          0.162,
+          0.034
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.202999999999999,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          3.143,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-chain",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-chain-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.647,
+          3.004,
+          0.502
+        ],
+        "max": [
+          0.647,
+          3.232,
+          0.55
+        ],
+        "size": [
+          1.293,
+          0.228,
+          0.047
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-chain",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-chain-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.647,
+          3.004,
+          0.502
+        ],
+        "max": [
+          0.647,
+          3.232,
+          0.55
+        ],
+        "size": [
+          1.293,
+          0.228,
+          0.047
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-chain",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-chain-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.647,
+          3.004,
+          0.502
+        ],
+        "max": [
+          0.647,
+          3.232,
+          0.55
+        ],
+        "size": [
+          1.293,
+          0.228,
+          0.047
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.178000000000001,
+          10
+        ],
+        "target": [
+          0,
+          3.1180000000000003,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-chain",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-chain-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.647,
+          3.004,
+          0.502
+        ],
+        "max": [
+          0.647,
+          3.232,
+          0.55
+        ],
+        "size": [
+          1.293,
+          0.228,
+          0.047
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1779999999999995,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          3.1180000000000003,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-peak",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-peak-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.65,
+          3.017,
+          0.507
+        ],
+        "max": [
+          0.65,
+          3.232,
+          0.548
+        ],
+        "size": [
+          1.299,
+          0.215,
+          0.041
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-peak",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-peak-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.65,
+          3.017,
+          0.507
+        ],
+        "max": [
+          0.65,
+          3.232,
+          0.548
+        ],
+        "size": [
+          1.299,
+          0.215,
+          0.041
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-peak",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-peak-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.65,
+          3.017,
+          0.507
+        ],
+        "max": [
+          0.65,
+          3.232,
+          0.548
+        ],
+        "size": [
+          1.299,
+          0.215,
+          0.041
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.184500000000001,
+          10
+        ],
+        "target": [
+          0,
+          3.1245000000000007,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-peak",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-peak-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.65,
+          3.017,
+          0.507
+        ],
+        "max": [
+          0.65,
+          3.232,
+          0.548
+        ],
+        "size": [
+          1.299,
+          0.215,
+          0.041
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1845,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          3.1245000000000007,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-day300",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-day300-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.648,
+          3.04,
+          0.51
+        ],
+        "max": [
+          0.648,
+          3.228,
+          0.546
+        ],
+        "size": [
+          1.296,
+          0.188,
+          0.036
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-day300",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/ear-day300-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.648,
+          3.04,
+          0.51
+        ],
+        "max": [
+          0.648,
+          3.228,
+          0.546
+        ],
+        "size": [
+          1.296,
+          0.188,
+          0.036
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-day300",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-day300-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.648,
+          3.04,
+          0.51
+        ],
+        "max": [
+          0.648,
+          3.228,
+          0.546
+        ],
+        "size": [
+          1.296,
+          0.188,
+          0.036
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.194,
+          10
+        ],
+        "target": [
+          0,
+          3.1339999999999995,
+          0.19999999999999998
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "ear-day300",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/ear-day300-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.648,
+          3.04,
+          0.51
+        ],
+        "max": [
+          0.648,
+          3.228,
+          0.546
+        ],
+        "size": [
+          1.296,
+          0.188,
+          0.036
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1939999999999986,
+          8.604228440844963e-16
+        ],
+        "target": [
+          0,
+          3.1339999999999995,
+          0.19999999999999998
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-stache",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-stache-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.761,
+          0.797
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.128,
+          0.159
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-stache",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-stache-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.761,
+          0.797
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.128,
+          0.159
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-stache",
+      "view": "bust",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-stache-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.761,
+          0.797
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.128,
+          0.159
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.8844999999999983,
+          10
+        ],
+        "target": [
+          0,
+          2.824499999999998,
+          0.1999999999999999
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-stache",
+      "view": "bust",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-stache-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.761,
+          0.797
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.128,
+          0.159
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.884499999999997,
+          7.771561172376096e-16
+        ],
+        "target": [
+          0,
+          2.824499999999998,
+          0.1999999999999999
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-goatee",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-goatee-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.324,
+          0.475
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.565,
+          0.481
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-goatee",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-goatee-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.324,
+          0.475
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.565,
+          0.481
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-goatee",
+      "view": "bust",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-goatee-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.324,
+          0.475
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.565,
+          0.481
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.666,
+          10
+        ],
+        "target": [
+          0,
+          2.6059999999999994,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-goatee",
+      "view": "bust",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-goatee-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          2.324,
+          0.475
+        ],
+        "max": [
+          0.347,
+          2.888,
+          0.956
+        ],
+        "size": [
+          0.694,
+          0.565,
+          0.481
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.6659999999999986,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          2.6059999999999994,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-full",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-full-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.474,
+          2.34,
+          0.528
+        ],
+        "max": [
+          0.474,
+          2.946,
+          0.941
+        ],
+        "size": [
+          0.948,
+          0.606,
+          0.413
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-full",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-full-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.474,
+          2.34,
+          0.528
+        ],
+        "max": [
+          0.474,
+          2.946,
+          0.941
+        ],
+        "size": [
+          0.948,
+          0.606,
+          0.413
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-full",
+      "view": "bust",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-full-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.474,
+          2.34,
+          0.528
+        ],
+        "max": [
+          0.474,
+          2.946,
+          0.941
+        ],
+        "size": [
+          0.948,
+          0.606,
+          0.413
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7030000000000003,
+          10
+        ],
+        "target": [
+          0,
+          2.643,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-full",
+      "view": "bust",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-full-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.474,
+          2.34,
+          0.528
+        ],
+        "max": [
+          0.474,
+          2.946,
+          0.941
+        ],
+        "size": [
+          0.948,
+          0.606,
+          0.413
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.702999999999999,
+          9.159339953157541e-16
+        ],
+        "target": [
+          0,
+          2.643,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-long",
+      "view": "bust",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-long-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.454,
+          1.993,
+          0.446
+        ],
+        "max": [
+          0.454,
+          2.936,
+          0.939
+        ],
+        "size": [
+          0.908,
+          0.943,
+          0.493
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7800000000000007,
+          10
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-long",
+      "view": "bust",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/beard-long-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.454,
+          1.993,
+          0.446
+        ],
+        "max": [
+          0.454,
+          2.936,
+          0.939
+        ],
+        "size": [
+          0.908,
+          0.943,
+          0.493
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.7800000000000007,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          2.7,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.6113197424892703,
+        "right": 0.6113197424892703,
+        "top": 1.325,
+        "bottom": -1.325
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-long",
+      "view": "bust",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-long-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.454,
+          1.993,
+          0.446
+        ],
+        "max": [
+          0.454,
+          2.936,
+          0.939
+        ],
+        "size": [
+          0.908,
+          0.943,
+          0.493
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          2.5245000000000006,
+          10
+        ],
+        "target": [
+          0,
+          2.4645,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "beard-long",
+      "view": "bust",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/beard-long-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.454,
+          1.993,
+          0.446
+        ],
+        "max": [
+          0.454,
+          2.936,
+          0.939
+        ],
+        "size": [
+          0.908,
+          0.943,
+          0.493
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          2.5244999999999993,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          2.4645,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-eye",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-eye-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.935,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.33,
+          0.93
+        ],
+        "size": [
+          1.293,
+          0.395,
+          0.454
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-eye",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-eye-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.935,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.33,
+          0.93
+        ],
+        "size": [
+          1.293,
+          0.395,
+          0.454
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-eye",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-eye-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.935,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.33,
+          0.93
+        ],
+        "size": [
+          1.293,
+          0.395,
+          0.454
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.192500000000001,
+          10
+        ],
+        "target": [
+          0,
+          3.1325000000000003,
+          0.19999999999999998
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-eye",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-eye-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.935,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.33,
+          0.93
+        ],
+        "size": [
+          1.293,
+          0.395,
+          0.454
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1924999999999994,
+          8.604228440844963e-16
+        ],
+        "target": [
+          0,
+          3.1325000000000003,
+          0.19999999999999998
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-butterfly",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-butterfly-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.884,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.394,
+          0.963
+        ],
+        "size": [
+          1.293,
+          0.51,
+          0.487
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-butterfly",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-butterfly-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.884,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.394,
+          0.963
+        ],
+        "size": [
+          1.293,
+          0.51,
+          0.487
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-butterfly",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-butterfly-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.884,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.394,
+          0.963
+        ],
+        "size": [
+          1.293,
+          0.51,
+          0.487
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1990000000000007,
+          10
+        ],
+        "target": [
+          0,
+          3.1390000000000002,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-butterfly",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-butterfly-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.884,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.394,
+          0.963
+        ],
+        "size": [
+          1.293,
+          0.51,
+          0.487
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1989999999999994,
+          9.159339953157541e-16
+        ],
+        "target": [
+          0,
+          3.1390000000000002,
+          0.20000000000000004
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-full",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-full-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.571,
+          0.959
+        ],
+        "size": [
+          1.293,
+          1.182,
+          0.483
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-full",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-full-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.571,
+          0.959
+        ],
+        "size": [
+          1.293,
+          1.182,
+          0.483
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-full",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-full-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.571,
+          0.959
+        ],
+        "size": [
+          1.293,
+          1.182,
+          0.483
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.0400000000000005,
+          10
+        ],
+        "target": [
+          0,
+          2.98,
+          0.20000000000000007
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-full",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-full-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.571,
+          0.959
+        ],
+        "size": [
+          1.293,
+          1.182,
+          0.483
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.039999999999999,
+          9.43689570931383e-16
+        ],
+        "target": [
+          0,
+          2.98,
+          0.20000000000000007
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-companion",
+      "view": "head",
+      "angle": "front",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-companion-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.584,
+          0.964
+        ],
+        "size": [
+          1.293,
+          1.195,
+          0.488
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.1600000000000006,
+          10
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-companion",
+      "view": "head",
+      "angle": "side",
+      "shot": null,
+      "file": "design/xingya-old-batch3/screenshots/mask-companion-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.584,
+          0.964
+        ],
+        "size": [
+          1.293,
+          1.195,
+          0.488
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.1600000000000006,
+          6.123233995736766e-16
+        ],
+        "target": [
+          0,
+          3.08,
+          0
+        ],
+        "zoom": 1,
+        "left": -0.8812231759656652,
+        "right": 0.8812231759656652,
+        "top": 1.91,
+        "bottom": -1.91
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-companion",
+      "view": "head",
+      "angle": "front",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-companion-fit-front.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.584,
+          0.964
+        ],
+        "size": [
+          1.293,
+          1.195,
+          0.488
+        ]
+      },
+      "camera": {
+        "position": [
+          0,
+          3.0465000000000004,
+          10
+        ],
+        "target": [
+          0,
+          2.9865,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    },
+    {
+      "id": "mask-companion",
+      "view": "head",
+      "angle": "side",
+      "shot": "face",
+      "file": "design/xingya-old-batch3/screenshots/mask-companion-fit-side.webp",
+      "dimensions": {
+        "width": 430,
+        "height": 932
+      },
+      "bounds": {
+        "min": [
+          -0.646,
+          2.389,
+          0.476
+        ],
+        "max": [
+          0.646,
+          3.584,
+          0.964
+        ],
+        "size": [
+          1.293,
+          1.195,
+          0.488
+        ]
+      },
+      "camera": {
+        "position": [
+          10,
+          3.046499999999999,
+          8.881784197001252e-16
+        ],
+        "target": [
+          0,
+          2.9865,
+          0.2
+        ],
+        "zoom": 1,
+        "left": -0.675,
+        "right": 0.675,
+        "top": 1.4630232558139535,
+        "bottom": -1.4630232558139535
+      },
+      "encoding": "webp"
+    }
+  ]
+}
