@@ -1,0 +1,63 @@
+{
+  "source": "src/static/xingya-base.glb",
+  "sha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+  "bytes": 1440768,
+  "generator": "pygltflib@v1.16.5",
+  "scenes": 1,
+  "scene": 0,
+  "nodes": [
+    {
+      "index": 0,
+      "name": "Mesh",
+      "mesh": 0
+    }
+  ],
+  "meshes": 1,
+  "primitives": 1,
+  "materials": 1,
+  "skins": 0,
+  "joints": 0,
+  "animations": 0,
+  "morphTargets": 0,
+  "vertices": 13188,
+  "triangles": 18824,
+  "attributes": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0"
+  ],
+  "positionMin": [
+    -0.4385349750518799,
+    -0.9470396041870117,
+    -0.41609883308410645
+  ],
+  "positionMax": [
+    0.43803495168685913,
+    0.9508160352706909,
+    0.40816372632980347
+  ],
+  "normalizedHeight": 4.15,
+  "normalizedTopY": 4.15,
+  "handoffHoodTopY": 4.09,
+  "hoodTopDiscrepancy": 0.06,
+  "originalIndexComponents": 515,
+  "positionWeldedComponentsAt1e6": 1,
+  "textures": [
+    {
+      "name": "diffuse",
+      "mimeType": "image/jpeg",
+      "bufferView": 4
+    },
+    {
+      "name": "orm",
+      "mimeType": "image/jpeg",
+      "bufferView": 5
+    },
+    {
+      "name": "normal",
+      "mimeType": "image/jpeg",
+      "bufferView": 6
+    }
+  ],
+  "conclusion": "No semantic node/material/skin separation. Index components and UV islands are not reliable part names; source .blend or named part/rig exchange file required."
+}

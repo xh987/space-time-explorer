@@ -1,0 +1,71 @@
+{
+  "status": "socket-preview-only; no v2 GLB or six-item fitting acceptance",
+  "width": 1440,
+  "height": 1000,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "httpErrors": [],
+  "socketCount": 47,
+  "shots": [
+    {
+      "name": "01-socket-map-full-front",
+      "view": "full",
+      "angle": "front",
+      "group": "all",
+      "select": "head",
+      "file": "design/xingya-base-v2/screenshots/01-socket-map-full-front.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "02-socket-map-full-side",
+      "view": "full",
+      "angle": "side",
+      "group": "all",
+      "select": "head",
+      "file": "design/xingya-base-v2/screenshots/02-socket-map-full-side.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "03-head-face-sockets-front",
+      "view": "head",
+      "angle": "front",
+      "group": "head",
+      "select": "earL",
+      "file": "design/xingya-base-v2/screenshots/03-head-face-sockets-front.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "04-body-back-sockets-side",
+      "view": "bust",
+      "angle": "side",
+      "group": "body",
+      "select": "backpack",
+      "file": "design/xingya-base-v2/screenshots/04-body-back-sockets-side.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "05-arm-hand-sockets-front",
+      "view": "full",
+      "angle": "front",
+      "group": "arm",
+      "select": "ringL",
+      "file": "design/xingya-base-v2/screenshots/05-arm-hand-sockets-front.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "06-leg-foot-sockets-front",
+      "view": "full",
+      "angle": "front",
+      "group": "leg",
+      "select": "footL",
+      "file": "design/xingya-base-v2/screenshots/06-leg-foot-sockets-front.png",
+      "width": 1440,
+      "height": 1000
+    }
+  ]
+}

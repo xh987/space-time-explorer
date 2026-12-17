@@ -1,0 +1,60 @@
+{
+  "task": "xingya-base-v2",
+  "status": "blocked-before-mesh-modification",
+  "branch": "design/xingya-base-v2",
+  "baseCommit": "66a29af",
+  "source": {
+    "path": "src/static/xingya-base.glb",
+    "sha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "bytes": 1440768,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": 1,
+    "vertices": 13188,
+    "triangles": 18824,
+    "skins": 0,
+    "joints": 0,
+    "animations": 0,
+    "morphTargets": 0,
+    "attributes": ["POSITION", "NORMAL", "TEXCOORD_0"],
+    "positionWeldedComponents": 1,
+    "originalIndexComponents": 515,
+    "uvIslandAnalysisNotPartStable": true,
+    "sourceBlendOrFbxOrGltfFound": false
+  },
+  "delivered": {
+    "socketCount": 47,
+    "emptyCandidates": 16,
+    "surfaceCandidates": 8,
+    "boneCandidates": 23,
+    "actualBonesWritten": 0,
+    "nodesWrittenToGlb": 0,
+    "runtimeGroupsForPreview": 47,
+    "v2GlbGenerated": false,
+    "preview": "/design/xingya-base-v2/preview.html",
+    "browserConsoleErrors": 0,
+    "browserHttpErrors": 0,
+    "socketTests": "4/4 passed",
+    "fullXingyaTests": "62/62 passed"
+  },
+  "notCompleted": [
+    "split hood/hair/head/body from the single skinned-less mesh",
+    "write xingya-base-v2.glb",
+    "validate hat-cap and hat-graduate on separated hood/sprout",
+    "validate earrings on real ear anchors",
+    "validate glove-ring on finger or approved hand-root",
+    "validate back-pack on articulated shoulders/back surface",
+    "validate shoe-sneaker on foot bones and walking pose",
+    "430x932 front/side/fit screenshots for six pilot items",
+    "real-device validation"
+  ],
+  "requiredFromOwner": [
+    "original .blend preferred, or named FBX/glTF parts with bind transforms",
+    "head/neck, arm/hand and leg/foot bones plus weights for animation",
+    "finger bones or explicit hand-root approval for rings and handheld grip",
+    "real ear geometry or approved hood-ear attachment surface",
+    "confirmation of hood top 4.09 vs normalized GLB mesh max 4.15"
+  ],
+  "fallback": "Keep loading original xingya-base.glb and current WearableRig. Runtime socket groups are preview/v1 compatibility only and do not hide hood/hair or drive skinning."
+}
