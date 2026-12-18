@@ -1,39 +1,95 @@
 <template>
   <view class="xt" :class="{ 'is-round': isRound }" :style="rootStyle">
     <view class="xt-frame" :class="{ round: isRound }" :style="frameStyle">
-      <image class="xt-img" :src="src" mode="aspectFit" />
+      <image v-if="imgSrc" class="xt-img" :src="imgSrc" mode="aspectFit" />
+      <!-- 接当前 look 但快照还没生成：先给中性占位，避免显示成旧默认形象 -->
+      <view v-else class="xt-ph">
+        <view class="xt-ph-head"></view>
+      </view>
     </view>
   </view>
 </template>
 
 <script setup>
 /**
- * 星芽正面 2D 缩略形象。
- * 素材由现有 P1 3D 模型正面静帧导出（static/xingya-front-*.png），
- * 不做 3D 旋转；容器宽高沿用各窗口原占位，不改变布局。
+ * 星芽正面小图。
+ * - 不传 layers：沿用 static/xingya-front-*.png 静帧（小程序与未接 3D 的位置）；
+ * - 传 layers：走当前 look 的正面快照（v3/look-snapshot），换装后缓存按签名失效；
+ *   快照未就绪时显示中性占位，不阻塞布局，也不回落到旧默认形象。
  */
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { layersToLook } from '../v3/look-adapter.js'
+import { peekLookSnapshot, subscribeLookSnapshot, warmLookSnapshot, lookSignature } from '../v3/look-snapshot.js'
 
 const props = defineProps({
   w: { type: Number, default: 44 },
   h: { type: Number, default: 64 },
   view: { type: String, default: 'head' },
   // 与 PartnerAvatar 同口径：不传时，头肩小图自动圆形
-  round: { type: Boolean, default: null }
+  round: { type: Boolean, default: null },
+  // 当前装扮：传入后才接 look 快照；不传保持 static 静帧
+  layers: { type: Object, default: null },
+  mood: { type: Number, default: 60 },
+  theme: { type: String, default: 'history' },
+  // 快照取景：quiz = 头顶到胯部（帽/镜/手持/徽章都在），留空按容器自动取
+  framing: { type: String, default: '' }
 })
 
 const FULL_SRC = '/static/xingya-front-full.png'
 const HEAD_SRC = '/static/xingya-front-head.png'
 const FACE_SRC = '/static/xingya-front-face.png'
+const H5 = process.env.UNI_PLATFORM === 'h5'
 
 const isRound = computed(() => {
   if (props.round !== null) return props.round
   return props.view === 'head' && Math.min(props.w, props.h) <= 72
 })
 // 圆形档位用方形头肩图，避免非等比容器把脸拉成椭圆
-const src = computed(() => {
+const staticSrc = computed(() => {
   if (props.view === 'full') return FULL_SRC
   return isRound.value ? FACE_SRC : HEAD_SRC
+})
+// 快照取景：答题页小图用 quiz（含手持/徽章）；其余按圆形/短图/全身自动取
+const snapView = computed(() => {
+  if (props.framing === 'quiz' || props.framing === 'face' || props.framing === 'bust' || props.framing === 'full') return props.framing
+  if (isRound.value) return 'face'
+  return props.view === 'full' ? 'full' : 'bust'
+})
+const look = computed(() => (H5 && props.layers ? layersToLook(props.layers, props.mood, props.theme) : null))
+const signature = computed(() => (look.value ? lookSignature(look.value) : ''))
+const snapshot = ref('')
+let mounted = false
+let unsubscribe = null
+
+const sync = () => {
+  if (!look.value) {
+    snapshot.value = ''
+    return
+  }
+  snapshot.value = peekLookSnapshot(look.value, snapView.value)
+  if (!snapshot.value && mounted) warmLookSnapshot(look.value, [snapView.value])
+}
+
+watch([signature, snapView], sync, { immediate: true })
+
+onMounted(() => {
+  mounted = true
+  sync()
+  unsubscribe = subscribeLookSnapshot((key) => {
+    if (!look.value) return
+    if (key === `${snapView.value}|${signature.value}`) sync()
+  })
+})
+
+onUnmounted(() => {
+  mounted = false
+  if (unsubscribe) unsubscribe()
+  unsubscribe = null
+})
+
+const imgSrc = computed(() => {
+  if (look.value) return snapshot.value
+  return staticSrc.value
 })
 const rootStyle = computed(() => ({ width: `${props.w}px`, height: `${props.h}px` }))
 const diameter = computed(() => Math.min(props.w, props.h) || props.w)
@@ -67,5 +123,32 @@ const frameStyle = computed(() => (isRound.value ? { width: `${diameter.value}px
   display: block;
   width: 100%;
   height: 100%;
+}
+.xt-ph {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-paper-2, rgba(35, 34, 31, 0.05));
+}
+.xt-ph-head {
+  width: 54%;
+  height: 0;
+  padding-bottom: 54%;
+  border-radius: 50%;
+  background: var(--c-paper-3, rgba(35, 34, 31, 0.10));
+  opacity: 0.7;
+  animation: xt-breathe 1.4s ease-in-out infinite;
+}
+@keyframes xt-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xt-ph-head { animation: none; }
 }
 </style>

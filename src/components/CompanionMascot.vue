@@ -2,7 +2,8 @@
   <view class="companion-mascot" :class="mascotClass">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
-    <XingyaThumb :w="56" :h="80" view="head" round />
+    <!-- 头像接当前 look：换装后走正面快照，换帽/镜/手持/徽章在小题图也能看出来 -->
+    <XingyaThumb :w="56" :h="80" view="head" round framing="quiz" :layers="lookLayers" :mood="mood" :theme="lookTheme" />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
@@ -11,11 +12,20 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import XingyaThumb from './XingyaThumb.vue'
+import { useUserStore } from '../stores/user'
 
 defineProps({
   mood: { type: Number, default: 60 },
   combo: { type: Number, default: 0 }
 })
+
+const userStore = useUserStore()
+// 答题页头像只读当前穿戴，不读试穿（试穿只存在于伙伴页内存）
+const lookLayers = computed(() => (userStore.companionOutfits && userStore.companionOutfits.layers) || {})
+// 学科主题只用于未建模件的同槽回退；出游定向已是学科 id，取不到时回退历史
+const lookTheme = computed(() => userStore.companionExpedition && userStore.companionExpedition.targetGroup
+  ? userStore.companionExpedition.targetGroup
+  : 'history')
 
 // 状态时长：答对 600 / 答错 600 + 安抚 900 / 连对三档 / 卡住 2400
 // 一律比台词短，保证「动作在前、文字在后」，动作看得完

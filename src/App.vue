@@ -17,6 +17,7 @@ import { sfx } from './utils/sfx'
 import { scheduleUpdateCheck } from './utils/appUpdate/updater'
 // #ifdef H5
 import { prefetchLastBook } from './packageQuiz/quizKit/quizAssetLoader'
+import { preloadXingya3D } from './v3/preload.js'
 // #endif
 
 const STANDALONE = isStandaloneMode()
@@ -96,6 +97,8 @@ export default {
     // #ifdef H5
     // 首屏渲染后再预取「最近打开的册」，进关不等网络；失败静默，不影响启动
     prefetchLastBook()
+    // 3D 资源预热：three 场景模块 + GLB + UV 蒙版，进伙伴页/试穿页不再先闪旧图
+    preloadXingya3D()
     // #endif
     // 应用内更新：内容包静默更新；APK 有更高版本才提示。原生壳之外自动跳过
     scheduleUpdateCheck()

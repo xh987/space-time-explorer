@@ -1,21 +1,22 @@
 <template>
   <view class="xa" :style="rootStyle">
     <view :id="hostId" class="xa-stage" :class="{ 'is-ready': ready }"></view>
-    <PartnerAvatar
-      v-if="!ready"
-      class="xa-fallback"
-      :w="w"
-      :h="h"
-      :view="view"
-      :mood="mood"
-      :layers="layers"
-    />
+    <!-- 3D ready 之前只显示中性占位（底色 + 骨架 + 加载圈），不再回退旧 2D 全身图 -->
+    <view v-if="showPlaceholder" class="xa-placeholder" aria-hidden="true">
+      <view class="xa-ph-head"></view>
+      <view v-if="normalizedView() !== 'head'" class="xa-ph-body"></view>
+      <view class="xa-ph-spinner"></view>
+    </view>
+    <!-- 小程序或 3D 初始化失败：用正面静帧兜底，仍然不出现旧分层 2D -->
+    <view v-if="showStatic" class="xa-static">
+      <XingyaThumb :w="w" :h="h" :view="normalizedView()" />
+    </view>
   </view>
 </template>
 
 <script setup>
 import { computed, nextTick, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
-import PartnerAvatar from './PartnerAvatar.vue'
+import XingyaThumb from './XingyaThumb.vue'
 import { layersToLook } from '../v3/look-adapter.js'
 
 const props = defineProps({
@@ -32,9 +33,13 @@ const props = defineProps({
 
 const hostId = `xa-${Math.random().toString(36).slice(2, 10)}`
 const ready = ref(false)
+const failed = ref(false)
 const rootStyle = computed(() => ({ width: `${props.w}px`, height: `${props.h}px` }))
 const platform = process.env.UNI_PLATFORM || ''
 const canRender3D = platform === 'h5'
+// 占位只在 H5 且未失败时出现；静态兜底只在无法出 3D 时出现，二者互斥
+const showPlaceholder = computed(() => canRender3D && !ready.value && !failed.value)
+const showStatic = computed(() => !canRender3D || failed.value)
 
 let scene = null
 let generation = 0
@@ -67,7 +72,10 @@ async function setup() {
     console.error('星芽 3D 模块加载失败', error)
   }
   // #endif
-  if (!XingyaScene || myGeneration !== generation) return
+  if (!XingyaScene || myGeneration !== generation) {
+    if (!XingyaScene) failed.value = true
+    return
+  }
 
   const look = currentLook()
   try {
@@ -85,6 +93,7 @@ async function setup() {
       onError: () => {
         if (myGeneration !== generation) return
         teardown()
+        failed.value = true
       }
     })
     scene.setLook(look)
@@ -95,6 +104,7 @@ async function setup() {
     host.innerHTML = ''
     scene = null
     ready.value = false
+    failed.value = true
   }
 }
 
@@ -140,10 +150,58 @@ onUnmounted(teardown)
 .xa-stage.is-ready {
   opacity: 1;
 }
-.xa-fallback {
+/* 中性占位：只给轮廓和加载感，不暗示任何一套旧外观 */
+.xa-placeholder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.xa-ph-head {
+  width: 26%;
+  height: 0;
+  padding-bottom: 26%;
+  border-radius: 50%;
+  background: var(--c-paper-3, rgba(35, 34, 31, 0.08));
+  opacity: 0.7;
+}
+.xa-ph-body {
+  width: 52%;
+  height: 22%;
+  border-radius: 999px 999px 40px 40px;
+  background: var(--c-paper-3, rgba(35, 34, 31, 0.08));
+  opacity: 0.55;
+}
+.xa-ph-spinner {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--c-paper-3, rgba(35, 34, 31, 0.14));
+  border-top-color: var(--c-brand-ink, #326c59);
+  animation: xa-spin 900ms linear infinite;
+}
+.xa-static {
   position: absolute;
   left: 0;
   top: 0;
   z-index: 1;
+}
+@keyframes xa-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xa-ph-spinner { animation-duration: 2.4s; }
+  .xa-stage { transition: none; }
 }
 </style>

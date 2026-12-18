@@ -209,7 +209,7 @@
     <!-- 学习伙伴：入口卡片，点开弹层，不新增页面 -->
     <view class="companion-card" @tap="openCompanion">
       <view class="companion-entry-avatar">
-        <XingyaThumb :w="44" :h="64" view="head" round />
+        <XingyaThumb :w="44" :h="64" view="head" round :layers="companionLookLayers" :mood="userStore.companionMood.value" />
       </view>
       <view class="companion-entry-info">
         <text class="card-title companion-entry-title">🌱 学习伙伴</text>
@@ -226,7 +226,7 @@
       <text class="shop-entry-icon">🪙</text>
       <view class="shop-entry-info">
         <text class="card-title shop-entry-title">金币商店</text>
-        <text class="shop-entry-sub">徽章 {{ ownedBadgeCount }}/{{ shopItems.length }} · 单品 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 角色 {{ ownedCharacterCount }}/{{ companionCharacters.length }} · 知识卡 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
+        <text class="shop-entry-sub">徽章 {{ ownedBadgeCount }}/{{ shopItems.length }} · 单品 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 知识卡 {{ companionOwnedCount }}/{{ companionCardTotal }}</text>
       </view>
       <text class="shop-entry-coins">{{ store.user.coins }} 金币</text>
       <text class="shop-entry-arrow">›</text>
@@ -568,37 +568,7 @@
             </view>
           </view>
 
-          <!-- 伙伴角色：只影响性格、台词与加成，不改变外观（外观仍走 base-1 + 分层） -->
-          <view class="shop-group">
-            <view class="shop-group-head">
-              <text class="shop-group-title">🧑‍🚀 伙伴角色</text>
-              <text class="shop-group-meta">已拥有 {{ ownedCharacterCount }}/{{ companionCharacters.length }} · 只影响性格与互动</text>
-            </view>
-            <view class="shop-list">
-              <view v-for="item in companionCharacters" :key="item.id" class="shop-row">
-                <view class="shop-row-thumb">
-                  <image class="shop-row-img" :src="characterImage(item.image)" mode="aspectFit" />
-                </view>
-                <view class="shop-row-info">
-                  <text class="shop-row-name">{{ item.name }} · {{ item.tagline }}</text>
-                  <text class="shop-row-sub">{{ item.bonusLabel }} · 不改变外观</text>
-                </view>
-                <view v-if="!item.owned" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
-                  <text class="shop-row-price-num">{{ item.price }}</text>
-                  <text class="shop-row-price-unit">金币</text>
-                </view>
-                <text v-else class="shop-row-owned">已拥有</text>
-                <view
-                  class="shop-btn"
-                  :class="{ active: item.wearing, disabled: !item.owned && userStore.coins < item.price }"
-                  @tap="pickCharacter(item)"
-                >
-                  <text v-if="item.owned" class="shop-btn-state">{{ item.wearing ? '使用中' : '切换性格' }}</text>
-                  <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
-                </view>
-              </view>
-            </view>
-          </view>
+          <!-- 伙伴角色（学者 / 侦察）已下架：入口与选择器同步移除，老档字段只读保留 -->
 
           <!-- 自由搭配单品：与伙伴页共用同一套购买/穿戴事务，买完立即穿上 -->
           <view class="shop-group">
@@ -863,7 +833,6 @@ import { ATLAS_TOTAL } from '../../utils/knowledgeAtlas'
 import { buildWeeklyList, getWeekStudyDays } from '../../utils/weeklyTasks'
 import { getLocalDateKey } from '../../utils/dailyQuiz'
 import {
-  COMPANION_CHARACTERS,
   getCardPool,
   getCardPackGroups,
   moodLabel,
@@ -1175,12 +1144,9 @@ const todayKey = () => store.getTodayStr()
 const hasComboMaster = computed(() => store.achievements.includes('combo_master'))
 const companionMoodText = computed(() => moodLabel(userStore.companionMood.value))
 const companionLevelTitle = computed(() => (userStore.companionLevel >= 10 ? '同行者 · 已满级' : companionTitleFor(userStore.companionLevel)))
-// 角色只保留行为层：独立角色槽 wearingCharacter，与外观槽互不影响
-const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
-  ...c,
-  owned: userStore.companionOutfits.owned.includes(c.id),
-  wearing: userStore.companionOutfits.wearingCharacter === c.id
-})))
+// 伙伴角色（学者 / 侦察）已下架：商店不再上架，老档 wearingCharacter 字段只读保留
+// 入口卡小头像接当前 look（与伙伴页/答题页同一份快照缓存）
+const companionLookLayers = computed(() => (userStore.companionOutfits && userStore.companionOutfits.layers) || {})
 // 金币商店：独立展示层，个人页只留入口
 const showShop = ref(false)
 const openShop = () => {
@@ -1196,7 +1162,6 @@ const closeShop = () => {
 }
 // 商店分组汇总：入口与组头统一展示「已拥有/总数」
 const ownedBadgeCount = computed(() => shopItems.filter((i) => isOwned(i.id)).length)
-const ownedCharacterCount = computed(() => companionCharacters.value.filter((i) => i.owned).length)
 // 伙伴单品：按 15 个槽位分组陈列；分母只算在售件，不把旧版 id 并进来。
 // 展示过滤只影响货架，旧配饰的 owned / wearing 与渲染仍走原数据。
 const layerShopGroups = computed(() => WARDROBE_SLOTS.map((slot) => {
@@ -1370,7 +1335,6 @@ const checkAppUpdate = async () => {
 
 const companionOwnedCount = computed(() => countOwnedCards(userStore.companionCards.owned))
 const companionCardTotal = getCardPool().length
-const characterImage = (image) => `/static/companion/${image}.webp`
 let pendingDecay = null
 const captureSettle = (res) => {
   const result = (res && res.result) || {}
@@ -1391,23 +1355,6 @@ const openCompanion = () => {
   }
   pendingDecay = null
   uni.navigateTo({ url })
-}
-
-// 伙伴角色：未拥有先扣币入库并切换，已拥有只切换性格；不再清空分层装扮
-const pickCharacter = (item) => {
-  if (item.wearing) return
-  const res = userStore.buyCompanionCharacter(item.id)
-  const result = res || {}
-  if (!result.ok) {
-    if (result.reason === 'poor') {
-      uni.showToast({ title: `金币不足 · 差 ${result.cost - userStore.coins}`, icon: 'none' })
-    }
-    return
-  }
-  uni.showToast({
-    title: result.reason === 'buy' ? `已购买并切换 · ${item.name}` : `已切换性格 · ${item.name}`,
-    icon: 'none'
-  })
 }
 
 // 错题按「学科 + 册 + 课」分组：直接复用卡面归属判定，避免只按「第N课」把别的学科并进来
@@ -2731,7 +2678,6 @@ const showDataStats = () => {
 
 /* 系统开启减少动效：表情与换装直接呈现终态 */
 @media (prefers-reduced-motion: reduce) {
-  .companion-mood-face,
   .companion-hero,
   .companion-entry-avatar,
   .companion-hero-heart {

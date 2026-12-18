@@ -2,13 +2,16 @@
   <view class="companion-page" :class="themeSkinClass">
     <view class="companion-body">
       <view class="companion-head">
-        <image class="companion-head-avatar" :src="companionHeadAvatar" mode="aspectFill" />
+        <!-- 头部小头像同样接当前 look，避免与下方 3D 形象新旧不一致 -->
+        <view class="companion-head-avatar">
+          <XingyaThumb v-if="useLayered" :w="40" :h="40" view="head" round :layers="lookLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
+          <image v-else class="companion-head-avatar-img" :src="companionHeadAvatar" mode="aspectFill" />
+        </view>
         <view class="companion-head-info">
           <text class="companion-name">星芽 · 学习伙伴</text>
           <text class="companion-sub">Lv.{{ userStore.companionLevel }} {{ companionLevelTitle }} · {{ companionMoodText }}<text v-if="userStore.companionLevel >= 10"> · 已满级</text></text>
           <text class="companion-sub2">金币 {{ userStore.coins }}</text>
         </view>
-        <image class="companion-mood-face" :key="companionMoodFace" :src="companionMoodFace" mode="aspectFit" />
       </view>
 
       <view v-if="decayNotice" class="companion-notice">
@@ -139,14 +142,14 @@
           </view>
           <view class="partner-mini">
             <text class="partner-mini-label">答题页预览</text>
-            <XingyaThumb v-if="useLayered" :w="56" :h="80" view="head" />
+            <XingyaThumb v-if="useLayered" :w="56" :h="80" view="head" framing="quiz" :layers="lookLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
             <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '56px', height: '56px' }" />
           </view>
         </view>
         <!-- 吸顶小预览：只占固定高度，列表从它下方开始，不抢滑动起始点 -->
         <view class="partner-sticky">
           <view class="partner-sticky-main" @tap="openPreview">
-            <XingyaThumb v-if="useLayered" :w="40" :h="56" view="head" />
+            <XingyaThumb v-if="useLayered" :w="40" :h="56" view="head" :layers="previewLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
             <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '44px', height: '44px' }" />
             <view class="partner-sticky-info">
               <text class="partner-sticky-title">{{ tryOnCount ? '试穿 ' + tryOnCount + ' 件' : '当前形象' }}</text>
@@ -209,38 +212,12 @@
       <view class="companion-section">
         <view class="companion-section-head">
           <view class="companion-section-label">
-            <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
-            <text class="companion-section-title">伙伴角色</text>
-          </view>
-          <text class="companion-section-sub">只影响性格与互动，不改变外观 · 学者 经验+10% / 侦察 出游消耗-10%</text>
-        </view>
-        <view class="companion-outfits">
-          <view
-            v-for="item in companionCharacters"
-            :key="item.id"
-            class="companion-outfit"
-            :class="{ locked: !item.owned, active: item.wearing }"
-            @tap="item.owned ? pickCharacter(item) : goShop()"
-          >
-            <view class="companion-outfit-thumb">
-              <image class="companion-outfit-img" :src="characterImage(item.image)" mode="widthFix" />
-            </view>
-            <image v-if="!item.owned" class="companion-outfit-lock" src="/static/companion/icon-lock.webp" mode="aspectFit" />
-            <text class="companion-outfit-name">{{ item.name }} · {{ item.tagline }}</text>
-            <text class="companion-outfit-state">{{ item.owned ? (item.wearing ? '使用中' : '点击切换') : '去商店解锁' }}</text>
-          </view>
-        </view>
-      </view>
-
-      <view class="companion-section">
-        <view class="companion-section-head">
-          <view class="companion-section-label">
             <image class="companion-section-icon" src="/static/companion/icon-passive.webp" mode="aspectFit" />
             <text class="companion-section-title">被动 · 陪读专注</text>
           </view>
           <text class="companion-section-sub">{{ passiveActive ? '生效中' : '未解锁' }}</text>
         </view>
-        <text class="companion-passive">徽章「连击大师」：金币 +10%，Lv5 提升至 +20%；Lv3 +5%，佩戴角色 +5%，当前合计 +{{ coinBonusPercent }}%。</text>
+        <text class="companion-passive">徽章「连击大师」：金币 +10%，Lv5 提升至 +20%；Lv3 +5%，当前合计 +{{ coinBonusPercent }}%。</text>
         <text class="companion-passive">Lv2 心情回补 +5% · Lv4 心情日衰减 20→15 · 每关 +5、每答对 +1 伙伴经验。</text>
       </view>
 
@@ -252,7 +229,7 @@
 
     <!-- 右下角小预览：只占 64px 触控区，点开可看整体；不挡列表滑动 -->
     <view v-if="!previewOpen" class="partner-float" :class="{ 'with-trybar': tryOnCount > 0 }" @tap="openPreview">
-      <XingyaThumb v-if="useLayered" :w="44" :h="60" view="head" />
+      <XingyaThumb v-if="useLayered" :w="44" :h="60" view="head" :layers="previewLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
       <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '48px', height: '48px' }" />
       <text v-if="tryOnCount" class="partner-float-tag">{{ tryOnCount }}</text>
     </view>
@@ -316,7 +293,6 @@ import { useUserStore } from '../../stores/user'
 import { THEME_CLASS } from '../../utils/shop'
 import {
   CARD_PACK_GROUPS,
-  COMPANION_CHARACTERS,
   OUTING_COSTS,
   outingMaxFor,
   LEVEL_THRESHOLDS,
@@ -349,6 +325,7 @@ import CompanionStage from '../../components/CompanionStage.vue'
 import { getImageUrl } from '../../utils/questionConfig'
 import { companionStyle, FIGURE_STYLE_LAYERED } from '../../utils/companionStyle'
 import { resolveFigureTheme } from '../../utils/companionThemeMap'
+import { preloadXingya3D } from '../../v3/preload.js'
 
 const store = useGameStore()
 const userStore = useUserStore()
@@ -420,11 +397,7 @@ const companionUnlockGroups = computed(() => CARD_PACK_GROUPS.map((g) => {
   const gift = itemById(cardSetGiftId(g.key))
   return { ...g, owned: item.owned, total: item.total, unlocked: item.owned >= 5, giftName: (gift && gift.name) || '指定单品' }
 }))
-const companionCharacters = computed(() => COMPANION_CHARACTERS.map((c) => ({
-  ...c,
-  owned: userStore.companionOutfits.owned.includes(c.id),
-  wearing: userStore.companionOutfits.wearingCharacter === c.id
-})))
+// 伙伴角色已下架（学者 / 侦察）：入口与选择器同步移除，老档 wearingCharacter 字段保留读取
 
 // 出游学科定向：原生 picker 选择，写入 companionExpedition.targetGroup（值为学科 id）
 const targetSubjects = COLLECT_SUBJECTS
@@ -524,7 +497,6 @@ const outingSubText = computed(() => {
 })
 const passiveActive = computed(() => userStore.companionPassive.unlocked)
 const coinBonusPercent = computed(() => Math.round(passiveBonus(userStore) * 100))
-const characterImage = (image) => `/static/companion/${image}.webp`
 const lookLayers = computed(() => userStore.companionOutfits.layers || {})
 // 旧 15 槽的已知 ID 走 partnerCatalog 校验；五学科 35 件使用 tool/badge 等扩展槽，
 // 由正式目录 itemById 判定，否则只穿新件时放大预览底部会误报「还没有试穿」。
@@ -737,6 +709,8 @@ const onDayChange = () => {
 }
 
 onLoad((options) => {
+  // 进页先预热 3D 资源（可能已在 App 启动时预热过，幂等），避免首帧回退
+  preloadXingya3D({ delay: 0 })
   // 从已滚动的个人页进入时，H5 会保留 window 滚动位置，先回到顶部
   uni.pageScrollTo({ scrollTop: 0, duration: 0 })
   uni.$on('ste:day-change', onDayChange)
@@ -928,19 +902,6 @@ const doOuting = () => {
   result.levelUp = userStore.companionLevel > beforeLevel
   playOuting({ ...result })
 }
-
-// 伙伴角色：只切换性格与行为加成，不清空分层装扮；未拥有走商店购买
-const pickCharacter = (item) => {
-  if (!item.owned || item.wearing) return
-  userStore.buyCompanionCharacter(item.id)
-  uni.showToast({ title: `已切换性格 · ${item.name}`, icon: 'none' })
-}
-
-// 未拥有的装扮/角色：回个人页并打开金币商店，消费入口仍然只有一处
-const goShop = () => {
-  uni.$emit('ste:open-shop')
-  uni.navigateBack()
-}
 </script>
 
 <style lang="scss" scoped>
@@ -963,17 +924,14 @@ const goShop = () => {
 .companion-head-avatar {
   width: 80rpx; height: 80rpx; border-radius: $rr-24;
   margin-right: $spr-24; background: $c-brand-soft;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
 }
+.companion-head-avatar-img { width: 100%; height: 100%; }
 .companion-head-info { flex: 1; min-width: 0; }
 .companion-name { font-size: $fsr-32; font-weight: bold; color: $c-gray-900; display: block; }
 .companion-sub { font-size: $fsr-24; color: $c-gray-500; display: block; margin-top: 4rpx; }
 .companion-sub2 { font-size: $fsr-24; color: $c-warning-text; display: block; margin-top: 4rpx; }
-.companion-mood-face {
-  width: 76rpx; height: 76rpx; margin-right: $spr-8;
-  border-radius: 50%; background: $c-brand-soft;
-  box-shadow: inset 0 0 0 2rpx rgba(35, 34, 31, 0.08);
-  animation: companion-face-fade 200ms ease-out;
-}
 .companion-notice {
   display: flex; align-items: flex-start; justify-content: space-between;
   background: $c-brand-soft; border-radius: $rr-24; padding: $spr-16 $spr-24;
@@ -1104,27 +1062,6 @@ const goShop = () => {
 .companion-group-fill { height: 100%; background: $c-brand; border-radius: $rr-pill; }
 .companion-group-count { font-size: 24rpx; color: $c-gray-500; width: 48rpx; text-align: right; }
 .companion-group-state { font-size: 24rpx; color: $c-gray-400; width: 72rpx; text-align: right; }
-.companion-outfits { display: grid; grid-template-columns: repeat(4, 1fr); gap: $spr-16; }
-.companion-outfit {
-  position: relative; background: $c-gray-50; border-radius: $rr-24; padding: $spr-16;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  border: 2rpx solid transparent;
-}
-.companion-outfit-lock {
-  position: absolute; top: 50%; left: 50%; width: 40rpx; height: 40rpx;
-  transform: translate(-50%, -120%);
-}
-.companion-outfit.locked { opacity: 0.45; }
-.companion-outfit.active { border-color: $c-brand-ink; background: $c-brand-soft; }
-.companion-outfit-thumb {
-  width: 100%; height: 148rpx; overflow: hidden;
-  border-radius: $rr-16;
-  background: radial-gradient(140% 90% at 50% 0%, var(--c-paper-0) 0%, var(--c-paper-2) 70%, var(--c-paper-3) 100%);
-  box-shadow: inset 0 0 0 1rpx rgba(35, 34, 31, 0.10);
-}
-.companion-outfit-img { width: 100%; display: block; }
-.companion-outfit-name { font-size: 24rpx; color: $c-gray-900; margin-top: $spr-8; }
-.companion-outfit-state { font-size: 24rpx; color: $c-gray-500; margin-top: 4rpx; }
 /* 自由搭配：横向 chips + 44×64 小预览 */
 .partner-mini { display: flex; align-items: center; gap: 8rpx; }
 .partner-ai-head { display: block; border-radius: 50%; background: $c-surface; }
