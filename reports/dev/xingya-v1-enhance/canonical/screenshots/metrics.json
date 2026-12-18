@@ -1,0 +1,2053 @@
+{
+  "metrics": {
+    "history-cap": {
+      "slot": "headwear",
+      "id": "history-cap",
+      "itemBox": {
+        "min": [
+          -0.579,
+          3.85,
+          -0.512
+        ],
+        "max": [
+          0.555,
+          4.29,
+          0.555
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.967,
+          0.014,
+          -0.901
+        ],
+        "max": [
+          0.949,
+          4.166,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.262,
+          4.053,
+          -0.037
+        ],
+        "max": [
+          0.291,
+          4.467,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.053,
+            4.294
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.143,
+            4.406
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.167,
+            4.467
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "geography-hat": {
+      "slot": "headwear",
+      "id": "geography-hat",
+      "itemBox": {
+        "min": [
+          -0.757,
+          3.978,
+          -0.74
+        ],
+        "max": [
+          0.763,
+          4.257,
+          0.78
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.956,
+          -0.014,
+          -0.901
+        ],
+        "max": [
+          0.961,
+          4.136,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.209,
+          4.024,
+          -0.037
+        ],
+        "max": [
+          0.344,
+          4.434,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.024,
+            4.264
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.114,
+            4.379
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.137,
+            4.434
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "morality-beret": {
+      "slot": "headwear",
+      "id": "morality-beret",
+      "itemBox": {
+        "min": [
+          -0.523,
+          3.886,
+          -0.502
+        ],
+        "max": [
+          0.61,
+          4.286,
+          0.502
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.952,
+          -0.004,
+          -0.901
+        ],
+        "max": [
+          0.964,
+          4.147,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.218,
+          4.034,
+          -0.037
+        ],
+        "max": [
+          0.336,
+          4.445,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.034,
+            4.274
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.125,
+            4.389
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.147,
+            4.445
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "biology-leafhat": {
+      "slot": "headwear",
+      "id": "biology-leafhat",
+      "itemBox": {
+        "min": [
+          -0.564,
+          3.857,
+          -0.492
+        ],
+        "max": [
+          0.531,
+          4.426,
+          0.565
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.971,
+          0.015,
+          -0.901
+        ],
+        "max": [
+          0.946,
+          4.167,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.258,
+          4.055,
+          -0.037
+        ],
+        "max": [
+          0.295,
+          4.468,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.055,
+            4.295
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.145,
+            4.408
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.169,
+            4.468
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "chemistry-beret": {
+      "slot": "headwear",
+      "id": "chemistry-beret",
+      "itemBox": {
+        "min": [
+          -0.511,
+          3.873,
+          -0.502
+        ],
+        "max": [
+          0.622,
+          4.274,
+          0.502
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.944,
+          -0.018,
+          -0.901
+        ],
+        "max": [
+          0.973,
+          4.134,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.18,
+          4.021,
+          -0.037
+        ],
+        "max": [
+          0.374,
+          4.43,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.021,
+            4.261
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.112,
+            4.378
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.134,
+            4.43
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "crown-cards": {
+      "slot": "headwear",
+      "id": "crown-cards",
+      "itemBox": {
+        "min": [
+          -0.455,
+          4.008,
+          -0.437
+        ],
+        "max": [
+          0.419,
+          4.548,
+          0.437
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.972,
+          -0.009,
+          -0.901
+        ],
+        "max": [
+          0.945,
+          4.143,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.272,
+          4.031,
+          -0.037
+        ],
+        "max": [
+          0.281,
+          4.445,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.031,
+            4.271
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.121,
+            4.383
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.144,
+            4.445
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "crown-atlas": {
+      "slot": "headwear",
+      "id": "crown-atlas",
+      "itemBox": {
+        "min": [
+          -0.426,
+          4.033,
+          -0.437
+        ],
+        "max": [
+          0.449,
+          4.573,
+          0.437
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.95,
+          0.017,
+          -0.901
+        ],
+        "max": [
+          0.967,
+          4.168,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.193,
+          4.055,
+          -0.037
+        ],
+        "max": [
+          0.361,
+          4.465,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.055,
+            4.295
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.146,
+            4.411
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.168,
+            4.465
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "headwear-fivecrown": {
+      "slot": "headwear",
+      "id": "headwear-fivecrown",
+      "itemBox": {
+        "min": [
+          -0.443,
+          4.015,
+          -0.437
+        ],
+        "max": [
+          0.431,
+          4.554,
+          0.437
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.963,
+          -0.002,
+          -0.901
+        ],
+        "max": [
+          0.954,
+          4.149,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.25,
+          4.037,
+          -0.037
+        ],
+        "max": [
+          0.303,
+          4.449,
+          0.043
+        ]
+      },
+      "sproutParts": [
+        {
+          "name": "smile-line",
+          "hits": true,
+          "y": [
+            4.037,
+            4.277
+          ]
+        },
+        {
+          "name": "leaf-left",
+          "hits": true,
+          "y": [
+            4.127,
+            4.39
+          ]
+        },
+        {
+          "name": "leaf-right",
+          "hits": true,
+          "y": [
+            4.15,
+            4.449
+          ]
+        }
+      ],
+      "sproutHitsHat": true
+    },
+    "history-glasses": {
+      "slot": "glasses",
+      "id": "history-glasses",
+      "itemBox": {
+        "min": [
+          -0.623,
+          2.985,
+          0.248
+        ],
+        "max": [
+          0.62,
+          3.341,
+          0.888
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.96,
+          -0.017,
+          -0.901
+        ],
+        "max": [
+          0.957,
+          4.133,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.222,
+          4.021,
+          -0.037
+        ],
+        "max": [
+          0.332,
+          4.432,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "geography-glasses": {
+      "slot": "glasses",
+      "id": "geography-glasses",
+      "itemBox": {
+        "min": [
+          -0.612,
+          3.013,
+          0.248
+        ],
+        "max": [
+          0.631,
+          3.371,
+          0.888
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.95,
+          0.011,
+          -0.901
+        ],
+        "max": [
+          0.967,
+          4.162,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.209,
+          4.049,
+          -0.037
+        ],
+        "max": [
+          0.345,
+          4.46,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "morality-glasses": {
+      "slot": "glasses",
+      "id": "morality-glasses",
+      "itemBox": {
+        "min": [
+          -0.635,
+          3.081,
+          0.248
+        ],
+        "max": [
+          0.608,
+          3.302,
+          0.888
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.971,
+          0.009,
+          -0.901
+        ],
+        "max": [
+          0.946,
+          4.161,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.259,
+          4.049,
+          -0.037
+        ],
+        "max": [
+          0.294,
+          4.462,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "biology-goggles": {
+      "slot": "glasses",
+      "id": "biology-goggles",
+      "itemBox": {
+        "min": [
+          -0.606,
+          2.985,
+          -0.285
+        ],
+        "max": [
+          0.637,
+          3.339,
+          0.888
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.943,
+          -0.02,
+          -0.901
+        ],
+        "max": [
+          0.973,
+          4.132,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.182,
+          4.019,
+          -0.037
+        ],
+        "max": [
+          0.373,
+          4.428,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "chemistry-goggles": {
+      "slot": "glasses",
+      "id": "chemistry-goggles",
+      "itemBox": {
+        "min": [
+          -0.635,
+          3.01,
+          -0.285
+        ],
+        "max": [
+          0.608,
+          3.363,
+          0.888
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.971,
+          0.004,
+          -0.901
+        ],
+        "max": [
+          0.946,
+          4.156,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.271,
+          4.044,
+          -0.037
+        ],
+        "max": [
+          0.282,
+          4.458,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "glass-star": {
+      "slot": "glasses",
+      "id": "glass-star",
+      "itemBox": {
+        "min": [
+          -0.616,
+          2.949,
+          0.248
+        ],
+        "max": [
+          0.628,
+          3.302,
+          0.882
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.953,
+          0.01,
+          -0.901
+        ],
+        "max": [
+          0.964,
+          4.161,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.2,
+          4.048,
+          -0.037
+        ],
+        "max": [
+          0.354,
+          4.458,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "history-robe": {
+      "slot": "top",
+      "id": "history-robe",
+      "itemBox": {
+        "min": [
+          -0.307,
+          2.056,
+          0.449
+        ],
+        "max": [
+          0.309,
+          2.771,
+          0.556
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.957,
+          -0.017,
+          -0.901
+        ],
+        "max": [
+          0.959,
+          4.133,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.234,
+          4.021,
+          -0.037
+        ],
+        "max": [
+          0.319,
+          4.433,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "geography-jacket": {
+      "slot": "top",
+      "id": "geography-jacket",
+      "itemBox": {
+        "min": [
+          -0.32,
+          2.076,
+          0.449
+        ],
+        "max": [
+          0.32,
+          2.8,
+          0.556
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.972,
+          0.009,
+          -0.901
+        ],
+        "max": [
+          0.945,
+          4.161,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.272,
+          4.049,
+          -0.037
+        ],
+        "max": [
+          0.281,
+          4.463,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "morality-vest": {
+      "slot": "top",
+      "id": "morality-vest",
+      "itemBox": {
+        "min": [
+          -0.374,
+          2.085,
+          0.448
+        ],
+        "max": [
+          0.351,
+          2.802,
+          0.556
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.971,
+          0.01,
+          -0.901
+        ],
+        "max": [
+          0.946,
+          4.162,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.259,
+          4.05,
+          -0.037
+        ],
+        "max": [
+          0.294,
+          4.463,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "biology-coat": {
+      "slot": "top",
+      "id": "biology-coat",
+      "itemBox": {
+        "min": [
+          -0.303,
+          1.997,
+          0.449
+        ],
+        "max": [
+          0.312,
+          2.771,
+          0.556
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.954,
+          -0.018,
+          -0.901
+        ],
+        "max": [
+          0.963,
+          4.132,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.203,
+          4.02,
+          -0.037
+        ],
+        "max": [
+          0.351,
+          4.43,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "chemistry-robe": {
+      "slot": "top",
+      "id": "chemistry-robe",
+      "itemBox": {
+        "min": [
+          -0.294,
+          2.017,
+          0.449
+        ],
+        "max": [
+          0.322,
+          2.792,
+          0.556
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.943,
+          0,
+          -0.901
+        ],
+        "max": [
+          0.973,
+          4.152,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.181,
+          4.039,
+          -0.037
+        ],
+        "max": [
+          0.374,
+          4.449,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "top-robe": {
+      "slot": "top",
+      "id": "top-robe",
+      "itemBox": {
+        "min": [
+          -0.303,
+          1.974,
+          0.449
+        ],
+        "max": [
+          0.313,
+          2.872,
+          0.577
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.953,
+          0.013,
+          -0.901
+        ],
+        "max": [
+          0.964,
+          4.164,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.219,
+          4.052,
+          -0.037
+        ],
+        "max": [
+          0.334,
+          4.463,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "top-jacket": {
+      "slot": "top",
+      "id": "top-jacket",
+      "itemBox": {
+        "min": [
+          -0.318,
+          2.015,
+          0.449
+        ],
+        "max": [
+          0.298,
+          2.809,
+          0.573
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.969,
+          -0.017,
+          -0.901
+        ],
+        "max": [
+          0.948,
+          4.135,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.266,
+          4.023,
+          -0.037
+        ],
+        "max": [
+          0.287,
+          4.436,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "history-scrollpack": {
+      "slot": "back",
+      "id": "history-scrollpack",
+      "itemBox": {
+        "min": [
+          -0.209,
+          1.977,
+          -0.915
+        ],
+        "max": [
+          0.543,
+          2.933,
+          -0.394
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.973,
+          -0.009,
+          -0.901
+        ],
+        "max": [
+          0.944,
+          4.143,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.268,
+          4.031,
+          -0.037
+        ],
+        "max": [
+          0.285,
+          4.445,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "geography-backpack": {
+      "slot": "back",
+      "id": "geography-backpack",
+      "itemBox": {
+        "min": [
+          -0.194,
+          2.02,
+          -0.81
+        ],
+        "max": [
+          0.567,
+          3.062,
+          -0.38
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.952,
+          0.01,
+          -0.901
+        ],
+        "max": [
+          0.965,
+          4.161,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.198,
+          4.049,
+          -0.037
+        ],
+        "max": [
+          0.356,
+          4.459,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "morality-satchel": {
+      "slot": "back",
+      "id": "morality-satchel",
+      "itemBox": {
+        "min": [
+          -0.176,
+          2.025,
+          -0.7
+        ],
+        "max": [
+          0.864,
+          2.857,
+          -0.335
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.949,
+          -0.011,
+          -0.901
+        ],
+        "max": [
+          0.968,
+          4.14,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.206,
+          4.028,
+          -0.037
+        ],
+        "max": [
+          0.348,
+          4.438,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "biology-leafpack": {
+      "slot": "back",
+      "id": "biology-leafpack",
+      "itemBox": {
+        "min": [
+          -0.195,
+          2.048,
+          -0.74
+        ],
+        "max": [
+          0.615,
+          2.812,
+          -0.394
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.973,
+          0.007,
+          -0.901
+        ],
+        "max": [
+          0.944,
+          4.159,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.273,
+          4.047,
+          -0.037
+        ],
+        "max": [
+          0.28,
+          4.461,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "chemistry-flaskpack": {
+      "slot": "back",
+      "id": "chemistry-flaskpack",
+      "itemBox": {
+        "min": [
+          -0.199,
+          2.089,
+          -0.765
+        ],
+        "max": [
+          0.562,
+          2.764,
+          -0.394
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.956,
+          -0.006,
+          -0.901
+        ],
+        "max": [
+          0.96,
+          4.144,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.211,
+          4.031,
+          -0.037
+        ],
+        "max": [
+          0.343,
+          4.442,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "back-cape": {
+      "slot": "back",
+      "id": "back-cape",
+      "itemBox": {
+        "min": [
+          -0.579,
+          1.632,
+          -0.84
+        ],
+        "max": [
+          0.595,
+          2.874,
+          -0.16
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.945,
+          0.005,
+          -0.901
+        ],
+        "max": [
+          0.972,
+          4.157,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.19,
+          4.045,
+          -0.037
+        ],
+        "max": [
+          0.364,
+          4.454,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "back-halo": {
+      "slot": "back",
+      "id": "back-halo",
+      "itemBox": {
+        "min": [
+          -0.541,
+          4.328,
+          -0.325
+        ],
+        "max": [
+          0.509,
+          4.964,
+          -0.034
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.969,
+          -0.009,
+          -0.901
+        ],
+        "max": [
+          0.948,
+          4.142,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.266,
+          4.03,
+          -0.037
+        ],
+        "max": [
+          0.287,
+          4.444,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "back-expedition": {
+      "slot": "back",
+      "id": "back-expedition",
+      "itemBox": {
+        "min": [
+          -0.405,
+          1.975,
+          -0.72
+        ],
+        "max": [
+          0.396,
+          3.046,
+          -0.232
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.964,
+          0.004,
+          -0.901
+        ],
+        "max": [
+          0.953,
+          4.155,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.233,
+          4.043,
+          -0.037
+        ],
+        "max": [
+          0.32,
+          4.455,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "history-scroll": {
+      "slot": "tool",
+      "id": "history-scroll",
+      "itemBox": {
+        "min": [
+          0.422,
+          1.425,
+          0.395
+        ],
+        "max": [
+          1.044,
+          2.177,
+          0.465
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.943,
+          -0.008,
+          -0.901
+        ],
+        "max": [
+          0.973,
+          4.145,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.181,
+          4.032,
+          -0.037
+        ],
+        "max": [
+          0.373,
+          4.441,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "geography-compass": {
+      "slot": "tool",
+      "id": "geography-compass",
+      "itemBox": {
+        "min": [
+          0.503,
+          1.577,
+          0.385
+        ],
+        "max": [
+          0.942,
+          2.133,
+          0.488
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.955,
+          0.017,
+          -0.901
+        ],
+        "max": [
+          0.962,
+          4.167,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.225,
+          4.055,
+          -0.037
+        ],
+        "max": [
+          0.328,
+          4.466,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "morality-book": {
+      "slot": "tool",
+      "id": "morality-book",
+      "itemBox": {
+        "min": [
+          0.482,
+          1.476,
+          0.375
+        ],
+        "max": [
+          0.941,
+          2.058,
+          0.507
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.973,
+          -0.019,
+          -0.901
+        ],
+        "max": [
+          0.944,
+          4.134,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.273,
+          4.022,
+          -0.037
+        ],
+        "max": [
+          0.28,
+          4.436,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "biology-lens": {
+      "slot": "tool",
+      "id": "biology-lens",
+      "itemBox": {
+        "min": [
+          0.431,
+          1.443,
+          0.17
+        ],
+        "max": [
+          0.927,
+          2.136,
+          0.67
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.964,
+          0.007,
+          -0.901
+        ],
+        "max": [
+          0.952,
+          4.158,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.236,
+          4.046,
+          -0.037
+        ],
+        "max": [
+          0.318,
+          4.458,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "chemistry-flask": {
+      "slot": "tool",
+      "id": "chemistry-flask",
+      "itemBox": {
+        "min": [
+          0.561,
+          1.521,
+          0.23
+        ],
+        "max": [
+          0.935,
+          2.138,
+          0.61
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.946,
+          0.005,
+          -0.901
+        ],
+        "max": [
+          0.971,
+          4.156,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.183,
+          4.044,
+          -0.037
+        ],
+        "max": [
+          0.371,
+          4.453,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "history-badge": {
+      "slot": "badge",
+      "id": "history-badge",
+      "itemBox": {
+        "min": [
+          0.072,
+          2.166,
+          0.619
+        ],
+        "max": [
+          0.384,
+          2.478,
+          0.691
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.948,
+          -0.019,
+          -0.901
+        ],
+        "max": [
+          0.969,
+          4.133,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.203,
+          4.02,
+          -0.037
+        ],
+        "max": [
+          0.351,
+          4.431,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "geography-badge": {
+      "slot": "badge",
+      "id": "geography-badge",
+      "itemBox": {
+        "min": [
+          0.056,
+          2.201,
+          0.619
+        ],
+        "max": [
+          0.368,
+          2.513,
+          0.737
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.968,
+          0.015,
+          -0.901
+        ],
+        "max": [
+          0.948,
+          4.167,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.265,
+          4.055,
+          -0.037
+        ],
+        "max": [
+          0.288,
+          4.468,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "morality-badge": {
+      "slot": "badge",
+      "id": "morality-badge",
+      "itemBox": {
+        "min": [
+          0.055,
+          2.176,
+          0.619
+        ],
+        "max": [
+          0.367,
+          2.488,
+          0.696
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.97,
+          -0.011,
+          -0.901
+        ],
+        "max": [
+          0.947,
+          4.141,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.256,
+          4.029,
+          -0.037
+        ],
+        "max": [
+          0.297,
+          4.442,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "biology-badge": {
+      "slot": "badge",
+      "id": "biology-badge",
+      "itemBox": {
+        "min": [
+          0.072,
+          2.184,
+          0.619
+        ],
+        "max": [
+          0.384,
+          2.496,
+          0.705
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.948,
+          -0.001,
+          -0.901
+        ],
+        "max": [
+          0.968,
+          4.151,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.189,
+          4.038,
+          -0.037
+        ],
+        "max": [
+          0.365,
+          4.448,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "chemistry-badge": {
+      "slot": "badge",
+      "id": "chemistry-badge",
+      "itemBox": {
+        "min": [
+          0.073,
+          2.191,
+          0.619
+        ],
+        "max": [
+          0.385,
+          2.503,
+          0.69
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.947,
+          0.007,
+          -0.901
+        ],
+        "max": [
+          0.969,
+          4.158,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.201,
+          4.046,
+          -0.037
+        ],
+        "max": [
+          0.353,
+          4.456,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "history-bg": {
+      "slot": "bg",
+      "id": "history-bg",
+      "itemBox": {
+        "min": [
+          -1.679,
+          0.367,
+          -1.715
+        ],
+        "max": [
+          1.744,
+          3.781,
+          -1.52
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.969,
+          -0.017,
+          -0.901
+        ],
+        "max": [
+          0.948,
+          4.135,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.267,
+          4.023,
+          -0.037
+        ],
+        "max": [
+          0.286,
+          4.437,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "geography-bg": {
+      "slot": "bg",
+      "id": "geography-bg",
+      "itemBox": {
+        "min": [
+          -1.816,
+          0.654,
+          -2.088
+        ],
+        "max": [
+          1.797,
+          3.869,
+          -1.269
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.973,
+          0.009,
+          -0.901
+        ],
+        "max": [
+          0.944,
+          4.162,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.269,
+          4.049,
+          -0.037
+        ],
+        "max": [
+          0.284,
+          4.463,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "morality-bg": {
+      "slot": "bg",
+      "id": "morality-bg",
+      "itemBox": {
+        "min": [
+          -1.44,
+          0.671,
+          -1.7
+        ],
+        "max": [
+          1.434,
+          4.403,
+          -1.412
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.963,
+          0.012,
+          -0.901
+        ],
+        "max": [
+          0.954,
+          4.163,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.231,
+          4.05,
+          -0.037
+        ],
+        "max": [
+          0.322,
+          4.462,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "biology-bg": {
+      "slot": "bg",
+      "id": "biology-bg",
+      "itemBox": {
+        "min": [
+          -1.814,
+          1.096,
+          -1.645
+        ],
+        "max": [
+          1.758,
+          3.977,
+          -1.512
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.948,
+          -0.017,
+          -0.901
+        ],
+        "max": [
+          0.969,
+          4.134,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.187,
+          4.022,
+          -0.037
+        ],
+        "max": [
+          0.367,
+          4.431,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    },
+    "chemistry-bg": {
+      "slot": "bg",
+      "id": "chemistry-bg",
+      "itemBox": {
+        "min": [
+          -1.671,
+          0.534,
+          -1.8
+        ],
+        "max": [
+          1.694,
+          4.35,
+          -1.2
+        ]
+      },
+      "bodyBox": {
+        "min": [
+          -0.944,
+          -0.01,
+          -0.901
+        ],
+        "max": [
+          0.973,
+          4.142,
+          0.901
+        ]
+      },
+      "sproutBox": {
+        "min": [
+          -0.185,
+          4.029,
+          -0.037
+        ],
+        "max": [
+          0.369,
+          4.439,
+          0.043
+        ]
+      },
+      "sproutParts": [],
+      "sproutHitsHat": false
+    }
+  },
+  "logs": []
+}
