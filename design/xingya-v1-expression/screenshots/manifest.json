@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "state": {
+    "expression": false,
+    "mood": "surprise",
+    "outfitTextures": [
+      "history",
+      "base"
+    ],
+    "meshes": 0,
+    "glbVertices": null
+  },
+  "files": [
+    {
+      "file": "calm-front.png",
+      "bytes": 997116
+    },
+    {
+      "file": "calm-quarter.png",
+      "bytes": 970466
+    },
+    {
+      "file": "think-front.png",
+      "bytes": 997153
+    },
+    {
+      "file": "think-quarter.png",
+      "bytes": 970638
+    },
+    {
+      "file": "happy-front.png",
+      "bytes": 998043
+    },
+    {
+      "file": "happy-quarter.png",
+      "bytes": 971243
+    },
+    {
+      "file": "surprise-front.png",
+      "bytes": 996459
+    },
+    {
+      "file": "surprise-quarter.png",
+      "bytes": 969850
+    }
+  ]
+}
