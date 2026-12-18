@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import contract from '../../src/v3/base-socket-map.js'
+import { extractV1HeadComponents } from './v1-head-source.mjs'
 
 // Node 22 的 Blob 可用，但 GLTFExporter 仍使用 FileReader 读取 ArrayBuffer。
 if (typeof globalThis.FileReader === 'undefined') {
@@ -48,6 +49,16 @@ const sockets = contract.sockets
 const V = (p) => new THREE.Vector3(...p)
 const material = new THREE.MeshStandardMaterial({
   name: 'XingyaVertexColor', vertexColors: true, roughness: 0.84, metalness: 0.015,
+  side: THREE.DoubleSide
+})
+const v1Head = extractV1HeadComponents()
+// 贴图在 GLB 导出后直接嵌入 v1 原始 JPEG，避免 Node canvas 二次编码。
+const headMaterial = new THREE.MeshStandardMaterial({
+  name: 'XingyaV1FaceUV', roughness: 0.86, metalness: 0,
+  side: THREE.DoubleSide
+})
+const neckMaterial = new THREE.MeshStandardMaterial({
+  name: 'XingyaNeckSkin', color: v1Head.skinColor, roughness: 0.88, metalness: 0,
   side: THREE.DoubleSide
 })
 const rig = new THREE.Group()
@@ -144,7 +155,7 @@ function tube(bucket, points, radius, color, segments = 24, radial = 7, closed =
   const curve = new THREE.CatmullRomCurve3(points.map(V), closed, 'centripetal')
   queue(bucket, new THREE.TubeGeometry(curve, segments, radius, radial, closed), color, dyeRole)
 }
-function loft(bucket, profile, radial, color, dyeRole = 0) {
+function loft(bucket, profile, radial, color, dyeRole = 0, capTop = true) {
   const positions = [], indices = []
   for (const [y, rx, rz, z = 0] of profile) {
     for (let i = 0; i < radial; i++) {
@@ -167,8 +178,10 @@ function loft(bucket, profile, radial, color, dyeRole = 0) {
   for (let i = 0; i < radial; i++) {
     const n = (i + 1) % radial
     indices.push(bottomCenter, i, n)
-    const start = (profile.length - 1) * radial
-    indices.push(topCenter, start + n, start + i)
+    if (capTop) {
+      const start = (profile.length - 1) * radial
+      indices.push(topCenter, start + n, start + i)
+    }
   }
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
@@ -179,9 +192,9 @@ function loft(bucket, profile, radial, color, dyeRole = 0) {
 
 // 身体：绿色长外套与袖管、奶白裤腿、棕色靴；颜色参照 v1 实机截图。
 // dyeRole: 1 主衣身，2 深色镶边，3 浅色袖口；金扣/纽扣保持独立颜色。
-loft('body', [[1.14, 0.66, 0.43], [1.48, 0.59, 0.40], [2.10, 0.51, 0.35], [2.55, 0.46, 0.31], [2.70, 0.53, 0.32]], 24, C.green, 1)
-box('body', 'coat-front-seam', [0, 1.88, 0.405], [0.018, 1.43, 0.018], C.greenDark, 0, undefined, 2)
-for (const y of [2.43, 2.08, 1.72]) ellipsoid('body', 'coat-button', [0, y, 0.405], [0.065, 0.065, 0.027], C.creamLight, 16, 10)
+loft('body', [[1.14, 0.66, 0.43], [1.48, 0.59, 0.40], [2.10, 0.51, 0.35], [2.50, 0.48, 0.32], [2.62, 0.38, 0.25]], 32, C.green, 1, false)
+box('body', 'coat-front-seam', [0, 1.72, 0.405], [0.018, 1.05, 0.018], C.greenDark, 0, undefined, 2)
+for (const y of [2.27, 2.08, 1.72]) ellipsoid('body', 'coat-button', [0, y, y === 2.27 ? 0.385 : 0.405], [0.065, 0.065, 0.027], C.creamLight, 16, 10)
 for (const side of [-1, 1]) {
   box('body', 'patch-pocket', [side * 0.43, 1.48, 0.385], [0.28, 0.31, 0.09], C.green, 0.05, undefined, 1)
   box('body', 'pocket-top', [side * 0.43, 1.63, 0.438], [0.27, 0.035, 0.025], C.greenDark, 0, undefined, 2)
@@ -210,43 +223,21 @@ for (const side of [-1, 1]) {
   ellipsoid(`hand${handTag}`, 'thumb', [side * 0.47, 1.43, 0.47], [0.047, 0.085, 0.047], C.skin, 12, 8, [-0.55, 0, side * 0.35])
 }
 
-// 头、脸、眼、嘴、耳：全部独立节点，不再共享原手绘贴图。
-ellipsoid('head', 'head-back-and-base', [0, 3.08, 0.08], [0.625, 0.69, 0.55], C.skin, 28, 18)
-const faceGeometry = new THREE.SphereGeometry(1, 28, 18, Math.PI / 2 - 1.13, 2.26, 0.58, 1.92)
-queue('face', transformed(faceGeometry, [0, 3.08, 0.08], [0.632, 0.697, 0.558]), C.skin)
-for (const side of [-1, 1]) {
-  const tag = side > 0 ? 'L' : 'R'
-  ellipsoid(`eye${tag}`, 'eye-white', [side * 0.275, 3.12, 0.602], [0.155, 0.195, 0.052], C.eyeWhite, 20, 14)
-  ellipsoid(`eye${tag}`, 'iris', [side * 0.275, 3.115, 0.646], [0.096, 0.128, 0.025], C.iris, 20, 14)
-  ellipsoid(`eye${tag}`, 'pupil', [side * 0.275, 3.115, 0.668], [0.052, 0.079, 0.014], C.pupil, 18, 12)
-  ellipsoid(`eye${tag}`, 'eye-highlight', [side * 0.245, 3.165, 0.681], [0.024, 0.032, 0.008], C.eyeWhite, 12, 8)
-  ellipsoid(`ear${tag}`, 'outer-ear', [side * 0.60, 3.17, 0.51], [0.105, 0.158, 0.072], C.ear, 18, 12)
-  ellipsoid(`ear${tag}`, 'inner-ear', [side * 0.615, 3.17, 0.558], [0.057, 0.103, 0.025], C.blush, 16, 10)
+// 已定稿的 v1 原头脸、头发和帽口：保留原 positions/UV，不重画五官。
+// 旧程序化眼/鼻/嘴/耳/头发与头底球不再叠加；对应 socket 空节点全部保留。
+const uvBuckets = new Set(['face', 'hair', 'hood'])
+for (const bucket of uvBuckets) {
+  if (!partBuckets.has(bucket)) partBuckets.set(bucket, [])
+  if (v1Head.geometries[bucket].index.count) partBuckets.get(bucket).push(v1Head.geometries[bucket])
 }
-ellipsoid('face', 'nose', [0, 2.96, 0.655], [0.067, 0.075, 0.055], C.skin, 16, 12)
-for (const side of [-1, 1]) ellipsoid('face', 'cheek-blush', [side * 0.42, 2.91, 0.585], [0.13, 0.073, 0.018], C.blush, 16, 10)
-tube('mouth', [ [[-0.055, 2.69, 0.535], [0, 2.675, 0.548], [0.055, 2.69, 0.535]] ][0], 0.009, C.mouth, 16, 6)
-
-// 头发：后发、顶发和独立刘海。
-ellipsoid('hair', 'hair-back', [0, 3.30, -0.10], [0.64, 0.53, 0.49], C.hair, 24, 16)
-ellipsoid('hair', 'hair-top', [0, 3.51, 0.04], [0.645, 0.35, 0.57], C.hair, 24, 14)
-for (const [x, y, z, rz, sx, sy] of [[-0.40,3.43,.48,-0.42,.18,.30],[-0.15,3.48,.57,-0.18,.20,.32],[0.13,3.47,.575,0.18,.19,.30],[0.39,3.41,.48,0.43,.17,.28]]) {
-  ellipsoid('hair', 'hair-bang', [x, y, z], [sx, sy, 0.095], C.hairLight, 18, 12, [0.08, 0, rz])
-}
-
-// 帽兜：后侧开口壳 + 厚包边 + 帽绳；隐藏整个 hood 时三者一起消失。
-const hoodShell = new THREE.SphereGeometry(1, 32, 20, Math.PI / 2 + 0.77, Math.PI * 2 - 1.54, 0.10, Math.PI - 0.10)
-queue('hood', transformed(hoodShell, [0, 3.34, -0.08], [0.89, 0.75, 0.79]), C.green)
-const rimPoints = []
-for (let i = 0; i < 48; i++) {
-  const a = i / 48 * Math.PI * 2
-  rimPoints.push([Math.cos(a) * 0.715, 3.25 + Math.sin(a) * 0.82, 0.43 + Math.max(0, Math.sin(a)) * 0.15])
-}
-tube('hood', rimPoints, 0.067, C.greenLight, 48, 8, true)
-for (const side of [-1, 1]) {
-  tube('hood', [[side * 0.50,2.91,.58],[side * 0.53,2.66,.61],[side * 0.46,2.40,.53]], 0.022, C.cord, 18, 6)
-  box('hood', 'cord-toggle', [side * 0.49, 2.60, 0.61], [0.09, 0.09, 0.055], C.gold)
-}
+// 颈部分段皮肤：下摆藏入胸口，上段进入头部；权重在下方单独写入。
+loft('neck', [
+  [2.38, 0.285, 0.235, 0.035],
+  [2.55, 0.260, 0.210, 0.040],
+  [2.76, 0.225, 0.185, 0.045],
+  [2.94, 0.235, 0.195, 0.050],
+  [3.10, 0.265, 0.215, 0.055]
+], 32, v1Head.skinColor)
 
 // 嫩芽是独立节点，和帽子的出芽孔/显隐规则解耦。
 tube('sprout', [[0,3.82,-.06],[0,3.98,-.03],[.012,4.055,0],[.032,4.095,.012]], .014, C.stem, 18, 6)
@@ -267,20 +258,42 @@ for (const [bucket, geometries] of partBuckets) {
   const tri = (merged.index?.count || merged.attributes.position.count) / 3
   totalTriangles += tri
   totalVertices += merged.attributes.position.count
-  if (boneNames.has(bucket)) {
+  const isUV = uvBuckets.has(bucket)
+  const meshMaterial = isUV ? headMaterial : bucket === 'neck' ? neckMaterial : material
+  const skinned = boneNames.has(bucket) || isUV
+  if (skinned) {
     const indices = new Uint16Array(merged.attributes.position.count * 4)
     const weights = new Float32Array(merged.attributes.position.count * 4)
-    const index = boneIndex.get(bucket)
+    const index = boneIndex.get(bucket) ?? boneIndex.get('head')
+    const headIndex = boneIndex.get('head')
+    const neckIndex = boneIndex.get('neck')
+    const chestIndex = boneIndex.get('chest')
     for (let i = 0; i < merged.attributes.position.count; i++) {
-      indices[i * 4] = index
-      weights[i * 4] = 1
+      if (bucket === 'neck') {
+        // 2.38–2.55 随 chest/neck，2.55–2.82 由 neck 过渡到 head。
+        // 不把整根脖子绑到 head，避免转头拉扯衣领和肩膀。
+        const y = merged.attributes.position.getY(i)
+        if (y < 2.55) {
+          indices[i * 4] = chestIndex; indices[i * 4 + 1] = neckIndex
+          weights[i * 4] = 0.35; weights[i * 4 + 1] = 0.65
+        } else if (y < 2.82) {
+          const t = THREE.MathUtils.smoothstep(y, 2.55, 2.82)
+          indices[i * 4] = neckIndex; indices[i * 4 + 1] = headIndex
+          weights[i * 4] = 1 - t; weights[i * 4 + 1] = t
+        } else {
+          indices[i * 4] = headIndex; weights[i * 4] = 1
+        }
+      } else {
+        indices[i * 4] = index
+        weights[i * 4] = 1
+      }
     }
     merged.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(indices, 4))
     merged.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weights, 4))
-    const mesh = new THREE.SkinnedMesh(merged, material)
+    const mesh = new THREE.SkinnedMesh(merged, meshMaterial)
     mesh.name = `skinned-${bucket}`
-    mesh.castShadow = true
-    mesh.receiveShadow = true
+    mesh.castShadow = !isUV
+    mesh.receiveShadow = !isUV
     mesh.bind(skeleton, new THREE.Matrix4())
     mesh.userData.part = bucket
     rig.add(mesh)
@@ -288,7 +301,7 @@ for (const [bucket, geometries] of partBuckets) {
     const parent = nodes.get(bucket) || nodes.get('face')
     parent.updateWorldMatrix(true, false)
     merged.applyMatrix4(parent.matrixWorld.clone().invert())
-    const mesh = new THREE.Mesh(merged, material)
+    const mesh = new THREE.Mesh(merged, meshMaterial)
     mesh.name = bucket
     mesh.castShadow = true
     mesh.receiveShadow = true
@@ -346,12 +359,63 @@ function shareIdenticalSkins(input) {
   return output
 }
 
+/** 将 v1 原始 diffuse JPEG 字节直接嵌入，避免二次编码改变已定稿五官。 */
+function embedFrozenDiffuse(input, jpegBytes) {
+  const chunks = []
+  let offset = 12
+  while (offset < input.length) {
+    const length = input.readUInt32LE(offset)
+    const type = input.toString('ascii', offset + 4, offset + 8)
+    chunks.push({ type, data: input.subarray(offset + 8, offset + 8 + length) })
+    offset += 8 + length
+  }
+  const jsonChunk = chunks.find(chunk => chunk.type === 'JSON')
+  const binChunk = chunks.find(chunk => chunk.type === 'BIN\0')
+  const json = JSON.parse(jsonChunk.data.toString('utf8'))
+  const imageOffset = binChunk.data.length
+  const padding = (4 - jpegBytes.length % 4) % 4
+  binChunk.data = Buffer.concat([binChunk.data, jpegBytes, Buffer.alloc(padding)])
+  const bufferViewIndex = json.bufferViews.length
+  json.bufferViews.push({ buffer: 0, byteOffset: imageOffset, byteLength: jpegBytes.length })
+  const imageIndex = (json.images ||= []).length
+  json.images.push({ name: 'XingyaV1DiffuseFrozenFace', mimeType: 'image/jpeg', bufferView: bufferViewIndex })
+  const samplerIndex = (json.samplers ||= []).length
+  json.samplers.push({ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 })
+  const textureIndex = (json.textures ||= []).length
+  json.textures.push({ name: 'XingyaV1DiffuseFrozenFace', source: imageIndex, sampler: samplerIndex })
+  const faceMaterial = json.materials.find(m => m.name === 'XingyaV1FaceUV')
+  if (!faceMaterial) throw new Error('缺少 XingyaV1FaceUV 材质')
+  faceMaterial.pbrMetallicRoughness ||= {}
+  faceMaterial.pbrMetallicRoughness.baseColorTexture = { index: textureIndex }
+  faceMaterial.pbrMetallicRoughness.metallicFactor = 0
+  faceMaterial.pbrMetallicRoughness.roughnessFactor = 0.86
+  json.buffers[0].byteLength = binChunk.data.length
+  let jsonData = Buffer.from(JSON.stringify(json), 'utf8')
+  const jsonPadding = (4 - jsonData.length % 4) % 4
+  if (jsonPadding) jsonData = Buffer.concat([jsonData, Buffer.alloc(jsonPadding, 0x20)])
+  jsonChunk.data = jsonData
+  const bodyLength = chunks.reduce((sum, chunk) => sum + 8 + chunk.data.length, 0)
+  const output = Buffer.alloc(12 + bodyLength)
+  output.writeUInt32LE(0x46546c67, 0)
+  output.writeUInt32LE(2, 4)
+  output.writeUInt32LE(output.length, 8)
+  offset = 12
+  for (const chunk of chunks) {
+    output.writeUInt32LE(chunk.data.length, offset)
+    output.write(chunk.type, offset + 4, 'ascii')
+    chunk.data.copy(output, offset + 8)
+    offset += 8 + chunk.data.length
+  }
+  return output
+}
+
 rig.updateMatrixWorld(true)
 const exporter = new GLTFExporter()
 const arrayBuffer = await exporter.parseAsync(rig, {
   binary: true, onlyVisible: false, trs: true, maxTextureSize: 1024
 })
-const glb = shareIdenticalSkins(Buffer.from(arrayBuffer))
+let glb = shareIdenticalSkins(Buffer.from(arrayBuffer))
+glb = embedFrozenDiffuse(glb, v1Head.diffuseBytes)
 fs.writeFileSync(OUT, glb)
 const manifest = {
   output: 'src/static/xingya-base-v2.glb', bytes: fs.statSync(OUT).size,

@@ -143,8 +143,12 @@ export async function loadBaseV2(url = '/static/xingya-base-v2.glb') {
     }
     if (object.isBone) bones.set(object.name, object)
     if (object.isSkinnedMesh) {
-      object.castShadow = true
-      object.receiveShadow = true
+      // v1 手绘脸的碎片 UV 不宜接收实时自阴影，否则会出现条纹状明暗；
+      // 身体、衣物和其他部件仍保持原有阴影。
+      const materials = Array.isArray(object.material) ? object.material : [object.material]
+      const frozenFace = materials.some(material => material?.name === 'XingyaV1FaceUV')
+      object.castShadow = !frozenFace
+      object.receiveShadow = !frozenFace
       object.frustumCulled = false
     }
   })
