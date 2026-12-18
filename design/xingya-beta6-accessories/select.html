@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星芽 beta.6 · 选款投票</title>
+  <style>
+    :root{--paper:#f5f1e7;--card:#fffdf7;--ink:#203d3b;--muted:#6b7d76;--teal:#2f8f83;--gold:#d9a73d;--line:#ded9ca}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+    header{padding:36px 42px 24px;border-bottom:1px solid var(--line)}p.kicker{margin:0 0 8px;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.16em}h1{margin:0;font-size:30px}header p:last-child{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+    main{padding:26px 42px 40px;max-width:1560px;margin:auto}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}.toolbar strong{font-size:14px}.toolbar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}.toolbar button.primary{background:var(--ink);color:#fff8df;border-color:var(--ink)}#summary{color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}.card h2{font-size:17px;margin:0}.meta{font-size:11px;color:var(--teal);font-weight:700}.id{font:10px ui-monospace,monospace;color:var(--muted);margin-top:3px}.images{display:grid;grid-template-columns:1fr 1fr;gap:8px}.images img{width:100%;aspect-ratio:1;object-fit:contain;background:#f0ede2;border-radius:12px}.avatar-row{display:flex;align-items:flex-end;gap:14px;background:#e9efe6;border-radius:12px;padding:10px 12px}.avatar-row img{border-radius:50%;display:block}.avatar-row span{font-size:10px;color:var(--muted)}.desc{font-size:12px;line-height:1.65;color:var(--muted);margin:0}.decision{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}.decision button{border:1px solid var(--line);background:transparent;border-radius:9px;padding:9px 4px;font:inherit;font-size:11px;color:var(--muted);cursor:pointer}.decision button[data-value="keep"].active{background:#dcece2;border-color:var(--teal);color:#1f665b;font-weight:800}.decision button[data-value="revise"].active{background:#fbefd2;border-color:var(--gold);color:#805c16;font-weight:800}.decision button[data-value="drop"].active{background:#f6e1dc;border-color:#cb7664;color:#8c4335;font-weight:800}.note{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:11px;color:var(--ink);background:#fffef9}.links{display:flex;gap:12px;font-size:11px}.links a{color:var(--teal);text-decoration:none}.foot{margin-top:24px;color:var(--muted);font-size:11px;line-height:1.8;max-width:1000px}#export{width:100%;min-height:150px;margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);font:11px/1.6 ui-monospace,monospace;display:none}
+    @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){header,main{padding-left:18px;padding-right:18px}.grid{grid-template-columns:1fr}h1{font-size:24px}}
+  </style>
+</head>
+<body>
+<header><p class="kicker">XINGYA / BETA.6 SELECTION</p><h1>六件新配饰，先选再扩</h1><p>重点看 48px 头像，而不是只看大图。徽章和手持在头部圆裁中天然不明显，请同时看胸像/全身。选择只保存在当前浏览器，可导出文本交给设计与开发。</p></header>
+<main>
+  <div class="toolbar"><strong>我的选择</strong><span id="summary">0 / 6 已标记</span><button id="copy" class="primary">复制选择结果</button><button id="download">下载 JSON</button><button id="reset">清空</button></div>
+  <section class="grid" id="grid"></section>
+  <textarea id="export" readonly aria-label="选择结果"></textarea>
+  <p class="foot">价格与获取方式均为建议，未写入正式商品或支付。GLB 为 v1 固定站姿小样；手持无手指动画，面贴/眼镜需互斥，徽章需逐件上衣复核。答题页小头像目前读取预渲染 PNG，正式接入还需生成对应头像缓存。</p>
+</main>
+<script type="module">
+import { ACCESSORY_DRAFTS } from './accessories.js'
+const reviews = {
+  'b6-hat-antenna': '48px：红球/金星可见，天线偏弱；与嫩芽局部重叠。',
+  'b6-hat-perfect-orbit': '48px：大星最清楚；细弧需加粗，确认嫩芽层次。',
+  'b6-glass-bolt': '48px：圆框和闪电清楚；镜腿/透明镜片待复核。',
+  'b6-mask-lucky-star': '48px：星点清楚且不遮瞳孔；需与眼镜互斥。',
+  'b6-badge-perfect-star': '头部圆裁不可见；胸像清楚，需逐件上衣调 z。',
+  'b6-tool-pencil': '头部圆裁不可见；全身可见，握持仍偏夹手/口袋。'
+}
+const saved = JSON.parse(localStorage.getItem('xingya-b6-selection') || '{}')
+const state = { ...saved }
+const grid = document.querySelector('#grid')
+function persist() { localStorage.setItem('xingya-b6-selection', JSON.stringify(state)); updateSummary() }
+function updateSummary() {
+  const values = Object.values(state)
+  document.querySelector('#summary').textContent = `${values.filter(v => v.decision).length} / 6 已标记 · 保留 ${values.filter(v => v.decision === 'keep').length} · 改款 ${values.filter(v => v.decision === 'revise').length} · 淘汰 ${values.filter(v => v.decision === 'drop').length}`
+}
+for (const item of ACCESSORY_DRAFTS) {
+  state[item.id] = state[item.id] || { decision: '', note: '' }
+  const card = document.createElement('article'); card.className = 'card'
+  card.innerHTML = `<div><div class="meta">${item.slot} · ${item.price ? `${item.price} 金币建议` : '成就建议'}</div><h2>${item.name}</h2><div class="id">${item.id}</div></div>
+    <div class="images"><img src="previews/${item.id}-front.png" alt="${item.name}正面"><img src="previews/${item.id}-quarter.png" alt="${item.name}45°"></div>
+    <div class="avatar-row"><img src="avatar48/${item.id}-36.png" width="36" height="36"><img src="avatar48/${item.id}-48.png" width="48" height="48"><img src="avatar48/${item.id}-64.png" width="64" height="64"><span>36 / 48 / 64px 实测</span></div>
+    <p class="desc">${reviews[item.id]}<br>${item.acquisition}</p>
+    <div class="decision">${[['keep','保留'],['revise','改款'],['drop','淘汰']].map(([value,label])=>`<button data-value="${value}" class="${state[item.id].decision===value?'active':''}">${label}</button>`).join('')}</div>
+    <input class="note" placeholder="改哪里？例如：星星再大一点 / 换成书本" value="${state[item.id].note.replaceAll('"','&quot;')}">
+    <div class="links"><a href="models/${item.id}.glb" download>下载 GLB</a><a href="thumbnails/${item.id}.webp" target="_blank">商品 WebP</a><a href="README.md" target="_blank">适配说明</a></div>`
+  card.querySelectorAll('.decision button').forEach(button => button.addEventListener('click', () => {
+    state[item.id].decision = state[item.id].decision === button.dataset.value ? '' : button.dataset.value
+    card.querySelectorAll('.decision button').forEach(b => b.classList.toggle('active', b === button && state[item.id].decision))
+    persist()
+  }))
+  card.querySelector('.note').addEventListener('input', event => { state[item.id].note = event.target.value; persist() })
+  grid.append(card)
+}
+function resultText() { return JSON.stringify({ batch: 'xingya-beta6-accessories', selectedAt: new Date().toISOString(), items: ACCESSORY_DRAFTS.map(item => ({ id: item.id, name: item.name, ...state[item.id] })) }, null, 2) }
+function showExport() { const box = document.querySelector('#export'); box.hidden = false; box.style.display = 'block'; box.value = resultText(); box.select() }
+document.querySelector('#copy').addEventListener('click', async () => { showExport(); try { await navigator.clipboard.writeText(resultText()); document.querySelector('#copy').textContent = '已复制' } catch {} })
+document.querySelector('#download').addEventListener('click', () => { const blob = new Blob([resultText()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'xingya-b6-selection.json'; a.click(); URL.revokeObjectURL(a.href) })
+document.querySelector('#reset').addEventListener('click', () => { if (!confirm('清空当前浏览器中的六件选择？')) return; for (const id of Object.keys(state)) state[id] = { decision: '', note: '' }; localStorage.removeItem('xingya-b6-selection'); location.reload() })
+updateSummary()
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星芽 beta.6 · 六件新配饰选款</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244d55'/%3E%3Cpath d='M16 25V13M16 17C9 17 7 11 7 8c6 0 9 3 9 9Zm0-3c0-6 4-9 10-9 0 6-4 9-10 9Z' stroke='%23ffd052' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <style>
+    :root{--ink:#203d3b;--muted:#6b7d76;--paper:#f5f1e7;--card:#fffdf7;--teal:#2f8f83;--gold:#f0bd4f;--coral:#ef765f;--line:#ded9ca}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+    .mast{padding:34px 42px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
+    .eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--teal);margin:0 0 8px}h1{font-size:30px;line-height:1.15;margin:0;letter-spacing:-.03em}.sub{margin:10px 0 0;color:var(--muted);font-size:13px}.coord{text-align:right;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:250px minmax(440px,1fr) 310px;min-height:calc(100vh - 132px)}
+    aside{padding:24px 20px;border-right:1px solid var(--line)}.right{border-right:0;border-left:1px solid var(--line)}
+    .label{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--muted);margin:0 0 14px}.list{display:grid;gap:8px}.item{appearance:none;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:14px;padding:12px 13px;cursor:pointer;font:inherit;display:grid;gap:4px}.item:hover{background:#ece8dc}.item.active{background:var(--card);border-color:var(--teal);box-shadow:0 5px 18px #244d5510}.item small{font-size:10px;color:var(--muted);letter-spacing:.04em}.item b{font-size:13px}.item .slot{font-size:10px;color:var(--teal);font-weight:700}
+    .stage-wrap{padding:22px 26px 18px;display:flex;flex-direction:column;min-width:0}#stage{height:min(66vh,690px);min-height:470px;border-radius:24px;background:radial-gradient(circle at 50% 38%,#fffdf7 0,#f0ecdf 70%,#e7e2d4 100%);position:relative;overflow:hidden;border:1px solid #e4dfd2}#stage canvas{display:block;width:100%;height:100%}#stage-static{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:34px 42px 46px;background:radial-gradient(circle at 50% 38%,#fffdf7 0,#f0ecdf 70%,#e7e2d4 100%)}#stage-static[hidden]{display:none}.status{z-index:2;position:absolute;left:18px;top:15px;font:10px ui-monospace,monospace;color:var(--muted);background:#fffdf7cc;padding:6px 9px;border-radius:8px;pointer-events:none}.badge-draft{z-index:2;position:absolute;right:16px;top:15px;background:var(--ink);color:#fff8df;border-radius:99px;padding:6px 10px;font-size:10px;letter-spacing:.08em}
+    .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.seg{display:flex;background:#e8e3d7;border-radius:11px;padding:3px;gap:2px}.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:8px 13px;border-radius:8px;cursor:pointer}.seg button.active{background:var(--card);color:var(--ink);box-shadow:0 2px 7px #244d5512}.seg button:disabled{cursor:not-allowed;opacity:.42}.note{font-size:11px;line-height:1.7;color:var(--muted);margin:13px 2px 0}
+    .preview-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.preview-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px;text-align:center}.preview-card img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#f2efe5;border-radius:9px}.preview-card span{display:block;font-size:10px;color:var(--muted);margin-top:6px}.avatar-line{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.avatar-cell{display:grid;justify-items:center;gap:6px}.avatar-cell img{display:block;border-radius:50%;background:#e7efe5}.avatar-cell span{font-size:10px;color:var(--muted)}
+    h2{font-size:20px;margin:0 0 5px;letter-spacing:-.02em}.id{font:10px ui-monospace,monospace;color:var(--muted);word-break:break-all}.hook{font-size:12px;line-height:1.7;color:var(--ink);background:#e9f1e9;border-radius:12px;padding:11px 12px;margin:15px 0}.price{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px}.price strong{font-size:27px;color:var(--teal)}.price span{font-size:11px;color:var(--muted)}dl{margin:16px 0 0}dt{font-size:10px;color:var(--muted);margin-top:12px}dd{margin:4px 0 0;font:11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-word;color:var(--ink)}.warn{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;line-height:1.75;color:#8a6546}.download{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff8df;border-radius:11px;padding:11px;margin-top:16px;font-size:12px;font-weight:700}.foot{padding:0 42px 28px;color:var(--muted);font-size:11px;line-height:1.8}
+    @media(max-width:1180px){.layout{grid-template-columns:210px 1fr}.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.right .label{grid-column:1/-1}#stage{min-height:480px}}
+    @media(max-width:760px){.mast{padding:24px 20px;align-items:flex-start}.coord{display:none}h1{font-size:24px}.layout{display:block}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 20px}.list{grid-template-columns:repeat(2,1fr)}.stage-wrap{padding:16px 20px}#stage{min-height:420px}.right{display:block;padding:20px}.foot{padding:0 20px 24px}}
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div><p class="eyebrow">XINGYA / BETA.6 MICRO ACCESSORIES</p><h1>六件小头像配饰选款</h1><p class="sub">v1 挂点 · 大色块剪影 · 48px 实测 · 不引入 v2</p></div>
+    <div class="coord">脚底 y=0 · 瞳孔 y≈3.10<br>脸朝 +Z · 根空间试穿</div>
+  </header>
+  <main class="layout">
+    <aside><p class="label">01 / 选择小样</p><div id="list" class="list"></div><p class="note">仅设计评审。未写入正式商品、价格、成就或支付配置。</p></aside>
+    <section class="stage-wrap">
+      <div id="stage"><img id="stage-static" hidden alt="当前配饰的静态评审渲染"><span class="status" id="status">正在加载 v1…</span><span class="badge-draft">DRAFT 01–06</span></div>
+      <div class="controls">
+        <div class="seg" id="views"><button data-view="head">头像</button><button data-view="bust">胸像</button><button data-view="full">全身</button></div>
+        <div class="seg" id="angles"><button data-angle="front">正面</button><button data-angle="quarter">45°</button></div>
+        <div class="seg" id="base"><button data-base="clean">基础衣</button><button data-base="subject">学科衣</button></div>
+      </div>
+      <p class="note">头像机位按答题页圆形头肩图裁切；徽章和手持需切到胸像/全身判断。静态站姿适配，不代表动态抓握或真机通过。</p>
+      <div class="preview-row">
+        <div class="preview-card"><img id="img-front" alt="正面"><span>正面</span></div>
+        <div class="preview-card"><img id="img-quarter" alt="45°"><span>45°</span></div>
+        <div class="preview-card"><img id="img-thumb" alt="商品缩略图"><span>176px 商品图</span></div>
+      </div>
+      <div class="avatar-line">
+        <div class="avatar-cell"><img id="avatar-36" width="36" height="36"><span>36px</span></div>
+        <div class="avatar-cell"><img id="avatar-48" width="48" height="48"><span>48px</span></div>
+        <div class="avatar-cell"><img id="avatar-64" width="64" height="64"><span>64px</span></div>
+      </div>
+    </section>
+    <aside class="right">
+      <p class="label">02 / 适配与建议</p><h2 id="name">—</h2><div class="id" id="id">—</div><div class="hook" id="hook"></div>
+      <div class="price"><strong id="price">—</strong><span id="acquisition"></span></div>
+      <dl><dt>槽位 / 挂点</dt><dd id="anchor"></dd><dt>v1 根空间 position</dt><dd id="position"></dd><dt>rotation / scale</dt><dd id="rotation"></dd><dt>建议取景</dt><dd id="camera"></dd><dt>几何预算</dt><dd id="triangles"></dd></dl>
+      <a class="download" id="download-glb" href="#">下载独立 GLB</a>
+      <p class="warn" id="warning"></p>
+    </aside>
+  </main>
+  <footer class="foot">当前答题页/首页小头像主要读取预渲染 XingyaThumb PNG；3D 试穿不会自动改变这些小图。正式接入时需按选中的商品组合批量生成头像缓存，或在 H5 改用实时头像。此限制是“穿了看不出区别”的独立原因。</footer>
+  <script type="module" src="/design/xingya-beta6-accessories/preview.js"></script>
+</body>
+</html>

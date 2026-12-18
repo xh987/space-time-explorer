@@ -1,0 +1,218 @@
+import * as THREE from 'three'
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
+import { XingyaScene } from '/src/v3/scene.js'
+import { ACCESSORY_DRAFTS, DRAFT_MAP, buildDraftAccessory, disposeObject } from './accessories.js'
+
+const stage = document.querySelector('#stage')
+const status = document.querySelector('#status')
+const params = new URLSearchParams(location.search)
+const ASSET_BASE = '/design/xingya-beta6-accessories'
+const state = {
+  id: DRAFT_MAP.has(params.get('id')) ? params.get('id') : ACCESSORY_DRAFTS[0].id,
+  view: 'head', angle: 'front', base: 'clean', ready: false, fallback: false
+}
+let scene
+let current = null
+let currentTriangles = 0
+const wait = (frames = 3) => new Promise((resolve) => {
+  let left = frames
+  const tick = () => { left -= 1; if (left <= 0) resolve(); else requestAnimationFrame(tick) }
+  requestAnimationFrame(tick)
+})
+
+function cleanLook() {
+  const look = { mood: 'happy' }
+  for (const slot of ['headwear', 'glasses', 'mask', 'ear', 'beard', 'top', 'back', 'bottom', 'shoes', 'gloves', 'tool', 'badge', 'bg']) look[slot] = null
+  if (state.base === 'subject') look.top = 'history-robe'
+  return look
+}
+
+function vector(value) {
+  return `[${value.map((n) => Number(n.toFixed(3))).join(', ')}]`
+}
+
+function updateInfo() {
+  const item = DRAFT_MAP.get(state.id)
+  document.querySelector('#name').textContent = item.name
+  document.querySelector('#id').textContent = item.id
+  document.querySelector('#hook').textContent = item.hook
+  document.querySelector('#price').textContent = item.price ? `${item.price} 金币` : '成就解锁'
+  document.querySelector('#acquisition').textContent = item.acquisition
+  document.querySelector('#anchor').textContent = `${item.slot} / ${item.anchor}（v1 root-space）`
+  document.querySelector('#position').textContent = vector(item.rootPosition)
+  document.querySelector('#rotation').textContent = `${vector(item.rootRotation)} / ${vector(item.rootScale)}`
+  document.querySelector('#camera').textContent = item.camera === 'head' ? 'head（答题头像可见）' : 'bust / full（头部圆裁中不可见或仅少量可见）'
+  document.querySelector('#triangles').textContent = currentTriangles
+    ? `${currentTriangles.toLocaleString()} triangles · 程序化 MeshStandardMaterial`
+    : 'GLB 已导出并通过重载校验 · 当前为静态评审图'
+  const staticSuffix = state.angle === 'quarter' ? 'quarter' : 'front'
+  const staticImage = document.querySelector('#stage-static')
+  staticImage.src = `${ASSET_BASE}/previews/${item.id}-${staticSuffix}.png`
+  staticImage.alt = `${item.name}${state.angle === 'quarter' ? '45°' : '正面'}静态评审图`
+  document.querySelector('#img-front').src = `${ASSET_BASE}/previews/${item.id}-front.png`
+  document.querySelector('#img-quarter').src = `${ASSET_BASE}/previews/${item.id}-quarter.png`
+  document.querySelector('#img-thumb').src = `${ASSET_BASE}/thumbnails/${item.id}.webp`
+  for (const size of [36, 48, 64]) document.querySelector(`#avatar-${size}`).src = `${ASSET_BASE}/avatar48/${item.id}-${size}.png`
+  const download = document.querySelector('#download-glb')
+  download.href = `${ASSET_BASE}/models/${item.id}.glb`
+  download.download = `${item.id}.glb`
+  document.querySelector('#warning').textContent = item.slot === 'mask'
+    ? '与眼镜共用面部显眼区域，建议正式规则中 glasses/mask 二选一；面贴需随头部动画逐帧贴合，当前仅验证 v1 固定站姿。'
+    : item.slot === 'tool'
+      ? '当前 v1 没有手指骨骼，只能固定在右手近似握点；不会随行走/答题动作变化，也不能声称已验证握持。'
+      : item.slot === 'badge'
+        ? '胸前曲面受上衣厚度影响，正式接入需按基础衣和学科上衣分别复核；头部圆裁基本看不到。'
+        : item.slot === 'headwear'
+          ? '保留原帽兜和嫩芽；若后续与帽子/耳机同槽，直接替换。当前仅验证 v1 固定站姿，不随头部独立转动。'
+          : '透明镜片和粗框在 48px 下以框形/闪电为主；与全脸面具需互斥，镜腿仍需侧视复核。'
+  document.querySelectorAll('.item').forEach((button) => button.classList.toggle('active', button.dataset.id === state.id))
+  document.querySelectorAll('#views button').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view))
+  document.querySelectorAll('#angles button').forEach((button) => button.classList.toggle('active', button.dataset.angle === state.angle))
+  document.querySelectorAll('#base button').forEach((button) => button.classList.toggle('active', button.dataset.base === state.base))
+}
+
+function renderList() {
+  const list = document.querySelector('#list')
+  for (const item of ACCESSORY_DRAFTS) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'item'
+    button.dataset.id = item.id
+    button.innerHTML = `<span class="slot">${item.slot} · ${item.price ? `${item.price} 金币` : '成就'}</span><b>${item.name}</b><small>${item.hook}</small>`
+    button.addEventListener('click', () => select(item.id))
+    list.append(button)
+  }
+}
+
+function frameCamera(view = state.view, angle = state.angle, portrait = false) {
+  const targetY = view === 'full' ? 2.20 : view === 'bust' ? 2.55 : 3.34
+  const height = view === 'full' ? 4.85 : view === 'bust' ? 2.42 : 2.52
+  const quarter = angle === 'quarter'
+  scene.controls.target.set(0, targetY, 0)
+  scene.camera.position.set(quarter ? 4.35 : 0, targetY + 0.06, quarter ? 9.1 : 10)
+  const aspect = portrait ? 1 : stage.clientWidth / stage.clientHeight
+  scene.camera.left = -height * aspect / 2
+  scene.camera.right = height * aspect / 2
+  scene.camera.top = height / 2
+  scene.camera.bottom = -height / 2
+  scene.camera.zoom = 1
+  scene.camera.updateProjectionMatrix()
+  scene.controls.update()
+}
+
+function renderNow() {
+  scene.controls.update()
+  scene.renderer.render(scene.scene, scene.camera)
+}
+
+function canvasData() {
+  renderNow()
+  return scene.renderer.domElement.toDataURL('image/png')
+}
+
+async function select(id) {
+  state.id = id
+  const spec = DRAFT_MAP.get(id)
+  state.view = spec.camera
+  if (!scene) {
+    currentTriangles = 0
+    updateInfo()
+    return
+  }
+  if (current) {
+    scene.avatar.remove(current)
+    disposeObject(current)
+  }
+  current = buildDraftAccessory(id)
+  currentTriangles = 0
+  current.traverse((object) => {
+    if (object.isMesh) currentTriangles += (object.geometry.index?.count || object.geometry.attributes.position.count) / 3
+  })
+  scene.avatar.add(current)
+  scene.setLook(cleanLook())
+  scene.setWardrobeView(state.view)
+  await wait(3)
+  frameCamera()
+  updateInfo()
+}
+
+async function exportGlb(id) {
+  const root = buildDraftAccessory(id)
+  const exporter = new GLTFExporter()
+  try {
+    return await new Promise((resolve, reject) => exporter.parse(root, resolve, reject, { binary: true, onlyVisible: true }))
+  } finally {
+    disposeObject(root)
+  }
+}
+
+const api = {
+  drafts: ACCESSORY_DRAFTS,
+  get ready() { return state.ready },
+  get state() { return { ...state } },
+  scene: () => scene,
+  select,
+  async setView(view) { if (!scene) return; state.view = view; frameCamera(); updateInfo(); await wait(2) },
+  async setAngle(angle) { state.angle = angle; if (scene) frameCamera(); updateInfo(); await wait(scene ? 2 : 0) },
+  async setBase(base) { if (!scene) return; state.base = base; scene.setLook(cleanLook()); await wait(2); frameCamera() },
+  frame: frameCamera,
+  canvas: canvasData,
+  async glb(id = state.id) { return exportGlb(id) },
+  bounds() {
+    if (!current) return null
+    current.updateMatrixWorld(true)
+    const box = new THREE.Box3().setFromObject(current)
+    return { min: box.min.toArray(), max: box.max.toArray(), size: box.getSize(new THREE.Vector3()).toArray() }
+  }
+}
+function enableFallback(message) {
+  state.fallback = true
+  state.ready = true
+  status.textContent = message
+  document.documentElement.dataset.ready = 'fallback'
+  document.querySelector('#stage-static').hidden = false
+  document.querySelectorAll('#views button, #base button').forEach((button) => { button.disabled = true })
+  updateInfo()
+}
+window.__B6__ = api
+
+document.querySelectorAll('#views button').forEach((button) => button.addEventListener('click', () => api.setView(button.dataset.view)))
+document.querySelectorAll('#angles button').forEach((button) => button.addEventListener('click', () => api.setAngle(button.dataset.angle)))
+document.querySelectorAll('#base button').forEach((button) => button.addEventListener('click', () => api.setBase(button.dataset.base)))
+
+renderList()
+updateInfo()
+try {
+  scene = new XingyaScene(stage, { mood: 'happy', outfit: 'base', view: 'head', angle: 'front' }, { wardrobe: true, hideCompanionAccessories: true })
+  scene.animate = () => {
+    if (scene.disposed) return
+    scene.frame = requestAnimationFrame(scene.animate)
+    scene.controls.update()
+    if (scene.avatar) scene.avatar.position.y = 0
+    scene.renderer.render(scene.scene, scene.camera)
+  }
+  const started = performance.now()
+  const poll = async () => {
+    if (stage.dataset.ready === 'true' && scene.avatar) {
+      await select(state.id)
+      state.ready = true
+      document.documentElement.dataset.ready = 'true'
+      status.textContent = 'V1 READY / DRAFT ONLY'
+      updateInfo()
+      return
+    }
+    if (stage.dataset.ready === 'error') {
+      enableFallback('V1 模型加载失败 / 静态评审模式')
+      return
+    }
+    if (performance.now() - started > 45000) {
+      enableFallback('V1 加载超时 / 静态评审模式')
+      return
+    }
+    requestAnimationFrame(poll)
+  }
+  requestAnimationFrame(poll)
+} catch (error) {
+  console.warn('WebGL unavailable; using captured review images.', error.message)
+  enableFallback('WEBGL 不可用 / 静态评审模式')
+}
