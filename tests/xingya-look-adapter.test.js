@@ -32,8 +32,10 @@ test('未建模的同槽商品显式标记为主题回退，而不是冒充精�
   assert.equal(result.look.glasses, 'geography-glasses')
   assert.equal(result.look.top, 'geography-jacket')
   assert.equal(result.look.back, 'geography-backpack')
-  // 未传 tool/badge 时，主舞台用当前学科套装做空装扮橱窗预览（不代表拥有）
-  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'theme-fallback', 'theme-fallback', 'theme-fallback', 'empty-theme-preset', 'empty-theme-preset'])
+  // 未传 tool/badge 时留空：空装扮不再整包套用学科套装（beta.7）
+  assert.equal(result.look.tool, undefined)
+  assert.equal(result.look.badge, undefined)
+  assert.deepEqual(result.resolutions.map((row) => row.status), ['theme-fallback', 'theme-fallback', 'theme-fallback', 'theme-fallback'])
   assert.equal(result.resolutions[0].formalId, 'hat-beret')
 })
 
@@ -45,8 +47,11 @@ test('未知 ID、面具互斥和空装扮均安全', () => {
   const masked = layersToLook({ mask: 'mask-eye', glasses: 'glass-star' }, mood)
   assert.equal(masked.glasses, undefined)
   const empty = layersToLook({}, mood, 'biology')
-  assert.equal(empty.headwear, 'biology-leafhat')
-  assert.equal(empty.tool, 'biology-lens')
+  // beta.7：空装扮只保留心情，帽/镜/衣/背/手持/徽章全部留空
+  assert.equal(empty.headwear, undefined)
+  assert.equal(empty.tool, undefined)
+  assert.equal(empty.badge, undefined)
+  assert.equal(empty.mood, 'happy')
 })
 
 test('五学科手持与徽章已是正式 ID：显式穿戴时精确驱动并标记 exact', () => {
@@ -82,6 +87,7 @@ test('场景背景只在显式传入有效原型 ID 时启用，不随学科主�
   assert.equal(explicit.look.bg, 'history-bg')
   assert.equal(explicit.resolutions.find((row) => row.slot === 'bg').status, 'exact')
   const implicit = adaptLayers({}, mood, 'history')
+  assert.equal(implicit.look.headwear, undefined)
   assert.equal(implicit.look.bg, undefined)
   const unknown = adaptLayers({ bg: 'future-bg' }, mood, 'history')
   assert.equal(unknown.look.bg, undefined)

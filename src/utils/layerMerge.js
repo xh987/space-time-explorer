@@ -26,6 +26,7 @@ import { isNoteBlock, clampNoteText, NOTE_LIMIT } from './cardNotes'
 import { mergeRepeatCoinDaily } from './repeatCoinCap'
 import { normalizeCollection, mergeCollection, collectionResetAtOf } from './collectibles'
 import { canonicalCardId } from './cardIds'
+import { THEMES } from '../v3/catalog.js'
 
 export const LAYER_NAMES = ['user', 'game', 'study', 'settings']
 
@@ -427,6 +428,22 @@ export function normalizeCompanionLayers(value) {
   return out
 }
 
+// 旧版空装扮在渲染层整包套用学科主题，老档可能把「默认赠送装备」写进了 layers。
+// 迁移只处理整包命中同一学科套装（≥5 槽）且大多数件从未购买的情况：
+// 清空这些槽位，不动 owned（库存、已购与成就件全部保留）。
+const THEME_PRESET_SLOTS = ['headwear', 'glasses', 'top', 'back', 'tool', 'badge']
+function clearDefaultThemePreset(layers, owned) {
+  for (const theme of THEMES) {
+    const preset = {}
+    theme.items.forEach((item) => { preset[item.slot] = item.id })
+    const matched = THEME_PRESET_SLOTS.filter((slot) => preset[slot] && layers[slot] === preset[slot])
+    if (matched.length < 5) continue
+    const free = matched.filter((slot) => !owned.includes(layers[slot]))
+    if (free.length < 4) continue
+    free.forEach((slot) => { layers[slot] = '' })
+  }
+}
+
 export function normalizeCompanionOutfits(value) {
   const v = toObject(value)
   let wearing = typeof v.wearing === 'string' ? v.wearing : ''
@@ -449,6 +466,8 @@ export function normalizeCompanionOutfits(value) {
     if (refundsSrc[id]) outfitRefunds[id] = LEGACY_OUTFIT_REFUNDS[id]
   })
   const layers = normalizeCompanionLayers(v.layers)
+  // 默认赠送装备迁移：整包学科套装且从未购买时清空，库存与已购件不动
+  clearDefaultThemePreset(layers, owned)
   // 只保留已购件或成就件：旧版整套预设曾把未购单品直接写进 layers，
   // 等于绕过单件购买就能长期穿戴；读档/云合并时统一清掉，已合法购买的件不受影响。
   Object.keys(layers).forEach((key) => {

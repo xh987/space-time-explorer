@@ -4,9 +4,11 @@
  * 心情校准依据 utils/companionPersona.js：答题最多回补到 60，喂食一次 +25。
  * 商品原则：已建模的正式 ID 原样保留；未建模的头饰/眼镜/上衣/背饰才使用
  * 当前学科主题件，并在 resolutions 中明确标记 theme-fallback。
- * 五学科 35 件（含 tool/badge/bg）已升格为正式商品 ID；未显式穿戴时，
- * 主舞台仍用当前学科套装做空装扮橱窗预览，状态标记为 empty-theme-preset，
- * 该预览不代表玩家已拥有，拥有/购买/穿戴以 utils/partnerItems.js 与 store 为准。
+ * 五学科 35 件（含 tool/badge/bg）已升格为正式商品 ID。
+ *
+ * beta.7 起：没有显式穿戴的槽位一律留空——空装扮渲染模型自带的基础身体与初始服装，
+ * 不再整包套用学科主题（旧的「绿色历史全套」会让新用户看起来像已经买了整套）。
+ * 学科主题只作为未建模商品的同槽回退，拥有/购买/穿戴仍以 utils/partnerItems.js 与 store 为准。
  */
 
 import { lookForTheme, resolveLook, ITEM_MAP } from './catalog.js'
@@ -56,49 +58,38 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   const themeId = normalizeThemeId(theme)
   const preset = lookForTheme(themeId)
   const source = layers || {}
-  const worn = [...THEME_SLOTS, 'mask'].some((slot) => Boolean(source[slot]))
+  // 空装扮 = 基础身体 + 初始服装：只带心情，不填任何槽位
   const look = { mood: moodNumberToEnum(moodValue) }
   const resolutions = []
 
-  if (!worn) {
-    for (const slot of THEME_SLOTS) {
-      look[slot] = preset[slot]
-      resolutions.push({ slot, formalId: null, modelId: preset[slot], status: 'empty-theme-preset' })
+  for (const slot of THEME_SLOTS) {
+    const formalId = source[slot]
+    if (!formalId) continue
+    if (slot === 'glasses' && source.mask) {
+      resolutions.push({ slot, formalId, modelId: null, status: 'suppressed-by-mask' })
+      continue
     }
-  } else {
-    for (const slot of THEME_SLOTS) {
-      const formalId = source[slot]
-      if (!formalId) continue
-      if (slot === 'glasses' && source.mask) {
-        resolutions.push({ slot, formalId, modelId: null, status: 'suppressed-by-mask' })
-        continue
-      }
-      if (ITEM_MAP.has(formalId)) {
-        look[slot] = formalId
-        resolutions.push({ slot, formalId, modelId: formalId, status: 'exact' })
-      } else {
-        look[slot] = preset[slot]
-        resolutions.push({ slot, formalId, modelId: preset[slot], status: 'theme-fallback' })
-      }
+    if (ITEM_MAP.has(formalId)) {
+      look[slot] = formalId
+      resolutions.push({ slot, formalId, modelId: formalId, status: 'exact' })
+    } else {
+      look[slot] = preset[slot]
+      resolutions.push({ slot, formalId, modelId: preset[slot], status: 'theme-fallback' })
     }
   }
 
-  // tool/badge 已是正式槽位：显式传入有效正式 ID 时精确穿戴；
-  // 未传时主舞台用当前学科套装件做空装扮橱窗预览（不代表拥有）。
+  // tool/badge 是正式槽位：显式传入有效正式 ID 时精确穿戴，未建模的 ID 回退同槽主题件；
+  // 未穿戴时留空，不再用学科套装冒充已穿戴。
   for (const slot of ['tool', 'badge']) {
     const requestedId = source[slot]
-    const requested = requestedId ? ITEM_MAP.get(requestedId) : null
+    if (!requestedId) continue
+    const requested = ITEM_MAP.get(requestedId)
     if (requested && requested.slot === slot) {
       look[slot] = requestedId
       resolutions.push({ slot, formalId: requestedId, modelId: requestedId, status: 'exact' })
     } else {
       look[slot] = preset[slot]
-      resolutions.push({
-        slot,
-        formalId: requestedId || null,
-        modelId: preset[slot],
-        status: requestedId ? 'theme-fallback' : 'empty-theme-preset'
-      })
+      resolutions.push({ slot, formalId: requestedId, modelId: preset[slot], status: 'theme-fallback' })
     }
   }
 
