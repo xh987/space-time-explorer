@@ -1,8 +1,9 @@
 # v1 表情接入盘点与 `setFaceExpression` 方案
 
 分支：`feat/xingya-v1-enhance`（从 `feat/xingya-beta5` / `942e3b7` 开出，不含 v2 依赖）
-目的：为 beta.6「v1 + 表情/心情」做接口与资源准备，等设计侧表情资源到位后再接。
-本轮不改代码、不打包、不 push。
+目的：为 beta.6「v1 + 表情/心情」做接口与资源准备。
+**决策（beta.6 定稿）**：不走贴图叠加层、不做眨眼，只接 v1 现有四档 3D 嘴型
+`calm / think / happy / surprise`；手动表情优先于心情；换上衣不丢嘴型。第 6 节为实施结果。
 
 ## 1. v1 现状盘点
 
@@ -73,6 +74,9 @@ export function resolveFaceExpression({ manual, mood }) // manual > mood enum > 
 
 ### 2.2 三种实现源（按资源到位情况切换）
 
+> **beta.6 已否决 `texture` 与 `decal` 两条路**：不做贴图叠加层、不新增贴片、不做眨眼，
+> 只保留 `mesh`（四档 3D 嘴型）。下表保留作为背景，不再执行。
+
 | source | 做法 | 适用 | 优缺点 |
 | --- | --- | --- | --- |
 | `texture`（首选） | 设计给 1024×1024、与现有 UV 对齐的 RGBA 表情叠加层；在 `recolorXingyaImageData` 之后合成到当前 outfit/top 贴图 | 眼睛/眉毛/腮红/嘴都要变的表情 | 单材质、无额外 draw call；需缓存，换上衣时要重合成 |
@@ -123,36 +127,33 @@ originalTextureData
 - `fadeMs`：mesh/decal 支持 120–200ms 交叉淡入；texture 源直接切图（单材质无法双贴图淡入）。
 - 同一表情重复设置直接返回，不重建贴图。
 
-## 3. 接入改动清单（等资源到位后执行）
+## 3. 接入改动清单（已按四档嘴型方案落地）
 
-1. `look-adapter.js`：新增表情枚举/别名/`resolveFaceExpression`，保留现有 mood 映射。
-2. `model-character.js`：`setMood` 改名 `setMouth` 并保留别名，返回可用嘴型列表。
-3. `scene.js`：新增 `face` 状态、`setFaceExpression/clearFaceExpression/getFaceExpression`；
-   把 `prepareOutfitTextures` / `applyTopColor` 收敛到 `composeTexture({outfit, topColor, expression})`。
-4. `Xingya3DAvatar.vue`：新增 `express` prop（String），watch 后调用 scene 接口；`''` 表示跟随 mood。
-5. `companion.vue`：3D 模式也显示 `faceOptions` chips，传 `:express="facePick"`；2D 路径不动。
-6. 资源：`src/static/xingya-face/`（叠加层或五官贴片 + 锚点 JSON）。
-7. 测试：纯函数枚举/回退；`composeFaceOverlay` 的 ImageData 单元测试；浏览器四表情截图。
+1. `look-adapter.js`：新增 `normalizeExpression()` 与别名表；`moodNumberToEnum` 不动。
+2. `model-character.js`：四档嘴型与 `setMood` 原样保留，作为“嘴型层”。
+3. `scene.js`：新增 `expression` 状态与 `setFaceExpression / clearFaceExpression / getFaceExpression / applyExpression`；
+   `update({mood})`、`reset()`、`setLook()` 末尾都走 `applyExpression()`，**不改贴图管线**。
+4. `Xingya3DAvatar.vue`：新增 `express` prop（String），`''` = 跟随 mood；watch 后调用 scene 接口。
+5. `companion.vue`：3D 模式新增 4 个 chips（平静/思考/开心/惊讶，键名即 `calm/think/happy/surprise`），传 `:express="face3dPick"`；
+   2D 路径 `faceOptions` 与 `facePick` 不动。
+6. 不新增表情资源目录，不引入贴图合成缓存。
 
-## 4. 资源合同（给设计侧）
+## 4. 资源合同（已不需要）
 
-优先方案（贴图叠加层）：
+beta.6 不接贴图叠加层与五官贴片，本节仅保留为后续可选方案记录，本轮不向设计侧提资源需求。
 
-- 1024×1024 PNG（RGBA），UV 与 `xingya-base.glb` diffuse 完全一致；
-- 只覆盖：眼白/眼睑、眉毛、嘴、腮红；**虹膜中心透明**，不覆盖脸缘、头发、帽兜、皮肤阴影；
-- 每个表情一张：`calm / happy / think / surprise / sad / neutral`；
-- 不改变基础 diffuse 的肤色、AO、雀斑；不写死不透明背景。
+## 5. 验收点（beta.6 实测结果）
 
-备选方案（五官贴片）：
+| 验收点 | 结果 | 证据 |
+| --- | --- | --- |
+| 四档嘴型单独可见 | 通过 | `beta6/mouth-calm/think/happy/surprise.png` |
+| 手动表情优先于心情 | 通过（mood=surprise 时仍为 calm） | 浏览器断言 |
+| 清空手动表情回到心情映射 | 通过（回落 surprise） | 浏览器断言 |
+| 换上衣不丢嘴型（top-robe → biology-coat） | 通过（一直 happy） | `beta6/mouth-happy-after-top-swap.png` |
+| 3D 模式表情 chips 可见（430 / 375） | 通过（各 4 个） | `beta6/page-430-full.png`、`page-375-full.png` |
+| 375 点击“惊讶”切到 surprise | 通过 | `beta6/page-375-surprise.png` |
+| 离页释放 | 通过（disposed 0→1、active 1→0、instances 0） | 浏览器断言 |
+| console.error / pageerror | 0 / 0 | 浏览器断言 |
 
-- 每表情 5–7 张透明 WebP（眉×2、眼×2、嘴、腮红×2），尺寸 128–256；
-- 附 `anchors.json`，坐标用本文 2.3 的世界坐标或归一化屏幕坐标；
-- 眼片中心透明，保留虹膜。
-
-## 5. 验收点
-
-- 四表情（开心/思考/惊讶/低落）+ 跟随心情，切换 ≤1 帧（texture）或 160ms 淡入（mesh/decal）。
-- 表情开启时切主题/上衣，表情不丢、不叠影、不累积变暗；关闭后回到心情表情。
-- 侧视 30°/60° 无明显贴片悬浮或接缝；眼镜不被遮住。
-- v1 默认（不传 express）与当前完全一致；2D 回退路径不变。
-- `window.__xingya3d.face` 可核对 `{ name, source, applied, fallback }`。
+`sad` 没有对应嘴型，按 2.5 的约定落到嘴角下垂的 `think`；`neutral` 落 `calm`。
+2D 回退路径（`PartnerFigure` / `CompanionStage` 的 `happy/thinking/surprised/sad`）完全未改。

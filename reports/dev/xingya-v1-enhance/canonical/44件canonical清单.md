@@ -65,17 +65,17 @@ canonical 必须修 10 件：
 | 1 | crown-cards | headwear | 可接受 | E3 | `crown-cards-*`、`crown-cards-head-nosprout.png` | 嫩芽从开放冠口/冠后长出，冠尖在前，无冠面切割；冠底坐在帽兜上 |
 | 2 | crown-atlas | headwear | 可接受 | E3 | `crown-atlas-*` | 同 1，三冠共用 base，表现一致 |
 | 3 | headwear-fivecrown | headwear | 可接受 | E3 | `headwear-fivecrown-*`、`-sprout-magenta-*` | 与 1/2 同 base；洋红对照未见嫩芽切穿冠体。设计侧如坚持必须修，需补具体角度 |
-| 4 | glass-star | glasses | **必须修** | E2 | `glass-star-head-front.png`、`-head-side.png` | 五角上尖压眉：镜片 bbox 顶 3.302，眉线 3.27 |
+| 4 | glass-star | glasses | **已修** | E2 | `glass-star-head-front.png`、`-head-side.png` | 五角上尖压眉：镜片 bbox 顶 3.302，眉线 3.27 |
 | 5 | top-robe | top | 可接受 | E3 | `top-robe-*` | 衣身染色正常，领口贴颈 |
 | 6 | top-jacket | top | 可接受 | E3 | `top-jacket-*` | 同上 |
 | 7 | back-cape | back | 可接受 | E3 | `back-cape-*` | 上缘藏于帽兜、侧视贴背，背面可见披风下摆 |
 | 8 | back-halo | back | 可接受 | E3 | `back-halo-*` | 距身体 0.262，设计上悬于头顶；不压嫩芽 |
 | 9 | back-expedition | back | 可接受 | E3 | `back-expedition-bust-back.png` | `bust-back` 近景包体完整、居中、贴背；上一版“切边”为低分辨率误判 |
-| 10 | history-cap | headwear | **必须修** | E2 | `history-cap-head-front.png`、`-head-nosprout.png` | 嫩芽穿过闭合帽冠，帽顶露出两片叶子；隐藏嫩芽后帽体干净 |
-| 11 | geography-hat | headwear | **必须修** | E2 | `geography-hat-head-front.png`、`-head-nosprout.png` | 同上，嫩芽从帽冠中心穿出 |
-| 12 | morality-beret | headwear | **必须修** | E2 | `morality-beret-head-front.png`、`-head-nosprout.png` | 同上 |
-| 13 | biology-leafhat | headwear | **必须修** | E2 | `biology-leafhat-head-front.png`、`-head-nosprout.png` | 同上 |
-| 14 | chemistry-beret | headwear | **必须修** | E2 | `chemistry-beret-head-front.png`、`-head-nosprout.png` | 同上 |
+| 10 | history-cap | headwear | **已修** | E2 | `history-cap-head-front.png`、`-head-nosprout.png` | 嫩芽穿过闭合帽冠，帽顶露出两片叶子；隐藏嫩芽后帽体干净 |
+| 11 | geography-hat | headwear | **已修** | E2 | `geography-hat-head-front.png`、`-head-nosprout.png` | 同上，嫩芽从帽冠中心穿出 |
+| 12 | morality-beret | headwear | **已修** | E2 | `morality-beret-head-front.png`、`-head-nosprout.png` | 同上 |
+| 13 | biology-leafhat | headwear | **已修** | E2 | `biology-leafhat-head-front.png`、`-head-nosprout.png` | 同上 |
+| 14 | chemistry-beret | headwear | **已修** | E2 | `chemistry-beret-head-front.png`、`-head-nosprout.png` | 同上 |
 | 15 | history-glasses | glasses | 可接受 | E3 | `history-glasses-*` | 圆框中心对准瞳孔，镜腿沿颞侧，不压眉 |
 | 16 | geography-glasses | glasses | 可接受 | E3 | `geography-glasses-*` | 细框贴脸，侧视无悬空 |
 | 17 | morality-glasses | glasses | 可接受 | E3 | `morality-glasses-*` | 方框中心对准瞳孔，不压眉 |
@@ -86,11 +86,11 @@ canonical 必须修 10 件：
 | 22 | morality-vest | top | 可接受 | E3 | `morality-vest-*` | 同上 |
 | 23 | biology-coat | top | 可接受 | E3 | `biology-coat-*` | 同上 |
 | 24 | chemistry-robe | top | 可接受 | E3 | `chemistry-robe-*` | 同上 |
-| 25 | history-scrollpack | back | **必须修** | E1 | `history-scrollpack-back.png`、`-bust-back.png` | 背面包体被帽兜咬掉，只剩卷轴与一条绿边 |
-| 26 | geography-backpack | back | **必须修** | E1 | `geography-backpack-back.png`、`-bust-back.png` | 蓝色包体上沿/左半被帽兜切出缺口 |
+| 25 | history-scrollpack | back | **已修** | E1 | `history-scrollpack-back.png`、`-bust-back.png` | 背面包体被帽兜咬掉，只剩卷轴与一条绿边 |
+| 26 | geography-backpack | back | **已修** | E1 | `geography-backpack-back.png`、`-bust-back.png` | 蓝色包体上沿/左半被帽兜切出缺口 |
 | 27 | morality-satchel | back | 可接受 | E3 | `morality-satchel-*` | 侧挎设计，包在髋侧、斜挎带过肩，背面完整 |
-| 28 | biology-leafpack | back | **必须修** | E1 | `biology-leafpack-back.png`、`-bust-back.png` | 绿色包体被帽兜切掉上沿 |
-| 29 | chemistry-flaskpack | back | **必须修** | E1 | `chemistry-flaskpack-back.png`、`-bust-back.png` | 紫色包体被帽兜切掉上沿 |
+| 28 | biology-leafpack | back | **已修** | E1 | `biology-leafpack-back.png`、`-bust-back.png` | 绿色包体被帽兜切掉上沿 |
+| 29 | chemistry-flaskpack | back | **已修** | E1 | `chemistry-flaskpack-back.png`、`-bust-back.png` | 紫色包体被帽兜切掉上沿 |
 | 30 | history-scroll | tool | 后续 | E3 | `history-scroll-*`、`-bust-front.png` | 贴衣侧、无悬空；无手骨，动作时无握持 |
 | 31 | geography-compass | tool | 后续 | E3 | `geography-compass-*` | 同上，最近 0.026 |
 | 32 | morality-book | tool | 后续 | E3 | `morality-book-*` | 同上 |
@@ -143,3 +143,20 @@ canonical 必须修 10 件：
 - 与设计侧不一致：`headwear-fivecrown` 本轮判可接受（同 base 三冠表现一致，无可见冠面切割），需设计侧补具体角度再定；不建议单独改五冠。
 - 与开发侧上一版不一致：`back-expedition` 改判可接受；4 个学科背包维持必须修；学科帽由后续升为必须修。
 - 先按此清单对齐，再决定 beta.6 是否把「5 帽隐藏嫩芽 + 4 背包下移居中 + 星镜下移缩放」纳入范围；本轮未动商品代码。
+
+## 7. beta.6 修复结果（10 件已改码并回归）
+
+代码：`src/v3/wearables.js`、`src/v3/scene.js`。证据：`beta6/`（修复后同角度截图、对比表、页面截图）。
+
+| 件 | 改法（落地值） | 修复后证据 |
+| --- | --- | --- |
+| 5 顶学科帽 | `HEADWEAR_SEAT` 下压帽座：`history-cap -0.02`（帽顶扁，压 0.06 会被帽兜吞掉半个帽体）、`geography-hat -0.06`、`biology-leafhat -0.06`、`morality-beret -0.03`、`chemistry-beret -0.03`；`scene.syncSproutVisibility()` 在 `setLook`/加载完成后按 `look.headwear` 显隐 `sprout` | `beta6/hat-<id>-front.png`、`-side.png`、`cmp-<id>-head-front.png` |
+| 4 个学科背包 | 组位置从 `(0.18, 2.42, -0.64)` 改为 `(0, 2.24, -0.69)`：x 偏置归零、下移 0.18、外移 0.05；`morality-satchel` 是侧挎设计，保持 `(0.18, 2.42, -0.64)` | `beta6/pack-<id>-back.png`、`cmp-<id>-back.png` |
+| `glass-star` | 星形外径 0.18→0.162、内径 0.085→0.077、镜片 0.067→0.06；整组下移 -0.11。实测上尖最高点 **3.2496 < 眉线 3.27** | `beta6/glass-star-front.png`、`cmp-glass-star-head-front.png` |
+
+回归（全部真实执行）：
+
+- `npm run test:xingya` → 42/42 pass。
+- 浏览器 430×932 / 375×812 逐项断言 22/22 pass：四档嘴型、手动优先、换上衣不丢嘴型、5 帽隐藏/恢复嫩芽、星镜上尖标高、3D 表情 chips、375 点击切表情、离页 `disposed 0→1 / active 1→0 / instances 0`、`console.error 0 / pageerror 0`。
+- `npm run build:h5` 通过；`npm run build:mp-weixin` 通过，产物无 `three / GLTFLoader / xingya-base`。
+- 对比表：`beta6/sheet-10items-before-after.png`（BEFORE 取 `canonical/screenshots/`，AFTER 同角度同尺寸）。
