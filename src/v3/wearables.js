@@ -4,6 +4,20 @@ import { ITEM_MAP, resolveLook } from './catalog.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
 
+// 学科帽戴上进行帽座下压：帽兜是蛋形曲面，默认 4.02 的座面在帽檐半径处悬空，
+// 下压后帽檐/帽带贴住帽兜；学士帽帽顶更扁（0.22 半高），压 0.06 会被帽兜吞掉半个帽体，
+// 只压 0.02；贝雷帽是软帽型，压太多同样会被吞，给 0.03。
+const HEADWEAR_SEAT = {
+  'history-cap': -0.02,
+  'geography-hat': -0.06,
+  'biology-leafhat': -0.06,
+  'morality-beret': -0.03,
+  'chemistry-beret': -0.03
+}
+
+// 背视复核：这 4 个学科背包居中背负；morality-satchel 是侧挎设计，不参与居中。
+const ACADEMIC_PACKS = ['history-scrollpack', 'geography-backpack', 'biology-leafpack', 'chemistry-flaskpack']
+
 export function itemAnchor(slot) {
   const anchors = {
     headwear: 'crown', glasses: 'face', mask: 'face', top: 'torso',
@@ -131,6 +145,8 @@ function buildHeadwear(item, color, deep) {
     box(group, 'gold-cloud-base', [0, 0.035, 0.515], [0.19, 0.035, 0.025], gold)
     tube(group, [[-0.11, 0.06, 0.51], [-0.04, 0.12, 0.54], [0.03, 0.06, 0.54], [0.11, 0.11, 0.51]], 0.012, gold, 'cloud-scroll')
   }
+  const seat = HEADWEAR_SEAT[item.id]
+  if (seat) group.position.y += seat
   return group
 }
 
@@ -148,7 +164,7 @@ function buildGlasses(item, color, deep) {
     for (const side of [-1, 1]) {
       const shape = new THREE.Shape()
       for (let index = 0; index < 10; index += 1) {
-        const radius = index % 2 === 0 ? 0.18 : 0.085
+        const radius = index % 2 === 0 ? 0.162 : 0.077
         const angle = Math.PI / 2 + index * Math.PI / 5
         const x = Math.cos(angle) * radius
         const y = Math.sin(angle) * radius
@@ -157,14 +173,15 @@ function buildGlasses(item, color, deep) {
       }
       shape.closePath()
       const star = add(group, `star-frame-${side}`, new THREE.ExtrudeGeometry(shape, { depth: 0.025, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.006, bevelSegments: 2 }), starGold, [side * 0.285, 3.19, 0.825])
-      const gem = add(group, `star-lens-${side}`, new THREE.CircleGeometry(0.067, 20), standard('#bfe5df', { transparent: true, opacity: 0.7, roughness: 0.15 }), [side * 0.285, 3.19, 0.858])
+      const gem = add(group, `star-lens-${side}`, new THREE.CircleGeometry(0.06, 20), standard('#bfe5df', { transparent: true, opacity: 0.7, roughness: 0.15 }), [side * 0.285, 3.19, 0.858])
       gem.scale.y = 1.05
       tube(group, [[side * 0.43, 3.2, 0.81], [side * 0.57, 3.22, 0.61], [side * 0.61, 3.18, 0.25]], 0.012, starGold, `star-temple-${side}`)
       star.rotation.z = side * 0.06
     }
     tube(group, [[-0.11, 3.22, 0.85], [0, 3.25, 0.87], [0.11, 3.22, 0.85]], 0.012, starGold, 'star-bridge')
-    // 镜片中心 3.19 高于瞳孔实测 3.10，整组下移 0.09 才能让星形镜片对准瞳孔、不压眉。
-    group.position.y = -0.09
+    // 镜片中心 3.19 高于瞳孔实测 3.10：整组下移 0.11 让镜片压住瞳孔；
+    // 星形外径同步收到 0.162，上尖落在 3.256，低于眉线 3.27，不再压眉。
+    group.position.y = -0.11
     return group
   }
   for (const side of [-1, 1]) {
@@ -239,9 +256,13 @@ function buildBack(item, color, deep) {
   const leather = standard('#806047')
   const cream = standard('#f2e7cd')
   group.position.set(0.18, 2.42, -0.36)
-  if (['history-scrollpack', 'geography-backpack', 'morality-satchel', 'biology-leafpack', 'chemistry-flaskpack'].includes(item.id)) {
-    // 与 P1 远征包共用后背深度，避免包体嵌入厚外套和帽兜。
-    group.position.z = -0.64
+  if (ACADEMIC_PACKS.includes(item.id)) {
+    // 原 x=0.18 的偏置让包体偏右、上沿被帽兜咬掉一截；居中并下移 0.18、外移 0.05，
+    // 背视包体完整、肩带仍压在肩背曲面上。
+    group.position.set(0, 2.24, -0.69)
+  } else if (item.id === 'morality-satchel') {
+    // 侧挎设计保留右侧偏置，只把包体贴近背部曲面。
+    group.position.set(0.18, 2.42, -0.64)
   }
 
   if (item.id === 'back-cape') {

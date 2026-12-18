@@ -23,6 +23,8 @@ const props = defineProps({
   h: { type: Number, default: 327 },
   view: { type: String, default: 'full' },
   mood: { type: Number, default: 60 },
+  // 手动表情：calm / think / happy / surprise（空字符串 = 跟随心情）
+  express: { type: String, default: '' },
   layers: { type: Object, default: null },
   // 学科主题：his/geo/mor/bio/che 或 history/geography/morality/biology/chemistry
   theme: { type: String, default: 'history' }
@@ -87,6 +89,7 @@ async function setup() {
     })
     scene.setLook(look)
     scene.setWardrobeView(normalizedView())
+    scene.setFaceExpression(props.express)
   } catch (error) {
     console.error('星芽 3D 场景初始化失败', error)
     host.innerHTML = ''
@@ -101,10 +104,11 @@ function refresh() {
   scene.setLook(look)
   scene.update({ mood: look.mood })
   scene.setWardrobeView(normalizedView())
+  scene.setFaceExpression(props.express)
 }
 
 watch(
-  () => [props.layers, props.mood, props.view, props.theme],
+  () => [props.layers, props.mood, props.view, props.theme, props.express],
   refresh,
   { deep: true }
 )

@@ -18,7 +18,7 @@
 
       <view class="companion-hero-wrap" :class="{ 'is-away': outingUsed > 0 }" @tap="onHeroTap">
         <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
-          <Xingya3DAvatar v-if="useLayered" :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" />
+          <Xingya3DAvatar v-if="useLayered" :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" :express="face3dPick" />
           <CompanionStage v-else :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
         </view>
         <text v-if="useLayered && heroPoked" class="companion-hero-heart">❤</text>
@@ -32,6 +32,15 @@
           class="companion-face-chip"
           :class="{ on: facePick === f.key }"
           @tap="facePick = facePick === f.key ? '' : f.key"
+        >{{ f.label }}</text>
+      </view>
+      <view v-else class="companion-faces">
+        <text
+          v-for="f in face3dOptions"
+          :key="f.key"
+          class="companion-face-chip"
+          :class="{ on: face3dPick === f.key }"
+          @tap="face3dPick = face3dPick === f.key ? '' : f.key"
         >{{ f.label }}</text>
       </view>
 
@@ -352,6 +361,14 @@ const faceOptions = [
   { key: 'thinking', label: '思考' },
   { key: 'surprised', label: '惊讶' },
   { key: 'sad', label: '低落' }
+]
+// 3D 形象只复用 v1 四档嘴型，键名与 mood 枚举一致；空字符串 = 跟随心情
+const face3dPick = ref('')
+const face3dOptions = [
+  { key: 'calm', label: '平静' },
+  { key: 'think', label: '思考' },
+  { key: 'happy', label: '开心' },
+  { key: 'surprise', label: '惊讶' }
 ]
 // 形象开关（内容包热更）：ai = 新 AI 立绘，layered = 旧分层 2D
 const useLayered = computed(() => companionStyle.value === FIGURE_STYLE_LAYERED)

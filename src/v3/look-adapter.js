@@ -34,6 +34,24 @@ export function moodNumberToEnum(value) {
   return 'surprise'
 }
 
+/**
+ * 手动表情归一。v1 模型没有面部骨骼/morph，只能复用四档 3D 嘴型
+ * （calm / think / happy / surprise），未知值与空值一律回落到“跟随心情”。
+ * 旧 2D 立绘的 thinking / surprised / sad 在这里做别名；sad 没有对应嘴型，
+ * 落到嘴角下垂的 think，避免误显示成微笑。
+ */
+const EXPRESSION_ALIASES = {
+  calm: 'calm', neutral: 'calm', peace: 'calm',
+  think: 'think', thinking: 'think', sad: 'think', low: 'think', down: 'think',
+  happy: 'happy', joy: 'happy', smile: 'happy',
+  surprise: 'surprise', surprised: 'surprise', wow: 'surprise'
+}
+
+export function normalizeExpression(value) {
+  const key = typeof value === 'string' ? value.trim().toLowerCase() : ''
+  return EXPRESSION_ALIASES[key] || ''
+}
+
 export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   const themeId = normalizeThemeId(theme)
   const preset = lookForTheme(themeId)

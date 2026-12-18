@@ -11,9 +11,13 @@ import { buildStarSproutAccessories, normalizeAvatar } from './model-character.j
 import { DEFAULT_XINGYA_OPTIONS, VIEW_FRAMING, cameraDirection, resolveViewHeight } from './state.js'
 import { WearableRig, outfitColor } from './wearables.js'
 import { ITEM_MAP } from './catalog.js'
+import { normalizeExpression } from './look-adapter.js'
 
 const GLB_PATH = 'static/xingya-base.glb'
 const MASK_PATH = 'static/xingya-mask.png'
+
+// 这 5 顶学科帽是闭合帽冠，装帽时隐藏头顶嫩芽，卸下/换帽恢复。
+const ACADEMIC_HAT_IDS = new Set(['history-cap', 'geography-hat', 'morality-beret', 'biology-leafhat', 'chemistry-beret'])
 
 // dispose 自测用：window.__xingya3d 暴露场景生命周期与网格计数，便于 DevTools 核对无残留。
 export const xingyaDebug = { created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full', instances: new Set() }
@@ -47,6 +51,7 @@ export class XingyaScene {
     this.loader = new GLTFLoader()
     this.uvMask = null
     this.accessories = null
+    this.expression = ''
     this.wearables = new WearableRig()
     this.look = null
     this.avatar = null
@@ -190,13 +195,14 @@ export class XingyaScene {
       this.accessories = buildStarSproutAccessories()
       const compass = this.accessories.root.getObjectByName('seed-compass')
       if (compass) compass.visible = !this.wardrobeMode || !this.look?.badge
-      this.accessories.setMood(this.options.mood)
+      this.applyExpression()
       this.avatar.add(this.accessories.root)
       this.avatar.add(this.wearables.root)
       this.applyOutfit(this.options.outfit)
       if (this.look) {
         this.wearables.applyLook(this.look)
         this.applyTopColor()
+        this.syncSproutVisibility()
       }
       xingyaDebug.meshes = countMeshes(this.scene)
       this.container.dataset.ready = 'true'
@@ -282,7 +288,36 @@ export class XingyaScene {
     this.wearables.applyLook(look)
     const compass = this.accessories?.root.getObjectByName('seed-compass')
     if (compass) compass.visible = !this.wardrobeMode || !look.badge
+    this.syncSproutVisibility()
     this.applyTopColor()
+    // 换上衣只重建 diffuse 贴图，嘴型是独立网格；这里显式补一次，避免任何重建流程清掉手动表情。
+    this.applyExpression()
+  }
+
+  // v1 模型无面部骨骼/形变，手动表情只能切换四档 3D 嘴型；空值 = 跟随心情。
+  setFaceExpression(name) {
+    this.expression = normalizeExpression(name)
+    this.applyExpression()
+  }
+
+  clearFaceExpression() {
+    this.expression = ''
+    this.applyExpression()
+  }
+
+  getFaceExpression() {
+    return this.expression || this.options.mood
+  }
+
+  applyExpression() {
+    if (!this.accessories) return
+    this.accessories.setMood(this.expression || this.options.mood)
+  }
+
+  syncSproutVisibility() {
+    const sprout = this.accessories?.root.getObjectByName('sprout')
+    if (!sprout) return
+    sprout.visible = !ACADEMIC_HAT_IDS.has(this.look?.headwear)
   }
 
   setWardrobeView(view) {
@@ -324,7 +359,7 @@ export class XingyaScene {
   }
 
   applyOptions(patch, initial) {
-    if (patch.mood) this.accessories?.setMood(this.options.mood)
+    if (patch.mood) this.applyExpression()
     if (patch.outfit) this.applyOutfit(this.options.outfit)
     if (patch.autoRotate !== undefined) this.controls.autoRotate = this.options.autoRotate
     if (patch.view || patch.angle || initial) this.setCamera(this.options.view, this.options.angle)
@@ -392,7 +427,7 @@ export class XingyaScene {
 
   reset() {
     this.options = { ...DEFAULT_XINGYA_OPTIONS }
-    this.accessories?.setMood(this.options.mood)
+    this.applyExpression()
     this.applyOutfit(this.options.outfit)
     this.controls.autoRotate = false
     this.setCamera(this.options.view, this.options.angle)
