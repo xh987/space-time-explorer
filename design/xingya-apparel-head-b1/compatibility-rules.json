@@ -1,0 +1,68 @@
+{
+  "schema": "xingya-head-apparel-compatibility/v1",
+  "status": "design-handoff-only",
+  "implementation": "rules.mjs pure reference functions; no production files modified",
+  "slots": {
+    "headwear": "one equipped item; same-slot replacement",
+    "glasses": "one equipped item; same-slot replacement",
+    "hairClip": "NEW independent equip and render layer; never alias hair, hairFront or headwear; one equipped clip",
+    "ear": "one equipped pair/item; same-slot replacement",
+    "mask": "existing slot; one equipped mask/face-paint according to current runtime metadata"
+  },
+  "renderOrderHint": {
+    "ear": 28,
+    "hairClip": 30,
+    "glasses": 32,
+    "mask": 34,
+    "hairFront": 36,
+    "headwear": 40
+  },
+  "rules": [
+    {
+      "id": "A1",
+      "when": "ordinary headwear + glasses + hairClip + ear",
+      "action": "coexist",
+      "evidence": "6 new hats x4 glasses + 7 ordinary legacy hats x12 glasses/clips/ear; 24 final new-hat/glasses and 24 clip/glasses pair probes had zero target-mesh inside samples"
+    },
+    {
+      "id": "R1",
+      "when": "any existing mask equipped",
+      "action": "glasses hidden/cleared according to existing resolveFace; hairClip conservatively hidden from render until that exact mask pair is reviewed and whitelisted",
+      "ownership": "hairClip equipped/owned ID must be preserved when only render visibility is hidden"
+    },
+    {
+      "id": "R2",
+      "when": "helm-diver equipped",
+      "action": "existing full-coverage behavior: glasses and ear removed/hidden; hairClip hidden",
+      "evidence": "all 12 glasses/clip IDs intersect diver in sampled pair tests; ear pair tests reported no hat-interior samples but existing R2 still clears ear"
+    },
+    {
+      "id": "H1",
+      "when": "hat-hood or another unreviewed full-coverage hood/helmet",
+      "action": "hairClip hidden pending pair audit; do not infer visibility from ordinary hats"
+    },
+    {
+      "id": "S1",
+      "when": "any of the 6 new hats equipped",
+      "action": "hide sprout; removing the last sprout-hiding hat restores it",
+      "evidence": "before and removed frames pixel-identical for all six hats; hidden frames differ"
+    },
+    {
+      "id": "E1",
+      "when": "cherry or bell earrings equipped",
+      "action": "render at independent ear layer; hooks are baked for both sides at the v1 hood edge; no sound or physics"
+    }
+  ],
+  "preserveVsClear": {
+    "sameSlotReplacement": "normal equip semantics",
+    "renderVisibilitySuppression": "do not delete owned/equipped hairClip ID when hiding under helmet/hood/mask",
+    "existingDiverGlassesAndEarPolicy": "follow current production R2 behavior; this batch does not change it"
+  },
+  "notClaimed": [
+    "all alternate hairstyles or hair bones",
+    "all masks and long earrings",
+    "dynamic poses and outfits",
+    "low-end device performance",
+    "production commerce, achievement or collection registration"
+  ]
+}

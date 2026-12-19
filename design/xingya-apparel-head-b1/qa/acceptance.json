@@ -1,0 +1,358 @@
+{
+  "schema": "xingya-head-apparel-qa/v1",
+  "items": 18,
+  "rulesTests": "7/7 passed",
+  "budgets": {
+    "maxGlbBytes": 264304,
+    "maxTriangles": 6368,
+    "allUnder1MiB": true,
+    "allUnder8000Triangles": true
+  },
+  "hats": {
+    "ah1-hat-crane": {
+      "maxY": 4.444449055409468,
+      "minY": 3.65,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "pass455": true,
+      "sproutBeforeEqualsRemoved": true
+    },
+    "ah1-hat-windmill": {
+      "maxY": 4.516667246280078,
+      "minY": 3.63,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "pass455": true,
+      "sproutBeforeEqualsRemoved": true
+    },
+    "ah1-hat-strawberry": {
+      "maxY": 4.51388100009019,
+      "minY": 3.63,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "pass455": true,
+      "sproutBeforeEqualsRemoved": true
+    },
+    "ah1-hat-acorn": {
+      "maxY": 4.533,
+      "minY": 3.6,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "pass455": true,
+      "sproutBeforeEqualsRemoved": true
+    },
+    "ah1-hat-teapot": {
+      "maxY": 4.395,
+      "minY": 3.61,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "pass455": true,
+      "sproutBeforeEqualsRemoved": true
+    },
+    "ah1-hat-kite": {
+      "maxY": 4.5146050637700865,
+      "minY": 3.499041476742688,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "pass455": true,
+      "sproutBeforeEqualsRemoved": true
+    }
+  },
+  "newHatAndClipGlassesPairs": 48,
+  "newPairContacts": 0,
+  "legacyHatPairs": 96,
+  "legacyDiverExpectedHiddenPairs": 12,
+  "legacyNonDiverContacts": [],
+  "crossPairs": [
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-clip-music",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-clip-bow",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-clip-daisy",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-clip-pearl",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-clip-key",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-clip-brush",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-clip-music",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-clip-bow",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-clip-daisy",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-clip-pearl",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-clip-key",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-clip-brush",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-clip-music",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-clip-bow",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-clip-daisy",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-clip-pearl",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-clip-key",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-clip-brush",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-clip-music",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-clip-bow",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-clip-daisy",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-clip-pearl",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-clip-key",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-clip-brush",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-hat-crane",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-hat-windmill",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-hat-strawberry",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-hat-acorn",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-hat-teapot",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-hex",
+      "b": "ah1-hat-kite",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-hat-crane",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-hat-windmill",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-hat-strawberry",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-hat-acorn",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-hat-teapot",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-browline",
+      "b": "ah1-hat-kite",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-hat-crane",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-hat-windmill",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-hat-strawberry",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-hat-acorn",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-hat-teapot",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-rimless",
+      "b": "ah1-hat-kite",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-hat-crane",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-hat-windmill",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-hat-strawberry",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-hat-acorn",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-hat-teapot",
+      "aInBInside": 0,
+      "bInAInside": 0
+    },
+    {
+      "a": "ah1-glass-shutter",
+      "b": "ah1-hat-kite",
+      "aInBInside": 0,
+      "bInAInside": 0
+    }
+  ],
+  "masks": "Any mask conservatively hides hairClip for rendering and clears glasses under existing R1; exact mask/clip whitelist deferred to integration.",
+  "limitations": "Default v1 hood/hair, static pose and sampled raycasts only; alternate hairstyles, dynamic motion, all masks, long earrings and low-end devices remain integration QA."
+}

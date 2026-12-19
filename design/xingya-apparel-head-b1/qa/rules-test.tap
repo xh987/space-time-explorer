@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: exactly 18 unique IDs in 6/4/6/2 distribution
+ok 1 - exactly 18 unique IDs in 6/4/6/2 distribution
+  ---
+  duration_ms: 0.759101
+  type: 'test'
+  ...
+# Subtest: hairClip is an independent slot, not hair or headwear
+ok 2 - hairClip is an independent slot, not hair or headwear
+  ---
+  duration_ms: 0.213745
+  type: 'test'
+  ...
+# Subtest: ordinary hat + glasses + clip + ear coexist without hidden layers
+ok 3 - ordinary hat + glasses + clip + ear coexist without hidden layers
+  ---
+  duration_ms: 0.717419
+  type: 'test'
+  ...
+# Subtest: diver hides glasses, clip and ear only for rendering and preserves ownership
+ok 4 - diver hides glasses, clip and ear only for rendering and preserves ownership
+  ---
+  duration_ms: 0.156301
+  type: 'test'
+  ...
+# Subtest: any mask clears glasses and conservatively hides clip; ear ownership is preserved
+ok 5 - any mask clears glasses and conservatively hides clip; ear ownership is preserved
+  ---
+  duration_ms: 0.198523
+  type: 'test'
+  ...
+# Subtest: same-slot multiple equipped items rejected; catalog may list many candidates
+ok 6 - same-slot multiple equipped items rejected; catalog may list many candidates
+  ---
+  duration_ms: 0.262047
+  type: 'test'
+  ...
+# Subtest: all hats meet height target and every item has rounded construction metadata
+ok 7 - all hats meet height target and every item has rounded construction metadata
+  ---
+  duration_ms: 0.307555
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.649846

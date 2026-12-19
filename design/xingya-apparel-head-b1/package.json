@@ -1,0 +1,20 @@
+{
+  "name": "xingya-apparel-head-b1-design",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "18 original Xingya headwear, glasses, independent hairClip and ear designs. No formal catalog or commerce changes.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test rules.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.27.2",
+    "pngjs": "^7.0.0",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "24.31.0"
+  }
+}

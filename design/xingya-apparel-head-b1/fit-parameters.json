@@ -1,0 +1,848 @@
+[
+  {
+    "id": "ah1-hat-crane",
+    "name": "纸鹤侧戴小帽",
+    "slot": "headwear",
+    "anchor": "hat-side-right",
+    "rootPosition": [
+      0,
+      3.96,
+      0.03
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.7160590212687811,
+        3.65,
+        -0.4762739878892898
+      ],
+      "max": [
+        0.6312474566698074,
+        4.4495669287879265,
+        0.4662739878892898
+      ],
+      "size": [
+        1.3473064779385884,
+        0.7995669287879266,
+        0.9425479757785796
+      ]
+    },
+    "measuredMaxY": 4.444449055409468,
+    "measuredMinY": 3.65,
+    "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 40,
+    "notes": [
+      "纸鹤翅膀与月牙/灯塔侧饰需按 pair 检查；不是旧纸船的船帆结构。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-hat-windmill",
+    "name": "四叶风车小帽",
+    "slot": "headwear",
+    "anchor": "hat-crown",
+    "rootPosition": [
+      0,
+      3.94,
+      0.03
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.5332,
+        3.63,
+        -0.44689200997352596
+      ],
+      "max": [
+        0.5332,
+        4.518864900054616,
+        0.43689200997352595
+      ],
+      "size": [
+        1.0664,
+        0.8888649000546165,
+        0.8837840199470519
+      ]
+    },
+    "measuredMaxY": 4.516667246280078,
+    "measuredMinY": 3.63,
+    "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 40,
+    "notes": [
+      "风叶为固定装饰，不做旋转动画；与高马尾的后侧距离需动态复验。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-hat-strawberry",
+    "name": "草莓甜心小帽",
+    "slot": "headwear",
+    "anchor": "hat-crown",
+    "rootPosition": [
+      0,
+      3.94,
+      0.02
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.558,
+        3.63,
+        -0.4764799952507019
+      ],
+      "max": [
+        0.558,
+        4.5152414447673115,
+        0.44647999525070187
+      ],
+      "size": [
+        1.116,
+        0.8852414447673116,
+        0.9229599905014038
+      ]
+    },
+    "measuredMaxY": 4.51388100009019,
+    "measuredMinY": 3.63,
+    "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 40,
+    "notes": [
+      "籽点仅做少量正面浮雕；不使用尖锐果刺。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-hat-acorn",
+    "name": "圆顶橡果小帽",
+    "slot": "headwear",
+    "anchor": "hat-crown",
+    "rootPosition": [
+      0,
+      3.94,
+      0.01
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.558,
+        3.6,
+        -0.4864799952507019
+      ],
+      "max": [
+        0.558,
+        4.533,
+        0.43647999525070186
+      ],
+      "size": [
+        1.116,
+        0.9330000000000003,
+        0.9229599905014038
+      ]
+    },
+    "measuredMaxY": 4.533,
+    "measuredMinY": 3.6,
+    "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 40,
+    "notes": [
+      "帽盖鳞片用低对比浮雕，不做密集尖片。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-hat-teapot",
+    "name": "暖暖小茶壶帽",
+    "slot": "headwear",
+    "anchor": "hat-crown",
+    "rootPosition": [
+      0,
+      3.92,
+      0.02
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.6061399984359741,
+        3.61,
+        -0.4960679805278778
+      ],
+      "max": [
+        0.6619999999999999,
+        4.395,
+        0.4660679805278778
+      ],
+      "size": [
+        1.268139998435974,
+        0.7849999999999997,
+        0.9621359610557556
+      ]
+    },
+    "measuredMaxY": 4.395,
+    "measuredMinY": 3.61,
+    "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 40,
+    "notes": [
+      "壶嘴与壶把均为固定圆管；侧戴发夹需避开壶把和壶嘴。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-hat-kite",
+    "name": "菱格风筝小帽",
+    "slot": "headwear",
+    "anchor": "hat-side-left",
+    "rootPosition": [
+      0,
+      3.96,
+      0.02
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.5207999999999999,
+        3.482450672959837,
+        -0.44709801733493804
+      ],
+      "max": [
+        0.5207999999999999,
+        4.555325809538201,
+        0.417098017334938
+      ],
+      "size": [
+        1.0415999999999999,
+        1.072875136578364,
+        0.864196034669876
+      ]
+    },
+    "measuredMaxY": 4.5146050637700865,
+    "measuredMinY": 3.499041476742688,
+    "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 40,
+    "notes": [
+      "尾带固定在左侧后方；不做长线、不垂到眼睛。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-glass-hex",
+    "name": "蜂巢六边镜",
+    "slot": "glasses",
+    "anchor": "glasses-standard",
+    "rootPosition": [
+      0,
+      3.08,
+      0.88
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.079972505569458,
+        2.7830546963214875,
+        0.40612824440002443
+      ],
+      "max": [
+        1.079972505569458,
+        3.3769453036785126,
+        0.9744985580444335
+      ],
+      "size": [
+        2.159945011138916,
+        0.5938906073570251,
+        0.5683703136444092
+      ]
+    },
+    "measuredMaxY": 3.3769453036785126,
+    "measuredMinY": 2.7830546963214875,
+    "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 32,
+    "notes": [
+      "六边外轮廓与圆框/猫眼/闪电镜不同；仍需实际发型与面具组合回归。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-glass-browline",
+    "name": "复古眉线半框镜",
+    "slot": "glasses",
+    "anchor": "glasses-standard",
+    "rootPosition": [
+      0,
+      3.08,
+      0.88
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.079972505569458,
+        2.861000003218651,
+        0.40612824440002443
+      ],
+      "max": [
+        1.079972505569458,
+        3.329833479523659,
+        0.9957215461134911
+      ],
+      "size": [
+        2.159945011138916,
+        0.46883347630500793,
+        0.5895933017134667
+      ]
+    },
+    "measuredMaxY": 3.329833479523659,
+    "measuredMinY": 2.861000003218651,
+    "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 32,
+    "notes": [
+      "粗上缘不能遮挡眉毛；与帽檐的上下间距已在静态 v1 检查。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-glass-rimless",
+    "name": "轻量无框椭圆镜",
+    "slot": "glasses",
+    "anchor": "glasses-standard",
+    "rootPosition": [
+      0,
+      3.08,
+      0.88
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.079972505569458,
+        2.893584327697754,
+        0.40612824440002443
+      ],
+      "max": [
+        1.079972505569458,
+        3.266415672302246,
+        0.9744985580444335
+      ],
+      "size": [
+        2.159945011138916,
+        0.3728313446044922,
+        0.5683703136444092
+      ]
+    },
+    "measuredMaxY": 3.266415672302246,
+    "measuredMinY": 2.893584327697754,
+    "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 32,
+    "notes": [
+      "无框镜片边缘仍有厚度；固定扣不能被误看成面饰。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-glass-shutter",
+    "name": "圆钝百叶镜",
+    "slot": "glasses",
+    "anchor": "glasses-standard",
+    "rootPosition": [
+      0,
+      3.08,
+      0.88
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.079972505569458,
+        2.8559999930858613,
+        0.40612824440002443
+      ],
+      "max": [
+        1.079972505569458,
+        3.304000006914139,
+        0.983000000372529
+      ],
+      "size": [
+        2.159945011138916,
+        0.4480000138282776,
+        0.5768717559725045
+      ]
+    },
+    "measuredMaxY": 3.304000006914139,
+    "measuredMinY": 2.8559999930858613,
+    "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+    "parentGuidance": "avatar-root; do not parent to design reference head",
+    "renderOrderHint": 32,
+    "notes": [
+      "遮光风格不表示具有太阳镜之外的功能；任何面具按现有 R1 清空 glasses。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-clip-music",
+    "name": "音符发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left-front",
+    "rootPosition": [
+      -0.53,
+      3.53,
+      0.7
+    ],
+    "rootRotation": [
+      0.04,
+      0.1,
+      -0.12
+    ],
+    "rootScale": [
+      0.68,
+      0.68,
+      0.68
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.6936386875410862,
+        3.374670403653356,
+        0.5991104924454231
+      ],
+      "max": [
+        -0.36740536216157654,
+        3.7291296620442465,
+        0.7524690813043219
+      ],
+      "size": [
+        0.3262333253795096,
+        0.3544592583908903,
+        0.15335858885889875
+      ]
+    },
+    "measuredMaxY": 3.724231372653708,
+    "measuredMinY": 3.3920533776755066,
+    "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+    "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+    "renderOrderHint": 30,
+    "notes": [
+      "独立 hairClip 层；左侧月牙和覆盖式帽兜可能遮住，不改变拥有状态。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-clip-bow",
+    "name": "圆角蝴蝶结发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right-front",
+    "rootPosition": [
+      0.54,
+      3.52,
+      0.69
+    ],
+    "rootRotation": [
+      0.03,
+      -0.1,
+      0.1
+    ],
+    "rootScale": [
+      0.68,
+      0.68,
+      0.68
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.28659237947846866,
+        3.3269736748172805,
+        0.5901207855263729
+      ],
+      "max": [
+        0.7732250794980253,
+        3.6722052911961183,
+        0.7949698670708873
+      ],
+      "size": [
+        0.48663270001955666,
+        0.3452316163788378,
+        0.20484908154451442
+      ]
+    },
+    "measuredMaxY": 3.6521362959490093,
+    "measuredMinY": 3.335074854126857,
+    "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+    "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+    "renderOrderHint": 30,
+    "notes": [
+      "不替代 hair 层；高马尾和火箭/灯塔右侧结构需按 pair 隐藏或回归。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-clip-daisy",
+    "name": "小雏菊发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left-front",
+    "rootPosition": [
+      -0.55,
+      3.5,
+      0.74
+    ],
+    "rootRotation": [
+      0.03,
+      0.08,
+      0.08
+    ],
+    "rootScale": [
+      0.68,
+      0.68,
+      0.68
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.7291900862000784,
+        3.3168068156763537,
+        0.6392248286593679
+      ],
+      "max": [
+        -0.3659191345290083,
+        3.6813633308977116,
+        0.8412849339787687
+      ],
+      "size": [
+        0.3632709516710701,
+        0.3645565152213579,
+        0.20206010531940077
+      ]
+    },
+    "measuredMaxY": 3.661849886248972,
+    "measuredMinY": 3.3363202603250928,
+    "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+    "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+    "renderOrderHint": 30,
+    "notes": [
+      "与环保徽章的叶片题材不同；尺寸更小且无圆形徽章底。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-clip-pearl",
+    "name": "三珍珠发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right-front",
+    "rootPosition": [
+      0.55,
+      3.45,
+      0.71
+    ],
+    "rootRotation": [
+      0.04,
+      -0.08,
+      -0.08
+    ],
+    "rootScale": [
+      0.68,
+      0.68,
+      0.68
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.38577134668040836,
+        3.326260666237295,
+        0.6080802684689524
+      ],
+      "max": [
+        0.7512088542076525,
+        3.5937985762860785,
+        0.8161088526232343
+      ],
+      "size": [
+        0.36543750752724413,
+        0.26753791004878336,
+        0.20802858415428194
+      ]
+    },
+    "measuredMaxY": 3.588718872081981,
+    "measuredMinY": 3.3311561712387605,
+    "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+    "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+    "renderOrderHint": 30,
+    "notes": [
+      "避免与圆珠耳钉同槽误解；本件只占 hairClip。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-clip-key",
+    "name": "小圆钥匙发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left-side",
+    "rootPosition": [
+      -0.57,
+      3.52,
+      0.72
+    ],
+    "rootRotation": [
+      0.03,
+      0.14,
+      -0.1
+    ],
+    "rootScale": [
+      0.68,
+      0.68,
+      0.68
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.6585693602446254,
+        3.3162787814269525,
+        0.6190354590663113
+      ],
+      "max": [
+        -0.4538305172744685,
+        3.735236923405968,
+        0.7733346243229937
+      ],
+      "size": [
+        0.20473884297015693,
+        0.4189581419790156,
+        0.1542991652566824
+      ]
+    },
+    "measuredMaxY": 3.7258527424147854,
+    "measuredMinY": 3.3178127687367565,
+    "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+    "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+    "renderOrderHint": 30,
+    "notes": [
+      "位于左侧后方；长发可能遮挡，不承诺所有发型均可见。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-clip-brush",
+    "name": "小画笔画夹",
+    "slot": "hairClip",
+    "anchor": "hair-right-front",
+    "rootPosition": [
+      0.57,
+      3.52,
+      0.72
+    ],
+    "rootRotation": [
+      0.04,
+      -0.1,
+      0.16
+    ],
+    "rootScale": [
+      0.68,
+      0.68,
+      0.68
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.5107603173036834,
+        3.3266777991087406,
+        0.6195690142639102
+      ],
+      "max": [
+        0.6487581147138151,
+        3.754580125307732,
+        0.787528447039958
+      ],
+      "size": [
+        0.13799779741013163,
+        0.4279023261989914,
+        0.16795943277604775
+      ]
+    },
+    "measuredMaxY": 3.749390741409686,
+    "measuredMinY": 3.3297450907346264,
+    "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+    "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+    "renderOrderHint": 30,
+    "notes": [
+      "与满分铅笔工具不同：短画笔固定在发侧，不占 tool，也不可握持使用。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-ear-cherry",
+    "name": "樱桃耳坠",
+    "slot": "ear",
+    "anchor": "ear-pair",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.1540156963467598,
+        2.42,
+        0.17446590960025787
+      ],
+      "max": [
+        1.1540156963467598,
+        3.046339511871338,
+        0.48912506341934203
+      ],
+      "size": [
+        2.3080313926935196,
+        0.626339511871338,
+        0.31465915381908416
+      ]
+    },
+    "measuredMaxY": 3.046339511871338,
+    "measuredMinY": 2.42,
+    "connectors": "paired outer-hood hooks, jump rings and fixed pendants; both sides baked",
+    "parentGuidance": "avatar-root; pair positions are baked into the GLB",
+    "renderOrderHint": 28,
+    "notes": [
+      "与月牙/羽叶/晶簇/贝壳耳饰不同；长耳线和面具绑带仍按 ear/mask 规则处理。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  },
+  {
+    "id": "ah1-ear-bell",
+    "name": "圆铃耳坠",
+    "slot": "ear",
+    "anchor": "ear-pair",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.135000005364418,
+        2.4250000000000003,
+        0.17446590960025787
+      ],
+      "max": [
+        1.135000005364418,
+        3.046339511871338,
+        0.47500000536441805
+      ],
+      "size": [
+        2.270000010728836,
+        0.6213395118713376,
+        0.3005340957641602
+      ]
+    },
+    "measuredMaxY": 3.046339511871338,
+    "measuredMinY": 2.4250000000000003,
+    "connectors": "paired outer-hood hooks, jump rings and fixed pendants; both sides baked",
+    "parentGuidance": "avatar-root; pair positions are baked into the GLB",
+    "renderOrderHint": 28,
+    "notes": [
+      "固定无声装饰，不添加摇晃动画；潜水盔按 b1 清空 ear。",
+      "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+    ]
+  }
+]

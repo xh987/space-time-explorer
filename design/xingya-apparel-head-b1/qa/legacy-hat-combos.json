@@ -1,0 +1,1278 @@
+{
+  "errors": [],
+  "report": [
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 292,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 292,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 292,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 292,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "helm-diver",
+      "inside": 159,
+      "sampled": 292,
+      "rows": [
+        {
+          "name": "L-lens-transparent-lens",
+          "inside": 20,
+          "sampled": 27
+        },
+        {
+          "name": "L-lens-rounded-rim",
+          "inside": 17,
+          "sampled": 24
+        },
+        {
+          "name": "L-temple-rounded-outside",
+          "inside": 3,
+          "sampled": 27
+        },
+        {
+          "name": "L-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "R-lens-transparent-lens",
+          "inside": 19,
+          "sampled": 27
+        },
+        {
+          "name": "R-lens-rounded-rim",
+          "inside": 16,
+          "sampled": 24
+        },
+        {
+          "name": "R-temple-rounded-outside",
+          "inside": 4,
+          "sampled": 27
+        },
+        {
+          "name": "R-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "rounded-bridge",
+          "inside": 24,
+          "sampled": 24
+        }
+      ]
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 292,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 292,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 292,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 338,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 338,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 338,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 338,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "helm-diver",
+      "inside": 218,
+      "sampled": 338,
+      "rows": [
+        {
+          "name": "L-lens-transparent-lens",
+          "inside": 21,
+          "sampled": 24
+        },
+        {
+          "name": "L-lens-rounded-rim",
+          "inside": 18,
+          "sampled": 24
+        },
+        {
+          "name": "L-temple-rounded-outside",
+          "inside": 3,
+          "sampled": 27
+        },
+        {
+          "name": "L-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "R-lens-transparent-lens",
+          "inside": 19,
+          "sampled": 24
+        },
+        {
+          "name": "R-lens-rounded-rim",
+          "inside": 21,
+          "sampled": 24
+        },
+        {
+          "name": "R-temple-rounded-outside",
+          "inside": 4,
+          "sampled": 27
+        },
+        {
+          "name": "R-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "rounded-bridge",
+          "inside": 24,
+          "sampled": 24
+        },
+        {
+          "name": "L-thick-upper-brow",
+          "inside": 26,
+          "sampled": 26
+        },
+        {
+          "name": "R-thick-upper-brow",
+          "inside": 26,
+          "sampled": 26
+        }
+      ]
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 338,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 338,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 338,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 472,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 472,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 472,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 472,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "helm-diver",
+      "inside": 336,
+      "sampled": 472,
+      "rows": [
+        {
+          "name": "L-lens-transparent-lens",
+          "inside": 22,
+          "sampled": 25
+        },
+        {
+          "name": "L-temple-rounded-outside",
+          "inside": 3,
+          "sampled": 27
+        },
+        {
+          "name": "L-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "R-lens-transparent-lens",
+          "inside": 22,
+          "sampled": 25
+        },
+        {
+          "name": "R-temple-rounded-outside",
+          "inside": 4,
+          "sampled": 27
+        },
+        {
+          "name": "R-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "rounded-bridge",
+          "inside": 24,
+          "sampled": 24
+        },
+        {
+          "name": "rimless-fixed-point--1--02-012",
+          "inside": 29,
+          "sampled": 29
+        },
+        {
+          "name": "rimless-fixed-point--1-02-012",
+          "inside": 29,
+          "sampled": 29
+        },
+        {
+          "name": "rimless-fixed-point--1--02--012",
+          "inside": 17,
+          "sampled": 29
+        },
+        {
+          "name": "rimless-fixed-point--1-02--012",
+          "inside": 29,
+          "sampled": 29
+        },
+        {
+          "name": "rimless-fixed-point-1--02-012",
+          "inside": 29,
+          "sampled": 29
+        },
+        {
+          "name": "rimless-fixed-point-1-02-012",
+          "inside": 29,
+          "sampled": 29
+        },
+        {
+          "name": "rimless-fixed-point-1--02--012",
+          "inside": 29,
+          "sampled": 29
+        },
+        {
+          "name": "rimless-fixed-point-1-02--012",
+          "inside": 14,
+          "sampled": 29
+        }
+      ]
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 472,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 472,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 472,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 396,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 396,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 396,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 396,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "helm-diver",
+      "inside": 272,
+      "sampled": 396,
+      "rows": [
+        {
+          "name": "L-lens-rounded-rim",
+          "inside": 21,
+          "sampled": 25
+        },
+        {
+          "name": "L-temple-rounded-outside",
+          "inside": 3,
+          "sampled": 27
+        },
+        {
+          "name": "L-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "R-lens-rounded-rim",
+          "inside": 21,
+          "sampled": 25
+        },
+        {
+          "name": "R-temple-rounded-outside",
+          "inside": 4,
+          "sampled": 27
+        },
+        {
+          "name": "R-nose-pad",
+          "inside": 28,
+          "sampled": 28
+        },
+        {
+          "name": "rounded-bridge",
+          "inside": 24,
+          "sampled": 24
+        },
+        {
+          "name": "L-shutter-rounded-slit-0",
+          "inside": 20,
+          "sampled": 26
+        },
+        {
+          "name": "L-shutter-rounded-slit-1",
+          "inside": 26,
+          "sampled": 26
+        },
+        {
+          "name": "L-shutter-rounded-slit-2",
+          "inside": 26,
+          "sampled": 26
+        },
+        {
+          "name": "R-shutter-rounded-slit-0",
+          "inside": 19,
+          "sampled": 26
+        },
+        {
+          "name": "R-shutter-rounded-slit-1",
+          "inside": 26,
+          "sampled": 26
+        },
+        {
+          "name": "R-shutter-rounded-slit-2",
+          "inside": 26,
+          "sampled": 26
+        }
+      ]
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 396,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 396,
+      "rows": []
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 396,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 185,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 185,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 185,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 185,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "helm-diver",
+      "inside": 155,
+      "sampled": 185,
+      "rows": [
+        {
+          "name": "hidden-duckbill-clip-connector",
+          "inside": 17,
+          "sampled": 26
+        },
+        {
+          "name": "soft-hair-grip-pad-intentional-contact",
+          "inside": 15,
+          "sampled": 28
+        },
+        {
+          "name": "music-left-note-head",
+          "inside": 27,
+          "sampled": 27
+        },
+        {
+          "name": "music-right-note-head",
+          "inside": 23,
+          "sampled": 27
+        },
+        {
+          "name": "music-left-rounded-stem",
+          "inside": 26,
+          "sampled": 26
+        },
+        {
+          "name": "music-right-rounded-stem",
+          "inside": 26,
+          "sampled": 26
+        },
+        {
+          "name": "music-top-beam",
+          "inside": 21,
+          "sampled": 25
+        }
+      ]
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 185,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 185,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 185,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 181,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 181,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 181,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 181,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "helm-diver",
+      "inside": 112,
+      "sampled": 181,
+      "rows": [
+        {
+          "name": "hidden-duckbill-clip-connector",
+          "inside": 12,
+          "sampled": 26
+        },
+        {
+          "name": "soft-hair-grip-pad-intentional-contact",
+          "inside": 7,
+          "sampled": 28
+        },
+        {
+          "name": "bow-left-rounded-loop",
+          "inside": 20,
+          "sampled": 25
+        },
+        {
+          "name": "bow-right-rounded-loop",
+          "inside": 14,
+          "sampled": 25
+        },
+        {
+          "name": "bow-center-knot",
+          "inside": 15,
+          "sampled": 27
+        },
+        {
+          "name": "bow-left-short-tail",
+          "inside": 22,
+          "sampled": 25
+        },
+        {
+          "name": "bow-right-short-tail",
+          "inside": 22,
+          "sampled": 25
+        }
+      ]
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 181,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 181,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 181,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 416,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 416,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 416,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 416,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "helm-diver",
+      "inside": 298,
+      "sampled": 416,
+      "rows": [
+        {
+          "name": "hidden-duckbill-clip-connector",
+          "inside": 18,
+          "sampled": 26
+        },
+        {
+          "name": "soft-hair-grip-pad-intentional-contact",
+          "inside": 15,
+          "sampled": 28
+        },
+        {
+          "name": "daisy-green-backing",
+          "inside": 22,
+          "sampled": 25
+        },
+        {
+          "name": "daisy-rounded-petal-0",
+          "inside": 20,
+          "sampled": 27
+        },
+        {
+          "name": "daisy-rounded-petal-1",
+          "inside": 24,
+          "sampled": 27
+        },
+        {
+          "name": "daisy-rounded-petal-2",
+          "inside": 17,
+          "sampled": 27
+        },
+        {
+          "name": "daisy-rounded-petal-3",
+          "inside": 22,
+          "sampled": 27
+        },
+        {
+          "name": "daisy-rounded-petal-4",
+          "inside": 26,
+          "sampled": 27
+        },
+        {
+          "name": "daisy-rounded-petal-5",
+          "inside": 19,
+          "sampled": 27
+        },
+        {
+          "name": "daisy-gold-center",
+          "inside": 16,
+          "sampled": 25
+        },
+        {
+          "name": "daisy-center-dot-0",
+          "inside": 7,
+          "sampled": 30
+        },
+        {
+          "name": "daisy-center-dot-1",
+          "inside": 30,
+          "sampled": 30
+        },
+        {
+          "name": "daisy-center-dot-2",
+          "inside": 30,
+          "sampled": 30
+        },
+        {
+          "name": "daisy-center-dot-3",
+          "inside": 30,
+          "sampled": 30
+        },
+        {
+          "name": "daisy-center-dot-4",
+          "inside": 2,
+          "sampled": 30
+        }
+      ]
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 416,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 416,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 416,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 159,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 159,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 159,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 159,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "helm-diver",
+      "inside": 126,
+      "sampled": 159,
+      "rows": [
+        {
+          "name": "hidden-duckbill-clip-connector",
+          "inside": 24,
+          "sampled": 26
+        },
+        {
+          "name": "soft-hair-grip-pad-intentional-contact",
+          "inside": 22,
+          "sampled": 28
+        },
+        {
+          "name": "pearl-curved-gold-pin",
+          "inside": 24,
+          "sampled": 28
+        },
+        {
+          "name": "pearl-large",
+          "inside": 21,
+          "sampled": 25
+        },
+        {
+          "name": "pearl-medium",
+          "inside": 25,
+          "sampled": 25
+        },
+        {
+          "name": "pearl-small",
+          "inside": 10,
+          "sampled": 27
+        }
+      ]
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 159,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 159,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 159,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 186,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 186,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 186,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 186,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "helm-diver",
+      "inside": 117,
+      "sampled": 186,
+      "rows": [
+        {
+          "name": "hidden-duckbill-clip-connector",
+          "inside": 18,
+          "sampled": 26
+        },
+        {
+          "name": "soft-hair-grip-pad-intentional-contact",
+          "inside": 18,
+          "sampled": 28
+        },
+        {
+          "name": "key-round-bow",
+          "inside": 19,
+          "sampled": 25
+        },
+        {
+          "name": "key-short-rounded-shaft",
+          "inside": 11,
+          "sampled": 26
+        },
+        {
+          "name": "key-first-blunt-tooth",
+          "inside": 23,
+          "sampled": 26
+        },
+        {
+          "name": "key-second-blunt-tooth",
+          "inside": 12,
+          "sampled": 26
+        },
+        {
+          "name": "key-shaft-rounded-end",
+          "inside": 16,
+          "sampled": 29
+        }
+      ]
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 186,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 186,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 186,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 239,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 239,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 239,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 239,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "helm-diver",
+      "inside": 117,
+      "sampled": 239,
+      "rows": [
+        {
+          "name": "hidden-duckbill-clip-connector",
+          "inside": 10,
+          "sampled": 26
+        },
+        {
+          "name": "soft-hair-grip-pad-intentional-contact",
+          "inside": 15,
+          "sampled": 28
+        },
+        {
+          "name": "paintbrush-wood-handle",
+          "inside": 7,
+          "sampled": 25
+        },
+        {
+          "name": "paintbrush-rounded-handle-end",
+          "inside": 12,
+          "sampled": 28
+        },
+        {
+          "name": "paintbrush-gold-ferrule",
+          "inside": 11,
+          "sampled": 26
+        },
+        {
+          "name": "paintbrush-blue-rounded-bristle",
+          "inside": 7,
+          "sampled": 25
+        },
+        {
+          "name": "paintbrush-bristle-groove--0032",
+          "inside": 21,
+          "sampled": 27
+        },
+        {
+          "name": "paintbrush-bristle-groove-0",
+          "inside": 17,
+          "sampled": 27
+        },
+        {
+          "name": "paintbrush-bristle-groove-0032",
+          "inside": 17,
+          "sampled": 27
+        }
+      ]
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 239,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 239,
+      "rows": []
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 239,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "helm-diver",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 332,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "hat-paper-boat",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "hat-magnifier",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "hat-hourglass",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "hat-rain-cloud",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "helm-diver",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "hat-rocket",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "hat-lighthouse",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "hat": "hat-moon-cradle",
+      "inside": 0,
+      "sampled": 312,
+      "rows": []
+    }
+  ]
+}

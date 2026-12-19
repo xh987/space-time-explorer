@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-19T16:42:41.621Z",
+  "triangleBudget": 8000,
+  "glbBudgetBytes": 1048576,
+  "results": [
+    {
+      "id": "ah1-hat-crane",
+      "bytes": 264304,
+      "meshes": 9,
+      "vertices": 7000,
+      "triangles": 4892
+    },
+    {
+      "id": "ah1-hat-windmill",
+      "bytes": 179736,
+      "meshes": 13,
+      "vertices": 3969,
+      "triangles": 6368
+    },
+    {
+      "id": "ah1-hat-strawberry",
+      "bytes": 174440,
+      "meshes": 19,
+      "vertices": 3733,
+      "triangles": 5944
+    },
+    {
+      "id": "ah1-hat-acorn",
+      "bytes": 174696,
+      "meshes": 19,
+      "vertices": 3742,
+      "triangles": 6020
+    },
+    {
+      "id": "ah1-hat-teapot",
+      "bytes": 110608,
+      "meshes": 10,
+      "vertices": 2400,
+      "triangles": 3872
+    },
+    {
+      "id": "ah1-hat-kite",
+      "bytes": 197924,
+      "meshes": 12,
+      "vertices": 4849,
+      "triangles": 4868
+    },
+    {
+      "id": "ah1-glass-hex",
+      "bytes": 124748,
+      "meshes": 11,
+      "vertices": 2988,
+      "triangles": 2820
+    },
+    {
+      "id": "ah1-glass-browline",
+      "bytes": 130188,
+      "meshes": 13,
+      "vertices": 3030,
+      "triangles": 3188
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "bytes": 161016,
+      "meshes": 17,
+      "vertices": 3676,
+      "triangles": 4308
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "bytes": 206984,
+      "meshes": 15,
+      "vertices": 4828,
+      "triangles": 6116
+    },
+    {
+      "id": "ah1-clip-music",
+      "bytes": 91548,
+      "meshes": 7,
+      "vertices": 2021,
+      "triangles": 3180
+    },
+    {
+      "id": "ah1-clip-bow",
+      "bytes": 158256,
+      "meshes": 7,
+      "vertices": 4022,
+      "triangles": 3520
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "bytes": 131224,
+      "meshes": 15,
+      "vertices": 2785,
+      "triangles": 4344
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "bytes": 65104,
+      "meshes": 6,
+      "vertices": 1401,
+      "triangles": 2228
+    },
+    {
+      "id": "ah1-clip-key",
+      "bytes": 92496,
+      "meshes": 7,
+      "vertices": 2049,
+      "triangles": 3204
+    },
+    {
+      "id": "ah1-clip-brush",
+      "bytes": 86724,
+      "meshes": 9,
+      "vertices": 1841,
+      "triangles": 2904
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "bytes": 98508,
+      "meshes": 12,
+      "vertices": 2056,
+      "triangles": 3328
+    },
+    {
+      "id": "ah1-ear-bell",
+      "bytes": 100972,
+      "meshes": 12,
+      "vertices": 2100,
+      "triangles": 3488
+    }
+  ]
+}

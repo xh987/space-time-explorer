@@ -1,0 +1,1677 @@
+[
+  {
+    "id": "ah1-hat-crane",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.7160590212687811,
+          3.65,
+          -0.4762739878892898
+        ],
+        "max": [
+          0.6312474566698074,
+          4.4495669287879265,
+          0.4662739878892898
+        ],
+        "size": [
+          1.3473064779385884,
+          0.7995669287879266,
+          0.9425479757785796
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 7000,
+        "triangles": 4892
+      },
+      "headInsideVertices": 2698,
+      "minHeadSigned": 0.532739248613707,
+      "maxY": 4.444449055409468,
+      "minY": 3.65,
+      "maxX": 0.6312474566698074,
+      "minX": -0.7004285386037314,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 342,
+    "sampled": 833,
+    "rows": []
+  },
+  {
+    "id": "ah1-hat-windmill",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.5332,
+          3.63,
+          -0.44689200997352596
+        ],
+        "max": [
+          0.5332,
+          4.518864900054616,
+          0.43689200997352595
+        ],
+        "size": [
+          1.0664,
+          0.8888649000546165,
+          0.8837840199470519
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.518864900054616,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.518864900054616,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 3969,
+        "triangles": 6368
+      },
+      "headInsideVertices": 1265,
+      "minHeadSigned": 0.5140487131587601,
+      "maxY": 4.516667246280078,
+      "minY": 3.63,
+      "maxX": 0.5332,
+      "minX": -0.5332,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 556,
+    "sampled": 1157,
+    "rows": []
+  },
+  {
+    "id": "ah1-hat-strawberry",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.558,
+          3.63,
+          -0.4764799952507019
+        ],
+        "max": [
+          0.558,
+          4.5152414447673115,
+          0.44647999525070187
+        ],
+        "size": [
+          1.116,
+          0.8852414447673116,
+          0.9229599905014038
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.5152414447673115,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.5152414447673115,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 3733,
+        "triangles": 5944
+      },
+      "headInsideVertices": 1932,
+      "minHeadSigned": 0.5142888226283205,
+      "maxY": 4.51388100009019,
+      "minY": 3.63,
+      "maxX": 0.558,
+      "minX": -0.558,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 1310,
+    "sampled": 2113,
+    "rows": [
+      {
+        "name": "strawberry-lower-round-tip",
+        "sampled": 98,
+        "inside": 98
+      }
+    ]
+  },
+  {
+    "id": "ah1-hat-acorn",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.558,
+          3.6,
+          -0.4864799952507019
+        ],
+        "max": [
+          0.558,
+          4.533,
+          0.43647999525070186
+        ],
+        "size": [
+          1.116,
+          0.9330000000000003,
+          0.9229599905014038
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.533,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.533,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 3742,
+        "triangles": 6020
+      },
+      "headInsideVertices": 1093,
+      "minHeadSigned": 0.4864891152796435,
+      "maxY": 4.533,
+      "minY": 3.6,
+      "maxX": 0.558,
+      "minX": -0.558,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 276,
+    "sampled": 2275,
+    "rows": [
+      {
+        "name": "acorn-cap-rounded-rim",
+        "sampled": 87,
+        "inside": 11
+      }
+    ]
+  },
+  {
+    "id": "ah1-hat-teapot",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.6061399984359741,
+          3.61,
+          -0.4960679805278778
+        ],
+        "max": [
+          0.6619999999999999,
+          4.395,
+          0.4660679805278778
+        ],
+        "size": [
+          1.268139998435974,
+          0.7849999999999997,
+          0.9621359610557556
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 2400,
+        "triangles": 3872
+      },
+      "headInsideVertices": 1289,
+      "minHeadSigned": 0.495607421806537,
+      "maxY": 4.395,
+      "minY": 3.61,
+      "maxX": 0.6619999999999999,
+      "minX": -0.6061399984359741,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 452,
+    "sampled": 951,
+    "rows": []
+  },
+  {
+    "id": "ah1-hat-kite",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.5207999999999999,
+          3.482450672959837,
+          -0.44709801733493804
+        ],
+        "max": [
+          0.5207999999999999,
+          4.555325809538201,
+          0.417098017334938
+        ],
+        "size": [
+          1.0415999999999999,
+          1.072875136578364,
+          0.864196034669876
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.555325809538201,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.555325809538201,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 4849,
+        "triangles": 4868
+      },
+      "headInsideVertices": 2413,
+      "minHeadSigned": 0.43364596219636453,
+      "maxY": 4.5146050637700865,
+      "minY": 3.499041476742688,
+      "maxX": 0.5207999999999999,
+      "minX": -0.5207999999999999,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 1056,
+    "sampled": 1289,
+    "rows": [
+      {
+        "name": "kite-tail-bow-left-0",
+        "sampled": 141,
+        "inside": 141
+      },
+      {
+        "name": "kite-tail-bow-right-0",
+        "sampled": 141,
+        "inside": 141
+      },
+      {
+        "name": "kite-tail-bow-left-1",
+        "sampled": 141,
+        "inside": 141
+      },
+      {
+        "name": "kite-tail-bow-right-1",
+        "sampled": 141,
+        "inside": 141
+      }
+    ]
+  },
+  {
+    "id": "ah1-glass-hex",
+    "analysis": {
+      "box": {
+        "min": [
+          -1.079972505569458,
+          2.7830546963214875,
+          0.40612824440002443
+        ],
+        "max": [
+          1.079972505569458,
+          3.3769453036785126,
+          0.9744985580444335
+        ],
+        "size": [
+          2.159945011138916,
+          0.5938906073570251,
+          0.5683703136444092
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -1.079972505569458,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          1.079972505569458,
+          4.504175874983812,
+          0.9744985580444335
+        ],
+        "size": [
+          2.159945011138916,
+          4.504175874983812,
+          1.8756971398673277
+        ]
+      },
+      "stats": {
+        "vertices": 2988,
+        "triangles": 2820
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 0.9952777280837863,
+      "maxY": 3.3769453036785126,
+      "minY": 2.7830546963214875,
+      "maxX": 1.079972505569458,
+      "minX": -1.079972505569458,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 0,
+    "sampled": 1072,
+    "rows": [
+      {
+        "name": "L-lens-transparent-lens",
+        "sampled": 132,
+        "inside": 0
+      },
+      {
+        "name": "L-lens-rounded-rim",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "L-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "L-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "L-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-lens-transparent-lens",
+        "sampled": 132,
+        "inside": 0
+      },
+      {
+        "name": "R-lens-rounded-rim",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "R-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "R-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "rounded-bridge",
+        "sampled": 120,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-glass-browline",
+    "analysis": {
+      "box": {
+        "min": [
+          -1.079972505569458,
+          2.861000003218651,
+          0.40612824440002443
+        ],
+        "max": [
+          1.079972505569458,
+          3.329833479523659,
+          0.9957215461134911
+        ],
+        "size": [
+          2.159945011138916,
+          0.46883347630500793,
+          0.5895933017134667
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -1.079972505569458,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          1.079972505569458,
+          4.504175874983812,
+          0.9957215461134911
+        ],
+        "size": [
+          2.159945011138916,
+          4.504175874983812,
+          1.8969201279363852
+        ]
+      },
+      "stats": {
+        "vertices": 3030,
+        "triangles": 3188
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 0.9942382116187423,
+      "maxY": 3.329833479523659,
+      "minY": 2.861000003218651,
+      "maxX": 1.079972505569458,
+      "minX": -1.079972505569458,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 0,
+    "sampled": 1290,
+    "rows": [
+      {
+        "name": "L-lens-transparent-lens",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "L-lens-rounded-rim",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "L-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "L-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "L-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-lens-transparent-lens",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "R-lens-rounded-rim",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "R-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "R-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "rounded-bridge",
+        "sampled": 120,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-glass-rimless",
+    "analysis": {
+      "box": {
+        "min": [
+          -1.079972505569458,
+          2.893584327697754,
+          0.40612824440002443
+        ],
+        "max": [
+          1.079972505569458,
+          3.266415672302246,
+          0.9744985580444335
+        ],
+        "size": [
+          2.159945011138916,
+          0.3728313446044922,
+          0.5683703136444092
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -1.079972505569458,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          1.079972505569458,
+          4.504175874983812,
+          0.9744985580444335
+        ],
+        "size": [
+          2.159945011138916,
+          4.504175874983812,
+          1.8756971398673277
+        ]
+      },
+      "stats": {
+        "vertices": 3676,
+        "triangles": 4308
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 1.0002018843646028,
+      "maxY": 3.266415672302246,
+      "minY": 2.893584327697754,
+      "maxX": 1.079972505569458,
+      "minX": -1.079972505569458,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 0,
+    "sampled": 1936,
+    "rows": [
+      {
+        "name": "L-lens-transparent-lens",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "L-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "L-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "L-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-lens-transparent-lens",
+        "sampled": 88,
+        "inside": 0
+      },
+      {
+        "name": "R-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "R-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "rounded-bridge",
+        "sampled": 120,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point--1--02-012",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point--1-02-012",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point--1--02--012",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point--1-02--012",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point-1--02-012",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point-1-02-012",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point-1--02--012",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "rimless-fixed-point-1-02--012",
+        "sampled": 141,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-glass-shutter",
+    "analysis": {
+      "box": {
+        "min": [
+          -1.079972505569458,
+          2.8559999930858613,
+          0.40612824440002443
+        ],
+        "max": [
+          1.079972505569458,
+          3.304000006914139,
+          0.983000000372529
+        ],
+        "size": [
+          2.159945011138916,
+          0.4480000138282776,
+          0.5768717559725045
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -1.079972505569458,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          1.079972505569458,
+          4.504175874983812,
+          0.983000000372529
+        ],
+        "size": [
+          2.159945011138916,
+          4.504175874983812,
+          1.884198582195423
+        ]
+      },
+      "stats": {
+        "vertices": 4828,
+        "triangles": 6116
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 0.9961587386508891,
+      "maxY": 3.304000006914139,
+      "minY": 2.8559999930858613,
+      "maxX": 1.079972505569458,
+      "minX": -1.079972505569458,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 3,
+    "sampled": 1378,
+    "rows": [
+      {
+        "name": "L-lens-rounded-rim",
+        "sampled": 88,
+        "inside": 2
+      },
+      {
+        "name": "L-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "L-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "L-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-lens-rounded-rim",
+        "sampled": 88,
+        "inside": 1
+      },
+      {
+        "name": "R-temple-rounded-outside",
+        "sampled": 92,
+        "inside": 0
+      },
+      {
+        "name": "R-temple-tip",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-nose-pad",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "rounded-bridge",
+        "sampled": 120,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-clip-music",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.6936386875410862,
+          3.374670403653356,
+          0.5991104924454231
+        ],
+        "max": [
+          -0.36740536216157654,
+          3.7291296620442465,
+          0.7524690813043219
+        ],
+        "size": [
+          0.3262333253795096,
+          0.3544592583908903,
+          0.15335858885889875
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 2021,
+        "triangles": 3180
+      },
+      "headInsideVertices": 274,
+      "minHeadSigned": 0.9316535243253609,
+      "maxY": 3.724231372653708,
+      "minY": 3.3920533776755066,
+      "maxX": -0.373349788837135,
+      "minX": -0.6773098206310364,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 297,
+    "sampled": 640,
+    "rows": [
+      {
+        "name": "hidden-duckbill-clip-connector",
+        "sampled": 95,
+        "inside": 69
+      },
+      {
+        "name": "soft-hair-grip-pad-intentional-contact",
+        "sampled": 82,
+        "inside": 75
+      },
+      {
+        "name": "music-left-note-head",
+        "sampled": 93,
+        "inside": 0
+      },
+      {
+        "name": "music-right-note-head",
+        "sampled": 93,
+        "inside": 87
+      }
+    ]
+  },
+  {
+    "id": "ah1-clip-bow",
+    "analysis": {
+      "box": {
+        "min": [
+          0.28659237947846866,
+          3.3269736748172805,
+          0.5901207855263729
+        ],
+        "max": [
+          0.7732250794980253,
+          3.6722052911961183,
+          0.7949698670708873
+        ],
+        "size": [
+          0.48663270001955666,
+          0.3452316163788378,
+          0.20484908154451442
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 4022,
+        "triangles": 3520
+      },
+      "headInsideVertices": 976,
+      "minHeadSigned": 0.8881936891543103,
+      "maxY": 3.6521362959490093,
+      "minY": 3.335074854126857,
+      "maxX": 0.7572846557302833,
+      "minX": 0.3174054318649414,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 237,
+    "sampled": 636,
+    "rows": [
+      {
+        "name": "hidden-duckbill-clip-connector",
+        "sampled": 95,
+        "inside": 66
+      },
+      {
+        "name": "soft-hair-grip-pad-intentional-contact",
+        "sampled": 82,
+        "inside": 77
+      },
+      {
+        "name": "bow-left-rounded-loop",
+        "sampled": 98,
+        "inside": 42
+      },
+      {
+        "name": "bow-right-rounded-loop",
+        "sampled": 98,
+        "inside": 0
+      },
+      {
+        "name": "bow-center-knot",
+        "sampled": 93,
+        "inside": 0
+      },
+      {
+        "name": "bow-left-short-tail",
+        "sampled": 85,
+        "inside": 52
+      },
+      {
+        "name": "bow-right-short-tail",
+        "sampled": 85,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-clip-daisy",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.7291900862000784,
+          3.3168068156763537,
+          0.6392248286593679
+        ],
+        "max": [
+          -0.3659191345290083,
+          3.6813633308977116,
+          0.8412849339787687
+        ],
+        "size": [
+          0.3632709516710701,
+          0.3645565152213579,
+          0.20206010531940077
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 2785,
+        "triangles": 4344
+      },
+      "headInsideVertices": 26,
+      "minHeadSigned": 0.9569577029133948,
+      "maxY": 3.661849886248972,
+      "minY": 3.3363202603250928,
+      "maxX": -0.3718837185141379,
+      "minX": -0.7232255022149487,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 147,
+    "sampled": 1510,
+    "rows": [
+      {
+        "name": "hidden-duckbill-clip-connector",
+        "sampled": 95,
+        "inside": 30
+      },
+      {
+        "name": "soft-hair-grip-pad-intentional-contact",
+        "sampled": 82,
+        "inside": 45
+      },
+      {
+        "name": "daisy-green-backing",
+        "sampled": 98,
+        "inside": 18
+      },
+      {
+        "name": "daisy-rounded-petal-0",
+        "sampled": 93,
+        "inside": 34
+      },
+      {
+        "name": "daisy-rounded-petal-1",
+        "sampled": 93,
+        "inside": 0
+      },
+      {
+        "name": "daisy-rounded-petal-2",
+        "sampled": 93,
+        "inside": 0
+      },
+      {
+        "name": "daisy-rounded-petal-3",
+        "sampled": 93,
+        "inside": 0
+      },
+      {
+        "name": "daisy-rounded-petal-4",
+        "sampled": 93,
+        "inside": 0
+      },
+      {
+        "name": "daisy-rounded-petal-5",
+        "sampled": 93,
+        "inside": 20
+      }
+    ]
+  },
+  {
+    "id": "ah1-clip-pearl",
+    "analysis": {
+      "box": {
+        "min": [
+          0.38577134668040836,
+          3.326260666237295,
+          0.6080802684689524
+        ],
+        "max": [
+          0.7512088542076525,
+          3.5937985762860785,
+          0.8161088526232343
+        ],
+        "size": [
+          0.36543750752724413,
+          0.26753791004878336,
+          0.20802858415428194
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 1401,
+        "triangles": 2228
+      },
+      "headInsideVertices": 192,
+      "minHeadSigned": 0.9119796809963573,
+      "maxY": 3.588718872081981,
+      "minY": 3.3311561712387605,
+      "maxX": 0.7448621382627276,
+      "minX": 0.395089097174245,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 106,
+    "sampled": 586,
+    "rows": [
+      {
+        "name": "hidden-duckbill-clip-connector",
+        "sampled": 95,
+        "inside": 30
+      },
+      {
+        "name": "soft-hair-grip-pad-intentional-contact",
+        "sampled": 82,
+        "inside": 53
+      },
+      {
+        "name": "pearl-curved-gold-pin",
+        "sampled": 136,
+        "inside": 18
+      },
+      {
+        "name": "pearl-large",
+        "sampled": 98,
+        "inside": 5
+      },
+      {
+        "name": "pearl-medium",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "pearl-small",
+        "sampled": 93,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-clip-key",
+    "analysis": {
+      "box": {
+        "min": [
+          -0.6585693602446254,
+          3.3162787814269525,
+          0.6190354590663113
+        ],
+        "max": [
+          -0.4538305172744685,
+          3.735236923405968,
+          0.7733346243229937
+        ],
+        "size": [
+          0.20473884297015693,
+          0.4189581419790156,
+          0.1542991652566824
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 2049,
+        "triangles": 3204
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 0.969707928748104,
+      "maxY": 3.7258527424147854,
+      "minY": 3.3178127687367565,
+      "maxX": -0.46575223722403136,
+      "minX": -0.6466476402950626,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 142,
+    "sampled": 716,
+    "rows": [
+      {
+        "name": "hidden-duckbill-clip-connector",
+        "sampled": 95,
+        "inside": 32
+      },
+      {
+        "name": "soft-hair-grip-pad-intentional-contact",
+        "sampled": 82,
+        "inside": 56
+      },
+      {
+        "name": "key-round-bow",
+        "sampled": 113,
+        "inside": 0
+      },
+      {
+        "name": "key-short-rounded-shaft",
+        "sampled": 95,
+        "inside": 0
+      },
+      {
+        "name": "key-first-blunt-tooth",
+        "sampled": 95,
+        "inside": 40
+      },
+      {
+        "name": "key-second-blunt-tooth",
+        "sampled": 95,
+        "inside": 14
+      },
+      {
+        "name": "key-shaft-rounded-end",
+        "sampled": 141,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-clip-brush",
+    "analysis": {
+      "box": {
+        "min": [
+          0.5107603173036834,
+          3.3266777991087406,
+          0.6195690142639102
+        ],
+        "max": [
+          0.6487581147138151,
+          3.754580125307732,
+          0.787528447039958
+        ],
+        "size": [
+          0.13799779741013163,
+          0.4279023261989914,
+          0.16795943277604775
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -0.9583882778895738,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          0.9583882778895738,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          1.9167765557791476,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 1841,
+        "triangles": 2904
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 0.9707060726156714,
+      "maxY": 3.749390741409686,
+      "minY": 3.3297450907346264,
+      "maxX": 0.6344183823205429,
+      "minX": 0.5189984806728238,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 68,
+    "sampled": 685,
+    "rows": [
+      {
+        "name": "hidden-duckbill-clip-connector",
+        "sampled": 95,
+        "inside": 23
+      },
+      {
+        "name": "soft-hair-grip-pad-intentional-contact",
+        "sampled": 82,
+        "inside": 45
+      },
+      {
+        "name": "paintbrush-wood-handle",
+        "sampled": 87,
+        "inside": 0
+      },
+      {
+        "name": "paintbrush-rounded-handle-end",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "paintbrush-gold-ferrule",
+        "sampled": 95,
+        "inside": 0
+      },
+      {
+        "name": "paintbrush-blue-rounded-bristle",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "paintbrush-bristle-groove--0032",
+        "sampled": 54,
+        "inside": 0
+      },
+      {
+        "name": "paintbrush-bristle-groove-0",
+        "sampled": 54,
+        "inside": 0
+      },
+      {
+        "name": "paintbrush-bristle-groove-0032",
+        "sampled": 54,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-ear-cherry",
+    "analysis": {
+      "box": {
+        "min": [
+          -1.1540156963467598,
+          2.42,
+          0.17446590960025787
+        ],
+        "max": [
+          1.1540156963467598,
+          3.046339511871338,
+          0.48912506341934203
+        ],
+        "size": [
+          2.3080313926935196,
+          0.626339511871338,
+          0.31465915381908416
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -1.1540156963467598,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          1.1540156963467598,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          2.3080313926935196,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 2056,
+        "triangles": 3328
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 1.036696300503101,
+      "maxY": 3.046339511871338,
+      "minY": 2.42,
+      "maxX": 1.1540156963467598,
+      "minX": -1.1540156963467598,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 0,
+    "sampled": 1318,
+    "rows": [
+      {
+        "name": "L-rounded-ear-hook",
+        "sampled": 152,
+        "inside": 0
+      },
+      {
+        "name": "L-cherry-short-stem",
+        "sampled": 91,
+        "inside": 0
+      },
+      {
+        "name": "L-cherry-rounded-fruit",
+        "sampled": 98,
+        "inside": 0
+      },
+      {
+        "name": "L-cherry-small-leaf",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "L-cherry-highlight",
+        "sampled": 141,
+        "inside": 0
+      },
+      {
+        "name": "R-rounded-ear-hook",
+        "sampled": 152,
+        "inside": 0
+      },
+      {
+        "name": "R-cherry-short-stem",
+        "sampled": 91,
+        "inside": 0
+      },
+      {
+        "name": "R-cherry-rounded-fruit",
+        "sampled": 98,
+        "inside": 0
+      },
+      {
+        "name": "R-cherry-small-leaf",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-cherry-highlight",
+        "sampled": 141,
+        "inside": 0
+      }
+    ]
+  },
+  {
+    "id": "ah1-ear-bell",
+    "analysis": {
+      "box": {
+        "min": [
+          -1.135000005364418,
+          2.4250000000000003,
+          0.17446590960025787
+        ],
+        "max": [
+          1.135000005364418,
+          3.046339511871338,
+          0.47500000536441805
+        ],
+        "size": [
+          2.270000010728836,
+          0.6213395118713376,
+          0.3005340957641602
+        ]
+      },
+      "avatarBox": {
+        "min": [
+          -1.135000005364418,
+          0,
+          -0.901198581822894
+        ],
+        "max": [
+          1.135000005364418,
+          4.504175874983812,
+          0.9011985818228939
+        ],
+        "size": [
+          2.270000010728836,
+          4.504175874983812,
+          1.802397163645788
+        ]
+      },
+      "stats": {
+        "vertices": 2100,
+        "triangles": 3488
+      },
+      "headInsideVertices": 0,
+      "minHeadSigned": 1.036696300503101,
+      "maxY": 3.046339511871338,
+      "minY": 2.4250000000000003,
+      "maxX": 1.135000005364418,
+      "minX": -1.135000005364418,
+      "quiz": {
+        "topY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRect": 0,
+        "outsideCircle": 0,
+        "topOver": 0,
+        "heroOver": 0
+      }
+    },
+    "inside": 0,
+    "sampled": 1206,
+    "rows": [
+      {
+        "name": "L-rounded-ear-hook",
+        "sampled": 152,
+        "inside": 0
+      },
+      {
+        "name": "L-rounded-bell-body",
+        "sampled": 84,
+        "inside": 0
+      },
+      {
+        "name": "L-bell-rounded-rim",
+        "sampled": 104,
+        "inside": 0
+      },
+      {
+        "name": "L-bell-fixed-clapper",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "L-bell-top-loop",
+        "sampled": 86,
+        "inside": 0
+      },
+      {
+        "name": "R-rounded-ear-hook",
+        "sampled": 152,
+        "inside": 0
+      },
+      {
+        "name": "R-rounded-bell-body",
+        "sampled": 84,
+        "inside": 0
+      },
+      {
+        "name": "R-bell-rounded-rim",
+        "sampled": 104,
+        "inside": 0
+      },
+      {
+        "name": "R-bell-fixed-clapper",
+        "sampled": 82,
+        "inside": 0
+      },
+      {
+        "name": "R-bell-top-loop",
+        "sampled": 86,
+        "inside": 0
+      }
+    ]
+  }
+]

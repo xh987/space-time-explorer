@@ -1,0 +1,4186 @@
+{
+  "schema": "xingya-apparel-head-design-handoff/v1",
+  "batch": "xingya-apparel-head-b1",
+  "designVersion": "1.0.0",
+  "exportedAt": "2026-12-19T16:51:19.583Z",
+  "status": "DESIGN_CANDIDATES_ONLY_NOT_IN_PRODUCTION_COMMERCE",
+  "counts": {
+    "total": 18,
+    "headwear": 6,
+    "glasses": 4,
+    "hairClip": 6,
+    "ear": 2
+  },
+  "coordinateSystem": "v1-normalized-avatar-root",
+  "avatar": {
+    "base": "harness/assets/xingya-base.glb",
+    "front": "+Z",
+    "normalizedHeight": 4.15,
+    "safety": {
+      "quiz48TopY": 4.6005,
+      "hero327TopY": 4.755,
+      "targetHatMaxY": 4.55,
+      "quizRectHalfWidth": 1.854,
+      "quizBottomY": 1.203,
+      "circleCenterY": 2.90175,
+      "circleRadius": 1.69875
+    }
+  },
+  "budgets": {
+    "glbMaxBytes": 1048576,
+    "trianglesMax": 8000
+  },
+  "duplicateAudit": {
+    "existingHeadwear": [
+      "hat-beret",
+      "hat-crown",
+      "hat-phones",
+      "hat-hood",
+      "hat-cap",
+      "hat-beret2",
+      "headband-bunny",
+      "hat-graduate",
+      "headset-cat",
+      "helm-knight",
+      "crown-cards",
+      "crown-atlas",
+      "headwear-fivecrown",
+      "hat-paper-boat",
+      "hat-magnifier",
+      "hat-hourglass",
+      "hat-rain-cloud",
+      "helm-diver",
+      "hat-rocket",
+      "hat-lighthouse",
+      "hat-moon-cradle",
+      "b6-hat-antenna",
+      "b6-hat-perfect-orbit",
+      "b6-hat-open-book",
+      "b6-hat-planet-phone",
+      "cw2-hat-nest",
+      "cw2-hat-fox",
+      "cw3-hat-feather"
+    ],
+    "existingGlasses": [
+      "glass-round",
+      "glass-square",
+      "glass-sun",
+      "glass-star",
+      "face-glasses",
+      "b6-glass-bolt",
+      "b6-glass-heart",
+      "b6-glass-check-visor",
+      "b6-glass-monocle",
+      "b6-glass-cat-eye",
+      "history-glasses",
+      "geography-glasses",
+      "morality-glasses",
+      "biology-goggles",
+      "chemistry-goggles"
+    ],
+    "existingHairClips": [
+      "cw2-clip-satellite",
+      "cw2-clip-constitution",
+      "cw2-clip-molecule",
+      "cw2-clip-coin",
+      "cw3-clip-oracle",
+      "cw3-clip-salt",
+      "cw3-clip-eco",
+      "cw3-clip-letter",
+      "cw3-clip-pinecone",
+      "cw3-clip-element"
+    ],
+    "existingEar": [
+      "ear-stud",
+      "ear-hoop",
+      "ear-wing",
+      "ear-chain",
+      "ear-peak",
+      "ear-day300",
+      "cw2-ear-leaf",
+      "cw2-ear-crystal",
+      "cw3-ear-shell"
+    ],
+    "excludedNearbyThemes": [
+      "纸船/纸帆 ≠ 纸鹤",
+      "满分铅笔 tool ≠ 短画笔 hairClip",
+      "圆珠耳钉 ear ≠ 三珍珠 hairClip",
+      "月牙耳环/月牙帽 ≠ 樱桃与圆铃",
+      "环保绿叶发夹 ≠ 白瓣雏菊"
+    ],
+    "result": "18 个新 ID 均未出现在现有目录或 b6/b2/b3 清单；主轮廓和槽位均通过名称/题材人工排重。"
+  },
+  "slotRules": {
+    "headwear": {
+      "mutexGroup": "headwear",
+      "sprout": "hide-while-equipped-restore-if-no-other-hiding-hat",
+      "coexist": [
+        "glasses",
+        "hairClip",
+        "ear",
+        "mask per existing R1/R2"
+      ],
+      "exceptions": [
+        "helm-diver: glasses/ear/hairClip hidden",
+        "full-coverage hoods: hairClip hidden after pair audit"
+      ]
+    },
+    "glasses": {
+      "mutexGroup": "glasses",
+      "sprout": "unchanged",
+      "coexist": [
+        "6 new hats",
+        "7 ordinary legacy hats",
+        "hairClip",
+        "ear"
+      ],
+      "exceptions": [
+        "any mask: glasses hidden by existing R1",
+        "helm-diver: glasses hidden R2"
+      ]
+    },
+    "hairClip": {
+      "mutexGroup": "hairClip",
+      "implementation": "new independent render/equip layer; do not reuse hair or headwear",
+      "renderOrder": 30,
+      "sprout": "unchanged",
+      "coexist": [
+        "ordinary hats except full coverage",
+        "glasses after 24 pair contact probes",
+        "ear"
+      ],
+      "exceptions": [
+        "helm-diver: hidden, equipped ID preserved",
+        "hat-hood and unreviewed full-coverage headwear: hidden",
+        "any mask: conservatively hidden until that exact pair is rendered and whitelisted"
+      ]
+    },
+    "ear": {
+      "mutexGroup": "ear",
+      "sprout": "unchanged",
+      "coexist": [
+        "ordinary hats",
+        "glasses",
+        "hairClip",
+        "face paint"
+      ],
+      "exceptions": [
+        "helm-diver: hidden and cleared per existing R2",
+        "large masks/long earrings: pair review remains"
+      ]
+    }
+  },
+  "compatibility": "compatibility-rules.json",
+  "fitParameters": "fit-parameters.json",
+  "files": [
+    {
+      "id": "ah1-hat-crane",
+      "model": "models/ah1-hat-crane.glb",
+      "thumbnail176": "thumbs/ah1-hat-crane-176.webp",
+      "thumbnail176Png": "thumbs/ah1-hat-crane-176.png",
+      "tryOn430": "tryon/ah1-hat-crane-430.png",
+      "tryOn375": "tryon/ah1-hat-crane-375.png",
+      "hero327": "tryon/ah1-hat-crane-hero327.png",
+      "avatar36": "avatars/ah1-hat-crane-36.png",
+      "avatar48": "avatars/ah1-hat-crane-48.png",
+      "avatar64": "avatars/ah1-hat-crane-64.png",
+      "avatar362x": "avatars/ah1-hat-crane-36@2x.png",
+      "avatar482x": "avatars/ah1-hat-crane-48@2x.png",
+      "avatar642x": "avatars/ah1-hat-crane-64@2x.png",
+      "front520": "screenshots/ah1-hat-crane-front520.png",
+      "quarter520": "screenshots/ah1-hat-crane-quarter520.png",
+      "side520": "screenshots/ah1-hat-crane-side520.png",
+      "quiz300": "screenshots/ah1-hat-crane-quiz300.png"
+    },
+    {
+      "id": "ah1-hat-windmill",
+      "model": "models/ah1-hat-windmill.glb",
+      "thumbnail176": "thumbs/ah1-hat-windmill-176.webp",
+      "thumbnail176Png": "thumbs/ah1-hat-windmill-176.png",
+      "tryOn430": "tryon/ah1-hat-windmill-430.png",
+      "tryOn375": "tryon/ah1-hat-windmill-375.png",
+      "hero327": "tryon/ah1-hat-windmill-hero327.png",
+      "avatar36": "avatars/ah1-hat-windmill-36.png",
+      "avatar48": "avatars/ah1-hat-windmill-48.png",
+      "avatar64": "avatars/ah1-hat-windmill-64.png",
+      "avatar362x": "avatars/ah1-hat-windmill-36@2x.png",
+      "avatar482x": "avatars/ah1-hat-windmill-48@2x.png",
+      "avatar642x": "avatars/ah1-hat-windmill-64@2x.png",
+      "front520": "screenshots/ah1-hat-windmill-front520.png",
+      "quarter520": "screenshots/ah1-hat-windmill-quarter520.png",
+      "side520": "screenshots/ah1-hat-windmill-side520.png",
+      "quiz300": "screenshots/ah1-hat-windmill-quiz300.png"
+    },
+    {
+      "id": "ah1-hat-strawberry",
+      "model": "models/ah1-hat-strawberry.glb",
+      "thumbnail176": "thumbs/ah1-hat-strawberry-176.webp",
+      "thumbnail176Png": "thumbs/ah1-hat-strawberry-176.png",
+      "tryOn430": "tryon/ah1-hat-strawberry-430.png",
+      "tryOn375": "tryon/ah1-hat-strawberry-375.png",
+      "hero327": "tryon/ah1-hat-strawberry-hero327.png",
+      "avatar36": "avatars/ah1-hat-strawberry-36.png",
+      "avatar48": "avatars/ah1-hat-strawberry-48.png",
+      "avatar64": "avatars/ah1-hat-strawberry-64.png",
+      "avatar362x": "avatars/ah1-hat-strawberry-36@2x.png",
+      "avatar482x": "avatars/ah1-hat-strawberry-48@2x.png",
+      "avatar642x": "avatars/ah1-hat-strawberry-64@2x.png",
+      "front520": "screenshots/ah1-hat-strawberry-front520.png",
+      "quarter520": "screenshots/ah1-hat-strawberry-quarter520.png",
+      "side520": "screenshots/ah1-hat-strawberry-side520.png",
+      "quiz300": "screenshots/ah1-hat-strawberry-quiz300.png"
+    },
+    {
+      "id": "ah1-hat-acorn",
+      "model": "models/ah1-hat-acorn.glb",
+      "thumbnail176": "thumbs/ah1-hat-acorn-176.webp",
+      "thumbnail176Png": "thumbs/ah1-hat-acorn-176.png",
+      "tryOn430": "tryon/ah1-hat-acorn-430.png",
+      "tryOn375": "tryon/ah1-hat-acorn-375.png",
+      "hero327": "tryon/ah1-hat-acorn-hero327.png",
+      "avatar36": "avatars/ah1-hat-acorn-36.png",
+      "avatar48": "avatars/ah1-hat-acorn-48.png",
+      "avatar64": "avatars/ah1-hat-acorn-64.png",
+      "avatar362x": "avatars/ah1-hat-acorn-36@2x.png",
+      "avatar482x": "avatars/ah1-hat-acorn-48@2x.png",
+      "avatar642x": "avatars/ah1-hat-acorn-64@2x.png",
+      "front520": "screenshots/ah1-hat-acorn-front520.png",
+      "quarter520": "screenshots/ah1-hat-acorn-quarter520.png",
+      "side520": "screenshots/ah1-hat-acorn-side520.png",
+      "quiz300": "screenshots/ah1-hat-acorn-quiz300.png"
+    },
+    {
+      "id": "ah1-hat-teapot",
+      "model": "models/ah1-hat-teapot.glb",
+      "thumbnail176": "thumbs/ah1-hat-teapot-176.webp",
+      "thumbnail176Png": "thumbs/ah1-hat-teapot-176.png",
+      "tryOn430": "tryon/ah1-hat-teapot-430.png",
+      "tryOn375": "tryon/ah1-hat-teapot-375.png",
+      "hero327": "tryon/ah1-hat-teapot-hero327.png",
+      "avatar36": "avatars/ah1-hat-teapot-36.png",
+      "avatar48": "avatars/ah1-hat-teapot-48.png",
+      "avatar64": "avatars/ah1-hat-teapot-64.png",
+      "avatar362x": "avatars/ah1-hat-teapot-36@2x.png",
+      "avatar482x": "avatars/ah1-hat-teapot-48@2x.png",
+      "avatar642x": "avatars/ah1-hat-teapot-64@2x.png",
+      "front520": "screenshots/ah1-hat-teapot-front520.png",
+      "quarter520": "screenshots/ah1-hat-teapot-quarter520.png",
+      "side520": "screenshots/ah1-hat-teapot-side520.png",
+      "quiz300": "screenshots/ah1-hat-teapot-quiz300.png"
+    },
+    {
+      "id": "ah1-hat-kite",
+      "model": "models/ah1-hat-kite.glb",
+      "thumbnail176": "thumbs/ah1-hat-kite-176.webp",
+      "thumbnail176Png": "thumbs/ah1-hat-kite-176.png",
+      "tryOn430": "tryon/ah1-hat-kite-430.png",
+      "tryOn375": "tryon/ah1-hat-kite-375.png",
+      "hero327": "tryon/ah1-hat-kite-hero327.png",
+      "avatar36": "avatars/ah1-hat-kite-36.png",
+      "avatar48": "avatars/ah1-hat-kite-48.png",
+      "avatar64": "avatars/ah1-hat-kite-64.png",
+      "avatar362x": "avatars/ah1-hat-kite-36@2x.png",
+      "avatar482x": "avatars/ah1-hat-kite-48@2x.png",
+      "avatar642x": "avatars/ah1-hat-kite-64@2x.png",
+      "front520": "screenshots/ah1-hat-kite-front520.png",
+      "quarter520": "screenshots/ah1-hat-kite-quarter520.png",
+      "side520": "screenshots/ah1-hat-kite-side520.png",
+      "quiz300": "screenshots/ah1-hat-kite-quiz300.png"
+    },
+    {
+      "id": "ah1-glass-hex",
+      "model": "models/ah1-glass-hex.glb",
+      "thumbnail176": "thumbs/ah1-glass-hex-176.webp",
+      "thumbnail176Png": "thumbs/ah1-glass-hex-176.png",
+      "tryOn430": "tryon/ah1-glass-hex-430.png",
+      "tryOn375": "tryon/ah1-glass-hex-375.png",
+      "hero327": "tryon/ah1-glass-hex-hero327.png",
+      "avatar36": "avatars/ah1-glass-hex-36.png",
+      "avatar48": "avatars/ah1-glass-hex-48.png",
+      "avatar64": "avatars/ah1-glass-hex-64.png",
+      "avatar362x": "avatars/ah1-glass-hex-36@2x.png",
+      "avatar482x": "avatars/ah1-glass-hex-48@2x.png",
+      "avatar642x": "avatars/ah1-glass-hex-64@2x.png",
+      "front520": "screenshots/ah1-glass-hex-front520.png",
+      "quarter520": "screenshots/ah1-glass-hex-quarter520.png",
+      "side520": "screenshots/ah1-glass-hex-side520.png",
+      "quiz300": "screenshots/ah1-glass-hex-quiz300.png"
+    },
+    {
+      "id": "ah1-glass-browline",
+      "model": "models/ah1-glass-browline.glb",
+      "thumbnail176": "thumbs/ah1-glass-browline-176.webp",
+      "thumbnail176Png": "thumbs/ah1-glass-browline-176.png",
+      "tryOn430": "tryon/ah1-glass-browline-430.png",
+      "tryOn375": "tryon/ah1-glass-browline-375.png",
+      "hero327": "tryon/ah1-glass-browline-hero327.png",
+      "avatar36": "avatars/ah1-glass-browline-36.png",
+      "avatar48": "avatars/ah1-glass-browline-48.png",
+      "avatar64": "avatars/ah1-glass-browline-64.png",
+      "avatar362x": "avatars/ah1-glass-browline-36@2x.png",
+      "avatar482x": "avatars/ah1-glass-browline-48@2x.png",
+      "avatar642x": "avatars/ah1-glass-browline-64@2x.png",
+      "front520": "screenshots/ah1-glass-browline-front520.png",
+      "quarter520": "screenshots/ah1-glass-browline-quarter520.png",
+      "side520": "screenshots/ah1-glass-browline-side520.png",
+      "quiz300": "screenshots/ah1-glass-browline-quiz300.png"
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "model": "models/ah1-glass-rimless.glb",
+      "thumbnail176": "thumbs/ah1-glass-rimless-176.webp",
+      "thumbnail176Png": "thumbs/ah1-glass-rimless-176.png",
+      "tryOn430": "tryon/ah1-glass-rimless-430.png",
+      "tryOn375": "tryon/ah1-glass-rimless-375.png",
+      "hero327": "tryon/ah1-glass-rimless-hero327.png",
+      "avatar36": "avatars/ah1-glass-rimless-36.png",
+      "avatar48": "avatars/ah1-glass-rimless-48.png",
+      "avatar64": "avatars/ah1-glass-rimless-64.png",
+      "avatar362x": "avatars/ah1-glass-rimless-36@2x.png",
+      "avatar482x": "avatars/ah1-glass-rimless-48@2x.png",
+      "avatar642x": "avatars/ah1-glass-rimless-64@2x.png",
+      "front520": "screenshots/ah1-glass-rimless-front520.png",
+      "quarter520": "screenshots/ah1-glass-rimless-quarter520.png",
+      "side520": "screenshots/ah1-glass-rimless-side520.png",
+      "quiz300": "screenshots/ah1-glass-rimless-quiz300.png"
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "model": "models/ah1-glass-shutter.glb",
+      "thumbnail176": "thumbs/ah1-glass-shutter-176.webp",
+      "thumbnail176Png": "thumbs/ah1-glass-shutter-176.png",
+      "tryOn430": "tryon/ah1-glass-shutter-430.png",
+      "tryOn375": "tryon/ah1-glass-shutter-375.png",
+      "hero327": "tryon/ah1-glass-shutter-hero327.png",
+      "avatar36": "avatars/ah1-glass-shutter-36.png",
+      "avatar48": "avatars/ah1-glass-shutter-48.png",
+      "avatar64": "avatars/ah1-glass-shutter-64.png",
+      "avatar362x": "avatars/ah1-glass-shutter-36@2x.png",
+      "avatar482x": "avatars/ah1-glass-shutter-48@2x.png",
+      "avatar642x": "avatars/ah1-glass-shutter-64@2x.png",
+      "front520": "screenshots/ah1-glass-shutter-front520.png",
+      "quarter520": "screenshots/ah1-glass-shutter-quarter520.png",
+      "side520": "screenshots/ah1-glass-shutter-side520.png",
+      "quiz300": "screenshots/ah1-glass-shutter-quiz300.png"
+    },
+    {
+      "id": "ah1-clip-music",
+      "model": "models/ah1-clip-music.glb",
+      "thumbnail176": "thumbs/ah1-clip-music-176.webp",
+      "thumbnail176Png": "thumbs/ah1-clip-music-176.png",
+      "tryOn430": "tryon/ah1-clip-music-430.png",
+      "tryOn375": "tryon/ah1-clip-music-375.png",
+      "hero327": "tryon/ah1-clip-music-hero327.png",
+      "avatar36": "avatars/ah1-clip-music-36.png",
+      "avatar48": "avatars/ah1-clip-music-48.png",
+      "avatar64": "avatars/ah1-clip-music-64.png",
+      "avatar362x": "avatars/ah1-clip-music-36@2x.png",
+      "avatar482x": "avatars/ah1-clip-music-48@2x.png",
+      "avatar642x": "avatars/ah1-clip-music-64@2x.png",
+      "front520": "screenshots/ah1-clip-music-front520.png",
+      "quarter520": "screenshots/ah1-clip-music-quarter520.png",
+      "side520": "screenshots/ah1-clip-music-side520.png",
+      "quiz300": "screenshots/ah1-clip-music-quiz300.png"
+    },
+    {
+      "id": "ah1-clip-bow",
+      "model": "models/ah1-clip-bow.glb",
+      "thumbnail176": "thumbs/ah1-clip-bow-176.webp",
+      "thumbnail176Png": "thumbs/ah1-clip-bow-176.png",
+      "tryOn430": "tryon/ah1-clip-bow-430.png",
+      "tryOn375": "tryon/ah1-clip-bow-375.png",
+      "hero327": "tryon/ah1-clip-bow-hero327.png",
+      "avatar36": "avatars/ah1-clip-bow-36.png",
+      "avatar48": "avatars/ah1-clip-bow-48.png",
+      "avatar64": "avatars/ah1-clip-bow-64.png",
+      "avatar362x": "avatars/ah1-clip-bow-36@2x.png",
+      "avatar482x": "avatars/ah1-clip-bow-48@2x.png",
+      "avatar642x": "avatars/ah1-clip-bow-64@2x.png",
+      "front520": "screenshots/ah1-clip-bow-front520.png",
+      "quarter520": "screenshots/ah1-clip-bow-quarter520.png",
+      "side520": "screenshots/ah1-clip-bow-side520.png",
+      "quiz300": "screenshots/ah1-clip-bow-quiz300.png"
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "model": "models/ah1-clip-daisy.glb",
+      "thumbnail176": "thumbs/ah1-clip-daisy-176.webp",
+      "thumbnail176Png": "thumbs/ah1-clip-daisy-176.png",
+      "tryOn430": "tryon/ah1-clip-daisy-430.png",
+      "tryOn375": "tryon/ah1-clip-daisy-375.png",
+      "hero327": "tryon/ah1-clip-daisy-hero327.png",
+      "avatar36": "avatars/ah1-clip-daisy-36.png",
+      "avatar48": "avatars/ah1-clip-daisy-48.png",
+      "avatar64": "avatars/ah1-clip-daisy-64.png",
+      "avatar362x": "avatars/ah1-clip-daisy-36@2x.png",
+      "avatar482x": "avatars/ah1-clip-daisy-48@2x.png",
+      "avatar642x": "avatars/ah1-clip-daisy-64@2x.png",
+      "front520": "screenshots/ah1-clip-daisy-front520.png",
+      "quarter520": "screenshots/ah1-clip-daisy-quarter520.png",
+      "side520": "screenshots/ah1-clip-daisy-side520.png",
+      "quiz300": "screenshots/ah1-clip-daisy-quiz300.png"
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "model": "models/ah1-clip-pearl.glb",
+      "thumbnail176": "thumbs/ah1-clip-pearl-176.webp",
+      "thumbnail176Png": "thumbs/ah1-clip-pearl-176.png",
+      "tryOn430": "tryon/ah1-clip-pearl-430.png",
+      "tryOn375": "tryon/ah1-clip-pearl-375.png",
+      "hero327": "tryon/ah1-clip-pearl-hero327.png",
+      "avatar36": "avatars/ah1-clip-pearl-36.png",
+      "avatar48": "avatars/ah1-clip-pearl-48.png",
+      "avatar64": "avatars/ah1-clip-pearl-64.png",
+      "avatar362x": "avatars/ah1-clip-pearl-36@2x.png",
+      "avatar482x": "avatars/ah1-clip-pearl-48@2x.png",
+      "avatar642x": "avatars/ah1-clip-pearl-64@2x.png",
+      "front520": "screenshots/ah1-clip-pearl-front520.png",
+      "quarter520": "screenshots/ah1-clip-pearl-quarter520.png",
+      "side520": "screenshots/ah1-clip-pearl-side520.png",
+      "quiz300": "screenshots/ah1-clip-pearl-quiz300.png"
+    },
+    {
+      "id": "ah1-clip-key",
+      "model": "models/ah1-clip-key.glb",
+      "thumbnail176": "thumbs/ah1-clip-key-176.webp",
+      "thumbnail176Png": "thumbs/ah1-clip-key-176.png",
+      "tryOn430": "tryon/ah1-clip-key-430.png",
+      "tryOn375": "tryon/ah1-clip-key-375.png",
+      "hero327": "tryon/ah1-clip-key-hero327.png",
+      "avatar36": "avatars/ah1-clip-key-36.png",
+      "avatar48": "avatars/ah1-clip-key-48.png",
+      "avatar64": "avatars/ah1-clip-key-64.png",
+      "avatar362x": "avatars/ah1-clip-key-36@2x.png",
+      "avatar482x": "avatars/ah1-clip-key-48@2x.png",
+      "avatar642x": "avatars/ah1-clip-key-64@2x.png",
+      "front520": "screenshots/ah1-clip-key-front520.png",
+      "quarter520": "screenshots/ah1-clip-key-quarter520.png",
+      "side520": "screenshots/ah1-clip-key-side520.png",
+      "quiz300": "screenshots/ah1-clip-key-quiz300.png"
+    },
+    {
+      "id": "ah1-clip-brush",
+      "model": "models/ah1-clip-brush.glb",
+      "thumbnail176": "thumbs/ah1-clip-brush-176.webp",
+      "thumbnail176Png": "thumbs/ah1-clip-brush-176.png",
+      "tryOn430": "tryon/ah1-clip-brush-430.png",
+      "tryOn375": "tryon/ah1-clip-brush-375.png",
+      "hero327": "tryon/ah1-clip-brush-hero327.png",
+      "avatar36": "avatars/ah1-clip-brush-36.png",
+      "avatar48": "avatars/ah1-clip-brush-48.png",
+      "avatar64": "avatars/ah1-clip-brush-64.png",
+      "avatar362x": "avatars/ah1-clip-brush-36@2x.png",
+      "avatar482x": "avatars/ah1-clip-brush-48@2x.png",
+      "avatar642x": "avatars/ah1-clip-brush-64@2x.png",
+      "front520": "screenshots/ah1-clip-brush-front520.png",
+      "quarter520": "screenshots/ah1-clip-brush-quarter520.png",
+      "side520": "screenshots/ah1-clip-brush-side520.png",
+      "quiz300": "screenshots/ah1-clip-brush-quiz300.png"
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "model": "models/ah1-ear-cherry.glb",
+      "thumbnail176": "thumbs/ah1-ear-cherry-176.webp",
+      "thumbnail176Png": "thumbs/ah1-ear-cherry-176.png",
+      "tryOn430": "tryon/ah1-ear-cherry-430.png",
+      "tryOn375": "tryon/ah1-ear-cherry-375.png",
+      "hero327": "tryon/ah1-ear-cherry-hero327.png",
+      "avatar36": "avatars/ah1-ear-cherry-36.png",
+      "avatar48": "avatars/ah1-ear-cherry-48.png",
+      "avatar64": "avatars/ah1-ear-cherry-64.png",
+      "avatar362x": "avatars/ah1-ear-cherry-36@2x.png",
+      "avatar482x": "avatars/ah1-ear-cherry-48@2x.png",
+      "avatar642x": "avatars/ah1-ear-cherry-64@2x.png",
+      "front520": "screenshots/ah1-ear-cherry-front520.png",
+      "quarter520": "screenshots/ah1-ear-cherry-quarter520.png",
+      "side520": "screenshots/ah1-ear-cherry-side520.png",
+      "quiz300": "screenshots/ah1-ear-cherry-quiz300.png"
+    },
+    {
+      "id": "ah1-ear-bell",
+      "model": "models/ah1-ear-bell.glb",
+      "thumbnail176": "thumbs/ah1-ear-bell-176.webp",
+      "thumbnail176Png": "thumbs/ah1-ear-bell-176.png",
+      "tryOn430": "tryon/ah1-ear-bell-430.png",
+      "tryOn375": "tryon/ah1-ear-bell-375.png",
+      "hero327": "tryon/ah1-ear-bell-hero327.png",
+      "avatar36": "avatars/ah1-ear-bell-36.png",
+      "avatar48": "avatars/ah1-ear-bell-48.png",
+      "avatar64": "avatars/ah1-ear-bell-64.png",
+      "avatar362x": "avatars/ah1-ear-bell-36@2x.png",
+      "avatar482x": "avatars/ah1-ear-bell-48@2x.png",
+      "avatar642x": "avatars/ah1-ear-bell-64@2x.png",
+      "front520": "screenshots/ah1-ear-bell-front520.png",
+      "quarter520": "screenshots/ah1-ear-bell-quarter520.png",
+      "side520": "screenshots/ah1-ear-bell-side520.png",
+      "quiz300": "screenshots/ah1-ear-bell-quiz300.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "ah1-hat-crane",
+      "name": "纸鹤侧戴小帽",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "headwear",
+      "slot": "headwear",
+      "slotImplementation": "headwear",
+      "v1Anchor": "hat-side-right",
+      "transform": {
+        "position": [
+          0,
+          3.96,
+          0.03
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.96,
+        0.03
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "展开的双翅、短鹤颈、折面尾羽",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 180,
+      "achievement": null,
+      "mutexGroups": [
+        "headwear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "headwear",
+        "sprout": "hide-while-equipped-restore-if-no-other-hiding-hat",
+        "coexist": [
+          "glasses",
+          "hairClip",
+          "ear",
+          "mask per existing R1/R2"
+        ],
+        "exceptions": [
+          "helm-diver: glasses/ear/hairClip hidden",
+          "full-coverage hoods: hairClip hidden after pair audit"
+        ]
+      },
+      "renderOrderHint": 40,
+      "hideSprout": true,
+      "assets": {
+        "model": "models/ah1-hat-crane.glb",
+        "thumbnail176": "thumbs/ah1-hat-crane-176.webp",
+        "thumbnail176Png": "thumbs/ah1-hat-crane-176.png",
+        "tryOn430": "tryon/ah1-hat-crane-430.png",
+        "tryOn375": "tryon/ah1-hat-crane-375.png",
+        "hero327": "tryon/ah1-hat-crane-hero327.png",
+        "avatar36": "avatars/ah1-hat-crane-36.png",
+        "avatar48": "avatars/ah1-hat-crane-48.png",
+        "avatar64": "avatars/ah1-hat-crane-64.png",
+        "avatar362x": "avatars/ah1-hat-crane-36@2x.png",
+        "avatar482x": "avatars/ah1-hat-crane-48@2x.png",
+        "avatar642x": "avatars/ah1-hat-crane-64@2x.png",
+        "front520": "screenshots/ah1-hat-crane-front520.png",
+        "quarter520": "screenshots/ah1-hat-crane-quarter520.png",
+        "side520": "screenshots/ah1-hat-crane-side520.png",
+        "quiz300": "screenshots/ah1-hat-crane-quiz300.png"
+      },
+      "validation": {
+        "status": "HEIGHT_AND_STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 264304,
+        "glbSha256": "4a62c56bd18db7ce4c30ccaa55934100e0a25c551c854ce29c185dcc55d08337",
+        "under1MiB": true,
+        "triangles": 4892,
+        "vertices": 7000,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.7160590212687811,
+            3.65,
+            -0.4762739878892898
+          ],
+          "max": [
+            0.6312474566698074,
+            4.4495669287879265,
+            0.4662739878892898
+          ],
+          "size": [
+            1.3473064779385884,
+            0.7995669287879266,
+            0.9425479757785796
+          ]
+        },
+        "measuredMaxY": 4.444449055409468,
+        "measuredMinY": 3.65,
+        "measuredMinX": -0.7004285386037314,
+        "measuredMaxX": 0.6312474566698074,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": 4.55,
+        "heightTargetPass": true,
+        "headProbe": {
+          "sampled": 833,
+          "inside": 342,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": []
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 0,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "纸鹤翅膀与月牙/灯塔侧饰需按 pair 检查；不是旧纸船的船帆结构。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-hat-windmill",
+      "name": "四叶风车小帽",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "headwear",
+      "slot": "headwear",
+      "slotImplementation": "headwear",
+      "v1Anchor": "hat-crown",
+      "transform": {
+        "position": [
+          0,
+          3.94,
+          0.03
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.94,
+        0.03
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "四片圆钝风叶、中心圆钮、短立杆",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 180,
+      "achievement": null,
+      "mutexGroups": [
+        "headwear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "headwear",
+        "sprout": "hide-while-equipped-restore-if-no-other-hiding-hat",
+        "coexist": [
+          "glasses",
+          "hairClip",
+          "ear",
+          "mask per existing R1/R2"
+        ],
+        "exceptions": [
+          "helm-diver: glasses/ear/hairClip hidden",
+          "full-coverage hoods: hairClip hidden after pair audit"
+        ]
+      },
+      "renderOrderHint": 40,
+      "hideSprout": true,
+      "assets": {
+        "model": "models/ah1-hat-windmill.glb",
+        "thumbnail176": "thumbs/ah1-hat-windmill-176.webp",
+        "thumbnail176Png": "thumbs/ah1-hat-windmill-176.png",
+        "tryOn430": "tryon/ah1-hat-windmill-430.png",
+        "tryOn375": "tryon/ah1-hat-windmill-375.png",
+        "hero327": "tryon/ah1-hat-windmill-hero327.png",
+        "avatar36": "avatars/ah1-hat-windmill-36.png",
+        "avatar48": "avatars/ah1-hat-windmill-48.png",
+        "avatar64": "avatars/ah1-hat-windmill-64.png",
+        "avatar362x": "avatars/ah1-hat-windmill-36@2x.png",
+        "avatar482x": "avatars/ah1-hat-windmill-48@2x.png",
+        "avatar642x": "avatars/ah1-hat-windmill-64@2x.png",
+        "front520": "screenshots/ah1-hat-windmill-front520.png",
+        "quarter520": "screenshots/ah1-hat-windmill-quarter520.png",
+        "side520": "screenshots/ah1-hat-windmill-side520.png",
+        "quiz300": "screenshots/ah1-hat-windmill-quiz300.png"
+      },
+      "validation": {
+        "status": "HEIGHT_AND_STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 179736,
+        "glbSha256": "3e735fb4d4867f9432a18cb96bf60c3882887d78d14777049f3b2dde68826aa3",
+        "under1MiB": true,
+        "triangles": 6368,
+        "vertices": 3969,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.5332,
+            3.63,
+            -0.44689200997352596
+          ],
+          "max": [
+            0.5332,
+            4.518864900054616,
+            0.43689200997352595
+          ],
+          "size": [
+            1.0664,
+            0.8888649000546165,
+            0.8837840199470519
+          ]
+        },
+        "measuredMaxY": 4.516667246280078,
+        "measuredMinY": 3.63,
+        "measuredMinX": -0.5332,
+        "measuredMaxX": 0.5332,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": 4.55,
+        "heightTargetPass": true,
+        "headProbe": {
+          "sampled": 1157,
+          "inside": 556,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": []
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 0,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "风叶为固定装饰，不做旋转动画；与高马尾的后侧距离需动态复验。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-hat-strawberry",
+      "name": "草莓甜心小帽",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "headwear",
+      "slot": "headwear",
+      "slotImplementation": "headwear",
+      "v1Anchor": "hat-crown",
+      "transform": {
+        "position": [
+          0,
+          3.94,
+          0.02
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.94,
+        0.02
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "红色圆果、绿色萼片、浅色籽点",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 180,
+      "achievement": null,
+      "mutexGroups": [
+        "headwear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "headwear",
+        "sprout": "hide-while-equipped-restore-if-no-other-hiding-hat",
+        "coexist": [
+          "glasses",
+          "hairClip",
+          "ear",
+          "mask per existing R1/R2"
+        ],
+        "exceptions": [
+          "helm-diver: glasses/ear/hairClip hidden",
+          "full-coverage hoods: hairClip hidden after pair audit"
+        ]
+      },
+      "renderOrderHint": 40,
+      "hideSprout": true,
+      "assets": {
+        "model": "models/ah1-hat-strawberry.glb",
+        "thumbnail176": "thumbs/ah1-hat-strawberry-176.webp",
+        "thumbnail176Png": "thumbs/ah1-hat-strawberry-176.png",
+        "tryOn430": "tryon/ah1-hat-strawberry-430.png",
+        "tryOn375": "tryon/ah1-hat-strawberry-375.png",
+        "hero327": "tryon/ah1-hat-strawberry-hero327.png",
+        "avatar36": "avatars/ah1-hat-strawberry-36.png",
+        "avatar48": "avatars/ah1-hat-strawberry-48.png",
+        "avatar64": "avatars/ah1-hat-strawberry-64.png",
+        "avatar362x": "avatars/ah1-hat-strawberry-36@2x.png",
+        "avatar482x": "avatars/ah1-hat-strawberry-48@2x.png",
+        "avatar642x": "avatars/ah1-hat-strawberry-64@2x.png",
+        "front520": "screenshots/ah1-hat-strawberry-front520.png",
+        "quarter520": "screenshots/ah1-hat-strawberry-quarter520.png",
+        "side520": "screenshots/ah1-hat-strawberry-side520.png",
+        "quiz300": "screenshots/ah1-hat-strawberry-quiz300.png"
+      },
+      "validation": {
+        "status": "HEIGHT_AND_STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 174440,
+        "glbSha256": "faea834e1f7302d9d91c7af08ec02823190eff2e8185476d980ae5039f70aed3",
+        "under1MiB": true,
+        "triangles": 5944,
+        "vertices": 3733,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.558,
+            3.63,
+            -0.4764799952507019
+          ],
+          "max": [
+            0.558,
+            4.5152414447673115,
+            0.44647999525070187
+          ],
+          "size": [
+            1.116,
+            0.8852414447673116,
+            0.9229599905014038
+          ]
+        },
+        "measuredMaxY": 4.51388100009019,
+        "measuredMinY": 3.63,
+        "measuredMinX": -0.558,
+        "measuredMaxX": 0.558,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": 4.55,
+        "heightTargetPass": true,
+        "headProbe": {
+          "sampled": 2113,
+          "inside": 1310,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "strawberry-lower-round-tip",
+              "sampled": 98,
+              "inside": 98
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 0,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "籽点仅做少量正面浮雕；不使用尖锐果刺。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-hat-acorn",
+      "name": "圆顶橡果小帽",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "headwear",
+      "slot": "headwear",
+      "slotImplementation": "headwear",
+      "v1Anchor": "hat-crown",
+      "transform": {
+        "position": [
+          0,
+          3.94,
+          0.01
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.94,
+        0.01
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "棕色橡果帽盖、浅金果身、短圆果柄",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 180,
+      "achievement": null,
+      "mutexGroups": [
+        "headwear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "headwear",
+        "sprout": "hide-while-equipped-restore-if-no-other-hiding-hat",
+        "coexist": [
+          "glasses",
+          "hairClip",
+          "ear",
+          "mask per existing R1/R2"
+        ],
+        "exceptions": [
+          "helm-diver: glasses/ear/hairClip hidden",
+          "full-coverage hoods: hairClip hidden after pair audit"
+        ]
+      },
+      "renderOrderHint": 40,
+      "hideSprout": true,
+      "assets": {
+        "model": "models/ah1-hat-acorn.glb",
+        "thumbnail176": "thumbs/ah1-hat-acorn-176.webp",
+        "thumbnail176Png": "thumbs/ah1-hat-acorn-176.png",
+        "tryOn430": "tryon/ah1-hat-acorn-430.png",
+        "tryOn375": "tryon/ah1-hat-acorn-375.png",
+        "hero327": "tryon/ah1-hat-acorn-hero327.png",
+        "avatar36": "avatars/ah1-hat-acorn-36.png",
+        "avatar48": "avatars/ah1-hat-acorn-48.png",
+        "avatar64": "avatars/ah1-hat-acorn-64.png",
+        "avatar362x": "avatars/ah1-hat-acorn-36@2x.png",
+        "avatar482x": "avatars/ah1-hat-acorn-48@2x.png",
+        "avatar642x": "avatars/ah1-hat-acorn-64@2x.png",
+        "front520": "screenshots/ah1-hat-acorn-front520.png",
+        "quarter520": "screenshots/ah1-hat-acorn-quarter520.png",
+        "side520": "screenshots/ah1-hat-acorn-side520.png",
+        "quiz300": "screenshots/ah1-hat-acorn-quiz300.png"
+      },
+      "validation": {
+        "status": "HEIGHT_AND_STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 174696,
+        "glbSha256": "c34af6f618217e561e9e681793c0fb08445dfff474ea6ec22a86f1cb44045387",
+        "under1MiB": true,
+        "triangles": 6020,
+        "vertices": 3742,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.558,
+            3.6,
+            -0.4864799952507019
+          ],
+          "max": [
+            0.558,
+            4.533,
+            0.43647999525070186
+          ],
+          "size": [
+            1.116,
+            0.9330000000000003,
+            0.9229599905014038
+          ]
+        },
+        "measuredMaxY": 4.533,
+        "measuredMinY": 3.6,
+        "measuredMinX": -0.558,
+        "measuredMaxX": 0.558,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": 4.55,
+        "heightTargetPass": true,
+        "headProbe": {
+          "sampled": 2275,
+          "inside": 276,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "acorn-cap-rounded-rim",
+              "sampled": 87,
+              "inside": 11
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 0,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "帽盖鳞片用低对比浮雕，不做密集尖片。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-hat-teapot",
+      "name": "暖暖小茶壶帽",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "headwear",
+      "slot": "headwear",
+      "slotImplementation": "headwear",
+      "v1Anchor": "hat-crown",
+      "transform": {
+        "position": [
+          0,
+          3.92,
+          0.02
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.92,
+        0.02
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "圆壶身、侧壶把、短圆壶嘴、盖钮",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 180,
+      "achievement": null,
+      "mutexGroups": [
+        "headwear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "headwear",
+        "sprout": "hide-while-equipped-restore-if-no-other-hiding-hat",
+        "coexist": [
+          "glasses",
+          "hairClip",
+          "ear",
+          "mask per existing R1/R2"
+        ],
+        "exceptions": [
+          "helm-diver: glasses/ear/hairClip hidden",
+          "full-coverage hoods: hairClip hidden after pair audit"
+        ]
+      },
+      "renderOrderHint": 40,
+      "hideSprout": true,
+      "assets": {
+        "model": "models/ah1-hat-teapot.glb",
+        "thumbnail176": "thumbs/ah1-hat-teapot-176.webp",
+        "thumbnail176Png": "thumbs/ah1-hat-teapot-176.png",
+        "tryOn430": "tryon/ah1-hat-teapot-430.png",
+        "tryOn375": "tryon/ah1-hat-teapot-375.png",
+        "hero327": "tryon/ah1-hat-teapot-hero327.png",
+        "avatar36": "avatars/ah1-hat-teapot-36.png",
+        "avatar48": "avatars/ah1-hat-teapot-48.png",
+        "avatar64": "avatars/ah1-hat-teapot-64.png",
+        "avatar362x": "avatars/ah1-hat-teapot-36@2x.png",
+        "avatar482x": "avatars/ah1-hat-teapot-48@2x.png",
+        "avatar642x": "avatars/ah1-hat-teapot-64@2x.png",
+        "front520": "screenshots/ah1-hat-teapot-front520.png",
+        "quarter520": "screenshots/ah1-hat-teapot-quarter520.png",
+        "side520": "screenshots/ah1-hat-teapot-side520.png",
+        "quiz300": "screenshots/ah1-hat-teapot-quiz300.png"
+      },
+      "validation": {
+        "status": "HEIGHT_AND_STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 110608,
+        "glbSha256": "02bbd9605aab1263eaf557b4b84a9a63d33bee13c17682d8d35a1617384fb475",
+        "under1MiB": true,
+        "triangles": 3872,
+        "vertices": 2400,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.6061399984359741,
+            3.61,
+            -0.4960679805278778
+          ],
+          "max": [
+            0.6619999999999999,
+            4.395,
+            0.4660679805278778
+          ],
+          "size": [
+            1.268139998435974,
+            0.7849999999999997,
+            0.9621359610557556
+          ]
+        },
+        "measuredMaxY": 4.395,
+        "measuredMinY": 3.61,
+        "measuredMinX": -0.6061399984359741,
+        "measuredMaxX": 0.6619999999999999,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": 4.55,
+        "heightTargetPass": true,
+        "headProbe": {
+          "sampled": 951,
+          "inside": 452,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": []
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 0,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "壶嘴与壶把均为固定圆管；侧戴发夹需避开壶把和壶嘴。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-hat-kite",
+      "name": "菱格风筝小帽",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "headwear",
+      "slot": "headwear",
+      "slotImplementation": "headwear",
+      "v1Anchor": "hat-side-left",
+      "transform": {
+        "position": [
+          0,
+          3.96,
+          0.02
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.96,
+        0.02
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "圆角菱形风筝、短尾带、两只小蝴蝶结",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "soft crown seat and rounded band intended to contact hair/hood; preserve head contact and sprout occlusion",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 180,
+      "achievement": null,
+      "mutexGroups": [
+        "headwear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "headwear",
+        "sprout": "hide-while-equipped-restore-if-no-other-hiding-hat",
+        "coexist": [
+          "glasses",
+          "hairClip",
+          "ear",
+          "mask per existing R1/R2"
+        ],
+        "exceptions": [
+          "helm-diver: glasses/ear/hairClip hidden",
+          "full-coverage hoods: hairClip hidden after pair audit"
+        ]
+      },
+      "renderOrderHint": 40,
+      "hideSprout": true,
+      "assets": {
+        "model": "models/ah1-hat-kite.glb",
+        "thumbnail176": "thumbs/ah1-hat-kite-176.webp",
+        "thumbnail176Png": "thumbs/ah1-hat-kite-176.png",
+        "tryOn430": "tryon/ah1-hat-kite-430.png",
+        "tryOn375": "tryon/ah1-hat-kite-375.png",
+        "hero327": "tryon/ah1-hat-kite-hero327.png",
+        "avatar36": "avatars/ah1-hat-kite-36.png",
+        "avatar48": "avatars/ah1-hat-kite-48.png",
+        "avatar64": "avatars/ah1-hat-kite-64.png",
+        "avatar362x": "avatars/ah1-hat-kite-36@2x.png",
+        "avatar482x": "avatars/ah1-hat-kite-48@2x.png",
+        "avatar642x": "avatars/ah1-hat-kite-64@2x.png",
+        "front520": "screenshots/ah1-hat-kite-front520.png",
+        "quarter520": "screenshots/ah1-hat-kite-quarter520.png",
+        "side520": "screenshots/ah1-hat-kite-side520.png",
+        "quiz300": "screenshots/ah1-hat-kite-quiz300.png"
+      },
+      "validation": {
+        "status": "HEIGHT_AND_STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 197924,
+        "glbSha256": "0df5e42216417c1e9eacac03b2b237abf0795fb64e117cc2d12a5c3b0101856f",
+        "under1MiB": true,
+        "triangles": 4868,
+        "vertices": 4849,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.5207999999999999,
+            3.482450672959837,
+            -0.44709801733493804
+          ],
+          "max": [
+            0.5207999999999999,
+            4.555325809538201,
+            0.417098017334938
+          ],
+          "size": [
+            1.0415999999999999,
+            1.072875136578364,
+            0.864196034669876
+          ]
+        },
+        "measuredMaxY": 4.5146050637700865,
+        "measuredMinY": 3.499041476742688,
+        "measuredMinX": -0.5207999999999999,
+        "measuredMaxX": 0.5207999999999999,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": 4.55,
+        "heightTargetPass": true,
+        "headProbe": {
+          "sampled": 1289,
+          "inside": 1056,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "kite-tail-bow-left-0",
+              "sampled": 141,
+              "inside": 141
+            },
+            {
+              "name": "kite-tail-bow-right-0",
+              "sampled": 141,
+              "inside": 141
+            },
+            {
+              "name": "kite-tail-bow-left-1",
+              "sampled": 141,
+              "inside": 141
+            },
+            {
+              "name": "kite-tail-bow-right-1",
+              "sampled": 141,
+              "inside": 141
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 0,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "尾带固定在左侧后方；不做长线、不垂到眼睛。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-glass-hex",
+      "name": "蜂巢六边镜",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "glasses",
+      "slot": "glasses",
+      "slotImplementation": "glasses",
+      "v1Anchor": "glasses-standard",
+      "transform": {
+        "position": [
+          0,
+          3.08,
+          0.88
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "六边圆角镜框、浅色透明镜片、细金鼻梁",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 220,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 220,
+      "achievement": null,
+      "mutexGroups": [
+        "glasses"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "glasses",
+        "sprout": "unchanged",
+        "coexist": [
+          "6 new hats",
+          "7 ordinary legacy hats",
+          "hairClip",
+          "ear"
+        ],
+        "exceptions": [
+          "any mask: glasses hidden by existing R1",
+          "helm-diver: glasses hidden R2"
+        ]
+      },
+      "renderOrderHint": 32,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-glass-hex.glb",
+        "thumbnail176": "thumbs/ah1-glass-hex-176.webp",
+        "thumbnail176Png": "thumbs/ah1-glass-hex-176.png",
+        "tryOn430": "tryon/ah1-glass-hex-430.png",
+        "tryOn375": "tryon/ah1-glass-hex-375.png",
+        "hero327": "tryon/ah1-glass-hex-hero327.png",
+        "avatar36": "avatars/ah1-glass-hex-36.png",
+        "avatar48": "avatars/ah1-glass-hex-48.png",
+        "avatar64": "avatars/ah1-glass-hex-64.png",
+        "avatar362x": "avatars/ah1-glass-hex-36@2x.png",
+        "avatar482x": "avatars/ah1-glass-hex-48@2x.png",
+        "avatar642x": "avatars/ah1-glass-hex-64@2x.png",
+        "front520": "screenshots/ah1-glass-hex-front520.png",
+        "quarter520": "screenshots/ah1-glass-hex-quarter520.png",
+        "side520": "screenshots/ah1-glass-hex-side520.png",
+        "quiz300": "screenshots/ah1-glass-hex-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 124748,
+        "glbSha256": "1511c767c042ebe13b940aed21640e535225b5e7f96cbe8850e6982d193a438b",
+        "under1MiB": true,
+        "triangles": 2820,
+        "vertices": 2988,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -1.079972505569458,
+            2.7830546963214875,
+            0.40612824440002443
+          ],
+          "max": [
+            1.079972505569458,
+            3.3769453036785126,
+            0.9744985580444335
+          ],
+          "size": [
+            2.159945011138916,
+            0.5938906073570251,
+            0.5683703136444092
+          ]
+        },
+        "measuredMaxY": 3.3769453036785126,
+        "measuredMinY": 2.7830546963214875,
+        "measuredMinX": -1.079972505569458,
+        "measuredMaxX": 1.079972505569458,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 1072,
+          "inside": 0,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "L-lens-transparent-lens",
+              "sampled": 132,
+              "inside": 0
+            },
+            {
+              "name": "L-lens-rounded-rim",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "L-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "L-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "L-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-lens-transparent-lens",
+              "sampled": 132,
+              "inside": 0
+            },
+            {
+              "name": "R-lens-rounded-rim",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "R-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "R-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "rounded-bridge",
+              "sampled": 120,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 12,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 159,
+            "sampled": 292,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "六边外轮廓与圆框/猫眼/闪电镜不同；仍需实际发型与面具组合回归。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-glass-browline",
+      "name": "复古眉线半框镜",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "glasses",
+      "slot": "glasses",
+      "slotImplementation": "glasses",
+      "v1Anchor": "glasses-standard",
+      "transform": {
+        "position": [
+          0,
+          3.08,
+          0.88
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "深色上眉线、细金属下框、透明镜片",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 220,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 220,
+      "achievement": null,
+      "mutexGroups": [
+        "glasses"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "glasses",
+        "sprout": "unchanged",
+        "coexist": [
+          "6 new hats",
+          "7 ordinary legacy hats",
+          "hairClip",
+          "ear"
+        ],
+        "exceptions": [
+          "any mask: glasses hidden by existing R1",
+          "helm-diver: glasses hidden R2"
+        ]
+      },
+      "renderOrderHint": 32,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-glass-browline.glb",
+        "thumbnail176": "thumbs/ah1-glass-browline-176.webp",
+        "thumbnail176Png": "thumbs/ah1-glass-browline-176.png",
+        "tryOn430": "tryon/ah1-glass-browline-430.png",
+        "tryOn375": "tryon/ah1-glass-browline-375.png",
+        "hero327": "tryon/ah1-glass-browline-hero327.png",
+        "avatar36": "avatars/ah1-glass-browline-36.png",
+        "avatar48": "avatars/ah1-glass-browline-48.png",
+        "avatar64": "avatars/ah1-glass-browline-64.png",
+        "avatar362x": "avatars/ah1-glass-browline-36@2x.png",
+        "avatar482x": "avatars/ah1-glass-browline-48@2x.png",
+        "avatar642x": "avatars/ah1-glass-browline-64@2x.png",
+        "front520": "screenshots/ah1-glass-browline-front520.png",
+        "quarter520": "screenshots/ah1-glass-browline-quarter520.png",
+        "side520": "screenshots/ah1-glass-browline-side520.png",
+        "quiz300": "screenshots/ah1-glass-browline-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 130188,
+        "glbSha256": "95213494d70ec1c855f64810c734feff3b69bdf74f5cdd3861eabe107a24f2d8",
+        "under1MiB": true,
+        "triangles": 3188,
+        "vertices": 3030,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -1.079972505569458,
+            2.861000003218651,
+            0.40612824440002443
+          ],
+          "max": [
+            1.079972505569458,
+            3.329833479523659,
+            0.9957215461134911
+          ],
+          "size": [
+            2.159945011138916,
+            0.46883347630500793,
+            0.5895933017134667
+          ]
+        },
+        "measuredMaxY": 3.329833479523659,
+        "measuredMinY": 2.861000003218651,
+        "measuredMinX": -1.079972505569458,
+        "measuredMaxX": 1.079972505569458,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 1290,
+          "inside": 0,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "L-lens-transparent-lens",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "L-lens-rounded-rim",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "L-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "L-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "L-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-lens-transparent-lens",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "R-lens-rounded-rim",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "R-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "R-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "rounded-bridge",
+              "sampled": 120,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 12,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 218,
+            "sampled": 338,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "粗上缘不能遮挡眉毛；与帽檐的上下间距已在静态 v1 检查。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "name": "轻量无框椭圆镜",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "glasses",
+      "slot": "glasses",
+      "slotImplementation": "glasses",
+      "v1Anchor": "glasses-standard",
+      "transform": {
+        "position": [
+          0,
+          3.08,
+          0.88
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "无外圈镜片、四点金色固定扣、细镜腿",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 220,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 220,
+      "achievement": null,
+      "mutexGroups": [
+        "glasses"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "glasses",
+        "sprout": "unchanged",
+        "coexist": [
+          "6 new hats",
+          "7 ordinary legacy hats",
+          "hairClip",
+          "ear"
+        ],
+        "exceptions": [
+          "any mask: glasses hidden by existing R1",
+          "helm-diver: glasses hidden R2"
+        ]
+      },
+      "renderOrderHint": 32,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-glass-rimless.glb",
+        "thumbnail176": "thumbs/ah1-glass-rimless-176.webp",
+        "thumbnail176Png": "thumbs/ah1-glass-rimless-176.png",
+        "tryOn430": "tryon/ah1-glass-rimless-430.png",
+        "tryOn375": "tryon/ah1-glass-rimless-375.png",
+        "hero327": "tryon/ah1-glass-rimless-hero327.png",
+        "avatar36": "avatars/ah1-glass-rimless-36.png",
+        "avatar48": "avatars/ah1-glass-rimless-48.png",
+        "avatar64": "avatars/ah1-glass-rimless-64.png",
+        "avatar362x": "avatars/ah1-glass-rimless-36@2x.png",
+        "avatar482x": "avatars/ah1-glass-rimless-48@2x.png",
+        "avatar642x": "avatars/ah1-glass-rimless-64@2x.png",
+        "front520": "screenshots/ah1-glass-rimless-front520.png",
+        "quarter520": "screenshots/ah1-glass-rimless-quarter520.png",
+        "side520": "screenshots/ah1-glass-rimless-side520.png",
+        "quiz300": "screenshots/ah1-glass-rimless-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 161016,
+        "glbSha256": "65af073c02a39a7b1aa75f65535932cdd8b10b35a7fa12a93b11c26abdfa277e",
+        "under1MiB": true,
+        "triangles": 4308,
+        "vertices": 3676,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -1.079972505569458,
+            2.893584327697754,
+            0.40612824440002443
+          ],
+          "max": [
+            1.079972505569458,
+            3.266415672302246,
+            0.9744985580444335
+          ],
+          "size": [
+            2.159945011138916,
+            0.3728313446044922,
+            0.5683703136444092
+          ]
+        },
+        "measuredMaxY": 3.266415672302246,
+        "measuredMinY": 2.893584327697754,
+        "measuredMinX": -1.079972505569458,
+        "measuredMaxX": 1.079972505569458,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 1936,
+          "inside": 0,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "L-lens-transparent-lens",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "L-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "L-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "L-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-lens-transparent-lens",
+              "sampled": 88,
+              "inside": 0
+            },
+            {
+              "name": "R-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "R-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "rounded-bridge",
+              "sampled": 120,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point--1--02-012",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point--1-02-012",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point--1--02--012",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point--1-02--012",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point-1--02-012",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point-1-02-012",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point-1--02--012",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "rimless-fixed-point-1-02--012",
+              "sampled": 141,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 12,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 336,
+            "sampled": 472,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "无框镜片边缘仍有厚度；固定扣不能被误看成面饰。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "name": "圆钝百叶镜",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "glasses",
+      "slot": "glasses",
+      "slotImplementation": "glasses",
+      "v1Anchor": "glasses-standard",
+      "transform": {
+        "position": [
+          0,
+          3.08,
+          0.88
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; do not parent to design reference head",
+      "recognition": "两片圆角百叶框、三条横向叶片、无透明镜片",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "two nose pads and outside-loop temples; temple endpoints stay outside the sampled v1 head/hood",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 220,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 220,
+      "achievement": null,
+      "mutexGroups": [
+        "glasses"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "glasses",
+        "sprout": "unchanged",
+        "coexist": [
+          "6 new hats",
+          "7 ordinary legacy hats",
+          "hairClip",
+          "ear"
+        ],
+        "exceptions": [
+          "any mask: glasses hidden by existing R1",
+          "helm-diver: glasses hidden R2"
+        ]
+      },
+      "renderOrderHint": 32,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-glass-shutter.glb",
+        "thumbnail176": "thumbs/ah1-glass-shutter-176.webp",
+        "thumbnail176Png": "thumbs/ah1-glass-shutter-176.png",
+        "tryOn430": "tryon/ah1-glass-shutter-430.png",
+        "tryOn375": "tryon/ah1-glass-shutter-375.png",
+        "hero327": "tryon/ah1-glass-shutter-hero327.png",
+        "avatar36": "avatars/ah1-glass-shutter-36.png",
+        "avatar48": "avatars/ah1-glass-shutter-48.png",
+        "avatar64": "avatars/ah1-glass-shutter-64.png",
+        "avatar362x": "avatars/ah1-glass-shutter-36@2x.png",
+        "avatar482x": "avatars/ah1-glass-shutter-48@2x.png",
+        "avatar642x": "avatars/ah1-glass-shutter-64@2x.png",
+        "front520": "screenshots/ah1-glass-shutter-front520.png",
+        "quarter520": "screenshots/ah1-glass-shutter-quarter520.png",
+        "side520": "screenshots/ah1-glass-shutter-side520.png",
+        "quiz300": "screenshots/ah1-glass-shutter-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 206984,
+        "glbSha256": "8e5b38b190cd02da76f1f1ab142720b650c595b3a9c384e6a02807cdf29d0bd9",
+        "under1MiB": true,
+        "triangles": 6116,
+        "vertices": 4828,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -1.079972505569458,
+            2.8559999930858613,
+            0.40612824440002443
+          ],
+          "max": [
+            1.079972505569458,
+            3.304000006914139,
+            0.983000000372529
+          ],
+          "size": [
+            2.159945011138916,
+            0.4480000138282776,
+            0.5768717559725045
+          ]
+        },
+        "measuredMaxY": 3.304000006914139,
+        "measuredMinY": 2.8559999930858613,
+        "measuredMinX": -1.079972505569458,
+        "measuredMaxX": 1.079972505569458,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 1378,
+          "inside": 3,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "L-lens-rounded-rim",
+              "sampled": 88,
+              "inside": 2
+            },
+            {
+              "name": "L-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "L-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "L-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-lens-rounded-rim",
+              "sampled": 88,
+              "inside": 1
+            },
+            {
+              "name": "R-temple-rounded-outside",
+              "sampled": 92,
+              "inside": 0
+            },
+            {
+              "name": "R-temple-tip",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-nose-pad",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "rounded-bridge",
+              "sampled": 120,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 12,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 272,
+            "sampled": 396,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "遮光风格不表示具有太阳镜之外的功能；任何面具按现有 R1 清空 glasses。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-clip-music",
+      "name": "音符发夹",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer",
+      "v1Anchor": "hair-left-front",
+      "transform": {
+        "position": [
+          -0.53,
+          3.53,
+          0.7
+        ],
+        "rotationEulerXYZ": [
+          0.04,
+          0.1,
+          -0.12
+        ],
+        "scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        -0.53,
+        3.53,
+        0.7
+      ],
+      "rootRotation": [
+        0.04,
+        0.1,
+        -0.12
+      ],
+      "rootScale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+      "recognition": "双音符、圆头符杆、金色夹背",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 160,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "hairClip",
+        "implementation": "new independent render/equip layer; do not reuse hair or headwear",
+        "renderOrder": 30,
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats except full coverage",
+          "glasses after 24 pair contact probes",
+          "ear"
+        ],
+        "exceptions": [
+          "helm-diver: hidden, equipped ID preserved",
+          "hat-hood and unreviewed full-coverage headwear: hidden",
+          "any mask: conservatively hidden until that exact pair is rendered and whitelisted"
+        ]
+      },
+      "renderOrderHint": 30,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-clip-music.glb",
+        "thumbnail176": "thumbs/ah1-clip-music-176.webp",
+        "thumbnail176Png": "thumbs/ah1-clip-music-176.png",
+        "tryOn430": "tryon/ah1-clip-music-430.png",
+        "tryOn375": "tryon/ah1-clip-music-375.png",
+        "hero327": "tryon/ah1-clip-music-hero327.png",
+        "avatar36": "avatars/ah1-clip-music-36.png",
+        "avatar48": "avatars/ah1-clip-music-48.png",
+        "avatar64": "avatars/ah1-clip-music-64.png",
+        "avatar362x": "avatars/ah1-clip-music-36@2x.png",
+        "avatar482x": "avatars/ah1-clip-music-48@2x.png",
+        "avatar642x": "avatars/ah1-clip-music-64@2x.png",
+        "front520": "screenshots/ah1-clip-music-front520.png",
+        "quarter520": "screenshots/ah1-clip-music-quarter520.png",
+        "side520": "screenshots/ah1-clip-music-side520.png",
+        "quiz300": "screenshots/ah1-clip-music-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 91548,
+        "glbSha256": "5a2cc51c5d3b0ca1b9bc3125102da6d025a27a636800d537e8c89fa52b618a63",
+        "under1MiB": true,
+        "triangles": 3180,
+        "vertices": 2021,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.6936386875410862,
+            3.374670403653356,
+            0.5991104924454231
+          ],
+          "max": [
+            -0.36740536216157654,
+            3.7291296620442465,
+            0.7524690813043219
+          ],
+          "size": [
+            0.3262333253795096,
+            0.3544592583908903,
+            0.15335858885889875
+          ]
+        },
+        "measuredMaxY": 3.724231372653708,
+        "measuredMinY": 3.3920533776755066,
+        "measuredMinX": -0.6773098206310364,
+        "measuredMaxX": -0.373349788837135,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 640,
+          "inside": 297,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "hidden-duckbill-clip-connector",
+              "sampled": 95,
+              "inside": 69
+            },
+            {
+              "name": "soft-hair-grip-pad-intentional-contact",
+              "sampled": 82,
+              "inside": 75
+            },
+            {
+              "name": "music-left-note-head",
+              "sampled": 93,
+              "inside": 0
+            },
+            {
+              "name": "music-right-note-head",
+              "sampled": 93,
+              "inside": 87
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 155,
+            "sampled": 185,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "独立 hairClip 层；左侧月牙和覆盖式帽兜可能遮住，不改变拥有状态。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-clip-bow",
+      "name": "圆角蝴蝶结发夹",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer",
+      "v1Anchor": "hair-right-front",
+      "transform": {
+        "position": [
+          0.54,
+          3.52,
+          0.69
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          -0.1,
+          0.1
+        ],
+        "scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0.54,
+        3.52,
+        0.69
+      ],
+      "rootRotation": [
+        0.03,
+        -0.1,
+        0.1
+      ],
+      "rootScale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+      "recognition": "左右饱满蝶翼、中央圆结、短燕尾",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 160,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "hairClip",
+        "implementation": "new independent render/equip layer; do not reuse hair or headwear",
+        "renderOrder": 30,
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats except full coverage",
+          "glasses after 24 pair contact probes",
+          "ear"
+        ],
+        "exceptions": [
+          "helm-diver: hidden, equipped ID preserved",
+          "hat-hood and unreviewed full-coverage headwear: hidden",
+          "any mask: conservatively hidden until that exact pair is rendered and whitelisted"
+        ]
+      },
+      "renderOrderHint": 30,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-clip-bow.glb",
+        "thumbnail176": "thumbs/ah1-clip-bow-176.webp",
+        "thumbnail176Png": "thumbs/ah1-clip-bow-176.png",
+        "tryOn430": "tryon/ah1-clip-bow-430.png",
+        "tryOn375": "tryon/ah1-clip-bow-375.png",
+        "hero327": "tryon/ah1-clip-bow-hero327.png",
+        "avatar36": "avatars/ah1-clip-bow-36.png",
+        "avatar48": "avatars/ah1-clip-bow-48.png",
+        "avatar64": "avatars/ah1-clip-bow-64.png",
+        "avatar362x": "avatars/ah1-clip-bow-36@2x.png",
+        "avatar482x": "avatars/ah1-clip-bow-48@2x.png",
+        "avatar642x": "avatars/ah1-clip-bow-64@2x.png",
+        "front520": "screenshots/ah1-clip-bow-front520.png",
+        "quarter520": "screenshots/ah1-clip-bow-quarter520.png",
+        "side520": "screenshots/ah1-clip-bow-side520.png",
+        "quiz300": "screenshots/ah1-clip-bow-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 158256,
+        "glbSha256": "4ba508762122141468f78217b0bed97c0d3e7acdb9c95bb80e7a50e3fc232921",
+        "under1MiB": true,
+        "triangles": 3520,
+        "vertices": 4022,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            0.28659237947846866,
+            3.3269736748172805,
+            0.5901207855263729
+          ],
+          "max": [
+            0.7732250794980253,
+            3.6722052911961183,
+            0.7949698670708873
+          ],
+          "size": [
+            0.48663270001955666,
+            0.3452316163788378,
+            0.20484908154451442
+          ]
+        },
+        "measuredMaxY": 3.6521362959490093,
+        "measuredMinY": 3.335074854126857,
+        "measuredMinX": 0.3174054318649414,
+        "measuredMaxX": 0.7572846557302833,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 636,
+          "inside": 237,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "hidden-duckbill-clip-connector",
+              "sampled": 95,
+              "inside": 66
+            },
+            {
+              "name": "soft-hair-grip-pad-intentional-contact",
+              "sampled": 82,
+              "inside": 77
+            },
+            {
+              "name": "bow-left-rounded-loop",
+              "sampled": 98,
+              "inside": 42
+            },
+            {
+              "name": "bow-right-rounded-loop",
+              "sampled": 98,
+              "inside": 0
+            },
+            {
+              "name": "bow-center-knot",
+              "sampled": 93,
+              "inside": 0
+            },
+            {
+              "name": "bow-left-short-tail",
+              "sampled": 85,
+              "inside": 52
+            },
+            {
+              "name": "bow-right-short-tail",
+              "sampled": 85,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 112,
+            "sampled": 181,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "不替代 hair 层；高马尾和火箭/灯塔右侧结构需按 pair 隐藏或回归。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "name": "小雏菊发夹",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer",
+      "v1Anchor": "hair-left-front",
+      "transform": {
+        "position": [
+          -0.55,
+          3.5,
+          0.74
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.08,
+          0.08
+        ],
+        "scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        -0.55,
+        3.5,
+        0.74
+      ],
+      "rootRotation": [
+        0.03,
+        0.08,
+        0.08
+      ],
+      "rootScale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+      "recognition": "六片白色圆瓣、金色花心、绿色背托",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 160,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "hairClip",
+        "implementation": "new independent render/equip layer; do not reuse hair or headwear",
+        "renderOrder": 30,
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats except full coverage",
+          "glasses after 24 pair contact probes",
+          "ear"
+        ],
+        "exceptions": [
+          "helm-diver: hidden, equipped ID preserved",
+          "hat-hood and unreviewed full-coverage headwear: hidden",
+          "any mask: conservatively hidden until that exact pair is rendered and whitelisted"
+        ]
+      },
+      "renderOrderHint": 30,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-clip-daisy.glb",
+        "thumbnail176": "thumbs/ah1-clip-daisy-176.webp",
+        "thumbnail176Png": "thumbs/ah1-clip-daisy-176.png",
+        "tryOn430": "tryon/ah1-clip-daisy-430.png",
+        "tryOn375": "tryon/ah1-clip-daisy-375.png",
+        "hero327": "tryon/ah1-clip-daisy-hero327.png",
+        "avatar36": "avatars/ah1-clip-daisy-36.png",
+        "avatar48": "avatars/ah1-clip-daisy-48.png",
+        "avatar64": "avatars/ah1-clip-daisy-64.png",
+        "avatar362x": "avatars/ah1-clip-daisy-36@2x.png",
+        "avatar482x": "avatars/ah1-clip-daisy-48@2x.png",
+        "avatar642x": "avatars/ah1-clip-daisy-64@2x.png",
+        "front520": "screenshots/ah1-clip-daisy-front520.png",
+        "quarter520": "screenshots/ah1-clip-daisy-quarter520.png",
+        "side520": "screenshots/ah1-clip-daisy-side520.png",
+        "quiz300": "screenshots/ah1-clip-daisy-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 131224,
+        "glbSha256": "2785a65c2872203c46a82b49720c5b1fed0c7912ef8bee17ee64b89dcce37b0f",
+        "under1MiB": true,
+        "triangles": 4344,
+        "vertices": 2785,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.7291900862000784,
+            3.3168068156763537,
+            0.6392248286593679
+          ],
+          "max": [
+            -0.3659191345290083,
+            3.6813633308977116,
+            0.8412849339787687
+          ],
+          "size": [
+            0.3632709516710701,
+            0.3645565152213579,
+            0.20206010531940077
+          ]
+        },
+        "measuredMaxY": 3.661849886248972,
+        "measuredMinY": 3.3363202603250928,
+        "measuredMinX": -0.7232255022149487,
+        "measuredMaxX": -0.3718837185141379,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 1510,
+          "inside": 147,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "hidden-duckbill-clip-connector",
+              "sampled": 95,
+              "inside": 30
+            },
+            {
+              "name": "soft-hair-grip-pad-intentional-contact",
+              "sampled": 82,
+              "inside": 45
+            },
+            {
+              "name": "daisy-green-backing",
+              "sampled": 98,
+              "inside": 18
+            },
+            {
+              "name": "daisy-rounded-petal-0",
+              "sampled": 93,
+              "inside": 34
+            },
+            {
+              "name": "daisy-rounded-petal-1",
+              "sampled": 93,
+              "inside": 0
+            },
+            {
+              "name": "daisy-rounded-petal-2",
+              "sampled": 93,
+              "inside": 0
+            },
+            {
+              "name": "daisy-rounded-petal-3",
+              "sampled": 93,
+              "inside": 0
+            },
+            {
+              "name": "daisy-rounded-petal-4",
+              "sampled": 93,
+              "inside": 0
+            },
+            {
+              "name": "daisy-rounded-petal-5",
+              "sampled": 93,
+              "inside": 20
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 298,
+            "sampled": 416,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "与环保徽章的叶片题材不同；尺寸更小且无圆形徽章底。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "name": "三珍珠发夹",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer",
+      "v1Anchor": "hair-right-front",
+      "transform": {
+        "position": [
+          0.55,
+          3.45,
+          0.71
+        ],
+        "rotationEulerXYZ": [
+          0.04,
+          -0.08,
+          -0.08
+        ],
+        "scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0.55,
+        3.45,
+        0.71
+      ],
+      "rootRotation": [
+        0.04,
+        -0.08,
+        -0.08
+      ],
+      "rootScale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+      "recognition": "三颗大小错落的奶白圆珠、细金托",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 160,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "hairClip",
+        "implementation": "new independent render/equip layer; do not reuse hair or headwear",
+        "renderOrder": 30,
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats except full coverage",
+          "glasses after 24 pair contact probes",
+          "ear"
+        ],
+        "exceptions": [
+          "helm-diver: hidden, equipped ID preserved",
+          "hat-hood and unreviewed full-coverage headwear: hidden",
+          "any mask: conservatively hidden until that exact pair is rendered and whitelisted"
+        ]
+      },
+      "renderOrderHint": 30,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-clip-pearl.glb",
+        "thumbnail176": "thumbs/ah1-clip-pearl-176.webp",
+        "thumbnail176Png": "thumbs/ah1-clip-pearl-176.png",
+        "tryOn430": "tryon/ah1-clip-pearl-430.png",
+        "tryOn375": "tryon/ah1-clip-pearl-375.png",
+        "hero327": "tryon/ah1-clip-pearl-hero327.png",
+        "avatar36": "avatars/ah1-clip-pearl-36.png",
+        "avatar48": "avatars/ah1-clip-pearl-48.png",
+        "avatar64": "avatars/ah1-clip-pearl-64.png",
+        "avatar362x": "avatars/ah1-clip-pearl-36@2x.png",
+        "avatar482x": "avatars/ah1-clip-pearl-48@2x.png",
+        "avatar642x": "avatars/ah1-clip-pearl-64@2x.png",
+        "front520": "screenshots/ah1-clip-pearl-front520.png",
+        "quarter520": "screenshots/ah1-clip-pearl-quarter520.png",
+        "side520": "screenshots/ah1-clip-pearl-side520.png",
+        "quiz300": "screenshots/ah1-clip-pearl-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 65104,
+        "glbSha256": "df2c0f76a48e6335ebdf576d344f6a3425924d1c5b4a0337b19997c332f46988",
+        "under1MiB": true,
+        "triangles": 2228,
+        "vertices": 1401,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            0.38577134668040836,
+            3.326260666237295,
+            0.6080802684689524
+          ],
+          "max": [
+            0.7512088542076525,
+            3.5937985762860785,
+            0.8161088526232343
+          ],
+          "size": [
+            0.36543750752724413,
+            0.26753791004878336,
+            0.20802858415428194
+          ]
+        },
+        "measuredMaxY": 3.588718872081981,
+        "measuredMinY": 3.3311561712387605,
+        "measuredMinX": 0.395089097174245,
+        "measuredMaxX": 0.7448621382627276,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 586,
+          "inside": 106,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "hidden-duckbill-clip-connector",
+              "sampled": 95,
+              "inside": 30
+            },
+            {
+              "name": "soft-hair-grip-pad-intentional-contact",
+              "sampled": 82,
+              "inside": 53
+            },
+            {
+              "name": "pearl-curved-gold-pin",
+              "sampled": 136,
+              "inside": 18
+            },
+            {
+              "name": "pearl-large",
+              "sampled": 98,
+              "inside": 5
+            },
+            {
+              "name": "pearl-medium",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "pearl-small",
+              "sampled": 93,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 126,
+            "sampled": 159,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "避免与圆珠耳钉同槽误解；本件只占 hairClip。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-clip-key",
+      "name": "小圆钥匙发夹",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer",
+      "v1Anchor": "hair-left-side",
+      "transform": {
+        "position": [
+          -0.57,
+          3.52,
+          0.72
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.14,
+          -0.1
+        ],
+        "scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        -0.57,
+        3.52,
+        0.72
+      ],
+      "rootRotation": [
+        0.03,
+        0.14,
+        -0.1
+      ],
+      "rootScale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+      "recognition": "圆环钥匙头、短钥匙杆、两颗圆齿",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 160,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "hairClip",
+        "implementation": "new independent render/equip layer; do not reuse hair or headwear",
+        "renderOrder": 30,
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats except full coverage",
+          "glasses after 24 pair contact probes",
+          "ear"
+        ],
+        "exceptions": [
+          "helm-diver: hidden, equipped ID preserved",
+          "hat-hood and unreviewed full-coverage headwear: hidden",
+          "any mask: conservatively hidden until that exact pair is rendered and whitelisted"
+        ]
+      },
+      "renderOrderHint": 30,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-clip-key.glb",
+        "thumbnail176": "thumbs/ah1-clip-key-176.webp",
+        "thumbnail176Png": "thumbs/ah1-clip-key-176.png",
+        "tryOn430": "tryon/ah1-clip-key-430.png",
+        "tryOn375": "tryon/ah1-clip-key-375.png",
+        "hero327": "tryon/ah1-clip-key-hero327.png",
+        "avatar36": "avatars/ah1-clip-key-36.png",
+        "avatar48": "avatars/ah1-clip-key-48.png",
+        "avatar64": "avatars/ah1-clip-key-64.png",
+        "avatar362x": "avatars/ah1-clip-key-36@2x.png",
+        "avatar482x": "avatars/ah1-clip-key-48@2x.png",
+        "avatar642x": "avatars/ah1-clip-key-64@2x.png",
+        "front520": "screenshots/ah1-clip-key-front520.png",
+        "quarter520": "screenshots/ah1-clip-key-quarter520.png",
+        "side520": "screenshots/ah1-clip-key-side520.png",
+        "quiz300": "screenshots/ah1-clip-key-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 92496,
+        "glbSha256": "0ec2ef5fa12a95ceedfc53e2c8472f7ca6f640de756df082e873d0d25bcb6efd",
+        "under1MiB": true,
+        "triangles": 3204,
+        "vertices": 2049,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -0.6585693602446254,
+            3.3162787814269525,
+            0.6190354590663113
+          ],
+          "max": [
+            -0.4538305172744685,
+            3.735236923405968,
+            0.7733346243229937
+          ],
+          "size": [
+            0.20473884297015693,
+            0.4189581419790156,
+            0.1542991652566824
+          ]
+        },
+        "measuredMaxY": 3.7258527424147854,
+        "measuredMinY": 3.3178127687367565,
+        "measuredMinX": -0.6466476402950626,
+        "measuredMaxX": -0.46575223722403136,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 716,
+          "inside": 142,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "hidden-duckbill-clip-connector",
+              "sampled": 95,
+              "inside": 32
+            },
+            {
+              "name": "soft-hair-grip-pad-intentional-contact",
+              "sampled": 82,
+              "inside": 56
+            },
+            {
+              "name": "key-round-bow",
+              "sampled": 113,
+              "inside": 0
+            },
+            {
+              "name": "key-short-rounded-shaft",
+              "sampled": 95,
+              "inside": 0
+            },
+            {
+              "name": "key-first-blunt-tooth",
+              "sampled": 95,
+              "inside": 40
+            },
+            {
+              "name": "key-second-blunt-tooth",
+              "sampled": 95,
+              "inside": 14
+            },
+            {
+              "name": "key-shaft-rounded-end",
+              "sampled": 141,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 117,
+            "sampled": 186,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "位于左侧后方；长发可能遮挡，不承诺所有发型均可见。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-clip-brush",
+      "name": "小画笔画夹",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer",
+      "v1Anchor": "hair-right-front",
+      "transform": {
+        "position": [
+          0.57,
+          3.52,
+          0.72
+        ],
+        "rotationEulerXYZ": [
+          0.04,
+          -0.1,
+          0.16
+        ],
+        "scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0.57,
+        3.52,
+        0.72
+      ],
+      "rootRotation": [
+        0.04,
+        -0.1,
+        0.16
+      ],
+      "rootScale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root or a calibrated head socket using root subtraction; independent hairClip node required",
+      "recognition": "木色笔杆、金色笔箍、圆钝蓝色笔头",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "recessed duckbill clip and soft hair-grip pad behind the decorative motif; intentional hair contact is not a penetration failure",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 160,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "hairClip",
+        "implementation": "new independent render/equip layer; do not reuse hair or headwear",
+        "renderOrder": 30,
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats except full coverage",
+          "glasses after 24 pair contact probes",
+          "ear"
+        ],
+        "exceptions": [
+          "helm-diver: hidden, equipped ID preserved",
+          "hat-hood and unreviewed full-coverage headwear: hidden",
+          "any mask: conservatively hidden until that exact pair is rendered and whitelisted"
+        ]
+      },
+      "renderOrderHint": 30,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-clip-brush.glb",
+        "thumbnail176": "thumbs/ah1-clip-brush-176.webp",
+        "thumbnail176Png": "thumbs/ah1-clip-brush-176.png",
+        "tryOn430": "tryon/ah1-clip-brush-430.png",
+        "tryOn375": "tryon/ah1-clip-brush-375.png",
+        "hero327": "tryon/ah1-clip-brush-hero327.png",
+        "avatar36": "avatars/ah1-clip-brush-36.png",
+        "avatar48": "avatars/ah1-clip-brush-48.png",
+        "avatar64": "avatars/ah1-clip-brush-64.png",
+        "avatar362x": "avatars/ah1-clip-brush-36@2x.png",
+        "avatar482x": "avatars/ah1-clip-brush-48@2x.png",
+        "avatar642x": "avatars/ah1-clip-brush-64@2x.png",
+        "front520": "screenshots/ah1-clip-brush-front520.png",
+        "quarter520": "screenshots/ah1-clip-brush-quarter520.png",
+        "side520": "screenshots/ah1-clip-brush-side520.png",
+        "quiz300": "screenshots/ah1-clip-brush-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 86724,
+        "glbSha256": "4a0f00aaef28ff528736ce2664939f947b11653af1499284896872e1fffdd25e",
+        "under1MiB": true,
+        "triangles": 2904,
+        "vertices": 1841,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            0.5107603173036834,
+            3.3266777991087406,
+            0.6195690142639102
+          ],
+          "max": [
+            0.6487581147138151,
+            3.754580125307732,
+            0.787528447039958
+          ],
+          "size": [
+            0.13799779741013163,
+            0.4279023261989914,
+            0.16795943277604775
+          ]
+        },
+        "measuredMaxY": 3.749390741409686,
+        "measuredMinY": 3.3297450907346264,
+        "measuredMinX": 0.5189984806728238,
+        "measuredMaxX": 0.6344183823205429,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 685,
+          "inside": 68,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "hidden-duckbill-clip-connector",
+              "sampled": 95,
+              "inside": 23
+            },
+            {
+              "name": "soft-hair-grip-pad-intentional-contact",
+              "sampled": 82,
+              "inside": 45
+            },
+            {
+              "name": "paintbrush-wood-handle",
+              "sampled": 87,
+              "inside": 0
+            },
+            {
+              "name": "paintbrush-rounded-handle-end",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "paintbrush-gold-ferrule",
+              "sampled": 95,
+              "inside": 0
+            },
+            {
+              "name": "paintbrush-blue-rounded-bristle",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "paintbrush-bristle-groove--0032",
+              "sampled": 54,
+              "inside": 0
+            },
+            {
+              "name": "paintbrush-bristle-groove-0",
+              "sampled": 54,
+              "inside": 0
+            },
+            {
+              "name": "paintbrush-bristle-groove-0032",
+              "sampled": 54,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [
+          {
+            "hat": "helm-diver",
+            "inside": 117,
+            "sampled": 239,
+            "handling": "DECLARED_RENDER_SUPPRESSION_EXCEPTION"
+          }
+        ],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "与满分铅笔工具不同：短画笔固定在发侧，不占 tool，也不可握持使用。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "name": "樱桃耳坠",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "ear",
+      "slot": "ear",
+      "slotImplementation": "ear",
+      "v1Anchor": "ear-pair",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        0,
+        0
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; pair positions are baked into the GLB",
+      "recognition": "左右一对红樱桃、金色短梗、圆耳钩",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "paired outer-hood hooks, jump rings and fixed pendants; both sides baked",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 170,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 170,
+      "achievement": null,
+      "mutexGroups": [
+        "ear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "ear",
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats",
+          "glasses",
+          "hairClip",
+          "face paint"
+        ],
+        "exceptions": [
+          "helm-diver: hidden and cleared per existing R2",
+          "large masks/long earrings: pair review remains"
+        ]
+      },
+      "renderOrderHint": 28,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-ear-cherry.glb",
+        "thumbnail176": "thumbs/ah1-ear-cherry-176.webp",
+        "thumbnail176Png": "thumbs/ah1-ear-cherry-176.png",
+        "tryOn430": "tryon/ah1-ear-cherry-430.png",
+        "tryOn375": "tryon/ah1-ear-cherry-375.png",
+        "hero327": "tryon/ah1-ear-cherry-hero327.png",
+        "avatar36": "avatars/ah1-ear-cherry-36.png",
+        "avatar48": "avatars/ah1-ear-cherry-48.png",
+        "avatar64": "avatars/ah1-ear-cherry-64.png",
+        "avatar362x": "avatars/ah1-ear-cherry-36@2x.png",
+        "avatar482x": "avatars/ah1-ear-cherry-48@2x.png",
+        "avatar642x": "avatars/ah1-ear-cherry-64@2x.png",
+        "front520": "screenshots/ah1-ear-cherry-front520.png",
+        "quarter520": "screenshots/ah1-ear-cherry-quarter520.png",
+        "side520": "screenshots/ah1-ear-cherry-side520.png",
+        "quiz300": "screenshots/ah1-ear-cherry-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 98508,
+        "glbSha256": "1f6a392d5c6b321df919636d101bd9df6e282637072900a03ae30631e7cdcfc8",
+        "under1MiB": true,
+        "triangles": 3328,
+        "vertices": 2056,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -1.1540156963467598,
+            2.42,
+            0.17446590960025787
+          ],
+          "max": [
+            1.1540156963467598,
+            3.046339511871338,
+            0.48912506341934203
+          ],
+          "size": [
+            2.3080313926935196,
+            0.626339511871338,
+            0.31465915381908416
+          ]
+        },
+        "measuredMaxY": 3.046339511871338,
+        "measuredMinY": 2.42,
+        "measuredMinX": -1.1540156963467598,
+        "measuredMaxX": 1.1540156963467598,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 1318,
+          "inside": 0,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "L-rounded-ear-hook",
+              "sampled": 152,
+              "inside": 0
+            },
+            {
+              "name": "L-cherry-short-stem",
+              "sampled": 91,
+              "inside": 0
+            },
+            {
+              "name": "L-cherry-rounded-fruit",
+              "sampled": 98,
+              "inside": 0
+            },
+            {
+              "name": "L-cherry-small-leaf",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "L-cherry-highlight",
+              "sampled": 141,
+              "inside": 0
+            },
+            {
+              "name": "R-rounded-ear-hook",
+              "sampled": 152,
+              "inside": 0
+            },
+            {
+              "name": "R-cherry-short-stem",
+              "sampled": 91,
+              "inside": 0
+            },
+            {
+              "name": "R-cherry-rounded-fruit",
+              "sampled": 98,
+              "inside": 0
+            },
+            {
+              "name": "R-cherry-small-leaf",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-cherry-highlight",
+              "sampled": 141,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "与月牙/羽叶/晶簇/贝壳耳饰不同；长耳线和面具绑带仍按 ear/mask 规则处理。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    },
+    {
+      "id": "ah1-ear-bell",
+      "name": "圆铃耳坠",
+      "batch": "apparel-head-b1",
+      "designVersion": "1.0.0",
+      "category": "ear",
+      "slot": "ear",
+      "slotImplementation": "ear",
+      "v1Anchor": "ear-pair",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "v1-normalized-avatar"
+      },
+      "rootPosition": [
+        0,
+        0,
+        0
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "parentGuidance": "avatar-root; pair positions are baked into the GLB",
+      "recognition": "左右一对黄铜圆铃、短环、圆钝铃舌",
+      "construction": "original procedural low-poly geometry; rounded bevels/tubes/spheres; no source PNG placed on the model",
+      "connectors": "paired outer-hood hooks, jump rings and fixed pendants; both sides baked",
+      "materials": [
+        "matte skin-safe palette",
+        "PBR standard materials",
+        "metal only on rims/hooks/clip findings",
+        "transparent lens where specified"
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "note": "Design suggestion only; not written to production catalog"
+      },
+      "priceSuggestion": 160,
+      "achievement": null,
+      "mutexGroups": [
+        "ear"
+      ],
+      "crossSlotRules": {
+        "mutexGroup": "ear",
+        "sprout": "unchanged",
+        "coexist": [
+          "ordinary hats",
+          "glasses",
+          "hairClip",
+          "face paint"
+        ],
+        "exceptions": [
+          "helm-diver: hidden and cleared per existing R2",
+          "large masks/long earrings: pair review remains"
+        ]
+      },
+      "renderOrderHint": 28,
+      "hideSprout": false,
+      "assets": {
+        "model": "models/ah1-ear-bell.glb",
+        "thumbnail176": "thumbs/ah1-ear-bell-176.webp",
+        "thumbnail176Png": "thumbs/ah1-ear-bell-176.png",
+        "tryOn430": "tryon/ah1-ear-bell-430.png",
+        "tryOn375": "tryon/ah1-ear-bell-375.png",
+        "hero327": "tryon/ah1-ear-bell-hero327.png",
+        "avatar36": "avatars/ah1-ear-bell-36.png",
+        "avatar48": "avatars/ah1-ear-bell-48.png",
+        "avatar64": "avatars/ah1-ear-bell-64.png",
+        "avatar362x": "avatars/ah1-ear-bell-36@2x.png",
+        "avatar482x": "avatars/ah1-ear-bell-48@2x.png",
+        "avatar642x": "avatars/ah1-ear-bell-64@2x.png",
+        "front520": "screenshots/ah1-ear-bell-front520.png",
+        "quarter520": "screenshots/ah1-ear-bell-quarter520.png",
+        "side520": "screenshots/ah1-ear-bell-side520.png",
+        "quiz300": "screenshots/ah1-ear-bell-quiz300.png"
+      },
+      "validation": {
+        "status": "STATIC_FIT_REVIEW_PASS",
+        "glbBytes": 100972,
+        "glbSha256": "5f67f8ce3e664505c4be8c735b8f4031162659e43b6ee70b21752281521226a0",
+        "under1MiB": true,
+        "triangles": 3488,
+        "vertices": 2100,
+        "triangleBudget": 8000,
+        "withinTriangleBudget": true,
+        "measuredWorldBounds": {
+          "min": [
+            -1.135000005364418,
+            2.4250000000000003,
+            0.17446590960025787
+          ],
+          "max": [
+            1.135000005364418,
+            3.046339511871338,
+            0.47500000536441805
+          ],
+          "size": [
+            2.270000010728836,
+            0.6213395118713376,
+            0.3005340957641602
+          ]
+        },
+        "measuredMaxY": 3.046339511871338,
+        "measuredMinY": 2.4250000000000003,
+        "measuredMinX": -1.135000005364418,
+        "measuredMaxX": 1.135000005364418,
+        "quiz48TopY": 4.6005,
+        "hero327TopY": 4.755,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heroOver": 0,
+        "heightTargetMaxY": null,
+        "heightTargetPass": null,
+        "headProbe": {
+          "sampled": 1206,
+          "inside": 0,
+          "note": "parity raycast; hat seat and hairClip connector contact expected; inspect decorative rows separately",
+          "rows": [
+            {
+              "name": "L-rounded-ear-hook",
+              "sampled": 152,
+              "inside": 0
+            },
+            {
+              "name": "L-rounded-bell-body",
+              "sampled": 84,
+              "inside": 0
+            },
+            {
+              "name": "L-bell-rounded-rim",
+              "sampled": 104,
+              "inside": 0
+            },
+            {
+              "name": "L-bell-fixed-clapper",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "L-bell-top-loop",
+              "sampled": 86,
+              "inside": 0
+            },
+            {
+              "name": "R-rounded-ear-hook",
+              "sampled": 152,
+              "inside": 0
+            },
+            {
+              "name": "R-rounded-bell-body",
+              "sampled": 84,
+              "inside": 0
+            },
+            {
+              "name": "R-bell-rounded-rim",
+              "sampled": 104,
+              "inside": 0
+            },
+            {
+              "name": "R-bell-fixed-clapper",
+              "sampled": 82,
+              "inside": 0
+            },
+            {
+              "name": "R-bell-top-loop",
+              "sampled": 86,
+              "inside": 0
+            }
+          ]
+        },
+        "reviewedNewPairCount": 0,
+        "newPairContacts": [],
+        "reviewedLegacyHatPairs": 8,
+        "legacyHatPairContacts": [],
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ],
+        "productSize": [
+          176,
+          176
+        ],
+        "tryOnSizes": [
+          375,
+          430
+        ]
+      },
+      "knownRisks": [
+        "固定无声装饰，不添加摇晃动画；潜水盔按 b1 清空 ear。",
+        "Only default v1 hood/hair and static pose reviewed. Alternate hairstyles, long earrings, masks, dynamic poses, other outfits and low-end WebView require integration regression."
+      ]
+    }
+  ]
+}

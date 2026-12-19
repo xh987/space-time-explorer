@@ -1,0 +1,438 @@
+{
+  "schema": "xingya-head-fit-parameters/v1",
+  "coordinateSystem": "v1-normalized-avatar-root",
+  "items": [
+    {
+      "id": "ah1-hat-crane",
+      "slot": "headwear",
+      "position": [
+        0,
+        3.96,
+        0.03
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 4.444449055409468,
+      "minY": 3.65,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "4a62c56bd18db7ce4c30ccaa55934100e0a25c551c854ce29c185dcc55d08337"
+    },
+    {
+      "id": "ah1-hat-windmill",
+      "slot": "headwear",
+      "position": [
+        0,
+        3.94,
+        0.03
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 4.516667246280078,
+      "minY": 3.63,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "3e735fb4d4867f9432a18cb96bf60c3882887d78d14777049f3b2dde68826aa3"
+    },
+    {
+      "id": "ah1-hat-strawberry",
+      "slot": "headwear",
+      "position": [
+        0,
+        3.94,
+        0.02
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 4.51388100009019,
+      "minY": 3.63,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "faea834e1f7302d9d91c7af08ec02823190eff2e8185476d980ae5039f70aed3"
+    },
+    {
+      "id": "ah1-hat-acorn",
+      "slot": "headwear",
+      "position": [
+        0,
+        3.94,
+        0.01
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 4.533,
+      "minY": 3.6,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "c34af6f618217e561e9e681793c0fb08445dfff474ea6ec22a86f1cb44045387"
+    },
+    {
+      "id": "ah1-hat-teapot",
+      "slot": "headwear",
+      "position": [
+        0,
+        3.92,
+        0.02
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 4.395,
+      "minY": 3.61,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "02bbd9605aab1263eaf557b4b84a9a63d33bee13c17682d8d35a1617384fb475"
+    },
+    {
+      "id": "ah1-hat-kite",
+      "slot": "headwear",
+      "position": [
+        0,
+        3.96,
+        0.02
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 4.5146050637700865,
+      "minY": 3.499041476742688,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "0df5e42216417c1e9eacac03b2b237abf0795fb64e117cc2d12a5c3b0101856f"
+    },
+    {
+      "id": "ah1-glass-hex",
+      "slot": "glasses",
+      "position": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 3.3769453036785126,
+      "minY": 2.7830546963214875,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "1511c767c042ebe13b940aed21640e535225b5e7f96cbe8850e6982d193a438b"
+    },
+    {
+      "id": "ah1-glass-browline",
+      "slot": "glasses",
+      "position": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 3.329833479523659,
+      "minY": 2.861000003218651,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "95213494d70ec1c855f64810c734feff3b69bdf74f5cdd3861eabe107a24f2d8"
+    },
+    {
+      "id": "ah1-glass-rimless",
+      "slot": "glasses",
+      "position": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 3.266415672302246,
+      "minY": 2.893584327697754,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "65af073c02a39a7b1aa75f65535932cdd8b10b35a7fa12a93b11c26abdfa277e"
+    },
+    {
+      "id": "ah1-glass-shutter",
+      "slot": "glasses",
+      "position": [
+        0,
+        3.08,
+        0.88
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 3.304000006914139,
+      "minY": 2.8559999930858613,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "8e5b38b190cd02da76f1f1ab142720b650c595b3a9c384e6a02807cdf29d0bd9"
+    },
+    {
+      "id": "ah1-clip-music",
+      "slot": "hairClip",
+      "position": [
+        -0.53,
+        3.53,
+        0.7
+      ],
+      "rotationXYZ": [
+        0.04,
+        0.1,
+        -0.12
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "maxY": 3.724231372653708,
+      "minY": 3.3920533776755066,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "5a2cc51c5d3b0ca1b9bc3125102da6d025a27a636800d537e8c89fa52b618a63"
+    },
+    {
+      "id": "ah1-clip-bow",
+      "slot": "hairClip",
+      "position": [
+        0.54,
+        3.52,
+        0.69
+      ],
+      "rotationXYZ": [
+        0.03,
+        -0.1,
+        0.1
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "maxY": 3.6521362959490093,
+      "minY": 3.335074854126857,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "4ba508762122141468f78217b0bed97c0d3e7acdb9c95bb80e7a50e3fc232921"
+    },
+    {
+      "id": "ah1-clip-daisy",
+      "slot": "hairClip",
+      "position": [
+        -0.55,
+        3.5,
+        0.74
+      ],
+      "rotationXYZ": [
+        0.03,
+        0.08,
+        0.08
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "maxY": 3.661849886248972,
+      "minY": 3.3363202603250928,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "2785a65c2872203c46a82b49720c5b1fed0c7912ef8bee17ee64b89dcce37b0f"
+    },
+    {
+      "id": "ah1-clip-pearl",
+      "slot": "hairClip",
+      "position": [
+        0.55,
+        3.45,
+        0.71
+      ],
+      "rotationXYZ": [
+        0.04,
+        -0.08,
+        -0.08
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "maxY": 3.588718872081981,
+      "minY": 3.3311561712387605,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "df2c0f76a48e6335ebdf576d344f6a3425924d1c5b4a0337b19997c332f46988"
+    },
+    {
+      "id": "ah1-clip-key",
+      "slot": "hairClip",
+      "position": [
+        -0.57,
+        3.52,
+        0.72
+      ],
+      "rotationXYZ": [
+        0.03,
+        0.14,
+        -0.1
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "maxY": 3.7258527424147854,
+      "minY": 3.3178127687367565,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "0ec2ef5fa12a95ceedfc53e2c8472f7ca6f640de756df082e873d0d25bcb6efd"
+    },
+    {
+      "id": "ah1-clip-brush",
+      "slot": "hairClip",
+      "position": [
+        0.57,
+        3.52,
+        0.72
+      ],
+      "rotationXYZ": [
+        0.04,
+        -0.1,
+        0.16
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "maxY": 3.749390741409686,
+      "minY": 3.3297450907346264,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "4a0f00aaef28ff528736ce2664939f947b11653af1499284896872e1fffdd25e"
+    },
+    {
+      "id": "ah1-ear-cherry",
+      "slot": "ear",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 3.046339511871338,
+      "minY": 2.42,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "1f6a392d5c6b321df919636d101bd9df6e282637072900a03ae30631e7cdcfc8"
+    },
+    {
+      "id": "ah1-ear-bell",
+      "slot": "ear",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "maxY": 3.046339511871338,
+      "minY": 2.4250000000000003,
+      "outsideRect": 0,
+      "outsideCircle": 0,
+      "sha256": "5f67f8ce3e664505c4be8c735b8f4031162659e43b6ee70b21752281521226a0"
+    }
+  ]
+}
