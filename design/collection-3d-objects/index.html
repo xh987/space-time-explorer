@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>旅途收藏 · 厚卡 × 3D 藏品样张</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="objects-ready" data-object-view="3d">
+  <a class="skip-link" href="#gallery">跳到对比样张</a>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17"></circle>
+        <path d="M20 5.5l3.4 11.1L34.5 20l-11.1 3.4L20 34.5l-3.4-11.1L5.5 20l11.1-3.4z"></path>
+        <circle cx="20" cy="20" r="3.2"></circle>
+      </svg>
+      <span><strong>时空旅人档案</strong><small>OBJECTS IN PAPER · D–04</small></span>
+    </a>
+    <nav class="topnav" aria-label="样张导航">
+      <a class="is-current" href="#gallery">新旧对比</a>
+      <a href="#anatomy">模型与渲染</a>
+      <a href="#fit">适配判断</a>
+      <a href="#handoff">接入说明</a>
+    </nav>
+    <div class="tools" aria-label="样张显示选项">
+      <button type="button" class="tool-btn" id="toggle-notes" aria-pressed="false"><span class="tool-index">01</span>标注</button>
+      <button type="button" class="tool-btn" id="toggle-theme" aria-pressed="false"><span class="tool-index">02</span><span id="theme-label">夜间</span></button>
+      <button type="button" class="tool-btn" id="toggle-static" aria-pressed="false"><span class="tool-index">03</span><span id="static-label">静态降级</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro object-intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span>FIELD NOTE 100</span> / 厚卡外壳 · 第二阶段</p>
+        <h1 id="page-title">纸有厚度，<br><em>藏品也该有重量。</em></h1>
+        <p class="intro-text">保留上一版已认可的纸层、圆角、投影与固定 3/4 机位，只把开窗里的平面插画替换为程序化小模型。先看四件代表，不批量重做 100 件。</p>
+      </div>
+      <aside class="camera-card" aria-label="固定渲染参数">
+        <div class="camera-orbit" aria-hidden="true">
+          <span class="camera-card-mini"></span>
+          <span class="camera-axis axis-x">OBJ X 8°</span>
+          <span class="camera-axis axis-y">OBJ Y −28°</span>
+        </div>
+        <div class="camera-readout">
+          <span>FIXED OBJECT CAMERA</span>
+          <strong>8° / −28° / 0°</strong>
+          <small>卡壳仍为 7° / −22° · 不旋转 · 不跟随</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-no">01 / BEFORE × AFTER</p>
+          <h2 id="gallery-title">同一张厚卡，四种藏品</h2>
+        </div>
+        <div class="view-switch" role="group" aria-label="切换新旧藏品">
+          <button type="button" class="view-btn is-active" data-object-view="3d" aria-pressed="true"><span class="view-dot"></span>3D 藏品</button>
+          <button type="button" class="view-btn" data-object-view="2d" aria-pressed="false">2D 旧图</button>
+          <button type="button" class="view-btn" data-object-view="split" aria-pressed="false">对照</button>
+        </div>
+      </div>
+
+      <div class="display-stage" id="display-stage">
+        <svg class="stage-contours" viewBox="0 0 1400 680" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-90 510C160 340 260 630 490 470s330-60 480-150 310-40 500 90"></path>
+          <path d="M-110 548C150 375 280 668 512 506s330-60 486-151 306-37 492 95"></path>
+          <path d="M-120 586C150 414 295 704 535 544s330-62 492-151 300-32 480 98"></path>
+        </svg>
+        <div class="stage-topline">
+          <span><i class="status-light"></i><span id="render-mode-label">3D 预渲染总览 / 点击卡片查看单模型实时场景</span></span>
+          <span>一个详情 WebGL 场景 · 无自动旋转 / 无指针跟随</span>
+        </div>
+        <div class="card-grid object-grid" id="card-grid"></div>
+        <div class="render-summary" id="render-summary">
+          <div><span>MODEL BUDGET</span><strong id="triangle-total">—</strong><small>四件合计三角面</small></div>
+          <div><span>DRAW CALLS</span><strong id="draw-total">—</strong><small>合并材质后的静态网格</small></div>
+          <div><span>LIVE CONTEXT</span><strong>1</strong><small>仅详情 / 关闭即销毁</small></div>
+          <div><span>LIST ASSETS</span><strong>WebP</strong><small>同机位透明底 · 无运行时 3D</small></div>
+        </div>
+        <div class="stage-foot">
+          <div class="mascot-note">
+            <span class="mascot-avatar"><img src="assets/companion/guide-full.webp" alt="星芽" width="72" height="72"></span>
+            <p><strong>星芽的收藏提示</strong><span>先比较分量，再决定哪些品类值得全量建模；未获得不做具体物品。</span></p>
+          </div>
+          <p class="stage-hint">点击卡片打开真实 3D 详情 <span>↗</span></p>
+        </div>
+      </div>
+
+      <div class="annotation-legend" id="annotation-legend" hidden>
+        <span><b>01</b>卡壳完全保留：纸层、圆角、内框与高光不变</span>
+        <span><b>02</b>藏品层：透明 WebP / 单 WebGL，不替换开窗</span>
+        <span><b>03</b>固定模型机位 X 8° / Y −28°</span>
+        <span><b>04</b>8 个纸坯层：总厚 8px，逐层 Z −0.94px</span>
+        <span><b>05</b>接触阴影与边缘高光沿用旧版</span>
+      </div>
+    </section>
+
+    <section class="anatomy-section" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="section-heading compact">
+        <div>
+          <p class="section-no">02 / RENDER SPEC</p>
+          <h2 id="anatomy-title">模型很轻，光要稳定</h2>
+        </div>
+        <p>几何体按材质合并，固定灯光、相机和阴影；不使用环境贴图下载、后期泛光或实时反射探针。</p>
+      </div>
+      <div class="anatomy-layout object-spec-layout">
+        <div class="model-viewer-board">
+          <span class="board-label">LIVE MODEL / <span id="viewer-model-name">竹简</span></span>
+          <div class="model-viewer" id="model-viewer" aria-label="固定视角的竹简三维模型"></div>
+          <div class="viewer-switch" role="group" aria-label="切换实时模型">
+            <button type="button" class="viewer-model-btn is-active" data-model="bamboo">竹简</button>
+            <button type="button" class="viewer-model-btn" data-model="compass">指南针</button>
+            <button type="button" class="viewer-model-btn" data-model="achievement">星章</button>
+            <button type="button" class="viewer-model-btn" data-model="locked">未获得</button>
+          </div>
+          <span class="viewer-note">共享一个 WebGLRenderer · 仅切换模型，不持续渲染</span>
+        </div>
+        <div class="spec-panel">
+          <div class="spec-tabs" role="group" aria-label="规格内容">
+            <button type="button" class="spec-tab is-active" data-spec="bamboo" aria-pressed="true">竹简</button>
+            <button type="button" class="spec-tab" data-spec="compass" aria-pressed="false">指南针</button>
+            <button type="button" class="spec-tab" data-spec="achievement" aria-pressed="false">成就星章</button>
+            <button type="button" class="spec-tab" data-spec="render" aria-pressed="false">渲染参数</button>
+          </div>
+          <div class="spec-view" id="spec-view"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fit-section" id="fit" aria-labelledby="fit-title">
+      <div class="section-heading compact">
+        <div>
+          <p class="section-no">03 / OBJECT FIT</p>
+          <h2 id="fit-title">不是所有藏品都该立体化</h2>
+        </div>
+        <p>判断标准：轮廓是否有明确体积、正面细节是否依赖阅读、小尺寸是否仍能一眼辨认。</p>
+      </div>
+      <div class="fit-grid" id="fit-grid"></div>
+      <div class="density-grid object-density">
+        <div class="density-copy">
+          <p class="section-no">04 / FIVE-COLUMN LIST</p>
+          <h3>列表只保存“立体的样子”</h3>
+          <p>五列继续沿用纸感厚牌，藏品使用同机位透明 WebP。只有进入详情或首次获得结算，才创建一个实时 WebGL 场景。</p>
+          <ul>
+            <li><span>01</span>列表：286px 宽透明 WebP，建议 ≤12KB / 件，0 个 WebGL。</li>
+            <li><span>02</span>详情：572px 渲染宽度，DPR 上限 2；单模型、单场景。</li>
+            <li><span>03</span>不支持 WebGL / WebView 异常：直接用同机位整卡 WebP，不出现空开窗。</li>
+          </ul>
+        </div>
+        <div class="collection-mock" aria-label="五列列表三维藏品示意">
+          <div class="mock-head"><span>旅途收藏</span><small>42 / 100</small></div>
+          <div class="mock-progress"><i></i></div>
+          <div class="mock-section-head"><strong>历史</strong><span>12 / 20</span></div>
+          <div class="mini-grid" id="mini-grid"></div>
+          <p class="mock-caption">列表示意 · 静态透明 WebP / 保留名称与稀有度 / 不创建 WebGL</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="handoff-section" id="handoff" aria-labelledby="handoff-title">
+      <div class="handoff-title-row">
+        <div>
+          <p class="section-no">05 / HANDOFF</p>
+          <h2 id="handoff-title">先做高价值品类，不做全量挤压</h2>
+        </div>
+        <a class="text-link" href="collection-3d-objects-handoff.md">打开完整模型与接入说明 <span>↗</span></a>
+      </div>
+      <div class="handoff-grid">
+        <article>
+          <span class="handoff-num">A</span>
+          <h3>壳与藏品解耦</h3>
+          <p>纸层、厚度、圆角、投影和学科色不改。新增 <code>object3d</code> 映射；未配置模型的 96 件继续使用原 2D 图，不显示“待建模”占位。</p>
+        </article>
+        <article>
+          <span class="handoff-num">B</span>
+          <h3>按品类分批建模</h3>
+          <p>仪器、徽章、器具优先；竹简等薄片组合需要控制片数与厚度；纸张、书信、叶片、标本仍以 2D 或浅浮雕为主。</p>
+        </article>
+        <article>
+          <span class="handoff-num">C</span>
+          <h3>静态图是正式降级</h3>
+          <p>预渲染图与实时模型使用同一相机、灯光和尺寸。无 WebGL、低端机、减少动态偏好或 GLB 加载失败时，直接显示 WebP。</p>
+        </article>
+      </div>
+      <div class="code-strip">
+        <div class="code-head"><span>推荐接口 / 一个详情场景 + 静态列表图</span><button type="button" id="copy-code">复制</button></div>
+        <pre id="api-code"><code>&lt;CollectCard3D
+  :item="item"
+  :owned="isOwned(item.id)"
+  object-mode="auto"
+  mode="detail"
+/&gt;
+
+&lt;!-- object-mode: auto | model | image | legacy-2d --&gt;
+&lt;!-- 列表传 mode="grid"，始终使用预渲染 WebP --&gt;
+&lt;!-- 未获得传通用 locked-seal，不绑定真实藏品模型 --&gt;</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>时空探索者 · 厚卡 × 3D 藏品独立样张</span>
+    <span>仅新增 design/collection-3d-objects · 不改正式页面 · 不打包 / 不提交</span>
+  </footer>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-name">
+    <button type="button" class="dialog-close" id="close-detail" aria-label="关闭详情">×</button>
+    <div class="dialog-stage" id="dialog-stage"></div>
+    <div class="dialog-info" id="dialog-info"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>已复制接口示例</div>
+  <script src="vendor/three.min.js?v=2"></script>
+  <script src="vendor/BufferGeometryUtils.js?v=2"></script>
+  <script src="vendor/GLTFExporter.js?v=2"></script>
+  <script src="vendor/GLTFLoader.js?v=1"></script>
+  <script src="model-builder.js?v=5"></script>
+  <script src="object-renderer.js?v=5"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
