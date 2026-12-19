@@ -1,0 +1,61 @@
+{
+  "batch": "B08",
+  "date": "2026-12-19",
+  "subject": "bio / 生物011-020",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "assetCommit": "90ef634569f4b80785b0ca9efc0febb8d038ad70",
+  "cleanupCommit": "672c6af8862e60b26566e5ee4d090af78e9ec06e",
+  "zipCommit": "56734c117c8a3316c5363a5ee868e1f3f39d407c",
+  "finalHeadBeforeDeliveryMetadata": "56734c117c8a3316c5363a5ee868e1f3f39d407c",
+  "finalHead": "PENDING_DELIVERY_METADATA_COMMIT",
+  "push": false,
+  "businessCodeChanged": false,
+  "commitsNote": "Four commits including the final delivery metadata commit; cleanup commit removes an unused copied B07 source file before packaging.",
+  "zip": {
+    "name": "ste-collectibles-B08-biology-final-10-v1.zip",
+    "bytes": 2211025,
+    "sha256": "0d498ace61f33e00e572f358c7045cad8be00dd271ed6346f272a66c64c0d814",
+    "entries": 56,
+    "integrityTest": "passed; 10 GLB entries; no stale b07-models.mjs"
+  },
+  "contents": {
+    "glb": 10,
+    "list256Webp": 10,
+    "detail768Webp": 10,
+    "phoneMockups": 4,
+    "triangles": 60678,
+    "glbBytes": 5921180,
+    "glbMiB": 5.647
+  },
+  "progress": {
+    "history": "20/20",
+    "geography": "20/20",
+    "morality": "20/20",
+    "biology": "20/20",
+    "allCollectibles": "80/100",
+    "remaining": 20
+  },
+  "rarities": {
+    "rare": ["bio-011", "bio-012", "bio-013", "bio-014", "bio-015", "bio-016", "bio-017"],
+    "epic": ["bio-018"],
+    "legendary": ["bio-019"],
+    "mythic": ["bio-020"]
+  },
+  "transformValidation": {
+    "allGlbs": 10,
+    "nodesChecked": 85,
+    "verticesChecked": 182034,
+    "allFinite": true,
+    "report": "batch-08/transform-check.json"
+  },
+  "validation": {
+    "glbReimportedAndRendered": 10,
+    "embeddedTextures": "bio-020 only: two 512x158 Chinese nameplates",
+    "mappingHashesChecked": true,
+    "webpDimensionsChecked": true,
+    "cameraBoundsChecked": true,
+    "realDeviceTested": false,
+    "appIntegrated": false
+  },
+  "next": "STOP after B08. Wait for explicit confirmation before B09 che-001..010."
+}
