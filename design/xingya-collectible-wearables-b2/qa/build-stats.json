@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-19T14:12:07.685Z",
+  "results": [
+    {
+      "id": "cw2-hat-nest",
+      "sourceId": "bio-014",
+      "bytes": 559620,
+      "meshes": 9,
+      "vertices": 16688,
+      "triangles": 7484
+    },
+    {
+      "id": "cw2-hat-fox",
+      "sourceId": "geo-013",
+      "bytes": 421312,
+      "meshes": 8,
+      "vertices": 12573,
+      "triangles": 5428
+    },
+    {
+      "id": "cw2-clip-satellite",
+      "sourceId": "his-020",
+      "bytes": 479528,
+      "meshes": 8,
+      "vertices": 14490,
+      "triangles": 5652
+    },
+    {
+      "id": "cw2-clip-constitution",
+      "sourceId": "mor-001",
+      "bytes": 250468,
+      "meshes": 9,
+      "vertices": 7290,
+      "triangles": 3252
+    },
+    {
+      "id": "cw2-clip-molecule",
+      "sourceId": "che-011",
+      "bytes": 226852,
+      "meshes": 9,
+      "vertices": 6570,
+      "triangles": 3012
+    },
+    {
+      "id": "cw2-clip-coin",
+      "sourceId": "his-004",
+      "bytes": 650960,
+      "meshes": 8,
+      "vertices": 19630,
+      "triangles": 7370
+    },
+    {
+      "id": "cw2-ear-leaf",
+      "sourceId": "bio-001",
+      "bytes": 355732,
+      "meshes": 10,
+      "vertices": 20626,
+      "triangles": 7712
+    },
+    {
+      "id": "cw2-ear-crystal",
+      "sourceId": "che-004",
+      "bytes": 46900,
+      "meshes": 10,
+      "vertices": 1026,
+      "triangles": 1224
+    },
+    {
+      "id": "cw2-mask-butterfly",
+      "sourceId": "bio-009",
+      "bytes": 439868,
+      "meshes": 5,
+      "vertices": 13399,
+      "triangles": 5060
+    },
+    {
+      "id": "cw2-back-yarn",
+      "sourceId": "geo-004",
+      "bytes": 685584,
+      "meshes": 10,
+      "vertices": 20695,
+      "triangles": 8444
+    },
+    {
+      "id": "cw2-tool-compass",
+      "sourceId": "geo-020",
+      "bytes": 584908,
+      "meshes": 10,
+      "vertices": 17762,
+      "triangles": 6584
+    },
+    {
+      "id": "cw2-tool-sand",
+      "sourceId": "geo-017",
+      "bytes": 322120,
+      "meshes": 14,
+      "vertices": 9224,
+      "triangles": 4524
+    }
+  ]
+}

@@ -1,0 +1,1457 @@
+{
+  "method": "static-sampled-not-full-collision",
+  "results": [
+    {
+      "id": "cw2-hat-nest",
+      "fit": {
+        "box": {
+          "min": [
+            -0.51,
+            3.808442644638351,
+            -0.5324726869945062
+          ],
+          "max": [
+            0.6878663035343999,
+            4.58855479056354,
+            0.5462889181985483
+          ],
+          "size": [
+            1.1978663035344,
+            0.7801121459251892,
+            1.0787616051930544
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            0.9583882778895738,
+            4.58855479056354,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9167765557791476,
+            4.58855479056354,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 16688,
+          "triangles": 7484
+        },
+        "headInsideVertices": 3329,
+        "minHeadSigned": 0.7760191795747762,
+        "maxY": 4.580706544387749,
+        "minY": 3.8172657477073813,
+        "maxX": 0.6699900211705399,
+        "minX": -0.51,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 31,
+        "sourceSampled": 203,
+        "connectorInside": 27,
+        "connectorSampled": 58,
+        "rows": [
+          {
+            "name": "bio-014-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 11
+          },
+          {
+            "name": "bio-014-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 8
+          },
+          {
+            "name": "bio-014-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-nest-back-band",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 12
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 12
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 15
+          },
+          {
+            "name": "source-recreated-small-leaf-a",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "source-recreated-small-leaf-b",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-hat-fox",
+      "fit": {
+        "box": {
+          "min": [
+            -0.32053700726063594,
+            3.534485050674677,
+            0.025763299426808425
+          ],
+          "max": [
+            0.5360015489792842,
+            4.501749158438513,
+            0.7264991821096635
+          ],
+          "size": [
+            0.8565385562399201,
+            0.9672641077638362,
+            0.700735882682855
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            0.9583882778895738,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9167765557791476,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 12573,
+          "triangles": 5428
+        },
+        "headInsideVertices": 5529,
+        "minHeadSigned": 0.7318197597200653,
+        "maxY": 4.485891315866192,
+        "minY": 3.552330713681262,
+        "maxX": 0.4411839105696306,
+        "minX": -0.24496877061407435,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 124,
+        "sourceSampled": 174,
+        "connectorInside": 44,
+        "connectorSampled": 58,
+        "rows": [
+          {
+            "name": "geo-013-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 20
+          },
+          {
+            "name": "geo-013-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 26
+          },
+          {
+            "name": "geo-013-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "geo-013-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 4
+          },
+          {
+            "name": "connector-fox-head-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 15
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-clip-satellite",
+      "fit": {
+        "box": {
+          "min": [
+            0.3778953354070052,
+            3.4028369486612684,
+            0.3354257426457162
+          ],
+          "max": [
+            1.0882058519855171,
+            3.9900442308937913,
+            0.7748531560448563
+          ],
+          "size": [
+            0.710310516578512,
+            0.5872072822325229,
+            0.4394274133991401
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            1.0882058519855171,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            2.046594129875091,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 14490,
+          "triangles": 5652
+        },
+        "headInsideVertices": 792,
+        "minHeadSigned": 0.925720959308847,
+        "maxY": 3.9848285693771626,
+        "minY": 3.409448578072393,
+        "maxX": 1.0822830416687852,
+        "minX": 0.39036702337175727,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 28,
+        "sourceSampled": 203,
+        "connectorInside": 0,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "his-020-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 4
+          },
+          {
+            "name": "his-020-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 7
+          },
+          {
+            "name": "his-020-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 4
+          },
+          {
+            "name": "his-020-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 6
+          },
+          {
+            "name": "his-020-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 7
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-clip-constitution",
+      "fit": {
+        "box": {
+          "min": [
+            -0.8862418430240238,
+            3.4856108588860693,
+            0.34274437046592726
+          ],
+          "max": [
+            -0.5287596044867013,
+            4.191231155290655,
+            0.5688252795128895
+          ],
+          "size": [
+            0.3574822385373224,
+            0.7056202964045859,
+            0.22608090904696226
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            0.9583882778895738,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9167765557791476,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 7290,
+          "triangles": 3252
+        },
+        "headInsideVertices": 267,
+        "minHeadSigned": 0.9277564458987266,
+        "maxY": 4.18901983455859,
+        "minY": 3.4870851365517903,
+        "maxX": -0.5432846747086222,
+        "minX": -0.8830641821537439,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 55,
+        "sourceSampled": 233,
+        "connectorInside": 0,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 5
+          },
+          {
+            "name": "mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mesh_3",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 21
+          },
+          {
+            "name": "mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-clip-molecule",
+      "fit": {
+        "box": {
+          "min": [
+            0.38712631672032355,
+            3.502688489891576,
+            0.30583395878034275
+          ],
+          "max": [
+            1.0196658126637244,
+            4.070014262846489,
+            0.7328186539539265
+          ],
+          "size": [
+            0.6325394959434008,
+            0.5673257729549128,
+            0.4269846951735838
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            1.0196658126637244,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9780540905532982,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 6570,
+          "triangles": 3012
+        },
+        "headInsideVertices": 999,
+        "minHeadSigned": 0.7986878217529575,
+        "maxY": 4.05345383616672,
+        "minY": 3.5202839454244264,
+        "maxX": 1.001467913790475,
+        "minX": 0.4053242173809147,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 34,
+        "sourceSampled": 232,
+        "connectorInside": 0,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "che-011-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 5
+          },
+          {
+            "name": "che-011-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "che-011-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "che-011-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "che-011-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "che-011-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-clip-coin",
+      "fit": {
+        "box": {
+          "min": [
+            -0.9480807454973328,
+            3.4521784326889406,
+            0.3657189018328976
+          ],
+          "max": [
+            -0.4568831672487906,
+            3.9418532371123733,
+            0.5891761163269917
+          ],
+          "size": [
+            0.4911975782485422,
+            0.4896748044234327,
+            0.22345721449409411
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            0.9583882778895738,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9167765557791476,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 19630,
+          "triangles": 7370
+        },
+        "headInsideVertices": 3434,
+        "minHeadSigned": 0.877917607393314,
+        "maxY": 3.9249490259008266,
+        "minY": 3.4690824843124908,
+        "maxX": -0.47533804775219013,
+        "minX": -0.9296238021057993,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 32,
+        "sourceSampled": 144,
+        "connectorInside": 8,
+        "connectorSampled": 57,
+        "rows": [
+          {
+            "name": "his-004-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 12
+          },
+          {
+            "name": "his-004-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 9
+          },
+          {
+            "name": "his-004-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 11
+          },
+          {
+            "name": "connector-recessed-square-hole",
+            "isConnector": true,
+            "sampled": 24,
+            "inside": 6
+          },
+          {
+            "name": "source-his-004-banliang-glyph-decal",
+            "isConnector": true,
+            "sampled": 4,
+            "inside": 2
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-ear-leaf",
+      "fit": {
+        "box": {
+          "min": [
+            -1.0470159484335646,
+            2.7585135749316554,
+            0.28323848302218846
+          ],
+          "max": [
+            1.0470159484335646,
+            3.3432165992485476,
+            0.45140712989810583
+          ],
+          "size": [
+            2.094031896867129,
+            0.5847030243168923,
+            0.16816864687591737
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -1.0470159484335646,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            1.0470159484335646,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            2.094031896867129,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 20626,
+          "triangles": 7712
+        },
+        "headInsideVertices": 0,
+        "minHeadSigned": 1.021514342113706,
+        "maxY": 3.324325446090713,
+        "minY": 2.760015533835625,
+        "maxX": 1.040504142157153,
+        "minX": -1.040504142157153,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 12,
+        "sourceSampled": 172,
+        "connectorInside": 0,
+        "connectorSampled": 130,
+        "rows": [
+          {
+            "name": "bio-001-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 5
+          },
+          {
+            "name": "bio-001-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "bio-001-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-ear-hook--1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "connector-jump-ring--1",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-001-part-0-mesh_0_1",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 7
+          },
+          {
+            "name": "bio-001-part-1-mesh_1_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "bio-001-part-2-mesh_2_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-ear-hook-1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "connector-jump-ring-1",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-ear-crystal",
+      "fit": {
+        "box": {
+          "min": [
+            -1.1482341610772555,
+            2.759959969883644,
+            0.16879766810381147
+          ],
+          "max": [
+            1.1770674374667935,
+            3.2933067548561796,
+            0.5651365540414652
+          ],
+          "size": [
+            2.325301598544049,
+            0.5333467849725357,
+            0.39633888593765376
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -1.1482341610772555,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            1.1770674374667935,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            2.325301598544049,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 1026,
+          "triangles": 1224
+        },
+        "headInsideVertices": 0,
+        "minHeadSigned": 0.9631488996516847,
+        "maxY": 3.274415601698345,
+        "minY": 2.7688468031785662,
+        "maxX": 1.1134850628631747,
+        "minX": -1.111017906775113,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 36,
+        "sourceSampled": 168,
+        "connectorInside": 0,
+        "connectorSampled": 206,
+        "rows": [
+          {
+            "name": "che-004-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 36,
+            "inside": 4
+          },
+          {
+            "name": "che-004-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 48,
+            "inside": 20
+          },
+          {
+            "name": "connector-crystal-cup--1",
+            "isConnector": true,
+            "sampled": 38,
+            "inside": 0
+          },
+          {
+            "name": "connector-ear-hook--1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "connector-jump-ring--1",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "che-004-part-1-mesh_1_1",
+            "isConnector": false,
+            "sampled": 36,
+            "inside": 0
+          },
+          {
+            "name": "che-004-part-2-mesh_2_1",
+            "isConnector": false,
+            "sampled": 48,
+            "inside": 12
+          },
+          {
+            "name": "connector-crystal-cup-1",
+            "isConnector": true,
+            "sampled": 38,
+            "inside": 0
+          },
+          {
+            "name": "connector-ear-hook-1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "connector-jump-ring-1",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-mask-butterfly",
+      "fit": {
+        "box": {
+          "min": [
+            0.4618431497291921,
+            2.5130510122084195,
+            0.01576245203614235
+          ],
+          "max": [
+            1.0880162715911865,
+            3.24694898779158,
+            0.8359316313270505
+          ],
+          "size": [
+            0.6261731218619944,
+            0.7338979755831603,
+            0.8201691792909082
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            1.0880162715911865,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            2.0464045494807603,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 13399,
+          "triangles": 5060
+        },
+        "headInsideVertices": 0,
+        "minHeadSigned": 0.9810811787115452,
+        "maxY": 3.1406743545343345,
+        "minY": 2.56481862287435,
+        "maxX": 1.0880162715911865,
+        "minX": 0.509130474051742,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 85,
+        "connectorInside": 0,
+        "connectorSampled": 63,
+        "rows": [
+          {
+            "name": "bio-009-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "bio-009-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "bio-009-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "connector-cheek-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-transparent-ear-filament",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-back-yarn",
+      "fit": {
+        "box": {
+          "min": [
+            -0.37619306005582404,
+            1.6052141727507114,
+            -1.2278
+          ],
+          "max": [
+            0.6362778542753997,
+            2.7205420088768006,
+            -0.23411278367042543
+          ],
+          "size": [
+            1.0124709143312238,
+            1.1153278361260892,
+            0.9936872163295746
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -1.2278
+          ],
+          "max": [
+            0.9583882778895738,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9167765557791476,
+            4.504175874983812,
+            2.128998581822894
+          ]
+        },
+        "stats": {
+          "vertices": 20695,
+          "triangles": 8444
+        },
+        "headInsideVertices": 901,
+        "minHeadSigned": 0.6220047623011052,
+        "maxY": 2.7205420088768006,
+        "minY": 1.6052141727507114,
+        "maxX": 0.6325842764580322,
+        "minX": -0.37619306005582404,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 0,
+          "outsideCircle": 0,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 87,
+        "connectorInside": 41,
+        "connectorSampled": 197,
+        "rows": [
+          {
+            "name": "geo-004-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-004-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-004-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-back-soft-panel",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 10
+          },
+          {
+            "name": "connector-top-carry-handle",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 4
+          },
+          {
+            "name": "connector-shoulder-strap--1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 14
+          },
+          {
+            "name": "connector-strap-buckle--1",
+            "isConnector": true,
+            "sampled": 24,
+            "inside": 0
+          },
+          {
+            "name": "connector-shoulder-strap-1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 13
+          },
+          {
+            "name": "connector-strap-buckle-1",
+            "isConnector": true,
+            "sampled": 24,
+            "inside": 0
+          },
+          {
+            "name": "connector-short-yarn-tail",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-tool-compass",
+      "fit": {
+        "box": {
+          "min": [
+            0.471495252142904,
+            1.064846960421621,
+            0.46711137503070976
+          ],
+          "max": [
+            0.9723029348508495,
+            1.8494387852138603,
+            0.7396812738688322
+          ],
+          "size": [
+            0.5008076827079455,
+            0.7845918247922392,
+            0.27256989883812244
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            0.9723029348508495,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9306912127404234,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 17762,
+          "triangles": 6584
+        },
+        "headInsideVertices": 0,
+        "minHeadSigned": 1.5628435973215926,
+        "maxY": 1.8193394115210744,
+        "minY": 1.080724420442992,
+        "maxX": 0.9400339910897187,
+        "minX": 0.49899371079447713,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 243,
+          "outsideCircle": 1831,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 204,
+        "connectorInside": 0,
+        "connectorSampled": 91,
+        "rows": [
+          {
+            "name": "geo-020-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "geo-020-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-020-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-020-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-020-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-020-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-020-part-6-mesh_6",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "connector-hand-grip",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-grip-collar",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "connector-wrist-loop",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw2-tool-sand",
+      "fit": {
+        "box": {
+          "min": [
+            0.5029900936075963,
+            0.8644513572375235,
+            0.4376239504738698
+          ],
+          "max": [
+            1.0004490524055727,
+            1.6915588918169513,
+            0.7965298012636471
+          ],
+          "size": [
+            0.4974589587979764,
+            0.8271075345794278,
+            0.3589058507897773
+          ]
+        },
+        "avatarBox": {
+          "min": [
+            -0.9583882778895738,
+            0,
+            -0.901198581822894
+          ],
+          "max": [
+            1.0004490524055727,
+            4.504175874983812,
+            0.9011985818228939
+          ],
+          "size": [
+            1.9588373302951465,
+            4.504175874983812,
+            1.802397163645788
+          ]
+        },
+        "stats": {
+          "vertices": 9224,
+          "triangles": 4524
+        },
+        "headInsideVertices": 0,
+        "minHeadSigned": 1.6036683380108872,
+        "maxY": 1.6877471574776848,
+        "minY": 0.8851668293397114,
+        "maxX": 0.9862194678835274,
+        "minX": 0.5395447619038329,
+        "quiz": {
+          "topY": 4.6005,
+          "hero327TopY": 4.755,
+          "outsideRect": 1369,
+          "outsideCircle": 2955,
+          "topOver": 0,
+          "heroOver": 0
+        }
+      },
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 231,
+        "connectorInside": 0,
+        "connectorSampled": 187,
+        "rows": [
+          {
+            "name": "geo-017-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-017-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-017-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-017-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-017-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-017-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-017-part-6-mesh_6",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "source-recreated-glass-neck-rim",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "connector-bottle-lower-sleeve",
+            "isConnector": true,
+            "sampled": 38,
+            "inside": 0
+          },
+          {
+            "name": "connector-bottle-grip-band",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-hand-grip",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-grip-collar",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "connector-wrist-loop",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "connector-bottle-wrist-cord",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    }
+  ]
+}

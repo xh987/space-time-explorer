@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cw2-hat-nest",
+    "modelBytes": 559620,
+    "modelSha256": "5cc3bdc73c190af7d8b62698185dab71a2ca2295e00b3fbc6c3b1ea26b3f3fb1",
+    "thumbBytes": 5648,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-hat-fox",
+    "modelBytes": 421312,
+    "modelSha256": "200f64a9886be39e04028b662932ffa858c4131fc30785381e06502c9b3851c3",
+    "thumbBytes": 5250,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-clip-satellite",
+    "modelBytes": 479528,
+    "modelSha256": "3dd3e9410984ab665825649122ec101193f2936b6fb4a26f0d5f80a31341c3de",
+    "thumbBytes": 7318,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-clip-constitution",
+    "modelBytes": 250468,
+    "modelSha256": "764cd2db3905416e0ac1eb0b24c5851121fbec3d014b48fbe75b8dc97ec23492",
+    "thumbBytes": 4720,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-clip-molecule",
+    "modelBytes": 226852,
+    "modelSha256": "dec7c49c6e3c394aa0f0f95c13a05c36cb15c2b512697dbd0530c3c39e4f8f45",
+    "thumbBytes": 6554,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-clip-coin",
+    "modelBytes": 650960,
+    "modelSha256": "4761c32c9bb75e99c1338884b84809419a160228c80e65cff9b5adf7868b8605",
+    "thumbBytes": 7946,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-ear-leaf",
+    "modelBytes": 355732,
+    "modelSha256": "efbe136087b473b674c67a13bd043add6ff19abcf09a291419c65d338d85dee9",
+    "thumbBytes": 8424,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-ear-crystal",
+    "modelBytes": 46900,
+    "modelSha256": "98a9b92f428e741e842c3168ab2e2d0526789f26a6a81c5ef328e37060359bff",
+    "thumbBytes": 9820,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-mask-butterfly",
+    "modelBytes": 439868,
+    "modelSha256": "6da612ab5ae882fc7dc13902aa6ee573a2ad4104c62ce8877e2e0fa0809e95ad",
+    "thumbBytes": 7596,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-back-yarn",
+    "modelBytes": 685584,
+    "modelSha256": "5d774fe8e91dc57b8f5fda67a6cd6450ea9f89d5a62eaf980fcfd78cf6002c6c",
+    "thumbBytes": 7406,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-tool-compass",
+    "modelBytes": 584908,
+    "modelSha256": "027724c5e2f086b36c257633dd71ac4226ac00d80c2d5e39c0de4131c6c7bcd2",
+    "thumbBytes": 7102,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw2-tool-sand",
+    "modelBytes": 322120,
+    "modelSha256": "9f9e3a446b8a1a3ce3b168cd149188d330b959a222b9ca77fbc9112d000c35f7",
+    "thumbBytes": 6292,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  }
+]

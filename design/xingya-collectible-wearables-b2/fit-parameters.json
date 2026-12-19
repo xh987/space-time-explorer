@@ -1,0 +1,314 @@
+[
+  {
+    "id": "cw2-hat-nest",
+    "name": "栖枝鸟巢帽",
+    "slot": "headwear",
+    "anchor": "hat",
+    "rootPosition": [
+      0,
+      3.91,
+      0.02
+    ],
+    "rootRotation": [
+      0.035,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "v1SocketWorldReference": [
+      0,
+      4,
+      0.02
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.09,
+      0
+    ],
+    "note": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both."
+  },
+  {
+    "id": "cw2-hat-fox",
+    "name": "趴趴狐头顶帽",
+    "slot": "headwear",
+    "anchor": "hat",
+    "rootPosition": [
+      0.06,
+      3.58,
+      0.42
+    ],
+    "rootRotation": [
+      0.04,
+      -0.1,
+      -0.1
+    ],
+    "rootScale": [
+      0.72,
+      0.72,
+      0.72
+    ],
+    "v1SocketWorldReference": [
+      0,
+      4,
+      0.02
+    ],
+    "localOffsetIfParentedToSocket": [
+      0.06,
+      -0.42,
+      0.4
+    ],
+    "note": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both."
+  },
+  {
+    "id": "cw2-clip-satellite",
+    "name": "东方红卫星发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.7,
+      3.48,
+      0.54
+    ],
+    "rootRotation": [
+      0.08,
+      -0.12,
+      -0.2
+    ],
+    "rootScale": [
+      0.82,
+      0.82,
+      0.82
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw2-clip-constitution",
+    "name": "宪法书签流苏发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left-back",
+    "rootPosition": [
+      -0.66,
+      3.49,
+      0.48
+    ],
+    "rootRotation": [
+      0.04,
+      0.12,
+      0.11
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw2-clip-molecule",
+    "name": "分子彩球发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.71,
+      3.54,
+      0.54
+    ],
+    "rootRotation": [
+      0.08,
+      -0.08,
+      0.12
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw2-clip-coin",
+    "name": "半两方孔发扣",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.72,
+      3.47,
+      0.52
+    ],
+    "rootRotation": [
+      0.02,
+      0.18,
+      -0.08
+    ],
+    "rootScale": [
+      0.84,
+      0.84,
+      0.84
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw2-ear-leaf",
+    "name": "叶脉垂坠耳饰",
+    "slot": "ear",
+    "anchor": "ear-pair",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw2-ear-crystal",
+    "name": "明矾晶簇耳坠",
+    "slot": "ear",
+    "anchor": "ear-pair",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw2-mask-butterfly",
+    "name": "蝶翼侧颊面具",
+    "slot": "mask",
+    "anchor": "face-right-cheek",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "v1SocketWorldReference": [
+      0,
+      3.12,
+      0.8
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -3.12,
+      -0.8
+    ],
+    "note": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both."
+  },
+  {
+    "id": "cw2-back-yarn",
+    "name": "毛线团小背包",
+    "slot": "back",
+    "anchor": "back-torso",
+    "rootPosition": [
+      0,
+      1.7,
+      -0.88
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      0.94,
+      0.94,
+      0.94
+    ],
+    "v1SocketWorldReference": [
+      0,
+      2.1,
+      -0.43
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.4,
+      -0.45
+    ],
+    "note": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both."
+  },
+  {
+    "id": "cw2-tool-compass",
+    "name": "航海罗盘握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.72,
+      1.57,
+      0.64
+    ],
+    "rootRotation": [
+      0.1,
+      -0.12,
+      -0.12
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw2-tool-sand",
+    "name": "撒哈拉沙瓶握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.69,
+      1.43,
+      0.62
+    ],
+    "rootRotation": [
+      0.06,
+      -0.1,
+      0.1
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  }
+]
