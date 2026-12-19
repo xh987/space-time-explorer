@@ -111,14 +111,14 @@ test('35 件学科商品全部有精确 3D 模型映射，不再有 preview-only
   assert.equal(summary.previewOnly, 0)
   assert.equal(summary.prototypeOnly, 0)
   assert.equal(summary.themePrototypeOnly, 0)
-  // 9 件 P1 + 35 件学科 + 20 件 beta.8 配饰 = 64 个精确模型 ID
-  assert.equal(summary.exact, 64)
+  // 9 件 P1 + 35 件学科 + 20 件 beta.8 配饰 + 8 件头饰第一批 = 72 个精确模型 ID
+  assert.equal(summary.exact, 72)
 })
 
 test('正式商品引用的成就 ID 全部真实存在（含五枚学科徽章）', () => {
   const rows = createItemMapping({ achievementIds: achievementIdSet })
   const linked = rows.filter((row) => row.achievement)
-  assert.equal(linked.length, 15)
+  assert.equal(linked.length, 18)
   assert.ok(linked.every((row) => row.achievementStatus === 'linked'))
 })
 
@@ -133,8 +133,8 @@ test('汇总数量可用于交接报告', () => {
   const summary = mappingSummary(createItemMapping())
   assert.ok(summary.formal >= 85)
   assert.equal(summary.themePrototypeOnly, 0)
-  assert.equal(summary.exact, 64)
-  assert.equal(summary.accessAchievement, 15)
+  assert.equal(summary.exact, 72)
+  assert.equal(summary.accessAchievement, 18)
   assert.equal(summary.suitUnlock, 5)
   assert.equal(summary.definitionNeeded, 2)
   assert.equal(summary.achievementPending, 2)

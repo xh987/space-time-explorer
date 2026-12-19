@@ -4,6 +4,7 @@
  * 素材全部走运行时字符串 /static/partner/*.png，禁止构建期 import。
  */
 import { resolveFaceMutex } from '../v3/face-rules.js'
+import { lookItem } from '../v3/catalog.js'
 
 export const BASE_ID = 'base-1'
 
@@ -101,6 +102,11 @@ export function resolveFace(layers) {
   }
   const beard = KNOWN.has(out.beard) ? itemMeta(out.beard) : null
   if (beard && beard.hidesMouth) out.mouth = ''
+  // beta.8 Phase 2：深海潜水盔戴盔真删 glasses / mask / ear（不改 owned，不自动恢复）
+  const headwear = lookItem(out.headwear)
+  if (headwear && headwear.slot === 'headwear') {
+    ;(headwear.clearSlotsOnWear || []).forEach((slot) => { out[slot] = '' })
+  }
   // beta.8 正式脸部规则：mask 抑制 glasses/face-mark；iris 与不透明/未知覆盖保守互斥
   return resolveFaceMutex(out)
 }

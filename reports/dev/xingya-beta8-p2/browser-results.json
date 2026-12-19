@@ -1,0 +1,608 @@
+{
+  "asserts": [
+    {
+      "name": "伙伴页货架展示 72 件商品（含 8 件头饰）",
+      "ok": true,
+      "detail": "count=72"
+    },
+    {
+      "name": "8 件头饰均在货架且无破图",
+      "ok": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "3 件成就头饰未达成时货架标记成就",
+      "ok": true,
+      "detail": "[\"时光沙漏帽成就解锁\",\"冲刺火箭帽成就解锁\",\"领航灯塔帽成就解锁\"]"
+    },
+    {
+      "name": "8×36/48/64 头像 PNG 浏览器解码尺寸正确",
+      "ok": true,
+      "detail": "{\"id\":\"hat-paper-boat\",\"sizes\":{\"36\":{\"w\":36,\"h\":36},\"48\":{\"w\":48,\"h\":48},\"64\":{\"w\":64,\"h\":64}}}"
+    },
+    {
+      "name": "可点击佩戴小纸船航海帽",
+      "ok": true
+    },
+    {
+      "name": "小纸船 GLB 加载",
+      "ok": true
+    },
+    {
+      "name": "普通帽保留眼镜/耳饰/虹膜",
+      "ok": true,
+      "detail": "{\"hair\":\"hair-wave\",\"hairColor\":\"\",\"headwear\":\"hat-paper-boat\",\"ear\":\"ear-hoop\",\"face\":\"\",\"mouth\":\"\",\"beard\":\"\",\"glasses\":\"b6-glass-bolt\",\"mask\":\"\",\"iris\":\"b6-iris-galaxy\",\"top\":\"\",\"bottom\":\"\",\"shoes\":\"\",\"gloves\":\"\",\"back\":\"\",\"tool\":\"\",\"badge\":\"\",\"bg\":\"\"}"
+    },
+    {
+      "name": "装小纸船帽隐藏嫩芽（调试与真实节点）",
+      "ok": true,
+      "detail": "dbg=false node=false"
+    },
+    {
+      "name": "小纸船 glue 摆放 [0,3.1,0] scale 0.955",
+      "ok": true,
+      "detail": "[0,3.1,0] scale=0.955"
+    },
+    {
+      "name": "可点击佩戴深海潜水盔",
+      "ok": true
+    },
+    {
+      "name": "潜水盔 GLB 加载",
+      "ok": true
+    },
+    {
+      "name": "戴潜水盔真删 glasses/ear 且保留 hair 存档与 iris",
+      "ok": true,
+      "detail": "{\"hair\":\"hair-wave\",\"hairColor\":\"\",\"headwear\":\"helm-diver\",\"ear\":\"\",\"face\":\"\",\"mouth\":\"\",\"beard\":\"\",\"glasses\":\"\",\"mask\":\"\",\"iris\":\"b6-iris-galaxy\",\"top\":\"\",\"bottom\":\"\",\"shoes\":\"\",\"gloves\":\"\",\"back\":\"\",\"tool\":\"\",\"badge\":\"\",\"bg\":\"\"}"
+    },
+    {
+      "name": "戴潜水盔不清 owned（眼镜/耳饰仍在库存）",
+      "ok": true,
+      "detail": "owned=12"
+    },
+    {
+      "name": "潜水盔隐藏嫩芽并视觉隐藏头发节点",
+      "ok": true,
+      "detail": "hairNodes=[]"
+    },
+    {
+      "name": "潜水盔复验贴合 [0,3.1,0] scale 0.99",
+      "ok": true,
+      "detail": "[0,3.1,0] scale=0.99"
+    },
+    {
+      "name": "可点击换戴冲刺火箭帽",
+      "ok": true
+    },
+    {
+      "name": "火箭帽 GLB 加载",
+      "ok": true
+    },
+    {
+      "name": "换帽后眼镜/耳饰不自动恢复",
+      "ok": true,
+      "detail": "{\"hair\":\"hair-wave\",\"hairColor\":\"\",\"headwear\":\"hat-rocket\",\"ear\":\"\",\"face\":\"\",\"mouth\":\"\",\"beard\":\"\",\"glasses\":\"\",\"mask\":\"\",\"iris\":\"b6-iris-galaxy\",\"top\":\"\",\"bottom\":\"\",\"shoes\":\"\",\"gloves\":\"\",\"back\":\"\",\"tool\":\"\",\"badge\":\"\",\"bg\":\"\"}"
+    },
+    {
+      "name": "换普通帽后头发可见恢复、嫩芽仍隐藏",
+      "ok": true,
+      "detail": "hair=true sprout=false"
+    },
+    {
+      "name": "火箭帽复验贴合 [0,2.98,0] scale 0.955",
+      "ok": true,
+      "detail": "[0,2.98,0] scale=0.955"
+    },
+    {
+      "name": "佩戴 小纸船航海帽：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 stageTopRow=0"
+    },
+    {
+      "name": "佩戴 探索放大镜：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 stageTopRow=0"
+    },
+    {
+      "name": "佩戴 时光沙漏帽：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 stageTopRow=25"
+    },
+    {
+      "name": "佩戴 积雨云小帽：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 stageTopRow=0"
+    },
+    {
+      "name": "佩戴 深海潜水盔：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.99 stageTopRow=13"
+    },
+    {
+      "name": "佩戴 冲刺火箭帽：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,2.98,0] scale=0.955 stageTopRow=17"
+    },
+    {
+      "name": "佩戴 领航灯塔帽：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 stageTopRow=18"
+    },
+    {
+      "name": "佩戴 月牙摇篮帽：GLB 加载 + 嫩芽隐藏 + 舞台可见",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 stageTopRow=0"
+    },
+    {
+      "name": "卸帽后嫩芽与头发恢复、头饰对象移除（保留虹膜）",
+      "ok": true,
+      "detail": "{\"children\":[\"b6-iris-galaxy\"],\"sproutVisible\":true,\"hairNodesVisible\":[],\"dbgSprout\":true,\"dbgHair\":true}"
+    },
+    {
+      "name": "卸帽后被摘下的眼镜/耳饰仍不自动恢复",
+      "ok": true,
+      "detail": "{\"hair\":\"hair-wave\",\"hairColor\":\"\",\"headwear\":\"\",\"ear\":\"\",\"face\":\"\",\"mouth\":\"\",\"beard\":\"\",\"glasses\":\"\",\"mask\":\"\",\"iris\":\"b6-iris-galaxy\",\"top\":\"\",\"bottom\":\"\",\"shoes\":\"\",\"gloves\":\"\",\"back\":\"\",\"tool\":\"\",\"badge\":\"\",\"bg\":\"\"}"
+    },
+    {
+      "name": "430 伙伴页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "430 答题页出现伙伴头像挂件",
+      "ok": true
+    },
+    {
+      "name": "430 答题页头像保持 64px 圆形",
+      "ok": true,
+      "detail": "{\"w\":64,\"h\":64,\"round\":true}"
+    },
+    {
+      "name": "答题页换 小纸船航海帽 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=47774"
+    },
+    {
+      "name": "小纸船航海帽 顶部安全区测量完成（非本批降高件，如实记录）",
+      "ok": true,
+      "detail": "192top=0 row0α=255 48top=0 48row0α=255"
+    },
+    {
+      "name": "答题页换 探索放大镜 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=49950"
+    },
+    {
+      "name": "探索放大镜 顶部安全区测量完成（非本批降高件，如实记录）",
+      "ok": true,
+      "detail": "192top=0 row0α=255 48top=0 48row0α=255"
+    },
+    {
+      "name": "答题页换 时光沙漏帽 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=47702"
+    },
+    {
+      "name": "时光沙漏帽 48px 不裁顶（192 源图顶部留白且 48px 首行无实心裁切）",
+      "ok": true,
+      "detail": "192top=5 row0α=0 48top=1 48row0α=0"
+    },
+    {
+      "name": "答题页换 积雨云小帽 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=52658"
+    },
+    {
+      "name": "积雨云小帽 顶部安全区测量完成（非本批降高件，如实记录）",
+      "ok": true,
+      "detail": "192top=0 row0α=255 48top=0 48row0α=255"
+    },
+    {
+      "name": "答题页换 深海潜水盔 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=51722"
+    },
+    {
+      "name": "深海潜水盔 顶部安全区测量完成（非本批降高件，如实记录）",
+      "ok": true,
+      "detail": "192top=3 row0α=0 48top=1 48row0α=7"
+    },
+    {
+      "name": "答题页换 冲刺火箭帽 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=47386"
+    },
+    {
+      "name": "冲刺火箭帽 48px 不裁顶（192 源图顶部留白且 48px 首行无实心裁切）",
+      "ok": true,
+      "detail": "192top=6 row0α=0 48top=1 48row0α=0"
+    },
+    {
+      "name": "答题页换 领航灯塔帽 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=49530"
+    },
+    {
+      "name": "领航灯塔帽 48px 不裁顶（192 源图顶部留白且 48px 首行无实心裁切）",
+      "ok": true,
+      "detail": "192top=3 row0α=0 48top=1 48row0α=3"
+    },
+    {
+      "name": "答题页换 月牙摇篮帽 后缓存失效并重绘",
+      "ok": true,
+      "detail": "len=46166"
+    },
+    {
+      "name": "月牙摇篮帽 顶部安全区测量完成（非本批降高件，如实记录）",
+      "ok": true,
+      "detail": "192top=0 row0α=255 48top=0 48row0α=255"
+    },
+    {
+      "name": "430 答题页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "375 伙伴页火箭帽 GLB 加载",
+      "ok": true
+    },
+    {
+      "name": "375 火箭帽隐藏嫩芽且顶部安全区有效",
+      "ok": true,
+      "detail": "stageTopRow=15 stage=327x327"
+    },
+    {
+      "name": "375 伙伴页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "375 潜水盔穿脱：清眼镜/耳饰、隐藏嫩芽与头发、无裁顶",
+      "ok": true,
+      "detail": "top=11 layers={\"g\":\"\",\"e\":\"\"}"
+    },
+    {
+      "name": "375 卸帽后嫩芽恢复且头饰移除",
+      "ok": true,
+      "detail": "{\"sproutVisible\":true,\"dbgSprout\":true,\"dbgHair\":true,\"children\":[\"b6-iris-galaxy\"]}"
+    },
+    {
+      "name": "375 答题页出现伙伴头像挂件",
+      "ok": true
+    },
+    {
+      "name": "375 答题页头像 64px 且无横向溢出",
+      "ok": true,
+      "detail": "{\"w\":64,\"h\":64,\"overflow\":0}"
+    },
+    {
+      "name": "375 冲刺火箭帽 换帽缓存失效且 48px 不裁顶",
+      "ok": true,
+      "detail": "192top=4 48top=1 48row0α=0"
+    },
+    {
+      "name": "375 时光沙漏帽 换帽缓存失效且 48px 不裁顶",
+      "ok": true,
+      "detail": "192top=6 48top=1 48row0α=0"
+    },
+    {
+      "name": "375 领航灯塔帽 换帽缓存失效且 48px 不裁顶",
+      "ok": true,
+      "detail": "192top=3 48top=1 48row0α=0"
+    },
+    {
+      "name": "金币商店 8 件头饰均展示透明商品图且无破图",
+      "ok": true,
+      "detail": "total=72 broken="
+    },
+    {
+      "name": "商店 3 件成就头饰标记成就、5 件金币款可买",
+      "ok": true,
+      "detail": "小纸船航海帽:金币不足 | 探索放大镜:金币不足 | 时光沙漏帽:成就解锁 | 积雨云小帽:金币不足 | 深海潜水盔:金币不足 | 冲刺火箭帽:成就解锁 | 领航灯塔帽:成就解锁 | 月牙摇篮帽:金币不足"
+    }
+  ],
+  "passed": 62,
+  "failed": 0,
+  "consoleErrors": [],
+  "failedResponses": [],
+  "hats": {
+    "hat-paper-boat": {
+      "name": "小纸船航海帽",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "hat-paper-boat",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        3.1,
+        0
+      ],
+      "modelScale": 0.955,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": true,
+      "hairNodesVisible": [],
+      "stageTopRow": 0,
+      "stageW": 300,
+      "stageH": 300,
+      "quiz": {
+        "img192": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 15506
+        },
+        "img48": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 979
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    },
+    "hat-magnifier": {
+      "name": "探索放大镜",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "hat-magnifier",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        3.1,
+        0
+      ],
+      "modelScale": 0.955,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": true,
+      "hairNodesVisible": [],
+      "stageTopRow": 0,
+      "stageW": 300,
+      "stageH": 300,
+      "quiz": {
+        "img192": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 15581
+        },
+        "img48": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 981
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    },
+    "hat-hourglass": {
+      "name": "时光沙漏帽",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "hat-hourglass",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        3.1,
+        0
+      ],
+      "modelScale": 0.955,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": true,
+      "hairNodesVisible": [],
+      "stageTopRow": 25,
+      "stageW": 300,
+      "stageH": 300,
+      "quiz": {
+        "img192": {
+          "top": 5,
+          "row0MaxAlpha": 0,
+          "opaque": 15029
+        },
+        "img48": {
+          "top": 1,
+          "row0MaxAlpha": 0,
+          "opaque": 951
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    },
+    "hat-rain-cloud": {
+      "name": "积雨云小帽",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "hat-rain-cloud",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        3.1,
+        0
+      ],
+      "modelScale": 0.955,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": true,
+      "hairNodesVisible": [],
+      "stageTopRow": 0,
+      "stageW": 300,
+      "stageH": 300,
+      "quiz": {
+        "img192": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 16901
+        },
+        "img48": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 1071
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    },
+    "helm-diver": {
+      "name": "深海潜水盔",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "helm-diver",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        3.1,
+        0
+      ],
+      "modelScale": 0.99,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": false,
+      "hairNodesVisible": [],
+      "stageTopRow": 13,
+      "stageW": 327,
+      "stageH": 327,
+      "quiz": {
+        "img192": {
+          "top": 3,
+          "row0MaxAlpha": 0,
+          "opaque": 17270
+        },
+        "img48": {
+          "top": 1,
+          "row0MaxAlpha": 7,
+          "opaque": 1092
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    },
+    "hat-rocket": {
+      "name": "冲刺火箭帽",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "hat-rocket",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        2.98,
+        0
+      ],
+      "modelScale": 0.955,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": true,
+      "hairNodesVisible": [],
+      "stageTopRow": 17,
+      "stageW": 327,
+      "stageH": 327,
+      "quiz": {
+        "img192": {
+          "top": 6,
+          "row0MaxAlpha": 0,
+          "opaque": 14470
+        },
+        "img48": {
+          "top": 1,
+          "row0MaxAlpha": 0,
+          "opaque": 912
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    },
+    "hat-lighthouse": {
+      "name": "领航灯塔帽",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "hat-lighthouse",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        3.1,
+        0
+      ],
+      "modelScale": 0.955,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": true,
+      "hairNodesVisible": [],
+      "stageTopRow": 18,
+      "stageW": 300,
+      "stageH": 300,
+      "quiz": {
+        "img192": {
+          "top": 3,
+          "row0MaxAlpha": 0,
+          "opaque": 15190
+        },
+        "img48": {
+          "top": 1,
+          "row0MaxAlpha": 3,
+          "opaque": 954
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    },
+    "hat-moon-cradle": {
+      "name": "月牙摇篮帽",
+      "clicked": true,
+      "loaded": true,
+      "layers": {
+        "headwear": "hat-moon-cradle",
+        "glasses": "",
+        "ear": ""
+      },
+      "modelPos": [
+        0,
+        3.1,
+        0
+      ],
+      "modelScale": 0.955,
+      "sproutVisible": false,
+      "dbgSprout": false,
+      "dbgHair": true,
+      "hairNodesVisible": [],
+      "stageTopRow": 0,
+      "stageW": 300,
+      "stageH": 300,
+      "quiz": {
+        "img192": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 14781
+        },
+        "img48": {
+          "top": 0,
+          "row0MaxAlpha": 255,
+          "opaque": 933
+        },
+        "naturalW": 192,
+        "naturalH": 192
+      }
+    }
+  },
+  "passedCheck": true
+}

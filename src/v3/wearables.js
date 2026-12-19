@@ -27,6 +27,16 @@ export function decorateAccessoryScene(item, root, topId) {
   const order = Number.isFinite(item.renderOrder)
     ? item.renderOrder
     : (SLOT_RENDER_ORDER[item.slot] ?? 0)
+  // Phase 2 头饰：GLB 自带摆放未套用 v1 wrapper，这里按复验后的 placement 套用一次
+  // （position / rotation / scale），之后再挂到 normalized avatar root。
+  if (item.placement) {
+    const pos = item.placement.position || [0, 0, 0]
+    const rot = item.placement.rotation || [0, 0, 0]
+    const scale = Number.isFinite(item.placement.scale) ? item.placement.scale : 1
+    root.position.set(pos[0] || 0, pos[1] || 0, pos[2] || 0)
+    root.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0)
+    root.scale.setScalar(scale)
+  }
   root.traverse((object) => {
     if (!object.isMesh) return
     object.castShadow = true

@@ -5,6 +5,7 @@
 import { WARDROBE_SLOTS, SLOT_ITEMS, LEGACY_LAYER_ITEMS, itemById } from '../utils/partnerItems.js'
 import { ALL_ITEMS as THEME_ITEMS, ITEM_MAP as MODEL_ITEMS } from './catalog.js'
 import { ACCESSORY_ITEMS } from './accessory-catalog.js'
+import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
 
 export const RENDER_SUPPORT = Object.freeze({
   EXACT: 'exact',
@@ -29,8 +30,11 @@ export const P1_MODEL_IDS = Object.freeze([
 // beta.8 Phase 1：20 件 GLB 配饰（含 mask / iris）
 export const GLTF_MODEL_IDS = Object.freeze(ACCESSORY_ITEMS.map((item) => item.id))
 
-// 已按正式商品 ID 独立建模的外观：P1 九件 + beta.8 二十件配饰。
-export const EXACT_MODEL_IDS = Object.freeze([...P1_MODEL_IDS, ...GLTF_MODEL_IDS])
+// beta.8 Phase 2：头饰第一批 8 件 GLB 模型
+export const HEADWEAR_MODEL_IDS = Object.freeze(HEADWEAR_BATCH1_ITEMS.map((item) => item.id))
+
+// 已按正式商品 ID 独立建模的外观：P1 九件 + beta.8 二十件配饰 + Phase 2 八件头饰。
+export const EXACT_MODEL_IDS = Object.freeze([...P1_MODEL_IDS, ...GLTF_MODEL_IDS, ...HEADWEAR_MODEL_IDS])
 
 // 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，
 // 不会因此把正式背景 ID 误标为精确模型。mask / iris 已有 beta.8 模型，不再列入。
@@ -61,8 +65,8 @@ export function themeCatalogRows() {
 export function createItemMapping({ achievementIds = null } = {}) {
   const formal = formalCatalogRows().map((item) => {
     const hasModel = MODEL_ITEMS.has(item.id)
-    // 学科 35 件与 P1 九件都在 v3/catalog 的模型注册表中（含 5 个学科远景背景）；
-    // 其余头饰/眼镜/上衣/背饰正式件暂无独立模型，走同学科主题替代。
+    // 学科 35 件、P1 九件、beta.8 配饰 20 件与头饰 8 件都在 v3/catalog 的模型注册表中
+    // （含 5 个学科远景背景）；其余头饰/眼镜/上衣/背饰正式件暂无独立模型，走同学科主题替代。
     let renderStatus = RENDER_SUPPORT.NOT_3D
     if (hasModel) renderStatus = RENDER_SUPPORT.EXACT
     else if (['headwear', 'glasses', 'top', 'back'].includes(item.slot)) renderStatus = RENDER_SUPPORT.THEME_FALLBACK

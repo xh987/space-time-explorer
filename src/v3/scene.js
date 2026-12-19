@@ -10,17 +10,17 @@ import { recolorXingyaImageData } from './appearance.js'
 import { buildStarSproutAccessories, normalizeAvatar } from './model-character.js'
 import { DEFAULT_XINGYA_OPTIONS, VIEW_FRAMING, cameraDirection, resolveViewHeight } from './state.js'
 import { WearableRig, outfitColor } from './wearables.js'
-import { ITEM_MAP } from './catalog.js'
+import { ITEM_MAP, headwearVisibility } from './catalog.js'
 import { normalizeExpression } from './look-adapter.js'
 
 const GLB_PATH = 'static/xingya-base.glb'
 const MASK_PATH = 'static/xingya-mask.png'
 
-// 这 5 顶学科帽是闭合帽冠，装帽时隐藏头顶嫩芽，卸下/换帽恢复。
-const ACADEMIC_HAT_IDS = new Set(['history-cap', 'geography-hat', 'morality-beret', 'biology-leafhat', 'chemistry-beret'])
-
 // dispose 自测用：window.__xingya3d 暴露场景生命周期与网格计数，便于 DevTools 核对无残留。
-export const xingyaDebug = { created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full', instances: new Set() }
+export const xingyaDebug = {
+  created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full',
+  sproutVisible: true, hairVisible: true, instances: new Set()
+}
 if (typeof window !== 'undefined') window.__xingya3d = xingyaDebug
 
 function assetUrl(path) {
@@ -320,9 +320,17 @@ export class XingyaScene {
   }
 
   syncSproutVisibility() {
+    // 装帽隐藏嫩芽（本批 8 件与既有 3D 头饰），卸帽恢复；潜水盔额外视觉隐藏头发，
+    // 只改节点 visible，不动 layers / owned / 存档。
+    const vis = headwearVisibility(this.look)
     const sprout = this.accessories?.root.getObjectByName('sprout')
-    if (!sprout) return
-    sprout.visible = !ACADEMIC_HAT_IDS.has(this.look?.headwear)
+    if (sprout) sprout.visible = vis.sproutVisible
+    for (const name of ['hair', 'hairFront', 'hairBack']) {
+      const node = this.avatar?.getObjectByName(name)
+      if (node) node.visible = vis.hairVisible
+    }
+    xingyaDebug.sproutVisible = vis.sproutVisible
+    xingyaDebug.hairVisible = vis.hairVisible
   }
 
   setWardrobeView(view) {

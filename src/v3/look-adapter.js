@@ -94,17 +94,28 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
     }
   }
 
+  // 头饰互斥：深海潜水盔戴上会清 glasses / mask / ear；其余普通帽保留。
+  const requestedHeadwear = typeof source.headwear === 'string' ? source.headwear : ''
+  const headwearItem = lookItem(requestedHeadwear)
+  const headwearActive = headwearItem && headwearItem.slot === 'headwear' ? headwearItem : null
+  const clearedByHeadwear = new Set((headwearActive && headwearActive.clearSlotsOnWear) || [])
+
   // mask：保留到渲染，任意 mask（含老存档 face-mask / 旧面罩）都抑制 glasses。
   const requestedMask = typeof source.mask === 'string' ? source.mask : ''
-  const maskProfile = requestedMask ? maskProfileOf(requestedMask) : null
+  const activeMask = requestedMask && !clearedByHeadwear.has('mask') ? requestedMask : ''
+  const maskProfile = activeMask ? maskProfileOf(activeMask) : null
   if (requestedMask) {
-    const maskItem = lookItem(requestedMask)
-    if (maskItem && maskItem.slot === 'mask') {
-      look.mask = requestedMask
-      const exact = !maskItem.renderless
-      resolutions.push({ slot: 'mask', formalId: requestedMask, modelId: exact ? requestedMask : null, status: exact ? 'exact' : 'not-3d' })
+    if (clearedByHeadwear.has('mask')) {
+      resolutions.push({ slot: 'mask', formalId: requestedMask, modelId: null, status: 'suppressed-by-headwear', headwear: headwearActive.id })
     } else {
-      resolutions.push({ slot: 'mask', formalId: requestedMask, modelId: null, status: 'not-3d' })
+      const maskItem = lookItem(requestedMask)
+      if (maskItem && maskItem.slot === 'mask') {
+        look.mask = requestedMask
+        const exact = !maskItem.renderless
+        resolutions.push({ slot: 'mask', formalId: requestedMask, modelId: exact ? requestedMask : null, status: exact ? 'exact' : 'not-3d' })
+      } else {
+        resolutions.push({ slot: 'mask', formalId: requestedMask, modelId: null, status: 'not-3d' })
+      }
     }
   }
 
@@ -117,7 +128,9 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   // glasses：mask 存在时一律抑制；未建模走学科主题回退（beta.7 行为）。
   const requestedGlasses = typeof source.glasses === 'string' ? source.glasses : ''
   if (requestedGlasses) {
-    if (requestedMask) {
+    if (clearedByHeadwear.has('glasses')) {
+      resolutions.push({ slot: 'glasses', formalId: requestedGlasses, modelId: null, status: 'suppressed-by-headwear', headwear: headwearActive.id })
+    } else if (requestedMask) {
       resolutions.push({ slot: 'glasses', formalId: requestedGlasses, modelId: null, status: 'suppressed-by-mask' })
     } else {
       const glassesItem = lookItem(requestedGlasses)
@@ -141,12 +154,15 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
     const irisItem = lookItem(requestedIris)
     if (!irisItem || irisItem.slot !== 'iris') {
       resolutions.push({ slot: 'iris', formalId: requestedIris, modelId: null, status: 'not-3d' })
+    } else if (clearedByHeadwear.has('iris')) {
+      resolutions.push({ slot: 'iris', formalId: requestedIris, modelId: null, status: 'suppressed-by-headwear', headwear: headwearActive.id })
     } else {
       let conflict = null
-      if (maskProfile) {
+      const activeGlasses = clearedByHeadwear.has('glasses') ? '' : requestedGlasses
+      if (activeMask) {
         conflict = faceConflict(requestedIris, maskProfile)
-      } else if (requestedGlasses) {
-        conflict = faceConflict(requestedIris, glassesProfileOf(requestedGlasses))
+      } else if (activeGlasses) {
+        conflict = faceConflict(requestedIris, glassesProfileOf(activeGlasses))
       }
       if (conflict) {
         resolutions.push({

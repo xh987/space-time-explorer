@@ -1,8 +1,10 @@
 /**
  * 星芽 3D 衣柜商品目录（由原型 src/catalog.ts 转译，去掉 TypeScript 类型）。
- * 35 件学科商品 / 5 个学科主题 / 20 件 beta.8 配饰（含 mask / iris 槽），visibility 三级沿用原型。
+ * 35 件学科商品 / 5 个学科主题 / 20 件 beta.8 配饰（含 mask / iris 槽）/
+ * 8 件 beta.8 Phase 2 头饰，visibility 三级沿用原型。
  */
 import { ACCESSORY_ITEMS } from './accessory-catalog.js'
+import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
 import { resolveFaceMutex } from './face-rules.js'
 
 // 规范化与签名顺序：脸部层在服装/手持之前，iris 独立于 mask/glasses。
@@ -205,7 +207,12 @@ export const LEGACY_3D_ITEMS = Object.entries(LEGACY_3D_VISIBILITY).map(([id, vi
   color: undefined
 }))
 
-export const ITEM_MAP = new Map([...ALL_ITEMS, ...LEGACY_3D_ITEMS, ...ACCESSORY_ITEMS].map((item) => [item.id, item]))
+export const ITEM_MAP = new Map([
+  ...ALL_ITEMS,
+  ...LEGACY_3D_ITEMS,
+  ...ACCESSORY_ITEMS,
+  ...HEADWEAR_BATCH1_ITEMS
+].map((item) => [item.id, item]))
 
 /** 3D 渲染目录项；老存档无模型件走 RENDERLESS_FACE_ITEMS */
 export function lookItem(id) {
@@ -251,12 +258,43 @@ export function resolveLook(look, extraItems = ALL_ITEMS) {
     const id = next[slot]
     if (id && !known.has(id)) delete next[slot]
   }
+  // 头饰互斥：深海潜水盔戴上会清 glasses / mask / ear；脏数据在解析时同步剔除。
+  const headwearItem = lookItem(next.headwear)
+  if (headwearItem && headwearItem.slot === 'headwear') {
+    for (const slot of headwearItem.clearSlotsOnWear || []) delete next[slot]
+  }
   // 脸部互斥：任意 mask 抑制 glasses、mask 抑制 face-mark、不透明/未知覆盖抑制 iris。
   const resolved = resolveFaceMutex(next)
   for (const slot of SLOT_ORDER) {
     if (resolved[slot] === '') delete resolved[slot]
   }
   return resolved
+}
+
+/**
+ * 头饰渲染可见性：本批 8 件与既有 3D 头饰都隐藏头顶嫩芽；
+ * 潜水盔额外视觉隐藏 hair / hairFront / hairBack（只影响可见性，不改存档）。
+ */
+export function headwearVisibility(look) {
+  const item = lookItem(look && look.headwear)
+  const hidden = new Set()
+  if (item && item.slot === 'headwear') {
+    hidden.add('sprout')
+    for (const slot of item.suppressVisualSlots || []) {
+      if (slot === 'hair') {
+        hidden.add('hair')
+        hidden.add('hairFront')
+        hidden.add('hairBack')
+      } else {
+        hidden.add(slot)
+      }
+    }
+  }
+  return {
+    hidden: [...hidden],
+    sproutVisible: !hidden.has('sprout'),
+    hairVisible: !hidden.has('hair')
+  }
 }
 
 export function visibleLayers(look, view) {

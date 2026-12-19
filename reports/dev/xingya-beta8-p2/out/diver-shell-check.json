@@ -1,0 +1,21 @@
+{
+  "item": "helm-diver",
+  "scale": 0.99,
+  "modelSha": "69b757e9ad4b9d5d06518b1fcbafcda8ff7b7b1ae3c9063ef3465eb1b1509974",
+  "baseSha": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+  "headVerts": 4212,
+  "insideShell": 3963,
+  "throughWindow": 5,
+  "backOpen": 244,
+  "outsideShell": 0,
+  "outsideSamples": [],
+  "windowAperture": 0.609,
+  "shell": {
+    "minZ": -0.921,
+    "top": 4.357,
+    "bottom": 1.882
+  },
+  "hoodBackZ": -0.901,
+  "shellBackZ": -0.921,
+  "hoodInsideShellBack": true
+}

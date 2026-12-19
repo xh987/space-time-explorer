@@ -803,6 +803,16 @@ export function applyFaceConflicts(outfits, slot, id) {
     removed.push({ slot: key, itemId: current, name: (item && item.name) || current })
     outfits.layers[key] = ''
   }
+  // beta.8 Phase 2：头饰互斥按契约执行，新件优先。
+  // 戴潜水盔真删 glasses / mask / ear（只清 layers，不动 owned，卸盔不自动恢复）。
+  const nextItem = itemById(id)
+  const currentHeadwear = itemById(outfits.layers.headwear)
+  if (slot === 'headwear' && nextItem && nextItem.clearSlotsOnWear && nextItem.clearSlotsOnWear.length) {
+    nextItem.clearSlotsOnWear.forEach(clear)
+  } else if (currentHeadwear && (currentHeadwear.clearSlotsOnWear || []).includes(slot)) {
+    // 戴盔期间主动选新眼镜/面具/耳饰：新件优先，摘下冲突的头盔
+    if (outfits.layers.headwear && outfits.layers.headwear !== id) clear('headwear')
+  }
   // beta.8：先用正式脸部规则收集冲突（新件优先），再做旧版全脸面具/胡子吞嘴规则。
   const faceSlots = ['glasses', 'mask', 'face', 'iris']
   if (faceSlots.includes(slot)) {

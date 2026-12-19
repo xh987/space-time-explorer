@@ -6,6 +6,7 @@
 import { HAIR_COLORS, BACKGROUNDS, minSizeOf } from './partnerCatalog'
 import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL } from './knowledgeAtlas'
 import { ALL_ITEMS, ITEM_MAP as CATALOG_ITEM_MAP } from '../v3/catalog'
+import { HEADWEAR_BATCH1_ITEMS } from '../v3/headwear-batch1'
 import { ACCESSORY_ITEMS } from '../v3/accessory-catalog'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
@@ -177,6 +178,11 @@ ALL_ITEMS.forEach((item) => {
     SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
   }
 })
+// beta.8 Phase 2：8 件头饰按包内 items.mjs 进入正式货架（3 件复用现有成就）。
+HEADWEAR_BATCH1_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) return
+  SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+})
 
 // beta.8 Phase 1：20 件配饰按 items.json 进正式货架；两个 0 金币成就款标记 achievementPending。
 ACCESSORY_ITEMS.forEach((item) => {
@@ -204,6 +210,10 @@ const ACHIEVEMENT_UNLOCK = {
   'mask-companion': { achievement: 'companion_exp4000', condition: '伙伴经验达到 4000' },
   'back-expedition': { achievement: 'challenge_star_150', condition: '挑战关累计 150 星' },
   'headwear-fivecrown': { achievement: 'subject_balance_1000', condition: '五个学科各答对 1000 题' },
+  // beta.8 Phase 2 头饰第一批：复用现有成就，不新增成就字段
+  'hat-hourglass': { achievement: 'review_50', condition: '复习队列毕业 50 题' },
+  'hat-rocket': { achievement: 'sprint_12', condition: '抢答赛答对 12 题' },
+  'hat-lighthouse': { achievement: 'level_50', condition: '通关 50 个关卡' },
   // 五学科徽章：复用现有「学科制霸」成就（通关该学科全部册别），不新增成就/数值
   'history-badge': { achievement: 'subject_history', condition: '通关历史全部册别，达成「历史制霸」' },
   'geography-badge': { achievement: 'subject_geography', condition: '通关地理全部册别，达成「地理制霸」' },
@@ -290,12 +300,21 @@ export function itemsOfSlot(slot) {
         item.condition = suit ? `集齐${suit.shortName || suit.name}科 6 件外观后解锁` : '集齐本学科套装后解锁'
       }
     }
-    // beta.8 新配饰：主题/获取类型/取景尺寸来自 3D 目录；成就款无正式成就 ID 时只标记待定
+    // beta.8 配饰 / Phase 2 头饰：主题/获取类型/取景尺寸/头像信息来自 3D 目录；
+    // 成就款无正式成就 ID 时只标记待定，不伪造 achievement。
     const v3Accessory = CATALOG_ITEM_MAP.get(item.id)
-    if (v3Accessory && v3Accessory.theme === 'b6') {
+    const v3Extra = v3Accessory && (v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1')
+    if (v3Extra) {
       item.theme = v3Accessory.theme
       item.kind = v3Accessory.kind
       item.color = v3Accessory.color
+      item.visibility = v3Accessory.visibility
+      if (v3Accessory.shortName) item.shortName = v3Accessory.shortName
+      if (v3Accessory.minAvatarSize) item.minAvatarSize = v3Accessory.minAvatarSize
+      if (v3Accessory.avatars) item.avatars = v3Accessory.avatars
+      if (v3Accessory.clearSlotsOnWear) item.clearSlotsOnWear = [...v3Accessory.clearSlotsOnWear]
+      if (v3Accessory.suppressVisualSlots) item.suppressVisualSlots = [...v3Accessory.suppressVisualSlots]
+      if (v3Accessory.restoreClearedGearOnRemove === false) item.restoreClearedGearOnRemove = false
       if (v3Accessory.achievementPending) {
         item.achievementPending = true
         item.condition = v3Accessory.condition || v3Accessory.unlock
@@ -304,7 +323,7 @@ export function itemsOfSlot(slot) {
       }
     }
     // 小尺寸档不发请求的件，商店/换装页要在购买前说清
-    const visibility = themeVisibility || (v3Accessory && v3Accessory.theme === 'b6' ? v3Accessory.visibility : '')
+    const visibility = themeVisibility || (v3Extra ? v3Accessory.visibility : '')
     item.minSize = visibility ? THEME_MIN_SIZE[visibility] : minSizeOf(item.id)
     // 已在 3D 衣柜注册的正式商品：货架/橱窗优先用渲染出的真实正面小图，
     // 缺图时才回退到上面的学科色块或旧 2D 立绘。
