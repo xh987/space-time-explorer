@@ -5,10 +5,12 @@
   "branch": "trae/agent-3cebf99948bb2cb8",
   "assetCommit": "6509bef993bff4bec785ba4a91d430cab55b6454",
   "zipCommit": "dd59151d752ec9bae6f4570211977aa742fd86ce",
+  "revisedZipCommit": "3c883cb4a796f6c64be2ce9ec2d782d58297a3b6",
+  "zipRevision": "Repacked after correcting B01/B02 assignments in batch-plan.json; B10 assets unchanged.",
   "zip": {
     "name": "ste-collectibles-B10-chemistry-final-10-v1.zip",
-    "bytes": 1703688,
-    "sha256": "0e6ed4bdeb69f2ba26caf3bc5a4e471d36a66d301489616fa020163f0e885e27",
+    "bytes": 1703677,
+    "sha256": "abf56b131f0cdd003f7bf42893f0d77d589c2411b2790344a90f458c3dd81a4b",
     "entries": 56,
     "glb": 10
   },
