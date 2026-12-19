@@ -5,16 +5,12 @@
  */
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { recolorXingyaImageData } from './appearance.js'
 import { buildStarSproutAccessories, normalizeAvatar } from './model-character.js'
 import { DEFAULT_XINGYA_OPTIONS, VIEW_FRAMING, cameraDirection, resolveViewHeight } from './state.js'
 import { WearableRig, outfitColor } from './wearables.js'
 import { ITEM_MAP, headwearVisibility } from './catalog.js'
 import { normalizeExpression } from './look-adapter.js'
-
-const GLB_PATH = 'static/xingya-base.glb'
-const MASK_PATH = 'static/xingya-mask.png'
+import { warmBaseAvatar, cloneBaseAvatar, getTopOutfitTextureSync } from './base-cache.js'
 
 // dispose 自测用：window.__xingya3d 暴露场景生命周期与网格计数，便于 DevTools 核对无残留。
 export const xingyaDebug = {
@@ -23,12 +19,9 @@ export const xingyaDebug = {
 }
 if (typeof window !== 'undefined') window.__xingya3d = xingyaDebug
 
-function assetUrl(path) {
-  try {
-    return new URL(path, document.baseURI).href
-  } catch (error) {
-    return path
-  }
+/** 空闲预热入口：解析基础模型 + 蒙版/贴图并生成共享换装贴图（不创建 WebGL 上下文） */
+export function warmXingyaAssets() {
+  return warmBaseAvatar()
 }
 
 function countMeshes(root) {
@@ -44,11 +37,11 @@ export class XingyaScene {
     this.container = container
     this.settings = settings
     this.wardrobeMode = settings.wardrobe ?? false
+    this.renderOnDemand = Boolean(settings.renderOnDemand)
     this.options = { ...DEFAULT_XINGYA_OPTIONS, ...options }
     this.scene = new THREE.Scene()
     this.atmosphere = new THREE.Group()
     this.stageObjects = new THREE.Group()
-    this.loader = new GLTFLoader()
     this.uvMask = null
     this.accessories = null
     this.expression = ''
@@ -63,10 +56,17 @@ export class XingyaScene {
     this.elapsed = 0
     this.lastFrameTime = performance.now()
     this.disposed = false
+    this.lastSize = null
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8))
-    this.renderer.shadowMap.enabled = true
+    // 实时舞台不需要保留绘制缓冲；离屏快照场景（默认 true）仍可直接取图。
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: settings.antialias !== false,
+      alpha: true,
+      preserveDrawingBuffer: settings.preserveDrawingBuffer !== false,
+      powerPreference: 'high-performance'
+    })
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.pixelRatioCap || 1.8))
+    this.renderer.shadowMap.enabled = settings.shadows !== false
     this.renderer.shadowMap.type = THREE.PCFShadowMap
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -99,11 +99,37 @@ export class XingyaScene {
     this.resizeObserver = new ResizeObserver(() => this.resize())
     this.resizeObserver.observe(container)
     this.resize()
-    this.animate()
+    if (!this.renderOnDemand) this.animate()
     xingyaDebug.created += 1
     xingyaDebug.active += 1
     xingyaDebug.instances.add(this)
     void this.loadAvatar()
+  }
+
+  /** 复用已建好的场景：把同一块 WebGL 画布挂到新的舞台容器并恢复渲染循环 */
+  attach(container) {
+    if (this.disposed || !container) return false
+    this.container = container
+    container.append(this.renderer.domElement)
+    container.dataset.ready = 'true'
+    container.classList.add('is-ready')
+    if (this.resizeObserver) this.resizeObserver.observe(container)
+    this.lastSize = null
+    this.resize()
+    this.lastFrameTime = performance.now()
+    if (!this.renderOnDemand && !this.frame) this.animate()
+    return true
+  }
+
+  /** 暂存场景：脱离当前容器并停掉渲染循环，等待下次挂载复用；不释放 WebGL 上下文 */
+  detach() {
+    if (this.disposed) return
+    cancelAnimationFrame(this.frame)
+    this.frame = 0
+    if (this.resizeObserver) this.resizeObserver.disconnect()
+    this.renderer.domElement.remove()
+    this.container = null
+    this.lastSize = null
   }
 
   addLightsAndStage() {
@@ -173,23 +199,14 @@ export class XingyaScene {
 
   async loadAvatar() {
     try {
-      await this.loadUVMask()
-      const gltf = await this.loader.loadAsync(assetUrl(GLB_PATH))
-      if (this.disposed) {
-        this.disposeObject(gltf.scene)
-        return
-      }
-      const source = gltf.scene
-      source.traverse((object) => {
-        if (object instanceof THREE.Mesh) {
-          object.castShadow = true
-          object.receiveShadow = true
-          const materials = Array.isArray(object.material) ? object.material : [object.material]
-          materials.forEach((mat) => {
-            if (mat instanceof THREE.MeshStandardMaterial && mat.map) this.prepareOutfitTextures(mat)
-          })
-        }
-      })
+      const assets = await warmBaseAvatar()
+      if (this.disposed) return
+      this.uvMask = assets.uvMask
+      this.originalTextureData = assets.originalTextureData
+      this.sourceFlipY = assets.flipY
+      this.outfitTextures = { base: assets.baseTexture, history: assets.historyTexture }
+      this.applyTextureAnisotropy()
+      const source = cloneBaseAvatar(assets.template)
       this.avatar = normalizeAvatar(source)
       this.scene.add(this.avatar)
       this.accessories = buildStarSproutAccessories()
@@ -217,63 +234,26 @@ export class XingyaScene {
     }
   }
 
-  async loadUVMask() {
-    const image = new Image()
-    image.src = assetUrl(MASK_PATH)
-    await image.decode()
-    const canvas = document.createElement('canvas')
-    canvas.width = image.width
-    canvas.height = image.height
-    const context = canvas.getContext('2d', { willReadFrequently: true })
-    if (!context) throw new Error('无法读取星芽 UV 蒙版')
-    context.drawImage(image, 0, 0)
-    this.uvMask = context.getImageData(0, 0, image.width, image.height)
-  }
-
-  prepareOutfitTextures(mat) {
-    const original = mat.map
-    this.sourceFlipY = original.flipY
-    const image = original.image
-    const canvas = document.createElement('canvas')
-    canvas.width = image.width
-    canvas.height = image.height
-    const context = canvas.getContext('2d', { willReadFrequently: true })
-    if (!context) return
-    context.drawImage(image, 0, 0)
-    const source = context.getImageData(0, 0, canvas.width, canvas.height)
-    this.originalTextureData = source
-    if (!this.uvMask || this.uvMask.width !== source.width || this.uvMask.height !== source.height) {
-      throw new Error('星芽 UV 蒙版与 diffuse 尺寸不一致')
-    }
-    for (const outfit of ['history', 'base']) {
-      const copy = new ImageData(new Uint8ClampedArray(source.data), source.width, source.height)
-      recolorXingyaImageData(copy, outfit, this.uvMask)
-      const outfitCanvas = document.createElement('canvas')
-      outfitCanvas.width = source.width
-      outfitCanvas.height = source.height
-      const outfitContext = outfitCanvas.getContext('2d')
-      outfitContext.putImageData(copy, 0, 0)
-      const texture = new THREE.CanvasTexture(outfitCanvas)
-      texture.colorSpace = THREE.SRGBColorSpace
-      texture.flipY = original.flipY
-      texture.wrapS = original.wrapS
-      texture.wrapT = original.wrapT
-      texture.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy())
-      texture.needsUpdate = true
-      this.outfitTextures[outfit] = texture
-    }
-    mat.userData.outfitTextures = this.outfitTextures
+  applyTextureAnisotropy() {
+    const max = Math.min(8, this.renderer.capabilities.getMaxAnisotropy())
+    Object.values(this.outfitTextures).forEach((texture) => {
+      if (texture && texture.anisotropy !== max) {
+        texture.anisotropy = max
+        texture.needsUpdate = true
+      }
+    })
   }
 
   applyOutfit(outfit) {
     if (!this.avatar) return
+    const texture = this.outfitTextures[outfit]
+    if (!texture) return
     this.avatar.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
       const materials = Array.isArray(object.material) ? object.material : [object.material]
       materials.forEach((mat) => {
-        if (mat instanceof THREE.MeshStandardMaterial && mat.userData.outfitTextures) {
-          const texture = this.outfitTextures[outfit]
-          if (texture) {
+        if (mat instanceof THREE.MeshStandardMaterial && mat.userData.xingyaAvatarMaterial) {
+          if (mat.map !== texture) {
             mat.map = texture
             mat.needsUpdate = true
           }
@@ -349,19 +329,10 @@ export class XingyaScene {
     if (topId === this.appliedTopId) return
     const item = ITEM_MAP.get(topId)
     if (!item || !this.originalTextureData || !this.uvMask) return
-    const source = this.originalTextureData
-    const copy = new ImageData(new Uint8ClampedArray(source.data), source.width, source.height)
-    recolorXingyaImageData(copy, 'history', this.uvMask, item.color || outfitColor(topId))
-    const canvas = document.createElement('canvas')
-    canvas.width = source.width
-    canvas.height = source.height
-    canvas.getContext('2d')?.putImageData(copy, 0, 0)
-    const texture = new THREE.CanvasTexture(canvas)
-    texture.colorSpace = THREE.SRGBColorSpace
-    texture.flipY = this.sourceFlipY
-    texture.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy())
-    this.outfitTextures.history?.dispose()
+    const texture = getTopOutfitTextureSync(item.color || outfitColor(topId))
+    if (!texture) return
     this.outfitTextures.history = texture
+    this.applyTextureAnisotropy()
     this.appliedTopId = topId
     this.applyOutfit('history')
   }
@@ -401,7 +372,13 @@ export class XingyaScene {
     this.camera.top = viewHeight / 2
     this.camera.bottom = -viewHeight / 2
     this.camera.updateProjectionMatrix()
-    this.renderer.setSize(width, height, false)
+    // renderer.setSize 会重设 canvas.width/height 并重建绘制缓冲；尺寸未变时必须跳过，
+    // 否则每次换装/刷新都会清屏重分配一次 WebGL 缓冲。
+    const pixelRatio = this.renderer.getPixelRatio()
+    if (!this.lastSize || this.lastSize.width !== width || this.lastSize.height !== height || this.lastSize.pixelRatio !== pixelRatio) {
+      this.renderer.setSize(width, height, false)
+      this.lastSize = { width, height, pixelRatio }
+    }
   }
 
   animate = () => {
@@ -426,16 +403,20 @@ export class XingyaScene {
     this.renderer.render(this.scene, this.camera)
   }
 
-  snapshot() {
+  renderSnapshotFrame() {
     const stageVisible = this.stageObjects.visible
     const atmosphereVisible = this.atmosphere.visible
     this.stageObjects.visible = false
     this.atmosphere.visible = false
     this.renderer.render(this.scene, this.camera)
-    const data = this.renderer.domElement.toDataURL('image/png')
     this.stageObjects.visible = stageVisible
     this.atmosphere.visible = atmosphereVisible
-    return data
+    return this.renderer.domElement
+  }
+
+  snapshot() {
+    const canvas = this.renderSnapshotFrame()
+    return canvas ? canvas.toDataURL('image/png') : ''
   }
 
   reset() {
@@ -450,9 +431,14 @@ export class XingyaScene {
   disposeObject(root) {
     root.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
-      object.geometry.dispose()
+      // 基础模型几何与 GLB 配饰模板由模块缓存共享，不随单个场景释放。
+      if (!(object.geometry && object.geometry.userData && object.geometry.userData.sharedAsset)) {
+        object.geometry?.dispose?.()
+      }
       const materials = Array.isArray(object.material) ? object.material : [object.material]
-      materials.forEach((mat) => mat.dispose())
+      materials.forEach((mat) => {
+        if (mat && !(mat.userData && mat.userData.sharedAsset)) mat.dispose()
+      })
     })
   }
 
@@ -467,7 +453,7 @@ export class XingyaScene {
     this.controls.dispose()
     this.wearables.dispose()
     this.disposeObject(this.scene)
-    Object.values(this.outfitTextures).forEach((texture) => texture?.dispose())
+    // outfitTextures 由 base-cache 统一管理并跨场景共享，这里不再释放。
     this.renderer.dispose()
     this.renderer.forceContextLoss()
     this.renderer.domElement.remove()

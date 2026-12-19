@@ -1,0 +1,305 @@
+{
+  "at": "2026-12-19T08:19:45.796Z",
+  "results": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "thumbsCold": true,
+        "heroSeeded": true,
+        "thumbsSeeded": true,
+        "preview": {
+          "sameScene": true,
+          "movedCanvas": true,
+          "created": 2,
+          "active": 2,
+          "canvases": 2,
+          "stageCanvasesInPreview": 1,
+          "stageCount": 1
+        },
+        "previewRestored": {
+          "canvasInHeroHome": true,
+          "previewClosed": true,
+          "active": 2
+        },
+        "headwear": [
+          {
+            "id": "hat-paper-boat",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "expectedHair": true,
+            "look": "hat-paper-boat",
+            "ok": true
+          },
+          {
+            "id": "hat-magnifier",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "expectedHair": true,
+            "look": "hat-magnifier",
+            "ok": true
+          },
+          {
+            "id": "hat-hourglass",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "expectedHair": true,
+            "look": "hat-hourglass",
+            "ok": true
+          },
+          {
+            "id": "hat-rain-cloud",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "expectedHair": true,
+            "look": "hat-rain-cloud",
+            "ok": true
+          },
+          {
+            "id": "helm-diver",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": false,
+            "expectedHair": false,
+            "look": "helm-diver",
+            "ok": true
+          },
+          {
+            "id": "hat-rocket",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "expectedHair": true,
+            "look": "hat-rocket",
+            "ok": true
+          },
+          {
+            "id": "hat-lighthouse",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "expectedHair": true,
+            "look": "hat-lighthouse",
+            "ok": true
+          },
+          {
+            "id": "hat-moon-cradle",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "expectedHair": true,
+            "look": "hat-moon-cradle",
+            "ok": true
+          }
+        ],
+        "accessories": [
+          {
+            "id": "b6-hat-antenna",
+            "slot": "headwear",
+            "loaded": true,
+            "meshes": 6,
+            "look": "b6-hat-antenna",
+            "ok": true
+          },
+          {
+            "id": "b6-hat-perfect-orbit",
+            "slot": "headwear",
+            "loaded": true,
+            "meshes": 7,
+            "look": "b6-hat-perfect-orbit",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-bolt",
+            "slot": "glasses",
+            "loaded": true,
+            "meshes": 8,
+            "look": "b6-glass-bolt",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-lucky-star",
+            "slot": "mask",
+            "loaded": true,
+            "meshes": 4,
+            "look": "b6-mask-lucky-star",
+            "ok": true
+          },
+          {
+            "id": "b6-badge-perfect-star",
+            "slot": "badge",
+            "loaded": true,
+            "meshes": 6,
+            "look": "b6-badge-perfect-star",
+            "ok": true
+          },
+          {
+            "id": "b6-tool-pencil",
+            "slot": "tool",
+            "loaded": true,
+            "meshes": 9,
+            "look": "b6-tool-pencil",
+            "ok": true
+          },
+          {
+            "id": "b6-hat-open-book",
+            "slot": "headwear",
+            "loaded": true,
+            "meshes": 14,
+            "look": "b6-hat-open-book",
+            "ok": true
+          },
+          {
+            "id": "b6-hat-planet-phone",
+            "slot": "headwear",
+            "loaded": true,
+            "meshes": 10,
+            "look": "b6-hat-planet-phone",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-heart",
+            "slot": "glasses",
+            "loaded": true,
+            "meshes": 8,
+            "look": "b6-glass-heart",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-check-visor",
+            "slot": "glasses",
+            "loaded": true,
+            "meshes": 6,
+            "look": "b6-glass-check-visor",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-check-blush",
+            "slot": "mask",
+            "loaded": true,
+            "meshes": 6,
+            "look": "b6-mask-check-blush",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-rainbow",
+            "slot": "mask",
+            "loaded": true,
+            "meshes": 8,
+            "look": "b6-mask-rainbow",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-monocle",
+            "slot": "glasses",
+            "loaded": true,
+            "meshes": 8,
+            "look": "b6-glass-monocle",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-cat-eye",
+            "slot": "glasses",
+            "loaded": true,
+            "meshes": 9,
+            "look": "b6-glass-cat-eye",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-fox",
+            "slot": "mask",
+            "loaded": true,
+            "meshes": 9,
+            "look": "b6-mask-fox",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-moon-blindfold",
+            "slot": "mask",
+            "loaded": true,
+            "meshes": 6,
+            "look": "b6-mask-moon-blindfold",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-peacock",
+            "slot": "mask",
+            "loaded": true,
+            "meshes": 10,
+            "look": "b6-mask-peacock",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-meteor-tear",
+            "slot": "mask",
+            "loaded": true,
+            "meshes": 5,
+            "look": "b6-mask-meteor-tear",
+            "ok": true
+          },
+          {
+            "id": "b6-iris-galaxy",
+            "slot": "iris",
+            "loaded": true,
+            "meshes": 14,
+            "look": "b6-iris-galaxy",
+            "ok": true
+          },
+          {
+            "id": "b6-iris-amber-cat",
+            "slot": "iris",
+            "loaded": true,
+            "meshes": 10,
+            "look": "b6-iris-amber-cat",
+            "ok": true
+          }
+        ],
+        "quizAvatar": true,
+        "collection": {
+          "showcaseCards": 4,
+          "objectImages": 8,
+          "v11Count": 8,
+          "broken": 0,
+          "has2dCompare": false
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "thumbsCold": true,
+        "heroSeeded": true,
+        "thumbsSeeded": true,
+        "preview": {
+          "sameScene": true,
+          "movedCanvas": true,
+          "created": 2,
+          "active": 2,
+          "canvases": 2,
+          "stageCanvasesInPreview": 1,
+          "stageCount": 1
+        },
+        "previewRestored": {
+          "canvasInHeroHome": true,
+          "previewClosed": true,
+          "active": 2
+        },
+        "quizAvatar": true,
+        "collection": {
+          "showcaseCards": 4,
+          "objectImages": 8,
+          "v11Count": 8,
+          "broken": 0,
+          "has2dCompare": false
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ]
+}

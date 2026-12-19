@@ -195,6 +195,7 @@ async function ensureScene() {
   try {
     entry.scene = new XingyaScene(host, { mood: 'happy', outfit: 'history', view: 'head', angle: 'front' }, {
       wardrobe: true,
+      renderOnDemand: true,
       onReady: () => settle(true),
       onError: () => settle(false)
     })
@@ -216,6 +217,8 @@ function nextFrame() {
     requestAnimationFrame(() => resolve())
   })
 }
+
+
 
 function shrink(dataUrl, view) {
   const spec = VIEW_SPEC[view] || VIEW_SPEC.face
@@ -254,19 +257,53 @@ function shrink(dataUrl, view) {
   })
 }
 
+function drawSnapshotToDataURL(source, view) {
+  const spec = VIEW_SPEC[view] || VIEW_SPEC.face
+  const canvas = document.createElement('canvas')
+  canvas.width = spec.out[0]
+  canvas.height = spec.out[1]
+  const context = canvas.getContext('2d')
+  if (!context) return ''
+  if (spec.crop) {
+    const [cx, cy, cw, ch] = spec.crop
+    context.drawImage(
+      source,
+      Math.round(cx * source.width),
+      Math.round(cy * source.height),
+      Math.round(cw * source.width),
+      Math.round(ch * source.height),
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    )
+  } else {
+    context.drawImage(source, 0, 0, canvas.width, canvas.height)
+  }
+  try {
+    return canvas.toDataURL('image/png')
+  } catch (error) {
+    return ''
+  }
+}
+
 async function renderJob(job) {
   const entry = await ensureScene()
   if (!entry || !entry.scene) return ''
   const spec = VIEW_SPEC[job.view] || VIEW_SPEC.face
-  entry.host.style.width = `${spec.w}px`
-  entry.host.style.height = `${spec.h}px`
+  if (entry.host.style.width !== `${spec.w}px`) entry.host.style.width = `${spec.w}px`
+  if (entry.host.style.height !== `${spec.h}px`) entry.host.style.height = `${spec.h}px`
   entry.scene.resize()
   entry.scene.setLook(job.look)
   entry.scene.setWardrobeView(spec.camera)
   // GLB 配饰异步加载：等它们挂上再截，避免快照缺件
   if (typeof entry.scene.whenWearablesReady === 'function') await entry.scene.whenWearablesReady()
-  // 取景切换后等两帧，保证相机与可穿戴件都已完成一次渲染
-  await nextFrame()
+  // 离屏场景按需渲染：直接读 WebGL 画布缩放到输出尺寸，只做一次 PNG 编码。
+  if (typeof entry.scene.renderSnapshotFrame === 'function') {
+    const source = entry.scene.renderSnapshotFrame()
+    if (!source) return ''
+    return drawSnapshotToDataURL(source, job.view)
+  }
   await nextFrame()
   const raw = entry.scene.snapshot()
   if (!raw) return ''

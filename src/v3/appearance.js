@@ -53,12 +53,37 @@ export function recolorXingyaPixel(source, outfit, part, overrideColor) {
 }
 
 export function recolorXingyaImageData(image, outfit, mask, coatColor) {
-  const parts = ['coat', 'pants', 'boots', 'iris']
-  for (let index = 0; index < image.data.length; index += 4) {
-    const id = mask.data[index]
-    const part = parts.find((entry) => PART_ID[entry] === id)
-    const pixel = image.data.subarray(index, index + 4)
-    pixel.set(recolorXingyaPixel(pixel, outfit, part, (!part || part === 'coat') ? coatColor : undefined))
+  const data = image.data
+  const maskData = mask.data
+  const palette = target[outfit]
+  const override = typeof coatColor === 'string' && /^#[0-9a-f]{6}$/i.test(coatColor)
+    ? [1, 3, 5].map((offset) => Number.parseInt(coatColor.slice(offset, offset + 2), 16))
+    : null
+  const coatColorValue = override || palette.coat
+  // 逐像素内联原 recolorXingyaPixel 的分支，避免 2048×2048 贴图逐像素创建 TypedArray 视图。
+  for (let index = 0; index < data.length; index += 4) {
+    const id = maskData[index]
+    const r = data[index]
+    const g = data[index + 1]
+    const b = data[index + 2]
+    let color = null
+    if (id === 1) {
+      if (!(g - b < 48 && b > g * 0.52)) color = coatColorValue
+    } else if (id === 2) {
+      color = palette.pants
+    } else if (id === 3) {
+      color = palette.boots
+    } else if (id === 4) {
+      if (b > r * 1.12 && g > r * 1.12 && b > 75 && g > 75 && r < 180) color = palette.iris
+    } else if (r > 205 && g > 180 && b < 178 && g > b * 1.28 && r - b > 52) {
+      if (!(g - b < 48 && b > g * 0.52)) color = coatColorValue
+    }
+    if (!color) continue
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    const shade = 0.64 + luminance / 600
+    data[index] = Math.min(255, color[0] * shade)
+    data[index + 1] = Math.min(255, color[1] * shade)
+    data[index + 2] = Math.min(255, color[2] * shade)
   }
   return image
 }

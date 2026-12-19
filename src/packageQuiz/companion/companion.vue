@@ -21,8 +21,12 @@
 
       <view class="companion-hero-wrap" :class="{ 'is-away': outingUsed > 0 }" @tap="onHeroTap">
         <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
-          <Xingya3DAvatar v-if="useLayered" :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" :express="face3dPick" />
-          <CompanionStage v-else :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
+          <view ref="heroHomeRef" class="companion-hero-slot">
+            <view ref="heroMoverRef" class="companion-hero-mover">
+              <Xingya3DAvatar v-if="useLayered" :w="previewOpen ? 300 : 327" :h="previewOpen ? 360 : 327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" :express="face3dPick" />
+              <CompanionStage v-else :w="327" :h="327" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
+            </view>
+          </view>
         </view>
         <text v-if="useLayered && heroPoked" class="companion-hero-heart">❤</text>
         <text v-if="wornOutfitName" class="companion-hero-tag">当前形象 · {{ wornOutfitName }}</text>
@@ -237,18 +241,10 @@
       <view class="partner-preview-panel" @tap.stop>
         <view class="partner-preview-close" @tap="closePreview">✕</view>
         <text class="partner-preview-title">{{ tryOnCount > 0 ? '当前试穿' : '当前形象' }}</text>
-        <view class="partner-preview-stage">
-          <!-- 分层模式：放大预览同样挂实时 3D 舞台，试穿/穿戴逐件反映；场景关闭即 dispose -->
-          <Xingya3DAvatar
-            v-if="useLayered"
-            :w="300"
-            :h="360"
-            view="full"
-            :mood="userStore.companionMood.value"
-            :layers="previewLayers"
-            :theme="targetSubjectItem.id"
-          />
-          <PartnerFigure v-else :w="260" :h="360" :mood="userStore.companionMood.value" :express="facePick" :theme="figureTheme" />
+        <view ref="previewStageRef" class="partner-preview-stage">
+          <!-- 分层模式：复用首页同一个实时 3D 舞台（打开时把节点搬进来并放大），
+               不再新建第二个 WebGL 上下文/场景；非分层仍用静态整体立绘 -->
+          <PartnerFigure v-if="!useLayered" :w="260" :h="360" :mood="userStore.companionMood.value" :express="facePick" :theme="figureTheme" />
         </view>
         <text v-if="!useLayered" class="partner-preview-model">整体效果示意 · 按当前搭配展示对应整套立绘</text>
         <text class="partner-preview-meta">{{ tryOnCount ? ('试穿 ' + tryOnCount + ' 件 · 合计 ' + tryOnTotal + ' 金币') : (wornOutfitName || '还没有试穿，点配饰即可预览') }}</text>
@@ -286,7 +282,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onUnmounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
@@ -510,8 +506,27 @@ const lookActive = computed(() => {
 })
 // 试穿：只存在本页内存，不写 layers / wearing，也不进存档与云同步；退出页面随组件销毁
 const previewOpen = ref(false)
-const openPreview = () => { previewOpen.value = true }
-const closePreview = () => { previewOpen.value = false }
+const heroHomeRef = ref(null)
+const heroMoverRef = ref(null)
+const previewStageRef = ref(null)
+const domOf = (refVal) => (refVal && (refVal.$el || refVal)) || null
+const restoreHeroStage = () => {
+  const mover = domOf(heroMoverRef.value)
+  const home = domOf(heroHomeRef.value)
+  if (mover && home && mover.parentNode !== home) home.appendChild(mover)
+}
+const openPreview = async () => {
+  previewOpen.value = true
+  await nextTick()
+  if (!useLayered.value) return
+  const mover = domOf(heroMoverRef.value)
+  const stage = domOf(previewStageRef.value)
+  if (mover && stage) stage.appendChild(mover)
+}
+const closePreview = () => {
+  restoreHeroStage()
+  previewOpen.value = false
+}
 const tryOnMap = ref({}) // slot -> { slot, item }
 const tryOnItems = computed(() => Object.values(tryOnMap.value))
 const tryOnCount = computed(() => tryOnItems.value.length)
@@ -744,6 +759,7 @@ onLoad((options) => {
 onUnmounted(() => {
   if (outingTimer) clearTimeout(outingTimer)
   uni.$off('ste:day-change', onDayChange)
+  restoreHeroStage()
   // 试穿只在本页内存，离开页面即清空
   clearTryOn()
 })

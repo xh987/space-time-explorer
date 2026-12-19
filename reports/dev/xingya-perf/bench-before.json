@@ -1,0 +1,2072 @@
+{
+  "label": "before",
+  "at": "2026-12-19T08:09:10.402Z",
+  "results": [
+    {
+      "viewport": "430x932",
+      "cold": {
+        "wallMs": 9219,
+        "readyMs": 6644,
+        "readyAfterNavMs": 6555,
+        "stats": {
+          "window": [
+            0,
+            9208
+          ],
+          "longtasks": {
+            "count": 12,
+            "totalMs": 7019,
+            "maxMs": 1278,
+            "list": [
+              {
+                "t": 196,
+                "dur": 57
+              },
+              {
+                "t": 266,
+                "dur": 221
+              },
+              {
+                "t": 532,
+                "dur": 1017
+              },
+              {
+                "t": 1564,
+                "dur": 459
+              },
+              {
+                "t": 2308,
+                "dur": 1125
+              },
+              {
+                "t": 3433,
+                "dur": 1015
+              },
+              {
+                "t": 4459,
+                "dur": 902
+              },
+              {
+                "t": 5361,
+                "dur": 1278
+              },
+              {
+                "t": 6644,
+                "dur": 71
+              },
+              {
+                "t": 6716,
+                "dur": 258
+              },
+              {
+                "t": 6979,
+                "dur": 441
+              },
+              {
+                "t": 7423,
+                "dur": 175
+              }
+            ]
+          },
+          "frames": {
+            "count": 24,
+            "maxGapMs": 2183,
+            "gapsOver50": 16,
+            "gapsOver100": 16
+          },
+          "gl": {
+            "compileCount": 28,
+            "compileMs": 0,
+            "linkCount": 14,
+            "linkMs": 2,
+            "draws": 1182,
+            "firstDraw": 1448,
+            "lastDraw": 9185
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 1112,
+                "w": 300,
+                "h": 150
+              },
+              {
+                "t": 1714,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 2,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 909,
+            "toDataURLMaxMs": 435,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 4,
+            "getImageDataMs": 59,
+            "putImageDataCount": 4,
+            "putImageDataMs": 17,
+            "heavy2048Count": 4,
+            "heavy2048Ms": 59,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 6,
+            "bitmapMs": 4579,
+            "bitmapMaxMs": 2208,
+            "decodeCount": 2,
+            "decodeMs": 726
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 1548,
+              "duration": 8,
+              "transfer": 60918,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 2166,
+              "duration": 9,
+              "transfer": 1441068,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 7421,
+              "duration": 2,
+              "transfer": 0,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-mask.png",
+              "start": 7421,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        },
+        "nav": {
+          "t0": 89,
+          "readyAt": null,
+          "domContentLoaded": 174,
+          "loadEventEnd": 177,
+          "xingyaReadyAt": 9213,
+          "canvases": 2,
+          "thumbs": [
+            {
+              "src": ""
+            },
+            {
+              "src": ""
+            },
+            {
+              "src": ""
+            },
+            {
+              "src": ""
+            }
+          ],
+          "initScriptAt": 89
+        }
+      },
+      "seedLook": {
+        "heroSettled": true,
+        "thumbsOk": true,
+        "heroReadyMs": 2191,
+        "totalMs": 4223,
+        "stats": {
+          "window": [
+            10926,
+            15150
+          ],
+          "longtasks": {
+            "count": 5,
+            "totalMs": 3592,
+            "maxMs": 2180,
+            "list": [
+              {
+                "t": 10937,
+                "dur": 2180
+              },
+              {
+                "t": 13118,
+                "dur": 463
+              },
+              {
+                "t": 13583,
+                "dur": 165
+              },
+              {
+                "t": 13757,
+                "dur": 647
+              },
+              {
+                "t": 14407,
+                "dur": 137
+              }
+            ]
+          },
+          "frames": {
+            "count": 9,
+            "maxGapMs": 2183,
+            "gapsOver50": 7,
+            "gapsOver100": 7
+          },
+          "gl": {
+            "compileCount": 8,
+            "compileMs": 0,
+            "linkCount": 4,
+            "linkMs": 0,
+            "draws": 2727,
+            "firstDraw": 1448,
+            "lastDraw": 15149
+          },
+          "webgl": {
+            "contexts": [],
+            "createdCount": 0,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 1394,
+            "toDataURLMaxMs": 642,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 0,
+            "getImageDataMs": 0,
+            "putImageDataCount": 0,
+            "putImageDataMs": 0,
+            "heavy2048Count": 0,
+            "heavy2048Ms": 0,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 0,
+            "bitmapMs": 0,
+            "bitmapMaxMs": 0,
+            "decodeCount": 0,
+            "decodeMs": 0
+          },
+          "resources": [],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        }
+      },
+      "changeTop": {
+        "clickOk": true,
+        "clickHandlerMs": 210,
+        "heroSettledMs": 3521,
+        "thumbsOk": true,
+        "thumbsUpdatedMs": 4561,
+        "totalMs": 5364,
+        "stats": {
+          "window": [
+            15154,
+            20523
+          ],
+          "longtasks": {
+            "count": 5,
+            "totalMs": 4374,
+            "maxMs": 1843,
+            "list": [
+              {
+                "t": 15160,
+                "dur": 1843
+              },
+              {
+                "t": 17027,
+                "dur": 1644
+              },
+              {
+                "t": 18681,
+                "dur": 137
+              },
+              {
+                "t": 18833,
+                "dur": 610
+              },
+              {
+                "t": 19469,
+                "dur": 140
+              }
+            ]
+          },
+          "frames": {
+            "count": 10,
+            "maxGapMs": 1667,
+            "gapsOver50": 8,
+            "gapsOver100": 8
+          },
+          "gl": {
+            "compileCount": 0,
+            "compileMs": 0,
+            "linkCount": 0,
+            "linkMs": 0,
+            "draws": 4232,
+            "firstDraw": 1448,
+            "lastDraw": 20425
+          },
+          "webgl": {
+            "contexts": [],
+            "createdCount": 0,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 2509,
+            "toDataURLMaxMs": 1636,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 0,
+            "getImageDataMs": 0,
+            "putImageDataCount": 2,
+            "putImageDataMs": 15,
+            "heavy2048Count": 0,
+            "heavy2048Ms": 0,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 0,
+            "bitmapMs": 0,
+            "bitmapMaxMs": 0,
+            "decodeCount": 0,
+            "decodeMs": 0
+          },
+          "resources": [],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        }
+      },
+      "tryOnHat": {
+        "clickOk": true,
+        "clickHandlerMs": 1,
+        "heroSettled": true,
+        "heroSettledMs": 35,
+        "thumbsOk": true,
+        "thumbsUpdatedMs": 1901,
+        "totalMs": 2705,
+        "stats": {
+          "window": [
+            20530,
+            23235
+          ],
+          "longtasks": {
+            "count": 2,
+            "totalMs": 1163,
+            "maxMs": 911,
+            "list": [
+              {
+                "t": 21171,
+                "dur": 911
+              },
+              {
+                "t": 22084,
+                "dur": 252
+              }
+            ]
+          },
+          "frames": {
+            "count": 8,
+            "maxGapMs": 1033,
+            "gapsOver50": 6,
+            "gapsOver100": 6
+          },
+          "gl": {
+            "compileCount": 0,
+            "compileMs": 0,
+            "linkCount": 0,
+            "linkMs": 0,
+            "draws": 5342,
+            "firstDraw": 1448,
+            "lastDraw": 23135
+          },
+          "webgl": {
+            "contexts": [],
+            "createdCount": 0,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 2,
+            "toDataURLMs": 1156,
+            "toDataURLMaxMs": 906,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180"
+            ],
+            "getImageDataCount": 0,
+            "getImageDataMs": 0,
+            "putImageDataCount": 0,
+            "putImageDataMs": 0,
+            "heavy2048Count": 0,
+            "heavy2048Ms": 0,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 0,
+            "bitmapMs": 0,
+            "bitmapMaxMs": 0,
+            "decodeCount": 0,
+            "decodeMs": 0
+          },
+          "resources": [
+            {
+              "name": "static/xingya-accessories/b6-hat-antenna.glb",
+              "start": 20534,
+              "duration": 5,
+              "transfer": 56768,
+              "encoded": 56468,
+              "decoded": 56468
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        }
+      },
+      "preview": {
+        "ready": true,
+        "readyMs": 4473,
+        "totalMs": 5280,
+        "stats": {
+          "window": [
+            23238,
+            28518
+          ],
+          "longtasks": {
+            "count": 3,
+            "totalMs": 4312,
+            "maxMs": 2008,
+            "list": [
+              {
+                "t": 23250,
+                "dur": 857
+              },
+              {
+                "t": 24251,
+                "dur": 2008
+              },
+              {
+                "t": 26260,
+                "dur": 1447
+              }
+            ]
+          },
+          "frames": {
+            "count": 8,
+            "maxGapMs": 3150,
+            "gapsOver50": 6,
+            "gapsOver100": 5
+          },
+          "gl": {
+            "compileCount": 16,
+            "compileMs": 0,
+            "linkCount": 8,
+            "linkMs": 0,
+            "draws": 6799,
+            "firstDraw": 1448,
+            "lastDraw": 28504
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 24051,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 1,
+            "active": 3,
+            "maxActive": 3,
+            "totalCreated": 3,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 0,
+            "toDataURLMs": 0,
+            "toDataURLMaxMs": 0,
+            "toDataURLSizes": [],
+            "getImageDataCount": 2,
+            "getImageDataMs": 45,
+            "putImageDataCount": 3,
+            "putImageDataMs": 6,
+            "heavy2048Count": 2,
+            "heavy2048Ms": 45,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 3,
+            "bitmapMs": 119,
+            "bitmapMaxMs": 49,
+            "decodeCount": 1,
+            "decodeMs": 30
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 24106,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 24176,
+              "duration": 9,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            }
+          ],
+          "debug": {
+            "created": 3,
+            "disposed": 0,
+            "active": 3,
+            "instances": 3,
+            "meshes": 47
+          }
+        }
+      },
+      "spaReentry": {
+        "readyMs": 3876,
+        "totalMs": 5090,
+        "stats": {
+          "window": [
+            31849,
+            36938
+          ],
+          "longtasks": {
+            "count": 3,
+            "totalMs": 3732,
+            "maxMs": 1954,
+            "list": [
+              {
+                "t": 31867,
+                "dur": 587
+              },
+              {
+                "t": 32571,
+                "dur": 1954
+              },
+              {
+                "t": 34525,
+                "dur": 1191
+              }
+            ]
+          },
+          "frames": {
+            "count": 11,
+            "maxGapMs": 2950,
+            "gapsOver50": 8,
+            "gapsOver100": 7
+          },
+          "gl": {
+            "compileCount": 16,
+            "compileMs": 0,
+            "linkCount": 8,
+            "linkMs": 0,
+            "draws": 8933,
+            "firstDraw": 1448,
+            "lastDraw": 36938
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 32396,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 1,
+            "active": 2,
+            "maxActive": 3,
+            "totalCreated": 4,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 0,
+            "toDataURLMs": 0,
+            "toDataURLMaxMs": 0,
+            "toDataURLSizes": [],
+            "getImageDataCount": 2,
+            "getImageDataMs": 43,
+            "putImageDataCount": 3,
+            "putImageDataMs": 9,
+            "heavy2048Count": 2,
+            "heavy2048Ms": 43,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 3,
+            "bitmapMs": 107,
+            "bitmapMaxMs": 42,
+            "decodeCount": 1,
+            "decodeMs": 27
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 32452,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 32519,
+              "duration": 4,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            }
+          ],
+          "debug": {
+            "created": 4,
+            "disposed": 2,
+            "active": 2,
+            "instances": 2,
+            "meshes": 47
+          }
+        }
+      },
+      "reloadWarm": {
+        "readyMs": 7199,
+        "totalMs": 10987,
+        "stats": {
+          "window": [
+            0,
+            10983
+          ],
+          "longtasks": {
+            "count": 11,
+            "totalMs": 8284,
+            "maxMs": 1830,
+            "list": [
+              {
+                "t": 1110,
+                "dur": 56
+              },
+              {
+                "t": 1206,
+                "dur": 505
+              },
+              {
+                "t": 1715,
+                "dur": 492
+              },
+              {
+                "t": 2432,
+                "dur": 1830
+              },
+              {
+                "t": 4262,
+                "dur": 1146
+              },
+              {
+                "t": 5409,
+                "dur": 1782
+              },
+              {
+                "t": 7192,
+                "dur": 1538
+              },
+              {
+                "t": 8733,
+                "dur": 80
+              },
+              {
+                "t": 8813,
+                "dur": 192
+              },
+              {
+                "t": 9012,
+                "dur": 493
+              },
+              {
+                "t": 9508,
+                "dur": 170
+              }
+            ]
+          },
+          "frames": {
+            "count": 22,
+            "maxGapMs": 3333,
+            "gapsOver50": 12,
+            "gapsOver100": 12
+          },
+          "gl": {
+            "compileCount": 32,
+            "compileMs": 0,
+            "linkCount": 16,
+            "linkMs": 0,
+            "draws": 1660,
+            "firstDraw": 1666,
+            "lastDraw": 10928
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 1362,
+                "w": 300,
+                "h": 150
+              },
+              {
+                "t": 1748,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 2,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 1074,
+            "toDataURLMaxMs": 487,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 4,
+            "getImageDataMs": 57,
+            "putImageDataCount": 6,
+            "putImageDataMs": 11,
+            "heavy2048Count": 4,
+            "heavy2048Ms": 57,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 6,
+            "bitmapMs": 3275,
+            "bitmapMaxMs": 3041,
+            "decodeCount": 2,
+            "decodeMs": 555
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 1711,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-headwear/hat-paper-boat.glb",
+              "start": 2206,
+              "duration": 3,
+              "transfer": 0,
+              "encoded": 39016,
+              "decoded": 39016
+            },
+            {
+              "name": "static/xingya-accessories/b6-glass-bolt.glb",
+              "start": 2206,
+              "duration": 3,
+              "transfer": 0,
+              "encoded": 72864,
+              "decoded": 72864
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 2250,
+              "duration": 5,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 9009,
+              "duration": 2,
+              "transfer": 0,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-mask.png",
+              "start": 9009,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 46
+          }
+        }
+      },
+      "quizPage": {
+        "avatarReady": true,
+        "avatarMs": 1231,
+        "dock": true,
+        "totalMs": 2735,
+        "stats": {
+          "window": [
+            0,
+            13723
+          ],
+          "longtasks": {
+            "count": 12,
+            "totalMs": 9155,
+            "maxMs": 1830,
+            "list": [
+              {
+                "t": 1110,
+                "dur": 56
+              },
+              {
+                "t": 1206,
+                "dur": 505
+              },
+              {
+                "t": 1715,
+                "dur": 492
+              },
+              {
+                "t": 2432,
+                "dur": 1830
+              },
+              {
+                "t": 4262,
+                "dur": 1146
+              },
+              {
+                "t": 5409,
+                "dur": 1782
+              },
+              {
+                "t": 7192,
+                "dur": 1538
+              },
+              {
+                "t": 8733,
+                "dur": 80
+              },
+              {
+                "t": 8813,
+                "dur": 192
+              },
+              {
+                "t": 9012,
+                "dur": 493
+              },
+              {
+                "t": 9508,
+                "dur": 170
+              },
+              {
+                "t": 10990,
+                "dur": 871
+              }
+            ]
+          },
+          "frames": {
+            "count": 83,
+            "maxGapMs": 3333,
+            "gapsOver50": 20,
+            "gapsOver100": 18
+          },
+          "gl": {
+            "compileCount": 32,
+            "compileMs": 0,
+            "linkCount": 16,
+            "linkMs": 0,
+            "draws": 5991,
+            "firstDraw": 1666,
+            "lastDraw": 13718
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 1362,
+                "w": 300,
+                "h": 150
+              },
+              {
+                "t": 1748,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 2,
+            "active": 1,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 1
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 1074,
+            "toDataURLMaxMs": 487,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 4,
+            "getImageDataMs": 57,
+            "putImageDataCount": 6,
+            "putImageDataMs": 11,
+            "heavy2048Count": 4,
+            "heavy2048Ms": 57,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 6,
+            "bitmapMs": 3275,
+            "bitmapMaxMs": 3041,
+            "decodeCount": 2,
+            "decodeMs": 555
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 1711,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-headwear/hat-paper-boat.glb",
+              "start": 2206,
+              "duration": 3,
+              "transfer": 0,
+              "encoded": 39016,
+              "decoded": 39016
+            },
+            {
+              "name": "static/xingya-accessories/b6-glass-bolt.glb",
+              "start": 2206,
+              "duration": 3,
+              "transfer": 0,
+              "encoded": 72864,
+              "decoded": 72864
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 2250,
+              "duration": 5,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 9009,
+              "duration": 2,
+              "transfer": 0,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-mask.png",
+              "start": 9009,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 1,
+            "active": 1,
+            "instances": 1,
+            "meshes": 46
+          }
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "cold": {
+        "wallMs": 15796,
+        "readyMs": 13378,
+        "readyAfterNavMs": 13366,
+        "stats": {
+          "window": [
+            0,
+            15789
+          ],
+          "longtasks": {
+            "count": 11,
+            "totalMs": 13837,
+            "maxMs": 7738,
+            "list": [
+              {
+                "t": 135,
+                "dur": 133
+              },
+              {
+                "t": 271,
+                "dur": 7738
+              },
+              {
+                "t": 8033,
+                "dur": 737
+              },
+              {
+                "t": 8809,
+                "dur": 57
+              },
+              {
+                "t": 8978,
+                "dur": 1054
+              },
+              {
+                "t": 10032,
+                "dur": 1026
+              },
+              {
+                "t": 11059,
+                "dur": 939
+              },
+              {
+                "t": 11998,
+                "dur": 1377
+              },
+              {
+                "t": 13404,
+                "dur": 168
+              },
+              {
+                "t": 13577,
+                "dur": 427
+              },
+              {
+                "t": 14008,
+                "dur": 181
+              }
+            ]
+          },
+          "frames": {
+            "count": 17,
+            "maxGapMs": 2333,
+            "gapsOver50": 14,
+            "gapsOver100": 12
+          },
+          "gl": {
+            "compileCount": 28,
+            "compileMs": 0,
+            "linkCount": 14,
+            "linkMs": 0,
+            "draws": 1064,
+            "firstDraw": 8004,
+            "lastDraw": 15485
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 7980,
+                "w": 300,
+                "h": 150
+              },
+              {
+                "t": 8177,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 2,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 994,
+            "toDataURLMaxMs": 422,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 4,
+            "getImageDataMs": 66,
+            "putImageDataCount": 4,
+            "putImageDataMs": 21,
+            "heavy2048Count": 4,
+            "heavy2048Ms": 66,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 6,
+            "bitmapMs": 2372,
+            "bitmapMaxMs": 2145,
+            "decodeCount": 2,
+            "decodeMs": 895
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 8010,
+              "duration": 7,
+              "transfer": 60918,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 8866,
+              "duration": 28,
+              "transfer": 1441068,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 8893,
+              "duration": 2,
+              "transfer": 0,
+              "encoded": 1440768,
+              "decoded": 1440768
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        },
+        "nav": {
+          "t0": 12,
+          "readyAt": null,
+          "domContentLoaded": 86,
+          "loadEventEnd": 88,
+          "xingyaReadyAt": 15794,
+          "canvases": 2,
+          "thumbs": [
+            {
+              "src": ""
+            },
+            {
+              "src": ""
+            },
+            {
+              "src": ""
+            },
+            {
+              "src": ""
+            }
+          ],
+          "initScriptAt": 12
+        }
+      },
+      "seedLook": {
+        "heroSettled": true,
+        "thumbsOk": true,
+        "heroReadyMs": 2228,
+        "totalMs": 4316,
+        "stats": {
+          "window": [
+            17424,
+            21740
+          ],
+          "longtasks": {
+            "count": 4,
+            "totalMs": 3697,
+            "maxMs": 2219,
+            "list": [
+              {
+                "t": 17432,
+                "dur": 2219
+              },
+              {
+                "t": 19652,
+                "dur": 496
+              },
+              {
+                "t": 20151,
+                "dur": 191
+              },
+              {
+                "t": 20354,
+                "dur": 791
+              }
+            ]
+          },
+          "frames": {
+            "count": 8,
+            "maxGapMs": 2217,
+            "gapsOver50": 5,
+            "gapsOver100": 5
+          },
+          "gl": {
+            "compileCount": 8,
+            "compileMs": 0,
+            "linkCount": 4,
+            "linkMs": 0,
+            "draws": 2463,
+            "firstDraw": 8004,
+            "lastDraw": 21497
+          },
+          "webgl": {
+            "contexts": [],
+            "createdCount": 0,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 1487,
+            "toDataURLMaxMs": 785,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 0,
+            "getImageDataMs": 0,
+            "putImageDataCount": 0,
+            "putImageDataMs": 0,
+            "heavy2048Count": 0,
+            "heavy2048Ms": 0,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 0,
+            "bitmapMs": 0,
+            "bitmapMaxMs": 0,
+            "decodeCount": 0,
+            "decodeMs": 0
+          },
+          "resources": [],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        }
+      },
+      "changeTop": {
+        "clickOk": true,
+        "clickHandlerMs": 17,
+        "heroSettledMs": 3370,
+        "thumbsOk": true,
+        "thumbsUpdatedMs": 4278,
+        "totalMs": 5081,
+        "stats": {
+          "window": [
+            21742,
+            26828
+          ],
+          "longtasks": {
+            "count": 4,
+            "totalMs": 4078,
+            "maxMs": 1668,
+            "list": [
+              {
+                "t": 21748,
+                "dur": 1635
+              },
+              {
+                "t": 23398,
+                "dur": 1668
+              },
+              {
+                "t": 25120,
+                "dur": 596
+              },
+              {
+                "t": 25744,
+                "dur": 179
+              }
+            ]
+          },
+          "frames": {
+            "count": 10,
+            "maxGapMs": 1683,
+            "gapsOver50": 7,
+            "gapsOver100": 7
+          },
+          "gl": {
+            "compileCount": 0,
+            "compileMs": 0,
+            "linkCount": 0,
+            "linkMs": 0,
+            "draws": 3968,
+            "firstDraw": 8004,
+            "lastDraw": 26745
+          },
+          "webgl": {
+            "contexts": [],
+            "createdCount": 0,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 2439,
+            "toDataURLMaxMs": 1639,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 0,
+            "getImageDataMs": 0,
+            "putImageDataCount": 2,
+            "putImageDataMs": 5,
+            "heavy2048Count": 0,
+            "heavy2048Ms": 0,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 0,
+            "bitmapMs": 0,
+            "bitmapMaxMs": 0,
+            "decodeCount": 0,
+            "decodeMs": 0
+          },
+          "resources": [],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        }
+      },
+      "tryOnHat": {
+        "clickOk": true,
+        "clickHandlerMs": 1,
+        "heroSettled": true,
+        "heroSettledMs": 26,
+        "thumbsOk": true,
+        "thumbsUpdatedMs": 1798,
+        "totalMs": 2601,
+        "stats": {
+          "window": [
+            26834,
+            29436
+          ],
+          "longtasks": {
+            "count": 2,
+            "totalMs": 1079,
+            "maxMs": 901,
+            "list": [
+              {
+                "t": 27456,
+                "dur": 901
+              },
+              {
+                "t": 28359,
+                "dur": 178
+              }
+            ]
+          },
+          "frames": {
+            "count": 7,
+            "maxGapMs": 950,
+            "gapsOver50": 6,
+            "gapsOver100": 5
+          },
+          "gl": {
+            "compileCount": 0,
+            "compileMs": 0,
+            "linkCount": 0,
+            "linkMs": 0,
+            "draws": 4946,
+            "firstDraw": 8004,
+            "lastDraw": 29177
+          },
+          "webgl": {
+            "contexts": [],
+            "createdCount": 0,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 2,
+            "toDataURLMs": 1072,
+            "toDataURLMaxMs": 897,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180"
+            ],
+            "getImageDataCount": 0,
+            "getImageDataMs": 0,
+            "putImageDataCount": 0,
+            "putImageDataMs": 0,
+            "heavy2048Count": 0,
+            "heavy2048Ms": 0,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 0,
+            "bitmapMs": 0,
+            "bitmapMaxMs": 0,
+            "decodeCount": 0,
+            "decodeMs": 0
+          },
+          "resources": [
+            {
+              "name": "static/xingya-accessories/b6-hat-antenna.glb",
+              "start": 26837,
+              "duration": 5,
+              "transfer": 56768,
+              "encoded": 56468,
+              "decoded": 56468
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 29
+          }
+        }
+      },
+      "preview": {
+        "ready": true,
+        "readyMs": 4235,
+        "totalMs": 5040,
+        "stats": {
+          "window": [
+            29439,
+            34479
+          ],
+          "longtasks": {
+            "count": 3,
+            "totalMs": 4106,
+            "maxMs": 1905,
+            "list": [
+              {
+                "t": 29451,
+                "dur": 676
+              },
+              {
+                "t": 30241,
+                "dur": 1905
+              },
+              {
+                "t": 32147,
+                "dur": 1525
+              }
+            ]
+          },
+          "frames": {
+            "count": 8,
+            "maxGapMs": 3167,
+            "gapsOver50": 5,
+            "gapsOver100": 4
+          },
+          "gl": {
+            "compileCount": 16,
+            "compileMs": 0,
+            "linkCount": 8,
+            "linkMs": 0,
+            "draws": 6407,
+            "firstDraw": 8004,
+            "lastDraw": 34125
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 30071,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 1,
+            "active": 3,
+            "maxActive": 3,
+            "totalCreated": 3,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 0,
+            "toDataURLMs": 0,
+            "toDataURLMaxMs": 0,
+            "toDataURLSizes": [],
+            "getImageDataCount": 2,
+            "getImageDataMs": 40,
+            "putImageDataCount": 3,
+            "putImageDataMs": 6,
+            "heavy2048Count": 2,
+            "heavy2048Ms": 40,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 3,
+            "bitmapMs": 93,
+            "bitmapMaxMs": 40,
+            "decodeCount": 1,
+            "decodeMs": 26
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 30126,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 30185,
+              "duration": 5,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            }
+          ],
+          "debug": {
+            "created": 3,
+            "disposed": 0,
+            "active": 3,
+            "instances": 3,
+            "meshes": 47
+          }
+        }
+      },
+      "spaReentry": {
+        "readyMs": 7429,
+        "totalMs": 8638,
+        "stats": {
+          "window": [
+            37623,
+            46261
+          ],
+          "longtasks": {
+            "count": 4,
+            "totalMs": 7286,
+            "maxMs": 4064,
+            "list": [
+              {
+                "t": 37646,
+                "dur": 4064
+              },
+              {
+                "t": 41825,
+                "dur": 1860
+              },
+              {
+                "t": 43685,
+                "dur": 1164
+              },
+              {
+                "t": 44851,
+                "dur": 198
+              }
+            ]
+          },
+          "frames": {
+            "count": 17,
+            "maxGapMs": 3367,
+            "gapsOver50": 12,
+            "gapsOver100": 12
+          },
+          "gl": {
+            "compileCount": 16,
+            "compileMs": 0,
+            "linkCount": 8,
+            "linkMs": 0,
+            "draws": 9769,
+            "firstDraw": 8004,
+            "lastDraw": 46226
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 41163,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 1,
+            "active": 1,
+            "maxActive": 3,
+            "totalCreated": 4,
+            "lost": 1
+          },
+          "snapshot": {
+            "toDataURLCount": 0,
+            "toDataURLMs": 0,
+            "toDataURLMaxMs": 0,
+            "toDataURLSizes": [],
+            "getImageDataCount": 2,
+            "getImageDataMs": 42,
+            "putImageDataCount": 3,
+            "putImageDataMs": 5,
+            "heavy2048Count": 2,
+            "heavy2048Ms": 42,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 3,
+            "bitmapMs": 111,
+            "bitmapMaxMs": 52,
+            "decodeCount": 1,
+            "decodeMs": 25
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 41708,
+              "duration": 2,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 41770,
+              "duration": 4,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            }
+          ],
+          "debug": {
+            "created": 4,
+            "disposed": 3,
+            "active": 1,
+            "instances": 1,
+            "meshes": 47
+          }
+        }
+      },
+      "reloadWarm": {
+        "readyMs": 6190,
+        "totalMs": 10081,
+        "stats": {
+          "window": [
+            0,
+            10081
+          ],
+          "longtasks": {
+            "count": 10,
+            "totalMs": 8001,
+            "maxMs": 1884,
+            "list": [
+              {
+                "t": 462,
+                "dur": 64
+              },
+              {
+                "t": 566,
+                "dur": 212
+              },
+              {
+                "t": 784,
+                "dur": 325
+              },
+              {
+                "t": 1256,
+                "dur": 1884
+              },
+              {
+                "t": 3140,
+                "dur": 1255
+              },
+              {
+                "t": 4396,
+                "dur": 1784
+              },
+              {
+                "t": 6181,
+                "dur": 1634
+              },
+              {
+                "t": 7924,
+                "dur": 186
+              },
+              {
+                "t": 8115,
+                "dur": 489
+              },
+              {
+                "t": 8608,
+                "dur": 168
+              }
+            ]
+          },
+          "frames": {
+            "count": 20,
+            "maxGapMs": 3433,
+            "gapsOver50": 13,
+            "gapsOver100": 11
+          },
+          "gl": {
+            "compileCount": 32,
+            "compileMs": 0,
+            "linkCount": 16,
+            "linkMs": 0,
+            "draws": 1636,
+            "firstDraw": 731,
+            "lastDraw": 10058
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 647,
+                "w": 300,
+                "h": 150
+              },
+              {
+                "t": 831,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 2,
+            "active": 2,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 0
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 853,
+            "toDataURLMaxMs": 483,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 4,
+            "getImageDataMs": 57,
+            "putImageDataCount": 6,
+            "putImageDataMs": 42,
+            "heavy2048Count": 4,
+            "heavy2048Ms": 57,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 6,
+            "bitmapMs": 3462,
+            "bitmapMaxMs": 3212,
+            "decodeCount": 2,
+            "decodeMs": 387
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 778,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-headwear/hat-paper-boat.glb",
+              "start": 1107,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 39016,
+              "decoded": 39016
+            },
+            {
+              "name": "static/xingya-accessories/b6-glass-bolt.glb",
+              "start": 1107,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 72864,
+              "decoded": 72864
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 1149,
+              "duration": 3,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 8606,
+              "duration": 4,
+              "transfer": 0,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-mask.png",
+              "start": 8606,
+              "duration": 3,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 0,
+            "active": 2,
+            "instances": 2,
+            "meshes": 46
+          }
+        }
+      },
+      "quizPage": {
+        "avatarReady": true,
+        "avatarMs": 1448,
+        "dock": true,
+        "totalMs": 2953,
+        "stats": {
+          "window": [
+            0,
+            13038
+          ],
+          "longtasks": {
+            "count": 11,
+            "totalMs": 8918,
+            "maxMs": 1884,
+            "list": [
+              {
+                "t": 462,
+                "dur": 64
+              },
+              {
+                "t": 566,
+                "dur": 212
+              },
+              {
+                "t": 784,
+                "dur": 325
+              },
+              {
+                "t": 1256,
+                "dur": 1884
+              },
+              {
+                "t": 3140,
+                "dur": 1255
+              },
+              {
+                "t": 4396,
+                "dur": 1784
+              },
+              {
+                "t": 6181,
+                "dur": 1634
+              },
+              {
+                "t": 7924,
+                "dur": 186
+              },
+              {
+                "t": 8115,
+                "dur": 489
+              },
+              {
+                "t": 8608,
+                "dur": 168
+              },
+              {
+                "t": 10086,
+                "dur": 917
+              }
+            ]
+          },
+          "frames": {
+            "count": 85,
+            "maxGapMs": 3433,
+            "gapsOver50": 18,
+            "gapsOver100": 16
+          },
+          "gl": {
+            "compileCount": 32,
+            "compileMs": 0,
+            "linkCount": 16,
+            "linkMs": 0,
+            "draws": 6251,
+            "firstDraw": 731,
+            "lastDraw": 13032
+          },
+          "webgl": {
+            "contexts": [
+              {
+                "t": 647,
+                "w": 300,
+                "h": 150
+              },
+              {
+                "t": 831,
+                "w": 300,
+                "h": 150
+              }
+            ],
+            "createdCount": 2,
+            "active": 1,
+            "maxActive": 2,
+            "totalCreated": 2,
+            "lost": 1
+          },
+          "snapshot": {
+            "toDataURLCount": 4,
+            "toDataURLMs": 853,
+            "toDataURLMaxMs": 483,
+            "toDataURLSizes": [
+              "300x300",
+              "180x180",
+              "300x300",
+              "192x192"
+            ],
+            "getImageDataCount": 4,
+            "getImageDataMs": 57,
+            "putImageDataCount": 6,
+            "putImageDataMs": 42,
+            "heavy2048Count": 4,
+            "heavy2048Ms": 57,
+            "heavyDrawCount": 0
+          },
+          "image": {
+            "bitmapCount": 6,
+            "bitmapMs": 3462,
+            "bitmapMaxMs": 3212,
+            "decodeCount": 2,
+            "decodeMs": 387
+          },
+          "resources": [
+            {
+              "name": "static/xingya-mask.png",
+              "start": 778,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            },
+            {
+              "name": "static/xingya-headwear/hat-paper-boat.glb",
+              "start": 1107,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 39016,
+              "decoded": 39016
+            },
+            {
+              "name": "static/xingya-accessories/b6-glass-bolt.glb",
+              "start": 1107,
+              "duration": 1,
+              "transfer": 0,
+              "encoded": 72864,
+              "decoded": 72864
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 1149,
+              "duration": 3,
+              "transfer": 300,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-base.glb",
+              "start": 8606,
+              "duration": 4,
+              "transfer": 0,
+              "encoded": 1440768,
+              "decoded": 1440768
+            },
+            {
+              "name": "static/xingya-mask.png",
+              "start": 8606,
+              "duration": 3,
+              "transfer": 0,
+              "encoded": 60618,
+              "decoded": 60618
+            }
+          ],
+          "debug": {
+            "created": 2,
+            "disposed": 1,
+            "active": 1,
+            "instances": 1,
+            "meshes": 46
+          }
+        }
+      },
+      "consoleErrors": []
+    }
+  ]
+}

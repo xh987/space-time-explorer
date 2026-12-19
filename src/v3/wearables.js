@@ -6,6 +6,7 @@ import { ITEM_MAP, SLOT_RENDER_ORDER, resolveLook } from './catalog.js'
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
 const RIG_SLOTS = ['headwear', 'glasses', 'mask', 'iris', 'top', 'back', 'tool', 'badge', 'bg']
 const GLB_BUFFERS = new Map()
+const GLB_TEMPLATES = new Map()
 
 function assetUrl(path) {
   try {
@@ -84,18 +85,54 @@ async function fetchAccessoryBuffer(item) {
   return GLB_BUFFERS.get(key)
 }
 
+function markSharedScene(root) {
+  root.traverse((object) => {
+    if (!object.isMesh) return
+    if (object.geometry) object.geometry.userData.sharedAsset = true
+    const materials = Array.isArray(object.material) ? object.material : [object.material]
+    materials.forEach((mat) => {
+      if (mat) mat.userData.sharedAsset = true
+    })
+  })
+}
+
+function loadAccessoryTemplate(item) {
+  const key = `${item.id}|${item.model}`
+  if (!GLB_TEMPLATES.has(key)) {
+    const promise = fetchAccessoryBuffer(item)
+      .then((buffer) => parseAccessoryGlb(buffer, item))
+      .then((scene) => {
+        markSharedScene(scene)
+        return scene
+      })
+      .catch((error) => {
+        GLB_TEMPLATES.delete(key)
+        throw error
+      })
+    GLB_TEMPLATES.set(key, promise)
+  }
+  return GLB_TEMPLATES.get(key)
+}
+
 export async function loadAccessoryScene(item, topId) {
-  const buffer = await fetchAccessoryBuffer(item)
-  return parseAccessoryGlb(buffer, item, topId)
+  // 同一件 GLB 只解析一次；每次佩戴克隆模板（几何/材质共享，场景释放时跳过）。
+  const template = await loadAccessoryTemplate(item)
+  const scene = template.clone(true)
+  applyOutfitZ(item, scene, topId)
+  return scene
 }
 
 function disposeSceneTree(root) {
   if (!root) return
   root.traverse((object) => {
     if (!object.isMesh) return
-    object.geometry?.dispose?.()
+    if (!(object.geometry && object.geometry.userData && object.geometry.userData.sharedAsset)) {
+      object.geometry?.dispose?.()
+    }
     const materials = Array.isArray(object.material) ? object.material : [object.material]
-    materials.forEach((mat) => mat?.dispose?.())
+    materials.forEach((mat) => {
+      if (mat && !(mat.userData && mat.userData.sharedAsset)) mat.dispose?.()
+    })
   })
 }
 
@@ -743,9 +780,13 @@ export class WearableRig {
     child.userData.loadToken = null
     child.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
-      object.geometry.dispose()
+      if (!(object.geometry && object.geometry.userData && object.geometry.userData.sharedAsset)) {
+        object.geometry?.dispose?.()
+      }
       const materials = Array.isArray(object.material) ? object.material : [object.material]
-      materials.forEach((mat) => mat.dispose())
+      materials.forEach((mat) => {
+        if (mat && !(mat.userData && mat.userData.sharedAsset)) mat.dispose?.()
+      })
     })
     this.root.remove(child)
   }

@@ -18,6 +18,7 @@
 import { computed, nextTick, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import XingyaThumb from './XingyaThumb.vue'
 import { layersToLook } from '../v3/look-adapter.js'
+import { acquirePooledScene, releasePooledScene } from '../v3/avatar-stage-pool.js'
 
 const props = defineProps({
   w: { type: Number, default: 327 },
@@ -49,9 +50,18 @@ const currentLook = () => layersToLook(props.layers || {}, props.mood, props.the
 
 function teardown() {
   generation += 1
+  const wasReady = ready.value
   if (scene) {
-    scene.dispose()
+    const current = scene
     scene = null
+    // 切页/卸载时把就绪场景放入池中复用，避免重建 WebGL 上下文与重编译 shader；
+    // 初始化失败的场景直接释放。
+    if (canRender3D && wasReady && typeof current.detach === 'function') {
+      current.detach()
+      releasePooledScene(current)
+    } else {
+      current.dispose()
+    }
   }
   ready.value = false
 }
@@ -62,6 +72,18 @@ async function setup() {
   await nextTick()
   const host = document.getElementById(hostId)
   if (!host) return
+
+  const pooled = acquirePooledScene()
+  if (pooled && typeof pooled.attach === 'function' && pooled.attach(host)) {
+    scene = pooled
+    const look = currentLook()
+    scene.setLook(look)
+    scene.update({ mood: look.mood, view: normalizedView(), angle: 'quarter' })
+    scene.setWardrobeView(normalizedView())
+    scene.setFaceExpression(props.express)
+    ready.value = true
+    return
+  }
 
   let XingyaScene = null
   // #ifdef H5
@@ -86,6 +108,7 @@ async function setup() {
       angle: 'quarter'
     }, {
       wardrobe: true,
+      preserveDrawingBuffer: false,
       onReady: () => {
         if (myGeneration !== generation) return
         ready.value = true
