@@ -1,0 +1,77 @@
+{
+  "batch": "B09",
+  "date": "2026-12-19",
+  "subject": "che / 化学001-010",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "assetCommit": "a98f8df709b8c8f6a51239bbe74e9c6f6ddd2ac5",
+  "zipCommit": "818fa66f8e600246b0a173343c5178c0fa55e777",
+  "headConvention": "finalHead identifies the zip archive commit; actual branch HEAD additionally contains the delivery metadata commit.",
+  "finalHead": "818fa66f8e600246b0a173343c5178c0fa55e777",
+  "push": false,
+  "businessCodeChanged": false,
+  "zip": {
+    "name": "ste-collectibles-B09-chemistry-first-10-v1.zip",
+    "bytes": 1503202,
+    "sha256": "0f7db3b99a317b58efd64ef4c9703877f8fe3d620bb74d4e74c0282b12e0fe88",
+    "entries": 56,
+    "integrityTest": "passed; exactly 10 GLB entries"
+  },
+  "contents": {
+    "glb": 10,
+    "list256Webp": 10,
+    "detail768Webp": 10,
+    "phoneMockups": 4,
+    "triangles": 22374,
+    "glbBytes": 2275620,
+    "glbMiB": 2.170,
+    "lowPolyExceptions": ["che-001:306", "che-004:220", "che-010:684"]
+  },
+  "progress": {
+    "history": "20/20",
+    "geography": "20/20",
+    "morality": "20/20",
+    "biology": "20/20",
+    "chemistry": "10/20",
+    "allCollectibles": "90/100",
+    "remaining": 10
+  },
+  "rarities": {
+    "common": ["che-001", "che-002", "che-003", "che-004", "che-005", "che-006", "che-007", "che-008", "che-009", "che-010"]
+  },
+  "embeddedTextures": {
+    "che-001": ["512x512 C/6", "512x512 O/8", "512x512 Fe/26"],
+    "che-005": ["512x256 pH label"],
+    "che-009": ["512x256 比色卡 title"],
+    "otherSeven": "no bitmap textures"
+  },
+  "transformValidation": {
+    "allGlbs": 10,
+    "nodesChecked": 76,
+    "verticesChecked": 67122,
+    "allFinite": true,
+    "report": "batch-09/transform-check.json"
+  },
+  "validation": {
+    "glbReimportedAndRendered": 10,
+    "mappingHashesChecked": true,
+    "webpDimensionsChecked": true,
+    "cameraBoundsChecked": true,
+    "realDeviceTested": false,
+    "appIntegrated": false
+  },
+  "safetyAndAccuracy": [
+    "No numeric pH values or acid/base determinations",
+    "No reagent names, concentrations or mixing instructions",
+    "All matches unlit; static alcohol-lamp exhibit only",
+    "No species, mineral assay, edible or medical claims"
+  ],
+  "finalArchiveAfterB10": {
+    "required": true,
+    "collectibles": 100,
+    "showcaseOrState3dImages": 4,
+    "keepNonCollectibleAssetsSeparate": true,
+    "buildNow": false,
+    "reason": "B10 not yet approved or produced"
+  },
+  "next": "STOP after B09. Wait for explicit confirmation before B10 che-011..020; only after B10 build final 100+4 archive."
+}
