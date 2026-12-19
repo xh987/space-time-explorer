@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>收藏页 · 小厚卡方案 A</title>
+<style>
+:root{
+  --scale:.5; --page-pad:12px; --section-pad:12px; --col-gap:4px;
+  --ink:#292c33; --muted:#6f726c; --faint:#a5a6a8; --brand:#5865d8;
+  --paper:#f4efe4; --paper-hi:#fffdf7; --paper-line:#d9cfbd; --paper-edge:#c8bba4;
+  --opening:#eeeae1; --opening-hi:#faf8f1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#dcdde1;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+body{display:flex;justify-content:center}
+button{font:inherit}
+.phone{position:relative;width:375px;height:812px;overflow:hidden;background:#f5f4f1;--name-size:calc(24px * var(--scale));--name-lh:calc(30px * var(--scale));--meta-size:calc(22px * var(--scale));--meta-lh:calc(28px * var(--scale))}
+.phone.w430{width:430px;height:932px;--scale:.573333;--page-pad:13.76px;--section-pad:13.76px;--col-gap:4.587px}
+.screen{height:100%;overflow:hidden;position:relative}
+.scroll{height:100%;overflow:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom));scroll-behavior:auto}
+.status{position:sticky;top:0;z-index:12;height:28px;padding:7px 18px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.2px;background:#f5f4f1}
+.navbar{position:sticky;top:28px;z-index:11;height:42px;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;padding:0 10px;background:#f5f4f1}
+.navbar .back{font-size:28px;font-weight:300;color:#555b66;line-height:1;text-align:left}
+.navbar h1{font-size:18px;margin:0;text-align:center;letter-spacing:.5px}
+.info{width:23px;height:23px;border:1.5px solid #858b96;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#737b88;justify-self:end}
+.head-card{margin:2px var(--page-pad) 10px;padding:11px 14px 10px;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(50,50,60,.035)}
+.head-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.head-title{font-size:18px;font-weight:800;letter-spacing:.3px}
+.head-count{font-size:10px;color:#737985;white-space:nowrap}.head-count b{font-size:14px;color:#4f5bc6;margin-right:2px}
+.progress{height:5px;border-radius:9px;background:#eceef4;margin:8px 0 6px;overflow:hidden}.progress i{display:block;height:100%;width:4%;border-radius:9px;background:#5a67d8}
+.head-sub{display:flex;justify-content:space-between;align-items:center;font-size:10px;line-height:14px;color:#858b96}.head-sub .reward{color:#7d705b}
+.subject-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 var(--page-pad) 10px}
+.tab{height:30px;padding:0 2px;border:1px solid #e3e3e5;background:#fff;border-radius:16px;font-size:11px;color:#737985;white-space:nowrap}
+.tab.on{background:#5865d8;border-color:#5865d8;color:white;font-weight:700;box-shadow:0 3px 7px rgba(88,101,216,.18)}
+.section{margin:0 var(--page-pad) 10px;padding:10px var(--section-pad) 12px;background:#fff;border:0;border-radius:19px;box-shadow:0 0 0 calc(1px * var(--scale)) #efede8,0 2px 8px rgba(55,50,40,.025)}
+.section-head{display:flex;align-items:center;justify-content:space-between;min-height:23px}
+.section-main{display:flex;align-items:baseline;gap:8px}.section-title{font-size:15px;font-weight:800}.section-count{font-size:11px;color:#858b96}.section-state{font-size:11px;color:#5865d8}
+.reward-hint{margin:2px 0 9px;font-size:10px;line-height:14px;color:#85857f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--col-gap);row-gap:calc(12px * var(--scale))}
+.cell{min-width:0;text-align:center;position:relative;padding:0}
+/* 小厚卡：宽度由五列计算；高度136rpx，厚度4rpx */
+.shell{position:relative;width:100%;height:calc(136px * var(--scale) + 4px * var(--scale));border-radius:calc(15px * var(--scale));filter:drop-shadow(0 calc(2px * var(--scale)) calc(2px * var(--scale)) rgba(77,61,35,.12))}
+.paper-layer{position:absolute;left:0;right:0;border-radius:inherit;pointer-events:none}
+.layer-3{top:calc(4px * var(--scale));bottom:0;background:#bfb19a;border:calc(1px * var(--scale)) solid #b8aa93}
+.layer-2{top:calc(2px * var(--scale));bottom:calc(2px * var(--scale));background:#d7cbb7;border:calc(1px * var(--scale)) solid #cbbda6}
+.layer-1{inset:0 calc(.5px * var(--scale)) calc(4px * var(--scale));background:linear-gradient(150deg,#fffdf8 0%,#f5efe3 62%,#ece3d3 100%);border:calc(1px * var(--scale)) solid var(--paper-line);box-shadow:inset 0 calc(1px * var(--scale)) 0 #fff}
+.window{position:absolute;z-index:2;left:calc(8px * var(--scale));right:calc(8px * var(--scale));top:calc(8px * var(--scale));height:calc(112px * var(--scale));border-radius:calc(10px * var(--scale));overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--opening-hi),var(--opening));border:calc(1px * var(--scale)) solid #ded5c5;box-shadow:inset 0 calc(1px * var(--scale)) calc(3px * var(--scale)) rgba(88,71,43,.10)}
+.window:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.48);pointer-events:none}
+.thumb{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.04);transform-origin:center}
+.corner{position:absolute;z-index:3;right:calc(5px * var(--scale));top:calc(5px * var(--scale));width:calc(6px * var(--scale));height:calc(6px * var(--scale));border-radius:50%;background:#a7a9ad;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+.corner.rare{background:#657bc4}.corner.epic{background:#d19b37}.corner.legendary{background:#a571c4}.corner.mythic{background:#d3745d}
+.shell.rare .layer-1{border-color:#b9c2e2}.shell.epic .layer-1{border-color:#dcc18a}.shell.legendary .layer-1{border-color:#cdb0dc}.shell.mythic .layer-1{border-color:#dfa899}
+.shell.legendary .window{box-shadow:inset 0 1px 3px rgba(88,71,43,.10),0 0 0 1px rgba(165,113,196,.16)}.shell.mythic .window{box-shadow:inset 0 1px 3px rgba(88,71,43,.10),0 0 0 1px rgba(211,116,93,.18)}
+.name{display:block;height:var(--name-lh);margin-top:calc(8px * var(--scale));font-size:var(--name-size);line-height:var(--name-lh);font-weight:650;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3d3f45}
+.meta{height:var(--meta-lh);margin-top:0;font-size:var(--meta-size);line-height:var(--meta-lh);color:#85857f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.cell.locked .shell{filter:grayscale(1) drop-shadow(0 calc(2px * var(--scale)) calc(2px * var(--scale)) rgba(77,61,35,.08))}.cell.locked .layer-1{background:linear-gradient(150deg,#f8f6f0,#eeeae1);border-color:#ded8cc}.cell.locked .window{background:linear-gradient(150deg,#f3f1eb,#e9e5dc);border-color:#e1dcd1;box-shadow:inset 0 1px 2px rgba(88,71,43,.05)}
+.star{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-52%);fill:#c1c2bd;opacity:.48}
+.cell.locked .name{color:#7d807d;font-weight:500}.cell.locked .meta{color:#858780}.cell.locked .corner{display:none}.cell.locked.rare .layer-1,.cell.locked.epic .layer-1,.cell.locked.legendary .layer-1,.cell.locked.mythic .layer-1{border-color:#ded8cc}.cell.locked.legendary .window,.cell.locked.mythic .window{box-shadow:inset 0 1px 2px rgba(88,71,43,.05)}
+.more{height:32px;margin-top:12px;border-radius:10px;background:#f5f4f0;display:grid;place-items:center;font-size:10px;color:#6872bb}
+.footnote{padding:3px 17px 18px;text-align:center;font-size:9px;line-height:1.65;color:#9b9a95}
+.design-note{display:none}
+/* 仅评审用工具条，不属于App界面 */
+.review-tools{width:375px;padding:10px 12px 18px;font:12px/1.5 "Noto Sans CJK SC",sans-serif;color:#424650}
+.w430 + .review-tools{width:430px}
+.review-tools .row{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}.review-tools button{border:1px solid #b9bcc6;background:#fff;border-radius:8px;padding:5px 9px;color:#414b78;cursor:pointer}.review-tools button.on{background:#4856c5;color:#fff;border-color:#4856c5}.review-tools code{font-size:11px;background:#e9eaee;padding:1px 4px;border-radius:4px}
+@media(max-width:500px){body{display:block}.phone{margin:0 auto}.review-tools{margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="screen"><div class="scroll" id="scroll">
+    <div class="status"><span>15:34</span><span>▮▮▮ ▰</span></div>
+    <div class="navbar"><span class="back">‹</span><h1>旅途收藏</h1><span class="info">i</span></div>
+    <section class="head-card">
+      <div class="head-row"><span class="head-title">旅途收藏</span><span class="head-count"><b id="ownedTotal">4</b>/100 件 · 残片 23</span></div>
+      <div class="progress"><i id="overallBar"></i></div>
+      <div class="head-sub"><span id="subjectProgress">历史 · 4/20</span><span class="reward">集齐奖励 ›</span></div>
+    </section>
+    <nav class="subject-tabs" id="tabs" aria-label="学科"></nav>
+    <main id="sections"></main>
+    <div class="footnote">小厚卡方案 A · 名称在卡下，稀有度仅用细边/角标<br>锁定格隐藏真实名称、编号、轮廓与稀有度；保留兑换进度</div>
+  </div></div>
+  <div class="design-note" id="dimensionBadge"></div>
+</div>
+<aside class="review-tools">
+  <strong>评审状态（工具条不在 App 内）</strong>
+  <div class="row" id="viewButtons">
+    <button data-view="history">混合进度</button><button data-view="owned">20件全获得</button><button data-view="all">100件全展开</button><button data-view="locked">20件全未获得</button><button data-view="chem">化学长名称</button>
+  </div>
+  <div class="row" id="widthButtons"><button data-w="375">375×812</button><button data-w="430">430×932</button></div>
+  <div>卡宽 <code id="cardW"></code> · 开窗 <code id="openW"></code> · 纸坯3层 / 厚 <code id="thickness"></code> · 列表图256</div>
+</aside>
+<script src="data.js"></script>
+<script>
+const params=new URLSearchParams(location.search)
+const state={w:+(params.get('w')||375),view:params.get('view')||'history',subject:params.get('subject')||'his'}
+const subjects=[['his','历史'],['geo','地理'],['mor','道法'],['bio','生物'],['che','化学']]
+const baseOwned={his:new Set(['his-001','his-004','his-005','his-014']),geo:new Set(),mor:new Set(),bio:new Set(),che:new Set()}
+let ownedBySubject={}
+function applyDemoState(){
+ ownedBySubject=Object.fromEntries(Object.entries(baseOwned).map(([sid,set])=>[sid,new Set(set)]))
+ // 全已获得/全展开只用于检查稀有度边框与全部资源，并非玩家真实存档。
+ if(state.view==='all')Object.keys(ownedBySubject).forEach(s=>ownedBySubject[s]=new Set(window.CARD_ITEMS.filter(x=>x.subject===s).map(x=>x.id)))
+ if(state.view==='owned'&&state.subject==='his')ownedBySubject.his=new Set(window.CARD_ITEMS.filter(x=>x.subject==='his').map(x=>x.id))
+ if(state.view==='chem'){state.subject='che';ownedBySubject.che=new Set(window.CARD_ITEMS.filter(x=>x.subject==='che').map(x=>x.id))}
+ if(state.view==='locked'){state.subject='his';ownedBySubject.his=new Set()}
+ if(state.view==='locked-all')Object.keys(ownedBySubject).forEach(s=>ownedBySubject[s]=new Set())
+}
+const phone=document.getElementById('phone')
+function render(){
+ applyDemoState()
+ phone.className=state.w===430?'phone w430':'phone w375'
+ document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===state.w))
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===state.view))
+ document.getElementById('tabs').innerHTML=subjects.map(([id,name])=>`<button class="tab ${id===state.subject?'on':''}" data-subject="${id}">${name}</button>`).join('')
+ const visible=state.view==='all'?subjects:subjects.filter(([id])=>id===state.subject)
+ document.getElementById('sections').innerHTML=visible.map(([sid,name])=>{
+  const items=window.CARD_ITEMS.filter(x=>x.subject===sid),owned=ownedBySubject[sid]
+  const count=owned.size
+  return `<section class="section" data-section="${sid}"><div class="section-head"><div class="section-main"><span class="section-title">${name}</span><span class="section-count">${count}/20</span></div><span class="section-state">收起</span></div><div class="reward-hint">集齐解锁称号与收藏册边框 · 锁定格下方为专属残片 x/y</div><div class="grid"></div></section>`
+ }).join('')
+ // avoid template parser ambiguity: fill each grid explicitly
+ document.querySelectorAll('[data-section]').forEach(sec=>{
+  const sid=sec.dataset.section,owned=ownedBySubject[sid]
+  const items=window.CARD_ITEMS.filter(x=>x.subject===sid)
+  sec.querySelector('.grid').innerHTML=items.map(x=>{
+   const isOwned=owned.has(x.id)
+   const cost={common:24,rare:42,epic:72,legendary:135,mythic:270}[x.rarity]
+   const progress=({common:0,rare:6,epic:18,legendary:41,mythic:83})[x.rarity]
+   return `<article class="cell ${isOwned?'owned':'locked'}" ${isOwned?`data-id="${x.id}" data-rarity="${x.rarity}"`:''}>
+    <div class="shell ${isOwned?x.rarity:'sealed'}"><i class="paper-layer layer-3"></i><i class="paper-layer layer-2"></i><i class="paper-layer layer-1"></i><div class="window">${isOwned?`<img class="thumb" src="${x.src}" alt="${x.name}" loading="eager">`:`<svg class="star" viewBox="0 0 48 48" role="img" aria-label="未发现"><path d="M24 5.5l5.4 11 12.1 1.8-8.8 8.6 2.1 12.1L24 33.3l-10.8 5.7 2.1-12.1-8.8-8.6 12.1-1.8z"/></svg>`}</div><i class="corner ${isOwned?x.rarity:'sealed'}"></i></div>
+    <div class="name" title="${isOwned?x.name:'未发现'}" aria-label="${isOwned?x.name:'未发现'}">${isOwned?x.name:'未发现'}</div><div class="meta">${isOwned?x.rarityName:`${progress}/${cost}`}</div>
+   </article>`
+  }).join('')
+ })
+ const current=subjects.find(x=>x[0]===state.subject)
+ const ownedTotal=Object.values(ownedBySubject).reduce((sum,set)=>sum+set.size,0)
+ document.getElementById('ownedTotal').textContent=ownedTotal
+ document.getElementById('overallBar').style.width=ownedTotal+'%'
+ document.getElementById('subjectProgress').textContent=`${current[1]} · ${ownedBySubject[state.subject].size}/20`
+ const scale=state.w/750,cw=(state.w-96*scale-4*8*scale)/5
+ document.getElementById('cardW').textContent=cw.toFixed(1)+'px'
+ document.getElementById('openW').textContent=(cw-16*scale).toFixed(1)+'×'+(112*scale).toFixed(1)+'px'
+ document.getElementById('thickness').textContent=(4*scale).toFixed(1)+'px'
+ document.getElementById('dimensionBadge').textContent=`${state.w}px · 3层纸坯`
+ if(params.get('clean')==='1')document.querySelector('.footnote')?.remove()
+ const scroll=params.get('scroll')||'0'
+ if(scroll.startsWith('section')){
+  const sid=scroll.includes(':')?scroll.split(':')[1]:state.subject
+  const sec=document.querySelector(`[data-section="${sid}"]`)
+  if(sec)document.getElementById('scroll').scrollTop=sec.getBoundingClientRect().top+document.getElementById('scroll').scrollTop-70
+ }else document.getElementById('scroll').scrollTop=+scroll
+}
+document.addEventListener('click',e=>{
+ const view=e.target.closest('[data-view]');if(view){state.view=view.dataset.view;if(view.dataset.view==='chem')state.subject='che';if(view.dataset.view==='locked')state.subject='his';params.set('view',state.view);render();return}
+ const w=e.target.closest('[data-w]');if(w){state.w=+w.dataset.w;params.set('w',state.w);render();return}
+ const tab=e.target.closest('[data-subject]');if(tab){state.subject=tab.dataset.subject;state.view='history';params.set('subject',state.subject);params.set('view','history');render()}
+})
+render()
+window.__ready=true
+window.__layout=()=>({w:state.w,cells:[...document.querySelectorAll('.cell')].length,locked:[...document.querySelectorAll('.cell.locked')].length,clippedNames:[...document.querySelectorAll('.name')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.title),overflowCells:[...document.querySelectorAll('.cell')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.dataset.id),card:document.querySelector('.shell')?.getBoundingClientRect().toJSON()})
+</script>
+</body></html>
