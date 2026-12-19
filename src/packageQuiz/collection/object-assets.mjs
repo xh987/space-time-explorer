@@ -219,6 +219,76 @@ export const OBJECT_3D_MAP = Object.freeze({
     source: { batch: 'B02', triangles: 4632, glbBytes: 449760, sha256: { glb: '25d44dcd632055b09515c10d8f0fe65686966325f69ea90b623a3862bfc65c43', list: '910c3eb1141fdf439f14fb42974ded4dc10fcb7eedba8715fdfea716cd460e5d', detail: '9ab389903835c28867745014176149905cdfe99e5cc02cb801f26930eb4ca016' } },
     legacyAsset: '/static/collect/his-020.webp'
   }),
+  'geo-001': mappedEntry('geo-001', {
+    name: '椰枣',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, -0.01629, 0], distance: 5.4876, position: [1.6646, 1.03079, 5.12313], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 6124, glbBytes: 594244, sha256: { glb: '1a3737a6c6bdc686122d724342ddf8c5c53b6d833d165b30699422eda858c8dd', list: 'a5ab6cf6eaed4fe8ee193111e7d46b5b4caf4c314160701dc1636a67b427095c', detail: '61b30827520c532ca8b96e8b6bcb8e4dab0122f5f2b3cdc3ba734de6474f5837' } },
+    legacyAsset: '/static/collect/geo-001.webp'
+  }),
+  'geo-002': mappedEntry('geo-002', {
+    name: '咖啡豆',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0.00055, -0.04432, 0], distance: 5.50349, position: [1.66998, 1.00579, 5.13797], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 5612, glbBytes: 542992, sha256: { glb: '22b9f4174f914f31fbee7e3498467f8e2134600ee9afa3a901ac0729dc8da7bc', list: '6da68c78a0c058a65eb2819b446bc5dc9ec6749ac39d0607693451ba1fad3367', detail: 'e7b71196fcfb3f1a7130e45b252718e598f6afed0bff7b2787a3746ab61e60f0' } },
+    legacyAsset: '/static/collect/geo-002.webp'
+  }),
+  'geo-003': mappedEntry('geo-003', {
+    name: '橡胶块',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [-0.02813, 0, 0], distance: 6.43475, position: [1.92378, 1.22781, 6.00737], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 3116, glbBytes: 303256, sha256: { glb: 'bf7ea99887711c4dfef5e11656140d491530002a1902635f952e4d9e51dfb2fd', list: 'c5870782a73ee97cd0c17f61bea6f0cdb70734cad7e053a808b235cae03f3842', detail: '31e383cf651e3313ea5d09c271107446ac2c645927316b79720c68303bac367a' } },
+    legacyAsset: '/static/collect/geo-003.webp'
+  }),
+  'geo-004': mappedEntry('geo-004', {
+    name: '羊毛线',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 6.93096, position: [2.10243, 1.32249, 6.47062], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 6860, glbBytes: 662700, sha256: { glb: 'be1e7111178057fcb8b184c1b120c88fa4f39def1db68a6399106be5e1c29018', list: 'e684b66a05c4091a4898b040af282122cfcf24c6de0fc7ca6c517ad85f45311e', detail: '2ca3c03a57f4660a6d4d946260c19aa4f44d79a86e92ed3b25d1be1aee69b678' } },
+    legacyAsset: '/static/collect/geo-004.webp'
+  }),
+  'geo-005': mappedEntry('geo-005', {
+    name: '茶叶罐',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 6.65235, position: [2.01792, 1.26933, 6.21052], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 2964, glbBytes: 290520, sha256: { glb: '36f80621eab6a04cb0403c36457ed65c03af59a1d450e487a370d45e6259e3b5', list: '920574cf4bf971874bc3828915b9e24ccfaf1a2e0422a5a7132896602b60262f', detail: 'caf3e10eb96b0360eee31c284cbe81b7e1192451f9fd4a8a061872a67e1743df' } },
+    legacyAsset: '/static/collect/geo-005.webp'
+  }),
+  'geo-006': mappedEntry('geo-006', {
+    name: '香料包',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 6.54685, position: [1.98592, 1.2492, 6.11202], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 8588, glbBytes: 829396, sha256: { glb: '6a4ee056c35927987385d5ebe0e58871ffd2c3ec8a5bfe6de272ff246451d878', list: '344e82d3b16a5c40d9b51ebd6cf92322c6e2008ce2e58386747b6620c41b091a', detail: '55b2f834707469010eb2949895f44a07aeba6e12113d37fb625abb6e490013fd' } },
+    legacyAsset: '/static/collect/geo-006.webp'
+  }),
+  'geo-007': mappedEntry('geo-007', {
+    name: '荷兰木鞋',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0.00146, 0, -0.02077], distance: 7.56327, position: [2.2957, 1.44314, 7.04017], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 6752, glbBytes: 651456, sha256: { glb: 'db00a1ec87dd12347a28c6ea20c710f96b5cae4409c800d2489f0ac363406c52', list: '973ab8e1994f4e7f9c70bcae3c48017bd0627a302d0dbf3b4e900df64df221fc', detail: 'c232e04572c795f4e803250f0c1f9dcacb972dcb15ac27f98e76e87377088154' } },
+    legacyAsset: '/static/collect/geo-007.webp'
+  }),
+  'geo-008': mappedEntry('geo-008', {
+    name: '考拉玩偶',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [-0.02818, 0, 0], distance: 6.10884, position: [1.82487, 1.16562, 5.70311], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 8668, glbBytes: 838084, sha256: { glb: '3b86c3aa543097117470ee7a48ef8285854612cca08bd1f544c9c66c7d69c988', list: '0402e08089aa0a2b4b6b57a2f7837f37fe02cf73e02fb85fe9b8dc5f7f00b97a', detail: '473a42e8d2e8f7ea66bb3461b531fe94452fdd9558b294c1d670896545bd64fe' } },
+    legacyAsset: '/static/collect/geo-008.webp'
+  }),
+  'geo-009': mappedEntry('geo-009', {
+    name: '企鹅摆件',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.9642, position: [1.80918, 1.13802, 5.56807], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 6582, glbBytes: 636772, sha256: { glb: '6ae6762868dc0d5f37e71ee1cd926d7707998338d46823bbeb5ed99cbaf59488', list: '9eadc3f7b3716a29f20e34376e9fc66c6d76be9b3a0bf8999c4cae79c4e46797', detail: '38ae3fa593ede23139499e45075a8281d43042c3e90ecb9b100b1630a7693288' } },
+    legacyAsset: '/static/collect/geo-009.webp'
+  }),
+  'geo-010': mappedEntry('geo-010', {
+    name: '骆驼玩偶',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, -0.00669, 0], distance: 6.18769, position: [1.87697, 1.17397, 5.77672], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B03', triangles: 8324, glbBytes: 805780, sha256: { glb: '839937bddf3fd9cf14619db8f554f6e9ef3e84e1af5b46637f5500aad84bd7cd', list: 'aa7a0f2ba41c09ba88d867ad353a2c3d23696c45a84c2e16d3c660218c4d9117', detail: '2fa8158e44799a4613198479c1244d8211912e17ae63c6907c165d7fa1cbb01e' } },
+    legacyAsset: '/static/collect/geo-010.webp'
+  }),
   challenge_star_300: Object.freeze({
     model: 'achievement',
     glb: 'models/achievement.glb',

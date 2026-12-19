@@ -48,9 +48,23 @@ const B02 = [
   ['his-019', '敦煌经卷', 'legendary', 2096, 275912, [0, 0, 0], 5.27896, [1.60132, 1.00727, 4.92835]],
   ['his-020', '东方红一号模型', 'mythic', 4632, 449760, [0, 0, 0], 6.02295, [1.827, 1.14923, 5.62292]]
 ]
+// 设计 B03 交付的地理 10 件（geo-001..010）：id, 名称, 稀有度, 面数, GLB 字节, target, distance, position
+const B03 = [
+  ['geo-001', '椰枣', 'common', 6124, 594244, [0, -0.01629, 0], 5.4876, [1.6646, 1.03079, 5.12313]],
+  ['geo-002', '咖啡豆', 'common', 5612, 542992, [0.00055, -0.04432, 0], 5.50349, [1.66998, 1.00579, 5.13797]],
+  ['geo-003', '橡胶块', 'common', 3116, 303256, [-0.02813, 0, 0], 6.43475, [1.92378, 1.22781, 6.00737]],
+  ['geo-004', '羊毛线', 'common', 6860, 662700, [0, 0, 0], 6.93096, [2.10243, 1.32249, 6.47062]],
+  ['geo-005', '茶叶罐', 'common', 2964, 290520, [0, 0, 0], 6.65235, [2.01792, 1.26933, 6.21052]],
+  ['geo-006', '香料包', 'common', 8588, 829396, [0, 0, 0], 6.54685, [1.98592, 1.2492, 6.11202]],
+  ['geo-007', '荷兰木鞋', 'common', 6752, 651456, [0.00146, 0, -0.02077], 7.56327, [2.2957, 1.44314, 7.04017]],
+  ['geo-008', '考拉玩偶', 'common', 8668, 838084, [-0.02818, 0, 0], 6.10884, [1.82487, 1.16562, 5.70311]],
+  ['geo-009', '企鹅摆件', 'common', 6582, 636772, [0, 0, 0], 5.9642, [1.80918, 1.13802, 5.56807]],
+  ['geo-010', '骆驼玩偶', 'common', 8324, 805780, [0, -0.00669, 0], 6.18769, [1.87697, 1.17397, 5.77672]]
+]
 const ALL_MAPPED_BATCHES = [
   { name: 'B01', rows: B01, triangles: 50296, bytes: 5094832, zipSha: '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51' },
-  { name: 'B02', rows: B02, triangles: 34448, bytes: 3527508, zipSha: '2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10' }
+  { name: 'B02', rows: B02, triangles: 34448, bytes: 3527508, zipSha: '2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10' },
+  { name: 'B03', rows: B03, triangles: 63590, bytes: 6155200, zipSha: 'fcbb1f2a0c4a81f03c4e8fb4efbd8e2108d67fdcb3c38cb7ea73e632120b1d19' }
 ]
 
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
@@ -111,7 +125,7 @@ const recursiveFreezeCheck = (entry, label) => {
   }
 }
 
-test('B01+B02 映射形状：历史 20 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
+test('B01+B02+B03 映射形状：历史 20 + 地理 10 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
   assert.equal(COLLECTION_OBJECT_MAP, OBJECT_3D_MAP)
   const map = JSON.parse(fs.readFileSync(MAP_JSON, 'utf8'))
   assert.equal(map.pageForm, 'B')
@@ -126,11 +140,11 @@ test('B01+B02 映射形状：历史 20 件按设计接入，与 JSON 单一映�
   assert.equal(map.detail.width, 512, '成就/星印保留旧 512 详情图')
   assert.equal(map.detail.singleWebglContext, true)
   assert.equal(map.detail.closeReleasesRuntimeResources, true)
-  assert.equal(map.batches.length, 2)
-  assert.equal(map.unmappedCollectibles.count, 80, '历史 20 件映射后剩余未映射 80 件')
+  assert.equal(map.batches.length, 3)
+  assert.equal(map.unmappedCollectibles.count, 70, '历史 20 + 地理 10 映射后剩余未映射 70 件')
   assert.equal(
     Object.keys(OBJECT_3D_MAP).sort().join(','),
-    [...B01, ...B02].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
+    [...B01, ...B02, ...B03].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
   )
   let totalTriangles = 0
   let totalBytes = 0
@@ -200,15 +214,23 @@ test('B01+B02 映射形状：历史 20 件按设计接入，与 JSON 单一映�
     totalTriangles += batchTriangles
     totalBytes += batchBytes
   })
-  assert.equal(totalTriangles, 50296 + 34448)
-  assert.equal(totalBytes, 5094832 + 3527508)
-  // 历史科 20 件全部映射：his-001..his-020 无遗漏
+  assert.equal(totalTriangles, 50296 + 34448 + 63590)
+  assert.equal(totalBytes, 5094832 + 3527508 + 6155200)
+  // 历史科 20 件 + 地理 10 件全部映射且名称与 100 件池一致
   for (let n = 1; n <= 20; n += 1) {
     const id = `his-${String(n).padStart(3, '0')}`
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
+  for (const [id, name] of B03) {
+    assert.equal(OBJECT_3D_MAP[id].name, name, `${id} 映射名称`)
+    const catalog = COLLECTIBLES.find((entry) => entry.id === id)
+    assert.ok(catalog, `${id} 属于 100 件池`)
+    assert.equal(catalog.name, name, `${id} 池内名称`)
+    assert.equal(catalog.asset, `/static/collect/${id}.webp`, `${id} 旧图回退路径`)
+  }
   assert.equal(map.batches[1].progress, 'history 20/20; allCollectibles 20/100; remaining 80')
+  assert.equal(map.batches[2].progress, 'history 20/20; geography 10/20; allCollectibles 30/100; remaining 70')
   // B02 五四传单 604 面薄片例外（设计包映射面数）
   assert.equal(OBJECT_3D_MAP['his-016'].source.triangles, 604)
   assert.equal(OBJECT_3D_MAP['his-016'].source.glbBytes, 110292)
@@ -343,11 +365,28 @@ test('映射解析：B01 256/768 与统一机位；成就/星印/旧 2D 回退�
   const detail020 = resolveCollectionObject({ item: COLLECTIBLES.find((x) => x.id === 'his-020'), owned: true, context: 'detail', root })
   assert.equal(detail020.camera.distance, 6.02295)
   assert.equal(detail020.objectKind, 'collectible')
-  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史科已全部映射，取地理件验证）
-  const geo001 = { id: 'geo-001', asset: '/static/collect/geo-001.webp', name: '待建模件' }
-  const legacy = resolveCollectionObject({ item: geo001, owned: true, context: 'list', root })
+  // B03 地理 10 件：256 列表 / 768 详情 / 同 profile 相机
+  for (const id of ['geo-001', 'geo-007', 'geo-008', 'geo-009', 'geo-010']) {
+    const item = COLLECTIBLES.find((x) => x.id === id)
+    const list = resolveCollectionObject({ item, owned: true, context: 'list', root })
+    assert.equal(list.kind, 'mapped', id)
+    assert.equal(list.src, `${root}/images/list-256/${id}.webp`, id)
+    assert.equal(list.imageWidth, 256, id)
+    assert.equal(list.liveEligible, false, id)
+    const detail = resolveCollectionObject({ item, owned: true, context: 'detail', root })
+    assert.equal(detail.src, `${root}/images/detail-768/${id}.webp`, id)
+    assert.equal(detail.imageWidth, 768, id)
+    assert.equal(detail.glbUrl, `${root}/models/${id}.glb`, id)
+    assert.equal(detail.camera.fov, 35, id)
+    assert.equal(detail.camera.yawDegrees, -18, id)
+    assert.equal(detail.camera.pitchDegrees, 11, id)
+    assert.equal(detail.liveEligible, true, id)
+  }
+  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理前排已映射，取 geo-011 验证）
+  const geo011 = { id: 'geo-011', asset: '/static/collect/geo-011.webp', name: '待建模件' }
+  const legacy = resolveCollectionObject({ item: geo011, owned: true, context: 'list', root })
   assert.equal(legacy.kind, 'legacy-2d')
-  assert.equal(legacy.src, '/static/collect/geo-001.webp')
+  assert.equal(legacy.src, '/static/collect/geo-011.webp')
   assert.equal(legacy.camera, null)
   // 容器自适应：图片组件 width/height 100% + aspectFit；页面不写死 286/256 像素
   const image = fs.readFileSync(IMAGE, 'utf8')
@@ -465,6 +504,98 @@ test('统一机位：fov 35 / yaw -18 / pitch 11，target+distance 与设计一�
   assert.ok(viewer.includes('THREE.ACESFilmicToneMapping'))
   assert.ok(viewer.includes('DESIGN_LIGHTING.exposure'))
   assert.equal(/fov:\s*32|distance:\s*6\.7|LinearToneMapping/.test(viewer), false, '旧 v1.1 相机/色调参数已移除')
+})
+
+test('B03 玩偶/木鞋几何：节点变换有限、+Y/+Z 朝向、落地与投影安全区（不悬空/不穿地/不裁切）', () => {
+  // 设计交付最终修复版的包围盒（首轮 NaN transform 已废弃）
+  const boundsExpect = {
+    'geo-007': { min: [-1.18539, -0.55259, -1.49475], max: [1.1883, 0.55259, 1.45322] },
+    'geo-008': { min: [-1.02061, -1.2, -0.60372], max: [0.96425, 1.2, 0.60372] },
+    'geo-009': { min: [-0.68217, -1.2, -0.61799], max: [0.68217, 1.2, 0.61799] },
+    'geo-010': { min: [-1.02168, -1.2, -0.65661], max: [1.02168, 1.18661, 0.65661] }
+  }
+  const isFiniteArray = (value) => Array.isArray(value) && value.every((item) => Number.isFinite(item))
+  const projectMax = (bounds, camera) => {
+    const pose = computeCameraPose(camera, 1)
+    const [px, py, pz] = pose.position
+    const [tx, ty, tz] = pose.target
+    const fx0 = tx - px, fy0 = ty - py, fz0 = tz - pz
+    const fl = Math.hypot(fx0, fy0, fz0)
+    const f = [fx0 / fl, fy0 / fl, fz0 / fl]
+    const up = [0, 1, 0]
+    const r0 = [f[1] * up[2] - f[2] * up[1], f[2] * up[0] - f[0] * up[2], f[0] * up[1] - f[1] * up[0]]
+    const rl = Math.hypot(...r0)
+    const r = r0.map((v) => v / rl)
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    const tanHalf = Math.tan((pose.fov * Math.PI / 180) / 2)
+    let maxAbsX = 0, maxAbsY = 0
+    for (const x of [bounds.min[0], bounds.max[0]]) {
+      for (const y of [bounds.min[1], bounds.max[1]]) {
+        for (const z of [bounds.min[2], bounds.max[2]]) {
+          const rel = [x - px, y - py, z - pz]
+          const cx = rel[0] * r[0] + rel[1] * r[1] + rel[2] * r[2]
+          const cy = rel[0] * u[0] + rel[1] * u[1] + rel[2] * u[2]
+          const cz = rel[0] * f[0] + rel[1] * f[1] + rel[2] * f[2]
+          assert.ok(cz > 0.1, '包围盒应在相机前方')
+          maxAbsX = Math.max(maxAbsX, Math.abs(cx / (cz * tanHalf * pose.aspect)))
+          maxAbsY = Math.max(maxAbsY, Math.abs(cy / (cz * tanHalf)))
+        }
+      }
+    }
+    return { maxAbsX, maxAbsY }
+  }
+  for (const [id, expected] of Object.entries(boundsExpect)) {
+    const entry = OBJECT_3D_MAP[id]
+    const glb = glbStats(path.join(STATIC_ROOT, entry.glb))
+    const json = glb.json
+    // 节点/矩阵/顶点包围盒全部有限，根节点无残留旋转/缩放/矩阵，朝向 +Y/+Z
+    assert.ok(Array.isArray(json.nodes) && json.nodes.length > 1, `${id} nodes`)
+    for (const node of json.nodes) {
+      for (const key of ['matrix', 'translation', 'rotation', 'scale']) {
+        if (node[key] != null) assert.ok(isFiniteArray(node[key]), `${id} node ${key} 非有限`)
+      }
+    }
+    const rootNode = json.nodes.find((node) => node.name === id)
+    assert.ok(rootNode, `${id} 根节点`)
+    assert.equal(rootNode.extras.up, '+Y', `${id} up`)
+    assert.equal(rootNode.extras.front, '+Z', `${id} front`)
+    assert.equal(rootNode.rotation, undefined, `${id} 根节点不应有残留旋转`)
+    assert.equal(rootNode.scale, undefined, `${id} 根节点不应有残留缩放`)
+    assert.equal(rootNode.matrix, undefined, `${id} 根节点不应有残留矩阵`)
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const mesh of json.meshes) {
+      for (const primitive of mesh.primitives) {
+        const acc = json.accessors[primitive.attributes.POSITION]
+        assert.ok(isFiniteArray(acc.min) && isFiniteArray(acc.max), `${id} POSITION min/max 非有限`)
+        for (let i = 0; i < 3; i += 1) {
+          min[i] = Math.min(min[i], acc.min[i])
+          max[i] = Math.max(max[i], acc.max[i])
+        }
+      }
+    }
+    for (let i = 0; i < 3; i += 1) {
+      assert.ok(Math.abs(min[i] - expected.min[i]) < 1e-4, `${id} bounds min[${i}]=${min[i]}`)
+      assert.ok(Math.abs(max[i] - expected.max[i]) < 1e-4, `${id} bounds max[${i}]=${max[i]}`)
+    }
+    // 玩偶/摆件/木鞋：最低点与最高点合理，直立动物底面落在 y=-1.2，不悬空不穿地
+    if (['geo-008', 'geo-009', 'geo-010'].includes(id)) {
+      assert.ok(Math.abs(min[1] + 1.2) < 1e-4, `${id} 底面应在 y=-1.2（接地）`)
+      assert.ok(max[1] > 1.15 && max[1] <= 1.2001, `${id} 顶高异常 ${max[1]}`)
+      const size = [max[0] - min[0], max[1] - min[1], max[2] - min[2]]
+      assert.ok(size[1] >= size[0] * 0.95 && size[1] > size[2], `${id} 比例应直立（高 >= 宽且高 > 厚）: ${size}`)
+    }
+    if (id === 'geo-007') {
+      // 木鞋保持水平：宽度/深度明显大于高度，鞋底朝下
+      const size = [max[0] - min[0], max[1] - min[1], max[2] - min[2]]
+      assert.ok(size[1] < size[0] && size[1] < size[2], `木鞋应水平放置: ${size}`)
+      assert.ok(Math.abs(min[1] + max[1]) < 1e-4, '木鞋上下应对称水平')
+    }
+    // 投影安全区：统一机位下四角投影不超过 0.78 NDC，不裁顶/裁边
+    const proj = projectMax({ min, max }, entry.camera)
+    assert.ok(proj.maxAbsX <= 0.785 && proj.maxAbsY <= 0.785, `${id} 投影越界 x=${proj.maxAbsX} y=${proj.maxAbsY}`)
+    assert.ok(Math.max(proj.maxAbsX, proj.maxAbsY) >= 0.7, `${id} 模型过小未填满安全区 x=${proj.maxAbsX} y=${proj.maxAbsY}`)
+  }
 })
 
 test('页面形式 B：详情静态图放大、单 canvas 释放、列表层零实时 3D、厚卡参数不变', () => {
