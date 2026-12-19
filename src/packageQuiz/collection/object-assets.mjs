@@ -360,6 +360,76 @@ export const OBJECT_3D_MAP = Object.freeze({
     legacyAsset: "/static/collect/geo-020.webp"
   }),
 
+  'mor-001': mappedEntry('mor-001', {
+    name: "宪法书签",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.06263,"position":[1.5357,0.966,4.72639],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 2232, glbBytes: 220396, sha256: { glb: 'eb3ce7530e2990e05665cad9264b3f6de7ec1c9420d45a7e55819ff4ef3da91b', list: 'db4379209294ffecc75b92de6a3ad2b329f1c78b2949ae83b3a139cd35391a3a', detail: '8644745943f2bb624c03bf80cef332569511e83460c8edb75927895fe22d13e5' } },
+    legacyAsset: '/static/collect/mor-001.webp'
+  }),
+  'mor-002': mappedEntry('mor-002', {
+    name: "天平模型",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.52085,"position":[1.67469,1.05343,5.15417],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 4916, glbBytes: 476852, sha256: { glb: 'c9ce9e50fe369e33c7b7176f102705a42094292ae25fffb867e21920bdee0af4', list: '9f06a63686528b769311b9425a811f8585b88cc213c46b9324d6f46b98fc890f', detail: '19091c8ad83fcf64da035141f61dfe6b951f0552608c486230bf975aa083b5b4' } },
+    legacyAsset: '/static/collect/mor-002.webp'
+  }),
+  'mor-003': mappedEntry('mor-003', {
+    name: "志愿徽章",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.69932,"position":[1.72883,1.08748,5.32079],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 3164, glbBytes: 309992, sha256: { glb: 'b808cb902d212c30fac48b02f80a897b56d612bf5095b0fb695c23d5fba764fe', list: '433c2e143dcd04bc6b6a7e311591a91ca24df42a18bcaad86227f526a2b138df', detail: '059a1e197d7a3ec1663419342515cb3c356881cfbeba3136e2909893fdcf3ccd' } },
+    legacyAsset: '/static/collect/mor-003.webp'
+  }),
+  'mor-004': mappedEntry('mor-004', {
+    name: "家风木牌",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.36606,"position":[1.62774,1.02389,5.00966],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 1218, glbBytes: 135444, sha256: { glb: '27339062ea3782c9184c512e08508d7fe801244459bfd248a3c48286d499d180', list: '7476965ada7397a1b81c5447e446710f368f6af2acc440872258a49014239e36', detail: 'd79321c623d9b618d2690a22ca49c8a97595374f5628d42dc6a47b20199d341e' } },
+    legacyAsset: '/static/collect/mor-004.webp'
+  }),
+  'mor-005': mappedEntry('mor-005', {
+    name: "诚信印章",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.65108,"position":[1.71419,1.07828,5.27575],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 1826, glbBytes: 201020, sha256: { glb: 'c844de5590c4a31ee1b803f626348dd747940c9bd43d42338ce3f78ef85ccd32', list: '6e798abf284874d4995d630b4cc17a74bd2673456fa2e34c13217ab8378d87a8', detail: 'ee78607af2c7314ae5eecdf77c04e37b4302b6c282b55c84d7dca959669ce06b' } },
+    legacyAsset: '/static/collect/mor-005.webp'
+  }),
+  'mor-006': mappedEntry('mor-006', {
+    name: "法槌模型",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.84129,"position":[1.77189,1.11457,5.45333],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 1588, glbBytes: 158296, sha256: { glb: '63e39a59126eabbf2c7c8f2b56486d14b88d1a2dac42db3115c8d2538b7c694f', list: '2d3438b2671ef116f4f5d8ab86eb7f1ff1777b411e2a8fd57537ff36c1e15363', detail: '6dd895a2028b2821e4ceadf1bcd3c4ed0fff847f53fb2e458a6e9c07d58805a3' } },
+    legacyAsset: '/static/collect/mor-006.webp'
+  }),
+  'mor-007': mappedEntry('mor-007', {
+    name: "国旗徽章",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.18788,"position":[1.57369,0.98989,4.84332],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 1092, glbBytes: 119320, sha256: { glb: '7df96d2be956e2de8f796d6687e203f4627d6d51a2edfcad6d3679fedcd9f1cb', list: '55c0def2749a224441d935e9e65ad75fb8bc1ec475711f1848a6f978672fc774', detail: 'f33a836c4d1a5f77c241801e36c7a3a4db065450b6bbd79dd9b99a6cf38a7451' } },
+    legacyAsset: '/static/collect/mor-007.webp'
+  }),
+  'mor-008': mappedEntry('mor-008', {
+    name: "社区地图",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.27692,"position":[1.6007,1.00688,4.92644],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 1198, glbBytes: 143364, sha256: { glb: 'b96fd9610173fd7cb82a000576a99bf11714383ea7dd56905e749da846d92d82', list: '0a68ae34492fb6bdb92bd32eef79c7f129e18e02eafc2cd8c13f2c8ddd261ccd', detail: '8b805295da9641303d6703012d36350d766209b28131cba905e54031f66fa2e4' } },
+    legacyAsset: '/static/collect/mor-008.webp'
+  }),
+  'mor-009': mappedEntry('mor-009', {
+    name: "环保徽章",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.60576,"position":[1.70045,1.06963,5.23344],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 2904, glbBytes: 283888, sha256: { glb: 'b4b6eac39ccc621cf3e723aa22bede1bc6bba68fbaf1c9c0de39a2df58f9c71b', list: '2072ddef1e89be6dc937f5261ce456b359d7db804b5938388ce061ba176c9f84', detail: 'b5689339971aaba3859c7687ff76edea1755215d89dfe49180ac79f12eba094b' } },
+    legacyAsset: '/static/collect/mor-009.webp'
+  }),
+  'mor-010': mappedEntry('mor-010', {
+    name: "感恩信",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.28672,"position":[1.60367,1.00875,4.93559],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B05', triangles: 3240, glbBytes: 315212, sha256: { glb: 'b746179ba16a7c205d5e38b2113562161729854b40bcb0204be23591edecae7e', list: '99f2062f71bb07d2921750cdff7c22655a56dbac6fba6497863b01279895aad5', detail: 'cf7c5c952601fa94c1d4960281293133a3189fc89cd3d4d8ea8a33ba27609b92' } },
+    legacyAsset: '/static/collect/mor-010.webp'
+  }),
   challenge_star_300: Object.freeze({
     model: 'achievement',
     glb: 'models/achievement.glb',

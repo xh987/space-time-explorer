@@ -28,7 +28,7 @@ const BASE = `http://127.0.0.1:${PORT}`
 const LAUNCH_ARGS = ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader']
 const VIEWPORTS = [{ name: '430x932', width: 430, height: 932 }, { name: '375x812', width: 375, height: 812 }]
 const SUBJECT_POOL = 20
-const SUBJECT_PREFIX = { 历史: 'his', 地理: 'geo', 道法: 'mor', 生物: 'bio', 化学: 'che' }
+const SUBJECT_PREFIX = { 历史: 'his', 地理: 'geo', 道法: 'mor', 道德与法治: 'mor', 生物: 'bio', 化学: 'che' }
 const BATCH_IDS = MAP.batches[BATCH_INDEX].ids
 const ALL_OWNED = MAP.batches.slice(0, BATCH_INDEX + 1).flatMap((b) => b.ids)
 // 学科池内已映射的件（按批次顺序累计），如地理 B04 后为 geo-001..geo-020

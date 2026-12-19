@@ -1,0 +1,1573 @@
+{
+  "generatedAt": "2026-12-19T10:36:30.376Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "items": [
+        {
+          "id": "mor-001",
+          "name": "宪法书签",
+          "expectedBytes": 220396,
+          "triangles": 2232,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.06263,
+            "position": [
+              1.5357,
+              0.966,
+              4.72639
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-001.webp",
+            "nw": 768
+          },
+          "openMs": 117,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-001.glb",
+              "status": 200,
+              "bytes": 220396
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 220396,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-002",
+          "name": "天平模型",
+          "expectedBytes": 476852,
+          "triangles": 4916,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.52085,
+            "position": [
+              1.67469,
+              1.05343,
+              5.15417
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-002.webp",
+            "nw": 768
+          },
+          "openMs": 100,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-002.glb",
+              "status": 200,
+              "bytes": 476852
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 476852,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-003",
+          "name": "志愿徽章",
+          "expectedBytes": 309992,
+          "triangles": 3164,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.69932,
+            "position": [
+              1.72883,
+              1.08748,
+              5.32079
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-003.webp",
+            "nw": 768
+          },
+          "openMs": 83,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-003.glb",
+              "status": 200,
+              "bytes": 309992
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 309992,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-004",
+          "name": "家风木牌",
+          "expectedBytes": 135444,
+          "triangles": 1218,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.36606,
+            "position": [
+              1.62774,
+              1.02389,
+              5.00966
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-004.webp",
+            "nw": 768
+          },
+          "openMs": 106,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-004.glb",
+              "status": 200,
+              "bytes": 135444
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 135444,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-005",
+          "name": "诚信印章",
+          "expectedBytes": 201020,
+          "triangles": 1826,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.65108,
+            "position": [
+              1.71419,
+              1.07828,
+              5.27575
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-005.webp",
+            "nw": 768
+          },
+          "openMs": 121,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-005.glb",
+              "status": 200,
+              "bytes": 201020
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 201020,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-006",
+          "name": "法槌模型",
+          "expectedBytes": 158296,
+          "triangles": 1588,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.84129,
+            "position": [
+              1.77189,
+              1.11457,
+              5.45333
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-006.webp",
+            "nw": 768
+          },
+          "openMs": 101,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-006.glb",
+              "status": 200,
+              "bytes": 158296
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 158296,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-007",
+          "name": "国旗徽章",
+          "expectedBytes": 119320,
+          "triangles": 1092,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.18788,
+            "position": [
+              1.57369,
+              0.98989,
+              4.84332
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-007.webp",
+            "nw": 768
+          },
+          "openMs": 122,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-007.glb",
+              "status": 200,
+              "bytes": 119320
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 119320,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-008",
+          "name": "社区地图",
+          "expectedBytes": 143364,
+          "triangles": 1198,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.27692,
+            "position": [
+              1.6007,
+              1.00688,
+              4.92644
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-008.webp",
+            "nw": 768
+          },
+          "openMs": 150,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-008.glb",
+              "status": 200,
+              "bytes": 143364
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 143364,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-009",
+          "name": "环保徽章",
+          "expectedBytes": 283888,
+          "triangles": 2904,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.60576,
+            "position": [
+              1.70045,
+              1.06963,
+              5.23344
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-009.webp",
+            "nw": 768
+          },
+          "openMs": 93,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-009.glb",
+              "status": 200,
+              "bytes": 283888
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 283888,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-010",
+          "name": "感恩信",
+          "expectedBytes": 315212,
+          "triangles": 3240,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.28672,
+            "position": [
+              1.60367,
+              1.00875,
+              4.93559
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-010.webp",
+            "nw": 768
+          },
+          "openMs": 97,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-010.glb",
+              "status": 200,
+              "bytes": 315212
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 315212,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    },
+    {
+      "viewport": "375x812",
+      "items": [
+        {
+          "id": "mor-001",
+          "name": "宪法书签",
+          "expectedBytes": 220396,
+          "triangles": 2232,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.06263,
+            "position": [
+              1.5357,
+              0.966,
+              4.72639
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-001.webp",
+            "nw": 768
+          },
+          "openMs": 119,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-001.glb",
+              "status": 200,
+              "bytes": 220396
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 220396,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-002",
+          "name": "天平模型",
+          "expectedBytes": 476852,
+          "triangles": 4916,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.52085,
+            "position": [
+              1.67469,
+              1.05343,
+              5.15417
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-002.webp",
+            "nw": 768
+          },
+          "openMs": 106,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-002.glb",
+              "status": 200,
+              "bytes": 476852
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 476852,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-003",
+          "name": "志愿徽章",
+          "expectedBytes": 309992,
+          "triangles": 3164,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.69932,
+            "position": [
+              1.72883,
+              1.08748,
+              5.32079
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-003.webp",
+            "nw": 768
+          },
+          "openMs": 99,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-003.glb",
+              "status": 200,
+              "bytes": 309992
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 309992,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-004",
+          "name": "家风木牌",
+          "expectedBytes": 135444,
+          "triangles": 1218,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.36606,
+            "position": [
+              1.62774,
+              1.02389,
+              5.00966
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-004.webp",
+            "nw": 768
+          },
+          "openMs": 134,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-004.glb",
+              "status": 200,
+              "bytes": 135444
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 135444,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-005",
+          "name": "诚信印章",
+          "expectedBytes": 201020,
+          "triangles": 1826,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.65108,
+            "position": [
+              1.71419,
+              1.07828,
+              5.27575
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-005.webp",
+            "nw": 768
+          },
+          "openMs": 173,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-005.glb",
+              "status": 200,
+              "bytes": 201020
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 201020,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-006",
+          "name": "法槌模型",
+          "expectedBytes": 158296,
+          "triangles": 1588,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.84129,
+            "position": [
+              1.77189,
+              1.11457,
+              5.45333
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-006.webp",
+            "nw": 768
+          },
+          "openMs": 88,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-006.glb",
+              "status": 200,
+              "bytes": 158296
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 158296,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-007",
+          "name": "国旗徽章",
+          "expectedBytes": 119320,
+          "triangles": 1092,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.18788,
+            "position": [
+              1.57369,
+              0.98989,
+              4.84332
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-007.webp",
+            "nw": 768
+          },
+          "openMs": 138,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-007.glb",
+              "status": 200,
+              "bytes": 119320
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 119320,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-008",
+          "name": "社区地图",
+          "expectedBytes": 143364,
+          "triangles": 1198,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.27692,
+            "position": [
+              1.6007,
+              1.00688,
+              4.92644
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-008.webp",
+            "nw": 768
+          },
+          "openMs": 116,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-008.glb",
+              "status": 200,
+              "bytes": 143364
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 143364,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-009",
+          "name": "环保徽章",
+          "expectedBytes": 283888,
+          "triangles": 2904,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.60576,
+            "position": [
+              1.70045,
+              1.06963,
+              5.23344
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-009.webp",
+            "nw": 768
+          },
+          "openMs": 113,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-009.glb",
+              "status": 200,
+              "bytes": 283888
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 283888,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "mor-010",
+          "name": "感恩信",
+          "expectedBytes": 315212,
+          "triangles": 3240,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.28672,
+            "position": [
+              1.60367,
+              1.00875,
+              4.93559
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-010.webp",
+            "nw": 768
+          },
+          "openMs": 102,
+          "glblUrl": [
+            "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8905/static/collection-3d/v1.1/models/mor-010.glb",
+              "status": 200,
+              "bytes": 315212
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 315212,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    }
+  ]
+}

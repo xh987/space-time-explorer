@@ -74,11 +74,25 @@ const B04 = [
   ['geo-019', '死海盐晶', 'legendary', 1960, 191512, [0, 0.07933, -0.03957], 5.89954, [1.78956, 1.20502, 5.46814]],
   ['geo-020', '环球航海罗盘', 'mythic', 5736, 557704, [0, 0, 0], 5.52827, [1.67694, 1.05484, 5.1611]]
 ]
+// 设计 B05 交付的道德与法治 10 件（mor-001..010）：id, 名称, 稀有度, 面数, GLB 字节, target, distance, position
+const B05 = [
+  ['mor-001', '宪法书签', 'common', 2232, 220396, [0, 0, 0], 5.06263, [1.5357, 0.966, 4.72639]],
+  ['mor-002', '天平模型', 'common', 4916, 476852, [0, 0, 0], 5.52085, [1.67469, 1.05343, 5.15417]],
+  ['mor-003', '志愿徽章', 'common', 3164, 309992, [0, 0, 0], 5.69932, [1.72883, 1.08748, 5.32079]],
+  ['mor-004', '家风木牌', 'common', 1218, 135444, [0, 0, 0], 5.36606, [1.62774, 1.02389, 5.00966]],
+  ['mor-005', '诚信印章', 'common', 1826, 201020, [0, 0, 0], 5.65108, [1.71419, 1.07828, 5.27575]],
+  ['mor-006', '法槌模型', 'common', 1588, 158296, [0, 0, 0], 5.84129, [1.77189, 1.11457, 5.45333]],
+  ['mor-007', '国旗徽章', 'common', 1092, 119320, [0, 0, 0], 5.18788, [1.57369, 0.98989, 4.84332]],
+  ['mor-008', '社区地图', 'common', 1198, 143364, [0, 0, 0], 5.27692, [1.6007, 1.00688, 4.92644]],
+  ['mor-009', '环保徽章', 'common', 2904, 283888, [0, 0, 0], 5.60576, [1.70045, 1.06963, 5.23344]],
+  ['mor-010', '感恩信', 'common', 3240, 315212, [0, 0, 0], 5.28672, [1.60367, 1.00875, 4.93559]]
+]
 const ALL_MAPPED_BATCHES = [
   { name: 'B01', rows: B01, triangles: 50296, bytes: 5094832, zipSha: '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51' },
   { name: 'B02', rows: B02, triangles: 34448, bytes: 3527508, zipSha: '2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10' },
   { name: 'B03', rows: B03, triangles: 63590, bytes: 6155200, zipSha: 'fcbb1f2a0c4a81f03c4e8fb4efbd8e2108d67fdcb3c38cb7ea73e632120b1d19' },
-  { name: 'B04', rows: B04, triangles: 49876, bytes: 4840988, zipSha: '96330d6c3e97ff126b7cc714b8607b8d423ddf3f2db2797f92339c1cb3ba2f9e' }
+  { name: 'B04', rows: B04, triangles: 49876, bytes: 4840988, zipSha: '96330d6c3e97ff126b7cc714b8607b8d423ddf3f2db2797f92339c1cb3ba2f9e' },
+  { name: 'B05', rows: B05, triangles: 23378, bytes: 2363784, zipSha: '77b71006258f68ae1b057ebc24b991344f576b80d941dd8c32a36b70f619bff7' }
 ]
 
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
@@ -139,7 +153,7 @@ const recursiveFreezeCheck = (entry, label) => {
   }
 }
 
-test('B01–B04 映射形状：历史 20 + 地理 20 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
+test('B01–B05 映射形状：历史 20 + 地理 20 + 道法 10 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
   assert.equal(COLLECTION_OBJECT_MAP, OBJECT_3D_MAP)
   const map = JSON.parse(fs.readFileSync(MAP_JSON, 'utf8'))
   assert.equal(map.pageForm, 'B')
@@ -154,11 +168,11 @@ test('B01–B04 映射形状：历史 20 + 地理 20 件按设计接入，与 JS
   assert.equal(map.detail.width, 512, '成就/星印保留旧 512 详情图')
   assert.equal(map.detail.singleWebglContext, true)
   assert.equal(map.detail.closeReleasesRuntimeResources, true)
-  assert.equal(map.batches.length, 4)
-  assert.equal(map.unmappedCollectibles.count, 60, '历史 20 + 地理 20 映射后剩余未映射 60 件')
+  assert.equal(map.batches.length, 5)
+  assert.equal(map.unmappedCollectibles.count, 50, '历史 20 + 地理 20 + 道法前 10 映射后剩余未映射 50 件')
   assert.equal(
     Object.keys(OBJECT_3D_MAP).sort().join(','),
-    [...B01, ...B02, ...B03, ...B04].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
+    [...B01, ...B02, ...B03, ...B04, ...B05].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
   )
   let totalTriangles = 0
   let totalBytes = 0
@@ -228,24 +242,27 @@ test('B01–B04 映射形状：历史 20 + 地理 20 件按设计接入，与 JS
     totalTriangles += batchTriangles
     totalBytes += batchBytes
   })
-  assert.equal(totalTriangles, 50296 + 34448 + 63590 + 49876)
-  assert.equal(totalBytes, 5094832 + 3527508 + 6155200 + 4840988)
-  // 历史科 20 件 + 地理 20 件全部映射且名称与 100 件池一致
+  assert.equal(totalTriangles, 50296 + 34448 + 63590 + 49876 + 23378)
+  assert.equal(totalBytes, 5094832 + 3527508 + 6155200 + 4840988 + 2363784)
+  // 历史科 20 件 + 地理 20 件 + 道法前 10 件全部映射且名称与 100 件池一致
   for (let n = 1; n <= 20; n += 1) {
     const id = `his-${String(n).padStart(3, '0')}`
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
-  for (const [id, name] of [...B03, ...B04]) {
+  for (const [id, name] of [...B03, ...B04, ...B05]) {
     assert.equal(OBJECT_3D_MAP[id].name, name, `${id} 映射名称`)
     const catalog = COLLECTIBLES.find((entry) => entry.id === id)
     assert.ok(catalog, `${id} 属于 100 件池`)
     assert.equal(catalog.name, name, `${id} 池内名称`)
     assert.equal(catalog.asset, `/static/collect/${id}.webp`, `${id} 旧图回退路径`)
   }
+  // 道法只使用现有 mor-* id，不得新建 dao-* 映射
+  assert.equal(Object.keys(OBJECT_3D_MAP).some((id) => id.startsWith('dao-')), false, '不得新建 dao-* id')
   assert.equal(map.batches[1].progress, 'history 20/20; allCollectibles 20/100; remaining 80')
   assert.equal(map.batches[2].progress, 'history 20/20; geography 10/20; allCollectibles 30/100; remaining 70')
   assert.equal(map.batches[3].progress, 'history 20/20; geography 20/20; allCollectibles 40/100; remaining 60')
+  assert.equal(map.batches[4].progress, 'history 20/20; geography 20/20; morality 10/20; allCollectibles 50/100; remaining 50')
   // B02 五四传单 604 面薄片例外（设计包映射面数）
   assert.equal(OBJECT_3D_MAP['his-016'].source.triangles, 604)
   assert.equal(OBJECT_3D_MAP['his-016'].source.glbBytes, 110292)
@@ -397,11 +414,11 @@ test('映射解析：B01 256/768 与统一机位；成就/星印/旧 2D 回退�
     assert.equal(detail.camera.pitchDegrees, 11, id)
     assert.equal(detail.liveEligible, true, id)
   }
-  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理已全部映射，取道法件验证）
-  const mor001 = { id: 'mor-001', asset: '/static/collect/mor-001.webp', name: '待建模件' }
-  const legacy = resolveCollectionObject({ item: mor001, owned: true, context: 'list', root })
+  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理/道法前 10 已映射，取生物件验证）
+  const bio010 = { id: 'bio-010', asset: '/static/collect/bio-010.webp', name: '待建模件' }
+  const legacy = resolveCollectionObject({ item: bio010, owned: true, context: 'list', root })
   assert.equal(legacy.kind, 'legacy-2d')
-  assert.equal(legacy.src, '/static/collect/mor-001.webp')
+  assert.equal(legacy.src, '/static/collect/bio-010.webp')
   assert.equal(legacy.camera, null)
   // 容器自适应：图片组件 width/height 100% + aspectFit；页面不写死 286/256 像素
   const image = fs.readFileSync(IMAGE, 'utf8')
@@ -706,6 +723,164 @@ test('B04 特殊件几何：风车/地毯/珊瑚/冰芯朝向接地、北极狐�
     const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP[id].glb)).json
     const allFinite = (json.nodes || []).every((node) => ['matrix', 'translation', 'rotation', 'scale'].every((key) => node[key] == null || finiteArr(node[key])))
     assert.equal(allFinite, true, `${id} 节点存在非有限值`)
+  }
+})
+
+test('B05 特殊件几何：书签流苏/天平对称/家风牌与印章文字层/法槌连接/国旗 3:2 与投影安全区', () => {
+  const boundsExpect = {
+    'mor-001': { min: [-0.39756, -1.2, -0.09531], max: [0.39756, 1.2, 0.09531] },
+    'mor-002': { min: [-1.2, -1.1083, -0.39301], max: [1.2, 1.1083, 0.39301] },
+    'mor-003': { min: [-1.03486, -1.2, -0.34493], max: [1.03486, 1.2, 0.34493] },
+    'mor-004': { min: [-1.01154, -1.2, -0.15313], max: [1.01154, 1.2, 0.15313] },
+    'mor-005': { min: [-0.58212, -1.2, -0.46317], max: [0.58212, 1.2, 0.46317] },
+    'mor-006': { min: [-0.93898, -1.2, -0.46102], max: [0.93898, 1.2, 0.46102] },
+    'mor-007': { min: [-0.85661, -1.2, -0.09687], max: [0.85661, 1.2, 0.09687] },
+    'mor-008': { min: [-1.2, -0.90361, -0.30945], max: [1.2, 0.90361, 0.30945] },
+    'mor-009': { min: [-1.1465, -1.2, -0.25268], max: [1.1465, 1.2, 0.25268] },
+    'mor-010': { min: [-1.2, -1.03098, -0.26455], max: [1.2, 1.03098, 0.26455] }
+  }
+  const finiteArr = (v) => Array.isArray(v) && v.every(Number.isFinite)
+  const ndcMax = (bounds, camera) => {
+    const pose = computeCameraPose(camera, 1)
+    const [px, py, pz] = pose.position
+    const [tx, ty, tz] = pose.target
+    const f0 = [tx - px, ty - py, tz - pz]
+    const fl = Math.hypot(...f0)
+    const f = f0.map((v) => v / fl)
+    const r0 = [-f[2], 0, f[0]]
+    const rl = Math.hypot(...r0)
+    const r = r0.map((v) => v / rl)
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    const tanHalf = Math.tan((pose.fov * Math.PI / 180) / 2)
+    let mx = 0, my = 0
+    for (const x of [bounds.min[0], bounds.max[0]]) for (const y of [bounds.min[1], bounds.max[1]]) for (const z of [bounds.min[2], bounds.max[2]]) {
+      const rel = [x - px, y - py, z - pz]
+      const cz = rel[0] * f[0] + rel[1] * f[1] + rel[2] * f[2]
+      assert.ok(cz > 0.1)
+      mx = Math.max(mx, Math.abs((rel[0] * r[0] + rel[1] * r[1] + rel[2] * r[2]) / (cz * tanHalf)))
+      my = Math.max(my, Math.abs((rel[0] * u[0] + rel[1] * u[1] + rel[2] * u[2]) / (cz * tanHalf)))
+    }
+    return { mx, my }
+  }
+  const meshBox = (json, mesh) => {
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const p of mesh.primitives) {
+      const acc = json.accessors[p.attributes.POSITION]
+      for (let i = 0; i < 3; i += 1) {
+        min[i] = Math.min(min[i], acc.min[i])
+        max[i] = Math.max(max[i], acc.max[i])
+      }
+    }
+    return { min, max }
+  }
+  for (const [id, expected] of Object.entries(boundsExpect)) {
+    const glb = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP[id].glb))
+    const json = glb.json
+    const allNodesFinite = (json.nodes || []).every((node) => ['matrix', 'translation', 'rotation', 'scale'].every((key) => node[key] == null || finiteArr(node[key])))
+    assert.equal(allNodesFinite, true, `${id} 节点存在非有限值`)
+    const rootNode = json.nodes.find((node) => node.name === id)
+    assert.ok(rootNode, `${id} 根节点`)
+    assert.equal(rootNode.extras.up, '+Y', `${id} up`)
+    assert.equal(rootNode.extras.front, '+Z', `${id} front`)
+    assert.equal(rootNode.extras.batch, '2026-12-b05', `${id} batch`)
+    assert.equal(rootNode.rotation, undefined, `${id} 根节点不应有残留旋转`)
+    assert.equal(rootNode.scale, undefined, `${id} 根节点不应有残留缩放`)
+    assert.equal(rootNode.matrix, undefined, `${id} 根节点不应有残留矩阵`)
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const mesh of json.meshes) {
+      for (const p of mesh.primitives) {
+        const acc = json.accessors[p.attributes.POSITION]
+        assert.ok(finiteArr(acc.min) && finiteArr(acc.max), `${id} POSITION 非有限`)
+        for (let i = 0; i < 3; i += 1) {
+          min[i] = Math.min(min[i], acc.min[i])
+          max[i] = Math.max(max[i], acc.max[i])
+        }
+      }
+    }
+    for (let i = 0; i < 3; i += 1) {
+      assert.ok(Math.abs(min[i] - expected.min[i]) < 1e-4, `${id} min[${i}]=${min[i]}`)
+      assert.ok(Math.abs(max[i] - expected.max[i]) < 1e-4, `${id} max[${i}]=${max[i]}`)
+    }
+    const { mx, my } = ndcMax({ min, max }, OBJECT_3D_MAP[id].camera)
+    assert.ok(mx <= 0.785 && my <= 0.785, `${id} 投影越界 ${mx}/${my}`)
+    assert.ok(Math.max(mx, my) >= 0.65, `${id} 模型过小 ${mx}/${my}`)
+  }
+  // mor-001 宪法书签：长签直立、流苏包含在 2.4 总高内，未按宽度裁切
+  {
+    const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['mor-001'].glb)).json
+    const box = (() => { const m = [Infinity, Infinity, Infinity], M = [-Infinity, -Infinity, -Infinity]; for (const mesh of json.meshes) { const b = meshBox(json, mesh); for (let i = 0; i < 3; i += 1) { m[i] = Math.min(m[i], b.min[i]); M[i] = Math.max(M[i], b.max[i]) } } return { min: m, max: M } })()
+    assert.ok(Math.abs(box.min[1] + 1.2) < 1e-4 && Math.abs(box.max[1] - 1.2) < 1e-4, '流苏/签顶应在 ±1.2 内')
+    const size = [box.max[0] - box.min[0], box.max[1] - box.min[1], box.max[2] - box.min[2]]
+    assert.ok(size[1] > size[0] && size[0] > size[2] * 3, `书签应细长直立: ${size}`)
+  }
+  // mor-002 天平：横梁对称、底座接地、无自动摆动节点动画
+  {
+    const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['mor-002'].glb)).json
+    assert.equal(json.meshes.length, 5)
+    const beam = meshBox(json, json.meshes[2])
+    assert.ok(Math.abs(beam.min[0] + beam.max[0]) < 1e-3, '天平横梁左右对称')
+    assert.equal(json.animations, undefined, '天平不自动摆动')
+  }
+  // mor-004 家风木牌：透明“信”文字层与牌面留出间距，避免 z-fighting 闪烁
+  {
+    const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['mor-004'].glb)).json
+    const board = meshBox(json, json.meshes[0])
+    const text = meshBox(json, json.meshes[3])
+    assert.equal(json.materials[json.meshes[3].primitives[0].material].alphaMode, 'BLEND', '家风牌文字为透明层')
+    assert.ok(json.materials[json.meshes[3].primitives[0].material].pbrMetallicRoughness.baseColorTexture, '文字贴图内嵌')
+    assert.ok(text.min[2] - board.max[2] > 0.015, `文字层与牌面需留间距: text=${text.min[2]} board=${board.max[2]}`)
+    assert.ok(text.min[0] > board.min[0] && text.max[0] < board.max[0] && text.min[1] > board.min[1] && text.max[1] < board.max[1], '文字位于牌面内')
+  }
+  // mor-003 志愿徽章：心形/底托/背面别针为同模型多 mesh，节点有限
+  {
+    const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['mor-003'].glb)).json
+    assert.equal(json.meshes.length, 6, '徽章含背面别针共 6 个 mesh')
+    assert.equal(json.nodes.length, 7)
+  }
+  // mor-005 诚信印章：正面透明“信”文字层与印章表面留出间距，文字在 +Z 正面
+  {
+    const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['mor-005'].glb)).json
+    const body = meshBox(json, json.meshes[0])
+    const text = meshBox(json, json.meshes[4])
+    const textMat = json.materials[json.meshes[4].primitives[0].material]
+    assert.equal(textMat.alphaMode, 'BLEND', '印章文字为透明层')
+    assert.ok(textMat.pbrMetallicRoughness.baseColorTexture, '印章文字贴图内嵌')
+    assert.ok(text.min[2] - body.max[2] > 0.01, `印章文字层需留间距: text=${text.min[2]} body=${body.max[2]}`)
+    assert.ok(text.min[2] > 0, '印章“信”应在 +Z 正面同一侧')
+    const base = meshBox(json, json.meshes[5])
+    assert.ok(Math.abs(base.min[1] + 1.2) < 1e-4, '印章底面接地')
+  }
+  // mor-006 法槌：手柄与端球包围盒相连（无悬空），底座接地，无自动敲击动画
+  {
+    const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['mor-006'].glb)).json
+    const handle = meshBox(json, json.meshes[3])
+    const ball = meshBox(json, json.meshes[4])
+    for (let i = 0; i < 3; i += 1) {
+      const overlap = Math.min(handle.max[i], ball.max[i]) - Math.max(handle.min[i], ball.min[i])
+      assert.ok(overlap > 0, `法槌手柄与端球应连接 axis${i} overlap=${overlap}`)
+    }
+    const base = meshBox(json, json.meshes[0])
+    assert.ok(Math.abs(base.min[1] + 1.2) < 1e-4, '法槌音座接地')
+    assert.equal(json.animations, undefined, '法槌不自动敲击')
+  }
+  // mor-007 国旗：旗面 3:2 比例、双面渲染、512 贴图内嵌不请求外部图片
+  {
+    const glb = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['mor-007'].glb))
+    const json = glb.json
+    assert.equal(json.meshes.length, 3)
+    const flag = meshBox(json, json.meshes[2])
+    const w = flag.max[0] - flag.min[0]
+    const h = flag.max[1] - flag.min[1]
+    assert.ok(Math.abs(w / h - 1.5) < 0.02, `国旗旗面应 3:2（宽/高=${(w / h).toFixed(3)}）`)
+    const flagMat = json.materials[json.meshes[2].primitives[0].material]
+    assert.equal(flagMat.doubleSided, true, '旗面双面渲染')
+    assert.ok(flagMat.pbrMetallicRoughness.baseColorTexture, '国旗贴图内嵌在 GLB 材质')
+    assert.ok((json.images || []).length >= 1, '国旗含内嵌贴图')
+    for (const image of json.images || []) assert.equal(image.uri, undefined, '国旗贴图不引用外部图片')
+    const pole = meshBox(json, json.meshes[0])
+    assert.ok(Math.abs(pole.min[1] + 1.2) < 1e-4, '旗杆底部接地')
   }
 })
 
