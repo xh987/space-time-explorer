@@ -1,0 +1,42 @@
+{
+  "batch": "B03",
+  "date": "2026-12-19",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "assetCommit": "defa965d37f13cc410b805394d4c72c1602b6467",
+  "zipCommit": null,
+  "push": false,
+  "businessCodeChanged": false,
+  "zip": {
+    "name": "ste-collectibles-B03-geography-10-v1.zip",
+    "bytes": 2088158,
+    "sha256": "fcbb1f2a0c4a81f03c4e8fb4efbd8e2108d67fdcb3c38cb7ea73e632120b1d19",
+    "entries": 54,
+    "integrityTest": "passed; 10 GLB entries"
+  },
+  "contents": {
+    "glb": 10,
+    "list256Webp": 10,
+    "detail768Webp": 10,
+    "phoneMockups": 4,
+    "triangles": 63590,
+    "glbBytes": 6155200,
+    "glbMiB": 5.87
+  },
+  "progress": {
+    "history": "20/20",
+    "geography": "10/20",
+    "allCollectibles": "30/100",
+    "remaining": 70
+  },
+  "cameraProfile": "B01 accepted 10/10; unchanged FOV35 yaw-18 pitch11 coverage0.78",
+  "validation": {
+    "catalogNamesMatch": true,
+    "glbReimportedAndRendered": 10,
+    "finiteBoundsAndCameraChecked": true,
+    "mappingHashesChecked": true,
+    "webpDimensionsChecked": true,
+    "realDeviceTested": false,
+    "appIntegrated": false
+  },
+  "next": "STOP after B03. Wait for explicit confirmation before B04 geo-011..020."
+}
