@@ -9,23 +9,6 @@
       "batch": "B01",
       "subject": "his",
       "ids": [
-        "his-001",
-        "his-002",
-        "his-003",
-        "his-004",
-        "his-005",
-        "his-006",
-        "his-009",
-        "his-011",
-        "his-014",
-        "his-018"
-      ],
-      "selection": "high ownership + recognition + reusable structure; includes reused his-005/009"
-    },
-    {
-      "batch": "B02",
-      "subject": "his",
-      "ids": [
         "his-007",
         "his-008",
         "his-010",
@@ -36,6 +19,23 @@
         "his-017",
         "his-019",
         "his-020"
+      ],
+      "selection": "high ownership + recognition + reusable structure; includes reused his-005/009"
+    },
+    {
+      "batch": "B02",
+      "subject": "his",
+      "ids": [
+        "his-001",
+        "his-002",
+        "his-003",
+        "his-004",
+        "his-005",
+        "his-006",
+        "his-009",
+        "his-011",
+        "his-014",
+        "his-018"
       ],
       "selection": "remaining history; legendary/mythic reserved after templates stable"
     },
@@ -175,32 +175,5 @@
         "che-020"
       ]
     }
-  ],
-  "finalBundle": {
-    "collectibleIds": 100,
-    "includeGlbAndImages": true,
-    "existingShowcaseAssets": [
-      {
-        "legacyId": "bamboo",
-        "collectibleId": "his-005",
-        "note": "same collectible; retain showcase image separately"
-      },
-      {
-        "legacyId": "compass",
-        "collectibleId": "his-009",
-        "note": "same collectible; retain showcase image separately"
-      },
-      {
-        "legacyId": "achievement",
-        "collectibleId": null,
-        "note": "non-collectible honor/state asset"
-      },
-      {
-        "legacyId": "locked",
-        "collectibleId": null,
-        "note": "common locked state; never substitute for an unowned real model"
-      }
-    ],
-    "dedupeRule": "100 real collectible ids are authoritative; showcase images are an additional separate folder, not extra collectible ids."
-  }
+  ]
 }

@@ -1,0 +1,947 @@
+{
+  "schema": "space-time-explorer.collectible-3d-map/v1",
+  "batch": {
+    "id": "B02",
+    "order": 2,
+    "totalBatches": 10,
+    "batchSize": 10,
+    "scope": "all 100 collectibles, subjects his/geo/mor/bio/che, 20 each",
+    "ids": [
+      "his-007",
+      "his-008",
+      "his-010",
+      "his-012",
+      "his-013",
+      "his-015",
+      "his-016",
+      "his-017",
+      "his-019",
+      "his-020"
+    ],
+    "status": "structure-template-validation",
+    "nextBatch": "B03 geo-001 through geo-010; wait for user approval"
+  },
+  "policy": {
+    "ownedOnly": true,
+    "unowned": "development must not request GLB or reveal id/name/silhouette/number; no mapping entry is a permission to bypass owned state",
+    "onDemand": true,
+    "listRealtime3D": false,
+    "maxActiveDetailModels": 1,
+    "byteBudget": "withdrawn by user on 2026-12-19: no 16MB total target, 25MB hard cap or derived per-item GLB cap; use visual quality first and flag large items",
+    "triangleGuidance": "1500-10000 per item for this batch; later high-complexity items record exceptions rather than silently degrading recognition",
+    "texture": "512x512 preferred; complex rare items up to 1024x1024 after review; textures embedded in GLB",
+    "listImage": [
+      256,
+      256
+    ],
+    "detailImage": [
+      768,
+      768
+    ],
+    "format": "WebP with alpha",
+    "camera": {
+      "projection": "perspective",
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "aspect": 1,
+      "fit": "bounding-box corner fit; maximum projected NDC abs <= 0.78; per-item target/distance below",
+      "front": "+Z",
+      "up": "+Y",
+      "autoRotate": false,
+      "initialModelRotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lighting": {
+      "hemisphere": {
+        "sky": "#fff8e9",
+        "ground": "#665d4f",
+        "intensity": 1.35
+      },
+      "key": {
+        "color": "#fff0d2",
+        "intensity": 2.35,
+        "position": [
+          -2.2,
+          6.5,
+          4.2
+        ]
+      },
+      "fill": {
+        "color": "#dde9ff",
+        "intensity": 0.72,
+        "position": [
+          4,
+          1.2,
+          3.5
+        ]
+      },
+      "rim": {
+        "color": "#ffffff",
+        "intensity": 1.05,
+        "position": [
+          2.5,
+          3,
+          -4
+        ]
+      },
+      "toneMapping": "ACESFilmic",
+      "exposure": 1.04,
+      "contactShadow": "shared soft transparent shadow; do not export ground/lights/camera"
+    },
+    "fallback": [
+      "GLB -> detail WebP -> existing legacy WebP -> common placeholder"
+    ],
+    "finalBundleRequirement": "At completion, zip all 100 collectible 3D assets plus existing 4 showcase/state 3D images; keep showcase/state separate from the 100 collectible ids."
+  },
+  "assets": {
+    "his-007": {
+      "id": "his-007",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "common",
+      "name": "丝绸卷",
+      "intro": "汉代丝织品，经丝绸之路西传，是东西交流的见证。",
+      "legacyAsset": "/static/collect/his-007.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-007.glb",
+        "list": "images/list-256/his-007.webp",
+        "detail": "images/detail-768/his-007.webp",
+        "legacyFallback": "/static/collect/his-007.webp"
+      },
+      "sha256": {
+        "glb": "bb2de30c9cdb1ed316a3f1e70cbf9af62a5457ec5ccda5c158f7bd57f5382064",
+        "list": "7e2a784b27d8250ad7220b3c131f7e184b6bef34ec365bcbb2f88c097380e70b",
+        "detail": "5b58fe8cd5cdeeede15748c4ea70d895c47346f52e91d00e68783b07048306fc"
+      },
+      "bytes": {
+        "glb": 183352,
+        "list": 6008,
+        "detail": 15784
+      },
+      "triangles": 1868,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0.00127,
+          0
+        ],
+        "distance": 5.50323,
+        "position": [
+          1.66935,
+          1.05134,
+          5.13772
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0.00127,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "paper-silk-wood",
+      "support": "none",
+      "loadObservation": {
+        "softwareGlbParseMs": 3.9,
+        "estimatedSecondsAt1_6Mbps": 0.92,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.72557,
+          -0.49677
+        ],
+        "max": [
+          1.2,
+          0.72812,
+          0.49677
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-008": {
+      "id": "his-008",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "common",
+      "name": "青花瓷片",
+      "intro": "元代以后景德镇青花瓷的代表，白地蓝花，远销海外。",
+      "legacyAsset": "/static/collect/his-008.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-008.glb",
+        "list": "images/list-256/his-008.webp",
+        "detail": "images/detail-768/his-008.webp",
+        "legacyFallback": "/static/collect/his-008.webp"
+      },
+      "sha256": {
+        "glb": "d2b25dd665e4e9668762948c10e4ea307b33ec5ae64b4d0fbf1ca801a53799a0",
+        "list": "ccf65dc8a88c2ef316a274fc59761d637078678af95754b489f5b4d72aa44e2a",
+        "detail": "5e24bb41a1580189b3ba18c92dedf5a8ba77e789234d1273faf57ddd7b774863"
+      },
+      "bytes": {
+        "glb": 143164,
+        "list": 6834,
+        "detail": 17884
+      },
+      "triangles": 1212,
+      "meshes": 2,
+      "materials": 2,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.37388,
+        "position": [
+          1.63011,
+          1.02538,
+          5.01696
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "blue-white-porcelain",
+      "support": "flat/upright artifact; use shared invisible target or optional transparent easel; no glued pedestal",
+      "loadObservation": {
+        "softwareGlbParseMs": 8.3,
+        "estimatedSecondsAt1_6Mbps": 0.72,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "flat-porcelain-sherd-double-sided-artwork"
+      ],
+      "bounds": {
+        "min": [
+          -1.08959,
+          -1.2,
+          -0.13244
+        ],
+        "max": [
+          1.08959,
+          1.2,
+          0.13244
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-010": {
+      "id": "his-010",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "common",
+      "name": "老式电话机",
+      "intro": "近代传入中国的通信设备，改变了人们传递消息的方式。",
+      "legacyAsset": "/static/collect/his-010.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-010.glb",
+        "list": "images/list-256/his-010.webp",
+        "detail": "images/detail-768/his-010.webp",
+        "legacyFallback": "/static/collect/his-010.webp"
+      },
+      "sha256": {
+        "glb": "48485498c8fbe8b1b19cfbff1a1587fcde118d5c74df14f8709401e2a275c337",
+        "list": "486d586e4dcc91f533d55a0a32068839841b3eaa571fd79f29bb1d8c59c6b26d",
+        "detail": "5b84fc6493e7ae156e5b6fa5f966507f3147a501b4abf7ef48ce3b494a8f30bb"
+      },
+      "bytes": {
+        "glb": 459416,
+        "list": 8532,
+        "detail": 21614
+      },
+      "triangles": 4744,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.96887,
+        "position": [
+          1.81059,
+          1.13891,
+          5.57244
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "painted-metal",
+      "support": "none",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.2,
+        "estimatedSecondsAt1_6Mbps": 2.3,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.0276,
+          -0.68319
+        ],
+        "max": [
+          1.2,
+          1.0276,
+          0.68319
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-012": {
+      "id": "his-012",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "rare",
+      "name": "将军俑",
+      "intro": "秦陵出土的高级军吏俑，铠甲与发式显示等级。",
+      "legacyAsset": "/static/collect/his-012.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-012.glb",
+        "list": "images/list-256/his-012.webp",
+        "detail": "images/detail-768/his-012.webp",
+        "legacyFallback": "/static/collect/his-012.webp"
+      },
+      "sha256": {
+        "glb": "727c9dd07ecbeeea261ee84952cdf0d8e0c2ebba9f374c1bdd0cb4eb9cf172d3",
+        "list": "b02f93f4654909be1bf671d8dca7099f27c56711d1959e1dc94e7c2c5149eb08",
+        "detail": "110814c58e4707bf5d2f71246d46b28c44743ce09155d5d6d4c1943058f8e094"
+      },
+      "bytes": {
+        "glb": 746052,
+        "list": 6770,
+        "detail": 19388
+      },
+      "triangles": 7700,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.58383,
+        "position": [
+          1.6938,
+          1.06545,
+          5.21297
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "general-terracotta-gold-armor",
+      "support": "complete standing general; integrated boots/cape; no separate pedestal",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.4,
+        "estimatedSecondsAt1_6Mbps": 3.73,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.61904,
+          -1.2,
+          -0.41094
+        ],
+        "max": [
+          0.61904,
+          1.2,
+          0.41094
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-013": {
+      "id": "his-013",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "rare",
+      "name": "活字块",
+      "intro": "北宋毕昇发明的泥活字，一版一版排印，提高印刷效率。",
+      "legacyAsset": "/static/collect/his-013.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-013.glb",
+        "list": "images/list-256/his-013.webp",
+        "detail": "images/detail-768/his-013.webp",
+        "legacyFallback": "/static/collect/his-013.webp"
+      },
+      "sha256": {
+        "glb": "07bb1ed1f7910b07b70877ada4a45632486493d04664aa609817bf6d635864d9",
+        "list": "51954bb7dc6bc1dda115d8eb21fe5f2dd09bcc3948807a5c537704493415e934",
+        "detail": "d4e557d42dc840a02e6fad93d745555d201c288300550b50d700424b85feb44d"
+      },
+      "bytes": {
+        "glb": 196444,
+        "list": 6990,
+        "detail": 17852
+      },
+      "triangles": 1802,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.66762,
+        "position": [
+          1.71921,
+          1.08143,
+          5.29119
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "painted-clay",
+      "support": "flat/upright artifact; use shared invisible target or optional transparent easel; no glued pedestal",
+      "loadObservation": {
+        "softwareGlbParseMs": 3.9,
+        "estimatedSecondsAt1_6Mbps": 0.98,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.11902,
+          -0.45644
+        ],
+        "max": [
+          1.2,
+          1.11902,
+          0.45644
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-015": {
+      "id": "his-015",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "rare",
+      "name": "蒸汽机模型",
+      "intro": "第一次工业革命的动力装置，推动工厂与铁路。",
+      "legacyAsset": "/static/collect/his-015.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-015.glb",
+        "list": "images/list-256/his-015.webp",
+        "detail": "images/detail-768/his-015.webp",
+        "legacyFallback": "/static/collect/his-015.webp"
+      },
+      "sha256": {
+        "glb": "d6837c5e07ad6635d2cb5a3b21acfb145cfc0ba8869f02c158a1cbd729845b36",
+        "list": "254a01111c76266e57905e949d593f65e61e03f65de8954b1931afca33e5cfc4",
+        "detail": "73e3f4f17809ff6442a7f308474181e56ff0b5423e7e92d6c231b96ee1dc7a91"
+      },
+      "bytes": {
+        "glb": 653272,
+        "list": 11082,
+        "detail": 32046
+      },
+      "triangles": 6744,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.72604,
+        "position": [
+          1.73693,
+          1.09258,
+          5.34573
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "painted-metal",
+      "support": "none",
+      "loadObservation": {
+        "softwareGlbParseMs": 1,
+        "estimatedSecondsAt1_6Mbps": 3.27,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.90064,
+          -0.58337
+        ],
+        "max": [
+          1.2,
+          0.90064,
+          0.58337
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-016": {
+      "id": "his-016",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "rare",
+      "name": "五四传单",
+      "intro": "1919 年学生散发的印刷品，记录爱国运动的声音。",
+      "legacyAsset": "/static/collect/his-016.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-016.glb",
+        "list": "images/list-256/his-016.webp",
+        "detail": "images/detail-768/his-016.webp",
+        "legacyFallback": "/static/collect/his-016.webp"
+      },
+      "sha256": {
+        "glb": "f8a47f8eeee88a50511a526e5ba3b09f3fb3469a83fdf7e521a216ce29d486c8",
+        "list": "e2178c008cdb0b7a352482fc90bccfe66aad0c6c3afc291b0f19c98b948cc991",
+        "detail": "8667d486e1c7e0ccc7a8179cd16ceaf377e6ba7a52f8a304f7916793d9e44697"
+      },
+      "bytes": {
+        "glb": 110292,
+        "list": 7496,
+        "detail": 22398
+      },
+      "triangles": 604,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.34789,
+        "position": [
+          1.62222,
+          1.02042,
+          4.99269
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "paper-silk-wood",
+      "support": "thin paper sheet; use optional transparent easel or floating detail target; no heavy base",
+      "loadObservation": {
+        "softwareGlbParseMs": 4.1,
+        "estimatedSecondsAt1_6Mbps": 0.55,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "flat-paper-exception-below-1500-triangles-no-extra-subdivision"
+      ],
+      "bounds": {
+        "min": [
+          -0.97881,
+          -1.2,
+          -0.15288
+        ],
+        "max": [
+          0.97881,
+          1.2,
+          0.15288
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-017": {
+      "id": "his-017",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "rare",
+      "name": "开国大典纪念章",
+      "intro": "1949 年中华人民共和国成立的纪念物，象征新起点。",
+      "legacyAsset": "/static/collect/his-017.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-017.glb",
+        "list": "images/list-256/his-017.webp",
+        "detail": "images/detail-768/his-017.webp",
+        "legacyFallback": "/static/collect/his-017.webp"
+      },
+      "sha256": {
+        "glb": "c577f6daa678ee473dd15c02563d9bf621c46acefbb202aa60898b75a759a7dc",
+        "list": "000da0d37a32f54046be24b9d8f510adaceb36521db1e526a15d5d4f488a4f3b",
+        "detail": "f87564e269e22eb6a92d62e8cb5aab64b5fa920e06e9d6f64eb345891dfa0d30"
+      },
+      "bytes": {
+        "glb": 309844,
+        "list": 7916,
+        "detail": 24726
+      },
+      "triangles": 3046,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.2535,
+        "position": [
+          1.59359,
+          1.00241,
+          4.90458
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "gold-red-ribbon",
+      "support": "medal and ribbon as one object; no stand required",
+      "loadObservation": {
+        "softwareGlbParseMs": 4.5,
+        "estimatedSecondsAt1_6Mbps": 1.55,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.76606,
+          -1.2,
+          -0.16554
+        ],
+        "max": [
+          0.76606,
+          1.2,
+          0.16554
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-019": {
+      "id": "his-019",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "legendary",
+      "name": "敦煌经卷",
+      "intro": "莫高窟藏经洞出土的写本，保存宗教、文学与日常生活。",
+      "legacyAsset": "/static/collect/his-019.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-019.glb",
+        "list": "images/list-256/his-019.webp",
+        "detail": "images/detail-768/his-019.webp",
+        "legacyFallback": "/static/collect/his-019.webp"
+      },
+      "sha256": {
+        "glb": "bf979d296395f7e51cf47299dfed19a541bac555f10573bc8ebe4b520996065e",
+        "list": "97ddf5d92a27feaf8d2199d4901d22088a317592820354be796792179cddaa23",
+        "detail": "93d1607c9f59ab8fcff12bb98da067800993642b1d5ab48a771a79bae384988d"
+      },
+      "bytes": {
+        "glb": 275912,
+        "list": 8634,
+        "detail": 25044
+      },
+      "triangles": 2096,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.27896,
+        "position": [
+          1.60132,
+          1.00727,
+          4.92835
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "paper-silk-wood",
+      "support": "two wooden rollers and curled paper; no glued pedestal",
+      "loadObservation": {
+        "softwareGlbParseMs": 15.6,
+        "estimatedSecondsAt1_6Mbps": 1.38,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.00508,
+          -0.25584
+        ],
+        "max": [
+          1.2,
+          1.00508,
+          0.25584
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "his-020": {
+      "id": "his-020",
+      "subject": "his",
+      "subjectName": "历史",
+      "rarity": "mythic",
+      "name": "东方红一号模型",
+      "intro": "中国第一颗人造地球卫星的模型，象征自主创新的起点。",
+      "legacyAsset": "/static/collect/his-020.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/his-020.glb",
+        "list": "images/list-256/his-020.webp",
+        "detail": "images/detail-768/his-020.webp",
+        "legacyFallback": "/static/collect/his-020.webp"
+      },
+      "sha256": {
+        "glb": "25d44dcd632055b09515c10d8f0fe65686966325f69ea90b623a3862bfc65c43",
+        "list": "910c3eb1141fdf439f14fb42974ded4dc10fcb7eedba8715fdfea716cd460e5d",
+        "detail": "9ab389903835c28867745014176149905cdfe99e5cc02cb801f26930eb4ca016"
+      },
+      "bytes": {
+        "glb": 449760,
+        "list": 8824,
+        "detail": 23506
+      },
+      "triangles": 4632,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.02295,
+        "position": [
+          1.827,
+          1.14923,
+          5.62292
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "painted-metal",
+      "support": "none",
+      "loadObservation": {
+        "softwareGlbParseMs": 1,
+        "estimatedSecondsAt1_6Mbps": 2.25,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.88732,
+          -0.7201
+        ],
+        "max": [
+          1.2,
+          0.88732,
+          0.7201
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "validatedAt": "2026-12-19T09:46:54.621Z",
+  "catalogEntriesChecked": 100,
+  "glbFiles": 10,
+  "allNamesMatchCatalog": true,
+  "allIdsEmbedded": true,
+  "allTrianglesMatchReimport": true,
+  "allImageDimensionsVerifiedLater": true,
+  "realDeviceTested": false,
+  "models": [
+    {
+      "id": "his-007",
+      "triangles": 1868,
+      "bytes": 183352,
+      "parseMs": 3.9,
+      "flags": []
+    },
+    {
+      "id": "his-008",
+      "triangles": 1212,
+      "bytes": 143164,
+      "parseMs": 8.3,
+      "flags": [
+        "flat-porcelain-sherd-double-sided-artwork"
+      ]
+    },
+    {
+      "id": "his-010",
+      "triangles": 4744,
+      "bytes": 459416,
+      "parseMs": 1.2,
+      "flags": []
+    },
+    {
+      "id": "his-012",
+      "triangles": 7700,
+      "bytes": 746052,
+      "parseMs": 1.4,
+      "flags": []
+    },
+    {
+      "id": "his-013",
+      "triangles": 1802,
+      "bytes": 196444,
+      "parseMs": 3.9,
+      "flags": []
+    },
+    {
+      "id": "his-015",
+      "triangles": 6744,
+      "bytes": 653272,
+      "parseMs": 1,
+      "flags": []
+    },
+    {
+      "id": "his-016",
+      "triangles": 604,
+      "bytes": 110292,
+      "parseMs": 4.1,
+      "flags": [
+        "flat-paper-exception-below-1500-triangles-no-extra-subdivision"
+      ]
+    },
+    {
+      "id": "his-017",
+      "triangles": 3046,
+      "bytes": 309844,
+      "parseMs": 4.5,
+      "flags": []
+    },
+    {
+      "id": "his-019",
+      "triangles": 2096,
+      "bytes": 275912,
+      "parseMs": 15.6,
+      "flags": []
+    },
+    {
+      "id": "his-020",
+      "triangles": 4632,
+      "bytes": 449760,
+      "parseMs": 1,
+      "flags": []
+    }
+  ],
+  "finalGlbReimportRender": {
+    "checked": 10,
+    "allRendered": true,
+    "note": "Final GLBs loaded from disk and rendered in Chromium software WebGL; temporary contact sheet reviewed."
+  },
+  "aggregate": {
+    "glbCount": 10,
+    "triangles": 34448,
+    "glbBytes": 3527508,
+    "glbMiB": 3.364
+  }
+}

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "his-007",
+    "name": "丝绸卷",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.00127,
+        0
+      ],
+      "distance": 5.50323,
+      "position": [
+        1.66935,
+        1.05134,
+        5.13772
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1868,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.72557,
+        -0.49677
+      ],
+      "boundsMax": [
+        1.2,
+        0.72812,
+        0.49677
+      ],
+      "size": [
+        2.4,
+        1.45369,
+        0.99355
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-008",
+    "name": "青花瓷片",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.37388,
+      "position": [
+        1.63011,
+        1.02538,
+        5.01696
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1212,
+      "meshes": 1,
+      "materials": 2,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.08959,
+        -1.2,
+        -0.13244
+      ],
+      "boundsMax": [
+        1.08959,
+        1.2,
+        0.13244
+      ],
+      "size": [
+        2.17917,
+        2.4,
+        0.26488
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-010",
+    "name": "老式电话机",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.96887,
+      "position": [
+        1.81059,
+        1.13891,
+        5.57244
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4744,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -1.0276,
+        -0.68319
+      ],
+      "boundsMax": [
+        1.2,
+        1.0276,
+        0.68319
+      ],
+      "size": [
+        2.4,
+        2.0552,
+        1.36637
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-012",
+    "name": "将军俑",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.58383,
+      "position": [
+        1.6938,
+        1.06545,
+        5.21297
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 7700,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.61904,
+        -1.2,
+        -0.41094
+      ],
+      "boundsMax": [
+        0.61904,
+        1.2,
+        0.41094
+      ],
+      "size": [
+        1.23809,
+        2.4,
+        0.82188
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-013",
+    "name": "活字块",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.66762,
+      "position": [
+        1.71921,
+        1.08143,
+        5.29119
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1802,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.2,
+        -1.11902,
+        -0.45644
+      ],
+      "boundsMax": [
+        1.2,
+        1.11902,
+        0.45644
+      ],
+      "size": [
+        2.4,
+        2.23804,
+        0.91288
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-015",
+    "name": "蒸汽机模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.72604,
+      "position": [
+        1.73693,
+        1.09258,
+        5.34573
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6744,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.90064,
+        -0.58337
+      ],
+      "boundsMax": [
+        1.2,
+        0.90064,
+        0.58337
+      ],
+      "size": [
+        2.4,
+        1.80128,
+        1.16674
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-016",
+    "name": "五四传单",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.34789,
+      "position": [
+        1.62222,
+        1.02042,
+        4.99269
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 604,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.97881,
+        -1.2,
+        -0.15288
+      ],
+      "boundsMax": [
+        0.97881,
+        1.2,
+        0.15288
+      ],
+      "size": [
+        1.95763,
+        2.4,
+        0.30577
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-017",
+    "name": "开国大典纪念章",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.2535,
+      "position": [
+        1.59359,
+        1.00241,
+        4.90458
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3046,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.76606,
+        -1.2,
+        -0.16554
+      ],
+      "boundsMax": [
+        0.76606,
+        1.2,
+        0.16554
+      ],
+      "size": [
+        1.53212,
+        2.4,
+        0.33108
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-019",
+    "name": "敦煌经卷",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.27896,
+      "position": [
+        1.60132,
+        1.00727,
+        4.92835
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2096,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.2,
+        -1.00508,
+        -0.25584
+      ],
+      "boundsMax": [
+        1.2,
+        1.00508,
+        0.25584
+      ],
+      "size": [
+        2.4,
+        2.01015,
+        0.51168
+      ],
+      "source": "procedural-b02"
+    }
+  },
+  {
+    "id": "his-020",
+    "name": "东方红一号模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.02295,
+      "position": [
+        1.827,
+        1.14923,
+        5.62292
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4632,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.88732,
+        -0.7201
+      ],
+      "boundsMax": [
+        1.2,
+        0.88732,
+        0.7201
+      ],
+      "size": [
+        2.4,
+        1.77465,
+        1.4402
+      ],
+      "source": "procedural-b02"
+    }
+  }
+]
