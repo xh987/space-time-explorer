@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-19T08:43:15.267Z",
+  "viewport": "430x932",
+  "rows": [
+    {
+      "id": "hc-ink",
+      "syncSetLookMs": 0.4,
+      "applyHairColorMs": 0,
+      "storeToHeroMs": 0.5,
+      "storeToAllThumbsMs": 871.5,
+      "changedThumbs": 4
+    },
+    {
+      "id": "hc-honey",
+      "syncSetLookMs": 0.1,
+      "applyHairColorMs": 0,
+      "storeToHeroMs": 0.3,
+      "storeToAllThumbsMs": 513.6,
+      "changedThumbs": 4
+    },
+    {
+      "id": "hc-flame",
+      "syncSetLookMs": 0.1,
+      "applyHairColorMs": 0.1,
+      "storeToHeroMs": 0.4,
+      "storeToAllThumbsMs": 440.2,
+      "changedThumbs": 4
+    },
+    {
+      "id": "hc-silver",
+      "syncSetLookMs": 0.2,
+      "applyHairColorMs": 0.1,
+      "storeToHeroMs": 0.4,
+      "storeToAllThumbsMs": 436,
+      "changedThumbs": 4
+    }
+  ]
+}

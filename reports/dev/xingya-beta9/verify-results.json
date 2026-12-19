@@ -1,0 +1,995 @@
+{
+  "at": "2026-12-19T08:43:29.332Z",
+  "results": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "coldThumbs": true,
+        "hairShelf": {
+          "found": true,
+          "chips": [
+            {
+              "name": "墨黑",
+              "state": "使用中",
+              "active": true,
+              "owned": true,
+              "swatch": "background-color: rgb(47, 43, 39);"
+            },
+            {
+              "name": "栗棕",
+              "state": "60 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(122, 79, 50);"
+            },
+            {
+              "name": "蜜金",
+              "state": "已拥有",
+              "active": false,
+              "owned": true,
+              "swatch": "background-color: rgb(201, 154, 78);"
+            },
+            {
+              "name": "薄荷",
+              "state": "已拥有",
+              "active": false,
+              "owned": true,
+              "swatch": "background-color: rgb(121, 199, 165);"
+            },
+            {
+              "name": "雪银",
+              "state": "已拥有",
+              "active": false,
+              "owned": true,
+              "swatch": "background-color: rgb(227, 232, 238);"
+            },
+            {
+              "name": "焰红",
+              "state": "120 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(217, 72, 47);"
+            },
+            {
+              "name": "雾蓝",
+              "state": "160 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(143, 182, 217);"
+            },
+            {
+              "name": "星紫",
+              "state": "200 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(138, 107, 191);"
+            }
+          ]
+        },
+        "hairSelect": {
+          "ok": true,
+          "ms": 1586
+        },
+        "hairTryOn": {
+          "trying": true,
+          "tag": "试穿",
+          "tryTitle": "试穿 1 件 · 合计 120 金币"
+        },
+        "hairBuy": {
+          "ok": true,
+          "coins": 380,
+          "owned": true,
+          "hairColor": "hc-flame",
+          "trybarGone": true
+        },
+        "diver": {
+          "diverOk": true,
+          "restoredOk": true
+        },
+        "preview": {
+          "sameScene": true,
+          "created": 2,
+          "active": 2,
+          "canvases": 2,
+          "stageCanvasesInPreview": 1
+        },
+        "headwear": [
+          {
+            "id": "hat-paper-boat",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "hairHidden": false,
+            "expectedHair": true,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 0,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-magnifier",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "hairHidden": false,
+            "expectedHair": true,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 0,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-hourglass",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "hairHidden": false,
+            "expectedHair": true,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 0,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-rain-cloud",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "hairHidden": false,
+            "expectedHair": true,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 0,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          },
+          {
+            "id": "helm-diver",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": false,
+            "hairHidden": true,
+            "expectedHair": false,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 1,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-rocket",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "hairHidden": false,
+            "expectedHair": true,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 0,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-lighthouse",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "hairHidden": false,
+            "expectedHair": true,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 0,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-moon-cradle",
+            "loaded": true,
+            "sproutHidden": true,
+            "hairVisible": true,
+            "hairHidden": false,
+            "expectedHair": true,
+            "hairColor": "hc-violet",
+            "uniforms": {
+              "strength": 1,
+              "hide": 0,
+              "color": "8a6bbf"
+            },
+            "ok": true
+          }
+        ],
+        "accessories": [
+          {
+            "id": "b6-hat-antenna",
+            "slot": "headwear",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-hat-perfect-orbit",
+            "slot": "headwear",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-bolt",
+            "slot": "glasses",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-lucky-star",
+            "slot": "mask",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-badge-perfect-star",
+            "slot": "badge",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-tool-pencil",
+            "slot": "tool",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-hat-open-book",
+            "slot": "headwear",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-hat-planet-phone",
+            "slot": "headwear",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-heart",
+            "slot": "glasses",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-check-visor",
+            "slot": "glasses",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-check-blush",
+            "slot": "mask",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-rainbow",
+            "slot": "mask",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-monocle",
+            "slot": "glasses",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-glass-cat-eye",
+            "slot": "glasses",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-fox",
+            "slot": "mask",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-moon-blindfold",
+            "slot": "mask",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-peacock",
+            "slot": "mask",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-mask-meteor-tear",
+            "slot": "mask",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-iris-galaxy",
+            "slot": "iris",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          },
+          {
+            "id": "b6-iris-amber-cat",
+            "slot": "iris",
+            "loaded": true,
+            "hairColor": "hc-honey",
+            "ok": true
+          }
+        ],
+        "quizHair": {
+          "changed": true,
+          "ms": 339,
+          "lenA": 90724,
+          "lenB": 91140
+        },
+        "collection": {
+          "showcaseCards": 4,
+          "v11Count": 13,
+          "broken": 0,
+          "has2dCompare": false
+        }
+      },
+      "frames": {
+        "strength0Before": {
+          "bytes": 59162,
+          "sha256": "424e8ea2d1f75cd552651d673b1750eecf2f2b4d916eeb8c1fd1b578f217d885",
+          "file": "430x932-strength0-before.png",
+          "debug": {
+            "hairVisible": true,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "glasses": "b6-glass-bolt",
+              "iris": "b6-iris-galaxy"
+            }
+          }
+        },
+        "diverBefore": {
+          "bytes": 61147,
+          "sha256": "8acdb9b08a35182930c6d81a765b56ce7d359878a79889c79c44942dce271f1c",
+          "file": "430x932-diver-before.png",
+          "debug": {
+            "hairVisible": false,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "helm-diver",
+              "top": "history-robe"
+            }
+          }
+        },
+        "strength0After": {
+          "bytes": 59162,
+          "sha256": "424e8ea2d1f75cd552651d673b1750eecf2f2b4d916eeb8c1fd1b578f217d885",
+          "file": "430x932-strength0-after.png",
+          "debug": {
+            "hairColor": "",
+            "hairHidden": false,
+            "hairVisible": true,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "glasses": "b6-glass-bolt",
+              "iris": "b6-iris-galaxy"
+            }
+          }
+        },
+        "hairHoneyFromClick": {
+          "bytes": 56212,
+          "sha256": "9921fef9a5cc4d1793f86a0b81cf6248300714d41f9ade88ef9305fa19619365",
+          "file": "430x932-hair-from-click-honey.png",
+          "debug": {
+            "hairColor": "hc-honey",
+            "hairHidden": false,
+            "hairVisible": true,
+            "sproutVisible": true,
+            "look": {
+              "mood": "happy",
+              "top": "history-robe",
+              "hairColor": "hc-honey"
+            }
+          }
+        },
+        "hairColors": {
+          "hc-ink": {
+            "ok": true,
+            "ms": 647,
+            "bytes": 52726,
+            "sha256": "1b0a45bd063adbfed90876d918f7a5998f43ffea8c5a7ce19d86d545545c3c5f",
+            "file": "430x932-hair-hc-ink.png",
+            "debug": {
+              "hairColor": "hc-ink",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-ink"
+              }
+            }
+          },
+          "hc-chestnut": {
+            "ok": true,
+            "ms": 469,
+            "bytes": 52946,
+            "sha256": "2c7050d8ec2a2fda3e7dd0df98362ca9c816e032cb2dcdbd7f40cf72ad67d441",
+            "file": "430x932-hair-hc-chestnut.png",
+            "debug": {
+              "hairColor": "hc-chestnut",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-chestnut"
+              }
+            }
+          },
+          "hc-honey": {
+            "ok": true,
+            "ms": 434,
+            "bytes": 52792,
+            "sha256": "c7fd3c59f02362a1cee67b3992d0193af869c9c3ddc27aea64201730215afcba",
+            "file": "430x932-hair-hc-honey.png",
+            "debug": {
+              "hairColor": "hc-honey",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-honey"
+              }
+            }
+          },
+          "hc-mint": {
+            "ok": true,
+            "ms": 459,
+            "bytes": 52710,
+            "sha256": "8004e382721b3bba31cc720cc8aabcadb6274d458a5f0739879abee95db27eee",
+            "file": "430x932-hair-hc-mint.png",
+            "debug": {
+              "hairColor": "hc-mint",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-mint"
+              }
+            }
+          },
+          "hc-silver": {
+            "ok": true,
+            "ms": 443,
+            "bytes": 52361,
+            "sha256": "85fa126e352ec2f9db788f394f24d034711e03df7a1f1b1610b392df859a2f6a",
+            "file": "430x932-hair-hc-silver.png",
+            "debug": {
+              "hairColor": "hc-silver",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-silver"
+              }
+            }
+          },
+          "hc-flame": {
+            "ok": true,
+            "ms": 488,
+            "bytes": 52972,
+            "sha256": "9a070b44ae142ba4c5cfadfe5c8347dd98d56b286d0cac08db3f28a690d0842a",
+            "file": "430x932-hair-hc-flame.png",
+            "debug": {
+              "hairColor": "hc-flame",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-flame"
+              }
+            }
+          },
+          "hc-mist": {
+            "ok": true,
+            "ms": 436,
+            "bytes": 52677,
+            "sha256": "6088d23e87c52503d7127c70416c333ae336588e85d220b8efa5457c7eb749f8",
+            "file": "430x932-hair-hc-mist.png",
+            "debug": {
+              "hairColor": "hc-mist",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-mist"
+              }
+            }
+          },
+          "hc-violet": {
+            "ok": true,
+            "ms": 436,
+            "bytes": 52823,
+            "sha256": "55b86470e9a56897e6ea88f7c4f875ca15f40b6720c402b5de7be125edef0fd1",
+            "file": "430x932-hair-hc-violet.png",
+            "debug": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-violet"
+              }
+            }
+          }
+        },
+        "diverAfter": {
+          "bytes": 60813,
+          "sha256": "39044dcf03e619d9715ef1c52133cbc242c8f395b56d45fd65fbd27022447424",
+          "file": "430x932-diver-after.png",
+          "debug": {
+            "hairColor": "hc-flame",
+            "hairHidden": true,
+            "hairVisible": false,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "helm-diver",
+              "top": "history-robe",
+              "hairColor": "hc-flame"
+            }
+          }
+        },
+        "diverAfterMint": {
+          "bytes": 60813,
+          "sha256": "39044dcf03e619d9715ef1c52133cbc242c8f395b56d45fd65fbd27022447424",
+          "file": "430x932-diver-after-mint.png",
+          "debug": {
+            "hairColor": "hc-mint",
+            "hairHidden": true,
+            "hairVisible": false,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "helm-diver",
+              "top": "history-robe",
+              "hairColor": "hc-mint"
+            }
+          }
+        },
+        "diverHatRestored": {
+          "bytes": 57390,
+          "sha256": "b347b4554b58c4647aea0b3db763920a83ff51fc38a6e25169a9d3215a2c2607",
+          "file": "430x932-diver-hat-restored.png",
+          "debug": {
+            "hairColor": "hc-flame",
+            "hairHidden": false,
+            "hairVisible": true,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "hairColor": "hc-flame"
+            }
+          }
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "coldThumbs": true,
+        "hairShelf": {
+          "found": true,
+          "chips": [
+            {
+              "name": "墨黑",
+              "state": "使用中",
+              "active": true,
+              "owned": true,
+              "swatch": "background-color: rgb(47, 43, 39);"
+            },
+            {
+              "name": "栗棕",
+              "state": "60 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(122, 79, 50);"
+            },
+            {
+              "name": "蜜金",
+              "state": "已拥有",
+              "active": false,
+              "owned": true,
+              "swatch": "background-color: rgb(201, 154, 78);"
+            },
+            {
+              "name": "薄荷",
+              "state": "已拥有",
+              "active": false,
+              "owned": true,
+              "swatch": "background-color: rgb(121, 199, 165);"
+            },
+            {
+              "name": "雪银",
+              "state": "已拥有",
+              "active": false,
+              "owned": true,
+              "swatch": "background-color: rgb(227, 232, 238);"
+            },
+            {
+              "name": "焰红",
+              "state": "120 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(217, 72, 47);"
+            },
+            {
+              "name": "雾蓝",
+              "state": "160 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(143, 182, 217);"
+            },
+            {
+              "name": "星紫",
+              "state": "200 金币",
+              "active": false,
+              "owned": false,
+              "swatch": "background-color: rgb(138, 107, 191);"
+            }
+          ]
+        },
+        "hairSelect": {
+          "ok": true,
+          "ms": 1448
+        },
+        "hairTryOn": {
+          "trying": true,
+          "tag": "试穿",
+          "tryTitle": "试穿 1 件 · 合计 120 金币"
+        },
+        "hairBuy": {
+          "ok": true,
+          "coins": 380,
+          "owned": true,
+          "hairColor": "hc-flame",
+          "trybarGone": true
+        },
+        "diver": {
+          "diverOk": true,
+          "restoredOk": true
+        },
+        "preview": {
+          "sameScene": true,
+          "created": 2,
+          "active": 2,
+          "canvases": 2,
+          "stageCanvasesInPreview": 1
+        },
+        "quizHair": {
+          "changed": true,
+          "ms": 469,
+          "lenA": 90724,
+          "lenB": 91140
+        },
+        "collection": {
+          "showcaseCards": 4,
+          "v11Count": 13,
+          "broken": 0,
+          "has2dCompare": false
+        }
+      },
+      "frames": {
+        "strength0Before": {
+          "bytes": 59162,
+          "sha256": "424e8ea2d1f75cd552651d673b1750eecf2f2b4d916eeb8c1fd1b578f217d885",
+          "file": "375x812-strength0-before.png",
+          "debug": {
+            "hairVisible": true,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "glasses": "b6-glass-bolt",
+              "iris": "b6-iris-galaxy"
+            }
+          }
+        },
+        "diverBefore": {
+          "bytes": 61147,
+          "sha256": "8acdb9b08a35182930c6d81a765b56ce7d359878a79889c79c44942dce271f1c",
+          "file": "375x812-diver-before.png",
+          "debug": {
+            "hairVisible": false,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "helm-diver",
+              "top": "history-robe"
+            }
+          }
+        },
+        "strength0After": {
+          "bytes": 59162,
+          "sha256": "424e8ea2d1f75cd552651d673b1750eecf2f2b4d916eeb8c1fd1b578f217d885",
+          "file": "375x812-strength0-after.png",
+          "debug": {
+            "hairColor": "",
+            "hairHidden": false,
+            "hairVisible": true,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "glasses": "b6-glass-bolt",
+              "iris": "b6-iris-galaxy"
+            }
+          }
+        },
+        "hairHoneyFromClick": {
+          "bytes": 56212,
+          "sha256": "9921fef9a5cc4d1793f86a0b81cf6248300714d41f9ade88ef9305fa19619365",
+          "file": "375x812-hair-from-click-honey.png",
+          "debug": {
+            "hairColor": "hc-honey",
+            "hairHidden": false,
+            "hairVisible": true,
+            "sproutVisible": true,
+            "look": {
+              "mood": "happy",
+              "top": "history-robe",
+              "hairColor": "hc-honey"
+            }
+          }
+        },
+        "hairColors": {
+          "hc-ink": {
+            "ok": true,
+            "ms": 587,
+            "bytes": 52726,
+            "sha256": "1b0a45bd063adbfed90876d918f7a5998f43ffea8c5a7ce19d86d545545c3c5f",
+            "file": "375x812-hair-hc-ink.png",
+            "debug": {
+              "hairColor": "hc-ink",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-ink"
+              }
+            }
+          },
+          "hc-chestnut": {
+            "ok": true,
+            "ms": 448,
+            "bytes": 52946,
+            "sha256": "2c7050d8ec2a2fda3e7dd0df98362ca9c816e032cb2dcdbd7f40cf72ad67d441",
+            "file": "375x812-hair-hc-chestnut.png",
+            "debug": {
+              "hairColor": "hc-chestnut",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-chestnut"
+              }
+            }
+          },
+          "hc-honey": {
+            "ok": true,
+            "ms": 467,
+            "bytes": 52792,
+            "sha256": "c7fd3c59f02362a1cee67b3992d0193af869c9c3ddc27aea64201730215afcba",
+            "file": "375x812-hair-hc-honey.png",
+            "debug": {
+              "hairColor": "hc-honey",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-honey"
+              }
+            }
+          },
+          "hc-mint": {
+            "ok": true,
+            "ms": 481,
+            "bytes": 52710,
+            "sha256": "8004e382721b3bba31cc720cc8aabcadb6274d458a5f0739879abee95db27eee",
+            "file": "375x812-hair-hc-mint.png",
+            "debug": {
+              "hairColor": "hc-mint",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-mint"
+              }
+            }
+          },
+          "hc-silver": {
+            "ok": true,
+            "ms": 450,
+            "bytes": 52361,
+            "sha256": "85fa126e352ec2f9db788f394f24d034711e03df7a1f1b1610b392df859a2f6a",
+            "file": "375x812-hair-hc-silver.png",
+            "debug": {
+              "hairColor": "hc-silver",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-silver"
+              }
+            }
+          },
+          "hc-flame": {
+            "ok": true,
+            "ms": 425,
+            "bytes": 52972,
+            "sha256": "9a070b44ae142ba4c5cfadfe5c8347dd98d56b286d0cac08db3f28a690d0842a",
+            "file": "375x812-hair-hc-flame.png",
+            "debug": {
+              "hairColor": "hc-flame",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-flame"
+              }
+            }
+          },
+          "hc-mist": {
+            "ok": true,
+            "ms": 446,
+            "bytes": 52677,
+            "sha256": "6088d23e87c52503d7127c70416c333ae336588e85d220b8efa5457c7eb749f8",
+            "file": "375x812-hair-hc-mist.png",
+            "debug": {
+              "hairColor": "hc-mist",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-mist"
+              }
+            }
+          },
+          "hc-violet": {
+            "ok": true,
+            "ms": 469,
+            "bytes": 52823,
+            "sha256": "55b86470e9a56897e6ea88f7c4f875ca15f40b6720c402b5de7be125edef0fd1",
+            "file": "375x812-hair-hc-violet.png",
+            "debug": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true,
+              "look": {
+                "mood": "happy",
+                "hairColor": "hc-violet"
+              }
+            }
+          }
+        },
+        "diverAfter": {
+          "bytes": 60813,
+          "sha256": "39044dcf03e619d9715ef1c52133cbc242c8f395b56d45fd65fbd27022447424",
+          "file": "375x812-diver-after.png",
+          "debug": {
+            "hairColor": "hc-flame",
+            "hairHidden": true,
+            "hairVisible": false,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "helm-diver",
+              "top": "history-robe",
+              "hairColor": "hc-flame"
+            }
+          }
+        },
+        "diverAfterMint": {
+          "bytes": 60813,
+          "sha256": "39044dcf03e619d9715ef1c52133cbc242c8f395b56d45fd65fbd27022447424",
+          "file": "375x812-diver-after-mint.png",
+          "debug": {
+            "hairColor": "hc-mint",
+            "hairHidden": true,
+            "hairVisible": false,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "helm-diver",
+              "top": "history-robe",
+              "hairColor": "hc-mint"
+            }
+          }
+        },
+        "diverHatRestored": {
+          "bytes": 57390,
+          "sha256": "b347b4554b58c4647aea0b3db763920a83ff51fc38a6e25169a9d3215a2c2607",
+          "file": "375x812-diver-hat-restored.png",
+          "debug": {
+            "hairColor": "hc-flame",
+            "hairHidden": false,
+            "hairVisible": true,
+            "sproutVisible": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "hairColor": "hc-flame"
+            }
+          }
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ]
+}

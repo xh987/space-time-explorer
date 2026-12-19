@@ -1,0 +1,22 @@
+{
+ "AVATAR_BASE_VERSION": "v1-c12e55be",
+ "AVATAR_RENDER_VERSION": "r3-beta8p2",
+ "keys": {
+  "none": "xingya-avatar-v1:v1-c12e55be:quiz:5f135ee3c211d02d18f4cbe12ad5907886ae204b7dbbe7bea602529b12b7f9dd:happy:64@1:r3-beta8p2",
+  "ink": "xingya-avatar-v1:v1-c12e55be:quiz:f7620fac1c3bc280fb7cdf51e7359b3624b5a275c1025725c3a95483fa7d4ffa:happy:64@1:r3-beta8p2",
+  "honey": "xingya-avatar-v1:v1-c12e55be:quiz:c4bf55d41b18e540b777a8944282e76b9739ca8757092d05438cce46ad06d284:happy:64@1:r3-beta8p2",
+  "unknown": "xingya-avatar-v1:v1-c12e55be:quiz:5f135ee3c211d02d18f4cbe12ad5907886ae204b7dbbe7bea602529b12b7f9dd:happy:64@1:r3-beta8p2"
+ },
+ "sigs": {
+  "none": "r3-beta8p2|happy|5f135ee3c211d02d18f4cbe12ad5907886ae204b7dbbe7bea602529b12b7f9dd",
+  "ink": "r3-beta8p2|happy|f7620fac1c3bc280fb7cdf51e7359b3624b5a275c1025725c3a95483fa7d4ffa",
+  "honey": "r3-beta8p2|happy|c4bf55d41b18e540b777a8944282e76b9739ca8757092d05438cce46ad06d284",
+  "unknown": "r3-beta8p2|happy|5f135ee3c211d02d18f4cbe12ad5907886ae204b7dbbe7bea602529b12b7f9dd"
+ },
+ "hashes": {
+  "none": "5f135ee3c211d02d18f4cbe12ad5907886ae204b7dbbe7bea602529b12b7f9dd",
+  "ink": "f7620fac1c3bc280fb7cdf51e7359b3624b5a275c1025725c3a95483fa7d4ffa",
+  "honey": "c4bf55d41b18e540b777a8944282e76b9739ca8757092d05438cce46ad06d284",
+  "unknown": "5f135ee3c211d02d18f4cbe12ad5907886ae204b7dbbe7bea602529b12b7f9dd"
+ }
+}

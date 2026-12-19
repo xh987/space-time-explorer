@@ -37,19 +37,30 @@ test('缩略图总量控制在 500KB 以内', () => {
 
 test('货架正式商品都用图片，未建模旧件保留显式回退', () => {
   const shelf = WARDROBE_SLOTS.flatMap((slot) => shelfItemsOfSlot(slot))
-  assert.equal(shelf.length, 72)
-  for (const item of shelf) {
+  // beta.9：72 件 3D 正式商品 + 8 个 2D 发色
+  assert.equal(shelf.length, 80)
+  const official = shelf.filter((item) => item.slot !== 'hairColor')
+  assert.equal(official.length, 72)
+  for (const item of official) {
     assert.equal(item.thumbImage, `/static/xingya-thumbs/${item.id}.webp`, `${item.id} 未走图片缩略图`)
     assert.ok(fs.existsSync(thumbPath(item.id)), `${item.id} 图片路径不存在`)
+  }
+  const hairColors = shelf.filter((item) => item.slot === 'hairColor')
+  assert.equal(hairColors.length, 8)
+  for (const item of hairColors) {
+    assert.equal(item.thumbImage, undefined, `${item.id} 发色应走色块`)
+    assert.ok(/^#[0-9a-f]{6}$/i.test(item.color), `${item.id} 缺少发色色值`)
+    assert.ok(item.filter, `${item.id} 缺少 2D 滤镜`)
   }
   // 未建模旧件不算正式商品：仍保留旧 2D 立绘，避免出现空缩略图
   for (const item of LEGACY_LAYER_ITEMS) {
     assert.equal(item.thumbImage, undefined)
     assert.ok(item.thumb && item.thumb.endsWith('.png'), `${item.id} 缺少显式回退立绘`)
   }
-  // 色块回退只留给既无 3D 图也无旧立绘的条目（发色/背景渐变），不再落到正式商品上
-  const colorOnly = WARDROBE_SLOTS.flatMap((slot) => shelfItemsOfSlot(slot)).filter((item) => !item.thumbImage)
-  assert.equal(colorOnly.length, 0)
+  // 色块回退只剩发色（无旧立绘的条目）；背景渐变等不上架
+  const colorOnly = shelf.filter((item) => !item.thumbImage)
+  assert.equal(colorOnly.length, 8)
+  assert.ok(colorOnly.every((item) => item.slot === 'hairColor'))
 })
 
 test('itemById 能取到缩略图字段，9 件 P1 与 20 件 beta.8 配饰按正式 ID 命中', () => {

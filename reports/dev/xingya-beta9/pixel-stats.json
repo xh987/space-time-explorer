@@ -1,0 +1,64 @@
+{
+  "430x932": {
+    "strength0": {
+      "diffPixels": 0,
+      "total": 106929,
+      "maxDiff": 0,
+      "bbox": null
+    },
+    "diverFlameVsMint": {
+      "diffPixels": 0,
+      "total": 106929,
+      "maxDiff": 0,
+      "bbox": null
+    },
+    "diverOldVsNew": {
+      "diffPixels": 807,
+      "total": 106929,
+      "maxDiff": 128,
+      "bbox": [
+        109,
+        75,
+        166,
+        260
+      ]
+    },
+    "strictFlameRed": {
+      "diver-before": 964,
+      "diver-after": 964,
+      "diver-hat-restored": 1713,
+      "hair-hc-flame": 1688
+    }
+  },
+  "375x812": {
+    "strength0": {
+      "diffPixels": 0,
+      "total": 106929,
+      "maxDiff": 0,
+      "bbox": null
+    },
+    "diverFlameVsMint": {
+      "diffPixels": 0,
+      "total": 106929,
+      "maxDiff": 0,
+      "bbox": null
+    },
+    "diverOldVsNew": {
+      "diffPixels": 807,
+      "total": 106929,
+      "maxDiff": 128,
+      "bbox": [
+        109,
+        75,
+        166,
+        260
+      ]
+    },
+    "strictFlameRed": {
+      "diver-before": 964,
+      "diver-after": 964,
+      "diver-hat-restored": 1713,
+      "hair-hc-flame": 1688
+    }
+  }
+}

@@ -14,6 +14,14 @@
 
 import { lookForTheme, resolveLook, lookItem } from './catalog.js'
 import { faceConflict, getFaceProfile } from './face-rules.js'
+import { HAIR_COLORS } from '../utils/partnerCatalog.js'
+
+// beta.9：2D 已有 8 个发色（hc-*）透传到 3D look；未知/脏值安全回退为无发色。
+const HAIR_COLOR_HEX = new Map(HAIR_COLORS.map((row) => [row[0], row[4]]))
+
+export function hairColorHex(id) {
+  return typeof id === 'string' ? (HAIR_COLOR_HEX.get(id) || '') : ''
+}
 
 const THEME_ALIASES = {
   his: 'history', history: 'history',
@@ -192,6 +200,17 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
     } else {
       look[slot] = preset[slot]
       resolutions.push({ slot, formalId: requestedId, modelId: preset[slot], status: 'theme-fallback' })
+    }
+  }
+
+  // 发色：只接受 2D 正式目录里的 hc-*；未知值不进入 look，渲染回退基础发色。
+  const requestedHairColor = typeof source.hairColor === 'string' ? source.hairColor.trim() : ''
+  if (requestedHairColor) {
+    if (hairColorHex(requestedHairColor)) {
+      look.hairColor = requestedHairColor
+      resolutions.push({ slot: 'hairColor', formalId: requestedHairColor, modelId: requestedHairColor, status: 'exact' })
+    } else {
+      resolutions.push({ slot: 'hairColor', formalId: requestedHairColor, modelId: null, status: 'invalid' })
     }
   }
 

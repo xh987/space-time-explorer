@@ -18,9 +18,15 @@ export function isNewLayerItem(id) {
   return Boolean(id) && ITEM_MAP.has(id)
 }
 
+// beta.9：2D 已有 8 个发色（hc-*）不依赖 3D 目录条目，单独放行上架；其余仍按 3D 目录过滤。
+export function isShelfableHairColor(item) {
+  return Boolean(item) && item.slot === 'hairColor' && typeof item.id === 'string' && item.id.startsWith('hc-')
+}
+
 // 货架副本统一带上 deprecated 标记；原目录对象不被改写
 export function markShelfItem(item) {
-  return { ...item, deprecated: !isNewLayerItem(item.id) }
+  const deprecated = !isNewLayerItem(item.id) && !isShelfableHairColor(item)
+  return { ...item, deprecated }
 }
 
 export function shelfItemsOfSlot(slot, { onlyNewLayers = SHELF_ONLY_NEW_LAYERS } = {}) {

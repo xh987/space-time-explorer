@@ -10,6 +10,9 @@ import { recolorXingyaImageData } from './appearance.js'
 const GLB_PATH = 'static/xingya-base.glb'
 const MASK_PATH = 'static/xingya-mask.png'
 const TOP_TEXTURE_LIMIT = 2
+// beta.9：xingya-mask.png 新增的头发 role（离线 build_mask.py 写入 R=5）
+export const HAIR_MASK_ROLE = 5
+const HAIR_MASK_SIZE = 1024
 
 let basePromise = null
 let baseAssets = null
@@ -79,6 +82,91 @@ function readSourceTexture(template) {
   }
 }
 
+/** 从 2048 蒙版降采样出 1024 R8 头发遮罩（2×2 任一拍到 role 5 即保留，避免细发丝丢失） */
+function buildHairMaskTexture(uvMask, base) {
+  const src = uvMask.data
+  const sw = uvMask.width
+  const sh = uvMask.height
+  const size = HAIR_MASK_SIZE
+  const data = new Uint8Array(size * size)
+  const sx = sw / size
+  const sy = sh / size
+  for (let y = 0; y < size; y += 1) {
+    const py0 = Math.min(sh - 1, Math.floor(y * sy))
+    const py1 = Math.min(sh - 1, py0 + Math.max(1, Math.floor(sy)) - 1)
+    for (let x = 0; x < size; x += 1) {
+      const px0 = Math.min(sw - 1, Math.floor(x * sx))
+      const px1 = Math.min(sw - 1, px0 + Math.max(1, Math.floor(sx)) - 1)
+      let hit = 0
+      for (let py = py0; py <= py1 && !hit; py += 1) {
+        for (let px = px0; px <= px1; px += 1) {
+          if (src[(py * sw + px) * 4] === HAIR_MASK_ROLE) {
+            hit = 1
+            break
+          }
+        }
+      }
+      data[y * size + x] = hit ? 255 : 0
+    }
+  }
+  const texture = new THREE.DataTexture(data, size, size, THREE.RedFormat, THREE.UnsignedByteType)
+  texture.flipY = base.flipY
+  texture.wrapS = THREE.ClampToEdgeWrapping
+  texture.wrapT = THREE.ClampToEdgeWrapping
+  texture.minFilter = THREE.LinearFilter
+  texture.magFilter = THREE.LinearFilter
+  texture.generateMipmaps = false
+  texture.colorSpace = THREE.NoColorSpace
+  texture.needsUpdate = true
+  return texture
+}
+
+const HAIR_FRAGMENT_HEAD = '#include <common>'
+const HAIR_FRAGMENT_DECL = `#include <common>
+uniform sampler2D uHairMask;
+uniform vec3 uHairColor;
+uniform float uHairStrength;
+uniform float uHairHide;
+uniform vec3 uHairSkinColor;`
+const HAIR_FRAGMENT_BODY = `#include <map_fragment>
+#if defined( USE_MAP )
+  float xhMask = texture2D( uHairMask, vMapUv ).r;
+  if ( xhMask > 0.001 && ( uHairStrength > 0.001 || uHairHide > 0.001 ) ) {
+    float xhLum = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
+    // 隐藏模式（潜水盔）：用肤色覆盖 role5 头发像素，避免任何发色漏出头盔。
+    float xhSkinShade = clamp( 0.78 + xhLum * 0.55, 0.72, 1.06 );
+    vec3 xhSkin = uHairSkinColor * xhSkinShade;
+    float xhTintShade = clamp( 0.72 + xhLum * 1.25, 0.52, 1.42 );
+    vec3 xhTint = uHairColor * xhTintShade;
+    vec3 xhNormal = mix( diffuseColor.rgb, xhTint, clamp( uHairStrength, 0.0, 1.0 ) );
+    vec3 xhHidden = mix( diffuseColor.rgb, xhSkin, clamp( uHairHide, 0.0, 1.0 ) );
+    diffuseColor.rgb = mix( xhHidden, xhNormal, 1.0 - clamp( uHairHide, 0.0, 1.0 ) );
+  }
+#endif`
+
+export function attachHairShader(material, hairMaskTexture) {
+  const uniforms = {
+    uHairMask: { value: hairMaskTexture },
+    uHairColor: { value: new THREE.Color('#7a4f32') },
+    uHairStrength: { value: 0 },
+    uHairHide: { value: 0 },
+    uHairSkinColor: { value: new THREE.Color('#efc4a2') }
+  }
+  material.userData = { ...(material.userData || {}), xingyaHairUniforms: uniforms }
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uHairMask = uniforms.uHairMask
+    shader.uniforms.uHairColor = uniforms.uHairColor
+    shader.uniforms.uHairStrength = uniforms.uHairStrength
+    shader.uniforms.uHairHide = uniforms.uHairHide
+    shader.uniforms.uHairSkinColor = uniforms.uHairSkinColor
+    shader.fragmentShader = shader.fragmentShader
+      .replace(HAIR_FRAGMENT_HEAD, HAIR_FRAGMENT_DECL)
+      .replace('#include <map_fragment>', HAIR_FRAGMENT_BODY)
+  }
+  material.customProgramCacheKey = () => 'xingya-hair-v1'
+  return material
+}
+
 async function loadBaseOnce() {
   const [uvMask, gltf] = await Promise.all([
     loadMaskImageData(),
@@ -99,8 +187,10 @@ async function loadBaseOnce() {
     width: source.data.width,
     height: source.data.height,
     baseTexture: null,
-    historyTexture: null
+    historyTexture: null,
+    hairMaskTexture: null
   }
+  base.hairMaskTexture = buildHairMaskTexture(uvMask, base)
   const baseCopy = new ImageData(new Uint8ClampedArray(source.data.data), base.width, base.height)
   recolorXingyaImageData(baseCopy, 'base', uvMask)
   base.baseTexture = textureFromImageData(baseCopy, base)
@@ -142,13 +232,14 @@ export function getLoadedBaseAvatar() {
  * 克隆基础角色：几何与贴图共享，材质按场景克隆（各场景可独立换上衣贴图），
  * 几何带 sharedAsset 标记，场景 dispose 时跳过释放共享资源。
  */
-export function cloneBaseAvatar(template) {
+export function cloneBaseAvatar(template, assets = baseAssets) {
   const clone = template.clone(true)
   clone.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return
     const cloneMaterial = (mat) => {
       const copy = mat.clone()
       copy.userData = { ...(mat.userData || {}), xingyaAvatarMaterial: true }
+      // 发色 shader 按需挂载（首次发色/潜水盔隐藏才注入），无发色基础形象完全沿用旧 program。
       return copy
     }
     object.material = Array.isArray(object.material) ? object.material.map(cloneMaterial) : cloneMaterial(object.material)

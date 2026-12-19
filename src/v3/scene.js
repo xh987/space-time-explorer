@@ -9,13 +9,13 @@ import { buildStarSproutAccessories, normalizeAvatar } from './model-character.j
 import { DEFAULT_XINGYA_OPTIONS, VIEW_FRAMING, cameraDirection, resolveViewHeight } from './state.js'
 import { WearableRig, outfitColor } from './wearables.js'
 import { ITEM_MAP, headwearVisibility } from './catalog.js'
-import { normalizeExpression } from './look-adapter.js'
-import { warmBaseAvatar, cloneBaseAvatar, getTopOutfitTextureSync } from './base-cache.js'
+import { normalizeExpression, hairColorHex } from './look-adapter.js'
+import { warmBaseAvatar, cloneBaseAvatar, getTopOutfitTextureSync, attachHairShader } from './base-cache.js'
 
 // dispose 自测用：window.__xingya3d 暴露场景生命周期与网格计数，便于 DevTools 核对无残留。
 export const xingyaDebug = {
   created: 0, disposed: 0, active: 0, meshes: 0, look: null, view: 'full',
-  sproutVisible: true, hairVisible: true, instances: new Set()
+  sproutVisible: true, hairVisible: true, hairColor: '', hairHidden: false, instances: new Set()
 }
 if (typeof window !== 'undefined') window.__xingya3d = xingyaDebug
 
@@ -43,6 +43,7 @@ export class XingyaScene {
     this.atmosphere = new THREE.Group()
     this.stageObjects = new THREE.Group()
     this.uvMask = null
+    this.hairMaskTexture = null
     this.accessories = null
     this.expression = ''
     this.wearables = new WearableRig()
@@ -202,11 +203,12 @@ export class XingyaScene {
       const assets = await warmBaseAvatar()
       if (this.disposed) return
       this.uvMask = assets.uvMask
+      this.hairMaskTexture = assets.hairMaskTexture || null
       this.originalTextureData = assets.originalTextureData
       this.sourceFlipY = assets.flipY
       this.outfitTextures = { base: assets.baseTexture, history: assets.historyTexture }
       this.applyTextureAnisotropy()
-      const source = cloneBaseAvatar(assets.template)
+      const source = cloneBaseAvatar(assets.template, assets)
       this.avatar = normalizeAvatar(source)
       this.scene.add(this.avatar)
       this.accessories = buildStarSproutAccessories()
@@ -301,7 +303,7 @@ export class XingyaScene {
 
   syncSproutVisibility() {
     // 装帽隐藏嫩芽（本批 8 件与既有 3D 头饰），卸帽恢复；潜水盔额外视觉隐藏头发，
-    // 只改节点 visible，不动 layers / owned / 存档。
+    // 只改节点 visible 与发色 uniform，不动 layers / owned / 存档。
     const vis = headwearVisibility(this.look)
     const sprout = this.accessories?.root.getObjectByName('sprout')
     if (sprout) sprout.visible = vis.sproutVisible
@@ -311,6 +313,42 @@ export class XingyaScene {
     }
     xingyaDebug.sproutVisible = vis.sproutVisible
     xingyaDebug.hairVisible = vis.hairVisible
+    this.applyHairColor()
+  }
+
+  /**
+   * 发色 / 潜水盔隐藏头发：只更新材质 uniform（role5 遮罩），
+   * 不重染 2048 diffuse、不重建贴图；换色即时生效。
+   */
+  applyHairColor() {
+    if (!this.avatar) return
+    const look = this.look || {}
+    const id = typeof look.hairColor === 'string' ? look.hairColor : ''
+    const hex = hairColorHex(id)
+    const hidden = !headwearVisibility(look).hairVisible
+    const needsHairShader = Boolean(hex) || hidden
+    this.avatar.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return
+      const materials = Array.isArray(object.material) ? object.material : [object.material]
+      materials.forEach((mat) => {
+        if (!mat) return
+        if (!mat.userData.xingyaHairUniforms) {
+          if (!needsHairShader || !this.hairMaskTexture || !(mat instanceof THREE.MeshStandardMaterial)) return
+          attachHairShader(mat, this.hairMaskTexture)
+          mat.needsUpdate = true
+        }
+        const uniforms = mat.userData.xingyaHairUniforms
+        if (hex) {
+          uniforms.uHairColor.value.set(hex)
+          uniforms.uHairStrength.value = 1
+        } else {
+          uniforms.uHairStrength.value = 0
+        }
+        uniforms.uHairHide.value = hidden ? 1 : 0
+      })
+    })
+    xingyaDebug.hairColor = hex ? id : ''
+    xingyaDebug.hairHidden = hidden
   }
 
   setWardrobeView(view) {
