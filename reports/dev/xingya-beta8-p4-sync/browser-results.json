@@ -1,0 +1,378 @@
+{
+  "asserts": [
+    {
+      "name": "商品图 小纸船航海帽 176 WebP 正常加载",
+      "ok": true,
+      "detail": "{\"src\":\"/static/xingya-thumbs/hat-paper-boat.webp\",\"w\":176,\"h\":176}"
+    },
+    {
+      "name": "头像 小纸船航海帽 36/48/64 正常且 48px 有透明边距不裁顶",
+      "ok": true,
+      "detail": "36={\"src\":\"/static/xingya-headwear/avatars/hat-paper-boat-36.png\",\"w\":36,\"h\":36,\"top\":1,\"bottom\":34,\"left\":1,\"right\":34,\"opaque\":755} 48={\"src\":\"/static/xingya-headwear/avatars/hat-paper-boat-48.png\",\"w\":48,\"h\":48,\"top\":2,\"bottom\":45,\"left\":2,\"right\":45,\"opaque\":1239} 64top=2"
+    },
+    {
+      "name": "商品图 探索放大镜 176 WebP 正常加载",
+      "ok": true,
+      "detail": "{\"src\":\"/static/xingya-thumbs/hat-magnifier.webp\",\"w\":176,\"h\":176}"
+    },
+    {
+      "name": "头像 探索放大镜 36/48/64 正常且 48px 有透明边距不裁顶",
+      "ok": true,
+      "detail": "36={\"src\":\"/static/xingya-headwear/avatars/hat-magnifier-36.png\",\"w\":36,\"h\":36,\"top\":1,\"bottom\":34,\"left\":2,\"right\":32,\"opaque\":761} 48={\"src\":\"/static/xingya-headwear/avatars/hat-magnifier-48.png\",\"w\":48,\"h\":48,\"top\":2,\"bottom\":45,\"left\":4,\"right\":43,\"opaque\":1255} 64top=2"
+    },
+    {
+      "name": "商品图 积雨云小帽 176 WebP 正常加载",
+      "ok": true,
+      "detail": "{\"src\":\"/static/xingya-thumbs/hat-rain-cloud.webp\",\"w\":176,\"h\":176}"
+    },
+    {
+      "name": "头像 积雨云小帽 36/48/64 正常且 48px 有透明边距不裁顶",
+      "ok": true,
+      "detail": "36={\"src\":\"/static/xingya-headwear/avatars/hat-rain-cloud-36.png\",\"w\":36,\"h\":36,\"top\":1,\"bottom\":34,\"left\":2,\"right\":32,\"opaque\":817} 48={\"src\":\"/static/xingya-headwear/avatars/hat-rain-cloud-48.png\",\"w\":48,\"h\":48,\"top\":2,\"bottom\":45,\"left\":4,\"right\":43,\"opaque\":1357} 64top=2"
+    },
+    {
+      "name": "商品图 月牙摇篮帽 176 WebP 正常加载",
+      "ok": true,
+      "detail": "{\"src\":\"/static/xingya-thumbs/hat-moon-cradle.webp\",\"w\":176,\"h\":176}"
+    },
+    {
+      "name": "头像 月牙摇篮帽 36/48/64 正常且 48px 有透明边距不裁顶",
+      "ok": true,
+      "detail": "36={\"src\":\"/static/xingya-headwear/avatars/hat-moon-cradle-36.png\",\"w\":36,\"h\":36,\"top\":1,\"bottom\":34,\"left\":2,\"right\":32,\"opaque\":771} 48={\"src\":\"/static/xingya-headwear/avatars/hat-moon-cradle-48.png\",\"w\":48,\"h\":48,\"top\":2,\"bottom\":45,\"left\":4,\"right\":43,\"opaque\":1283} 64top=2"
+    },
+    {
+      "name": "伙伴页货架 4 件新缩略图与其余 4 件均加载无破图",
+      "ok": true,
+      "detail": "hat-paper-boat:./static/xingya-thumbs/hat-paper-boat.webp:176x176 | hat-magnifier:./static/xingya-thumbs/hat-magnifier.webp:176x176 | hat-rain-cloud:./static/xingya-thumbs/hat-rain-cloud.webp:176x176 | hat-moon-cradle:./static/xingya-thumbs/hat-moon-cradle.webp:176x176 | hat-hourglass:./static/xingya-thumbs/hat-hourglass.webp:176x176 | hat-rocket:./static/xingya-thumbs/hat-rocket.webp:176x176 | hat-lighthouse:./static/xingya-thumbs/hat-lighthouse.webp:176x176 | helm-diver:./static/xingya-thumbs/helm-diver.webp:176x176"
+    },
+    {
+      "name": "金币商店 4 件新商品图加载成功（176 商品图，无破图）",
+      "ok": true,
+      "detail": "[{\"id\":\"hat-paper-boat\",\"row\":{\"name\":\"小纸船航海帽\",\"state\":\"金币不足\",\"src\":\"./static/xingya-thumbs/hat-paper-boat.webp\",\"loaded\":true,\"w\":176,\"h\":176}},{\"id\":\"hat-magnifier\",\"row\":{\"name\":\"探索放大镜\",\"state\":\"金币不足\",\"src\":\"./static/xingya-thumbs/hat-magnifier.webp\",\"loaded\":true,\"w\":176,\"h\":176}},{\"id\":\"hat-rain-cloud\",\"row\":{\"name\":\"积雨云小帽\",\"state\":\"金币不足\",\"src\":\"./static/xingya-thumbs/hat-rain-cloud.webp\",\"loaded\":true,\"w\":176,\"h\":176}},{\"id\":\"hat-moon-cradle\",\"row\":{\"name\":\"月牙摇篮帽\",\"state\":\"金币不足\",\"src\":\"./static/xingya-thumbs/hat-moon-cradle.webp\",\"loaded\":true,\"w\":176,\"h\":176}}]"
+    },
+    {
+      "name": "金币商店 8 件头饰全部无破图且成就/金币状态正常",
+      "ok": true,
+      "detail": "total=72 broken= states=hat-paper-boat:金币不足 | hat-magnifier:金币不足 | hat-rain-cloud:金币不足 | hat-moon-cradle:金币不足 | hat-hourglass:成就解锁 | hat-rocket:成就解锁 | hat-lighthouse:成就解锁 | helm-diver:金币不足"
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "consoleErrors": [],
+  "failedResponses": [],
+  "products": {
+    "hat-paper-boat": {
+      "src": "/static/xingya-thumbs/hat-paper-boat.webp",
+      "w": 176,
+      "h": 176
+    },
+    "hat-magnifier": {
+      "src": "/static/xingya-thumbs/hat-magnifier.webp",
+      "w": 176,
+      "h": 176
+    },
+    "hat-rain-cloud": {
+      "src": "/static/xingya-thumbs/hat-rain-cloud.webp",
+      "w": 176,
+      "h": 176
+    },
+    "hat-moon-cradle": {
+      "src": "/static/xingya-thumbs/hat-moon-cradle.webp",
+      "w": 176,
+      "h": 176
+    }
+  },
+  "avatars": {
+    "hat-paper-boat": {
+      "36": {
+        "src": "/static/xingya-headwear/avatars/hat-paper-boat-36.png",
+        "w": 36,
+        "h": 36,
+        "top": 1,
+        "bottom": 34,
+        "left": 1,
+        "right": 34,
+        "opaque": 755
+      },
+      "48": {
+        "src": "/static/xingya-headwear/avatars/hat-paper-boat-48.png",
+        "w": 48,
+        "h": 48,
+        "top": 2,
+        "bottom": 45,
+        "left": 2,
+        "right": 45,
+        "opaque": 1239
+      },
+      "64": {
+        "src": "/static/xingya-headwear/avatars/hat-paper-boat-64.png",
+        "w": 64,
+        "h": 64,
+        "top": 2,
+        "bottom": 61,
+        "left": 2,
+        "right": 61,
+        "opaque": 2270
+      }
+    },
+    "hat-magnifier": {
+      "36": {
+        "src": "/static/xingya-headwear/avatars/hat-magnifier-36.png",
+        "w": 36,
+        "h": 36,
+        "top": 1,
+        "bottom": 34,
+        "left": 2,
+        "right": 32,
+        "opaque": 761
+      },
+      "48": {
+        "src": "/static/xingya-headwear/avatars/hat-magnifier-48.png",
+        "w": 48,
+        "h": 48,
+        "top": 2,
+        "bottom": 45,
+        "left": 4,
+        "right": 43,
+        "opaque": 1255
+      },
+      "64": {
+        "src": "/static/xingya-headwear/avatars/hat-magnifier-64.png",
+        "w": 64,
+        "h": 64,
+        "top": 2,
+        "bottom": 61,
+        "left": 5,
+        "right": 58,
+        "opaque": 2289
+      }
+    },
+    "hat-rain-cloud": {
+      "36": {
+        "src": "/static/xingya-headwear/avatars/hat-rain-cloud-36.png",
+        "w": 36,
+        "h": 36,
+        "top": 1,
+        "bottom": 34,
+        "left": 2,
+        "right": 32,
+        "opaque": 817
+      },
+      "48": {
+        "src": "/static/xingya-headwear/avatars/hat-rain-cloud-48.png",
+        "w": 48,
+        "h": 48,
+        "top": 2,
+        "bottom": 45,
+        "left": 4,
+        "right": 43,
+        "opaque": 1357
+      },
+      "64": {
+        "src": "/static/xingya-headwear/avatars/hat-rain-cloud-64.png",
+        "w": 64,
+        "h": 64,
+        "top": 2,
+        "bottom": 61,
+        "left": 5,
+        "right": 58,
+        "opaque": 2463
+      }
+    },
+    "hat-moon-cradle": {
+      "36": {
+        "src": "/static/xingya-headwear/avatars/hat-moon-cradle-36.png",
+        "w": 36,
+        "h": 36,
+        "top": 1,
+        "bottom": 34,
+        "left": 2,
+        "right": 32,
+        "opaque": 771
+      },
+      "48": {
+        "src": "/static/xingya-headwear/avatars/hat-moon-cradle-48.png",
+        "w": 48,
+        "h": 48,
+        "top": 2,
+        "bottom": 45,
+        "left": 4,
+        "right": 43,
+        "opaque": 1283
+      },
+      "64": {
+        "src": "/static/xingya-headwear/avatars/hat-moon-cradle-64.png",
+        "w": 64,
+        "h": 64,
+        "top": 2,
+        "bottom": 61,
+        "left": 4,
+        "right": 58,
+        "opaque": 2363
+      }
+    }
+  },
+  "shop": {
+    "total": 72,
+    "rows": [
+      {
+        "id": "hat-paper-boat",
+        "row": {
+          "name": "小纸船航海帽",
+          "state": "金币不足",
+          "src": "./static/xingya-thumbs/hat-paper-boat.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      },
+      {
+        "id": "hat-magnifier",
+        "row": {
+          "name": "探索放大镜",
+          "state": "金币不足",
+          "src": "./static/xingya-thumbs/hat-magnifier.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      },
+      {
+        "id": "hat-rain-cloud",
+        "row": {
+          "name": "积雨云小帽",
+          "state": "金币不足",
+          "src": "./static/xingya-thumbs/hat-rain-cloud.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      },
+      {
+        "id": "hat-moon-cradle",
+        "row": {
+          "name": "月牙摇篮帽",
+          "state": "金币不足",
+          "src": "./static/xingya-thumbs/hat-moon-cradle.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      },
+      {
+        "id": "hat-hourglass",
+        "row": {
+          "name": "时光沙漏帽",
+          "state": "成就解锁",
+          "src": "./static/xingya-thumbs/hat-hourglass.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      },
+      {
+        "id": "hat-rocket",
+        "row": {
+          "name": "冲刺火箭帽",
+          "state": "成就解锁",
+          "src": "./static/xingya-thumbs/hat-rocket.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      },
+      {
+        "id": "hat-lighthouse",
+        "row": {
+          "name": "领航灯塔帽",
+          "state": "成就解锁",
+          "src": "./static/xingya-thumbs/hat-lighthouse.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      },
+      {
+        "id": "helm-diver",
+        "row": {
+          "name": "深海潜水盔",
+          "state": "金币不足",
+          "src": "./static/xingya-thumbs/helm-diver.webp",
+          "loaded": true,
+          "w": 176,
+          "h": 176
+        }
+      }
+    ],
+    "broken": []
+  },
+  "companion": {
+    "shelf": [
+      {
+        "id": "hat-paper-boat",
+        "found": true,
+        "src": "./static/xingya-thumbs/hat-paper-boat.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      },
+      {
+        "id": "hat-magnifier",
+        "found": true,
+        "src": "./static/xingya-thumbs/hat-magnifier.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      },
+      {
+        "id": "hat-rain-cloud",
+        "found": true,
+        "src": "./static/xingya-thumbs/hat-rain-cloud.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      },
+      {
+        "id": "hat-moon-cradle",
+        "found": true,
+        "src": "./static/xingya-thumbs/hat-moon-cradle.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      },
+      {
+        "id": "hat-hourglass",
+        "found": true,
+        "src": "./static/xingya-thumbs/hat-hourglass.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      },
+      {
+        "id": "hat-rocket",
+        "found": true,
+        "src": "./static/xingya-thumbs/hat-rocket.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      },
+      {
+        "id": "hat-lighthouse",
+        "found": true,
+        "src": "./static/xingya-thumbs/hat-lighthouse.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      },
+      {
+        "id": "helm-diver",
+        "found": true,
+        "src": "./static/xingya-thumbs/helm-diver.webp",
+        "loaded": true,
+        "w": 176,
+        "h": 176
+      }
+    ]
+  },
+  "passedCheck": true
+}
