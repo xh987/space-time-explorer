@@ -1,0 +1,53 @@
+{
+  "batch": "B07",
+  "date": "2026-12-19",
+  "subject": "bio / 生物001-010",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "assetCommit": "d622ec19c5ffee3cdfcd6fac91758bb5531ffef2",
+  "zipCommit": "b86aa64d94d16c6c4120bad1888adb1f0a25e86b",
+  "finalHead": "b86aa64d94d16c6c4120bad1888adb1f0a25e86b",
+  "push": false,
+  "businessCodeChanged": false,
+  "zip": {
+    "name": "ste-collectibles-B07-biology-first-10-v1.zip",
+    "bytes": 2066583,
+    "sha256": "ae64c479ef47159deacbbe8d73c9969ae390cd18d4d6e2d940f7f69d823836f9",
+    "entries": 56,
+    "integrityTest": "passed; 10 GLB entries"
+  },
+  "contents": {
+    "glb": 10,
+    "list256Webp": 10,
+    "detail768Webp": 10,
+    "phoneMockups": 4,
+    "triangles": 55352,
+    "glbBytes": 5363092,
+    "glbMiB": 5.115
+  },
+  "progress": {
+    "history": "20/20",
+    "geography": "20/20",
+    "morality": "20/20",
+    "biology": "10/20",
+    "allCollectibles": "70/100",
+    "remaining": 30
+  },
+  "transformValidation": {
+    "allGlbs": 10,
+    "nodesChecked": 68,
+    "verticesChecked": 166056,
+    "allFinite": true,
+    "report": "batch-07/transform-check.json"
+  },
+  "validation": {
+    "glbReimportedAndRendered": 10,
+    "embeddedTexturesMax": 0,
+    "proceduralMaterialsOnly": true,
+    "mappingHashesChecked": true,
+    "webpDimensionsChecked": true,
+    "cameraBoundsChecked": true,
+    "realDeviceTested": false,
+    "appIntegrated": false
+  },
+  "next": "STOP after B07. Wait for explicit confirmation before B08 bio-011..020."
+}
