@@ -1,0 +1,1077 @@
+{
+  "schema": "xingya-headwear-review/v1",
+  "batch": "xingya-headwear-batch1",
+  "purpose": "Formal v1 fit review; not production catalog data.",
+  "source": {
+    "branch": "design/xingya-headwear-batch1",
+    "fitReviewCommit": "8965442498f10185ac625a252acc363667781b0e"
+  },
+  "rig": {
+    "origin": "HeadCenter",
+    "unit": "reference-head-radius",
+    "axes": {
+      "up": "+Y",
+      "face": "+Z",
+      "right": "+X",
+      "handedness": "right-handed"
+    },
+    "headCenter": [
+      0,
+      -0.03,
+      0
+    ],
+    "headRadii": [
+      1,
+      1.13,
+      0.92
+    ],
+    "anchors": {
+      "Head": [
+        0,
+        0,
+        0
+      ],
+      "HeadTop": [
+        0,
+        1.1,
+        0.02
+      ],
+      "Sprout": [
+        0.12,
+        1.12,
+        0.04
+      ],
+      "Glasses": [
+        0,
+        0.16,
+        0.91
+      ],
+      "EarL": [
+        -1.02,
+        -0.08,
+        0.08
+      ],
+      "EarR": [
+        1.02,
+        -0.08,
+        0.08
+      ],
+      "Hood": [
+        0,
+        0.02,
+        -0.08
+      ]
+    },
+    "sprout": {
+      "hideWhenHeadwear": true,
+      "restoreWhenHeadwearRemoved": true,
+      "mutation": "visibility-only"
+    },
+    "canvas2d": {
+      "width": 512,
+      "height": 768,
+      "headCenterPx": [
+        266,
+        300
+      ],
+      "pixelsPerUnit": 109,
+      "crownY": 180,
+      "chinY": 420,
+      "glassesBoxPx": [
+        165,
+        270,
+        367,
+        331
+      ],
+      "earBoxPx": [
+        133,
+        298,
+        397,
+        420
+      ],
+      "roundCropPx": [
+        86,
+        76,
+        360,
+        360
+      ],
+      "headCropPx": [
+        128,
+        61,
+        256,
+        371
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "hat-paper-boat",
+      "name": "小纸船航海帽",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.955,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 260,
+        "achievement": null
+      },
+      "knownRisk": "纸折结构在侧视会变薄；船底与头顶是有意相接，不能再下移，否则遮住眼睛。",
+      "designIntent": "把折纸船的宽船舷和一面偏置纸帆放大成帽子，非对称轮廓避开三尖王冠，48px 仍能认出船形。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "d75a43c351059a32f5ddfb069ac99e7fea8e9c761efbae1b326c6736de14e362",
+        "changedInHeightRevision": false,
+        "maxY": null
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.035
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    },
+    {
+      "id": "hat-magnifier",
+      "name": "探索放大镜",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.955,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 320,
+        "achievement": null
+      },
+      "knownRisk": "透明镜片在深色背景上可能丢失，需要保留浅色反光和深色外圈；实际镜腿要避开头发。",
+      "designIntent": "把放大镜推到额前，单侧大圆和斜柄形成不对称轮廓，不与圆框眼镜混在同一高度。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "002609edb4814e19d32d78703a426117cce56a522bdfb4691b9546cb0bd02834",
+        "changedInHeightRevision": false,
+        "maxY": null
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.04
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    },
+    {
+      "id": "hat-hourglass",
+      "name": "时光沙漏帽",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.955,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "achievement",
+        "suggestedPriceCoins": 0,
+        "achievement": "review_50"
+      },
+      "knownRisk": "玻璃与细沙在 36px 会弱化，因此用宽木盘和双锥轮廓识别；整体偏高，需检查圆形头像安全区。",
+      "designIntent": "纵向收腰的沙漏与学科帽、王冠完全不同，作为复习闭环的可见奖励。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "v1 wrapper is authoritative for formal normalized-avatar coordinates. Geometry node already contains design rotation/internal offsets. Do not apply design transform again.",
+        "glbSha256": "2f34d90407c9e02712743fadca4f92063ef53af1dfeeb0c3ce4043683a426728",
+        "changedInHeightRevision": true,
+        "maxY": 4.5038,
+        "quiz48Margin": 0.0967,
+        "hero327Margin": 0.2511,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper body/top only; seat/base unchanged; no uniform scale",
+        "results": "height-revision/v1-height-results.json"
+      },
+      "fitCheck": {
+        "status": "HEIGHT_PASS_V1",
+        "formalModelTested": true,
+        "beforeMaxY": 5.1437,
+        "afterMaxY": 4.5038,
+        "delta": -0.6399,
+        "quiz48Margin": 0.0967,
+        "hero327Margin": 0.2511,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.9834,
+        "maxX": 0.6589,
+        "minX": -0.6589,
+        "topPart": "top-knob",
+        "vertices": 3520,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 553,
+          "contact": 48,
+          "floating": 210,
+          "floatMax": 0.2076,
+          "embedded": 295,
+          "uncovered": 419,
+          "gapMin": 0,
+          "gapMax": 0.2076,
+          "gapAvg": 0.064
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-hourglass-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-hourglass-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-hourglass-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-hourglass-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-hourglass-front-360.png",
+            "height-revision/screenshots/sizes/hat-hourglass-front-375.png",
+            "height-revision/screenshots/sizes/hat-hourglass-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-hourglass-front.png",
+            "height-revision/screenshots/views/hat-hourglass-45.png",
+            "height-revision/screenshots/views/hat-hourglass-side.png",
+            "height-revision/screenshots/views/hat-hourglass-glasses.png"
+          ]
+        }
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    },
+    {
+      "id": "hat-rain-cloud",
+      "name": "积雨云小帽",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.955,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 360,
+        "achievement": null
+      },
+      "knownRisk": "云团之间需要明暗分界；雨滴不能继续加长，否则会打到眼镜上沿或被误看成耳坠。",
+      "designIntent": "用五团云朵形成水平蓬松轮廓，雨滴停在太阳穴以上，不挡眼睛也不与耳饰重叠。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "aeb5c569a1a6797e12ef2754cc371c8d78452237aaf77d0ec46aeb3f80ba19d6",
+        "changedInHeightRevision": false,
+        "maxY": null
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    },
+    {
+      "id": "helm-diver",
+      "name": "深海潜水盔",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.99,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [
+          "glasses",
+          "mask",
+          "ear"
+        ],
+        "suppressVisualSlots": [
+          "hair"
+        ],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 720,
+        "achievement": null
+      },
+      "knownRisk": "参考头模已验证额前空间，但正式发型和胡子厚度未知；面罩与眼镜必须自动摘下，头发只做视觉隐藏、不改拥有状态。",
+      "designIntent": "铜色全罩头盔覆盖头部两侧，圆窗和螺栓在小尺寸下仍是一个明确的头盔，而不是耳机。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.99
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "69b757e9ad4b9d5d06518b1fcbafcda8ff7b7b1ae3c9063ef3465eb1b1509974",
+        "changedInHeightRevision": false,
+        "maxY": null
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    },
+    {
+      "id": "hat-rocket",
+      "name": "冲刺火箭帽",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        2.98,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.955,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "achievement",
+        "suggestedPriceCoins": 0,
+        "achievement": "sprint_12"
+      },
+      "knownRisk": "倾斜后可能超出旧圆形头像 crop；建议头像框给头饰增加 8% 顶部安全区。尾翼尖端需做圆角，避免显得尖锐。",
+      "designIntent": "火箭垂直指向画面上方，底部三片尾翼像帽座；不用星形或轨道，避开近期灵感双星与全对星环。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            2.98,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "v1 wrapper is authoritative for formal normalized-avatar coordinates. Geometry node already contains design rotation/internal offsets. Do not apply design transform again.",
+        "glbSha256": "2cb43539338cbcd89620b08864261df63e226ef6a2d003455b23afe9e0b65597",
+        "changedInHeightRevision": true,
+        "maxY": 4.5412,
+        "quiz48Margin": 0.0593,
+        "hero327Margin": 0.2138,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper body/top only; seat/base unchanged; no uniform scale",
+        "results": "height-revision/v1-height-results.json"
+      },
+      "fitCheck": {
+        "status": "HEIGHT_PASS_V1",
+        "formalModelTested": true,
+        "beforeMaxY": 5.4265,
+        "afterMaxY": 4.5412,
+        "delta": -0.8853,
+        "quiz48Margin": 0.0593,
+        "hero327Margin": 0.2138,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.8888,
+        "maxX": 0.8489,
+        "minX": -0.6638,
+        "topPart": "nose",
+        "vertices": 2551,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 315,
+          "contact": 47,
+          "floating": 134,
+          "floatMax": 0.5876,
+          "embedded": 134,
+          "uncovered": 657,
+          "gapMin": 0.0009,
+          "gapMax": 0.5876,
+          "gapAvg": 0.1091
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-rocket-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-rocket-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-rocket-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-rocket-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-rocket-front-360.png",
+            "height-revision/screenshots/sizes/hat-rocket-front-375.png",
+            "height-revision/screenshots/sizes/hat-rocket-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-rocket-front.png",
+            "height-revision/screenshots/views/hat-rocket-45.png",
+            "height-revision/screenshots/views/hat-rocket-side.png",
+            "height-revision/screenshots/views/hat-rocket-glasses.png"
+          ]
+        }
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.08
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    },
+    {
+      "id": "hat-lighthouse",
+      "name": "领航灯塔帽",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.955,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "achievement",
+        "suggestedPriceCoins": 0,
+        "achievement": "level_50"
+      },
+      "knownRisk": "横向光束在 36px 可能只剩一个小点，不能承担主要识别；识别依赖塔身边廓。灯室玻璃同样需要深色框。",
+      "designIntent": "以塔座、灯室和一束侧光组成“领航”剪影，和火箭的细长箭体通过宽灯廊与光束区分。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "v1 wrapper is authoritative for formal normalized-avatar coordinates. Geometry node already contains design rotation/internal offsets. Do not apply design transform again.",
+        "glbSha256": "78943e3ed9f9ad3d734e0cc15fe9b79aa632e9792969e0c0336bdb520cd1cd0e",
+        "changedInHeightRevision": true,
+        "maxY": 4.5468,
+        "quiz48Margin": 0.0537,
+        "hero327Margin": 0.2082,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper body/top only; seat/base unchanged; no uniform scale",
+        "results": "height-revision/v1-height-results.json"
+      },
+      "fitCheck": {
+        "status": "HEIGHT_PASS_V1",
+        "formalModelTested": true,
+        "beforeMaxY": 5.3538,
+        "afterMaxY": 4.5468,
+        "delta": -0.807,
+        "quiz48Margin": 0.0537,
+        "hero327Margin": 0.2082,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.9595,
+        "maxX": 0.8404,
+        "minX": -0.6303,
+        "topPart": "roof-finial",
+        "vertices": 4543,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 501,
+          "contact": 39,
+          "floating": 127,
+          "floatMax": 0.7161,
+          "embedded": 335,
+          "uncovered": 471,
+          "gapMin": 0.0001,
+          "gapMax": 0.7161,
+          "gapAvg": 0.0479
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-lighthouse-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-lighthouse-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-lighthouse-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-lighthouse-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-lighthouse-front-360.png",
+            "height-revision/screenshots/sizes/hat-lighthouse-front-375.png",
+            "height-revision/screenshots/sizes/hat-lighthouse-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-lighthouse-front.png",
+            "height-revision/screenshots/views/hat-lighthouse-45.png",
+            "height-revision/screenshots/views/hat-lighthouse-side.png",
+            "height-revision/screenshots/views/hat-lighthouse-glasses.png"
+          ]
+        }
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    },
+    {
+      "id": "hat-moon-cradle",
+      "name": "月牙摇篮帽",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.955,
+      "mutualExclusion": {
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hood": "same-slot-replace",
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 420,
+        "achievement": null
+      },
+      "knownRisk": "月牙下端靠近左耳上沿，长耳线仍可能穿插；正式耳饰需逐件复测。垂星不使用细链，避免小尺寸消失。",
+      "designIntent": "一弯厚月牙从一侧抱住头顶，缺口朝右，只有一颗垂星；与对称王冠、双星天线拉开差异。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "d6d11f4ce2de93f85ad6ee33f726fc675d9f62081789ff9ec8704fd14b97d5ad",
+        "changedInHeightRevision": false,
+        "maxY": null
+      },
+      "designGeometryTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.03
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "coordinateSpace": "reference HeadCenter; already baked into GLB Geometry"
+      },
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "transformCoordinateSpace": "formal v1 wrapper on normalized-avatar; do not reapply design Geometry transform"
+    }
+  ],
+  "heightRevision": {
+    "schema": "xingya-headwear-height-revision/v1",
+    "date": "2026-12-19",
+    "sourceFitCommit": "8965442498f10185ac625a252acc363667781b0e",
+    "safety": {
+      "quiz48TopY": 4.6005,
+      "hero327TopY": 4.755,
+      "targetMaxY": 4.55,
+      "quizRectHalfWidth": 1.854,
+      "quizBottomY": 1.203
+    },
+    "note": "Vertex-level world Y measured with the development v1 harness. Other five GLBs unchanged. Formal wrapper transforms preserved. Seat metrics unchanged for hourglass/lighthouse; rocket y/scale preserved from developer adjustment.",
+    "items": {
+      "hat-hourglass": {
+        "name": "时光沙漏帽",
+        "beforeMaxY": 5.1437,
+        "afterMaxY": 4.5038,
+        "delta": -0.6399,
+        "quiz48Margin": 0.0967,
+        "hero327Margin": 0.2511,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.9834,
+        "maxX": 0.6589,
+        "minX": -0.6589,
+        "topPart": "top-knob",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "glbSha256": "2f34d90407c9e02712743fadca4f92063ef53af1dfeeb0c3ce4043683a426728",
+        "vertices": 3520,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 553,
+          "contact": 48,
+          "floating": 210,
+          "floatMax": 0.2076,
+          "embedded": 295,
+          "uncovered": 419,
+          "gapMin": 0,
+          "gapMax": 0.2076,
+          "gapAvg": 0.064
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-hourglass-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-hourglass-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-hourglass-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-hourglass-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-hourglass-front-360.png",
+            "height-revision/screenshots/sizes/hat-hourglass-front-375.png",
+            "height-revision/screenshots/sizes/hat-hourglass-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-hourglass-front.png",
+            "height-revision/screenshots/views/hat-hourglass-45.png",
+            "height-revision/screenshots/views/hat-hourglass-side.png",
+            "height-revision/screenshots/views/hat-hourglass-glasses.png"
+          ]
+        }
+      },
+      "hat-rocket": {
+        "name": "冲刺火箭帽",
+        "beforeMaxY": 5.4265,
+        "afterMaxY": 4.5412,
+        "delta": -0.8853,
+        "quiz48Margin": 0.0593,
+        "hero327Margin": 0.2138,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.8888,
+        "maxX": 0.8489,
+        "minX": -0.6638,
+        "topPart": "nose",
+        "formalWrapper": {
+          "position": [
+            0,
+            2.98,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "glbSha256": "2cb43539338cbcd89620b08864261df63e226ef6a2d003455b23afe9e0b65597",
+        "vertices": 2551,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 315,
+          "contact": 47,
+          "floating": 134,
+          "floatMax": 0.5876,
+          "embedded": 134,
+          "uncovered": 657,
+          "gapMin": 0.0009,
+          "gapMax": 0.5876,
+          "gapAvg": 0.1091
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-rocket-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-rocket-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-rocket-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-rocket-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-rocket-front-360.png",
+            "height-revision/screenshots/sizes/hat-rocket-front-375.png",
+            "height-revision/screenshots/sizes/hat-rocket-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-rocket-front.png",
+            "height-revision/screenshots/views/hat-rocket-45.png",
+            "height-revision/screenshots/views/hat-rocket-side.png",
+            "height-revision/screenshots/views/hat-rocket-glasses.png"
+          ]
+        }
+      },
+      "hat-lighthouse": {
+        "name": "领航灯塔帽",
+        "beforeMaxY": 5.3538,
+        "afterMaxY": 4.5468,
+        "delta": -0.807,
+        "quiz48Margin": 0.0537,
+        "hero327Margin": 0.2082,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.9595,
+        "maxX": 0.8404,
+        "minX": -0.6303,
+        "topPart": "roof-finial",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "glbSha256": "78943e3ed9f9ad3d734e0cc15fe9b79aa632e9792969e0c0336bdb520cd1cd0e",
+        "vertices": 4543,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 501,
+          "contact": 39,
+          "floating": 127,
+          "floatMax": 0.7161,
+          "embedded": 335,
+          "uncovered": 471,
+          "gapMin": 0.0001,
+          "gapMax": 0.7161,
+          "gapAvg": 0.0479
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-lighthouse-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-lighthouse-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-lighthouse-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-lighthouse-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-lighthouse-front-360.png",
+            "height-revision/screenshots/sizes/hat-lighthouse-front-375.png",
+            "height-revision/screenshots/sizes/hat-lighthouse-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-lighthouse-front.png",
+            "height-revision/screenshots/views/hat-lighthouse-45.png",
+            "height-revision/screenshots/views/hat-lighthouse-side.png",
+            "height-revision/screenshots/views/hat-lighthouse-glasses.png"
+          ]
+        }
+      }
+    }
+  },
+  "status": "HEIGHT_REVISION_3_PASS; other 5 unchanged from original v1 review"
+}

@@ -134,26 +134,29 @@ function createHourglass(root) {
   const g = new THREE.Group(); g.name = 'hourglass'
   root.add(g)
   cylinder(g, 0.66, 0.69, 0.13, [0, 0.99, 0], PALETTE.copper, { edges: true, name: 'bottom-wood' })
-  cylinder(g, 0.69, 0.66, 0.13, [0, 1.96, 0], PALETTE.copper, { edges: true, name: 'top-wood' })
+  cylinder(g, 0.55, 0.52, 0.12, [0, 1.34, 0], PALETTE.copper, { edges: true, name: 'top-wood' })
   cylinder(g, 0.57, 0.57, 0.055, [0, 1.075, 0], PALETTE.gold, { name: 'bottom-rim' })
-  cylinder(g, 0.57, 0.57, 0.055, [0, 1.875, 0], PALETTE.gold, { name: 'top-rim' })
+  cylinder(g, 0.46, 0.46, 0.045, [0, 1.272, 0], PALETTE.gold, { name: 'top-rim' })
+  // v1 height revision: retain the wide lower dish and narrow waist, but reduce
+  // only the upper vessel/stretch. X/Z radii are intentionally unchanged.
   const profile = [
-    new THREE.Vector2(0.46, 0), new THREE.Vector2(0.43, 0.10), new THREE.Vector2(0.31, 0.25),
-    new THREE.Vector2(0.15, 0.38), new THREE.Vector2(0.075, 0.45), new THREE.Vector2(0.075, 0.49),
-    new THREE.Vector2(0.15, 0.56), new THREE.Vector2(0.31, 0.69), new THREE.Vector2(0.43, 0.84), new THREE.Vector2(0.46, 0.94)
+    new THREE.Vector2(0.39, 0), new THREE.Vector2(0.34, 0.035), new THREE.Vector2(0.20, 0.070),
+    new THREE.Vector2(0.075, 0.098), new THREE.Vector2(0.065, 0.108),
+    new THREE.Vector2(0.075, 0.118), new THREE.Vector2(0.20, 0.146),
+    new THREE.Vector2(0.34, 0.180), new THREE.Vector2(0.39, 0.212)
   ]
   addMesh(g, new THREE.LatheGeometry(profile, 40), PALETTE.glass, {
-    position: [0, 1.09, 0], materialOptions: { transparent: true, opacity: 0.30, roughness: 0.08, metalness: 0, depthWrite: false, side: THREE.DoubleSide }, name: 'glass-double-cone'
+    position: [0, 1.085, 0], materialOptions: { transparent: true, opacity: 0.30, roughness: 0.08, metalness: 0, depthWrite: false, side: THREE.DoubleSide }, name: 'glass-double-cone'
   })
-  addMesh(g, new THREE.ConeGeometry(0.34, 0.34, 32), PALETTE.sand, { position: [0, 1.25, 0], rotation: [Math.PI, 0, 0], name: 'upper-sand' })
-  addMesh(g, new THREE.ConeGeometry(0.35, 0.30, 32), PALETTE.sand, { position: [0, 1.205, 0], name: 'lower-sand' })
-  cylinder(g, 0.022, 0.022, 0.45, [0, 1.53, 0], PALETTE.sand, { name: 'sand-stream' })
-  for (const x of [-0.53, 0.53]) {
-    for (const z of [-0.28, 0.28]) {
-      cylinder(g, 0.035, 0.04, 0.82, [x, 1.48, z], PALETTE.gold, { name: 'post' })
+  addMesh(g, new THREE.ConeGeometry(0.25, 0.07, 32), PALETTE.sand, { position: [0, 1.235, 0], rotation: [Math.PI, 0, 0], name: 'upper-sand' })
+  addMesh(g, new THREE.ConeGeometry(0.26, 0.06, 32), PALETTE.sand, { position: [0, 1.145, 0], name: 'lower-sand' })
+  cylinder(g, 0.018, 0.018, 0.10, [0, 1.19, 0], PALETTE.sand, { name: 'sand-stream' })
+  for (const x of [-0.45, 0.45]) {
+    for (const z of [-0.25, 0.25]) {
+      cylinder(g, 0.032, 0.036, 0.25, [x, 1.20, z], PALETTE.gold, { name: 'post' })
     }
   }
-  sphere(g, [0, 2.06, 0], [0.11, 0.08, 0.11], PALETTE.gold, { name: 'top-knob' })
+  sphere(g, [0, 1.425, 0], [0.09, 0.045, 0.09], PALETTE.gold, { name: 'top-knob' })
 }
 
 function createRainCloud(root) {
@@ -223,12 +226,14 @@ function createRocket(root) {
   const g = new THREE.Group(); g.name = 'rocket'
   g.position.set(0, 0.20, 0)
   root.add(g)
-  cylinder(g, 0.30, 0.34, 0.86, [0, 1.46, 0], PALETTE.paper, { edges: true, name: 'rocket-body' })
-  addMesh(g, new THREE.ConeGeometry(0.31, 0.48, 40), PALETTE.coral, { position: [0, 2.13, 0], edges: true, name: 'nose' })
+  // v1 height revision: base, band and fins stay at their fitted positions.
+  // Only the body/nose above the seat is shortened; no uniform item scale.
+  cylinder(g, 0.30, 0.34, 0.18, [0, 1.12, 0], PALETTE.paper, { edges: true, name: 'rocket-body' })
+  addMesh(g, new THREE.ConeGeometry(0.31, 0.24, 40), PALETTE.coral, { position: [0, 1.32, 0], edges: true, name: 'nose' })
   cylinder(g, 0.36, 0.36, 0.12, [0, 1.02, 0], PALETTE.navy, { name: 'rocket-base' })
   torus(g, 0.38, 0.055, [0, 0.96, 0], PALETTE.gold, { rotation: [Math.PI / 2, 0, 0], name: 'hat-band' })
-  torus(g, 0.145, 0.045, [0, 1.60, 0.307], PALETTE.navy, { name: 'rocket-window-frame' })
-  addMesh(g, new THREE.CircleGeometry(0.112, 32), PALETTE.glass, { position: [0, 1.60, 0.315], name: 'rocket-window' })
+  torus(g, 0.145, 0.045, [0, 1.13, 0.337], PALETTE.navy, { scale: [0.72, 0.72, 0.72], name: 'rocket-window-frame' })
+  addMesh(g, new THREE.CircleGeometry(0.112, 32), PALETTE.glass, { position: [0, 1.13, 0.346], scale: [0.72, 0.72, 0.72], name: 'rocket-window' })
   for (const side of [-1, 1]) {
     extrude(g, polygonShape([[side * 0.27, 1.24], [side * 0.76, 1.02], [side * 0.31, 1.02]]), 0.20, PALETTE.coral, { position: [0, 0, 0.42], edges: true, name: 'side-fin' })
   }
@@ -238,21 +243,22 @@ function createRocket(root) {
 function createLighthouse(root) {
   const g = new THREE.Group(); g.name = 'lighthouse'
   root.add(g)
-  cylinder(g, 0.48, 0.61, 0.66, [0, 1.25, 0], PALETTE.paper, { edges: true, name: 'tower' })
-  cylinder(g, 0.565, 0.595, 0.20, [0, 1.16, 0], PALETTE.coral, { name: 'stripe-lower' })
-  cylinder(g, 0.490, 0.525, 0.19, [0, 1.48, 0], PALETTE.coral, { name: 'stripe-upper' })
-  cylinder(g, 0.64, 0.64, 0.11, [0, 1.61, 0], PALETTE.navy, { name: 'gallery' })
-  cylinder(g, 0.43, 0.43, 0.34, [0, 1.82, 0], PALETTE.glass, { materialOptions: { transparent: true, opacity: 0.40, roughness: 0.1, depthWrite: false }, name: 'lamp-glass' })
+  // v1 height revision: same wide seat and lower y, shorter tower and lamp.
+  cylinder(g, 0.48, 0.61, 0.34, [0, 1.07, 0], PALETTE.paper, { edges: true, name: 'tower' })
+  cylinder(g, 0.565, 0.585, 0.13, [0, 1.01, 0], PALETTE.coral, { name: 'stripe-lower' })
+  cylinder(g, 0.505, 0.535, 0.12, [0, 1.17, 0], PALETTE.coral, { name: 'stripe-upper' })
+  cylinder(g, 0.64, 0.64, 0.10, [0, 1.27, 0], PALETTE.navy, { name: 'gallery' })
+  cylinder(g, 0.40, 0.40, 0.18, [0, 1.39, 0], PALETTE.glass, { materialOptions: { transparent: true, opacity: 0.40, roughness: 0.1, depthWrite: false }, name: 'lamp-glass' })
   for (let i = 0; i < 6; i++) {
     const a = i / 6 * Math.PI * 2
-    cylinder(g, 0.025, 0.025, 0.36, [Math.cos(a) * 0.44, 1.82, Math.sin(a) * 0.44], PALETTE.navy, { name: 'lamp-mullion' })
+    cylinder(g, 0.023, 0.023, 0.20, [Math.cos(a) * 0.41, 1.39, Math.sin(a) * 0.41], PALETTE.navy, { name: 'lamp-mullion' })
   }
-  sphere(g, [0, 1.82, 0], [0.13, 0.15, 0.13], PALETTE.light, { materialOptions: { emissive: PALETTE.gold, emissiveIntensity: 0.65 }, name: 'lamp' })
-  addMesh(g, new THREE.ConeGeometry(0.54, 0.28, 40), PALETTE.coral, { position: [0, 2.12, 0], edges: true, name: 'roof' })
-  sphere(g, [0, 2.29, 0], [0.07, 0.07, 0.07], PALETTE.gold, { name: 'roof-finial' })
-  const beamGeometry = new THREE.ConeGeometry(0.24, 0.90, 32, 1, true)
+  sphere(g, [0, 1.39, 0], [0.12, 0.10, 0.12], PALETTE.light, { materialOptions: { emissive: PALETTE.gold, emissiveIntensity: 0.65 }, name: 'lamp' })
+  addMesh(g, new THREE.ConeGeometry(0.50, 0.16, 40), PALETTE.coral, { position: [0, 1.42, 0], edges: true, name: 'roof' })
+  sphere(g, [0, 1.49, 0], [0.045, 0.025, 0.045], PALETTE.gold, { name: 'roof-finial' })
+  const beamGeometry = new THREE.ConeGeometry(0.12, 0.48, 32, 1, true)
   addMesh(g, beamGeometry, PALETTE.light, {
-    position: [0.83, 1.84, 0], rotation: [0, 0, -Math.PI / 2], materialOptions: { transparent: true, opacity: 0.32, emissive: PALETTE.gold, emissiveIntensity: 0.35, depthWrite: false, side: THREE.DoubleSide }, name: 'light-beam'
+    position: [0.64, 1.30, 0], rotation: [0, 0, -Math.PI / 2], materialOptions: { transparent: true, opacity: 0.32, emissive: PALETTE.gold, emissiveIntensity: 0.35, depthWrite: false, side: THREE.DoubleSide }, name: 'light-beam'
   })
   cylinder(g, 0.66, 0.66, 0.08, [0, 0.94, 0], PALETTE.gold, { name: 'hat-brim' })
 }

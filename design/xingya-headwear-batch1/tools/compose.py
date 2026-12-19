@@ -273,7 +273,7 @@ def make_overview(items, manifest):
     d.text((70, 48), '星芽 3D 头饰 · 第一批 8 件', font=font(50, True), fill=INK)
     d.text((72, 120), 'DESIGN PROPOSAL  /  轮廓优先 · 48px 主验收 · 未接入正式商品配置', font=font(23), fill=MUTED)
     d.rounded_rectangle((70, 170, 1730, 218), radius=14, fill='#EAE1D3')
-    d.text((92, 181), '统一挂点 HeadCenter ｜ 戴帽仅隐藏嫩芽，卸帽恢复 ｜ 帽兜同槽替换 ｜ 潜水盔摘下眼镜/面具/耳饰', font=font(21), fill=INK)
+    d.text((92, 181), 'v1 降高：沙漏 4.5038 / 火箭 4.5412 / 灯塔 4.5468，48px 与 hero 顶线均通过；其余 5 件未改', font=font(21), fill=INK)
 
     card_w, card_h = 398, 540
     for i, item in enumerate(items):
@@ -310,11 +310,11 @@ def make_overview(items, manifest):
         risk_short = {
             'hat-paper-boat': '船舷宽；需校准前发',
             'hat-magnifier': '镜片需深色边与高光',
-            'hat-hourglass': '高帽；36px 细柱会合并',
+            'hat-hourglass': '已降高；48余量 +0.0967',
             'hat-rain-cloud': '雨滴限制在太阳穴上方',
             'helm-diver': '全罩；正式发型/胡子待测',
-            'hat-rocket': '高帽；旧圆框顶部需扩安全区',
-            'hat-lighthouse': '光束不承担小尺寸识别',
+            'hat-rocket': '已降高；48余量 +0.0593',
+            'hat-lighthouse': '已降高；48余量 +0.0537',
             'hat-moon-cradle': '长耳线需逐件防穿插'
         }[item['id']]
         draw_text_fit(d, (x + 24, y + 488), '风险：' + risk_short, 350, 19, MUTED)

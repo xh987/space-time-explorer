@@ -51,7 +51,10 @@ await fs.writeFile(path.join(dirs.params, 'design-items.json'), JSON.stringify({
   batch: BATCH, version: DESIGN_VERSION, headRig: HEAD_RIG, items: ITEMS
 }, null, 2) + '\n')
 
-const report = {
+const only = process.env.ONLY_ID
+const reportPath = path.join(dirs.params, 'render-report.json')
+const previousReport = only ? JSON.parse(await fs.readFile(reportPath, 'utf8').catch(() => 'null')) : null
+const report = previousReport || {
   batch: BATCH,
   version: DESIGN_VERSION,
   generatedAt: new Date().toISOString(),
@@ -61,10 +64,11 @@ const report = {
   headRig: HEAD_RIG,
   items: []
 }
+report.items = report.items || []
 
-const only = process.env.ONLY_ID
-const selectedItems = only ? ITEMS.filter((item) => item.id === only) : ITEMS
-if (only && selectedItems.length !== 1) throw new Error(`Unknown ONLY_ID: ${only}`)
+const onlyIds = only ? only.split(',').map((x) => x.trim()).filter(Boolean) : null
+const selectedItems = onlyIds ? ITEMS.filter((item) => onlyIds.includes(item.id)) : ITEMS
+if (onlyIds && selectedItems.length !== onlyIds.length) throw new Error(`Unknown ONLY_ID: ${only}`)
 for (const [index, item] of selectedItems.entries()) {
   console.log(`[${index + 1}/${ITEMS.length}] ${item.id}`)
   const glb = await page.evaluate((id) => window.XingyaExport(id), item.id)
@@ -89,9 +93,14 @@ for (const [index, item] of selectedItems.entries()) {
   const removed = await page.evaluate((id) => window.XingyaRender({ id, mode: 'head', view: 'front', outputSize: 720, state: 'removed' }), item.id)
   await saveDataUrl(removed.data, path.join(dirs.qa, `${item.id}-sprout-removed.png`))
 
-  report.items.push({ ...item, glb: glbInfo, productRender: product.fit, headRender: null })
+  const record = { ...item, glb: glbInfo, productRender: product.fit, headRender: null }
+  const existingIndex = report.items.findIndex((x) => x.id === item.id)
+  if (existingIndex >= 0) report.items[existingIndex] = record
+  else report.items.push(record)
 }
 
+report.items.sort((a, b) => ITEMS.findIndex((x) => x.id === a.id) - ITEMS.findIndex((x) => x.id === b.id))
+if (only) report.heightRevision = { at: new Date().toISOString(), ids: onlyIds, note: 'Partial regeneration; unselected item records and GLBs are preserved.' }
 await browser.close()
-if (!only) await fs.writeFile(path.join(dirs.params, 'render-report.json'), JSON.stringify(report, null, 2) + '\n')
+await fs.writeFile(path.join(dirs.params, 'render-report.json'), JSON.stringify(report, null, 2) + '\n')
 console.log('Raw renders and GLB exports complete.')

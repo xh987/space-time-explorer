@@ -133,7 +133,27 @@
       "glasses": "coexist",
       "ear": "coexist",
       "minAvatarSize": 36,
-      "risk": "纸折结构在侧视会变薄；船底与头顶是有意相接，不能再下移，否则遮住眼睛。"
+      "risk": "纸折结构在侧视会变薄；船底与头顶是有意相接，不能再下移，否则遮住眼睛。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "d75a43c351059a32f5ddfb069ac99e7fea8e9c761efbae1b326c6736de14e362",
+        "changedInHeightRevision": false,
+        "maxY": null
+      }
     },
     {
       "id": "hat-magnifier",
@@ -169,7 +189,27 @@
       "glasses": "coexist",
       "ear": "coexist",
       "minAvatarSize": 36,
-      "risk": "透明镜片在深色背景上可能丢失，需要保留浅色反光和深色外圈；实际镜腿要避开头发。"
+      "risk": "透明镜片在深色背景上可能丢失，需要保留浅色反光和深色外圈；实际镜腿要避开头发。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "002609edb4814e19d32d78703a426117cce56a522bdfb4691b9546cb0bd02834",
+        "changedInHeightRevision": false,
+        "maxY": null
+      }
     },
     {
       "id": "hat-hourglass",
@@ -207,7 +247,33 @@
       "glasses": "coexist",
       "ear": "coexist",
       "minAvatarSize": 36,
-      "risk": "玻璃与细沙在 36px 会弱化，因此用宽木盘和双锥轮廓识别；整体偏高，需检查圆形头像安全区。"
+      "risk": "玻璃与细沙在 36px 会弱化，因此用宽木盘和双锥轮廓识别；整体偏高，需检查圆形头像安全区。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "v1 wrapper is authoritative for formal normalized-avatar coordinates. Geometry node already contains design rotation/internal offsets. Do not apply design transform again.",
+        "glbSha256": "2f34d90407c9e02712743fadca4f92063ef53af1dfeeb0c3ce4043683a426728",
+        "changedInHeightRevision": true,
+        "maxY": 4.5038,
+        "quiz48Margin": 0.0967,
+        "hero327Margin": 0.2511,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper body/top only; seat/base unchanged; no uniform scale",
+        "results": "height-revision/v1-height-results.json"
+      }
     },
     {
       "id": "hat-rain-cloud",
@@ -243,7 +309,27 @@
       "glasses": "coexist",
       "ear": "coexist",
       "minAvatarSize": 36,
-      "risk": "云团之间需要明暗分界；雨滴不能继续加长，否则会打到眼镜上沿或被误看成耳坠。"
+      "risk": "云团之间需要明暗分界；雨滴不能继续加长，否则会打到眼镜上沿或被误看成耳坠。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "aeb5c569a1a6797e12ef2754cc371c8d78452237aaf77d0ec46aeb3f80ba19d6",
+        "changedInHeightRevision": false,
+        "maxY": null
+      }
     },
     {
       "id": "helm-diver",
@@ -285,7 +371,27 @@
       "glasses": "remove-on-wear",
       "ear": "remove-on-wear",
       "minAvatarSize": 48,
-      "risk": "参考头模已验证额前空间，但正式发型和胡子厚度未知；面罩与眼镜必须自动摘下，头发只做视觉隐藏、不改拥有状态。"
+      "risk": "参考头模已验证额前空间，但正式发型和胡子厚度未知；面罩与眼镜必须自动摘下，头发只做视觉隐藏、不改拥有状态。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.99
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "69b757e9ad4b9d5d06518b1fcbafcda8ff7b7b1ae3c9063ef3465eb1b1509974",
+        "changedInHeightRevision": false,
+        "maxY": null
+      }
     },
     {
       "id": "hat-rocket",
@@ -323,7 +429,33 @@
       "glasses": "coexist",
       "ear": "coexist",
       "minAvatarSize": 36,
-      "risk": "倾斜后可能超出旧圆形头像 crop；建议头像框给头饰增加 8% 顶部安全区。尾翼尖端需做圆角，避免显得尖锐。"
+      "risk": "倾斜后可能超出旧圆形头像 crop；建议头像框给头饰增加 8% 顶部安全区。尾翼尖端需做圆角，避免显得尖锐。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            2.98,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "v1 wrapper is authoritative for formal normalized-avatar coordinates. Geometry node already contains design rotation/internal offsets. Do not apply design transform again.",
+        "glbSha256": "2cb43539338cbcd89620b08864261df63e226ef6a2d003455b23afe9e0b65597",
+        "changedInHeightRevision": true,
+        "maxY": 4.5412,
+        "quiz48Margin": 0.0593,
+        "hero327Margin": 0.2138,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper body/top only; seat/base unchanged; no uniform scale",
+        "results": "height-revision/v1-height-results.json"
+      }
     },
     {
       "id": "hat-lighthouse",
@@ -361,7 +493,33 @@
       "glasses": "coexist",
       "ear": "coexist",
       "minAvatarSize": 36,
-      "risk": "横向光束在 36px 可能只剩一个小点，不能承担主要识别；识别依赖塔身边廓。灯室玻璃同样需要深色框。"
+      "risk": "横向光束在 36px 可能只剩一个小点，不能承担主要识别；识别依赖塔身边廓。灯室玻璃同样需要深色框。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "v1 wrapper is authoritative for formal normalized-avatar coordinates. Geometry node already contains design rotation/internal offsets. Do not apply design transform again.",
+        "glbSha256": "78943e3ed9f9ad3d734e0cc15fe9b79aa632e9792969e0c0336bdb520cd1cd0e",
+        "changedInHeightRevision": true,
+        "maxY": 4.5468,
+        "quiz48Margin": 0.0537,
+        "hero327Margin": 0.2082,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper body/top only; seat/base unchanged; no uniform scale",
+        "results": "height-revision/v1-height-results.json"
+      }
     },
     {
       "id": "hat-moon-cradle",
@@ -397,7 +555,27 @@
       "glasses": "coexist",
       "ear": "coexist",
       "minAvatarSize": 36,
-      "risk": "月牙下端靠近左耳上沿，长耳线仍可能穿插；正式耳饰需逐件复测。垂星不使用细链，避免小尺寸消失。"
+      "risk": "月牙下端靠近左耳上沿，长耳线仍可能穿插；正式耳饰需逐件复测。垂星不使用细链，避免小尺寸消失。",
+      "v1Fit": {
+        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
+        "glbSha256": "d6d11f4ce2de93f85ad6ee33f726fc675d9f62081789ff9ec8704fd14b97d5ad",
+        "changedInHeightRevision": false,
+        "maxY": null
+      }
     }
   ]
 }

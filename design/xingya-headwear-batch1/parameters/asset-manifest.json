@@ -70,7 +70,8 @@
           "48": 3955,
           "64": 6128
         }
-      }
+      },
+      "glbSha256": "d75a43c351059a32f5ddfb069ac99e7fea8e9c761efbae1b326c6736de14e362"
     },
     {
       "id": "hat-magnifier",
@@ -99,7 +100,8 @@
           "48": 3711,
           "64": 5968
         }
-      }
+      },
+      "glbSha256": "002609edb4814e19d32d78703a426117cce56a522bdfb4691b9546cb0bd02834"
     },
     {
       "id": "hat-hourglass",
@@ -107,9 +109,9 @@
       "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
       "avatarSourceBBox720": [
         171,
-        97,
+        203,
         378,
-        523
+        417
       ],
       "product176": "product/hat-hourglass-176.webp",
       "avatars": {
@@ -121,12 +123,73 @@
       "sproutToggle": "qa/hat-hourglass-sprout-toggle.webp",
       "glb": "models/hat-hourglass.glb",
       "bytes": {
-        "glb": 149928,
-        "product176": 2150,
+        "glb": 147944,
+        "product176": 1452,
         "avatars": {
-          "36": 2301,
-          "48": 3454,
-          "64": 5432
+          "36": 2790,
+          "48": 4090,
+          "64": 6254
+        }
+      },
+      "glbSha256": "2f34d90407c9e02712743fadca4f92063ef53af1dfeeb0c3ce4043683a426728",
+      "v1Height": {
+        "name": "时光沙漏帽",
+        "beforeMaxY": 5.1437,
+        "afterMaxY": 4.5038,
+        "delta": -0.6399,
+        "quiz48Margin": 0.0967,
+        "hero327Margin": 0.2511,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.9834,
+        "maxX": 0.6589,
+        "minX": -0.6589,
+        "topPart": "top-knob",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "glbSha256": "2f34d90407c9e02712743fadca4f92063ef53af1dfeeb0c3ce4043683a426728",
+        "vertices": 3520,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 553,
+          "contact": 48,
+          "floating": 210,
+          "floatMax": 0.2076,
+          "embedded": 295,
+          "uncovered": 419,
+          "gapMin": 0,
+          "gapMax": 0.2076,
+          "gapAvg": 0.064
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-hourglass-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-hourglass-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-hourglass-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-hourglass-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-hourglass-front-360.png",
+            "height-revision/screenshots/sizes/hat-hourglass-front-375.png",
+            "height-revision/screenshots/sizes/hat-hourglass-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-hourglass-front.png",
+            "height-revision/screenshots/views/hat-hourglass-45.png",
+            "height-revision/screenshots/views/hat-hourglass-side.png",
+            "height-revision/screenshots/views/hat-hourglass-glasses.png"
+          ]
         }
       }
     },
@@ -157,7 +220,8 @@
           "48": 3953,
           "64": 6337
         }
-      }
+      },
+      "glbSha256": "aeb5c569a1a6797e12ef2754cc371c8d78452237aaf77d0ec46aeb3f80ba19d6"
     },
     {
       "id": "helm-diver",
@@ -186,7 +250,8 @@
           "48": 4328,
           "64": 6733
         }
-      }
+      },
+      "glbSha256": "69b757e9ad4b9d5d06518b1fcbafcda8ff7b7b1ae3c9063ef3465eb1b1509974"
     },
     {
       "id": "hat-rocket",
@@ -194,9 +259,9 @@
       "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
       "avatarSourceBBox720": [
         171,
-        31,
+        177,
         378,
-        589
+        443
       ],
       "product176": "product/hat-rocket-176.webp",
       "avatars": {
@@ -208,12 +273,73 @@
       "sproutToggle": "qa/hat-rocket-sprout-toggle.webp",
       "glb": "models/hat-rocket.glb",
       "bytes": {
-        "glb": 111128,
-        "product176": 2346,
+        "glb": 111148,
+        "product176": 1732,
         "avatars": {
-          "36": 2006,
-          "48": 2874,
-          "64": 4651
+          "36": 2651,
+          "48": 3910,
+          "64": 6116
+        }
+      },
+      "glbSha256": "2cb43539338cbcd89620b08864261df63e226ef6a2d003455b23afe9e0b65597",
+      "v1Height": {
+        "name": "冲刺火箭帽",
+        "beforeMaxY": 5.4265,
+        "afterMaxY": 4.5412,
+        "delta": -0.8853,
+        "quiz48Margin": 0.0593,
+        "hero327Margin": 0.2138,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.8888,
+        "maxX": 0.8489,
+        "minX": -0.6638,
+        "topPart": "nose",
+        "formalWrapper": {
+          "position": [
+            0,
+            2.98,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "glbSha256": "2cb43539338cbcd89620b08864261df63e226ef6a2d003455b23afe9e0b65597",
+        "vertices": 2551,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 315,
+          "contact": 47,
+          "floating": 134,
+          "floatMax": 0.5876,
+          "embedded": 134,
+          "uncovered": 657,
+          "gapMin": 0.0009,
+          "gapMax": 0.5876,
+          "gapAvg": 0.1091
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-rocket-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-rocket-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-rocket-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-rocket-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-rocket-front-360.png",
+            "height-revision/screenshots/sizes/hat-rocket-front-375.png",
+            "height-revision/screenshots/sizes/hat-rocket-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-rocket-front.png",
+            "height-revision/screenshots/views/hat-rocket-45.png",
+            "height-revision/screenshots/views/hat-rocket-side.png",
+            "height-revision/screenshots/views/hat-rocket-glasses.png"
+          ]
         }
       }
     },
@@ -223,9 +349,9 @@
       "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
       "avatarSourceBBox720": [
         171,
-        62,
-        391,
-        558
+        196,
+        378,
+        424
       ],
       "product176": "product/hat-lighthouse-176.webp",
       "avatars": {
@@ -237,12 +363,73 @@
       "sproutToggle": "qa/hat-lighthouse-sprout-toggle.webp",
       "glb": "models/hat-lighthouse.glb",
       "bytes": {
-        "glb": 190656,
-        "product176": 1902,
+        "glb": 190624,
+        "product176": 1732,
         "avatars": {
-          "36": 2333,
-          "48": 3335,
-          "64": 5361
+          "36": 2768,
+          "48": 4083,
+          "64": 6301
+        }
+      },
+      "glbSha256": "78943e3ed9f9ad3d734e0cc15fe9b79aa632e9792969e0c0336bdb520cd1cd0e",
+      "v1Height": {
+        "name": "领航灯塔帽",
+        "beforeMaxY": 5.3538,
+        "afterMaxY": 4.5468,
+        "delta": -0.807,
+        "quiz48Margin": 0.0537,
+        "hero327Margin": 0.2082,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "minY": 3.9595,
+        "maxX": 0.8404,
+        "minX": -0.6303,
+        "topPart": "roof-finial",
+        "formalWrapper": {
+          "position": [
+            0,
+            3.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.955
+        },
+        "glbSha256": "78943e3ed9f9ad3d734e0cc15fe9b79aa632e9792969e0c0336bdb520cd1cd0e",
+        "vertices": 4543,
+        "seatAfter": {
+          "cols": 972,
+          "covered": 501,
+          "contact": 39,
+          "floating": 127,
+          "floatMax": 0.7161,
+          "embedded": 335,
+          "uncovered": 471,
+          "gapMin": 0.0001,
+          "gapMax": 0.7161,
+          "gapAvg": 0.0479
+        },
+        "sproutRestoredIdentical": true,
+        "reviewScope": "Height/top-crop revision only. Original fit, glasses, hood and future long-hair/long-earring findings remain from v1 report; no new all-combination test claimed.",
+        "screenshots": {
+          "48": "height-revision/screenshots/48px/hat-lighthouse-48.png",
+          "48annotated": "height-revision/screenshots/48px/hat-lighthouse-48-annotated.png",
+          "hero327": "height-revision/screenshots/hero327/hat-lighthouse-front-327.png",
+          "hero327annotated": "height-revision/screenshots/hero327/hat-lighthouse-front-327-annotated.png",
+          "sizes": [
+            "height-revision/screenshots/sizes/hat-lighthouse-front-360.png",
+            "height-revision/screenshots/sizes/hat-lighthouse-front-375.png",
+            "height-revision/screenshots/sizes/hat-lighthouse-front-430.png"
+          ],
+          "views": [
+            "height-revision/screenshots/views/hat-lighthouse-front.png",
+            "height-revision/screenshots/views/hat-lighthouse-45.png",
+            "height-revision/screenshots/views/hat-lighthouse-side.png",
+            "height-revision/screenshots/views/hat-lighthouse-glasses.png"
+          ]
         }
       }
     },
@@ -273,7 +460,15 @@
           "48": 3660,
           "64": 5844
         }
-      }
+      },
+      "glbSha256": "d6d11f4ce2de93f85ad6ee33f726fc675d9f62081789ff9ec8704fd14b97d5ad"
     }
-  ]
+  ],
+  "heightRevision": {
+    "quiz48TopY": 4.6005,
+    "hero327TopY": 4.755,
+    "targetMaxY": 4.55,
+    "quizRectHalfWidth": 1.854,
+    "quizBottomY": 1.203
+  }
 }
