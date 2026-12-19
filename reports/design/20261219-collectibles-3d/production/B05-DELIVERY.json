@@ -4,8 +4,8 @@
   "subject": "mor / 道德与法治",
   "branch": "trae/agent-3cebf99948bb2cb8",
   "assetCommit": "2aa405f043bf4485ff8834181ecbeda090e6111c",
-  "zipCommit": null,
-  "finalHead": null,
+  "zipCommit": "059aceb5ab62093573f3904a5df4ee0810475af6",
+  "finalHead": "059aceb5ab62093573f3904a5df4ee0810475af6",
   "push": false,
   "businessCodeChanged": false,
   "zip": {
