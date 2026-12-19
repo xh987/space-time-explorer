@@ -26,6 +26,15 @@ export function headwearBlocksHairClip(headwearId, hairClipId) {
   return Boolean(blockers && blockers.includes(headwearId))
 }
 
+// 头面部 B1（ah1）：任意面具保守隐藏发夹渲染层，直到该确切配对评审入白名单。
+// 已评审白名单：B2 发夹 × 蝶翼侧颊面具（位置分离，B2 验收保留共存）。
+// 仅影响渲染可见性：佩戴/拥有中的 hairClip ID 不在读档或穿戴时删除。
+export function maskHidesHairClip(maskId, hairClipId) {
+  if (!maskId || !hairClipId) return false
+  if (maskId === 'cw2-mask-butterfly' && hairClipId.startsWith('cw2-clip-')) return false
+  return true
+}
+
 /**
  * 新件优先的冲突槽位收集：返回当前 layers 中需要被摘下的槽位。
  * 与 resolveWearableConflicts 共用同一份位置矩阵。

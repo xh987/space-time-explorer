@@ -8,19 +8,21 @@ import { ACCESSORY_ITEMS } from '../src/v3/accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from '../src/v3/headwear-batch1.js'
 import { BOTTOMS_SHOES_ITEMS } from '../src/v3/bottoms-shoes-catalog.js'
 import { COLLECTIBLE_WEARABLES_B2_ITEMS } from '../src/v3/collectible-wearables-b2.js'
+import { APPAREL_HEAD_B1_ITEMS } from '../src/v3/apparel-head-b1.js'
+import { APPAREL_BODY_B1_ITEMS } from '../src/v3/apparel-body-b1.js'
 import { WARDROBE_SLOTS, LEGACY_LAYER_ITEMS, itemById } from '../src/utils/partnerItems.js'
 import { shelfItemsOfSlot } from '../src/utils/partnerShelf.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const THUMB_DIR = path.join(ROOT, 'src/static/xingya-thumbs')
-const OFFICIAL = [...ALL_ITEMS, ...LEGACY_3D_ITEMS, ...ACCESSORY_ITEMS, ...HEADWEAR_BATCH1_ITEMS, ...BOTTOMS_SHOES_ITEMS, ...COLLECTIBLE_WEARABLES_B2_ITEMS]
-// beta.10：+12 件 B2 藏品改服装饰品（176 webp 合计 84,076 B），预算按新总量上调到 560KB
-const BUDGET = 560 * 1024
+const OFFICIAL = [...ALL_ITEMS, ...LEGACY_3D_ITEMS, ...ACCESSORY_ITEMS, ...HEADWEAR_BATCH1_ITEMS, ...BOTTOMS_SHOES_ITEMS, ...COLLECTIBLE_WEARABLES_B2_ITEMS, ...APPAREL_HEAD_B1_ITEMS, ...APPAREL_BODY_B1_ITEMS]
+// 头面部 / 身体足部服饰 B1：+36 件（128 件 176 webp 合计 700,380 B），预算按新总量上调到 720KB
+const BUDGET = 720 * 1024
 
 const thumbPath = (id) => path.join(THUMB_DIR, `${id}.webp`)
 
 test('正式商品（35 学科 + 9 P1 + 20 beta.8 配饰 + 8 头饰第一批 + 8 裤装鞋首批 + 12 B2 藏品改服装饰品）都有缩略图文件且为 WebP', () => {
-  assert.equal(OFFICIAL.length, 92)
+  assert.equal(OFFICIAL.length, 128)
   for (const item of OFFICIAL) {
     const file = thumbPath(item.id)
     assert.ok(fs.existsSync(file), `缺少缩略图：${item.id}`)
@@ -31,19 +33,19 @@ test('正式商品（35 学科 + 9 P1 + 20 beta.8 配饰 + 8 头饰第一批 + 8
   }
 })
 
-test('缩略图总量控制在 560KB 以内', () => {
+test('缩略图总量控制在 720KB 以内', () => {
   const files = fs.readdirSync(THUMB_DIR).filter((name) => name.endsWith('.webp'))
   const total = files.reduce((sum, name) => sum + fs.statSync(path.join(THUMB_DIR, name)).size, 0)
-  assert.equal(files.length, 92)
-  assert.ok(total <= BUDGET, `缩略图合计 ${total} B，超过 560KB`)
+  assert.equal(files.length, 128)
+  assert.ok(total <= BUDGET, `缩略图合计 ${total} B，超过 720KB`)
 })
 
 test('货架正式商品都用图片，未建模旧件保留显式回退', () => {
   const shelf = WARDROBE_SLOTS.flatMap((slot) => shelfItemsOfSlot(slot))
-  // beta.10：92 件 3D 正式商品 + 8 个 2D 发色
-  assert.equal(shelf.length, 100)
+  // 128 件 3D 正式商品 + 8 个 2D 发色
+  assert.equal(shelf.length, 136)
   const official = shelf.filter((item) => item.slot !== 'hairColor')
-  assert.equal(official.length, 92)
+  assert.equal(official.length, 128)
   for (const item of official) {
     assert.equal(item.thumbImage, `/static/xingya-thumbs/${item.id}.webp`, `${item.id} 未走图片缩略图`)
     assert.ok(fs.existsSync(thumbPath(item.id)), `${item.id} 图片路径不存在`)

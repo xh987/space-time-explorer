@@ -676,7 +676,10 @@ function buildAccessoryPlaceholder(item) {
 
 export function buildWearable(item, context = {}) {
   let object
-  if (item.model) {
+  if (item.coatUvOnly) {
+    // 身体服饰 B1 上衣只走衣身 role=1 UV 配色/图案，不生成程序化上衣网格
+    object = new THREE.Group()
+  } else if (item.model) {
     // beta.8 GLB 配饰：根矩阵已含默认 transform，加载后直接挂到 normalized avatar root。
     object = buildAccessoryPlaceholder(item)
   } else {

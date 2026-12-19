@@ -381,21 +381,22 @@ export function normalizeCompanionCardSets(value) {
 // 分层装扮槽位：只接受各自前缀，未知键与脏值清空，缺省补空串
 // 头饰/眼镜/面具允许成就型条目的额外前缀；眼镜/面具保留老档案 id
 const LAYER_PREFIX = {
-  back: ['back-'],
+  back: ['back-', 'b7-back-'],
   hair: ['hair-'],
   face: ['face-'],
   mouth: ['mouth-'],
   beard: ['beard-'],
-  glasses: ['glass-', 'face-glasses'],
+  glasses: ['glass-', 'face-glasses', 'ah1-glass-'],
   mask: ['mask-', 'face-mask'],
   iris: ['b6-iris-'],
-  ear: ['ear-'],
-  top: ['top-'],
-  bottom: ['bot-'],
-  shoes: ['shoe-'],
+  ear: ['ear-', 'ah1-ear-'],
+  top: ['top-', 'b7-coat-'],
+  bottom: ['bot-', 'b7-bottom-'],
+  shoes: ['shoe-', 'b7-shoe-'],
   gloves: ['glove-'],
-  headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-'],
-  hairClip: ['cw2-clip-'],
+  headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-', 'ah1-hat-'],
+  hairClip: ['cw2-clip-', 'ah1-clip-'],
+  tool: ['b7-tool-'],
   bg: ['bg-'],
   hairColor: ['hc-']
 }

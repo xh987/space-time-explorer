@@ -1,0 +1,2746 @@
+{
+  "startedAt": "2026-12-19T18:31:10.601Z",
+  "viewports": [
+    {
+      "tag": "430x932-dpr2",
+      "viewport": "430x932",
+      "dpr": 2,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "beforeCoins": 1000,
+          "afterCoins": 1000,
+          "owned": false,
+          "ok": true
+        },
+        "tryOn": {
+          "ah1-hat-crane": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7499
+          },
+          "ah1-hat-windmill": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7452
+          },
+          "ah1-hat-strawberry": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7674
+          },
+          "ah1-hat-acorn": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7613
+          },
+          "ah1-hat-teapot": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7501
+          },
+          "ah1-hat-kite": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7445
+          },
+          "ah1-glass-hex": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7678
+          },
+          "ah1-glass-browline": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7815
+          },
+          "ah1-glass-rimless": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 7657
+          },
+          "ah1-glass-shutter": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 7962
+          },
+          "ah1-clip-music": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7580
+          },
+          "ah1-clip-bow": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7577
+          },
+          "ah1-clip-daisy": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 7564
+          },
+          "ah1-clip-pearl": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 7533
+          },
+          "ah1-clip-key": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7534
+          },
+          "ah1-clip-brush": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7492
+          },
+          "ah1-ear-cherry": {
+            "ok": true,
+            "slot": "ear",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7772
+          },
+          "ah1-ear-bell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7781
+          },
+          "b7-coat-cloud": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7336
+          },
+          "b7-coat-orbit": {
+            "ok": true,
+            "slot": "top",
+            "price": 210,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7856
+          },
+          "b7-coat-wave": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7989
+          },
+          "b7-coat-leaf": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7569
+          },
+          "b7-coat-atom": {
+            "ok": true,
+            "slot": "top",
+            "price": 220,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7684
+          },
+          "b7-coat-sun": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7549
+          },
+          "b7-bottom-wide-denim": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 200,
+            "locked": false,
+            "meshes": 16,
+            "bytes": 7568
+          },
+          "b7-bottom-side-track": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 7485
+          },
+          "b7-bottom-corduroy": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 190,
+            "locked": false,
+            "meshes": 24,
+            "bytes": 7488
+          },
+          "b7-bottom-winter-cargo": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 220,
+            "locked": false,
+            "meshes": 20,
+            "bytes": 7600
+          },
+          "b7-shoe-mary-jane": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 160,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 7758
+          },
+          "b7-shoe-high-canvas": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 170,
+            "locked": false,
+            "meshes": 42,
+            "bytes": 7637
+          },
+          "b7-shoe-loafer": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 7791
+          },
+          "b7-shoe-trail": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 210,
+            "locked": false,
+            "meshes": 44,
+            "bytes": 7872
+          },
+          "b7-back-orbit-pack": {
+            "ok": true,
+            "slot": "back",
+            "price": 360,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 7561
+          },
+          "b7-back-cloud-cape": {
+            "ok": true,
+            "slot": "back",
+            "price": 340,
+            "locked": false,
+            "meshes": 13,
+            "bytes": 7511
+          },
+          "b7-tool-star-chart": {
+            "ok": true,
+            "slot": "tool",
+            "price": 150,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 7648
+          },
+          "b7-tool-field-lens": {
+            "ok": true,
+            "slot": "tool",
+            "price": 160,
+            "locked": false,
+            "meshes": 8,
+            "bytes": 7572
+          }
+        },
+        "tryOnCount": 36,
+        "buyBodyCoat": {
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true,
+          "worn": true,
+          "ok": true
+        },
+        "avatars": {
+          "total": 108,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-cloud-wide-denim-sneaker",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-wave-side-track-high-canvas",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-atom-corduroy-loafer",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-mary-jane",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "cargo-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-ah1",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back-tool-cloud-cape-lens",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "ah1-hat-crane": {
+            "name": "纸鹤侧戴小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4440
+          },
+          "ah1-hat-windmill": {
+            "name": "四叶风车小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4482
+          },
+          "ah1-hat-strawberry": {
+            "name": "草莓甜心小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4490
+          },
+          "ah1-hat-acorn": {
+            "name": "圆顶橡果小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4509
+          },
+          "ah1-hat-teapot": {
+            "name": "暖暖小茶壶帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4566
+          },
+          "ah1-hat-kite": {
+            "name": "菱格风筝小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4508
+          },
+          "ah1-glass-hex": {
+            "name": "蜂巢六边镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4268
+          },
+          "ah1-glass-browline": {
+            "name": "复古眉线半框镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4674
+          },
+          "ah1-glass-rimless": {
+            "name": "轻量无框椭圆镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4434
+          },
+          "ah1-glass-shutter": {
+            "name": "圆钝百叶镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4376
+          },
+          "ah1-clip-music": {
+            "name": "音符发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4374
+          },
+          "ah1-clip-bow": {
+            "name": "圆角蝴蝶结发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4576
+          },
+          "ah1-clip-daisy": {
+            "name": "小雏菊发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4459
+          },
+          "ah1-clip-pearl": {
+            "name": "三珍珠发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4291
+          },
+          "ah1-clip-key": {
+            "name": "小圆钥匙发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4553
+          },
+          "ah1-clip-brush": {
+            "name": "小画笔画夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4389
+          },
+          "ah1-ear-cherry": {
+            "name": "樱桃耳坠",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4054
+          },
+          "ah1-ear-bell": {
+            "name": "圆铃耳坠",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4164
+          },
+          "b7-coat-cloud": {
+            "name": "云纹研学衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 4099
+          },
+          "b7-coat-orbit": {
+            "name": "星轨探索衣",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 4119
+          },
+          "b7-coat-wave": {
+            "name": "海浪考察衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 4265
+          },
+          "b7-coat-leaf": {
+            "name": "叶脉自然衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 4109
+          },
+          "b7-coat-atom": {
+            "name": "原子实验衣",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 4212
+          },
+          "b7-coat-sun": {
+            "name": "暖阳骑行衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 4144
+          },
+          "b7-bottom-wide-denim": {
+            "name": "宽腿牛仔裤",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 4147
+          },
+          "b7-bottom-side-track": {
+            "name": "星条运动裤",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 4069
+          },
+          "b7-bottom-corduroy": {
+            "name": "灯芯绒直筒裤",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 4330
+          },
+          "b7-bottom-winter-cargo": {
+            "name": "御寒工装裤",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 4096
+          },
+          "b7-shoe-mary-jane": {
+            "name": "星扣玛丽珍",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 4069
+          },
+          "b7-shoe-high-canvas": {
+            "name": "高帮星纹帆布鞋",
+            "price": "170",
+            "btn": "购买",
+            "bytes": 4434
+          },
+          "b7-shoe-loafer": {
+            "name": "复古乐福鞋",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 4106
+          },
+          "b7-shoe-trail": {
+            "name": "山野登山短靴",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 4291
+          },
+          "b7-back-orbit-pack": {
+            "name": "星轨探索包",
+            "price": "360",
+            "btn": "购买",
+            "bytes": 4172
+          },
+          "b7-back-cloud-cape": {
+            "name": "云朵短斗篷",
+            "price": "340",
+            "btn": "购买",
+            "bytes": 4104
+          },
+          "b7-tool-star-chart": {
+            "name": "星图卷轴",
+            "price": "150",
+            "btn": "购买",
+            "bytes": 4135
+          },
+          "b7-tool-field-lens": {
+            "name": "山野观察镜",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 4052
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "shopBuyCoat": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 102924,
+          "bLen": 103124,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "430x932-dpr3",
+      "viewport": "430x932",
+      "dpr": 3,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "beforeCoins": 1000,
+          "afterCoins": 1000,
+          "owned": false,
+          "ok": true
+        },
+        "tryOn": {
+          "ah1-hat-crane": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7482
+          },
+          "ah1-hat-windmill": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7455
+          },
+          "ah1-hat-strawberry": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7671
+          },
+          "ah1-hat-acorn": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7630
+          },
+          "ah1-hat-teapot": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7526
+          },
+          "ah1-hat-kite": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7411
+          },
+          "ah1-glass-hex": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7666
+          },
+          "ah1-glass-browline": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7806
+          },
+          "ah1-glass-rimless": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 7657
+          },
+          "ah1-glass-shutter": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 7962
+          },
+          "ah1-clip-music": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7590
+          },
+          "ah1-clip-bow": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7578
+          },
+          "ah1-clip-daisy": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 7549
+          },
+          "ah1-clip-pearl": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 7548
+          },
+          "ah1-clip-key": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7539
+          },
+          "ah1-clip-brush": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7503
+          },
+          "ah1-ear-cherry": {
+            "ok": true,
+            "slot": "ear",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7782
+          },
+          "ah1-ear-bell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7760
+          },
+          "b7-coat-cloud": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7340
+          },
+          "b7-coat-orbit": {
+            "ok": true,
+            "slot": "top",
+            "price": 210,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7874
+          },
+          "b7-coat-wave": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7976
+          },
+          "b7-coat-leaf": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7579
+          },
+          "b7-coat-atom": {
+            "ok": true,
+            "slot": "top",
+            "price": 220,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7715
+          },
+          "b7-coat-sun": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 7566
+          },
+          "b7-bottom-wide-denim": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 200,
+            "locked": false,
+            "meshes": 16,
+            "bytes": 7542
+          },
+          "b7-bottom-side-track": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 7538
+          },
+          "b7-bottom-corduroy": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 190,
+            "locked": false,
+            "meshes": 24,
+            "bytes": 7493
+          },
+          "b7-bottom-winter-cargo": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 220,
+            "locked": false,
+            "meshes": 20,
+            "bytes": 7588
+          },
+          "b7-shoe-mary-jane": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 160,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 7710
+          },
+          "b7-shoe-high-canvas": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 170,
+            "locked": false,
+            "meshes": 42,
+            "bytes": 7694
+          },
+          "b7-shoe-loafer": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 7766
+          },
+          "b7-shoe-trail": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 210,
+            "locked": false,
+            "meshes": 44,
+            "bytes": 7867
+          },
+          "b7-back-orbit-pack": {
+            "ok": true,
+            "slot": "back",
+            "price": 360,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 7482
+          },
+          "b7-back-cloud-cape": {
+            "ok": true,
+            "slot": "back",
+            "price": 340,
+            "locked": false,
+            "meshes": 13,
+            "bytes": 7429
+          },
+          "b7-tool-star-chart": {
+            "ok": true,
+            "slot": "tool",
+            "price": 150,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 7591
+          },
+          "b7-tool-field-lens": {
+            "ok": true,
+            "slot": "tool",
+            "price": 160,
+            "locked": false,
+            "meshes": 8,
+            "bytes": 7570
+          }
+        },
+        "tryOnCount": 36,
+        "buyBodyCoat": {
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true,
+          "worn": true,
+          "ok": true
+        },
+        "avatars": {
+          "total": 108,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-cloud-wide-denim-sneaker",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-wave-side-track-high-canvas",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-atom-corduroy-loafer",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-mary-jane",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "cargo-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-ah1",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back-tool-cloud-cape-lens",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "ah1-hat-crane": {
+            "name": "纸鹤侧戴小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4440
+          },
+          "ah1-hat-windmill": {
+            "name": "四叶风车小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4482
+          },
+          "ah1-hat-strawberry": {
+            "name": "草莓甜心小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4490
+          },
+          "ah1-hat-acorn": {
+            "name": "圆顶橡果小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4509
+          },
+          "ah1-hat-teapot": {
+            "name": "暖暖小茶壶帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4566
+          },
+          "ah1-hat-kite": {
+            "name": "菱格风筝小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4508
+          },
+          "ah1-glass-hex": {
+            "name": "蜂巢六边镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4268
+          },
+          "ah1-glass-browline": {
+            "name": "复古眉线半框镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4674
+          },
+          "ah1-glass-rimless": {
+            "name": "轻量无框椭圆镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4434
+          },
+          "ah1-glass-shutter": {
+            "name": "圆钝百叶镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4376
+          },
+          "ah1-clip-music": {
+            "name": "音符发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4374
+          },
+          "ah1-clip-bow": {
+            "name": "圆角蝴蝶结发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4576
+          },
+          "ah1-clip-daisy": {
+            "name": "小雏菊发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4459
+          },
+          "ah1-clip-pearl": {
+            "name": "三珍珠发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4291
+          },
+          "ah1-clip-key": {
+            "name": "小圆钥匙发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4553
+          },
+          "ah1-clip-brush": {
+            "name": "小画笔画夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4389
+          },
+          "ah1-ear-cherry": {
+            "name": "樱桃耳坠",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4054
+          },
+          "ah1-ear-bell": {
+            "name": "圆铃耳坠",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4164
+          },
+          "b7-coat-cloud": {
+            "name": "云纹研学衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 4099
+          },
+          "b7-coat-orbit": {
+            "name": "星轨探索衣",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 4119
+          },
+          "b7-coat-wave": {
+            "name": "海浪考察衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 4265
+          },
+          "b7-coat-leaf": {
+            "name": "叶脉自然衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 4109
+          },
+          "b7-coat-atom": {
+            "name": "原子实验衣",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 4212
+          },
+          "b7-coat-sun": {
+            "name": "暖阳骑行衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 4144
+          },
+          "b7-bottom-wide-denim": {
+            "name": "宽腿牛仔裤",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 4147
+          },
+          "b7-bottom-side-track": {
+            "name": "星条运动裤",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 4069
+          },
+          "b7-bottom-corduroy": {
+            "name": "灯芯绒直筒裤",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 4330
+          },
+          "b7-bottom-winter-cargo": {
+            "name": "御寒工装裤",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 4096
+          },
+          "b7-shoe-mary-jane": {
+            "name": "星扣玛丽珍",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 4069
+          },
+          "b7-shoe-high-canvas": {
+            "name": "高帮星纹帆布鞋",
+            "price": "170",
+            "btn": "购买",
+            "bytes": 4434
+          },
+          "b7-shoe-loafer": {
+            "name": "复古乐福鞋",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 4106
+          },
+          "b7-shoe-trail": {
+            "name": "山野登山短靴",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 4291
+          },
+          "b7-back-orbit-pack": {
+            "name": "星轨探索包",
+            "price": "360",
+            "btn": "购买",
+            "bytes": 4172
+          },
+          "b7-back-cloud-cape": {
+            "name": "云朵短斗篷",
+            "price": "340",
+            "btn": "购买",
+            "bytes": 4104
+          },
+          "b7-tool-star-chart": {
+            "name": "星图卷轴",
+            "price": "150",
+            "btn": "购买",
+            "bytes": 4135
+          },
+          "b7-tool-field-lens": {
+            "name": "山野观察镜",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 4052
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "shopBuyCoat": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 102924,
+          "bLen": 103124,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "375x812-dpr2",
+      "viewport": "375x812",
+      "dpr": 2,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "beforeCoins": 1000,
+          "afterCoins": 1000,
+          "owned": false,
+          "ok": true
+        },
+        "tryOn": {
+          "ah1-hat-crane": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9117
+          },
+          "ah1-hat-windmill": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9180
+          },
+          "ah1-hat-strawberry": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9334
+          },
+          "ah1-hat-acorn": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9248
+          },
+          "ah1-hat-teapot": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9120
+          },
+          "ah1-hat-kite": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9027
+          },
+          "ah1-glass-hex": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9235
+          },
+          "ah1-glass-browline": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9331
+          },
+          "ah1-glass-rimless": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 9191
+          },
+          "ah1-glass-shutter": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 9514
+          },
+          "ah1-clip-music": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9123
+          },
+          "ah1-clip-bow": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9148
+          },
+          "ah1-clip-daisy": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 9080
+          },
+          "ah1-clip-pearl": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 9075
+          },
+          "ah1-clip-key": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9089
+          },
+          "ah1-clip-brush": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9056
+          },
+          "ah1-ear-cherry": {
+            "ok": true,
+            "slot": "ear",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9417
+          },
+          "ah1-ear-bell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9443
+          },
+          "b7-coat-cloud": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9033
+          },
+          "b7-coat-orbit": {
+            "ok": true,
+            "slot": "top",
+            "price": 210,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9600
+          },
+          "b7-coat-wave": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9583
+          },
+          "b7-coat-leaf": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9133
+          },
+          "b7-coat-atom": {
+            "ok": true,
+            "slot": "top",
+            "price": 220,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9247
+          },
+          "b7-coat-sun": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9158
+          },
+          "b7-bottom-wide-denim": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 200,
+            "locked": false,
+            "meshes": 16,
+            "bytes": 9067
+          },
+          "b7-bottom-side-track": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 9056
+          },
+          "b7-bottom-corduroy": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 190,
+            "locked": false,
+            "meshes": 24,
+            "bytes": 9033
+          },
+          "b7-bottom-winter-cargo": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 220,
+            "locked": false,
+            "meshes": 20,
+            "bytes": 9082
+          },
+          "b7-shoe-mary-jane": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 160,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 9176
+          },
+          "b7-shoe-high-canvas": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 170,
+            "locked": false,
+            "meshes": 42,
+            "bytes": 9150
+          },
+          "b7-shoe-loafer": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 9222
+          },
+          "b7-shoe-trail": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 210,
+            "locked": false,
+            "meshes": 44,
+            "bytes": 9340
+          },
+          "b7-back-orbit-pack": {
+            "ok": true,
+            "slot": "back",
+            "price": 360,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 9178
+          },
+          "b7-back-cloud-cape": {
+            "ok": true,
+            "slot": "back",
+            "price": 340,
+            "locked": false,
+            "meshes": 13,
+            "bytes": 9119
+          },
+          "b7-tool-star-chart": {
+            "ok": true,
+            "slot": "tool",
+            "price": 150,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 9225
+          },
+          "b7-tool-field-lens": {
+            "ok": true,
+            "slot": "tool",
+            "price": 160,
+            "locked": false,
+            "meshes": 8,
+            "bytes": 9172
+          }
+        },
+        "tryOnCount": 36,
+        "buyBodyCoat": {
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true,
+          "worn": true,
+          "ok": true
+        },
+        "avatars": {
+          "total": 108,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-cloud-wide-denim-sneaker",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-wave-side-track-high-canvas",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-atom-corduroy-loafer",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-mary-jane",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "cargo-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-ah1",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back-tool-cloud-cape-lens",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "ah1-hat-crane": {
+            "name": "纸鹤侧戴小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3624
+          },
+          "ah1-hat-windmill": {
+            "name": "四叶风车小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3642
+          },
+          "ah1-hat-strawberry": {
+            "name": "草莓甜心小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3691
+          },
+          "ah1-hat-acorn": {
+            "name": "圆顶橡果小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3717
+          },
+          "ah1-hat-teapot": {
+            "name": "暖暖小茶壶帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3661
+          },
+          "ah1-hat-kite": {
+            "name": "菱格风筝小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3660
+          },
+          "ah1-glass-hex": {
+            "name": "蜂巢六边镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3483
+          },
+          "ah1-glass-browline": {
+            "name": "复古眉线半框镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3687
+          },
+          "ah1-glass-rimless": {
+            "name": "轻量无框椭圆镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3635
+          },
+          "ah1-glass-shutter": {
+            "name": "圆钝百叶镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3500
+          },
+          "ah1-clip-music": {
+            "name": "音符发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3456
+          },
+          "ah1-clip-bow": {
+            "name": "圆角蝴蝶结发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3725
+          },
+          "ah1-clip-daisy": {
+            "name": "小雏菊发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3539
+          },
+          "ah1-clip-pearl": {
+            "name": "三珍珠发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3482
+          },
+          "ah1-clip-key": {
+            "name": "小圆钥匙发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3649
+          },
+          "ah1-clip-brush": {
+            "name": "小画笔画夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3502
+          },
+          "ah1-ear-cherry": {
+            "name": "樱桃耳坠",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3306
+          },
+          "ah1-ear-bell": {
+            "name": "圆铃耳坠",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3324
+          },
+          "b7-coat-cloud": {
+            "name": "云纹研学衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 3267
+          },
+          "b7-coat-orbit": {
+            "name": "星轨探索衣",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 3311
+          },
+          "b7-coat-wave": {
+            "name": "海浪考察衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 3313
+          },
+          "b7-coat-leaf": {
+            "name": "叶脉自然衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 3284
+          },
+          "b7-coat-atom": {
+            "name": "原子实验衣",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 3301
+          },
+          "b7-coat-sun": {
+            "name": "暖阳骑行衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 3284
+          },
+          "b7-bottom-wide-denim": {
+            "name": "宽腿牛仔裤",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 3252
+          },
+          "b7-bottom-side-track": {
+            "name": "星条运动裤",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 3266
+          },
+          "b7-bottom-corduroy": {
+            "name": "灯芯绒直筒裤",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 3377
+          },
+          "b7-bottom-winter-cargo": {
+            "name": "御寒工装裤",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 3268
+          },
+          "b7-shoe-mary-jane": {
+            "name": "星扣玛丽珍",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 3235
+          },
+          "b7-shoe-high-canvas": {
+            "name": "高帮星纹帆布鞋",
+            "price": "170",
+            "btn": "购买",
+            "bytes": 3406
+          },
+          "b7-shoe-loafer": {
+            "name": "复古乐福鞋",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 3251
+          },
+          "b7-shoe-trail": {
+            "name": "山野登山短靴",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 3335
+          },
+          "b7-back-orbit-pack": {
+            "name": "星轨探索包",
+            "price": "360",
+            "btn": "购买",
+            "bytes": 3330
+          },
+          "b7-back-cloud-cape": {
+            "name": "云朵短斗篷",
+            "price": "340",
+            "btn": "购买",
+            "bytes": 3223
+          },
+          "b7-tool-star-chart": {
+            "name": "星图卷轴",
+            "price": "150",
+            "btn": "购买",
+            "bytes": 3123
+          },
+          "b7-tool-field-lens": {
+            "name": "山野观察镜",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 3222
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "shopBuyCoat": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 102924,
+          "bLen": 103124,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "375x812-dpr3",
+      "viewport": "375x812",
+      "dpr": 3,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "beforeCoins": 1000,
+          "afterCoins": 1000,
+          "owned": false,
+          "ok": true
+        },
+        "tryOn": {
+          "ah1-hat-crane": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9118
+          },
+          "ah1-hat-windmill": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9181
+          },
+          "ah1-hat-strawberry": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9333
+          },
+          "ah1-hat-acorn": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9248
+          },
+          "ah1-hat-teapot": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9127
+          },
+          "ah1-hat-kite": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9014
+          },
+          "ah1-glass-hex": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9243
+          },
+          "ah1-glass-browline": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9286
+          },
+          "ah1-glass-rimless": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 9179
+          },
+          "ah1-glass-shutter": {
+            "ok": true,
+            "slot": "glasses",
+            "price": 220,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 9528
+          },
+          "ah1-clip-music": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9116
+          },
+          "ah1-clip-bow": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9137
+          },
+          "ah1-clip-daisy": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 9126
+          },
+          "ah1-clip-pearl": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 9050
+          },
+          "ah1-clip-key": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9096
+          },
+          "ah1-clip-brush": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9056
+          },
+          "ah1-ear-cherry": {
+            "ok": true,
+            "slot": "ear",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9399
+          },
+          "ah1-ear-bell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9443
+          },
+          "b7-coat-cloud": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9016
+          },
+          "b7-coat-orbit": {
+            "ok": true,
+            "slot": "top",
+            "price": 210,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9589
+          },
+          "b7-coat-wave": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9578
+          },
+          "b7-coat-leaf": {
+            "ok": true,
+            "slot": "top",
+            "price": 190,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9160
+          },
+          "b7-coat-atom": {
+            "ok": true,
+            "slot": "top",
+            "price": 220,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9261
+          },
+          "b7-coat-sun": {
+            "ok": true,
+            "slot": "top",
+            "price": 200,
+            "locked": false,
+            "meshes": 0,
+            "bytes": 9145
+          },
+          "b7-bottom-wide-denim": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 200,
+            "locked": false,
+            "meshes": 16,
+            "bytes": 9069
+          },
+          "b7-bottom-side-track": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 9052
+          },
+          "b7-bottom-corduroy": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 190,
+            "locked": false,
+            "meshes": 24,
+            "bytes": 9013
+          },
+          "b7-bottom-winter-cargo": {
+            "ok": true,
+            "slot": "bottom",
+            "price": 220,
+            "locked": false,
+            "meshes": 20,
+            "bytes": 9084
+          },
+          "b7-shoe-mary-jane": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 160,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 9167
+          },
+          "b7-shoe-high-canvas": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 170,
+            "locked": false,
+            "meshes": 42,
+            "bytes": 9103
+          },
+          "b7-shoe-loafer": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 180,
+            "locked": false,
+            "meshes": 18,
+            "bytes": 9208
+          },
+          "b7-shoe-trail": {
+            "ok": true,
+            "slot": "shoes",
+            "price": 210,
+            "locked": false,
+            "meshes": 44,
+            "bytes": 9327
+          },
+          "b7-back-orbit-pack": {
+            "ok": true,
+            "slot": "back",
+            "price": 360,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 9079
+          },
+          "b7-back-cloud-cape": {
+            "ok": true,
+            "slot": "back",
+            "price": 340,
+            "locked": false,
+            "meshes": 13,
+            "bytes": 9149
+          },
+          "b7-tool-star-chart": {
+            "ok": true,
+            "slot": "tool",
+            "price": 150,
+            "locked": false,
+            "meshes": 15,
+            "bytes": 9278
+          },
+          "b7-tool-field-lens": {
+            "ok": true,
+            "slot": "tool",
+            "price": 160,
+            "locked": false,
+            "meshes": 8,
+            "bytes": 9202
+          }
+        },
+        "tryOnCount": 36,
+        "buyBodyCoat": {
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true,
+          "worn": true,
+          "ok": true
+        },
+        "avatars": {
+          "total": 108,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-cloud-wide-denim-sneaker",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-wave-side-track-high-canvas",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "coat-atom-corduroy-loafer",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-mary-jane",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "shorts-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "cargo-trail-boot",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-ah1",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back-tool-cloud-cape-lens",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:28",
+          "发夹:10",
+          "耳饰:4",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:11",
+          "手持:10",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "ah1-hat-crane": {
+            "name": "纸鹤侧戴小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3624
+          },
+          "ah1-hat-windmill": {
+            "name": "四叶风车小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3642
+          },
+          "ah1-hat-strawberry": {
+            "name": "草莓甜心小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3691
+          },
+          "ah1-hat-acorn": {
+            "name": "圆顶橡果小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3717
+          },
+          "ah1-hat-teapot": {
+            "name": "暖暖小茶壶帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3661
+          },
+          "ah1-hat-kite": {
+            "name": "菱格风筝小帽",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3660
+          },
+          "ah1-glass-hex": {
+            "name": "蜂巢六边镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3483
+          },
+          "ah1-glass-browline": {
+            "name": "复古眉线半框镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3687
+          },
+          "ah1-glass-rimless": {
+            "name": "轻量无框椭圆镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3635
+          },
+          "ah1-glass-shutter": {
+            "name": "圆钝百叶镜",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3500
+          },
+          "ah1-clip-music": {
+            "name": "音符发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3456
+          },
+          "ah1-clip-bow": {
+            "name": "圆角蝴蝶结发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3725
+          },
+          "ah1-clip-daisy": {
+            "name": "小雏菊发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3539
+          },
+          "ah1-clip-pearl": {
+            "name": "三珍珠发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3482
+          },
+          "ah1-clip-key": {
+            "name": "小圆钥匙发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3649
+          },
+          "ah1-clip-brush": {
+            "name": "小画笔画夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3502
+          },
+          "ah1-ear-cherry": {
+            "name": "樱桃耳坠",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3306
+          },
+          "ah1-ear-bell": {
+            "name": "圆铃耳坠",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3324
+          },
+          "b7-coat-cloud": {
+            "name": "云纹研学衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 3267
+          },
+          "b7-coat-orbit": {
+            "name": "星轨探索衣",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 3311
+          },
+          "b7-coat-wave": {
+            "name": "海浪考察衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 3313
+          },
+          "b7-coat-leaf": {
+            "name": "叶脉自然衣",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 3284
+          },
+          "b7-coat-atom": {
+            "name": "原子实验衣",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 3301
+          },
+          "b7-coat-sun": {
+            "name": "暖阳骑行衣",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 3284
+          },
+          "b7-bottom-wide-denim": {
+            "name": "宽腿牛仔裤",
+            "price": "200",
+            "btn": "购买",
+            "bytes": 3252
+          },
+          "b7-bottom-side-track": {
+            "name": "星条运动裤",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 3266
+          },
+          "b7-bottom-corduroy": {
+            "name": "灯芯绒直筒裤",
+            "price": "190",
+            "btn": "购买",
+            "bytes": 3377
+          },
+          "b7-bottom-winter-cargo": {
+            "name": "御寒工装裤",
+            "price": "220",
+            "btn": "购买",
+            "bytes": 3268
+          },
+          "b7-shoe-mary-jane": {
+            "name": "星扣玛丽珍",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 3235
+          },
+          "b7-shoe-high-canvas": {
+            "name": "高帮星纹帆布鞋",
+            "price": "170",
+            "btn": "购买",
+            "bytes": 3406
+          },
+          "b7-shoe-loafer": {
+            "name": "复古乐福鞋",
+            "price": "180",
+            "btn": "购买",
+            "bytes": 3251
+          },
+          "b7-shoe-trail": {
+            "name": "山野登山短靴",
+            "price": "210",
+            "btn": "购买",
+            "bytes": 3335
+          },
+          "b7-back-orbit-pack": {
+            "name": "星轨探索包",
+            "price": "360",
+            "btn": "购买",
+            "bytes": 3330
+          },
+          "b7-back-cloud-cape": {
+            "name": "云朵短斗篷",
+            "price": "340",
+            "btn": "购买",
+            "bytes": 3223
+          },
+          "b7-tool-star-chart": {
+            "name": "星图卷轴",
+            "price": "150",
+            "btn": "购买",
+            "bytes": 3123
+          },
+          "b7-tool-field-lens": {
+            "name": "山野观察镜",
+            "price": "160",
+            "btn": "购买",
+            "bytes": 3222
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "shopBuyCoat": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 810,
+          "owned": true
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 102924,
+          "bLen": 103124,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "430x932-dpr2": {
+      "tryOn": 36,
+      "tryOnPass": 36,
+      "shopRows": 36,
+      "avatarsBad": 0,
+      "combos": 11,
+      "combosPass": 11,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 102924,
+        "bLen": 103124,
+        "renderVersionInStorage": true
+      }
+    },
+    "430x932-dpr3": {
+      "tryOn": 36,
+      "tryOnPass": 36,
+      "shopRows": 36,
+      "avatarsBad": 0,
+      "combos": 11,
+      "combosPass": 11,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 102924,
+        "bLen": 103124,
+        "renderVersionInStorage": true
+      }
+    },
+    "375x812-dpr2": {
+      "tryOn": 36,
+      "tryOnPass": 36,
+      "shopRows": 36,
+      "avatarsBad": 0,
+      "combos": 11,
+      "combosPass": 11,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 102924,
+        "bLen": 103124,
+        "renderVersionInStorage": true
+      }
+    },
+    "375x812-dpr3": {
+      "tryOn": 36,
+      "tryOnPass": 36,
+      "shopRows": 36,
+      "avatarsBad": 0,
+      "combos": 11,
+      "combosPass": 11,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 102924,
+        "bLen": 103124,
+        "renderVersionInStorage": true
+      }
+    }
+  },
+  "finishedAt": "2026-12-19T18:44:25.163Z",
+  "ok": true
+}

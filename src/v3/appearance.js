@@ -87,3 +87,28 @@ export function recolorXingyaImageData(image, outfit, mask, coatColor) {
   }
   return image
 }
+
+/**
+ * 身体服饰 B1：在上衣重染之后叠加 coat pattern，只写 mask=1 的衣身区域。
+ * pattern = { indices: Uint32Array(像素序号), rgba: Uint8Array(每像素 4 字节) }，
+ * 由 base-cache 在加载 overlay PNG 时预过滤出 alpha > 0 的像素，避免常驻整张 2048 RGBA。
+ */
+export function applyCoatPattern(image, mask, pattern) {
+  if (!image?.data || !mask?.data || !pattern || !pattern.indices || !pattern.rgba) return image
+  if (image.width !== mask.width || image.height !== mask.height) {
+    throw new Error('coat pattern image and UV mask must have equal dimensions')
+  }
+  const data = image.data
+  const maskData = mask.data
+  const { indices, rgba } = pattern
+  for (let i = 0; i < indices.length; i += 1) {
+    const offset = indices[i] * 4
+    if (maskData[offset] !== 1) continue
+    const alpha = rgba[i * 4 + 3] / 255
+    if (alpha <= 0) continue
+    data[offset] = data[offset] * (1 - alpha) + rgba[i * 4] * alpha
+    data[offset + 1] = data[offset + 1] * (1 - alpha) + rgba[i * 4 + 1] * alpha
+    data[offset + 2] = data[offset + 2] * (1 - alpha) + rgba[i * 4 + 2] * alpha
+  }
+  return image
+}

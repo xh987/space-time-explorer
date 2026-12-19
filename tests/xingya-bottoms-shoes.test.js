@@ -169,8 +169,8 @@ test('裤装/鞋首批 8 件进入 3D 目录与正式货架：5 件旧商品复�
   for (const id of ['shoe-sneaker', 'shoe-boot', 'shoe-tall']) assert.equal(shoesIds.filter((row) => row === id).length, 1)
   for (const id of ['b7-bottom-cloud-jogger', 'b7-bottom-star-shorts']) assert.equal(bottomIds.filter((row) => row === id).length, 1)
   assert.equal(shoesIds.filter((row) => row === 'b7-shoe-orbit-runner').length, 1)
-  assert.deepEqual(shelfItemsOfSlot('bottom').map((item) => item.id), ['bot-pants', 'bot-cargo', 'b7-bottom-cloud-jogger', 'b7-bottom-star-shorts'])
-  assert.deepEqual(shelfItemsOfSlot('shoes').map((item) => item.id), ['shoe-sneaker', 'shoe-boot', 'shoe-tall', 'b7-shoe-orbit-runner'])
+  assert.deepEqual(shelfItemsOfSlot('bottom').map((item) => item.id), ['bot-pants', 'bot-cargo', 'b7-bottom-cloud-jogger', 'b7-bottom-star-shorts', 'b7-bottom-wide-denim', 'b7-bottom-side-track', 'b7-bottom-corduroy', 'b7-bottom-winter-cargo'])
+  assert.deepEqual(shelfItemsOfSlot('shoes').map((item) => item.id), ['shoe-sneaker', 'shoe-boot', 'shoe-tall', 'b7-shoe-orbit-runner', 'b7-shoe-mary-jane', 'b7-shoe-high-canvas', 'b7-shoe-loafer', 'b7-shoe-trail'])
   assert.equal(shelfItemsOfSlot('bottom').some((item) => item.id === 'bot-skirt'), false)
   assert.ok(WARDROBE_SLOTS.includes('bottom') && WARDROBE_SLOTS.includes('shoes'))
   assert.ok(SLOT_ORDER.includes('bottom') && SLOT_ORDER.indexOf('bottom') > SLOT_ORDER.indexOf('top'))
@@ -389,7 +389,7 @@ test('look 映射保留 bottom/shoes 独立双槽；未知值忽略；缓存键�
   assert.equal(visibleLayers(both, 'head').includes('bottom'), false)
   // 缓存键：换裤/换鞋/加裤鞋都要区分；renderVersion 已按包内要求提升
   assert.equal(AVATAR_BASE_VERSION, 'v1-c12e55be')
-  assert.equal(AVATAR_RENDER_VERSION, 'r5-beta10-collectible-wearables-b2')
+  assert.equal(AVATAR_RENDER_VERSION, 'r6-apparel-head-body-b1')
   const none = layersToLook({ top: 'history-robe' }, 60)
   const pants = layersToLook({ top: 'history-robe', bottom: 'bot-pants' }, 60)
   const pantsShoes = layersToLook({ top: 'history-robe', bottom: 'bot-pants', shoes: 'shoe-sneaker' }, 60)
@@ -399,7 +399,7 @@ test('look 映射保留 bottom/shoes 独立双槽；未知值忽略；缓存键�
   assert.notEqual(lookSnapshotKey(pantsShoes, 'full', 160), lookSnapshotKey(cargo, 'full', 160))
   assert.notEqual(lookSignature(pantsShoes), lookSignature(cargo))
   // 不涉及时装的老 look 键只随 renderVersion 变化，格式仍一致
-  assert.ok(lookSnapshotKey(none, 'quiz', 64).endsWith(':r5-beta10-collectible-wearables-b2'))
+  assert.ok(lookSnapshotKey(none, 'quiz', 64).endsWith(':r6-apparel-head-body-b1'))
 })
 
 test('购买/穿戴/试穿：新设计扣建议价、旧商品复用原价、裤鞋双槽独立共存', () => {

@@ -73,7 +73,7 @@ test('beta.10 B2 12 件进入 catalog / 商店 / 3D 目录，条目与价格按 
   assert.equal(COLLECTIBLE_WEARABLES_B2_IDS.length, 12)
   assert.equal(new Set(COLLECTIBLE_WEARABLES_B2_IDS).size, 12)
   assert.equal(WEARABLES_B2_MODEL_IDS.length, 12)
-  assert.equal(EXACT_MODEL_IDS.length, 57)
+  assert.equal(EXACT_MODEL_IDS.length, 93)
   assert.equal(COLLECTIBLE_WEARABLES_B2_ITEMS.filter((item) => item.slot === 'headwear').length, 2)
   assert.equal(COLLECTIBLE_WEARABLES_B2_ITEMS.filter((item) => item.slot === 'hairClip').length, 4)
   assert.equal(COLLECTIBLE_WEARABLES_B2_ITEMS.filter((item) => item.slot === 'ear').length, 2)
@@ -144,8 +144,8 @@ test('hairClip 为独立层：不复用发型槽，商品/货架/默认存档/�
   assert.equal(DEFAULT_COMPANION.companionOutfits.layers.hairClip, '')
   // 发夹只占 hairClip，不进 hair 列表；发型 9 件与发饰互不影响
   assert.equal(itemsOfSlot('hair').length, 9)
-  assert.equal(itemsOfSlot('hairClip').length, 4)
-  assert.equal(itemsOfSlot('ear').length, 8)
+  assert.equal(itemsOfSlot('hairClip').length, 10)
+  assert.equal(itemsOfSlot('ear').length, 10)
   for (const item of COLLECTIBLE_WEARABLES_B2_ITEMS.filter((entry) => entry.slot === 'hairClip')) {
     assert.equal(itemById(item.id).slot, 'hairClip')
     assert.ok(!SLOT_ITEMS.hair.some((row) => row[0] === item.id))
@@ -304,7 +304,7 @@ test('适配器 / 渲染器 / 快照：新槽位精确进入 look、RIG 支持�
   assert.equal(visibleLayers(fullLook, 'head').includes('back'), false)
   assert.ok(visibleLayers(fullLook, 'full').includes('back'))
   // 缓存签名随发夹/耳饰/面具/背饰/手持变化；renderVersion 已提升
-  assert.equal(AVATAR_RENDER_VERSION, 'r5-beta10-collectible-wearables-b2')
+  assert.equal(AVATAR_RENDER_VERSION, 'r6-apparel-head-body-b1')
   const base = layersToLook({}, 60, 'history')
   const clipLook = layersToLook({ hairClip: 'cw2-clip-satellite' }, 60, 'history')
   const clipLook2 = layersToLook({ hairClip: 'cw2-clip-coin' }, 60, 'history')
@@ -423,10 +423,10 @@ test('旧批次不回归：8 头饰 / 20 配饰 / 8 裤鞋 / 8 发色 / 潜水�
   // 映射汇总：92 精确 3D，18 成就联动，14 成就待定（b6 2 + B2 12）
   const rows = createItemMapping()
   const summary = mappingSummary(rows)
-  assert.equal(summary.exact, 92)
+  assert.equal(summary.exact, 128)
   assert.equal(summary.accessAchievement, 18)
-  assert.equal(summary.achievementPending, 14)
-  assert.equal(summary.definitionNeeded, 14)
+  assert.equal(summary.achievementPending, 32)
+  assert.equal(summary.definitionNeeded, 32)
   assert.equal(summary.previewOnly, 0)
   assert.equal(summary.prototypeOnly, 0)
   for (const id of COLLECTIBLE_WEARABLES_B2_IDS) {

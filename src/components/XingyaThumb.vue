@@ -45,13 +45,13 @@ const isRound = computed(() => {
   if (props.round !== null) return props.round
   return props.view === 'head' && Math.min(props.w, props.h) <= 72
 })
-// 小程序 / 非 3D 回退：只戴单件头部商品（头饰/发夹/耳饰/面饰）时优先用包内
+// 小程序 / 非 3D 回退：只戴单件头部商品（头饰/发夹/眼镜/耳饰/面饰）时优先用包内
 // 36/48/64（含 2×）头像（基础角色+单件）；多件叠穿仍回退 static 静帧，避免拿单件合成图冒充整套形象。
 const singleItemAvatarSrc = computed(() => {
   const layers = props.layers
   if (!layers || typeof layers !== 'object') return ''
   const active = Object.keys(layers).filter((key) => key !== 'hairColor' && layers[key])
-  if (active.length !== 1 || !['headwear', 'hairClip', 'ear', 'mask'].includes(active[0])) return ''
+  if (active.length !== 1 || !['headwear', 'hairClip', 'glasses', 'ear', 'mask'].includes(active[0])) return ''
   const item = lookItem(layers[active[0]])
   if (!item || !item.avatars) return ''
   const size = Math.min(props.w, props.h) || 0

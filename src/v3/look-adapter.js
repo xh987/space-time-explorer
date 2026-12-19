@@ -14,7 +14,7 @@
 
 import { lookForTheme, resolveLook, lookItem } from './catalog.js'
 import { faceConflict, getFaceProfile } from './face-rules.js'
-import { headwearBlocksHairClip } from './wearable-conflicts.js'
+import { headwearBlocksHairClip, maskHidesHairClip } from './wearable-conflicts.js'
 import { HAIR_COLORS } from '../utils/partnerCatalog.js'
 
 // beta.9：2D 已有 8 个发色（hc-*）透传到 3D look；未知/脏值安全回退为无发色。
@@ -109,8 +109,11 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   const headwearActive = headwearItem && headwearItem.slot === 'headwear' ? headwearItem : null
   const clearedByHeadwear = new Set((headwearActive && headwearActive.clearSlotsOnWear) || [])
 
-  // beta.10 独立 hairClip 层（不复用 hair / hairstyle 槽）：只接受 cw2 精确模型；
-  // 按实际佩戴位置，与穿插/全包遮挡的头饰互斥，与耳饰、眼镜、面饰可共存。
+  // beta.10 独立 hairClip 层（不复用 hair / hairstyle 槽）：只接受 cw2 / ah1 精确模型；
+  // 按实际佩戴位置，与穿插/全包遮挡的头饰互斥；任意 mask 保守隐藏渲染（保留佩戴 ID）；
+  // 与耳饰、眼镜可共存。
+  const requestedMask = typeof source.mask === 'string' ? source.mask.trim() : ''
+  const requestedMaskItem = requestedMask ? lookItem(requestedMask) : null
   const requestedHairClip = typeof source.hairClip === 'string' ? source.hairClip.trim() : ''
   if (requestedHairClip) {
     const clipItem = lookItem(requestedHairClip)
@@ -121,8 +124,13 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
       const blocked = clearedByHeadwear.has('hairClip')
         || headwearBlocksHairClip(requestedHeadwear, requestedHairClip)
         || headwearBlocksHairClip(headwearForClip, requestedHairClip)
+      const maskHides = !blocked && Boolean(requestedMaskItem && requestedMaskItem.slot === 'mask')
+        && !clearedByHeadwear.has('mask')
+        && maskHidesHairClip(requestedMask, requestedHairClip)
       if (blocked) {
         resolutions.push({ slot: 'hairClip', formalId: requestedHairClip, modelId: null, status: 'suppressed-by-headwear', headwear: headwearForClip || null })
+      } else if (maskHides) {
+        resolutions.push({ slot: 'hairClip', formalId: requestedHairClip, modelId: null, status: 'suppressed-by-mask', mask: requestedMask })
       } else {
         look.hairClip = requestedHairClip
         resolutions.push({ slot: 'hairClip', formalId: requestedHairClip, modelId: requestedHairClip, status: 'exact' })
@@ -145,7 +153,6 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   }
 
   // mask：保留到渲染，任意 mask（含老存档 face-mask / 旧面罩）都抑制 glasses。
-  const requestedMask = typeof source.mask === 'string' ? source.mask : ''
   const activeMask = requestedMask && !clearedByHeadwear.has('mask') ? requestedMask : ''
   const maskProfile = activeMask ? maskProfileOf(activeMask) : null
   if (requestedMask) {
@@ -278,7 +285,13 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   if (allowedIris) finalLook.iris = allowedIris
   // 按位置互斥在 resolveLook 中兜底：记录被压下的发夹/耳饰，便于回归断言
   if (look.hairClip && !finalLook.hairClip) {
-    resolutions.push({ slot: 'hairClip', formalId: look.hairClip, modelId: null, status: 'suppressed-by-headwear' })
+    const byMask = Boolean(finalLook.mask) && maskHidesHairClip(finalLook.mask, look.hairClip)
+    resolutions.push({
+      slot: 'hairClip',
+      formalId: look.hairClip,
+      modelId: null,
+      status: byMask ? 'suppressed-by-mask' : 'suppressed-by-headwear'
+    })
   }
   if (look.ear && !finalLook.ear) {
     resolutions.push({ slot: 'ear', formalId: look.ear, modelId: null, status: 'suppressed-by-mask' })

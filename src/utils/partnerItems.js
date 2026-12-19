@@ -9,6 +9,8 @@ import { ALL_ITEMS, ITEM_MAP as CATALOG_ITEM_MAP } from '../v3/catalog'
 import { HEADWEAR_BATCH1_ITEMS } from '../v3/headwear-batch1'
 import { ACCESSORY_ITEMS } from '../v3/accessory-catalog'
 import { COLLECTIBLE_WEARABLES_B2_ITEMS } from '../v3/collectible-wearables-b2'
+import { APPAREL_HEAD_B1_ITEMS } from '../v3/apparel-head-b1'
+import { APPAREL_BODY_B1_ITEMS } from '../v3/apparel-body-b1'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
 export const SLOT_NAMES = {
@@ -206,6 +208,16 @@ COLLECTIBLE_WEARABLES_B2_ITEMS.forEach((item) => {
   SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
 })
 
+// 头面部服饰 B1（18 件）与身体足部服饰 B1（18 件）按各自 items.json 进正式货架。
+APPAREL_HEAD_B1_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
+  SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+})
+APPAREL_BODY_B1_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
+  SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+})
+
 export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'hairClip', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'gloves', 'back', 'tool', 'badge', 'bg']
 
 // 3D 取景级别 -> 货架 chip 最小显示尺寸（与 v3/catalog.js visibility 对齐）
@@ -321,7 +333,10 @@ export function itemsOfSlot(slot) {
     const v3Accessory = CATALOG_ITEM_MAP.get(item.id)
     // 裤装/鞋 8 件与 beta.8 配饰/头饰同走正式 3D 目录字段（主题、价格类型、取景、色块）
     const v3Lower = v3Accessory && (v3Accessory.slot === 'bottom' || v3Accessory.slot === 'shoes')
-    const v3Extra = v3Accessory && (v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1' || v3Accessory.theme === 'cw2' || v3Lower)
+    const v3Extra = v3Accessory && (
+      v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1' || v3Accessory.theme === 'cw2'
+      || v3Accessory.theme === 'ah1' || v3Accessory.theme === 'b7' || v3Lower
+    )
     if (v3Extra) {
       item.theme = v3Accessory.theme
       item.kind = v3Accessory.kind
@@ -336,6 +351,15 @@ export function itemsOfSlot(slot) {
       if (v3Accessory.clearSlotsOnWear) item.clearSlotsOnWear = [...v3Accessory.clearSlotsOnWear]
       if (v3Accessory.suppressVisualSlots) item.suppressVisualSlots = [...v3Accessory.suppressVisualSlots]
       if (v3Accessory.restoreClearedGearOnRemove === false) item.restoreClearedGearOnRemove = false
+      // 身体服饰 B1 上衣：coat UV 配色/图案字段透传到正式商品，供详情/试穿/头像识别 UV-only
+      if (v3Accessory.renderMethod) item.renderMethod = v3Accessory.renderMethod
+      if (v3Accessory.coatUvOnly) item.coatUvOnly = true
+      if (v3Accessory.coatRole) item.coatRole = v3Accessory.coatRole
+      if (v3Accessory.coatColor) item.coatColor = v3Accessory.coatColor
+      if (v3Accessory.patternColor) item.patternColor = v3Accessory.patternColor
+      if (v3Accessory.motif) item.motif = v3Accessory.motif
+      if (v3Accessory.patternOverlay) item.patternOverlay = v3Accessory.patternOverlay
+      if (v3Accessory.productImage) item.productImage = v3Accessory.productImage
       if (v3Accessory.achievementPending) {
         item.achievementPending = true
         item.condition = v3Accessory.condition || v3Accessory.unlock

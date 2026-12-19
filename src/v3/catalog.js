@@ -7,8 +7,10 @@ import { ACCESSORY_ITEMS } from './accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
 import { BOTTOMS_SHOES_ITEMS } from './bottoms-shoes-catalog.js'
 import { COLLECTIBLE_WEARABLES_B2_ITEMS } from './collectible-wearables-b2.js'
+import { APPAREL_HEAD_B1_ITEMS } from './apparel-head-b1.js'
+import { APPAREL_BODY_B1_ITEMS } from './apparel-body-b1.js'
 import { resolveFaceMutex } from './face-rules.js'
-import { resolveWearableConflicts } from './wearable-conflicts.js'
+import { resolveWearableConflicts, maskHidesHairClip } from './wearable-conflicts.js'
 
 // 规范化与签名顺序：脸部层在服装/手持之前，iris 独立于 mask/glasses；
 // hairClip 为独立层（不复用 hair 槽），ear 为独立耳饰层；bottom / shoes 可同时穿戴。
@@ -226,7 +228,9 @@ export const ITEM_MAP = new Map([
   ...ACCESSORY_ITEMS,
   ...HEADWEAR_BATCH1_ITEMS,
   ...BOTTOMS_SHOES_ITEMS,
-  ...COLLECTIBLE_WEARABLES_B2_ITEMS
+  ...COLLECTIBLE_WEARABLES_B2_ITEMS,
+  ...APPAREL_HEAD_B1_ITEMS,
+  ...APPAREL_BODY_B1_ITEMS
 ].map((item) => [item.id, item]))
 
 /** 3D 渲染目录项；老存档无模型件走 RENDERLESS_FACE_ITEMS */
@@ -282,6 +286,10 @@ export function resolveLook(look, extraItems = ALL_ITEMS) {
   const wearableResolved = resolveWearableConflicts(next)
   // 脸部互斥：任意 mask 抑制 glasses、mask 抑制 face-mark、不透明/未知覆盖抑制 iris。
   const resolved = resolveFaceMutex(wearableResolved)
+  // 头面部 B1：任意 mask 保守隐藏发夹渲染层（未白的配对），不改存档/拥有权。
+  if (resolved.mask && resolved.hairClip && maskHidesHairClip(resolved.mask, resolved.hairClip)) {
+    delete resolved.hairClip
+  }
   for (const slot of SLOT_ORDER) {
     if (resolved[slot] === '') delete resolved[slot]
   }

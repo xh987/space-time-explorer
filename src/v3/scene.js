@@ -384,7 +384,7 @@ export class XingyaScene {
       if (!item) return
       topColor = item.color || outfitColor(topId)
     }
-    const texture = getAvatarOutfitTextureSync({ topColor, bottomId, shoesId })
+    const texture = getAvatarOutfitTextureSync({ topId, topColor, bottomId, shoesId })
     if (!texture) return
     this.outfitTextures.history = texture
     this.applyTextureAnisotropy()

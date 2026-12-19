@@ -40,7 +40,8 @@ test('五学科 30 件商品均有独立模型，名称、槽位和取景级别�
 })
 
 test('五学科眼镜与 P1 一致，在头部小头像档保持可见', () => {
-  const glasses = [...ITEM_MAP.values()].filter((item) => !['legacy', 'b6'].includes(item.theme) && item.slot === 'glasses')
+  const themeIds = ['history', 'geography', 'morality', 'biology', 'chemistry']
+  const glasses = [...ITEM_MAP.values()].filter((item) => themeIds.includes(item.theme) && item.slot === 'glasses')
   assert.equal(glasses.length, 5)
   for (const item of glasses) {
     assert.equal(item.visibility, 'head', item.id)

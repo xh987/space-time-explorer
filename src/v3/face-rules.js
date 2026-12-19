@@ -59,6 +59,8 @@ export function getFaceProfile(id) {
   if (id === 'cw2-mask-butterfly') return { id, slot: 'mask', faceCategory: 'face-accessory', eyeCoverage: 'none' }
   if (id.startsWith('b6-iris-')) return { id, slot: 'iris', faceCategory: 'iris', eyeCoverage: 'iris-only' }
   if (id.startsWith('b6-glass-')) return { id, slot: 'glasses', faceCategory: 'glasses', eyeCoverage: 'transparent-lenses' }
+  // 头面部 B1：4 件眼镜均为透明镜片，可与 iris 共存
+  if (id.startsWith('ah1-glass-')) return { id, slot: 'glasses', faceCategory: 'glasses', eyeCoverage: 'transparent-lenses' }
   if (id.startsWith('b6-mask-')) return { id, slot: 'mask', faceCategory: 'unknown', eyeCoverage: 'unknown' }
   if (/^(history|geography|morality|biology|chemistry)-(glasses|goggles)$/.test(id)) {
     return { id, slot: 'glasses', faceCategory: 'theme-eyewear', eyeCoverage: 'unknown' }
