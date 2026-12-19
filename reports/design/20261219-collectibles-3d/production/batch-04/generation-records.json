@@ -1,0 +1,472 @@
+[
+  {
+    "id": "geo-011",
+    "name": "风车模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        -0.00054,
+        0
+      ],
+      "distance": 6.16274,
+      "position": [
+        1.8694,
+        1.17536,
+        5.75343
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 9580,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.07407,
+        -1.2,
+        -0.61068
+      ],
+      "boundsMax": [
+        1.07407,
+        1.19891,
+        0.61068
+      ],
+      "size": [
+        2.14815,
+        2.39891,
+        1.22136
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-012",
+    "name": "波斯地毯",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.1848,
+      "position": [
+        1.57275,
+        0.98931,
+        4.84044
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5376,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.84397,
+        -1.2,
+        -0.09913
+      ],
+      "boundsMax": [
+        0.84397,
+        1.2,
+        0.09913
+      ],
+      "size": [
+        1.68793,
+        2.4,
+        0.19826
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-013",
+    "name": "北极狐挂件",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0.06319,
+        0,
+        0
+      ],
+      "distance": 6.15093,
+      "position": [
+        1.92901,
+        1.17365,
+        5.7424
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4956,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.81959,
+        -1.2,
+        -0.66453
+      ],
+      "boundsMax": [
+        0.94597,
+        1.2,
+        0.66453
+      ],
+      "size": [
+        1.76556,
+        2.4,
+        1.32906
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-014",
+    "name": "大堡礁珊瑚",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.09239,
+        0.01306
+      ],
+      "distance": 5.53735,
+      "position": [
+        1.6797,
+        1.14896,
+        5.18263
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6660,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.86931,
+        -1.01523,
+        -0.49882
+      ],
+      "boundsMax": [
+        0.86931,
+        1.2,
+        0.52494
+      ],
+      "size": [
+        1.73862,
+        2.21523,
+        1.02376
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-015",
+    "name": "亚马孙树叶标本",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        -0.00501,
+        0
+      ],
+      "distance": 5.38026,
+      "position": [
+        1.63205,
+        1.02159,
+        5.02292
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4228,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.95085,
+        -1.2,
+        -0.19274
+      ],
+      "boundsMax": [
+        0.95085,
+        1.18997,
+        0.19274
+      ],
+      "size": [
+        1.9017,
+        2.38997,
+        0.38548
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-016",
+    "name": "青藏牦牛毛",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.53741,
+      "position": [
+        1.67971,
+        1.05659,
+        5.16963
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6068,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.52275,
+        -1.2,
+        -0.41445
+      ],
+      "boundsMax": [
+        0.52275,
+        1.2,
+        0.41445
+      ],
+      "size": [
+        1.0455,
+        2.4,
+        0.82891
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-017",
+    "name": "撒哈拉沙瓶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.13556,
+      "position": [
+        1.86116,
+        1.17072,
+        5.72805
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2688,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.71111,
+        -1.2,
+        -0.71111
+      ],
+      "boundsMax": [
+        0.71111,
+        1.2,
+        0.71111
+      ],
+      "size": [
+        1.42222,
+        2.4,
+        1.42222
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-018",
+    "name": "极地冰芯模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.88664,
+      "position": [
+        1.78565,
+        1.12322,
+        5.49566
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2624,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.59871,
+        -1.2,
+        -0.59871
+      ],
+      "boundsMax": [
+        0.59871,
+        1.2,
+        0.59871
+      ],
+      "size": [
+        1.19742,
+        2.4,
+        1.19742
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-019",
+    "name": "死海盐晶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.07933,
+        -0.03957
+      ],
+      "distance": 5.89954,
+      "position": [
+        1.78956,
+        1.20502,
+        5.46814
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1960,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.13767,
+        -0.99027,
+        -0.76738
+      ],
+      "boundsMax": [
+        1.13767,
+        1.14893,
+        0.68824
+      ],
+      "size": [
+        2.27535,
+        2.13921,
+        1.45563
+      ],
+      "source": "procedural-b04"
+    }
+  },
+  {
+    "id": "geo-020",
+    "name": "环球航海罗盘",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.52827,
+      "position": [
+        1.67694,
+        1.05484,
+        5.1611
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5736,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.06612,
+        -1.2,
+        -0.23244
+      ],
+      "boundsMax": [
+        1.06612,
+        1.2,
+        0.23244
+      ],
+      "size": [
+        2.13223,
+        2.4,
+        0.46487
+      ],
+      "source": "procedural-b04"
+    }
+  }
+]

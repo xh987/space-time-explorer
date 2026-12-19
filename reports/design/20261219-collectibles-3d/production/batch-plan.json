@@ -3,7 +3,7 @@
   "total": 100,
   "batchCount": 10,
   "perBatch": 10,
-  "note": "B01, B02 and B03 are produced: all 20 history ids and geography 001-010 are covered. B04-B10 are planned only and must wait for explicit approval after each batch.",
+  "note": "B01-B04 are produced: all 20 history and all 20 geography ids are covered. B05-B10 are planned only and must wait for explicit approval after each batch.",
   "batches": [
     {
       "batch": "B01",
@@ -73,7 +73,9 @@
         "geo-018",
         "geo-019",
         "geo-020"
-      ]
+      ],
+      "status": "produced",
+      "selection": "geography final ten: windmill, carpet, fox pendant, coral, leaf, yak fiber, sand bottle, ice core, salt crystals and global compass; includes rare through mythic materials"
     },
     {
       "batch": "B05",
@@ -181,8 +183,9 @@
   "completedBatches": [
     "B01",
     "B02",
-    "B03"
+    "B03",
+    "B04"
   ],
-  "completedCollectibleIds": 30,
-  "remainingCollectibleIds": 70
+  "completedCollectibleIds": 40,
+  "remainingCollectibleIds": 60
 }

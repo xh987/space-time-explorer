@@ -1,0 +1,129 @@
+{
+  "id": "geo-013",
+  "name": "北极狐挂件",
+  "requestedExtraCheck": "User requested an additional transform/readback check for toy-class assets.",
+  "result": "PASS",
+  "allFinite": true,
+  "nodeCount": 7,
+  "nodes": [
+    {
+      "name": "AuxScene",
+      "type": "Group",
+      "finite": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "geo-013",
+      "type": "Object3D",
+      "finite": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "mesh_0",
+      "type": "Mesh",
+      "finite": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "mesh_1",
+      "type": "Mesh",
+      "finite": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "mesh_2",
+      "type": "Mesh",
+      "finite": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "mesh_3",
+      "type": "Mesh",
+      "finite": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "mesh_4",
+      "type": "Mesh",
+      "finite": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "verticesChecked": 14868,
+  "meshes": 5,
+  "boundsMin": [
+    -0.8195908665657043,
+    -1.2000000476837158,
+    -0.6645303964614868
+  ],
+  "boundsMax": [
+    0.9459739923477173,
+    1.2000000476837158,
+    0.6645303964614868
+  ],
+  "renderedFromFinalGlb": true,
+  "renderImage": "mockups/fox-glb-reimport.png"
+}
