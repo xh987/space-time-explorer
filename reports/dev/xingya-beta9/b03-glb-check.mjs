@@ -101,6 +101,7 @@ async function runViewport(browser, viewport) {
     }
     await sleep(400)
     for (const id of IDS) {
+      process.stdout.write(`[item ${id}] `)
       const meta = MAP.items[id]
       const row = { id, name: meta.name, expectedBytes: meta.source.glbBytes, triangles: meta.source.triangles, camera: meta.camera, ok: false }
       try {
@@ -200,6 +201,7 @@ const browser = await chromium.launch({
   executablePath: '/opt/google/chrome/chrome',
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader']
 })
+browser.on('disconnected', () => process.stdout.write('[browser disconnected]\n'))
 const results = []
 try {
   for (const viewport of VIEWPORTS) {
