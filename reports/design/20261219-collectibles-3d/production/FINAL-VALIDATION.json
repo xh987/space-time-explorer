@@ -1,0 +1,353 @@
+{
+  "schema": "space-time-explorer.final-validation/v1",
+  "result": "PASS",
+  "catalogEntriesChecked": 100,
+  "uniqueIds": 100,
+  "subjectCounts": {
+    "his": 20,
+    "geo": 20,
+    "mor": 20,
+    "bio": 20,
+    "che": 20
+  },
+  "glbBinaryParsed": 100,
+  "glbEmbeddedIdsMatched": 100,
+  "glbTrianglesMatchedBatchMapping": 100,
+  "mappingSha256AndBytesMatched": 300,
+  "webpsDecoded": 200,
+  "webpSizes": {
+    "list": [
+      256,
+      256
+    ],
+    "detail": [
+      768,
+      768
+    ]
+  },
+  "cameraProfilesChecked": 100,
+  "batches": [
+    {
+      "batch": "B01",
+      "subject": "his",
+      "count": 10,
+      "triangles": 50296,
+      "glbBytes": 5094832,
+      "listBytes": 79854,
+      "detailBytes": 239416,
+      "mapping": "mappings/B01.json"
+    },
+    {
+      "batch": "B02",
+      "subject": "his",
+      "count": 10,
+      "triangles": 34448,
+      "glbBytes": 3527508,
+      "listBytes": 79086,
+      "detailBytes": 220242,
+      "mapping": "mappings/B02.json"
+    },
+    {
+      "batch": "B03",
+      "subject": "geo",
+      "count": 10,
+      "triangles": 63590,
+      "glbBytes": 6155200,
+      "listBytes": 72946,
+      "detailBytes": 205718,
+      "mapping": "mappings/B03.json"
+    },
+    {
+      "batch": "B04",
+      "subject": "geo",
+      "count": 10,
+      "triangles": 49876,
+      "glbBytes": 4840988,
+      "listBytes": 80696,
+      "detailBytes": 225050,
+      "mapping": "mappings/B04.json"
+    },
+    {
+      "batch": "B05",
+      "subject": "mor",
+      "count": 10,
+      "triangles": 23378,
+      "glbBytes": 2363784,
+      "listBytes": 70010,
+      "detailBytes": 189924,
+      "mapping": "mappings/B05.json"
+    },
+    {
+      "batch": "B06",
+      "subject": "mor",
+      "count": 10,
+      "triangles": 41372,
+      "glbBytes": 4113972,
+      "listBytes": 79404,
+      "detailBytes": 231472,
+      "mapping": "mappings/B06.json"
+    },
+    {
+      "batch": "B07",
+      "subject": "bio",
+      "count": 10,
+      "triangles": 55352,
+      "glbBytes": 5363092,
+      "listBytes": 75584,
+      "detailBytes": 230994,
+      "mapping": "mappings/B07.json"
+    },
+    {
+      "batch": "B08",
+      "subject": "bio",
+      "count": 10,
+      "triangles": 60678,
+      "glbBytes": 5921180,
+      "listBytes": 88740,
+      "detailBytes": 250264,
+      "mapping": "mappings/B08.json"
+    },
+    {
+      "batch": "B09",
+      "subject": "che",
+      "count": 10,
+      "triangles": 22374,
+      "glbBytes": 2275620,
+      "listBytes": 60752,
+      "detailBytes": 163528,
+      "mapping": "mappings/B09.json"
+    },
+    {
+      "batch": "B10",
+      "subject": "che",
+      "count": 10,
+      "triangles": 28234,
+      "glbBytes": 2820048,
+      "listBytes": 76930,
+      "detailBytes": 206938,
+      "mapping": "mappings/B10.json"
+    }
+  ],
+  "totals": {
+    "collectibles": 100,
+    "glb": 100,
+    "list256Webp": 100,
+    "detail768Webp": 100,
+    "collectibleResourceFiles": 300,
+    "displayImages": 4,
+    "batches": 10,
+    "triangles": 429598,
+    "bytes": {
+      "glb": 42476224,
+      "list": 764002,
+      "detail": 2163546
+    },
+    "rarities": {
+      "common": 50,
+      "rare": 35,
+      "epic": 5,
+      "legendary": 5,
+      "mythic": 5
+    },
+    "subjects": {
+      "his": {
+        "subjectName": "历史",
+        "count": 20,
+        "rarities": {
+          "common": 10,
+          "rare": 7,
+          "epic": 1,
+          "legendary": 1,
+          "mythic": 1
+        },
+        "triangles": 84744,
+        "bytes": {
+          "glb": 8622340,
+          "list": 158940,
+          "detail": 459658
+        },
+        "ids": [
+          "his-001",
+          "his-002",
+          "his-003",
+          "his-004",
+          "his-005",
+          "his-006",
+          "his-007",
+          "his-008",
+          "his-009",
+          "his-010",
+          "his-011",
+          "his-012",
+          "his-013",
+          "his-014",
+          "his-015",
+          "his-016",
+          "his-017",
+          "his-018",
+          "his-019",
+          "his-020"
+        ]
+      },
+      "geo": {
+        "subjectName": "地理",
+        "count": 20,
+        "rarities": {
+          "common": 10,
+          "rare": 7,
+          "epic": 1,
+          "legendary": 1,
+          "mythic": 1
+        },
+        "triangles": 113466,
+        "bytes": {
+          "glb": 10996188,
+          "list": 153642,
+          "detail": 430768
+        },
+        "ids": [
+          "geo-001",
+          "geo-002",
+          "geo-003",
+          "geo-004",
+          "geo-005",
+          "geo-006",
+          "geo-007",
+          "geo-008",
+          "geo-009",
+          "geo-010",
+          "geo-011",
+          "geo-012",
+          "geo-013",
+          "geo-014",
+          "geo-015",
+          "geo-016",
+          "geo-017",
+          "geo-018",
+          "geo-019",
+          "geo-020"
+        ]
+      },
+      "mor": {
+        "subjectName": "道德与法治",
+        "count": 20,
+        "rarities": {
+          "common": 10,
+          "rare": 7,
+          "epic": 1,
+          "legendary": 1,
+          "mythic": 1
+        },
+        "triangles": 64750,
+        "bytes": {
+          "glb": 6477756,
+          "list": 149414,
+          "detail": 421396
+        },
+        "ids": [
+          "mor-001",
+          "mor-002",
+          "mor-003",
+          "mor-004",
+          "mor-005",
+          "mor-006",
+          "mor-007",
+          "mor-008",
+          "mor-009",
+          "mor-010",
+          "mor-011",
+          "mor-012",
+          "mor-013",
+          "mor-014",
+          "mor-015",
+          "mor-016",
+          "mor-017",
+          "mor-018",
+          "mor-019",
+          "mor-020"
+        ]
+      },
+      "bio": {
+        "subjectName": "生物",
+        "count": 20,
+        "rarities": {
+          "common": 10,
+          "rare": 7,
+          "epic": 1,
+          "legendary": 1,
+          "mythic": 1
+        },
+        "triangles": 116030,
+        "bytes": {
+          "glb": 11284272,
+          "list": 164324,
+          "detail": 481258
+        },
+        "ids": [
+          "bio-001",
+          "bio-002",
+          "bio-003",
+          "bio-004",
+          "bio-005",
+          "bio-006",
+          "bio-007",
+          "bio-008",
+          "bio-009",
+          "bio-010",
+          "bio-011",
+          "bio-012",
+          "bio-013",
+          "bio-014",
+          "bio-015",
+          "bio-016",
+          "bio-017",
+          "bio-018",
+          "bio-019",
+          "bio-020"
+        ]
+      },
+      "che": {
+        "subjectName": "化学",
+        "count": 20,
+        "rarities": {
+          "common": 10,
+          "rare": 7,
+          "epic": 1,
+          "legendary": 1,
+          "mythic": 1
+        },
+        "triangles": 50608,
+        "bytes": {
+          "glb": 5095668,
+          "list": 137682,
+          "detail": 370466
+        },
+        "ids": [
+          "che-001",
+          "che-002",
+          "che-003",
+          "che-004",
+          "che-005",
+          "che-006",
+          "che-007",
+          "che-008",
+          "che-009",
+          "che-010",
+          "che-011",
+          "che-012",
+          "che-013",
+          "che-014",
+          "che-015",
+          "che-016",
+          "che-017",
+          "che-018",
+          "che-019",
+          "che-020"
+        ]
+      }
+    }
+  },
+  "realDeviceTested": false,
+  "appIntegrated": false,
+  "note": "Independent final aggregate parser read every GLB header/chunks/accessor counts and embedded id. It did not re-render all 100 in this final step; each batch performed GLB reimport render and camera bounds checks. Display provenance differs; see display/manifest.json."
+}

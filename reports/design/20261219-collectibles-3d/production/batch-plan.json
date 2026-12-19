@@ -9,23 +9,6 @@
       "batch": "B01",
       "subject": "his",
       "ids": [
-        "his-007",
-        "his-008",
-        "his-010",
-        "his-012",
-        "his-013",
-        "his-015",
-        "his-016",
-        "his-017",
-        "his-019",
-        "his-020"
-      ],
-      "selection": "high ownership + recognition + reusable structure; includes reused his-005/009"
-    },
-    {
-      "batch": "B02",
-      "subject": "his",
-      "ids": [
         "his-001",
         "his-002",
         "his-003",
@@ -37,6 +20,25 @@
         "his-014",
         "his-018"
       ],
+      "status": "produced",
+      "selection": "high ownership + recognition + reusable structure; includes reused his-005/009"
+    },
+    {
+      "batch": "B02",
+      "subject": "his",
+      "ids": [
+        "his-007",
+        "his-008",
+        "his-010",
+        "his-012",
+        "his-013",
+        "his-015",
+        "his-016",
+        "his-017",
+        "his-019",
+        "his-020"
+      ],
+      "status": "produced",
       "selection": "remaining history; legendary/mythic reserved after templates stable"
     },
     {

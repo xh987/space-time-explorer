@@ -1,0 +1,41 @@
+{
+  "batch": "B10",
+  "date": "2026-12-19",
+  "subject": "che / 化学011-020",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "assetCommit": "6509bef993bff4bec785ba4a91d430cab55b6454",
+  "zipCommit": "dd59151d752ec9bae6f4570211977aa742fd86ce",
+  "zip": {
+    "name": "ste-collectibles-B10-chemistry-final-10-v1.zip",
+    "bytes": 1703688,
+    "sha256": "0e6ed4bdeb69f2ba26caf3bc5a4e471d36a66d301489616fa020163f0e885e27",
+    "entries": 56,
+    "glb": 10
+  },
+  "contents": {
+    "triangles": 28234,
+    "glbBytes": 2820048,
+    "listWebpBytes": 76930,
+    "detailWebpBytes": 206938,
+    "nodes": 80,
+    "vertices": 84702,
+    "minTriangles": 856,
+    "maxTriangles": 4658
+  },
+  "progress": {
+    "history": "20/20",
+    "geography": "20/20",
+    "morality": "20/20",
+    "biology": "20/20",
+    "chemistry": "20/20",
+    "allCollectibles": "100/100",
+    "remaining": 0
+  },
+  "rarities": {
+    "rare": ["che-011", "che-012", "che-013", "che-014", "che-015", "che-016", "che-017"],
+    "epic": ["che-018"],
+    "legendary": ["che-019"],
+    "mythic": ["che-020"]
+  },
+  "next": "Final aggregate archive built and verified; see FINAL-DELIVERY.json."
+}

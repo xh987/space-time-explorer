@@ -1,0 +1,80 @@
+{
+  "delivery": "FINAL 100 collectibles + 4 existing display/state 3D assets",
+  "date": "2026-12-19",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "b10AssetCommit": "6509bef993bff4bec785ba4a91d430cab55b6454",
+  "b10ZipCommit": "dd59151d752ec9bae6f4570211977aa742fd86ce",
+  "archive": {
+    "name": "ste-collectibles-100-final-v1.zip",
+    "bytes": 10416225,
+    "sha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+    "fileEntries": 332,
+    "checksummedFilesExcludingSha256Sums": 331,
+    "crcTest": "passed",
+    "byteForByteEntryComparison": "passed",
+    "zipInternalResourceSha256AndBytes": "300/300 passed for collectibles; 331/331 package checksum entries passed",
+    "sharedPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/final-100-20261219/ste-collectibles-100-final-v1.zip"
+  },
+  "counts": {
+    "collectibles": 100,
+    "collectibleGlb": 100,
+    "list256Webp": 100,
+    "detail768Webp": 100,
+    "collectibleResourceFiles": 300,
+    "displayModels": 4,
+    "displayGlb": 4,
+    "displayDetail512Webp": 4,
+    "displayList286Webp": 4,
+    "manifestJsonCollectibleItems": 100,
+    "manifestCsvRows": 100,
+    "batches": 10,
+    "subjects": {"his": 20, "geo": 20, "mor": 20, "bio": 20, "che": 20},
+    "rarities": {"common": 50, "rare": 35, "epic": 5, "legendary": 5, "mythic": 5}
+  },
+  "totals": {
+    "triangles": 429598,
+    "glbBytes": 42476224,
+    "listWebpBytes": 764002,
+    "detailWebpBytes": 2163546,
+    "minTriangles": 220,
+    "maxTriangles": 9580,
+    "maxGlbBytes": 925724,
+    "allUnder10000Triangles": true,
+    "allUnder1MiBGlb": true,
+    "displayTrianglesNotIncludedInCollectibleTotal": 19972,
+    "displayGlbBytesNotIncludedInCollectibleTotal": 2100008
+  },
+  "verification": {
+    "catalogNamesSubjectsRaritiesIntrosChecked": 100,
+    "glbBinaryAndEmbeddedIdsParsed": 100,
+    "glbTrianglesMatchedBatchMapping": 100,
+    "mappingResourceHashesAndBytesChecked": 300,
+    "webpsDecoded": 200,
+    "cameraProfilesChecked": 100,
+    "displayGlbBinaryParsed": 4,
+    "displayWebpSizesVerified": "4x512 and 4x286",
+    "packageChecksumCoverage": "331/331 excluding SHA256SUMS.txt itself",
+    "realDeviceTested": false,
+    "appIntegrated": false,
+    "businessCodeChangedInB10AndFinalAggregation": false
+  },
+  "display": {
+    "directory": "display/",
+    "sourcePackage": "xingya-collection-3d-v1.1",
+    "includedIn100": false,
+    "cameraPolicy": "Retain v1.1 source render params and object map; do not apply B01-B10 FOV/fit to these four.",
+    "items": [
+      {"model": "achievement", "kind": "achievement", "sourceItemId": "challenge_star_300", "sourceCollectibleId": null, "triangles": 6748, "glbBytes": 652932},
+      {"model": "bamboo", "kind": "collectible-showcase", "sourceItemId": "his-005", "sourceCollectibleId": "his-005", "triangles": 4168, "glbBytes": 405640},
+      {"model": "compass", "kind": "collectible-showcase", "sourceItemId": "his-009", "sourceCollectibleId": "his-009", "triangles": 6128, "glbBytes": 758144},
+      {"model": "locked", "kind": "generic-state", "sourceItemId": "__locked_generic_seal__", "sourceCollectibleId": null, "triangles": 2928, "glbBytes": 283292}
+    ],
+    "note": "bamboo/compass are legacy v1.1 showcase mappings, not additional collectibles and not replacements for the new formal his-005/his-009 templates. achievement stays outside companionCollection.owned. locked remains unbound to a real collectible id."
+  },
+  "metadataCorrection": {
+    "file": "batch-plan.json",
+    "issue": "B01/B02 ids were swapped relative to their unchanged mapping.json asset memberships.",
+    "resolution": "Corrected only plan assignments: B01 his-001/002/003/004/005/006/009/011/014/018; B02 his-007/008/010/012/013/015/016/017/019/020. All other batches unchanged. No model or image changed."
+  },
+  "next": "Delivery complete. Do not start new production unless requested. Real-device integration and owned-only request behavior remain development responsibilities."
+}
