@@ -1,0 +1,279 @@
+{
+  "batch": "xingya-headwear-batch1",
+  "version": "1.0.0",
+  "canvas2d": {
+    "width": 512,
+    "height": 768,
+    "headCenterPx": [
+      266,
+      300
+    ],
+    "pixelsPerUnit": 109,
+    "crownY": 180,
+    "chinY": 420,
+    "glassesBoxPx": [
+      165,
+      270,
+      367,
+      331
+    ],
+    "earBoxPx": [
+      133,
+      298,
+      397,
+      420
+    ],
+    "roundCropPx": [
+      86,
+      76,
+      360,
+      360
+    ],
+    "headCropPx": [
+      128,
+      61,
+      256,
+      371
+    ]
+  },
+  "avatarProofCrop": {
+    "source": "720×720 raw 3D head render",
+    "fit": "full non-transparent bounding box contain with 3.5% padding; entire hat remains visible",
+    "faceScale": "not fixed across tall items; tall hats have smaller faces by design",
+    "productionWarning": "These are 3D reference-head avatar proofs, not production 2D layer PNGs."
+  },
+  "items": [
+    {
+      "id": "hat-paper-boat",
+      "name": "小纸船航海帽",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        153,
+        167,
+        421,
+        455
+      ],
+      "product176": "product/hat-paper-boat-176.webp",
+      "avatars": {
+        "36": "avatars/hat-paper-boat-36.png",
+        "48": "avatars/hat-paper-boat-48.png",
+        "64": "avatars/hat-paper-boat-64.png"
+      },
+      "threeViews": "views/hat-paper-boat-three-views.webp",
+      "sproutToggle": "qa/hat-paper-boat-sprout-toggle.webp",
+      "glb": "models/hat-paper-boat.glb",
+      "bytes": {
+        "glb": 38980,
+        "product176": 896,
+        "avatars": {
+          "36": 2683,
+          "48": 3955,
+          "64": 6128
+        }
+      }
+    },
+    {
+      "id": "hat-magnifier",
+      "name": "探索放大镜",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        171,
+        135,
+        379,
+        485
+      ],
+      "product176": "product/hat-magnifier-176.webp",
+      "avatars": {
+        "36": "avatars/hat-magnifier-36.png",
+        "48": "avatars/hat-magnifier-48.png",
+        "64": "avatars/hat-magnifier-64.png"
+      },
+      "threeViews": "views/hat-magnifier-three-views.webp",
+      "sproutToggle": "qa/hat-magnifier-sprout-toggle.webp",
+      "glb": "models/hat-magnifier.glb",
+      "bytes": {
+        "glb": 78592,
+        "product176": 2378,
+        "avatars": {
+          "36": 2556,
+          "48": 3711,
+          "64": 5968
+        }
+      }
+    },
+    {
+      "id": "hat-hourglass",
+      "name": "时光沙漏帽",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        171,
+        97,
+        378,
+        523
+      ],
+      "product176": "product/hat-hourglass-176.webp",
+      "avatars": {
+        "36": "avatars/hat-hourglass-36.png",
+        "48": "avatars/hat-hourglass-48.png",
+        "64": "avatars/hat-hourglass-64.png"
+      },
+      "threeViews": "views/hat-hourglass-three-views.webp",
+      "sproutToggle": "qa/hat-hourglass-sprout-toggle.webp",
+      "glb": "models/hat-hourglass.glb",
+      "bytes": {
+        "glb": 149928,
+        "product176": 2150,
+        "avatars": {
+          "36": 2301,
+          "48": 3454,
+          "64": 5432
+        }
+      }
+    },
+    {
+      "id": "hat-rain-cloud",
+      "name": "积雨云小帽",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        171,
+        117,
+        378,
+        503
+      ],
+      "product176": "product/hat-rain-cloud-176.webp",
+      "avatars": {
+        "36": "avatars/hat-rain-cloud-36.png",
+        "48": "avatars/hat-rain-cloud-48.png",
+        "64": "avatars/hat-rain-cloud-64.png"
+      },
+      "threeViews": "views/hat-rain-cloud-three-views.webp",
+      "sproutToggle": "qa/hat-rain-cloud-sprout-toggle.webp",
+      "glb": "models/hat-rain-cloud.glb",
+      "bytes": {
+        "glb": 461984,
+        "product176": 2096,
+        "avatars": {
+          "36": 2670,
+          "48": 3953,
+          "64": 6337
+        }
+      }
+    },
+    {
+      "id": "helm-diver",
+      "name": "深海潜水盔",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        157,
+        201,
+        406,
+        430
+      ],
+      "product176": "product/helm-diver-176.webp",
+      "avatars": {
+        "36": "avatars/helm-diver-36.png",
+        "48": "avatars/helm-diver-48.png",
+        "64": "avatars/helm-diver-64.png"
+      },
+      "threeViews": "views/helm-diver-three-views.webp",
+      "sproutToggle": "qa/helm-diver-sprout-toggle.webp",
+      "glb": "models/helm-diver.glb",
+      "bytes": {
+        "glb": 889188,
+        "product176": 3808,
+        "avatars": {
+          "36": 2867,
+          "48": 4328,
+          "64": 6733
+        }
+      }
+    },
+    {
+      "id": "hat-rocket",
+      "name": "冲刺火箭帽",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        171,
+        31,
+        378,
+        589
+      ],
+      "product176": "product/hat-rocket-176.webp",
+      "avatars": {
+        "36": "avatars/hat-rocket-36.png",
+        "48": "avatars/hat-rocket-48.png",
+        "64": "avatars/hat-rocket-64.png"
+      },
+      "threeViews": "views/hat-rocket-three-views.webp",
+      "sproutToggle": "qa/hat-rocket-sprout-toggle.webp",
+      "glb": "models/hat-rocket.glb",
+      "bytes": {
+        "glb": 111128,
+        "product176": 2346,
+        "avatars": {
+          "36": 2006,
+          "48": 2874,
+          "64": 4651
+        }
+      }
+    },
+    {
+      "id": "hat-lighthouse",
+      "name": "领航灯塔帽",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        171,
+        62,
+        391,
+        558
+      ],
+      "product176": "product/hat-lighthouse-176.webp",
+      "avatars": {
+        "36": "avatars/hat-lighthouse-36.png",
+        "48": "avatars/hat-lighthouse-48.png",
+        "64": "avatars/hat-lighthouse-64.png"
+      },
+      "threeViews": "views/hat-lighthouse-three-views.webp",
+      "sproutToggle": "qa/hat-lighthouse-sprout-toggle.webp",
+      "glb": "models/hat-lighthouse.glb",
+      "bytes": {
+        "glb": 190656,
+        "product176": 1902,
+        "avatars": {
+          "36": 2333,
+          "48": 3335,
+          "64": 5361
+        }
+      }
+    },
+    {
+      "id": "hat-moon-cradle",
+      "name": "月牙摇篮帽",
+      "avatarFit": "full-alpha-bbox contain, 3.5% padding; no per-item top crop",
+      "avatarSourceBBox720": [
+        171,
+        113,
+        378,
+        507
+      ],
+      "product176": "product/hat-moon-cradle-176.webp",
+      "avatars": {
+        "36": "avatars/hat-moon-cradle-36.png",
+        "48": "avatars/hat-moon-cradle-48.png",
+        "64": "avatars/hat-moon-cradle-64.png"
+      },
+      "threeViews": "views/hat-moon-cradle-three-views.webp",
+      "sproutToggle": "qa/hat-moon-cradle-sprout-toggle.webp",
+      "glb": "models/hat-moon-cradle.glb",
+      "bytes": {
+        "glb": 90216,
+        "product176": 1682,
+        "avatars": {
+          "36": 2432,
+          "48": 3660,
+          "64": 5844
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,726 @@
+{
+  "batch": "xingya-headwear-batch1",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-19T03:26:52.017Z",
+  "prototypeNotice": "No production Xingya GLB or sprout rig exists at main 4a546c7. Fit coordinates are design baselines for a reference head, not verified production rigging.",
+  "sourceRevision": "ref: refs/heads/design/xingya-headwear-batch1",
+  "headRig": {
+    "origin": "HeadCenter",
+    "unit": "reference-head-radius",
+    "axes": {
+      "up": "+Y",
+      "face": "+Z",
+      "right": "+X",
+      "handedness": "right-handed"
+    },
+    "headCenter": [
+      0,
+      -0.03,
+      0
+    ],
+    "headRadii": [
+      1,
+      1.13,
+      0.92
+    ],
+    "anchors": {
+      "Head": [
+        0,
+        0,
+        0
+      ],
+      "HeadTop": [
+        0,
+        1.1,
+        0.02
+      ],
+      "Sprout": [
+        0.12,
+        1.12,
+        0.04
+      ],
+      "Glasses": [
+        0,
+        0.16,
+        0.91
+      ],
+      "EarL": [
+        -1.02,
+        -0.08,
+        0.08
+      ],
+      "EarR": [
+        1.02,
+        -0.08,
+        0.08
+      ],
+      "Hood": [
+        0,
+        0.02,
+        -0.08
+      ]
+    },
+    "sprout": {
+      "hideWhenHeadwear": true,
+      "restoreWhenHeadwearRemoved": true,
+      "mutation": "visibility-only"
+    },
+    "canvas2d": {
+      "width": 512,
+      "height": 768,
+      "headCenterPx": [
+        266,
+        300
+      ],
+      "pixelsPerUnit": 109,
+      "crownY": 180,
+      "chinY": 420,
+      "glassesBoxPx": [
+        165,
+        270,
+        367,
+        331
+      ],
+      "earBoxPx": [
+        133,
+        298,
+        397,
+        420
+      ],
+      "roundCropPx": [
+        86,
+        76,
+        360,
+        360
+      ],
+      "headCropPx": [
+        128,
+        61,
+        256,
+        371
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "hat-paper-boat",
+      "name": "小纸船航海帽",
+      "shortName": "纸船",
+      "silhouette": "宽船舷 + 单侧纸帆",
+      "price": 260,
+      "acquisition": {
+        "type": "coins",
+        "suggestion": "常规金币上架，定价 260；首批低门槛轮廓款。"
+      },
+      "concept": "把折纸船的宽船舷和一面偏置纸帆放大成帽子，非对称轮廓避开三尖王冠，48px 仍能认出船形。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.035
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [],
+      "suppressVisualSlots": [],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "coexist",
+      "ear": "coexist",
+      "minAvatarSize": 36,
+      "risk": "纸折结构在侧视会变薄；船底与头顶是有意相接，不能再下移，否则遮住眼睛。",
+      "glb": {
+        "bytes": 38980,
+        "bounds": {
+          "min": [
+            -1.3053929778451303,
+            0.6590105492644044,
+            -0.4350000023841858
+          ],
+          "max": [
+            1.338811066650966,
+            1.7056457599279822,
+            0.4740000069141388
+          ],
+          "size": [
+            2.6442040444960964,
+            1.046635210663578,
+            0.9090000092983246
+          ],
+          "center": [
+            0.016709044402917872,
+            1.1823281545961932,
+            0.0195000022649765
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 5,
+          "vertices": 945,
+          "nodes": 14
+        }
+      },
+      "productRender": {
+        "center": [
+          0.016709044402917872,
+          1.1823281545961932,
+          0.0195000022649765
+        ],
+        "orthoHeight": 3.1730448533953157
+      },
+      "headRender": null
+    },
+    {
+      "id": "hat-magnifier",
+      "name": "探索放大镜",
+      "shortName": "放大镜",
+      "silhouette": "偏置圆环 + 斜手柄",
+      "price": 320,
+      "acquisition": {
+        "type": "coins",
+        "suggestion": "常规金币上架，定价 320；与探索/地图主题搭配。"
+      },
+      "concept": "把放大镜推到额前，单侧大圆和斜柄形成不对称轮廓，不与圆框眼镜混在同一高度。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.04
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [],
+      "suppressVisualSlots": [],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "coexist",
+      "ear": "coexist",
+      "minAvatarSize": 36,
+      "risk": "透明镜片在深色背景上可能丢失，需要保留浅色反光和深色外圈；实际镜腿要避开头发。",
+      "glb": {
+        "bytes": 78592,
+        "bounds": {
+          "min": [
+            -0.5626471509936457,
+            0.4822173325918068,
+            0.013288289308547974
+          ],
+          "max": [
+            1.2051632594131014,
+            1.9468592958239914,
+            0.7549999952316284
+          ],
+          "size": [
+            1.7678104104067471,
+            1.4646419632321845,
+            0.7417117059230804
+          ],
+          "center": [
+            0.32125805420972786,
+            1.2145383142078992,
+            0.3841441422700882
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 6,
+          "vertices": 1704,
+          "nodes": 15
+        }
+      },
+      "productRender": {
+        "center": [
+          0.32125805420972786,
+          1.2145383142078992,
+          0.3841441422700882
+        ],
+        "orthoHeight": 2.1213724924880966
+      },
+      "headRender": null
+    },
+    {
+      "id": "hat-hourglass",
+      "name": "时光沙漏帽",
+      "shortName": "沙漏",
+      "silhouette": "上下圆盘 + 收腰玻璃",
+      "price": 0,
+      "acquisition": {
+        "type": "achievement",
+        "achievement": "review_50",
+        "condition": "复习队列毕业 50 题",
+        "suggestion": "复用现有 review_50；当前未绑定头饰，不新增成就字段。"
+      },
+      "concept": "纵向收腰的沙漏与学科帽、王冠完全不同，作为复习闭环的可见奖励。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [],
+      "suppressVisualSlots": [],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "coexist",
+      "ear": "coexist",
+      "minAvatarSize": 36,
+      "risk": "玻璃与细沙在 36px 会弱化，因此用宽木盘和双锥轮廓识别；整体偏高，需检查圆形头像安全区。",
+      "glb": {
+        "bytes": 149928,
+        "bounds": {
+          "min": [
+            -0.6899999976158142,
+            0.9250000023841858,
+            -0.6899999976158142
+          ],
+          "max": [
+            0.6899999976158142,
+            2.14,
+            0.6899999976158142
+          ],
+          "size": [
+            1.3799999952316284,
+            1.2149999976158143,
+            1.3799999952316284
+          ],
+          "center": [
+            0,
+            1.5325000011920928,
+            0
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 13,
+          "vertices": 3561,
+          "nodes": 22
+        }
+      },
+      "productRender": {
+        "center": [
+          0,
+          1.5325000011920928,
+          0
+        ],
+        "orthoHeight": 1.655999994277954
+      },
+      "headRender": null
+    },
+    {
+      "id": "hat-rain-cloud",
+      "name": "积雨云小帽",
+      "shortName": "雨云",
+      "silhouette": "团块云冠 + 垂落雨滴",
+      "price": 360,
+      "acquisition": {
+        "type": "coins",
+        "suggestion": "常规金币上架，定价 360；可与天气/地理内容做活动陈列。"
+      },
+      "concept": "用五团云朵形成水平蓬松轮廓，雨滴停在太阳穴以上，不挡眼睛也不与耳饰重叠。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [],
+      "suppressVisualSlots": [],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "coexist",
+      "ear": "coexist",
+      "minAvatarSize": 36,
+      "risk": "云团之间需要明暗分界；雨滴不能继续加长，否则会打到眼镜上沿或被误看成耳坠。",
+      "glb": {
+        "bytes": 461984,
+        "bounds": {
+          "min": [
+            -1.082,
+            0.6909998047351837,
+            -0.55
+          ],
+          "max": [
+            1.0948,
+            2.0164,
+            1.023000002503395
+          ],
+          "size": [
+            2.1768,
+            1.3254001952648162,
+            1.573000002503395
+          ],
+          "center": [
+            0.006399999999999961,
+            1.353699902367592,
+            0.23650000125169746
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 9,
+          "vertices": 12762,
+          "nodes": 18
+        }
+      },
+      "productRender": {
+        "center": [
+          0.006399999999999961,
+          1.353699902367592,
+          0.23650000125169746
+        ],
+        "orthoHeight": 2.61216
+      },
+      "headRender": null
+    },
+    {
+      "id": "helm-diver",
+      "name": "深海潜水盔",
+      "shortName": "潜水盔",
+      "silhouette": "全罩圆盔 + 正面圆窗",
+      "price": 720,
+      "acquisition": {
+        "type": "coins",
+        "suggestion": "高价金币款，定价 720；作为首批“完整轮廓”收藏目标。"
+      },
+      "concept": "铜色全罩头盔覆盖头部两侧，圆窗和螺栓在小尺寸下仍是一个明确的头盔，而不是耳机。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [
+        "glasses",
+        "mask",
+        "ear"
+      ],
+      "suppressVisualSlots": [
+        "hair"
+      ],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "remove-on-wear",
+      "ear": "remove-on-wear",
+      "minAvatarSize": 48,
+      "risk": "参考头模已验证额前空间，但正式发型和胡子厚度未知；面罩与眼镜必须自动摘下，头发只做视觉隐藏、不改拥有状态。",
+      "glb": {
+        "bytes": 889188,
+        "bounds": {
+          "min": [
+            -1.280000001490116,
+            -1.2300000190734863,
+            -0.9300779700279236
+          ],
+          "max": [
+            1.280000001490116,
+            1.4738717566430568,
+            1.0899999999999999
+          ],
+          "size": [
+            2.560000002980232,
+            2.703871775716543,
+            2.0200779700279234
+          ],
+          "center": [
+            0,
+            0.12193586878478524,
+            0.07996101498603814
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 22,
+          "vertices": 27665,
+          "nodes": 31
+        }
+      },
+      "productRender": {
+        "center": [
+          0,
+          0.12193586878478524,
+          0.07996101498603814
+        ],
+        "orthoHeight": 3.2446461308598513
+      },
+      "headRender": null
+    },
+    {
+      "id": "hat-rocket",
+      "name": "冲刺火箭帽",
+      "shortName": "火箭",
+      "silhouette": "竖立箭体 + 三片尾翼",
+      "price": 0,
+      "acquisition": {
+        "type": "achievement",
+        "achievement": "sprint_12",
+        "condition": "抢答赛答对 12 题",
+        "suggestion": "复用现有 sprint_12；与速度、冲刺语义直接对应。"
+      },
+      "concept": "火箭垂直指向画面上方，底部三片尾翼像帽座；不用星形或轨道，避开近期灵感双星与全对星环。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.08
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [],
+      "suppressVisualSlots": [],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "coexist",
+      "ear": "coexist",
+      "minAvatarSize": 36,
+      "risk": "倾斜后可能超出旧圆形头像 crop；建议头像框给头饰增加 8% 顶部安全区。尾翼尖端需做圆角，避免显得尖锐。",
+      "glb": {
+        "bytes": 111128,
+        "bounds": {
+          "min": [
+            -0.6965318890727182,
+            0.9396102527579192,
+            -0.4350000023841858
+          ],
+          "max": [
+            0.9093316495677953,
+            2.5865539351714455,
+            0.5449999925494193
+          ],
+          "size": [
+            1.6058635386405136,
+            1.6469436824135264,
+            0.9799999949336051
+          ],
+          "center": [
+            0.10639988024753855,
+            1.7630820939646823,
+            0.05499999508261677
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 9,
+          "vertices": 2551,
+          "nodes": 18
+        }
+      },
+      "productRender": {
+        "center": [
+          0.10639988024753855,
+          1.7630820939646823,
+          0.05499999508261677
+        ],
+        "orthoHeight": 1.9763324188962317
+      },
+      "headRender": null
+    },
+    {
+      "id": "hat-lighthouse",
+      "name": "领航灯塔帽",
+      "shortName": "灯塔",
+      "silhouette": "下宽塔座 + 灯室 + 横向光束",
+      "price": 0,
+      "acquisition": {
+        "type": "achievement",
+        "achievement": "level_50",
+        "condition": "通关 50 个关卡",
+        "suggestion": "复用现有 level_50；当前未绑定头饰，适合中期目标。"
+      },
+      "concept": "以塔座、灯室和一束侧光组成“领航”剪影，和火箭的细长箭体通过宽灯廊与光束区分。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [],
+      "suppressVisualSlots": [],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "coexist",
+      "ear": "coexist",
+      "minAvatarSize": 36,
+      "risk": "横向光束在 36px 可能只剩一个小点，不能承担主要识别；识别依赖塔身边廓。灯室玻璃同样需要深色框。",
+      "glb": {
+        "bytes": 190656,
+        "bounds": {
+          "min": [
+            -0.6600000262260437,
+            0.9000000008940696,
+            -0.6600000262260437
+          ],
+          "max": [
+            1.2799999880790711,
+            2.36,
+            0.6600000262260437
+          ],
+          "size": [
+            1.9400000143051148,
+            1.4599999991059303,
+            1.3200000524520874
+          ],
+          "center": [
+            0.3099999809265137,
+            1.6300000004470347,
+            0
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 16,
+          "vertices": 4543,
+          "nodes": 25
+        }
+      },
+      "productRender": {
+        "center": [
+          0.3099999809265137,
+          1.6300000004470347,
+          0
+        ],
+        "orthoHeight": 2.3280000171661377
+      },
+      "headRender": null
+    },
+    {
+      "id": "hat-moon-cradle",
+      "name": "月牙摇篮帽",
+      "shortName": "月牙",
+      "silhouette": "侧抱头部的弯月 + 单颗挂星",
+      "price": 420,
+      "acquisition": {
+        "type": "coins",
+        "suggestion": "常规金币上架，定价 420；挂星不可做成第二圈轨道，避开全对星环。"
+      },
+      "concept": "一弯厚月牙从一侧抱住头顶，缺口朝右，只有一颗垂星；与对称王冠、双星天线拉开差异。",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.03
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "clearSlots": [],
+      "suppressVisualSlots": [],
+      "hoodPolicy": "same-slot-replace",
+      "glasses": "coexist",
+      "ear": "coexist",
+      "minAvatarSize": 36,
+      "risk": "月牙下端靠近左耳上沿，长耳线仍可能穿插；正式耳饰需逐件复测。垂星不使用细链，避免小尺寸消失。",
+      "glb": {
+        "bytes": 90216,
+        "bounds": {
+          "min": [
+            -0.894985313523915,
+            0.46063183825585985,
+            -0.1689999967813492
+          ],
+          "max": [
+            0.9934312022810285,
+            2.098122603858143,
+            0.3750000029802322
+          ],
+          "size": [
+            1.8884165158049435,
+            1.6374907656022832,
+            0.5439999997615814
+          ],
+          "center": [
+            0.04922294437855679,
+            1.2793772210570014,
+            0.10300000309944152
+          ]
+        },
+        "reload": {
+          "ok": true,
+          "meshes": 3,
+          "vertices": 2601,
+          "nodes": 12
+        }
+      },
+      "productRender": {
+        "center": [
+          0.04922294437855679,
+          1.2793772210570014,
+          0.10300000309944152
+        ],
+        "orthoHeight": 2.266099818965932
+      },
+      "headRender": null
+    }
+  ]
+}
