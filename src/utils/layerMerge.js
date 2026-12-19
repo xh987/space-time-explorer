@@ -381,22 +381,22 @@ export function normalizeCompanionCardSets(value) {
 // 分层装扮槽位：只接受各自前缀，未知键与脏值清空，缺省补空串
 // 头饰/眼镜/面具允许成就型条目的额外前缀；眼镜/面具保留老档案 id
 const LAYER_PREFIX = {
-  back: ['back-', 'b7-back-'],
+  back: ['back-', 'b7-back-', 'cw2-back-', 'cw3-back-', 'cw4-back-', 'cw5-back-', 'cw6-back-', 'cw7-back-', 'cw8-back-'],
   hair: ['hair-'],
   face: ['face-'],
   mouth: ['mouth-'],
   beard: ['beard-'],
-  glasses: ['glass-', 'face-glasses', 'ah1-glass-'],
-  mask: ['mask-', 'face-mask'],
-  iris: ['b6-iris-'],
-  ear: ['ear-', 'ah1-ear-'],
+  glasses: ['glass-', 'face-glasses', 'ah1-glass-', 'b6-glass-'],
+  mask: ['mask-', 'face-mask', 'b6-mask-', 'cw2-mask-', 'cw3-mask-', 'cw4-mask-', 'cw5-mask-', 'cw6-mask-', 'cw7-mask-', 'cw8-mask-'],
+  iris: ['b6-iris-', 'cw2-iris-', 'cw3-iris-', 'cw4-iris-', 'cw5-iris-', 'cw6-iris-', 'cw7-iris-', 'cw8-iris-'],
+  ear: ['ear-', 'ah1-ear-', 'cw2-ear-', 'cw3-ear-', 'cw4-ear-', 'cw5-ear-', 'cw6-ear-', 'cw7-ear-', 'cw8-ear-'],
   top: ['top-', 'b7-coat-'],
   bottom: ['bot-', 'b7-bottom-'],
   shoes: ['shoe-', 'b7-shoe-'],
   gloves: ['glove-'],
-  headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-', 'ah1-hat-'],
-  hairClip: ['cw2-clip-', 'ah1-clip-'],
-  tool: ['b7-tool-'],
+  headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-', 'ah1-hat-', 'b6-hat-', 'cw2-hat-', 'cw3-hat-', 'cw4-hat-', 'cw5-hat-', 'cw6-hat-', 'cw7-hat-', 'cw8-hat-'],
+  hairClip: ['cw2-clip-', 'cw3-clip-', 'cw4-clip-', 'cw5-clip-', 'cw6-clip-', 'cw7-clip-', 'cw8-clip-', 'ah1-clip-'],
+  tool: ['b7-tool-', 'b6-tool-', 'cw2-tool-', 'cw3-tool-', 'cw4-tool-', 'cw5-tool-', 'cw6-tool-', 'cw7-tool-', 'cw8-tool-'],
   bg: ['bg-'],
   hairColor: ['hc-']
 }

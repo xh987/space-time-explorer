@@ -9,6 +9,7 @@ import { ALL_ITEMS, ITEM_MAP as CATALOG_ITEM_MAP } from '../v3/catalog'
 import { HEADWEAR_BATCH1_ITEMS } from '../v3/headwear-batch1'
 import { ACCESSORY_ITEMS } from '../v3/accessory-catalog'
 import { COLLECTIBLE_WEARABLES_B2_ITEMS } from '../v3/collectible-wearables-b2'
+import { COLLECTIBLE_WEARABLES_B4_B8_ITEMS } from '../v3/collectible-wearables-b4-b8'
 import { APPAREL_HEAD_B1_ITEMS } from '../v3/apparel-head-b1'
 import { APPAREL_BODY_B1_ITEMS } from '../v3/apparel-body-b1'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
@@ -208,6 +209,12 @@ COLLECTIBLE_WEARABLES_B2_ITEMS.forEach((item) => {
   SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
 })
 
+// 藏品改服装饰品 B4–B8（58 件）进正式目录；其中 mor-007 内容审核前只登记不入可售列表（shelfHidden）。
+COLLECTIBLE_WEARABLES_B4_B8_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
+  SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+})
+
 // 头面部服饰 B1（18 件）与身体足部服饰 B1（18 件）按各自 items.json 进正式货架。
 APPAREL_HEAD_B1_ITEMS.forEach((item) => {
   if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
@@ -334,7 +341,7 @@ export function itemsOfSlot(slot) {
     // 裤装/鞋 8 件与 beta.8 配饰/头饰同走正式 3D 目录字段（主题、价格类型、取景、色块）
     const v3Lower = v3Accessory && (v3Accessory.slot === 'bottom' || v3Accessory.slot === 'shoes')
     const v3Extra = v3Accessory && (
-      v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1' || v3Accessory.theme === 'cw2'
+      v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1' || /^cw[2-8]$/.test(v3Accessory.theme || '')
       || v3Accessory.theme === 'ah1' || v3Accessory.theme === 'b7' || v3Lower
     )
     if (v3Extra) {
@@ -359,6 +366,9 @@ export function itemsOfSlot(slot) {
       if (v3Accessory.patternColor) item.patternColor = v3Accessory.patternColor
       if (v3Accessory.motif) item.motif = v3Accessory.motif
       if (v3Accessory.patternOverlay) item.patternOverlay = v3Accessory.patternOverlay
+      if (v3Accessory.shelfHidden) item.shelfHidden = true
+      if (v3Accessory.contentHold) item.contentHold = true
+      if (v3Accessory.sourceBatch) item.sourceBatch = v3Accessory.sourceBatch
       if (v3Accessory.productImage) item.productImage = v3Accessory.productImage
       if (v3Accessory.achievementPending) {
         item.achievementPending = true

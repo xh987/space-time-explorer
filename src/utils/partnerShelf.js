@@ -31,7 +31,9 @@ export function markShelfItem(item) {
 
 export function shelfItemsOfSlot(slot, { onlyNewLayers = SHELF_ONLY_NEW_LAYERS } = {}) {
   const rows = itemsOfSlot(slot).map(markShelfItem)
-  return onlyNewLayers ? rows.filter((item) => !item.deprecated) : rows
+  // 内容审核未通过的件（如 mor-007 / cw4-clip-flag）不得出现在货架与可售列表。
+  const visible = rows.filter((item) => !item.shelfHidden && !item.contentHold)
+  return onlyNewLayers ? visible.filter((item) => !item.deprecated) : visible
 }
 
 // 老档案迁移来的 face-glasses / face-mask：原本只对拥有者回显，调试期同样不上架

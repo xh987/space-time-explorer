@@ -852,6 +852,9 @@ export function wearLayer(user, slot, id, granted = false) {
   const item = itemById(id)
   // granted 由页面用 layerOwnedBy 实时推导：成就件看成就、套装背景看集满进度。
   // 这里只对「非金币售卖的合法目录件」放行授权，普通金币件仍必须在 owned 中。
+  if (item && item.contentHold) {
+    return { data: u, result: { ok: false, reason: 'locked' } }
+  }
   const owned = item && (
     u.companionOutfits.owned.includes(id)
     || (granted && Boolean(item.achievement || item.suitUnlock))
@@ -874,8 +877,8 @@ export function buyLayer(user, slot, id) {
   if (!item || item.slot !== slot) {
     return { data: u, result: { ok: false, reason: 'invalid' } }
   }
-  // 成就件（徽章）、套装解锁件（学科背景）与成就待定件都不直接售卖
-  if (item.achievement || item.suitUnlock || item.achievementPending) {
+  // 成就件（徽章）、套装解锁件（学科背景）、成就待定件与内容审核锁定件都不直接售卖
+  if (item.achievement || item.suitUnlock || item.achievementPending || item.contentHold || item.shelfHidden) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
   const outfits = u.companionOutfits
@@ -929,7 +932,7 @@ export function buyLayers(user, entries) {
     if (!item || item.slot !== entry.slot) {
       return { data: u, result: { ok: false, reason: 'invalid' } }
     }
-    if (item.achievement || item.suitUnlock || item.achievementPending) {
+    if (item.achievement || item.suitUnlock || item.achievementPending || item.contentHold || item.shelfHidden) {
       return { data: u, result: { ok: false, reason: 'locked', itemId: item.id } }
     }
     if (seen.has(item.id)) continue

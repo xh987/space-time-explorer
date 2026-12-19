@@ -1,0 +1,4134 @@
+{
+  "startedAt": "2026-12-19T19:03:51.869Z",
+  "viewports": [
+    {
+      "tag": "430x932-dpr2",
+      "viewport": "430x932",
+      "dpr": 2,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shelfHoldAbsent": true,
+        "holdTryOn": {
+          "ok": true,
+          "child": {
+            "itemId": "cw4-clip-flag",
+            "meshes": 5,
+            "visible": true
+          },
+          "look": "cw4-clip-flag"
+        },
+        "lockedBuyBlocked": {
+          "cw4-clip-dove": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw5-hat-koala": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-ear-blue-glass-pair": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw7-back-folded-carpet": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-tool-labor-hammer": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw4-tool-compass-history": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7917
+          },
+          "cw4-clip-founding-medal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7714
+          },
+          "cw4-back-spicepouch": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 7469
+          },
+          "cw4-back-icecore": {
+            "ok": true,
+            "slot": "back",
+            "price": 240,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7425
+          },
+          "cw4-clip-volunteer-heart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7699
+          },
+          "cw4-clip-flag": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "hold": true,
+            "mode": "scene-direct",
+            "meshes": 5,
+            "bytes": 6960
+          },
+          "cw4-clip-unity": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7706
+          },
+          "cw4-clip-civilized-web": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7723
+          },
+          "cw4-clip-dove": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7766
+          },
+          "cw4-clip-medal-rays": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 7969
+          },
+          "cw4-clip-honeycomb": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7755
+          },
+          "cw4-clip-ph-strip": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7636
+          },
+          "cw5-back-paintedpot": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7488
+          },
+          "cw5-clip-silkroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7602
+          },
+          "cw5-clip-porcelain": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 7627
+          },
+          "cw5-tool-telephone": {
+            "ok": true,
+            "slot": "tool",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7889
+          },
+          "cw5-clip-typeblock": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7596
+          },
+          "cw5-back-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 7559
+          },
+          "cw5-clip-dates": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7676
+          },
+          "cw5-ear-coffee": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7751
+          },
+          "cw5-back-teatin": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7517
+          },
+          "cw5-clip-woodenshoe": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7619
+          },
+          "cw5-hat-koala": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7613
+          },
+          "cw5-hat-penguin": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7830
+          },
+          "cw6-clip-coral": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7563
+          },
+          "cw6-clip-leaf": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7729
+          },
+          "cw6-clip-family-house": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7832
+          },
+          "cw6-tool-honesty-seal": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7691
+          },
+          "cw6-back-time-capsule": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7503
+          },
+          "cw6-tool-protection-handbook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7853
+          },
+          "cw6-tool-labor-hammer": {
+            "ok": true,
+            "slot": "tool",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7635
+          },
+          "cw6-tool-red-storybook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7851
+          },
+          "cw6-clip-mushroom": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7600
+          },
+          "cw6-back-moss-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7445
+          },
+          "cw6-ear-blue-glass-pair": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7640
+          },
+          "cw6-clip-ore": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7550
+          },
+          "cw7-back-bamboo-roll": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7484
+          },
+          "cw7-clip-may-fourth": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7604
+          },
+          "cw7-clip-class-scroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7556
+          },
+          "cw7-back-civil-code-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 210,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7519
+          },
+          "cw7-back-folded-carpet": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 7594
+          },
+          "cw7-hat-camel": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 250,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7721
+          },
+          "cw7-clip-insect": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7694
+          },
+          "cw7-hat-frog": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 220,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 7792
+          },
+          "cw7-clip-bronze-ding": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 7739
+          },
+          "cw7-clip-balance": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 7756
+          },
+          "cw8-tool-weight": {
+            "ok": true,
+            "slot": "tool",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7736
+          },
+          "cw8-hat-general-plume": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 210,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 7755
+          },
+          "cw8-clip-armor": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 7789
+          },
+          "cw8-tool-bronze-jue": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 23,
+            "bytes": 7746
+          },
+          "cw8-clip-ammonite": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 26,
+            "bytes": 7893
+          },
+          "cw8-clip-cell-slide": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7677
+          },
+          "cw8-back-closed-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 7522
+          },
+          "cw8-clip-plant-cell": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7820
+          },
+          "cw8-clip-rubber-drop": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 7551
+          },
+          "cw8-clip-charcoal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7839
+          },
+          "cw8-ear-yak-tassel": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 36,
+            "bytes": 7827
+          },
+          "cw8-clip-color-chart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 7724
+          }
+        },
+        "tryOnCount": 58,
+        "avatars": {
+          "total": 234,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-penguin-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-camel-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "plume-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-butterfly-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b4b8",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b4-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b5-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b6-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b7-b8-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "oldApparel": {
+          "pass": 36,
+          "total": 36
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw4-tool-compass-history": {
+            "name": "旧学堂指南针对表握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw4-clip-founding-medal": {
+            "name": "红星庆典纪念章发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4933
+          },
+          "cw4-back-spicepouch": {
+            "name": "香料色浮雕小背袋",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4786
+          },
+          "cw4-back-icecore": {
+            "name": "极地冰层研究筒背包",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 4899
+          },
+          "cw4-clip-volunteer-heart": {
+            "name": "红心白星纪念发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4777
+          },
+          "cw4-clip-unity": {
+            "name": "红星彩珠团结纪念发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 5211
+          },
+          "cw4-clip-civilized-web": {
+            "name": "网络文明盾牌书签发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw4-clip-dove": {
+            "name": "和平鸽橄榄枝纪念发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 5138
+          },
+          "cw4-clip-medal-rays": {
+            "name": "金星放射纪念章发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4830
+          },
+          "cw4-clip-honeycomb": {
+            "name": "圆润蜂巢块发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4778
+          },
+          "cw4-clip-ph-strip": {
+            "name": "圆边色阶纸条发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4586
+          },
+          "cw5-back-paintedpot": {
+            "name": "彩陶纹单罐小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4853
+          },
+          "cw5-clip-silkroll": {
+            "name": "米白双红带丝绸卷发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5014
+          },
+          "cw5-clip-porcelain": {
+            "name": "青花随形圆角瓷片发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4820
+          },
+          "cw5-tool-telephone": {
+            "name": "复古圆角电话静态握具",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 5143
+          },
+          "cw5-clip-typeblock": {
+            "name": "原字活字薄座发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4787
+          },
+          "cw5-back-scroll": {
+            "name": "短纸面敦煌木轴卷背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 5123
+          },
+          "cw5-clip-dates": {
+            "name": "四果双叶椰枣发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4789
+          },
+          "cw5-ear-coffee": {
+            "name": "双豆中线咖啡豆耳饰",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw5-back-teatin": {
+            "name": "绿叶标茶叶罐小背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4814
+          },
+          "cw5-clip-woodenshoe": {
+            "name": "单只金黄木鞋发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4707
+          },
+          "cw5-hat-koala": {
+            "name": "趴伏考拉低帽座头饰",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 4776
+          },
+          "cw5-hat-penguin": {
+            "name": "侧身趴伏红围巾企鹅帽",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 5085
+          },
+          "cw6-clip-coral": {
+            "name": "主枝珊瑚圆头发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4774
+          },
+          "cw6-clip-leaf": {
+            "name": "绿叶叶脉圆角封边发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4817
+          },
+          "cw6-clip-family-house": {
+            "name": "家风信字房屋木牌发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 5117
+          },
+          "cw6-tool-honesty-seal": {
+            "name": "诚信信字印章握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4749
+          },
+          "cw6-back-time-capsule": {
+            "name": "心形窗时间胶囊背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4957
+          },
+          "cw6-tool-protection-handbook": {
+            "name": "深蓝守护手册握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4725
+          },
+          "cw6-tool-labor-hammer": {
+            "name": "圆钝劳动锤握具",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4753
+          },
+          "cw6-tool-red-storybook": {
+            "name": "红星山形故事书握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4823
+          },
+          "cw6-clip-mushroom": {
+            "name": "双颗圆润蘑菇发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4692
+          },
+          "cw6-back-moss-bottle": {
+            "name": "封闭苔藓小瓶背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4741
+          },
+          "cw6-ear-blue-glass-pair": {
+            "name": "蓝芯封闭玻璃管耳饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4978
+          },
+          "cw6-clip-ore": {
+            "name": "灰黑母岩紫蓝晶点发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5073
+          },
+          "cw7-back-bamboo-roll": {
+            "name": "编绳半卷竹简背饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4904
+          },
+          "cw7-clip-may-fourth": {
+            "name": "五四印刷页透明封片发夹",
+            "price": "",
+            "btn": "成就待定",
+            "bytes": 4865
+          },
+          "cw7-clip-class-scroll": {
+            "name": "班级公约短卷标题发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5035
+          },
+          "cw7-back-civil-code-scroll": {
+            "name": "民法典短卷背饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4669
+          },
+          "cw7-back-folded-carpet": {
+            "name": "红底菱纹折叠厚毯背饰",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 5237
+          },
+          "cw7-hat-camel": {
+            "name": "趴卧双峰骆驼帽",
+            "price": "250",
+            "btn": "成就待定",
+            "bytes": 4607
+          },
+          "cw7-clip-insect": {
+            "name": "墨绿浅翅昆虫圆边发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4833
+          },
+          "cw7-hat-frog": {
+            "name": "圆润趴蛙帽座头饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4725
+          },
+          "cw7-clip-bronze-ding": {
+            "name": "圆腹青铜鼎发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4715
+          },
+          "cw7-clip-balance": {
+            "name": "蓝金天平固定发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4790
+          },
+          "cw8-tool-weight": {
+            "name": "双圆顶砝码掌侧握具",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4949
+          },
+          "cw8-hat-general-plume": {
+            "name": "棕金兜鍪红缨头饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw8-clip-armor": {
+            "name": "圆边陶棕甲片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4748
+          },
+          "cw8-tool-bronze-jue": {
+            "name": "圆腹流影青铜握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4689
+          },
+          "cw8-clip-ammonite": {
+            "name": "螺旋菊石印记圆角发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 5200
+          },
+          "cw8-clip-cell-slide": {
+            "name": "绿色细胞阵列透明封片发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5043
+          },
+          "cw8-back-closed-bottle": {
+            "name": "空瓶植物浮雕小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4819
+          },
+          "cw8-clip-plant-cell": {
+            "name": "圆角植物细胞浮雕发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5193
+          },
+          "cw8-clip-rubber-drop": {
+            "name": "米白橡胶液滴浮雕发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4872
+          },
+          "cw8-clip-charcoal": {
+            "name": "圆孔灰黑炭块金属包边发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 5353
+          },
+          "cw8-ear-yak-tassel": {
+            "name": "深棕牦牛毛短束耳坠",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4863
+          },
+          "cw8-clip-color-chart": {
+            "name": "圆环比色卡圆角发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4712
+          }
+        },
+        "shopHoldAbsent": true,
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 103100,
+          "bLen": 103692,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "430x932-dpr3",
+      "viewport": "430x932",
+      "dpr": 3,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shelfHoldAbsent": true,
+        "holdTryOn": {
+          "ok": true,
+          "child": {
+            "itemId": "cw4-clip-flag",
+            "meshes": 5,
+            "visible": true
+          },
+          "look": "cw4-clip-flag"
+        },
+        "lockedBuyBlocked": {
+          "cw4-clip-dove": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw5-hat-koala": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-ear-blue-glass-pair": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw7-back-folded-carpet": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-tool-labor-hammer": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw4-tool-compass-history": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7885
+          },
+          "cw4-clip-founding-medal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7713
+          },
+          "cw4-back-spicepouch": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 7476
+          },
+          "cw4-back-icecore": {
+            "ok": true,
+            "slot": "back",
+            "price": 240,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7435
+          },
+          "cw4-clip-volunteer-heart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7719
+          },
+          "cw4-clip-flag": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "hold": true,
+            "mode": "scene-direct",
+            "meshes": 5,
+            "bytes": 6956
+          },
+          "cw4-clip-unity": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7702
+          },
+          "cw4-clip-civilized-web": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7703
+          },
+          "cw4-clip-dove": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7779
+          },
+          "cw4-clip-medal-rays": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 7952
+          },
+          "cw4-clip-honeycomb": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7760
+          },
+          "cw4-clip-ph-strip": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7637
+          },
+          "cw5-back-paintedpot": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7503
+          },
+          "cw5-clip-silkroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7602
+          },
+          "cw5-clip-porcelain": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 7598
+          },
+          "cw5-tool-telephone": {
+            "ok": true,
+            "slot": "tool",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7913
+          },
+          "cw5-clip-typeblock": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7595
+          },
+          "cw5-back-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 7559
+          },
+          "cw5-clip-dates": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7635
+          },
+          "cw5-ear-coffee": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7786
+          },
+          "cw5-back-teatin": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7508
+          },
+          "cw5-clip-woodenshoe": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7625
+          },
+          "cw5-hat-koala": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7647
+          },
+          "cw5-hat-penguin": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7810
+          },
+          "cw6-clip-coral": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7575
+          },
+          "cw6-clip-leaf": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7728
+          },
+          "cw6-clip-family-house": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7845
+          },
+          "cw6-tool-honesty-seal": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7709
+          },
+          "cw6-back-time-capsule": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7528
+          },
+          "cw6-tool-protection-handbook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7851
+          },
+          "cw6-tool-labor-hammer": {
+            "ok": true,
+            "slot": "tool",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7638
+          },
+          "cw6-tool-red-storybook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7841
+          },
+          "cw6-clip-mushroom": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7583
+          },
+          "cw6-back-moss-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7431
+          },
+          "cw6-ear-blue-glass-pair": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7636
+          },
+          "cw6-clip-ore": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7566
+          },
+          "cw7-back-bamboo-roll": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 7480
+          },
+          "cw7-clip-may-fourth": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7606
+          },
+          "cw7-clip-class-scroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7557
+          },
+          "cw7-back-civil-code-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 210,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 7506
+          },
+          "cw7-back-folded-carpet": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 7594
+          },
+          "cw7-hat-camel": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 250,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7727
+          },
+          "cw7-clip-insect": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7702
+          },
+          "cw7-hat-frog": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 220,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 7758
+          },
+          "cw7-clip-bronze-ding": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 7736
+          },
+          "cw7-clip-balance": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 7743
+          },
+          "cw8-tool-weight": {
+            "ok": true,
+            "slot": "tool",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 7745
+          },
+          "cw8-hat-general-plume": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 210,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 7734
+          },
+          "cw8-clip-armor": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 7793
+          },
+          "cw8-tool-bronze-jue": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 23,
+            "bytes": 7754
+          },
+          "cw8-clip-ammonite": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 26,
+            "bytes": 7892
+          },
+          "cw8-clip-cell-slide": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 7670
+          },
+          "cw8-back-closed-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 7512
+          },
+          "cw8-clip-plant-cell": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 7851
+          },
+          "cw8-clip-rubber-drop": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 7543
+          },
+          "cw8-clip-charcoal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7852
+          },
+          "cw8-ear-yak-tassel": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 36,
+            "bytes": 7839
+          },
+          "cw8-clip-color-chart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 7730
+          }
+        },
+        "tryOnCount": 58,
+        "avatars": {
+          "total": 234,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-penguin-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-camel-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "plume-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-butterfly-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b4b8",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b4-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b5-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b6-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b7-b8-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "oldApparel": {
+          "pass": 36,
+          "total": 36
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw4-tool-compass-history": {
+            "name": "旧学堂指南针对表握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw4-clip-founding-medal": {
+            "name": "红星庆典纪念章发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4933
+          },
+          "cw4-back-spicepouch": {
+            "name": "香料色浮雕小背袋",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4786
+          },
+          "cw4-back-icecore": {
+            "name": "极地冰层研究筒背包",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 4899
+          },
+          "cw4-clip-volunteer-heart": {
+            "name": "红心白星纪念发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4777
+          },
+          "cw4-clip-unity": {
+            "name": "红星彩珠团结纪念发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 5211
+          },
+          "cw4-clip-civilized-web": {
+            "name": "网络文明盾牌书签发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw4-clip-dove": {
+            "name": "和平鸽橄榄枝纪念发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 5138
+          },
+          "cw4-clip-medal-rays": {
+            "name": "金星放射纪念章发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4830
+          },
+          "cw4-clip-honeycomb": {
+            "name": "圆润蜂巢块发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4778
+          },
+          "cw4-clip-ph-strip": {
+            "name": "圆边色阶纸条发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4586
+          },
+          "cw5-back-paintedpot": {
+            "name": "彩陶纹单罐小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4853
+          },
+          "cw5-clip-silkroll": {
+            "name": "米白双红带丝绸卷发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5014
+          },
+          "cw5-clip-porcelain": {
+            "name": "青花随形圆角瓷片发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4820
+          },
+          "cw5-tool-telephone": {
+            "name": "复古圆角电话静态握具",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 5143
+          },
+          "cw5-clip-typeblock": {
+            "name": "原字活字薄座发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4787
+          },
+          "cw5-back-scroll": {
+            "name": "短纸面敦煌木轴卷背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 5123
+          },
+          "cw5-clip-dates": {
+            "name": "四果双叶椰枣发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4789
+          },
+          "cw5-ear-coffee": {
+            "name": "双豆中线咖啡豆耳饰",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw5-back-teatin": {
+            "name": "绿叶标茶叶罐小背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4814
+          },
+          "cw5-clip-woodenshoe": {
+            "name": "单只金黄木鞋发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4707
+          },
+          "cw5-hat-koala": {
+            "name": "趴伏考拉低帽座头饰",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 4776
+          },
+          "cw5-hat-penguin": {
+            "name": "侧身趴伏红围巾企鹅帽",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 5085
+          },
+          "cw6-clip-coral": {
+            "name": "主枝珊瑚圆头发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4774
+          },
+          "cw6-clip-leaf": {
+            "name": "绿叶叶脉圆角封边发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4817
+          },
+          "cw6-clip-family-house": {
+            "name": "家风信字房屋木牌发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 5117
+          },
+          "cw6-tool-honesty-seal": {
+            "name": "诚信信字印章握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4749
+          },
+          "cw6-back-time-capsule": {
+            "name": "心形窗时间胶囊背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4957
+          },
+          "cw6-tool-protection-handbook": {
+            "name": "深蓝守护手册握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4725
+          },
+          "cw6-tool-labor-hammer": {
+            "name": "圆钝劳动锤握具",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4753
+          },
+          "cw6-tool-red-storybook": {
+            "name": "红星山形故事书握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4823
+          },
+          "cw6-clip-mushroom": {
+            "name": "双颗圆润蘑菇发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4692
+          },
+          "cw6-back-moss-bottle": {
+            "name": "封闭苔藓小瓶背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4741
+          },
+          "cw6-ear-blue-glass-pair": {
+            "name": "蓝芯封闭玻璃管耳饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4978
+          },
+          "cw6-clip-ore": {
+            "name": "灰黑母岩紫蓝晶点发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5073
+          },
+          "cw7-back-bamboo-roll": {
+            "name": "编绳半卷竹简背饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4904
+          },
+          "cw7-clip-may-fourth": {
+            "name": "五四印刷页透明封片发夹",
+            "price": "",
+            "btn": "成就待定",
+            "bytes": 4865
+          },
+          "cw7-clip-class-scroll": {
+            "name": "班级公约短卷标题发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5035
+          },
+          "cw7-back-civil-code-scroll": {
+            "name": "民法典短卷背饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4669
+          },
+          "cw7-back-folded-carpet": {
+            "name": "红底菱纹折叠厚毯背饰",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 5237
+          },
+          "cw7-hat-camel": {
+            "name": "趴卧双峰骆驼帽",
+            "price": "250",
+            "btn": "成就待定",
+            "bytes": 4607
+          },
+          "cw7-clip-insect": {
+            "name": "墨绿浅翅昆虫圆边发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4833
+          },
+          "cw7-hat-frog": {
+            "name": "圆润趴蛙帽座头饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4725
+          },
+          "cw7-clip-bronze-ding": {
+            "name": "圆腹青铜鼎发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4715
+          },
+          "cw7-clip-balance": {
+            "name": "蓝金天平固定发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4790
+          },
+          "cw8-tool-weight": {
+            "name": "双圆顶砝码掌侧握具",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4949
+          },
+          "cw8-hat-general-plume": {
+            "name": "棕金兜鍪红缨头饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 4843
+          },
+          "cw8-clip-armor": {
+            "name": "圆边陶棕甲片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4748
+          },
+          "cw8-tool-bronze-jue": {
+            "name": "圆腹流影青铜握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4689
+          },
+          "cw8-clip-ammonite": {
+            "name": "螺旋菊石印记圆角发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 5200
+          },
+          "cw8-clip-cell-slide": {
+            "name": "绿色细胞阵列透明封片发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5043
+          },
+          "cw8-back-closed-bottle": {
+            "name": "空瓶植物浮雕小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4819
+          },
+          "cw8-clip-plant-cell": {
+            "name": "圆角植物细胞浮雕发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 5193
+          },
+          "cw8-clip-rubber-drop": {
+            "name": "米白橡胶液滴浮雕发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4872
+          },
+          "cw8-clip-charcoal": {
+            "name": "圆孔灰黑炭块金属包边发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 5353
+          },
+          "cw8-ear-yak-tassel": {
+            "name": "深棕牦牛毛短束耳坠",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4863
+          },
+          "cw8-clip-color-chart": {
+            "name": "圆环比色卡圆角发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4712
+          }
+        },
+        "shopHoldAbsent": true,
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 103100,
+          "bLen": 103692,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "375x812-dpr2",
+      "viewport": "375x812",
+      "dpr": 2,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shelfHoldAbsent": true,
+        "holdTryOn": {
+          "ok": true,
+          "child": {
+            "itemId": "cw4-clip-flag",
+            "meshes": 5,
+            "visible": true
+          },
+          "look": "cw4-clip-flag"
+        },
+        "lockedBuyBlocked": {
+          "cw4-clip-dove": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw5-hat-koala": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-ear-blue-glass-pair": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw7-back-folded-carpet": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-tool-labor-hammer": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw4-tool-compass-history": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9510
+          },
+          "cw4-clip-founding-medal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9344
+          },
+          "cw4-back-spicepouch": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 9199
+          },
+          "cw4-back-icecore": {
+            "ok": true,
+            "slot": "back",
+            "price": 240,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9067
+          },
+          "cw4-clip-volunteer-heart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9369
+          },
+          "cw4-clip-flag": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "hold": true,
+            "mode": "scene-direct",
+            "meshes": 5,
+            "bytes": 8590
+          },
+          "cw4-clip-unity": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9239
+          },
+          "cw4-clip-civilized-web": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9230
+          },
+          "cw4-clip-dove": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9257
+          },
+          "cw4-clip-medal-rays": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 9441
+          },
+          "cw4-clip-honeycomb": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9315
+          },
+          "cw4-clip-ph-strip": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9205
+          },
+          "cw5-back-paintedpot": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9068
+          },
+          "cw5-clip-silkroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9186
+          },
+          "cw5-clip-porcelain": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 9208
+          },
+          "cw5-tool-telephone": {
+            "ok": true,
+            "slot": "tool",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9467
+          },
+          "cw5-clip-typeblock": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9192
+          },
+          "cw5-back-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 9184
+          },
+          "cw5-clip-dates": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9324
+          },
+          "cw5-ear-coffee": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9455
+          },
+          "cw5-back-teatin": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9191
+          },
+          "cw5-clip-woodenshoe": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9266
+          },
+          "cw5-hat-koala": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9237
+          },
+          "cw5-hat-penguin": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9378
+          },
+          "cw6-clip-coral": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9115
+          },
+          "cw6-clip-leaf": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9253
+          },
+          "cw6-clip-family-house": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9340
+          },
+          "cw6-tool-honesty-seal": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9237
+          },
+          "cw6-back-time-capsule": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9004
+          },
+          "cw6-tool-protection-handbook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9340
+          },
+          "cw6-tool-labor-hammer": {
+            "ok": true,
+            "slot": "tool",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9202
+          },
+          "cw6-tool-red-storybook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9378
+          },
+          "cw6-clip-mushroom": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9269
+          },
+          "cw6-back-moss-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9134
+          },
+          "cw6-ear-blue-glass-pair": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9305
+          },
+          "cw6-clip-ore": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9147
+          },
+          "cw7-back-bamboo-roll": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9103
+          },
+          "cw7-clip-may-fourth": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9196
+          },
+          "cw7-clip-class-scroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9189
+          },
+          "cw7-back-civil-code-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 210,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9112
+          },
+          "cw7-back-folded-carpet": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 9136
+          },
+          "cw7-hat-camel": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 250,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9213
+          },
+          "cw7-clip-insect": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9193
+          },
+          "cw7-hat-frog": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 220,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 9344
+          },
+          "cw7-clip-bronze-ding": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 9274
+          },
+          "cw7-clip-balance": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 9271
+          },
+          "cw8-tool-weight": {
+            "ok": true,
+            "slot": "tool",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9235
+          },
+          "cw8-hat-general-plume": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 210,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 9240
+          },
+          "cw8-clip-armor": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 9403
+          },
+          "cw8-tool-bronze-jue": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 23,
+            "bytes": 9420
+          },
+          "cw8-clip-ammonite": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 26,
+            "bytes": 9542
+          },
+          "cw8-clip-cell-slide": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9333
+          },
+          "cw8-back-closed-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 9169
+          },
+          "cw8-clip-plant-cell": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9522
+          },
+          "cw8-clip-rubber-drop": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 9253
+          },
+          "cw8-clip-charcoal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9446
+          },
+          "cw8-ear-yak-tassel": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 36,
+            "bytes": 9418
+          },
+          "cw8-clip-color-chart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 9227
+          }
+        },
+        "tryOnCount": 58,
+        "avatars": {
+          "total": 234,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-penguin-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-camel-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "plume-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-butterfly-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b4b8",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b4-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b5-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b6-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b7-b8-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "oldApparel": {
+          "pass": 36,
+          "total": 36
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw4-tool-compass-history": {
+            "name": "旧学堂指南针对表握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4006
+          },
+          "cw4-clip-founding-medal": {
+            "name": "红星庆典纪念章发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3953
+          },
+          "cw4-back-spicepouch": {
+            "name": "香料色浮雕小背袋",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3893
+          },
+          "cw4-back-icecore": {
+            "name": "极地冰层研究筒背包",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 3967
+          },
+          "cw4-clip-volunteer-heart": {
+            "name": "红心白星纪念发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3890
+          },
+          "cw4-clip-unity": {
+            "name": "红星彩珠团结纪念发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4055
+          },
+          "cw4-clip-civilized-web": {
+            "name": "网络文明盾牌书签发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4007
+          },
+          "cw4-clip-dove": {
+            "name": "和平鸽橄榄枝纪念发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4077
+          },
+          "cw4-clip-medal-rays": {
+            "name": "金星放射纪念章发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3936
+          },
+          "cw4-clip-honeycomb": {
+            "name": "圆润蜂巢块发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3750
+          },
+          "cw4-clip-ph-strip": {
+            "name": "圆边色阶纸条发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3759
+          },
+          "cw5-back-paintedpot": {
+            "name": "彩陶纹单罐小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3940
+          },
+          "cw5-clip-silkroll": {
+            "name": "米白双红带丝绸卷发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3972
+          },
+          "cw5-clip-porcelain": {
+            "name": "青花随形圆角瓷片发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4000
+          },
+          "cw5-tool-telephone": {
+            "name": "复古圆角电话静态握具",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4102
+          },
+          "cw5-clip-typeblock": {
+            "name": "原字活字薄座发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3905
+          },
+          "cw5-back-scroll": {
+            "name": "短纸面敦煌木轴卷背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4039
+          },
+          "cw5-clip-dates": {
+            "name": "四果双叶椰枣发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3847
+          },
+          "cw5-ear-coffee": {
+            "name": "双豆中线咖啡豆耳饰",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3971
+          },
+          "cw5-back-teatin": {
+            "name": "绿叶标茶叶罐小背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3945
+          },
+          "cw5-clip-woodenshoe": {
+            "name": "单只金黄木鞋发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3822
+          },
+          "cw5-hat-koala": {
+            "name": "趴伏考拉低帽座头饰",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 3923
+          },
+          "cw5-hat-penguin": {
+            "name": "侧身趴伏红围巾企鹅帽",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 4038
+          },
+          "cw6-clip-coral": {
+            "name": "主枝珊瑚圆头发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3826
+          },
+          "cw6-clip-leaf": {
+            "name": "绿叶叶脉圆角封边发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4002
+          },
+          "cw6-clip-family-house": {
+            "name": "家风信字房屋木牌发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4063
+          },
+          "cw6-tool-honesty-seal": {
+            "name": "诚信信字印章握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3865
+          },
+          "cw6-back-time-capsule": {
+            "name": "心形窗时间胶囊背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3961
+          },
+          "cw6-tool-protection-handbook": {
+            "name": "深蓝守护手册握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3889
+          },
+          "cw6-tool-labor-hammer": {
+            "name": "圆钝劳动锤握具",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3682
+          },
+          "cw6-tool-red-storybook": {
+            "name": "红星山形故事书握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3958
+          },
+          "cw6-clip-mushroom": {
+            "name": "双颗圆润蘑菇发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3838
+          },
+          "cw6-back-moss-bottle": {
+            "name": "封闭苔藓小瓶背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3894
+          },
+          "cw6-ear-blue-glass-pair": {
+            "name": "蓝芯封闭玻璃管耳饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3892
+          },
+          "cw6-clip-ore": {
+            "name": "灰黑母岩紫蓝晶点发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4025
+          },
+          "cw7-back-bamboo-roll": {
+            "name": "编绳半卷竹简背饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3874
+          },
+          "cw7-clip-may-fourth": {
+            "name": "五四印刷页透明封片发夹",
+            "price": "",
+            "btn": "成就待定",
+            "bytes": 4016
+          },
+          "cw7-clip-class-scroll": {
+            "name": "班级公约短卷标题发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3986
+          },
+          "cw7-back-civil-code-scroll": {
+            "name": "民法典短卷背饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3830
+          },
+          "cw7-back-folded-carpet": {
+            "name": "红底菱纹折叠厚毯背饰",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4133
+          },
+          "cw7-hat-camel": {
+            "name": "趴卧双峰骆驼帽",
+            "price": "250",
+            "btn": "成就待定",
+            "bytes": 3764
+          },
+          "cw7-clip-insect": {
+            "name": "墨绿浅翅昆虫圆边发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4019
+          },
+          "cw7-hat-frog": {
+            "name": "圆润趴蛙帽座头饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3826
+          },
+          "cw7-clip-bronze-ding": {
+            "name": "圆腹青铜鼎发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3850
+          },
+          "cw7-clip-balance": {
+            "name": "蓝金天平固定发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3839
+          },
+          "cw8-tool-weight": {
+            "name": "双圆顶砝码掌侧握具",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3926
+          },
+          "cw8-hat-general-plume": {
+            "name": "棕金兜鍪红缨头饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3904
+          },
+          "cw8-clip-armor": {
+            "name": "圆边陶棕甲片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3863
+          },
+          "cw8-tool-bronze-jue": {
+            "name": "圆腹流影青铜握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3867
+          },
+          "cw8-clip-ammonite": {
+            "name": "螺旋菊石印记圆角发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4108
+          },
+          "cw8-clip-cell-slide": {
+            "name": "绿色细胞阵列透明封片发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4138
+          },
+          "cw8-back-closed-bottle": {
+            "name": "空瓶植物浮雕小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3957
+          },
+          "cw8-clip-plant-cell": {
+            "name": "圆角植物细胞浮雕发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4053
+          },
+          "cw8-clip-rubber-drop": {
+            "name": "米白橡胶液滴浮雕发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4001
+          },
+          "cw8-clip-charcoal": {
+            "name": "圆孔灰黑炭块金属包边发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4232
+          },
+          "cw8-ear-yak-tassel": {
+            "name": "深棕牦牛毛短束耳坠",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4002
+          },
+          "cw8-clip-color-chart": {
+            "name": "圆环比色卡圆角发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3885
+          }
+        },
+        "shopHoldAbsent": true,
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 103100,
+          "bLen": 103692,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "375x812-dpr3",
+      "viewport": "375x812",
+      "dpr": 3,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shelfHoldAbsent": true,
+        "holdTryOn": {
+          "ok": true,
+          "child": {
+            "itemId": "cw4-clip-flag",
+            "meshes": 5,
+            "visible": true
+          },
+          "look": "cw4-clip-flag"
+        },
+        "lockedBuyBlocked": {
+          "cw4-clip-dove": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw5-hat-koala": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-ear-blue-glass-pair": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw7-back-folded-carpet": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw6-tool-labor-hammer": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw4-tool-compass-history": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9504
+          },
+          "cw4-clip-founding-medal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9384
+          },
+          "cw4-back-spicepouch": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 9128
+          },
+          "cw4-back-icecore": {
+            "ok": true,
+            "slot": "back",
+            "price": 240,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9059
+          },
+          "cw4-clip-volunteer-heart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9321
+          },
+          "cw4-clip-flag": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "hold": true,
+            "mode": "scene-direct",
+            "meshes": 5,
+            "bytes": 8584
+          },
+          "cw4-clip-unity": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9229
+          },
+          "cw4-clip-civilized-web": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9224
+          },
+          "cw4-clip-dove": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9332
+          },
+          "cw4-clip-medal-rays": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 9480
+          },
+          "cw4-clip-honeycomb": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9248
+          },
+          "cw4-clip-ph-strip": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9183
+          },
+          "cw5-back-paintedpot": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9047
+          },
+          "cw5-clip-silkroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9133
+          },
+          "cw5-clip-porcelain": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 9216
+          },
+          "cw5-tool-telephone": {
+            "ok": true,
+            "slot": "tool",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9472
+          },
+          "cw5-clip-typeblock": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9244
+          },
+          "cw5-back-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 15,
+            "bytes": 9290
+          },
+          "cw5-clip-dates": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9386
+          },
+          "cw5-ear-coffee": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9345
+          },
+          "cw5-back-teatin": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9105
+          },
+          "cw5-clip-woodenshoe": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9208
+          },
+          "cw5-hat-koala": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9175
+          },
+          "cw5-hat-penguin": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 240,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9345
+          },
+          "cw6-clip-coral": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9148
+          },
+          "cw6-clip-leaf": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9233
+          },
+          "cw6-clip-family-house": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9295
+          },
+          "cw6-tool-honesty-seal": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9240
+          },
+          "cw6-back-time-capsule": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9053
+          },
+          "cw6-tool-protection-handbook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9345
+          },
+          "cw6-tool-labor-hammer": {
+            "ok": true,
+            "slot": "tool",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9232
+          },
+          "cw6-tool-red-storybook": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9478
+          },
+          "cw6-clip-mushroom": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9210
+          },
+          "cw6-back-moss-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9039
+          },
+          "cw6-ear-blue-glass-pair": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9296
+          },
+          "cw6-clip-ore": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9145
+          },
+          "cw7-back-bamboo-roll": {
+            "ok": true,
+            "slot": "back",
+            "price": 220,
+            "locked": true,
+            "meshes": 14,
+            "bytes": 9075
+          },
+          "cw7-clip-may-fourth": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 0,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9241
+          },
+          "cw7-clip-class-scroll": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9194
+          },
+          "cw7-back-civil-code-scroll": {
+            "ok": true,
+            "slot": "back",
+            "price": 210,
+            "locked": true,
+            "meshes": 13,
+            "bytes": 9077
+          },
+          "cw7-back-folded-carpet": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 9126
+          },
+          "cw7-hat-camel": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 250,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9248
+          },
+          "cw7-clip-insect": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9231
+          },
+          "cw7-hat-frog": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 220,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 9299
+          },
+          "cw7-clip-bronze-ding": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 210,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 9205
+          },
+          "cw7-clip-balance": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 9231
+          },
+          "cw8-tool-weight": {
+            "ok": true,
+            "slot": "tool",
+            "price": 170,
+            "locked": true,
+            "meshes": 10,
+            "bytes": 9305
+          },
+          "cw8-hat-general-plume": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 210,
+            "locked": true,
+            "meshes": 21,
+            "bytes": 9302
+          },
+          "cw8-clip-armor": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 18,
+            "bytes": 9510
+          },
+          "cw8-tool-bronze-jue": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 23,
+            "bytes": 9438
+          },
+          "cw8-clip-ammonite": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 26,
+            "bytes": 9528
+          },
+          "cw8-clip-cell-slide": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 11,
+            "bytes": 9383
+          },
+          "cw8-back-closed-bottle": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 17,
+            "bytes": 9113
+          },
+          "cw8-clip-plant-cell": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 12,
+            "bytes": 9352
+          },
+          "cw8-clip-rubber-drop": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 9134
+          },
+          "cw8-clip-charcoal": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9350
+          },
+          "cw8-ear-yak-tassel": {
+            "ok": true,
+            "slot": "ear",
+            "price": 180,
+            "locked": true,
+            "meshes": 36,
+            "bytes": 9416
+          },
+          "cw8-clip-color-chart": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "locked": true,
+            "meshes": 20,
+            "bytes": 9257
+          }
+        },
+        "tryOnCount": 58,
+        "avatars": {
+          "total": 234,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-new-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-penguin-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "hat-camel-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "plume-hides-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-butterfly-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-new-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b4b8",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b4-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b5-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b6-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b7-b8-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 20,
+          "total": 20
+        },
+        "oldLower": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldHairColors": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldB2": {
+          "pass": 12,
+          "total": 12
+        },
+        "oldApparel": {
+          "pass": 36,
+          "total": 36
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:33",
+          "发夹:40",
+          "耳饰:7",
+          "眼镜:15",
+          "面具:8",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:22",
+          "手持:18",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw4-tool-compass-history": {
+            "name": "旧学堂指南针对表握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4006
+          },
+          "cw4-clip-founding-medal": {
+            "name": "红星庆典纪念章发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3953
+          },
+          "cw4-back-spicepouch": {
+            "name": "香料色浮雕小背袋",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3893
+          },
+          "cw4-back-icecore": {
+            "name": "极地冰层研究筒背包",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 3967
+          },
+          "cw4-clip-volunteer-heart": {
+            "name": "红心白星纪念发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3890
+          },
+          "cw4-clip-unity": {
+            "name": "红星彩珠团结纪念发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4055
+          },
+          "cw4-clip-civilized-web": {
+            "name": "网络文明盾牌书签发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4007
+          },
+          "cw4-clip-dove": {
+            "name": "和平鸽橄榄枝纪念发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4077
+          },
+          "cw4-clip-medal-rays": {
+            "name": "金星放射纪念章发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3936
+          },
+          "cw4-clip-honeycomb": {
+            "name": "圆润蜂巢块发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3750
+          },
+          "cw4-clip-ph-strip": {
+            "name": "圆边色阶纸条发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3759
+          },
+          "cw5-back-paintedpot": {
+            "name": "彩陶纹单罐小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3940
+          },
+          "cw5-clip-silkroll": {
+            "name": "米白双红带丝绸卷发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3972
+          },
+          "cw5-clip-porcelain": {
+            "name": "青花随形圆角瓷片发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4000
+          },
+          "cw5-tool-telephone": {
+            "name": "复古圆角电话静态握具",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 4102
+          },
+          "cw5-clip-typeblock": {
+            "name": "原字活字薄座发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3905
+          },
+          "cw5-back-scroll": {
+            "name": "短纸面敦煌木轴卷背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4039
+          },
+          "cw5-clip-dates": {
+            "name": "四果双叶椰枣发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3847
+          },
+          "cw5-ear-coffee": {
+            "name": "双豆中线咖啡豆耳饰",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 3971
+          },
+          "cw5-back-teatin": {
+            "name": "绿叶标茶叶罐小背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3945
+          },
+          "cw5-clip-woodenshoe": {
+            "name": "单只金黄木鞋发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3822
+          },
+          "cw5-hat-koala": {
+            "name": "趴伏考拉低帽座头饰",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 3923
+          },
+          "cw5-hat-penguin": {
+            "name": "侧身趴伏红围巾企鹅帽",
+            "price": "240",
+            "btn": "成就待定",
+            "bytes": 4038
+          },
+          "cw6-clip-coral": {
+            "name": "主枝珊瑚圆头发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3826
+          },
+          "cw6-clip-leaf": {
+            "name": "绿叶叶脉圆角封边发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4002
+          },
+          "cw6-clip-family-house": {
+            "name": "家风信字房屋木牌发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4063
+          },
+          "cw6-tool-honesty-seal": {
+            "name": "诚信信字印章握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3865
+          },
+          "cw6-back-time-capsule": {
+            "name": "心形窗时间胶囊背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3961
+          },
+          "cw6-tool-protection-handbook": {
+            "name": "深蓝守护手册握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3889
+          },
+          "cw6-tool-labor-hammer": {
+            "name": "圆钝劳动锤握具",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3682
+          },
+          "cw6-tool-red-storybook": {
+            "name": "红星山形故事书握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3958
+          },
+          "cw6-clip-mushroom": {
+            "name": "双颗圆润蘑菇发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3838
+          },
+          "cw6-back-moss-bottle": {
+            "name": "封闭苔藓小瓶背包",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3894
+          },
+          "cw6-ear-blue-glass-pair": {
+            "name": "蓝芯封闭玻璃管耳饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3892
+          },
+          "cw6-clip-ore": {
+            "name": "灰黑母岩紫蓝晶点发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4025
+          },
+          "cw7-back-bamboo-roll": {
+            "name": "编绳半卷竹简背饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3874
+          },
+          "cw7-clip-may-fourth": {
+            "name": "五四印刷页透明封片发夹",
+            "price": "",
+            "btn": "成就待定",
+            "bytes": 4016
+          },
+          "cw7-clip-class-scroll": {
+            "name": "班级公约短卷标题发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3986
+          },
+          "cw7-back-civil-code-scroll": {
+            "name": "民法典短卷背饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3830
+          },
+          "cw7-back-folded-carpet": {
+            "name": "红底菱纹折叠厚毯背饰",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4133
+          },
+          "cw7-hat-camel": {
+            "name": "趴卧双峰骆驼帽",
+            "price": "250",
+            "btn": "成就待定",
+            "bytes": 3764
+          },
+          "cw7-clip-insect": {
+            "name": "墨绿浅翅昆虫圆边发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4019
+          },
+          "cw7-hat-frog": {
+            "name": "圆润趴蛙帽座头饰",
+            "price": "220",
+            "btn": "成就待定",
+            "bytes": 3826
+          },
+          "cw7-clip-bronze-ding": {
+            "name": "圆腹青铜鼎发夹",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3850
+          },
+          "cw7-clip-balance": {
+            "name": "蓝金天平固定发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3839
+          },
+          "cw8-tool-weight": {
+            "name": "双圆顶砝码掌侧握具",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3926
+          },
+          "cw8-hat-general-plume": {
+            "name": "棕金兜鍪红缨头饰",
+            "price": "210",
+            "btn": "成就待定",
+            "bytes": 3904
+          },
+          "cw8-clip-armor": {
+            "name": "圆边陶棕甲片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3863
+          },
+          "cw8-tool-bronze-jue": {
+            "name": "圆腹流影青铜握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3867
+          },
+          "cw8-clip-ammonite": {
+            "name": "螺旋菊石印记圆角发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4108
+          },
+          "cw8-clip-cell-slide": {
+            "name": "绿色细胞阵列透明封片发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4138
+          },
+          "cw8-back-closed-bottle": {
+            "name": "空瓶植物浮雕小背包",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3957
+          },
+          "cw8-clip-plant-cell": {
+            "name": "圆角植物细胞浮雕发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4053
+          },
+          "cw8-clip-rubber-drop": {
+            "name": "米白橡胶液滴浮雕发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4001
+          },
+          "cw8-clip-charcoal": {
+            "name": "圆孔灰黑炭块金属包边发夹",
+            "price": "160",
+            "btn": "成就待定",
+            "bytes": 4232
+          },
+          "cw8-ear-yak-tassel": {
+            "name": "深棕牦牛毛短束耳坠",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4002
+          },
+          "cw8-clip-color-chart": {
+            "name": "圆环比色卡圆角发夹",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3885
+          }
+        },
+        "shopHoldAbsent": true,
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 103100,
+          "bLen": 103692,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "430x932-dpr2": {
+      "tryOn": 58,
+      "tryOnPass": 58,
+      "shopRows": 57,
+      "avatarsBad": 0,
+      "combos": 12,
+      "combosPass": 12,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "oldApparel": "36/36",
+      "hold": {
+        "ok": true,
+        "child": {
+          "itemId": "cw4-clip-flag",
+          "meshes": 5,
+          "visible": true
+        },
+        "look": "cw4-clip-flag"
+      },
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 103100,
+        "bLen": 103692,
+        "renderVersionInStorage": true
+      }
+    },
+    "430x932-dpr3": {
+      "tryOn": 58,
+      "tryOnPass": 58,
+      "shopRows": 57,
+      "avatarsBad": 0,
+      "combos": 12,
+      "combosPass": 12,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "oldApparel": "36/36",
+      "hold": {
+        "ok": true,
+        "child": {
+          "itemId": "cw4-clip-flag",
+          "meshes": 5,
+          "visible": true
+        },
+        "look": "cw4-clip-flag"
+      },
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 103100,
+        "bLen": 103692,
+        "renderVersionInStorage": true
+      }
+    },
+    "375x812-dpr2": {
+      "tryOn": 58,
+      "tryOnPass": 58,
+      "shopRows": 57,
+      "avatarsBad": 0,
+      "combos": 12,
+      "combosPass": 12,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "oldApparel": "36/36",
+      "hold": {
+        "ok": true,
+        "child": {
+          "itemId": "cw4-clip-flag",
+          "meshes": 5,
+          "visible": true
+        },
+        "look": "cw4-clip-flag"
+      },
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 103100,
+        "bLen": 103692,
+        "renderVersionInStorage": true
+      }
+    },
+    "375x812-dpr3": {
+      "tryOn": 58,
+      "tryOnPass": 58,
+      "shopRows": 57,
+      "avatarsBad": 0,
+      "combos": 12,
+      "combosPass": 12,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "20/20",
+      "oldLower": "8/8",
+      "oldHairColors": "8/8",
+      "oldB2": "12/12",
+      "oldApparel": "36/36",
+      "hold": {
+        "ok": true,
+        "child": {
+          "itemId": "cw4-clip-flag",
+          "meshes": 5,
+          "visible": true
+        },
+        "look": "cw4-clip-flag"
+      },
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 103100,
+        "bLen": 103692,
+        "renderVersionInStorage": true
+      }
+    }
+  },
+  "finishedAt": "2026-12-19T19:30:01.772Z",
+  "ok": true
+}

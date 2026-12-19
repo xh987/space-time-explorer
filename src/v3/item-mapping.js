@@ -8,6 +8,7 @@ import { ACCESSORY_ITEMS } from './accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
 import { BOTTOMS_SHOES_ITEMS } from './bottoms-shoes-catalog.js'
 import { COLLECTIBLE_WEARABLES_B2_ITEMS } from './collectible-wearables-b2.js'
+import { COLLECTIBLE_WEARABLES_B4_B8_ITEMS } from './collectible-wearables-b4-b8.js'
 import { APPAREL_HEAD_B1_ITEMS } from './apparel-head-b1.js'
 import { APPAREL_BODY_B1_ITEMS } from './apparel-body-b1.js'
 
@@ -43,6 +44,9 @@ export const BOTTOMS_SHOES_MODEL_IDS = Object.freeze(BOTTOMS_SHOES_ITEMS.map((it
 // beta.10 藏品改服装饰品 B2：12 件 GLB（新增独立 hairClip 层）
 export const WEARABLES_B2_MODEL_IDS = Object.freeze(COLLECTIBLE_WEARABLES_B2_ITEMS.map((item) => item.id))
 
+// 藏品改服装饰品 B4–B8：58 件 GLB（含 31 发夹 / 5 头饰 / 3 耳饰 / 11 背饰 / 8 手持）
+export const WEARABLES_B4_B8_MODEL_IDS = Object.freeze(COLLECTIBLE_WEARABLES_B4_B8_ITEMS.map((item) => item.id))
+
 // 头面部服饰 B1：18 件 GLB（头饰 6 / 眼镜 4 / 发夹 6 / 耳饰 2）
 export const APPAREL_HEAD_B1_MODEL_IDS = Object.freeze(APPAREL_HEAD_B1_ITEMS.map((item) => item.id))
 
@@ -50,10 +54,10 @@ export const APPAREL_HEAD_B1_MODEL_IDS = Object.freeze(APPAREL_HEAD_B1_ITEMS.map
 export const APPAREL_BODY_B1_MODEL_IDS = Object.freeze(APPAREL_BODY_B1_ITEMS.map((item) => item.id))
 
 // 已按正式商品 ID 精确呈现的外观：P1 九件 + beta.8 二十件配饰 + Phase 2 八件头饰 + 裤装鞋八件 + B2 十二件
-// + 头面部 B1 十八件 + 身体足部 B1 十八件（含 6 件 coat UV 上衣）。
+// + 头面部 B1 十八件 + 身体足部 B1 十八件（含 6 件 coat UV 上衣）+ 藏品改配饰 B4–B8 五十八件。
 export const EXACT_MODEL_IDS = Object.freeze([
   ...P1_MODEL_IDS, ...GLTF_MODEL_IDS, ...HEADWEAR_MODEL_IDS, ...BOTTOMS_SHOES_MODEL_IDS, ...WEARABLES_B2_MODEL_IDS,
-  ...APPAREL_HEAD_B1_MODEL_IDS, ...APPAREL_BODY_B1_MODEL_IDS
+  ...WEARABLES_B4_B8_MODEL_IDS, ...APPAREL_HEAD_B1_MODEL_IDS, ...APPAREL_BODY_B1_MODEL_IDS
 ])
 
 // 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，

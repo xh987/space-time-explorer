@@ -21,7 +21,7 @@ import { createAvatarCacheKey, outfitHash } from '../src/v3/avatar-cache-key.js'
 import {
   WearableRig, buildWearable, itemAnchor, parseAccessoryGlb, decorateAccessoryScene
 } from '../src/v3/wearables.js'
-import { P1_MODEL_IDS, GLTF_MODEL_IDS, HEADWEAR_MODEL_IDS, BOTTOMS_SHOES_MODEL_IDS, WEARABLES_B2_MODEL_IDS, APPAREL_HEAD_B1_MODEL_IDS, APPAREL_BODY_B1_MODEL_IDS, EXACT_MODEL_IDS } from '../src/v3/item-mapping.js'
+import { P1_MODEL_IDS, GLTF_MODEL_IDS, HEADWEAR_MODEL_IDS, BOTTOMS_SHOES_MODEL_IDS, WEARABLES_B2_MODEL_IDS, WEARABLES_B4_B8_MODEL_IDS, APPAREL_HEAD_B1_MODEL_IDS, APPAREL_BODY_B1_MODEL_IDS, EXACT_MODEL_IDS } from '../src/v3/item-mapping.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -53,7 +53,7 @@ test('20 件配饰全部进入 catalog / 商店 / 3D 目录，字段与 items.js
   assert.equal(ACCESSORY_ITEMS.length, 20)
   assert.equal(new Set(ACCESSORY_ITEMS.map((item) => item.id)).size, 20)
   assert.equal(GLTF_MODEL_IDS.length, 20)
-  assert.equal(EXACT_MODEL_IDS.length, P1_MODEL_IDS.length + GLTF_MODEL_IDS.length + HEADWEAR_MODEL_IDS.length + BOTTOMS_SHOES_MODEL_IDS.length + WEARABLES_B2_MODEL_IDS.length + APPAREL_HEAD_B1_MODEL_IDS.length + APPAREL_BODY_B1_MODEL_IDS.length)
+  assert.equal(EXACT_MODEL_IDS.length, P1_MODEL_IDS.length + GLTF_MODEL_IDS.length + HEADWEAR_MODEL_IDS.length + BOTTOMS_SHOES_MODEL_IDS.length + WEARABLES_B2_MODEL_IDS.length + WEARABLES_B4_B8_MODEL_IDS.length + APPAREL_HEAD_B1_MODEL_IDS.length + APPAREL_BODY_B1_MODEL_IDS.length)
   assert.equal(ALL_ITEMS.length, 35)
   for (const [id, expected] of Object.entries(EXPECTED)) {
     const item = ACCESSORY_ITEM_MAP.get(id)

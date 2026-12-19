@@ -11,7 +11,10 @@
 
 export const FULL_COVERAGE_HEADWEAR = Object.freeze(['helm-diver', 'hat-hood', 'helm-knight'])
 
-// 各发夹与头饰的实测穿插表（包含全包头盔/帽兜）
+// 兜鍪 cw8-hat-general-plume 覆盖发夹锚位（包内 suppressVisualSlots：hairClip）：默认隐藏发夹渲染层。
+export const HAIRCLIP_SUPPRESS_HEADWEAR = Object.freeze(['cw8-hat-general-plume'])
+
+// 各发夹与头饰的实测穿插表（包含全包头盔/帽兜；B4–B8 发夹统一走全包/帽兜与面具隐藏规则）
 export const HAIRCLIP_HEADWEAR_CONFLICTS = Object.freeze({
   'cw2-clip-satellite': Object.freeze(['hat-paper-boat', 'hat-magnifier', 'helm-diver', 'hat-hood', 'helm-knight']),
   'cw2-clip-constitution': Object.freeze(['geography-hat', 'hat-paper-boat', 'helm-diver', 'hat-rocket', 'hat-hood', 'helm-knight']),
@@ -21,7 +24,7 @@ export const HAIRCLIP_HEADWEAR_CONFLICTS = Object.freeze({
 
 export function headwearBlocksHairClip(headwearId, hairClipId) {
   if (!headwearId || !hairClipId) return false
-  if (FULL_COVERAGE_HEADWEAR.includes(headwearId)) return true
+  if (FULL_COVERAGE_HEADWEAR.includes(headwearId) || HAIRCLIP_SUPPRESS_HEADWEAR.includes(headwearId)) return true
   const blockers = HAIRCLIP_HEADWEAR_CONFLICTS[hairClipId]
   return Boolean(blockers && blockers.includes(headwearId))
 }

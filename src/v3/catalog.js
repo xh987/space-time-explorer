@@ -7,6 +7,7 @@ import { ACCESSORY_ITEMS } from './accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
 import { BOTTOMS_SHOES_ITEMS } from './bottoms-shoes-catalog.js'
 import { COLLECTIBLE_WEARABLES_B2_ITEMS } from './collectible-wearables-b2.js'
+import { COLLECTIBLE_WEARABLES_B4_B8_ITEMS } from './collectible-wearables-b4-b8.js'
 import { APPAREL_HEAD_B1_ITEMS } from './apparel-head-b1.js'
 import { APPAREL_BODY_B1_ITEMS } from './apparel-body-b1.js'
 import { resolveFaceMutex } from './face-rules.js'
@@ -229,6 +230,7 @@ export const ITEM_MAP = new Map([
   ...HEADWEAR_BATCH1_ITEMS,
   ...BOTTOMS_SHOES_ITEMS,
   ...COLLECTIBLE_WEARABLES_B2_ITEMS,
+  ...COLLECTIBLE_WEARABLES_B4_B8_ITEMS,
   ...APPAREL_HEAD_B1_ITEMS,
   ...APPAREL_BODY_B1_ITEMS
 ].map((item) => [item.id, item]))
