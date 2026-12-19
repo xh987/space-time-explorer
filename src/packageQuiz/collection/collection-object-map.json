@@ -1,0 +1,96 @@
+{
+  "schema": "xingya.collection-3d-map/v1.1",
+  "version": "1.1.0",
+  "target": "beta.8",
+  "updatedAt": "2026-12-19",
+  "pathPolicy": {
+    "rootPlaceholder": "{COLLECTION_3D_ROOT}",
+    "recommendedRoot": "https://<your-versioned-cdn>/collection-3d/v1.1",
+    "localReviewRoot": "/static/collection-3d/v1.1",
+    "model": "{root}/models/{model}.glb",
+    "listWebp": "{root}/assets/list/{model}.webp",
+    "listPng": "{root}/assets/list/{model}.png",
+    "detailWebp": "{root}/assets/rendered/{model}.webp",
+    "detailPng": "{root}/assets/rendered/{model}.png",
+    "note": "Replace the CDN origin at build/deploy time. Do not reference design/ from the App or Mini Program runtime. The ZIP root is the v1.1 directory."
+  },
+  "items": {
+    "his-005": {
+      "model": "bamboo",
+      "name": "竹简",
+      "kind": "collectible",
+      "sourceRarity": "common",
+      "fit": "detail-only",
+      "live3d": "h5-after-device-check",
+      "legacyAsset": "/static/collect/his-005.webp"
+    },
+    "his-009": {
+      "model": "compass",
+      "name": "指南针",
+      "kind": "collectible",
+      "sourceRarity": "common",
+      "fit": "preferred",
+      "live3d": "h5-after-device-check",
+      "legacyAsset": "/static/collect/his-009.webp"
+    },
+    "challenge_star_300": {
+      "model": "achievement",
+      "name": "挑战三百星",
+      "kind": "achievement",
+      "sourceRarity": "legendary",
+      "fit": "achievement-detail-only",
+      "live3d": "separate achievement entry; not collection.vue",
+      "ownership": "Read the existing achievement state. Never add this ID to companionCollection.owned or the 100-item collection pool.",
+      "legacyAsset": "/static/achievements/challenge_star_300.png",
+      "legacyAssetStatus": "illustrative logical path only; use the actual achievement icon/asset already shipped"
+    }
+  },
+  "locked": {
+    "state": "unowned",
+    "virtualItemId": "__locked_generic_seal__",
+    "model": "locked",
+    "name": "未发现",
+    "kind": "generic-state",
+    "bindToRealCollectibleId": false,
+    "loadRealModel": false,
+    "loadRealLegacyImage": false,
+    "loadLiveModel": false,
+    "detailBehavior": "Keep the original item object for subjectName, rarity, intro, fragment counts, cost and exchange actions. Only the visual source is generic. The demo GLB is a design/reference asset; beta.8 locked UI should use the static WebP."
+  },
+  "unmappedCollectibles": {
+    "count": 98,
+    "behavior": "legacy-2d",
+    "rule": "Only his-005 and his-009 are remapped inside the 100-item pool. The other 98 owned items keep item.asset. Unowned items keep the existing placeholder/locked behavior. Do not show a pending-model block."
+  },
+  "list": {
+    "webglContexts": 0,
+    "imageSet": "list",
+    "width": 286,
+    "height": 286,
+    "display": "Preserve the existing five-column grid, labels, rarity, lock badge and fragment count. Do not put the 220x320 demo card inside a 96rpx thumbnail."
+  },
+  "detail": {
+    "imageSet": "rendered",
+    "width": 512,
+    "height": 512,
+    "showStaticFirst": true,
+    "liveOnlyForOwnedMappedItem": true,
+    "singleWebglContext": true,
+    "loadOnOpen": true,
+    "timeoutMs": 4000,
+    "closeReleasesRuntimeResources": true
+  },
+  "fallbackOrder": [
+    "live GLB only on an approved H5/canvas adapter",
+    "same-camera 512px transparent WebP",
+    "same-camera 512px transparent PNG",
+    "for an owned unmapped collectible: its original item.asset, then PLACEHOLDER_ASSET",
+    "for an unowned item: generic locked WebP/PNG, then the existing PLACEHOLDER_ASSET and lock text"
+  ],
+  "cacheKey": {
+    "binary": "collection3d:{model}:1.1.0:{sha256}",
+    "manifest": "collection3d:map:1.1.0",
+    "immutable": true,
+    "note": "Use the actual SHA-256 from SHA256SUMS/manifest.json for content-hashed storage. Never use localStorage for GLB ArrayBuffers."
+  }
+}

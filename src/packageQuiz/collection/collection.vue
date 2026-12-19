@@ -13,6 +13,28 @@
         </view>
       </view>
 
+      <view class="collection-showcase">
+        <view class="showcase-head">
+          <text class="showcase-title">3D 藏品陈列</text>
+          <text class="showcase-sub">厚纸卡外壳保留 · 仅 3D 藏品 · 固定机位 · 未获得为通用星印</text>
+        </view>
+        <view class="showcase-grid">
+          <view v-for="row in showcaseItems" :key="row.key" class="showcase-cell">
+            <CollectibleCard
+              :item="row.item"
+              :owned="row.owned"
+              :fragments="row.fragments"
+              :cost="row.cost"
+              :subtitle="row.subtitle"
+              :serial="row.serial"
+              :object-root="OBJECT_IMAGE_ROOT"
+              image-context="detail"
+              @open="onShowcaseOpen"
+            />
+          </view>
+        </view>
+      </view>
+
       <view
         v-for="section in sections"
         :key="section.id"
@@ -51,13 +73,18 @@
             @tap="tapItem(item)"
           >
             <view class="collection-thumb" :class="'rarity-' + item.rarity">
-              <image
-                class="collection-img"
-                :src="imageSrc(item)"
-                mode="aspectFit"
-                lazy-load
-                @error="onImageError(item)"
-              />
+              <view class="collection-img">
+                <CollectionObjectImage
+                  :item="item"
+                  :owned="isOwned(item.id)"
+                  context="list"
+                  :root="OBJECT_IMAGE_ROOT"
+                  :legacy-failed="!!failed[item.id]"
+                  :lazy-load="true"
+                  :dim-locked="false"
+                  @unavailable="onImageError(item)"
+                />
+              </view>
               <text v-if="!isOwned(item.id)" class="collection-lock">?</text>
             </view>
             <text class="collection-name">{{ isOwned(item.id) ? item.name : '未发现' }}</text>
@@ -79,9 +106,31 @@
       </view>
     </view>
 
-    <view v-if="detail" class="collection-mask" @tap="detail = null">
+    <view v-if="detail" class="collection-mask" @tap="closeDetail">
       <view class="collection-detail" @tap.stop>
-        <image class="collection-detail-img" :src="imageSrc(detail)" mode="aspectFit" @error="onImageError(detail)" />
+        <view class="collection-detail-img collection-detail-stage">
+          <CollectionObjectImage
+            v-show="!liveReady"
+            :item="detail"
+            :owned="isOwned(detail.id)"
+            context="detail"
+            :root="OBJECT_IMAGE_ROOT"
+            :legacy-failed="!!failed[detail.id]"
+            :lazy-load="false"
+            :dim-locked="false"
+            @unavailable="onImageError(detail)"
+          />
+          <view
+            v-if="detailLiveEligible"
+            ref="liveSlotRef"
+            class="collection-live-slot"
+            :class="{ 'is-ready': liveReady }"
+            aria-hidden="true"
+          ></view>
+        </view>
+        <view v-if="detailLiveEligible" class="collection-live-toggle" @tap.stop="toggleLive3d">
+          <text>{{ live3d ? '关闭实时 3D' : '实时 3D（实验）' }}</text>
+        </view>
         <text class="collection-detail-name">{{ isOwned(detail.id) ? detail.name : '未发现' }}</text>
         <text class="collection-detail-meta">{{ detail.subjectName }} · {{ rarityLabel(detail.rarity) }}</text>
         <text class="collection-detail-intro">{{ detail.intro }}</text>
@@ -108,25 +157,30 @@
             >通用兑换 {{ detailCost * 3 }}</view>
           </view>
         </template>
-        <view v-else class="collection-detail-btn" @tap="detail = null">知道了</view>
+        <view v-else class="collection-detail-btn" @tap="closeDetail">知道了</view>
       </view>
     </view>
   </view>
 </template>
 
 <script setup>
-import { ref, computed, onUnmounted } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
+import { onLoad, onHide } from '@dcloudio/uni-app'
 import { useUserStore } from '../../stores/user'
 import { useGameStore } from '../../stores'
-import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET, collectiblesOfSubject } from '../../data/collectibles'
+import { COLLECT_SUBJECTS, COLLECT_TOTAL, COLLECTIBLES, collectiblesOfSubject } from '../../data/collectibles'
 import { collectionProgress, exchangeCostOf, rarityLabel, weeklyProgress } from '../../utils/collectibles'
 import { subjectSuitState } from '../../utils/subjectSuits'
 import { getLocalDateKey } from '../../utils/localDate'
 import { playCardReveal } from '../../utils/sfx'
+import CollectionObjectImage from './CollectionObjectImage.vue'
+import CollectibleCard from './CollectibleCard.vue'
+import { resolveCollectionObject } from './object-assets.mjs'
 
 const userStore = useUserStore()
 const gameStore = useGameStore()
+const H5 = process.env.UNI_PLATFORM === 'h5'
+const OBJECT_IMAGE_ROOT = '/static/collection-3d/v1.1'
 
 // 五学科外观套装进度：收藏册学科 id（his/geo/mor/bio/che）通过 collectionSubjectId 桥接
 const suitStateByCollectionId = computed(() => {
@@ -159,8 +213,13 @@ const onDayChange = () => {
 onLoad(() => {
   uni.$on('ste:day-change', onDayChange)
 })
+onHide(() => {
+  closeDetail()
+})
 onUnmounted(() => {
   uni.$off('ste:day-change', onDayChange)
+  closeDetail()
+  if (liveApi && typeof liveApi.destroySharedCollectionViewer === 'function') liveApi.destroySharedCollectionViewer()
 })
 
 // 首屏只展开第一个学科，网格先渲染 9 件，避免一次性请求 100 张图
@@ -174,16 +233,16 @@ const limits = ref(COLLECT_SUBJECTS.reduce((map, item) => {
 }, {}))
 const failed = ref({})
 const detail = ref(null)
+const live3d = ref(false)
+const liveReady = ref(false)
+const liveSlotRef = ref(null)
+let liveViewer = null
+let liveApi = null
 
 const itemsOf = (subjectId) => collectiblesOfSubject(subjectId)
 const limitOf = (subjectId) => limits.value[subjectId] || 9
 const visibleItems = (subjectId) => itemsOf(subjectId).slice(0, limitOf(subjectId))
 const isOwned = (id) => ((userStore.companionCollection && userStore.companionCollection.owned) || []).includes(id)
-
-const imageSrc = (item) => {
-  if (!item || !isOwned(item.id) || failed.value[item.id]) return PLACEHOLDER_ASSET
-  return item.asset
-}
 
 const onImageError = (item) => {
   if (!item || failed.value[item.id]) return
@@ -209,6 +268,183 @@ const exclusiveCount = (item) => {
 const detailCost = computed(() => (detail.value ? exchangeCostOf(detail.value.rarity) : 0))
 const detailExclusive = computed(() => (detail.value ? exclusiveCount(detail.value) : 0))
 
+// 详情弹层视觉：已拥有映射件用 512px WebP / 可选实时 GLB；未获得只给通用星印；其余 98 件沿用旧 2D
+const detailVisual = computed(() => {
+  if (!detail.value) return null
+  return resolveCollectionObject({
+    item: detail.value,
+    owned: isOwned(detail.value.id),
+    context: 'detail',
+    root: OBJECT_IMAGE_ROOT,
+    legacyFailed: !!failed.value[detail.value.id]
+  })
+})
+const detailLiveEligible = computed(() => H5 && !!(detailVisual.value && detailVisual.value.liveEligible && detailVisual.value.glbUrl))
+
+const achievementOwned = computed(() => (gameStore.achievements || []).includes('challenge_star_300'))
+
+// 四张 3D 厚卡并列陈列：竹简 / 指南针 / 挑战三百星 / 通用未获得星印
+const showcaseItems = computed(() => {
+  const findItem = (id) => COLLECTIBLES.find((entry) => entry.id === id) || null
+  const bamboo = findItem('his-005')
+  const compass = findItem('his-009')
+  const star = {
+    id: 'challenge_star_300',
+    subject: 'his',
+    subjectName: '历史',
+    rarity: 'legendary',
+    name: '挑战三百星',
+    kind: 'achievement',
+    subtitle: '挑战关累计获得 300 星'
+  }
+  const lockedPool = COLLECTIBLES.find((entry) => !isOwned(entry.id)) || null
+  const lockedItem = {
+    id: '__locked_generic_seal__',
+    subject: lockedPool ? lockedPool.subject : 'his',
+    subjectName: lockedPool ? lockedPool.subjectName : '历史',
+    rarity: lockedPool ? lockedPool.rarity : 'mythic',
+    name: '未发现',
+    locked: true
+  }
+  return [
+    {
+      key: 'his-005',
+      item: bamboo,
+      owned: isOwned('his-005'),
+      fragments: bamboo ? exclusiveCount(bamboo) : 0,
+      cost: bamboo ? exchangeCostOf(bamboo.rarity) : 0,
+      subtitle: '编连成册 · 书写历史',
+      serial: 'NO. HIS—005'
+    },
+    {
+      key: 'his-009',
+      item: compass,
+      owned: isOwned('his-009'),
+      fragments: compass ? exclusiveCount(compass) : 0,
+      cost: compass ? exchangeCostOf(compass.rarity) : 0,
+      subtitle: '磁石指方 · 舟行辨向',
+      serial: 'NO. HIS—009'
+    },
+    {
+      key: 'challenge_star_300',
+      item: star,
+      owned: achievementOwned.value,
+      fragments: 0,
+      cost: 0,
+      subtitle: '挑战关累计获得 300 星',
+      serial: 'ACH / 300★'
+    },
+    {
+      key: 'locked',
+      item: lockedItem,
+      owned: false,
+      fragments: lockedPool ? exclusiveCount(lockedPool) : 0,
+      cost: exchangeCostOf(lockedPool ? lockedPool.rarity : 'mythic'),
+      subtitle: '',
+      serial: 'NO. ???'
+    }
+  ].filter((row) => !!row.item)
+})
+
+const onShowcaseOpen = (item) => {
+  if (!item) return
+  if (item.id === 'his-005' || item.id === 'his-009') {
+    const real = COLLECTIBLES.find((entry) => entry.id === item.id)
+    if (real) tapItem(real)
+  }
+}
+
+const closeLiveViewer = () => {
+  liveReady.value = false
+  if (liveViewer) {
+    try { liveViewer.close() } catch (error) { /* 已释放 */ }
+  }
+}
+
+const closeDetail = () => {
+  closeLiveViewer()
+  live3d.value = false
+  detail.value = null
+}
+
+const toggleLive3d = async () => {
+  if (!detailLiveEligible.value) {
+    live3d.value = false
+    return
+  }
+  if (live3d.value) {
+    live3d.value = false
+    closeLiveViewer()
+    return
+  }
+  live3d.value = true
+  liveReady.value = false
+  await nextTick()
+  let mod = null
+  // #ifdef H5
+  try {
+    mod = await import('./collection-live-viewer.js')
+  } catch (error) {
+    console.info('[collection3d] viewer import failed', error)
+  }
+  // #endif
+  // uni-app H5 的 <view> 模板 ref 是组件实例，取 $el 交给 WebGL 容器
+  const liveRef = liveSlotRef.value
+  const slotEl = liveRef && (liveRef.$el || liveRef)
+  if (!mod || !detail.value || !slotEl) {
+    live3d.value = false
+    return
+  }
+  liveApi = mod
+  try {
+    if (!liveViewer) {
+      liveViewer = mod.getSharedCollectionViewer({
+        fetchTimeoutMs: 4000,
+        onFallback: (reason) => {
+          console.info('[collection3d] static fallback', reason)
+          liveReady.value = false
+          live3d.value = false
+        },
+        onContextLost: () => {
+          console.info('[collection3d] context lost, static fallback')
+          liveReady.value = false
+          live3d.value = false
+        }
+      })
+    }
+    const visual = detailVisual.value
+    if (!visual || !visual.glbUrl) {
+      live3d.value = false
+      return
+    }
+    const ok = await liveViewer.open({
+      url: visual.glbUrl,
+      container: slotEl,
+      model: visual.model,
+      timeoutMs: 4000
+    })
+    if (ok && live3d.value && detail.value) {
+      liveReady.value = true
+      await nextTick()
+      liveViewer.resize()
+      liveViewer.draw()
+    } else if (ok) closeLiveViewer()
+    else {
+      liveReady.value = false
+      live3d.value = false
+    }
+  } catch (error) {
+    console.info('[collection3d] live failed', error)
+    liveReady.value = false
+    live3d.value = false
+  }
+}
+
+watch(() => (detail.value ? detail.value.id : ''), () => {
+  closeLiveViewer()
+  live3d.value = false
+})
+
 const doExclusive = () => {
   const item = detail.value
   if (!item) return
@@ -219,7 +455,7 @@ const doExclusive = () => {
   const result = userStore.exchangeCollectibleWithExclusive(item.id)
   if (result && result.ok) {
     playCardReveal(item.rarity)
-    detail.value = null
+    closeDetail()
     uni.showToast({ title: `已兑换「${item.name}」`, icon: 'none' })
   } else if (result && result.reason === 'poor') {
     uni.showToast({ title: `专属残片不足 · 还差 ${(result.cost || 0) - (result.fragments || 0)}`, icon: 'none' })
@@ -241,7 +477,7 @@ const doGeneric = () => {
   const result = userStore.exchangeCollectibleWithGeneric(item.id)
   if (result && result.ok) {
     playCardReveal(item.rarity)
-    detail.value = null
+    closeDetail()
     uni.showToast({ title: `已兑换「${item.name}」`, icon: 'none' })
   } else if (result && result.reason === 'poor') {
     uni.showToast({ title: `通用残片不足 · 还差 ${(result.cost || cost) - (result.fragments || 0)}`, icon: 'none' })
@@ -351,6 +587,49 @@ const doConvert = () => {
   margin-top: 4rpx;
   font-size: $fsr-24;
   color: $c-gray-500;
+}
+/* 3D 藏品陈列：四张厚纸卡并列；卡壳（角度/纸层/厚度）在 CollectibleCard 内保持不变 */
+.collection-showcase {
+  background: $c-surface;
+  border-radius: $rr-32;
+  padding: $spr-24 $spr-8 $spr-8;
+  margin-bottom: $spr-24;
+  box-shadow: $shadow-1;
+  overflow: hidden;
+}
+.showcase-head {
+  padding: 0 $spr-16 $spr-8;
+}
+.showcase-title {
+  display: block;
+  font-size: $fsr-32;
+  font-weight: bold;
+  color: $c-gray-900;
+}
+.showcase-sub {
+  display: block;
+  margin-top: 4rpx;
+  font-size: $fsr-24;
+  color: $c-gray-500;
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  align-items: start;
+  justify-items: center;
+}
+.showcase-cell {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+@media (max-width: 640px) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 4px;
+  }
 }
 .collection-section {
   background: $c-surface;
@@ -548,6 +827,44 @@ const doConvert = () => {
 .collection-detail-img {
   width: 192rpx;
   height: 192rpx;
+}
+.collection-detail-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.collection-detail-stage > .collection-object-image {
+  width: 100%;
+  height: 100%;
+}
+.collection-live-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+}
+.collection-live-slot.is-ready {
+  display: block;
+}
+.collection-live-slot :deep(canvas) {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+.collection-live-toggle {
+  margin-top: $spr-8;
+  padding: 6rpx 20rpx;
+  border-radius: $rr-pill;
+  background: $c-gray-50;
+  color: $c-gray-600;
+  font-size: 22rpx;
+  border: 1rpx solid $c-gray-100;
 }
 .collection-detail-name {
   margin-top: $spr-16;

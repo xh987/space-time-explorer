@@ -1,0 +1,278 @@
+/* Extracted unchanged from approved v1.1 styles.css. H5 card shell; compile
+   color-mix()/mask-image for targets that lack support. */
+
+.card-object {
+  --card-w: 220px;
+  --card-h: 320px;
+  --paper-front: #fffdf7;
+  --paper-back: #d9cfbc;
+  --rarity: #858578;
+  --rarity-soft: #eeece5;
+  --rarity-ink: #626458;
+  --foil-hi: #ffffff;
+  --foil-lo: #c9c4b8;
+  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  box-sizing: border-box;
+  position: relative;
+  width: calc(var(--card-w) + 6em);
+  height: calc(var(--card-h) + 8.5em);
+  font-size: calc(var(--card-w) / 20);
+  cursor: pointer;
+  outline: none;
+  -webkit-user-select: none; user-select: none;
+}
+.card-grid .card-object { --card-w: 216px; --card-h: 314px; }
+.card-scene { position: absolute; inset: 0; perspective: 1250px; perspective-origin: 50% 42%; }
+.card-ground-shadow {
+  position: absolute; z-index: 0; left: 17%; right: 3%; bottom: 3.4em; height: 4.5em;
+  border-radius: 50%; background: rgba(40, 33, 23, .26); filter: blur(1.5em);
+  transform: rotate(-7deg); pointer-events: none;
+}
+.card-rotor {
+  position: absolute; z-index: 1; left: 50%; top: 2.1em;
+  width: var(--card-w); height: var(--card-h); margin-left: calc(var(--card-w) / -2);
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-22deg);
+  transform-origin: 50% 50%;
+  will-change: auto;
+}
+.card-face, .paper-sheet {
+  position: absolute; inset: 0; border-radius: 1.7em;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.paper-sheet {
+  z-index: 0;
+  border: 1px solid rgba(86, 67, 40, .18);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.32), transparent 30%),
+    repeating-linear-gradient(0deg, rgba(83, 62, 34, .035) 0 1px, transparent 1px 3px),
+    var(--sheet-color, #e4dac8);
+  transform: translate3d(calc(var(--i) * .052em), calc(var(--i) * .072em), calc(var(--i) * -.094em));
+  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3);
+}
+.paper-sheet:nth-child(2n) { --sheet-color: #d6cbb7; }
+.paper-sheet:nth-child(3n) { --sheet-color: #e8dfcf; }
+.card-face {
+  z-index: 2; overflow: hidden; transform: translateZ(.08em);
+  color: #2d3029;
+  border: 1px solid rgba(91, 72, 45, .25);
+  background:
+    radial-gradient(120% 75% at 12% 0%, rgba(255,255,255,.9), transparent 55%),
+    linear-gradient(145deg, #fffdf8 0%, #f8f1e5 68%, #f1e7d6 100%);
+  box-shadow:
+    inset 0 0 0 .32em rgba(255, 253, 247, .5),
+    inset 0 0 0 .38em color-mix(in srgb, var(--rarity) 25%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 1.1em 1.8em -1em rgba(50, 39, 23, .42),
+    0 .18em .35em rgba(50, 39, 23, .12);
+}
+.card-face::before {
+  content: ""; position: absolute; inset: .62em; z-index: 4; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--rarity) 28%, transparent);
+  border-radius: 1.2em;
+}
+.card-face::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, transparent 20%, transparent 76%, rgba(74,54,27,.035) 100%);
+}
+.face-grain {
+  position: absolute; inset: 0; z-index: 0; opacity: .4; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.13'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+.face-foil {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background:
+    linear-gradient(118deg, transparent 20%, rgba(255,255,255,.12) 35%, rgba(255,244,202,.5) 43%, rgba(183,137,55,.14) 49%, transparent 62%),
+    radial-gradient(80% 36% at 85% 0%, color-mix(in srgb, var(--foil-lo) 24%, transparent), transparent 70%);
+}
+.rarity-rare .face-foil { opacity: .5; }
+.rarity-epic .face-foil, .rarity-legendary .face-foil, .rarity-mythic .face-foil,
+.kind-achievement .face-foil { opacity: 1; }
+.face-corner { position: absolute; z-index: 3; width: 2.1em; height: 2.1em; pointer-events: none; opacity: .7; }
+.face-corner::before, .face-corner::after { content: ""; position: absolute; background: var(--rarity); }
+.face-corner::before { width: 100%; height: 1px; }
+.face-corner::after { width: 1px; height: 100%; }
+.face-corner.tl { left: 1.05em; top: 1.05em; }
+.face-corner.br { right: 1.05em; bottom: 1.05em; transform: rotate(180deg); }
+.rarity-common .face-corner { opacity: .25; }
+
+.card-top {
+  position: relative; z-index: 6; display: flex; align-items: center; justify-content: space-between;
+  padding: 1.45em 1.45em .85em;
+}
+.subject-name {
+  display: inline-flex; align-items: center; gap: .5em;
+  color: var(--subject-ink); font-size: .73em; font-weight: 700; letter-spacing: .12em;
+}
+.subject-name::before { content: ""; width: .52em; height: .52em; border-radius: 50%; background: var(--subject); box-shadow: 0 0 0 .22em color-mix(in srgb, var(--subject) 13%, transparent); }
+.card-index { color: #8c8476; font: .58em var(--mono); letter-spacing: .1em; }
+.card-window {
+  position: relative; z-index: 2; height: 16.2em; margin: 0 1.35em; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--subject) 30%, transparent);
+  border-radius: 1.05em;
+  background:
+    radial-gradient(82% 76% at 48% 38%, #fffaf0 0%, color-mix(in srgb, var(--subject-soft) 80%, #f6e9d4) 61%, color-mix(in srgb, var(--subject-soft) 82%, #d9bd93) 100%);
+  box-shadow:
+    inset 0 .24em .48em rgba(60, 42, 20, .18),
+    inset 0 0 0 .18em rgba(255,253,247,.46),
+    0 1px 0 rgba(255,255,255,.86);
+}
+.card-window::before {
+  content: ""; position: absolute; inset: .48em; z-index: 1; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--subject) 20%, transparent); border-radius: .76em;
+}
+.window-grid {
+  position: absolute; inset: 0; opacity: .10;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--subject) 20%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--subject) 20%, transparent) 1px, transparent 1px);
+  background-size: 2.6em 2.6em;
+  mask-image: radial-gradient(circle at 50% 48%, #000, transparent 74%);
+}
+.window-sun {
+  position: absolute; left: 50%; top: 47%; width: 10.4em; height: 10.4em;
+  transform: translate(-50%, -50%); border-radius: 50%; opacity: .45;
+  border: 1px solid color-mix(in srgb, var(--subject) 22%, transparent);
+  box-shadow: 0 0 0 .8em color-mix(in srgb, var(--subject) 3%, transparent);
+}
+.window-emboss {
+  position: absolute; right: -.05em; bottom: -.28em;
+  color: var(--subject); opacity: .025; font-family: var(--serif); font-size: 10.5em; line-height: 1; font-weight: 700;
+  text-shadow: none;
+}
+.artifact {
+  position: absolute; z-index: 2; left: 50%; top: 48%; width: 11.8em; height: 11.8em;
+  object-fit: contain; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 .55em .35em rgba(55, 43, 26, .13));
+}
+.artifact-caption {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: .85em; text-align: center;
+  color: color-mix(in srgb, var(--subject-ink) 65%, transparent); font: .52em var(--mono); letter-spacing: .16em;
+}
+.rarity-tab {
+  position: absolute; z-index: 7; right: 1.8em; top: 1.1em;
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .34em .65em; border-radius: .35em;
+  background: color-mix(in srgb, var(--rarity) 11%, #fffaf0);
+  border: 1px solid color-mix(in srgb, var(--rarity) 30%, transparent);
+  color: var(--rarity-ink); font-size: .62em; font-weight: 700; letter-spacing: .08em;
+}
+.rarity-tab .diamond { font-size: .85em; line-height: 1; }
+.card-copy { position: relative; z-index: 6; padding: 1.05em 1.55em 0; }
+.card-title-row { display: flex; align-items: center; justify-content: space-between; gap: .6em; }
+.card-title {
+  min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--serif); font-size: 1.36em; line-height: 1.35; font-weight: 700; letter-spacing: .025em;
+  color: #292c25; text-shadow: 0 1px 0 #fff;
+}
+.title-mark { flex: none; color: var(--rarity); font-size: .8em; }
+.card-subtitle {
+  display: block; margin-top: .35em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: #7d796e; font-size: .66em; line-height: 1.5;
+}
+.card-bottom {
+  position: absolute; z-index: 6; left: 1.55em; right: 1.55em; bottom: 1.35em;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: .75em; border-top: 1px solid rgba(112, 96, 68, .17);
+}
+.rarity-name { display: flex; align-items: center; gap: .5em; color: var(--rarity-ink); font-size: .68em; font-weight: 700; letter-spacing: .12em; }
+.rarity-name::before { content: ""; width: 1.25em; height: 1px; background: var(--rarity); }
+.card-serial { color: #999080; font: .55em var(--mono); letter-spacing: .08em; }
+.foil-stamp {
+  position: absolute; z-index: 3; left: 50%; bottom: 4.55em; width: 62%; height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--foil-lo) 75%, #fff), transparent);
+  opacity: 0;
+}
+.rarity-epic .foil-stamp, .rarity-legendary .foil-stamp, .rarity-mythic .foil-stamp, .kind-achievement .foil-stamp { opacity: .85; }
+
+/* 稀有度：沿用现有收藏的蓝 / 金 / 紫 / 粉，降低饱和度以融入纸感。 */
+.rarity-common { --rarity: #9b998d; --rarity-soft: #eeece5; --rarity-ink: #6e6e63; --foil-lo: #c9c4b8; }
+.rarity-rare { --rarity: #4c6fa8; --rarity-soft: #e7edf6; --rarity-ink: #344f7d; --foil-lo: #a9bdd6; }
+.rarity-epic { --rarity: #c18a32; --rarity-soft: #f7edd9; --rarity-ink: #8a5c18; --foil-lo: #d8ad58; }
+.rarity-legendary { --rarity: #9870c4; --rarity-soft: #f0eaf7; --rarity-ink: #68468e; --foil-lo: #c7a2e4; }
+.rarity-mythic { --rarity: #c4779d; --rarity-soft: #f8eaf0; --rarity-ink: #914d70; --foil-lo: #e4a8c5; }
+.kind-achievement { --rarity: #b48635; --rarity-soft: #f7edd7; --rarity-ink: #79551c; --foil-lo: #e2bd6d; }
+.subject-his { --subject: #b4762a; --subject-soft: #f4e8d4; --subject-ink: #6b4a1e; }
+.subject-geo { --subject: #0e8f9e; --subject-soft: #e1f1f2; --subject-ink: #255e66; }
+.subject-mor { --subject: #c2413f; --subject-soft: #f7e7e4; --subject-ink: #77302f; }
+.subject-bio { --subject: #2e9e6b; --subject-soft: #e5f2e9; --subject-ink: #2b5c46; }
+.subject-che { --subject: #7a5af8; --subject-soft: #eee9fa; --subject-ink: #413579; }
+.kind-achievement .subject-name { color: #79551c; }
+.kind-achievement .subject-name::before { background: #c99b45; }
+/* 3D 奖章已含月桂与绶带，隐藏上一版的平面装饰，避免重复。 */
+.kind-achievement .achievement-laurel { display: none; }
+.achievement-ribbon {
+  position: absolute; z-index: 4; left: -2.7em; top: 2.1em; width: 10.5em;
+  padding: .35em 0; transform: rotate(-45deg); text-align: center;
+  background: linear-gradient(90deg, #9c6d25, #d7b365 50%, #9c6d25);
+  color: #fff9e9; font-size: .55em; font-weight: 700; letter-spacing: .18em;
+  box-shadow: 0 .2em .35em rgba(72,48,14,.18);
+}
+.achievement-art { width: 10.6em; height: 10.6em; }
+.achievement-laurel {
+  position: absolute; z-index: 1; left: 50%; top: 48%; width: 13.8em; height: 10.8em;
+  transform: translate(-50%, -50%); pointer-events: none; opacity: .55;
+  border: 1px solid transparent;
+}
+.achievement-laurel::before, .achievement-laurel::after {
+  content: "❧"; position: absolute; top: 2.1em; color: #b88a38; font-size: 3.4em; line-height: 1;
+}
+.achievement-laurel::before { left: -.1em; transform: rotate(28deg); }
+.achievement-laurel::after { right: -.1em; transform: scaleX(-1) rotate(28deg); }
+
+/* 未获得：保留稀有度色，但降低整卡对比度；不显示原物与真名。 */
+.is-locked .card-face {
+  background: linear-gradient(145deg, #efebe3, #e4dfd5 70%, #d8d2c6);
+}
+.is-locked .card-window {
+  background: radial-gradient(circle at 50% 42%, #e7e3db, #d5d0c6);
+  border-color: rgba(112,112,101,.20);
+  box-shadow: inset 0 .18em .32em rgba(68,52,29,.10), inset 0 0 0 .34em rgba(255,255,255,.30), 0 1px 0 rgba(255,255,255,.65);
+}
+.is-locked .card-window::before { inset: .58em; border-color: rgba(112,112,101,.14); }
+.is-locked .window-grid { opacity: .20; }
+.is-locked .window-sun { opacity: .55; }
+.is-locked .artifact { opacity: .5; filter: grayscale(1); }
+.is-locked .window-emboss { opacity: .12; color: #7f7d73; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+.is-locked .card-title, .is-locked .card-subtitle { color: #77766d; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+.is-locked .card-title { letter-spacing: .12em; }
+.lock-badge {
+  position: absolute; z-index: 4; right: 1.15em; bottom: 1.05em;
+  display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%;
+  background: #77766d; color: #fff; border: 2px solid #f2eee5; box-shadow: 0 .2em .4em rgba(40,35,25,.18);
+  font-size: .65em; font-weight: 700;
+}
+.fragment-progress { display: block; color: var(--rarity-ink); font-size: .6em; }
+
+/* —— 第二阶段：仅替换开窗藏品层；以下不改卡壳参数 —— */
+.object-render {
+  position: absolute; left: 50%; top: 48%; width: 12.8em; height: 12.8em;
+  object-fit: contain; transform: translate(-50%, -50%);
+}
+.object-render {
+  z-index: 3; pointer-events: none;
+  filter: drop-shadow(0 .7em .38em rgba(55,43,26,.18));
+}
+.object-canvas {
+  display: block; width: 100% !important; height: 100% !important;
+  outline: none; pointer-events: none;
+}
+.live-object-slot {
+  position: absolute; z-index: 3; left: 50%; top: 47%; width: 13.4em; height: 13.4em;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 .7em .38em rgba(55,43,26,.16));
+}
+.live-object-slot .object-canvas { width: 100% !important; height: 100% !important; }
+
+.is-locked .object-render, .is-locked .live-object-slot { opacity: .52; filter: grayscale(.85) drop-shadow(0 .6em .35em rgba(55,43,26,.10)); }
+.image-load-error { position: absolute; z-index: 6; left: 0; right: 0; top: 48%; text-align: center; color: #77766d; font-size: .7em; }
+
+.card-object:hover .card-face { box-shadow: inset 0 0 0 .32em rgba(255,253,247,.5), inset 0 0 0 .38em color-mix(in srgb, var(--rarity) 38%, transparent), inset 0 1px 0 #fff, 0 1.3em 2em -1em rgba(50,39,23,.48), 0 .2em .4em rgba(50,39,23,.14); }
+.card-object:active { transform: translateY(1px); }
+.card-object:active .card-rotor { filter: brightness(.985); }
+
+.card-object *,
+.card-object *::before,
+.card-object *::after { box-sizing: border-box; }
