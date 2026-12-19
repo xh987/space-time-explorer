@@ -1,0 +1,50 @@
+{
+  "batch": "B05",
+  "date": "2026-12-19",
+  "subject": "mor / 道德与法治",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "assetCommit": "2aa405f043bf4485ff8834181ecbeda090e6111c",
+  "zipCommit": null,
+  "finalHead": null,
+  "push": false,
+  "businessCodeChanged": false,
+  "zip": {
+    "name": "ste-collectibles-B05-morality-10-v1.zip",
+    "bytes": 1641097,
+    "sha256": "77b71006258f68ae1b057ebc24b991344f576b80d941dd8c32a36b70f619bff7",
+    "entries": 57,
+    "integrityTest": "passed; 10 GLB entries"
+  },
+  "contents": {
+    "glb": 10,
+    "list256Webp": 10,
+    "detail768Webp": 10,
+    "phoneMockups": 4,
+    "triangles": 23378,
+    "glbBytes": 2364888,
+    "glbMiB": 2.255
+  },
+  "progress": {
+    "history": "20/20",
+    "geography": "20/20",
+    "morality": "10/20",
+    "allCollectibles": "50/100",
+    "remaining": 50
+  },
+  "transformValidation": {
+    "allGlbs": 10,
+    "nodesChecked": 71,
+    "verticesChecked": 66144,
+    "allFinite": true,
+    "report": "batch-05/transform-check.json"
+  },
+  "validation": {
+    "glbReimportedAndRendered": 10,
+    "embeddedTexturesMax": 512,
+    "mappingHashesChecked": true,
+    "webpDimensionsChecked": true,
+    "realDeviceTested": false,
+    "appIntegrated": false
+  },
+  "next": "STOP after B05. Wait for explicit confirmation before B06 mor-011..020."
+}
