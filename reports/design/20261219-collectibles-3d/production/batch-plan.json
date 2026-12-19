@@ -3,7 +3,7 @@
   "total": 100,
   "batchCount": 10,
   "perBatch": 10,
-  "note": "B01-B05 are produced: history 20/20, geography 20/20 and morality 001-010. B06-B10 are planned only and must wait for explicit approval after each batch.",
+  "note": "B01-B06 are produced: history 20/20, geography 20/20 and morality 20/20. B07-B10 are planned only and must wait for explicit approval after each batch.",
   "batches": [
     {
       "batch": "B01",
@@ -111,7 +111,9 @@
         "mor-018",
         "mor-019",
         "mor-020"
-      ]
+      ],
+      "status": "produced",
+      "selection": "morality final ten: time capsule, class/civil-code scrolls, unity/dove/republic medals, protection handbook, network bookmark, labor tools and comic"
     },
     {
       "batch": "B07",
@@ -187,8 +189,9 @@
     "B02",
     "B03",
     "B04",
-    "B05"
+    "B05",
+    "B06"
   ],
-  "completedCollectibleIds": 50,
-  "remainingCollectibleIds": 50
+  "completedCollectibleIds": 60,
+  "remainingCollectibleIds": 40
 }

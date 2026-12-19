@@ -1,0 +1,1690 @@
+{
+  "schema": "space-time-explorer.transform-check/v1",
+  "batch": "B06",
+  "result": "PASS",
+  "allFinite": true,
+  "totalNodes": 100,
+  "totalVertices": 124116,
+  "models": {
+    "mor-011": {
+      "allFinite": true,
+      "nodeCount": 11,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-011",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_8",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 16932,
+      "meshes": 9,
+      "boundsMin": [
+        -0.6027907133102417,
+        -1.2000000476837158,
+        -0.6488372087478638
+      ],
+      "boundsMax": [
+        0.6027907133102417,
+        1.2000000476837158,
+        0.6488372087478638
+      ]
+    },
+    "mor-012": {
+      "allFinite": true,
+      "nodeCount": 10,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-012",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 10266,
+      "meshes": 8,
+      "boundsMin": [
+        -1.2000000476837158,
+        -1.1538461446762085,
+        -0.3384615480899811
+      ],
+      "boundsMax": [
+        1.2000000476837158,
+        1.1538461446762085,
+        0.3384615480899811
+      ]
+    },
+    "mor-013": {
+      "allFinite": true,
+      "nodeCount": 12,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-013",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_8",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_9",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 16368,
+      "meshes": 10,
+      "boundsMin": [
+        -0.7857933640480042,
+        -1.2000000476837158,
+        -0.22833561897277832
+      ],
+      "boundsMax": [
+        0.7857933640480042,
+        1.2000000476837158,
+        0.22833561897277832
+      ]
+    },
+    "mor-014": {
+      "allFinite": true,
+      "nodeCount": 11,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-014",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_8",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 7542,
+      "meshes": 9,
+      "boundsMin": [
+        -0.9325301051139832,
+        -1.2000000476837158,
+        -0.332891583442688
+      ],
+      "boundsMax": [
+        0.9325301051139832,
+        1.2000000476837158,
+        0.332891583442688
+      ]
+    },
+    "mor-015": {
+      "allFinite": true,
+      "nodeCount": 8,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-015",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 5868,
+      "meshes": 6,
+      "boundsMin": [
+        -0.4440341889858246,
+        -1.2000000476837158,
+        -0.13978855311870575
+      ],
+      "boundsMax": [
+        0.4440341889858246,
+        1.2000000476837158,
+        0.13978855311870575
+      ]
+    },
+    "mor-016": {
+      "allFinite": true,
+      "nodeCount": 8,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-016",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 8184,
+      "meshes": 6,
+      "boundsMin": [
+        -0.8283282518386841,
+        -1.2000000476837158,
+        -0.3441493809223175
+      ],
+      "boundsMax": [
+        0.823958694934845,
+        1.1930022239685059,
+        0.3441493809223175
+      ]
+    },
+    "mor-017": {
+      "allFinite": true,
+      "nodeCount": 10,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-017",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 5586,
+      "meshes": 8,
+      "boundsMin": [
+        -1.0370370149612427,
+        -1.2000000476837158,
+        -0.2818518579006195
+      ],
+      "boundsMax": [
+        1.0370370149612427,
+        1.2000000476837158,
+        0.2818518579006195
+      ]
+    },
+    "mor-018": {
+      "allFinite": true,
+      "nodeCount": 11,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-018",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_8",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 13806,
+      "meshes": 9,
+      "boundsMin": [
+        -1.1078838109970093,
+        -1.2000000476837158,
+        -0.19014522433280945
+      ],
+      "boundsMax": [
+        1.1078838109970093,
+        1.2000000476837158,
+        0.19014522433280945
+      ]
+    },
+    "mor-019": {
+      "allFinite": true,
+      "nodeCount": 12,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-019",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_8",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_9",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 20040,
+      "meshes": 10,
+      "boundsMin": [
+        -0.7971816658973694,
+        -1.2000000476837158,
+        -0.27104178071022034
+      ],
+      "boundsMax": [
+        0.7971816658973694,
+        1.2000000476837158,
+        0.27104178071022034
+      ]
+    },
+    "mor-020": {
+      "allFinite": true,
+      "nodeCount": 7,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mor-020",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 19524,
+      "meshes": 5,
+      "boundsMin": [
+        -0.8610404133796692,
+        -1.2000000476837158,
+        -0.24270038306713104
+      ],
+      "boundsMax": [
+        0.8610404133796692,
+        1.2000000476837158,
+        0.24270038306713104
+      ]
+    }
+  }
+}

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "mor-011",
+    "name": "时间胶囊",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.97264,
+      "position": [
+        1.81174,
+        1.13963,
+        5.57595
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5644,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.60279,
+        -1.2,
+        -0.64884
+      ],
+      "boundsMax": [
+        0.60279,
+        1.2,
+        0.64884
+      ],
+      "size": [
+        1.20558,
+        2.4,
+        1.29767
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-012",
+    "name": "班级公约卷轴",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.60278,
+      "position": [
+        1.69955,
+        1.06906,
+        5.23066
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3422,
+      "meshes": 8,
+      "materials": 8,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.2,
+        -1.15385,
+        -0.33846
+      ],
+      "boundsMax": [
+        1.2,
+        1.15385,
+        0.33846
+      ],
+      "size": [
+        2.4,
+        2.30769,
+        0.67692
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-013",
+    "name": "民族团结徽章",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.36917,
+      "position": [
+        1.62868,
+        1.02449,
+        5.01257
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5456,
+      "meshes": 10,
+      "materials": 10,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.78579,
+        -1.2,
+        -0.22834
+      ],
+      "boundsMax": [
+        0.78579,
+        1.2,
+        0.22834
+      ],
+      "size": [
+        1.57159,
+        2.4,
+        0.45667
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-014",
+    "name": "未成年人保护手册",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.62363,
+      "position": [
+        1.70587,
+        1.07304,
+        5.25012
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2514,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.93253,
+        -1.2,
+        -0.33289
+      ],
+      "boundsMax": [
+        0.93253,
+        1.2,
+        0.33289
+      ],
+      "size": [
+        1.86506,
+        2.4,
+        0.66578
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-015",
+    "name": "网络文明书签",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.07429,
+      "position": [
+        1.53923,
+        0.96822,
+        4.73727
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1956,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.44403,
+        -1.2,
+        -0.13979
+      ],
+      "boundsMax": [
+        0.44403,
+        1.2,
+        0.13979
+      ],
+      "size": [
+        0.88807,
+        2.4,
+        0.27958
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-016",
+    "name": "劳动工具模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        -0.00218,
+        -0.0035,
+        0
+      ],
+      "distance": 5.57137,
+      "position": [
+        1.68783,
+        1.05957,
+        5.20133
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2728,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.82833,
+        -1.2,
+        -0.34415
+      ],
+      "boundsMax": [
+        0.82396,
+        1.193,
+        0.34415
+      ],
+      "size": [
+        1.65229,
+        2.393,
+        0.6883
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-017",
+    "name": "红色故事连环画",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.59507,
+      "position": [
+        1.69721,
+        1.06759,
+        5.22346
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1862,
+      "meshes": 8,
+      "materials": 8,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.03704,
+        -1.2,
+        -0.28185
+      ],
+      "boundsMax": [
+        1.03704,
+        1.2,
+        0.28185
+      ],
+      "size": [
+        2.07407,
+        2.4,
+        0.5637
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-018",
+    "name": "民法典卷轴",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.48026,
+      "position": [
+        1.66238,
+        1.04568,
+        5.11628
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4602,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.10788,
+        -1.2,
+        -0.19015
+      ],
+      "boundsMax": [
+        1.10788,
+        1.2,
+        0.19015
+      ],
+      "size": [
+        2.21577,
+        2.4,
+        0.38029
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-019",
+    "name": "和平鸽徽章",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.44674,
+      "position": [
+        1.65221,
+        1.03929,
+        5.08498
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6680,
+      "meshes": 10,
+      "materials": 10,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.79718,
+        -1.2,
+        -0.27104
+      ],
+      "boundsMax": [
+        0.79718,
+        1.2,
+        0.27104
+      ],
+      "size": [
+        1.59436,
+        2.4,
+        0.54208
+      ],
+      "source": "procedural-b06"
+    }
+  },
+  {
+    "id": "mor-020",
+    "name": "共和国勋章模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.43405,
+      "position": [
+        1.64836,
+        1.03687,
+        5.07313
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6508,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.86104,
+        -1.2,
+        -0.2427
+      ],
+      "boundsMax": [
+        0.86104,
+        1.2,
+        0.2427
+      ],
+      "size": [
+        1.72208,
+        2.4,
+        0.4854
+      ],
+      "source": "procedural-b06"
+    }
+  }
+]
