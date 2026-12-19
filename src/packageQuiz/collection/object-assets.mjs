@@ -430,6 +430,76 @@ export const OBJECT_3D_MAP = Object.freeze({
     source: { batch: 'B05', triangles: 3240, glbBytes: 315212, sha256: { glb: 'b746179ba16a7c205d5e38b2113562161729854b40bcb0204be23591edecae7e', list: '99f2062f71bb07d2921750cdff7c22655a56dbac6fba6497863b01279895aad5', detail: 'cf7c5c952601fa94c1d4960281293133a3189fc89cd3d4d8ea8a33ba27609b92' } },
     legacyAsset: '/static/collect/mor-010.webp'
   }),
+  'mor-011': mappedEntry('mor-011', {
+    name: "时间胶囊",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.97264,"position":[1.81174,1.13963,5.57595],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 5644, glbBytes: 550468, sha256: { glb: '118a9a7bff641e96bb16ec661ab3086baa12276de7ddd0dd1f96c13d179dd05c', list: 'e2307d172e7c307636ee97983b1c696d18e99ae31ab06c3d6d5df41668994ddb', detail: '54d0e38ca218faa3802a45cc178b4d45cdc1f6577e25098aceeee441e71db96a' } },
+    legacyAsset: '/static/collect/mor-011.webp'
+  }),
+  'mor-012': mappedEntry('mor-012', {
+    name: "班级公约卷轴",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.60278,"position":[1.69955,1.06906,5.23066],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 3422, glbBytes: 354468, sha256: { glb: 'fb988ee7d62e9b10361655a406d8bc1df5fdb40422d6291f4bc390588818774f', list: '7fe5260ad3b1c10f5a98cf2d08ea256e1b1ad21a4f1ddcdfe65843635ca7cd62', detail: '7cd8e9abf099a2b686860c97fdd15a744f3d176f0ca577d6738514687b17d818' } },
+    legacyAsset: '/static/collect/mor-012.webp'
+  }),
+  'mor-013': mappedEntry('mor-013', {
+    name: "民族团结徽章",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.36917,"position":[1.62868,1.02449,5.01257],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 5456, glbBytes: 533552, sha256: { glb: '950fa445be20513c8cbafb523ae87827bc149bd880454de9e6222707f237d6fd', list: '1ef947d04060ab9ebced89806a4613ce04fa25a0df0869cf5be3ac096045b555', detail: '4fe240c124645adeec31e768facf97dcb8d73c08722b6cd34cf0498c7389a06d' } },
+    legacyAsset: '/static/collect/mor-013.webp'
+  }),
+  'mor-014': mappedEntry('mor-014', {
+    name: "未成年人保护手册",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.62363,"position":[1.70587,1.07304,5.25012],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 2514, glbBytes: 272684, sha256: { glb: 'dfb1ef5c359ccd9f293d1282e9b760c448d56775dcecca931e587e0e65cd4bcf', list: '6d81ab51650904ecb36b6da0fa6d807158c82b14ab47d7033b70e3e53032d890', detail: 'cfdddb46d5db5d57a6061b9414f35ff44abcc050ffb00b84ca779852d50993d5' } },
+    legacyAsset: '/static/collect/mor-014.webp'
+  }),
+  'mor-015': mappedEntry('mor-015', {
+    name: "网络文明书签",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.07429,"position":[1.53923,0.96822,4.73727],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 1956, glbBytes: 193816, sha256: { glb: 'fa7fa5e252ad4f5fcd7b86e515e688e354de451a5139cf1b7d29b30c7fb28871', list: '281a0005a50230bca66fd5c24eeccd15f9cbb22b3306a6ab9a1200bc8efbdaa3', detail: '50c7dd21b0d0e6215041e5279a70dd63640723811cc3f8a9639b417b2df1af48' } },
+    legacyAsset: '/static/collect/mor-015.webp'
+  }),
+  'mor-016': mappedEntry('mor-016', {
+    name: "劳动工具模型",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[-0.00218,-0.0035,0],"distance":5.57137,"position":[1.68783,1.05957,5.20133],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[-0.00218,-0.0035,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 2728, glbBytes: 267768, sha256: { glb: '5b5bf7c4e7d2f21140d673eba94a222c5cb4c8b82a179c8b06550053e5a27500', list: 'd3fefec9942813ecedf128812d6c4043e40705ad8cb93629a8852f685af14a91', detail: '5912fb8e4ec29f2e00ab9a3f6c1682bdf9791bcbc8232eaa09856a0506b49ce6' } },
+    legacyAsset: '/static/collect/mor-016.webp'
+  }),
+  'mor-017': mappedEntry('mor-017', {
+    name: "红色故事连环画",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.59507,"position":[1.69721,1.06759,5.22346],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 1862, glbBytes: 197088, sha256: { glb: 'f9ed3cf040f41a9a56f2ba80567bd77beb2c3204a0160cf2ebe86a9fa6906ba6', list: 'cbfb506a70321fe50d1aafc1d13d5b717b48f9faea7811030e4acd222e63257c', detail: 'c59ca92b1ddf596e94e14a2f78849dcfe1f429e3167c75e8e8d6a13ae1a6dcfe' } },
+    legacyAsset: '/static/collect/mor-017.webp'
+  }),
+  'mor-018': mappedEntry('mor-018', {
+    name: "民法典卷轴",
+    rarity: 'epic',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.48026,"position":[1.66238,1.04568,5.11628],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 4602, glbBytes: 463136, sha256: { glb: '184b7de02990bb0d4bf37f372f59694fa31fd4d3c5de9b686deee88e53d38553', list: 'd6b188aae8bc835f5c6be3c73d4e550ed8d71eb539553f3f81b1931965b795e6', detail: '74f1c7c6e6de65b22f1ddbbe7ca2dd35350e9a5bab620fc5d2a1428d78f6e966' } },
+    legacyAsset: '/static/collect/mor-018.webp'
+  }),
+  'mor-019': mappedEntry('mor-019', {
+    name: "和平鸽徽章",
+    rarity: 'legendary',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.44674,"position":[1.65221,1.03929,5.08498],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 6680, glbBytes: 651008, sha256: { glb: 'fbacd502d858f3baa39d830a8f585cc70792ce0b531ce57945dac4f082e7b461', list: '5d79525c75b003459e7d39683cc75c4490e1b1388fe150a494e5ef22e02a38b2', detail: '76cf0597889f026a0260e0814a419bfb910dfd8687bb860a4e41d92c5d8bac3d' } },
+    legacyAsset: '/static/collect/mor-019.webp'
+  }),
+  'mor-020': mappedEntry('mor-020', {
+    name: "共和国勋章模型",
+    rarity: 'mythic',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.43405,"position":[1.64836,1.03687,5.07313],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B06', triangles: 6508, glbBytes: 629984, sha256: { glb: '50f0841a97ae24277551c447b462950edf32fc3b27be97546084b1a6584982ba', list: '4232f866e565f849048acdb104691039b582d0abe12179e3a2ac7c1e358acb53', detail: '28d91542da54260c4a5de5abc7dc3f0f071351380e6daba07c4c39beef054455' } },
+    legacyAsset: '/static/collect/mor-020.webp'
+  }),
   challenge_star_300: Object.freeze({
     model: 'achievement',
     glb: 'models/achievement.glb',

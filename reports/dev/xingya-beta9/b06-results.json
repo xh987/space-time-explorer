@@ -1,0 +1,1198 @@
+{
+  "generatedAt": "2026-12-19T10:41:07.817Z",
+  "batch": "B06",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "宪法书签",
+            "天平模型",
+            "志愿徽章",
+            "家风木牌",
+            "诚信印章",
+            "法槌模型",
+            "国旗徽章",
+            "社区地图",
+            "环保徽章",
+            "感恩信",
+            "时间胶囊",
+            "班级公约卷轴",
+            "民族团结徽章",
+            "未成年人保护手册",
+            "网络文明书签",
+            "劳动工具模型",
+            "红色故事连环画",
+            "民法典卷轴",
+            "和平鸽徽章",
+            "共和国勋章模型"
+          ],
+          "ok256": 20,
+          "mappedCount": 20,
+          "tailLocked": 0,
+          "tailCount": 0
+        },
+        "firstRowX": [
+          29,
+          103,
+          178,
+          252,
+          327
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_mor-011": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-011.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "时间胶囊",
+          "newGlb": 0
+        },
+        "live_mor-011": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 506,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-011.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_mor-011": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_mor-012": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-012.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "班级公约卷轴",
+          "newGlb": 0
+        },
+        "live_mor-012": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 479,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-012.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_mor-012": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "detail_mor-013": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-013.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "民族团结徽章",
+          "newGlb": 0
+        },
+        "live_mor-013": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 452,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-013.glb"
+          ],
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxOpen": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "liveOff_mor-013": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "detail_mor-014": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-014.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "未成年人保护手册",
+          "newGlb": 0
+        },
+        "live_mor-014": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 482,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-014.glb"
+          ],
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxOpen": {
+            "created": 4,
+            "lost": 3
+          }
+        },
+        "liveOff_mor-014": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        "detail_mor-016": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-016.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "劳动工具模型",
+          "newGlb": 0
+        },
+        "live_mor-016": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 478,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-016.glb"
+          ],
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxOpen": {
+            "created": 5,
+            "lost": 4
+          }
+        },
+        "liveOff_mor-016": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 5,
+            "lost": 5
+          }
+        },
+        "detail_mor-017": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-017.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "红色故事连环画",
+          "newGlb": 0
+        },
+        "detail_mor-018": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-018.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "民法典卷轴",
+          "newGlb": 0
+        },
+        "live_mor-018": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 488,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-018.glb"
+          ],
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxOpen": {
+            "created": 6,
+            "lost": 5
+          }
+        },
+        "liveOff_mor-018": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 6,
+            "lost": 6
+          }
+        },
+        "detail_mor-020": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-020.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "共和国勋章模型",
+          "newGlb": 0
+        },
+        "live_mor-020": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 469,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-020.glb"
+          ],
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxOpen": {
+            "created": 7,
+            "lost": 6
+          }
+        },
+        "liveOff_mor-020": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 7,
+            "lost": 7
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 7,
+            "lost": 7
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-011.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-012.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-013.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-014.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-016.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-018.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-020.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020",
+            "mor-001",
+            "mor-002",
+            "mor-003",
+            "mor-004",
+            "mor-005",
+            "mor-006",
+            "mor-007",
+            "mor-008",
+            "mor-009",
+            "mor-010",
+            "mor-011",
+            "mor-012",
+            "mor-013",
+            "mor-014",
+            "mor-015",
+            "mor-016",
+            "mor-017",
+            "mor-018",
+            "mor-019",
+            "mor-020"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "宪法书签",
+            "天平模型",
+            "志愿徽章",
+            "家风木牌",
+            "诚信印章",
+            "法槌模型",
+            "国旗徽章",
+            "社区地图",
+            "环保徽章",
+            "感恩信",
+            "时间胶囊",
+            "班级公约卷轴",
+            "民族团结徽章",
+            "未成年人保护手册",
+            "网络文明书签",
+            "劳动工具模型",
+            "红色故事连环画",
+            "民法典卷轴",
+            "和平鸽徽章",
+            "共和国勋章模型"
+          ],
+          "ok256": 20,
+          "mappedCount": 20,
+          "tailLocked": 0,
+          "tailCount": 0
+        },
+        "firstRowX": [
+          25,
+          90,
+          155,
+          220,
+          285
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_mor-011": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-011.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "时间胶囊",
+          "newGlb": 0
+        },
+        "live_mor-011": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 465,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-011.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_mor-011": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_mor-012": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-012.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "班级公约卷轴",
+          "newGlb": 0
+        },
+        "live_mor-012": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 463,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-012.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_mor-012": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "detail_mor-013": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-013.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "民族团结徽章",
+          "newGlb": 0
+        },
+        "live_mor-013": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 478,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-013.glb"
+          ],
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxOpen": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "liveOff_mor-013": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "detail_mor-014": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-014.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "未成年人保护手册",
+          "newGlb": 0
+        },
+        "live_mor-014": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 456,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-014.glb"
+          ],
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxOpen": {
+            "created": 4,
+            "lost": 3
+          }
+        },
+        "liveOff_mor-014": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        "detail_mor-016": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-016.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "劳动工具模型",
+          "newGlb": 0
+        },
+        "live_mor-016": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 437,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-016.glb"
+          ],
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxOpen": {
+            "created": 5,
+            "lost": 4
+          }
+        },
+        "liveOff_mor-016": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 5,
+            "lost": 5
+          }
+        },
+        "detail_mor-017": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-017.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "红色故事连环画",
+          "newGlb": 0
+        },
+        "detail_mor-018": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-018.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "民法典卷轴",
+          "newGlb": 0
+        },
+        "live_mor-018": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 480,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-018.glb"
+          ],
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxOpen": {
+            "created": 6,
+            "lost": 5
+          }
+        },
+        "liveOff_mor-018": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 6,
+            "lost": 6
+          }
+        },
+        "detail_mor-020": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/mor-020.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "共和国勋章模型",
+          "newGlb": 0
+        },
+        "live_mor-020": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 453,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-020.glb"
+          ],
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxOpen": {
+            "created": 7,
+            "lost": 6
+          }
+        },
+        "liveOff_mor-020": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 7,
+            "lost": 7
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 7,
+            "lost": 7
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-011.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-012.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-013.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-014.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-016.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-018.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/mor-020.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020",
+            "mor-001",
+            "mor-002",
+            "mor-003",
+            "mor-004",
+            "mor-005",
+            "mor-006",
+            "mor-007",
+            "mor-008",
+            "mor-009",
+            "mor-010",
+            "mor-011",
+            "mor-012",
+            "mor-013",
+            "mor-014",
+            "mor-015",
+            "mor-016",
+            "mor-017",
+            "mor-018",
+            "mor-019",
+            "mor-020"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ],
+  "unowned": [
+    {
+      "viewport": "430x932",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8902/",
+        "http://127.0.0.1:8902/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8902/assets/index-DNxsOKfL.js",
+        "http://127.0.0.1:8902/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8902/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/config/companion-style.json",
+        "http://127.0.0.1:8902/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8902/static/images/home-active.png",
+        "http://127.0.0.1:8902/static/images/profile.png",
+        "http://127.0.0.1:8902/assets/collection.Z5gipa5G.js",
+        "http://127.0.0.1:8902/assets/uni-app.es.CSPOgcpL.js",
+        "http://127.0.0.1:8902/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8902/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8902/static/config/chapter-extra.json",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8902/assets/scene.6VuLViWW.js",
+        "http://127.0.0.1:8902/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8902/assets/look-adapter.Biufgnj3.js",
+        "http://127.0.0.1:8902/static/xingya-base.glb",
+        "http://127.0.0.1:8902/static/xingya-mask.png",
+        "blob:http://127.0.0.1:8902/794879c7-4d58-4689-b07f-d84a91cf9332",
+        "blob:http://127.0.0.1:8902/7cf68a60-7a8b-42f4-b52d-bff2893fad30",
+        "blob:http://127.0.0.1:8902/b557b5dd-e00d-468e-be1f-9206b11a3f3d",
+        "http://127.0.0.1:8902/version.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8902/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8902/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/images/list-256/mor-011.webp"
+      ],
+      "owned": [
+        {
+          "name": "时间胶囊",
+          "src": "./static/collection-3d/v1.1/images/list-256/mor-011.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现道德与法治 · 神话尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/270通用残片 10通用换专属 3:1专属兑换 270通用兑换 810",
+        "targetId": "mor-020",
+        "newReqs": []
+      },
+      "newGlb": 0
+    },
+    {
+      "viewport": "375x812",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8902/",
+        "http://127.0.0.1:8902/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8902/assets/index-DNxsOKfL.js",
+        "http://127.0.0.1:8902/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8902/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/config/companion-style.json",
+        "http://127.0.0.1:8902/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8902/static/images/home-active.png",
+        "http://127.0.0.1:8902/static/images/profile.png",
+        "http://127.0.0.1:8902/assets/collection.Z5gipa5G.js",
+        "http://127.0.0.1:8902/assets/uni-app.es.CSPOgcpL.js",
+        "http://127.0.0.1:8902/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8902/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8902/static/config/chapter-extra.json",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8902/assets/scene.6VuLViWW.js",
+        "http://127.0.0.1:8902/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8902/assets/look-adapter.Biufgnj3.js",
+        "http://127.0.0.1:8902/static/xingya-base.glb",
+        "http://127.0.0.1:8902/static/xingya-mask.png",
+        "blob:http://127.0.0.1:8902/f0d354ac-e6af-4396-a071-7fe445eb3c3b",
+        "blob:http://127.0.0.1:8902/b52bde66-e71f-417e-bd36-4cf0ba49be02",
+        "blob:http://127.0.0.1:8902/5b9288d0-131e-43ea-b781-4c33f7ef8fb6",
+        "http://127.0.0.1:8902/version.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8902/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8902/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/images/list-256/mor-011.webp"
+      ],
+      "owned": [
+        {
+          "name": "时间胶囊",
+          "src": "./static/collection-3d/v1.1/images/list-256/mor-011.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现道德与法治 · 神话尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/270通用残片 10通用换专属 3:1专属兑换 270通用兑换 810",
+        "targetId": "mor-020",
+        "newReqs": []
+      },
+      "newGlb": 0
+    }
+  ],
+  "fallbacks": [
+    {
+      "name": "B06 webp blocked → legacy 2D; glb blocked → static",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/mor-011.webp",
+        "/static/collection-3d/v1.1/images/detail-768/mor-011.webp",
+        "mor-011.glb"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/mor-011.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/mor-011.webp",
+        "nw": 192
+      },
+      "liveFail": {
+        "canvases": 0,
+        "toggle": "实时 3D（实验）",
+        "imgDisplay": "block",
+        "imgSrc": "./static/collect/mor-011.webp",
+        "glbRequests": 1
+      }
+    },
+    {
+      "name": "B06 webp blocked → legacy blocked → placeholder",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/mor-011.webp",
+        "/static/collection-3d/v1.1/images/detail-768/mor-011.webp",
+        "/static/collect/mor-011.webp"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "liveFail": null
+    }
+  ]
+}
