@@ -1,0 +1,11 @@
+sourceId,sourceName,originalDecision,originalProposedSlot,decision,b7Decision,b7Slot,reconsideration
+his-005,竹简,HOLD,back,RECONSIDERED,SELECTED,back,由并列屏风式竹简改为固定半卷；保留编绳且不新增或释读文字；圆头绳端并加背带。
+his-016,五四传单,HOLD,hairClip,RECONSIDERED,SELECTED,hairClip,保留原五四与1919等印刷及红星；单页透明圆角封装；不展开阅读；历史内容审核后发布。
+mor-012,班级公约卷轴,HOLD,back,RECONSIDERED,SELECTED,hairClip,删除桌面支架与长纸面；只留原班级公约标题短面；圆头轴端；不补条文签名。
+mor-018,民法典卷轴,HOLD,back,RECONSIDERED,SELECTED,back,去支架并固定标题与既有天平图案短面；不补法条；圆头轴和背带。
+geo-012,波斯地毯,HOLD,back,RECONSIDERED,SELECTED,back,改为折叠厚毯与固定短流苏束；保留红底蓝绿菱形；加束带和背带。
+geo-010,骆驼玩偶,REJECT,,RECONSIDERED,SELECTED,headwear,去独立底座与直立长腿；改趴卧帽座；保留双峰长颈红鞍包；圆钝并hideSprout。
+bio-002,昆虫标本,REJECT,,RECONSIDERED,SELECTED,hairClip,去标本框挂环和插针；保留墨绿身体浅透翅；六腿合并圆钝贴腹；不做标本展示。
+bio-012,蛙类标本,REJECT,,RECONSIDERED,SELECTED,headwear,去标本板和针；改圆润趴姿绿蛙帽座；脚趾合并圆钝；hideSprout。
+his-011,青铜鼎,REJECT,,RECONSIDERED,SELECTED,hairClip,保留圆腹双立耳三足兽面纹；缩短并圆化三足耳和棱角；不加铭文或礼器功能。
+mor-002,天平,REJECT,,RECONSIDERED,SELECTED,hairClip,保留蓝金横梁双盘立柱；链条吊线合并固定；底座减薄成夹座；不做称量动画或数值。

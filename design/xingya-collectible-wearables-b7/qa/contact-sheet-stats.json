@@ -1,0 +1,53 @@
+{
+  "source": "items.json",
+  "itemCount": 10,
+  "bySlot": {
+    "headwear": 2,
+    "hairClip": 5,
+    "back": 3
+  },
+  "sheets": {
+    "products-contact-final.jpg": {
+      "columns": 5,
+      "rows": 2,
+      "capacity": 10,
+      "used": 10,
+      "empty": 0
+    },
+    "tryon-contact-final.jpg": {
+      "columns": 4,
+      "rows": 3,
+      "capacity": 12,
+      "used": 10,
+      "empty": 2
+    },
+    "screenshots-final.jpg": {
+      "columns": 5,
+      "rows": 4,
+      "capacity": 20,
+      "used": 20,
+      "empty": 0
+    },
+    "back-contact-final.jpg": {
+      "columns": 3,
+      "rows": 1,
+      "capacity": 3,
+      "used": 3,
+      "empty": 0
+    },
+    "avatars-final.jpg": {
+      "columns": 7,
+      "rows": 1,
+      "capacity": 7,
+      "used": 7,
+      "empty": 0
+    },
+    "source-to-wear.jpg": {
+      "columns": 1,
+      "rows": 10,
+      "capacity": 10,
+      "used": 10,
+      "empty": 0
+    }
+  }
+}

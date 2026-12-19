@@ -1,0 +1,112 @@
+[
+  {
+    "id": "cw7-back-bamboo-roll",
+    "modelBytes": 513628,
+    "modelSha256": "9f82c916dc9f91824741528ab0a18cf4ce7944e7c270902981ce60bbf69e4a9c",
+    "thumbBytes": 6448,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-clip-may-fourth",
+    "modelBytes": 341888,
+    "modelSha256": "5137361a2b22dd2f178966ef03e9f85ff89df4f8736760912c972a302373428c",
+    "thumbBytes": 4726,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-clip-class-scroll",
+    "modelBytes": 185428,
+    "modelSha256": "ff35a198e8928f36cee8c040c54e0ace253904f28b37483c54b79b0e924fd752",
+    "thumbBytes": 4172,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-back-civil-code-scroll",
+    "modelBytes": 566896,
+    "modelSha256": "a1ce2b15c90f82371015fac2712d9a9924dcd0eae3a83d2aa25ff243d8cb79a9",
+    "thumbBytes": 7514,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-back-folded-carpet",
+    "modelBytes": 530776,
+    "modelSha256": "c0b98dfef6e24e992c6984a2d039e5ac974aeae48dc8d36dd5453cce353e5aaa",
+    "thumbBytes": 6622,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-hat-camel",
+    "modelBytes": 348764,
+    "modelSha256": "abfb2a32827dcb8a166c5b48bad0dab21da02aadee2932b1a396998953ad45f5",
+    "thumbBytes": 6680,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-clip-insect",
+    "modelBytes": 357160,
+    "modelSha256": "201d18513609da0a31bdb3b9c06c1e1c2a3123a8de1d0631e0ffc1955aa41f53",
+    "thumbBytes": 5568,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-hat-frog",
+    "modelBytes": 342696,
+    "modelSha256": "aaa31205c6bc5eeacc39e38c7d13159de0aded8ae5f7f222f8fa0d6ff534e06b",
+    "thumbBytes": 4290,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-clip-bronze-ding",
+    "modelBytes": 175844,
+    "modelSha256": "925221280f5c6d97e432f5c882227d7c188ec76fb50e6246e30c9d8b6bb82e0a",
+    "thumbBytes": 8836,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw7-clip-balance",
+    "modelBytes": 212748,
+    "modelSha256": "f6438b0ea34bc15c8bf144a8f996ce48a75f0c754cc2967d31025d3d68d243ea",
+    "thumbBytes": 7492,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  }
+]

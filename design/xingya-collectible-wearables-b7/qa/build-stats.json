@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-19T17:54:29.650Z",
+  "results": [
+    {
+      "id": "cw7-back-bamboo-roll",
+      "sourceId": "his-005",
+      "bytes": 513628,
+      "meshes": 14,
+      "vertices": 14798,
+      "triangles": 5713
+    },
+    {
+      "id": "cw7-clip-may-fourth",
+      "sourceId": "his-016",
+      "bytes": 341888,
+      "meshes": 8,
+      "vertices": 6870,
+      "triangles": 2788
+    },
+    {
+      "id": "cw7-clip-class-scroll",
+      "sourceId": "mor-012",
+      "bytes": 185428,
+      "meshes": 12,
+      "vertices": 4556,
+      "triangles": 2586
+    },
+    {
+      "id": "cw7-back-civil-code-scroll",
+      "sourceId": "mor-018",
+      "bytes": 566896,
+      "meshes": 13,
+      "vertices": 16742,
+      "triangles": 5678
+    },
+    {
+      "id": "cw7-back-folded-carpet",
+      "sourceId": "geo-012",
+      "bytes": 530776,
+      "meshes": 21,
+      "vertices": 14973,
+      "triangles": 6868
+    },
+    {
+      "id": "cw7-hat-camel",
+      "sourceId": "geo-010",
+      "bytes": 348764,
+      "meshes": 19,
+      "vertices": 9579,
+      "triangles": 3328
+    },
+    {
+      "id": "cw7-clip-insect",
+      "sourceId": "bio-002",
+      "bytes": 357160,
+      "meshes": 10,
+      "vertices": 10245,
+      "triangles": 5584
+    },
+    {
+      "id": "cw7-hat-frog",
+      "sourceId": "bio-012",
+      "bytes": 342696,
+      "meshes": 20,
+      "vertices": 9041,
+      "triangles": 5681
+    },
+    {
+      "id": "cw7-clip-bronze-ding",
+      "sourceId": "his-011",
+      "bytes": 175844,
+      "meshes": 18,
+      "vertices": 3762,
+      "triangles": 5708
+    },
+    {
+      "id": "cw7-clip-balance",
+      "sourceId": "mor-002",
+      "bytes": 212748,
+      "meshes": 20,
+      "vertices": 5456,
+      "triangles": 3768
+    }
+  ]
+}
