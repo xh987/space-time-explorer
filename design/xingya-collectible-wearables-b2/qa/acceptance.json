@@ -1,6 +1,6 @@
 {
   "schema": "xingya-wearable-acceptance/v1",
-  "generatedAt": "2026-12-19T14:21:20.645403+00:00",
+  "generatedAt": "2026-12-19T14:22:55.877539+00:00",
   "scope": "Static design deliverable validation on v1 normalized base with default yellow hood/coat. Not production integration.",
   "sourceScreening": {
     "rows": 100,

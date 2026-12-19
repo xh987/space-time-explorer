@@ -62,3 +62,9 @@ python3 tools/finalize.py
 
 素材包：`ste-collectibles-100-final-v1.zip`，10,416,225 B，SHA256 `b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258`。
 v1 base：SHA256 `c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51`，归一化高度 4.15，正面 +Z。
+
+## 版本
+
+- 分支：`design/xingya-collectible-wearables-b2`
+- 本地 commit：`48eb982cd755c2e8f94eeae7fea2e76ce3c34052`
+- 未 push；正式商品配置未修改。
