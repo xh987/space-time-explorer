@@ -1,0 +1,472 @@
+[
+  {
+    "id": "his-001",
+    "name": "燧石火种",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        -0.03156,
+        0,
+        0.03056
+      ],
+      "distance": 6.01821,
+      "position": [
+        1.79401,
+        1.14833,
+        5.64906
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2804,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.10714,
+        -1.2,
+        -0.49192
+      ],
+      "boundsMax": [
+        1.04403,
+        1.2,
+        0.55304
+      ],
+      "size": [
+        2.15118,
+        2.4,
+        1.04496
+      ],
+      "source": "procedural-b01"
+    }
+  },
+  {
+    "id": "his-002",
+    "name": "彩陶罐",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.57039,
+      "position": [
+        1.99306,
+        1.25369,
+        6.134
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4720,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.90746,
+        -1.2,
+        -0.90746
+      ],
+      "boundsMax": [
+        0.90746,
+        1.2,
+        0.90746
+      ],
+      "size": [
+        1.81493,
+        2.4,
+        1.81493
+      ],
+      "source": "procedural-b01"
+    }
+  },
+  {
+    "id": "his-003",
+    "name": "甲骨片",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.20043,
+      "position": [
+        1.57749,
+        0.99229,
+        4.85503
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1724,
+      "meshes": 1,
+      "materials": 2,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.85899,
+        -1.2,
+        -0.10359
+      ],
+      "boundsMax": [
+        0.85899,
+        1.2,
+        0.10359
+      ],
+      "size": [
+        1.71799,
+        2.4,
+        0.20719
+      ],
+      "source": "procedural-b01"
+    }
+  },
+  {
+    "id": "his-004",
+    "name": "半两钱",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.47146,
+      "position": [
+        1.65971,
+        1.044,
+        5.10807
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6338,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.19999,
+        -1.2,
+        -0.15495
+      ],
+      "boundsMax": [
+        1.19999,
+        1.2,
+        0.15495
+      ],
+      "size": [
+        2.39999,
+        2.4,
+        0.30991
+      ],
+      "source": "procedural-b01"
+    }
+  },
+  {
+    "id": "his-005",
+    "name": "竹简",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.55184,
+      "position": [
+        1.68409,
+        1.05934,
+        5.1831
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4168,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.12758,
+        -1.2,
+        -0.22657
+      ],
+      "boundsMax": [
+        1.12758,
+        1.2,
+        0.22657
+      ],
+      "size": [
+        2.25516,
+        2.4,
+        0.45313
+      ],
+      "source": "reused-v1.1"
+    }
+  },
+  {
+    "id": "his-006",
+    "name": "兵马俑残片",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.07523,
+        -0.04782
+      ],
+      "distance": 5.45124,
+      "position": [
+        1.65358,
+        1.11538,
+        5.04137
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4348,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.69457,
+        -1.04954,
+        -0.52596
+      ],
+      "boundsMax": [
+        0.69457,
+        1.2,
+        0.43032
+      ],
+      "size": [
+        1.38915,
+        2.24954,
+        0.95628
+      ],
+      "source": "procedural-b01"
+    }
+  },
+  {
+    "id": "his-009",
+    "name": "指南针",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.40949,
+      "position": [
+        1.64091,
+        1.03218,
+        5.05021
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6128,
+      "meshes": 8,
+      "materials": 8,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.03337,
+        -1.2,
+        -0.17201
+      ],
+      "boundsMax": [
+        1.03337,
+        1.2,
+        0.17201
+      ],
+      "size": [
+        2.06674,
+        2.4,
+        0.34403
+      ],
+      "source": "reused-v1.1"
+    }
+  },
+  {
+    "id": "his-011",
+    "name": "青铜鼎",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.30979,
+      "position": [
+        1.91401,
+        1.20396,
+        5.89071
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 7304,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.80874,
+        -1.2,
+        -0.78363
+      ],
+      "boundsMax": [
+        0.80874,
+        1.2,
+        0.78363
+      ],
+      "size": [
+        1.61749,
+        2.4,
+        1.56725
+      ],
+      "source": "procedural-b01"
+    }
+  },
+  {
+    "id": "his-014",
+    "name": "郑和宝船模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.81638,
+      "position": [
+        1.76434,
+        1.10982,
+        5.43008
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 7510,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.14322,
+        -1.2,
+        -0.37976
+      ],
+      "boundsMax": [
+        1.14322,
+        1.2,
+        0.37976
+      ],
+      "size": [
+        2.28645,
+        2.4,
+        0.75951
+      ],
+      "source": "procedural-b01"
+    }
+  },
+  {
+    "id": "his-018",
+    "name": "青铜爵",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.00336,
+        0.0017
+      ],
+      "distance": 6.03544,
+      "position": [
+        1.83079,
+        1.15497,
+        5.63629
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5252,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.00034,
+        -1.19328,
+        -0.56317
+      ],
+      "boundsMax": [
+        1.00034,
+        1.2,
+        0.56658
+      ],
+      "size": [
+        2.00068,
+        2.39328,
+        1.12975
+      ],
+      "source": "procedural-b01"
+    }
+  }
+]

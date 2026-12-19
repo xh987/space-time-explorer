@@ -1,0 +1,206 @@
+{
+  "schema": "space-time-explorer.collectible-batch-plan/v1",
+  "total": 100,
+  "batchCount": 10,
+  "perBatch": 10,
+  "note": "B01 is produced. B02-B10 are planned only and must wait for explicit approval after each batch.",
+  "batches": [
+    {
+      "batch": "B01",
+      "subject": "his",
+      "ids": [
+        "his-001",
+        "his-002",
+        "his-003",
+        "his-004",
+        "his-005",
+        "his-006",
+        "his-009",
+        "his-011",
+        "his-014",
+        "his-018"
+      ],
+      "selection": "high ownership + recognition + reusable structure; includes reused his-005/009"
+    },
+    {
+      "batch": "B02",
+      "subject": "his",
+      "ids": [
+        "his-007",
+        "his-008",
+        "his-010",
+        "his-012",
+        "his-013",
+        "his-015",
+        "his-016",
+        "his-017",
+        "his-019",
+        "his-020"
+      ],
+      "selection": "remaining history; legendary/mythic reserved after templates stable"
+    },
+    {
+      "batch": "B03",
+      "subject": "geo",
+      "part": 1,
+      "ids": [
+        "geo-001",
+        "geo-002",
+        "geo-003",
+        "geo-004",
+        "geo-005",
+        "geo-006",
+        "geo-007",
+        "geo-008",
+        "geo-009",
+        "geo-010"
+      ]
+    },
+    {
+      "batch": "B04",
+      "subject": "geo",
+      "part": 2,
+      "ids": [
+        "geo-011",
+        "geo-012",
+        "geo-013",
+        "geo-014",
+        "geo-015",
+        "geo-016",
+        "geo-017",
+        "geo-018",
+        "geo-019",
+        "geo-020"
+      ]
+    },
+    {
+      "batch": "B05",
+      "subject": "mor",
+      "part": 1,
+      "ids": [
+        "mor-001",
+        "mor-002",
+        "mor-003",
+        "mor-004",
+        "mor-005",
+        "mor-006",
+        "mor-007",
+        "mor-008",
+        "mor-009",
+        "mor-010"
+      ]
+    },
+    {
+      "batch": "B06",
+      "subject": "mor",
+      "part": 2,
+      "ids": [
+        "mor-011",
+        "mor-012",
+        "mor-013",
+        "mor-014",
+        "mor-015",
+        "mor-016",
+        "mor-017",
+        "mor-018",
+        "mor-019",
+        "mor-020"
+      ]
+    },
+    {
+      "batch": "B07",
+      "subject": "bio",
+      "part": 1,
+      "ids": [
+        "bio-001",
+        "bio-002",
+        "bio-003",
+        "bio-004",
+        "bio-005",
+        "bio-006",
+        "bio-007",
+        "bio-008",
+        "bio-009",
+        "bio-010"
+      ]
+    },
+    {
+      "batch": "B08",
+      "subject": "bio",
+      "part": 2,
+      "ids": [
+        "bio-011",
+        "bio-012",
+        "bio-013",
+        "bio-014",
+        "bio-015",
+        "bio-016",
+        "bio-017",
+        "bio-018",
+        "bio-019",
+        "bio-020"
+      ]
+    },
+    {
+      "batch": "B09",
+      "subject": "che",
+      "part": 1,
+      "ids": [
+        "che-001",
+        "che-002",
+        "che-003",
+        "che-004",
+        "che-005",
+        "che-006",
+        "che-007",
+        "che-008",
+        "che-009",
+        "che-010"
+      ]
+    },
+    {
+      "batch": "B10",
+      "subject": "che",
+      "part": 2,
+      "ids": [
+        "che-011",
+        "che-012",
+        "che-013",
+        "che-014",
+        "che-015",
+        "che-016",
+        "che-017",
+        "che-018",
+        "che-019",
+        "che-020"
+      ]
+    }
+  ],
+  "finalBundle": {
+    "collectibleIds": 100,
+    "includeGlbAndImages": true,
+    "existingShowcaseAssets": [
+      {
+        "legacyId": "bamboo",
+        "collectibleId": "his-005",
+        "note": "same collectible; retain showcase image separately"
+      },
+      {
+        "legacyId": "compass",
+        "collectibleId": "his-009",
+        "note": "same collectible; retain showcase image separately"
+      },
+      {
+        "legacyId": "achievement",
+        "collectibleId": null,
+        "note": "non-collectible honor/state asset"
+      },
+      {
+        "legacyId": "locked",
+        "collectibleId": null,
+        "note": "common locked state; never substitute for an unowned real model"
+      }
+    ],
+    "dedupeRule": "100 real collectible ids are authoritative; showcase images are an additional separate folder, not extra collectible ids."
+  }
+}

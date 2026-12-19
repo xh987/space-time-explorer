@@ -1,0 +1,100 @@
+{
+  "validatedAt": "2026-12-19T09:25:12.985Z",
+  "catalogEntriesChecked": 100,
+  "glbFiles": 10,
+  "allNamesMatchCatalog": true,
+  "allIdsEmbedded": true,
+  "allTrianglesMatchReimport": true,
+  "allImageDimensionsVerifiedLater": true,
+  "realDeviceTested": false,
+  "models": [
+    {
+      "id": "his-001",
+      "triangles": 2804,
+      "bytes": 277068,
+      "parseMs": 5.4,
+      "flags": []
+    },
+    {
+      "id": "his-002",
+      "triangles": 4720,
+      "bytes": 499288,
+      "parseMs": 10.1,
+      "flags": []
+    },
+    {
+      "id": "his-003",
+      "triangles": 1724,
+      "bytes": 237504,
+      "parseMs": 4.7,
+      "flags": []
+    },
+    {
+      "id": "his-004",
+      "triangles": 6338,
+      "bytes": 627712,
+      "parseMs": 4.2,
+      "flags": []
+    },
+    {
+      "id": "his-005",
+      "triangles": 4168,
+      "bytes": 405396,
+      "parseMs": 0.9,
+      "flags": []
+    },
+    {
+      "id": "his-006",
+      "triangles": 4348,
+      "bytes": 421452,
+      "parseMs": 0.7,
+      "flags": []
+    },
+    {
+      "id": "his-009",
+      "triangles": 6128,
+      "bytes": 677864,
+      "parseMs": 5.5,
+      "flags": []
+    },
+    {
+      "id": "his-011",
+      "triangles": 7304,
+      "bytes": 704236,
+      "parseMs": 0.9,
+      "flags": []
+    },
+    {
+      "id": "his-014",
+      "triangles": 7510,
+      "bytes": 737040,
+      "parseMs": 5.4,
+      "flags": []
+    },
+    {
+      "id": "his-018",
+      "triangles": 5252,
+      "bytes": 507272,
+      "parseMs": 1.1,
+      "flags": []
+    }
+  ],
+  "imageDimensions": {
+    "list": "256x256",
+    "detail": "768x768",
+    "count": 20,
+    "format": "WebP"
+  },
+  "aggregate": {
+    "glbCount": 10,
+    "triangles": 50296,
+    "glbBytes": 5094832,
+    "glbMiB": 4.859
+  },
+  "sourceCatalogEntries": 100,
+  "finalGlbReimportRender": {
+    "checked": 10,
+    "allRendered": true,
+    "note": "All final GLBs loaded from disk and rendered in Chromium software WebGL; temporary check images not used as deliverables."
+  }
+}
