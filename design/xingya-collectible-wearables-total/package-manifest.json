@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:05:03.303332+00:00",
+  "generatedAt": "2026-12-19T18:09:00.216967+00:00",
   "packages": [
     {
       "batch": "b2",
@@ -10,7 +10,9 @@
       "zipBytes": 11522199,
       "zipSha256": "8e60a68fbf0d80a6be2e2ff82990077149ae86b998cea03d9f6dc4c40b6ffdb3",
       "checksummedFiles": 198,
-      "commit": "296c45908ecd36d5c4c7066d4d8b7b144bb267ee"
+      "commit": "296c45908ecd36d5c4c7066d4d8b7b144bb267ee",
+      "commitObjectPresentInCurrentClone": false,
+      "commitVerificationNote": "commit recorded from delivery history/package references; object absent in this shallow clone; package bytes independently verified"
     },
     {
       "batch": "b3",
@@ -21,7 +23,9 @@
       "zipBytes": 13944249,
       "zipSha256": "dcfc0d88fab0d0d9e737560da1627e544892743c4536907bfc2c01ff6107ce32",
       "checksummedFiles": 235,
-      "commit": "bc5997bcb3b89397d2f0e7e34d9db4b38a35042a"
+      "commit": "bc5997bcb3b89397d2f0e7e34d9db4b38a35042a",
+      "commitObjectPresentInCurrentClone": true,
+      "commitVerificationNote": "git object verified in current clone"
     },
     {
       "batch": "b4",
@@ -32,7 +36,9 @@
       "zipBytes": 12629314,
       "zipSha256": "f827084ebef5d0d5a483deabbba63a4329d3286b182c64b39fa60229a5d6b3eb",
       "checksummedFiles": 225,
-      "commit": "5359bf03baf98e20cfcec27f43a6ea19ced3f3a5"
+      "commit": "5359bf03baf98e20cfcec27f43a6ea19ced3f3a5",
+      "commitObjectPresentInCurrentClone": true,
+      "commitVerificationNote": "git object verified in current clone"
     },
     {
       "batch": "b5",
@@ -43,7 +49,9 @@
       "zipBytes": 13747257,
       "zipSha256": "b6a14409c82d5aca36f98ff21bb1d1e143469152b9d87e640dc644202a2b8bd3",
       "checksummedFiles": 228,
-      "commit": "1d56e9c2f1e03b0379d667667a64af10dbed8236"
+      "commit": "1d56e9c2f1e03b0379d667667a64af10dbed8236",
+      "commitObjectPresentInCurrentClone": true,
+      "commitVerificationNote": "git object verified in current clone"
     },
     {
       "batch": "b6",
@@ -54,7 +62,9 @@
       "zipBytes": 10764326,
       "zipSha256": "918deed12c80fc63c3de4083d9712f1667641e8b61a134656132688410c5faf2",
       "checksummedFiles": 194,
-      "commit": "d90918990b9cb3c1bdc3fe0e4f15706a0ad9dfeb"
+      "commit": "d90918990b9cb3c1bdc3fe0e4f15706a0ad9dfeb",
+      "commitObjectPresentInCurrentClone": true,
+      "commitVerificationNote": "git object verified in current clone"
     },
     {
       "batch": "b7",
@@ -65,7 +75,9 @@
       "zipBytes": 10630040,
       "zipSha256": "b57180c8532871d2066dc146c03e42de36ed4a974edfdb2c6220805568e76234",
       "checksummedFiles": 191,
-      "commit": "d60fa99f51a75c9fbbf790a19e7f932481dd137d"
+      "commit": "d60fa99f51a75c9fbbf790a19e7f932481dd137d",
+      "commitObjectPresentInCurrentClone": true,
+      "commitVerificationNote": "git object verified in current clone"
     },
     {
       "batch": "b8",
@@ -76,7 +88,9 @@
       "zipBytes": 13572986,
       "zipSha256": "b876ba60f18a22380cc01cef264ed4c407d3e732d40a92fd635ef4715169878d",
       "checksummedFiles": 234,
-      "commit": "5f554467c6eedcb263617703166fdc937ec8dd39"
+      "commit": "5f554467c6eedcb263617703166fdc937ec8dd39",
+      "commitObjectPresentInCurrentClone": true,
+      "commitVerificationNote": "git object verified in current clone"
     }
   ]
 }

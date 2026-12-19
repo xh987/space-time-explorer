@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the 100-source ledger from actual batch items and explicit exclusions."""
 from pathlib import Path
-import csv, json, hashlib, datetime, html, shutil
+import csv, json, hashlib, datetime, html, shutil, subprocess
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
@@ -60,6 +60,12 @@ for batch in BATCHES:
     doc = json.loads(items_path.read_text(encoding='utf-8'))
     commit_path = directory / 'qa/delivery-commit.txt'
     commit = commit_path.read_text().strip() if commit_path.exists() else KNOWN_COMMITS.get(batch, '')
+    commit_present = False
+    if commit:
+        commit_present = subprocess.run(
+            ['git', 'cat-file', '-e', f'{commit}^{{commit}}'], cwd=WORKSPACE,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        ).returncode == 0
     expected_batch_number = int(batch[1:])
     actual_batch = doc.get('batch')
     if actual_batch is None:
@@ -91,7 +97,7 @@ for batch in BATCHES:
         records.append({
             'sourceId': sid, 'sourceName': src['sourceName'], 'originalDecision': src['decision'],
             'status': 'MADE', 'itemId': item['id'], 'productName': item['name'], 'slot': item['slot'],
-            'batch': batch, 'commit': commit, 'glbBytes': item['validation']['glbBytes'],
+            'batch': batch, 'commit': commit + ('' if commit_present else ' (object absent in current shallow clone; see package manifest)'), 'glbBytes': item['validation']['glbBytes'],
             'triangles': item['validation']['triangles'], 'contentReview': item['source'].get('contentReview') or '',
             'reasonOrConversion': item['source']['conversion'],
             'itemsJson': f'batch-specs/{batch}-items.json',
@@ -144,7 +150,12 @@ for batch in BATCHES:
         'zipPath': str(zip_path), 'zipBytes': zip_path.stat().st_size,
         'zipSha256': hashlib.sha256(zip_path.read_bytes()).hexdigest(),
         'checksummedFiles': checked,
-        'commit': commit
+        'commit': commit,
+        'commitObjectPresentInCurrentClone': commit_present,
+        'commitVerificationNote': (
+            'git object verified in current clone' if commit_present else
+            'commit recorded from delivery history/package references; object absent in this shallow clone; package bytes independently verified'
+        )
     })
 
 for sid, src in sources.items():
@@ -204,6 +215,7 @@ for r in excluded:
     md.append(f'| {r["sourceId"]} | {r["sourceName"]} | {r["originalDecision"]} | {r["reasonOrConversion"]} |')
 md += ['', '## 包路径与哈希', '', '| 批次 | 目录 | 目录大小/文件 | ZIP | ZIP大小 | SHA256 | commit |', '|---|---|---|---|---|---|---|']
 for p in package_rows:
-    md.append(f'| {p["batch"]} | `{p["directory"]}` | {p["directoryBytes"]} B / {p["directoryFiles"]} | `{p["zipPath"]}` | {p["zipBytes"]} B | `{p["zipSha256"]}` | `{p["commit"]}` |')
+    commit_note = '' if p['commitObjectPresentInCurrentClone'] else '<br>⚠ 当前浅克隆无此对象；按交付记录/包内引用登记，包字节已验证。'
+    md.append(f'| {p["batch"]} | `{p["directory"]}` | {p["directoryBytes"]} B / {p["directoryFiles"]} | `{p["zipPath"]}` | {p["zipBytes"]} B | `{p["zipSha256"]}` | `{p["commit"]}`{commit_note} |')
 (ROOT / 'TOTAL-LEDGER.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
 print(f'ledger: {len(made)} made, {len(excluded)} excluded, {len(package_rows)} packages')
