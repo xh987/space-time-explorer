@@ -7,7 +7,7 @@
   "cleanupCommit": "672c6af8862e60b26566e5ee4d090af78e9ec06e",
   "zipCommit": "56734c117c8a3316c5363a5ee868e1f3f39d407c",
   "finalHeadBeforeDeliveryMetadata": "56734c117c8a3316c5363a5ee868e1f3f39d407c",
-  "finalHead": "f17a3960195d4438a4525536ee511d81a91ef402",
+  "finalHead": "56734c117c8a3316c5363a5ee868e1f3f39d407c",
   "push": false,
   "businessCodeChanged": false,
   "commitsNote": "Four commits including the final delivery metadata commit; cleanup commit removes an unused copied B07 source file before packaging.",
@@ -71,5 +71,6 @@
     "realDeviceTested": false,
     "appIntegrated": false
   },
-  "next": "STOP after B08. Wait for explicit confirmation before B09 che-001..010."
+  "next": "STOP after B08. Wait for explicit confirmation before B09 che-001..010.",
+  "headConvention": "As in B01-B07, finalHead identifies the zip archive commit; the actual branch HEAD additionally contains delivery metadata commits."
 }
