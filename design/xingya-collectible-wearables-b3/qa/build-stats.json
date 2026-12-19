@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-19T15:18:55.106Z",
+  "results": [
+    {
+      "id": "cw3-hat-feather",
+      "sourceId": "bio-003",
+      "bytes": 247188,
+      "meshes": 19,
+      "vertices": 6190,
+      "triangles": 5684
+    },
+    {
+      "id": "cw3-clip-oracle",
+      "sourceId": "his-003",
+      "bytes": 334444,
+      "meshes": 5,
+      "vertices": 8442,
+      "triangles": 2124
+    },
+    {
+      "id": "cw3-clip-salt",
+      "sourceId": "geo-019",
+      "bytes": 140252,
+      "meshes": 8,
+      "vertices": 3790,
+      "triangles": 2316
+    },
+    {
+      "id": "cw3-clip-eco",
+      "sourceId": "mor-009",
+      "bytes": 313824,
+      "meshes": 8,
+      "vertices": 9306,
+      "triangles": 3924
+    },
+    {
+      "id": "cw3-clip-letter",
+      "sourceId": "mor-010",
+      "bytes": 439376,
+      "meshes": 8,
+      "vertices": 13230,
+      "triangles": 5232
+    },
+    {
+      "id": "cw3-clip-pinecone",
+      "sourceId": "bio-004",
+      "bytes": 630804,
+      "meshes": 8,
+      "vertices": 19129,
+      "triangles": 7512
+    },
+    {
+      "id": "cw3-clip-element",
+      "sourceId": "che-001",
+      "bytes": 94432,
+      "meshes": 7,
+      "vertices": 1512,
+      "triangles": 1326
+    },
+    {
+      "id": "cw3-ear-shell",
+      "sourceId": "bio-007",
+      "bytes": 403644,
+      "meshes": 22,
+      "vertices": 10952,
+      "triangles": 7440
+    },
+    {
+      "id": "cw3-mask-scale",
+      "sourceId": "bio-013",
+      "bytes": 322688,
+      "meshes": 9,
+      "vertices": 9331,
+      "triangles": 4824
+    },
+    {
+      "id": "cw3-back-seedbag",
+      "sourceId": "bio-006",
+      "bytes": 372108,
+      "meshes": 16,
+      "vertices": 10444,
+      "triangles": 6136
+    },
+    {
+      "id": "cw3-tool-gavel",
+      "sourceId": "mor-006",
+      "bytes": 74580,
+      "meshes": 6,
+      "vertices": 1934,
+      "triangles": 1304
+    },
+    {
+      "id": "cw3-tool-potion",
+      "sourceId": "che-020",
+      "bytes": 194332,
+      "meshes": 9,
+      "vertices": 5518,
+      "triangles": 2660
+    }
+  ]
+}

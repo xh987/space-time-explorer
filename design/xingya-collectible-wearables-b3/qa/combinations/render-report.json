@@ -1,0 +1,261 @@
+{
+  "generatedAt": "2026-12-19T15:27:22.306Z",
+  "note": "Representative static model overlays. Invalid/negative controls are labelled. Legacy transforms are design-package wrappers; no production resolver is executed.",
+  "report": [
+    {
+      "id": "combo-clip-paperboat-glasses",
+      "base": "cw3-clip-oracle",
+      "legacy": [
+        "hat-paper-boat",
+        "b6-glass-bolt"
+      ],
+      "camera": "head",
+      "note": "hairClip + ordinary headwear + glasses; no mask",
+      "box": {
+        "min": [
+          -1.2466502938420994,
+          2.966800001859665,
+          -0.41542500227689744
+        ],
+        "max": [
+          1.2785645686516727,
+          4.728891700731223,
+          0.9019999993294477
+        ],
+        "size": [
+          2.525214862493772,
+          1.7620916988715583,
+          1.3174250016063451
+        ]
+      },
+      "loaded": [
+        "hat-paper-boat",
+        "b6-glass-bolt"
+      ]
+    },
+    {
+      "id": "combo-eco-antenna-ear",
+      "base": "cw3-clip-eco",
+      "legacy": [
+        "b6-hat-antenna"
+      ],
+      "camera": "head",
+      "extraEar": true,
+      "note": "hairClip + b6 headwear + shell ears",
+      "box": {
+        "min": [
+          -1.2421695007442173,
+          2.7083288074105343,
+          -0.027999999523162844
+        ],
+        "max": [
+          1.2427770399690887,
+          4.598903515524521,
+          0.6126029453434141
+        ],
+        "size": [
+          2.484946540713306,
+          1.8905747081139865,
+          0.6406029448665769
+        ]
+      },
+      "loaded": [
+        "b6-hat-antenna"
+      ]
+    },
+    {
+      "id": "combo-letter-raincloud",
+      "base": "cw3-clip-letter",
+      "legacy": [
+        "hat-rain-cloud"
+      ],
+      "camera": "head",
+      "note": "left-side letter clip + rain cloud",
+      "box": {
+        "min": [
+          -1.0333100000000002,
+          3.396379745339713,
+          -0.52525
+        ],
+        "max": [
+          1.045534,
+          5.0256620000000005,
+          0.9769650023907422
+        ],
+        "size": [
+          2.078844,
+          1.6292822546602874,
+          1.5022150023907423
+        ]
+      },
+      "loaded": [
+        "hat-rain-cloud"
+      ]
+    },
+    {
+      "id": "combo-scale-no-glasses",
+      "base": "cw3-mask-scale",
+      "legacy": [
+        "b6-glass-bolt"
+      ],
+      "removeGlasses": true,
+      "camera": "head",
+      "note": "R1 preview: glasses unequipped when mask worn",
+      "box": {
+        "min": [
+          0.48359643456017337,
+          2.629992169428836,
+          0.01576245203614235
+        ],
+        "max": [
+          1.1458078495157813,
+          3.3574285717781005,
+          0.8182008532590985
+        ],
+        "size": [
+          0.662211414955608,
+          0.7274364023492645,
+          0.8024384012229562
+        ]
+      },
+      "loaded": []
+    },
+    {
+      "id": "combo-shell-moon-mask-no-glasses",
+      "base": "cw3-ear-shell",
+      "legacy": [
+        "b6-mask-moon-blindfold"
+      ],
+      "camera": "head",
+      "note": "ear + opaque mask; glasses removed by R1; no mouth/beard in base",
+      "box": {
+        "min": [
+          -1.2421695007442173,
+          2.7083288074105343,
+          0.11909843206405635
+        ],
+        "max": [
+          1.2427770399690887,
+          3.3756304052463926,
+          0.9410000011324882
+        ],
+        "size": [
+          2.484946540713306,
+          0.6673015978358583,
+          0.8219015690684318
+        ]
+      },
+      "loaded": [
+        "b6-mask-moon-blindfold"
+      ]
+    },
+    {
+      "id": "combo-feather-magnifier",
+      "base": "cw3-hat-feather",
+      "legacy": [
+        "hat-magnifier"
+      ],
+      "sameSlot": true,
+      "camera": "head",
+      "note": "INVALID same-slot pair rendered only as negative control; resolver must keep one headwear",
+      "box": {
+        "min": [
+          -0.5373280291989316,
+          3.3443721138826863,
+          0.012690316289663314
+        ],
+        "max": [
+          1.1509309127395118,
+          4.959250627511912,
+          0.7210249954462051
+        ],
+        "size": [
+          1.6882589419384435,
+          1.6148785136292254,
+          0.7083346791565418
+        ]
+      },
+      "loaded": [
+        "hat-magnifier"
+      ]
+    },
+    {
+      "id": "combo-diver-hides-clip-ear",
+      "base": "cw3-clip-element",
+      "legacy": [
+        "helm-diver"
+      ],
+      "hideBase": true,
+      "camera": "head",
+      "note": "Diver helmet suppresses clip and clears ear/glasses/mask; not a valid visible combination",
+      "box": {
+        "min": [
+          -1.267200001475215,
+          1.8822999811172487,
+          -0.9207771903276444
+        ],
+        "max": [
+          1.267200001475215,
+          4.5591330390766265,
+          1.0791
+        ],
+        "size": [
+          2.53440000295043,
+          2.676833057959378,
+          1.9998771903276444
+        ]
+      },
+      "loaded": [
+        "helm-diver"
+      ]
+    },
+    {
+      "id": "combo-seedbag-full",
+      "base": "cw3-back-seedbag",
+      "camera": "full",
+      "note": "back with default coat, pants and boots; alternate tops/cape remain untested",
+      "box": {
+        "min": [
+          -0.3568749749660492,
+          1.6999999999999997,
+          -1.059584341095607
+        ],
+        "max": [
+          0.35412894070148465,
+          2.6099735581874848,
+          -0.22361306548118598
+        ],
+        "size": [
+          0.7110039156675338,
+          0.909973558187485,
+          0.835971275614421
+        ]
+      },
+      "loaded": []
+    },
+    {
+      "id": "combo-gavel-full",
+      "base": "cw3-tool-gavel",
+      "camera": "full",
+      "note": "tool with default coat, pants and boots; pencil/other tools same-slot exclusive",
+      "box": {
+        "min": [
+          0.45200232858110323,
+          1.0661301260124916,
+          0.481743129663005
+        ],
+        "max": [
+          1.1676786861248638,
+          1.8570047346066252,
+          0.808550581140243
+        ],
+        "size": [
+          0.7156763575437606,
+          0.7908746085941336,
+          0.32680745147723805
+        ]
+      },
+      "loaded": []
+    }
+  ]
+}

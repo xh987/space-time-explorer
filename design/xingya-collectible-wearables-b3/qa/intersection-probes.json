@@ -1,0 +1,900 @@
+{
+  "generatedAt": "2026-12-19T15:29:39.913Z",
+  "scope": "Up to 28 stratified vertices per mesh, +Z ray parity against the single avatar mesh. Risk index only; closed hood/hair and intentional connector seating can be counted as inside. Not proof of no triangle collision.",
+  "results": [
+    {
+      "id": "cw3-hat-feather",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 191,
+        "sourceSampled": 508,
+        "connectorInside": 58,
+        "connectorSampled": 58,
+        "rows": [
+          {
+            "name": "bio-003-rounded-merged-feather-vane",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 6
+          },
+          {
+            "name": "bio-003-merged-barb--1-0",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 30
+          },
+          {
+            "name": "bio-003-merged-barb--1-1",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 30
+          },
+          {
+            "name": "bio-003-merged-barb--1-2",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-merged-barb--1-3",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-merged-barb--1-4",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-merged-barb--1-5",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-merged-barb-1-0",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 20
+          },
+          {
+            "name": "bio-003-merged-barb-1-1",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 4
+          },
+          {
+            "name": "bio-003-merged-barb-1-2",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-merged-barb-1-3",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-merged-barb-1-4",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-merged-barb-1-5",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "bio-003-blunt-central-rachis",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 10
+          },
+          {
+            "name": "bio-003-rounded-quill-tip",
+            "isConnector": false,
+            "sampled": 33,
+            "inside": 33
+          },
+          {
+            "name": "connector-feather-head-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-clip-oracle",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 9,
+        "sourceSampled": 87,
+        "connectorInside": 11,
+        "connectorSampled": 58,
+        "rows": [
+          {
+            "name": "his-003-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 9
+          },
+          {
+            "name": "connector-oracle-rounded-back-rim",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 11
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-clip-salt",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 24,
+        "sourceSampled": 142,
+        "connectorInside": 22,
+        "connectorSampled": 86,
+        "rows": [
+          {
+            "name": "geo-019-rounded-crystal-0",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 14
+          },
+          {
+            "name": "geo-019-rounded-crystal-1",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 10
+          },
+          {
+            "name": "geo-019-rounded-crystal-2",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "connector-salt-oval-gold-cup",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 17
+          },
+          {
+            "name": "connector-salt-soft-backplate",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 5
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-clip-eco",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 40,
+        "sourceSampled": 202,
+        "connectorInside": 0,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "mor-009-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 11
+          },
+          {
+            "name": "mor-009-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 3
+          },
+          {
+            "name": "mor-009-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 10
+          },
+          {
+            "name": "mor-009-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 1
+          },
+          {
+            "name": "mor-009-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 15
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-clip-letter",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 37,
+        "sourceSampled": 174,
+        "connectorInside": 16,
+        "connectorSampled": 58,
+        "rows": [
+          {
+            "name": "mor-010-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 9
+          },
+          {
+            "name": "mor-010-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 14
+          },
+          {
+            "name": "mor-010-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 8
+          },
+          {
+            "name": "mor-010-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 6
+          },
+          {
+            "name": "connector-letter-rounded-back-seal",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-clip-pinecone",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 23,
+        "sourceSampled": 174,
+        "connectorInside": 13,
+        "connectorSampled": 60,
+        "rows": [
+          {
+            "name": "bio-004-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 8
+          },
+          {
+            "name": "bio-004-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 7
+          },
+          {
+            "name": "bio-004-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 8
+          },
+          {
+            "name": "bio-004-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-pinecone-rounded-clip-cup",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 13
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-clip-element",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 9,
+        "sourceSampled": 105,
+        "connectorInside": 0,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "che-001-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 9
+          },
+          {
+            "name": "che-001-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 6,
+            "inside": 0
+          },
+          {
+            "name": "che-001-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 6,
+            "inside": 0
+          },
+          {
+            "name": "che-001-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 6,
+            "inside": 0
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-ear-shell",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 27,
+        "sourceSampled": 598,
+        "connectorInside": 0,
+        "connectorSampled": 130,
+        "rows": [
+          {
+            "name": "bio-007-rounded-scallop--1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 4
+          },
+          {
+            "name": "bio-007-radial-rib--1--3",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib--1--2",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib--1--1",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib--1-0",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib--1-1",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib--1-2",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 4
+          },
+          {
+            "name": "bio-007-radial-rib--1-3",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 5
+          },
+          {
+            "name": "bio-007-rounded-hinge--1",
+            "isConnector": false,
+            "sampled": 32,
+            "inside": 0
+          },
+          {
+            "name": "connector-ear-hook--1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "connector-jump-ring--1",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-rounded-scallop-1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 2
+          },
+          {
+            "name": "bio-007-radial-rib-1--3",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 7
+          },
+          {
+            "name": "bio-007-radial-rib-1--2",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 5
+          },
+          {
+            "name": "bio-007-radial-rib-1--1",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib-1-0",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib-1-1",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib-1-2",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-radial-rib-1-3",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "bio-007-rounded-hinge-1",
+            "isConnector": false,
+            "sampled": 32,
+            "inside": 0
+          },
+          {
+            "name": "connector-ear-hook-1",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "connector-jump-ring-1",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-mask-scale",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 1,
+        "sourceSampled": 198,
+        "connectorInside": 0,
+        "connectorSampled": 63,
+        "rows": [
+          {
+            "name": "bio-013-rounded-scale-outer-rim",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 1
+          },
+          {
+            "name": "bio-013-pearl-scale-face",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "bio-013-concentric-growth-ring-0",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "bio-013-concentric-growth-ring-1",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "bio-013-concentric-growth-ring-2",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "bio-013-concentric-growth-ring-3",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "bio-013-concentric-growth-ring-4",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "connector-cheek-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-transparent-ear-filament",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-back-seedbag",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 189,
+        "connectorInside": 33,
+        "connectorSampled": 293,
+        "rows": [
+          {
+            "name": "bio-006-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "bio-006-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "bio-006-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 32,
+            "inside": 0
+          },
+          {
+            "name": "connector-seedbag-rolled-cuff",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-seedbag-fixed-drawstring",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "bio-006-attached-seed-relief-0",
+            "isConnector": false,
+            "sampled": 33,
+            "inside": 0
+          },
+          {
+            "name": "bio-006-attached-seed-relief-1",
+            "isConnector": false,
+            "sampled": 33,
+            "inside": 0
+          },
+          {
+            "name": "bio-006-attached-seed-relief-2",
+            "isConnector": false,
+            "sampled": 33,
+            "inside": 0
+          },
+          {
+            "name": "connector-seedbag-short-blunt-rope-end-a",
+            "isConnector": true,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "connector-rope-end-cap-a",
+            "isConnector": true,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "connector-back-soft-panel",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 5
+          },
+          {
+            "name": "connector-top-carry-handle",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-shoulder-strap--1",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 14
+          },
+          {
+            "name": "connector-strap-buckle--1",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "connector-shoulder-strap-1",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 14
+          },
+          {
+            "name": "connector-strap-buckle-1",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-tool-gavel",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 89,
+        "connectorInside": 0,
+        "connectorSampled": 87,
+        "rows": [
+          {
+            "name": "mor-006-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "mor-006-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mor-006-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "connector-hand-grip",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-grip-collar",
+            "isConnector": true,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "connector-wrist-loop",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw3-tool-potion",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 2,
+        "sourceSampled": 179,
+        "connectorInside": 0,
+        "connectorSampled": 98,
+        "rows": [
+          {
+            "name": "che-020-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 2
+          },
+          {
+            "name": "che-020-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "source-recreated-glass-neck-rim",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "che-020-fixed-rounded-stopper",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "che-020-gold-neck-collar",
+            "isConnector": false,
+            "sampled": 34,
+            "inside": 0
+          },
+          {
+            "name": "che-020-blunt-star-relief-front",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-bottle-lower-sleeve",
+            "isConnector": true,
+            "sampled": 38,
+            "inside": 0
+          },
+          {
+            "name": "connector-bottle-grip-band",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-bottle-wrist-loop",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 0
+          }
+        ]
+      }
+    }
+  ]
+}

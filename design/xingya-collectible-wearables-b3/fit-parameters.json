@@ -1,0 +1,818 @@
+[
+  {
+    "id": "cw3-hat-feather",
+    "name": "灰羽侧戴头饰",
+    "slot": "headwear",
+    "anchor": "hat-side-right",
+    "rootPosition": [
+      0.55,
+      3.43,
+      0.35
+    ],
+    "rootRotation": [
+      0.03,
+      -0.16,
+      -0.3
+    ],
+    "rootScale": [
+      0.92,
+      0.92,
+      0.92
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.38027518619554346,
+        3.3443721138826863,
+        0.15162207638797887
+      ],
+      "max": [
+        1.0084918897458997,
+        4.423140980086714,
+        0.48484398332317674
+      ],
+      "size": [
+        0.6282167035503562,
+        1.0787688662040278,
+        0.3332219069351979
+      ]
+    },
+    "measuredSize": [
+      0.6282167035503562,
+      1.0787688662040278,
+      0.3332219069351979
+    ],
+    "scaling": "羽化高度约 0.95–1.05 世界单位；根缩放 0.92，最高点低于 4.6005 安全线。",
+    "connectors": [
+      "弧形深色帽垫",
+      "隐藏鸭嘴夹"
+    ],
+    "materials": [
+      "灰白哑光羽片 #DED9C8/#F0ECDF",
+      "浅金羽轴 #B99B63",
+      "深棕软垫 #5B4A43"
+    ],
+    "recognitionPoints": [
+      "长卵羽轮廓",
+      "中央羽轴",
+      "左右分层羽枝"
+    ],
+    "retainedSourceParts": "不直接保留原细羽枝；以原轮廓为依据重建合并羽片、羽轴和圆头。",
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-clip-oracle",
+    "name": "甲骨刻符圆边发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.69,
+      3.47,
+      0.51
+    ],
+    "rootRotation": [
+      0.04,
+      0.16,
+      0.12
+    ],
+    "rootScale": [
+      0.82,
+      0.82,
+      0.82
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.0492510678214804,
+        3.3789984556698514,
+        0.3628412496121771
+      ],
+      "max": [
+        -0.3967823988713181,
+        4.098508388866437,
+        0.6074258644031463
+      ],
+      "size": [
+        0.6524686689501622,
+        0.7195099331965853,
+        0.24458461479096916
+      ]
+    },
+    "measuredSize": [
+      0.6524686689501622,
+      0.7195099331965853,
+      0.24458461479096916
+    ],
+    "scaling": "原片统一缩至宽约 0.56、高约 0.68、厚约 0.10；根缩放 0.82。",
+    "connectors": [
+      "放大 5.5% 的圆角骨质背框",
+      "隐藏鸭嘴夹"
+    ],
+    "materials": [
+      "原刻符 PNG 内嵌",
+      "暖骨色 #C7AB78 包边",
+      "金色夹件"
+    ],
+    "recognitionPoints": [
+      "不规则骨片",
+      "原刻符",
+      "米黄骨质"
+    ],
+    "retainedSourceParts": [
+      "mesh 0 / 原骨片与刻符贴图，保留原 UV；嵌套父节点矩阵已随克隆保留"
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-clip-salt",
+    "name": "死海晶簇圆尖发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.69,
+      3.45,
+      0.5
+    ],
+    "rootRotation": [
+      0.04,
+      -0.12,
+      -0.1
+    ],
+    "rootScale": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.42895961671546673,
+        3.4064743631596857,
+        0.20927749523570993
+      ],
+      "max": [
+        0.9871888036635033,
+        4.071355153421488,
+        0.7703029016519692
+      ],
+      "size": [
+        0.5582291869480365,
+        0.6648807902618019,
+        0.5610254064162593
+      ]
+    },
+    "measuredSize": [
+      0.5582291869480365,
+      0.6648807902618019,
+      0.5610254064162593
+    ],
+    "scaling": "三晶柱高约 0.40/0.64/0.43，整体目标宽约 0.50；根缩放 0.90。",
+    "connectors": [
+      "浅金椭圆底托",
+      "棕色软质背 plate",
+      "隐藏鸭嘴夹"
+    ],
+    "materials": [
+      "浅蓝绿晶体 #8FC8C4/#B9DDD8",
+      "金托 #D8B36A",
+      "软背 #806B4D"
+    ],
+    "recognitionPoints": [
+      "三根高低错落晶柱",
+      "六边折面",
+      "浅蓝白盐晶"
+    ],
+    "retainedSourceParts": "删除原石座，不沿用原透明材质；重建三枚六边圆头晶柱。",
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-clip-eco",
+    "name": "绿叶环保徽章发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.73,
+      3.47,
+      0.52
+    ],
+    "rootRotation": [
+      0.03,
+      0.16,
+      -0.08
+    ],
+    "rootScale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.9489778337324931,
+        3.4618889035597515,
+        0.3705607966117773
+      ],
+      "max": [
+        -0.4794915815816582,
+        3.941944899967159,
+        0.6066643350984395
+      ],
+      "size": [
+        0.4694862521508349,
+        0.48005599640740737,
+        0.2361035384866622
+      ]
+    },
+    "measuredSize": [
+      0.4694862521508349,
+      0.48005599640740737,
+      0.2361035384866622
+    ],
+    "scaling": "整章缩至约 0.58×0.58，厚度随原模型；根缩放 0.80。",
+    "connectors": [
+      "隐藏式背面鸭嘴夹；删除原别针功能表达"
+    ],
+    "materials": [
+      "金外圈",
+      "蓝底",
+      "绿色圆面",
+      "白绿叶片，沿用源材质"
+    ],
+    "recognitionPoints": [
+      "圆形金框",
+      "绿底白叶",
+      "蓝色底托"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-clip-letter",
+    "name": "红心感恩信发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left-back",
+    "rootPosition": [
+      -0.67,
+      3.42,
+      0.5
+    ],
+    "rootRotation": [
+      0.04,
+      0.13,
+      0.08
+    ],
+    "rootScale": [
+      0.92,
+      0.92,
+      0.92
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.9851751672772717,
+        3.396379745339713,
+        0.30520749325449226
+      ],
+      "max": [
+        -0.4025889990401913,
+        3.902381285517972,
+        0.5778302327948566
+      ],
+      "size": [
+        0.5825861682370804,
+        0.5060015401782589,
+        0.2726227395403643
+      ]
+    },
+    "measuredSize": [
+      0.5825861682370804,
+      0.5060015401782589,
+      0.2726227395403643
+    ],
+    "scaling": "信封统一缩至宽约 0.66、高约 0.50；根缩放 0.92。",
+    "connectors": [
+      "背后圆角封片",
+      "隐藏鸭嘴夹；信纸与信封固定，不做展开"
+    ],
+    "materials": [
+      "米白信封/信纸",
+      "红心封蜡",
+      "金色小夹件"
+    ],
+    "recognitionPoints": [
+      "信封折痕",
+      "露出的信纸",
+      "红色心形封蜡"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-clip-pinecone",
+    "name": "松果鳞片发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.72,
+      3.41,
+      0.49
+    ],
+    "rootRotation": [
+      0.04,
+      -0.15,
+      -0.12
+    ],
+    "rootScale": [
+      0.92,
+      0.92,
+      0.92
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.5683667660868419,
+        3.3878349416886175,
+        0.19494740321518972
+      ],
+      "max": [
+        0.9637065235930529,
+        3.977806058993615,
+        0.673306729432591
+      ],
+      "size": [
+        0.395339757506211,
+        0.5899711173049975,
+        0.47835932621740124
+      ]
+    },
+    "measuredSize": [
+      0.395339757506211,
+      0.5899711173049975,
+      0.47835932621740124
+    ],
+    "scaling": "松果缩至约 0.38 宽、0.62 高、0.34 深；根缩放 0.92。",
+    "connectors": [
+      "棕色弧形夹杯",
+      "隐藏鸭嘴夹；短柄保留但不做尖锐端点"
+    ],
+    "materials": [
+      "四层棕色源木质材质",
+      "深棕夹杯 #76513E"
+    ],
+    "recognitionPoints": [
+      "卵形松果",
+      "层叠鳞片",
+      "短木柄"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-clip-element",
+    "name": "碳氧元素方块发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right-front",
+    "rootPosition": [
+      0.73,
+      3.48,
+      0.53
+    ],
+    "rootRotation": [
+      0.06,
+      -0.18,
+      0.08
+    ],
+    "rootScale": [
+      0.82,
+      0.82,
+      0.82
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.43373433445839993,
+        3.4512843287275548,
+        0.21981658800228465
+      ],
+      "max": [
+        0.9888085923450605,
+        3.955071681054589,
+        0.8098794352518828
+      ],
+      "size": [
+        0.5550742578866605,
+        0.5037873523270342,
+        0.5900628472495981
+      ]
+    },
+    "measuredSize": [
+      0.5550742578866605,
+      0.5037873523270342,
+      0.5900628472495981
+    ],
+    "scaling": "立方体等比缩至约 0.55；根缩放 0.82。",
+    "connectors": [
+      "隐藏鸭嘴夹贴于背面"
+    ],
+    "materials": [
+      "浅蓝白立方体",
+      "原 C/O 与原子序数 PNG 贴图全部内嵌"
+    ],
+    "recognitionPoints": [
+      "白色圆角方块",
+      "C 与 O 字面",
+      "原子序数 6/8"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-ear-shell",
+    "name": "橙红扇贝耳坠",
+    "slot": "ear",
+    "anchor": "ear-pair",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.2421695007442173,
+        2.7083288074105343,
+        0.1312988471970457
+      ],
+      "max": [
+        1.2427770399690887,
+        3.3756304052463926,
+        0.6126029453434141
+      ],
+      "size": [
+        2.484946540713306,
+        0.6673015978358583,
+        0.4813040981463684
+      ]
+    },
+    "measuredSize": [
+      2.484946540713306,
+      0.6673015978358583,
+      0.4813040981463684
+    ],
+    "scaling": "单壳宽约 0.62、高约 0.50；左右中心 X=±0.97、Y=2.73、Z=0.36。",
+    "connectors": [
+      "金色耳钩",
+      "跳环",
+      "奶白铰合垫；一对占一个 ear 槽"
+    ],
+    "materials": [
+      "橙红壳 #D97945",
+      "浅橙放射肋 #EFAA70",
+      "奶白铰合 #F0D6AE"
+    ],
+    "recognitionPoints": [
+      "扇形轮廓",
+      "放射肋",
+      "浅色铰合部"
+    ],
+    "retainedSourceParts": "不直接复用原壳网格；重建带厚度的圆边扇壳、七条放射肋和铰合部。",
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-mask-scale",
+    "name": "珠光鱼鳞侧颊面饰",
+    "slot": "mask",
+    "anchor": "face-right-cheek",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.48359643456017337,
+        2.629992169428836,
+        0.01576245203614235
+      ],
+      "max": [
+        1.1458078495157813,
+        3.3574285717781005,
+        0.8182008532590985
+      ],
+      "size": [
+        0.662211414955608,
+        0.7274364023492645,
+        0.8024384012229562
+      ]
+    },
+    "measuredSize": [
+      0.662211414955608,
+      0.7274364023492645,
+      0.8024384012229562
+    ],
+    "scaling": "鳞片面约 0.62 宽、0.54 高；pivot=[0.77,2.76,0.61]，旋转 [-0.04,0.60,-0.25] rad。",
+    "connectors": [
+      "浅色圆钝包边",
+      "透明固定丝",
+      "脸颊软垫"
+    ],
+    "materials": [
+      "灰白珠光 #C8D2BD",
+      "浅包边 #E7E6CD",
+      "同心纹 #879781"
+    ],
+    "recognitionPoints": [
+      "不对称扇鳞",
+      "五条同心生长纹",
+      "珠光灰白表面"
+    ],
+    "retainedSourceParts": "参考原鳞片生长纹重建单片薄壳、内外双层与包边；由 ear 调整为 right-cheek mask。",
+    "omittedSourceParts": [],
+    "v1SocketWorldReference": [
+      0,
+      3.12,
+      0.8
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -3.12,
+      -0.8
+    ],
+    "note": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both."
+  },
+  {
+    "id": "cw3-back-seedbag",
+    "name": "自然种子小背袋",
+    "slot": "back",
+    "anchor": "back-torso",
+    "rootPosition": [
+      0,
+      1.7,
+      -0.86
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      0.94,
+      0.94,
+      0.94
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.3568749749660492,
+        1.6999999999999997,
+        -1.059584341095607
+      ],
+      "max": [
+        0.35412894070148465,
+        2.6099735581874848,
+        -0.22361306548118598
+      ],
+      "size": [
+        0.7110039156675338,
+        0.909973558187485,
+        0.835971275614421
+      ]
+    },
+    "measuredSize": [
+      0.7110039156675338,
+      0.909973558187485,
+      0.835971275614421
+    ],
+    "scaling": "袋身目标约 0.66 宽、0.76 高、0.48 深；根位置 [0,1.70,-0.86]、缩放 0.94。",
+    "connectors": [
+      "卷边束口",
+      "固定绳结与三枚种子浮雕",
+      "双肩带",
+      "顶部提手",
+      "贴背软垫"
+    ],
+    "materials": [
+      "土黄袋身/绿色叶补丁沿用源材质",
+      "深棕绳带 #5D4630/#6B5144",
+      "种子 #B78036",
+      "金扣"
+    ],
+    "recognitionPoints": [
+      "土黄布袋",
+      "绿色叶补丁",
+      "束口绳",
+      "固定种子浮雕"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "omittedSourceParts": [
+      2,
+      3
+    ],
+    "v1SocketWorldReference": [
+      0,
+      2.1,
+      -0.43
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.4,
+      -0.43
+    ],
+    "note": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both."
+  },
+  {
+    "id": "cw3-tool-gavel",
+    "name": "圆边木法槌握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.72,
+      1.5,
+      0.63
+    ],
+    "rootRotation": [
+      0.1,
+      -0.12,
+      -0.12
+    ],
+    "rootScale": [
+      1.06,
+      1.06,
+      1.06
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.45200232858110323,
+        1.0661301260124916,
+        0.481743129663005
+      ],
+      "max": [
+        1.1676786861248638,
+        1.8570047346066252,
+        0.808550581140243
+      ],
+      "size": [
+        0.7156763575437606,
+        0.7908746085941336,
+        0.32680745147723805
+      ]
+    },
+    "measuredSize": [
+      0.7156763575437606,
+      0.7908746085941336,
+      0.32680745147723805
+    ],
+    "scaling": "槌头/柄整体目标约 0.50 宽、0.62 高、0.30 深；根位置 [0.72,1.50,0.63]、缩放 1.06。",
+    "connectors": [
+      "沿原斜柄放置的皮套",
+      "金色箍",
+      "腕带；不增加第二根竖柄"
+    ],
+    "materials": [
+      "原木色/金色环箍",
+      "棕皮握套 #76513E"
+    ],
+    "recognitionPoints": [
+      "横向木槌头",
+      "双金箍",
+      "斜短柄"
+    ],
+    "retainedSourceParts": [
+      3,
+      4,
+      5
+    ],
+    "omittedSourceParts": [
+      0,
+      1,
+      2
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  },
+  {
+    "id": "cw3-tool-potion",
+    "name": "星纹紫晶装饰瓶握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.72,
+      1.47,
+      0.62
+    ],
+    "rootRotation": [
+      0.06,
+      -0.1,
+      0.1
+    ],
+    "rootScale": [
+      1.02,
+      1.02,
+      1.02
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.4696089680648574,
+        1.0968251426276623,
+        0.3818926086906572
+      ],
+      "max": [
+        1.0883308848179518,
+        1.8872512093984386,
+        0.8654815439256643
+      ],
+      "size": [
+        0.6187219167530944,
+        0.7904260667707763,
+        0.4835889352350071
+      ]
+    },
+    "measuredSize": [
+      0.6187219167530944,
+      0.7904260667707763,
+      0.4835889352350071
+    ],
+    "scaling": "瓶身目标约 0.40 宽、0.62 高、0.40 深；根位置 [0.72,1.47,0.62]、缩放 1.02。",
+    "connectors": [
+      "固定瓶塞",
+      "瓶颈金环",
+      "下部皮套",
+      "腕绳；删除支架和外置环架"
+    ],
+    "materials": [
+      "浅蓝透明玻璃 opacity≈0.40、depthWrite=false",
+      "紫色装饰内芯",
+      "金星与金环",
+      "棕皮套"
+    ],
+    "recognitionPoints": [
+      "圆肚瓶",
+      "紫色内芯",
+      "金色星纹",
+      "固定瓶塞"
+    ],
+    "retainedSourceParts": [
+      1,
+      3
+    ],
+    "omittedSourceParts": [
+      0,
+      2
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform."
+  }
+]

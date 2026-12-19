@@ -1,0 +1,310 @@
+{
+  "schema": "xingya-legacy-slot-snapshot/v1",
+  "note": "Read-only snapshot used to validate b3 compatibility IDs. Not copied production config.",
+  "sources": {
+    "headwear8": "xingya-headwear-batch1/parameters/design-items.json",
+    "accessories20": "xingya-accessories-20/items.json",
+    "bottomsShoes8": "xingya-bottoms-shoes-batch1.tar.gz!PACKAGE.json",
+    "formal": "src/utils/partnerCatalog.js @ 296c459"
+  },
+  "headwear8": [
+    {
+      "id": "hat-paper-boat",
+      "slot": "headwear",
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": []
+    },
+    {
+      "id": "hat-magnifier",
+      "slot": "headwear",
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": []
+    },
+    {
+      "id": "hat-hourglass",
+      "slot": "headwear",
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": []
+    },
+    {
+      "id": "hat-rain-cloud",
+      "slot": "headwear",
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": []
+    },
+    {
+      "id": "helm-diver",
+      "slot": "headwear",
+      "clearSlotsOnWear": [
+        "glasses",
+        "mask",
+        "ear"
+      ],
+      "suppressVisualSlots": [
+        "hair"
+      ]
+    },
+    {
+      "id": "hat-rocket",
+      "slot": "headwear",
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": []
+    },
+    {
+      "id": "hat-lighthouse",
+      "slot": "headwear",
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": []
+    },
+    {
+      "id": "hat-moon-cradle",
+      "slot": "headwear",
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": []
+    }
+  ],
+  "accessories20": [
+    {
+      "id": "b6-hat-antenna",
+      "slot": "headwear",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "headwear"
+      ]
+    },
+    {
+      "id": "b6-hat-perfect-orbit",
+      "slot": "headwear",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "headwear"
+      ]
+    },
+    {
+      "id": "b6-glass-bolt",
+      "slot": "glasses",
+      "eyeCoverage": "transparent-lenses",
+      "coverage": null,
+      "mutexGroups": [
+        "glasses",
+        "glasses-vs-any-mask-current-v1"
+      ]
+    },
+    {
+      "id": "b6-mask-lucky-star",
+      "slot": "mask",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "mask",
+        "glasses-vs-any-mask-current-v1",
+        "face-paint-blush-eye-makeup",
+        "legacy-face-mark"
+      ]
+    },
+    {
+      "id": "b6-badge-perfect-star",
+      "slot": "badge",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "badge"
+      ]
+    },
+    {
+      "id": "b6-tool-pencil",
+      "slot": "tool",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "tool",
+        "handheld-right-root-space-approval"
+      ]
+    },
+    {
+      "id": "b6-hat-open-book",
+      "slot": "headwear",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "headwear"
+      ]
+    },
+    {
+      "id": "b6-hat-planet-phone",
+      "slot": "headwear",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "headwear"
+      ]
+    },
+    {
+      "id": "b6-glass-heart",
+      "slot": "glasses",
+      "eyeCoverage": "transparent-lenses",
+      "coverage": null,
+      "mutexGroups": [
+        "glasses",
+        "glasses-vs-any-mask-current-v1"
+      ]
+    },
+    {
+      "id": "b6-glass-check-visor",
+      "slot": "glasses",
+      "eyeCoverage": "transparent-lenses",
+      "coverage": null,
+      "mutexGroups": [
+        "glasses",
+        "glasses-vs-any-mask-current-v1"
+      ]
+    },
+    {
+      "id": "b6-mask-check-blush",
+      "slot": "mask",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "mask",
+        "glasses-vs-any-mask-current-v1",
+        "face-paint-blush-eye-makeup",
+        "legacy-face-mark"
+      ]
+    },
+    {
+      "id": "b6-mask-rainbow",
+      "slot": "mask",
+      "eyeCoverage": "unknown",
+      "coverage": null,
+      "mutexGroups": [
+        "mask",
+        "glasses-vs-any-mask-current-v1",
+        "face-paint-blush-eye-makeup",
+        "legacy-face-mark"
+      ]
+    },
+    {
+      "id": "b6-glass-monocle",
+      "slot": "glasses",
+      "eyeCoverage": "transparent-lenses",
+      "coverage": null,
+      "mutexGroups": [
+        "glasses",
+        "glasses-vs-any-mask-current-v1"
+      ]
+    },
+    {
+      "id": "b6-glass-cat-eye",
+      "slot": "glasses",
+      "eyeCoverage": "transparent-lenses",
+      "coverage": null,
+      "mutexGroups": [
+        "glasses",
+        "glasses-vs-any-mask-current-v1"
+      ]
+    },
+    {
+      "id": "b6-mask-fox",
+      "slot": "mask",
+      "eyeCoverage": "eye-openings",
+      "coverage": null,
+      "mutexGroups": [
+        "mask",
+        "glasses-vs-any-mask-current-v1",
+        "face-mask-solid"
+      ]
+    },
+    {
+      "id": "b6-mask-moon-blindfold",
+      "slot": "mask",
+      "eyeCoverage": "opaque",
+      "coverage": null,
+      "mutexGroups": [
+        "mask",
+        "glasses-vs-any-mask-current-v1",
+        "face-mask-solid",
+        "iris-opaque-conflict"
+      ]
+    },
+    {
+      "id": "b6-mask-peacock",
+      "slot": "mask",
+      "eyeCoverage": "none",
+      "coverage": null,
+      "mutexGroups": [
+        "mask",
+        "glasses-vs-any-mask-current-v1",
+        "face-paint-blush-eye-makeup",
+        "legacy-face-mark"
+      ]
+    },
+    {
+      "id": "b6-mask-meteor-tear",
+      "slot": "mask",
+      "eyeCoverage": "none",
+      "coverage": null,
+      "mutexGroups": [
+        "mask",
+        "glasses-vs-any-mask-current-v1",
+        "face-paint-blush-eye-makeup",
+        "legacy-face-mark"
+      ]
+    },
+    {
+      "id": "b6-iris-galaxy",
+      "slot": "iris",
+      "eyeCoverage": "iris-only",
+      "coverage": null,
+      "mutexGroups": [
+        "iris",
+        "iris-only-with-transparent-lenses-or-eye-openings"
+      ]
+    },
+    {
+      "id": "b6-iris-amber-cat",
+      "slot": "iris",
+      "eyeCoverage": "iris-only",
+      "coverage": null,
+      "mutexGroups": [
+        "iris",
+        "iris-only-with-transparent-lenses-or-eye-openings"
+      ]
+    }
+  ],
+  "bottomsShoes8": [
+    {
+      "id": "bot-pants",
+      "slot": "bottom"
+    },
+    {
+      "id": "bot-cargo",
+      "slot": "bottom"
+    },
+    {
+      "id": "b7-bottom-cloud-jogger",
+      "slot": "bottom"
+    },
+    {
+      "id": "b7-bottom-star-shorts",
+      "slot": "bottom"
+    },
+    {
+      "id": "shoe-sneaker",
+      "slot": "shoes"
+    },
+    {
+      "id": "shoe-boot",
+      "slot": "shoes"
+    },
+    {
+      "id": "shoe-tall",
+      "slot": "shoes"
+    },
+    {
+      "id": "b7-shoe-orbit-runner",
+      "slot": "shoes"
+    }
+  ]
+}

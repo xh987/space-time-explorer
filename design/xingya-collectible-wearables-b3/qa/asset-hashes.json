@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cw3-hat-feather",
+    "modelBytes": 247188,
+    "modelSha256": "a15ba5dc52fa7bba5340ac40debb99fb059ee8e09b88e489c1b37f6cdb165265",
+    "thumbBytes": 4332,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-clip-oracle",
+    "modelBytes": 334444,
+    "modelSha256": "487053003cd55f4314cd197a035859c7ff8146151f3ca4af250fa4a1484792e2",
+    "thumbBytes": 6008,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-clip-salt",
+    "modelBytes": 140252,
+    "modelSha256": "317fe127d3395500efd17f8d086b9a25a42148777755cc46938b38eb84051602",
+    "thumbBytes": 5360,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-clip-eco",
+    "modelBytes": 313824,
+    "modelSha256": "d4135c7cdcadec248b7735bb6dd1fd7e065956745570eb9979ad74afd5ef42f3",
+    "thumbBytes": 7220,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-clip-letter",
+    "modelBytes": 439376,
+    "modelSha256": "a3a4d1b0afbd15bfebf4f0fe9f4bb98e0caf76ba09eae98053b7c25a1ee0ffa9",
+    "thumbBytes": 5072,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-clip-pinecone",
+    "modelBytes": 630804,
+    "modelSha256": "c69727bcaa69a6cd297d002cb1acf7dc5ce77d8fa3e8323cda63e22416cd6460",
+    "thumbBytes": 5954,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-clip-element",
+    "modelBytes": 94432,
+    "modelSha256": "8172755f55e8bd39d2752e1df66f5fc567c799e2e76f3753765dedac3969cacd",
+    "thumbBytes": 5638,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-ear-shell",
+    "modelBytes": 403644,
+    "modelSha256": "c7f1fc373b12a19998a8276fee28edd0e13bd719703b2408a3b241c15d2da9b4",
+    "thumbBytes": 6510,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-mask-scale",
+    "modelBytes": 322688,
+    "modelSha256": "5af300954ee495dff8d6cceacae2090f0e649bcaa04fd8653c3189715e288833",
+    "thumbBytes": 6734,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-back-seedbag",
+    "modelBytes": 372108,
+    "modelSha256": "d26fc47d244a184bc9d5c976628222976b2d61cb31c5eedf1456c2bf83263192",
+    "thumbBytes": 3920,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-tool-gavel",
+    "modelBytes": 74580,
+    "modelSha256": "36c95f1703a7e78d304ad4698d0f60ca39bdf3e108f8cdb3a56d7b11594c56b8",
+    "thumbBytes": 6598,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw3-tool-potion",
+    "modelBytes": 194332,
+    "modelSha256": "8a12e83da8ee152ca9131c328eaeea28dc6d2526de41925e68be005dcb688b05",
+    "thumbBytes": 6130,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  }
+]
