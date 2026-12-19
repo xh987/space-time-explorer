@@ -1,0 +1,25 @@
+sourceId,sourceName,originalDecision,b3Decision,finalSlot,reason
+his-003,甲骨片,NEXT,SELECTED,hairClip,保留原刻符贴图并磨圆外缘；不释读不新增卜辞
+his-009,指南针,NEXT,NOT_THIS_BATCH,tool,与 b2 geo-020 航海罗盘功能重复；本批保留法槌和装饰瓶两种手持轮廓
+his-017,开国大典纪念章,NEXT,NOT_THIS_BATCH,hairClip,与现有圆形徽章同槽竞争；本批优先不同轮廓，历史文字与审核要求待专项确认
+geo-006,香料包,NEXT,NOT_THIS_BATCH,back,8588 面且颗粒/香味语义需额外简化；本批选识别更直观的 bio-006 种子袋
+geo-018,极地冰芯模型,NEXT,NOT_THIS_BATCH,back,透明长筒与沙瓶/时间胶囊轮廓重复；待背部轮廓空缺时再评
+geo-019,死海盐晶,NEXT,SELECTED,hairClip,去石座并重建三枚圆头晶柱；不新建 crown
+mor-003,志愿徽章,NEXT,NOT_THIS_BATCH,hairClip,与环保叶徽同属圆形徽章；避免自行使用志愿组织标识
+mor-006,法槌模型,NEXT,SELECTED,tool,删除底座/声块，槌头柄尾倒圆并去敲击功能
+mor-007,国旗徽章,NEXT,NOT_THIS_BATCH,hairClip,国旗图案规范与角度/变形审核无把握；本批不选，不进行商业化改色
+mor-009,环保徽章,NEXT,SELECTED,hairClip,保留金蓝绿白与叶脉；不使用官方组织标识
+mor-010,感恩信,NEXT,SELECTED,hairClip,信封信纸固定，不展开不新增真实文字
+mor-013,民族团结徽章,NEXT,NOT_THIS_BATCH,hairClip,5456 面且彩珠小件多、远距易糊；本批不增加第二款复杂圆徽
+mor-015,网络文明书签,NEXT,NOT_THIS_BATCH,hairClip,与 b2 宪法书签同形；需先做更大刀阔斧的轮廓区分
+mor-019,和平鸽徽章,NEXT,NOT_THIS_BATCH,hairClip,6680 面且鸽翼细节在 48px 易丢失；本批优先甲骨/松果等不同轮廓
+mor-020,共和国勋章,NEXT,NOT_THIS_BATCH,hairClip,放射尖角和官方凭证语义需专项审核；本批不复制
+bio-003,鸟羽,NEXT,SELECTED,headwear,NEXT 唯一明确头饰；合并羽枝并圆钝羽轴顶端
+bio-004,松果,NEXT,SELECTED,hairClip,层叠鳞片识别强；提高明暗对比并加圆钝夹座
+bio-006,种子袋,NEXT,SELECTED,back,落地种子改固定浮雕；删除散件并加背带
+bio-007,贝壳,NEXT,SELECTED,ear,橙红扇壳与放射肋清楚；壳缘磨圆并成对
+bio-008,蜂巢块,NEXT,NOT_THIS_BATCH,hairClip,巢室远距易糊且与松果同为自然块状；留待与松果试穿对比后选其一
+bio-013,鱼鳞片,NEXT,SELECTED,mask,原议 ear；因 NEXT 无面饰且与扇贝同形，本批调整为侧颊鳞片面饰并记录槽位变更
+che-001,元素方块,NEXT,SELECTED,hairClip,保留现有 C/O 与原子序数贴图；不扩展周期表
+che-005,pH 试纸,NEXT,NOT_THIS_BATCH,hairClip,色阶易被理解为真实检测结论且与元素方块同为小矩形；待去测量语义方案确认
+che-020,炼金瓶,NEXT,SELECTED,tool,去支架、固定瓶塞，紫色仅作装饰；无药方/功效/饮用玩法

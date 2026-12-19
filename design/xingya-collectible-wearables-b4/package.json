@@ -1,0 +1,23 @@
+{
+  "name": "xingya-collectible-wearables-b4-design",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Design-only wearable conversions from the 100 collectibles. No formal catalog or commerce changes.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "review": "node tools/preview-contact.mjs",
+    "render": "node tools/produce.mjs",
+    "export-items": "node tools/export-items.mjs",
+    "images": "python3 tools/postprocess.py",
+    "finalize": "python3 tools/finalize.py"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "24.31.0"
+  }
+}

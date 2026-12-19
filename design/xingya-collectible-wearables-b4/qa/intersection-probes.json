@@ -1,0 +1,990 @@
+{
+  "generatedAt": "2026-12-19T16:58:02.806Z",
+  "scope": "Up to 28 stratified vertices per mesh, +Z ray parity against the single avatar mesh. Risk index only; closed hood/hair and intentional connector seating can be counted as inside. Not proof of no triangle collision.",
+  "results": [
+    {
+      "id": "cw4-tool-compass-history",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 2,
+        "sourceSampled": 239,
+        "connectorInside": 0,
+        "connectorSampled": 57,
+        "rows": [
+          {
+            "name": "his-009-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "his-009-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "his-009-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 2
+          },
+          {
+            "name": "his-009-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "his-009-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "his-009-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "his-009-part-6-mesh_6",
+            "isConnector": false,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "his-009-part-7-mesh_7",
+            "isConnector": false,
+            "sampled": 31,
+            "inside": 0
+          },
+          {
+            "name": "connector-compass-leather-palm-sleeve",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-compass-wrist-loop",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-founding-medal",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 68,
+        "sourceSampled": 236,
+        "connectorInside": 13,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "his-017-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "his-017-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "his-017-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 9
+          },
+          {
+            "name": "his-017-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 13
+          },
+          {
+            "name": "his-017-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 16
+          },
+          {
+            "name": "his-017-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 6,
+            "inside": 3
+          },
+          {
+            "name": "his-017-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 11
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 13
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-back-spicepouch",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 327,
+        "connectorInside": 75,
+        "connectorSampled": 145,
+        "rows": [
+          {
+            "name": "geo-006-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-0",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-1",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-2",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-3",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-4",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-5",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-6",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-spice-relief-7",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "geo-006-fixed-top-cord",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-back-soft-panel",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 9
+          },
+          {
+            "name": "connector-shoulder-strap--1",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 19
+          },
+          {
+            "name": "connector-strap-buckle--1",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 8
+          },
+          {
+            "name": "connector-shoulder-strap-1",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 20
+          },
+          {
+            "name": "connector-strap-buckle-1",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-back-icecore",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 0,
+        "sourceSampled": 145,
+        "connectorInside": 77,
+        "connectorSampled": 175,
+        "rows": [
+          {
+            "name": "geo-018-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-018-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-018-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-018-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "geo-018-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-fixed-clear-cylinder-cap",
+            "isConnector": true,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "connector-back-soft-panel",
+            "isConnector": true,
+            "sampled": 31,
+            "inside": 9
+          },
+          {
+            "name": "connector-shoulder-strap--1",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 19
+          },
+          {
+            "name": "connector-strap-buckle--1",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 11
+          },
+          {
+            "name": "connector-shoulder-strap-1",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 19
+          },
+          {
+            "name": "connector-strap-buckle-1",
+            "isConnector": true,
+            "sampled": 28,
+            "inside": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-volunteer-heart",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 82,
+        "sourceSampled": 263,
+        "connectorInside": 19,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "mor-003-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 15
+          },
+          {
+            "name": "mor-003-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 6
+          },
+          {
+            "name": "mor-003-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 6
+          },
+          {
+            "name": "mor-003-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "mor-003-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 12
+          },
+          {
+            "name": "mor-003-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 3
+          },
+          {
+            "name": "mor-003-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 6
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 18
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-flag",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 64,
+        "sourceSampled": 87,
+        "connectorInside": 45,
+        "connectorSampled": 58,
+        "rows": [
+          {
+            "name": "mor-007-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 19
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "connector-flag-rounded-clear-envelope",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-unity",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 118,
+        "sourceSampled": 377,
+        "connectorInside": 11,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "mor-013-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 13
+          },
+          {
+            "name": "mor-013-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "mor-013-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 2
+          },
+          {
+            "name": "mor-013-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 11
+          },
+          {
+            "name": "mor-013-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 9
+          },
+          {
+            "name": "mor-013-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mor-013-part-6-mesh_6",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mor-013-part-7-mesh_7",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 23
+          },
+          {
+            "name": "mor-013-part-8-mesh_8",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 8
+          },
+          {
+            "name": "mor-013-part-9-mesh_9",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 0
+          },
+          {
+            "name": "mor-013-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 7
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-civilized-web",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 81,
+        "sourceSampled": 292,
+        "connectorInside": 0,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "mor-015-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 10
+          },
+          {
+            "name": "mor-015-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mor-015-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 2
+          },
+          {
+            "name": "mor-015-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "mor-015-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 0
+          },
+          {
+            "name": "mor-015-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 30
+          },
+          {
+            "name": "mor-015-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 8
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mor-015-rounded-blunt-tip-cap",
+            "isConnector": false,
+            "sampled": 32,
+            "inside": 31
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-dove",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 160,
+        "sourceSampled": 378,
+        "connectorInside": 18,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "mor-019-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "mor-019-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "mor-019-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 3
+          },
+          {
+            "name": "mor-019-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 28,
+            "inside": 12
+          },
+          {
+            "name": "mor-019-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 31,
+            "inside": 14
+          },
+          {
+            "name": "mor-019-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 9
+          },
+          {
+            "name": "mor-019-part-6-mesh_6",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 11
+          },
+          {
+            "name": "mor-019-part-7-mesh_7",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mor-019-part-8-mesh_8",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "mor-019-part-9-mesh_9",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 29
+          },
+          {
+            "name": "mor-019-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 3
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 18
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-medal-rays",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 163,
+        "sourceSampled": 549,
+        "connectorInside": 15,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "mor-020-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 19
+          },
+          {
+            "name": "mor-020-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 15
+          },
+          {
+            "name": "mor-020-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 7
+          },
+          {
+            "name": "mor-020-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 9
+          },
+          {
+            "name": "mor-020-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 30,
+            "inside": 11
+          },
+          {
+            "name": "mor-020-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 16
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 1
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 11
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 15
+          },
+          {
+            "name": "mor-020-rounded-ray-0",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 35
+          },
+          {
+            "name": "mor-020-rounded-ray-1",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 4
+          },
+          {
+            "name": "mor-020-rounded-ray-2",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 0
+          },
+          {
+            "name": "mor-020-rounded-ray-3",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 0
+          },
+          {
+            "name": "mor-020-rounded-ray-4",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 0
+          },
+          {
+            "name": "mor-020-rounded-ray-5",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 0
+          },
+          {
+            "name": "mor-020-rounded-ray-6",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 0
+          },
+          {
+            "name": "mor-020-rounded-ray-7",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 0
+          },
+          {
+            "name": "mor-020-rounded-ray-11",
+            "isConnector": false,
+            "sampled": 35,
+            "inside": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-honeycomb",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 67,
+        "sourceSampled": 174,
+        "connectorInside": 17,
+        "connectorSampled": 29,
+        "rows": [
+          {
+            "name": "bio-008-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 12
+          },
+          {
+            "name": "bio-008-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 14
+          },
+          {
+            "name": "bio-008-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 12
+          },
+          {
+            "name": "bio-008-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 13
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 1
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 15
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 17
+          }
+        ]
+      }
+    },
+    {
+      "id": "cw4-clip-ph-strip",
+      "probe": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInside": 42,
+        "sourceSampled": 325,
+        "connectorInside": 8,
+        "connectorSampled": 58,
+        "rows": [
+          {
+            "name": "che-005-part-0-mesh_0",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 5
+          },
+          {
+            "name": "che-005-part-1-mesh_1",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "che-005-part-2-mesh_2",
+            "isConnector": false,
+            "sampled": 6,
+            "inside": 0
+          },
+          {
+            "name": "che-005-part-3-mesh_3",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "che-005-part-4-mesh_4",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "che-005-part-5-mesh_5",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "che-005-part-6-mesh_6",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 5
+          },
+          {
+            "name": "che-005-part-7-mesh_7",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 12
+          },
+          {
+            "name": "che-005-part-8-mesh_8",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 12
+          },
+          {
+            "name": "che-005-soft-thin-backplate",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 8
+          },
+          {
+            "name": "clip-upper-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-lower-gold",
+            "isConnector": false,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "clip-soft-pad",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 0
+          },
+          {
+            "name": "connector-ph-rounded-clear-edge-seal",
+            "isConnector": true,
+            "sampled": 29,
+            "inside": 8
+          }
+        ]
+      }
+    }
+  ]
+}

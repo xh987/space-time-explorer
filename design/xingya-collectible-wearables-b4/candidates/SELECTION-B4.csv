@@ -1,0 +1,13 @@
+sourceId,sourceName,b4Decision,finalSlot,reason
+his-009,指南针,SELECTED,tool,保留表盘和红白指针；与b2罗盘同槽互斥；不做导航功能
+his-017,开国大典纪念章,SELECTED,hairClip,保留金星和红黑绶带；历史内容审核；不新增文字
+geo-006,香料包,SELECTED,back,散粒改固定浮雕；不表达香味和食用
+geo-018,极地冰芯模型,SELECTED,back,透明层固定并加背带；检查移动端排序
+mor-003,志愿徽章,SELECTED,hairClip,红心白星蓝托；不使用官方志愿组织标识
+mor-007,国旗徽章,SELECTED,hairClip,仅保留原旗面贴图和五星布局；合规审核前不得上架；建议价0
+mor-013,民族团结徽章,SELECTED,hairClip,彩珠固定并减面；不宣称官方标识
+mor-015,网络文明书签,SELECTED,hairClip,保留WiFi盾牌；圆钝底端；不新增评分功能
+mor-019,和平鸽徽章,SELECTED,hairClip,保留白鸽橄榄枝并简化高面浮雕；不宣称官方标识
+mor-020,共和国勋章模型,SELECTED,hairClip,放射条改圆头；不复制官方授予凭证；内容审核
+bio-008,蜂巢块,SELECTED,hairClip,巢室放大并圆化；无蜜蜂蜂蜜或食用暗示
+che-005,pH 试纸,SELECTED,hairClip,保留原色阶；不写数值或检测结论

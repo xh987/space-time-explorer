@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-19T16:55:14.546Z",
+  "results": [
+    {
+      "id": "cw4-tool-compass-history",
+      "sourceId": "his-009",
+      "bytes": 726916,
+      "meshes": 10,
+      "vertices": 21468,
+      "triangles": 7380
+    },
+    {
+      "id": "cw4-clip-founding-medal",
+      "sourceId": "his-017",
+      "bytes": 426892,
+      "meshes": 10,
+      "vertices": 12648,
+      "triangles": 5038
+    },
+    {
+      "id": "cw4-back-spicepouch",
+      "sourceId": "geo-006",
+      "bytes": 316764,
+      "meshes": 16,
+      "vertices": 8839,
+      "triangles": 5100
+    },
+    {
+      "id": "cw4-back-icecore",
+      "sourceId": "geo-018",
+      "bytes": 409612,
+      "meshes": 11,
+      "vertices": 12195,
+      "triangles": 4964
+    },
+    {
+      "id": "cw4-clip-volunteer-heart",
+      "sourceId": "mor-003",
+      "bytes": 434188,
+      "meshes": 10,
+      "vertices": 13002,
+      "triangles": 5156
+    },
+    {
+      "id": "cw4-clip-flag",
+      "sourceId": "mor-007",
+      "bytes": 171248,
+      "meshes": 5,
+      "vertices": 4806,
+      "triangles": 2424
+    },
+    {
+      "id": "cw4-clip-unity",
+      "sourceId": "mor-013",
+      "bytes": 440932,
+      "meshes": 14,
+      "vertices": 13083,
+      "triangles": 5210
+    },
+    {
+      "id": "cw4-clip-civilized-web",
+      "sourceId": "mor-015",
+      "bytes": 326780,
+      "meshes": 11,
+      "vertices": 9565,
+      "triangles": 4236
+    },
+    {
+      "id": "cw4-clip-dove",
+      "sourceId": "mor-019",
+      "bytes": 373944,
+      "meshes": 14,
+      "vertices": 10760,
+      "triangles": 5092
+    },
+    {
+      "id": "cw4-clip-medal-rays",
+      "sourceId": "mor-020",
+      "bytes": 257932,
+      "meshes": 18,
+      "vertices": 6877,
+      "triangles": 4119
+    },
+    {
+      "id": "cw4-clip-honeycomb",
+      "sourceId": "bio-008",
+      "bytes": 400824,
+      "meshes": 7,
+      "vertices": 12054,
+      "triangles": 4840
+    },
+    {
+      "id": "cw4-clip-ph-strip",
+      "sourceId": "che-005",
+      "bytes": 460792,
+      "meshes": 14,
+      "vertices": 13632,
+      "triangles": 5366
+    }
+  ]
+}

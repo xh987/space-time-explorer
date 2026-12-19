@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cw4-tool-compass-history",
+    "modelBytes": 726916,
+    "modelSha256": "9a3c1e0a4b8c6cf97c58b69944b3b17403394eff64e7125e0255ca0a8dabe2f8",
+    "thumbBytes": 4742,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-founding-medal",
+    "modelBytes": 426892,
+    "modelSha256": "8d83da32f9c381e71f618436b8a4c78a909fee745d401f38ef7d539ad103aa52",
+    "thumbBytes": 6108,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-back-spicepouch",
+    "modelBytes": 316764,
+    "modelSha256": "5837b2e1cbb5b6e0a512eb4b3dcff819bcd9b99060661cd769d5c0fd37319272",
+    "thumbBytes": 6028,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-back-icecore",
+    "modelBytes": 409612,
+    "modelSha256": "1358c8191318dfc649c8fad2b074cc7e00d2f8088f8f12e20dfe44346f56c8b1",
+    "thumbBytes": 7102,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-volunteer-heart",
+    "modelBytes": 434188,
+    "modelSha256": "825dfa328992308df205db1a011c90b735ac4aefc18b7e58b7f9d7a24a3b2a02",
+    "thumbBytes": 6052,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-flag",
+    "modelBytes": 171248,
+    "modelSha256": "a9c82ae9e84125b2cee4a23e105714c0d6466721b20cc18d5d4d6328f66ee0ff",
+    "thumbBytes": 1776,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-unity",
+    "modelBytes": 440932,
+    "modelSha256": "2e93d4f69c15a4b8db53e46bde11f4c33454917af53b13906a1b5493eec4bc4f",
+    "thumbBytes": 6096,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-civilized-web",
+    "modelBytes": 326780,
+    "modelSha256": "efa3c5a81bc84ba66b39ec1baaf61dcf7134b3d17a86989a1878f8db624b81a2",
+    "thumbBytes": 3810,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-dove",
+    "modelBytes": 373944,
+    "modelSha256": "9115405a3667219612712c2ddf86310012f5cd60ad8b42526bb4de5284dacf97",
+    "thumbBytes": 6606,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-medal-rays",
+    "modelBytes": 257932,
+    "modelSha256": "bf5488cc88e9088adc98328b2f172749777eb440029859f0e768ec7334109113",
+    "thumbBytes": 10434,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-honeycomb",
+    "modelBytes": 400824,
+    "modelSha256": "579de2c3f12728d4e5d57aa8a3cd2eb86ee2c42dbcf7f4967b6a1c95a557342a",
+    "thumbBytes": 5914,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  },
+  {
+    "id": "cw4-clip-ph-strip",
+    "modelBytes": 460792,
+    "modelSha256": "ca47663027cfa585b14bf517f00d4dde29d399639ef816c46bbe593832ba4189",
+    "thumbBytes": 3732,
+    "thumbMode": "RGBA-transparent",
+    "thumbSize": [
+      176,
+      176
+    ]
+  }
+]

@@ -1,0 +1,380 @@
+{
+  "schema": "xingya-wearable-acceptance/v4",
+  "generatedAt": "2026-12-19T16:59:45.402252+00:00",
+  "scope": "Static design deliverable validation on v1 normalized base with default yellow hood/coat. Representative legacy model overlays only; not production integration.",
+  "sourceScreening": {
+    "rows": 100,
+    "NEXT": 24,
+    "selectedFromNext": 12,
+    "notSelectedFromNext": 12
+  },
+  "counts": {
+    "items": 12,
+    "bySlot": {
+      "back": 2,
+      "hairClip": 9,
+      "tool": 1
+    },
+    "glb": 12,
+    "transparent176Webp": 12,
+    "tryOn430": 12,
+    "tryOn375": 12,
+    "avatarPng": 54
+  },
+  "maxGlbBytes": 726916,
+  "maxTriangles": 7380,
+  "compatibility": {
+    "legacyIdsValidated": 36,
+    "rules": "compatibility-rules.json",
+    "renderedCombos": 9
+  },
+  "notClaimed": [
+    "No full triangle-level continuous collision proof.",
+    "No skeletal animation, hand articulation, alternate hairstyle, all hats/glasses/masks/capes/tops/bottoms/shoes combination or mobile runtime test.",
+    "Hair colors and bottoms/shoes are slot-rule only in this batch; their models/filters were not rendered in combination.",
+    "No formal catalog, price, unlock, mutex, ownership, commerce or avatar-cache registration.",
+    "Current repository PartnerAvatar is the 2D layered implementation; these 3D images are design/harness renders, not screenshots of that Vue component.",
+    "No claim that official national, volunteer or other organizational emblems are reproduced or approved."
+  ],
+  "items": [
+    {
+      "id": "cw4-tool-compass-history",
+      "sourceId": "his-009",
+      "slot": "tool",
+      "glbBytes": 726916,
+      "triangles": 7380,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": false,
+      "headSafetyZone": "not-applicable-full-body-slot",
+      "hero327Safety": "not-applicable-full-body-slot",
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 2,
+        "sourceSampled": 239,
+        "connectorInsideSamples": 0,
+        "connectorSampled": 57,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "Static palm-side carry sleeve/wrist loop; no articulated finger grip or functional navigation.",
+        "Alternate poses and hand-bone retargeting require runtime regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-founding-medal",
+      "sourceId": "his-017",
+      "slot": "hairClip",
+      "glbBytes": 426892,
+      "triangles": 5038,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 68,
+        "sourceSampled": 236,
+        "connectorInsideSamples": 13,
+        "connectorSampled": 29,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-back-spicepouch",
+      "sourceId": "geo-006",
+      "slot": "back",
+      "glbBytes": 316764,
+      "triangles": 5100,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": false,
+      "headSafetyZone": "not-applicable-full-body-slot",
+      "hero327Safety": "not-applicable-full-body-slot",
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 0,
+        "sourceSampled": 327,
+        "connectorInsideSamples": 75,
+        "connectorSampled": 145,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "Default outfit static fit only; tops, capes, long hair and shoulder straps require outfitZ regression.",
+        "All surface particles and cord ends are fixed; no loose spice, scent or consumption interaction."
+      ]
+    },
+    {
+      "id": "cw4-back-icecore",
+      "sourceId": "geo-018",
+      "slot": "back",
+      "glbBytes": 409612,
+      "triangles": 4964,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": false,
+      "headSafetyZone": "not-applicable-full-body-slot",
+      "hero327Safety": "not-applicable-full-body-slot",
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 0,
+        "sourceSampled": 145,
+        "connectorInsideSamples": 77,
+        "connectorSampled": 175,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "Default outfit static fit only; tops, capes, long hair and shoulder straps require outfitZ regression.",
+        "Transparent layers are fixed and sorted for the harness; mobile transparency must be rechecked."
+      ]
+    },
+    {
+      "id": "cw4-clip-volunteer-heart",
+      "sourceId": "mor-003",
+      "slot": "hairClip",
+      "glbBytes": 434188,
+      "triangles": 5156,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 82,
+        "sourceSampled": 263,
+        "connectorInsideSamples": 19,
+        "connectorSampled": 29,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-flag",
+      "sourceId": "mor-007",
+      "slot": "hairClip",
+      "glbBytes": 171248,
+      "triangles": 2424,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 64,
+        "sourceSampled": 87,
+        "connectorInsideSamples": 45,
+        "connectorSampled": 58,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-unity",
+      "sourceId": "mor-013",
+      "slot": "hairClip",
+      "glbBytes": 440932,
+      "triangles": 5210,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 118,
+        "sourceSampled": 377,
+        "connectorInsideSamples": 11,
+        "connectorSampled": 29,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-civilized-web",
+      "sourceId": "mor-015",
+      "slot": "hairClip",
+      "glbBytes": 326780,
+      "triangles": 4236,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 81,
+        "sourceSampled": 292,
+        "connectorInsideSamples": 0,
+        "connectorSampled": 29,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-dove",
+      "sourceId": "mor-019",
+      "slot": "hairClip",
+      "glbBytes": 373944,
+      "triangles": 5092,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 160,
+        "sourceSampled": 378,
+        "connectorInsideSamples": 18,
+        "connectorSampled": 29,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-medal-rays",
+      "sourceId": "mor-020",
+      "slot": "hairClip",
+      "glbBytes": 257932,
+      "triangles": 4119,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 163,
+        "sourceSampled": 549,
+        "connectorInsideSamples": 15,
+        "connectorSampled": 29,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-honeycomb",
+      "sourceId": "bio-008",
+      "slot": "hairClip",
+      "glbBytes": 400824,
+      "triangles": 4840,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 67,
+        "sourceSampled": 174,
+        "connectorInsideSamples": 17,
+        "connectorSampled": 29,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    },
+    {
+      "id": "cw4-clip-ph-strip",
+      "sourceId": "che-005",
+      "slot": "hairClip",
+      "glbBytes": 460792,
+      "triangles": 5366,
+      "under1MiB": true,
+      "thumbnail176Alpha": true,
+      "tryOn430": true,
+      "tryOn375": true,
+      "avatar36_48_64": true,
+      "headSafetyZone": true,
+      "hero327Safety": true,
+      "visualReview": "pass-static-base-hood-front-quarter-side; back for back/tool",
+      "fitStatus": "conditional-static-pass",
+      "dynamicOrAlternateHairTested": false,
+      "sampledBodyIntersection": {
+        "method": "up-to-28-stratified-vertices-per-mesh, +Z parity against base body, DoubleSide raycast",
+        "sourceInsideSamples": 42,
+        "sourceSampled": 325,
+        "connectorInsideSamples": 8,
+        "connectorSampled": 58,
+        "interpretation": "Ray parity counts closed hood/hair volumes and intentional hidden connector seating. These are risk indices, not proof of visible penetration. Inspect screenshots and rerun runtime/alternate-outfit collision QA."
+      },
+      "residualRisk": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ]
+    }
+  ]
+}
