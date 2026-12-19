@@ -1,0 +1,472 @@
+[
+  {
+    "id": "mor-001",
+    "name": "宪法书签",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.06263,
+      "position": [
+        1.5357,
+        0.966,
+        4.72639
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2232,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.39756,
+        -1.2,
+        -0.09531
+      ],
+      "boundsMax": [
+        0.39756,
+        1.2,
+        0.09531
+      ],
+      "size": [
+        0.79512,
+        2.4,
+        0.19061
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-002",
+    "name": "天平模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.52085,
+      "position": [
+        1.67469,
+        1.05343,
+        5.15417
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4916,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -1.1083,
+        -0.39301
+      ],
+      "boundsMax": [
+        1.2,
+        1.1083,
+        0.39301
+      ],
+      "size": [
+        2.4,
+        2.21659,
+        0.78603
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-003",
+    "name": "志愿徽章",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.69932,
+      "position": [
+        1.72883,
+        1.08748,
+        5.32079
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3164,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.03486,
+        -1.2,
+        -0.34493
+      ],
+      "boundsMax": [
+        1.03486,
+        1.2,
+        0.34493
+      ],
+      "size": [
+        2.06972,
+        2.4,
+        0.68986
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-004",
+    "name": "家风木牌",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.36606,
+      "position": [
+        1.62774,
+        1.02389,
+        5.00966
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1218,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.01154,
+        -1.2,
+        -0.15313
+      ],
+      "boundsMax": [
+        1.01154,
+        1.2,
+        0.15313
+      ],
+      "size": [
+        2.02308,
+        2.4,
+        0.30625
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-005",
+    "name": "诚信印章",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.65108,
+      "position": [
+        1.71419,
+        1.07828,
+        5.27575
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1826,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.58212,
+        -1.2,
+        -0.46317
+      ],
+      "boundsMax": [
+        0.58212,
+        1.2,
+        0.46317
+      ],
+      "size": [
+        1.16425,
+        2.4,
+        0.92634
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-006",
+    "name": "法槌模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.84129,
+      "position": [
+        1.77189,
+        1.11457,
+        5.45333
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1588,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.93898,
+        -1.2,
+        -0.46102
+      ],
+      "boundsMax": [
+        0.93898,
+        1.2,
+        0.46102
+      ],
+      "size": [
+        1.87797,
+        2.4,
+        0.92203
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-007",
+    "name": "国旗徽章",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.18788,
+      "position": [
+        1.57369,
+        0.98989,
+        4.84332
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1092,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.85661,
+        -1.2,
+        -0.09687
+      ],
+      "boundsMax": [
+        0.85661,
+        1.2,
+        0.09687
+      ],
+      "size": [
+        1.71321,
+        2.4,
+        0.19373
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-008",
+    "name": "社区地图",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.27692,
+      "position": [
+        1.6007,
+        1.00688,
+        4.92644
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1198,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.2,
+        -0.90361,
+        -0.30945
+      ],
+      "boundsMax": [
+        1.2,
+        0.90361,
+        0.30945
+      ],
+      "size": [
+        2.4,
+        1.80723,
+        0.61889
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-009",
+    "name": "环保徽章",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.60576,
+      "position": [
+        1.70045,
+        1.06963,
+        5.23344
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2904,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.1465,
+        -1.2,
+        -0.25268
+      ],
+      "boundsMax": [
+        1.1465,
+        1.2,
+        0.25268
+      ],
+      "size": [
+        2.29299,
+        2.4,
+        0.50536
+      ],
+      "source": "procedural-b05"
+    }
+  },
+  {
+    "id": "mor-010",
+    "name": "感恩信",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.28672,
+      "position": [
+        1.60367,
+        1.00875,
+        4.93559
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3240,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -1.03098,
+        -0.26455
+      ],
+      "boundsMax": [
+        1.2,
+        1.03098,
+        0.26455
+      ],
+      "size": [
+        2.4,
+        2.06196,
+        0.52911
+      ],
+      "source": "procedural-b05"
+    }
+  }
+]

@@ -3,7 +3,7 @@
   "total": 100,
   "batchCount": 10,
   "perBatch": 10,
-  "note": "B01-B04 are produced: all 20 history and all 20 geography ids are covered. B05-B10 are planned only and must wait for explicit approval after each batch.",
+  "note": "B01-B05 are produced: history 20/20, geography 20/20 and morality 001-010. B06-B10 are planned only and must wait for explicit approval after each batch.",
   "batches": [
     {
       "batch": "B01",
@@ -92,7 +92,9 @@
         "mor-008",
         "mor-009",
         "mor-010"
-      ]
+      ],
+      "status": "produced",
+      "selection": "morality first ten: bookmark, balance, volunteer/family/eco badges and plaques, seal, gavel, flag, community map and gratitude letter"
     },
     {
       "batch": "B06",
@@ -184,8 +186,9 @@
     "B01",
     "B02",
     "B03",
-    "B04"
+    "B04",
+    "B05"
   ],
-  "completedCollectibleIds": 40,
-  "remainingCollectibleIds": 60
+  "completedCollectibleIds": 50,
+  "remainingCollectibleIds": 50
 }
