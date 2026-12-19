@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import * as THREE from 'three'
 import { ITEM_MAP, SLOT_NAMES, lookItem, resolveLook, headwearVisibility } from '../src/v3/catalog.js'
@@ -416,4 +417,54 @@ test('WearableRig 为 8 件头饰创建模型对象、同槽替换并释放旧�
   assert.equal(summary.achievementPending, 2)
   // 单件 2D 回退不存在的 partner PNG 不报错（lookItem 拿得到 avatars）
   assert.ok(lookItem('helm-diver').avatars[48].endsWith('helm-diver-48.png'))
+})
+
+test('Phase 4 高度修订：仅替换 4 个 GLB，其余 4 个 SHA256 不变，8 件顶点均在 48px 安全区', async () => {
+  const HASHES = {
+    // 本轮替换的 4 件（design/xingya-headwear-batch1@5d6108b phase2-height）
+    'hat-paper-boat': 'cca24dffc7aa322bb932de1400daa40eff18d2de79d3d6f7562307f543f81edb',
+    'hat-magnifier': 'e25f2834d39945ccb00bd7fadf74a1c069d5077b57ad61b6b23a543ad6fc7268',
+    'hat-rain-cloud': '5f86adea6b5ffb8411b78f2efff4ec62f7cc43e26b9b5994e617bef7174394a7',
+    'hat-moon-cradle': '6dfa2a8d1271670dafff152016b698a45bd8d12eba6de6c27294ad024a481bfc',
+    // 未替换的 4 件（必须与替换前仓库字节一致）
+    'hat-hourglass': '2f34d90407c9e02712743fadca4f92063ef53af1dfeeb0c3ce4043683a426728',
+    'hat-rocket': '2cb43539338cbcd89620b08864261df63e226ef6a2d003455b23afe9e0b65597',
+    'hat-lighthouse': '78943e3ed9f9ad3d734e0cc15fe9b79aa632e9792969e0c0336bdb520cd1cd0e',
+    'helm-diver': '69b757e9ad4b9d5d06518b1fcbafcda8ff7b7b1ae3c9063ef3465eb1b1509974'
+  }
+  const NEW_TOPS = {
+    'hat-paper-boat': 4.4978,
+    'hat-magnifier': 4.5398,
+    'hat-rain-cloud': 4.5126,
+    'hat-moon-cradle': 4.495
+  }
+  // 48px 安全区（与接入包 safety 一致）
+  const SAFE = { top: 4.6005, bottom: 1.203, halfWidth: 1.854, centerY: 2.90175, radius: 1.69875 }
+  for (const [id, sha] of Object.entries(HASHES)) {
+    const item = ITEM_MAP.get(id)
+    const glb = fs.readFileSync(path.join(ROOT, 'src', item.model))
+    assert.equal(crypto.createHash('sha256').update(glb).digest('hex'), sha, `${id} SHA256`)
+    const scene = await parseAccessoryGlb(glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength), item)
+    scene.updateMatrixWorld(true)
+    const v = new THREE.Vector3()
+    let maxY = -Infinity
+    let outsideRect = 0
+    let outsideCircle = 0
+    scene.traverse((object) => {
+      if (!object.isMesh) return
+      const pos = object.geometry.attributes.position
+      for (let i = 0; i < pos.count; i += 1) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(object.matrixWorld)
+        if (v.y > maxY) maxY = v.y
+        if (v.y > SAFE.top || v.y < SAFE.bottom || Math.abs(v.x) > SAFE.halfWidth) outsideRect += 1
+        if (Math.hypot(v.x, v.y - SAFE.centerY) > SAFE.radius) outsideCircle += 1
+      }
+    })
+    if (NEW_TOPS[id] !== undefined) {
+      assert.ok(Math.abs(maxY - NEW_TOPS[id]) < 0.0005, `${id} 正式链路最高点 ${maxY} ≈ ${NEW_TOPS[id]}`)
+    }
+    assert.ok(maxY <= SAFE.top, `${id} 最高点 ${maxY} 应 ≤ ${SAFE.top}`)
+    assert.equal(outsideRect, 0, `${id} 48px 矩形安全区越界顶点`)
+    assert.equal(outsideCircle, 0, `${id} 48px 圆形安全区越界顶点`)
+  }
 })

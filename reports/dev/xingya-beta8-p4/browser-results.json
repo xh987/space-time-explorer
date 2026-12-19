@@ -1,0 +1,1084 @@
+{
+  "asserts": [
+    {
+      "name": "430 伙伴页货架 72 件且 8 件头饰无破图",
+      "ok": true,
+      "detail": "count=72 broken=0"
+    },
+    {
+      "name": "430 3 件成就头饰未达成时货架标记成就",
+      "ok": true,
+      "detail": "hat-hourglass:时光沙漏帽成就解锁 | hat-rocket:冲刺火箭帽成就解锁 | hat-lighthouse:领航灯塔帽成就解锁"
+    },
+    {
+      "name": "430 普通帽保留眼镜/耳饰/虹膜并隐藏嫩芽",
+      "ok": true,
+      "detail": "{\"g\":\"b6-glass-bolt\",\"e\":\"ear-hoop\",\"i\":\"b6-iris-galaxy\",\"sprout\":false}"
+    },
+    {
+      "name": "430 潜水盔真删 glasses/mask/ear、保留 hair/iris/owned、视觉隐藏头发与嫩芽",
+      "ok": true,
+      "detail": "{\"layers\":{\"g\":\"\",\"m\":\"\",\"e\":\"\",\"h\":\"hair-wave\",\"i\":\"b6-iris-galaxy\"},\"owned\":12,\"hair\":false,\"sprout\":false}"
+    },
+    {
+      "name": "430 潜水盔复验贴合 [0,3.1,0] scale 0.99 且壳内安全",
+      "ok": true,
+      "detail": "[0,3.1,0] scale=0.99 stageTop=11/327x327"
+    },
+    {
+      "name": "430 换普通帽后眼镜/耳饰不自动恢复，头发可见恢复、嫩芽仍隐藏",
+      "ok": true,
+      "detail": "{\"g\":\"\",\"e\":\"\",\"hair\":true,\"sprout\":false}"
+    },
+    {
+      "name": "430 佩戴 小纸船航海帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=19/327x327"
+    },
+    {
+      "name": "430 佩戴 探索放大镜：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=24/327x327"
+    },
+    {
+      "name": "430 佩戴 时光沙漏帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=17/327x327"
+    },
+    {
+      "name": "430 佩戴 积雨云小帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=16/327x327"
+    },
+    {
+      "name": "430 佩戴 深海潜水盔：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.99 heroTop=13/327x327"
+    },
+    {
+      "name": "430 佩戴 冲刺火箭帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,2.98,0] scale=0.955 heroTop=17/327x327"
+    },
+    {
+      "name": "430 佩戴 领航灯塔帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=12/327x327"
+    },
+    {
+      "name": "430 佩戴 月牙摇篮帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=16/327x327"
+    },
+    {
+      "name": "430 卸帽后嫩芽/头发恢复、头饰移除、眼镜耳机不自动恢复",
+      "ok": true,
+      "detail": "{\"removed\":{\"children\":[\"b6-iris-galaxy\"],\"sproutVisible\":true,\"hairNodesVisible\":[],\"dbgSprout\":true,\"dbgHair\":true},\"layers\":{\"g\":\"\",\"e\":\"\",\"hw\":\"\"}}"
+    },
+    {
+      "name": "430 伙伴页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "430 答题页出现伙伴头像挂件",
+      "ok": true
+    },
+    {
+      "name": "430 答题页头像保持 64px 圆形",
+      "ok": true,
+      "detail": "{\"w\":64,\"h\":64,\"round\":true}"
+    },
+    {
+      "name": "430 答题页换 小纸船航海帽 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=8 row0α=0 48sqTop=2 48sqRow0α=0 48circleTop=2 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "430 答题页换 探索放大镜 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=11 row0α=0 48sqTop=3 48sqRow0α=0 48circleTop=3 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "430 答题页换 时光沙漏帽 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=6 row0α=0 48sqTop=1 48sqRow0α=0 48circleTop=1 48circleRow0α=0"
+    },
+    {
+      "name": "430 答题页换 积雨云小帽 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=7 row0α=0 48sqTop=2 48sqRow0α=0 48circleTop=2 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "430 答题页换 深海潜水盔 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=3 row0α=0 48sqTop=1 48sqRow0α=8 48circleTop=1 48circleRow0α=8"
+    },
+    {
+      "name": "430 答题页换 冲刺火箭帽 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=5 row0α=0 48sqTop=1 48sqRow0α=0 48circleTop=1 48circleRow0α=0"
+    },
+    {
+      "name": "430 答题页换 领航灯塔帽 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=2 row0α=0 48sqTop=0 48sqRow0α=45 48circleTop=0 48circleRow0α=34"
+    },
+    {
+      "name": "430 答题页换 月牙摇篮帽 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=5 row0α=0 48sqTop=1 48sqRow0α=0 48circleTop=1 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "430 答题页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "375 伙伴页货架 72 件且 8 件头饰无破图",
+      "ok": true,
+      "detail": "count=72 broken=0"
+    },
+    {
+      "name": "375 3 件成就头饰未达成时货架标记成就",
+      "ok": true,
+      "detail": "hat-hourglass:时光沙漏帽成就解锁 | hat-rocket:冲刺火箭帽成就解锁 | hat-lighthouse:领航灯塔帽成就解锁"
+    },
+    {
+      "name": "375 普通帽保留眼镜/耳饰/虹膜并隐藏嫩芽",
+      "ok": true,
+      "detail": "{\"g\":\"b6-glass-bolt\",\"e\":\"ear-hoop\",\"i\":\"b6-iris-galaxy\",\"sprout\":false}"
+    },
+    {
+      "name": "375 潜水盔真删 glasses/mask/ear、保留 hair/iris/owned、视觉隐藏头发与嫩芽",
+      "ok": true,
+      "detail": "{\"layers\":{\"g\":\"\",\"m\":\"\",\"e\":\"\",\"h\":\"hair-wave\",\"i\":\"b6-iris-galaxy\"},\"owned\":12,\"hair\":false,\"sprout\":false}"
+    },
+    {
+      "name": "375 潜水盔复验贴合 [0,3.1,0] scale 0.99 且壳内安全",
+      "ok": true,
+      "detail": "[0,3.1,0] scale=0.99 stageTop=10/300x300"
+    },
+    {
+      "name": "375 换普通帽后眼镜/耳饰不自动恢复，头发可见恢复、嫩芽仍隐藏",
+      "ok": true,
+      "detail": "{\"g\":\"\",\"e\":\"\",\"hair\":true,\"sprout\":false}"
+    },
+    {
+      "name": "375 佩戴 小纸船航海帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=25/300x300"
+    },
+    {
+      "name": "375 佩戴 探索放大镜：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=18/300x300"
+    },
+    {
+      "name": "375 佩戴 时光沙漏帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=25/300x300"
+    },
+    {
+      "name": "375 佩戴 积雨云小帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=16/300x300"
+    },
+    {
+      "name": "375 佩戴 深海潜水盔：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.99 heroTop=13/327x327"
+    },
+    {
+      "name": "375 佩戴 冲刺火箭帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,2.98,0] scale=0.955 heroTop=13/327x327"
+    },
+    {
+      "name": "375 佩戴 领航灯塔帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=18/300x300"
+    },
+    {
+      "name": "375 佩戴 月牙摇篮帽：GLB 加载、嫩芽隐藏、摆放/贴合正确、hero327 顶部不裁",
+      "ok": true,
+      "detail": "pos=[0,3.1,0] scale=0.955 heroTop=23/300x300"
+    },
+    {
+      "name": "375 卸帽后嫩芽/头发恢复、头饰移除、眼镜耳机不自动恢复",
+      "ok": true,
+      "detail": "{\"removed\":{\"children\":[\"b6-iris-galaxy\"],\"sproutVisible\":true,\"hairNodesVisible\":[],\"dbgSprout\":true,\"dbgHair\":true},\"layers\":{\"g\":\"\",\"e\":\"\",\"hw\":\"\"}}"
+    },
+    {
+      "name": "375 伙伴页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "375 答题页出现伙伴头像挂件",
+      "ok": true
+    },
+    {
+      "name": "375 答题页头像保持 64px 圆形",
+      "ok": true,
+      "detail": "{\"w\":64,\"h\":64,\"round\":true}"
+    },
+    {
+      "name": "375 答题页换 小纸船航海帽 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=8 row0α=0 48sqTop=2 48sqRow0α=0 48circleTop=2 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "375 答题页换 探索放大镜 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=10 row0α=0 48sqTop=3 48sqRow0α=0 48circleTop=3 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "375 答题页换 时光沙漏帽 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=5 row0α=0 48sqTop=1 48sqRow0α=0 48circleTop=1 48circleRow0α=0"
+    },
+    {
+      "name": "375 答题页换 积雨云小帽 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=7 row0α=0 48sqTop=2 48sqRow0α=0 48circleTop=2 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "375 答题页换 深海潜水盔 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=3 row0α=0 48sqTop=1 48sqRow0α=6 48circleTop=1 48circleRow0α=6"
+    },
+    {
+      "name": "375 答题页换 冲刺火箭帽 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=6 row0α=0 48sqTop=1 48sqRow0α=0 48circleTop=1 48circleRow0α=0"
+    },
+    {
+      "name": "375 答题页换 领航灯塔帽 缓存失效重绘且顶部安全",
+      "ok": true,
+      "detail": "192top=2 row0α=0 48sqTop=1 48sqRow0α=6 48circleTop=1 48circleRow0α=5"
+    },
+    {
+      "name": "375 答题页换 月牙摇篮帽 缓存失效重绘；192母版/48px矩形/48px圆形顶部均不裁",
+      "ok": true,
+      "detail": "192top=5 row0α=0 48sqTop=1 48sqRow0α=0 48circleTop=1 48circleRow0α=0 natural=192x192"
+    },
+    {
+      "name": "375 答题页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "金币商店 8 件头饰透明商品图与按钮状态无回归",
+      "ok": true,
+      "detail": "total=72 broken= states=小纸船航海帽:金币不足 | 探索放大镜:金币不足 | 时光沙漏帽:成就解锁 | 积雨云小帽:金币不足 | 深海潜水盔:金币不足 | 冲刺火箭帽:成就解锁 | 领航灯塔帽:成就解锁 | 月牙摇篮帽:金币不足"
+    }
+  ],
+  "passed": 55,
+  "failed": 0,
+  "consoleErrors": [],
+  "failedResponses": [],
+  "hats": {
+    "hat-paper-boat": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 25,
+          "stageW": 300,
+          "stageH": 300
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 19,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 8,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 15227
+          },
+          "sq48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 964
+          },
+          "circle48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 954
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 8,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 15236
+          },
+          "sq48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 963
+          },
+          "circle48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 953
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    },
+    "hat-magnifier": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 18,
+          "stageW": 300,
+          "stageH": 300
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 24,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 10,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 79,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 14567
+          },
+          "sq48": {
+            "top": 3,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 917
+          },
+          "circle48": {
+            "top": 3,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 907
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 11,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 14549
+          },
+          "sq48": {
+            "top": 3,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 916
+          },
+          "circle48": {
+            "top": 3,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 906
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    },
+    "hat-hourglass": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 25,
+          "stageW": 300,
+          "stageH": 300
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 17,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 5,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 15045
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 947
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 937
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 6,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 14987
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 953
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 943
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    },
+    "hat-rain-cloud": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 16,
+          "stageW": 300,
+          "stageH": 300
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 16,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 7,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 15544
+          },
+          "sq48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 985
+          },
+          "circle48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 975
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 7,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 15515
+          },
+          "sq48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 984
+          },
+          "circle48": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 974
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    },
+    "helm-diver": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.99,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": false,
+          "stageTopRow": 13,
+          "stageW": 327,
+          "stageH": 327
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.99,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": false,
+          "stageTopRow": 13,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 3,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 17274
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 6,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 1093
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 6,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 1083
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 3,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 17280
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 8,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 1089
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 8,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 1079
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    },
+    "hat-rocket": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            2.98,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 13,
+          "stageW": 327,
+          "stageH": 327
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            2.98,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 17,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 6,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 14478
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 916
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 906
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 5,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 14492
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 912
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 902
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    },
+    "hat-lighthouse": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 18,
+          "stageW": 300,
+          "stageH": 300
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 12,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 78,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 15217
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 6,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 960
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 5,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 950
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 2,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 79,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 15250
+          },
+          "sq48": {
+            "top": 0,
+            "row0Alpha": 45,
+            "edgeTop": 1,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 959
+          },
+          "circle48": {
+            "top": 0,
+            "row0Alpha": 34,
+            "edgeTop": 1,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 949
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    },
+    "hat-moon-cradle": {
+      "companion": {
+        "375": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 23,
+          "stageW": 300,
+          "stageH": 300
+        },
+        "430": {
+          "loaded": true,
+          "childVisible": true,
+          "modelPos": [
+            0,
+            3.1,
+            0
+          ],
+          "modelScale": 0.955,
+          "sproutVisible": false,
+          "dbgSprout": false,
+          "dbgHair": true,
+          "stageTopRow": 16,
+          "stageW": 327,
+          "stageH": 327
+        }
+      },
+      "quiz": {
+        "375": {
+          "img192": {
+            "top": 5,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 79,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 14675
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 924
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 914
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        },
+        "430": {
+          "img192": {
+            "top": 5,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 79,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 14703
+          },
+          "sq48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 20,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 930
+          },
+          "circle48": {
+            "top": 1,
+            "row0Alpha": 0,
+            "edgeTop": 0,
+            "edgeBottom": 12,
+            "edgeLeft": 0,
+            "edgeRight": 0,
+            "opaque": 920
+          },
+          "naturalW": 192,
+          "naturalH": 192
+        }
+      }
+    }
+  },
+  "passedCheck": true
+}
