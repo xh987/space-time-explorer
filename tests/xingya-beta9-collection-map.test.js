@@ -2,12 +2,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import {
   OBJECT_3D_MAP, COLLECTION_OBJECT_MAP, LOCKED_OBJECT, PLACEHOLDER_ASSET,
   DEFAULT_LIST_IMAGE_SIZE, DEFAULT_DETAIL_IMAGE_SIZE, EXISTING_LIST_IMAGE_SIZE,
+  B01_LIST_IMAGE_SIZE, B01_DETAIL_IMAGE_SIZE,
   resolveCollectionObject, resolveMappedImageSources, nextImageSource
 } from '../src/packageQuiz/collection/object-assets.mjs'
+import { DESIGN_CAMERA, DESIGN_LIGHTING, computeCameraPose, normalizeCamera } from '../src/packageQuiz/collection/collection-camera.mjs'
 import { COLLECTIBLES } from '../src/data/collectibles.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -15,7 +18,73 @@ const PAGE = path.join(ROOT, 'src/packageQuiz/collection/collection.vue')
 const IMAGE = path.join(ROOT, 'src/packageQuiz/collection/CollectionObjectImage.vue')
 const VIEWER = path.join(ROOT, 'src/packageQuiz/collection/collection-live-viewer.js')
 const MAP_JSON = path.join(ROOT, 'src/packageQuiz/collection/collection-object-map.json')
+const STATIC_ROOT = path.join(ROOT, 'src/static/collection-3d/v1.1')
 const root = '/static/collection-3d/v1.1'
+
+// 设计 B01 交付的 10 件：id, 名称, 稀有度, 面数, GLB 字节, target, distance, position
+const B01 = [
+  ['his-001', '燧石火种', 'common', 2804, 277068, [-0.03156, 0, 0.03056], 6.01821, [1.79401, 1.14833, 5.64906]],
+  ['his-002', '彩陶罐', 'common', 4720, 499288, [0, 0, 0], 6.57039, [1.99306, 1.25369, 6.134]],
+  ['his-003', '甲骨片', 'common', 1724, 237504, [0, 0, 0], 5.20043, [1.57749, 0.99229, 4.85503]],
+  ['his-004', '半两钱', 'common', 6338, 627712, [0, 0, 0], 5.47146, [1.65971, 1.044, 5.10807]],
+  ['his-005', '竹简', 'common', 4168, 405396, [0, 0, 0], 5.55184, [1.68409, 1.05934, 5.1831]],
+  ['his-006', '兵马俑残片', 'common', 4348, 421452, [0, 0.07523, -0.04782], 5.45124, [1.65358, 1.11538, 5.04137]],
+  ['his-009', '指南针', 'common', 6128, 677864, [0, 0, 0], 5.40949, [1.64091, 1.03218, 5.05021]],
+  ['his-011', '青铜鼎', 'rare', 7304, 704236, [0, 0, 0], 6.30979, [1.91401, 1.20396, 5.89071]],
+  ['his-014', '郑和宝船模型', 'rare', 7510, 737040, [0, 0, 0], 5.81638, [1.76434, 1.10982, 5.43008]],
+  ['his-018', '青铜爵', 'epic', 5252, 507272, [0, 0.00336, 0.0017], 6.03544, [1.83079, 1.15497, 5.63629]]
+]
+
+const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+
+// 读取 WebP 画布尺寸（VP8X / VP8 lossy / VP8L）
+function webpSize(buffer) {
+  assert.equal(buffer.toString('ascii', 0, 4), 'RIFF')
+  assert.equal(buffer.toString('ascii', 8, 12), 'WEBP')
+  let offset = 12
+  while (offset + 8 <= buffer.length) {
+    const type = buffer.toString('ascii', offset, offset + 4)
+    const size = buffer.readUInt32LE(offset + 4)
+    const data = offset + 8
+    if (type === 'VP8X') {
+      return {
+        width: 1 + buffer.readUIntLE(data + 4, 3),
+        height: 1 + buffer.readUIntLE(data + 7, 3)
+      }
+    }
+    if (type === 'VP8 ') {
+      return {
+        width: buffer.readUInt16LE(data + 6) & 0x3fff,
+        height: buffer.readUInt16LE(data + 8) & 0x3fff
+      }
+    }
+    if (type === 'VP8L') {
+      const bits = buffer.readUInt32LE(data + 1)
+      return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 }
+    }
+    offset = data + size + (size % 2)
+  }
+  throw new Error('unsupported WebP layout')
+}
+
+function glbStats(file) {
+  const buffer = fs.readFileSync(file)
+  assert.equal(buffer.readUInt32LE(0), 0x46546c67, 'GLB magic')
+  assert.equal(buffer.readUInt32LE(4), 2, 'GLB version')
+  const jsonLength = buffer.readUInt32LE(12)
+  assert.equal(buffer.readUInt32LE(16), 0x4e4f534a, 'GLB JSON chunk')
+  const json = JSON.parse(buffer.toString('utf8', 20, 20 + jsonLength))
+  let triangles = 0
+  for (const mesh of json.meshes || []) {
+    for (const primitive of mesh.primitives || []) {
+      const accessor = primitive.indices != null
+        ? json.accessors[primitive.indices]
+        : json.accessors[primitive.attributes.POSITION]
+      if (accessor) triangles += Math.floor(accessor.count / 3)
+    }
+  }
+  return { bytes: buffer.length, triangles, json }
+}
 
 const recursiveFreezeCheck = (entry, label) => {
   assert.ok(entry && typeof entry === 'object', `${label} 映射缺失`)
@@ -24,36 +93,105 @@ const recursiveFreezeCheck = (entry, label) => {
   }
 }
 
-test('beta.9 映射形状：collectible id -> {glb, list, detail, fit}，与 JSON 单一映射同步', () => {
+test('B01 映射形状：10 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
   assert.equal(COLLECTION_OBJECT_MAP, OBJECT_3D_MAP)
   const map = JSON.parse(fs.readFileSync(MAP_JSON, 'utf8'))
   assert.equal(map.pageForm, 'B')
   assert.equal(map.list.webglContexts, 0)
   assert.equal(map.list.existingListWidth, 286)
   assert.equal(map.list.newBatchListWidth, 256)
+  assert.equal(map.list.b01ListWidth, B01_LIST_IMAGE_SIZE)
   assert.equal(map.list.containerAdaptive, true)
   assert.equal(map.detail.staticStageRpx, 420)
+  assert.equal(map.detail.b01DetailWidth, B01_DETAIL_IMAGE_SIZE)
+  assert.equal(map.detail.b01DetailHeight, B01_DETAIL_IMAGE_SIZE)
+  assert.equal(map.detail.width, 512, '成就/星印保留旧 512 详情图')
   assert.equal(map.detail.singleWebglContext, true)
   assert.equal(map.detail.closeReleasesRuntimeResources, true)
-  assert.deepEqual(Object.keys(OBJECT_3D_MAP).sort(), ['challenge_star_300', 'his-005', 'his-009'])
-  for (const id of ['his-005', 'his-009', 'challenge_star_300']) {
+  assert.equal(map.batches.length, 1)
+  assert.equal(map.batches[0].id, 'B01')
+  assert.deepEqual(map.batches[0].ids, B01.map((row) => row[0]))
+  assert.equal(map.batches[0].glbCount, 10)
+  assert.equal(map.batches[0].triangles, 50296)
+  assert.equal(map.batches[0].glbBytes, 5094832)
+  assert.equal(map.batches[0].designZipSha256, '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51')
+
+  assert.deepEqual(
+    Object.keys(OBJECT_3D_MAP).sort(),
+    [...B01.map((row) => row[0]), 'challenge_star_300'].sort()
+  )
+  let totalTriangles = 0
+  let totalBytes = 0
+  for (const [id, name, rarity, triangles, glbBytes, target, distance, position] of B01) {
     const entry = OBJECT_3D_MAP[id]
     const json = map.items[id]
     recursiveFreezeCheck(entry, id)
-    assert.deepEqual(entry.glb, json.glb, `${id} glb`)
-    assert.deepEqual(entry.list, json.list, `${id} list`)
-    assert.deepEqual(entry.detail, json.detail, `${id} detail`)
-    assert.equal(entry.fit, json.fit, `${id} fit`)
-    assert.equal(entry.model, json.model, `${id} model`)
-    assert.equal(entry.list.width, EXISTING_LIST_IMAGE_SIZE, `${id} 保留 286 列表图`)
-    assert.equal(entry.list.height, 286, `${id} 286 高`)
-    assert.equal(entry.detail.width, DEFAULT_DETAIL_IMAGE_SIZE, `${id} 512 详情`)
-    assert.equal(entry.list.webp.startsWith('assets/list/'), true, `${id} 相对路径由 root 拼接`)
-    assert.equal(typeof entry.list.png, 'string')
-    assert.equal(typeof entry.detail.webp, 'string')
-    assert.equal(typeof entry.detail.png, 'string')
+    assert.equal(entry.model, id, `${id} model`)
+    assert.equal(entry.glb, `models/${id}.glb`, `${id} glb`)
+    assert.deepEqual(entry.list, { webp: `images/list-256/${id}.webp`, width: 256, height: 256 }, `${id} list`)
+    assert.deepEqual(entry.detail, { webp: `images/detail-768/${id}.webp`, width: 768, height: 768 }, `${id} detail`)
+    assert.equal(entry.name, name, id)
+    assert.equal(entry.kind, 'collectible', id)
+    assert.equal(entry.sourceRarity, rarity, id)
+    assert.equal(entry.fit, 'preferred', id)
+    assert.equal(entry.legacyAsset, `/static/collect/${id}.webp`, id)
+    assert.equal(entry.camera.fov, 35, id)
+    assert.equal(entry.camera.near, 0.05, id)
+    assert.equal(entry.camera.far, 100, id)
+    assert.equal(entry.camera.yawDegrees, -18, id)
+    assert.equal(entry.camera.pitchDegrees, 11, id)
+    assert.equal(entry.camera.rollDegrees, 0, id)
+    assert.deepEqual(entry.camera.target, target, `${id} camera target`)
+    assert.equal(entry.camera.distance, distance, `${id} camera distance`)
+    assert.deepEqual(entry.camera.position, position, `${id} camera position`)
+    assert.equal(entry.source.batch, 'B01', id)
+    assert.equal(entry.source.triangles, triangles, id)
+    assert.equal(entry.source.glbBytes, glbBytes, id)
+    // JS 映射与 JSON 单一来源逐字段一致
+    assert.deepEqual(entry.glb, json.glb, `${id} json glb`)
+    assert.deepEqual(entry.list, json.list, `${id} json list`)
+    assert.deepEqual(entry.detail, json.detail, `${id} json detail`)
+    assert.equal(entry.fit, json.fit, `${id} json fit`)
+    assert.equal(entry.model, json.model, `${id} json model`)
+    assert.deepEqual(entry.camera, json.camera, `${id} json camera`)
+    assert.deepEqual(entry.source, json.source, `${id} json source`)
+    // 文件完整性：SHA256、体积、GLB 面数、WebP 256/768 尺寸
+    const glbFile = path.join(STATIC_ROOT, entry.glb)
+    const listFile = path.join(STATIC_ROOT, entry.list.webp)
+    const detailFile = path.join(STATIC_ROOT, entry.detail.webp)
+    for (const file of [glbFile, listFile, detailFile]) assert.ok(fs.existsSync(file), file)
+    assert.equal(sha256(glbFile), entry.source.sha256.glb, `${id} glb sha`)
+    assert.equal(sha256(listFile), entry.source.sha256.list, `${id} list sha`)
+    assert.equal(sha256(detailFile), entry.source.sha256.detail, `${id} detail sha`)
+    const glb = glbStats(glbFile)
+    assert.equal(glb.bytes, glbBytes, `${id} 体积`)
+    assert.equal(glb.triangles, triangles, `${id} 面数`)
+    assert.deepEqual(webpSize(fs.readFileSync(listFile)), { width: 256, height: 256 }, `${id} 列表图 256`)
+    assert.deepEqual(webpSize(fs.readFileSync(detailFile)), { width: 768, height: 768 }, `${id} 详情图 768`)
+    totalTriangles += triangles
+    totalBytes += glbBytes
   }
-  // 通用未获得星印：静态 286/512，无 GLB（不请求实时模型）
+  assert.equal(totalTriangles, 50296)
+  assert.equal(totalBytes, 5094832)
+  // his-005 / his-009 已用新机位替换旧 286/512 与旧 bamboo/compass
+  for (const id of ['his-005', 'his-009']) {
+    assert.equal(OBJECT_3D_MAP[id].model, id)
+    assert.equal(OBJECT_3D_MAP[id].list.width, 256)
+    assert.equal(OBJECT_3D_MAP[id].detail.width, 768)
+    assert.equal(OBJECT_3D_MAP[id].glb.startsWith('models/his-'), true)
+  }
+
+  // challenge_star_300 与通用星印保持旧 286/512 不动
+  const star = OBJECT_3D_MAP.challenge_star_300
+  const starJson = map.items.challenge_star_300
+  recursiveFreezeCheck(star, 'challenge_star_300')
+  assert.equal(star.model, 'achievement')
+  assert.equal(star.glb, 'models/achievement.glb')
+  assert.equal(star.list.width, EXISTING_LIST_IMAGE_SIZE)
+  assert.equal(star.detail.width, DEFAULT_DETAIL_IMAGE_SIZE)
+  assert.equal(star.fit, 'achievement-detail-only')
+  assert.deepEqual(star.list, starJson.list)
+  assert.deepEqual(star.detail, starJson.detail)
   recursiveFreezeCheck(LOCKED_OBJECT, 'locked')
   assert.equal(LOCKED_OBJECT.glb, null)
   assert.equal(LOCKED_OBJECT.list.width, 286)
@@ -62,40 +200,66 @@ test('beta.9 映射形状：collectible id -> {glb, list, detail, fit}，与 JSO
   assert.equal(map.locked.glb, null)
   assert.equal(map.locked.list.width, 286)
   assert.equal(map.locked.detail.width, 512)
-  // 现有 4 件 3D 资源仍是 4 个模型（bamboo/compass/achievement/locked）
-  for (const model of ['bamboo', 'compass', 'achievement', 'locked']) {
+  for (const model of ['achievement', 'locked']) {
     for (const folder of ['list', 'rendered']) {
       for (const ext of ['webp', 'png']) {
-        assert.ok(fs.existsSync(path.join(ROOT, 'src/static/collection-3d/v1.1/assets', folder, `${model}.${ext}`)), `${model}/${folder}/${ext}`)
+        assert.ok(fs.existsSync(path.join(STATIC_ROOT, 'assets', folder, `${model}.${ext}`)), `${model}/${folder}/${ext}`)
       }
     }
-  }
-  for (const model of ['bamboo', 'compass', 'achievement', 'locked']) {
-    // locked 的 GLB 仍随包归档，但映射 glb 为空，不对外请求
-    assert.ok(fs.existsSync(path.join(ROOT, 'src/static/collection-3d/v1.1/models', `${model}.glb`)), `${model}.glb`)
+    assert.ok(fs.existsSync(path.join(STATIC_ROOT, 'models', `${model}.glb`)), `${model}.glb`)
   }
 })
 
-test('映射解析：现有 4 件尺寸/路径正确；新批次 256 列表图 + 容器自适应不依赖旧图', () => {
-  const bamboo = resolveCollectionObject({ item: COLLECTIBLES.find((x) => x.id === 'his-005'), owned: true, context: 'list', root })
-  assert.equal(bamboo.kind, 'mapped')
-  assert.equal(bamboo.src, `${root}/assets/list/bamboo.webp`)
-  assert.equal(bamboo.fit, 'detail-only')
-  assert.equal(bamboo.imageWidth, 286)
-  assert.equal(bamboo.imageHeight, 286)
-  assert.equal(bamboo.glbUrl, `${root}/models/bamboo.glb`)
-  const compass = resolveCollectionObject({ item: COLLECTIBLES.find((x) => x.id === 'his-009'), owned: true, context: 'detail', root })
-  assert.equal(compass.src, `${root}/assets/rendered/compass.webp`)
-  assert.equal(compass.fit, 'preferred')
-  assert.equal(compass.imageWidth, 512)
-  assert.equal(compass.liveEligible, true)
-  const locked = resolveCollectionObject({ item: COLLECTIBLES[0], owned: false, context: 'list', root })
-  assert.equal(locked.src, `${root}/assets/list/locked.webp`)
-  assert.equal(locked.imageWidth, 286)
+test('映射解析：B01 256/768 与统一机位；成就/星印/旧 2D 回退不受影响', () => {
+  const his005 = COLLECTIBLES.find((x) => x.id === 'his-005')
+  const list = resolveCollectionObject({ item: his005, owned: true, context: 'list', root })
+  assert.equal(list.kind, 'mapped')
+  assert.equal(list.src, `${root}/images/list-256/his-005.webp`)
+  assert.equal(list.imageWidth, 256)
+  assert.equal(list.imageHeight, 256)
+  assert.equal(list.fit, 'preferred')
+  assert.equal(list.glbUrl, `${root}/models/his-005.glb`)
+  assert.equal(list.camera.distance, 5.55184)
+  assert.deepEqual(list.camera.target, [0, 0, 0])
+  assert.equal(list.liveEligible, false)
+  const detail = resolveCollectionObject({ item: his005, owned: true, context: 'detail', root })
+  assert.equal(detail.src, `${root}/images/detail-768/his-005.webp`)
+  assert.equal(detail.imageWidth, 768)
+  assert.equal(detail.imageHeight, 768)
+  assert.equal(detail.liveEligible, true)
+  assert.equal(detail.camera.fov, 35)
+  assert.deepEqual(detail.sources, [
+    `${root}/images/detail-768/his-005.webp`,
+    '/static/collect/his-005.webp',
+    PLACEHOLDER_ASSET
+  ])
+  const his018 = COLLECTIBLES.find((x) => x.id === 'his-018')
+  const detail018 = resolveCollectionObject({ item: his018, owned: true, context: 'detail', root })
+  assert.equal(detail018.src, `${root}/images/detail-768/his-018.webp`)
+  assert.equal(detail018.camera.distance, 6.03544)
+  assert.deepEqual(detail018.camera.target, [0, 0.00336, 0.0017])
+  // 未获得统一星印且不暴露相机/GLB/真实路径
+  const locked = resolveCollectionObject({ item: his005, owned: false, context: 'detail', root })
+  assert.equal(locked.src, `${root}/assets/rendered/locked.webp`)
+  assert.equal(locked.imageWidth, 512)
   assert.equal(locked.glbUrl, null)
+  assert.equal(locked.camera, null)
   assert.equal(locked.liveEligible, false)
+  // 成就入口按原逻辑保持 512 与单独开关
+  const star = resolveCollectionObject({
+    item: { id: 'challenge_star_300', name: '挑战三百星' },
+    owned: true, context: 'detail', root
+  })
+  assert.equal(star.src, `${root}/assets/rendered/achievement.webp`)
+  assert.equal(star.imageWidth, 512)
+  assert.equal(star.camera, null)
+  assert.equal(star.liveEligible, false)
+  assert.equal(resolveCollectionObject({
+    item: { id: 'challenge_star_300', name: '挑战三百星' },
+    owned: true, context: 'detail', root, allowAchievementLive: true
+  }).liveEligible, true)
 
-  // 新批次只需在映射里加 { glb, list, detail, fit }，列表图缺 width 时默认按 256 接入
+  // 后续新批次只需在映射里加 { glb, list, detail, fit }，列表图缺 width 时默认按 256 接入
   const futureMap = {
     'geo-001': {
       model: 'future-date',
@@ -111,8 +275,7 @@ test('映射解析：现有 4 件尺寸/路径正确；新批次 256 列表图 +
   assert.equal(futureList.src, `${root}/assets/list/future-date.webp`)
   assert.equal(futureList.imageWidth, 256)
   assert.equal(futureList.imageHeight, 256)
-  assert.equal(futureList.fit, 'preferred')
-  assert.equal(futureList.glbUrl, `${root}/models/future-date.glb`)
+  assert.equal(futureList.camera, null)
   assert.equal(futureList.liveEligible, false)
   assert.deepEqual(futureList.sources, [
     `${root}/assets/list/future-date.webp`,
@@ -125,9 +288,11 @@ test('映射解析：现有 4 件尺寸/路径正确；新批次 256 列表图 +
   assert.equal(futureDetail.imageWidth, DEFAULT_DETAIL_IMAGE_SIZE)
   assert.equal(futureDetail.liveEligible, true)
   // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退
-  const legacy = resolveCollectionObject({ item: futureItem, owned: true, context: 'list', root })
+  const his007 = COLLECTIBLES.find((x) => x.id === 'his-007')
+  const legacy = resolveCollectionObject({ item: his007, owned: true, context: 'list', root })
   assert.equal(legacy.kind, 'legacy-2d')
-  assert.equal(legacy.src, '/static/collect/geo-001.webp')
+  assert.equal(legacy.src, '/static/collect/his-007.webp')
+  assert.equal(legacy.camera, null)
   // 容器自适应：图片组件 width/height 100% + aspectFit；页面不写死 286/256 像素
   const image = fs.readFileSync(IMAGE, 'utf8')
   assert.ok(image.includes('mode="aspectFit"'))
@@ -148,6 +313,10 @@ test('缺字段逐级回退：WebP -> PNG -> 原 2D -> 占位，缺 glb 则不�
   assert.equal(pngOnly.imageWidth, 256)
   assert.equal(pngOnly.glbUrl, null)
   assert.equal(run({ detail: { png: 'assets/rendered/new.png' }, glb: null, fit: 'preferred' }, 'detail').src, `${root}/assets/rendered/new.png`)
+  // B01 没有 PNG 资源：WebP 失败直接落原 2D → 占位
+  const his005 = COLLECTIBLES.find((x) => x.id === 'his-005')
+  const blocked = resolveCollectionObject({ item: his005, owned: true, context: 'list', root, legacyFailed: true })
+  assert.deepEqual(blocked.sources, [`${root}/images/list-256/his-005.webp`, PLACEHOLDER_ASSET])
   // 列表/详情图字段全缺 → 原 2D → 占位
   const noImages = run({ glb: 'models/new.glb', fit: 'detail-only' })
   assert.equal(noImages.kind, 'mapped')
@@ -179,6 +348,55 @@ test('缺字段逐级回退：WebP -> PNG -> 原 2D -> 占位，缺 glb 则不�
   assert.equal(locked.glbUrl, null)
   assert.ok(!locked.sources.includes('/static/collect/che-001.webp'))
   assert.ok(!locked.sources.some((s) => s.includes('secret.webp')))
+})
+
+test('统一机位：fov 35 / yaw -18 / pitch 11，target+distance 与设计一致，非方形按 aspect fit', () => {
+  assert.deepEqual({ ...DESIGN_CAMERA, target: [...DESIGN_CAMERA.target] }, {
+    fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0,
+    target: [0, 0, 0], distance: 6, aspect: 1
+  })
+  assert.equal(DESIGN_LIGHTING.hemisphere.intensity, 1.35)
+  assert.equal(DESIGN_LIGHTING.key.intensity, 2.35)
+  assert.deepEqual([...DESIGN_LIGHTING.key.position], [-2.2, 6.5, 4.2])
+  assert.equal(DESIGN_LIGHTING.fill.intensity, 0.72)
+  assert.equal(DESIGN_LIGHTING.rim.intensity, 1.05)
+  assert.equal(DESIGN_LIGHTING.toneMapping, 'ACESFilmic')
+  assert.equal(DESIGN_LIGHTING.exposure, 1.04)
+  const pose001 = computeCameraPose(OBJECT_3D_MAP['his-001'].camera, 1)
+  assert.equal(pose001.fov, 35)
+  assert.equal(pose001.near, 0.05)
+  assert.equal(pose001.far, 100)
+  assert.equal(pose001.aspect, 1)
+  assert.equal(pose001.distance, 6.01821)
+  assert.deepEqual(pose001.target, [-0.03156, 0, 0.03056])
+  pose001.position.forEach((value, index) => {
+    assert.ok(Math.abs(value - [1.79401, 1.14833, 5.64906][index]) < 1e-4, `his-001 position[${index}]=${value}`)
+  })
+  const pose018 = computeCameraPose(OBJECT_3D_MAP['his-018'].camera, 1)
+  pose018.position.forEach((value, index) => {
+    assert.ok(Math.abs(value - [1.83079, 1.15497, 5.63629][index]) < 1e-4, `his-018 position[${index}]=${value}`)
+  })
+  // 竖屏: 保持高度并保证宽度安全区，距离按 1/aspect 增大；横屏不额外缩小高度
+  const portrait = computeCameraPose(OBJECT_3D_MAP['his-005'].camera, 0.8)
+  assert.equal(portrait.aspect, 0.8)
+  assert.ok(Math.abs(portrait.distance - 5.55184 / 0.8) < 1e-9)
+  const landscape = computeCameraPose(OBJECT_3D_MAP['his-005'].camera, 2)
+  assert.equal(landscape.distance, 5.55184)
+  // 非法/缺失参数安全回退默认机位
+  assert.deepEqual(normalizeCamera(null), normalizeCamera({ fov: 'bad', distance: null, target: [1] }))
+  assert.equal(normalizeCamera(null).fov, 35)
+  assert.equal(normalizeCamera(null).yawDegrees, -18)
+  // viewer 与页面真正使用统一机位与 ACES 灯光
+  const page = fs.readFileSync(PAGE, 'utf8')
+  const viewer = fs.readFileSync(VIEWER, 'utf8')
+  assert.ok(page.includes('camera: visual.camera'))
+  assert.ok(viewer.includes("from './collection-camera.mjs'"))
+  assert.ok(viewer.includes('computeCameraPose'))
+  assert.ok(viewer.includes('this.setCamera(camera)'))
+  assert.ok(viewer.includes('this.cameraAspect = width / height'))
+  assert.ok(viewer.includes('THREE.ACESFilmicToneMapping'))
+  assert.ok(viewer.includes('DESIGN_LIGHTING.exposure'))
+  assert.equal(/fov:\s*32|distance:\s*6\.7|LinearToneMapping/.test(viewer), false, '旧 v1.1 相机/色调参数已移除')
 })
 
 test('页面形式 B：详情静态图放大、单 canvas 释放、列表层零实时 3D、厚卡参数不变', () => {

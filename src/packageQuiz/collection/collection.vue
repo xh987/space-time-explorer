@@ -269,7 +269,7 @@ const exclusiveCount = (item) => {
 const detailCost = computed(() => (detail.value ? exchangeCostOf(detail.value.rarity) : 0))
 const detailExclusive = computed(() => (detail.value ? exclusiveCount(detail.value) : 0))
 
-// 详情弹层视觉：已拥有映射件用 512px WebP / 可选实时 GLB；未获得只给通用星印；其余 98 件沿用旧 2D
+// 详情弹层视觉：已拥有映射件用映射静态图（B01 768px / 旧 512px）+ 可选统一机位实时 GLB；未获得只给通用星印；其余件沿用旧 2D
 const detailVisual = computed(() => {
   if (!detail.value) return null
   return resolveCollectionObject({
@@ -438,6 +438,7 @@ const toggleLive3d = async () => {
       url: visual.glbUrl,
       container: slotEl,
       model: visual.model,
+      camera: visual.camera,
       timeoutMs: 4000
     })
     if (requestId !== liveRequestSeq) return

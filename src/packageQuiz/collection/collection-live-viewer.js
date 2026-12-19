@@ -1,36 +1,16 @@
 /**
  * H5-only 单模型 GLB 查看器（旅途收藏详情实验开关）。
  * 由 collection.vue 在 H5 下动态 import；默认关闭，不进入小程序/主包同步路径。
- * 渲染参数按包内 params/render-params.json v1.1：
- *   fov 32 / distance 6.7 / X 8° / Y -28° / LinearToneMapping / 无自动旋转、无指针跟随。
+ * 相机与灯光按设计 B01 mapping.policy 统一机位/灯光：
+ *   fov 35 / yaw -18° / pitch +11° / 每件独立 target+distance / ACESFilmic 曝光 1.04。
+ * 实时 3D 始终复用单个共享查看器；每次打开/切换先释放旧模型，关闭弹层销毁上下文。
  */
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { createGLBFetcher } from './collection-glb-cache.js'
-
-const CAMERA = Object.freeze({
-  fov: 32,
-  near: 0.1,
-  far: 50,
-  distance: 6.7,
-  pitchDegrees: 8,
-  yawDegrees: -28
-})
-
-const LIGHTS = Object.freeze({
-  unlocked: [
-    { intensity: 0.48 },
-    { intensity: 1.38 },
-    { intensity: 0.20 },
-    { intensity: 0.34 }
-  ],
-  locked: [
-    { intensity: 0.24 },
-    { intensity: 0.62 },
-    { intensity: 0.10 },
-    { intensity: 0.16 }
-  ]
-})
+import {
+  DESIGN_CAMERA, DESIGN_LIGHTING, computeCameraPose, normalizeCamera
+} from './collection-camera.mjs'
 
 function disposeModel(root) {
   if (!root) return
@@ -67,6 +47,8 @@ export class CollectionLiveViewer {
     this.requestSeq = 0
     this.abortController = null
     this.failed = false
+    this.cameraSpec = normalizeCamera(options.camera)
+    this.cameraAspect = 1
     this.onFallback = options.onFallback || (() => {})
     this.onLive = options.onLive || (() => {})
     this.onContextLost = options.onContextLost || (() => {})
@@ -98,20 +80,25 @@ export class CollectionLiveViewer {
     this.renderer = renderer
     renderer.setClearColor(0x000000, 0)
     renderer.outputColorSpace = THREE.SRGBColorSpace
-    renderer.toneMapping = THREE.LinearToneMapping
-    renderer.toneMappingExposure = 1
+    renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = DESIGN_LIGHTING.exposure
     renderer.shadowMap.enabled = false
 
     this.scene = new THREE.Scene()
-    this.camera = new THREE.PerspectiveCamera(CAMERA.fov, 1, CAMERA.near, CAMERA.far)
-    this.updateCamera()
-    const hemi = new THREE.HemisphereLight(0xfff8e9, 0x665d4f, 0.48)
-    const key = new THREE.DirectionalLight(0xfff0d2, 1.38)
-    key.position.set(-3.5, 4.5, 5.5)
-    const fill = new THREE.DirectionalLight(0xdde9ff, 0.20)
-    fill.position.set(4, 1.2, 3.5)
-    const rim = new THREE.DirectionalLight(0xffffff, 0.34)
-    rim.position.set(2.5, 3, -4)
+    const pose = computeCameraPose(this.cameraSpec, 1)
+    this.camera = new THREE.PerspectiveCamera(pose.fov, 1, pose.near, pose.far)
+    this.applyCameraPose(1)
+    const hemi = new THREE.HemisphereLight(
+      DESIGN_LIGHTING.hemisphere.sky,
+      DESIGN_LIGHTING.hemisphere.ground,
+      DESIGN_LIGHTING.hemisphere.intensity
+    )
+    const key = new THREE.DirectionalLight(DESIGN_LIGHTING.key.color, DESIGN_LIGHTING.key.intensity)
+    key.position.fromArray(DESIGN_LIGHTING.key.position)
+    const fill = new THREE.DirectionalLight(DESIGN_LIGHTING.fill.color, DESIGN_LIGHTING.fill.intensity)
+    fill.position.fromArray(DESIGN_LIGHTING.fill.position)
+    const rim = new THREE.DirectionalLight(DESIGN_LIGHTING.rim.color, DESIGN_LIGHTING.rim.intensity)
+    rim.position.fromArray(DESIGN_LIGHTING.rim.position)
     this.lights = [hemi, key, fill, rim]
     this.scene.add(hemi, key, fill, rim)
     this.root = new THREE.Group()
@@ -130,16 +117,22 @@ export class CollectionLiveViewer {
     this.setContainer(container)
   }
 
-  updateCamera() {
-    const pitch = THREE.MathUtils.degToRad(CAMERA.pitchDegrees)
-    const yaw = THREE.MathUtils.degToRad(CAMERA.yawDegrees)
-    const r = CAMERA.distance
-    this.camera.position.set(
-      -Math.sin(yaw) * Math.cos(pitch) * r,
-      Math.sin(pitch) * r,
-      Math.cos(yaw) * Math.cos(pitch) * r
-    )
-    this.camera.lookAt(0, 0, 0)
+  setCamera(camera) {
+    this.cameraSpec = normalizeCamera(camera || DESIGN_CAMERA)
+    if (this.camera) this.applyCameraPose(this.cameraAspect || 1)
+  }
+
+  applyCameraPose(aspect) {
+    if (!this.camera) return
+    const pose = computeCameraPose(this.cameraSpec, aspect)
+    this.camera.fov = pose.fov
+    this.camera.near = pose.near
+    this.camera.far = pose.far
+    this.camera.aspect = pose.aspect
+    this.camera.position.fromArray(pose.position)
+    const target = new THREE.Vector3().fromArray(pose.target)
+    this.camera.lookAt(target)
+    this.camera.updateProjectionMatrix()
   }
 
   setContainer(container) {
@@ -156,22 +149,14 @@ export class CollectionLiveViewer {
     this.resize()
   }
 
-  applyLightPreset(locked) {
-    const values = LIGHTS[locked ? 'locked' : 'unlocked']
-    this.lights.forEach((light, index) => {
-      light.intensity = values[index].intensity
-    })
-    this.renderer.toneMappingExposure = locked ? 0.66 : 1
-  }
-
   resize() {
     if (!this.renderer || !this.container || this.failed) return
     const width = Math.max(1, Math.round(this.container.clientWidth || 280))
     const height = Math.max(1, Math.round(this.container.clientHeight || 280))
+    this.cameraAspect = width / height
+    this.applyCameraPose(this.cameraAspect)
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     this.renderer.setSize(width, height, false)
-    this.camera.aspect = width / height
-    this.camera.updateProjectionMatrix()
     this.draw()
   }
 
@@ -216,7 +201,7 @@ export class CollectionLiveViewer {
   }
 
   async open(options) {
-    const { url, container, model = '', timeoutMs = 4000 } = options
+    const { url, container, model = '', timeoutMs = 4000, camera = null } = options
     if (!url || !container || model === 'locked') return false
     const requestId = ++this.requestSeq
     if (this.abortController) this.abortController.abort()
@@ -225,6 +210,7 @@ export class CollectionLiveViewer {
     let timeoutId = null
     let timedOut = false
     try {
+      this.setCamera(camera)
       this.ensureRenderer(container)
       this.clearModel()
       this.setContainer(container)
@@ -248,7 +234,6 @@ export class CollectionLiveViewer {
       }
       clearTimeout(timeoutId)
       this.root.add(scene)
-      this.applyLightPreset(false)
       this.resize()
       this.renderer.domElement.hidden = false
       this.draw()
@@ -283,6 +268,8 @@ export class CollectionLiveViewer {
     this.camera = null
     this.lights = []
     this.failed = false
+    this.cameraSpec = normalizeCamera(null)
+    this.cameraAspect = 1
   }
 }
 

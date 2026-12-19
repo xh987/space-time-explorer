@@ -1,0 +1,1353 @@
+{
+  "generatedAt": "2026-12-19T09:43:32.613Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "items": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "expectedBytes": 277068,
+          "triangles": 2804,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              -0.03156,
+              0,
+              0.03056
+            ],
+            "distance": 6.01821,
+            "position": [
+              1.79401,
+              1.14833,
+              5.64906
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+            "nw": 768
+          },
+          "openMs": 148,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-001.glb",
+              "status": 200,
+              "bytes": 277068
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 277068,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-002",
+          "name": "彩陶罐",
+          "expectedBytes": 499288,
+          "triangles": 4720,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.57039,
+            "position": [
+              1.99306,
+              1.25369,
+              6.134
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-002.webp",
+            "nw": 768
+          },
+          "openMs": 166,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-002.glb",
+              "status": 200,
+              "bytes": 499288
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 499288,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-003",
+          "name": "甲骨片",
+          "expectedBytes": 237504,
+          "triangles": 1724,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.20043,
+            "position": [
+              1.57749,
+              0.99229,
+              4.85503
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-003.webp",
+            "nw": 768
+          },
+          "openMs": 145,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-003.glb",
+              "status": 200,
+              "bytes": 237504
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 237504,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-004",
+          "name": "半两钱",
+          "expectedBytes": 627712,
+          "triangles": 6338,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.47146,
+            "position": [
+              1.65971,
+              1.044,
+              5.10807
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-004.webp",
+            "nw": 768
+          },
+          "openMs": 176,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-004.glb",
+              "status": 200,
+              "bytes": 627712
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 627712,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-005",
+          "name": "竹简",
+          "expectedBytes": 405396,
+          "triangles": 4168,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.55184,
+            "position": [
+              1.68409,
+              1.05934,
+              5.1831
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768
+          },
+          "openMs": 128,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-005.glb",
+              "status": 200,
+              "bytes": 405396
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 405396,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-006",
+          "name": "兵马俑残片",
+          "expectedBytes": 421452,
+          "triangles": 4348,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.07523,
+              -0.04782
+            ],
+            "distance": 5.45124,
+            "position": [
+              1.65358,
+              1.11538,
+              5.04137
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-006.webp",
+            "nw": 768
+          },
+          "openMs": 139,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-006.glb",
+              "status": 200,
+              "bytes": 421452
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 421452,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-009",
+          "name": "指南针",
+          "expectedBytes": 677864,
+          "triangles": 6128,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.40949,
+            "position": [
+              1.64091,
+              1.03218,
+              5.05021
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768
+          },
+          "openMs": 166,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-009.glb",
+              "status": 200,
+              "bytes": 677864
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 677864,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-011",
+          "name": "青铜鼎",
+          "expectedBytes": 704236,
+          "triangles": 7304,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.30979,
+            "position": [
+              1.91401,
+              1.20396,
+              5.89071
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-011.webp",
+            "nw": 768
+          },
+          "openMs": 132,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-011.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-011.glb",
+              "status": 200,
+              "bytes": 704236
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 704236,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-014",
+          "name": "郑和宝船模型",
+          "expectedBytes": 737040,
+          "triangles": 7510,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.81638,
+            "position": [
+              1.76434,
+              1.10982,
+              5.43008
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-014.webp",
+            "nw": 768
+          },
+          "openMs": 180,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-014.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-014.glb",
+              "status": 200,
+              "bytes": 737040
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 737040,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-018",
+          "name": "青铜爵",
+          "expectedBytes": 507272,
+          "triangles": 5252,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00336,
+              0.0017
+            ],
+            "distance": 6.03544,
+            "position": [
+              1.83079,
+              1.15497,
+              5.63629
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-018.webp",
+            "nw": 768
+          },
+          "openMs": 123,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-018.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-018.glb",
+              "status": 200,
+              "bytes": 507272
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 507272,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    },
+    {
+      "viewport": "375x812",
+      "items": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "expectedBytes": 277068,
+          "triangles": 2804,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              -0.03156,
+              0,
+              0.03056
+            ],
+            "distance": 6.01821,
+            "position": [
+              1.79401,
+              1.14833,
+              5.64906
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+            "nw": 768
+          },
+          "openMs": 127,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-001.glb",
+              "status": 200,
+              "bytes": 277068
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 277068,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-002",
+          "name": "彩陶罐",
+          "expectedBytes": 499288,
+          "triangles": 4720,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.57039,
+            "position": [
+              1.99306,
+              1.25369,
+              6.134
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-002.webp",
+            "nw": 768
+          },
+          "openMs": 144,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-002.glb",
+              "status": 200,
+              "bytes": 499288
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 499288,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-003",
+          "name": "甲骨片",
+          "expectedBytes": 237504,
+          "triangles": 1724,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.20043,
+            "position": [
+              1.57749,
+              0.99229,
+              4.85503
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-003.webp",
+            "nw": 768
+          },
+          "openMs": 140,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-003.glb",
+              "status": 200,
+              "bytes": 237504
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 237504,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-004",
+          "name": "半两钱",
+          "expectedBytes": 627712,
+          "triangles": 6338,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.47146,
+            "position": [
+              1.65971,
+              1.044,
+              5.10807
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-004.webp",
+            "nw": 768
+          },
+          "openMs": 148,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-004.glb",
+              "status": 200,
+              "bytes": 627712
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 627712,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-005",
+          "name": "竹简",
+          "expectedBytes": 405396,
+          "triangles": 4168,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.55184,
+            "position": [
+              1.68409,
+              1.05934,
+              5.1831
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768
+          },
+          "openMs": 120,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-005.glb",
+              "status": 200,
+              "bytes": 405396
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 405396,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-006",
+          "name": "兵马俑残片",
+          "expectedBytes": 421452,
+          "triangles": 4348,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.07523,
+              -0.04782
+            ],
+            "distance": 5.45124,
+            "position": [
+              1.65358,
+              1.11538,
+              5.04137
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-006.webp",
+            "nw": 768
+          },
+          "openMs": 118,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-006.glb",
+              "status": 200,
+              "bytes": 421452
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 421452,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-009",
+          "name": "指南针",
+          "expectedBytes": 677864,
+          "triangles": 6128,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.40949,
+            "position": [
+              1.64091,
+              1.03218,
+              5.05021
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768
+          },
+          "openMs": 149,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-009.glb",
+              "status": 200,
+              "bytes": 677864
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 677864,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-011",
+          "name": "青铜鼎",
+          "expectedBytes": 704236,
+          "triangles": 7304,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.30979,
+            "position": [
+              1.91401,
+              1.20396,
+              5.89071
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-011.webp",
+            "nw": 768
+          },
+          "openMs": 121,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-011.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-011.glb",
+              "status": 200,
+              "bytes": 704236
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 704236,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-014",
+          "name": "郑和宝船模型",
+          "expectedBytes": 737040,
+          "triangles": 7510,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.81638,
+            "position": [
+              1.76434,
+              1.10982,
+              5.43008
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-014.webp",
+            "nw": 768
+          },
+          "openMs": 179,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-014.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-014.glb",
+              "status": 200,
+              "bytes": 737040
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 737040,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-018",
+          "name": "青铜爵",
+          "expectedBytes": 507272,
+          "triangles": 5252,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00336,
+              0.0017
+            ],
+            "distance": 6.03544,
+            "position": [
+              1.83079,
+              1.15497,
+              5.63629
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-018.webp",
+            "nw": 768
+          },
+          "openMs": 120,
+          "glblUrl": [
+            "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-018.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-018.glb",
+              "status": 200,
+              "bytes": 507272
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 507272,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    }
+  ]
+}

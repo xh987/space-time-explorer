@@ -1,0 +1,532 @@
+{
+  "generatedAt": "2026-12-19T09:43:07.949Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "serial": "NO. HIS—005",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768
+          },
+          {
+            "title": "指南针",
+            "serial": "NO. HIS—009",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768
+          },
+          {
+            "title": "挑战三百星",
+            "serial": "ACH / 300★",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512
+          },
+          {
+            "title": "未发现",
+            "serial": "NO. ???",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": true,
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512
+          }
+        ],
+        "gridInitial": 9,
+        "firstRowX": [
+          28,
+          103,
+          178,
+          253,
+          328
+        ],
+        "gridAll": 20,
+        "listSample": [
+          {
+            "name": "燧石火种",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-001.webp",
+            "nw": 256,
+            "locked": false,
+            "lockBadge": false,
+            "frag": ""
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "5/24"
+          },
+          {
+            "name": "竹简",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-005.webp",
+            "nw": 256,
+            "locked": false,
+            "lockBadge": false,
+            "frag": ""
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24"
+          },
+          {
+            "name": "指南针",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-009.webp",
+            "nw": 256,
+            "locked": false,
+            "lockBadge": false,
+            "frag": ""
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/42"
+          }
+        ],
+        "lockedListCount": 11,
+        "legacy2d": {
+          "name": "丝绸卷",
+          "src": "./static/collect/his-007.webp",
+          "nw": 192,
+          "locked": false,
+          "lockBadge": false,
+          "frag": ""
+        },
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0,
+          "liveCanvases": 0
+        },
+        "detailStatic": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+          "nw": 768,
+          "stageW": 241,
+          "thumbW": 53,
+          "toggle": "实时 3D（实验）",
+          "toggleCount": 1,
+          "canvases": 0,
+          "liveSlotClass": "collection-live-slot",
+          "name": "竹简"
+        },
+        "live": {
+          "ready": true,
+          "readyMs": 511,
+          "liveReady": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfterOpen": {
+            "created": 1,
+            "lost": 0
+          },
+          "glbResponses": [
+            {
+              "url": "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb",
+              "status": 200,
+              "bytes": 0,
+              "t": 1797673376077
+            }
+          ],
+          "newGlbRequests": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb"
+          ]
+        },
+        "liveOff": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detailClosed": {
+          "canvases": 0,
+          "liveSlots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "lockedDetail": {
+          "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+          "nw": 512,
+          "canvases": 0,
+          "toggles": 0,
+          "name": "未发现",
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+          "buttons": [
+            "通用换专属 3:1",
+            "专属兑换 24",
+            "通用兑换 72"
+          ],
+          "text": "未发现历史 · 普通尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 5/24通用残片 42通用换专属 3:1专属兑换 24通用兑换 72",
+          "newGlb": 0,
+          "leakedRequests": []
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-005",
+            "his-007",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018"
+          ],
+          "fragments": 42,
+          "exclusive": {
+            "his-004": 5
+          },
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "serial": "NO. HIS—005",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768
+          },
+          {
+            "title": "指南针",
+            "serial": "NO. HIS—009",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768
+          },
+          {
+            "title": "挑战三百星",
+            "serial": "ACH / 300★",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512
+          },
+          {
+            "title": "未发现",
+            "serial": "NO. ???",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": true,
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512
+          }
+        ],
+        "gridInitial": 9,
+        "firstRowX": [
+          24,
+          89,
+          155,
+          220,
+          286
+        ],
+        "gridAll": 20,
+        "listSample": [
+          {
+            "name": "燧石火种",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-001.webp",
+            "nw": 256,
+            "locked": false,
+            "lockBadge": false,
+            "frag": ""
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "5/24"
+          },
+          {
+            "name": "竹简",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-005.webp",
+            "nw": 256,
+            "locked": false,
+            "lockBadge": false,
+            "frag": ""
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24"
+          },
+          {
+            "name": "指南针",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-009.webp",
+            "nw": 256,
+            "locked": false,
+            "lockBadge": false,
+            "frag": ""
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/42"
+          }
+        ],
+        "lockedListCount": 11,
+        "legacy2d": {
+          "name": "丝绸卷",
+          "src": "./static/collect/his-007.webp",
+          "nw": 192,
+          "locked": false,
+          "lockBadge": false,
+          "frag": ""
+        },
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0,
+          "liveCanvases": 0
+        },
+        "detailStatic": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+          "nw": 768,
+          "stageW": 210,
+          "thumbW": 46,
+          "toggle": "实时 3D（实验）",
+          "toggleCount": 1,
+          "canvases": 0,
+          "liveSlotClass": "collection-live-slot",
+          "name": "竹简"
+        },
+        "live": {
+          "ready": true,
+          "readyMs": 468,
+          "liveReady": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfterOpen": {
+            "created": 1,
+            "lost": 0
+          },
+          "glbResponses": [
+            {
+              "url": "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb",
+              "status": 200,
+              "bytes": 0,
+              "t": 1797673381226
+            }
+          ],
+          "newGlbRequests": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb"
+          ]
+        },
+        "liveOff": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detailClosed": {
+          "canvases": 0,
+          "liveSlots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "lockedDetail": {
+          "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+          "nw": 512,
+          "canvases": 0,
+          "toggles": 0,
+          "name": "未发现",
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+          "buttons": [
+            "通用换专属 3:1",
+            "专属兑换 24",
+            "通用兑换 72"
+          ],
+          "text": "未发现历史 · 普通尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 5/24通用残片 42通用换专属 3:1专属兑换 24通用兑换 72",
+          "newGlb": 0,
+          "leakedRequests": []
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-005",
+            "his-007",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018"
+          ],
+          "fragments": 42,
+          "exclusive": {
+            "his-004": 5
+          },
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ],
+  "fallbacks": [
+    {
+      "name": "b01 webp blocked → legacy 2D; glb blocked → static",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/his-005.webp",
+        "/static/collection-3d/v1.1/images/detail-768/his-005.webp",
+        "his-005.glb"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/his-005.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/his-005.webp",
+        "nw": 192
+      },
+      "liveFail": {
+        "canvases": 0,
+        "toggle": "实时 3D（实验）",
+        "imgDisplay": "block",
+        "imgSrc": "./static/collect/his-005.webp",
+        "glbRequests": 1,
+        "glsl": 1
+      }
+    },
+    {
+      "name": "b01 webp blocked → legacy blocked → placeholder",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/his-005.webp",
+        "/static/collection-3d/v1.1/images/detail-768/his-005.webp",
+        "/static/collect/his-005.webp"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "liveFail": null
+    }
+  ]
+}
