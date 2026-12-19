@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>藏品详情 · 大厚卡</title>
+<style>
+:root{
+  --s:.5; --page-pad:12px;
+  --ink:#2f3238; --muted:#6f726c; --faint:#92948e; --brand:#5865d8; --brand-deep:#4653bd;
+  --paper-hi:#fffdf8; --paper:#f5efe3; --paper-low:#ece3d3; --paper-line:#d6cbb8;
+  --opening-hi:#fbf9f3; --opening:#eee9df;
+  --epic:#c39135; --epic-soft:#fff5df;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:#dcdde1;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+body{display:flex;justify-content:center}
+button{font:inherit}
+.phone{position:relative;width:375px;height:812px;overflow:hidden;background:linear-gradient(180deg,#f8f7f4 0%,#f3f1ec 100%)}
+.phone.w430{width:430px;height:932px;--s:.5733333;--page-pad:13.76px}
+.scroll{height:100%;overflow:auto;display:flex;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.status{height:28px;padding:7px 18px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.2px}
+.navbar{height:44px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 12px}
+.navbar .back{width:36px;height:36px;display:grid;place-items:center;font-size:29px;font-weight:300;color:#555b66;line-height:1}
+.navbar h1{font-size:18px;margin:0;text-align:center;letter-spacing:.5px}
+.navbar .gridicon{width:22px;height:22px;justify-self:end;color:#737b88}
+.content{padding:4px var(--page-pad) 0;flex:1 0 auto;display:flex;flex-direction:column}
+/* 大厚卡：702 × 620rpx，底部12rpx纸层 */
+.stage-wrap{position:relative;width:100%;height:calc(620px * var(--s));filter:drop-shadow(0 calc(6px * var(--s)) calc(7px * var(--s)) rgba(74,58,34,.14))}
+.shell{position:absolute;inset:0;border-radius:calc(32px * var(--s))}
+.paper{position:absolute;left:0;right:0;border-radius:inherit;pointer-events:none}
+.p3{top:calc(12px * var(--s));bottom:0;background:#b9aa91;border:calc(1px * var(--s)) solid #ad9e86}
+.p2{top:calc(6px * var(--s));bottom:calc(6px * var(--s));background:#d1c3ad;border:calc(1px * var(--s)) solid #c4b49b}
+.p1{top:0;bottom:calc(12px * var(--s));background:linear-gradient(145deg,#fffdf8 0%,#f7f1e6 55%,#ebe1d0 100%);border:calc(1px * var(--s)) solid var(--paper-line);box-shadow:inset 0 calc(2px * var(--s)) 0 #fff,inset 0 calc(-1px * var(--s)) 0 rgba(159,137,102,.10)}
+.window{position:absolute;z-index:2;left:calc(24px * var(--s));right:calc(24px * var(--s));top:calc(24px * var(--s));height:calc(560px * var(--s));border-radius:calc(22px * var(--s));overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--opening-hi) 0%,#f4f0e7 55%,var(--opening) 100%);border:calc(1px * var(--s)) solid #dcd2c1;box-shadow:inset 0 calc(3px * var(--s)) calc(10px * var(--s)) rgba(80,61,34,.12)}
+.window:before{content:"";position:absolute;z-index:4;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(1px * var(--s)) rgba(255,255,255,.58);pointer-events:none}
+.window:after{content:"";position:absolute;z-index:1;left:17%;right:17%;bottom:7%;height:5%;border-radius:50%;background:radial-gradient(ellipse,rgba(83,65,38,.13),rgba(83,65,38,0) 70%);pointer-events:none}
+.media{position:absolute;z-index:2;left:50%;top:50%;width:calc(536px * var(--s));height:calc(536px * var(--s));transform:translate(-50%,-50%);display:grid;place-items:center}
+.art{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.02);transform-origin:center}
+.canvas-demo{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.02) rotate(-7deg) scaleX(.96);transform-origin:center;filter:saturate(1.03) drop-shadow(0 5px 4px rgba(71,53,29,.08))}
+.live-badge{position:absolute;z-index:5;left:calc(14px * var(--s));top:calc(13px * var(--s));height:calc(34px * var(--s));padding:0 calc(12px * var(--s));border-radius:calc(18px * var(--s));display:flex;align-items:center;gap:calc(7px * var(--s));background:rgba(255,253,248,.86);border:1px solid rgba(201,187,163,.72);color:#6c6252;font-size:calc(20px * var(--s));line-height:1;backdrop-filter:blur(6px)}
+.live-dot{width:calc(10px * var(--s));height:calc(10px * var(--s));border-radius:50%;background:#5f9c72;box-shadow:0 0 0 calc(3px * var(--s)) rgba(95,156,114,.13)}
+.card-no{position:absolute;z-index:5;right:calc(16px * var(--s));top:calc(16px * var(--s));font-size:calc(20px * var(--s));line-height:1;color:#9a8d78;letter-spacing:calc(1px * var(--s));font-variant-numeric:tabular-nums}
+.gesture{position:absolute;z-index:5;left:50%;bottom:calc(13px * var(--s));transform:translateX(-50%);height:calc(36px * var(--s));padding:0 calc(15px * var(--s));border-radius:calc(18px * var(--s));display:flex;align-items:center;white-space:nowrap;background:rgba(255,253,248,.76);color:#8a7e6c;font-size:calc(20px * var(--s));line-height:1;pointer-events:none}
+.seal{position:absolute;z-index:2;left:50%;top:48%;width:48%;height:48%;transform:translate(-50%,-50%);fill:#bfc0ba;opacity:.46}
+.lock-caption{position:absolute;z-index:5;left:0;right:0;bottom:13%;text-align:center;color:#9a9b95;font-size:calc(22px * var(--s));letter-spacing:1px}
+/* 卡下信息 */
+.info{padding:calc(20px * var(--s)) calc(8px * var(--s)) 0;display:flex;flex-direction:column;flex:1 0 auto}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:calc(48px * var(--s))}
+.title{margin:0;font-size:calc(40px * var(--s));line-height:1.25;font-weight:800;letter-spacing:.3px}
+.rarity{flex:none;padding:calc(5px * var(--s)) calc(16px * var(--s));border-radius:calc(22px * var(--s));font-size:calc(22px * var(--s));line-height:1.35;color:#966b1c;background:var(--epic-soft);border:1px solid #e6cf9f}
+.rarity.locked{color:#858780;background:#f0efeb;border-color:#deddd7}
+.submeta{margin-top:calc(5px * var(--s));font-size:calc(24px * var(--s));line-height:1.45;color:var(--muted)}
+.submeta .dot{margin:0 7px;color:#b4b2aa}
+.intro{margin:calc(13px * var(--s)) 0 0;font-size:calc(26px * var(--s));line-height:1.6;color:#555a58;letter-spacing:.1px}
+/* 实验行 */
+.lab{margin-top:calc(15px * var(--s));min-height:calc(72px * var(--s));padding:0 calc(20px * var(--s));display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:calc(18px * var(--s));background:rgba(255,255,255,.74);border:1px solid #e6e3dc}
+.lab-copy{display:flex;align-items:center;gap:calc(13px * var(--s));min-width:0}
+.lab-icon{width:calc(36px * var(--s));height:calc(36px * var(--s));flex:none;color:#6874bd}
+.lab-text strong{display:block;font-size:calc(24px * var(--s));line-height:1.35;font-weight:650}
+.lab-text small{display:block;margin-top:2px;font-size:calc(20px * var(--s));line-height:1.3;color:#6f726c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.switch{position:relative;flex:none;width:calc(76px * var(--s));height:calc(42px * var(--s));border-radius:99px;background:#d7d9dd;transition:background .18s}
+.switch:after{content:"";position:absolute;width:calc(34px * var(--s));height:calc(34px * var(--s));left:calc(4px * var(--s));top:calc(4px * var(--s));border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(30,35,45,.2);transition:transform .18s}
+.switch.on{background:var(--brand)}
+.switch.on:after{transform:translateX(calc(34px * var(--s)))}
+.lab.disabled{background:rgba(247,246,242,.82)}
+.lab.disabled .lab-icon{color:#9b9d97}
+.lab.disabled .lab-text strong{color:#777a74}
+.lab.disabled .switch{opacity:.55}
+/* 兑换区 */
+.exchange{margin-top:calc(16px * var(--s));padding:calc(18px * var(--s)) calc(20px * var(--s)) calc(20px * var(--s));border-radius:calc(22px * var(--s));background:#fff;border:1px solid #eae7e0;box-shadow:0 2px 8px rgba(55,50,40,.025)}
+.frag-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:calc(23px * var(--s));line-height:1.4;color:var(--muted)}
+.frag-row b{color:#7d6338;font-size:calc(28px * var(--s));font-variant-numeric:tabular-nums}
+.frag-row .generic{color:#858780;font-size:calc(21px * var(--s))}
+.progress{height:calc(10px * var(--s));margin-top:calc(12px * var(--s));border-radius:99px;background:#eeece6;overflow:hidden}
+.progress i{display:block;height:100%;width:34%;border-radius:inherit;background:linear-gradient(90deg,#b5965c,#94733b)}
+.exchange-actions{display:grid;grid-template-columns:1fr 1.18fr;gap:calc(14px * var(--s));margin-top:calc(17px * var(--s))}
+.btn{min-height:calc(76px * var(--s));border:0;border-radius:calc(18px * var(--s));display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(24px * var(--s));line-height:1.25;padding:0 calc(10px * var(--s))}
+.btn.secondary{background:#f2f3f8;color:#5360b5;border:1px solid #e1e4f1}
+.btn.primary{background:var(--brand);color:#fff;font-weight:700;box-shadow:0 calc(5px * var(--s)) calc(10px * var(--s)) rgba(88,101,216,.18)}
+.btn.third{grid-column:1/-1;min-height:calc(64px * var(--s));background:transparent;color:#777b83;border:1px solid #e5e3dd;font-size:calc(22px * var(--s))}
+.btn[disabled]{opacity:.46;box-shadow:none}
+#exchangeArea{display:flex;flex-direction:column;flex:1 0 auto;padding-top:calc(16px * var(--s))}
+#exchangeArea .exchange{margin-top:auto}
+.owned-actions{margin-top:auto;padding-top:calc(18px * var(--s));padding-bottom:calc(10px * var(--s))}
+.owned-actions .btn{width:100%}
+.footnote{padding:12px 20px 0;text-align:center;font-size:10px;line-height:1.5;color:#9a9a94}
+/* 小屏紧凑约束，仍保留全部信息 */
+.phone.h812 .intro{line-height:1.55}
+.review-tools{width:375px;padding:12px 14px 22px;font:12px/1.5 "Noto Sans CJK SC",sans-serif;color:#424650}
+.w430 + .review-tools{width:430px}
+.review-tools .row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.review-tools button{border:1px solid #b9bcc6;background:#fff;border-radius:8px;padding:5px 9px;color:#414b78;cursor:pointer}
+.review-tools button.on{background:#4856c5;color:#fff;border-color:#4856c5}
+.review-tools code{font-size:11px;background:#e9eaee;padding:1px 4px;border-radius:4px}
+@media(max-width:500px){body{display:block}.phone{margin:0 auto}.review-tools{margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="scroll" id="scroll">
+    <div class="status"><span>15:34</span><span>▮▮▮ ▰</span></div>
+    <div class="navbar"><span class="back">‹</span><h1 id="navTitle">藏品详情</h1><svg class="gridicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg></div>
+    <main class="content">
+      <section class="stage-wrap" aria-label="藏品展示卡">
+        <div class="shell"><i class="paper p3"></i><i class="paper p2"></i><i class="paper p1"></i></div>
+        <div class="window" id="window">
+          <div class="media" id="media"></div>
+          <div class="live-badge" id="liveBadge" hidden><i class="live-dot"></i><span>实时 3D</span></div>
+          <div class="card-no" id="cardNo">NO.018 / 020</div>
+          <div class="gesture" id="gesture" hidden>单指旋转 · 双指缩放</div>
+        </div>
+      </section>
+      <section class="info">
+        <div class="title-row"><h2 class="title" id="title">青铜爵</h2><span class="rarity" id="rarity">史诗</span></div>
+        <div class="submeta" id="submeta">历史藏品<span class="dot">·</span>已入册</div>
+        <p class="intro" id="intro">商周祭祀用酒器，三足两柱，是礼制与青铜工艺的结晶。</p>
+        <div class="lab" id="lab">
+          <div class="lab-copy">
+            <svg class="lab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="m4 8 8 4.5L20 8M12 12.5v8"/><path d="m8 5.8 8 4.5"/></svg>
+            <div class="lab-text"><strong>实时 3D 实验</strong><small id="labHint">开启后旋转查看，默认仍使用静态图</small></div>
+          </div>
+          <button class="switch" id="switch" role="switch" aria-checked="false" aria-label="实时3D实验"></button>
+        </div>
+        <div id="exchangeArea"></div>
+      </section>
+      <div class="footnote" id="footnote">大厚卡方案 · 768 图与实时 canvas 共用同一展示舞台</div>
+    </main>
+  </div>
+</div>
+<aside class="review-tools">
+  <strong>评审切换（工具条不属于 App）</strong>
+  <div class="row" id="stateButtons"><button data-state="static">已获得 · 静态图</button><button data-state="live">已获得 · 实时3D</button><button data-state="locked">未获得 · 星印</button></div>
+  <div class="row" id="widthButtons"><button data-w="375">375×812</button><button data-w="430">430×932</button></div>
+  <div>大卡 <code id="cardSize"></code> · 开窗 <code id="windowSize"></code> · 舞台 <code id="stageSize"></code></div>
+</aside>
+<script>
+const params=new URLSearchParams(location.search)
+const state=params.get('state')||'static'
+const w=+(params.get('w')||375)
+const item={name:'青铜爵',subject:'历史',rarity:'史诗',no:'NO.018 / 020',src:'../production/batch-01/images/detail-768/his-018.webp',intro:'商周祭祀用酒器，三足两柱，是礼制与青铜工艺的结晶。'}
+const phone=document.getElementById('phone')
+let currentState=state
+function render(){
+ const locked=currentState==='locked',live=currentState==='live'
+ phone.className=(w===430?'phone w430':'phone w375')+(w===375?' h812':'')
+ document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('on',b.dataset.state===currentState))
+ document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===w))
+ document.getElementById('navTitle').textContent=locked?'未发现':'藏品详情'
+ document.getElementById('title').textContent=locked?'未发现':item.name
+ const rarity=document.getElementById('rarity');rarity.textContent=locked?'未获得':item.rarity;rarity.className='rarity'+(locked?' locked':'')
+ document.getElementById('submeta').innerHTML=locked?'历史藏品<span class="dot">·</span>尚未入册':`${item.subject}藏品<span class="dot">·</span>已入册`
+ document.getElementById('intro').textContent=locked?'尚未发现这件藏品。先收集专属残片，攒够后即可兑换入册。':item.intro
+ document.getElementById('cardNo').textContent=item.no
+ document.getElementById('cardNo').hidden=locked
+ document.getElementById('media').innerHTML=locked
+  ?`<svg class="seal" viewBox="0 0 48 48" role="img" aria-label="未发现"><path d="M24 5.5l5.4 11 12.1 1.8-8.8 8.6 2.1 12.1L24 33.3l-10.8 5.7 2.1-12.1-8.8-8.6 12.1-1.8z"/></svg><span class="lock-caption">等待发现</span>`
+  :`<img class="${live?'canvas-demo':'art'}" src="${item.src}" alt="${item.name}${live?' · 实时3D画面示意':''}" draggable="false">`
+ document.getElementById('liveBadge').hidden=!live
+ document.getElementById('gesture').hidden=!live
+ const lab=document.getElementById('lab'),sw=document.getElementById('switch')
+ lab.classList.toggle('disabled',locked)
+ sw.classList.toggle('on',live)
+ sw.setAttribute('aria-checked',String(live));sw.disabled=locked
+ document.getElementById('labHint').textContent=locked?'获得后可开启实时 3D':live?'canvas 已开启 · 单指旋转 / 双指缩放':'开启后旋转查看，默认仍使用静态图'
+ document.getElementById('exchangeArea').innerHTML=locked?`
+  <section class="exchange">
+    <div class="frag-row"><span>专属残片 <b>41 / 72</b></span><span class="generic">通用 23</span></div>
+    <div class="progress"><i></i></div>
+    <div class="exchange-actions">
+      <button class="btn secondary">通用换专属 3:1</button>
+      <button class="btn primary" disabled>专属兑换 72</button>
+      <button class="btn third" disabled>通用兑换 216</button>
+    </div>
+  </section>`:`
+  <div class="owned-actions"><button class="btn primary">知道了</button></div>`
+ const s=w/750
+ const cw=w-48*s,ch=620*s,ww=cw-48*s,wh=560*s
+ document.getElementById('cardSize').textContent=`${cw.toFixed(1)}×${ch.toFixed(1)}px`
+ document.getElementById('windowSize').textContent=`${ww.toFixed(1)}×${wh.toFixed(1)}px`
+ document.getElementById('stageSize').textContent=`${536*s}×${536*s}px`
+ if(params.get('clean')==='1')document.getElementById('footnote').remove()
+}
+document.addEventListener('click',e=>{
+ const st=e.target.closest('[data-state]');if(st){currentState=st.dataset.state;params.set('state',currentState);render();return}
+ const bw=e.target.closest('[data-w]');if(bw){location.search=`?w=${bw.dataset.w}&state=${currentState}&clean=1`;return}
+ if(e.target.closest('#switch')&&!e.target.closest('#switch').disabled){currentState=currentState==='live'?'static':'live';render()}
+})
+render()
+window.__ready=true
+window.__layout=()=>({state:currentState,w,scrollHeight:document.getElementById('scroll').scrollHeight,clientHeight:document.getElementById('scroll').clientHeight,card:document.querySelector('.stage-wrap').getBoundingClientRect().toJSON(),window:document.querySelector('.window').getBoundingClientRect().toJSON(),media:document.querySelector('.media').getBoundingClientRect().toJSON(),buttons:[...document.querySelectorAll('.btn')].map(x=>({text:x.textContent,rect:x.getBoundingClientRect().toJSON()})),overflow:document.documentElement.scrollWidth>innerWidth})
+</script>
+</body>
+</html>
