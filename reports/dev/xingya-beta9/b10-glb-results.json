@@ -1,0 +1,1573 @@
+{
+  "generatedAt": "2026-12-19T11:55:53.615Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "items": [
+        {
+          "id": "che-011",
+          "name": "分子模型",
+          "expectedBytes": 225632,
+          "triangles": 2280,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.96082,
+            "position": [
+              1.80815,
+              1.13738,
+              5.56492
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-011.webp",
+            "nw": 768
+          },
+          "openMs": 119,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-011.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-011.glb",
+              "status": 200,
+              "bytes": 225632
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 225632,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-012",
+          "name": "电解装置",
+          "expectedBytes": 332412,
+          "triangles": 3322,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.0861,
+            "position": [
+              1.84615,
+              1.16128,
+              5.68188
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-012.webp",
+            "nw": 768
+          },
+          "openMs": 180,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-012.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-012.glb",
+              "status": 200,
+              "bytes": 332412
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 332412,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-013",
+          "name": "蒸馏装置",
+          "expectedBytes": 332392,
+          "triangles": 3400,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.56362,
+            "position": [
+              1.68766,
+              1.06159,
+              5.1941
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-013.webp",
+            "nw": 768
+          },
+          "openMs": 122,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-013.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-013.glb",
+              "status": 200,
+              "bytes": 332392
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 332392,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-014",
+          "name": "天平砝码",
+          "expectedBytes": 276444,
+          "triangles": 2828,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.54382,
+            "position": [
+              1.68166,
+              1.05781,
+              5.17562
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-014.webp",
+            "nw": 768
+          },
+          "openMs": 83,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-014.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-014.glb",
+              "status": 200,
+              "bytes": 276444
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 276444,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-015",
+          "name": "试剂瓶",
+          "expectedBytes": 292316,
+          "triangles": 2984,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.84767,
+            "position": [
+              1.77383,
+              1.11579,
+              5.45929
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-015.webp",
+            "nw": 768
+          },
+          "openMs": 105,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-015.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-015.glb",
+              "status": 200,
+              "bytes": 292316
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 292316,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-016",
+          "name": "燃烧匙",
+          "expectedBytes": 87240,
+          "triangles": 856,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.00194,
+              0.00307,
+              0
+            ],
+            "distance": 5.73397,
+            "position": [
+              1.74128,
+              1.09717,
+              5.35314
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0.00194,
+              0.00307,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-016.webp",
+            "nw": 768
+          },
+          "openMs": 71,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-016.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-016.glb",
+              "status": 200,
+              "bytes": 87240
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 87240,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-017",
+          "name": "过滤漏斗",
+          "expectedBytes": 262860,
+          "triangles": 2676,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.22672,
+            "position": [
+              1.88881,
+              1.18811,
+              5.81316
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-017.webp",
+            "nw": 768
+          },
+          "openMs": 117,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-017.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-017.glb",
+              "status": 200,
+              "bytes": 262860
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 262860,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-018",
+          "name": "门捷列夫周期表",
+          "expectedBytes": 159228,
+          "triangles": 1282,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.51174,
+            "position": [
+              1.67193,
+              1.05169,
+              5.14567
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-018.webp",
+            "nw": 768
+          },
+          "openMs": 130,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-018.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-018.glb",
+              "status": 200,
+              "bytes": 159228
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 159228,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-019",
+          "name": "侯氏制碱模型",
+          "expectedBytes": 468452,
+          "triangles": 4658,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.29708,
+            "position": [
+              1.91015,
+              1.20154,
+              5.87884
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-019.webp",
+            "nw": 768
+          },
+          "openMs": 147,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-019.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-019.glb",
+              "status": 200,
+              "bytes": 468452
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 468452,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-020",
+          "name": "炼金瓶",
+          "expectedBytes": 383072,
+          "triangles": 3948,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00269,
+              0
+            ],
+            "distance": 6.09726,
+            "position": [
+              1.84954,
+              1.16611,
+              5.6923
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0.00269,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+            "nw": 768
+          },
+          "openMs": 137,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-020.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-020.glb",
+              "status": 200,
+              "bytes": 383072
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 383072,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    },
+    {
+      "viewport": "375x812",
+      "items": [
+        {
+          "id": "che-011",
+          "name": "分子模型",
+          "expectedBytes": 225632,
+          "triangles": 2280,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.96082,
+            "position": [
+              1.80815,
+              1.13738,
+              5.56492
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-011.webp",
+            "nw": 768
+          },
+          "openMs": 100,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-011.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-011.glb",
+              "status": 200,
+              "bytes": 225632
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 225632,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-012",
+          "name": "电解装置",
+          "expectedBytes": 332412,
+          "triangles": 3322,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.0861,
+            "position": [
+              1.84615,
+              1.16128,
+              5.68188
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-012.webp",
+            "nw": 768
+          },
+          "openMs": 158,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-012.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-012.glb",
+              "status": 200,
+              "bytes": 332412
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 332412,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-013",
+          "name": "蒸馏装置",
+          "expectedBytes": 332392,
+          "triangles": 3400,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.56362,
+            "position": [
+              1.68766,
+              1.06159,
+              5.1941
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-013.webp",
+            "nw": 768
+          },
+          "openMs": 124,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-013.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-013.glb",
+              "status": 200,
+              "bytes": 332392
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 332392,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-014",
+          "name": "天平砝码",
+          "expectedBytes": 276444,
+          "triangles": 2828,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.54382,
+            "position": [
+              1.68166,
+              1.05781,
+              5.17562
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-014.webp",
+            "nw": 768
+          },
+          "openMs": 77,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-014.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-014.glb",
+              "status": 200,
+              "bytes": 276444
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 276444,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-015",
+          "name": "试剂瓶",
+          "expectedBytes": 292316,
+          "triangles": 2984,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.84767,
+            "position": [
+              1.77383,
+              1.11579,
+              5.45929
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-015.webp",
+            "nw": 768
+          },
+          "openMs": 122,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-015.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-015.glb",
+              "status": 200,
+              "bytes": 292316
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 292316,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-016",
+          "name": "燃烧匙",
+          "expectedBytes": 87240,
+          "triangles": 856,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.00194,
+              0.00307,
+              0
+            ],
+            "distance": 5.73397,
+            "position": [
+              1.74128,
+              1.09717,
+              5.35314
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0.00194,
+              0.00307,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-016.webp",
+            "nw": 768
+          },
+          "openMs": 97,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-016.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-016.glb",
+              "status": 200,
+              "bytes": 87240
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 87240,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-017",
+          "name": "过滤漏斗",
+          "expectedBytes": 262860,
+          "triangles": 2676,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.22672,
+            "position": [
+              1.88881,
+              1.18811,
+              5.81316
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-017.webp",
+            "nw": 768
+          },
+          "openMs": 127,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-017.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-017.glb",
+              "status": 200,
+              "bytes": 262860
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 262860,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-018",
+          "name": "门捷列夫周期表",
+          "expectedBytes": 159228,
+          "triangles": 1282,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.51174,
+            "position": [
+              1.67193,
+              1.05169,
+              5.14567
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-018.webp",
+            "nw": 768
+          },
+          "openMs": 114,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-018.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-018.glb",
+              "status": 200,
+              "bytes": 159228
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 159228,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-019",
+          "name": "侯氏制碱模型",
+          "expectedBytes": 468452,
+          "triangles": 4658,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.29708,
+            "position": [
+              1.91015,
+              1.20154,
+              5.87884
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-019.webp",
+            "nw": 768
+          },
+          "openMs": 155,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-019.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-019.glb",
+              "status": 200,
+              "bytes": 468452
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 468452,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "che-020",
+          "name": "炼金瓶",
+          "expectedBytes": 383072,
+          "triangles": 3948,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00269,
+              0
+            ],
+            "distance": 6.09726,
+            "position": [
+              1.84954,
+              1.16611,
+              5.6923
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0.00269,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+            "nw": 768
+          },
+          "openMs": 123,
+          "glblUrl": [
+            "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-020.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8911/static/collection-3d/v1.1/models/che-020.glb",
+              "status": 200,
+              "bytes": 383072
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 383072,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    }
+  ]
+}

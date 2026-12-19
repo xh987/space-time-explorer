@@ -1,0 +1,1316 @@
+{
+  "generatedAt": "2026-12-19T11:59:28.600Z",
+  "assetIntegrity": {
+    "mappedCount": 100,
+    "batches": 10,
+    "items": 101,
+    "unmapped": 0,
+    "failures": [],
+    "totals": {
+      "triangles": 429598,
+      "glbBytes": 42476224,
+      "listBytes": 764002,
+      "detailBytes": 2163546
+    }
+  },
+  "sampleIds": [
+    "his-001",
+    "his-019",
+    "geo-007",
+    "geo-018",
+    "mor-004",
+    "mor-018",
+    "bio-008",
+    "bio-020",
+    "che-012",
+    "che-019"
+  ],
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "listLoad": {
+          "cells": 100,
+          "loaded": 100
+        },
+        "list": [
+          {
+            "index": 0,
+            "title": "历史",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "燧石火种",
+              "彩陶罐",
+              "甲骨片",
+              "半两钱",
+              "竹简",
+              "兵马俑残片",
+              "丝绸卷",
+              "青花瓷片",
+              "指南针",
+              "老式电话机",
+              "青铜鼎",
+              "将军俑",
+              "活字块",
+              "郑和宝船模型",
+              "蒸汽机模型",
+              "五四传单",
+              "开国大典纪念章",
+              "青铜爵",
+              "敦煌经卷",
+              "东方红一号模型"
+            ],
+            "firstRowX": [
+              29,
+              103,
+              178,
+              252,
+              327
+            ]
+          },
+          {
+            "index": 1,
+            "title": "地理",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "椰枣",
+              "咖啡豆",
+              "橡胶块",
+              "羊毛线",
+              "茶叶罐",
+              "香料包",
+              "荷兰木鞋",
+              "考拉玩偶",
+              "企鹅摆件",
+              "骆驼玩偶",
+              "风车模型",
+              "波斯地毯",
+              "北极狐挂件",
+              "大堡礁珊瑚",
+              "亚马孙树叶标本",
+              "青藏牦牛毛",
+              "撒哈拉沙瓶",
+              "极地冰芯模型",
+              "死海盐晶",
+              "环球航海罗盘"
+            ],
+            "firstRowX": [
+              29,
+              103,
+              178,
+              252,
+              327
+            ]
+          },
+          {
+            "index": 2,
+            "title": "道德与法治",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "宪法书签",
+              "天平模型",
+              "志愿徽章",
+              "家风木牌",
+              "诚信印章",
+              "法槌模型",
+              "国旗徽章",
+              "社区地图",
+              "环保徽章",
+              "感恩信",
+              "时间胶囊",
+              "班级公约卷轴",
+              "民族团结徽章",
+              "未成年人保护手册",
+              "网络文明书签",
+              "劳动工具模型",
+              "红色故事连环画",
+              "民法典卷轴",
+              "和平鸽徽章",
+              "共和国勋章模型"
+            ],
+            "firstRowX": [
+              29,
+              103,
+              178,
+              252,
+              327
+            ]
+          },
+          {
+            "index": 3,
+            "title": "生物",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "叶脉书签",
+              "昆虫标本",
+              "鸟羽",
+              "松果",
+              "蘑菇标本",
+              "种子袋",
+              "贝壳",
+              "蜂巢块",
+              "蝴蝶翅",
+              "苔藓瓶",
+              "珊瑚枝",
+              "蛙类标本",
+              "鱼鳞片",
+              "鸟巢模型",
+              "化石拓片",
+              "显微切片",
+              "生态瓶",
+              "恐龙化石模型",
+              "人体骨骼模型",
+              "细胞模型"
+            ],
+            "firstRowX": [
+              29,
+              103,
+              178,
+              252,
+              327
+            ]
+          },
+          {
+            "index": 4,
+            "title": "化学",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "元素方块",
+              "试管",
+              "烧瓶",
+              "明矾晶体",
+              "pH 试纸",
+              "酒精灯",
+              "火柴",
+              "活性炭",
+              "比色卡",
+              "矿石标本",
+              "分子模型",
+              "电解装置",
+              "蒸馏装置",
+              "天平砝码",
+              "试剂瓶",
+              "燃烧匙",
+              "过滤漏斗",
+              "门捷列夫周期表",
+              "侯氏制碱模型",
+              "炼金瓶"
+            ],
+            "firstRowX": [
+              29,
+              103,
+              178,
+              252,
+              327
+            ]
+          }
+        ],
+        "listStats": {
+          "cells": 100,
+          "ok256": 100,
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0,
+          "listImgRequests": 100
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 10,
+            "lost": 10
+          },
+          "liveOpened": 10,
+          "glbUrls": [
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-001.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-019.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-007.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-018.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-004.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-018.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-008.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-020.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-012.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-019.glb"
+          ]
+        }
+      },
+      "sample": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "expectedBytes": 277068,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "燧石火种"
+          },
+          "live": {
+            "readyMs": 115,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 1,
+              "lost": 0
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-001.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            }
+          }
+        },
+        {
+          "id": "his-019",
+          "name": "敦煌经卷",
+          "expectedBytes": 275912,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-019.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "敦煌经卷"
+          },
+          "live": {
+            "readyMs": 119,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-019.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "id": "geo-007",
+          "name": "荷兰木鞋",
+          "expectedBytes": 651456,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-007.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "荷兰木鞋"
+          },
+          "live": {
+            "readyMs": 77,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 3,
+              "lost": 2
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-007.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            }
+          }
+        },
+        {
+          "id": "geo-018",
+          "name": "极地冰芯模型",
+          "expectedBytes": 256852,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-018.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "极地冰芯模型"
+          },
+          "live": {
+            "readyMs": 112,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 4,
+              "lost": 3
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-018.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            }
+          }
+        },
+        {
+          "id": "mor-004",
+          "name": "家风木牌",
+          "expectedBytes": 135444,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-004.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "家风木牌"
+          },
+          "live": {
+            "readyMs": 114,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 5,
+              "lost": 4
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-004.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            }
+          }
+        },
+        {
+          "id": "mor-018",
+          "name": "民法典卷轴",
+          "expectedBytes": 463136,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-018.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "民法典卷轴"
+          },
+          "live": {
+            "readyMs": 115,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 6,
+              "lost": 5
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-018.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            }
+          }
+        },
+        {
+          "id": "bio-008",
+          "name": "蜂巢块",
+          "expectedBytes": 276764,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-008.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "蜂巢块"
+          },
+          "live": {
+            "readyMs": 91,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 7,
+              "lost": 6
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-008.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            }
+          }
+        },
+        {
+          "id": "bio-020",
+          "name": "细胞模型",
+          "expectedBytes": 827312,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-020.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "细胞模型"
+          },
+          "live": {
+            "readyMs": 153,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 8,
+              "lost": 7
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-020.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            }
+          }
+        },
+        {
+          "id": "che-012",
+          "name": "电解装置",
+          "expectedBytes": 332412,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-012.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "电解装置"
+          },
+          "live": {
+            "readyMs": 148,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 9,
+              "lost": 8
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-012.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            }
+          }
+        },
+        {
+          "id": "che-019",
+          "name": "侯氏制碱模型",
+          "expectedBytes": 468452,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-019.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "侯氏制碱模型"
+          },
+          "live": {
+            "readyMs": 153,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 241,
+              "h": 241
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 10,
+              "lost": 9
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-019.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            }
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "brokenRequests": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "listLoad": {
+          "cells": 100,
+          "loaded": 100
+        },
+        "list": [
+          {
+            "index": 0,
+            "title": "历史",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "燧石火种",
+              "彩陶罐",
+              "甲骨片",
+              "半两钱",
+              "竹简",
+              "兵马俑残片",
+              "丝绸卷",
+              "青花瓷片",
+              "指南针",
+              "老式电话机",
+              "青铜鼎",
+              "将军俑",
+              "活字块",
+              "郑和宝船模型",
+              "蒸汽机模型",
+              "五四传单",
+              "开国大典纪念章",
+              "青铜爵",
+              "敦煌经卷",
+              "东方红一号模型"
+            ],
+            "firstRowX": [
+              25,
+              90,
+              155,
+              220,
+              285
+            ]
+          },
+          {
+            "index": 1,
+            "title": "地理",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "椰枣",
+              "咖啡豆",
+              "橡胶块",
+              "羊毛线",
+              "茶叶罐",
+              "香料包",
+              "荷兰木鞋",
+              "考拉玩偶",
+              "企鹅摆件",
+              "骆驼玩偶",
+              "风车模型",
+              "波斯地毯",
+              "北极狐挂件",
+              "大堡礁珊瑚",
+              "亚马孙树叶标本",
+              "青藏牦牛毛",
+              "撒哈拉沙瓶",
+              "极地冰芯模型",
+              "死海盐晶",
+              "环球航海罗盘"
+            ],
+            "firstRowX": [
+              25,
+              90,
+              155,
+              220,
+              285
+            ]
+          },
+          {
+            "index": 2,
+            "title": "道德与法治",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "宪法书签",
+              "天平模型",
+              "志愿徽章",
+              "家风木牌",
+              "诚信印章",
+              "法槌模型",
+              "国旗徽章",
+              "社区地图",
+              "环保徽章",
+              "感恩信",
+              "时间胶囊",
+              "班级公约卷轴",
+              "民族团结徽章",
+              "未成年人保护手册",
+              "网络文明书签",
+              "劳动工具模型",
+              "红色故事连环画",
+              "民法典卷轴",
+              "和平鸽徽章",
+              "共和国勋章模型"
+            ],
+            "firstRowX": [
+              25,
+              90,
+              155,
+              220,
+              285
+            ]
+          },
+          {
+            "index": 3,
+            "title": "生物",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "叶脉书签",
+              "昆虫标本",
+              "鸟羽",
+              "松果",
+              "蘑菇标本",
+              "种子袋",
+              "贝壳",
+              "蜂巢块",
+              "蝴蝶翅",
+              "苔藓瓶",
+              "珊瑚枝",
+              "蛙类标本",
+              "鱼鳞片",
+              "鸟巢模型",
+              "化石拓片",
+              "显微切片",
+              "生态瓶",
+              "恐龙化石模型",
+              "人体骨骼模型",
+              "细胞模型"
+            ],
+            "firstRowX": [
+              25,
+              90,
+              155,
+              220,
+              285
+            ]
+          },
+          {
+            "index": 4,
+            "title": "化学",
+            "countText": "20/20",
+            "cells": 20,
+            "ok256": 20,
+            "locked": 0,
+            "names": [
+              "元素方块",
+              "试管",
+              "烧瓶",
+              "明矾晶体",
+              "pH 试纸",
+              "酒精灯",
+              "火柴",
+              "活性炭",
+              "比色卡",
+              "矿石标本",
+              "分子模型",
+              "电解装置",
+              "蒸馏装置",
+              "天平砝码",
+              "试剂瓶",
+              "燃烧匙",
+              "过滤漏斗",
+              "门捷列夫周期表",
+              "侯氏制碱模型",
+              "炼金瓶"
+            ],
+            "firstRowX": [
+              25,
+              90,
+              155,
+              220,
+              285
+            ]
+          }
+        ],
+        "listStats": {
+          "cells": 100,
+          "ok256": 100,
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0,
+          "listImgRequests": 100
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 10,
+            "lost": 10
+          },
+          "liveOpened": 10,
+          "glbUrls": [
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-001.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-019.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-007.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-018.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-004.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-018.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-008.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-020.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-012.glb",
+            "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-019.glb"
+          ]
+        }
+      },
+      "sample": [
+        {
+          "id": "his-001",
+          "name": "燧石火种",
+          "expectedBytes": 277068,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "燧石火种"
+          },
+          "live": {
+            "readyMs": 121,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 1,
+              "lost": 0
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-001.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            }
+          }
+        },
+        {
+          "id": "his-019",
+          "name": "敦煌经卷",
+          "expectedBytes": 275912,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-019.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "敦煌经卷"
+          },
+          "live": {
+            "readyMs": 128,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 2,
+              "lost": 1
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/his-019.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            }
+          }
+        },
+        {
+          "id": "geo-007",
+          "name": "荷兰木鞋",
+          "expectedBytes": 651456,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-007.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "荷兰木鞋"
+          },
+          "live": {
+            "readyMs": 82,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 3,
+              "lost": 2
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-007.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            }
+          }
+        },
+        {
+          "id": "geo-018",
+          "name": "极地冰芯模型",
+          "expectedBytes": 256852,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-018.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "极地冰芯模型"
+          },
+          "live": {
+            "readyMs": 94,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 4,
+              "lost": 3
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/geo-018.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            }
+          }
+        },
+        {
+          "id": "mor-004",
+          "name": "家风木牌",
+          "expectedBytes": 135444,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-004.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "家风木牌"
+          },
+          "live": {
+            "readyMs": 103,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 5,
+              "lost": 4
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-004.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            }
+          }
+        },
+        {
+          "id": "mor-018",
+          "name": "民法典卷轴",
+          "expectedBytes": 463136,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/mor-018.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "民法典卷轴"
+          },
+          "live": {
+            "readyMs": 96,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 6,
+              "lost": 5
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/mor-018.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            }
+          }
+        },
+        {
+          "id": "bio-008",
+          "name": "蜂巢块",
+          "expectedBytes": 276764,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-008.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "蜂巢块"
+          },
+          "live": {
+            "readyMs": 86,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 7,
+              "lost": 6
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-008.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            }
+          }
+        },
+        {
+          "id": "bio-020",
+          "name": "细胞模型",
+          "expectedBytes": 827312,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-020.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "细胞模型"
+          },
+          "live": {
+            "readyMs": 131,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 8,
+              "lost": 7
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/bio-020.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            }
+          }
+        },
+        {
+          "id": "che-012",
+          "name": "电解装置",
+          "expectedBytes": 332412,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-012.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "电解装置"
+          },
+          "live": {
+            "readyMs": 149,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 9,
+              "lost": 8
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-012.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            }
+          }
+        },
+        {
+          "id": "che-019",
+          "name": "侯氏制碱模型",
+          "expectedBytes": 468452,
+          "failures": [],
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/che-019.webp",
+            "nw": 768,
+            "nh": 768,
+            "canvases": 0,
+            "toggle": "实时 3D（实验）",
+            "name": "侯氏制碱模型"
+          },
+          "live": {
+            "readyMs": 142,
+            "canvases": 1,
+            "modalCanvases": 1,
+            "canvas": {
+              "w": 210,
+              "h": 210
+            },
+            "staticDisplay": "none",
+            "toggle": "关闭实时 3D",
+            "ctx": {
+              "created": 10,
+              "lost": 9
+            },
+            "newGlbs": [
+              "http://127.0.0.1:8914/static/collection-3d/v1.1/models/che-019.glb"
+            ]
+          },
+          "off": {
+            "canvases": 0,
+            "staticDisplay": "block",
+            "toggle": "实时 3D（实验）",
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            }
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "brokenRequests": []
+    }
+  ]
+}

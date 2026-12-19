@@ -1,0 +1,1112 @@
+{
+  "generatedAt": "2026-12-19T11:57:20.835Z",
+  "batch": "B10",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "元素方块",
+            "试管",
+            "烧瓶",
+            "明矾晶体",
+            "pH 试纸",
+            "酒精灯",
+            "火柴",
+            "活性炭",
+            "比色卡",
+            "矿石标本",
+            "分子模型",
+            "电解装置",
+            "蒸馏装置",
+            "天平砝码",
+            "试剂瓶",
+            "燃烧匙",
+            "过滤漏斗",
+            "门捷列夫周期表",
+            "侯氏制碱模型",
+            "炼金瓶"
+          ],
+          "ok256": 20,
+          "mappedCount": 20,
+          "tailLocked": 0,
+          "tailCount": 0
+        },
+        "firstRowX": [
+          29,
+          103,
+          178,
+          252,
+          327
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_che-011": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-011.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "分子模型",
+          "newGlb": 0
+        },
+        "detail_che-012": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-012.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "电解装置",
+          "newGlb": 0
+        },
+        "live_che-012": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 585,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-012.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_che-012": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_che-013": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-013.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "蒸馏装置",
+          "newGlb": 0
+        },
+        "detail_che-014": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-014.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "天平砝码",
+          "newGlb": 0
+        },
+        "detail_che-015": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-015.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "试剂瓶",
+          "newGlb": 0
+        },
+        "detail_che-016": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-016.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "燃烧匙",
+          "newGlb": 0
+        },
+        "detail_che-017": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-017.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "过滤漏斗",
+          "newGlb": 0
+        },
+        "detail_che-018": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-018.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "门捷列夫周期表",
+          "newGlb": 0
+        },
+        "live_che-018": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 498,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-018.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_che-018": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "detail_che-019": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-019.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "侯氏制碱模型",
+          "newGlb": 0
+        },
+        "live_che-019": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 507,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-019.glb"
+          ],
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxOpen": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "liveOff_che-019": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "detail_che-020": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "炼金瓶",
+          "newGlb": 0
+        },
+        "live_che-020": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 498,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-020.glb"
+          ],
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxOpen": {
+            "created": 4,
+            "lost": 3
+          }
+        },
+        "liveOff_che-020": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-012.glb",
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-018.glb",
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-019.glb",
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-020.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020",
+            "mor-001",
+            "mor-002",
+            "mor-003",
+            "mor-004",
+            "mor-005",
+            "mor-006",
+            "mor-007",
+            "mor-008",
+            "mor-009",
+            "mor-010",
+            "mor-011",
+            "mor-012",
+            "mor-013",
+            "mor-014",
+            "mor-015",
+            "mor-016",
+            "mor-017",
+            "mor-018",
+            "mor-019",
+            "mor-020",
+            "bio-001",
+            "bio-002",
+            "bio-003",
+            "bio-004",
+            "bio-005",
+            "bio-006",
+            "bio-007",
+            "bio-008",
+            "bio-009",
+            "bio-010",
+            "bio-011",
+            "bio-012",
+            "bio-013",
+            "bio-014",
+            "bio-015",
+            "bio-016",
+            "bio-017",
+            "bio-018",
+            "bio-019",
+            "bio-020",
+            "che-001",
+            "che-002",
+            "che-003",
+            "che-004",
+            "che-005",
+            "che-006",
+            "che-007",
+            "che-008",
+            "che-009",
+            "che-010",
+            "che-011",
+            "che-012",
+            "che-013",
+            "che-014",
+            "che-015",
+            "che-016",
+            "che-017",
+            "che-018",
+            "che-019",
+            "che-020"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "元素方块",
+            "试管",
+            "烧瓶",
+            "明矾晶体",
+            "pH 试纸",
+            "酒精灯",
+            "火柴",
+            "活性炭",
+            "比色卡",
+            "矿石标本",
+            "分子模型",
+            "电解装置",
+            "蒸馏装置",
+            "天平砝码",
+            "试剂瓶",
+            "燃烧匙",
+            "过滤漏斗",
+            "门捷列夫周期表",
+            "侯氏制碱模型",
+            "炼金瓶"
+          ],
+          "ok256": 20,
+          "mappedCount": 20,
+          "tailLocked": 0,
+          "tailCount": 0
+        },
+        "firstRowX": [
+          25,
+          90,
+          155,
+          220,
+          285
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_che-011": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-011.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "分子模型",
+          "newGlb": 0
+        },
+        "detail_che-012": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-012.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "电解装置",
+          "newGlb": 0
+        },
+        "live_che-012": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 521,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-012.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_che-012": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_che-013": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-013.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "蒸馏装置",
+          "newGlb": 0
+        },
+        "detail_che-014": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-014.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "天平砝码",
+          "newGlb": 0
+        },
+        "detail_che-015": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-015.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "试剂瓶",
+          "newGlb": 0
+        },
+        "detail_che-016": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-016.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "燃烧匙",
+          "newGlb": 0
+        },
+        "detail_che-017": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-017.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "过滤漏斗",
+          "newGlb": 0
+        },
+        "detail_che-018": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-018.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "门捷列夫周期表",
+          "newGlb": 0
+        },
+        "live_che-018": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 497,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-018.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_che-018": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "detail_che-019": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-019.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "侯氏制碱模型",
+          "newGlb": 0
+        },
+        "live_che-019": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 476,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-019.glb"
+          ],
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxOpen": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "liveOff_che-019": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "detail_che-020": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/che-020.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "炼金瓶",
+          "newGlb": 0
+        },
+        "live_che-020": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 481,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-020.glb"
+          ],
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxOpen": {
+            "created": 4,
+            "lost": 3
+          }
+        },
+        "liveOff_che-020": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-012.glb",
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-018.glb",
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-019.glb",
+            "http://127.0.0.1:8913/static/collection-3d/v1.1/models/che-020.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020",
+            "mor-001",
+            "mor-002",
+            "mor-003",
+            "mor-004",
+            "mor-005",
+            "mor-006",
+            "mor-007",
+            "mor-008",
+            "mor-009",
+            "mor-010",
+            "mor-011",
+            "mor-012",
+            "mor-013",
+            "mor-014",
+            "mor-015",
+            "mor-016",
+            "mor-017",
+            "mor-018",
+            "mor-019",
+            "mor-020",
+            "bio-001",
+            "bio-002",
+            "bio-003",
+            "bio-004",
+            "bio-005",
+            "bio-006",
+            "bio-007",
+            "bio-008",
+            "bio-009",
+            "bio-010",
+            "bio-011",
+            "bio-012",
+            "bio-013",
+            "bio-014",
+            "bio-015",
+            "bio-016",
+            "bio-017",
+            "bio-018",
+            "bio-019",
+            "bio-020",
+            "che-001",
+            "che-002",
+            "che-003",
+            "che-004",
+            "che-005",
+            "che-006",
+            "che-007",
+            "che-008",
+            "che-009",
+            "che-010",
+            "che-011",
+            "che-012",
+            "che-013",
+            "che-014",
+            "che-015",
+            "che-016",
+            "che-017",
+            "che-018",
+            "che-019",
+            "che-020"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ],
+  "unowned": [
+    {
+      "viewport": "430x932",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8913/",
+        "http://127.0.0.1:8913/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8913/assets/index-Blzvuat8.js",
+        "http://127.0.0.1:8913/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8913/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8913/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8913/static/config/companion-style.json",
+        "http://127.0.0.1:8913/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8913/static/images/home-active.png",
+        "http://127.0.0.1:8913/static/images/profile.png",
+        "http://127.0.0.1:8913/assets/collection.BypR68OP.js",
+        "http://127.0.0.1:8913/assets/uni-app.es.CqtZ-HrP.js",
+        "http://127.0.0.1:8913/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8913/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8913/static/config/chapter-extra.json",
+        "http://127.0.0.1:8913/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8913/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8913/assets/scene.Cq7YfX_J.js",
+        "http://127.0.0.1:8913/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8913/assets/look-adapter.BzkzFOD0.js",
+        "http://127.0.0.1:8913/static/xingya-base.glb",
+        "http://127.0.0.1:8913/static/xingya-mask.png",
+        "http://127.0.0.1:8913/static/xingya-lower-mask.png",
+        "blob:http://127.0.0.1:8913/563e42ff-0b13-4b25-9da6-d7226ac6ccf0",
+        "blob:http://127.0.0.1:8913/d0b2e488-734f-4037-9154-c3f7ecce3687",
+        "blob:http://127.0.0.1:8913/78872b58-55e1-4f8b-8c5f-9cbbdcbb87ab",
+        "http://127.0.0.1:8913/version.json",
+        "http://127.0.0.1:8913/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8913/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8913/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8913/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8913/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8913/static/collection-3d/v1.1/images/list-256/che-011.webp"
+      ],
+      "owned": [
+        {
+          "name": "分子模型",
+          "src": "./static/collection-3d/v1.1/images/list-256/che-011.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现化学 · 神话尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/270通用残片 10通用换专属 3:1专属兑换 270通用兑换 810",
+        "targetId": "che-020",
+        "newReqs": []
+      },
+      "newGlb": 0
+    },
+    {
+      "viewport": "375x812",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8913/",
+        "http://127.0.0.1:8913/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8913/assets/index-Blzvuat8.js",
+        "http://127.0.0.1:8913/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8913/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8913/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8913/static/config/companion-style.json",
+        "http://127.0.0.1:8913/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8913/static/images/home-active.png",
+        "http://127.0.0.1:8913/static/images/profile.png",
+        "http://127.0.0.1:8913/assets/collection.BypR68OP.js",
+        "http://127.0.0.1:8913/assets/uni-app.es.CqtZ-HrP.js",
+        "http://127.0.0.1:8913/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8913/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8913/static/config/chapter-extra.json",
+        "http://127.0.0.1:8913/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8913/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8913/assets/scene.Cq7YfX_J.js",
+        "http://127.0.0.1:8913/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8913/assets/look-adapter.BzkzFOD0.js",
+        "http://127.0.0.1:8913/static/xingya-base.glb",
+        "http://127.0.0.1:8913/static/xingya-mask.png",
+        "http://127.0.0.1:8913/static/xingya-lower-mask.png",
+        "blob:http://127.0.0.1:8913/3aed9b06-d1f1-4f5e-8763-1bd103d07fe9",
+        "blob:http://127.0.0.1:8913/828260b5-48a4-421f-8bc6-d9360cb0a0a7",
+        "blob:http://127.0.0.1:8913/10ebf778-65b8-41d6-8a30-47966354360f",
+        "http://127.0.0.1:8913/version.json",
+        "http://127.0.0.1:8913/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8913/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8913/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8913/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8913/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8913/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8913/static/collection-3d/v1.1/images/list-256/che-011.webp"
+      ],
+      "owned": [
+        {
+          "name": "分子模型",
+          "src": "./static/collection-3d/v1.1/images/list-256/che-011.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现化学 · 神话尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/270通用残片 10通用换专属 3:1专属兑换 270通用兑换 810",
+        "targetId": "che-020",
+        "newReqs": []
+      },
+      "newGlb": 0
+    }
+  ],
+  "fallbacks": [
+    {
+      "name": "B10 webp blocked → legacy 2D; glb blocked → static",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/che-011.webp",
+        "/static/collection-3d/v1.1/images/detail-768/che-011.webp",
+        "che-011.glb"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/che-011.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/che-011.webp",
+        "nw": 192
+      },
+      "liveFail": {
+        "canvases": 0,
+        "toggle": "实时 3D（实验）",
+        "imgDisplay": "block",
+        "imgSrc": "./static/collect/che-011.webp",
+        "glbRequests": 1
+      }
+    },
+    {
+      "name": "B10 webp blocked → legacy blocked → placeholder",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/che-011.webp",
+        "/static/collection-3d/v1.1/images/detail-768/che-011.webp",
+        "/static/collect/che-011.webp"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "liveFail": null
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:40:06.822Z",
+  "generatedAt": "2026-12-19T12:00:52.980Z",
   "viewports": [
     {
       "viewport": "430x932",
@@ -146,7 +146,7 @@
         },
         "live": {
           "ready": true,
-          "readyMs": 642,
+          "readyMs": 509,
           "liveReady": true,
           "canvases": 1,
           "modalCanvases": 1,
@@ -169,7 +169,7 @@
               "url": "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb",
               "status": 200,
               "bytes": 0,
-              "t": 1797680389034
+              "t": 1797681640380
             }
           ],
           "newGlbRequests": 1,
@@ -379,7 +379,7 @@
         },
         "live": {
           "ready": true,
-          "readyMs": 534,
+          "readyMs": 463,
           "liveReady": true,
           "canvases": 1,
           "modalCanvases": 1,
@@ -402,7 +402,7 @@
               "url": "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb",
               "status": 200,
               "bytes": 0,
-              "t": 1797680396142
+              "t": 1797681646196
             }
           ],
           "newGlbRequests": 1,
