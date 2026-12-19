@@ -2615,11 +2615,13 @@ test('B10 特殊件几何：电解/蒸馏/过滤透明接地、分子模型与�
 test('页面形式 B：详情静态图放大、单 canvas 释放、列表层零实时 3D、厚卡参数不变', () => {
   const page = fs.readFileSync(PAGE, 'utf8')
   const viewer = fs.readFileSync(VIEWER, 'utf8')
-  // 详情大图（> 原 192rpx），保留更大静态图 + 实验开关默认关
+  // 详情舞台按原版厚卡规格为 236×236rpx（> 原 192rpx 列表图），静态图与实时 canvas 同尺寸
   const detailCss = /\.collection-detail-img\s*\{([^}]+)\}/.exec(page)
   assert.ok(detailCss, '详情图样式缺失')
   const size = Number((/width:\s*(\d+)rpx/.exec(detailCss[1]) || [])[1])
-  assert.ok(size >= 400, `详情静态图应明显大于列表（当前 ${size}rpx）`)
+  const height = Number((/height:\s*(\d+)rpx/.exec(detailCss[1]) || [])[1])
+  assert.equal(size, 236, `详情舞台宽应为 236rpx（当前 ${size}rpx）`)
+  assert.equal(height, 236, `详情舞台高应为 236rpx（当前 ${height}rpx）`)
   assert.ok(page.includes('const live3d = ref(false)'))
   assert.ok(page.includes('实时 3D（实验）'))
   assert.equal((page.match(/class="collection-live-slot"/g) || []).length, 1, '实时槽只在详情弹层出现一次')

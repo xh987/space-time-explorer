@@ -84,30 +84,56 @@
         ]"
         @tap.stop
       >
-        <!-- 详情大厚卡：卡体 702×620rpx（正面 702×608 + 三层纸坯底部厚 12rpx），开窗 654×560rpx，方形舞台 536×536rpx -->
+        <!-- 原版厚卡：卡面 440×640rpx，外层预留 572×827rpx；场景透视 2500rpx，固定 rotateX(7deg) rotateY(-22deg)，8 层纸坯 -->
         <view class="collection-detail-card">
-          <view v-for="sheet in 3" :key="sheet" class="cd-sheet"></view>
-          <view class="cd-face">
-            <view class="cd-window">
-              <view class="collection-detail-img collection-detail-stage">
-                <CollectionObjectImage
-                  v-show="!liveReady"
-                  :item="detail"
-                  :owned="isOwned(detail.id)"
-                  context="detail"
-                  :root="OBJECT_IMAGE_ROOT"
-                  :legacy-failed="!!failed[detail.id]"
-                  :lazy-load="false"
-                  :dim-locked="false"
-                  @unavailable="onImageError(detail)"
-                />
-                <view
-                  v-if="detailLiveEligible"
-                  ref="liveSlotRef"
-                  class="collection-live-slot"
-                  :class="{ 'is-ready': liveReady }"
-                  aria-hidden="true"
-                ></view>
+          <view class="cd-scene">
+            <view class="cd-ground-shadow"></view>
+            <view class="cd-rotor">
+              <view v-for="sheet in 8" :key="sheet" class="cd-sheet" :style="{ '--i': sheet }"></view>
+              <view class="cd-face">
+                <view class="cd-grain"></view>
+                <view class="cd-foil"></view>
+                <view class="cd-inner"></view>
+                <view class="cd-sheen"></view>
+                <view class="cd-top">
+                  <text class="cd-subject">{{ detail.subjectName }}</text>
+                  <text class="cd-rarity">◆ {{ rarityLabel(detail.rarity) }}</text>
+                </view>
+                <view class="cd-window">
+                  <view class="cd-win-grid"></view>
+                  <view class="cd-win-sun"></view>
+                  <text class="cd-win-emboss">{{ (detail.subjectName || '藏').slice(0, 1) }}</text>
+                  <view class="collection-detail-img collection-detail-stage">
+                    <CollectionObjectImage
+                      v-show="!liveReady"
+                      :item="detail"
+                      :owned="isOwned(detail.id)"
+                      context="detail"
+                      :root="OBJECT_IMAGE_ROOT"
+                      :legacy-failed="!!failed[detail.id]"
+                      :lazy-load="false"
+                      :dim-locked="false"
+                      @unavailable="onImageError(detail)"
+                    />
+                    <view
+                      v-if="detailLiveEligible"
+                      ref="liveSlotRef"
+                      class="collection-live-slot"
+                      :class="{ 'is-ready': liveReady }"
+                      aria-hidden="true"
+                    ></view>
+                  </view>
+                  <view class="cd-win-frame"></view>
+                </view>
+                <view class="cd-copy">
+                  <text class="cd-name">{{ isOwned(detail.id) ? detail.name : '未发现' }}</text>
+                  <text class="cd-title-mark">{{ isOwned(detail.id) ? '◆' : '?' }}</text>
+                </view>
+                <view class="cd-foil-stamp"></view>
+                <view class="cd-bottom">
+                  <text class="cd-bottom-rarity">{{ isOwned(detail.id) ? rarityLabel(detail.rarity) + '藏品' : '未获得' }}</text>
+                  <text class="cd-serial" aria-hidden="true">{{ isOwned(detail.id) ? 'NO. ' + String(detail.id || '').toUpperCase() : 'NO. ??????' }}</text>
+                </view>
               </view>
             </view>
           </view>
@@ -115,8 +141,6 @@
         <view v-if="detailLiveEligible" class="collection-live-toggle" @tap.stop="toggleLive3d">
           <text>{{ live3d ? '关闭实时 3D' : '实时 3D（实验）' }}</text>
         </view>
-        <text class="collection-detail-name">{{ isOwned(detail.id) ? detail.name : '未发现' }}</text>
-        <text class="collection-detail-meta">{{ detail.subjectName }} · {{ rarityLabel(detail.rarity) }}</text>
         <text class="collection-detail-intro">{{ isOwned(detail.id) ? detail.intro : '尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。' }}</text>
         <template v-if="!isOwned(detail.id)">
           <view class="collection-detail-frags">
@@ -663,13 +687,30 @@ const doConvert = () => {
   background: rgba(0, 0, 0, 0.55);
 }
 .collection-detail {
-  --rarity-soft: rgba(155, 153, 141, 0.28);
+  --subject: #b4762a;
   --subject-soft: #f4e8d4;
   --subject-ink: #6b4a1e;
-  width: 726rpx;
-  max-width: calc(100vw - 24rpx);
+  --subject-win-1: #f4e8d4;
+  --subject-win-2: #efe0c8;
+  --subject-line: rgba(180, 118, 42, 0.3);
+  --subject-inner: rgba(180, 118, 42, 0.2);
+  --subject-grid: rgba(180, 118, 42, 0.2);
+  --subject-sun: rgba(180, 118, 42, 0.22);
+  --subject-haze: rgba(180, 118, 42, 0.03);
+  --subject-halo: rgba(180, 118, 42, 0.13);
+  --rarity: #9b998d;
+  --rarity-ring: rgba(155, 153, 141, 0.25);
+  --rarity-line: rgba(155, 153, 141, 0.28);
+  --rarity-chip: #f4efe5;
+  --rarity-ink: #6e6e63;
+  --foil-lo: #c9c4b8;
+  --foil-soft: rgba(201, 196, 184, 0.24);
+  width: 596rpx;
+  max-width: calc(100vw - 16rpx);
   max-height: 94vh;
+  overflow-x: hidden;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
   padding: 12rpx 12rpx 32rpx;
   border-radius: 36rpx;
@@ -679,86 +720,324 @@ const doConvert = () => {
   align-items: center;
   box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.28);
 }
-.rarity-common { --rarity-soft: rgba(155, 153, 141, 0.32); }
-.rarity-rare { --rarity-soft: rgba(76, 111, 168, 0.34); }
-.rarity-epic { --rarity-soft: rgba(193, 138, 50, 0.38); }
-.rarity-legendary { --rarity-soft: rgba(152, 112, 196, 0.38); }
-.rarity-mythic { --rarity-soft: rgba(196, 119, 157, 0.4); }
-.subject-his { --subject-soft: #f4e8d4; --subject-ink: #6b4a1e; }
-.subject-geo { --subject-soft: #e1f1f2; --subject-ink: #255e66; }
-.subject-mor { --subject-soft: #f7e7e4; --subject-ink: #77302f; }
-.subject-bio { --subject-soft: #e5f2e9; --subject-ink: #2b5c46; }
-.subject-che { --subject-soft: #eee9fa; --subject-ink: #413579; }
-/* 详情大厚卡：宽 702rpx，正面高 608rpx，三层纸坯底部厚 12rpx，总高 620rpx，圆角 32rpx。 */
+/* 稀有度与学科变量：正式端预先编译为固定 rgba，不使用 CSS 颜色混合函数。 */
+.rarity-common {
+  --rarity: #9b998d; --rarity-ring: rgba(155, 153, 141, 0.25); --rarity-line: rgba(155, 153, 141, 0.28);
+  --rarity-chip: #f4efe5; --rarity-ink: #6e6e63; --foil-lo: #c9c4b8; --foil-soft: rgba(201, 196, 184, 0.24);
+}
+.rarity-rare {
+  --rarity: #4c6fa8; --rarity-ring: rgba(76, 111, 168, 0.25); --rarity-line: rgba(76, 111, 168, 0.28);
+  --rarity-chip: #ebebe8; --rarity-ink: #344f7d; --foil-lo: #a9bdd6; --foil-soft: rgba(169, 189, 214, 0.3);
+}
+.rarity-epic {
+  --rarity: #c18a32; --rarity-ring: rgba(193, 138, 50, 0.25); --rarity-line: rgba(193, 138, 50, 0.28);
+  --rarity-chip: #f8eedb; --rarity-ink: #8a5c18; --foil-lo: #d8ad58; --foil-soft: rgba(216, 173, 88, 0.34);
+}
+.rarity-legendary {
+  --rarity: #9870c4; --rarity-ring: rgba(152, 112, 196, 0.25); --rarity-line: rgba(152, 112, 196, 0.28);
+  --rarity-chip: #f4ebeb; --rarity-ink: #68468e; --foil-lo: #c7a2e4; --foil-soft: rgba(199, 162, 228, 0.34);
+}
+.rarity-mythic {
+  --rarity: #c4779d; --rarity-ring: rgba(196, 119, 157, 0.25); --rarity-line: rgba(196, 119, 157, 0.28);
+  --rarity-chip: #f9ece7; --rarity-ink: #914d70; --foil-lo: #e4a8c5; --foil-soft: rgba(228, 168, 197, 0.34);
+}
+.subject-his {
+  --subject: #b4762a; --subject-soft: #f4e8d4; --subject-ink: #6b4a1e;
+  --subject-win-1: #f4e8d4; --subject-win-2: #efe0c8;
+  --subject-line: rgba(180, 118, 42, 0.3); --subject-inner: rgba(180, 118, 42, 0.2);
+  --subject-grid: rgba(180, 118, 42, 0.2); --subject-sun: rgba(180, 118, 42, 0.22);
+  --subject-haze: rgba(180, 118, 42, 0.03); --subject-halo: rgba(180, 118, 42, 0.13);
+}
+.subject-geo {
+  --subject: #0e8f9e; --subject-soft: #e1f1f2; --subject-ink: #255e66;
+  --subject-win-1: #e5efec; --subject-win-2: #e0e8e1;
+  --subject-line: rgba(14, 143, 158, 0.3); --subject-inner: rgba(14, 143, 158, 0.2);
+  --subject-grid: rgba(14, 143, 158, 0.2); --subject-sun: rgba(14, 143, 158, 0.22);
+  --subject-haze: rgba(14, 143, 158, 0.03); --subject-halo: rgba(14, 143, 158, 0.13);
+}
+.subject-mor {
+  --subject: #c2413f; --subject-soft: #f7e7e4; --subject-ink: #77302f;
+  --subject-win-1: #f7e7e1; --subject-win-2: #f2dfd5;
+  --subject-line: rgba(194, 65, 63, 0.3); --subject-inner: rgba(194, 65, 63, 0.2);
+  --subject-grid: rgba(194, 65, 63, 0.2); --subject-sun: rgba(194, 65, 63, 0.22);
+  --subject-haze: rgba(194, 65, 63, 0.03); --subject-halo: rgba(194, 65, 63, 0.13);
+}
+.subject-bio {
+  --subject: #2e9e6b; --subject-soft: #e5f2e9; --subject-ink: #2b5c46;
+  --subject-win-1: #e8f0e5; --subject-win-2: #e3e8da;
+  --subject-line: rgba(46, 158, 107, 0.3); --subject-inner: rgba(46, 158, 107, 0.2);
+  --subject-grid: rgba(46, 158, 107, 0.2); --subject-sun: rgba(46, 158, 107, 0.22);
+  --subject-haze: rgba(46, 158, 107, 0.03); --subject-halo: rgba(46, 158, 107, 0.13);
+}
+.subject-che {
+  --subject: #7a5af8; --subject-soft: #eee9fa; --subject-ink: #413579;
+  --subject-win-1: #f0e9f2; --subject-win-2: #eae1e7;
+  --subject-line: rgba(122, 90, 248, 0.3); --subject-inner: rgba(122, 90, 248, 0.2);
+  --subject-grid: rgba(122, 90, 248, 0.2); --subject-sun: rgba(122, 90, 248, 0.22);
+  --subject-haze: rgba(122, 90, 248, 0.03); --subject-halo: rgba(122, 90, 248, 0.13);
+}
+/* 原版厚卡：外层预留 572×827rpx（卡面 440×640rpx + 右侧纸边/地面投影），避免倾斜后被裁。 */
 .collection-detail-card {
   position: relative;
-  width: 702rpx;
-  height: 620rpx;
+  width: 572rpx;
+  height: 827rpx;
   flex: none;
 }
+.cd-scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  perspective: 2500rpx;
+  perspective-origin: 50% 42%;
+}
+.cd-ground-shadow {
+  position: absolute;
+  z-index: 0;
+  left: 17%;
+  right: 3%;
+  bottom: 75rpx;
+  height: 99rpx;
+  border-radius: 50%;
+  background: rgba(40, 33, 23, 0.26);
+  filter: blur(33rpx);
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.cd-rotor {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 46rpx;
+  width: 440rpx;
+  height: 640rpx;
+  margin-left: -220rpx;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-22deg) rotateZ(0deg);
+  transform-origin: 50% 50%;
+}
+/* 8 层纸坯：每层 X +1.14rpx、Y +1.58rpx、Z −1.88rpx，总厚约 16rpx。 */
 .cd-sheet {
   position: absolute;
   left: 0;
   top: 0;
-  width: 702rpx;
-  height: 608rpx;
+  width: 440rpx;
+  height: 640rpx;
   box-sizing: border-box;
-  border: 2rpx solid rgba(86, 67, 40, 0.16);
-  border-radius: 32rpx;
-  background: #e4dac8;
-  box-shadow: inset 0 0 0 1rpx rgba(255, 255, 255, 0.28);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  z-index: 0;
+  border: 2rpx solid rgba(86, 67, 40, 0.18);
+  border-radius: 40rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.32), transparent 30%),
+    repeating-linear-gradient(0deg, rgba(83, 62, 34, 0.035) 0, rgba(83, 62, 34, 0.035) 2rpx, transparent 2rpx, transparent 6rpx),
+    var(--sheet-color, #e4dac8);
+  box-shadow: inset 0 0 0 1rpx rgba(255, 255, 255, 0.3);
+  transform: translate3d(calc(var(--i) * 1.14rpx), calc(var(--i) * 1.58rpx), calc(var(--i) * -1.88rpx));
 }
-/* 三层纸坯：自下而上偏移 4 / 8 / 12rpx，底部总厚度 12rpx。 */
-.cd-sheet:nth-child(1) { transform: translateY(4rpx); background: #e4dac8; }
-.cd-sheet:nth-child(2) { transform: translateY(8rpx); background: #d6cbb7; }
-.cd-sheet:nth-child(3) { transform: translateY(12rpx); background: #e8dfcf; }
+.cd-sheet:nth-child(2n) { --sheet-color: #d6cbb7; }
+.cd-sheet:nth-child(3n) { --sheet-color: #e8dfcf; }
 .cd-face {
   position: absolute;
-  z-index: 2;
   left: 0;
   top: 0;
-  width: 702rpx;
-  height: 608rpx;
+  width: 440rpx;
+  height: 640rpx;
   box-sizing: border-box;
-  border-radius: 32rpx;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  z-index: 2;
   overflow: hidden;
-  border: 2rpx solid rgba(91, 72, 45, 0.24);
+  transform: translateZ(1.76rpx);
+  border-radius: 40rpx;
+  border: 2rpx solid rgba(91, 72, 45, 0.25);
+  color: #2d3029;
   background:
     radial-gradient(120% 75% at 12% 0%, rgba(255, 255, 255, 0.9), transparent 55%),
     linear-gradient(145deg, #fffdf8 0%, #f8f1e5 68%, #f1e7d6 100%);
   box-shadow:
-    inset 0 0 0 1rpx rgba(255, 253, 247, 0.55),
-    inset 0 0 0 4rpx var(--rarity-soft),
-    0 4rpx 10rpx rgba(50, 39, 23, 0.14);
+    inset 0 0 0 7rpx rgba(255, 253, 247, 0.5),
+    inset 0 0 0 8rpx var(--rarity-ring),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.95),
+    0 24rpx 40rpx -22rpx rgba(50, 39, 23, 0.42),
+    0 4rpx 8rpx rgba(50, 39, 23, 0.12);
 }
-/* 开窗 654×560rpx，在 702×608 正面上四周留 24rpx；内部舞台 536×536rpx 居中。 */
-.cd-window {
+.cd-grain {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 654rpx;
-  height: 560rpx;
-  transform: translate(-50%, -50%);
-  box-sizing: border-box;
-  border-radius: 22rpx;
-  overflow: hidden;
-  border: 1rpx solid rgba(91, 72, 45, 0.16);
-  background: radial-gradient(82% 76% at 48% 38%, #fffaf0 0%, var(--subject-soft) 100%);
-  box-shadow:
-    inset 0 4rpx 10rpx rgba(60, 42, 20, 0.14),
-    0 1rpx 0 rgba(255, 255, 255, 0.72);
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  opacity: 0.4;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.13'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+.cd-foil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(118deg, transparent 20%, rgba(255, 255, 255, 0.12) 35%, rgba(255, 244, 202, 0.5) 43%, rgba(183, 137, 55, 0.14) 49%, transparent 62%),
+    radial-gradient(80% 36% at 85% 0%, var(--foil-soft), transparent 70%);
+}
+.rarity-rare .cd-foil { opacity: 0.5; }
+.rarity-epic .cd-foil,
+.rarity-legendary .cd-foil,
+.rarity-mythic .cd-foil { opacity: 1; }
+.cd-inner {
+  position: absolute;
+  left: 14rpx;
+  top: 14rpx;
+  right: 14rpx;
+  bottom: 14rpx;
+  z-index: 4;
+  pointer-events: none;
+  border: 2rpx solid var(--rarity-line);
+  border-radius: 26rpx;
+}
+.cd-sheen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, transparent 20%, transparent 76%, rgba(74, 54, 27, 0.035) 100%);
+}
+.cd-top {
+  position: relative;
+  z-index: 6;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx 16rpx;
 }
+.cd-subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  color: var(--subject-ink);
+  font-size: 22rpx;
+  line-height: 30rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+.cd-subject::before {
+  content: "";
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--subject);
+  box-shadow: 0 0 0 5rpx var(--subject-halo);
+}
+.cd-rarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 3rpx 12rpx;
+  border-radius: 8rpx;
+  background: var(--rarity-chip);
+  border: 1rpx solid var(--rarity-line);
+  color: var(--rarity-ink);
+  font-size: 20rpx;
+  line-height: 28rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+/* 开窗 386×324rpx，圆角 21rpx；v1.1 已解锁材质：学科色渐变已预编译为固定值。 */
+.cd-window {
+  position: relative;
+  z-index: 2;
+  width: 386rpx;
+  height: 324rpx;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2rpx solid var(--subject-line);
+  border-radius: 21rpx;
+  background: radial-gradient(82% 76% at 48% 38%, #fffaf0 0%, var(--subject-win-1) 61%, var(--subject-win-2) 100%);
+  box-shadow:
+    inset 0 5rpx 11rpx rgba(60, 42, 20, 0.18),
+    inset 0 0 0 4rpx rgba(255, 253, 247, 0.46),
+    0 1rpx 0 rgba(255, 255, 255, 0.86);
+}
+.cd-win-frame {
+  position: absolute;
+  left: 11rpx;
+  top: 11rpx;
+  right: 11rpx;
+  bottom: 11rpx;
+  z-index: 1;
+  pointer-events: none;
+  border: 2rpx solid var(--subject-inner);
+  border-radius: 17rpx;
+}
+.cd-win-grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.10;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--subject-grid) 2rpx, transparent 2rpx),
+    linear-gradient(90deg, var(--subject-grid) 2rpx, transparent 2rpx);
+  background-size: 57rpx 57rpx;
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 48%, #000, transparent 74%);
+}
+.cd-win-sun {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 229rpx;
+  height: 229rpx;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  opacity: 0.45;
+  pointer-events: none;
+  border: 1rpx solid var(--subject-sun);
+  box-shadow: 0 0 0 18rpx var(--subject-haze);
+}
+.cd-win-emboss {
+  position: absolute;
+  right: 0;
+  bottom: -4rpx;
+  color: var(--subject);
+  opacity: 0.025;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 231rpx;
+  line-height: 1;
+  font-weight: 700;
+  text-shadow: none;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* 3D 舞台 236×236rpx：768 静态图与实时 canvas 同尺寸居中。 */
 .collection-detail-img {
-  width: 536rpx;
-  height: 536rpx;
-  max-width: 100%;
+  width: 236rpx;
+  height: 236rpx;
   flex: none;
 }
 .collection-detail-stage {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -767,24 +1046,133 @@ const doConvert = () => {
   width: 100%;
   height: 100%;
 }
+.cd-copy {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 22rpx 32rpx 0;
+}
+.cd-name {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 30rpx;
+  line-height: 44rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #292c25;
+  text-shadow: 0 1rpx 0 #fff;
+}
+.cd-title-mark {
+  flex: none;
+  color: var(--rarity);
+  font-size: 22rpx;
+  line-height: 44rpx;
+}
+.cd-foil-stamp {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 100rpx;
+  width: 62%;
+  height: 2rpx;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--foil-lo), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.rarity-epic .cd-foil-stamp,
+.rarity-legendary .cd-foil-stamp,
+.rarity-mythic .cd-foil-stamp { opacity: 0.85; }
+.cd-bottom {
+  position: absolute;
+  z-index: 6;
+  left: 34rpx;
+  right: 34rpx;
+  bottom: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14rpx;
+  border-top: 1rpx solid rgba(112, 96, 68, 0.17);
+}
+.cd-bottom-rarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  color: var(--rarity-ink);
+  font-size: 22rpx;
+  line-height: 30rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+.cd-bottom-rarity::before {
+  content: "";
+  width: 24rpx;
+  height: 2rpx;
+  background: var(--rarity);
+}
+.cd-serial {
+  color: #999080;
+  font-family: "SFMono-Regular", "Menlo", "Consolas", monospace;
+  font-size: 20rpx;
+  line-height: 28rpx;
+  letter-spacing: 1rpx;
+}
+/* 未获得：独立灰纸/灰开窗/低对比，不展示真实藏品图、名称、编号与简介。 */
 .is-locked .cd-face {
   border-color: rgba(112, 112, 101, 0.22);
-  background: linear-gradient(145deg, #f0ece4, #e4dfd5 72%, #d8d2c6);
+  background: linear-gradient(145deg, #efebe3, #e4dfd5 70%, #d8d2c6);
   box-shadow:
-    inset 0 0 0 1rpx rgba(255, 253, 247, 0.5),
-    inset 0 0 0 4rpx rgba(112, 112, 101, 0.2),
-    0 4rpx 10rpx rgba(50, 39, 23, 0.1);
+    inset 0 0 0 7rpx rgba(255, 253, 247, 0.4),
+    inset 0 0 0 8rpx rgba(112, 112, 101, 0.24),
+    0 24rpx 40rpx -22rpx rgba(50, 39, 23, 0.34),
+    0 4rpx 8rpx rgba(50, 39, 23, 0.1);
 }
 .is-locked .cd-window {
-  background: radial-gradient(circle at 50% 42%, #ebe7df, #d7d2c8);
   border-color: rgba(112, 112, 101, 0.2);
-  box-shadow: inset 0 4rpx 10rpx rgba(68, 52, 29, 0.1), 0 1rpx 0 rgba(255, 255, 255, 0.62);
+  background: radial-gradient(circle at 50% 42%, #e7e3db, #d5d0c6);
+  box-shadow:
+    inset 0 4rpx 7rpx rgba(68, 52, 29, 0.1),
+    inset 0 0 0 7rpx rgba(255, 255, 255, 0.3),
+    0 1rpx 0 rgba(255, 255, 255, 0.65);
 }
-.is-locked .cd-sheet {
-  background: #ddd7cb;
+.is-locked .cd-win-frame {
+  left: 13rpx;
+  top: 13rpx;
+  right: 13rpx;
+  bottom: 13rpx;
+  border-color: rgba(112, 112, 101, 0.14);
 }
-.is-locked .cd-sheet:nth-child(2) { background: #d1cabd; }
-.is-locked .cd-sheet:nth-child(3) { background: #e2dcd0; }
+.is-locked .cd-win-grid { opacity: 0.20; }
+.is-locked .cd-win-sun { opacity: 0.55; }
+.is-locked .cd-win-emboss {
+  opacity: 0.12;
+  color: #7f7d73;
+  text-shadow: 0 1rpx 0 rgba(255, 255, 255, 0.55);
+}
+.is-locked .cd-name {
+  color: #77766d;
+  text-shadow: 0 1rpx 0 rgba(255, 255, 255, 0.7);
+  letter-spacing: 4rpx;
+}
+.is-locked .cd-title-mark,
+.is-locked .cd-bottom-rarity { color: #77766d; }
+.is-locked .cd-serial { color: #8d8b82; }
+.is-locked .collection-detail-img .collection-object-image {
+  opacity: 0.52;
+  filter: grayscale(0.85) drop-shadow(0 13rpx 8rpx rgba(55, 43, 26, 0.1));
+}
+.is-locked .cd-sheet { --sheet-color: #ddd8ce; }
+.is-locked .cd-sheet:nth-child(2n) { --sheet-color: #d3cdc2; }
+.is-locked .cd-sheet:nth-child(3n) { --sheet-color: #e2ddd3; }
 .collection-live-slot {
   position: absolute;
   left: 0;
@@ -814,17 +1202,6 @@ const doConvert = () => {
   color: $c-gray-600;
   font-size: 22rpx;
   border: 1rpx solid $c-gray-100;
-}
-.collection-detail-name {
-  margin-top: $spr-16;
-  font-size: $fsr-32;
-  font-weight: bold;
-  color: $c-gray-900;
-}
-.collection-detail-meta {
-  margin-top: 4rpx;
-  font-size: $fsr-24;
-  color: $c-gray-500;
 }
 .collection-detail-intro {
   width: 100%;
