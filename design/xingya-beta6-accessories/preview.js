@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
 import { XingyaScene } from '/src/v3/scene.js'
 import { ACCESSORY_DRAFTS, DRAFT_MAP, buildDraftAccessory, disposeObject, resolveDraftTransform } from './accessories.js'
+import { validateFaceCombination } from './face-rules.js'
 
 const stage = document.querySelector('#stage')
 const status = document.querySelector('#status')
@@ -57,8 +58,12 @@ function updateInfo() {
   const download = document.querySelector('#download-glb')
   download.href = `${ASSET_BASE}/models/${item.id}.glb`
   download.download = `${item.id}.glb`
-  document.querySelector('#warning').textContent = item.slot === 'mask'
-    ? '与眼镜共用面部显眼区域，建议正式规则中 glasses/mask 二选一；面贴需随头部动画逐帧贴合，当前仅验证 v1 固定站姿。'
+  document.querySelector('#warning').textContent = item.slot === 'iris'
+    ? '虹膜是独立覆盖层，不改原始贴图；可与透明镜片或有眼孔面具共存，不可与遮光眼罩、不透明墨镜叠加。眨眼/表情需改贴图或做眼部形变。'
+    : item.faceCategory === 'half-face' || item.faceCategory === 'blindfold'
+      ? '与当前 glasses/mask 二选一规则一致；眼罩禁止虹膜，狐具有真实眼孔可允许虹膜。外缘与动态仍需真机/多发型复核。'
+      : item.slot === 'mask'
+    ? '与眼镜共用面部显眼区域，建议正式规则中 glasses/mask 二选一；面绘/眼影与旧 face-mark、腮红互斥，需随头部动画逐帧贴合，当前仅验证 v1 固定站姿。'
     : item.slot === 'tool'
       ? '默认是衣襟/口袋固定位，带口袋夹；grip 是无手指骨骼下的静态近似握点，不会随手臂动作，也不代表真实握持动画通过。'
       : item.slot === 'badge'
@@ -177,6 +182,27 @@ const api = {
     current.updateMatrixWorld(true)
     const box = new THREE.Box3().setFromObject(current)
     return { min: box.min.toArray(), max: box.max.toArray(), size: box.getSize(new THREE.Vector3()).toArray() }
+  },
+  faceRules: validateFaceCombination,
+  async renderCombination(ids = []) {
+    const validation = validateFaceCombination(ids)
+    if (!validation.ok) return { ...validation, rendered: false }
+    for (const child of [...scene.avatar.children]) {
+      if (child.userData?.draft) {
+        scene.avatar.remove(child)
+        disposeObject(child)
+      }
+    }
+    const roots = ids.map(id => {
+      const root = buildDraftAccessory(id, { top: state.base })
+      scene.avatar.add(root)
+      return root
+    })
+    scene.setLook(cleanLook())
+    scene.setWardrobeView('head')
+    await wait(3)
+    frameCamera('head', 'front')
+    return { ...validation, rendered: true, ids, canvas: canvasData(), roots: roots.map(root => root.name) }
   }
 }
 function enableFallback(message) {

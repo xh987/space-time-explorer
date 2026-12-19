@@ -1,5 +1,6 @@
 {
   "checkedAt": "2026-12-19",
+  "batch": "face-change-8 / total-20",
   "errors": [],
   "scope": {
     "branch": "design/xingya-beta6-accessories",
@@ -8,42 +9,54 @@
     "v1OrV2SourceChanged": false,
     "srcV3Changed": false,
     "formalCatalogPricingAchievementsOrPaymentChanged": false,
-    "quizManifestExcludedFromDesignCommit": true
+    "commitScope": "design/xingya-beta6-accessories only"
   },
   "glb": {
     "loader": "Three.js GLTFLoader.parseAsync",
-    "validatedModels": 13,
-    "mainItems": 12,
+    "validatedModels": 21,
+    "mainItems": 20,
     "additionalPencilGripVariant": 1,
     "allRootNamesPositionsBoundsAndTrianglesValid": true,
     "details": "spec/glb-validation.json"
   },
   "images": {
-    "avatarPngChecked": 84,
-    "avatarRule": "12 items x 36/48/64 x 1x/2x; actual PNG dimensions equal nominal or 2x",
-    "thumbnailWebpChecked": 12,
+    "avatarPngChecked": 120,
+    "avatarRule": "20 items x 36/48/64 x 1x/2x; actual PNG dimensions verified",
+    "thumbnailWebpChecked": 20,
     "thumbnailDimensions": "176x176 verified individually by ffprobe",
     "errors": []
   },
   "visualReview": {
-    "frontAndQuarterReviewedForAll12": true,
-    "avatar48ReviewedForAll12": true,
-    "badgeOutfitRenders": 8,
-    "badgeOutfitContactSheet": "badge-outfit-checks.png",
-    "twelveItemContactSheet": "beta6-twelve-contact-sheet.png",
-    "note": "Static v1 fixed-pose review only; animation, hairstyles, devices and dynamic face fitting remain integration checks."
+    "batch3FrontAndQuarterReviewed": true,
+    "batch3Avatar48Reviewed": true,
+    "knownLimits": [
+      "b6-mask-fox front and eye openings pass; quarter outer-edge curve needs a formal thin-shell refit, so quarter fit is not marked pass",
+      "iris layers are static front-facing cover geometry and do not follow blinking, gaze or facial deformation",
+      "all face-paint and eye-makeup require animation/hairstyle/device integration checks"
+    ],
+    "faceEightContactSheet": "face-eight-contact-sheet.png",
+    "allTwentyIndex": "beta6-twenty-index.png"
   },
   "browserCheck": {
-    "selectionCards": 12,
+    "selectionCards": 20,
     "decisionAndNotePersistenceAfterReload": true,
-    "jsonDownloadContains12ItemsAndDecision": true,
-    "full3DItemsSwitched": 12,
-    "detailImageLoadChecks": 72,
-    "badgeTopTransformsVerifiedThroughSceneRoot": 8,
-    "pencilPocketAndGripRootsVerified": true,
-    "pencilGlbDownloadByteExact": true,
+    "jsonDownloadContains20ItemsAndDecision": true,
+    "full3DItemsSwitched": 20,
+    "detailImageLoadChecks": 120,
     "pageErrors": [],
-    "webglUnavailableFallback": "managed desktop Chrome verified all 12 static items and disabled unsupported variant controls"
+    "liveCombinations": [
+      { "ids": ["b6-iris-galaxy", "b6-glass-monocle"], "rendered": true, "screenshot": "spec/combo-iris-monocle-fox.png" },
+      { "ids": ["b6-iris-amber-cat", "b6-mask-fox"], "rendered": true, "screenshot": "spec/combo-iris-fox.png" },
+      { "ids": ["b6-iris-galaxy", "b6-mask-moon-blindfold"], "rendered": false, "conflict": "iris-hidden-by-mask" }
+    ]
+  },
+  "faceRules": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "file": "face-rules.test.mjs",
+    "deduplicationCheckedAgainst": "ACCESSORY_DRAFTS + partnerItems SLOT_ITEMS + LEGACY_LAYER_ITEMS",
+    "duplicateIds": []
   },
   "regression": {
     "command": "nine v1-focused xingya test files",
@@ -53,9 +66,11 @@
     "v2TestsExcluded": true
   },
   "assets": {
-    "mainGlbTriangles": 24362,
-    "mainGlbBytes": 1091060,
-    "thumbnailWebpBytes": 26466,
+    "mainGlbTriangles": 44680,
+    "mainGlbBytes": 1918108,
+    "thumbnailWebpBytes": 45436,
+    "batch3Triangles": 20318,
+    "batch3GlbBytes": 827048,
     "additionalGripGlbBytes": 26648
   }
 }

@@ -98,6 +98,62 @@ export const ACCESSORY_DRAFTS = Object.freeze([
     hook: '双侧三道彩虹弧，色彩面积大于单颗星贴，48px 更活泼',
     rootPosition: [0, 2.700, 0.755], rootRotation: [0, 0, 0], rootScale: [0.90, 0.90, 0.90],
     camera: 'head', recommended: '第二批低价引流；与眼镜互斥'
+  },
+  {
+    id: 'b6-glass-monocle', name: '星轨单片镜', slot: 'glasses', anchor: 'face',
+    faceCategory: 'glasses', price: 220, acquisition: '金币购买；答题探索主题', rarity: '探索', batch: 3,
+    hook: '仅角色左侧一只金边圆镜 + 下垂星链，和旧双眼镜框明确不同',
+    rootPosition: [0, 3.10, 0.79], rootRotation: [0, 0, 0], rootScale: [1, 1, 1],
+    camera: 'head', recommended: '第三批脸部变化；透明镜片可与虹膜共存'
+  },
+  {
+    id: 'b6-glass-cat-eye', name: '猫眼飞檐镜', slot: 'glasses', anchor: 'face',
+    faceCategory: 'glasses', price: 200, acquisition: '金币购买；活动推荐位', rarity: '活力', batch: 3,
+    hook: '深紫外挑飞檐框 + 金色眼角，形成与圆框/方框/爱心不同的上扬剪影',
+    rootPosition: [0, 3.10, 0.79], rootRotation: [0, 0, 0], rootScale: [0.96, 0.96, 0.96],
+    camera: 'head', recommended: '第三批脸部变化；透明镜片可与虹膜共存'
+  },
+  {
+    id: 'b6-mask-fox', name: '赤狐半脸面具', slot: 'mask', anchor: 'face',
+    faceCategory: 'half-face', price: 280, acquisition: '金币购买；章节主题礼包', rarity: '探索', batch: 3,
+    hook: '赤橙尖耳与奶油色颊斑，眼孔露出真实眼睛；区别于紫眼罩和蝴蝶面具',
+    rootPosition: [0, 3.09, 0.79], rootRotation: [0, 0, 0], rootScale: [0.96, 0.96, 0.96],
+    camera: 'head', recommended: '第三批脸部变化；与眼镜/面绘互斥，眼孔允许虹膜'
+  },
+  {
+    id: 'b6-mask-moon-blindfold', name: '月影遮光眼罩', slot: 'mask', anchor: 'face',
+    faceCategory: 'blindfold', price: 180, acquisition: '金币购买；静夜主题活动', rarity: '清新', batch: 3,
+    hook: '深蓝遮光弧带 + 奶金月牙，无眼孔，48px 下是一整条不同的眼部剪影',
+    rootPosition: [0, 3.115, 0.82], rootRotation: [0, 0, 0], rootScale: [1, 1, 1],
+    camera: 'head', recommended: '第三批脸部变化；与眼镜、虹膜及其他面饰互斥'
+  },
+  {
+    id: 'b6-mask-peacock', name: '孔雀翎眼影', slot: 'mask', anchor: 'face',
+    faceCategory: 'eye-makeup', price: 160, acquisition: '金币购买；彩妆主题活动', rarity: '清新', batch: 3,
+    hook: '外眼角三层青蓝紫羽片 + 金色翎点，不遮瞳孔，改变眼周色彩轮廓',
+    rootPosition: [0, 3.10, 0.852], rootRotation: [0, 0, 0], rootScale: [0.95, 0.95, 0.95],
+    camera: 'head', recommended: '第三批脸部变化；与其他面绘/腮红互斥，当前与眼镜互斥'
+  },
+  {
+    id: 'b6-mask-meteor-tear', name: '流星泪面绘', slot: 'mask', anchor: 'face',
+    faceCategory: 'face-paint', price: 120, acquisition: '金币购买；低价引流', rarity: '活力', batch: 3,
+    hook: '另一侧外脸颊的流星头与三道斜向尾迹，区别于既有星贴、腮红和彩虹弧',
+    rootPosition: [0, 3.08, 0.852], rootRotation: [0, 0, 0], rootScale: [0.95, 0.95, 0.95],
+    camera: 'head', recommended: '第三批脸部变化；与腮红/其他面绘互斥，当前与眼镜互斥'
+  },
+  {
+    id: 'b6-iris-galaxy', name: '星澜虹膜', slot: 'iris', anchor: 'face-eye-surface',
+    faceCategory: 'iris', price: 180, acquisition: '金币购买；累计全对目标推荐', rarity: '探索', batch: 3,
+    hook: '深蓝虹膜 + 青色星环与金色星点，只改虹膜，不做整眼贴片',
+    rootPosition: [0, 3.115, 0.858], rootRotation: [0, 0, 0], rootScale: [1, 1, 1],
+    camera: 'head', recommended: '第三批脸部变化；与透明眼镜/带眼孔面具可共存，遮光或不透明镜片禁用'
+  },
+  {
+    id: 'b6-iris-amber-cat', name: '琥珀猫瞳', slot: 'iris', anchor: 'face-eye-surface',
+    faceCategory: 'iris', price: 160, acquisition: '金币购买；活动推荐位', rarity: '活力', batch: 3,
+    hook: '琥珀绿虹膜 + 黑色竖瞳，48px 下由圆瞳变为明确的猫科眼神',
+    rootPosition: [0, 3.115, 0.858], rootRotation: [0, 0, 0], rootScale: [1, 1, 1],
+    camera: 'head', recommended: '第三批脸部变化；与透明眼镜/带眼孔面具可共存，遮光或不透明镜片禁用'
   }
 ])
 
@@ -131,9 +187,9 @@ function cylinder(group, name, position, radiusTop, radiusBottom, height, mat, s
   return mesh(group, name, new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments), mat, position)
 }
 
-function tube(group, name, points, radius, mat, segments = 24) {
-  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)))
-  return mesh(group, name, new THREE.TubeGeometry(curve, segments, radius, 7, false), mat)
+function tube(group, name, points, radius, mat, segments = 24, closed = false) {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), closed)
+  return mesh(group, name, new THREE.TubeGeometry(curve, segments, radius, 7, closed), mat)
 }
 
 function checkMark(group, name, position, scale, mat) {
@@ -406,6 +462,230 @@ function buildRainbowCheeks(root) {
   }
 }
 
+function polygonShape(points) {
+  const shape = new THREE.Shape()
+  shape.moveTo(...points[0])
+  points.slice(1).forEach(point => shape.lineTo(...point))
+  shape.closePath()
+  return shape
+}
+
+function extrudedPolygon(group, name, points, mat, position = [0, 0, 0], depth = 0.025) {
+  return mesh(group, name, new THREE.ExtrudeGeometry(polygonShape(points), {
+    depth, bevelEnabled: true, bevelSize: 0.007, bevelThickness: 0.005, bevelSegments: 1
+  }), mat, position)
+}
+
+function buildMonocle(root) {
+  const gold = material('#d6a844', { metalness: 0.48, roughness: 0.29 })
+  const teal = material('#2f8f83')
+  const lens = material('#b9ece5', { transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide, roughness: 0.12 })
+  const x = 0.29, y = 0.035
+  const rim = mesh(root, 'single-gold-rim', new THREE.TorusGeometry(0.183, 0.022, 10, 44), gold, [x, y, 0.065])
+  rim.scale.y = 1.06
+  const glass = mesh(root, 'single-transparent-lens', new THREE.CircleGeometry(0.164, 40), lens, [x, y, 0.066])
+  glass.scale.y = 1.06
+  tube(root, 'monocle-upper-lug', [[0.46, 0.10, 0.065], [0.53, 0.13, 0.04], [0.58, 0.10, -0.18], [0.61, 0.06, -0.43]], 0.015, gold)
+  tube(root, 'hanging-star-chain', [[0.45, -0.09, 0.07], [0.50, -0.23, 0.08], [0.47, -0.37, 0.10], [0.52, -0.48, 0.11]], 0.010, gold, 20)
+  for (const [cy, cx] of [[-0.20, 0.49], [-0.32, 0.48], [-0.43, 0.50]]) {
+    sphere(root, `chain-bead-${cy}`, [cx, cy, 0.09], [0.022, 0.022, 0.014], gold)
+  }
+  star(root, 'monocle-chain-star', [0.52, -0.55, 0.12], 0.090, 0.040, teal, [0, 0, -0.12])
+}
+
+function catEyeOuterPoints() {
+  return [[-0.25, -0.075], [0.04, -0.125], [0.23, -0.045], [0.335, 0.145], [0.145, 0.105], [-0.07, 0.125], [-0.255, 0.065]]
+}
+
+function catEyeHolePoints() {
+  return [[-0.202, -0.047], [0.035, -0.088], [0.195, -0.025], [0.252, 0.075], [0.12, 0.057], [-0.06, 0.078], [-0.205, 0.035]]
+}
+
+function buildCatEyeGlasses(root) {
+  const frame = material('#49345f', { roughness: 0.36, side: THREE.DoubleSide })
+  const gold = material('#e7b94e', { metalness: 0.35, roughness: 0.32 })
+  const lens = material('#d9c5ef', { transparent: true, opacity: 0.17, depthWrite: false, side: THREE.DoubleSide, roughness: 0.16 })
+  for (const side of [-1, 1]) {
+    const group = new THREE.Group()
+    group.name = `cat-eye-frame-${side}`
+    group.position.set(side * 0.285, 0.035, 0.058)
+    group.scale.x = side
+    root.add(group)
+    const rimPoints = catEyeOuterPoints().map(([x, y]) => [x, y, 0.020])
+    tube(group, 'upswept-rounded-rim', rimPoints, 0.025, frame, 40, true)
+    mesh(group, 'cat-eye-lens', new THREE.ShapeGeometry(polygonShape(catEyeHolePoints())), lens, [0, 0, 0.006])
+    extrudedPolygon(group, 'gold-outer-wing', [[0.235, 0.045], [0.335, 0.145], [0.292, 0.045], [0.255, 0.005]], gold, [0, 0, 0.035], 0.014)
+    tube(root, `cat-eye-temple-${side}`, [[side * 0.56, 0.13, 0.055], [side * 0.61, 0.15, -0.18], [side * 0.62, 0.09, -0.49]], 0.015, frame)
+  }
+  tube(root, 'cat-eye-bridge', [[-0.08, 0.075, 0.085], [0, 0.105, 0.105], [0.08, 0.075, 0.085]], 0.017, gold)
+}
+
+function buildFoxMask(root) {
+  const orange = material('#df7548', { roughness: 0.76, side: THREE.DoubleSide })
+  const cream = material('#fff0cf', { roughness: 0.82, side: THREE.DoubleSide })
+  const pink = material('#ed9b88', { roughness: 0.8 })
+  const gold = material('#e8b84d', { metalness: 0.22, roughness: 0.4 })
+  const outline = [[-0.50, 0.09], [-0.43, 0.39], [-0.245, 0.215], [-0.08, 0.175], [0, 0.19], [0.08, 0.175], [0.245, 0.215], [0.43, 0.39], [0.50, 0.09], [0.44, -0.13], [0.29, -0.255], [0.13, -0.205], [0, -0.30], [-0.13, -0.205], [-0.29, -0.255], [-0.44, -0.13]]
+  const shape = polygonShape(outline)
+  for (const side of [-1, 1]) {
+    const hole = new THREE.Path()
+    hole.absellipse(side * 0.275, 0.035, 0.118, 0.077, 0, Math.PI * 2, true)
+    shape.holes.push(hole)
+    extrudedPolygon(root, `cream-cheek-${side}`, [[side * 0.43, -0.075], [side * 0.29, -0.17], [side * 0.15, -0.16], [side * 0.25, -0.245], [side * 0.39, -0.18]], cream, [0, 0, 0.038], 0.014)
+    extrudedPolygon(root, `inner-ear-${side}`, [[side * 0.405, 0.315], [side * 0.385, 0.175], [side * 0.29, 0.215]], pink, [0, 0, 0.041], 0.012)
+  }
+  mesh(root, 'fox-face-plate-with-real-eye-openings', new THREE.ExtrudeGeometry(shape, { depth: 0.026, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 18 }), orange)
+  extrudedPolygon(root, 'cream-forehead-blaze', [[0, 0.17], [-0.075, 0.04], [0, -0.14], [0.075, 0.04]], cream, [0, 0, 0.043], 0.012)
+  star(root, 'fox-forehead-gold-star', [0, 0.105, 0.066], 0.055, 0.025, gold)
+  for (const side of [-1, 1]) tube(root, `fox-side-tie-${side}`, [[side * 0.49, 0.06, 0.015], [side * 0.59, 0.05, -0.20], [side * 0.61, 0.01, -0.43]], 0.014, orange)
+}
+
+function buildMoonBlindfold(root) {
+  const navy = material('#293650', { roughness: 0.78, side: THREE.DoubleSide })
+  const gold = material('#f0ca68', { metalness: 0.25, roughness: 0.38 })
+  const cream = material('#fff1c8', { roughness: 0.65 })
+  const shape = new THREE.Shape()
+  shape.moveTo(-0.53, 0.075)
+  shape.quadraticCurveTo(-0.43, 0.205, -0.24, 0.165)
+  shape.quadraticCurveTo(0, 0.105, 0.24, 0.165)
+  shape.quadraticCurveTo(0.43, 0.205, 0.53, 0.075)
+  shape.lineTo(0.48, -0.17)
+  shape.quadraticCurveTo(0.29, -0.235, 0.09, -0.195)
+  shape.lineTo(0.045, -0.145)
+  shape.quadraticCurveTo(0, -0.120, -0.045, -0.145)
+  shape.lineTo(-0.09, -0.195)
+  shape.quadraticCurveTo(-0.29, -0.235, -0.48, -0.17)
+  shape.closePath()
+  extrudedPolygon(root, 'opaque-moon-band-no-eye-holes', shape.getPoints(24).map(p => [p.x, p.y]), navy, [0, 0, 0.035], 0.030)
+  sphere(root, 'crescent-gold-disc', [0.30, 0.035, 0.083], [0.083, 0.083, 0.018], gold)
+  sphere(root, 'crescent-cutout-color', [0.337, 0.058, 0.098], [0.071, 0.071, 0.012], navy)
+  star(root, 'blindfold-small-star', [-0.28, 0.045, 0.080], 0.065, 0.028, cream)
+  for (const side of [-1, 1]) tube(root, `blindfold-tie-${side}`, [[side * 0.51, 0.02, 0.025], [side * 0.60, 0.03, -0.22], [side * 0.61, -0.01, -0.46]], 0.016, navy)
+}
+
+function leafGeometry() {
+  const shape = new THREE.Shape()
+  shape.moveTo(0, 0)
+  shape.quadraticCurveTo(0.17, 0.095, 0.34, 0)
+  shape.quadraticCurveTo(0.17, -0.095, 0, 0)
+  return new THREE.ShapeGeometry(shape, 18)
+}
+
+function buildPeacockMakeup(root) {
+  const colors = ['#2b9c91', '#3977b8', '#6a4c93']
+  const gold = material('#efc55d', { metalness: 0.22, roughness: 0.4 })
+  for (const side of [-1, 1]) {
+    const group = new THREE.Group()
+    group.name = `peacock-outer-eye-${side}`
+    group.position.set(side * 0.285, 0.02, 0.018)
+    group.scale.set(side * 0.86, 0.86, 0.86)
+    group.rotation.y = side * 0.18
+    root.add(group)
+    const rotations = [0.34, 0.02, -0.30]
+    const positions = [[0.105, 0.055, 0], [0.115, 0.005, 0.009], [0.105, -0.040, 0.018]]
+    colors.forEach((color, i) => {
+      const feather = mesh(group, `eyeshadow-feather-${i}`, leafGeometry(), material(color, { roughness: 0.78, side: THREE.DoubleSide }), positions[i])
+      feather.rotation.z = rotations[i]
+      feather.scale.setScalar(1 - i * 0.08)
+      feather.castShadow = false
+    })
+    sphere(group, 'gold-feather-tip', [0.405, 0.025, 0.040], [0.026, 0.026, 0.010], gold)
+    tube(group, 'outer-gold-eyeliner', [[0.05, 0.085, 0.026], [0.15, 0.105, 0.030], [0.245, 0.145, 0.032]], 0.010, gold, 14)
+  }
+}
+
+function buildMeteorTear(root) {
+  const gold = material('#f1c55a', { roughness: 0.42 })
+  const coral = material('#ed7862', { roughness: 0.7 })
+  const teal = material('#2f9d92', { roughness: 0.7 })
+  star(root, 'meteor-star-on-right-cheek', [-0.485, -0.225, 0.030], 0.112, 0.049, gold, [0, 0, -0.18])
+  const tails = [
+    { p: [[-0.575, -0.165, 0.025], [-0.635, -0.095, 0.030], [-0.675, -0.020, 0.032]], r: 0.015, m: coral },
+    { p: [[-0.520, -0.150, 0.028], [-0.575, -0.075, 0.032], [-0.605, 0.000, 0.034]], r: 0.012, m: gold },
+    { p: [[-0.465, -0.155, 0.026], [-0.505, -0.090, 0.030], [-0.530, -0.020, 0.032]], r: 0.010, m: teal }
+  ]
+  tails.forEach((tail, i) => tube(root, `meteor-tail-${i}`, tail.p, tail.r, tail.m, 14))
+  sphere(root, 'meteor-cheek-dot', [-0.385, -0.275, 0.025], [0.018, 0.018, 0.008], coral)
+}
+
+function irisCircle(group, name, radius, mat, z, y = 0.015) {
+  const object = mesh(group, name, new THREE.CircleGeometry(radius, 40), mat, [0, y, z])
+  object.castShadow = false
+  object.receiveShadow = false
+  object.renderOrder = 4
+  return object
+}
+
+function buildGalaxyIris(root) {
+  const navy = material('#243b72', { roughness: 0.36 })
+  const cyan = material('#5fe0d3', { emissive: '#176b68', emissiveIntensity: 0.25, roughness: 0.35 })
+  const gold = material('#f5d06c', { metalness: 0.15, roughness: 0.35 })
+  const black = material('#101827', { roughness: 0.28 })
+  const white = material('#fffbea', { emissive: '#ffffff', emissiveIntensity: 0.12 })
+  for (const side of [-1, 1]) {
+    const eye = new THREE.Group()
+    eye.name = `galaxy-iris-${side}`
+    eye.position.set(side * 0.285, -0.020, 0)
+    root.add(eye)
+    const cover = irisCircle(eye, 'full-iris-cover', 0.148, navy, 0)
+    cover.scale.set(0.86, 1.06, 1)
+    const ring = mesh(eye, 'cyan-star-orbit', new THREE.TorusGeometry(0.112, 0.009, 7, 40), cyan, [0, 0.015, 0.006])
+    ring.scale.set(0.86, 1.06, 1)
+    ring.castShadow = false; ring.renderOrder = 5
+    const pupil = irisCircle(eye, 'dark-pupil', 0.069, black, 0.009)
+    pupil.scale.y = 1.12
+    star(eye, 'iris-gold-star', [0.058, 0.068, 0.014], 0.027, 0.012, gold)
+    sphere(eye, 'iris-tiny-star', [-0.067, -0.043, 0.015], [0.014, 0.014, 0.004], gold)
+    sphere(eye, 'iris-main-glint', [-0.041, 0.065, 0.018], [0.020, 0.020, 0.006], white)
+    sphere(eye, 'iris-small-glint', [0.041, -0.050, 0.018], [0.010, 0.010, 0.004], white)
+  }
+}
+
+function buildAmberCatIris(root) {
+  const amber = material('#d79b32', { roughness: 0.4 })
+  const green = material('#7eaa61', { roughness: 0.45 })
+  const black = material('#14201d', { roughness: 0.25 })
+  const gold = material('#f4cf69', { metalness: 0.18, roughness: 0.34 })
+  const white = material('#fffbea', { emissive: '#ffffff', emissiveIntensity: 0.12 })
+  for (const side of [-1, 1]) {
+    const eye = new THREE.Group()
+    eye.name = `amber-cat-iris-${side}`
+    eye.position.set(side * 0.285, -0.020, 0)
+    root.add(eye)
+    const cover = irisCircle(eye, 'amber-iris-cover', 0.148, amber, 0)
+    cover.scale.set(0.86, 1.06, 1)
+    const inner = irisCircle(eye, 'green-inner-iris', 0.112, green, 0.004)
+    inner.scale.set(0.86, 1.06, 1)
+    const ring = mesh(eye, 'amber-outer-ring', new THREE.TorusGeometry(0.126, 0.009, 7, 40), gold, [0, 0.015, 0.007])
+    ring.scale.set(0.86, 1.06, 1)
+    ring.castShadow = false; ring.renderOrder = 5
+    const pupil = irisCircle(eye, 'vertical-slit-pupil', 0.087, black, 0.011)
+    pupil.scale.set(0.43, 1.40, 1)
+    sphere(eye, 'cat-eye-glint', [-0.041, 0.065, 0.018], [0.020, 0.020, 0.005], white)
+  }
+}
+
+function wrapOuterFace(root, strength = 0.34) {
+  root.updateMatrixWorld(true)
+  const inverseRoot = root.matrixWorld.clone().invert()
+  const point = new THREE.Vector3()
+  root.traverse((object) => {
+    if (!object.isMesh) return
+    const positions = object.geometry.attributes.position
+    for (let i = 0; i < positions.count; i += 1) {
+      point.fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld).applyMatrix4(inverseRoot)
+      const ratio = Math.min(Math.max(0, (Math.abs(point.x) - 0.32) / 0.34), 1)
+      point.z -= strength * ratio * ratio
+      point.applyMatrix4(root.matrixWorld).applyMatrix4(object.matrixWorld.clone().invert())
+      positions.setXYZ(i, point.x, point.y, point.z)
+    }
+    positions.needsUpdate = true
+    object.geometry.computeVertexNormals()
+    object.geometry.computeBoundingBox()
+    object.geometry.computeBoundingSphere()
+  })
+}
+
 const BUILDERS = {
   'b6-hat-antenna': buildAntenna,
   'b6-hat-perfect-orbit': buildPerfectOrbit,
@@ -418,7 +698,15 @@ const BUILDERS = {
   'b6-glass-heart': buildHeartGlasses,
   'b6-glass-check-visor': buildCheckVisor,
   'b6-mask-check-blush': buildCheckBlush,
-  'b6-mask-rainbow': buildRainbowCheeks
+  'b6-mask-rainbow': buildRainbowCheeks,
+  'b6-glass-monocle': buildMonocle,
+  'b6-glass-cat-eye': buildCatEyeGlasses,
+  'b6-mask-fox': buildFoxMask,
+  'b6-mask-moon-blindfold': buildMoonBlindfold,
+  'b6-mask-peacock': buildPeacockMakeup,
+  'b6-mask-meteor-tear': buildMeteorTear,
+  'b6-iris-galaxy': buildGalaxyIris,
+  'b6-iris-amber-cat': buildAmberCatIris
 }
 
 export function resolveDraftTransform(spec, options = {}) {
@@ -455,11 +743,24 @@ export function buildDraftAccessory(id, options = {}) {
     priceSuggestion: spec.price,
     acquisitionSuggestion: spec.acquisition,
     outfitZ: spec.outfitZ || null,
+    faceCategory: spec.faceCategory || (spec.slot === 'glasses' ? 'glasses' : spec.slot === 'mask' ? 'face-accessory' : null),
+    eyeCoverage: spec.eyeCoverage || (spec.slot === 'iris' ? 'iris-only' : spec.slot === 'glasses' ? 'transparent-lenses' : 'unknown'),
     variants: spec.variants || null,
     activeVariant: options.variant || 'default',
     activeTop: options.top || 'clean'
   }
   BUILDERS[id](root)
+  if (spec.id === 'b6-mask-moon-blindfold') wrapOuterFace(root, 0.30)
+  if (spec.id === 'b6-mask-meteor-tear') wrapOuterFace(root, 0.38)
+  if (spec.id === 'b6-mask-peacock') wrapOuterFace(root, 0.16)
+  if (['face-paint', 'eye-makeup', 'iris'].includes(spec.faceCategory)) {
+    root.traverse((object) => {
+      if (object.isMesh) {
+        object.castShadow = false
+        object.receiveShadow = false
+      }
+    })
+  }
   return root
 }
 

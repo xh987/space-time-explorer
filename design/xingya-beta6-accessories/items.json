@@ -1,27 +1,284 @@
 {
-  "schema": "xingya.beta6-accessory-drafts/v2",
+  "schema": "xingya.beta6-accessory-drafts/v3",
   "status": "design-review-only; not registered in catalog, pricing, achievements, ownership or payment",
-  "createdAt": "2026-12-18",
   "updatedAt": "2026-12-19",
   "base": "v1 only; no v2 bones/GLB/socket work introduced",
   "selection": {
-    "firstBatch": "all-6-confirmed-retained",
-    "secondBatch": "6-new-awaiting-review",
-    "noExpansionBeyond12": true
+    "firstBatch": "6 confirmed retained",
+    "secondBatch": "6 approved in 12-piece set",
+    "thirdBatch": "8 face-change candidates",
+    "total": 20
   },
-  "coordinateWarning": "Do not apply v2 handR/handedness or socket local transforms to these v1 values. itemAnchor(tool)=right-hand while v1 tools visually use +X; socket handR is -X. Formal import must choose one convention and avoid double translation.",
-  "avatarWarning": "Home/quiz small avatars use XingyaThumb prerendered PNG, not live 3D. New items require regenerated avatar caches/composites or a live-head replacement; wearing a GLB alone will not change those images.",
+  "coordinateWarning": "Do not apply v2 handR/handedness or socket local transforms to these v1 values. Formal import must choose one convention and avoid double translation.",
+  "avatarWarning": "Home/quiz small avatars use XingyaThumb prerendered PNG. New items require regenerated avatar caches/composites or a live-head replacement; GLB-only wearing will not change those images.",
+  "faceMutex": {
+    "implementation": "face-rules.js",
+    "tests": "face-rules.test.mjs",
+    "rules": {
+      "sameSlot": [
+        "glasses",
+        "mask",
+        "face",
+        "iris"
+      ],
+      "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+      "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+      "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+      "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+    },
+    "allowedIrisPairs": [
+      "transparent-lenses",
+      "eye-openings",
+      "face-paint",
+      "eye-makeup"
+    ],
+    "blockedIrisPairs": [
+      "opaque-lenses",
+      "opaque",
+      "unknown-eye-coverage",
+      "another-iris"
+    ],
+    "currentPreviewLimitation": "The single-item preview cannot simultaneously wear glasses and mask. iris + transparent-glasses and iris + fox are validated by the pure rule module; combined live rendering remains an integration-preview task.",
+    "pairChecks": [
+      {
+        "ids": [
+          "b6-iris-galaxy",
+          "b6-glass-monocle"
+        ],
+        "ok": true,
+        "conflicts": [],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      },
+      {
+        "ids": [
+          "b6-iris-amber-cat",
+          "b6-mask-fox"
+        ],
+        "ok": true,
+        "conflicts": [],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      },
+      {
+        "ids": [
+          "b6-iris-galaxy",
+          "b6-mask-moon-blindfold"
+        ],
+        "ok": false,
+        "conflicts": [
+          {
+            "code": "iris-hidden-by-mask",
+            "ids": [
+              "b6-iris-galaxy",
+              "b6-mask-moon-blindfold"
+            ],
+            "reason": "遮光或眼部覆盖未知的面具会遮住虹膜，禁止同时装备"
+          }
+        ],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      },
+      {
+        "ids": [
+          "b6-iris-amber-cat",
+          "glass-sun"
+        ],
+        "ok": false,
+        "conflicts": [
+          {
+            "code": "iris-hidden-by-opaque-lenses",
+            "ids": [
+              "b6-iris-amber-cat",
+              "glass-sun"
+            ],
+            "reason": "不透明镜片会遮住虹膜，禁止同时装备"
+          }
+        ],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      },
+      {
+        "ids": [
+          "b6-mask-peacock",
+          "b6-mask-check-blush"
+        ],
+        "ok": false,
+        "conflicts": [
+          {
+            "code": "same-mask",
+            "ids": [
+              "b6-mask-peacock",
+              "b6-mask-check-blush"
+            ],
+            "reason": "同一 mask 层只能保留一件"
+          }
+        ],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      },
+      {
+        "ids": [
+          "face-mark",
+          "b6-mask-meteor-tear"
+        ],
+        "ok": false,
+        "conflicts": [
+          {
+            "code": "face-paint-layers-overlap",
+            "ids": [
+              "face-mark",
+              "b6-mask-meteor-tear"
+            ],
+            "reason": "旧 face-mark 与新面绘/腮红/眼影不能叠加"
+          }
+        ],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      },
+      {
+        "ids": [
+          "b6-glass-cat-eye",
+          "b6-mask-fox"
+        ],
+        "ok": false,
+        "conflicts": [
+          {
+            "code": "glasses-mask-current-v1-mutex",
+            "ids": [
+              "b6-glass-cat-eye",
+              "b6-mask-fox"
+            ],
+            "reason": "当前 v1 规则为有 mask 时不显示 glasses；半脸/全脸面具也有实体遮挡"
+          }
+        ],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      },
+      {
+        "ids": [
+          "b6-iris-galaxy",
+          "b6-iris-amber-cat"
+        ],
+        "ok": false,
+        "conflicts": [
+          {
+            "code": "same-iris",
+            "ids": [
+              "b6-iris-galaxy",
+              "b6-iris-amber-cat"
+            ],
+            "reason": "同一 iris 层只能保留一件"
+          }
+        ],
+        "rules": {
+          "sameSlot": [
+            "glasses",
+            "mask",
+            "face",
+            "iris"
+          ],
+          "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+          "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+          "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+          "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+        }
+      }
+    ]
+  },
+  "deduplication": {
+    "comparedAgainst": [
+      "ACCESSORY_DRAFTS 20 IDs",
+      "src/utils/partnerItems.js SLOT_ITEMS + LEGACY_LAYER_ITEMS"
+    ],
+    "duplicateIds": []
+  },
   "totals": {
-    "count": 12,
+    "count": 20,
     "firstBatch": 6,
     "secondBatch": 6,
-    "headRelevant": 10,
+    "thirdBatch": 8,
+    "headRelevant": 18,
+    "glasses": 5,
+    "maskOrPaint": 7,
+    "iris": 2,
     "badge": 1,
     "tool": 1,
-    "glbBytes": 1091060,
-    "thumbnailBytes": 26466,
-    "triangles": 24362,
-    "additionalGripGlbBytes": 26648
+    "glbBytes": 1918108,
+    "thumbnailBytes": 45436,
+    "triangles": 44680,
+    "thirdBatchGlbBytes": 827048,
+    "thirdBatchTriangles": 20318
   },
   "items": [
     {
@@ -96,7 +353,9 @@
         "avatar64At2x": "avatar48/b6-hat-antenna-64@2x.png",
         "thumbnail": "thumbnails/b6-hat-antenna.webp",
         "model": "models/b6-hat-antenna.glb"
-      }
+      },
+      "faceCategory": null,
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-hat-perfect-orbit",
@@ -170,7 +429,9 @@
         "avatar64At2x": "avatar48/b6-hat-perfect-orbit-64@2x.png",
         "thumbnail": "thumbnails/b6-hat-perfect-orbit.webp",
         "model": "models/b6-hat-perfect-orbit.glb"
-      }
+      },
+      "faceCategory": null,
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-glass-bolt",
@@ -244,7 +505,9 @@
         "avatar64At2x": "avatar48/b6-glass-bolt-64@2x.png",
         "thumbnail": "thumbnails/b6-glass-bolt.webp",
         "model": "models/b6-glass-bolt.glb"
-      }
+      },
+      "faceCategory": "glasses",
+      "eyeCoverage": "transparent-lenses"
     },
     {
       "id": "b6-mask-lucky-star",
@@ -318,7 +581,9 @@
         "avatar64At2x": "avatar48/b6-mask-lucky-star-64@2x.png",
         "thumbnail": "thumbnails/b6-mask-lucky-star.webp",
         "model": "models/b6-mask-lucky-star.glb"
-      }
+      },
+      "faceCategory": "face-paint",
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-badge-perfect-star",
@@ -403,7 +668,9 @@
         "avatar64At2x": "avatar48/b6-badge-perfect-star-64@2x.png",
         "thumbnail": "thumbnails/b6-badge-perfect-star.webp",
         "model": "models/b6-badge-perfect-star.glb"
-      }
+      },
+      "faceCategory": null,
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-tool-pencil",
@@ -523,7 +790,9 @@
         "avatar64At2x": "avatar48/b6-tool-pencil-64@2x.png",
         "thumbnail": "thumbnails/b6-tool-pencil.webp",
         "model": "models/b6-tool-pencil.glb"
-      }
+      },
+      "faceCategory": null,
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-hat-open-book",
@@ -597,7 +866,9 @@
         "avatar64At2x": "avatar48/b6-hat-open-book-64@2x.png",
         "thumbnail": "thumbnails/b6-hat-open-book.webp",
         "model": "models/b6-hat-open-book.glb"
-      }
+      },
+      "faceCategory": null,
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-hat-planet-phone",
@@ -671,7 +942,9 @@
         "avatar64At2x": "avatar48/b6-hat-planet-phone-64@2x.png",
         "thumbnail": "thumbnails/b6-hat-planet-phone.webp",
         "model": "models/b6-hat-planet-phone.glb"
-      }
+      },
+      "faceCategory": null,
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-glass-heart",
@@ -745,7 +1018,9 @@
         "avatar64At2x": "avatar48/b6-glass-heart-64@2x.png",
         "thumbnail": "thumbnails/b6-glass-heart.webp",
         "model": "models/b6-glass-heart.glb"
-      }
+      },
+      "faceCategory": "glasses",
+      "eyeCoverage": "transparent-lenses"
     },
     {
       "id": "b6-glass-check-visor",
@@ -819,7 +1094,9 @@
         "avatar64At2x": "avatar48/b6-glass-check-visor-64@2x.png",
         "thumbnail": "thumbnails/b6-glass-check-visor.webp",
         "model": "models/b6-glass-check-visor.glb"
-      }
+      },
+      "faceCategory": "glasses",
+      "eyeCoverage": "transparent-lenses"
     },
     {
       "id": "b6-mask-check-blush",
@@ -893,7 +1170,9 @@
         "avatar64At2x": "avatar48/b6-mask-check-blush-64@2x.png",
         "thumbnail": "thumbnails/b6-mask-check-blush.webp",
         "model": "models/b6-mask-check-blush.glb"
-      }
+      },
+      "faceCategory": "face-paint",
+      "eyeCoverage": "unknown"
     },
     {
       "id": "b6-mask-rainbow",
@@ -967,7 +1246,585 @@
         "avatar64At2x": "avatar48/b6-mask-rainbow-64@2x.png",
         "thumbnail": "thumbnails/b6-mask-rainbow.webp",
         "model": "models/b6-mask-rainbow.glb"
-      }
+      },
+      "faceCategory": "face-paint",
+      "eyeCoverage": "unknown"
+    },
+    {
+      "id": "b6-glass-monocle",
+      "name": "星轨单片镜",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "glasses",
+      "anchor": "face",
+      "price": 220,
+      "acquisition": "金币购买；答题探索主题",
+      "rarity": "探索",
+      "hook": "仅角色左侧一只金边圆镜 + 下垂星链，和旧双眼镜框明确不同",
+      "faceCategory": "glasses",
+      "eyeCoverage": "transparent-lenses",
+      "rootPosition": [
+        0,
+        3.1,
+        0.79
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；透明镜片可与虹膜共存",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 97920,
+      "thumbnailBytes": 2554,
+      "triangles": 3212,
+      "bounds": {
+        "min": [
+          0.08500000178813932,
+          2.4570900439270864,
+          0.35710156798362735
+        ],
+        "max": [
+          0.6277906292167874,
+          3.3522999981045727,
+          0.9510000011324883
+        ],
+        "size": [
+          0.542790627428648,
+          0.8952099541774863,
+          0.5938984331488609
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-front-quarter-pass",
+        "issue": "单片镜和星链位于角色左侧；长镜腿仍需多发型/头部动态复核。",
+        "next": "faceCategory=glasses，eyeCoverage=transparent-lenses；虹膜可共存，但当前 v1 试穿器仍禁止 glasses+mask。"
+      },
+      "assets": {
+        "front": "previews/b6-glass-monocle-front.png",
+        "quarter": "previews/b6-glass-monocle-quarter.png",
+        "avatar36": "avatar48/b6-glass-monocle-36.png",
+        "avatar48": "avatar48/b6-glass-monocle-48.png",
+        "avatar64": "avatar48/b6-glass-monocle-64.png",
+        "avatar36At2x": "avatar48/b6-glass-monocle-36@2x.png",
+        "avatar48At2x": "avatar48/b6-glass-monocle-48@2x.png",
+        "avatar64At2x": "avatar48/b6-glass-monocle-64@2x.png",
+        "thumbnail": "thumbnails/b6-glass-monocle.webp",
+        "model": "models/b6-glass-monocle.glb"
+      },
+      "sha256": "e8078724523eaa49f55375cf670742ac50e6e10a28ce0865f0f557fdec48a1b2"
+    },
+    {
+      "id": "b6-glass-cat-eye",
+      "name": "猫眼飞檐镜",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "glasses",
+      "anchor": "face",
+      "price": 200,
+      "acquisition": "金币购买；活动推荐位",
+      "rarity": "活力",
+      "hook": "深紫外挑飞檐框 + 金色眼角，形成与圆框/方框/爱心不同的上扬剪影",
+      "faceCategory": "glasses",
+      "eyeCoverage": "transparent-lenses",
+      "rootPosition": [
+        0,
+        3.1,
+        0.79
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；透明镜片可与虹膜共存",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 69260,
+      "thumbnailBytes": 2454,
+      "triangles": 2194,
+      "bounds": {
+        "min": [
+          -0.6188752304077147,
+          2.9874565015792847,
+          0.3168707466125489
+        ],
+        "max": [
+          0.6188752304077147,
+          3.3009566818237306,
+          0.9071056818962098
+        ],
+        "size": [
+          1.2377504608154295,
+          0.3135001802444459,
+          0.5902349352836609
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-pass",
+        "issue": "上扬外框靠近鬓发；闭合管框已避免不稳定孔洞三角化，仍需多发型复核。",
+        "next": "faceCategory=glasses，eyeCoverage=transparent-lenses；与任意 mask 按当前规则互斥。"
+      },
+      "assets": {
+        "front": "previews/b6-glass-cat-eye-front.png",
+        "quarter": "previews/b6-glass-cat-eye-quarter.png",
+        "avatar36": "avatar48/b6-glass-cat-eye-36.png",
+        "avatar48": "avatar48/b6-glass-cat-eye-48.png",
+        "avatar64": "avatar48/b6-glass-cat-eye-64.png",
+        "avatar36At2x": "avatar48/b6-glass-cat-eye-36@2x.png",
+        "avatar48At2x": "avatar48/b6-glass-cat-eye-48@2x.png",
+        "avatar64At2x": "avatar48/b6-glass-cat-eye-64@2x.png",
+        "thumbnail": "thumbnails/b6-glass-cat-eye.webp",
+        "model": "models/b6-glass-cat-eye.glb"
+      },
+      "sha256": "8b9cf994b9c5069b2521b8bc0d0a4cf0039466ba227f485f33576d123615c2b2"
+    },
+    {
+      "id": "b6-mask-fox",
+      "name": "赤狐半脸面具",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "mask",
+      "anchor": "face",
+      "price": 280,
+      "acquisition": "金币购买；章节主题礼包",
+      "rarity": "探索",
+      "hook": "赤橙尖耳与奶油色颊斑，眼孔露出真实眼睛；区别于紫眼罩和蝴蝶面具",
+      "faceCategory": "half-face",
+      "eyeCoverage": "eye-openings",
+      "rootPosition": [
+        0,
+        3.09,
+        0.79
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；与眼镜/面绘互斥，眼孔允许虹膜",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 155400,
+      "thumbnailBytes": 2896,
+      "triangles": 2012,
+      "bounds": {
+        "min": [
+          -0.5984809684753418,
+          2.7924878883361814,
+          0.37482651710510256
+        ],
+        "max": [
+          0.5984809684753418,
+          3.4748014926910398,
+          0.8927200010871887
+        ],
+        "size": [
+          1.1969619369506836,
+          0.6823136043548583,
+          0.5178934839820861
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "front-pass-quarter-needs-refit",
+        "issue": "尖耳和眼孔清楚；45° 外缘仍偏直，程序化外缘弯曲会造成折面阴影，已撤回，不能标为侧视贴合通过。",
+        "next": "正式化时按脸部曲面重做薄壳并复核算子/法线；有真实眼孔，允许虹膜，但禁止与眼镜和其他 mask 叠加。"
+      },
+      "assets": {
+        "front": "previews/b6-mask-fox-front.png",
+        "quarter": "previews/b6-mask-fox-quarter.png",
+        "avatar36": "avatar48/b6-mask-fox-36.png",
+        "avatar48": "avatar48/b6-mask-fox-48.png",
+        "avatar64": "avatar48/b6-mask-fox-64.png",
+        "avatar36At2x": "avatar48/b6-mask-fox-36@2x.png",
+        "avatar48At2x": "avatar48/b6-mask-fox-48@2x.png",
+        "avatar64At2x": "avatar48/b6-mask-fox-64@2x.png",
+        "thumbnail": "thumbnails/b6-mask-fox.webp",
+        "model": "models/b6-mask-fox.glb"
+      },
+      "sha256": "45fbb7e5aaaea1f494bdabcf6b9c1c9e7b463a2a7ca7dbf2c03136a9369f7715"
+    },
+    {
+      "id": "b6-mask-moon-blindfold",
+      "name": "月影遮光眼罩",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "mask",
+      "anchor": "face",
+      "price": 180,
+      "acquisition": "金币购买；静夜主题活动",
+      "rarity": "清新",
+      "hook": "深蓝遮光弧带 + 奶金月牙，无眼孔，48px 下是一整条不同的眼部剪影",
+      "faceCategory": "blindfold",
+      "eyeCoverage": "opaque",
+      "rootPosition": [
+        0,
+        3.115,
+        0.82
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；与眼镜、虹膜及其他面饰互斥",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 174856,
+      "thumbnailBytes": 2158,
+      "triangles": 3008,
+      "bounds": {
+        "min": [
+          -0.6254849433898926,
+          2.8977652245759966,
+          0.11909843206405635
+        ],
+        "max": [
+          0.6254849433898926,
+          3.296375786662102,
+          0.9410000011324882
+        ],
+        "size": [
+          1.2509698867797852,
+          0.39861056208610535,
+          0.8219015690684318
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-front-quarter-pass",
+        "issue": "遮光片无眼孔，已加鼻梁缺口和外缘弯曲；侧后固定带仍需发型/动态复核。",
+        "next": "禁止虹膜、眼镜和其他面饰；eyeCoverage=opaque。"
+      },
+      "assets": {
+        "front": "previews/b6-mask-moon-blindfold-front.png",
+        "quarter": "previews/b6-mask-moon-blindfold-quarter.png",
+        "avatar36": "avatar48/b6-mask-moon-blindfold-36.png",
+        "avatar48": "avatar48/b6-mask-moon-blindfold-48.png",
+        "avatar64": "avatar48/b6-mask-moon-blindfold-64.png",
+        "avatar36At2x": "avatar48/b6-mask-moon-blindfold-36@2x.png",
+        "avatar48At2x": "avatar48/b6-mask-moon-blindfold-48@2x.png",
+        "avatar64At2x": "avatar48/b6-mask-moon-blindfold-64@2x.png",
+        "thumbnail": "thumbnails/b6-mask-moon-blindfold.webp",
+        "model": "models/b6-mask-moon-blindfold.glb"
+      },
+      "sha256": "b28429c408d41b8c96afac6b7bf7e89565b76ff977db887485b6d37a204182a9"
+    },
+    {
+      "id": "b6-mask-peacock",
+      "name": "孔雀翎眼影",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "mask",
+      "anchor": "face",
+      "price": 160,
+      "acquisition": "金币购买；彩妆主题活动",
+      "rarity": "清新",
+      "hook": "外眼角三层青蓝紫羽片 + 金色翎点，不遮瞳孔，改变眼周色彩轮廓",
+      "faceCategory": "eye-makeup",
+      "eyeCoverage": "none",
+      "rootPosition": [
+        0,
+        3.1,
+        0.852
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；与其他面绘/腮红互斥，当前与眼镜互斥",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 58256,
+      "thumbnailBytes": 1626,
+      "triangles": 1636,
+      "bounds": {
+        "min": [
+          -0.6476704428468656,
+          2.982475890322694,
+          0.6659167235822653
+        ],
+        "max": [
+          0.6476704428468656,
+          3.2986829947783245,
+          0.8907811057082347
+        ],
+        "size": [
+          1.2953408856937312,
+          0.3162071044556307,
+          0.22486438212596938
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-front-quarter-pass",
+        "issue": "三片羽片是眼周妆饰化几何，不是贴图；眨眼时不会自动跟随，外缘需随头部动画复核。",
+        "next": "faceCategory=eye-makeup；与其他面绘/腮红及旧 face-mark 互斥，当前与 glasses 互斥。"
+      },
+      "assets": {
+        "front": "previews/b6-mask-peacock-front.png",
+        "quarter": "previews/b6-mask-peacock-quarter.png",
+        "avatar36": "avatar48/b6-mask-peacock-36.png",
+        "avatar48": "avatar48/b6-mask-peacock-48.png",
+        "avatar64": "avatar48/b6-mask-peacock-64.png",
+        "avatar36At2x": "avatar48/b6-mask-peacock-36@2x.png",
+        "avatar48At2x": "avatar48/b6-mask-peacock-48@2x.png",
+        "avatar64At2x": "avatar48/b6-mask-peacock-64@2x.png",
+        "thumbnail": "thumbnails/b6-mask-peacock.webp",
+        "model": "models/b6-mask-peacock.glb"
+      },
+      "sha256": "d0d8f504b20e26f759d702ebe59b04aa3d396c8bd84e5e32424702c4fedb3509"
+    },
+    {
+      "id": "b6-mask-meteor-tear",
+      "name": "流星泪面绘",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "mask",
+      "anchor": "face",
+      "price": 120,
+      "acquisition": "金币购买；低价引流",
+      "rarity": "活力",
+      "hook": "另一侧外脸颊的流星头与三道斜向尾迹，区别于既有星贴、腮红和彩虹弧",
+      "faceCategory": "face-paint",
+      "eyeCoverage": "none",
+      "rootPosition": [
+        0,
+        3.08,
+        0.852
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；与腮红/其他面绘互斥，当前与眼镜互斥",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 45716,
+      "thumbnailBytes": 2078,
+      "triangles": 1224,
+      "bounds": {
+        "min": [
+          -0.65356565117836,
+          2.753059996304425,
+          0.5079139147400855
+        ],
+        "max": [
+          -0.33016269198738785,
+          3.084179677926004,
+          0.9111500690057873
+        ],
+        "size": [
+          0.3234029591909721,
+          0.3311196816215789,
+          0.4032361542657018
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-front-quarter-pass",
+        "issue": "星星和尾迹位于角色右侧外脸颊；固定曲面近似，不随表情变形。",
+        "next": "faceCategory=face-paint；与腮红/其他面绘及旧 face-mark 互斥，当前与 glasses 互斥。"
+      },
+      "assets": {
+        "front": "previews/b6-mask-meteor-tear-front.png",
+        "quarter": "previews/b6-mask-meteor-tear-quarter.png",
+        "avatar36": "avatar48/b6-mask-meteor-tear-36.png",
+        "avatar48": "avatar48/b6-mask-meteor-tear-48.png",
+        "avatar64": "avatar48/b6-mask-meteor-tear-64.png",
+        "avatar36At2x": "avatar48/b6-mask-meteor-tear-36@2x.png",
+        "avatar48At2x": "avatar48/b6-mask-meteor-tear-48@2x.png",
+        "avatar64At2x": "avatar48/b6-mask-meteor-tear-64@2x.png",
+        "thumbnail": "thumbnails/b6-mask-meteor-tear.webp",
+        "model": "models/b6-mask-meteor-tear.glb"
+      },
+      "sha256": "188cbad11628bebb74013c10fcb407ce16ec5e7c1e28b560260d6e4d5498d168"
+    },
+    {
+      "id": "b6-iris-galaxy",
+      "name": "星澜虹膜",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "iris",
+      "anchor": "face-eye-surface",
+      "price": 180,
+      "acquisition": "金币购买；累计全对目标推荐",
+      "rarity": "探索",
+      "hook": "深蓝虹膜 + 青色星环与金色星点，只改虹膜，不做整眼贴片",
+      "faceCategory": "iris",
+      "eyeCoverage": "iris-only",
+      "rootPosition": [
+        0,
+        3.115,
+        0.858
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；与透明眼镜/带眼孔面具可共存，遮光或不透明镜片禁用",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 150724,
+      "thumbnailBytes": 2946,
+      "triangles": 4632,
+      "bounds": {
+        "min": [
+          -0.4122800016403198,
+          2.953119997978211,
+          0.8552256486713886
+        ],
+        "max": [
+          0.4122800016403198,
+          3.26688000202179,
+          0.9130000011324882
+        ],
+        "size": [
+          0.8245600032806396,
+          0.31376000404357907,
+          0.05777435246109963
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-front-pass-animation-pending",
+        "issue": "覆盖原虹膜但不改原贴图；45° 与眨眼/表情不会随眼部曲面自然形变。",
+        "next": "独立 iris 层，z≈.858；允许透明镜片和有眼孔面具，禁止遮光/不透明镜片。正式上线优先改为眼部纹理或形变层。"
+      },
+      "assets": {
+        "front": "previews/b6-iris-galaxy-front.png",
+        "quarter": "previews/b6-iris-galaxy-quarter.png",
+        "avatar36": "avatar48/b6-iris-galaxy-36.png",
+        "avatar48": "avatar48/b6-iris-galaxy-48.png",
+        "avatar64": "avatar48/b6-iris-galaxy-64.png",
+        "avatar36At2x": "avatar48/b6-iris-galaxy-36@2x.png",
+        "avatar48At2x": "avatar48/b6-iris-galaxy-48@2x.png",
+        "avatar64At2x": "avatar48/b6-iris-galaxy-64@2x.png",
+        "thumbnail": "thumbnails/b6-iris-galaxy.webp",
+        "model": "models/b6-iris-galaxy.glb"
+      },
+      "sha256": "9bd9a504b335761981128b729237fb6893359ad6d7d1fd03d4cd4cae86ecd589"
+    },
+    {
+      "id": "b6-iris-amber-cat",
+      "name": "琥珀猫瞳",
+      "batch": 3,
+      "status": "face-change-design-review",
+      "slot": "iris",
+      "anchor": "face-eye-surface",
+      "price": 160,
+      "acquisition": "金币购买；活动推荐位",
+      "rarity": "活力",
+      "hook": "琥珀绿虹膜 + 黑色竖瞳，48px 下由圆瞳变为明确的猫科眼神",
+      "faceCategory": "iris",
+      "eyeCoverage": "iris-only",
+      "rootPosition": [
+        0,
+        3.115,
+        0.858
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "camera": "head",
+      "recommended": "第三批脸部变化；与透明眼镜/带眼孔面具可共存，遮光或不透明镜片禁用",
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains position/rotation/scale matrix. Child geometry is local. Do not apply twice or mix with v2 socket transforms.",
+      "glbBytes": 74916,
+      "thumbnailBytes": 2258,
+      "triangles": 2400,
+      "bounds": {
+        "min": [
+          -0.4122800016403198,
+          2.953119997978211,
+          0.8562256486713886
+        ],
+        "max": [
+          0.4122800016403198,
+          3.26688000202179,
+          0.881
+        ],
+        "size": [
+          0.8245600032806396,
+          0.31376000404357907,
+          0.024774351328611388
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-front-pass-animation-pending",
+        "issue": "竖瞳在 48px 下清楚；同样是静态覆盖片，不随眨眼和视线变化。",
+        "next": "独立 iris 层；互斥规则同星澜虹膜。"
+      },
+      "assets": {
+        "front": "previews/b6-iris-amber-cat-front.png",
+        "quarter": "previews/b6-iris-amber-cat-quarter.png",
+        "avatar36": "avatar48/b6-iris-amber-cat-36.png",
+        "avatar48": "avatar48/b6-iris-amber-cat-48.png",
+        "avatar64": "avatar48/b6-iris-amber-cat-64.png",
+        "avatar36At2x": "avatar48/b6-iris-amber-cat-36@2x.png",
+        "avatar48At2x": "avatar48/b6-iris-amber-cat-48@2x.png",
+        "avatar64At2x": "avatar48/b6-iris-amber-cat-64@2x.png",
+        "thumbnail": "thumbnails/b6-iris-amber-cat.webp",
+        "model": "models/b6-iris-amber-cat.glb"
+      },
+      "sha256": "35c475f65ea9b715268eec440640548936c6957517dccda31f57073a721229c3"
     }
   ]
 }

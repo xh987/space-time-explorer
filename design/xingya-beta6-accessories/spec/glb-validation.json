@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-19",
-  "count": 13,
+  "count": 21,
   "errors": [],
   "models": [
     {
@@ -171,6 +171,110 @@
         0.755
       ],
       "sha256": "693ca2f8b7d9b8077a662821a1fcd4d2ac7be9f5ce3f3bccef9e97aee0826fba"
+    },
+    {
+      "id": "b6-glass-monocle",
+      "file": "models/b6-glass-monocle.glb",
+      "bytes": 97920,
+      "meshes": 8,
+      "triangles": 3212,
+      "rootPosition": [
+        0,
+        3.1,
+        0.79
+      ],
+      "sha256": "e8078724523eaa49f55375cf670742ac50e6e10a28ce0865f0f557fdec48a1b2"
+    },
+    {
+      "id": "b6-glass-cat-eye",
+      "file": "models/b6-glass-cat-eye.glb",
+      "bytes": 69260,
+      "meshes": 9,
+      "triangles": 2194,
+      "rootPosition": [
+        0,
+        3.1,
+        0.79
+      ],
+      "sha256": "8b9cf994b9c5069b2521b8bc0d0a4cf0039466ba227f485f33576d123615c2b2"
+    },
+    {
+      "id": "b6-mask-fox",
+      "file": "models/b6-mask-fox.glb",
+      "bytes": 155400,
+      "meshes": 9,
+      "triangles": 2012,
+      "rootPosition": [
+        0,
+        3.09,
+        0.79
+      ],
+      "sha256": "45fbb7e5aaaea1f494bdabcf6b9c1c9e7b463a2a7ca7dbf2c03136a9369f7715"
+    },
+    {
+      "id": "b6-mask-moon-blindfold",
+      "file": "models/b6-mask-moon-blindfold.glb",
+      "bytes": 174856,
+      "meshes": 6,
+      "triangles": 3008,
+      "rootPosition": [
+        0,
+        3.115,
+        0.82
+      ],
+      "sha256": "b28429c408d41b8c96afac6b7bf7e89565b76ff977db887485b6d37a204182a9"
+    },
+    {
+      "id": "b6-mask-peacock",
+      "file": "models/b6-mask-peacock.glb",
+      "bytes": 58256,
+      "meshes": 10,
+      "triangles": 1636,
+      "rootPosition": [
+        0,
+        3.1,
+        0.852
+      ],
+      "sha256": "d0d8f504b20e26f759d702ebe59b04aa3d396c8bd84e5e32424702c4fedb3509"
+    },
+    {
+      "id": "b6-mask-meteor-tear",
+      "file": "models/b6-mask-meteor-tear.glb",
+      "bytes": 45716,
+      "meshes": 5,
+      "triangles": 1224,
+      "rootPosition": [
+        0,
+        3.08,
+        0.852
+      ],
+      "sha256": "188cbad11628bebb74013c10fcb407ce16ec5e7c1e28b560260d6e4d5498d168"
+    },
+    {
+      "id": "b6-iris-galaxy",
+      "file": "models/b6-iris-galaxy.glb",
+      "bytes": 150724,
+      "meshes": 14,
+      "triangles": 4632,
+      "rootPosition": [
+        0,
+        3.115,
+        0.858
+      ],
+      "sha256": "9bd9a504b335761981128b729237fb6893359ad6d7d1fd03d4cd4cae86ecd589"
+    },
+    {
+      "id": "b6-iris-amber-cat",
+      "file": "models/b6-iris-amber-cat.glb",
+      "bytes": 74916,
+      "meshes": 10,
+      "triangles": 2400,
+      "rootPosition": [
+        0,
+        3.115,
+        0.858
+      ],
+      "sha256": "35c475f65ea9b715268eec440640548936c6957517dccda31f57073a721229c3"
     }
   ]
 }

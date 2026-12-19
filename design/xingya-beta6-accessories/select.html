@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星芽 beta.6 · 12 件配饰评审</title>
+  <title>星芽 beta.6 · 20 件配饰评审</title>
   <style>
     :root{--paper:#f5f1e7;--card:#fffdf7;--ink:#203d3b;--muted:#6b7d76;--teal:#2f8f83;--gold:#d9a73d;--line:#ded9ca}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -14,12 +14,12 @@
   </style>
 </head>
 <body>
-<header><p class="kicker">XINGYA / BETA.6 SELECTION · 12 PIECES</p><h1>首批 6 件保留，第二批 6 件评审</h1><p>第一批仅执行已确认的技术修正；新增款集中在头饰、眼镜和面饰。重点看 48px 头像，徽章和手持请同时看胸像/全身。选择只保存在当前浏览器，可导出 JSON 交给设计与开发。</p></header>
+<header><p class="kicker">XINGYA / BETA.6 SELECTION · 20 PIECES</p><h1>20 件配饰 / 脸部变化评审</h1><p>前两批 12 件保留；第三批新增 2 眼镜、2 半脸/遮光面具、2 面绘眼妆、2 虹膜。重点看 48px 头像与互斥规则，选择只保存在当前浏览器，可导出 JSON。</p></header>
 <main>
-  <div class="toolbar"><strong>我的选择</strong><span id="summary">0 / 12 已标记</span><button id="copy" class="primary">复制选择结果</button><button id="download">下载 JSON</button><button id="reset">清空</button></div>
+  <div class="toolbar"><strong>我的选择</strong><span id="summary">0 / 20 已标记</span><button id="copy" class="primary">复制选择结果</button><button id="download">下载 JSON</button><button id="reset">清空</button></div>
   <section class="grid" id="grid"></section>
   <textarea id="export" readonly aria-label="选择结果"></textarea>
-  <p class="foot">价格与获取方式均为建议，未写入正式商品或支付。GLB 为 v1 固定站姿小样；手持无手指动画，面贴/眼镜需互斥，徽章需逐件上衣复核。答题页小头像目前读取预渲染 PNG，正式接入还需生成对应头像缓存。</p>
+  <p class="foot">价格与获取均为建议，未写入正式商品或支付。眼镜与任意 mask 沿用当前 v1 互斥；面绘/腮红/眼影不叠。虹膜为独立设计层：可配透明镜片或有眼孔面具，不可配遮光眼罩、不透明墨镜或未知覆盖。狐狸侧视和虹膜眨眼/视线仍需正式化验收。答题页头像目前读取预渲染 PNG，上线还需生成组合头像缓存。</p>
 </main>
 <script type="module">
 import { ACCESSORY_DRAFTS } from './accessories.js'

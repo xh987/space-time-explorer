@@ -1,0 +1,219 @@
+{
+  "checkedAt": "2026-12-19",
+  "pairChecks": [
+    {
+      "ids": [
+        "b6-iris-galaxy",
+        "b6-glass-monocle"
+      ],
+      "ok": true,
+      "conflicts": [],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    },
+    {
+      "ids": [
+        "b6-iris-amber-cat",
+        "b6-mask-fox"
+      ],
+      "ok": true,
+      "conflicts": [],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    },
+    {
+      "ids": [
+        "b6-iris-galaxy",
+        "b6-mask-moon-blindfold"
+      ],
+      "ok": false,
+      "conflicts": [
+        {
+          "code": "iris-hidden-by-mask",
+          "ids": [
+            "b6-iris-galaxy",
+            "b6-mask-moon-blindfold"
+          ],
+          "reason": "遮光或眼部覆盖未知的面具会遮住虹膜，禁止同时装备"
+        }
+      ],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    },
+    {
+      "ids": [
+        "b6-iris-amber-cat",
+        "glass-sun"
+      ],
+      "ok": false,
+      "conflicts": [
+        {
+          "code": "iris-hidden-by-opaque-lenses",
+          "ids": [
+            "b6-iris-amber-cat",
+            "glass-sun"
+          ],
+          "reason": "不透明镜片会遮住虹膜，禁止同时装备"
+        }
+      ],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    },
+    {
+      "ids": [
+        "b6-mask-peacock",
+        "b6-mask-check-blush"
+      ],
+      "ok": false,
+      "conflicts": [
+        {
+          "code": "same-mask",
+          "ids": [
+            "b6-mask-peacock",
+            "b6-mask-check-blush"
+          ],
+          "reason": "同一 mask 层只能保留一件"
+        }
+      ],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    },
+    {
+      "ids": [
+        "face-mark",
+        "b6-mask-meteor-tear"
+      ],
+      "ok": false,
+      "conflicts": [
+        {
+          "code": "face-paint-layers-overlap",
+          "ids": [
+            "face-mark",
+            "b6-mask-meteor-tear"
+          ],
+          "reason": "旧 face-mark 与新面绘/腮红/眼影不能叠加"
+        }
+      ],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    },
+    {
+      "ids": [
+        "b6-glass-cat-eye",
+        "b6-mask-fox"
+      ],
+      "ok": false,
+      "conflicts": [
+        {
+          "code": "glasses-mask-current-v1-mutex",
+          "ids": [
+            "b6-glass-cat-eye",
+            "b6-mask-fox"
+          ],
+          "reason": "当前 v1 规则为有 mask 时不显示 glasses；半脸/全脸面具也有实体遮挡"
+        }
+      ],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    },
+    {
+      "ids": [
+        "b6-iris-galaxy",
+        "b6-iris-amber-cat"
+      ],
+      "ok": false,
+      "conflicts": [
+        {
+          "code": "same-iris",
+          "ids": [
+            "b6-iris-galaxy",
+            "b6-iris-amber-cat"
+          ],
+          "reason": "同一 iris 层只能保留一件"
+        }
+      ],
+      "rules": {
+        "sameSlot": [
+          "glasses",
+          "mask",
+          "face",
+          "iris"
+        ],
+        "glassesMask": "Current v1 adapter suppresses glasses whenever any mask is present; design package keeps this conservative rule for half/full masks, blindfolds, paint and eye makeup.",
+        "facePaint": "face-mark, face-paint, blush and eye-makeup cannot stack; current single mask slot also prevents two mask items.",
+        "iris": "Iris is an independent design layer. It may coexist with transparent lenses and masks with real eye openings; it is rejected with blindfolds, opaque lenses or unknown eye coverage.",
+        "integration": "These are draft rules only. Formal implementation must update look-adapter and define render order/cache keys for iris + glasses and iris + eye-openings."
+      }
+    }
+  ]
+}
