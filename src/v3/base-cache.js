@@ -6,9 +6,13 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { recolorXingyaImageData } from './appearance.js'
+import { resolveLowerRecolor, paintLowerRegions } from './lower-layers.js'
+import { BOTTOMS_SHOES_DESIGN, BOTTOMS_SHOES_ITEM_MAP } from './bottoms-shoes-catalog.js'
 
 const GLB_PATH = 'static/xingya-base.glb'
 const MASK_PATH = 'static/xingya-mask.png'
+// beta.9 裤装/鞋：补充下半身蒙版单独存放，原 MASK_PATH 不改（发色 role5 / 上衣仍读原蒙版）
+const LOWER_MASK_PATH = BOTTOMS_SHOES_DESIGN.lowerMaskPath
 const TOP_TEXTURE_LIMIT = 2
 // beta.9：xingya-mask.png 新增的头发 role（离线 build_mask.py 写入 R=5）
 export const HAIR_MASK_ROLE = 5
@@ -26,9 +30,9 @@ function assetUrl(path) {
   }
 }
 
-async function loadMaskImageData() {
+async function loadMaskImageData(path = MASK_PATH) {
   const image = new Image()
-  image.src = assetUrl(MASK_PATH)
+  image.src = assetUrl(path)
   await image.decode()
   const canvas = document.createElement('canvas')
   canvas.width = image.width
@@ -168,8 +172,9 @@ export function attachHairShader(material, hairMaskTexture) {
 }
 
 async function loadBaseOnce() {
-  const [uvMask, gltf] = await Promise.all([
-    loadMaskImageData(),
+  const [uvMask, lowerMask, gltf] = await Promise.all([
+    loadMaskImageData(MASK_PATH),
+    loadMaskImageData(LOWER_MASK_PATH),
     new GLTFLoader().loadAsync(assetUrl(GLB_PATH))
   ])
   const template = gltf.scene
@@ -177,9 +182,13 @@ async function loadBaseOnce() {
   if (uvMask.width !== source.data.width || uvMask.height !== source.data.height) {
     throw new Error('星芽 UV 蒙版与 diffuse 尺寸不一致')
   }
+  if (lowerMask.width !== source.data.width || lowerMask.height !== source.data.height) {
+    throw new Error('星芽下半身蒙版与 diffuse 尺寸不一致')
+  }
   const base = {
     template,
     uvMask,
+    lowerMask,
     originalTextureData: source.data,
     flipY: source.flipY,
     wrapS: source.wrapS,
@@ -247,20 +256,14 @@ export function cloneBaseAvatar(template, assets = baseAssets) {
   return clone
 }
 
-/** 按发色/上衣色取 history 染色贴图（同步，需基础模型已加载；LRU 缓存） */
-export function getTopOutfitTextureSync(colorHex) {
-  const base = baseAssets
-  if (!base) return null
-  const key = String(colorHex || '').toLowerCase()
+function cacheTexture(key, create) {
   if (topTextureCache.has(key)) {
     const cached = topTextureCache.get(key)
     topTextureCache.delete(key)
     topTextureCache.set(key, cached)
     return cached
   }
-  const copy = new ImageData(new Uint8ClampedArray(base.originalTextureData.data), base.width, base.height)
-  recolorXingyaImageData(copy, 'history', base.uvMask, key)
-  const texture = textureFromImageData(copy, base)
+  const texture = create()
   while (topTextureCache.size >= TOP_TEXTURE_LIMIT) {
     const oldestKey = topTextureCache.keys().next().value
     const oldest = topTextureCache.get(oldestKey)
@@ -269,4 +272,42 @@ export function getTopOutfitTextureSync(colorHex) {
   }
   topTextureCache.set(key, texture)
   return texture
+}
+
+/** 按发色/上衣色取 history 染色贴图（同步，需基础模型已加载；LRU 缓存） */
+export function getTopOutfitTextureSync(colorHex) {
+  const base = baseAssets
+  if (!base) return null
+  const key = String(colorHex || '').toLowerCase()
+  return cacheTexture(key, () => {
+    const copy = new ImageData(new Uint8ClampedArray(base.originalTextureData.data), base.width, base.height)
+    recolorXingyaImageData(copy, 'history', base.uvMask, key)
+    return textureFromImageData(copy, base)
+  })
+}
+
+/**
+ * beta.9 裤装/鞋合成贴图：先按上衣（或无上衣时的 base 配色）重染 coat/pants/boots，
+ * 再用补充下半身蒙版覆盖 pants=2 / boots=3 区域。
+ * - 无裤无鞋：与旧行为完全一致（有上衣走 getTopOutfitTextureSync，无上衣由场景用 baseTexture）；
+ * - 有裤或鞋：返回合成后的 history 贴图（上衣颜色保留，下半身按 resolveLowerRecolor 覆盖）。
+ */
+export function getAvatarOutfitTextureSync({ topColor, bottomId, shoesId } = {}) {
+  const base = baseAssets
+  if (!base) return null
+  const lower = resolveLowerRecolor({ bottom: bottomId, shoes: shoesId }, BOTTOMS_SHOES_ITEM_MAP)
+  const colorKey = String(topColor || '').toLowerCase()
+  if (lower.mode === 'unchanged') {
+    if (!colorKey) return null
+    return getTopOutfitTextureSync(colorKey)
+  }
+  const hasTop = Boolean(colorKey)
+  const key = `lower|${hasTop ? colorKey : 'base'}|${lower.pants || '-'}|${lower.boots || '-'}`
+  return cacheTexture(key, () => {
+    const copy = new ImageData(new Uint8ClampedArray(base.originalTextureData.data), base.width, base.height)
+    if (hasTop) recolorXingyaImageData(copy, 'history', base.uvMask, colorKey)
+    else recolorXingyaImageData(copy, 'base', base.uvMask)
+    paintLowerRegions(copy, base.lowerMask, { pants: lower.pants, boots: lower.boots })
+    return textureFromImageData(copy, base)
+  })
 }

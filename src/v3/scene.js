@@ -10,7 +10,7 @@ import { DEFAULT_XINGYA_OPTIONS, VIEW_FRAMING, cameraDirection, resolveViewHeigh
 import { WearableRig, outfitColor } from './wearables.js'
 import { ITEM_MAP, headwearVisibility } from './catalog.js'
 import { normalizeExpression, hairColorHex } from './look-adapter.js'
-import { warmBaseAvatar, cloneBaseAvatar, getTopOutfitTextureSync, attachHairShader } from './base-cache.js'
+import { warmBaseAvatar, cloneBaseAvatar, getAvatarOutfitTextureSync, attachHairShader } from './base-cache.js'
 
 // dispose 自测用：window.__xingya3d 暴露场景生命周期与网格计数，便于 DevTools 核对无残留。
 export const xingyaDebug = {
@@ -53,6 +53,7 @@ export class XingyaScene {
     this.originalTextureData = null
     this.sourceFlipY = false
     this.appliedTopId = undefined
+    this.appliedOutfitKey = undefined
     this.frame = 0
     this.elapsed = 0
     this.lastFrameTime = performance.now()
@@ -220,6 +221,7 @@ export class XingyaScene {
       this.applyOutfit(this.options.outfit)
       if (this.look) {
         this.wearables.applyLook(this.look)
+        this.appliedOutfitKey = undefined
         this.applyTopColor()
         this.syncSproutVisibility()
       }
@@ -357,21 +359,37 @@ export class XingyaScene {
     this.update({ view })
   }
 
+  /**
+   * 按当前 look 的 top / bottom / shoes 合成基础贴图：
+   * - 都未穿：base 贴图（模型自带基础形象）；
+   * - 只穿上衣：沿用旧 history 染色贴图缓存（行为、性能不变）；
+   * - 任一裤装/鞋：先上衣染色，再按补充下半身蒙版覆盖 pants=2 / boots=3。
+   */
   applyTopColor() {
-    const topId = this.look?.top
-    if (!topId) {
+    const topId = this.look?.top || ''
+    const bottomId = this.look?.bottom || ''
+    const shoesId = this.look?.shoes || ''
+    const key = `${topId}|${bottomId}|${shoesId}`
+    if (key === this.appliedOutfitKey) return
+    if (!topId && !bottomId && !shoesId) {
       this.appliedTopId = undefined
+      this.appliedOutfitKey = key
       this.applyOutfit('base')
       return
     }
-    if (topId === this.appliedTopId) return
-    const item = ITEM_MAP.get(topId)
-    if (!item || !this.originalTextureData || !this.uvMask) return
-    const texture = getTopOutfitTextureSync(item.color || outfitColor(topId))
+    if (!this.originalTextureData || !this.uvMask) return
+    let topColor = ''
+    if (topId) {
+      const item = ITEM_MAP.get(topId)
+      if (!item) return
+      topColor = item.color || outfitColor(topId)
+    }
+    const texture = getAvatarOutfitTextureSync({ topColor, bottomId, shoesId })
     if (!texture) return
     this.outfitTextures.history = texture
     this.applyTextureAnisotropy()
-    this.appliedTopId = topId
+    this.appliedTopId = topId || undefined
+    this.appliedOutfitKey = key
     this.applyOutfit('history')
   }
 
@@ -460,6 +478,7 @@ export class XingyaScene {
   reset() {
     this.options = { ...DEFAULT_XINGYA_OPTIONS }
     this.applyExpression()
+    this.appliedOutfitKey = undefined
     this.applyOutfit(this.options.outfit)
     this.controls.autoRotate = false
     this.setCamera(this.options.view, this.options.angle)

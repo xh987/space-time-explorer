@@ -109,13 +109,18 @@ export const TOP = [
 export const BOTTOM = [
   ['bot-pants', '长裤', 150],
   ['bot-skirt', '短裙', 170],
-  ['bot-cargo', '工装裤', 190]
+  ['bot-cargo', '工装裤', 190],
+  // beta.9 裤装首批新设计 2 件（价格按 xingya-bottoms-shoes-batch1 建议价）
+  ['b7-bottom-cloud-jogger', '云朵束脚裤', 180],
+  ['b7-bottom-star-shorts', '星章短裤套装', 170]
 ]
 
 export const SHOES = [
   ['shoe-sneaker', '帆布鞋', 120],
   ['shoe-boot', '短靴', 150],
-  ['shoe-tall', '长靴', 180]
+  ['shoe-tall', '长靴', 180],
+  // beta.9 鞋首批新设计 1 件（价格按 xingya-bottoms-shoes-batch1 建议价）
+  ['b7-shoe-orbit-runner', '星轨运动鞋', 200]
 ]
 
 export const FACE = [
@@ -303,7 +308,9 @@ export function itemsOfSlot(slot) {
     // beta.8 配饰 / Phase 2 头饰：主题/获取类型/取景尺寸/头像信息来自 3D 目录；
     // 成就款无正式成就 ID 时只标记待定，不伪造 achievement。
     const v3Accessory = CATALOG_ITEM_MAP.get(item.id)
-    const v3Extra = v3Accessory && (v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1')
+    // 裤装/鞋 8 件与 beta.8 配饰/头饰同走正式 3D 目录字段（主题、价格类型、取景、色块）
+    const v3Lower = v3Accessory && (v3Accessory.slot === 'bottom' || v3Accessory.slot === 'shoes')
+    const v3Extra = v3Accessory && (v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1' || v3Lower)
     if (v3Extra) {
       item.theme = v3Accessory.theme
       item.kind = v3Accessory.kind

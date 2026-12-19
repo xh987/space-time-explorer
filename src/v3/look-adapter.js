@@ -203,6 +203,20 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
     }
   }
 
+  // 裤装 / 鞋：独立双槽，只接受 3D 目录中已建模的正式 ID（5 件老商品 + 3 件新设计）；
+  // 未知值忽略，保留基础形象，不走学科主题替代。
+  for (const slot of ['bottom', 'shoes']) {
+    const requestedId = source[slot]
+    if (!requestedId) continue
+    const item = lookItem(requestedId)
+    if (item && item.slot === slot && !item.renderless) {
+      look[slot] = requestedId
+      resolutions.push({ slot, formalId: requestedId, modelId: requestedId, status: 'exact' })
+    } else {
+      resolutions.push({ slot, formalId: requestedId, modelId: null, status: 'not-3d' })
+    }
+  }
+
   // 发色：只接受 2D 正式目录里的 hc-*；未知值不进入 look，渲染回退基础发色。
   const requestedHairColor = typeof source.hairColor === 'string' ? source.hairColor.trim() : ''
   if (requestedHairColor) {

@@ -6,18 +6,19 @@ import { fileURLToPath } from 'node:url'
 import { ALL_ITEMS, LEGACY_3D_ITEMS } from '../src/v3/catalog.js'
 import { ACCESSORY_ITEMS } from '../src/v3/accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from '../src/v3/headwear-batch1.js'
+import { BOTTOMS_SHOES_ITEMS } from '../src/v3/bottoms-shoes-catalog.js'
 import { WARDROBE_SLOTS, LEGACY_LAYER_ITEMS, itemById } from '../src/utils/partnerItems.js'
 import { shelfItemsOfSlot } from '../src/utils/partnerShelf.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const THUMB_DIR = path.join(ROOT, 'src/static/xingya-thumbs')
-const OFFICIAL = [...ALL_ITEMS, ...LEGACY_3D_ITEMS, ...ACCESSORY_ITEMS, ...HEADWEAR_BATCH1_ITEMS]
+const OFFICIAL = [...ALL_ITEMS, ...LEGACY_3D_ITEMS, ...ACCESSORY_ITEMS, ...HEADWEAR_BATCH1_ITEMS, ...BOTTOMS_SHOES_ITEMS]
 const BUDGET = 500 * 1024
 
 const thumbPath = (id) => path.join(THUMB_DIR, `${id}.webp`)
 
-test('正式商品（35 学科 + 9 P1 + 20 beta.8 配饰 + 8 头饰第一批）都有缩略图文件且为 WebP', () => {
-  assert.equal(OFFICIAL.length, 72)
+test('正式商品（35 学科 + 9 P1 + 20 beta.8 配饰 + 8 头饰第一批 + 8 裤装鞋首批）都有缩略图文件且为 WebP', () => {
+  assert.equal(OFFICIAL.length, 80)
   for (const item of OFFICIAL) {
     const file = thumbPath(item.id)
     assert.ok(fs.existsSync(file), `缺少缩略图：${item.id}`)
@@ -31,16 +32,16 @@ test('正式商品（35 学科 + 9 P1 + 20 beta.8 配饰 + 8 头饰第一批）�
 test('缩略图总量控制在 500KB 以内', () => {
   const files = fs.readdirSync(THUMB_DIR).filter((name) => name.endsWith('.webp'))
   const total = files.reduce((sum, name) => sum + fs.statSync(path.join(THUMB_DIR, name)).size, 0)
-  assert.equal(files.length, 72)
+  assert.equal(files.length, 80)
   assert.ok(total <= BUDGET, `缩略图合计 ${total} B，超过 500KB`)
 })
 
 test('货架正式商品都用图片，未建模旧件保留显式回退', () => {
   const shelf = WARDROBE_SLOTS.flatMap((slot) => shelfItemsOfSlot(slot))
-  // beta.9：72 件 3D 正式商品 + 8 个 2D 发色
-  assert.equal(shelf.length, 80)
+  // beta.9：80 件 3D 正式商品 + 8 个 2D 发色
+  assert.equal(shelf.length, 88)
   const official = shelf.filter((item) => item.slot !== 'hairColor')
-  assert.equal(official.length, 72)
+  assert.equal(official.length, 80)
   for (const item of official) {
     assert.equal(item.thumbImage, `/static/xingya-thumbs/${item.id}.webp`, `${item.id} 未走图片缩略图`)
     assert.ok(fs.existsSync(thumbPath(item.id)), `${item.id} 图片路径不存在`)

@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { ITEM_MAP, SLOT_RENDER_ORDER, resolveLook } from './catalog.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
-const RIG_SLOTS = ['headwear', 'glasses', 'mask', 'iris', 'top', 'back', 'tool', 'badge', 'bg']
+const RIG_SLOTS = ['headwear', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'back', 'tool', 'badge', 'bg']
 const GLB_BUFFERS = new Map()
 const GLB_TEMPLATES = new Map()
 
@@ -155,6 +155,7 @@ export function itemAnchor(slot, itemId) {
   if (slot === 'tool' && itemId === 'b6-tool-pencil') return 'pocket'
   const anchors = {
     headwear: 'crown', glasses: 'face', mask: 'face', iris: 'iris', top: 'torso',
+    bottom: 'avatar-root', shoes: 'avatar-root',
     back: 'back', tool: 'right-hand', badge: 'chest', bg: 'stage'
   }
   return anchors[slot]

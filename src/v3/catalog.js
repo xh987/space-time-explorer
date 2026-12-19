@@ -5,10 +5,12 @@
  */
 import { ACCESSORY_ITEMS } from './accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
+import { BOTTOMS_SHOES_ITEMS } from './bottoms-shoes-catalog.js'
 import { resolveFaceMutex } from './face-rules.js'
 
-// 规范化与签名顺序：脸部层在服装/手持之前，iris 独立于 mask/glasses。
-export const SLOT_ORDER = ['headwear', 'glasses', 'mask', 'iris', 'top', 'back', 'tool', 'badge', 'bg']
+// 规范化与签名顺序：脸部层在服装/手持之前，iris 独立于 mask/glasses；
+// bottom / shoes 在 top 之后，二者可同时穿戴（独立槽）。
+export const SLOT_ORDER = ['headwear', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'back', 'tool', 'badge', 'bg']
 
 export const SLOT_NAMES = {
   headwear: '头饰',
@@ -16,6 +18,8 @@ export const SLOT_NAMES = {
   mask: '面饰',
   iris: '虹膜',
   top: '服装',
+  bottom: '下衣',
+  shoes: '鞋',
   back: '背饰',
   tool: '手持',
   badge: '徽章',
@@ -23,10 +27,13 @@ export const SLOT_NAMES = {
 }
 
 // 渲染优先级（数值越大越晚画；透明件按此顺序叠在脸部之上）。
+// 裤装/鞋为不透明件，排在基础角色与上衣之后，不参与透明排序。
 export const SLOT_RENDER_ORDER = {
   bg: -10,
   back: 0,
   top: 1,
+  bottom: 1,
+  shoes: 2,
   tool: 2,
   badge: 2,
   mask: 3,
@@ -211,7 +218,8 @@ export const ITEM_MAP = new Map([
   ...ALL_ITEMS,
   ...LEGACY_3D_ITEMS,
   ...ACCESSORY_ITEMS,
-  ...HEADWEAR_BATCH1_ITEMS
+  ...HEADWEAR_BATCH1_ITEMS,
+  ...BOTTOMS_SHOES_ITEMS
 ].map((item) => [item.id, item]))
 
 /** 3D 渲染目录项；老存档无模型件走 RENDERLESS_FACE_ITEMS */
