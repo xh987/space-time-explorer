@@ -1,0 +1,472 @@
+[
+  {
+    "id": "bio-001",
+    "name": "叶脉书签",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.06325,
+      "position": [
+        1.53588,
+        0.96611,
+        4.72696
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3756,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.53351,
+        -1.2,
+        -0.0543
+      ],
+      "boundsMax": [
+        0.53351,
+        1.2,
+        0.0543
+      ],
+      "size": [
+        1.06702,
+        2.4,
+        0.10861
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-002",
+    "name": "昆虫标本",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.7443,
+      "position": [
+        1.74247,
+        1.09606,
+        5.36278
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 7456,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.17755,
+        -1.2,
+        -0.32548
+      ],
+      "boundsMax": [
+        1.17755,
+        1.2,
+        0.32548
+      ],
+      "size": [
+        2.35509,
+        2.4,
+        0.65096
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-003",
+    "name": "鸟羽",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.05613,
+      "position": [
+        1.53372,
+        0.96476,
+        4.72032
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3084,
+      "meshes": 2,
+      "materials": 2,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.41149,
+        -1.2,
+        -0.05757
+      ],
+      "boundsMax": [
+        0.41149,
+        1.2,
+        0.05757
+      ],
+      "size": [
+        0.82298,
+        2.4,
+        0.11513
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-004",
+    "name": "松果",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.00185,
+        0
+      ],
+      "distance": 5.78717,
+      "position": [
+        1.75548,
+        1.1061,
+        5.4028
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6096,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.55961,
+        -1.19089,
+        -0.56841
+      ],
+      "boundsMax": [
+        0.55961,
+        1.1946,
+        0.56841
+      ],
+      "size": [
+        1.11922,
+        2.38549,
+        1.13681
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-005",
+    "name": "蘑菇标本",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.2271,
+      "position": [
+        1.88892,
+        1.18819,
+        5.81351
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 8720,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -1.13468,
+        -0.75556
+      ],
+      "boundsMax": [
+        1.2,
+        1.13468,
+        0.75556
+      ],
+      "size": [
+        2.4,
+        2.26936,
+        1.51111
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-006",
+    "name": "种子袋",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.96582,
+      "position": [
+        1.80967,
+        1.13833,
+        5.56958
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5860,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.63141,
+        -1.2,
+        -0.63545
+      ],
+      "boundsMax": [
+        0.63141,
+        1.2,
+        0.63545
+      ],
+      "size": [
+        1.26282,
+        2.4,
+        1.27091
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-007",
+    "name": "贝壳",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.44955,
+      "position": [
+        1.65306,
+        1.03982,
+        5.0876
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4208,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.12338,
+        -1.2,
+        -0.16673
+      ],
+      "boundsMax": [
+        1.12338,
+        1.2,
+        0.16673
+      ],
+      "size": [
+        2.24677,
+        2.4,
+        0.33347
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-008",
+    "name": "蜂巢块",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.26715,
+      "position": [
+        1.59773,
+        1.00502,
+        4.91732
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2848,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.94591,
+        -0.25421
+      ],
+      "boundsMax": [
+        1.2,
+        0.94591,
+        0.25421
+      ],
+      "size": [
+        2.4,
+        1.89181,
+        0.50843
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-009",
+    "name": "蝴蝶翅",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.36356,
+      "position": [
+        1.62698,
+        1.02342,
+        5.00733
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4616,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.09264,
+        -1.2,
+        -0.12528
+      ],
+      "boundsMax": [
+        1.09264,
+        1.2,
+        0.12528
+      ],
+      "size": [
+        2.18528,
+        2.4,
+        0.25056
+      ],
+      "source": "procedural-b07"
+    }
+  },
+  {
+    "id": "bio-010",
+    "name": "苔藓瓶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.00385,
+      "position": [
+        1.8212,
+        1.14559,
+        5.60509
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 8708,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.65164,
+        -1.2,
+        -0.65164
+      ],
+      "boundsMax": [
+        0.65164,
+        1.2,
+        0.65164
+      ],
+      "size": [
+        1.30327,
+        2.4,
+        1.30327
+      ],
+      "source": "procedural-b07"
+    }
+  }
+]

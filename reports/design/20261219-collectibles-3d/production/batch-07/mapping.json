@@ -1,0 +1,947 @@
+{
+  "schema": "space-time-explorer.collectible-3d-map/v1",
+  "batch": {
+    "id": "B07",
+    "order": 7,
+    "totalBatches": 10,
+    "batchSize": 10,
+    "scope": "all 100 collectibles, subjects his/geo/mor/bio/che, 20 each",
+    "ids": [
+      "bio-001",
+      "bio-002",
+      "bio-003",
+      "bio-004",
+      "bio-005",
+      "bio-006",
+      "bio-007",
+      "bio-008",
+      "bio-009",
+      "bio-010"
+    ],
+    "status": "structure-template-validation",
+    "nextBatch": "B08 bio-011 through bio-020; wait for user approval"
+  },
+  "policy": {
+    "ownedOnly": true,
+    "unowned": "development must not request GLB or reveal id/name/silhouette/number; no mapping entry is a permission to bypass owned state",
+    "onDemand": true,
+    "listRealtime3D": false,
+    "maxActiveDetailModels": 1,
+    "byteBudget": "withdrawn by user on 2026-12-19: no 16MB total target, 25MB hard cap or derived per-item GLB cap; use visual quality first and flag large items",
+    "triangleGuidance": "1500-10000 per item for this batch; later high-complexity items record exceptions rather than silently degrading recognition",
+    "texture": "512x512 preferred; complex rare items up to 1024x1024 after review; textures embedded in GLB",
+    "listImage": [
+      256,
+      256
+    ],
+    "detailImage": [
+      768,
+      768
+    ],
+    "format": "WebP with alpha",
+    "camera": {
+      "projection": "perspective",
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "aspect": 1,
+      "fit": "bounding-box corner fit; maximum projected NDC abs <= 0.78; per-item target/distance below",
+      "front": "+Z",
+      "up": "+Y",
+      "autoRotate": false,
+      "initialModelRotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lighting": {
+      "hemisphere": {
+        "sky": "#fff8e9",
+        "ground": "#665d4f",
+        "intensity": 1.35
+      },
+      "key": {
+        "color": "#fff0d2",
+        "intensity": 2.35,
+        "position": [
+          -2.2,
+          6.5,
+          4.2
+        ]
+      },
+      "fill": {
+        "color": "#dde9ff",
+        "intensity": 0.72,
+        "position": [
+          4,
+          1.2,
+          3.5
+        ]
+      },
+      "rim": {
+        "color": "#ffffff",
+        "intensity": 1.05,
+        "position": [
+          2.5,
+          3,
+          -4
+        ]
+      },
+      "toneMapping": "ACESFilmic",
+      "exposure": 1.04,
+      "contactShadow": "shared soft transparent shadow; do not export ground/lights/camera"
+    },
+    "fallback": [
+      "GLB -> detail WebP -> existing legacy WebP -> common placeholder"
+    ],
+    "finalBundleRequirement": "At completion, zip all 100 collectible 3D assets plus existing 4 showcase/state 3D images; keep showcase/state separate from the 100 collectible ids."
+  },
+  "assets": {
+    "bio-001": {
+      "id": "bio-001",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "叶脉书签",
+      "intro": "经过碱煮与漂白的叶片，留下清晰的叶脉结构。",
+      "legacyAsset": "/static/collect/bio-001.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-001.glb",
+        "list": "images/list-256/bio-001.webp",
+        "detail": "images/detail-768/bio-001.webp",
+        "legacyFallback": "/static/collect/bio-001.webp"
+      },
+      "sha256": {
+        "glb": "658b71809a77d1d1814c86cadf638c984cb35bb6296fa74f22eae5686405aeb6",
+        "list": "764c15b542a4d397644a97766115de0c0b1cebe86396801a0ff27c1659783f79",
+        "detail": "719b393c636fddf40291e15632c92f66ffa0ea3e39aa015b762d7e6514a8e84d"
+      },
+      "bytes": {
+        "glb": 364884,
+        "list": 6954,
+        "detail": 21014
+      },
+      "triangles": 3756,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.06325,
+        "position": [
+          1.53588,
+          0.96611,
+          4.72696
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "dry-leaf-feather-and-fiber",
+      "support": "leaf bookmark, bottom ring and tassel included in bounds; upright invisible target or optional transparent easel; no separate stand",
+      "loadObservation": {
+        "softwareGlbParseMs": 6.7,
+        "estimatedSecondsAt1_6Mbps": 1.82,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.53351,
+          -1.2,
+          -0.0543
+        ],
+        "max": [
+          0.53351,
+          1.2,
+          0.0543
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-002": {
+      "id": "bio-002",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "昆虫标本",
+      "intro": "固定展翅的昆虫，便于观察足、翅与触角。",
+      "legacyAsset": "/static/collect/bio-002.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-002.glb",
+        "list": "images/list-256/bio-002.webp",
+        "detail": "images/detail-768/bio-002.webp",
+        "legacyFallback": "/static/collect/bio-002.webp"
+      },
+      "sha256": {
+        "glb": "4c78c4dd4964ab519309401eef741a59c1ff9647f5d49733ff143a14507ce850",
+        "list": "019bc84de85a7ef44a6482496e21fda305978edda2ee5c942eb793f97b529fd0",
+        "detail": "13c9153f30dcec194c0a73e1657fd7666ad5cc90f155711aaa2c48e0d744e65c"
+      },
+      "bytes": {
+        "glb": 722648,
+        "list": 9142,
+        "detail": 30354
+      },
+      "triangles": 7456,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.7443,
+        "position": [
+          1.74247,
+          1.09606,
+          5.36278
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "specimen-board-wing-membrane-and-metal-pin",
+      "support": "framed specimen board, pin, top ring, four wings and six legs as one static object; optional transparent easel; preserve thin appendages",
+      "loadObservation": {
+        "softwareGlbParseMs": 2.6,
+        "estimatedSecondsAt1_6Mbps": 3.61,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-material-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -1.17755,
+          -1.2,
+          -0.32548
+        ],
+        "max": [
+          1.17755,
+          1.2,
+          0.32548
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-003": {
+      "id": "bio-003",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "鸟羽",
+      "intro": "不同鸟类的羽毛，展示保温、飞行与求偶功能。",
+      "legacyAsset": "/static/collect/bio-003.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-003.glb",
+        "list": "images/list-256/bio-003.webp",
+        "detail": "images/detail-768/bio-003.webp",
+        "legacyFallback": "/static/collect/bio-003.webp"
+      },
+      "sha256": {
+        "glb": "6218f9cb1a9b09eeb9abf3991bbdee944c429c8416d772ed55205ea2fe3d5fb1",
+        "list": "c8f8ee8495b7d924af9937a12e25e70173c793bbcf8a435994e447cee192d0d3",
+        "detail": "a8ca75641b708bb04ea1b57add2a75ec32e6e88d3956f5f34e95898903d3b691"
+      },
+      "bytes": {
+        "glb": 298476,
+        "list": 6740,
+        "detail": 21302
+      },
+      "triangles": 3084,
+      "meshes": 2,
+      "materials": 2,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.05613,
+        "position": [
+          1.53372,
+          0.96476,
+          4.72032
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "dry-leaf-feather-and-fiber",
+      "support": "single upright feather with full quill and barbs; no separate stand; shared invisible target or transparent support",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.9,
+        "estimatedSecondsAt1_6Mbps": 1.49,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.41149,
+          -1.2,
+          -0.05757
+        ],
+        "max": [
+          0.41149,
+          1.2,
+          0.05757
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-004": {
+      "id": "bio-004",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "松果",
+      "intro": "裸子植物松树的球果，种子藏在鳞片之间。",
+      "legacyAsset": "/static/collect/bio-004.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-004.glb",
+        "list": "images/list-256/bio-004.webp",
+        "detail": "images/detail-768/bio-004.webp",
+        "legacyFallback": "/static/collect/bio-004.webp"
+      },
+      "sha256": {
+        "glb": "54b24d4e8907c3c60dfc76a81f82710c907563a29aa41a6db799f37e253201a6",
+        "list": "d981797c5d9b00d1bcb2257e6a2ea4d6a1296161447b9872d6334b1959a47e5a",
+        "detail": "166aa9278f9dae44ec656409704f9e2eaec2589780c10033100ee503764a8254"
+      },
+      "bytes": {
+        "glb": 589528,
+        "list": 6184,
+        "detail": 19416
+      },
+      "triangles": 6096,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0.00185,
+          0
+        ],
+        "distance": 5.78717,
+        "position": [
+          1.75548,
+          1.1061,
+          5.4028
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0.00185,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "woodland-bark-fungi-and-soil",
+      "support": "pinecone scales and short stem connected; lowest scales define contact; no added plinth",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.2,
+        "estimatedSecondsAt1_6Mbps": 2.95,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.55961,
+          -1.19089,
+          -0.56841
+        ],
+        "max": [
+          0.55961,
+          1.1946,
+          0.56841
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-005": {
+      "id": "bio-005",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "蘑菇标本",
+      "intro": "真菌的子实体，提醒区分可食与有毒种类。",
+      "legacyAsset": "/static/collect/bio-005.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-005.glb",
+        "list": "images/list-256/bio-005.webp",
+        "detail": "images/detail-768/bio-005.webp",
+        "legacyFallback": "/static/collect/bio-005.webp"
+      },
+      "sha256": {
+        "glb": "18b9bd6f15fb92443c60e58b7e87515a194ac2e177488768dcb3d60b1e7aa7de",
+        "list": "4380c995a6252e119edc6b3c9b305621d546060487bad0042cb8308d9a4c9639",
+        "detail": "0d14163224050444d9c36536b40b3351eb9f52e76d430a3afeb5efc51bc0ee46"
+      },
+      "bytes": {
+        "glb": 842940,
+        "list": 8436,
+        "detail": 20092
+      },
+      "triangles": 8720,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.2271,
+        "position": [
+          1.88892,
+          1.18819,
+          5.81351
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "woodland-bark-fungi-and-soil",
+      "support": "three brown mushrooms, moss and integrated soil base; no claim that any mushroom is edible; no separate loose mushrooms",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.4,
+        "estimatedSecondsAt1_6Mbps": 4.21,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.13468,
+          -0.75556
+        ],
+        "max": [
+          1.2,
+          1.13468,
+          0.75556
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-006": {
+      "id": "bio-006",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "种子袋",
+      "intro": "收集菜豆、玉米等种子，观察种皮与胚。",
+      "legacyAsset": "/static/collect/bio-006.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-006.glb",
+        "list": "images/list-256/bio-006.webp",
+        "detail": "images/detail-768/bio-006.webp",
+        "legacyFallback": "/static/collect/bio-006.webp"
+      },
+      "sha256": {
+        "glb": "491efb8cfcbe48a64b8abf1f295840314a36fa3c7c6dca0cbed993dfc92eac66",
+        "list": "5ccf509b835de81c3c9e17d6c9be8123fa83441a6e94933922ca4ec8a42f764c",
+        "detail": "07f298af11bd8756a06a37f0bde5a0efe16b150b1302c85ad30703513ecee7b0"
+      },
+      "bytes": {
+        "glb": 568492,
+        "list": 6592,
+        "detail": 17148
+      },
+      "triangles": 5860,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.96582,
+        "position": [
+          1.80967,
+          1.13833,
+          5.56958
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "burlap-cord-and-seed",
+      "support": "soft seed bag, folded cuff, cord, leaf patch and two attached floor seeds; preserve seed bounds; no separate label or seed-species claim",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.4,
+        "estimatedSecondsAt1_6Mbps": 2.84,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.63141,
+          -1.2,
+          -0.63545
+        ],
+        "max": [
+          0.63141,
+          1.2,
+          0.63545
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-007": {
+      "id": "bio-007",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "贝壳",
+      "intro": "软体动物的外壳，记录潮间带与海洋环境。",
+      "legacyAsset": "/static/collect/bio-007.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-007.glb",
+        "list": "images/list-256/bio-007.webp",
+        "detail": "images/detail-768/bio-007.webp",
+        "legacyFallback": "/static/collect/bio-007.webp"
+      },
+      "sha256": {
+        "glb": "d1e7125fa5129f8891eb653f528838f0f1e3236047ed99bad8d7b00d00d8d061",
+        "list": "6ac7e501275779cea5a8f35d6b581b71b46907675246a0f85864527edcd268cf",
+        "detail": "46d2e4d5b56dbdef4300c99ea2bc8eb246217e445aaaeeea4c8f658ab8f72c96"
+      },
+      "bytes": {
+        "glb": 407272,
+        "list": 7896,
+        "detail": 27408
+      },
+      "triangles": 4208,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.44955,
+        "position": [
+          1.65306,
+          1.03982,
+          5.0876
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "shell-and-raised-ribs",
+      "support": "single fan shell with connected hinge and raised ribs; optional transparent easel for upright detail; do not add a second shell",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.7,
+        "estimatedSecondsAt1_6Mbps": 2.04,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.12338,
+          -1.2,
+          -0.16673
+        ],
+        "max": [
+          1.12338,
+          1.2,
+          0.16673
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-008": {
+      "id": "bio-008",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "蜂巢块",
+      "intro": "蜜蜂用蜂蜡筑成的六边形巢房，体现群体分工。",
+      "legacyAsset": "/static/collect/bio-008.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-008.glb",
+        "list": "images/list-256/bio-008.webp",
+        "detail": "images/detail-768/bio-008.webp",
+        "legacyFallback": "/static/collect/bio-008.webp"
+      },
+      "sha256": {
+        "glb": "a1f1365ad519395c4e7dc42dfb0541c4a1aeaa59ca589fea84920c68a3834125",
+        "list": "9a6f554ece4777c07b336fb78dc6891a13952a0774b1235d070fc690aef4ba18",
+        "detail": "ef78fda2c0f6b188e66baf1acc11dc4a5b055218d79c7de93331a8ab113010cd"
+      },
+      "bytes": {
+        "glb": 276764,
+        "list": 9396,
+        "detail": 29164
+      },
+      "triangles": 2848,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.26715,
+        "position": [
+          1.59773,
+          1.00502,
+          4.91732
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "beeswax-cell-relief",
+      "support": "irregular wax block and nine connected hexagonal cells; two capped cells are attached; no animated bees or honey simulation",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.8,
+        "estimatedSecondsAt1_6Mbps": 1.38,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.94591,
+          -0.25421
+        ],
+        "max": [
+          1.2,
+          0.94591,
+          0.25421
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-009": {
+      "id": "bio-009",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "蝴蝶翅",
+      "intro": "鳞翅目昆虫的翅膀，鳞片构成颜色与花纹。",
+      "legacyAsset": "/static/collect/bio-009.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-009.glb",
+        "list": "images/list-256/bio-009.webp",
+        "detail": "images/detail-768/bio-009.webp",
+        "legacyFallback": "/static/collect/bio-009.webp"
+      },
+      "sha256": {
+        "glb": "304ce2ad03671ad6c87c6f1385ce65116d9d130d4991c0e0505b40f6fb5f9550",
+        "list": "2bb8a047ae0c730f6671286a885c75c97be5502dc3105e2fc633dac091b0ff57",
+        "detail": "b1cf7bad73e0c532116e52c1157921a20dfef907b515a0c58619d66f929c8f1a"
+      },
+      "bytes": {
+        "glb": 447408,
+        "list": 8078,
+        "detail": 25430
+      },
+      "triangles": 4616,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.36356,
+        "position": [
+          1.62698,
+          1.02342,
+          5.00733
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "specimen-board-wing-membrane-and-metal-pin",
+      "support": "one butterfly wing specimen with root clip, not a complete butterfly; keep asymmetric silhouette and clip in bounds",
+      "loadObservation": {
+        "softwareGlbParseMs": 1,
+        "estimatedSecondsAt1_6Mbps": 2.24,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.09264,
+          -1.2,
+          -0.12528
+        ],
+        "max": [
+          1.09264,
+          1.2,
+          0.12528
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-010": {
+      "id": "bio-010",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "common",
+      "name": "苔藓瓶",
+      "intro": "微型苔藓生态瓶，观察阴湿环境中的小型植物。",
+      "legacyAsset": "/static/collect/bio-010.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-010.glb",
+        "list": "images/list-256/bio-010.webp",
+        "detail": "images/detail-768/bio-010.webp",
+        "legacyFallback": "/static/collect/bio-010.webp"
+      },
+      "sha256": {
+        "glb": "659d9e960b598f519b925f01c5c8af355b7b58885384339ebb05c3b3c42531ef",
+        "list": "c36ede3bcb561855a6001f8cb18a6ceacb8ce322968debe69843000827da6d34",
+        "detail": "e2afa0281e2e3b45c380912300160fa7305937c6e35acdae7d2ab2d24bd3bbfc"
+      },
+      "bytes": {
+        "glb": 844680,
+        "list": 6166,
+        "detail": 19666
+      },
+      "triangles": 8708,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.00385,
+        "position": [
+          1.8212,
+          1.14559,
+          5.60509
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "glass-soil-and-moss",
+      "support": "glass bottle, cap, soil and moss as one static asset; transparent render order requires device review; do not add water simulation or live plants",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.7,
+        "estimatedSecondsAt1_6Mbps": 4.22,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-material-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -0.65164,
+          -1.2,
+          -0.65164
+        ],
+        "max": [
+          0.65164,
+          1.2,
+          0.65164
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    }
+  }
+}
