@@ -1,0 +1,472 @@
+[
+  {
+    "id": "che-011",
+    "name": "分子模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.96082,
+      "position": [
+        1.80815,
+        1.13738,
+        5.56492
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2280,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -1.01786,
+        -0.68036
+      ],
+      "boundsMax": [
+        1.2,
+        1.01786,
+        0.68036
+      ],
+      "size": [
+        2.4,
+        2.03571,
+        1.36071
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-012",
+    "name": "电解装置",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.0861,
+      "position": [
+        1.84615,
+        1.16128,
+        5.68188
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3322,
+      "meshes": 8,
+      "materials": 8,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.89553,
+        -1.2,
+        -0.6216
+      ],
+      "boundsMax": [
+        0.89553,
+        1.2,
+        0.6216
+      ],
+      "size": [
+        1.79105,
+        2.4,
+        1.2432
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-013",
+    "name": "蒸馏装置",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.56362,
+      "position": [
+        1.68766,
+        1.06159,
+        5.1941
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3400,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -1.01597,
+        -0.49916
+      ],
+      "boundsMax": [
+        1.2,
+        1.01597,
+        0.49916
+      ],
+      "size": [
+        2.4,
+        2.03193,
+        0.99832
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-014",
+    "name": "天平砝码",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.54382,
+      "position": [
+        1.68166,
+        1.05781,
+        5.17562
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2828,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.92903,
+        -0.4977
+      ],
+      "boundsMax": [
+        1.2,
+        0.92903,
+        0.4977
+      ],
+      "size": [
+        2.4,
+        1.85806,
+        0.99539
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-015",
+    "name": "试剂瓶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.84767,
+      "position": [
+        1.77383,
+        1.11579,
+        5.45929
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2984,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.576,
+        -1.2,
+        -0.58278
+      ],
+      "boundsMax": [
+        0.576,
+        1.2,
+        0.58278
+      ],
+      "size": [
+        1.152,
+        2.4,
+        1.16555
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-016",
+    "name": "燃烧匙",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0.00194,
+        0.00307,
+        0
+      ],
+      "distance": 5.73397,
+      "position": [
+        1.74128,
+        1.09717,
+        5.35314
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 856,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.07747,
+        -1.19386,
+        -0.35817
+      ],
+      "boundsMax": [
+        1.08136,
+        1.2,
+        0.35817
+      ],
+      "size": [
+        2.15883,
+        2.39386,
+        0.71633
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-017",
+    "name": "过滤漏斗",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.22672,
+      "position": [
+        1.88881,
+        1.18811,
+        5.81316
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2676,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.89423,
+        -1.2,
+        -0.70615
+      ],
+      "boundsMax": [
+        0.89423,
+        1.2,
+        0.70615
+      ],
+      "size": [
+        1.78846,
+        2.4,
+        1.41231
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-018",
+    "name": "门捷列夫周期表",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.51174,
+      "position": [
+        1.67193,
+        1.05169,
+        5.14567
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1282,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.2,
+        -1.15361,
+        -0.28454
+      ],
+      "boundsMax": [
+        1.2,
+        1.15361,
+        0.28454
+      ],
+      "size": [
+        2.4,
+        2.30722,
+        0.56907
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-019",
+    "name": "侯氏制碱模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.29708,
+      "position": [
+        1.91015,
+        1.20154,
+        5.87884
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4658,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.11111,
+        -1.2,
+        -0.67778
+      ],
+      "boundsMax": [
+        1.11111,
+        1.2,
+        0.67778
+      ],
+      "size": [
+        2.22222,
+        2.4,
+        1.35556
+      ],
+      "source": "procedural-b10"
+    }
+  },
+  {
+    "id": "che-020",
+    "name": "炼金瓶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.00269,
+        0
+      ],
+      "distance": 6.09726,
+      "position": [
+        1.84954,
+        1.16611,
+        5.6923
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3948,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.69844,
+        -1.19461,
+        -0.69844
+      ],
+      "boundsMax": [
+        0.69844,
+        1.2,
+        0.69844
+      ],
+      "size": [
+        1.39689,
+        2.39461,
+        1.39689
+      ],
+      "source": "procedural-b10"
+    }
+  }
+]

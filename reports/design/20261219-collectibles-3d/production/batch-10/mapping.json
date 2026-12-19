@@ -1,0 +1,953 @@
+{
+  "schema": "space-time-explorer.collectible-3d-map/v1",
+  "batch": {
+    "id": "B10",
+    "order": 10,
+    "totalBatches": 10,
+    "batchSize": 10,
+    "scope": "all 100 collectibles, subjects his/geo/mor/bio/che, 20 each",
+    "ids": [
+      "che-011",
+      "che-012",
+      "che-013",
+      "che-014",
+      "che-015",
+      "che-016",
+      "che-017",
+      "che-018",
+      "che-019",
+      "che-020"
+    ],
+    "status": "structure-template-validation",
+    "nextBatch": "COMPLETE: 100/100; build final archive after B10 acceptance and display-source review"
+  },
+  "policy": {
+    "ownedOnly": true,
+    "unowned": "development must not request GLB or reveal id/name/silhouette/number; no mapping entry is a permission to bypass owned state",
+    "onDemand": true,
+    "listRealtime3D": false,
+    "maxActiveDetailModels": 1,
+    "byteBudget": "withdrawn by user on 2026-12-19: no 16MB total target, 25MB hard cap or derived per-item GLB cap; use visual quality first and flag large items",
+    "triangleGuidance": "1500-10000 per item for this batch; later high-complexity items record exceptions rather than silently degrading recognition",
+    "texture": "512x512 preferred; complex rare items up to 1024x1024 after review; textures embedded in GLB",
+    "listImage": [
+      256,
+      256
+    ],
+    "detailImage": [
+      768,
+      768
+    ],
+    "format": "WebP with alpha",
+    "camera": {
+      "projection": "perspective",
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "aspect": 1,
+      "fit": "bounding-box corner fit; maximum projected NDC abs <= 0.78; per-item target/distance below",
+      "front": "+Z",
+      "up": "+Y",
+      "autoRotate": false,
+      "initialModelRotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lighting": {
+      "hemisphere": {
+        "sky": "#fff8e9",
+        "ground": "#665d4f",
+        "intensity": 1.35
+      },
+      "key": {
+        "color": "#fff0d2",
+        "intensity": 2.35,
+        "position": [
+          -2.2,
+          6.5,
+          4.2
+        ]
+      },
+      "fill": {
+        "color": "#dde9ff",
+        "intensity": 0.72,
+        "position": [
+          4,
+          1.2,
+          3.5
+        ]
+      },
+      "rim": {
+        "color": "#ffffff",
+        "intensity": 1.05,
+        "position": [
+          2.5,
+          3,
+          -4
+        ]
+      },
+      "toneMapping": "ACESFilmic",
+      "exposure": 1.04,
+      "contactShadow": "shared soft transparent shadow; do not export ground/lights/camera"
+    },
+    "fallback": [
+      "GLB -> detail WebP -> existing legacy WebP -> common placeholder"
+    ],
+    "finalBundleRequirement": "At completion, zip all 100 collectible 3D assets plus existing 4 showcase/state 3D images; keep showcase/state separate from the 100 collectible ids."
+  },
+  "assets": {
+    "che-011": {
+      "id": "che-011",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "rare",
+      "name": "分子模型",
+      "intro": "用小球与短杆搭出的分子结构，理解原子连接方式。",
+      "legacyAsset": "/static/collect/che-011.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-011.glb",
+        "list": "images/list-256/che-011.webp",
+        "detail": "images/detail-768/che-011.webp",
+        "legacyFallback": "/static/collect/che-011.webp"
+      },
+      "sha256": {
+        "glb": "9d320b14ddc782551abf6fa73d2540216c8c9cfb41de6c857bcb7ae9d2357c89",
+        "list": "eb5f1efa891959f02a69dc91f98676625bb248e3247f8d4aaccb83547e48744d",
+        "detail": "5a6893454292701ffe378640225a8f4857ff7257b5c39f36028545fb7bf10c6e"
+      },
+      "bytes": {
+        "glb": 225632,
+        "list": 6432,
+        "detail": 16394
+      },
+      "triangles": 2280,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.96082,
+        "position": [
+          1.80815,
+          1.13738,
+          5.56492
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "ball-and-stick-molecule",
+      "support": "single non-specific ball-and-stick teaching molecule; five atoms and connected rods; no molecular formula, element labels or chemical identity",
+      "loadObservation": {
+        "softwareGlbParseMs": 4.6,
+        "estimatedSecondsAt1_6Mbps": 1.13,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.01786,
+          -0.68036
+        ],
+        "max": [
+          1.2,
+          1.01786,
+          0.68036
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-012": {
+      "id": "che-012",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "rare",
+      "name": "电解装置",
+      "intro": "通电分解物质的实验装置，连接电与化学反应。",
+      "legacyAsset": "/static/collect/che-012.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-012.glb",
+        "list": "images/list-256/che-012.webp",
+        "detail": "images/detail-768/che-012.webp",
+        "legacyFallback": "/static/collect/che-012.webp"
+      },
+      "sha256": {
+        "glb": "8db37890275fb33941ef6ebb310ebf5c119c822d57ed9690cde877cbe47e0958",
+        "list": "a048638bbe92fbf478133c5c7e3070cb6c90effb6d27c8127178f81a7c1fb605",
+        "detail": "24a07f8240b592475917621a310d1f8c26b3489daff3de15765b4dfc9bc7b738"
+      },
+      "bytes": {
+        "glb": 332412,
+        "list": 8230,
+        "detail": 20060
+      },
+      "triangles": 3322,
+      "meshes": 8,
+      "materials": 8,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.0861,
+        "position": [
+          1.84615,
+          1.16128,
+          5.68188
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "glass-liquid-electrodes-and-lab-stands",
+      "support": "tank, liquid, two electrodes, wires, low-voltage-looking DC label block and base as one static exhibit; no voltage, electrolyte formula, gas collection claim or actionable wiring instruction",
+      "loadObservation": {
+        "softwareGlbParseMs": 12.8,
+        "estimatedSecondsAt1_6Mbps": 1.66,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -0.89553,
+          -1.2,
+          -0.6216
+        ],
+        "max": [
+          0.89553,
+          1.2,
+          0.6216
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-013": {
+      "id": "che-013",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "rare",
+      "name": "蒸馏装置",
+      "intro": "利用沸点差异分离液体的玻璃装置。",
+      "legacyAsset": "/static/collect/che-013.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-013.glb",
+        "list": "images/list-256/che-013.webp",
+        "detail": "images/detail-768/che-013.webp",
+        "legacyFallback": "/static/collect/che-013.webp"
+      },
+      "sha256": {
+        "glb": "b8733cf70473457ac30234d061b899b54124d484a7b4f55fcdc83def6d0cc9a0",
+        "list": "491de8e65cd4a978868e3a1914a4957a82770bafe127e481f3785e47a8f727d5",
+        "detail": "273e6a7a976edd1da0a64da55dc3a1368884c0c7182827c6dfb7d8ca0d688028"
+      },
+      "bytes": {
+        "glb": 332392,
+        "list": 10278,
+        "detail": 25202
+      },
+      "triangles": 3400,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.56362,
+        "position": [
+          1.68766,
+          1.06159,
+          5.1941
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "glass-liquid-electrodes-and-lab-stands",
+      "support": "round-bottom boiling flask, slanted condenser and inner tube, receiver, stand, clamps and base; preserve all glass bounds; static schematic rather than exact functional distillation apparatus",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.9,
+        "estimatedSecondsAt1_6Mbps": 1.66,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.01597,
+          -0.49916
+        ],
+        "max": [
+          1.2,
+          1.01597,
+          0.49916
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-014": {
+      "id": "che-014",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "rare",
+      "name": "天平砝码",
+      "intro": "实验室称量工具，理解质量与精确测量。",
+      "legacyAsset": "/static/collect/che-014.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-014.glb",
+        "list": "images/list-256/che-014.webp",
+        "detail": "images/detail-768/che-014.webp",
+        "legacyFallback": "/static/collect/che-014.webp"
+      },
+      "sha256": {
+        "glb": "612241b1ce355e0e848b72226ce8d1c010e6aaacba293b4c8feb9b08029841f8",
+        "list": "575ebcc713e50a43d8018c1b4f06f16ee2d6f56f70f3c1ee25e37c03af5e1037",
+        "detail": "3dcd6cddfb1f841a72917b412048302a4b53ad1bef3f97a992a16b28cb1b626a"
+      },
+      "bytes": {
+        "glb": 276444,
+        "list": 8900,
+        "detail": 22202
+      },
+      "triangles": 2828,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.54382,
+        "position": [
+          1.68166,
+          1.05781,
+          5.17562
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "balance-pans-and-weights",
+      "support": "equal-arm balance, two suspended pans, central column and two weights on base; beam is horizontal; no calibration or mass-value claim",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.9,
+        "estimatedSecondsAt1_6Mbps": 1.38,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.92903,
+          -0.4977
+        ],
+        "max": [
+          1.2,
+          0.92903,
+          0.4977
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-015": {
+      "id": "che-015",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "rare",
+      "name": "试剂瓶",
+      "intro": "盛放酸碱盐溶液的棕色或透明瓶，注意标签与安全。",
+      "legacyAsset": "/static/collect/che-015.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-015.glb",
+        "list": "images/list-256/che-015.webp",
+        "detail": "images/detail-768/che-015.webp",
+        "legacyFallback": "/static/collect/che-015.webp"
+      },
+      "sha256": {
+        "glb": "cc6a3433aec37becb792085466e92ecb691c1a383c08080437ad2d9055050e29",
+        "list": "8599dea7c405d54845115a9523f2cc55615f744496439222365ace3ba5143e23",
+        "detail": "d8973043c47b0ad11aa1ec1675fce853ff33bcf028973187f7de62c769af50de"
+      },
+      "bytes": {
+        "glb": 292316,
+        "list": 5824,
+        "detail": 15648
+      },
+      "triangles": 2984,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.84767,
+        "position": [
+          1.77383,
+          1.11579,
+          5.45929
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "amber-reagent-bottle-with-blank-label",
+      "support": "amber reagent bottle, glass stopper and blank label with generic color lines; no chemical name, concentration, hazard pictogram or compatibility claim",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.1,
+        "estimatedSecondsAt1_6Mbps": 1.46,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -0.576,
+          -1.2,
+          -0.58278
+        ],
+        "max": [
+          0.576,
+          1.2,
+          0.58278
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-016": {
+      "id": "che-016",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "rare",
+      "name": "燃烧匙",
+      "intro": "用于在气体中燃烧少量固体的金属工具。",
+      "legacyAsset": "/static/collect/che-016.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-016.glb",
+        "list": "images/list-256/che-016.webp",
+        "detail": "images/detail-768/che-016.webp",
+        "legacyFallback": "/static/collect/che-016.webp"
+      },
+      "sha256": {
+        "glb": "619749e5b83a3991806ff284375b6ce2ee0322bcc993073a1f92bd2ed7f9d9f0",
+        "list": "9d8528d7b2d4f8e60b39ab25cb7b34092ab5a22edea2be280854e7c89acd45b3",
+        "detail": "36942ddf6347b60a02c5734af64ff6b43a4b9afdd7cd6a161ff524caf8ab4322"
+      },
+      "bytes": {
+        "glb": 87240,
+        "list": 4476,
+        "detail": 10156
+      },
+      "triangles": 856,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0.00194,
+          0.00307,
+          0
+        ],
+        "distance": 5.73397,
+        "position": [
+          1.74128,
+          1.09717,
+          5.35314
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0.00194,
+          0.00307,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "metal-combustion-spoon",
+      "support": "long metal combustion spoon with wooden grip, connected stem and shallow bowl; unlit solid only; no flame, gas identity or burning instructions",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.6,
+        "estimatedSecondsAt1_6Mbps": 0.44,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.07747,
+          -1.19386,
+          -0.35817
+        ],
+        "max": [
+          1.08136,
+          1.2,
+          0.35817
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-017": {
+      "id": "che-017",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "rare",
+      "name": "过滤漏斗",
+      "intro": "分离固体与液体的常用仪器，配合滤纸使用。",
+      "legacyAsset": "/static/collect/che-017.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-017.glb",
+        "list": "images/list-256/che-017.webp",
+        "detail": "images/detail-768/che-017.webp",
+        "legacyFallback": "/static/collect/che-017.webp"
+      },
+      "sha256": {
+        "glb": "3c008deabd47c269accf3a0e38053784457a8c0296da8b62e537c1d38d4641c7",
+        "list": "e228b9a21100d5a14a032578b535b451a983ba8a35c0d89e757757698a7d6a83",
+        "detail": "c3af95a7c8c24d5837bd8818fcc9404400e2fe004042b333a6bac0e630e0131e"
+      },
+      "bytes": {
+        "glb": 262860,
+        "list": 7820,
+        "detail": 20710
+      },
+      "triangles": 2676,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.22672,
+        "position": [
+          1.88881,
+          1.18811,
+          5.81316
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "glass-liquid-electrodes-and-lab-stands",
+      "support": "filter cone and paper, stem, receiving beaker, one drop, clamp, rod and base; no filtrate identity or separation-purity claim",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.9,
+        "estimatedSecondsAt1_6Mbps": 1.31,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -0.89423,
+          -1.2,
+          -0.70615
+        ],
+        "max": [
+          0.89423,
+          1.2,
+          0.70615
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-018": {
+      "id": "che-018",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "epic",
+      "name": "门捷列夫周期表",
+      "intro": "元素周期表的早期版本，展示元素性质的规律。",
+      "legacyAsset": "/static/collect/che-018.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-018.glb",
+        "list": "images/list-256/che-018.webp",
+        "detail": "images/detail-768/che-018.webp",
+        "legacyFallback": "/static/collect/che-018.webp"
+      },
+      "sha256": {
+        "glb": "5a83a69842ab9918c8e9df68577483a748afad64b778e7376e22b61864a23d8b",
+        "list": "1115918d57d77a2a13aabcd100582ddfd3b907ae182d9f6870c350ac8302de00",
+        "detail": "aa5f4715704b328b2393ffd28e365cf14400736c0b5b72898111f4058e8129ef"
+      },
+      "bytes": {
+        "glb": 159228,
+        "list": 8416,
+        "detail": 27944
+      },
+      "triangles": 1282,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.51174,
+        "position": [
+          1.67193,
+          1.05169,
+          5.14567
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "framed-periodic-table-schematic-texture",
+      "support": "framed historical periodic-table teaching board with two legs; embedded 1024x768 schematic texture; not an 1869 facsimile and not a usable element-data table; optional rear support",
+      "loadObservation": {
+        "softwareGlbParseMs": 4.6,
+        "estimatedSecondsAt1_6Mbps": 0.8,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -1.15361,
+          -0.28454
+        ],
+        "max": [
+          1.2,
+          1.15361,
+          0.28454
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-019": {
+      "id": "che-019",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "legendary",
+      "name": "侯氏制碱模型",
+      "intro": "侯德榜改进制碱工艺的装置模型，连接民族工业。",
+      "legacyAsset": "/static/collect/che-019.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-019.glb",
+        "list": "images/list-256/che-019.webp",
+        "detail": "images/detail-768/che-019.webp",
+        "legacyFallback": "/static/collect/che-019.webp"
+      },
+      "sha256": {
+        "glb": "bb5837b585780d36d22d1eb9eb68fe5b03cf5fb749972bc03666986fa6a52838",
+        "list": "950995df74b4dcd77db0f1ed3bbd76c3ab76d0df9ef1aa5a97f149f2aed89c87",
+        "detail": "8c0dc6aaba88b0f3998e899d69ce3b25ecd7956ad605667e6f096073248edb85"
+      },
+      "bytes": {
+        "glb": 468452,
+        "list": 8536,
+        "detail": 25996
+      },
+      "triangles": 4658,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 1,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.29708,
+        "position": [
+          1.91015,
+          1.20154,
+          5.87884
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "stylized-hou-process-industrial-model",
+      "support": "stylized Hou process industrial model with three grounded towers, connecting pipes, lower equipment, base and Chinese nameplate; not an engineering-accurate plant flow diagram; no process conditions or production parameters",
+      "loadObservation": {
+        "softwareGlbParseMs": 3.8,
+        "estimatedSecondsAt1_6Mbps": 2.34,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.11111,
+          -1.2,
+          -0.67778
+        ],
+        "max": [
+          1.11111,
+          1.2,
+          0.67778
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "che-020": {
+      "id": "che-020",
+      "subject": "che",
+      "subjectName": "化学",
+      "rarity": "mythic",
+      "name": "炼金瓶",
+      "intro": "古代炼金术使用的蒸馏瓶，象征化学从炼金术走来。",
+      "legacyAsset": "/static/collect/che-020.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/che-020.glb",
+        "list": "images/list-256/che-020.webp",
+        "detail": "images/detail-768/che-020.webp",
+        "legacyFallback": "/static/collect/che-020.webp"
+      },
+      "sha256": {
+        "glb": "1162ab963901c576d865d2c9d8b54082fda53d358b8cf5fa39bbdf733fb5c28a",
+        "list": "b3f954df3691f4494dc38c0b8ca9db2e17afc31474935444d87513626d87e5fb",
+        "detail": "d2daf490ee4756233b1985e636cad256d41574404c5bdeae8b37fcd926c24a2c"
+      },
+      "bytes": {
+        "glb": 383072,
+        "list": 8018,
+        "detail": 22626
+      },
+      "triangles": 3948,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0.00269,
+          0
+        ],
+        "distance": 6.09726,
+        "position": [
+          1.84954,
+          1.16611,
+          5.6923
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0.00269,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "mythic-alchemy-glass-and-gold-stand",
+      "support": "mythic alchemy flask with purple liquid, gold rings, stopper, star reliefs and three-legged stand; static fantasy exhibit; no particles, animation or historical reproduction claim",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.9,
+        "estimatedSecondsAt1_6Mbps": 1.92,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -0.69844,
+          -1.19461,
+          -0.69844
+        ],
+        "max": [
+          0.69844,
+          1.2,
+          0.69844
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    }
+  }
+}

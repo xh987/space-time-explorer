@@ -1,0 +1,1606 @@
+{
+  "validatedAt": "2026-12-19T11:28:39.315Z",
+  "catalogEntriesChecked": 100,
+  "glbFiles": 10,
+  "allNamesMatchCatalog": true,
+  "allIdsEmbedded": true,
+  "allTrianglesMatchReimport": true,
+  "allImageDimensionsVerifiedLater": true,
+  "allNodeTransformsAndVerticesFinite": true,
+  "realDeviceTested": false,
+  "models": [
+    {
+      "id": "che-011",
+      "triangles": 2280,
+      "bytes": 225632,
+      "parseMs": 4.6,
+      "flags": []
+    },
+    {
+      "id": "che-012",
+      "triangles": 3322,
+      "bytes": 332412,
+      "parseMs": 12.8,
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ]
+    },
+    {
+      "id": "che-013",
+      "triangles": 3400,
+      "bytes": 332392,
+      "parseMs": 0.9,
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ]
+    },
+    {
+      "id": "che-014",
+      "triangles": 2828,
+      "bytes": 276444,
+      "parseMs": 0.9,
+      "flags": []
+    },
+    {
+      "id": "che-015",
+      "triangles": 2984,
+      "bytes": 292316,
+      "parseMs": 1.1,
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ]
+    },
+    {
+      "id": "che-016",
+      "triangles": 856,
+      "bytes": 87240,
+      "parseMs": 0.6,
+      "flags": []
+    },
+    {
+      "id": "che-017",
+      "triangles": 2676,
+      "bytes": 262860,
+      "parseMs": 0.9,
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ]
+    },
+    {
+      "id": "che-018",
+      "triangles": 1282,
+      "bytes": 159228,
+      "parseMs": 4.6,
+      "flags": []
+    },
+    {
+      "id": "che-019",
+      "triangles": 4658,
+      "bytes": 468452,
+      "parseMs": 3.8,
+      "flags": []
+    },
+    {
+      "id": "che-020",
+      "triangles": 3948,
+      "bytes": 383072,
+      "parseMs": 0.9,
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ]
+    }
+  ],
+  "transformChecks": {
+    "che-011": {
+      "allFinite": true,
+      "nodeCount": 9,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-011",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 6840,
+      "meshes": 7,
+      "boundsMin": [
+        -1.2000000476837158,
+        -1.0178571939468384,
+        -0.6803571581840515
+      ],
+      "boundsMax": [
+        1.2000000476837158,
+        1.0178571939468384,
+        0.6803571581840515
+      ]
+    },
+    "che-012": {
+      "allFinite": true,
+      "nodeCount": 10,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-012",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 9966,
+      "meshes": 8,
+      "boundsMin": [
+        -0.8955270648002625,
+        -1.2000000476837158,
+        -0.6216011047363281
+      ],
+      "boundsMax": [
+        0.8955270648002625,
+        1.2000000476837158,
+        0.6216011047363281
+      ]
+    },
+    "che-013": {
+      "allFinite": true,
+      "nodeCount": 8,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-013",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 10200,
+      "meshes": 6,
+      "boundsMin": [
+        -1.2000000476837158,
+        -1.0159664154052734,
+        -0.49915966391563416
+      ],
+      "boundsMax": [
+        1.2000000476837158,
+        1.0159664154052734,
+        0.49915966391563416
+      ]
+    },
+    "che-014": {
+      "allFinite": true,
+      "nodeCount": 7,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-014",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 8484,
+      "meshes": 5,
+      "boundsMin": [
+        -1.2000000476837158,
+        -0.9290322661399841,
+        -0.4976958632469177
+      ],
+      "boundsMax": [
+        1.2000000476837158,
+        0.9290322661399841,
+        0.4976958632469177
+      ]
+    },
+    "che-015": {
+      "allFinite": true,
+      "nodeCount": 8,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-015",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 8952,
+      "meshes": 6,
+      "boundsMin": [
+        -0.5759999752044678,
+        -1.2000000476837158,
+        -0.5827764868736267
+      ],
+      "boundsMax": [
+        0.5759999752044678,
+        1.2000000476837158,
+        0.5827764868736267
+      ]
+    },
+    "che-016": {
+      "allFinite": true,
+      "nodeCount": 7,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-016",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 2568,
+      "meshes": 5,
+      "boundsMin": [
+        -1.0774725675582886,
+        -1.1938554048538208,
+        -0.35816749930381775
+      ],
+      "boundsMax": [
+        1.0813605785369873,
+        1.2000000476837158,
+        0.35816749930381775
+      ]
+    },
+    "che-017": {
+      "allFinite": true,
+      "nodeCount": 8,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-017",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 8028,
+      "meshes": 6,
+      "boundsMin": [
+        -0.8942307233810425,
+        -1.2000000476837158,
+        -0.7061538100242615
+      ],
+      "boundsMax": [
+        0.8942307233810425,
+        1.2000000476837158,
+        0.7061538100242615
+      ]
+    },
+    "che-018": {
+      "allFinite": true,
+      "nodeCount": 6,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-018",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 3846,
+      "meshes": 4,
+      "boundsMin": [
+        -1.2000000476837158,
+        -1.1536082029342651,
+        -0.28453609347343445
+      ],
+      "boundsMax": [
+        1.2000000476837158,
+        1.1536082029342651,
+        0.28453609347343445
+      ]
+    },
+    "che-019": {
+      "allFinite": true,
+      "nodeCount": 11,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-019",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_4",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_5",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_6",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_7",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_8",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 13974,
+      "meshes": 9,
+      "boundsMin": [
+        -1.1111111640930176,
+        -1.2000000476837158,
+        -0.6777777671813965
+      ],
+      "boundsMax": [
+        1.1111111640930176,
+        1.2000000476837158,
+        0.6777777671813965
+      ]
+    },
+    "che-020": {
+      "allFinite": true,
+      "nodeCount": 6,
+      "nodes": [
+        {
+          "name": "AuxScene",
+          "type": "Group",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "che-020",
+          "type": "Object3D",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_0",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_1",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_2",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "mesh_3",
+          "type": "Mesh",
+          "finite": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "verticesChecked": 11844,
+      "meshes": 4,
+      "boundsMin": [
+        -0.6984447836875916,
+        -1.1946104764938354,
+        -0.6984447836875916
+      ],
+      "boundsMax": [
+        0.6984447836875916,
+        1.2000000476837158,
+        0.6984447836875916
+      ]
+    }
+  },
+  "finalizedAt": "2026-12-19T11:29:08.779Z",
+  "mappingHashAndByteAudit": {
+    "checked": 10,
+    "allSha256Match": true,
+    "allByteSizesMatch": true,
+    "allPathsExist": true
+  },
+  "imageDimensionAudit": {
+    "verified": 20,
+    "list": 10,
+    "detail": 10,
+    "dimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        768,
+        768
+      ]
+    ],
+    "verifiedBy": "Pillow actual WebP decode",
+    "allAlphaChannelsPresent": true
+  },
+  "cameraAudit": {
+    "checked": 10,
+    "profile": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0
+    },
+    "fitLimit": 0.78,
+    "roundingTolerance": 1e-05,
+    "allPass": true,
+    "maxProjectedNdc": 0.78000067,
+    "models": {
+      "che-011": {
+        "maxProjectedNdc": 0.77999956,
+        "pass": true
+      },
+      "che-012": {
+        "maxProjectedNdc": 0.77999968,
+        "pass": true
+      },
+      "che-013": {
+        "maxProjectedNdc": 0.77999996,
+        "pass": true
+      },
+      "che-014": {
+        "maxProjectedNdc": 0.77999982,
+        "pass": true
+      },
+      "che-015": {
+        "maxProjectedNdc": 0.7799994,
+        "pass": true
+      },
+      "che-016": {
+        "maxProjectedNdc": 0.77999834,
+        "pass": true
+      },
+      "che-017": {
+        "maxProjectedNdc": 0.78000007,
+        "pass": true
+      },
+      "che-018": {
+        "maxProjectedNdc": 0.77999998,
+        "pass": true
+      },
+      "che-019": {
+        "maxProjectedNdc": 0.78000067,
+        "pass": true
+      },
+      "che-020": {
+        "maxProjectedNdc": 0.77999766,
+        "pass": true
+      }
+    }
+  },
+  "finalGlbReimportRender": {
+    "checked": 10,
+    "allRendered": true,
+    "note": "Final GLBs loaded from disk and rendered with Three.js; contact sheet generated from reimport renders. Some transparent or low-poly items produced alternate equally valid refits; mapping cameras were independently checked against final GLB bounds and retained."
+  },
+  "embeddedTextureAudit": {
+    "checked": 10,
+    "maxDimension": 512,
+    "texturedIds": [
+      "che-001",
+      "che-005",
+      "che-009"
+    ],
+    "dimensions": {
+      "che-012": [
+        [
+          512,
+          160
+        ]
+      ],
+      "che-018": [
+        [
+          512,
+          384
+        ]
+      ],
+      "che-019": [
+        [
+          512,
+          128
+        ]
+      ]
+    },
+    "note": "che-001 has three 512 square element faces C/6, O/8 and Fe/26. che-005 has one pH label; che-009 has one Chinese 比色卡 title. Other seven items have no bitmap textures.",
+    "dimensionsVerifiedFromGlb": true
+  },
+  "aggregate": {
+    "glbCount": 10,
+    "triangles": 28234,
+    "glbBytes": 2820048,
+    "glbMiB": 2.689,
+    "nodes": 80,
+    "vertices": 84702,
+    "listWebpBytes": 76930,
+    "detailWebpBytes": 206938
+  },
+  "productionFixes": [
+    "connected combustion-spoon stem to bowl",
+    "ground all three Hou-process towers on common base and raised readable front nameplate",
+    "retained schematic-only periodic table and non-specific molecule",
+    "omitted reagent identities, process parameters, voltages and actionable instructions"
+  ]
+}

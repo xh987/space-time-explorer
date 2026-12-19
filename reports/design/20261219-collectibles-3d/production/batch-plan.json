@@ -3,7 +3,7 @@
   "total": 100,
   "batchCount": 10,
   "perBatch": 10,
-  "note": "B01-B09 are produced: history 20/20, geography 20/20, morality 20/20, biology 20/20 and chemistry 001-010. B10 is planned only and must wait for explicit approval after each batch.",
+  "note": "B01-B10 are produced: all five subjects 20/20, 100/100. Final aggregate packaging and display/state-source manifest remain separate delivery steps and must wait for explicit approval after each batch.",
   "batches": [
     {
       "batch": "B01",
@@ -187,7 +187,9 @@
         "che-018",
         "che-019",
         "che-020"
-      ]
+      ],
+      "status": "produced",
+      "selection": "chemistry final ten: molecule, electrolysis, distillation, balance, reagent bottle, combustion spoon, filtration, periodic board, Hou process model and alchemy flask"
     }
   ],
   "completedBatches": [
@@ -199,8 +201,9 @@
     "B06",
     "B07",
     "B08",
-    "B09"
+    "B09",
+    "B10"
   ],
-  "completedCollectibleIds": 90,
-  "remainingCollectibleIds": 10
+  "completedCollectibleIds": 100,
+  "remainingCollectibleIds": 0
 }
