@@ -1,0 +1,100 @@
+{
+  "validatedAt": "2026-12-19T09:56:14.923Z",
+  "catalogEntriesChecked": 100,
+  "glbFiles": 10,
+  "allNamesMatchCatalog": true,
+  "allIdsEmbedded": true,
+  "allTrianglesMatchReimport": true,
+  "allImageDimensionsVerifiedLater": true,
+  "realDeviceTested": false,
+  "models": [
+    {
+      "id": "geo-001",
+      "triangles": 6124,
+      "bytes": 594244,
+      "parseMs": 4.6,
+      "flags": []
+    },
+    {
+      "id": "geo-002",
+      "triangles": 5612,
+      "bytes": 542992,
+      "parseMs": 1.4,
+      "flags": []
+    },
+    {
+      "id": "geo-003",
+      "triangles": 3116,
+      "bytes": 303256,
+      "parseMs": 0.7,
+      "flags": []
+    },
+    {
+      "id": "geo-004",
+      "triangles": 6860,
+      "bytes": 662700,
+      "parseMs": 0.9,
+      "flags": []
+    },
+    {
+      "id": "geo-005",
+      "triangles": 2964,
+      "bytes": 290520,
+      "parseMs": 0.8,
+      "flags": []
+    },
+    {
+      "id": "geo-006",
+      "triangles": 8588,
+      "bytes": 829396,
+      "parseMs": 0.9,
+      "flags": []
+    },
+    {
+      "id": "geo-007",
+      "triangles": 6752,
+      "bytes": 651456,
+      "parseMs": 1.1,
+      "flags": []
+    },
+    {
+      "id": "geo-008",
+      "triangles": 8668,
+      "bytes": 838084,
+      "parseMs": 1.1,
+      "flags": []
+    },
+    {
+      "id": "geo-009",
+      "triangles": 6582,
+      "bytes": 636772,
+      "parseMs": 1,
+      "flags": []
+    },
+    {
+      "id": "geo-010",
+      "triangles": 8324,
+      "bytes": 805780,
+      "parseMs": 2.3,
+      "flags": []
+    }
+  ],
+  "finalGlbReimportRender": {
+    "checked": 10,
+    "allRendered": true,
+    "note": "All final GLBs loaded from disk and rendered in Chromium software WebGL after transform fix; temporary contact sheet reviewed."
+  },
+  "aggregate": {
+    "glbCount": 10,
+    "triangles": 63590,
+    "glbBytes": 6155200,
+    "glbMiB": 5.87
+  },
+  "productionIncident": {
+    "firstCandidateDiscarded": true,
+    "cause": "ellipsoid helper passed position array instead of x/y/z to sphere, causing NaN transforms",
+    "fix": "explicit coordinates + finite transform/source/bounds checks + GLB bounds/camera validation",
+    "deliveredFilesAreFixedVersion": true,
+    "b01B02Modified": false
+  }
+}

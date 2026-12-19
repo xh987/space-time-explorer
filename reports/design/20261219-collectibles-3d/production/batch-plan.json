@@ -3,7 +3,7 @@
   "total": 100,
   "batchCount": 10,
   "perBatch": 10,
-  "note": "B01 is produced. B02-B10 are planned only and must wait for explicit approval after each batch.",
+  "note": "B01, B02 and B03 are produced: all 20 history ids and geography 001-010 are covered. B04-B10 are planned only and must wait for explicit approval after each batch.",
   "batches": [
     {
       "batch": "B01",
@@ -54,7 +54,9 @@
         "geo-008",
         "geo-009",
         "geo-010"
-      ]
+      ],
+      "status": "produced",
+      "selection": "geography first ten: food, raw materials, craft goods and three soft toys; natural palette and toy proportions"
     },
     {
       "batch": "B04",
@@ -175,5 +177,12 @@
         "che-020"
       ]
     }
-  ]
+  ],
+  "completedBatches": [
+    "B01",
+    "B02",
+    "B03"
+  ],
+  "completedCollectibleIds": 30,
+  "remainingCollectibleIds": 70
 }

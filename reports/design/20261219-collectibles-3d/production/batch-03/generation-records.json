@@ -1,0 +1,472 @@
+[
+  {
+    "id": "geo-001",
+    "name": "椰枣",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        -0.01629,
+        0
+      ],
+      "distance": 5.4876,
+      "position": [
+        1.6646,
+        1.03079,
+        5.12313
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6124,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.85115,
+        -1.14954,
+        -0.42974
+      ],
+      "boundsMax": [
+        0.85115,
+        1.11695,
+        0.42974
+      ],
+      "size": [
+        1.70229,
+        2.26649,
+        0.85948
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-002",
+    "name": "咖啡豆",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0.00055,
+        -0.04432,
+        0
+      ],
+      "distance": 5.50349,
+      "position": [
+        1.66998,
+        1.00579,
+        5.13797
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5612,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.92536,
+        -1.15279,
+        -0.47129
+      ],
+      "boundsMax": [
+        0.92646,
+        1.06415,
+        0.47129
+      ],
+      "size": [
+        1.85182,
+        2.21694,
+        0.94259
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-003",
+    "name": "橡胶块",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        -0.02813,
+        0,
+        0
+      ],
+      "distance": 6.43475,
+      "position": [
+        1.92378,
+        1.22781,
+        6.00737
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3116,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -1.0323,
+        -0.94127
+      ],
+      "boundsMax": [
+        1.14374,
+        1.0323,
+        0.94127
+      ],
+      "size": [
+        2.34374,
+        2.06459,
+        1.88255
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-004",
+    "name": "羊毛线",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.93096,
+      "position": [
+        2.10243,
+        1.32249,
+        6.47062
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6860,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.13493,
+        -1.2,
+        -1.04927
+      ],
+      "boundsMax": [
+        1.13493,
+        1.2,
+        1.04927
+      ],
+      "size": [
+        2.26986,
+        2.4,
+        2.09855
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-005",
+    "name": "茶叶罐",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.65235,
+      "position": [
+        2.01792,
+        1.26933,
+        6.21052
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2964,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.94447,
+        -1.2,
+        -0.94447
+      ],
+      "boundsMax": [
+        0.94447,
+        1.2,
+        0.94447
+      ],
+      "size": [
+        1.88895,
+        2.4,
+        1.88895
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-006",
+    "name": "香料包",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.54685,
+      "position": [
+        1.98592,
+        1.2492,
+        6.11202
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 8588,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.12002,
+        -1.2,
+        -0.82431
+      ],
+      "boundsMax": [
+        1.12002,
+        1.2,
+        0.82431
+      ],
+      "size": [
+        2.24005,
+        2.4,
+        1.64863
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-007",
+    "name": "荷兰木鞋",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0.00146,
+        0,
+        -0.02077
+      ],
+      "distance": 7.56327,
+      "position": [
+        2.2957,
+        1.44314,
+        7.04017
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6752,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.18539,
+        -0.55259,
+        -1.49475
+      ],
+      "boundsMax": [
+        1.1883,
+        0.55259,
+        1.45322
+      ],
+      "size": [
+        2.37369,
+        1.10519,
+        2.94797
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-008",
+    "name": "考拉玩偶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        -0.02818,
+        0,
+        0
+      ],
+      "distance": 6.10884,
+      "position": [
+        1.82487,
+        1.16562,
+        5.70311
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 8668,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.02061,
+        -1.2,
+        -0.60372
+      ],
+      "boundsMax": [
+        0.96425,
+        1.2,
+        0.60372
+      ],
+      "size": [
+        1.98486,
+        2.4,
+        1.20745
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-009",
+    "name": "企鹅摆件",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.9642,
+      "position": [
+        1.80918,
+        1.13802,
+        5.56807
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6582,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.68217,
+        -1.2,
+        -0.61799
+      ],
+      "boundsMax": [
+        0.68217,
+        1.2,
+        0.61799
+      ],
+      "size": [
+        1.36434,
+        2.4,
+        1.23599
+      ],
+      "source": "procedural-b03"
+    }
+  },
+  {
+    "id": "geo-010",
+    "name": "骆驼玩偶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        -0.00669,
+        0
+      ],
+      "distance": 6.18769,
+      "position": [
+        1.87697,
+        1.17397,
+        5.77672
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 8324,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.02168,
+        -1.2,
+        -0.65661
+      ],
+      "boundsMax": [
+        1.02168,
+        1.18661,
+        0.65661
+      ],
+      "size": [
+        2.04337,
+        2.38661,
+        1.31322
+      ],
+      "source": "procedural-b03"
+    }
+  }
+]
