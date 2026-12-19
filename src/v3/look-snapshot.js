@@ -20,7 +20,7 @@ const IDLE_DISPOSE_MS = 15000
 // 基础模型 hash 前缀（sha256(src/static/xingya-base.glb) 前 8 位）与渲染器版本。
 export const AVATAR_BASE_VERSION = 'v1-c12e55be'
 // beta.9 裤装与鞋：新增 bottom/shoes 槽与下半身合成，提升渲染版本避免旧头像缓存缺裤鞋信息。
-export const AVATAR_RENDER_VERSION = 'r4-beta9-bottoms-shoes-b1'
+export const AVATAR_RENDER_VERSION = 'r5-beta10-collectible-wearables-b2'
 
 // 取景 → 离屏容器尺寸（相机取景同 scene.js 的 view）与输出像素
 // quiz：给答题页小图用，按全身取景渲染（手持/背饰只有全身档才显示），

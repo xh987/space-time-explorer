@@ -45,22 +45,24 @@ const isRound = computed(() => {
   if (props.round !== null) return props.round
   return props.view === 'head' && Math.min(props.w, props.h) <= 72
 })
-// 小程序 / 非 3D 回退：只戴头饰时优先用该头饰的 36/48/64 包内头像（基础角色+单件），
-// 多件叠穿仍回退 static 静帧，避免拿单件合成图冒充整套形象。
-const headwearAvatarSrc = computed(() => {
+// 小程序 / 非 3D 回退：只戴单件头部商品（头饰/发夹/耳饰/面饰）时优先用包内
+// 36/48/64（含 2×）头像（基础角色+单件）；多件叠穿仍回退 static 静帧，避免拿单件合成图冒充整套形象。
+const singleItemAvatarSrc = computed(() => {
   const layers = props.layers
   if (!layers || typeof layers !== 'object') return ''
   const active = Object.keys(layers).filter((key) => key !== 'hairColor' && layers[key])
-  if (active.length !== 1 || active[0] !== 'headwear') return ''
-  const item = lookItem(layers.headwear)
+  if (active.length !== 1 || !['headwear', 'hairClip', 'ear', 'mask'].includes(active[0])) return ''
+  const item = lookItem(layers[active[0]])
   if (!item || !item.avatars) return ''
   const size = Math.min(props.w, props.h) || 0
   const bucket = size <= 36 ? 36 : size <= 48 ? 48 : 64
-  return item.avatars[bucket] || ''
+  const highDensity = typeof window !== 'undefined' && (Number(window.devicePixelRatio) || 1) >= 1.5
+  const src = highDensity && item.avatars2x && item.avatars2x[bucket]
+  return src || item.avatars[bucket] || ''
 })
 // 圆形档位用方形头肩图，避免非等比容器把脸拉成椭圆
 const staticSrc = computed(() => {
-  const avatar = headwearAvatarSrc.value
+  const avatar = singleItemAvatarSrc.value
   if (avatar) return avatar
   if (props.view === 'full') return FULL_SRC
   return isRound.value ? FACE_SRC : HEAD_SRC

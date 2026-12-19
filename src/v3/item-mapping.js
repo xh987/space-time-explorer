@@ -7,6 +7,7 @@ import { ALL_ITEMS as THEME_ITEMS, ITEM_MAP as MODEL_ITEMS } from './catalog.js'
 import { ACCESSORY_ITEMS } from './accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
 import { BOTTOMS_SHOES_ITEMS } from './bottoms-shoes-catalog.js'
+import { COLLECTIBLE_WEARABLES_B2_ITEMS } from './collectible-wearables-b2.js'
 
 export const RENDER_SUPPORT = Object.freeze({
   EXACT: 'exact',
@@ -37,14 +38,19 @@ export const HEADWEAR_MODEL_IDS = Object.freeze(HEADWEAR_BATCH1_ITEMS.map((item)
 // beta.9 裤装与鞋首批：8 件 GLB（5 件复用老商品 ID + 3 件新设计）
 export const BOTTOMS_SHOES_MODEL_IDS = Object.freeze(BOTTOMS_SHOES_ITEMS.map((item) => item.id))
 
-// 已按正式商品 ID 独立建模的外观：P1 九件 + beta.8 二十件配饰 + Phase 2 八件头饰 + 裤装鞋八件。
-export const EXACT_MODEL_IDS = Object.freeze([...P1_MODEL_IDS, ...GLTF_MODEL_IDS, ...HEADWEAR_MODEL_IDS, ...BOTTOMS_SHOES_MODEL_IDS])
+// beta.10 藏品改服装饰品 B2：12 件 GLB（新增独立 hairClip 层）
+export const WEARABLES_B2_MODEL_IDS = Object.freeze(COLLECTIBLE_WEARABLES_B2_ITEMS.map((item) => item.id))
+
+// 已按正式商品 ID 独立建模的外观：P1 九件 + beta.8 二十件配饰 + Phase 2 八件头饰 + 裤装鞋八件 + B2 十二件。
+export const EXACT_MODEL_IDS = Object.freeze([
+  ...P1_MODEL_IDS, ...GLTF_MODEL_IDS, ...HEADWEAR_MODEL_IDS, ...BOTTOMS_SHOES_MODEL_IDS, ...WEARABLES_B2_MODEL_IDS
+])
 
 // 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，
 // 不会因此把正式背景 ID 误标为精确模型。mask / iris 已有 beta.8 模型，
-// bottom / shoes 已有裤装鞋 3D 模型，不再列入。
+// bottom / shoes 已有裤装鞋 3D 模型，ear 已有 beta.10 B2 耳饰模型，不再列入。
 export const NON_3D_SLOTS = new Set([
-  'hair', 'hairColor', 'ear', 'face', 'mouth', 'beard', 'gloves', 'bg'
+  'hair', 'hairColor', 'face', 'mouth', 'beard', 'gloves', 'bg'
 ])
 
 // 五学科 35 件已全部升格为正式商品 ID：
@@ -79,7 +85,7 @@ export function createItemMapping({ achievementIds = null } = {}) {
       ? 'linked'
       : item.suitUnlock
         ? 'suit-unlock'
-        : item.price === 0 ? 'missing-definition' : 'coins'
+        : item.price === 0 || item.achievementPending ? 'missing-definition' : 'coins'
     if (item.achievement && achievementIds && !achievementIds.has(item.achievement)) achievementStatus = 'unknown-achievement'
 
     const accessStatus = item.achievement

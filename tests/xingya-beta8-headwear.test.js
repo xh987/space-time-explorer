@@ -27,7 +27,7 @@ const EXPECTED = [
   ['hat-magnifier', '探索放大镜', 320, '', [0, 3.1, 0], 0.955, 36, [], []],
   ['hat-hourglass', '时光沙漏帽', 0, 'review_50', [0, 3.1, 0], 0.955, 36, [], []],
   ['hat-rain-cloud', '积雨云小帽', 360, '', [0, 3.1, 0], 0.955, 36, [], []],
-  ['helm-diver', '深海潜水盔', 720, '', [0, 3.1, 0], 0.99, 48, ['glasses', 'mask', 'ear'], ['hair']],
+  ['helm-diver', '深海潜水盔', 720, '', [0, 3.1, 0], 0.99, 48, ['glasses', 'mask', 'ear', 'hairClip'], ['hair']],
   ['hat-rocket', '冲刺火箭帽', 0, 'sprint_12', [0, 2.98, 0], 0.955, 36, [], []],
   ['hat-lighthouse', '领航灯塔帽', 0, 'level_50', [0, 3.1, 0], 0.955, 36, [], []],
   ['hat-moon-cradle', '月牙摇篮帽', 420, '', [0, 3.1, 0], 0.955, 36, [], []]
@@ -38,7 +38,7 @@ test('8 件头饰进入 catalog / 商店 / 3D 目录，id/名称/价格/成就�
   assert.equal(HEADWEAR_BATCH1_IDS.length, 8)
   assert.equal(new Set(HEADWEAR_BATCH1_IDS).size, 8)
   assert.equal(HEADWEAR_MODEL_IDS.length, 8)
-  assert.equal(EXACT_MODEL_IDS.length, 45)
+  assert.equal(EXACT_MODEL_IDS.length, 57)
   for (const [id, name, price, achievement, placement, scale, minAvatarSize, clearSlots, suppress] of EXPECTED) {
     const item = ITEM_MAP.get(id)
     const shop = itemById(id)
@@ -352,7 +352,7 @@ test('头像缓存键含头饰与 renderVersion；换帽后签名 / 快照键 / 
   const diver = layersToLook({ headwear: 'helm-diver', iris: 'b6-iris-galaxy' }, 60, 'history')
   assert.notEqual(lookSignature(boat), lookSignature(rocket))
   assert.notEqual(lookSignature(rocket), lookSignature(diver))
-  assert.equal(AVATAR_RENDER_VERSION, 'r4-beta9-bottoms-shoes-b1')
+  assert.equal(AVATAR_RENDER_VERSION, 'r5-beta10-collectible-wearables-b2')
   assert.ok(lookSignature(rocket).startsWith(`${AVATAR_RENDER_VERSION}|`))
   const key48 = lookSnapshotKey(rocket, 'quiz', 48, 1)
   const key64 = lookSnapshotKey(rocket, 'quiz', 64, 1)
@@ -412,9 +412,9 @@ test('WearableRig 为 8 件头饰创建模型对象、同槽替换并释放旧�
     assert.equal(row.modelId, id, id)
   }
   const summary = mappingSummary(rows)
-  assert.equal(summary.exact, 80)
+  assert.equal(summary.exact, 92)
   assert.equal(summary.accessAchievement, 18)
-  assert.equal(summary.achievementPending, 2)
+  assert.equal(summary.achievementPending, 14)
   // 单件 2D 回退不存在的 partner PNG 不报错（lookItem 拿得到 avatars）
   assert.ok(lookItem('helm-diver').avatars[48].endsWith('helm-diver-48.png'))
 })

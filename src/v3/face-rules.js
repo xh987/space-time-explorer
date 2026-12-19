@@ -9,6 +9,8 @@
  * - 老存档 face-glasses / face-mask 分别占用 glasses / mask，覆盖未知。
  */
 
+import { resolveWearableConflicts } from './wearable-conflicts.js'
+
 const OLD_FACE_PROFILES = {
   'glass-sun': { slot: 'glasses', eyeCoverage: 'opaque-lenses' },
   'glass-round': { slot: 'glasses', eyeCoverage: 'transparent-lenses' },
@@ -37,7 +39,9 @@ const B6_FACE_PROFILES = {
   'b6-mask-peacock': { slot: 'mask', faceCategory: 'eye-makeup', eyeCoverage: 'none' },
   'b6-mask-meteor-tear': { slot: 'mask', faceCategory: 'face-paint', eyeCoverage: 'none' },
   'b6-iris-galaxy': { slot: 'iris', faceCategory: 'iris', eyeCoverage: 'iris-only' },
-  'b6-iris-amber-cat': { slot: 'iris', faceCategory: 'iris', eyeCoverage: 'iris-only' }
+  'b6-iris-amber-cat': { slot: 'iris', faceCategory: 'iris', eyeCoverage: 'iris-only' },
+  // beta.10 藏品改服装饰品：蝶翼侧颊面具不遮眼，可与 iris 共存
+  'cw2-mask-butterfly': { slot: 'mask', faceCategory: 'face-accessory', eyeCoverage: 'none' }
 }
 
 export const FACE_MUTEX_RULES = Object.freeze({
@@ -52,6 +56,7 @@ export function getFaceProfile(id) {
   if (typeof id !== 'string' || !id) return null
   if (B6_FACE_PROFILES[id]) return { id, ...B6_FACE_PROFILES[id] }
   if (OLD_FACE_PROFILES[id]) return { id, ...OLD_FACE_PROFILES[id] }
+  if (id === 'cw2-mask-butterfly') return { id, slot: 'mask', faceCategory: 'face-accessory', eyeCoverage: 'none' }
   if (id.startsWith('b6-iris-')) return { id, slot: 'iris', faceCategory: 'iris', eyeCoverage: 'iris-only' }
   if (id.startsWith('b6-glass-')) return { id, slot: 'glasses', faceCategory: 'glasses', eyeCoverage: 'transparent-lenses' }
   if (id.startsWith('b6-mask-')) return { id, slot: 'mask', faceCategory: 'unknown', eyeCoverage: 'unknown' }
@@ -127,7 +132,8 @@ export function resolveFaceMutex(layers = {}) {
       : null
     if (out.iris && maskProfile && faceConflict(out.iris, maskProfile)) out.iris = ''
   }
-  return out
+  // beta.10：发夹/头饰按实际位置互斥，蝶翼侧颊面具与晶簇耳坠互斥
+  return resolveWearableConflicts(out)
 }
 
 /**

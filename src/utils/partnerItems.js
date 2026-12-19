@@ -8,12 +8,14 @@ import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL } from './knowledgeAtlas'
 import { ALL_ITEMS, ITEM_MAP as CATALOG_ITEM_MAP } from '../v3/catalog'
 import { HEADWEAR_BATCH1_ITEMS } from '../v3/headwear-batch1'
 import { ACCESSORY_ITEMS } from '../v3/accessory-catalog'
+import { COLLECTIBLE_WEARABLES_B2_ITEMS } from '../v3/collectible-wearables-b2'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
 export const SLOT_NAMES = {
   hair: '发型',
   hairColor: '发色',
   headwear: '头饰',
+  hairClip: '发夹',
   ear: '耳饰',
   face: '面纹',
   mouth: '嘴型',
@@ -142,11 +144,14 @@ export const BACK = [
 
 export const TOOL = []
 export const BADGE = []
+// beta.10 独立发夹层：不复用发型槽 hair
+export const HAIR_CLIP = []
 
 export const SLOT_ITEMS = {
   hair: HAIR,
   hairColor: HAIR_COLORS,
   headwear: HEADWEAR,
+  hairClip: HAIR_CLIP,
   ear: EAR,
   face: FACE,
   mouth: MOUTH,
@@ -195,7 +200,13 @@ ACCESSORY_ITEMS.forEach((item) => {
   SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
 })
 
-export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'gloves', 'back', 'tool', 'badge', 'bg']
+// beta.10：12 件藏品改服装饰品 B2 按包内 items.json 进正式货架（新 hairClip 独立槽）。
+COLLECTIBLE_WEARABLES_B2_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
+  SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+})
+
+export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'hairClip', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'gloves', 'back', 'tool', 'badge', 'bg']
 
 // 3D 取景级别 -> 货架 chip 最小显示尺寸（与 v3/catalog.js visibility 对齐）
 const THEME_MIN_SIZE = { head: 56, bust: 72, full: 327 }
@@ -310,7 +321,7 @@ export function itemsOfSlot(slot) {
     const v3Accessory = CATALOG_ITEM_MAP.get(item.id)
     // 裤装/鞋 8 件与 beta.8 配饰/头饰同走正式 3D 目录字段（主题、价格类型、取景、色块）
     const v3Lower = v3Accessory && (v3Accessory.slot === 'bottom' || v3Accessory.slot === 'shoes')
-    const v3Extra = v3Accessory && (v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1' || v3Lower)
+    const v3Extra = v3Accessory && (v3Accessory.theme === 'b6' || v3Accessory.theme === 'hw1' || v3Accessory.theme === 'cw2' || v3Lower)
     if (v3Extra) {
       item.theme = v3Accessory.theme
       item.kind = v3Accessory.kind
@@ -319,6 +330,9 @@ export function itemsOfSlot(slot) {
       if (v3Accessory.shortName) item.shortName = v3Accessory.shortName
       if (v3Accessory.minAvatarSize) item.minAvatarSize = v3Accessory.minAvatarSize
       if (v3Accessory.avatars) item.avatars = v3Accessory.avatars
+      if (v3Accessory.avatars2x) item.avatars2x = v3Accessory.avatars2x
+      if (v3Accessory.sourceCollectibleId) item.sourceCollectibleId = v3Accessory.sourceCollectibleId
+      if (v3Accessory.sourceCollectibleName) item.sourceCollectibleName = v3Accessory.sourceCollectibleName
       if (v3Accessory.clearSlotsOnWear) item.clearSlotsOnWear = [...v3Accessory.clearSlotsOnWear]
       if (v3Accessory.suppressVisualSlots) item.suppressVisualSlots = [...v3Accessory.suppressVisualSlots]
       if (v3Accessory.restoreClearedGearOnRemove === false) item.restoreClearedGearOnRemove = false

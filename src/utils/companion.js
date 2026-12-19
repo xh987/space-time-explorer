@@ -7,6 +7,7 @@ import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
 import { itemMeta } from './partnerCatalog'
 import { faceConflictSlots } from '../v3/face-rules.js'
+import { wearableConflictSlots } from '../v3/wearable-conflicts.js'
 import { moodCurveOf, personaExpPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
 import { canonicalCardId } from './cardIds'
@@ -813,6 +814,8 @@ export function applyFaceConflicts(outfits, slot, id) {
     // 戴盔期间主动选新眼镜/面具/耳饰：新件优先，摘下冲突的头盔
     if (outfits.layers.headwear && outfits.layers.headwear !== id) clear('headwear')
   }
+  // beta.10：发夹/头饰按实际佩戴位置互斥；蝶翼侧颊面具与晶簇耳坠互斥（新件优先）
+  wearableConflictSlots(outfits.layers, slot, id).forEach(clear)
   // beta.8：先用正式脸部规则收集冲突（新件优先），再做旧版全脸面具/胡子吞嘴规则。
   const faceSlots = ['glasses', 'mask', 'face', 'iris']
   if (faceSlots.includes(slot)) {

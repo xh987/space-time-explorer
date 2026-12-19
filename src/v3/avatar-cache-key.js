@@ -8,7 +8,7 @@
 export const AVATAR_KEY_SCHEMA = 'xingya-avatar-v1'
 
 export const OUTFIT_SLOT_ORDER = Object.freeze([
-  'hair', 'hairColor', 'headwear', 'ear', 'face', 'mouth', 'beard',
+  'hair', 'hairColor', 'headwear', 'hairClip', 'ear', 'face', 'mouth', 'beard',
   'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'gloves',
   'back', 'tool', 'badge', 'bg'
 ])

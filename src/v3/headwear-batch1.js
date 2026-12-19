@@ -3,6 +3,7 @@
  * 以 height-r2 包内降高后的 GLB 为准；placement 为 fit/xingya-headwear-batch1@8965442
  * 复验后的最终贴合值（火箭 y=2.98、潜水盔 scale=0.99，其余按包内参数）。
  * 商品名称/价格/成就与包内 items.mjs 一致；GLB 根节点自带摆放，不再二次旋转。
+ * beta.10：全包式潜水盔同时清独立 hairClip 层（位置冲突，见 v3/wearable-conflicts.js）。
  */
 export const HEADWEAR_BATCH_TAG = 'hw1'
 
@@ -66,7 +67,7 @@ const ITEM_SEEDS = [
     placement: [0, 3.1, 0],
     // 上一轮复验：0.955→0.99 后壳外穿出 0、兜帽后极位于壳内
     scale: 0.99,
-    clearSlotsOnWear: ['glasses', 'mask', 'ear'],
+    clearSlotsOnWear: ['glasses', 'mask', 'ear', 'hairClip'],
     suppressVisualSlots: ['hair'],
     minAvatarSize: 48
   },

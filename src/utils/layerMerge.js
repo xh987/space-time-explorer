@@ -90,7 +90,7 @@ export const DEFAULT_COMPANION = {
     outfitRefunds: {},
     layers: {
       back: '', hair: '', face: '', mouth: '', beard: '', glasses: '', mask: '', iris: '', ear: '',
-      top: '', bottom: '', shoes: '', gloves: '', headwear: '', bg: '', hairColor: ''
+      top: '', bottom: '', shoes: '', gloves: '', headwear: '', hairClip: '', bg: '', hairColor: ''
     }
   },
   companionExpedition: { date: '', freeUsed: 0, paidUsed: 0, seq: 0, last: null, targetGroup: '', pity: 0 },
@@ -395,6 +395,7 @@ const LAYER_PREFIX = {
   shoes: ['shoe-'],
   gloves: ['glove-'],
   headwear: ['hat-', 'headband-', 'headset-', 'helm-', 'crown-'],
+  hairClip: ['cw2-clip-'],
   bg: ['bg-'],
   hairColor: ['hc-']
 }

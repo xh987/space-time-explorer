@@ -1,0 +1,1438 @@
+{
+  "startedAt": "2026-12-19T15:30:04.113Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:22",
+          "发夹:4",
+          "耳饰:2",
+          "眼镜:11",
+          "面具:8",
+          "虹膜:2",
+          "上衣:7",
+          "下衣:4",
+          "鞋:4",
+          "背饰:9",
+          "手持:8",
+          "徽章:6",
+          "背景:5"
+        ],
+        "hairRowClips": [
+          "墨黑",
+          "栗棕",
+          "蜜金",
+          "薄荷",
+          "雪银",
+          "焰红",
+          "雾蓝",
+          "星紫"
+        ],
+        "lockedBuyBlocked": {
+          "beforeCoins": 1000,
+          "afterCoins": 1000,
+          "owned": false,
+          "ok": true
+        },
+        "tryOn": {
+          "cw2-hat-nest": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 220,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 220 金币"
+          },
+          "cw2-hat-fox": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 260,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 260 金币"
+          },
+          "cw2-clip-satellite": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 200 金币"
+          },
+          "cw2-clip-constitution": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          },
+          "cw2-clip-molecule": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 160 金币"
+          },
+          "cw2-clip-coin": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          },
+          "cw2-ear-leaf": {
+            "ok": true,
+            "slot": "ear",
+            "price": 140,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 140 金币"
+          },
+          "cw2-ear-crystal": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 160 金币"
+          },
+          "cw2-mask-butterfly": {
+            "ok": true,
+            "slot": "mask",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          },
+          "cw2-back-yarn": {
+            "ok": true,
+            "slot": "back",
+            "price": 240,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 240 金币"
+          },
+          "cw2-tool-compass": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 200 金币"
+          },
+          "cw2-tool-sand": {
+            "ok": true,
+            "slot": "tool",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          }
+        },
+        "preview": {
+          "sameScene": true,
+          "created": 2,
+          "active": 2,
+          "canvases": 2,
+          "inPreview": 1
+        },
+        "oldHeadwear": [
+          {
+            "id": "hat-paper-boat",
+            "ok": true,
+            "child": {
+              "itemId": "hat-paper-boat",
+              "meshes": 5,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-magnifier",
+            "ok": true,
+            "child": {
+              "itemId": "hat-magnifier",
+              "meshes": 6,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-hourglass",
+            "ok": true,
+            "child": {
+              "itemId": "hat-hourglass",
+              "meshes": 13,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-rain-cloud",
+            "ok": true,
+            "child": {
+              "itemId": "hat-rain-cloud",
+              "meshes": 9,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "helm-diver",
+            "ok": true,
+            "child": {
+              "itemId": "helm-diver",
+              "meshes": 22,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": true,
+              "hairVisible": false,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-rocket",
+            "ok": true,
+            "child": {
+              "itemId": "hat-rocket",
+              "meshes": 9,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-lighthouse",
+            "ok": true,
+            "child": {
+              "itemId": "hat-lighthouse",
+              "meshes": 16,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-moon-cradle",
+            "ok": true,
+            "child": {
+              "itemId": "hat-moon-cradle",
+              "meshes": 3,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          }
+        ],
+        "oldAccessories": [
+          {
+            "id": "b6-hat-antenna",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-hat-perfect-orbit",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 7
+          },
+          {
+            "id": "b6-glass-bolt",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-mask-lucky-star",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 4
+          },
+          {
+            "id": "b6-badge-perfect-star",
+            "slot": "badge",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-tool-pencil",
+            "slot": "tool",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "b6-hat-open-book",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 14
+          },
+          {
+            "id": "b6-hat-planet-phone",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 10
+          },
+          {
+            "id": "b6-glass-heart",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-glass-check-visor",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-mask-check-blush",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-mask-rainbow",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-glass-monocle",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-glass-cat-eye",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "b6-mask-fox",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "b6-mask-moon-blindfold",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-mask-peacock",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 10
+          },
+          {
+            "id": "b6-mask-meteor-tear",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 5
+          },
+          {
+            "id": "b6-iris-galaxy",
+            "slot": "iris",
+            "ok": true,
+            "meshes": 14
+          },
+          {
+            "id": "b6-iris-amber-cat",
+            "slot": "iris",
+            "ok": true,
+            "meshes": 10
+          }
+        ],
+        "oldLower": [
+          {
+            "id": "bot-pants",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "bot-cargo",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 15
+          },
+          {
+            "id": "b7-bottom-cloud-jogger",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 21
+          },
+          {
+            "id": "b7-bottom-star-shorts",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 14
+          },
+          {
+            "id": "shoe-sneaker",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22
+          },
+          {
+            "id": "shoe-boot",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 20
+          },
+          {
+            "id": "shoe-tall",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22
+          },
+          {
+            "id": "b7-shoe-orbit-runner",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 34
+          }
+        ],
+        "oldHairColors": [
+          {
+            "id": "hc-ink",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-ink",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-chestnut",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-chestnut",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-honey",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-honey",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-mint",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-mint",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-silver",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-silver",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-flame",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-flame",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-mist",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-mist",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-violet",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          }
+        ],
+        "b2Scene": [
+          {
+            "id": "cw2-hat-nest",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 9,
+            "look": "cw2-hat-nest"
+          },
+          {
+            "id": "cw2-hat-fox",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 8,
+            "look": "cw2-hat-fox"
+          },
+          {
+            "id": "cw2-clip-satellite",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 8,
+            "look": "cw2-clip-satellite"
+          },
+          {
+            "id": "cw2-clip-constitution",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 9,
+            "look": "cw2-clip-constitution"
+          },
+          {
+            "id": "cw2-clip-molecule",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 9,
+            "look": "cw2-clip-molecule"
+          },
+          {
+            "id": "cw2-clip-coin",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 8,
+            "look": "cw2-clip-coin"
+          },
+          {
+            "id": "cw2-ear-leaf",
+            "slot": "ear",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-ear-leaf"
+          },
+          {
+            "id": "cw2-ear-crystal",
+            "slot": "ear",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-ear-crystal"
+          },
+          {
+            "id": "cw2-mask-butterfly",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 5,
+            "look": "cw2-mask-butterfly"
+          },
+          {
+            "id": "cw2-back-yarn",
+            "slot": "back",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-back-yarn"
+          },
+          {
+            "id": "cw2-tool-compass",
+            "slot": "tool",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-tool-compass"
+          },
+          {
+            "id": "cw2-tool-sand",
+            "slot": "tool",
+            "ok": true,
+            "meshes": 14,
+            "look": "cw2-tool-sand"
+          }
+        ],
+        "combos": [
+          {
+            "name": "nest+satellite+bolt+earLeaf",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "nest+satellite+butterfly+earLeaf",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "magnifier x satellite(clip hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "rocket + satellite(coexist)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "rocket x constitution(clip hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "fox x molecule(clip hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "fox + coin(coexist)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "nest + molecule(coexist)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "butterfly x earCrystal(ear hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver clears hairClip/ear",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back+tool coexist then same-slot swap",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back/tool same-slot replace",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "collectionEntry": {
+          "owned": [
+            "鸟巢模型",
+            "北极狐挂件",
+            "东方红一号模型"
+          ],
+          "link": "查看收集册 ›"
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 103228,
+          "bLen": 102196
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:22",
+          "发夹:4",
+          "耳饰:2",
+          "眼镜:11",
+          "面具:8",
+          "虹膜:2",
+          "上衣:7",
+          "下衣:4",
+          "鞋:4",
+          "背饰:9",
+          "手持:8",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopLockedTap": {
+          "coinsBefore": 1000,
+          "coinsAfter": 1000,
+          "owned": false,
+          "worn": false
+        },
+        "collectionPage": {
+          "sections": 5,
+          "canvases": 0,
+          "cells": 100,
+          "owned": [
+            "半两钱",
+            "东方红一号模型",
+            "羊毛线",
+            "北极狐挂件",
+            "撒哈拉沙瓶",
+            "环球航海罗盘",
+            "宪法书签",
+            "叶脉书签",
+            "蝴蝶翅",
+            "鸟巢模型",
+            "明矾晶体",
+            "分子模型"
+          ],
+          "header": "已收集 12/100 · 通用残片 18",
+          "ownedCount": 12
+        }
+      },
+      "frames": {},
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:22",
+          "发夹:4",
+          "耳饰:2",
+          "眼镜:11",
+          "面具:8",
+          "虹膜:2",
+          "上衣:7",
+          "下衣:4",
+          "鞋:4",
+          "背饰:9",
+          "手持:8",
+          "徽章:6",
+          "背景:5"
+        ],
+        "hairRowClips": [
+          "墨黑",
+          "栗棕",
+          "蜜金",
+          "薄荷",
+          "雪银",
+          "焰红",
+          "雾蓝",
+          "星紫"
+        ],
+        "lockedBuyBlocked": {
+          "beforeCoins": 1000,
+          "afterCoins": 1000,
+          "owned": false,
+          "ok": true
+        },
+        "tryOn": {
+          "cw2-hat-nest": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 220,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 220 金币"
+          },
+          "cw2-hat-fox": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 260,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 260 金币"
+          },
+          "cw2-clip-satellite": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 200 金币"
+          },
+          "cw2-clip-constitution": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          },
+          "cw2-clip-molecule": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 160,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 160 金币"
+          },
+          "cw2-clip-coin": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          },
+          "cw2-ear-leaf": {
+            "ok": true,
+            "slot": "ear",
+            "price": 140,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 140 金币"
+          },
+          "cw2-ear-crystal": {
+            "ok": true,
+            "slot": "ear",
+            "price": 160,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 160 金币"
+          },
+          "cw2-mask-butterfly": {
+            "ok": true,
+            "slot": "mask",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          },
+          "cw2-back-yarn": {
+            "ok": true,
+            "slot": "back",
+            "price": 240,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 240 金币"
+          },
+          "cw2-tool-compass": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 200 金币"
+          },
+          "cw2-tool-sand": {
+            "ok": true,
+            "slot": "tool",
+            "price": 180,
+            "trying": true,
+            "tryTitle": "试穿 1 件 · 合计 180 金币"
+          }
+        },
+        "preview": {
+          "sameScene": true,
+          "created": 2,
+          "active": 2,
+          "canvases": 2,
+          "inPreview": 1
+        },
+        "oldHeadwear": [
+          {
+            "id": "hat-paper-boat",
+            "ok": true,
+            "child": {
+              "itemId": "hat-paper-boat",
+              "meshes": 5,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-magnifier",
+            "ok": true,
+            "child": {
+              "itemId": "hat-magnifier",
+              "meshes": 6,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-hourglass",
+            "ok": true,
+            "child": {
+              "itemId": "hat-hourglass",
+              "meshes": 13,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-rain-cloud",
+            "ok": true,
+            "child": {
+              "itemId": "hat-rain-cloud",
+              "meshes": 9,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "helm-diver",
+            "ok": true,
+            "child": {
+              "itemId": "helm-diver",
+              "meshes": 22,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": true,
+              "hairVisible": false,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-rocket",
+            "ok": true,
+            "child": {
+              "itemId": "hat-rocket",
+              "meshes": 9,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-lighthouse",
+            "ok": true,
+            "child": {
+              "itemId": "hat-lighthouse",
+              "meshes": 16,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          },
+          {
+            "id": "hat-moon-cradle",
+            "ok": true,
+            "child": {
+              "itemId": "hat-moon-cradle",
+              "meshes": 3,
+              "visible": true
+            },
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": false
+            }
+          }
+        ],
+        "oldAccessories": [
+          {
+            "id": "b6-hat-antenna",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-hat-perfect-orbit",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 7
+          },
+          {
+            "id": "b6-glass-bolt",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-mask-lucky-star",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 4
+          },
+          {
+            "id": "b6-badge-perfect-star",
+            "slot": "badge",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-tool-pencil",
+            "slot": "tool",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "b6-hat-open-book",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 14
+          },
+          {
+            "id": "b6-hat-planet-phone",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 10
+          },
+          {
+            "id": "b6-glass-heart",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-glass-check-visor",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-mask-check-blush",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-mask-rainbow",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-glass-monocle",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 8
+          },
+          {
+            "id": "b6-glass-cat-eye",
+            "slot": "glasses",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "b6-mask-fox",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "b6-mask-moon-blindfold",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 6
+          },
+          {
+            "id": "b6-mask-peacock",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 10
+          },
+          {
+            "id": "b6-mask-meteor-tear",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 5
+          },
+          {
+            "id": "b6-iris-galaxy",
+            "slot": "iris",
+            "ok": true,
+            "meshes": 14
+          },
+          {
+            "id": "b6-iris-amber-cat",
+            "slot": "iris",
+            "ok": true,
+            "meshes": 10
+          }
+        ],
+        "oldLower": [
+          {
+            "id": "bot-pants",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 9
+          },
+          {
+            "id": "bot-cargo",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 15
+          },
+          {
+            "id": "b7-bottom-cloud-jogger",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 21
+          },
+          {
+            "id": "b7-bottom-star-shorts",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 14
+          },
+          {
+            "id": "shoe-sneaker",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22
+          },
+          {
+            "id": "shoe-boot",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 20
+          },
+          {
+            "id": "shoe-tall",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22
+          },
+          {
+            "id": "b7-shoe-orbit-runner",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 34
+          }
+        ],
+        "oldHairColors": [
+          {
+            "id": "hc-ink",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-ink",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-chestnut",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-chestnut",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-honey",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-honey",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-mint",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-mint",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-silver",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-silver",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-flame",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-flame",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-mist",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-mist",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          },
+          {
+            "id": "hc-violet",
+            "ok": true,
+            "dbg": {
+              "hairColor": "hc-violet",
+              "hairHidden": false,
+              "hairVisible": true,
+              "sproutVisible": true
+            }
+          }
+        ],
+        "b2Scene": [
+          {
+            "id": "cw2-hat-nest",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 9,
+            "look": "cw2-hat-nest"
+          },
+          {
+            "id": "cw2-hat-fox",
+            "slot": "headwear",
+            "ok": true,
+            "meshes": 8,
+            "look": "cw2-hat-fox"
+          },
+          {
+            "id": "cw2-clip-satellite",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 8,
+            "look": "cw2-clip-satellite"
+          },
+          {
+            "id": "cw2-clip-constitution",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 9,
+            "look": "cw2-clip-constitution"
+          },
+          {
+            "id": "cw2-clip-molecule",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 9,
+            "look": "cw2-clip-molecule"
+          },
+          {
+            "id": "cw2-clip-coin",
+            "slot": "hairClip",
+            "ok": true,
+            "meshes": 8,
+            "look": "cw2-clip-coin"
+          },
+          {
+            "id": "cw2-ear-leaf",
+            "slot": "ear",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-ear-leaf"
+          },
+          {
+            "id": "cw2-ear-crystal",
+            "slot": "ear",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-ear-crystal"
+          },
+          {
+            "id": "cw2-mask-butterfly",
+            "slot": "mask",
+            "ok": true,
+            "meshes": 5,
+            "look": "cw2-mask-butterfly"
+          },
+          {
+            "id": "cw2-back-yarn",
+            "slot": "back",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-back-yarn"
+          },
+          {
+            "id": "cw2-tool-compass",
+            "slot": "tool",
+            "ok": true,
+            "meshes": 10,
+            "look": "cw2-tool-compass"
+          },
+          {
+            "id": "cw2-tool-sand",
+            "slot": "tool",
+            "ok": true,
+            "meshes": 14,
+            "look": "cw2-tool-sand"
+          }
+        ],
+        "combos": [
+          {
+            "name": "nest+satellite+bolt+earLeaf",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "nest+satellite+butterfly+earLeaf",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "magnifier x satellite(clip hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "rocket + satellite(coexist)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "rocket x constitution(clip hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "fox x molecule(clip hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "fox + coin(coexist)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "nest + molecule(coexist)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "butterfly x earCrystal(ear hidden)",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver clears hairClip/ear",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back+tool coexist then same-slot swap",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "back/tool same-slot replace",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "collectionEntry": {
+          "owned": [
+            "鸟巢模型",
+            "北极狐挂件",
+            "东方红一号模型"
+          ],
+          "link": "查看收集册 ›"
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 103228,
+          "bLen": 102196
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:22",
+          "发夹:4",
+          "耳饰:2",
+          "眼镜:11",
+          "面具:8",
+          "虹膜:2",
+          "上衣:7",
+          "下衣:4",
+          "鞋:4",
+          "背饰:9",
+          "手持:8",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopLockedTap": {
+          "coinsBefore": 1000,
+          "coinsAfter": 1000,
+          "owned": false,
+          "worn": false
+        },
+        "collectionPage": {
+          "sections": 5,
+          "canvases": 0,
+          "cells": 100,
+          "owned": [
+            "半两钱",
+            "东方红一号模型",
+            "羊毛线",
+            "北极狐挂件",
+            "撒哈拉沙瓶",
+            "环球航海罗盘",
+            "宪法书签",
+            "叶脉书签",
+            "蝴蝶翅",
+            "鸟巢模型",
+            "明矾晶体",
+            "分子模型"
+          ],
+          "header": "已收集 12/100 · 通用残片 18",
+          "ownedCount": 12
+        }
+      },
+      "frames": {},
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "failures": [],
+  "finishedAt": "2026-12-19T15:36:46.090Z",
+  "ok": true
+}

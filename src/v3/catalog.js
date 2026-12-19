@@ -6,16 +6,20 @@
 import { ACCESSORY_ITEMS } from './accessory-catalog.js'
 import { HEADWEAR_BATCH1_ITEMS } from './headwear-batch1.js'
 import { BOTTOMS_SHOES_ITEMS } from './bottoms-shoes-catalog.js'
+import { COLLECTIBLE_WEARABLES_B2_ITEMS } from './collectible-wearables-b2.js'
 import { resolveFaceMutex } from './face-rules.js'
+import { resolveWearableConflicts } from './wearable-conflicts.js'
 
 // 规范化与签名顺序：脸部层在服装/手持之前，iris 独立于 mask/glasses；
-// bottom / shoes 在 top 之后，二者可同时穿戴（独立槽）。
-export const SLOT_ORDER = ['headwear', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'back', 'tool', 'badge', 'bg']
+// hairClip 为独立层（不复用 hair 槽），ear 为独立耳饰层；bottom / shoes 可同时穿戴。
+export const SLOT_ORDER = ['headwear', 'hairClip', 'glasses', 'mask', 'ear', 'iris', 'top', 'bottom', 'shoes', 'back', 'tool', 'badge', 'bg']
 
 export const SLOT_NAMES = {
   headwear: '头饰',
+  hairClip: '发夹',
   glasses: '眼镜',
   mask: '面饰',
+  ear: '耳饰',
   iris: '虹膜',
   top: '服装',
   bottom: '下衣',
@@ -39,7 +43,9 @@ export const SLOT_RENDER_ORDER = {
   mask: 3,
   iris: 4,
   glasses: 5,
-  headwear: 6
+  headwear: 6,
+  hairClip: 6,
+  ear: 6
 }
 
 // 老存档 / 旧 2D 件：保留在 look 中参与互斥与抑制，但 v1 没有独立 3D 模型。
@@ -219,7 +225,8 @@ export const ITEM_MAP = new Map([
   ...LEGACY_3D_ITEMS,
   ...ACCESSORY_ITEMS,
   ...HEADWEAR_BATCH1_ITEMS,
-  ...BOTTOMS_SHOES_ITEMS
+  ...BOTTOMS_SHOES_ITEMS,
+  ...COLLECTIBLE_WEARABLES_B2_ITEMS
 ].map((item) => [item.id, item]))
 
 /** 3D 渲染目录项；老存档无模型件走 RENDERLESS_FACE_ITEMS */
@@ -271,8 +278,10 @@ export function resolveLook(look, extraItems = ALL_ITEMS) {
   if (headwearItem && headwearItem.slot === 'headwear') {
     for (const slot of headwearItem.clearSlotsOnWear || []) delete next[slot]
   }
+  // 按实际佩戴位置的互斥：头饰遮挡/穿插发夹、蝶翼面具与晶簇耳坠互斥。
+  const wearableResolved = resolveWearableConflicts(next)
   // 脸部互斥：任意 mask 抑制 glasses、mask 抑制 face-mark、不透明/未知覆盖抑制 iris。
-  const resolved = resolveFaceMutex(next)
+  const resolved = resolveFaceMutex(wearableResolved)
   for (const slot of SLOT_ORDER) {
     if (resolved[slot] === '') delete resolved[slot]
   }

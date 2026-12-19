@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { ITEM_MAP, SLOT_RENDER_ORDER, resolveLook } from './catalog.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
-const RIG_SLOTS = ['headwear', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'back', 'tool', 'badge', 'bg']
+const RIG_SLOTS = ['headwear', 'hairClip', 'glasses', 'mask', 'ear', 'iris', 'top', 'bottom', 'shoes', 'back', 'tool', 'badge', 'bg']
 const GLB_BUFFERS = new Map()
 const GLB_TEMPLATES = new Map()
 
@@ -154,8 +154,9 @@ export function itemAnchor(slot, itemId) {
   // 满分铅笔按 items.json 交付为衣襟口袋固定位，不挂 handR（v1 左右手命名有陷阱）。
   if (slot === 'tool' && itemId === 'b6-tool-pencil') return 'pocket'
   const anchors = {
-    headwear: 'crown', glasses: 'face', mask: 'face', iris: 'iris', top: 'torso',
+    headwear: 'crown', hairClip: 'hair-side', glasses: 'face', mask: 'face', ear: 'ear', iris: 'iris', top: 'torso',
     bottom: 'avatar-root', shoes: 'avatar-root',
+    // cw2 手持 GLB 根已烘焙 v1 右手 +X 世界坐标，直接挂 avatar root，不套 handR 局部骨骼
     back: 'back', tool: 'right-hand', badge: 'chest', bg: 'stage'
   }
   return anchors[slot]

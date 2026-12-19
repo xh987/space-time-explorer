@@ -593,7 +593,7 @@
                     <text class="shop-row-name">{{ item.name }}</text>
                     <text class="shop-row-sub">{{ layerItemSub(item) }}</text>
                   </view>
-                  <view v-if="!layerItemOwned(item.id) && !item.achievement && !item.achievementPending" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
+                  <view v-if="!layerItemOwned(item.id) && !item.achievement && (!item.achievementPending || item.price > 0)" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
                     <text class="shop-row-price-num">{{ item.price }}</text>
                     <text class="shop-row-price-unit">金币</text>
                   </view>

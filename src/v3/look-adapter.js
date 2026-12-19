@@ -14,6 +14,7 @@
 
 import { lookForTheme, resolveLook, lookItem } from './catalog.js'
 import { faceConflict, getFaceProfile } from './face-rules.js'
+import { headwearBlocksHairClip } from './wearable-conflicts.js'
 import { HAIR_COLORS } from '../utils/partnerCatalog.js'
 
 // beta.9：2D 已有 8 个发色（hc-*）透传到 3D look；未知/脏值安全回退为无发色。
@@ -107,6 +108,41 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   const headwearItem = lookItem(requestedHeadwear)
   const headwearActive = headwearItem && headwearItem.slot === 'headwear' ? headwearItem : null
   const clearedByHeadwear = new Set((headwearActive && headwearActive.clearSlotsOnWear) || [])
+
+  // beta.10 独立 hairClip 层（不复用 hair / hairstyle 槽）：只接受 cw2 精确模型；
+  // 按实际佩戴位置，与穿插/全包遮挡的头饰互斥，与耳饰、眼镜、面饰可共存。
+  const requestedHairClip = typeof source.hairClip === 'string' ? source.hairClip.trim() : ''
+  if (requestedHairClip) {
+    const clipItem = lookItem(requestedHairClip)
+    if (!clipItem || clipItem.slot !== 'hairClip' || clipItem.renderless) {
+      resolutions.push({ slot: 'hairClip', formalId: requestedHairClip, modelId: null, status: 'not-3d' })
+    } else {
+      const headwearForClip = look.headwear || requestedHeadwear
+      const blocked = clearedByHeadwear.has('hairClip')
+        || headwearBlocksHairClip(requestedHeadwear, requestedHairClip)
+        || headwearBlocksHairClip(headwearForClip, requestedHairClip)
+      if (blocked) {
+        resolutions.push({ slot: 'hairClip', formalId: requestedHairClip, modelId: null, status: 'suppressed-by-headwear', headwear: headwearForClip || null })
+      } else {
+        look.hairClip = requestedHairClip
+        resolutions.push({ slot: 'hairClip', formalId: requestedHairClip, modelId: requestedHairClip, status: 'exact' })
+      }
+    }
+  }
+
+  // beta.10 独立 ear 层：cw2 一对耳饰占一个耳饰槽；全包头盔清耳饰；老 2D 耳饰不进 3D。
+  const requestedEar = typeof source.ear === 'string' ? source.ear.trim() : ''
+  if (requestedEar) {
+    const earItem = lookItem(requestedEar)
+    if (!earItem || earItem.slot !== 'ear' || earItem.renderless) {
+      resolutions.push({ slot: 'ear', formalId: requestedEar, modelId: null, status: 'not-3d' })
+    } else if (clearedByHeadwear.has('ear')) {
+      resolutions.push({ slot: 'ear', formalId: requestedEar, modelId: null, status: 'suppressed-by-headwear', headwear: headwearActive.id })
+    } else {
+      look.ear = requestedEar
+      resolutions.push({ slot: 'ear', formalId: requestedEar, modelId: requestedEar, status: 'exact' })
+    }
+  }
 
   // mask：保留到渲染，任意 mask（含老存档 face-mask / 旧面罩）都抑制 glasses。
   const requestedMask = typeof source.mask === 'string' ? source.mask : ''
@@ -240,6 +276,13 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
 
   const finalLook = resolveLook(look)
   if (allowedIris) finalLook.iris = allowedIris
+  // 按位置互斥在 resolveLook 中兜底：记录被压下的发夹/耳饰，便于回归断言
+  if (look.hairClip && !finalLook.hairClip) {
+    resolutions.push({ slot: 'hairClip', formalId: look.hairClip, modelId: null, status: 'suppressed-by-headwear' })
+  }
+  if (look.ear && !finalLook.ear) {
+    resolutions.push({ slot: 'ear', formalId: look.ear, modelId: null, status: 'suppressed-by-mask' })
+  }
   return { look: finalLook, theme: themeId, resolutions }
 }
 
