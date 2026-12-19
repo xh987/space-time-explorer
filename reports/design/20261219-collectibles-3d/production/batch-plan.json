@@ -3,7 +3,7 @@
   "total": 100,
   "batchCount": 10,
   "perBatch": 10,
-  "note": "B01-B08 are produced: history 20/20, geography 20/20, morality 20/20 and biology 20/20. B09-B10 are planned only and must wait for explicit approval after each batch.",
+  "note": "B01-B09 are produced: history 20/20, geography 20/20, morality 20/20, biology 20/20 and chemistry 001-010. B10 is planned only and must wait for explicit approval after each batch.",
   "batches": [
     {
       "batch": "B01",
@@ -168,7 +168,9 @@
         "che-008",
         "che-009",
         "che-010"
-      ]
+      ],
+      "status": "produced",
+      "selection": "chemistry first ten: element cube, test tube, flask, alum crystals, pH strip, alcohol lamp, matches, activated carbon, color card and ore specimen"
     },
     {
       "batch": "B10",
@@ -196,8 +198,9 @@
     "B05",
     "B06",
     "B07",
-    "B08"
+    "B08",
+    "B09"
   ],
-  "completedCollectibleIds": 80,
-  "remainingCollectibleIds": 20
+  "completedCollectibleIds": 90,
+  "remainingCollectibleIds": 10
 }

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "che-001",
+    "name": "元素方块",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 7.21823,
+      "position": [
+        2.18957,
+        1.3773,
+        6.73882
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 306,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 3,
+      "boundsMin": [
+        -1.2,
+        -1.2,
+        -1.2
+      ],
+      "boundsMax": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "size": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-002",
+    "name": "试管",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.42962,
+      "position": [
+        1.64702,
+        1.03602,
+        5.069
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3344,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.39234,
+        -1.2,
+        -0.39234
+      ],
+      "boundsMax": [
+        0.39234,
+        1.2,
+        0.39234
+      ],
+      "size": [
+        0.78468,
+        2.4,
+        0.78468
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-003",
+    "name": "烧瓶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.3909,
+      "position": [
+        1.93861,
+        1.21944,
+        5.96644
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3644,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.82642,
+        -1.2,
+        -0.82642
+      ],
+      "boundsMax": [
+        0.82642,
+        1.2,
+        0.82642
+      ],
+      "size": [
+        1.65283,
+        2.4,
+        1.65283
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-004",
+    "name": "明矾晶体",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        -0.04771,
+        -0.04499,
+        0.03474
+      ],
+      "distance": 5.5137,
+      "position": [
+        1.62481,
+        1.00707,
+        5.18223
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 220,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.94344,
+        -1.05796,
+        -0.66962
+      ],
+      "boundsMax": [
+        0.84802,
+        0.96798,
+        0.7391
+      ],
+      "size": [
+        1.79146,
+        2.02594,
+        1.40872
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-005",
+    "name": "pH 试纸",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.05324,
+      "position": [
+        1.53285,
+        0.9642,
+        4.71762
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2402,
+      "meshes": 9,
+      "materials": 9,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -0.36464,
+        -1.2,
+        -0.05801
+      ],
+      "boundsMax": [
+        0.36464,
+        1.2,
+        0.05801
+      ],
+      "size": [
+        0.72928,
+        2.4,
+        0.11602
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-006",
+    "name": "酒精灯",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.05558,
+      "position": [
+        1.8369,
+        1.15546,
+        5.65338
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3504,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.82204,
+        -1.2,
+        -0.62722
+      ],
+      "boundsMax": [
+        0.82204,
+        1.2,
+        0.62722
+      ],
+      "size": [
+        1.64407,
+        2.4,
+        1.25444
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-007",
+    "name": "火柴",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.29466,
+      "position": [
+        1.60608,
+        1.01027,
+        4.943
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 2044,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.89336,
+        -0.37044
+      ],
+      "boundsMax": [
+        1.2,
+        0.89336,
+        0.37044
+      ],
+      "size": [
+        2.4,
+        1.78672,
+        0.74088
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-008",
+    "name": "活性炭",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0.01982,
+        0.01401,
+        -0.00248
+      ],
+      "distance": 5.58601,
+      "position": [
+        1.71428,
+        1.07987,
+        5.21253
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3060,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.00517,
+        -1.03014,
+        -0.63721
+      ],
+      "boundsMax": [
+        1.04481,
+        1.05815,
+        0.63225
+      ],
+      "size": [
+        2.04998,
+        2.08829,
+        1.26946
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-009",
+    "name": "比色卡",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.30221,
+      "position": [
+        1.60837,
+        1.01171,
+        4.95005
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3166,
+      "meshes": 11,
+      "materials": 11,
+      "embeddedTextures": 1,
+      "boundsMin": [
+        -1.00851,
+        -1.2,
+        -0.11591
+      ],
+      "boundsMax": [
+        1.00851,
+        1.2,
+        0.11591
+      ],
+      "size": [
+        2.01702,
+        2.4,
+        0.23182
+      ],
+      "source": "procedural-b09"
+    }
+  },
+  {
+    "id": "che-010",
+    "name": "矿石标本",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0.01813,
+        0.01896,
+        -0.03802
+      ],
+      "distance": 5.31549,
+      "position": [
+        1.63053,
+        1.03321,
+        4.92443
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 684,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.94538,
+        -0.87255,
+        -0.81954
+      ],
+      "boundsMax": [
+        0.98165,
+        0.91047,
+        0.7435
+      ],
+      "size": [
+        1.92703,
+        1.78302,
+        1.56304
+      ],
+      "source": "procedural-b09"
+    }
+  }
+]
