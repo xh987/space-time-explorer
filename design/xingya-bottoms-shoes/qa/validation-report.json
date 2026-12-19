@@ -1,0 +1,48 @@
+{
+  "validatedAt": "2026-12-19",
+  "scope": "GLB parse/root/triangles, PNG/WebP dimensions, product alpha, manifest counts. Does not validate device rendering, animation or all outfit combinations.",
+  "items": [
+    {
+      "id": "bot-pants",
+      "triangles": 1452,
+      "status": "pass"
+    },
+    {
+      "id": "bot-cargo",
+      "triangles": 3252,
+      "status": "pass"
+    },
+    {
+      "id": "b7-bottom-cloud-jogger",
+      "triangles": 3484,
+      "status": "pass"
+    },
+    {
+      "id": "b7-bottom-star-shorts",
+      "triangles": 1792,
+      "status": "pass"
+    },
+    {
+      "id": "shoe-sneaker",
+      "triangles": 4264,
+      "status": "pass"
+    },
+    {
+      "id": "shoe-boot",
+      "triangles": 3648,
+      "status": "pass"
+    },
+    {
+      "id": "shoe-tall",
+      "triangles": 3936,
+      "status": "pass"
+    },
+    {
+      "id": "b7-shoe-orbit-runner",
+      "triangles": 6208,
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

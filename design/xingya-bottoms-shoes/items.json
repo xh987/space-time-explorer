@@ -1,0 +1,796 @@
+{
+  "schema": "xingya.bottoms-shoes-integration-package/v1",
+  "exportedAt": "2026-12-19",
+  "source": {
+    "repository": "space-time-explorer",
+    "designBranch": "design/xingya-bottoms-shoes",
+    "baseCommit": "4a546c7",
+    "referenceRuntimeBranch": "origin/feat/xingya-beta8 @ e13d8dd",
+    "legacyPriceSource": "src/utils/partnerItems.js @ 4a546c7",
+    "baseGlbSha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "originalMaskSha256": "ab3e2dc808cc9492d111b19c8282f1f330b0b73fd9b06bd96d1d308e216ab2f8"
+  },
+  "status": "Design handoff only. No formal catalog, price, ownership, payment, hair-color or base-GLB changes.",
+  "coordinateSystem": {
+    "units": "normalized v1 avatar units; feet y=0",
+    "axes": "+Y up, +Z face, +X character-left, right-handed",
+    "root": "identity named root; geometry already in v1 root coordinates; do not reapply transform"
+  },
+  "contents": {
+    "items": 8,
+    "bottoms": 4,
+    "shoes": 4,
+    "legacyFormalIds": 5,
+    "newDesignIds": 3
+  },
+  "uv": {
+    "originalMask": "not modified; supplied as source reference in docs only",
+    "supplementMask": "uv/xingya-lower-mask.png",
+    "partIds": {
+      "coat": 1,
+      "pants": 2,
+      "boots": 3,
+      "iris": 4
+    },
+    "note": "Supplement reclassifies measured lower-body triangles and original blue/red mislabeled pixels; yellow coat pixels are protected. Validate against all current tops before production adoption."
+  },
+  "avatarImages": "No head-only 36/48/64 avatars: pants/shoes are unrecognizable in circular head crop. Full-avatar cache keys must include bottom and shoes.",
+  "batchAdvice": {
+    "batch1": "4 bottoms + 4 shoes in this package",
+    "batch2": [
+      "skirt / overall shorts",
+      "subject-themed lower hems only after top z audit",
+      "two everyday shoe colors after telemetry"
+    ],
+    "later": [
+      "dresses require top/bottom conflict policy",
+      "animation/socket follow if v1 motion is introduced"
+    ],
+    "doNotStart": "hair color pending development conclusion"
+  },
+  "items": [
+    {
+      "id": "bot-pants",
+      "name": "长裤",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "bot-pants",
+      "price": 150,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/bot-pants.glb",
+      "productPng176": "products/bot-pants-176.png",
+      "thumbnailWebp176": "thumbnails/bot-pants.webp",
+      "preview700": "previews/bot-pants-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/bot-pants-quarter-430.png",
+        "375": "tryon/full/bot-pants-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/bot-pants-quarter-430.png",
+        "375": "tryon/lower/bot-pants-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.60783,
+          0.315,
+          -0.345
+        ],
+        "boundsMax": [
+          0.60783,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.315,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "靛蓝直筒裤 + 同色腰头，裤脚盖住原靴筒上沿"
+      },
+      "baseRecolor": {
+        "pants": "#45617d",
+        "boots": "#344b63"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#45617d",
+        "deep": "#344b63",
+        "seam": "#6f89a2",
+        "accent": "#e7d7a6"
+      },
+      "geometry": {
+        "triangles": 1452,
+        "vertices": 1802,
+        "rootNode": "bot-pants",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "bot-cargo",
+      "name": "工装裤",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "bot-cargo",
+      "price": 190,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/bot-cargo.glb",
+      "productPng176": "products/bot-cargo-176.png",
+      "thumbnailWebp176": "thumbnails/bot-cargo.webp",
+      "preview700": "previews/bot-cargo-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/bot-cargo-quarter-430.png",
+        "375": "tryon/full/bot-cargo-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/bot-cargo-quarter-430.png",
+        "375": "tryon/lower/bot-cargo-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.62299,
+          0.315,
+          -0.345
+        ],
+        "boundsMax": [
+          0.62299,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.315,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "橄榄绿宽松裤腿 + 双侧立体工装袋与袋盖"
+      },
+      "baseRecolor": {
+        "pants": "#78864d",
+        "boots": "#596739"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#78864d",
+        "deep": "#596739",
+        "seam": "#a4ae76",
+        "accent": "#e4c46d"
+      },
+      "geometry": {
+        "triangles": 3252,
+        "vertices": 7202,
+        "rootNode": "bot-cargo",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "b7-bottom-cloud-jogger",
+      "name": "云朵束脚裤",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": false,
+      "sourceId": "b7-bottom-cloud-jogger",
+      "price": 180,
+      "priceStatus": "design-suggestion-only",
+      "model": "models/b7-bottom-cloud-jogger.glb",
+      "productPng176": "products/b7-bottom-cloud-jogger-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-cloud-jogger.webp",
+      "preview700": "previews/b7-bottom-cloud-jogger-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-cloud-jogger-quarter-430.png",
+        "375": "tryon/full/b7-bottom-cloud-jogger-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-cloud-jogger-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-cloud-jogger-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.60683,
+          0.31,
+          -0.345
+        ],
+        "boundsMax": [
+          0.60683,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.315,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "薄荷色蓬松裤腿 + 奶白侧条、云朵贴布和收紧裤脚"
+      },
+      "baseRecolor": {
+        "pants": "#86c8b4",
+        "boots": "#559b8b"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#86c8b4",
+        "deep": "#559b8b",
+        "seam": "#d8f0df",
+        "accent": "#f4e5b3"
+      },
+      "geometry": {
+        "triangles": 3484,
+        "vertices": 3887,
+        "rootNode": "b7-bottom-cloud-jogger",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "b7-bottom-star-shorts",
+      "name": "星章短裤套装",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": false,
+      "sourceId": "b7-bottom-star-shorts",
+      "price": 170,
+      "priceStatus": "design-suggestion-only",
+      "model": "models/b7-bottom-star-shorts.glb",
+      "productPng176": "products/b7-bottom-star-shorts-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-star-shorts.webp",
+      "preview700": "previews/b7-bottom-star-shorts-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-star-shorts-quarter-430.png",
+        "375": "tryon/full/b7-bottom-star-shorts-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-star-shorts-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-star-shorts-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.64384,
+          0.335,
+          -0.345
+        ],
+        "boundsMax": [
+          0.64384,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.657,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "雾蓝卷边短裤 + 金星贴布，搭配奶白短袜；运行时恢复裤区为腿部肤色"
+      },
+      "baseRecolor": {
+        "pants": "#f0c3a7",
+        "boots": "#f3ecd9"
+      },
+      "exposeThighs": true,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#687db2",
+        "deep": "#4c5f91",
+        "seam": "#aab8dc",
+        "accent": "#f2ca5c",
+        "sock": "#f3ecd9",
+        "stripe": "#4b9d95"
+      },
+      "geometry": {
+        "triangles": 1792,
+        "vertices": 2222,
+        "rootNode": "b7-bottom-star-shorts",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "shoe-sneaker",
+      "name": "帆布鞋",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "shoe-sneaker",
+      "price": 120,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/shoe-sneaker.glb",
+      "productPng176": "products/shoe-sneaker-176.png",
+      "thumbnailWebp176": "thumbnails/shoe-sneaker.webp",
+      "preview700": "previews/shoe-sneaker-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/shoe-sneaker-quarter-430.png",
+        "375": "tryon/full/shoe-sneaker-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/shoe-sneaker-quarter-430.png",
+        "375": "tryon/lower/shoe-sneaker-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.57819,
+          0.012,
+          -0.2854
+        ],
+        "boundsMax": [
+          0.57819,
+          0.4,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.012,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "奶白低帮帆布鞋 + 蓝色橡胶底边和深色鞋带"
+      },
+      "baseRecolor": {
+        "boots": "#f1ecdf"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": "#f3ecd9",
+      "palette": {
+        "cloth": "#f1ecdf",
+        "deep": "#3d8fbd",
+        "sole": "#f7f0dc",
+        "outsole": "#397fa7",
+        "lace": "#425c72",
+        "accent": "#e8c66b"
+      },
+      "geometry": {
+        "triangles": 4264,
+        "vertices": 5822,
+        "rootNode": "shoe-sneaker",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "shoe-boot",
+      "name": "短靴",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "shoe-boot",
+      "price": 150,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/shoe-boot.glb",
+      "productPng176": "products/shoe-boot-176.png",
+      "thumbnailWebp176": "thumbnails/shoe-boot.webp",
+      "preview700": "previews/shoe-boot-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/shoe-boot-quarter-430.png",
+        "375": "tryon/full/shoe-boot-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/shoe-boot-quarter-430.png",
+        "375": "tryon/lower/shoe-boot-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.67341,
+          0.012,
+          -0.34158
+        ],
+        "boundsMax": [
+          0.67341,
+          0.473,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.012,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "棕色圆头短靴 + 深色鞋底、靴口和金色侧扣"
+      },
+      "baseRecolor": {
+        "boots": "#76503b"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": true,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#76503b",
+        "deep": "#50362b",
+        "sole": "#3f302a",
+        "outsole": "#2f2724",
+        "lace": "#d3b174",
+        "accent": "#d9b35f"
+      },
+      "geometry": {
+        "triangles": 3648,
+        "vertices": 3574,
+        "rootNode": "shoe-boot",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "shoe-tall",
+      "name": "长靴",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "shoe-tall",
+      "price": 180,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/shoe-tall.glb",
+      "productPng176": "products/shoe-tall-176.png",
+      "thumbnailWebp176": "thumbnails/shoe-tall.webp",
+      "preview700": "previews/shoe-tall-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/shoe-tall-quarter-430.png",
+        "375": "tryon/full/shoe-tall-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/shoe-tall-quarter-430.png",
+        "375": "tryon/lower/shoe-tall-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.68541,
+          0.012,
+          -0.3535
+        ],
+        "boundsMax": [
+          0.68541,
+          0.653,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.012,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "炭黑长筒靴 + 灰紫靴口、踝部绑带和小金星"
+      },
+      "baseRecolor": {
+        "boots": "#41434f"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": true,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#41434f",
+        "deep": "#2e303a",
+        "sole": "#302d31",
+        "outsole": "#25242a",
+        "lace": "#777b91",
+        "accent": "#e5c36a"
+      },
+      "geometry": {
+        "triangles": 3936,
+        "vertices": 3774,
+        "rootNode": "shoe-tall",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "b7-shoe-orbit-runner",
+      "name": "星轨运动鞋",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": false,
+      "sourceId": "b7-shoe-orbit-runner",
+      "price": 200,
+      "priceStatus": "design-suggestion-only",
+      "model": "models/b7-shoe-orbit-runner.glb",
+      "productPng176": "products/b7-shoe-orbit-runner-176.png",
+      "thumbnailWebp176": "thumbnails/b7-shoe-orbit-runner.webp",
+      "preview700": "previews/b7-shoe-orbit-runner-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-shoe-orbit-runner-quarter-430.png",
+        "375": "tryon/full/b7-shoe-orbit-runner-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-shoe-orbit-runner-quarter-430.png",
+        "375": "tryon/lower/b7-shoe-orbit-runner-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.58165,
+          0.004,
+          -0.28884
+        ],
+        "boundsMax": [
+          0.58165,
+          0.42,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.004,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "青绿/雾紫厚底跑鞋 + 金色星轨侧饰和珊瑚色鞋舌"
+      },
+      "baseRecolor": {
+        "boots": "#4d9f9a"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": "#f0c3a7",
+      "palette": {
+        "cloth": "#4d9f9a",
+        "deep": "#5d5b91",
+        "sole": "#f1e8d4",
+        "outsole": "#514d79",
+        "lace": "#e9e4d7",
+        "accent": "#f0c75b",
+        "coral": "#ed8068"
+      },
+      "geometry": {
+        "triangles": 6208,
+        "vertices": 10514,
+        "rootNode": "b7-shoe-orbit-runner",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    }
+  ]
+}

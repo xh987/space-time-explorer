@@ -1,0 +1,825 @@
+{
+  "generatedAt": "2026-12-19T09:43:29.709Z",
+  "items": [
+    {
+      "id": "bot-pants",
+      "bytes": 73704,
+      "triangles": 1452,
+      "meshes": [
+        {
+          "name": "waist-closure",
+          "triangles": 112
+        },
+        {
+          "name": "waistband",
+          "triangles": 56
+        },
+        {
+          "name": "leg-L",
+          "triangles": 288
+        },
+        {
+          "name": "hem-stitch-L",
+          "triangles": 192
+        },
+        {
+          "name": "leg-R",
+          "triangles": 288
+        },
+        {
+          "name": "hem-stitch-R",
+          "triangles": 192
+        },
+        {
+          "name": "fly-seam",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-R",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-L",
+          "triangles": 108
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.6078296899795532,
+          0.3149999976158142,
+          -0.3449999988079071
+        ],
+        "max": [
+          0.6078296899795532,
+          0.9810000017881394,
+          0.35499998927116394
+        ],
+        "size": [
+          1.2156593799591064,
+          0.6660000041723252,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "id": "bot-cargo",
+      "bytes": 251704,
+      "triangles": 3252,
+      "meshes": [
+        {
+          "name": "waist-closure",
+          "triangles": 112
+        },
+        {
+          "name": "waistband",
+          "triangles": 56
+        },
+        {
+          "name": "leg-L",
+          "triangles": 288
+        },
+        {
+          "name": "hem-stitch-L",
+          "triangles": 192
+        },
+        {
+          "name": "cargo-pocket-L",
+          "triangles": 300
+        },
+        {
+          "name": "cargo-pocket-flap-L",
+          "triangles": 300
+        },
+        {
+          "name": "cargo-button-L",
+          "triangles": 300
+        },
+        {
+          "name": "leg-R",
+          "triangles": 288
+        },
+        {
+          "name": "hem-stitch-R",
+          "triangles": 192
+        },
+        {
+          "name": "cargo-pocket-R",
+          "triangles": 300
+        },
+        {
+          "name": "cargo-pocket-flap-R",
+          "triangles": 300
+        },
+        {
+          "name": "cargo-button-R",
+          "triangles": 300
+        },
+        {
+          "name": "fly-seam",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-R",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-L",
+          "triangles": 108
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.6229919791221619,
+          0.3149999976158142,
+          -0.3449999988079071
+        ],
+        "max": [
+          0.6229919791221619,
+          0.9810000017881394,
+          0.35499998927116394
+        ],
+        "size": [
+          1.2459839582443237,
+          0.6660000041723252,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "id": "b7-bottom-cloud-jogger",
+      "bytes": 162528,
+      "triangles": 3484,
+      "meshes": [
+        {
+          "name": "waist-closure",
+          "triangles": 112
+        },
+        {
+          "name": "waistband",
+          "triangles": 56
+        },
+        {
+          "name": "leg-L",
+          "triangles": 288
+        },
+        {
+          "name": "elastic-cuff-L",
+          "triangles": 48
+        },
+        {
+          "name": "cuff-rib-L-0",
+          "triangles": 192
+        },
+        {
+          "name": "cuff-rib-L-1",
+          "triangles": 192
+        },
+        {
+          "name": "cuff-rib-L-2",
+          "triangles": 192
+        },
+        {
+          "name": "side-stripe-L",
+          "triangles": 140
+        },
+        {
+          "name": "cloud-puff-a",
+          "triangles": 196
+        },
+        {
+          "name": "cloud-puff-b",
+          "triangles": 196
+        },
+        {
+          "name": "cloud-puff-c",
+          "triangles": 196
+        },
+        {
+          "name": "cloud-base",
+          "triangles": 300
+        },
+        {
+          "name": "leg-R",
+          "triangles": 288
+        },
+        {
+          "name": "elastic-cuff-R",
+          "triangles": 48
+        },
+        {
+          "name": "cuff-rib-R-0",
+          "triangles": 192
+        },
+        {
+          "name": "cuff-rib-R-1",
+          "triangles": 192
+        },
+        {
+          "name": "cuff-rib-R-2",
+          "triangles": 192
+        },
+        {
+          "name": "side-stripe-R",
+          "triangles": 140
+        },
+        {
+          "name": "fly-seam",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-R",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-L",
+          "triangles": 108
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.6068297028541565,
+          0.3100000023841858,
+          -0.3449999988079071
+        ],
+        "max": [
+          0.6068297028541565,
+          0.9810000017881394,
+          0.35499998927116394
+        ],
+        "size": [
+          1.213659405708313,
+          0.6709999994039536,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "id": "b7-bottom-star-shorts",
+      "bytes": 94576,
+      "triangles": 1792,
+      "meshes": [
+        {
+          "name": "waist-closure",
+          "triangles": 112
+        },
+        {
+          "name": "waistband",
+          "triangles": 56
+        },
+        {
+          "name": "leg-L",
+          "triangles": 192
+        },
+        {
+          "name": "bare-leg-L",
+          "triangles": 132
+        },
+        {
+          "name": "rolled-cuff-L",
+          "triangles": 48
+        },
+        {
+          "name": "cuff-edge-L",
+          "triangles": 240
+        },
+        {
+          "name": "shorts-star-patch",
+          "triangles": 76
+        },
+        {
+          "name": "leg-R",
+          "triangles": 192
+        },
+        {
+          "name": "bare-leg-R",
+          "triangles": 132
+        },
+        {
+          "name": "rolled-cuff-R",
+          "triangles": 48
+        },
+        {
+          "name": "cuff-edge-R",
+          "triangles": 240
+        },
+        {
+          "name": "fly-seam",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-R",
+          "triangles": 108
+        },
+        {
+          "name": "belt-loop-L",
+          "triangles": 108
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.6438385844230652,
+          0.33500000834465027,
+          -0.3449999988079071
+        ],
+        "max": [
+          0.6438385844230652,
+          0.9810000017881394,
+          0.35499998927116394
+        ],
+        "size": [
+          1.2876771688461304,
+          0.6459999934434891,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "id": "shoe-sneaker",
+      "bytes": 219440,
+      "triangles": 4264,
+      "meshes": [
+        {
+          "name": "outsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "upper-L",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-L",
+          "triangles": 288
+        },
+        {
+          "name": "ankle-sock-L",
+          "triangles": 88
+        },
+        {
+          "name": "collar-L",
+          "triangles": 312
+        },
+        {
+          "name": "tongue-L",
+          "triangles": 300
+        },
+        {
+          "name": "lace-L-0",
+          "triangles": 108
+        },
+        {
+          "name": "lace-L-1",
+          "triangles": 108
+        },
+        {
+          "name": "lace-L-2",
+          "triangles": 108
+        },
+        {
+          "name": "canvas-star-L",
+          "triangles": 76
+        },
+        {
+          "name": "outsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "upper-R",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-R",
+          "triangles": 288
+        },
+        {
+          "name": "ankle-sock-R",
+          "triangles": 88
+        },
+        {
+          "name": "collar-R",
+          "triangles": 312
+        },
+        {
+          "name": "tongue-R",
+          "triangles": 300
+        },
+        {
+          "name": "lace-R-0",
+          "triangles": 108
+        },
+        {
+          "name": "lace-R-1",
+          "triangles": 108
+        },
+        {
+          "name": "lace-R-2",
+          "triangles": 108
+        },
+        {
+          "name": "canvas-star-R",
+          "triangles": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.5781865119934082,
+          0.012000000104308128,
+          -0.2853987216949463
+        ],
+        "max": [
+          0.5781865119934082,
+          0.4000000059604645,
+          0.577
+        ],
+        "size": [
+          1.1563730239868164,
+          0.38800000585615635,
+          0.8623987216949462
+        ]
+      }
+    },
+    {
+      "id": "shoe-boot",
+      "bytes": 146936,
+      "triangles": 3648,
+      "meshes": [
+        {
+          "name": "outsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "upper-L",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-L",
+          "triangles": 288
+        },
+        {
+          "name": "shaft-L",
+          "triangles": 192
+        },
+        {
+          "name": "cuff-L",
+          "triangles": 48
+        },
+        {
+          "name": "top-rim-L",
+          "triangles": 260
+        },
+        {
+          "name": "lace-L-0",
+          "triangles": 108
+        },
+        {
+          "name": "lace-L-1",
+          "triangles": 108
+        },
+        {
+          "name": "boot-side-stud-L",
+          "triangles": 76
+        },
+        {
+          "name": "outsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "upper-R",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-R",
+          "triangles": 288
+        },
+        {
+          "name": "shaft-R",
+          "triangles": 192
+        },
+        {
+          "name": "cuff-R",
+          "triangles": 48
+        },
+        {
+          "name": "top-rim-R",
+          "triangles": 260
+        },
+        {
+          "name": "lace-R-0",
+          "triangles": 108
+        },
+        {
+          "name": "lace-R-1",
+          "triangles": 108
+        },
+        {
+          "name": "boot-side-stud-R",
+          "triangles": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.6734126806259155,
+          0.012000000104308128,
+          -0.34158429503440857
+        ],
+        "max": [
+          0.6734126806259155,
+          0.4729999899864197,
+          0.577
+        ],
+        "size": [
+          1.346825361251831,
+          0.46099998988211155,
+          0.9185842950344085
+        ]
+      }
+    },
+    {
+      "id": "shoe-tall",
+      "bytes": 156936,
+      "triangles": 3936,
+      "meshes": [
+        {
+          "name": "outsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "upper-L",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-L",
+          "triangles": 288
+        },
+        {
+          "name": "shaft-L",
+          "triangles": 288
+        },
+        {
+          "name": "cuff-L",
+          "triangles": 48
+        },
+        {
+          "name": "top-rim-L",
+          "triangles": 260
+        },
+        {
+          "name": "strap-L",
+          "triangles": 48
+        },
+        {
+          "name": "buckle-L",
+          "triangles": 108
+        },
+        {
+          "name": "buckle-hole-L",
+          "triangles": 108
+        },
+        {
+          "name": "tall-boot-star-L",
+          "triangles": 76
+        },
+        {
+          "name": "outsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "upper-R",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-R",
+          "triangles": 288
+        },
+        {
+          "name": "shaft-R",
+          "triangles": 288
+        },
+        {
+          "name": "cuff-R",
+          "triangles": 48
+        },
+        {
+          "name": "top-rim-R",
+          "triangles": 260
+        },
+        {
+          "name": "strap-R",
+          "triangles": 48
+        },
+        {
+          "name": "buckle-R",
+          "triangles": 108
+        },
+        {
+          "name": "buckle-hole-R",
+          "triangles": 108
+        },
+        {
+          "name": "tall-boot-star-R",
+          "triangles": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.6854127049446106,
+          0.012000000104308128,
+          -0.3534974753856659
+        ],
+        "max": [
+          0.6854127049446106,
+          0.652999997138977,
+          0.577
+        ],
+        "size": [
+          1.3708254098892212,
+          0.6409999970346689,
+          0.9304974753856659
+        ]
+      }
+    },
+    {
+      "id": "b7-shoe-orbit-runner",
+      "bytes": 383444,
+      "triangles": 6208,
+      "meshes": [
+        {
+          "name": "outsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-L",
+          "triangles": 192
+        },
+        {
+          "name": "tread-L-0",
+          "triangles": 108
+        },
+        {
+          "name": "tread-L-1",
+          "triangles": 108
+        },
+        {
+          "name": "tread-L-2",
+          "triangles": 108
+        },
+        {
+          "name": "tread-L-3",
+          "triangles": 108
+        },
+        {
+          "name": "upper-L",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-L",
+          "triangles": 288
+        },
+        {
+          "name": "ankle-sock-L",
+          "triangles": 88
+        },
+        {
+          "name": "collar-L",
+          "triangles": 312
+        },
+        {
+          "name": "tongue-L",
+          "triangles": 300
+        },
+        {
+          "name": "lace-L-0",
+          "triangles": 108
+        },
+        {
+          "name": "lace-L-1",
+          "triangles": 108
+        },
+        {
+          "name": "lace-L-2",
+          "triangles": 108
+        },
+        {
+          "name": "orbit-star-L",
+          "triangles": 76
+        },
+        {
+          "name": "orbit-ring-L",
+          "triangles": 240
+        },
+        {
+          "name": "heel-counter-L",
+          "triangles": 300
+        },
+        {
+          "name": "outsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "midsole-R",
+          "triangles": 192
+        },
+        {
+          "name": "tread-R-0",
+          "triangles": 108
+        },
+        {
+          "name": "tread-R-1",
+          "triangles": 108
+        },
+        {
+          "name": "tread-R-2",
+          "triangles": 108
+        },
+        {
+          "name": "tread-R-3",
+          "triangles": 108
+        },
+        {
+          "name": "upper-R",
+          "triangles": 360
+        },
+        {
+          "name": "toe-round-R",
+          "triangles": 288
+        },
+        {
+          "name": "ankle-sock-R",
+          "triangles": 88
+        },
+        {
+          "name": "collar-R",
+          "triangles": 312
+        },
+        {
+          "name": "tongue-R",
+          "triangles": 300
+        },
+        {
+          "name": "lace-R-0",
+          "triangles": 108
+        },
+        {
+          "name": "lace-R-1",
+          "triangles": 108
+        },
+        {
+          "name": "lace-R-2",
+          "triangles": 108
+        },
+        {
+          "name": "orbit-star-R",
+          "triangles": 76
+        },
+        {
+          "name": "orbit-ring-R",
+          "triangles": 240
+        },
+        {
+          "name": "heel-counter-R",
+          "triangles": 300
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.5816506147384644,
+          0.004000000223517418,
+          -0.2888393700122833
+        ],
+        "max": [
+          0.5816506147384644,
+          0.41999998688697815,
+          0.577
+        ],
+        "size": [
+          1.1633012294769287,
+          0.4159999866634607,
+          0.8658393700122833
+        ]
+      }
+    }
+  ]
+}

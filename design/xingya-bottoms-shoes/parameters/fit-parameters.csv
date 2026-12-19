@@ -1,0 +1,9 @@
+id,slot,anchor,posX,posY,posZ,rotX,rotY,rotZ,scaleX,scaleY,scaleZ,boundsMinY,boundsMaxY,waistY,hemOrSoleY,legOrFootCenterX,triangles
+bot-pants,bottom,root,0,0,0,0,0,0,1,1,1,0.315,0.981,0.944,0.315,0.285,1452
+bot-cargo,bottom,root,0,0,0,0,0,0,1,1,1,0.315,0.981,0.944,0.315,0.285,3252
+b7-bottom-cloud-jogger,bottom,root,0,0,0,0,0,0,1,1,1,0.31,0.981,0.944,0.315,0.285,3484
+b7-bottom-star-shorts,bottom,root,0,0,0,0,0,0,1,1,1,0.335,0.981,0.944,0.657,0.285,1792
+shoe-sneaker,shoes,root,0,0,0,0,0,0,1,1,1,0.012,0.4,,0.012,0.32,4264
+shoe-boot,shoes,root,0,0,0,0,0,0,1,1,1,0.012,0.473,,0.012,0.32,3648
+shoe-tall,shoes,root,0,0,0,0,0,0,1,1,1,0.012,0.653,,0.012,0.32,3936
+b7-shoe-orbit-runner,shoes,root,0,0,0,0,0,0,1,1,1,0.004,0.42,,0.004,0.32,6208

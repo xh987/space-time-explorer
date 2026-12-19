@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%22.9em%22 font-size=%2228%22>✦</text></svg>">
+<title>星芽裤鞋 · GLB 预览</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;color:#34362f;background:#f1efe6}
+body{margin:0;display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{padding:24px 18px;background:#e8e5d9;border-right:1px solid #d6d1c1}
+h1{font-size:20px;margin:0 0 6px}p{font-size:12px;line-height:1.6;color:#6f7064}
+button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font-size:13px;cursor:pointer}
+button:hover{background:#f4f1e8}button.active{background:#fffdf5;border-color:#c9c2ae;box-shadow:0 2px 8px #4b432512}
+main{position:relative;min-height:100vh}canvas{display:block;width:100%;height:100vh}
+#status{position:absolute;left:20px;bottom:18px;font-size:12px;color:#77776a;background:#f1efe6cc;padding:6px 10px;border-radius:8px}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{display:flex;overflow:auto;padding:10px;gap:6px}aside h1,aside p{display:none}button{white-space:nowrap;width:auto}main{min-height:70vh}canvas{height:70vh}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
+</script>
+</head>
+<body>
+<aside><h1>星芽 · 裤鞋首批</h1><p>4 裤 + 4 鞋 · v1 normalized root<br>仅预览 GLB，不含角色 UV 合成。<br>拖动旋转，滚轮缩放。</p><div id="list"></div></aside>
+<main><canvas id="view"></canvas><div id="status">加载中…</div></main>
+<script type="module">
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+const items=[
+ ['bot-pants','长裤'],['bot-cargo','工装裤'],['b7-bottom-cloud-jogger','云朵束脚裤'],['b7-bottom-star-shorts','星章短裤'],
+ ['shoe-sneaker','帆布鞋'],['shoe-boot','短靴'],['shoe-tall','长靴'],['b7-shoe-orbit-runner','星轨运动鞋']
+]
+const canvas=document.querySelector('#view'),status=document.querySelector('#status')
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace
+const scene=new THREE.Scene();const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,100);camera.position.set(2.4,1.5,3.4)
+const controls=new OrbitControls(camera,canvas);controls.target.set(0,.5,0);controls.enableDamping=true
+scene.add(new THREE.HemisphereLight(0xffffff,0x8b806b,2.3))
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(3,5,4);scene.add(key)
+const fill=new THREE.DirectionalLight(0xdcecff,1.0);fill.position.set(-3,2,-2);scene.add(fill)
+const loader=new GLTFLoader();let current=null
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);const aspect=w/h;const height=1.45;camera.left=-height*aspect/2;camera.right=height*aspect/2;camera.top=height/2;camera.bottom=-height/2;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);resize()
+async function select(id,button){
+ status.textContent=`正在加载 ${id}…`
+ if(current){scene.remove(current);current.traverse(o=>{if(o.isMesh){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose())}})}
+ try{
+  const gltf=await loader.loadAsync(`./models/${id}.glb`);current=gltf.scene;scene.add(current)
+  const box=new THREE.Box3().setFromObject(current),center=box.getCenter(new THREE.Vector3());controls.target.copy(center);controls.target.y=Math.max(.45,center.y);controls.update()
+  document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));status.textContent=id
+ }catch(error){status.textContent=`加载失败：${error.message}`;console.error(error)}
+}
+items.forEach(([id,name])=>{const b=document.createElement('button');b.dataset.id=id;b.textContent=`${name}  ${id.startsWith('bot')||id.includes('bottom')?'裤':'鞋'}`;b.onclick=()=>select(id,b);document.querySelector('#list').appendChild(b)})
+select(items[0][0],document.querySelector('button'))
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)})
+</script>
+</body></html>

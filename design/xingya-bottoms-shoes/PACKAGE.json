@@ -1,0 +1,1491 @@
+{
+  "schema": "xingya.bottoms-shoes-integration-package/v1",
+  "exportedAt": "2026-12-19",
+  "source": {
+    "repository": "space-time-explorer",
+    "designBranch": "design/xingya-bottoms-shoes",
+    "baseCommit": "4a546c7",
+    "referenceRuntimeBranch": "origin/feat/xingya-beta8 @ e13d8dd",
+    "legacyPriceSource": "src/utils/partnerItems.js @ 4a546c7",
+    "baseGlbSha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "originalMaskSha256": "ab3e2dc808cc9492d111b19c8282f1f330b0b73fd9b06bd96d1d308e216ab2f8"
+  },
+  "status": "Design handoff only. No formal catalog, price, ownership, payment, hair-color or base-GLB changes.",
+  "coordinateSystem": {
+    "units": "normalized v1 avatar units; feet y=0",
+    "axes": "+Y up, +Z face, +X character-left, right-handed",
+    "root": "identity named root; geometry already in v1 root coordinates; do not reapply transform"
+  },
+  "contents": {
+    "items": 8,
+    "bottoms": 4,
+    "shoes": 4,
+    "legacyFormalIds": 5,
+    "newDesignIds": 3
+  },
+  "uv": {
+    "originalMask": "not modified; supplied as source reference in docs only",
+    "supplementMask": "uv/xingya-lower-mask.png",
+    "partIds": {
+      "coat": 1,
+      "pants": 2,
+      "boots": 3,
+      "iris": 4
+    },
+    "note": "Supplement reclassifies measured lower-body triangles and original blue/red mislabeled pixels; yellow coat pixels are protected. Validate against all current tops before production adoption."
+  },
+  "avatarImages": "No head-only 36/48/64 avatars: pants/shoes are unrecognizable in circular head crop. Full-avatar cache keys must include bottom and shoes.",
+  "batchAdvice": {
+    "batch1": "4 bottoms + 4 shoes in this package",
+    "batch2": [
+      "skirt / overall shorts",
+      "subject-themed lower hems only after top z audit",
+      "two everyday shoe colors after telemetry"
+    ],
+    "later": [
+      "dresses require top/bottom conflict policy",
+      "animation/socket follow if v1 motion is introduced"
+    ],
+    "doNotStart": "hair color pending development conclusion"
+  },
+  "items": [
+    {
+      "id": "bot-pants",
+      "name": "长裤",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "bot-pants",
+      "price": 150,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/bot-pants.glb",
+      "productPng176": "products/bot-pants-176.png",
+      "thumbnailWebp176": "thumbnails/bot-pants.webp",
+      "preview700": "previews/bot-pants-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/bot-pants-quarter-430.png",
+        "375": "tryon/full/bot-pants-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/bot-pants-quarter-430.png",
+        "375": "tryon/lower/bot-pants-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.60783,
+          0.315,
+          -0.345
+        ],
+        "boundsMax": [
+          0.60783,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.315,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "靛蓝直筒裤 + 同色腰头，裤脚盖住原靴筒上沿"
+      },
+      "baseRecolor": {
+        "pants": "#45617d",
+        "boots": "#344b63"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#45617d",
+        "deep": "#344b63",
+        "seam": "#6f89a2",
+        "accent": "#e7d7a6"
+      },
+      "geometry": {
+        "triangles": 1452,
+        "vertices": 1802,
+        "rootNode": "bot-pants",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "bot-cargo",
+      "name": "工装裤",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "bot-cargo",
+      "price": 190,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/bot-cargo.glb",
+      "productPng176": "products/bot-cargo-176.png",
+      "thumbnailWebp176": "thumbnails/bot-cargo.webp",
+      "preview700": "previews/bot-cargo-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/bot-cargo-quarter-430.png",
+        "375": "tryon/full/bot-cargo-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/bot-cargo-quarter-430.png",
+        "375": "tryon/lower/bot-cargo-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.62299,
+          0.315,
+          -0.345
+        ],
+        "boundsMax": [
+          0.62299,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.315,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "橄榄绿宽松裤腿 + 双侧立体工装袋与袋盖"
+      },
+      "baseRecolor": {
+        "pants": "#78864d",
+        "boots": "#596739"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#78864d",
+        "deep": "#596739",
+        "seam": "#a4ae76",
+        "accent": "#e4c46d"
+      },
+      "geometry": {
+        "triangles": 3252,
+        "vertices": 7202,
+        "rootNode": "bot-cargo",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "b7-bottom-cloud-jogger",
+      "name": "云朵束脚裤",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": false,
+      "sourceId": "b7-bottom-cloud-jogger",
+      "price": 180,
+      "priceStatus": "design-suggestion-only",
+      "model": "models/b7-bottom-cloud-jogger.glb",
+      "productPng176": "products/b7-bottom-cloud-jogger-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-cloud-jogger.webp",
+      "preview700": "previews/b7-bottom-cloud-jogger-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-cloud-jogger-quarter-430.png",
+        "375": "tryon/full/b7-bottom-cloud-jogger-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-cloud-jogger-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-cloud-jogger-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.60683,
+          0.31,
+          -0.345
+        ],
+        "boundsMax": [
+          0.60683,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.315,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "薄荷色蓬松裤腿 + 奶白侧条、云朵贴布和收紧裤脚"
+      },
+      "baseRecolor": {
+        "pants": "#86c8b4",
+        "boots": "#559b8b"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#86c8b4",
+        "deep": "#559b8b",
+        "seam": "#d8f0df",
+        "accent": "#f4e5b3"
+      },
+      "geometry": {
+        "triangles": 3484,
+        "vertices": 3887,
+        "rootNode": "b7-bottom-cloud-jogger",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "b7-bottom-star-shorts",
+      "name": "星章短裤套装",
+      "slot": "bottom",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": false,
+      "sourceId": "b7-bottom-star-shorts",
+      "price": 170,
+      "priceStatus": "design-suggestion-only",
+      "model": "models/b7-bottom-star-shorts.glb",
+      "productPng176": "products/b7-bottom-star-shorts-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-star-shorts.webp",
+      "preview700": "previews/b7-bottom-star-shorts-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-star-shorts-quarter-430.png",
+        "375": "tryon/full/b7-bottom-star-shorts-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-star-shorts-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-star-shorts-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.64384,
+          0.335,
+          -0.345
+        ],
+        "boundsMax": [
+          0.64384,
+          0.981,
+          0.355
+        ],
+        "waistY": 0.944,
+        "hemY": 0.657,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "雾蓝卷边短裤 + 金星贴布，搭配奶白短袜；运行时恢复裤区为腿部肤色"
+      },
+      "baseRecolor": {
+        "pants": "#f0c3a7",
+        "boots": "#f3ecd9"
+      },
+      "exposeThighs": true,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#687db2",
+        "deep": "#4c5f91",
+        "seam": "#aab8dc",
+        "accent": "#f2ca5c",
+        "sock": "#f3ecd9",
+        "stripe": "#4b9d95"
+      },
+      "geometry": {
+        "triangles": 1792,
+        "vertices": 2222,
+        "rootNode": "b7-bottom-star-shorts",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "shoe-sneaker",
+      "name": "帆布鞋",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "shoe-sneaker",
+      "price": 120,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/shoe-sneaker.glb",
+      "productPng176": "products/shoe-sneaker-176.png",
+      "thumbnailWebp176": "thumbnails/shoe-sneaker.webp",
+      "preview700": "previews/shoe-sneaker-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/shoe-sneaker-quarter-430.png",
+        "375": "tryon/full/shoe-sneaker-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/shoe-sneaker-quarter-430.png",
+        "375": "tryon/lower/shoe-sneaker-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.57819,
+          0.012,
+          -0.2854
+        ],
+        "boundsMax": [
+          0.57819,
+          0.4,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.012,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "奶白低帮帆布鞋 + 蓝色橡胶底边和深色鞋带"
+      },
+      "baseRecolor": {
+        "boots": "#f1ecdf"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": "#f3ecd9",
+      "palette": {
+        "cloth": "#f1ecdf",
+        "deep": "#3d8fbd",
+        "sole": "#f7f0dc",
+        "outsole": "#397fa7",
+        "lace": "#425c72",
+        "accent": "#e8c66b"
+      },
+      "geometry": {
+        "triangles": 4264,
+        "vertices": 5822,
+        "rootNode": "shoe-sneaker",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "shoe-boot",
+      "name": "短靴",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "shoe-boot",
+      "price": 150,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/shoe-boot.glb",
+      "productPng176": "products/shoe-boot-176.png",
+      "thumbnailWebp176": "thumbnails/shoe-boot.webp",
+      "preview700": "previews/shoe-boot-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/shoe-boot-quarter-430.png",
+        "375": "tryon/full/shoe-boot-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/shoe-boot-quarter-430.png",
+        "375": "tryon/lower/shoe-boot-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.67341,
+          0.012,
+          -0.34158
+        ],
+        "boundsMax": [
+          0.67341,
+          0.473,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.012,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "棕色圆头短靴 + 深色鞋底、靴口和金色侧扣"
+      },
+      "baseRecolor": {
+        "boots": "#76503b"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": true,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#76503b",
+        "deep": "#50362b",
+        "sole": "#3f302a",
+        "outsole": "#2f2724",
+        "lace": "#d3b174",
+        "accent": "#d9b35f"
+      },
+      "geometry": {
+        "triangles": 3648,
+        "vertices": 3574,
+        "rootNode": "shoe-boot",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "shoe-tall",
+      "name": "长靴",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": true,
+      "sourceId": "shoe-tall",
+      "price": 180,
+      "priceStatus": "formal-catalog-existing",
+      "model": "models/shoe-tall.glb",
+      "productPng176": "products/shoe-tall-176.png",
+      "thumbnailWebp176": "thumbnails/shoe-tall.webp",
+      "preview700": "previews/shoe-tall-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/shoe-tall-quarter-430.png",
+        "375": "tryon/full/shoe-tall-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/shoe-tall-quarter-430.png",
+        "375": "tryon/lower/shoe-tall-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.68541,
+          0.012,
+          -0.3535
+        ],
+        "boundsMax": [
+          0.68541,
+          0.653,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.012,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "炭黑长筒靴 + 灰紫靴口、踝部绑带和小金星"
+      },
+      "baseRecolor": {
+        "boots": "#41434f"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": true,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#41434f",
+        "deep": "#2e303a",
+        "sole": "#302d31",
+        "outsole": "#25242a",
+        "lace": "#777b91",
+        "accent": "#e5c36a"
+      },
+      "geometry": {
+        "triangles": 3936,
+        "vertices": 3774,
+        "rootNode": "shoe-tall",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    },
+    {
+      "id": "b7-shoe-orbit-runner",
+      "name": "星轨运动鞋",
+      "slot": "shoes",
+      "anchor": "normalized-v1-avatar-root",
+      "legacyFormalId": false,
+      "sourceId": "b7-shoe-orbit-runner",
+      "price": 200,
+      "priceStatus": "design-suggestion-only",
+      "model": "models/b7-shoe-orbit-runner.glb",
+      "productPng176": "products/b7-shoe-orbit-runner-176.png",
+      "thumbnailWebp176": "thumbnails/b7-shoe-orbit-runner.webp",
+      "preview700": "previews/b7-shoe-orbit-runner-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-shoe-orbit-runner-quarter-430.png",
+        "375": "tryon/full/b7-shoe-orbit-runner-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-shoe-orbit-runner-quarter-430.png",
+        "375": "tryon/lower/b7-shoe-orbit-runner-quarter-375.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.58165,
+          0.004,
+          -0.28884
+        ],
+        "boundsMax": [
+          0.58165,
+          0.42,
+          0.577
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": 0.004,
+        "legCenterX": 0.285,
+        "footCenterX": 0.32,
+        "footForwardZ": 0.565,
+        "notes": "青绿/雾紫厚底跑鞋 + 金色星轨侧饰和珊瑚色鞋舌"
+      },
+      "baseRecolor": {
+        "boots": "#4d9f9a"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": "#f0c3a7",
+      "palette": {
+        "cloth": "#4d9f9a",
+        "deep": "#5d5b91",
+        "sole": "#f1e8d4",
+        "outsole": "#514d79",
+        "lace": "#e9e4d7",
+        "accent": "#f0c75b",
+        "coral": "#ed8068"
+      },
+      "geometry": {
+        "triangles": 6208,
+        "vertices": 10514,
+        "rootNode": "b7-shoe-orbit-runner",
+        "rootTransform": "identity",
+        "textures": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": true,
+        "bottomShoes": "independent; both may coexist"
+      },
+      "renderOrderHint": "opaque accessory after base/top; bare-leg shell polygonOffset -2; no transparency sorting required",
+      "status": "static-v1-design-candidate; runtime registration and device/animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; item follows avatar root only",
+        "all tops, hairstyles, walking and expressions require integration QA"
+      ]
+    }
+  ],
+  "preview": "preview.html; serve this directory over HTTP and open /preview.html. Three.js 0.160.0 modules are vendored under vendor/ with license.",
+  "validation": {
+    "validatedAt": "2026-12-19",
+    "scope": "GLB parse/root/triangles, PNG/WebP dimensions, product alpha, manifest counts. Does not validate device rendering, animation or all outfit combinations.",
+    "items": [
+      {
+        "id": "bot-pants",
+        "triangles": 1452,
+        "status": "pass"
+      },
+      {
+        "id": "bot-cargo",
+        "triangles": 3252,
+        "status": "pass"
+      },
+      {
+        "id": "b7-bottom-cloud-jogger",
+        "triangles": 3484,
+        "status": "pass"
+      },
+      {
+        "id": "b7-bottom-star-shorts",
+        "triangles": 1792,
+        "status": "pass"
+      },
+      {
+        "id": "shoe-sneaker",
+        "triangles": 4264,
+        "status": "pass"
+      },
+      {
+        "id": "shoe-boot",
+        "triangles": 3648,
+        "status": "pass"
+      },
+      {
+        "id": "shoe-tall",
+        "triangles": 3936,
+        "status": "pass"
+      },
+      {
+        "id": "b7-shoe-orbit-runner",
+        "triangles": 6208,
+        "status": "pass"
+      }
+    ],
+    "errors": [],
+    "status": "pass"
+  },
+  "tests": {
+    "passed": 6,
+    "command": "node --test avatar-cache-key.test.mjs source/lower-layers.test.mjs"
+  },
+  "files": [
+    {
+      "path": "INTEGRATION.md",
+      "bytes": 10819,
+      "sha256": "f6cf5f0d3d1da47d3da7e6a3b4bbf5f74b9c3ba6ef621a932cfe899aaa3f567e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1581,
+      "sha256": "2574228e7777a24043b786e05f860ae30b4f3cacc85a7de4dccf618f32fe723b"
+    },
+    {
+      "path": "avatar-cache-key.mjs",
+      "bytes": 1720,
+      "sha256": "8a2b7cceb6512e8e175730ccdb53ea97970a4ecbe8f5b528e763b5f714cca8fc"
+    },
+    {
+      "path": "avatar-cache-key.test.mjs",
+      "bytes": 981,
+      "sha256": "eff4a421207002ebf9df2bc7e554f1d181f7c1f637690126b0825968ed74603e"
+    },
+    {
+      "path": "items.json",
+      "bytes": 23333,
+      "sha256": "05ef969f432d68f4bb1879039d83f4a62fe4b2ebcb4f3ab405abecdd079133d5"
+    },
+    {
+      "path": "models/b7-bottom-cloud-jogger.glb",
+      "bytes": 162528,
+      "sha256": "164f6ee01542c026a6d3465fa8868a8249817650c9f8af0bf9bbd2a83a839e74"
+    },
+    {
+      "path": "models/b7-bottom-star-shorts.glb",
+      "bytes": 94576,
+      "sha256": "a7bad82e221b2e950fa28f19cba2467608880cd56bbe59fe70193470d32995b9"
+    },
+    {
+      "path": "models/b7-shoe-orbit-runner.glb",
+      "bytes": 383444,
+      "sha256": "caabaa6d3fcbdb9869b65d209375200b9436ac3420d855b08874f5a22ff0cdd7"
+    },
+    {
+      "path": "models/bot-cargo.glb",
+      "bytes": 251704,
+      "sha256": "ac00b57d33ceb2e465c1a3bce6782ca1226703dcbedbb9b799197eeeddbb0c1a"
+    },
+    {
+      "path": "models/bot-pants.glb",
+      "bytes": 73704,
+      "sha256": "c433097711d7a840b28dcd691a5ab54804bb16df710e485f80b65b6361385cb1"
+    },
+    {
+      "path": "models/shoe-boot.glb",
+      "bytes": 146936,
+      "sha256": "f0c8722eba27af3a040b19a00b49164023c4b6b463b957ce0c2347e015f4f964"
+    },
+    {
+      "path": "models/shoe-sneaker.glb",
+      "bytes": 219440,
+      "sha256": "27a3add5fb05de5a48d93049f5560ddc5b6dab5c6a296c74a50e76ccb303c134"
+    },
+    {
+      "path": "models/shoe-tall.glb",
+      "bytes": 156936,
+      "sha256": "8b192bb12136856de8568512e4a32be326c99c7a27f82beedbc3084be9543255"
+    },
+    {
+      "path": "parameters/fit-parameters.csv",
+      "bytes": 749,
+      "sha256": "03fc0cae11d48d8b9d727ae7fe4f12ecba4a10ae783ab7cef6519dd390898b10"
+    },
+    {
+      "path": "preview.html",
+      "bytes": 4599,
+      "sha256": "7dea30ec3c1a8f11a6ebbcb89b149624264b9522cc16f331a9603f8461d31ebb"
+    },
+    {
+      "path": "previews/b7-bottom-cloud-jogger-quarter-700.png",
+      "bytes": 123285,
+      "sha256": "05caa60adf1931f613f0699d2f4f07f9ce8a7266eda81ea628719b17d794584b"
+    },
+    {
+      "path": "previews/b7-bottom-star-shorts-quarter-700.png",
+      "bytes": 154324,
+      "sha256": "120e1f8886fa0a887fe31bb79d13e1628b79a124f5571bacb1bf9fd1c7ecb2e5"
+    },
+    {
+      "path": "previews/b7-shoe-orbit-runner-quarter-700.png",
+      "bytes": 202736,
+      "sha256": "f4ef1e462101418e6abe9da98282ed193e4bb92b9254e53cda3ed4ebbd5c69a0"
+    },
+    {
+      "path": "previews/bot-cargo-quarter-700.png",
+      "bytes": 106461,
+      "sha256": "f4e314e8b25815b9141e12ead57fea373eeabc98f97231c326684e3daab59e27"
+    },
+    {
+      "path": "previews/bot-pants-quarter-700.png",
+      "bytes": 102386,
+      "sha256": "cabd46bbd6010876d6117eb617baaac7b83aca68230444858c2834384e6551a8"
+    },
+    {
+      "path": "previews/shoe-boot-quarter-700.png",
+      "bytes": 151669,
+      "sha256": "6298efea607000ee238d18f03c3eba4aadc779cf0e72b45247a35619b09783ed"
+    },
+    {
+      "path": "previews/shoe-sneaker-quarter-700.png",
+      "bytes": 175166,
+      "sha256": "840e2e92b1dcd3135978240c8e1a33bec9887e6221d0f04e094318d76c89995c"
+    },
+    {
+      "path": "previews/shoe-tall-quarter-700.png",
+      "bytes": 146942,
+      "sha256": "c9a91b6e3d7887cacca80042280bd0105d5d1e4b7ed1e494c8054ba8320682d0"
+    },
+    {
+      "path": "products/b7-bottom-cloud-jogger-176.png",
+      "bytes": 20563,
+      "sha256": "62f8fac42bbaf8dbfd65a7a0bc7a13e1378c587ce529bf28f1f194820336144e"
+    },
+    {
+      "path": "products/b7-bottom-star-shorts-176.png",
+      "bytes": 20455,
+      "sha256": "ed121b8a96614b17601e9eaefc5fc6ec85dc19819ce160483a10bb3692012937"
+    },
+    {
+      "path": "products/b7-shoe-orbit-runner-176.png",
+      "bytes": 21547,
+      "sha256": "97c2b9081838c0acd97e7cc26d10cd0fa29b937425a87c1dfbc68df1542cc4fb"
+    },
+    {
+      "path": "products/bot-cargo-176.png",
+      "bytes": 16975,
+      "sha256": "a72f574d7bd76247283ac4789aaf61028dac346573884d32d93bdc7c4e71bd74"
+    },
+    {
+      "path": "products/bot-pants-176.png",
+      "bytes": 16584,
+      "sha256": "325859d8413fb2603783008ab58363adf8470eab1692dde590c797e474d2fa14"
+    },
+    {
+      "path": "products/shoe-boot-176.png",
+      "bytes": 20063,
+      "sha256": "780e1dd490cf4f295486dbfa009b10d17191eb0d96720aa5dcbbf8deaca88223"
+    },
+    {
+      "path": "products/shoe-sneaker-176.png",
+      "bytes": 19088,
+      "sha256": "192ed67d8fe0d7f36acab4e877dd687ace472c589171f1fce20b65b3e816f946"
+    },
+    {
+      "path": "products/shoe-tall-176.png",
+      "bytes": 20044,
+      "sha256": "1f6013cad60a1141a97aa742b21b5d4a07349d9dbcfb22a6c770c21d76671a81"
+    },
+    {
+      "path": "qa/capture-report.json",
+      "bytes": 6650,
+      "sha256": "e606b441184dd76cf87e041f072a7a61ee48837cc3646bc485f26e974c9a8dcf"
+    },
+    {
+      "path": "qa/combinations/cross-jogger-runner.png",
+      "bytes": 465448,
+      "sha256": "5186f59bc75bccfecdba70fd827768e1208f7f5944a7ba2f06e3c74b4e01d428"
+    },
+    {
+      "path": "qa/combinations/cross-pants-sneaker.png",
+      "bytes": 443989,
+      "sha256": "7d3de677f2ef1dbfda657851a673bccdddddad8faaf3f6ffaf47567b71e269ec"
+    },
+    {
+      "path": "qa/combinations/cross-shorts-sneaker.png",
+      "bytes": 503053,
+      "sha256": "65b45493beec7871c97287d985dc5151151d4e54d36bb8e7ac96849c23106415"
+    },
+    {
+      "path": "qa/combinations/cross-shorts-tall.png",
+      "bytes": 452375,
+      "sha256": "412df8d3ba004d28ca667ddd31109181c6bbb5f28d8cd92fc557caba5b5c964c"
+    },
+    {
+      "path": "qa/eight-items-contact-sheet.png",
+      "bytes": 221479,
+      "sha256": "66c0e23110bd4e1a85df70eb41e0e9bce8307123d504e820489312bbf28e282d"
+    },
+    {
+      "path": "qa/full-contact-sheet.png",
+      "bytes": 95066,
+      "sha256": "d96990447185185fe2f9300a04cd23894298c5c8e83e41b6c8f2dac0757efde4"
+    },
+    {
+      "path": "qa/geometry-report.json",
+      "bytes": 16507,
+      "sha256": "dfc706fbf438a1cc9b9705e4956fd4336d72cb2c113d8a4af2f7a5ed28ed5aaa"
+    },
+    {
+      "path": "qa/lower-contact-sheet.png",
+      "bytes": 237076,
+      "sha256": "81d4fced2fe0a8349c8419eee75a4dba484e61b9da755347e3e52ff5a48508b9"
+    },
+    {
+      "path": "qa/validation-report.json",
+      "bytes": 981,
+      "sha256": "4b9a57269e62434c82c85232c98e326422d98ebbfd1d152c833080f6d30e5199"
+    },
+    {
+      "path": "qa/views/b7-bottom-cloud-jogger-back.png",
+      "bytes": 292027,
+      "sha256": "9211121e6a69bd7d303597b8de30ba92f9801ba7d731e460773c8ec2c9e50ae2"
+    },
+    {
+      "path": "qa/views/b7-bottom-cloud-jogger-front.png",
+      "bytes": 365295,
+      "sha256": "a4156b562e0cd461f390d692289c2d5e3f01342d416410b7a0d782077b709858"
+    },
+    {
+      "path": "qa/views/b7-bottom-cloud-jogger-side.png",
+      "bytes": 288086,
+      "sha256": "2e8b8b6ff59db1379c0eb6baab67509546cb5c2ad6a7e73866129aa6036cff01"
+    },
+    {
+      "path": "qa/views/b7-bottom-star-shorts-back.png",
+      "bytes": 331508,
+      "sha256": "e05b1aec407f8d162c6e2f11c587c932f9aa32c4e3abd5df531cd98c30814f6a"
+    },
+    {
+      "path": "qa/views/b7-bottom-star-shorts-front.png",
+      "bytes": 402065,
+      "sha256": "7c1da586ccad00b3e3047b645e64a0f80160718a8e1a3679c5ef2b3e68d2f24b"
+    },
+    {
+      "path": "qa/views/b7-bottom-star-shorts-side.png",
+      "bytes": 312243,
+      "sha256": "6a02c8cf8458e6ebc44b535b8f726f050154225670abd33040473f0c55fd0d5b"
+    },
+    {
+      "path": "qa/views/b7-shoe-orbit-runner-back.png",
+      "bytes": 302409,
+      "sha256": "f4fb0b1ccd9185f72173200cd1657659aef48863f730ce81cd2e2d5a0a7d715b"
+    },
+    {
+      "path": "qa/views/b7-shoe-orbit-runner-front.png",
+      "bytes": 358648,
+      "sha256": "33d53fa8aead996ae9497c3c62098145e387ea534981eac9e1566fe13d7a5cf0"
+    },
+    {
+      "path": "qa/views/b7-shoe-orbit-runner-side.png",
+      "bytes": 298833,
+      "sha256": "9a4b200db5bb0cc84aa365a248a6d466088a7459fa205c7f9bbe9e8a45683a60"
+    },
+    {
+      "path": "qa/views/bot-cargo-back.png",
+      "bytes": 289051,
+      "sha256": "47b731977eca0f6bf67f26c7fb223ea58b353100c3b734320ce14ab672bc3c6a"
+    },
+    {
+      "path": "qa/views/bot-cargo-front.png",
+      "bytes": 362934,
+      "sha256": "254e0caa56e1e8cf18b3af2987ea4d2d283909915645af0f03f827baa4e46669"
+    },
+    {
+      "path": "qa/views/bot-cargo-side.png",
+      "bytes": 285522,
+      "sha256": "c9137e2f323dcf1816cb7101d74845105a8a04166ca4c22cc2117b300cf34375"
+    },
+    {
+      "path": "qa/views/bot-pants-back.png",
+      "bytes": 284911,
+      "sha256": "3f5f39522613ee76b715ebc1a06bfff13fe5ee3ef6898c5a2ce76cc999cf9044"
+    },
+    {
+      "path": "qa/views/bot-pants-front.png",
+      "bytes": 361621,
+      "sha256": "d25e4d31197c15cdaceae621ef9ff2bed5e4e341bd86c345e9cafd19159fdd9e"
+    },
+    {
+      "path": "qa/views/bot-pants-side.png",
+      "bytes": 284159,
+      "sha256": "9ea6bf95d706337f83ac96a45c64b179e821f471e9a9bfbd1d96bc637df4aa50"
+    },
+    {
+      "path": "qa/views/shoe-boot-back.png",
+      "bytes": 284911,
+      "sha256": "3f5f39522613ee76b715ebc1a06bfff13fe5ee3ef6898c5a2ce76cc999cf9044"
+    },
+    {
+      "path": "qa/views/shoe-boot-front.png",
+      "bytes": 361621,
+      "sha256": "d25e4d31197c15cdaceae621ef9ff2bed5e4e341bd86c345e9cafd19159fdd9e"
+    },
+    {
+      "path": "qa/views/shoe-boot-side.png",
+      "bytes": 284159,
+      "sha256": "9ea6bf95d706337f83ac96a45c64b179e821f471e9a9bfbd1d96bc637df4aa50"
+    },
+    {
+      "path": "qa/views/shoe-sneaker-back.png",
+      "bytes": 294129,
+      "sha256": "18807b2bf0888141e5d3c47b45e1da44f5b5c4cf3abbff2ce53ea75daba57168"
+    },
+    {
+      "path": "qa/views/shoe-sneaker-front.png",
+      "bytes": 352255,
+      "sha256": "dab9cb92171b4cff5ac37d29a95028f6e5eb86bbff3c66194129ef61d1fb547b"
+    },
+    {
+      "path": "qa/views/shoe-sneaker-side.png",
+      "bytes": 288857,
+      "sha256": "e600dd71b284dec8dfb898810f6b4f58fed10153ab4ec9f37a634235e3061820"
+    },
+    {
+      "path": "qa/views/shoe-tall-back.png",
+      "bytes": 271259,
+      "sha256": "d095e52c8252be24b317e5b6c718b48bc51a003affba8899352d4c910b3b1099"
+    },
+    {
+      "path": "qa/views/shoe-tall-front.png",
+      "bytes": 343976,
+      "sha256": "9b744f5ef134101c4fec5e0e88d8fdf76b619f95dee83e3d4a4002060812a42d"
+    },
+    {
+      "path": "qa/views/shoe-tall-side.png",
+      "bytes": 277340,
+      "sha256": "6a0b9777fe93bdcbe5ca63a0d8ae9055bf430221db45b56bdf0eec216843124c"
+    },
+    {
+      "path": "source/build-lower-mask.py",
+      "bytes": 4116,
+      "sha256": "2efafd205ea529c44ce79ae338f9b994f48504ddeb0fd8826f8da7b313542873"
+    },
+    {
+      "path": "source/build-manifest.py",
+      "bytes": 7415,
+      "sha256": "6f04b7abbb5e0b33325a8a7d0fb9dbd9e175bb769585390f4661e0bc81a664e7"
+    },
+    {
+      "path": "source/build-models.mjs",
+      "bytes": 20948,
+      "sha256": "ca0f793afadf359a47282b0b04c4b6868bf88dfc6179ecf67955d66f77119c9a"
+    },
+    {
+      "path": "source/catalog.mjs",
+      "bytes": 4568,
+      "sha256": "4b3a3c267234fc88d6c7a6a78b6b860a7488fab856e00bd8825e4112b1f16c3c"
+    },
+    {
+      "path": "source/finish-images.py",
+      "bytes": 4215,
+      "sha256": "5beb55e5894f033b91821213459f609f40b4ab5e1110000fea78e505c76b5070"
+    },
+    {
+      "path": "source/lower-layers.js",
+      "bytes": 2978,
+      "sha256": "5df34dd0a02fc4309289999b148a21673e902bab6cffecc4884c70e2fd0e8ee4"
+    },
+    {
+      "path": "source/lower-layers.test.mjs",
+      "bytes": 1432,
+      "sha256": "f55126fb254fcfe449a143ddf1e290798ddef55488c86fc25a0b6d8102f91f90"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 336,
+      "sha256": "00386956dbaf329ac7970ba9f7f075c99a6b8c3f6ff66f0f2e9cfd3b41b25825"
+    },
+    {
+      "path": "source/verify-package.py",
+      "bytes": 3829,
+      "sha256": "fcafae56dc659c4ce02a7ee0e21217f69f9fc6290b4e556904db303651e040e2"
+    },
+    {
+      "path": "thumbnails/b7-bottom-cloud-jogger.webp",
+      "bytes": 2844,
+      "sha256": "99f5207fc0b44af4e3fe458800529312a76cb670bc40608acf3702f438ac4f83"
+    },
+    {
+      "path": "thumbnails/b7-bottom-star-shorts.webp",
+      "bytes": 3006,
+      "sha256": "9f6e6337b458d8619107f7e0a4db26b227a6df72059a0a37059a88008c03a1e8"
+    },
+    {
+      "path": "thumbnails/b7-shoe-orbit-runner.webp",
+      "bytes": 3776,
+      "sha256": "3e17d1ff36de63023c14c1508ce7cbf41a2ab208ae52ccfe02d32cce08da0f79"
+    },
+    {
+      "path": "thumbnails/bot-cargo.webp",
+      "bytes": 2390,
+      "sha256": "9b4c9c9294493087e4bbbed8dc57e569aa58821cf38872e8c37735be85297b97"
+    },
+    {
+      "path": "thumbnails/bot-pants.webp",
+      "bytes": 2410,
+      "sha256": "e079c75a05d90c523c6ce435092deb66935647179594d2954f9f317eb7f2427f"
+    },
+    {
+      "path": "thumbnails/shoe-boot.webp",
+      "bytes": 3326,
+      "sha256": "592e46cb9f7333f9a658e2dcc09086b744295e4751ba945e51644bd1c3638485"
+    },
+    {
+      "path": "thumbnails/shoe-sneaker.webp",
+      "bytes": 3040,
+      "sha256": "f884a9f788b112137d34aca601fff5700abc6a3f4de73bf97a0d7eb769c880fe"
+    },
+    {
+      "path": "thumbnails/shoe-tall.webp",
+      "bytes": 3024,
+      "sha256": "eb8853dab24fc793f34bc4df18f8fb422442a71be374b9555bc60fc66603de01"
+    },
+    {
+      "path": "tryon/full/b7-bottom-cloud-jogger-quarter-375.png",
+      "bytes": 49671,
+      "sha256": "0986a81fd1f304c5592f1a0392189fd3c1666deecff96ce49679fe7285558d5b"
+    },
+    {
+      "path": "tryon/full/b7-bottom-cloud-jogger-quarter-430.png",
+      "bytes": 61794,
+      "sha256": "4495c7d7d64b3d0348bdc1f6bc8e06fc41bca0a72925387753a5445916350771"
+    },
+    {
+      "path": "tryon/full/b7-bottom-star-shorts-quarter-375.png",
+      "bytes": 50171,
+      "sha256": "69ead080a77d6615703a1035fdce57fc383fb498bcc79ff8eee43d36ebce83a7"
+    },
+    {
+      "path": "tryon/full/b7-bottom-star-shorts-quarter-430.png",
+      "bytes": 62449,
+      "sha256": "56973aae566bd19de5fe60c8a3803c1e78f663f4d334bb88a60c69ef414b8c0e"
+    },
+    {
+      "path": "tryon/full/b7-shoe-orbit-runner-quarter-375.png",
+      "bytes": 50092,
+      "sha256": "1ce8a1368738c697915196607c98af69fa49e78295c0de8fde7a219c6fd5be53"
+    },
+    {
+      "path": "tryon/full/b7-shoe-orbit-runner-quarter-430.png",
+      "bytes": 62448,
+      "sha256": "4f7bef6057a43e22e5435855ad2b8d03de7b5e8c4208b168aea15efa94f55415"
+    },
+    {
+      "path": "tryon/full/bot-cargo-quarter-375.png",
+      "bytes": 49574,
+      "sha256": "8064dbb6ebc81c8adc9e9696eedd0e9b68dcd85b713a6c2b4c65e876240f14d3"
+    },
+    {
+      "path": "tryon/full/bot-cargo-quarter-430.png",
+      "bytes": 61511,
+      "sha256": "bc890ecff71424cbe99994e568fcf50639b237b2f0f37205656f36ed58ec6207"
+    },
+    {
+      "path": "tryon/full/bot-pants-quarter-375.png",
+      "bytes": 49424,
+      "sha256": "1546a2e7929635ec559dfee03786f100661a2d3fb2aacd9ae0171198a4ef42bc"
+    },
+    {
+      "path": "tryon/full/bot-pants-quarter-430.png",
+      "bytes": 61443,
+      "sha256": "5b5d484332ca6baca5bd49256410752b4d8e3858e54e66e33b8c45044e0bfc67"
+    },
+    {
+      "path": "tryon/full/shoe-boot-quarter-375.png",
+      "bytes": 49424,
+      "sha256": "1546a2e7929635ec559dfee03786f100661a2d3fb2aacd9ae0171198a4ef42bc"
+    },
+    {
+      "path": "tryon/full/shoe-boot-quarter-430.png",
+      "bytes": 61443,
+      "sha256": "5b5d484332ca6baca5bd49256410752b4d8e3858e54e66e33b8c45044e0bfc67"
+    },
+    {
+      "path": "tryon/full/shoe-sneaker-quarter-375.png",
+      "bytes": 49480,
+      "sha256": "32dae15441c2842d718d0671907490c49d279af3f072f1ec16e22b92492604fe"
+    },
+    {
+      "path": "tryon/full/shoe-sneaker-quarter-430.png",
+      "bytes": 61729,
+      "sha256": "69ff871c2ed6143e09c4756d1ac6a50d696113bbdf5516b6b1ff3fe000adda6a"
+    },
+    {
+      "path": "tryon/full/shoe-tall-quarter-375.png",
+      "bytes": 48805,
+      "sha256": "eb9bb9b7f0cb96e4849f4d89fc420dad544a84fa3d25d080c7912e86c1272816"
+    },
+    {
+      "path": "tryon/full/shoe-tall-quarter-430.png",
+      "bytes": 60762,
+      "sha256": "4a80f956b8f6cbf41114bfa14503ceca2d1f60f6efe206eb8c15ff0a84c99827"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-cloud-jogger-quarter-375.png",
+      "bytes": 72671,
+      "sha256": "3c04c8b343f1c6988ba431329df750bbc81ee131a832def228f3f127c0c4fe84"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-cloud-jogger-quarter-430.png",
+      "bytes": 90132,
+      "sha256": "d33100fddea9ceab3cd91966e9537225fd943c118b793f41df3fce9ae18afc72"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-cloud-jogger-quarter-800.png",
+      "bytes": 234939,
+      "sha256": "49ed2f56d882568b49de832422ddf225a7e9d21e181f2b104e1d2c426c45413d"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-star-shorts-quarter-375.png",
+      "bytes": 78369,
+      "sha256": "e0ad575263800cc12723d8784cf9e5e1aee0eabc9c763d05b46022e600af1875"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-star-shorts-quarter-430.png",
+      "bytes": 97110,
+      "sha256": "eb9fd1345da6ab321b8c27627c33dfad79311f38caca2d880e28c9264b11d7a3"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-star-shorts-quarter-800.png",
+      "bytes": 253500,
+      "sha256": "25bb4cafc661d7a6955c818b4935896d6e26604ee6249a6a7ba20e22192fb395"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-orbit-runner-quarter-375.png",
+      "bytes": 76477,
+      "sha256": "d6421cf5853cc757694b02c1db76fa01c78fb764748686b8079d65570b29bb7c"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-orbit-runner-quarter-430.png",
+      "bytes": 94478,
+      "sha256": "02d87c02e918c48f50cce5c74b69c6b3eae1036184b609551f6350e73699bf95"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-orbit-runner-quarter-800.png",
+      "bytes": 246081,
+      "sha256": "0d6e0a3f5199ffa386ca10f0d59720c81640aa79405e0cce1fe3d05cb155e9ec"
+    },
+    {
+      "path": "tryon/lower/bot-cargo-quarter-375.png",
+      "bytes": 72076,
+      "sha256": "3fbc7610bddd8b49357298c8b4e77b90c8568ccdada5f425fe597cc20c56967f"
+    },
+    {
+      "path": "tryon/lower/bot-cargo-quarter-430.png",
+      "bytes": 89285,
+      "sha256": "14f674b7f598860557472e048297a82107a05c56be7b4d1c9387870bd963e5df"
+    },
+    {
+      "path": "tryon/lower/bot-cargo-quarter-800.png",
+      "bytes": 232718,
+      "sha256": "17a83aeb8e57b080aa91f16aa36fafeb6becfe74478a234a62939f95be254813"
+    },
+    {
+      "path": "tryon/lower/bot-pants-quarter-375.png",
+      "bytes": 71622,
+      "sha256": "918bc34d715cf491b6db731a9a99e29142060d66cc8a379f9e5a8dae6b229b39"
+    },
+    {
+      "path": "tryon/lower/bot-pants-quarter-430.png",
+      "bytes": 88640,
+      "sha256": "4d644100dbba94ee621dcaefd0cae5e5a8fa502df5e4bbbcb9ac5462769554b2"
+    },
+    {
+      "path": "tryon/lower/bot-pants-quarter-800.png",
+      "bytes": 231437,
+      "sha256": "3324985e3c3e8ef37dd62a3f5a68b52efa2a38c89049ee652e38f644506fdeb9"
+    },
+    {
+      "path": "tryon/lower/shoe-boot-quarter-375.png",
+      "bytes": 71622,
+      "sha256": "918bc34d715cf491b6db731a9a99e29142060d66cc8a379f9e5a8dae6b229b39"
+    },
+    {
+      "path": "tryon/lower/shoe-boot-quarter-430.png",
+      "bytes": 88640,
+      "sha256": "4d644100dbba94ee621dcaefd0cae5e5a8fa502df5e4bbbcb9ac5462769554b2"
+    },
+    {
+      "path": "tryon/lower/shoe-boot-quarter-800.png",
+      "bytes": 231437,
+      "sha256": "3324985e3c3e8ef37dd62a3f5a68b52efa2a38c89049ee652e38f644506fdeb9"
+    },
+    {
+      "path": "tryon/lower/shoe-sneaker-quarter-375.png",
+      "bytes": 74040,
+      "sha256": "e8896ea0af6cf633977c2ff45f67c3ee3bbdf0e663dc21d215ae415fb6704926"
+    },
+    {
+      "path": "tryon/lower/shoe-sneaker-quarter-430.png",
+      "bytes": 91202,
+      "sha256": "153eb18b0c28fd1ec1e32cd26333d4ac09ffebf15071c2f5a8864b0710f9de27"
+    },
+    {
+      "path": "tryon/lower/shoe-sneaker-quarter-800.png",
+      "bytes": 237437,
+      "sha256": "be23a44c8e831052e86cbbc98a5ad06f1fd57f2c011bf80cbd4f26da674e4d47"
+    },
+    {
+      "path": "tryon/lower/shoe-tall-quarter-375.png",
+      "bytes": 68169,
+      "sha256": "60bbcd074cb0242331db1dfca5271abe15467c06c3b33152414f5f998dc0a74c"
+    },
+    {
+      "path": "tryon/lower/shoe-tall-quarter-430.png",
+      "bytes": 84428,
+      "sha256": "f9f799f897f6c3a843bca8f594dd3257924ef3b1c3a380b8641df298254fa52a"
+    },
+    {
+      "path": "tryon/lower/shoe-tall-quarter-800.png",
+      "bytes": 219957,
+      "sha256": "c17ef80af6e7c4aa9782afcef6ac8454b6467260552d614057a1ccedea69ebed"
+    },
+    {
+      "path": "uv/xingya-lower-mask.png",
+      "bytes": 73486,
+      "sha256": "c6643cf53bf9cf8deb53f31cdfa189dc83d671582916d3c5b162520dd68c4bf6"
+    },
+    {
+      "path": "vendor/THREE-LICENSE",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "vendor/controls/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "vendor/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "vendor/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "vendor/utils/BufferGeometryUtils.js",
+      "bytes": 31906,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "xingya-bottoms-shoes-design-source",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Design-only procedural source for Xingya v1 bottoms and shoes; not the app runtime package.",
+  "scripts": {
+    "build:models": "node build-models.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}
