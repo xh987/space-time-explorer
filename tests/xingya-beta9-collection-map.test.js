@@ -113,6 +113,19 @@ const B07 = [
   ['bio-009', '蝴蝶翅', 'common', 4616, 447408, [0, 0, 0], 5.36356, [1.62698, 1.02342, 5.00733]],
   ['bio-010', '苔藓瓶', 'common', 8708, 844680, [0, 0, 0], 6.00385, [1.8212, 1.14559, 5.60509]]
 ]
+// 设计 B08 交付的生物后 10 件（bio-011..020）：id, 名称, 稀有度, 面数, GLB 字节, target, distance, position
+const B08 = [
+  ['bio-011', '珊瑚枝', 'rare', 6596, 637320, [0, 0, 0], 5.84926, [1.77431, 1.11609, 5.46077]],
+  ['bio-012', '蛙类标本', 'rare', 6656, 645756, [0, 0.00026, 0], 5.31857, [1.61333, 1.01509, 4.96533]],
+  ['bio-013', '鱼鳞片', 'rare', 3236, 313908, [0, 0, 0], 5.35095, [1.62315, 1.02101, 4.99556]],
+  ['bio-014', '鸟巢模型', 'rare', 5688, 551296, [-0.01164, -0.00171, 0], 6.24291, [1.88208, 1.18949, 5.82827]],
+  ['bio-015', '化石拓片', 'rare', 1852, 180160, [0, 0, 0], 5.22921, [1.58623, 0.99778, 4.8819]],
+  ['bio-016', '显微切片', 'rare', 4812, 467916, [0, 0, 0], 5.12817, [1.55558, 0.9785, 4.78758]],
+  ['bio-017', '生态瓶', 'rare', 7336, 716016, [0, 0, 0], 6.31521, [1.91565, 1.205, 5.89577]],
+  ['bio-018', '恐龙化石模型', 'epic', 8410, 811544, [0, 0, -0.00153], 5.26403, [1.59679, 1.00442, 4.91288]],
+  ['bio-019', '人体骨骼模型', 'legendary', 7968, 769952, [0, 0, 0], 5.42548, [1.64576, 1.03523, 5.06514]],
+  ['bio-020', '细胞模型', 'mythic', 8124, 827312, [0, 0, 0], 5.30044, [1.60783, 1.01137, 4.9484]]
+]
 const ALL_MAPPED_BATCHES = [
   { name: 'B01', rows: B01, triangles: 50296, bytes: 5094832, zipSha: '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51' },
   { name: 'B02', rows: B02, triangles: 34448, bytes: 3527508, zipSha: '2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10' },
@@ -120,7 +133,8 @@ const ALL_MAPPED_BATCHES = [
   { name: 'B04', rows: B04, triangles: 49876, bytes: 4840988, zipSha: '96330d6c3e97ff126b7cc714b8607b8d423ddf3f2db2797f92339c1cb3ba2f9e' },
   { name: 'B05', rows: B05, triangles: 23378, bytes: 2363784, zipSha: '77b71006258f68ae1b057ebc24b991344f576b80d941dd8c32a36b70f619bff7' },
   { name: 'B06', rows: B06, triangles: 41372, bytes: 4113972, zipSha: 'f87f9758a8ca7277307fb53b66a1086060cce8f8405cadb811932c68b8e34475' },
-  { name: 'B07', rows: B07, triangles: 55352, bytes: 5363092, zipSha: 'ae64c479ef47159deacbbe8d73c9969ae390cd18d4d6e2d940f7f69d823836f9' }
+  { name: 'B07', rows: B07, triangles: 55352, bytes: 5363092, zipSha: 'ae64c479ef47159deacbbe8d73c9969ae390cd18d4d6e2d940f7f69d823836f9' },
+  { name: 'B08', rows: B08, triangles: 60678, bytes: 5921180, zipSha: '0d498ace61f33e00e572f358c7045cad8be00dd271ed6346f272a66c64c0d814' }
 ]
 
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
@@ -181,7 +195,7 @@ const recursiveFreezeCheck = (entry, label) => {
   }
 }
 
-test('B01–B07 映射形状：历史 20 + 地理 20 + 道法 20 + 生物前 10 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
+test('B01–B08 映射形状：历史 20 + 地理 20 + 道法 20 + 生物 20 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
   assert.equal(COLLECTION_OBJECT_MAP, OBJECT_3D_MAP)
   const map = JSON.parse(fs.readFileSync(MAP_JSON, 'utf8'))
   assert.equal(map.pageForm, 'B')
@@ -196,11 +210,11 @@ test('B01–B07 映射形状：历史 20 + 地理 20 + 道法 20 + 生物前 10 
   assert.equal(map.detail.width, 512, '成就/星印保留旧 512 详情图')
   assert.equal(map.detail.singleWebglContext, true)
   assert.equal(map.detail.closeReleasesRuntimeResources, true)
-  assert.equal(map.batches.length, 7)
-  assert.equal(map.unmappedCollectibles.count, 30, '历史 20 + 地理 20 + 道法 20 + 生物前 10 映射后剩余未映射 30 件')
+  assert.equal(map.batches.length, 8)
+  assert.equal(map.unmappedCollectibles.count, 20, '历史 20 + 地理 20 + 道法 20 + 生物 20 映射后剩余未映射 20 件')
   assert.equal(
     Object.keys(OBJECT_3D_MAP).sort().join(','),
-    [...B01, ...B02, ...B03, ...B04, ...B05, ...B06, ...B07].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
+    [...B01, ...B02, ...B03, ...B04, ...B05, ...B06, ...B07, ...B08].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
   )
   let totalTriangles = 0
   let totalBytes = 0
@@ -270,15 +284,15 @@ test('B01–B07 映射形状：历史 20 + 地理 20 + 道法 20 + 生物前 10 
     totalTriangles += batchTriangles
     totalBytes += batchBytes
   })
-  assert.equal(totalTriangles, 50296 + 34448 + 63590 + 49876 + 23378 + 41372 + 55352)
-  assert.equal(totalBytes, 5094832 + 3527508 + 6155200 + 4840988 + 2363784 + 4113972 + 5363092)
+  assert.equal(totalTriangles, 50296 + 34448 + 63590 + 49876 + 23378 + 41372 + 55352 + 60678)
+  assert.equal(totalBytes, 5094832 + 3527508 + 6155200 + 4840988 + 2363784 + 4113972 + 5363092 + 5921180)
   // 历史科 20 件 + 地理 20 件 + 道法 20 件全部映射且名称与 100 件池一致
   for (let n = 1; n <= 20; n += 1) {
     const id = `his-${String(n).padStart(3, '0')}`
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
-  for (const [id, name] of [...B03, ...B04, ...B05, ...B06, ...B07]) {
+  for (const [id, name] of [...B03, ...B04, ...B05, ...B06, ...B07, ...B08]) {
     assert.equal(OBJECT_3D_MAP[id].name, name, `${id} 映射名称`)
     const catalog = COLLECTIBLES.find((entry) => entry.id === id)
     assert.ok(catalog, `${id} 属于 100 件池`)
@@ -290,7 +304,7 @@ test('B01–B07 映射形状：历史 20 + 地理 20 + 道法 20 + 生物前 10 
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
-  for (let n = 1; n <= 10; n += 1) {
+  for (let n = 1; n <= 20; n += 1) {
     const id = `bio-${String(n).padStart(3, '0')}`
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
@@ -303,6 +317,7 @@ test('B01–B07 映射形状：历史 20 + 地理 20 + 道法 20 + 生物前 10 
   assert.equal(map.batches[4].progress, 'history 20/20; geography 20/20; morality 10/20; allCollectibles 50/100; remaining 50')
   assert.equal(map.batches[5].progress, 'history 20/20; geography 20/20; morality 20/20; allCollectibles 60/100; remaining 40')
   assert.equal(map.batches[6].progress, 'history 20/20; geography 20/20; morality 20/20; biology 10/20; allCollectibles 70/100; remaining 30')
+  assert.equal(map.batches[7].progress, 'history 20/20; geography 20/20; morality 20/20; biology 20/20; allCollectibles 80/100; remaining 20')
   // B02 五四传单 604 面薄片例外（设计包映射面数）
   assert.equal(OBJECT_3D_MAP['his-016'].source.triangles, 604)
   assert.equal(OBJECT_3D_MAP['his-016'].source.glbBytes, 110292)
@@ -454,7 +469,7 @@ test('映射解析：B01 256/768 与统一机位；成就/星印/旧 2D 回退�
     assert.equal(detail.camera.pitchDegrees, 11, id)
     assert.equal(detail.liveEligible, true, id)
   }
-  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理/道法/生物前 10 已映射，取化学件验证）
+  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理/道法/生物 80 件已映射，取尚未接入的化学件验证）
   const che010 = { id: 'che-010', asset: '/static/collect/che-010.webp', name: '待建模件' }
   const legacy = resolveCollectionObject({ item: che010, owned: true, context: 'list', root })
   assert.equal(legacy.kind, 'legacy-2d')
@@ -1376,6 +1391,354 @@ test('B07 特殊件几何：透明排序（蝴蝶翅/苔藓瓶）、薄片朝向
     }
     assert.ok(water.max[1] < -0.5, '水层在瓶底')
     assert.ok(mossA.max[1] < 0 && mossB.max[1] < 0 && mossC.max[1] < 0, '苔藓/土低于瓶口')
+  }
+})
+
+test('B08 特殊件几何：珊瑚/化石/骨骼/细胞接地与朝向、透明排序（鳞片/玻片/生态瓶/细胞器）与 512×158 双铭牌比例', () => {
+  const boundsExpect = {
+    'bio-011': { min: [-0.96431, -1.2, -0.45756], max: [0.96431, 1.2, 0.45756] },
+    'bio-012': { min: [-1.2, -0.98808, -0.38839], max: [1.2, 0.9886, 0.38839] },
+    'bio-013': { min: [-1.12697, -1.2, -0.10658], max: [1.12697, 1.2, 0.10658] },
+    'bio-014': { min: [-1.19855, -0.66149, -0.86166], max: [1.17526, 0.65806, 0.86166] },
+    'bio-015': { min: [-0.97101, -1.2, -0.08442], max: [0.97101, 1.2, 0.08442] },
+    'bio-016': { min: [-1.2, -0.48713, -0.09493], max: [1.2, 0.48713, 0.09493] },
+    'bio-017': { min: [-0.79223, -1.2, -0.79223], max: [0.79223, 1.2, 0.79223] },
+    'bio-018': { min: [-1.2, -0.87992, -0.28507], max: [1.2, 0.87992, 0.28201] },
+    'bio-019': { min: [-0.6349, -1.2, -0.31105], max: [0.6349, 1.2, 0.31105] },
+    'bio-020': { min: [-1.2, -0.95746, -0.35047], max: [1.2, 0.95746, 0.35047] }
+  }
+  const expectedBlend = { 'bio-013': 1, 'bio-016': 2, 'bio-017': 2, 'bio-020': 3 }
+  const expectedMeshes = { 'bio-011': 4, 'bio-012': 7, 'bio-013': 3, 'bio-014': 5, 'bio-015': 2, 'bio-016': 6, 'bio-017': 12, 'bio-018': 4, 'bio-019': 5, 'bio-020': 17 }
+  const finiteArr = (v) => Array.isArray(v) && v.every(Number.isFinite)
+  const ndcMax = (bounds, camera) => {
+    const pose = computeCameraPose(camera, 1)
+    const [px, py, pz] = pose.position
+    const [tx, ty, tz] = pose.target
+    const f0 = [tx - px, ty - py, tz - pz]
+    const fl = Math.hypot(...f0)
+    const f = f0.map((v) => v / fl)
+    const r0 = [-f[2], 0, f[0]]
+    const rl = Math.hypot(...r0)
+    const r = r0.map((v) => v / rl)
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    const tanHalf = Math.tan((pose.fov * Math.PI / 180) / 2)
+    let mx = 0
+    let my = 0
+    for (const x of [bounds.min[0], bounds.max[0]]) for (const y of [bounds.min[1], bounds.max[1]]) for (const z of [bounds.min[2], bounds.max[2]]) {
+      const rel = [x - px, y - py, z - pz]
+      const cz = rel[0] * f[0] + rel[1] * f[1] + rel[2] * f[2]
+      assert.ok(cz > 0.1)
+      mx = Math.max(mx, Math.abs((rel[0] * r[0] + rel[1] * r[1] + rel[2] * r[2]) / (cz * tanHalf)))
+      my = Math.max(my, Math.abs((rel[0] * u[0] + rel[1] * u[1] + rel[2] * u[2]) / (cz * tanHalf)))
+    }
+    return { mx, my }
+  }
+  const meshBox = (json, mesh) => {
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const p of mesh.primitives) {
+      const acc = json.accessors[p.attributes.POSITION]
+      for (let i = 0; i < 3; i += 1) {
+        min[i] = Math.min(min[i], acc.min[i])
+        max[i] = Math.max(max[i], acc.max[i])
+      }
+    }
+    return { min, max, mat: mesh.primitives[0].material }
+  }
+  const loaded = {}
+  const images = {}
+  for (const [id, expected] of Object.entries(boundsExpect)) {
+    const glb = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP[id].glb))
+    const json = glb.json
+    loaded[id] = json
+    const allNodesFinite = (json.nodes || []).every((node) => ['matrix', 'translation', 'rotation', 'scale'].every((key) => node[key] == null || finiteArr(node[key])))
+    assert.equal(allNodesFinite, true, `${id} 节点存在非有限值`)
+    const rootNode = json.nodes.find((node) => node.name === id)
+    assert.ok(rootNode, `${id} 根节点`)
+    assert.equal(rootNode.extras.up, '+Y', `${id} up`)
+    assert.equal(rootNode.extras.front, '+Z', `${id} front`)
+    assert.equal(rootNode.extras.collectibleId, id, `${id} collectibleId`)
+    assert.equal(rootNode.extras.batch, '2026-12-b08', `${id} batch`)
+    assert.equal(rootNode.rotation, undefined, `${id} 根节点不应有残留旋转`)
+    assert.equal(rootNode.scale, undefined, `${id} 根节点不应有残留缩放`)
+    assert.equal(rootNode.matrix, undefined, `${id} 根节点不应有残留矩阵`)
+    assert.equal(json.animations, undefined, `${id} 不应含自动动画`)
+    assert.equal(json.meshes.length, expectedMeshes[id], `${id} mesh 数`)
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const mesh of json.meshes) {
+      for (const p of mesh.primitives) {
+        const acc = json.accessors[p.attributes.POSITION]
+        assert.ok(finiteArr(acc.min) && finiteArr(acc.max), `${id} POSITION 非有限`)
+        for (let i = 0; i < 3; i += 1) {
+          min[i] = Math.min(min[i], acc.min[i])
+          max[i] = Math.max(max[i], acc.max[i])
+        }
+      }
+    }
+    for (let i = 0; i < 3; i += 1) {
+      assert.ok(Math.abs(min[i] - expected.min[i]) < 1e-3, `${id} min[${i}]=${min[i]}`)
+      assert.ok(Math.abs(max[i] - expected.max[i]) < 1e-3, `${id} max[${i}]=${max[i]}`)
+    }
+    const blendCount = (json.materials || []).filter((m) => m.alphaMode === 'BLEND').length
+    assert.equal(blendCount, expectedBlend[id] || 0, `${id} BLEND 材质数量`)
+    const { mx, my } = ndcMax({ min, max }, OBJECT_3D_MAP[id].camera)
+    assert.ok(mx <= 0.785 && my <= 0.785, `${id} 投影越界 ${mx}/${my}`)
+    assert.ok(Math.max(mx, my) >= 0.65, `${id} 模型过小 ${mx}/${my}`)
+    // 位图只允许出现在 bio-020 的两张 512×158 铭牌
+    if (json.images?.length) {
+      assert.equal(id, 'bio-020', `${id} 不应含位图贴图`)
+      const raw = fs.readFileSync(path.join(STATIC_ROOT, OBJECT_3D_MAP[id].glb))
+      const jsonLength = raw.readUInt32LE(12)
+      const list = []
+      for (const im of json.images) {
+        assert.equal(im.mimeType, 'image/png')
+        const bv = json.bufferViews[im.bufferView]
+        const binStart = 20 + jsonLength + 8
+        const u8 = raw.subarray(binStart + (bv.byteOffset || 0), binStart + (bv.byteOffset || 0) + bv.byteLength)
+        assert.equal(u8[0], 0x89)
+        assert.equal(u8.subarray(1, 4).toString('ascii'), 'PNG')
+        const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength)
+        list.push({ width: dv.getUint32(16), height: dv.getUint32(20), bytes: bv.byteLength })
+      }
+      images[id] = list
+    }
+  }
+  // bio-011 珊瑚枝：礁石灰座接地，枝体嵌入石座不悬空，整体竖向居中
+  {
+    const json = loaded['bio-011']
+    const base = meshBox(json, json.meshes[0])
+    const branchDark = meshBox(json, json.meshes[1])
+    const branchLight = meshBox(json, json.meshes[2])
+    const tips = meshBox(json, json.meshes[3])
+    assert.ok(Math.abs(base.min[1] + 1.2) < 1e-3, '礁石灰座接地 minY=-1.2')
+    assert.ok(branchDark.min[1] < base.max[1] - 0.02, '暗红珊瑚枝嵌入礁石底座，不悬空')
+    assert.ok(branchLight.min[1] <= base.max[1] + 0.05, '浅色枝体与石座相接')
+    assert.ok(Math.max(branchLight.max[1], tips.max[1]) >= 1.19, '枝端到达安全区顶部')
+    const b = boundsExpect['bio-011']
+    const w = b.max[0] - b.min[0]
+    const h = b.max[1] - b.min[1]
+    const d = b.max[2] - b.min[2]
+    assert.ok(h > w && w > d * 2, `珊瑚枝应竖向展开 h=${h} w=${w} d=${d}`)
+    assert.ok(Math.abs(b.min[0] + b.max[0]) < 1e-3, '珊瑚整体左右居中')
+  }
+  // bio-012 蛙类标本：横版标本板竖立，蛙体/眼/四肢在板前，固定针跨过四肢
+  {
+    const json = loaded['bio-012']
+    const board = meshBox(json, json.meshes[0])
+    const mount = meshBox(json, json.meshes[1])
+    const pins = meshBox(json, json.meshes[2])
+    const frogBody = meshBox(json, json.meshes[4])
+    const eyes = meshBox(json, json.meshes[5])
+    const limbs = meshBox(json, json.meshes[6])
+    const b = boundsExpect['bio-012']
+    assert.ok((b.max[0] - b.min[0]) > (b.max[1] - b.min[1]) * 1.2, '标本板横版 2.4×1.98')
+    assert.ok(board.max[2] < -0.2, '深色背板在后方')
+    assert.ok(frogBody.min[2] > board.max[2], '蛙体在背板前方')
+    assert.ok(eyes.min[1] > 0.6 && eyes.max[1] < frogBody.max[1] + 0.01 && eyes.max[2] > frogBody.max[2], '双眼位于头部前上方')
+    assert.ok(limbs.min[1] < frogBody.min[1] - 0.4, '四肢向下展开到标本板底部')
+    assert.ok(limbs.max[1] > frogBody.min[1] && limbs.max[0] > frogBody.max[0], '四肢与躯干相接并外展')
+    assert.ok(pins.max[0] > frogBody.max[0] && pins.min[0] < -frogBody.max[0], '固定针跨过四肢两侧')
+    assert.ok(pins.max[2] > frogBody.min[2] && pins.min[2] < mount.max[2], '固定针穿过蛙体/底座区域')
+  }
+  // bio-013 鱼鳞片：单片半透明鳞 BLEND 0.9 双面，同心纹/基部在正面 +Z 且贴合，无第二层壳
+  {
+    const json = loaded['bio-013']
+    const scale = meshBox(json, json.meshes[0])
+    const rings = meshBox(json, json.meshes[1])
+    const core = meshBox(json, json.meshes[2])
+    const scaleMat = json.materials[scale.mat]
+    assert.equal(scaleMat.alphaMode, 'BLEND')
+    assert.equal(scaleMat.doubleSided, true)
+    assert.ok(Math.abs(scaleMat.pbrMetallicRoughness.baseColorFactor[3] - 0.9) < 0.03, '鱼鳞透明度 0.9')
+    assert.equal(json.materials[rings.mat].alphaMode || 'OPAQUE', 'OPAQUE')
+    assert.equal(json.materials[core.mat].alphaMode || 'OPAQUE', 'OPAQUE')
+    assert.ok(rings.min[2] >= scale.max[2] - 0.02 && core.min[2] >= scale.max[2] - 0.02, '生长纹与基部在鳞片正面贴合')
+    assert.ok(rings.min[0] > scale.min[0] && rings.max[0] < scale.max[0] && rings.min[1] > scale.min[1] && rings.max[1] < scale.max[1], '同心纹位于鳞片内')
+    const b = boundsExpect['bio-013']
+    const w = b.max[0] - b.min[0]
+    const h = b.max[1] - b.min[1]
+    const d = b.max[2] - b.min[2]
+    assert.ok(h > w && w > d * 8, `鱼鳞片竖向薄片 h=${h} w=${w} d=${d}`)
+    assert.ok(Math.abs(b.min[0] + b.max[0]) < 1e-3, '鱼鳞左右对称')
+  }
+  // bio-014 鸟巢模型：树枝最低点承托巢体，三枚蛋在巢口上方但不脱离巢体，叶片附着枝台
+  {
+    const json = loaded['bio-014']
+    const branch = meshBox(json, json.meshes[0])
+    const nestOuter = meshBox(json, json.meshes[1])
+    const nestInner = meshBox(json, json.meshes[2])
+    const eggs = meshBox(json, json.meshes[3])
+    const leaf = meshBox(json, json.meshes[4])
+    const b = boundsExpect['bio-014']
+    assert.ok(Math.abs(branch.min[1] - b.min[1]) < 1e-3 && Math.abs(branch.min[1] + 0.66149) < 1e-3, '树枝最低点作为接触参考')
+    assert.ok(nestOuter.min[1] < branch.max[1], '巢体坐落在树枝上，不悬空')
+    assert.ok(eggs.min[1] > nestInner.min[1] && eggs.min[1] < nestInner.max[1], '蛋底部位于巢内')
+    assert.ok(eggs.max[1] > nestInner.max[1] + 0.15, '蛋上部露出巢口合理高度')
+    assert.ok(eggs.min[0] > nestOuter.min[0] && eggs.max[0] < nestOuter.max[0] && eggs.min[2] > nestOuter.min[2] && eggs.max[2] < nestOuter.max[2], '蛋在巢口范围内不偏心')
+    assert.ok(leaf.min[0] < branch.max[0] && leaf.min[1] < branch.max[1], '叶片与枝台连接')
+    assert.ok((b.max[0] - b.min[0]) > (b.max[1] - b.min[1]), '鸟巢横向展开')
+  }
+  // bio-015 化石拓片：深色拓板竖立 +Z 正面浅色印痕贴合，薄板不裁切
+  {
+    const json = loaded['bio-015']
+    const slab = meshBox(json, json.meshes[0])
+    const chalk = meshBox(json, json.meshes[1])
+    assert.ok(chalk.min[2] <= slab.max[2] + 0.001 && chalk.max[2] > slab.max[2], '浅色印痕凸出于拓板正面 +Z 且相接')
+    assert.ok(chalk.min[0] > slab.min[0] && chalk.max[0] < slab.max[0] && chalk.min[1] > slab.min[1] && chalk.max[1] < slab.max[1], '印痕在拓板范围内')
+    const b = boundsExpect['bio-015']
+    const w = b.max[0] - b.min[0]
+    const h = b.max[1] - b.min[1]
+    const d = b.max[2] - b.min[2]
+    assert.ok(h > w && d < 0.2 && w > d * 10, `化石拓片应竖向薄板 h=${h} w=${w} d=${d}`)
+    assert.equal(json.materials.every((m) => (m.alphaMode || 'OPAQUE') === 'OPAQUE'), true)
+  }
+  // bio-016 显微切片：横向展开（宽 2.4 / 高 0.97 → 2.46），玻片+毛玻璃端两层透明，绿色组织在玻片正面
+  {
+    const json = loaded['bio-016']
+    const glass = meshBox(json, json.meshes[0])
+    const frost = meshBox(json, json.meshes[1])
+    const tissue = meshBox(json, json.meshes[2])
+    const glassMat = json.materials[glass.mat]
+    const frostMat = json.materials[frost.mat]
+    assert.equal(glassMat.alphaMode, 'BLEND')
+    assert.equal(frostMat.alphaMode, 'BLEND')
+    assert.ok(Math.abs(glassMat.pbrMetallicRoughness.baseColorFactor[3] - 0.15) < 0.03, '玻璃透明度 0.15')
+    assert.ok(Math.abs(frostMat.pbrMetallicRoughness.baseColorFactor[3] - 0.58) < 0.04, '毛玻璃端透明度 0.58')
+    const b = boundsExpect['bio-016']
+    assert.ok(Math.abs(glass.min[0] + 1.2) < 1e-3 && Math.abs(glass.max[0] - 1.2) < 1e-3, '玻片横向全宽 2.4')
+    assert.ok((b.max[0] - b.min[0]) / (b.max[1] - b.min[1]) > 2.4, '横向展开比例 >2.4（不得竖成书本）')
+    assert.ok((b.max[2] - b.min[2]) < 0.2, '玻片厚度薄')
+    assert.ok(tissue.min[2] >= glass.max[2] - 0.005, '染色组织位于玻片正面，无错位')
+    // 4 层不透组织都落在盖玻片范围内
+    for (let i = 2; i <= 5; i += 1) {
+      const part = meshBox(json, json.meshes[i])
+      assert.equal(json.materials[part.mat].alphaMode || 'OPAQUE', 'OPAQUE', `组织层 ${i} 应不透明`)
+      assert.ok(part.min[0] >= frost.min[0] && part.max[0] <= frost.max[0] && part.min[1] >= frost.min[1] && part.max[1] <= frost.max[1], `组织层 ${i} 在玻片范围内`)
+    }
+    // 毛玻璃端 x 跨两端、中间留出观察窗
+    assert.ok(frost.min[0] < -1.1 && frost.max[0] > 1.1, '毛玻璃端覆盖左右两端')
+  }
+  // bio-017 生态瓶：瓶/盖/水/鱼/螺/植物/底床一体，底座接地，内容物在玻璃瓶内，玻璃+水双层 BLEND
+  {
+    const json = loaded['bio-017']
+    const base = meshBox(json, json.meshes[0])
+    const glass = meshBox(json, json.meshes[1])
+    const lid = meshBox(json, json.meshes[2])
+    const bed = meshBox(json, json.meshes[3])
+    const water = meshBox(json, json.meshes[5])
+    const fish = meshBox(json, json.meshes[8])
+    const glassMat = json.materials[glass.mat]
+    const waterMat = json.materials[water.mat]
+    assert.equal(glassMat.alphaMode, 'BLEND')
+    assert.equal(waterMat.alphaMode, 'BLEND')
+    assert.ok(Math.abs(glassMat.pbrMetallicRoughness.baseColorFactor[3] - 0.15) < 0.03, '玻璃透明度 0.15')
+    assert.ok(Math.abs(waterMat.pbrMetallicRoughness.baseColorFactor[3] - 0.2) < 0.03, '水层透明度 0.20')
+    assert.ok(Math.abs(base.min[1] + 1.2) < 1e-3, '生态瓶底座接地 minY=-1.2')
+    assert.ok(lid.max[1] >= 1.19, '金属盖到顶')
+    assert.ok(glass.min[1] >= base.min[1] && glass.min[1] <= bed.max[1], '玻璃瓶底嵌入底床，不悬空')
+    assert.ok(water.min[1] > bed.min[1] && water.max[1] > water.min[1] + 0.4 && water.max[1] < 0, '水层位于底床上方瓶内')
+    assert.ok(fish.min[1] >= water.min[1] && fish.max[1] <= water.max[1] + 0.06, '小鱼在水层内游动范围不穿底')
+    assert.ok(fish.max[2] < glass.max[2] && fish.min[0] > glass.min[0] && fish.max[0] < glass.max[0], '小鱼在玻璃瓶内')
+    for (const i of [0, 2, 3, 4, 6, 7, 8, 9, 10, 11]) {
+      const part = meshBox(json, json.meshes[i])
+      assert.ok(part.min[0] >= glass.min[0] && part.max[0] <= glass.max[0] && part.min[2] >= glass.min[2] && part.max[2] <= glass.max[2], `内容物 mesh${i} 不超出玻璃瓶`)
+      assert.ok(part.max[1] <= lid.max[1] + 0.01, `内容物 mesh${i} 不穿过瓶盖`)
+    }
+    const b = boundsExpect['bio-017']
+    assert.ok(Math.abs(b.min[0] + b.max[0]) < 1e-3 && Math.abs(b.min[2] + b.max[2]) < 1e-3, '生态瓶居中')
+  }
+  // bio-018 恐龙化石模型：横向四足站姿，脚掌落到底座，头骨/长尾完整不裁切，支撑杆连接底座与躯干
+  {
+    const json = loaded['bio-018']
+    const base = meshBox(json, json.meshes[0])
+    const rods = meshBox(json, json.meshes[1])
+    const skeleton = meshBox(json, json.meshes[2])
+    const bracket = meshBox(json, json.meshes[3])
+    const b = boundsExpect['bio-018']
+    assert.ok(Math.abs(base.min[1] - b.min[1]) < 1e-3 && Math.abs(base.min[1] + 0.87992) < 1e-3, '底座接地 minY=-0.88')
+    assert.ok((b.max[0] - b.min[0]) > (b.max[1] - b.min[1]) * 1.3, '恐龙横向伸展 2.4×1.76')
+    assert.ok(skeleton.min[0] <= -1.19 && skeleton.max[0] >= 1.19, '头骨与长尾延伸至两侧不被裁切')
+    assert.ok(skeleton.min[1] <= base.max[1] + 0.03 && skeleton.min[1] >= base.min[1], `脚掌落在底座上 skeleton.minY=${skeleton.min[1]} base.maxY=${base.max[1]}`)
+    assert.ok(skeleton.max[1] <= 0.9 && skeleton.max[1] > 0.8, '背椎/头骨高度合理')
+    assert.ok(rods.min[1] > skeleton.min[1] && rods.max[1] < skeleton.max[1] && rods.min[0] > skeleton.min[0] && rods.max[0] < skeleton.max[0], '金属支撑杆位于骨架范围内')
+    assert.ok(bracket.min[1] <= base.max[1] + 0.02 && bracket.max[1] > skeleton.min[1], '支架底部连接底座，上部伸入骨架')
+    assert.ok(bracket.min[2] >= skeleton.min[2] - 0.01 && bracket.max[2] <= skeleton.max[2] + 0.01, '支撑结构不穿出骨架深度')
+  }
+  // bio-019 人体骨骼模型：直立正面，圆座接地，双脚落在圆座上，头骨到顶，两根后支撑杆连接底座与骨盆
+  {
+    const json = loaded['bio-019']
+    const base = meshBox(json, json.meshes[0])
+    const body = meshBox(json, json.meshes[1])
+    const eyes = meshBox(json, json.meshes[2])
+    const joint = meshBox(json, json.meshes[3])
+    const rods = meshBox(json, json.meshes[4])
+    const b = boundsExpect['bio-019']
+    assert.ok(Math.abs(base.min[1] + 1.2) < 1e-3, '圆座接地 minY=-1.2')
+    assert.ok(Math.abs(body.max[1] - 1.2) < 0.01, '头骨到顶不裁切')
+    assert.ok(body.min[1] <= base.max[1] && body.min[1] >= base.min[1], `双脚落在底座上 body.minY=${body.min[1]} base.maxY=${base.max[1]}`)
+    assert.ok((b.max[1] - b.min[1]) > (b.max[0] - b.min[0]) * 1.5, '人体直立 2.4×1.27')
+    assert.ok(Math.abs(b.min[0] + b.max[0]) < 1e-3, '骨架左右对称居中')
+    assert.ok(eyes.min[1] > 0.6 && eyes.max[2] > 0.2, '眼窝位于头骨正面')
+    assert.ok(rods.min[1] <= base.max[1] + 0.02 && rods.max[1] > 0.2 && rods.max[1] < 0.4, '后支撑杆从底座伸到骨盆')
+    assert.ok(rods.min[2] < 0, '支撑杆在骨架后方')
+    assert.ok(joint.min[1] > -0.3 && joint.max[1] < body.max[1] && joint.min[0] > body.min[0] && joint.max[0] < body.max[0], '内部连接件不穿出骨架')
+  }
+  // bio-020 细胞模型：动物/植物双细胞分立不重叠，共享底座+双支柱+双铭牌；铭牌 512×158 比例正确不镜像；透明细胞器排序
+  {
+    const json = loaded['bio-020']
+    const assays = images['bio-020']
+    assert.equal(assays.length, 2, '两张内嵌铭牌贴图')
+    for (const entry of assays) {
+      assert.equal(entry.width, 512, '铭牌宽 512')
+      assert.equal(entry.height, 158, '铭牌高 158')
+    }
+    assert.equal((json.textures || []).length, 2)
+    const base = meshBox(json, json.meshes[0])
+    const pins = meshBox(json, json.meshes[14])
+    const plaqueLeft = meshBox(json, json.meshes[15])
+    const plaqueRight = meshBox(json, json.meshes[16])
+    const animalOuter = meshBox(json, json.meshes[1])
+    const plantOuter = meshBox(json, json.meshes[10])
+    const transparent = meshBox(json, json.meshes[9])
+    assert.ok(Math.abs(base.min[1] + 0.95746) < 1e-3, '共享底座接地')
+    assert.ok(animalOuter.max[0] < plantOuter.min[0], '动物/植物双细胞分立不重叠')
+    assert.ok(Math.abs(animalOuter.min[0] + 1.2) < 0.01 && Math.abs(plantOuter.max[0] - 1.2) < 0.01, '双细胞左右填满构图')
+    assert.ok(animalOuter.min[1] > base.max[1] && plantOuter.min[1] > base.max[1], '双细胞位于底座上方')
+    assert.ok(pins.min[0] < -0.55 && pins.max[0] > 0.55, '双支柱分别位于两个细胞下方')
+    assert.ok(pins.min[2] < 0 && pins.max[2] > -0.2, '支柱位于细胞后下方对应高度')
+    assert.ok(pins.min[1] <= base.max[1] + 0.02 && pins.max[1] < animalOuter.min[1] && pins.max[1] > animalOuter.min[1] - 0.15, '支柱锚入底座并托向细胞底部')
+    assert.ok(pins.max[1] < plantOuter.min[1] && pins.max[1] > plantOuter.min[1] - 0.15, '右支柱托向植物细胞底部')
+    // 两块铭牌：512×158 PNG，文字面朝 +Z 双面；正面宽高 0.78×0.24 与贴图比例 512/158 相差 <4%
+    const texAspect = 512 / 158
+    const leftMat = json.materials[plaqueLeft.mat]
+    const rightMat = json.materials[plaqueRight.mat]
+    assert.equal(leftMat.alphaMode, 'BLEND')
+    assert.equal(rightMat.alphaMode, 'BLEND')
+    assert.equal(leftMat.doubleSided, true)
+    assert.equal(rightMat.doubleSided, true)
+    assert.equal(leftMat.pbrMetallicRoughness.baseColorTexture.index, 0, '左铭牌用动物细胞贴图')
+    assert.equal(rightMat.pbrMetallicRoughness.baseColorTexture.index, 1, '右铭牌用植物细胞贴图')
+    const leftW = plaqueLeft.max[0] - plaqueLeft.min[0]
+    const leftH = plaqueLeft.max[1] - plaqueLeft.min[1]
+    const rightW = plaqueRight.max[0] - plaqueRight.min[0]
+    const rightH = plaqueRight.max[1] - plaqueRight.min[1]
+    assert.ok(Math.abs(leftW - rightW) < 0.005 && Math.abs(leftH - rightH) < 0.005, '两块铭牌尺寸一致')
+    assert.ok(Math.abs((leftW / leftH) - texAspect) / texAspect < 0.04, `动物铭牌比例 ${leftW}/${leftH}=${leftW / leftH}`)
+    assert.ok(Math.abs((rightW / rightH) - texAspect) / texAspect < 0.04, `植物铭牌比例 ${rightW}/${rightH}=${rightW / rightH}`)
+    assert.ok(plaqueLeft.max[0] < plaqueRight.min[0], '两块铭牌左右分开不重叠')
+    assert.ok(plaqueLeft.min[0] > -1.01 && plaqueLeft.max[0] < -0.2 && plaqueRight.min[0] > 0.2 && plaqueRight.max[0] < 1.04, '铭牌位于动物/植物细胞下方')
+    assert.ok(plaqueLeft.min[1] <= base.max[1] + 0.02 && plaqueRight.min[1] <= base.max[1] + 0.02, '铭牌底部接底座前缘不悬空')
+    assert.ok(plaqueLeft.min[2] >= base.max[2] - 0.02 && Math.abs(plaqueLeft.max[2] - plaqueRight.max[2]) < 0.005, '两块铭牌在同一正面平面')
+    assert.ok(plaqueLeft.max[2] > 0.25, '铭牌面朝 +Z 正面')
+    // 透明细胞器（水泡/液泡）BLEND 0.55，位于不透明细胞器层级，不压过铭牌
+    const transMat = json.materials[transparent.mat]
+    assert.equal(transMat.alphaMode, 'BLEND')
+    assert.ok(Math.abs(transMat.pbrMetallicRoughness.baseColorFactor[3] - 0.55) < 0.03, '透明细胞器 0.55')
+    assert.ok(transparent.max[2] < Math.max(plaqueLeft.max[2], plaqueRight.max[2]), '透明层不遮挡前方铭牌')
+    assert.ok(transparent.min[2] > 0, '透明细胞器位于细胞正面层')
+    const b = boundsExpect['bio-020']
+    assert.ok((b.max[0] - b.min[0]) > (b.max[1] - b.min[1]) * 1.2, '双细胞横向展开')
   }
 })
 

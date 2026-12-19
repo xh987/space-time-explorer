@@ -570,6 +570,76 @@ export const OBJECT_3D_MAP = Object.freeze({
     source: { batch: 'B07', triangles: 8708, glbBytes: 844680, sha256: { glb: '659d9e960b598f519b925f01c5c8af355b7b58885384339ebb05c3b3c42531ef', list: 'c36ede3bcb561855a6001f8cb18a6ceacb8ce322968debe69843000827da6d34', detail: 'e2afa0281e2e3b45c380912300160fa7305937c6e35acdae7d2ab2d24bd3bbfc' } },
     legacyAsset: '/static/collect/bio-010.webp'
   }),
+  'bio-011': mappedEntry('bio-011', {
+    name: "珊瑚枝",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.84926,"position":[1.77431,1.11609,5.46077],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 6596, glbBytes: 637320, sha256: { glb: 'd8a1256e4864d909aff329facde33699ae62349ce5e41820f92042ea70c3caa4', list: '918e45b2f70a2a456d5c5e78b59965a5e3d6941ecffc52ed4192a04e2967fab9', detail: 'bee1d28328fe254534b235d65870031bfcf37e75f73b1c854768e797e55008d6' } },
+    legacyAsset: '/static/collect/bio-011.webp'
+  }),
+  'bio-012': mappedEntry('bio-012', {
+    name: "蛙类标本",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0.00026,0],"distance":5.31857,"position":[1.61333,1.01509,4.96533],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0.00026,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 6656, glbBytes: 645756, sha256: { glb: 'a281eae2ddbbcc7be05c831ad7888827963b5d5894c4f0b12803a26b0c19100c', list: '3a96d9ac60524a96facb65e7a7faf5a2d3b553793ae2296b0accc236a751164d', detail: '4c80e3c7d303d660c9c065eabb3e118a2e3802216cbf537fc7715c550d02902c' } },
+    legacyAsset: '/static/collect/bio-012.webp'
+  }),
+  'bio-013': mappedEntry('bio-013', {
+    name: "鱼鳞片",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.35095,"position":[1.62315,1.02101,4.99556],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 3236, glbBytes: 313908, sha256: { glb: '520310a9c83480042c332ef0d5b73d4e309cf221fcfe552d83d1ffd81845534a', list: 'a5b395cb4e00852a14f58f93135eeb470a3c28992671b6dfb2daf1b287df5ade', detail: '9ccc559f062408cff76b0838e2ae7260dfd66b075b5461895907bc381b2b8af8' } },
+    legacyAsset: '/static/collect/bio-013.webp'
+  }),
+  'bio-014': mappedEntry('bio-014', {
+    name: "鸟巢模型",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[-0.01164,-0.00171,0],"distance":6.24291,"position":[1.88208,1.18949,5.82827],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[-0.01164,-0.00171,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 5688, glbBytes: 551296, sha256: { glb: '2d0851c907e4d4f5e5d93c890d2cfe81ea6be550342926173e57d5ab8066dc0f', list: '1217e4d1d6e3a02e4939fef4ea096012f733d7ab0c1d099f5c4cd00d390693c6', detail: '7a962df300f247f77252a57abdb69cb578576ce988115abf225dedc0ed3f7b81' } },
+    legacyAsset: '/static/collect/bio-014.webp'
+  }),
+  'bio-015': mappedEntry('bio-015', {
+    name: "化石拓片",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.22921,"position":[1.58623,0.99778,4.8819],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 1852, glbBytes: 180160, sha256: { glb: 'bdad50ddd23eee7e19a9fd646d4120200de6dbf5305f24aaf84c4f3c3a1b8c37', list: '91694147c33454a0707d427716176fd61d0225578a03e1b40fc5e1345218ba00', detail: 'c10db0e5fcbe3e771f27b1c16ac3355074de06bfb49159a1cced07e61be41a59' } },
+    legacyAsset: '/static/collect/bio-015.webp'
+  }),
+  'bio-016': mappedEntry('bio-016', {
+    name: "显微切片",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.12817,"position":[1.55558,0.9785,4.78758],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 4812, glbBytes: 467916, sha256: { glb: '4fe832c6f0e67e32ded5ce0d4fe2dec68adcfc9cd37753d5391077527cbab39a', list: 'a44e5398722e5786afa714080a60e4bcf649127193a29cdddd44e25b961417d1', detail: '43e473dac1c9e66169933c94ef5d678c15a6801ad6228568099fea1e5987aaa1' } },
+    legacyAsset: '/static/collect/bio-016.webp'
+  }),
+  'bio-017': mappedEntry('bio-017', {
+    name: "生态瓶",
+    rarity: 'rare',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":6.31521,"position":[1.91565,1.205,5.89577],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 7336, glbBytes: 716016, sha256: { glb: '1945c775e07b20c3f84e14113077006595251d25533612805a24c43ca4bf71aa', list: 'f17e1e9c77e2f9e6648229a741317fbdc80445312e1b04bfbf762dba4ea1e84a', detail: '5e5166bc987eea29e2e7b0b276ed4dec296084b46673089d3bd3184d517ffc6e' } },
+    legacyAsset: '/static/collect/bio-017.webp'
+  }),
+  'bio-018': mappedEntry('bio-018', {
+    name: "恐龙化石模型",
+    rarity: 'epic',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,-0.00153],"distance":5.26403,"position":[1.59679,1.00442,4.91288],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,-0.00153],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 8410, glbBytes: 811544, sha256: { glb: '4be0f799c0479f3a6c9f222d495d194137c2b3e22718528e2de680de8b9fbf36', list: 'ca209e45aab8fe46723fdae6ba99c6c6f2de8b2af5317dcbd97064768b25a35c', detail: 'f04b6cca7f98d58c018844391b71bf022875391edbad9c8c5ffad0e60cfb2d4f' } },
+    legacyAsset: '/static/collect/bio-018.webp'
+  }),
+  'bio-019': mappedEntry('bio-019', {
+    name: "人体骨骼模型",
+    rarity: 'legendary',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.42548,"position":[1.64576,1.03523,5.06514],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 7968, glbBytes: 769952, sha256: { glb: '43d4a8b3aa12f6cc9535414210a156229d6bdb633d4fc739f60c9c5a6321a915', list: '3f3c0dd8269b6813ef5019991f42e54f837583cab6bf804af580dd9c21d49a14', detail: '9cb29f36ed6fae829b414a0544c8bbc77ae1da8f33989bc9d8248f071e5f4336' } },
+    legacyAsset: '/static/collect/bio-019.webp'
+  }),
+  'bio-020': mappedEntry('bio-020', {
+    name: "细胞模型",
+    rarity: 'mythic',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.30044,"position":[1.60783,1.01137,4.9484],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B08', triangles: 8124, glbBytes: 827312, sha256: { glb: '6f37e7e230799ef6ef0c9beafddfb653485e5f7d71e366557f8e4dad2ac00a1f', list: 'f6114e7fc765ec33264ef3c1563ae3782f118a728b906f3222f390494644a8b3', detail: '2317d6632451d0ad0f0042c85ae2cf0353b6598beae24eec9e8c646fec547d9b' } },
+    legacyAsset: '/static/collect/bio-020.webp'
+  }),
   challenge_star_300: Object.freeze({
     model: 'achievement',
     glb: 'models/achievement.glb',

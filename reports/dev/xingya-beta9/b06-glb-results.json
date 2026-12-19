@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:40:41.129Z",
+  "generatedAt": "2026-12-19T11:26:13.509Z",
   "viewports": [
     {
       "viewport": "430x932",
@@ -46,7 +46,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-011.webp",
             "nw": 768
           },
-          "openMs": 164,
+          "openMs": 236,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-011.glb"
           ],
@@ -123,7 +123,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-012.webp",
             "nw": 768
           },
-          "openMs": 112,
+          "openMs": 227,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-012.glb"
           ],
@@ -200,7 +200,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-013.webp",
             "nw": 768
           },
-          "openMs": 97,
+          "openMs": 193,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-013.glb"
           ],
@@ -277,7 +277,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-014.webp",
             "nw": 768
           },
-          "openMs": 95,
+          "openMs": 158,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-014.glb"
           ],
@@ -354,7 +354,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-015.webp",
             "nw": 768
           },
-          "openMs": 87,
+          "openMs": 123,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-015.glb"
           ],
@@ -431,7 +431,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-016.webp",
             "nw": 768
           },
-          "openMs": 82,
+          "openMs": 95,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-016.glb"
           ],
@@ -508,7 +508,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-017.webp",
             "nw": 768
           },
-          "openMs": 150,
+          "openMs": 144,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-017.glb"
           ],
@@ -585,7 +585,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-018.webp",
             "nw": 768
           },
-          "openMs": 124,
+          "openMs": 191,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-018.glb"
           ],
@@ -662,7 +662,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-019.webp",
             "nw": 768
           },
-          "openMs": 91,
+          "openMs": 102,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-019.glb"
           ],
@@ -739,7 +739,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-020.webp",
             "nw": 768
           },
-          "openMs": 95,
+          "openMs": 145,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-020.glb"
           ],
@@ -830,7 +830,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-011.webp",
             "nw": 768
           },
-          "openMs": 129,
+          "openMs": 190,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-011.glb"
           ],
@@ -907,7 +907,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-012.webp",
             "nw": 768
           },
-          "openMs": 119,
+          "openMs": 177,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-012.glb"
           ],
@@ -984,7 +984,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-013.webp",
             "nw": 768
           },
-          "openMs": 96,
+          "openMs": 102,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-013.glb"
           ],
@@ -1061,7 +1061,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-014.webp",
             "nw": 768
           },
-          "openMs": 109,
+          "openMs": 231,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-014.glb"
           ],
@@ -1138,7 +1138,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-015.webp",
             "nw": 768
           },
-          "openMs": 99,
+          "openMs": 118,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-015.glb"
           ],
@@ -1215,7 +1215,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-016.webp",
             "nw": 768
           },
-          "openMs": 103,
+          "openMs": 197,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-016.glb"
           ],
@@ -1292,7 +1292,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-017.webp",
             "nw": 768
           },
-          "openMs": 102,
+          "openMs": 115,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-017.glb"
           ],
@@ -1369,7 +1369,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-018.webp",
             "nw": 768
           },
-          "openMs": 121,
+          "openMs": 150,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-018.glb"
           ],
@@ -1446,7 +1446,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-019.webp",
             "nw": 768
           },
-          "openMs": 126,
+          "openMs": 102,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-019.glb"
           ],
@@ -1523,7 +1523,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/mor-020.webp",
             "nw": 768
           },
-          "openMs": 126,
+          "openMs": 190,
           "glblUrl": [
             "http://127.0.0.1:8906/static/collection-3d/v1.1/models/mor-020.glb"
           ],
