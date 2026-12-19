@@ -61,10 +61,24 @@ const B03 = [
   ['geo-009', '企鹅摆件', 'common', 6582, 636772, [0, 0, 0], 5.9642, [1.80918, 1.13802, 5.56807]],
   ['geo-010', '骆驼玩偶', 'common', 8324, 805780, [0, -0.00669, 0], 6.18769, [1.87697, 1.17397, 5.77672]]
 ]
+// 设计 B04 交付的地理后 10 件（geo-011..020）：id, 名称, 稀有度, 面数, GLB 字节, target, distance, position
+const B04 = [
+  ['geo-011', '风车模型', 'rare', 9580, 925724, [0, -0.00054, 0], 6.16274, [1.8694, 1.17536, 5.75343]],
+  ['geo-012', '波斯地毯', 'rare', 5376, 521168, [0, 0, 0], 5.1848, [1.57275, 0.98931, 4.84044]],
+  ['geo-013', '北极狐挂件', 'rare', 4956, 480720, [0.06319, 0, 0], 6.15093, [1.92901, 1.17365, 5.7424]],
+  ['geo-014', '大堡礁珊瑚', 'rare', 6660, 643584, [0, 0.09239, 0.01306], 5.53735, [1.6797, 1.14896, 5.18263]],
+  ['geo-015', '亚马孙树叶标本', 'rare', 4228, 412016, [0, -0.00501, 0], 5.38026, [1.63205, 1.02159, 5.02292]],
+  ['geo-016', '青藏牦牛毛', 'rare', 6068, 586744, [0, 0, 0], 5.53741, [1.67971, 1.05659, 5.16963]],
+  ['geo-017', '撒哈拉沙瓶', 'rare', 2688, 264964, [0, 0, 0], 6.13556, [1.86116, 1.17072, 5.72805]],
+  ['geo-018', '极地冰芯模型', 'epic', 2624, 256852, [0, 0, 0], 5.88664, [1.78565, 1.12322, 5.49566]],
+  ['geo-019', '死海盐晶', 'legendary', 1960, 191512, [0, 0.07933, -0.03957], 5.89954, [1.78956, 1.20502, 5.46814]],
+  ['geo-020', '环球航海罗盘', 'mythic', 5736, 557704, [0, 0, 0], 5.52827, [1.67694, 1.05484, 5.1611]]
+]
 const ALL_MAPPED_BATCHES = [
   { name: 'B01', rows: B01, triangles: 50296, bytes: 5094832, zipSha: '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51' },
   { name: 'B02', rows: B02, triangles: 34448, bytes: 3527508, zipSha: '2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10' },
-  { name: 'B03', rows: B03, triangles: 63590, bytes: 6155200, zipSha: 'fcbb1f2a0c4a81f03c4e8fb4efbd8e2108d67fdcb3c38cb7ea73e632120b1d19' }
+  { name: 'B03', rows: B03, triangles: 63590, bytes: 6155200, zipSha: 'fcbb1f2a0c4a81f03c4e8fb4efbd8e2108d67fdcb3c38cb7ea73e632120b1d19' },
+  { name: 'B04', rows: B04, triangles: 49876, bytes: 4840988, zipSha: '96330d6c3e97ff126b7cc714b8607b8d423ddf3f2db2797f92339c1cb3ba2f9e' }
 ]
 
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
@@ -125,7 +139,7 @@ const recursiveFreezeCheck = (entry, label) => {
   }
 }
 
-test('B01+B02+B03 映射形状：历史 20 + 地理 10 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
+test('B01–B04 映射形状：历史 20 + 地理 20 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
   assert.equal(COLLECTION_OBJECT_MAP, OBJECT_3D_MAP)
   const map = JSON.parse(fs.readFileSync(MAP_JSON, 'utf8'))
   assert.equal(map.pageForm, 'B')
@@ -140,11 +154,11 @@ test('B01+B02+B03 映射形状：历史 20 + 地理 10 件按设计接入，与 
   assert.equal(map.detail.width, 512, '成就/星印保留旧 512 详情图')
   assert.equal(map.detail.singleWebglContext, true)
   assert.equal(map.detail.closeReleasesRuntimeResources, true)
-  assert.equal(map.batches.length, 3)
-  assert.equal(map.unmappedCollectibles.count, 70, '历史 20 + 地理 10 映射后剩余未映射 70 件')
+  assert.equal(map.batches.length, 4)
+  assert.equal(map.unmappedCollectibles.count, 60, '历史 20 + 地理 20 映射后剩余未映射 60 件')
   assert.equal(
     Object.keys(OBJECT_3D_MAP).sort().join(','),
-    [...B01, ...B02, ...B03].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
+    [...B01, ...B02, ...B03, ...B04].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
   )
   let totalTriangles = 0
   let totalBytes = 0
@@ -214,15 +228,15 @@ test('B01+B02+B03 映射形状：历史 20 + 地理 10 件按设计接入，与 
     totalTriangles += batchTriangles
     totalBytes += batchBytes
   })
-  assert.equal(totalTriangles, 50296 + 34448 + 63590)
-  assert.equal(totalBytes, 5094832 + 3527508 + 6155200)
-  // 历史科 20 件 + 地理 10 件全部映射且名称与 100 件池一致
+  assert.equal(totalTriangles, 50296 + 34448 + 63590 + 49876)
+  assert.equal(totalBytes, 5094832 + 3527508 + 6155200 + 4840988)
+  // 历史科 20 件 + 地理 20 件全部映射且名称与 100 件池一致
   for (let n = 1; n <= 20; n += 1) {
     const id = `his-${String(n).padStart(3, '0')}`
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
-  for (const [id, name] of B03) {
+  for (const [id, name] of [...B03, ...B04]) {
     assert.equal(OBJECT_3D_MAP[id].name, name, `${id} 映射名称`)
     const catalog = COLLECTIBLES.find((entry) => entry.id === id)
     assert.ok(catalog, `${id} 属于 100 件池`)
@@ -231,6 +245,7 @@ test('B01+B02+B03 映射形状：历史 20 + 地理 10 件按设计接入，与 
   }
   assert.equal(map.batches[1].progress, 'history 20/20; allCollectibles 20/100; remaining 80')
   assert.equal(map.batches[2].progress, 'history 20/20; geography 10/20; allCollectibles 30/100; remaining 70')
+  assert.equal(map.batches[3].progress, 'history 20/20; geography 20/20; allCollectibles 40/100; remaining 60')
   // B02 五四传单 604 面薄片例外（设计包映射面数）
   assert.equal(OBJECT_3D_MAP['his-016'].source.triangles, 604)
   assert.equal(OBJECT_3D_MAP['his-016'].source.glbBytes, 110292)
@@ -382,11 +397,11 @@ test('映射解析：B01 256/768 与统一机位；成就/星印/旧 2D 回退�
     assert.equal(detail.camera.pitchDegrees, 11, id)
     assert.equal(detail.liveEligible, true, id)
   }
-  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理前排已映射，取 geo-011 验证）
-  const geo011 = { id: 'geo-011', asset: '/static/collect/geo-011.webp', name: '待建模件' }
-  const legacy = resolveCollectionObject({ item: geo011, owned: true, context: 'list', root })
+  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理已全部映射，取道法件验证）
+  const mor001 = { id: 'mor-001', asset: '/static/collect/mor-001.webp', name: '待建模件' }
+  const legacy = resolveCollectionObject({ item: mor001, owned: true, context: 'list', root })
   assert.equal(legacy.kind, 'legacy-2d')
-  assert.equal(legacy.src, '/static/collect/geo-011.webp')
+  assert.equal(legacy.src, '/static/collect/mor-001.webp')
   assert.equal(legacy.camera, null)
   // 容器自适应：图片组件 width/height 100% + aspectFit；页面不写死 286/256 像素
   const image = fs.readFileSync(IMAGE, 'utf8')
@@ -595,6 +610,102 @@ test('B03 玩偶/木鞋几何：节点变换有限、+Y/+Z 朝向、落地与投
     const proj = projectMax({ min, max }, entry.camera)
     assert.ok(proj.maxAbsX <= 0.785 && proj.maxAbsY <= 0.785, `${id} 投影越界 x=${proj.maxAbsX} y=${proj.maxAbsY}`)
     assert.ok(Math.max(proj.maxAbsX, proj.maxAbsY) >= 0.7, `${id} 模型过小未填满安全区 x=${proj.maxAbsX} y=${proj.maxAbsY}`)
+  }
+})
+
+test('B04 特殊件几何：风车/地毯/珊瑚/冰芯朝向接地、北极狐节点有限、透明材质与投影安全区', () => {
+  const special = {
+    'geo-011': { min: [-1.07407, -1.2, -0.61068], max: [1.07407, 1.19891, 0.61068] },
+    'geo-012': { min: [-0.84397, -1.2, -0.09913], max: [0.84397, 1.2, 0.09913] },
+    'geo-013': { min: [-0.81959, -1.2, -0.66453], max: [0.94597, 1.2, 0.66453] },
+    'geo-014': { min: [-0.86931, -1.01523, -0.49882], max: [0.86931, 1.2, 0.52494] },
+    'geo-018': { min: [-0.59871, -1.2, -0.59871], max: [0.59871, 1.2, 0.59871] }
+  }
+  const finiteArr = (v) => Array.isArray(v) && v.every(Number.isFinite)
+  // 复用与运行时一致的投影公式
+  const ndcMax = (bounds, camera) => {
+    const pose = computeCameraPose(camera, 1)
+    const [px, py, pz] = pose.position
+    const [tx, ty, tz] = pose.target
+    const f0 = [tx - px, ty - py, tz - pz]
+    const fl = Math.hypot(...f0)
+    const f = f0.map((v) => v / fl)
+    const r0 = [-f[2], 0, f[0]]
+    const rl = Math.hypot(...r0)
+    const r = r0.map((v) => v / rl)
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    const tanHalf = Math.tan((pose.fov * Math.PI / 180) / 2)
+    let mx = 0, my = 0
+    for (const x of [bounds.min[0], bounds.max[0]]) for (const y of [bounds.min[1], bounds.max[1]]) for (const z of [bounds.min[2], bounds.max[2]]) {
+      const rel = [x - px, y - py, z - pz]
+      const cz = rel[0] * f[0] + rel[1] * f[1] + rel[2] * f[2]
+      assert.ok(cz > 0.1)
+      mx = Math.max(mx, Math.abs((rel[0] * r[0] + rel[1] * r[1] + rel[2] * r[2]) / (cz * tanHalf)))
+      my = Math.max(my, Math.abs((rel[0] * u[0] + rel[1] * u[1] + rel[2] * u[2]) / (cz * tanHalf)))
+    }
+    return { mx, my }
+  }
+  for (const [id, expected] of Object.entries(special)) {
+    const glb = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP[id].glb))
+    const json = glb.json
+    for (const node of json.nodes) {
+      for (const key of ['matrix', 'translation', 'rotation', 'scale']) {
+        if (node[key] != null) assert.ok(finiteArr(node[key]), `${id} node ${key} 非有限`)
+      }
+    }
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const mesh of json.meshes) for (const p of mesh.primitives) {
+      const acc = json.accessors[p.attributes.POSITION]
+      assert.ok(finiteArr(acc.min) && finiteArr(acc.max), `${id} POSITION 非有限`)
+      for (let i = 0; i < 3; i += 1) { min[i] = Math.min(min[i], acc.min[i]); max[i] = Math.max(max[i], acc.max[i]) }
+    }
+    for (let i = 0; i < 3; i += 1) {
+      assert.ok(Math.abs(min[i] - expected.min[i]) < 1e-4, `${id} min[${i}]=${min[i]}`)
+      assert.ok(Math.abs(max[i] - expected.max[i]) < 1e-4, `${id} max[${i}]=${max[i]}`)
+    }
+    const size = [max[0] - min[0], max[1] - min[1], max[2] - min[2]]
+    if (id === 'geo-011') {
+      assert.ok(Math.abs(min[1] + 1.2) < 1e-4, '风车塔底接地')
+      assert.ok(size[0] > 2 && size[1] > size[2], '风车四帆完整不裁')
+    }
+    if (id === 'geo-012') {
+      assert.ok(Math.abs(min[1] + 1.2) < 1e-4, '地毯流苏下端接地')
+      assert.ok(size[1] > size[0] && size[0] > size[2] * 5, `地毯应直立薄片（不铺地/不加厚）: ${size}`)
+    }
+    if (id === 'geo-014') {
+      assert.ok(size[1] > size[0] && size[0] > size[2], `珊瑚应直立礁岩一体: ${size}`)
+      assert.ok(min[1] < -0.99 && min[1] > -1.1, `珊瑚底岩接近地面不悬空: ${min[1]}`)
+    }
+    if (id === 'geo-018') {
+      assert.ok(Math.abs(min[1] + 1.2) < 1e-4, '冰芯底座接地')
+      assert.ok(Math.abs(size[0] - size[2]) < 0.002 && size[1] > size[0], '冰芯直立比例')
+      const blend = (json.materials || []).filter((m) => m.alphaMode === 'BLEND').length
+      assert.equal(blend, 3, '冰芯应保留透明外层材质（BLEND）')
+      const iceRoot = json.nodes.find((n) => n.name === 'geo-018')
+      assert.ok(iceRoot && iceRoot.extras.up === '+Y' && iceRoot.extras.front === '+Z', '冰芯根节点朝向')
+    }
+    if (id === 'geo-013') {
+      // GLB JSON：5 个 mesh 节点 + 根节点 = 6；运行时 GLTFLoader 另加 AuxScene 共 7 节点（与 fox-transform-check.json 一致）
+      assert.equal(json.nodes.length, 6, '北极狐 GLB 节点数')
+      assert.equal(json.nodes.filter((n) => n.mesh != null).length, 5)
+      const foxRoot = json.nodes.find((n) => n.name === 'geo-013')
+      assert.equal(foxRoot.extras.up, '+Y')
+      assert.equal(foxRoot.extras.front, '+Z')
+      assert.equal(glb.triangles, 4956)
+    }
+    const { mx, my } = ndcMax({ min, max }, OBJECT_3D_MAP[id].camera)
+    assert.ok(mx <= 0.785 && my <= 0.785, `${id} 投影越界 ${mx}/${my}`)
+    assert.ok(Math.max(mx, my) >= 0.65, `${id} 模型过小 ${mx}/${my}`)
+  }
+  // 沙瓶透明瓶身保留 BLEND
+  const sand = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP['geo-017'].glb)).json
+  assert.equal((sand.materials || []).filter((m) => m.alphaMode === 'BLEND').length, 1)
+  // 十件 B04 节点与顶点范围全部有限
+  for (const [id] of B04) {
+    const json = glbStats(path.join(STATIC_ROOT, OBJECT_3D_MAP[id].glb)).json
+    const allFinite = (json.nodes || []).every((node) => ['matrix', 'translation', 'rotation', 'scale'].every((key) => node[key] == null || finiteArr(node[key])))
+    assert.equal(allFinite, true, `${id} 节点存在非有限值`)
   }
 })
 

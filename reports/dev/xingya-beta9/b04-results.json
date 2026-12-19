@@ -1,0 +1,764 @@
+{
+  "generatedAt": "2026-12-19T10:31:46.197Z",
+  "batch": "B04",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "椰枣",
+            "咖啡豆",
+            "橡胶块",
+            "羊毛线",
+            "茶叶罐",
+            "香料包",
+            "荷兰木鞋",
+            "考拉玩偶",
+            "企鹅摆件",
+            "骆驼玩偶",
+            "风车模型",
+            "波斯地毯",
+            "北极狐挂件",
+            "大堡礁珊瑚",
+            "亚马孙树叶标本",
+            "青藏牦牛毛",
+            "撒哈拉沙瓶",
+            "极地冰芯模型",
+            "死海盐晶",
+            "环球航海罗盘"
+          ],
+          "ok256": 20,
+          "mappedCount": 20,
+          "tailLocked": 0,
+          "tailCount": 0
+        },
+        "firstRowX": [
+          29,
+          103,
+          178,
+          252,
+          327
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_geo-011": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-011.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "风车模型",
+          "newGlb": 0
+        },
+        "live_geo-011": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 510,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-011.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_geo-011": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_geo-012": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-012.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "波斯地毯",
+          "newGlb": 0
+        },
+        "detail_geo-014": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-014.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "大堡礁珊瑚",
+          "newGlb": 0
+        },
+        "detail_geo-018": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-018.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "极地冰芯模型",
+          "newGlb": 0
+        },
+        "detail_geo-013": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-013.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "北极狐挂件",
+          "newGlb": 0
+        },
+        "live_geo-013": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 461,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-013.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_geo-013": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-011.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-013.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "椰枣",
+            "咖啡豆",
+            "橡胶块",
+            "羊毛线",
+            "茶叶罐",
+            "香料包",
+            "荷兰木鞋",
+            "考拉玩偶",
+            "企鹅摆件",
+            "骆驼玩偶",
+            "风车模型",
+            "波斯地毯",
+            "北极狐挂件",
+            "大堡礁珊瑚",
+            "亚马孙树叶标本",
+            "青藏牦牛毛",
+            "撒哈拉沙瓶",
+            "极地冰芯模型",
+            "死海盐晶",
+            "环球航海罗盘"
+          ],
+          "ok256": 20,
+          "mappedCount": 20,
+          "tailLocked": 0,
+          "tailCount": 0
+        },
+        "firstRowX": [
+          25,
+          90,
+          155,
+          220,
+          285
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_geo-011": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-011.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "风车模型",
+          "newGlb": 0
+        },
+        "live_geo-011": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 484,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-011.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_geo-011": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_geo-012": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-012.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "波斯地毯",
+          "newGlb": 0
+        },
+        "detail_geo-014": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-014.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "大堡礁珊瑚",
+          "newGlb": 0
+        },
+        "detail_geo-018": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-018.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "极地冰芯模型",
+          "newGlb": 0
+        },
+        "detail_geo-013": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/geo-013.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "北极狐挂件",
+          "newGlb": 0
+        },
+        "live_geo-013": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 432,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-013.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_geo-013": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-011.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/geo-013.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ],
+  "unowned": [
+    {
+      "viewport": "430x932",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8902/",
+        "http://127.0.0.1:8902/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8902/assets/index-Qrk9YV3R.js",
+        "http://127.0.0.1:8902/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8902/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/config/companion-style.json",
+        "http://127.0.0.1:8902/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8902/static/images/home-active.png",
+        "http://127.0.0.1:8902/static/images/profile.png",
+        "http://127.0.0.1:8902/assets/collection.CQuJ3cCt.js",
+        "http://127.0.0.1:8902/assets/uni-app.es.DT6BUZLQ.js",
+        "http://127.0.0.1:8902/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8902/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8902/static/config/chapter-extra.json",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8902/assets/scene.ByRliHIx.js",
+        "http://127.0.0.1:8902/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8902/assets/look-adapter.CkdndMbq.js",
+        "http://127.0.0.1:8902/static/xingya-base.glb",
+        "http://127.0.0.1:8902/static/xingya-mask.png",
+        "blob:http://127.0.0.1:8902/723ec7e6-484e-46af-8b9b-26c244e3fc26",
+        "blob:http://127.0.0.1:8902/c4bbbb28-874c-48ff-a4f8-26a288e14999",
+        "blob:http://127.0.0.1:8902/50765858-3f06-4815-8371-49c654453423",
+        "http://127.0.0.1:8902/version.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8902/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8902/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/images/list-256/geo-011.webp"
+      ],
+      "owned": [
+        {
+          "name": "风车模型",
+          "src": "./static/collection-3d/v1.1/images/list-256/geo-011.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现地理 · 神话尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/270通用残片 10通用换专属 3:1专属兑换 270通用兑换 810",
+        "targetId": "geo-020",
+        "newReqs": []
+      },
+      "newGlb": 0
+    },
+    {
+      "viewport": "375x812",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8902/",
+        "http://127.0.0.1:8902/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8902/assets/index-Qrk9YV3R.js",
+        "http://127.0.0.1:8902/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8902/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/config/companion-style.json",
+        "http://127.0.0.1:8902/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8902/static/images/home-active.png",
+        "http://127.0.0.1:8902/static/images/profile.png",
+        "http://127.0.0.1:8902/assets/collection.CQuJ3cCt.js",
+        "http://127.0.0.1:8902/assets/uni-app.es.DT6BUZLQ.js",
+        "http://127.0.0.1:8902/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8902/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8902/static/config/chapter-extra.json",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8902/assets/scene.ByRliHIx.js",
+        "http://127.0.0.1:8902/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8902/assets/look-adapter.CkdndMbq.js",
+        "http://127.0.0.1:8902/static/xingya-base.glb",
+        "http://127.0.0.1:8902/static/xingya-mask.png",
+        "blob:http://127.0.0.1:8902/33a2a223-4e81-40f9-a2cc-dce58b650ef1",
+        "blob:http://127.0.0.1:8902/0c05e887-2558-4514-9437-a6a590b45bb6",
+        "blob:http://127.0.0.1:8902/63059fd8-a1df-4f3b-9cff-2d179a21e683",
+        "http://127.0.0.1:8902/version.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8902/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8902/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/images/list-256/geo-011.webp"
+      ],
+      "owned": [
+        {
+          "name": "风车模型",
+          "src": "./static/collection-3d/v1.1/images/list-256/geo-011.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现地理 · 神话尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/270通用残片 10通用换专属 3:1专属兑换 270通用兑换 810",
+        "targetId": "geo-020",
+        "newReqs": []
+      },
+      "newGlb": 0
+    }
+  ],
+  "fallbacks": [
+    {
+      "name": "B04 webp blocked → legacy 2D; glb blocked → static",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/geo-011.webp",
+        "/static/collection-3d/v1.1/images/detail-768/geo-011.webp",
+        "geo-011.glb"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/geo-011.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/geo-011.webp",
+        "nw": 192
+      },
+      "liveFail": {
+        "canvases": 0,
+        "toggle": "实时 3D（实验）",
+        "imgDisplay": "block",
+        "imgSrc": "./static/collect/geo-011.webp",
+        "glbRequests": 1
+      }
+    },
+    {
+      "name": "B04 webp blocked → legacy blocked → placeholder",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/geo-011.webp",
+        "/static/collection-3d/v1.1/images/detail-768/geo-011.webp",
+        "/static/collect/geo-011.webp"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "liveFail": null
+    }
+  ]
+}

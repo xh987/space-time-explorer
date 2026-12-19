@@ -289,6 +289,77 @@ export const OBJECT_3D_MAP = Object.freeze({
     source: { batch: 'B03', triangles: 8324, glbBytes: 805780, sha256: { glb: '839937bddf3fd9cf14619db8f554f6e9ef3e84e1af5b46637f5500aad84bd7cd', list: 'aa7a0f2ba41c09ba88d867ad353a2c3d23696c45a84c2e16d3c660218c4d9117', detail: '2fa8158e44799a4613198479c1244d8211912e17ae63c6907c165d7fa1cbb01e' } },
     legacyAsset: '/static/collect/geo-010.webp'
   }),
+  'geo-011': mappedEntry('geo-011', {
+    name: "风车模型",
+    rarity: "rare",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,-0.00054,0],"distance":6.16274,"position":[1.8694,1.17536,5.75343],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":9580,"glbBytes":925724,"sha256":{"glb":"771d5db8c09ec5f4a087062799ce25bc7a94b7564eccc38fb2067039c6779a89","list":"c804640205dc25e901a5d002b3ee71205da4df44f42920e26127ce33b1fa7344","detail":"be9b877f105d28e57cec1c16e8b1e5f88cd6cd319d4b795481350c9c7f49fab1"}},
+    legacyAsset: "/static/collect/geo-011.webp"
+  }),
+  'geo-012': mappedEntry('geo-012', {
+    name: "波斯地毯",
+    rarity: "rare",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.1848,"position":[1.57275,0.98931,4.84044],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":5376,"glbBytes":521168,"sha256":{"glb":"a10daa2c728b4d1703dd31aca23fb631745013ace3560935e27d9438187f0ead","list":"a86625d64e511b2718b499164918501a1ae3f3680d13d7f2e5b63bdf41efe55f","detail":"a49ae36398dc61cf0379ff607d108c98432a4449a9c162ed90f26ce3a3db48d0"}},
+    legacyAsset: "/static/collect/geo-012.webp"
+  }),
+  'geo-013': mappedEntry('geo-013', {
+    name: "北极狐挂件",
+    rarity: "rare",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0.06319,0,0],"distance":6.15093,"position":[1.92901,1.17365,5.7424],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":4956,"glbBytes":480720,"sha256":{"glb":"7ae8be3a9863cbab1458b476a47bd04f3dddeaaf65c0986b8e213e4a1006d9ca","list":"4c6e137c11b0e7aaedfe71ae51b2be03ea3e3e41089fdb688df6293bc52bf596","detail":"41645f904e0210a736dbbd3d72844dddabb77c6d1308b342cae2c75abbc33390"}},
+    legacyAsset: "/static/collect/geo-013.webp"
+  }),
+  'geo-014': mappedEntry('geo-014', {
+    name: "大堡礁珊瑚",
+    rarity: "rare",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0.09239,0.01306],"distance":5.53735,"position":[1.6797,1.14896,5.18263],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":6660,"glbBytes":643584,"sha256":{"glb":"8daedd94cf9e876ed9fcbfdb6eaf98dcda6daf44b9e0ca5d881f191fe590e6b1","list":"8a9bec73f48cc4fa828419727d0e3d8849e22e1711e021b587f16f71b92596bf","detail":"dbd4a60e77c0097ba38314e1f7a4f369758903cb9fb42290d3e533f90780a2dd"}},
+    legacyAsset: "/static/collect/geo-014.webp"
+  }),
+  'geo-015': mappedEntry('geo-015', {
+    name: "亚马孙树叶标本",
+    rarity: "rare",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,-0.00501,0],"distance":5.38026,"position":[1.63205,1.02159,5.02292],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":4228,"glbBytes":412016,"sha256":{"glb":"ab8481eb05bf59438d00ef5cc0fcb1dcec68201b83d786f261f0d58bc1c607a8","list":"adac167e1fe4d79a1129cc66e60328e13a352626a8b72f2e5a574cebd847828c","detail":"8b3108494e7aab54d74275f287798c771b085d660772243a59dd9a99f38b6a12"}},
+    legacyAsset: "/static/collect/geo-015.webp"
+  }),
+  'geo-016': mappedEntry('geo-016', {
+    name: "青藏牦牛毛",
+    rarity: "rare",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.53741,"position":[1.67971,1.05659,5.16963],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":6068,"glbBytes":586744,"sha256":{"glb":"d996d909e8baf9801ae8da28550a9fa6dc9a78fcb6a0872a652eb57c225e8d46","list":"80c1df292fbe589364e091f9ae187e117920835edf1e8a3165f6b63f24942514","detail":"85c36228e267eecbc364dd37d2a520228ad68b8eb0223ef8173b3831d61bd53b"}},
+    legacyAsset: "/static/collect/geo-016.webp"
+  }),
+  'geo-017': mappedEntry('geo-017', {
+    name: "撒哈拉沙瓶",
+    rarity: "rare",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":6.13556,"position":[1.86116,1.17072,5.72805],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":2688,"glbBytes":264964,"sha256":{"glb":"ad8d69c0739d9378cbeeefcbcc8d6e9622f1bcade9c38ae92af9afa844256106","list":"417a86cf05c5e9e95b318a65c654d86fe32510d3f2ebde7a922d6a8bd3a1ca9f","detail":"40e7ff27aaf56ad3ca5f881f72305cce94f0111c1e91530c93cfd7b8bc8dbfc2"}},
+    legacyAsset: "/static/collect/geo-017.webp"
+  }),
+  'geo-018': mappedEntry('geo-018', {
+    name: "极地冰芯模型",
+    rarity: "epic",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.88664,"position":[1.78565,1.12322,5.49566],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":2624,"glbBytes":256852,"sha256":{"glb":"48ee17f6c9c3e2460be12b1b2c77bd81af7e7738db6ca5dea43181ac9c184f75","list":"c4f8e23dd46b979ba072ee330ecf24a44d56051cc3b07319bb521489db487c68","detail":"3b35fd1de6de8a77284a50dc1bf59adf9633824374854ce17475b3d7ddf67c43"}},
+    legacyAsset: "/static/collect/geo-018.webp"
+  }),
+  'geo-019': mappedEntry('geo-019', {
+    name: "死海盐晶",
+    rarity: "legendary",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0.07933,-0.03957],"distance":5.89954,"position":[1.78956,1.20502,5.46814],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":1960,"glbBytes":191512,"sha256":{"glb":"2dd6b752a41f0e33d7d9cf094d8b1541f4ffe98a881840caabd968dd8c855619","list":"2e4b4a66e3d1f24c0b8e6cf8220d55ad512ed879c05f775a2c1b8056f8dbe228","detail":"3c8d9d0825d23e575652e03290d074d1119f1a9cb709d0cc2a9aeeb0e276b38e"}},
+    legacyAsset: "/static/collect/geo-019.webp"
+  }),
+  'geo-020': mappedEntry('geo-020', {
+    name: "环球航海罗盘",
+    rarity: "mythic",
+    camera: {"fov":35,"near":0.05,"far":100,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.52827,"position":[1.67694,1.05484,5.1611],"aspect":1,"coverage":0.78},
+    source: {"batch":"B04","triangles":5736,"glbBytes":557704,"sha256":{"glb":"6f6dbffe595f3a52f25b2a9d6dd25baf4134529ae2b2e98cdab2675909681e1b","list":"ccda8f0195f7285f2392b1d7a69f6013f2ad4b0fd54bccc1c739adbdba080837","detail":"2319e0254ae13edede61de672a9a27fa174824602a7fecc6cbd4908bfaa83162"}},
+    legacyAsset: "/static/collect/geo-020.webp"
+  }),
+
   challenge_star_300: Object.freeze({
     model: 'achievement',
     glb: 'models/achievement.glb',

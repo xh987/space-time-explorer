@@ -1,0 +1,1353 @@
+{
+  "generatedAt": "2026-12-19T10:29:04.830Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "items": [
+        {
+          "id": "geo-011",
+          "name": "风车模型",
+          "expectedBytes": 925724,
+          "triangles": 9580,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.00054,
+              0
+            ],
+            "distance": 6.16274,
+            "position": [
+              1.8694,
+              1.17536,
+              5.75343
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-011.webp",
+            "nw": 768
+          },
+          "openMs": 133,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-011.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-011.glb",
+              "status": 200,
+              "bytes": 925724
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 925724,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-012",
+          "name": "波斯地毯",
+          "expectedBytes": 521168,
+          "triangles": 5376,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.1848,
+            "position": [
+              1.57275,
+              0.98931,
+              4.84044
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-012.webp",
+            "nw": 768
+          },
+          "openMs": 107,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-012.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-012.glb",
+              "status": 200,
+              "bytes": 521168
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 521168,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-013",
+          "name": "北极狐挂件",
+          "expectedBytes": 480720,
+          "triangles": 4956,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.06319,
+              0,
+              0
+            ],
+            "distance": 6.15093,
+            "position": [
+              1.92901,
+              1.17365,
+              5.7424
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-013.webp",
+            "nw": 768
+          },
+          "openMs": 94,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-013.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-013.glb",
+              "status": 200,
+              "bytes": 480720
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 480720,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-014",
+          "name": "大堡礁珊瑚",
+          "expectedBytes": 643584,
+          "triangles": 6660,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.09239,
+              0.01306
+            ],
+            "distance": 5.53735,
+            "position": [
+              1.6797,
+              1.14896,
+              5.18263
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-014.webp",
+            "nw": 768
+          },
+          "openMs": 94,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-014.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-014.glb",
+              "status": 200,
+              "bytes": 643584
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 643584,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-015",
+          "name": "亚马孙树叶标本",
+          "expectedBytes": 412016,
+          "triangles": 4228,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.00501,
+              0
+            ],
+            "distance": 5.38026,
+            "position": [
+              1.63205,
+              1.02159,
+              5.02292
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-015.webp",
+            "nw": 768
+          },
+          "openMs": 98,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-015.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-015.glb",
+              "status": 200,
+              "bytes": 412016
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 412016,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-016",
+          "name": "青藏牦牛毛",
+          "expectedBytes": 586744,
+          "triangles": 6068,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.53741,
+            "position": [
+              1.67971,
+              1.05659,
+              5.16963
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-016.webp",
+            "nw": 768
+          },
+          "openMs": 104,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-016.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-016.glb",
+              "status": 200,
+              "bytes": 586744
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 586744,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-017",
+          "name": "撒哈拉沙瓶",
+          "expectedBytes": 264964,
+          "triangles": 2688,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.13556,
+            "position": [
+              1.86116,
+              1.17072,
+              5.72805
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-017.webp",
+            "nw": 768
+          },
+          "openMs": 137,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-017.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-017.glb",
+              "status": 200,
+              "bytes": 264964
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 264964,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-018",
+          "name": "极地冰芯模型",
+          "expectedBytes": 256852,
+          "triangles": 2624,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.88664,
+            "position": [
+              1.78565,
+              1.12322,
+              5.49566
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-018.webp",
+            "nw": 768
+          },
+          "openMs": 115,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-018.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-018.glb",
+              "status": 200,
+              "bytes": 256852
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 256852,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-019",
+          "name": "死海盐晶",
+          "expectedBytes": 191512,
+          "triangles": 1960,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.07933,
+              -0.03957
+            ],
+            "distance": 5.89954,
+            "position": [
+              1.78956,
+              1.20502,
+              5.46814
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-019.webp",
+            "nw": 768
+          },
+          "openMs": 110,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-019.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-019.glb",
+              "status": 200,
+              "bytes": 191512
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 191512,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-020",
+          "name": "环球航海罗盘",
+          "expectedBytes": 557704,
+          "triangles": 5736,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.52827,
+            "position": [
+              1.67694,
+              1.05484,
+              5.1611
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-020.webp",
+            "nw": 768
+          },
+          "openMs": 78,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-020.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-020.glb",
+              "status": 200,
+              "bytes": 557704
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 557704,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    },
+    {
+      "viewport": "375x812",
+      "items": [
+        {
+          "id": "geo-011",
+          "name": "风车模型",
+          "expectedBytes": 925724,
+          "triangles": 9580,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.00054,
+              0
+            ],
+            "distance": 6.16274,
+            "position": [
+              1.8694,
+              1.17536,
+              5.75343
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-011.webp",
+            "nw": 768
+          },
+          "openMs": 124,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-011.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-011.glb",
+              "status": 200,
+              "bytes": 925724
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 925724,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-012",
+          "name": "波斯地毯",
+          "expectedBytes": 521168,
+          "triangles": 5376,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.1848,
+            "position": [
+              1.57275,
+              0.98931,
+              4.84044
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-012.webp",
+            "nw": 768
+          },
+          "openMs": 78,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-012.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-012.glb",
+              "status": 200,
+              "bytes": 521168
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 521168,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-013",
+          "name": "北极狐挂件",
+          "expectedBytes": 480720,
+          "triangles": 4956,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.06319,
+              0,
+              0
+            ],
+            "distance": 6.15093,
+            "position": [
+              1.92901,
+              1.17365,
+              5.7424
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-013.webp",
+            "nw": 768
+          },
+          "openMs": 88,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-013.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-013.glb",
+              "status": 200,
+              "bytes": 480720
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 480720,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-014",
+          "name": "大堡礁珊瑚",
+          "expectedBytes": 643584,
+          "triangles": 6660,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.09239,
+              0.01306
+            ],
+            "distance": 5.53735,
+            "position": [
+              1.6797,
+              1.14896,
+              5.18263
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-014.webp",
+            "nw": 768
+          },
+          "openMs": 75,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-014.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-014.glb",
+              "status": 200,
+              "bytes": 643584
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 643584,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-015",
+          "name": "亚马孙树叶标本",
+          "expectedBytes": 412016,
+          "triangles": 4228,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.00501,
+              0
+            ],
+            "distance": 5.38026,
+            "position": [
+              1.63205,
+              1.02159,
+              5.02292
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-015.webp",
+            "nw": 768
+          },
+          "openMs": 106,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-015.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-015.glb",
+              "status": 200,
+              "bytes": 412016
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 412016,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-016",
+          "name": "青藏牦牛毛",
+          "expectedBytes": 586744,
+          "triangles": 6068,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.53741,
+            "position": [
+              1.67971,
+              1.05659,
+              5.16963
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-016.webp",
+            "nw": 768
+          },
+          "openMs": 81,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-016.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-016.glb",
+              "status": 200,
+              "bytes": 586744
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 586744,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-017",
+          "name": "撒哈拉沙瓶",
+          "expectedBytes": 264964,
+          "triangles": 2688,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.13556,
+            "position": [
+              1.86116,
+              1.17072,
+              5.72805
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-017.webp",
+            "nw": 768
+          },
+          "openMs": 130,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-017.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-017.glb",
+              "status": 200,
+              "bytes": 264964
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 264964,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-018",
+          "name": "极地冰芯模型",
+          "expectedBytes": 256852,
+          "triangles": 2624,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.88664,
+            "position": [
+              1.78565,
+              1.12322,
+              5.49566
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-018.webp",
+            "nw": 768
+          },
+          "openMs": 102,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-018.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-018.glb",
+              "status": 200,
+              "bytes": 256852
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 256852,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-019",
+          "name": "死海盐晶",
+          "expectedBytes": 191512,
+          "triangles": 1960,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.07933,
+              -0.03957
+            ],
+            "distance": 5.89954,
+            "position": [
+              1.78956,
+              1.20502,
+              5.46814
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-019.webp",
+            "nw": 768
+          },
+          "openMs": 91,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-019.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-019.glb",
+              "status": 200,
+              "bytes": 191512
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 191512,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-020",
+          "name": "环球航海罗盘",
+          "expectedBytes": 557704,
+          "triangles": 5736,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.52827,
+            "position": [
+              1.67694,
+              1.05484,
+              5.1611
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-020.webp",
+            "nw": 768
+          },
+          "openMs": 89,
+          "glblUrl": [
+            "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-020.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8904/static/collection-3d/v1.1/models/geo-020.glb",
+              "status": 200,
+              "bytes": 557704
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 557704,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    }
+  ]
+}

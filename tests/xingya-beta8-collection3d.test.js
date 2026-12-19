@@ -18,10 +18,10 @@ const root = '/static/collection-3d/v1.1'
 const item = (id, asset = `/static/collect/${id}.webp`) => ({ id, asset, name: id, rarity: 'common' })
 
 const MAPPED_HIS_IDS = Array.from({ length: 20 }, (_, i) => `his-${String(i + 1).padStart(3, '0')}`)
-const MAPPED_GEO_IDS = Array.from({ length: 10 }, (_, i) => `geo-${String(i + 1).padStart(3, '0')}`)
+const MAPPED_GEO_IDS = Array.from({ length: 20 }, (_, i) => `geo-${String(i + 1).padStart(3, '0')}`)
 const MAPPED_IDS = [...MAPPED_HIS_IDS, ...MAPPED_GEO_IDS]
 
-test('收藏 3D 映射与包内一致：100 件池接入历史 20 + 地理 10 件（B01+B02+B03），成就独立', () => {
+test('收藏 3D 映射与包内一致：100 件池接入历史 20 + 地理 20 件（B01–B04），成就独立', () => {
   assert.equal(COLLECT_TOTAL, 100)
   assert.equal(COLLECTIBLES.length, 100)
   assert.deepEqual(Object.keys(OBJECT_3D_MAP).sort(), [...MAPPED_IDS, 'challenge_star_300'].sort())
@@ -43,7 +43,7 @@ test('收藏 3D 映射与包内一致：100 件池接入历史 20 + 地理 10 �
   }
 })
 
-test('已拥有映射件：历史 20 + 地理 10 件列表 256 / 详情 768 WebP，逐级回退旧图与占位；其余 70 件继续旧图', () => {
+test('已拥有映射件：历史 20 + 地理 20 件列表 256 / 详情 768 WebP，逐级回退旧图与占位；其余 60 件继续旧图', () => {
   const list = resolveCollectionObject({ item: { ...item('his-005'), name: '竹简' }, owned: true, context: 'list', root })
   assert.equal(list.kind, 'mapped')
   assert.equal(list.model, 'his-005')
@@ -87,8 +87,8 @@ test('已拥有映射件：历史 20 + 地理 10 件列表 256 / 详情 768 WebP
   assert.equal(noLegacy.sources.at(-1), PLACEHOLDER_ASSET)
   assert.equal(noLegacy.sources.includes('/static/collect/his-005.webp'), false)
 
-  // 其余 70 件未映射收藏已拥有继续旧 2D，不出现 GLB
-  for (const id of ['geo-011', 'geo-020', 'mor-005', 'bio-010', 'che-001']) {
+  // 其余 60 件未映射收藏已拥有继续旧 2D，不出现 GLB
+  for (const id of ['mor-001', 'mor-020', 'bio-010', 'che-001', 'che-020']) {
     const legacy = resolveCollectionObject({ item: item(id), owned: true, context: 'detail', root })
     assert.equal(legacy.kind, 'legacy-2d', id)
     assert.equal(legacy.src, `/static/collect/${id}.webp`, id)
