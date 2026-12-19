@@ -92,14 +92,28 @@ async function runViewport(browser, viewport) {
       if (game) game.achievements = ['challenge_star_300']
     }, IDS)
     await sleep(700)
-    const section = page.locator('.collection-section').first()
-    await section.scrollIntoViewIfNeeded()
-    const more = section.locator('.collection-more')
+    // B03 地理在第二个学科折叠区：先展开地理学科，再显示全部 20 件（geo-001..010 已映射 + geo-011..020 占位）
+    const geo = page.locator('.collection-section').filter({ has: page.locator('.collection-section-title', { hasText: '地理' }) }).first()
+    await geo.scrollIntoViewIfNeeded()
+    if (!(await geo.locator('.collection-cell').count())) {
+      await geo.locator('.collection-section-head').click()
+      await page.waitForFunction(() => {
+        const sections = [...document.querySelectorAll('.collection-section')]
+        const target = sections.find((el) => (el.querySelector('.collection-section-title')?.textContent || '').trim() === '地理')
+        return Boolean(target && target.querySelectorAll('.collection-cell').length > 0)
+      }, null, { timeout: 5000 })
+      await sleep(400)
+    }
+    const more = geo.locator('.collection-more')
     if (await more.count()) {
       await more.click()
-      await page.waitForFunction(() => document.querySelectorAll('.collection-section .collection-grid .collection-cell').length >= 20, null, { timeout: 5000 })
+      await page.waitForFunction(() => {
+        const sections = [...document.querySelectorAll('.collection-section')]
+        const target = sections.find((el) => (el.querySelector('.collection-section-title')?.textContent || '').trim() === '地理')
+        return Boolean(target && target.querySelectorAll('.collection-cell').length >= 20)
+      }, null, { timeout: 5000 })
     }
-    await sleep(400)
+    await sleep(600)
     for (const id of IDS) {
       process.stdout.write(`[item ${id}] `)
       const meta = MAP.items[id]

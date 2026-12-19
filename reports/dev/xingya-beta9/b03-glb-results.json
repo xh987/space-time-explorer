@@ -1,0 +1,1353 @@
+{
+  "generatedAt": "2026-12-19T10:23:14.190Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "items": [
+        {
+          "id": "geo-001",
+          "name": "椰枣",
+          "expectedBytes": 594244,
+          "triangles": 6124,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.01629,
+              0
+            ],
+            "distance": 5.4876,
+            "position": [
+              1.6646,
+              1.03079,
+              5.12313
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-001.webp",
+            "nw": 768
+          },
+          "openMs": 127,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-001.glb",
+              "status": 200,
+              "bytes": 594244
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 594244,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-002",
+          "name": "咖啡豆",
+          "expectedBytes": 542992,
+          "triangles": 5612,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.00055,
+              -0.04432,
+              0
+            ],
+            "distance": 5.50349,
+            "position": [
+              1.66998,
+              1.00579,
+              5.13797
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-002.webp",
+            "nw": 768
+          },
+          "openMs": 101,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-002.glb",
+              "status": 200,
+              "bytes": 542992
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 542992,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-003",
+          "name": "橡胶块",
+          "expectedBytes": 303256,
+          "triangles": 3116,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              -0.02813,
+              0,
+              0
+            ],
+            "distance": 6.43475,
+            "position": [
+              1.92378,
+              1.22781,
+              6.00737
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-003.webp",
+            "nw": 768
+          },
+          "openMs": 109,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-003.glb",
+              "status": 200,
+              "bytes": 303256
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 303256,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-004",
+          "name": "羊毛线",
+          "expectedBytes": 662700,
+          "triangles": 6860,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.93096,
+            "position": [
+              2.10243,
+              1.32249,
+              6.47062
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-004.webp",
+            "nw": 768
+          },
+          "openMs": 105,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-004.glb",
+              "status": 200,
+              "bytes": 662700
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 662700,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-005",
+          "name": "茶叶罐",
+          "expectedBytes": 290520,
+          "triangles": 2964,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.65235,
+            "position": [
+              2.01792,
+              1.26933,
+              6.21052
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-005.webp",
+            "nw": 768
+          },
+          "openMs": 106,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-005.glb",
+              "status": 200,
+              "bytes": 290520
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 290520,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-006",
+          "name": "香料包",
+          "expectedBytes": 829396,
+          "triangles": 8588,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.54685,
+            "position": [
+              1.98592,
+              1.2492,
+              6.11202
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-006.webp",
+            "nw": 768
+          },
+          "openMs": 109,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-006.glb",
+              "status": 200,
+              "bytes": 829396
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 829396,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-007",
+          "name": "荷兰木鞋",
+          "expectedBytes": 651456,
+          "triangles": 6752,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.00146,
+              0,
+              -0.02077
+            ],
+            "distance": 7.56327,
+            "position": [
+              2.2957,
+              1.44314,
+              7.04017
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-007.webp",
+            "nw": 768
+          },
+          "openMs": 103,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-007.glb",
+              "status": 200,
+              "bytes": 651456
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 651456,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-008",
+          "name": "考拉玩偶",
+          "expectedBytes": 838084,
+          "triangles": 8668,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              -0.02818,
+              0,
+              0
+            ],
+            "distance": 6.10884,
+            "position": [
+              1.82487,
+              1.16562,
+              5.70311
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-008.webp",
+            "nw": 768
+          },
+          "openMs": 102,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-008.glb",
+              "status": 200,
+              "bytes": 838084
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 838084,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-009",
+          "name": "企鹅摆件",
+          "expectedBytes": 636772,
+          "triangles": 6582,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.9642,
+            "position": [
+              1.80918,
+              1.13802,
+              5.56807
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-009.webp",
+            "nw": 768
+          },
+          "openMs": 111,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-009.glb",
+              "status": 200,
+              "bytes": 636772
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 636772,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-010",
+          "name": "骆驼玩偶",
+          "expectedBytes": 805780,
+          "triangles": 8324,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.00669,
+              0
+            ],
+            "distance": 6.18769,
+            "position": [
+              1.87697,
+              1.17397,
+              5.77672
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-010.webp",
+            "nw": 768
+          },
+          "openMs": 120,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-010.glb",
+              "status": 200,
+              "bytes": 805780
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 805780,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    },
+    {
+      "viewport": "375x812",
+      "items": [
+        {
+          "id": "geo-001",
+          "name": "椰枣",
+          "expectedBytes": 594244,
+          "triangles": 6124,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.01629,
+              0
+            ],
+            "distance": 5.4876,
+            "position": [
+              1.6646,
+              1.03079,
+              5.12313
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-001.webp",
+            "nw": 768
+          },
+          "openMs": 117,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-001.glb",
+              "status": 200,
+              "bytes": 594244
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 594244,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-002",
+          "name": "咖啡豆",
+          "expectedBytes": 542992,
+          "triangles": 5612,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.00055,
+              -0.04432,
+              0
+            ],
+            "distance": 5.50349,
+            "position": [
+              1.66998,
+              1.00579,
+              5.13797
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-002.webp",
+            "nw": 768
+          },
+          "openMs": 320,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-002.glb",
+              "status": 200,
+              "bytes": 542992
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 542992,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-003",
+          "name": "橡胶块",
+          "expectedBytes": 303256,
+          "triangles": 3116,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              -0.02813,
+              0,
+              0
+            ],
+            "distance": 6.43475,
+            "position": [
+              1.92378,
+              1.22781,
+              6.00737
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-003.webp",
+            "nw": 768
+          },
+          "openMs": 102,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-003.glb",
+              "status": 200,
+              "bytes": 303256
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 303256,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-004",
+          "name": "羊毛线",
+          "expectedBytes": 662700,
+          "triangles": 6860,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.93096,
+            "position": [
+              2.10243,
+              1.32249,
+              6.47062
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-004.webp",
+            "nw": 768
+          },
+          "openMs": 102,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-004.glb",
+              "status": 200,
+              "bytes": 662700
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 662700,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-005",
+          "name": "茶叶罐",
+          "expectedBytes": 290520,
+          "triangles": 2964,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.65235,
+            "position": [
+              2.01792,
+              1.26933,
+              6.21052
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-005.webp",
+            "nw": 768
+          },
+          "openMs": 88,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-005.glb",
+              "status": 200,
+              "bytes": 290520
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 290520,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-006",
+          "name": "香料包",
+          "expectedBytes": 829396,
+          "triangles": 8588,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.54685,
+            "position": [
+              1.98592,
+              1.2492,
+              6.11202
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-006.webp",
+            "nw": 768
+          },
+          "openMs": 110,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-006.glb",
+              "status": 200,
+              "bytes": 829396
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 829396,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-007",
+          "name": "荷兰木鞋",
+          "expectedBytes": 651456,
+          "triangles": 6752,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0.00146,
+              0,
+              -0.02077
+            ],
+            "distance": 7.56327,
+            "position": [
+              2.2957,
+              1.44314,
+              7.04017
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-007.webp",
+            "nw": 768
+          },
+          "openMs": 88,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-007.glb",
+              "status": 200,
+              "bytes": 651456
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 651456,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-008",
+          "name": "考拉玩偶",
+          "expectedBytes": 838084,
+          "triangles": 8668,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              -0.02818,
+              0,
+              0
+            ],
+            "distance": 6.10884,
+            "position": [
+              1.82487,
+              1.16562,
+              5.70311
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-008.webp",
+            "nw": 768
+          },
+          "openMs": 117,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-008.glb",
+              "status": 200,
+              "bytes": 838084
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 838084,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-009",
+          "name": "企鹅摆件",
+          "expectedBytes": 636772,
+          "triangles": 6582,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.9642,
+            "position": [
+              1.80918,
+              1.13802,
+              5.56807
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-009.webp",
+            "nw": 768
+          },
+          "openMs": 82,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-009.glb",
+              "status": 200,
+              "bytes": 636772
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 636772,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "geo-010",
+          "name": "骆驼玩偶",
+          "expectedBytes": 805780,
+          "triangles": 8324,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              -0.00669,
+              0
+            ],
+            "distance": 6.18769,
+            "position": [
+              1.87697,
+              1.17397,
+              5.77672
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/geo-010.webp",
+            "nw": 768
+          },
+          "openMs": 107,
+          "glblUrl": [
+            "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-010.glb",
+              "status": 200,
+              "bytes": 805780
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 805780,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    }
+  ]
+}
