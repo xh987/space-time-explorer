@@ -19,6 +19,7 @@ import { computed, nextTick, onActivated, onDeactivated, onMounted, onUnmounted,
 import XingyaThumb from './XingyaThumb.vue'
 import { layersToLook } from '../v3/look-adapter.js'
 import { acquirePooledScene, releasePooledScene } from '../v3/avatar-stage-pool.js'
+import { createAvatarStageGuard } from '../v3/avatar-stage-guard.js'
 
 const props = defineProps({
   w: { type: Number, default: 327 },
@@ -43,13 +44,13 @@ const showPlaceholder = computed(() => canRender3D && !ready.value && !failed.va
 const showStatic = computed(() => !canRender3D || failed.value)
 
 let scene = null
-let generation = 0
+const setupGuard = createAvatarStageGuard()
 
 const normalizedView = () => (['head', 'bust', 'full'].includes(props.view) ? props.view : 'full')
 const currentLook = () => layersToLook(props.layers || {}, props.mood, props.theme)
 
 function teardown() {
-  generation += 1
+  setupGuard.invalidate()
   const wasReady = ready.value
   if (scene) {
     const current = scene
@@ -68,8 +69,12 @@ function teardown() {
 
 async function setup() {
   if (!canRender3D || scene) return
-  const myGeneration = ++generation
+  const token = setupGuard.begin()
   await nextTick()
+  // 页面重新进入时 onMounted / onActivated 可能并发调用 setup：只有最后一次初始化有效。
+  // 必须在取池场景之前拦截，否则会一个复用池场景、一个新建场景，同一舞台叠两块 canvas，
+  // 可见的池场景停在旧 look（新场景被裁到容器外），teardown 也只释放后一个场景。
+  if (!setupGuard.isCurrent(token) || scene) return
   const host = document.getElementById(hostId)
   if (!host) return
 
@@ -94,7 +99,7 @@ async function setup() {
     console.error('星芽 3D 模块加载失败', error)
   }
   // #endif
-  if (!XingyaScene || myGeneration !== generation) {
+  if (!XingyaScene || !setupGuard.isCurrent(token)) {
     if (!XingyaScene) failed.value = true
     return
   }
@@ -110,11 +115,11 @@ async function setup() {
       wardrobe: true,
       preserveDrawingBuffer: false,
       onReady: () => {
-        if (myGeneration !== generation) return
+        if (!setupGuard.isCurrent(token)) return
         ready.value = true
       },
       onError: () => {
-        if (myGeneration !== generation) return
+        if (!setupGuard.isCurrent(token)) return
         teardown()
         failed.value = true
       }

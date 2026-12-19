@@ -1,0 +1,6388 @@
+{
+  "generatedAt": "2026-12-19T13:53:18.969Z",
+  "site": "/workspace/space-time-explorer-rbcsle3h/dist/build/h5",
+  "tag": "after375",
+  "viewport": "375x812",
+  "mode": "full",
+  "cold": {
+    "storeReads": [
+      {
+        "key": "ste_user_profile",
+        "at": 27.2
+      },
+      {
+        "key": "ste_layer_backup_ste_user_profile",
+        "at": 68.1
+      },
+      {
+        "key": "ste_layer_backup_ste_user_profile",
+        "at": 69
+      },
+      {
+        "key": "ste_look_snapshot_v1",
+        "at": 1471.6
+      },
+      {
+        "key": "ste_look_snapshot_v1",
+        "at": 6295.5
+      }
+    ],
+    "sceneCreates": [
+      {
+        "created": 2,
+        "at": 3585.8
+      }
+    ],
+    "storeBefore": {
+      "layers": {
+        "hair": "",
+        "hairColor": "hc-ink",
+        "headwear": "hat-paper-boat",
+        "ear": "",
+        "face": "",
+        "mouth": "",
+        "beard": "",
+        "glasses": "",
+        "mask": "",
+        "iris": "",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "gloves": "",
+        "back": "",
+        "tool": "",
+        "badge": "",
+        "bg": ""
+      },
+      "wearing": "",
+      "wearingCharacter": "",
+      "ownedCount": 45,
+      "mood": 60,
+      "coins": 5000
+    },
+    "storeAfter": {
+      "layers": {
+        "hair": "",
+        "hairColor": "hc-honey",
+        "headwear": "hat-paper-boat",
+        "ear": "",
+        "face": "",
+        "mouth": "",
+        "beard": "",
+        "glasses": "",
+        "mask": "",
+        "iris": "",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "gloves": "",
+        "back": "",
+        "tool": "",
+        "badge": "",
+        "bg": ""
+      },
+      "wearing": "",
+      "wearingCharacter": "",
+      "ownedCount": 45,
+      "mood": 60,
+      "coins": 5000
+    },
+    "sceneCountBefore": 2,
+    "scenesBefore": [
+      {
+        "idx": 0,
+        "id": 1,
+        "isSnapshot": true,
+        "disposed": false,
+        "attached": true,
+        "inHero": false,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-ink"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      },
+      {
+        "idx": 1,
+        "id": 2,
+        "isSnapshot": false,
+        "disposed": false,
+        "attached": true,
+        "inHero": true,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-ink"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      }
+    ],
+    "heroStageBefore": {
+      "present": true,
+      "canvases": [
+        {
+          "diagId": "2",
+          "diagIdx": "1",
+          "w": 327,
+          "h": 327,
+          "rect": {
+            "x": 24,
+            "y": 164,
+            "w": 327,
+            "h": 327
+          }
+        }
+      ],
+      "stageRect": {
+        "x": 24,
+        "y": 164,
+        "w": 327,
+        "h": 327
+      }
+    },
+    "heroVisibleAfter": {
+      "canvases": 1,
+      "canvasIds": [
+        "2"
+      ],
+      "firstId": "2",
+      "firstIdx": "1",
+      "firstRect": {
+        "x": 24,
+        "y": -828,
+        "w": 327,
+        "h": 327
+      },
+      "stageRect": {
+        "x": 24,
+        "y": -828,
+        "w": 327,
+        "h": 327
+      },
+      "firstInStage": true,
+      "firstLook": {
+        "mood": "happy",
+        "headwear": "hat-paper-boat",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "hairColor": "hc-honey"
+      },
+      "firstKids": [
+        {
+          "id": "hat-paper-boat",
+          "visible": true
+        },
+        {
+          "id": "history-robe",
+          "visible": true
+        },
+        {
+          "id": "bot-pants",
+          "visible": true
+        },
+        {
+          "id": "shoe-sneaker",
+          "visible": true
+        }
+      ]
+    },
+    "lookUpdated": true,
+    "lookMs": 8,
+    "trace": [
+      {
+        "at": 6757,
+        "fn": "scene.setLook",
+        "sceneId": 2,
+        "sceneIdx": 1,
+        "isSnapshot": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      },
+      {
+        "at": 6757,
+        "fn": "wearables.applyLook",
+        "sceneId": 2,
+        "sceneIdx": 1,
+        "isSnapshot": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      },
+      {
+        "at": 6783,
+        "fn": "scene.setLook",
+        "sceneId": 1,
+        "sceneIdx": 0,
+        "isSnapshot": true,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      },
+      {
+        "at": 6783,
+        "fn": "wearables.applyLook",
+        "sceneId": 1,
+        "sceneIdx": 0,
+        "isSnapshot": true,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      },
+      {
+        "at": 6956,
+        "fn": "scene.setLook",
+        "sceneId": 1,
+        "sceneIdx": 0,
+        "isSnapshot": true,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      },
+      {
+        "at": 6956,
+        "fn": "wearables.applyLook",
+        "sceneId": 1,
+        "sceneIdx": 0,
+        "isSnapshot": true,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      }
+    ],
+    "snapshotBefore": {
+      "sig": "r4-beta9-bottoms-shoes-b1|happy|e91e28c29c72db8d9c9a60dd9392de53509d9df24b157124b6f47f1dd24e5251",
+      "face": true,
+      "bust": false,
+      "full": false,
+      "quiz": true,
+      "len": 99375
+    },
+    "snapshotAfter": {
+      "sig": "r4-beta9-bottoms-shoes-b1|happy|686d61c0825c0fcc08ea34439f1b4ba872ce95e965f5890dc335b77d51830fdd",
+      "face": true,
+      "bust": false,
+      "full": false,
+      "quiz": true,
+      "len": 99947
+    },
+    "thumbMiniBefore": {
+      "present": true,
+      "src": true,
+      "len": 94940,
+      "hash": "f933ec93:94940"
+    },
+    "thumbMiniAfter": {
+      "present": true,
+      "src": true,
+      "len": 95308,
+      "hash": "6f4eb8d3:95308"
+    },
+    "thumbStickyBefore": {
+      "present": true,
+      "src": true,
+      "len": 103484,
+      "hash": "406fba33:103484"
+    },
+    "thumbStickyAfter": {
+      "present": true,
+      "src": true,
+      "len": 104260,
+      "hash": "f3ea9033:104260"
+    },
+    "thumbChanged": {
+      "ok": true,
+      "state": {
+        "route": "#/packageQuiz/companion/companion",
+        "diag": {
+          "storageReads": [
+            {
+              "key": "ste_user_profile",
+              "at": 27.2
+            },
+            {
+              "key": "ste_layer_backup_ste_user_profile",
+              "at": 68.1
+            },
+            {
+              "key": "ste_layer_backup_ste_user_profile",
+              "at": 69
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 1471.6
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 6295.5
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 7528.2
+            }
+          ],
+          "sceneCreates": [
+            {
+              "created": 2,
+              "at": 3585.8
+            }
+          ]
+        },
+        "store": {
+          "layers": {
+            "hair": "",
+            "hairColor": "hc-honey",
+            "headwear": "hat-paper-boat",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "history-robe",
+            "bottom": "bot-pants",
+            "shoes": "shoe-sneaker",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "wearing": "",
+          "wearingCharacter": "",
+          "ownedCount": 45,
+          "mood": 60,
+          "coins": 5000
+        },
+        "scenes": [
+          {
+            "idx": 0,
+            "id": 1,
+            "isSnapshot": true,
+            "disposed": false,
+            "attached": true,
+            "inHero": false,
+            "inPreview": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            },
+            "kids": [
+              {
+                "id": "hat-paper-boat",
+                "visible": true
+              },
+              {
+                "id": "history-robe",
+                "visible": true
+              },
+              {
+                "id": "bot-pants",
+                "visible": true
+              },
+              {
+                "id": "shoe-sneaker",
+                "visible": true
+              }
+            ],
+            "canvasInDom": true
+          },
+          {
+            "idx": 1,
+            "id": 2,
+            "isSnapshot": false,
+            "disposed": false,
+            "attached": true,
+            "inHero": true,
+            "inPreview": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            },
+            "kids": [
+              {
+                "id": "hat-paper-boat",
+                "visible": true
+              },
+              {
+                "id": "history-robe",
+                "visible": true
+              },
+              {
+                "id": "bot-pants",
+                "visible": true
+              },
+              {
+                "id": "shoe-sneaker",
+                "visible": true
+              }
+            ],
+            "canvasInDom": true
+          }
+        ],
+        "heroStage": {
+          "present": true,
+          "canvases": [
+            {
+              "diagId": "2",
+              "diagIdx": "1",
+              "w": 327,
+              "h": 327,
+              "rect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              }
+            }
+          ],
+          "stageRect": {
+            "x": 24,
+            "y": -828,
+            "w": 327,
+            "h": 327
+          }
+        },
+        "previewStage": {
+          "present": false
+        },
+        "debug": {
+          "created": 2,
+          "disposed": 0,
+          "active": 2,
+          "look": {
+            "mood": "happy",
+            "headwear": "hat-paper-boat",
+            "top": "history-robe",
+            "bottom": "bot-pants",
+            "shoes": "shoe-sneaker",
+            "hairColor": "hc-honey"
+          },
+          "hairColor": "hc-honey",
+          "hairHidden": false
+        },
+        "thumbs": {
+          "mini": {
+            "present": true,
+            "src": true,
+            "len": 95308,
+            "hash": "6f4eb8d3:95308"
+          },
+          "sticky": {
+            "present": true,
+            "src": true,
+            "len": 104260,
+            "hash": "f3ea9033:104260"
+          },
+          "head": {
+            "present": true,
+            "src": true,
+            "len": 104260,
+            "hash": "f3ea9033:104260"
+          }
+        },
+        "snap": {
+          "sig": "r4-beta9-bottoms-shoes-b1|happy|686d61c0825c0fcc08ea34439f1b4ba872ce95e965f5890dc335b77d51830fdd",
+          "face": true,
+          "bust": false,
+          "full": false,
+          "quiz": true,
+          "len": 99947
+        },
+        "trace": [
+          {
+            "at": 6757,
+            "fn": "scene.setLook",
+            "sceneId": 2,
+            "sceneIdx": 1,
+            "isSnapshot": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          },
+          {
+            "at": 6757,
+            "fn": "wearables.applyLook",
+            "sceneId": 2,
+            "sceneIdx": 1,
+            "isSnapshot": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          },
+          {
+            "at": 6783,
+            "fn": "scene.setLook",
+            "sceneId": 1,
+            "sceneIdx": 0,
+            "isSnapshot": true,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          },
+          {
+            "at": 6783,
+            "fn": "wearables.applyLook",
+            "sceneId": 1,
+            "sceneIdx": 0,
+            "isSnapshot": true,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          },
+          {
+            "at": 6956,
+            "fn": "scene.setLook",
+            "sceneId": 1,
+            "sceneIdx": 0,
+            "isSnapshot": true,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          },
+          {
+            "at": 6956,
+            "fn": "wearables.applyLook",
+            "sceneId": 1,
+            "sceneIdx": 0,
+            "isSnapshot": true,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          }
+        ],
+        "traceLen": 6,
+        "previewOpen": false,
+        "trybar": "",
+        "active": [
+          "蜜金",
+          "小纸船航海帽",
+          "青衿研学服",
+          "长裤",
+          "帆布鞋"
+        ],
+        "trying": []
+      },
+      "ms": 8,
+      "expectedSig": "r4-beta9-bottoms-shoes-b1|happy|686d61c0825c0fcc08ea34439f1b4ba872ce95e965f5890dc335b77d51830fdd",
+      "miniThumbChanged": true,
+      "stickyThumbChanged": true,
+      "sigMatched": true,
+      "miniOk": true,
+      "stickyOk": true,
+      "sigOk": true
+    },
+    "clickResult": {
+      "ok": true
+    },
+    "failures": []
+  },
+  "reentry": {
+    "wrappedScenes": 2,
+    "storeBefore": {
+      "layers": {
+        "hair": "",
+        "hairColor": "hc-ink",
+        "headwear": "hat-paper-boat",
+        "ear": "",
+        "face": "",
+        "mouth": "",
+        "beard": "",
+        "glasses": "",
+        "mask": "",
+        "iris": "",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "gloves": "",
+        "back": "",
+        "tool": "",
+        "badge": "",
+        "bg": ""
+      },
+      "wearing": "",
+      "wearingCharacter": "",
+      "ownedCount": 45,
+      "mood": 60,
+      "coins": 5000
+    },
+    "scenesBefore": [
+      {
+        "idx": 0,
+        "id": 1,
+        "isSnapshot": true,
+        "disposed": false,
+        "attached": true,
+        "inHero": false,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      },
+      {
+        "idx": 1,
+        "id": 2,
+        "isSnapshot": false,
+        "disposed": false,
+        "attached": true,
+        "inHero": true,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-ink"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      }
+    ],
+    "heroStageBefore": {
+      "present": true,
+      "canvases": [
+        {
+          "diagId": "2",
+          "diagIdx": "1",
+          "w": 327,
+          "h": 327,
+          "rect": {
+            "x": 24,
+            "y": 164,
+            "w": 327,
+            "h": 327
+          }
+        }
+      ],
+      "stageRect": {
+        "x": 24,
+        "y": 164,
+        "w": 327,
+        "h": 327
+      }
+    },
+    "previewStageBefore": {
+      "present": true,
+      "canvases": [
+        {
+          "diagId": "2",
+          "diagIdx": "1",
+          "w": 300,
+          "h": 360,
+          "rect": {
+            "x": 38,
+            "y": 212,
+            "w": 300,
+            "h": 360
+          }
+        }
+      ],
+      "stageRect": {
+        "x": 38,
+        "y": 212,
+        "w": 300,
+        "h": 360
+      }
+    },
+    "previewScenesBefore": [
+      {
+        "idx": 0,
+        "id": 1,
+        "isSnapshot": true,
+        "disposed": false,
+        "attached": true,
+        "inHero": false,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      },
+      {
+        "idx": 1,
+        "id": 2,
+        "isSnapshot": false,
+        "disposed": false,
+        "attached": true,
+        "inHero": false,
+        "inPreview": true,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-ink"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      }
+    ],
+    "heroVisibleBefore": {
+      "canvases": 1,
+      "canvasIds": [
+        "2"
+      ],
+      "firstId": "2",
+      "firstIdx": "1",
+      "firstRect": {
+        "x": 24,
+        "y": 164,
+        "w": 327,
+        "h": 327
+      },
+      "stageRect": {
+        "x": 24,
+        "y": 164,
+        "w": 327,
+        "h": 327
+      },
+      "firstInStage": true,
+      "firstLook": {
+        "mood": "happy",
+        "headwear": "hat-paper-boat",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "hairColor": "hc-ink"
+      },
+      "firstKids": [
+        {
+          "id": "hat-paper-boat",
+          "visible": true
+        },
+        {
+          "id": "history-robe",
+          "visible": true
+        },
+        {
+          "id": "bot-pants",
+          "visible": true
+        },
+        {
+          "id": "shoe-sneaker",
+          "visible": true
+        }
+      ]
+    },
+    "storeAfter": {
+      "layers": {
+        "hair": "",
+        "hairColor": "hc-honey",
+        "headwear": "hat-paper-boat",
+        "ear": "",
+        "face": "",
+        "mouth": "",
+        "beard": "",
+        "glasses": "",
+        "mask": "",
+        "iris": "",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "gloves": "",
+        "back": "",
+        "tool": "",
+        "badge": "",
+        "bg": ""
+      },
+      "wearing": "",
+      "wearingCharacter": "",
+      "ownedCount": 45,
+      "mood": 60,
+      "coins": 5000
+    },
+    "scenesAfter": [
+      {
+        "idx": 0,
+        "id": 1,
+        "isSnapshot": true,
+        "disposed": false,
+        "attached": true,
+        "inHero": false,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      },
+      {
+        "idx": 1,
+        "id": 2,
+        "isSnapshot": false,
+        "disposed": false,
+        "attached": true,
+        "inHero": true,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      }
+    ],
+    "trace": [
+      {
+        "at": 13221,
+        "fn": "scene.setLook",
+        "sceneId": 2,
+        "sceneIdx": 1,
+        "isSnapshot": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      },
+      {
+        "at": 13221,
+        "fn": "wearables.applyLook",
+        "sceneId": 2,
+        "sceneIdx": 1,
+        "isSnapshot": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        }
+      }
+    ],
+    "heroStageAfter": {
+      "present": true,
+      "canvases": [
+        {
+          "diagId": "2",
+          "diagIdx": "1",
+          "w": 327,
+          "h": 327,
+          "rect": {
+            "x": 24,
+            "y": -828,
+            "w": 327,
+            "h": 327
+          }
+        }
+      ],
+      "stageRect": {
+        "x": 24,
+        "y": -828,
+        "w": 327,
+        "h": 327
+      }
+    },
+    "heroVisibleAfter": {
+      "canvases": 1,
+      "canvasIds": [
+        "2"
+      ],
+      "firstId": "2",
+      "firstIdx": "1",
+      "firstRect": {
+        "x": 24,
+        "y": -828,
+        "w": 327,
+        "h": 327
+      },
+      "stageRect": {
+        "x": 24,
+        "y": -828,
+        "w": 327,
+        "h": 327
+      },
+      "firstInStage": true,
+      "firstLook": {
+        "mood": "happy",
+        "headwear": "hat-paper-boat",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "hairColor": "hc-honey"
+      },
+      "firstKids": [
+        {
+          "id": "hat-paper-boat",
+          "visible": true
+        },
+        {
+          "id": "history-robe",
+          "visible": true
+        },
+        {
+          "id": "bot-pants",
+          "visible": true
+        },
+        {
+          "id": "shoe-sneaker",
+          "visible": true
+        }
+      ]
+    },
+    "previewStageAfter": {
+      "present": true,
+      "canvases": [
+        {
+          "diagId": "2",
+          "diagIdx": "1",
+          "w": 300,
+          "h": 360,
+          "rect": {
+            "x": 38,
+            "y": 212,
+            "w": 300,
+            "h": 360
+          }
+        }
+      ],
+      "stageRect": {
+        "x": 38,
+        "y": 212,
+        "w": 300,
+        "h": 360
+      }
+    },
+    "previewScenesAfter": [
+      {
+        "idx": 0,
+        "id": 1,
+        "isSnapshot": true,
+        "disposed": false,
+        "attached": true,
+        "inHero": false,
+        "inPreview": false,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      },
+      {
+        "idx": 1,
+        "id": 2,
+        "isSnapshot": false,
+        "disposed": false,
+        "attached": true,
+        "inHero": false,
+        "inPreview": true,
+        "look": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "top": "history-robe",
+          "bottom": "bot-pants",
+          "shoes": "shoe-sneaker",
+          "hairColor": "hc-honey"
+        },
+        "kids": [
+          {
+            "id": "hat-paper-boat",
+            "visible": true
+          },
+          {
+            "id": "history-robe",
+            "visible": true
+          },
+          {
+            "id": "bot-pants",
+            "visible": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "visible": true
+          }
+        ],
+        "canvasInDom": true
+      }
+    ],
+    "previewHeroVisibleAfter": {
+      "canvases": 1,
+      "canvasIds": [
+        "2"
+      ],
+      "firstId": "2",
+      "firstIdx": "1",
+      "firstRect": {
+        "x": 38,
+        "y": 212,
+        "w": 300,
+        "h": 360
+      },
+      "stageRect": {
+        "x": 38,
+        "y": 212,
+        "w": 300,
+        "h": 360
+      },
+      "firstInStage": true,
+      "firstLook": {
+        "mood": "happy",
+        "headwear": "hat-paper-boat",
+        "top": "history-robe",
+        "bottom": "bot-pants",
+        "shoes": "shoe-sneaker",
+        "hairColor": "hc-honey"
+      },
+      "firstKids": [
+        {
+          "id": "hat-paper-boat",
+          "visible": true
+        },
+        {
+          "id": "history-robe",
+          "visible": true
+        },
+        {
+          "id": "bot-pants",
+          "visible": true
+        },
+        {
+          "id": "shoe-sneaker",
+          "visible": true
+        }
+      ]
+    },
+    "snapshotBefore": {
+      "sig": "r4-beta9-bottoms-shoes-b1|happy|686d61c0825c0fcc08ea34439f1b4ba872ce95e965f5890dc335b77d51830fdd",
+      "face": true,
+      "bust": false,
+      "full": false,
+      "quiz": true,
+      "len": 99947
+    },
+    "snapshotAfter": {
+      "sig": "r4-beta9-bottoms-shoes-b1|happy|686d61c0825c0fcc08ea34439f1b4ba872ce95e965f5890dc335b77d51830fdd",
+      "face": true,
+      "bust": false,
+      "full": false,
+      "quiz": true,
+      "len": 99947
+    },
+    "thumbMiniBefore": {
+      "present": true,
+      "src": true,
+      "len": 94940,
+      "hash": "f933ec93:94940"
+    },
+    "thumbMiniAfter": {
+      "present": true,
+      "src": true,
+      "len": 95308,
+      "hash": "6f4eb8d3:95308"
+    },
+    "thumbStickyBefore": {
+      "present": true,
+      "src": true,
+      "len": 103484,
+      "hash": "406fba33:103484"
+    },
+    "thumbStickyAfter": {
+      "present": true,
+      "src": true,
+      "len": 104260,
+      "hash": "f3ea9033:104260"
+    },
+    "thumbChanged": {
+      "ok": true,
+      "state": {
+        "route": "#/packageQuiz/companion/companion",
+        "diag": {
+          "storageReads": [
+            {
+              "key": "ste_user_profile",
+              "at": 27.2
+            },
+            {
+              "key": "ste_layer_backup_ste_user_profile",
+              "at": 68.1
+            },
+            {
+              "key": "ste_layer_backup_ste_user_profile",
+              "at": 69
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 1471.6
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 6295.5
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 7528.2
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 11685.6
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 12873.3
+            },
+            {
+              "key": "ste_look_snapshot_v1",
+              "at": 13589.7
+            }
+          ],
+          "sceneCreates": [
+            {
+              "created": 2,
+              "at": 3585.8
+            }
+          ]
+        },
+        "store": {
+          "layers": {
+            "hair": "",
+            "hairColor": "hc-honey",
+            "headwear": "hat-paper-boat",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "history-robe",
+            "bottom": "bot-pants",
+            "shoes": "shoe-sneaker",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "wearing": "",
+          "wearingCharacter": "",
+          "ownedCount": 45,
+          "mood": 60,
+          "coins": 5000
+        },
+        "scenes": [
+          {
+            "idx": 0,
+            "id": 1,
+            "isSnapshot": true,
+            "disposed": false,
+            "attached": true,
+            "inHero": false,
+            "inPreview": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            },
+            "kids": [
+              {
+                "id": "hat-paper-boat",
+                "visible": true
+              },
+              {
+                "id": "history-robe",
+                "visible": true
+              },
+              {
+                "id": "bot-pants",
+                "visible": true
+              },
+              {
+                "id": "shoe-sneaker",
+                "visible": true
+              }
+            ],
+            "canvasInDom": true
+          },
+          {
+            "idx": 1,
+            "id": 2,
+            "isSnapshot": false,
+            "disposed": false,
+            "attached": true,
+            "inHero": true,
+            "inPreview": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            },
+            "kids": [
+              {
+                "id": "hat-paper-boat",
+                "visible": true
+              },
+              {
+                "id": "history-robe",
+                "visible": true
+              },
+              {
+                "id": "bot-pants",
+                "visible": true
+              },
+              {
+                "id": "shoe-sneaker",
+                "visible": true
+              }
+            ],
+            "canvasInDom": true
+          }
+        ],
+        "heroStage": {
+          "present": true,
+          "canvases": [
+            {
+              "diagId": "2",
+              "diagIdx": "1",
+              "w": 327,
+              "h": 327,
+              "rect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              }
+            }
+          ],
+          "stageRect": {
+            "x": 24,
+            "y": -828,
+            "w": 327,
+            "h": 327
+          }
+        },
+        "previewStage": {
+          "present": false
+        },
+        "debug": {
+          "created": 2,
+          "disposed": 0,
+          "active": 2,
+          "look": {
+            "mood": "happy",
+            "headwear": "hat-paper-boat",
+            "top": "history-robe",
+            "bottom": "bot-pants",
+            "shoes": "shoe-sneaker",
+            "hairColor": "hc-honey"
+          },
+          "hairColor": "hc-honey",
+          "hairHidden": false
+        },
+        "thumbs": {
+          "mini": {
+            "present": true,
+            "src": true,
+            "len": 95308,
+            "hash": "6f4eb8d3:95308"
+          },
+          "sticky": {
+            "present": true,
+            "src": true,
+            "len": 104260,
+            "hash": "f3ea9033:104260"
+          },
+          "head": {
+            "present": true,
+            "src": true,
+            "len": 104260,
+            "hash": "f3ea9033:104260"
+          }
+        },
+        "snap": {
+          "sig": "r4-beta9-bottoms-shoes-b1|happy|686d61c0825c0fcc08ea34439f1b4ba872ce95e965f5890dc335b77d51830fdd",
+          "face": true,
+          "bust": false,
+          "full": false,
+          "quiz": true,
+          "len": 99947
+        },
+        "trace": [
+          {
+            "at": 13221,
+            "fn": "scene.setLook",
+            "sceneId": 2,
+            "sceneIdx": 1,
+            "isSnapshot": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          },
+          {
+            "at": 13221,
+            "fn": "wearables.applyLook",
+            "sceneId": 2,
+            "sceneIdx": 1,
+            "isSnapshot": false,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-paper-boat",
+              "top": "history-robe",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-honey"
+            }
+          }
+        ],
+        "traceLen": 2,
+        "previewOpen": false,
+        "trybar": "",
+        "active": [
+          "蜜金",
+          "小纸船航海帽",
+          "青衿研学服",
+          "长裤",
+          "帆布鞋"
+        ],
+        "trying": []
+      },
+      "ms": 6,
+      "expectedSig": "r4-beta9-bottoms-shoes-b1|happy|686d61c0825c0fcc08ea34439f1b4ba872ce95e965f5890dc335b77d51830fdd",
+      "miniThumbChanged": true,
+      "stickyThumbChanged": true,
+      "sigMatched": true,
+      "miniOk": true,
+      "stickyOk": true,
+      "sigOk": true
+    },
+    "lookUpdated": true,
+    "lookMs": 3,
+    "clickResult": {
+      "ok": true
+    },
+    "failures": [],
+    "traceUpdatedVisible": true,
+    "traceUpdatedOther": false,
+    "staleLook": false
+  },
+  "matrix": {
+    "groups": [
+      {
+        "name": "头饰",
+        "items": [
+          {
+            "id": "hat-magnifier",
+            "name": "探索放大镜",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 1163,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-magnifier",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-magnifier",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-magnifier",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-hourglass",
+            "name": "时光沙漏帽",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 721,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-hourglass",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-hourglass",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-hourglass",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-rain-cloud",
+            "name": "积雨云小帽",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 692,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-rain-cloud",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-rain-cloud",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-rain-cloud",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "helm-diver",
+            "name": "深海潜水盔",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 819,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "helm-diver",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "helm-diver",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "helm-diver",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-rocket",
+            "name": "冲刺火箭帽",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 657,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-rocket",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-rocket",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-rocket",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-lighthouse",
+            "name": "领航灯塔帽",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 668,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-lighthouse",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-lighthouse",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-lighthouse",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-moon-cradle",
+            "name": "月牙摇篮帽",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 626,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-moon-cradle",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-moon-cradle",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-moon-cradle",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hat-paper-boat",
+            "name": "小纸船航海帽",
+            "slot": "headwear",
+            "group": "头饰",
+            "failures": [],
+            "lookMs": 360,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "name": "裤鞋",
+        "items": [
+          {
+            "id": "bot-cargo",
+            "name": "工装裤",
+            "slot": "bottom",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 1469,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-cargo",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-cargo",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-cargo",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b7-bottom-cloud-jogger",
+            "name": "云朵束脚裤",
+            "slot": "bottom",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 1347,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "b7-bottom-cloud-jogger",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "b7-bottom-cloud-jogger",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "b7-bottom-cloud-jogger",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b7-bottom-star-shorts",
+            "name": "星章短裤套装",
+            "slot": "bottom",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 1388,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "b7-bottom-star-shorts",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "b7-bottom-star-shorts",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "b7-bottom-star-shorts",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "bot-pants",
+            "name": "长裤",
+            "slot": "bottom",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 467,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1683,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "shoe-boot",
+            "name": "短靴",
+            "slot": "shoes",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 1338,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-boot",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-boot",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-boot",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "shoe-tall",
+            "name": "长靴",
+            "slot": "shoes",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 1354,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-tall",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-tall",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-tall",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b7-shoe-orbit-runner",
+            "name": "星轨运动鞋",
+            "slot": "shoes",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 1344,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "b7-shoe-orbit-runner",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "b7-shoe-orbit-runner",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "b7-shoe-orbit-runner",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "shoe-sneaker",
+            "name": "帆布鞋",
+            "slot": "shoes",
+            "group": "裤鞋",
+            "failures": [],
+            "lookMs": 745,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1857,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "name": "发色",
+        "items": [
+          {
+            "id": "hc-chestnut",
+            "name": "栗棕",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 757,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-chestnut"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-chestnut"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hc-honey",
+            "name": "蜜金",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 778,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-honey"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-honey"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hc-mint",
+            "name": "薄荷",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 746,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-mint"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-mint"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hc-silver",
+            "name": "雪银",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 729,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-silver"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-silver"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hc-flame",
+            "name": "焰红",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 744,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-flame"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-flame"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hc-mist",
+            "name": "雾蓝",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 744,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-mist"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-mist"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hc-violet",
+            "name": "星紫",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 729,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-violet"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-violet"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "hc-ink",
+            "name": "墨黑",
+            "slot": "hairColor",
+            "group": "发色",
+            "failures": [],
+            "lookMs": 371,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -828,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "hat-paper-boat",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "hat-paper-boat",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "name": "配饰",
+        "items": [
+          {
+            "id": "b6-hat-antenna",
+            "name": "灵感双星天线帽",
+            "slot": "headwear",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 621,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-antenna",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-antenna",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 6
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-antenna",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-hat-perfect-orbit",
+            "name": "全对星环",
+            "slot": "headwear",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 659,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-perfect-orbit",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-perfect-orbit",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-perfect-orbit",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-hat-open-book",
+            "name": "翻开答案书",
+            "slot": "headwear",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 622,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-open-book",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-open-book",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-open-book",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-hat-planet-phone",
+            "name": "星球通讯耳机",
+            "slot": "headwear",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 667,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -957,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-iris-galaxy",
+            "name": "星澜虹膜",
+            "slot": "iris",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 655,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1362,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1362,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "iris": "b6-iris-galaxy",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-galaxy",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "iris": "b6-iris-galaxy",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-iris-amber-cat",
+            "name": "琥珀猫瞳",
+            "slot": "iris",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 640,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1362,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1362,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-glass-bolt",
+            "name": "闪电圆框镜",
+            "slot": "glasses",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 720,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-bolt",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-glass-bolt",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-bolt",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-glass-heart",
+            "name": "心动爱心镜",
+            "slot": "glasses",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 717,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-heart",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-glass-heart",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 7
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-heart",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-glass-check-visor",
+            "name": "全对一体护目镜",
+            "slot": "glasses",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 712,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-check-visor",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-glass-check-visor",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-check-visor",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-glass-monocle",
+            "name": "星轨单片镜",
+            "slot": "glasses",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 682,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-monocle",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-glass-monocle",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-monocle",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-glass-cat-eye",
+            "name": "猫眼飞檐镜",
+            "slot": "glasses",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 1007,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1095,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-cat-eye",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-glass-cat-eye",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "glasses": "b6-glass-cat-eye",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-mask-lucky-star",
+            "name": "幸运星面颊贴",
+            "slot": "mask",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 665,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-lucky-star",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-lucky-star",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-lucky-star",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-mask-check-blush",
+            "name": "对勾腮红",
+            "slot": "mask",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 658,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-check-blush",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-check-blush",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-check-blush",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-mask-rainbow",
+            "name": "彩虹好运面绘",
+            "slot": "mask",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 665,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-rainbow",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-rainbow",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-rainbow",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-mask-fox",
+            "name": "赤狐半脸面具",
+            "slot": "mask",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 675,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-fox",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-iris-amber-cat",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-fox",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-fox",
+                "iris": "b6-iris-amber-cat",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-mask-moon-blindfold",
+            "name": "月影遮光眼罩",
+            "slot": "mask",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 728,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-moon-blindfold",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-moon-blindfold",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-moon-blindfold",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-mask-peacock",
+            "name": "孔雀翎眼影",
+            "slot": "mask",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 648,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-peacock",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-peacock",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-peacock",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-mask-meteor-tear",
+            "name": "流星泪面绘",
+            "slot": "mask",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 647,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -1233,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-meteor-tear",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-meteor-tear",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-meteor-tear",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-badge-perfect-star",
+            "name": "全对勾星奖章",
+            "slot": "badge",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 639,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -2379,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -2379,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-meteor-tear",
+                "badge": "b6-badge-perfect-star",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-meteor-tear",
+                  "visible": true
+                },
+                {
+                  "id": "b6-badge-perfect-star",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 4
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-meteor-tear",
+                "badge": "b6-badge-perfect-star",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          },
+          {
+            "id": "b6-tool-pencil",
+            "name": "满分铅笔",
+            "slot": "tool",
+            "group": "配饰",
+            "failures": [],
+            "lookMs": 639,
+            "hero": {
+              "canvases": 1,
+              "canvasIds": [
+                "2"
+              ],
+              "firstId": "2",
+              "firstIdx": "1",
+              "firstRect": {
+                "x": 24,
+                "y": -2205,
+                "w": 327,
+                "h": 327
+              },
+              "stageRect": {
+                "x": 24,
+                "y": -2205,
+                "w": 327,
+                "h": 327
+              },
+              "firstInStage": true,
+              "firstLook": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-meteor-tear",
+                "tool": "b6-tool-pencil",
+                "badge": "b6-badge-perfect-star",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "firstKids": [
+                {
+                  "id": "history-robe",
+                  "visible": true
+                },
+                {
+                  "id": "bot-pants",
+                  "visible": true
+                },
+                {
+                  "id": "shoe-sneaker",
+                  "visible": true
+                },
+                {
+                  "id": "b6-hat-planet-phone",
+                  "visible": true
+                },
+                {
+                  "id": "b6-mask-meteor-tear",
+                  "visible": true
+                },
+                {
+                  "id": "b6-badge-perfect-star",
+                  "visible": true
+                },
+                {
+                  "id": "b6-tool-pencil",
+                  "visible": true
+                }
+              ]
+            },
+            "thumbChanged": {
+              "ok": true,
+              "miniOk": true,
+              "stickyOk": true,
+              "sigOk": true,
+              "ms": 5
+            },
+            "preview": {
+              "canvases": 1,
+              "look": {
+                "mood": "happy",
+                "headwear": "b6-hat-planet-phone",
+                "top": "history-robe",
+                "mask": "b6-mask-meteor-tear",
+                "tool": "b6-tool-pencil",
+                "badge": "b6-badge-perfect-star",
+                "bottom": "bot-pants",
+                "shoes": "shoe-sneaker",
+                "hairColor": "hc-ink"
+              },
+              "stage": {
+                "present": true,
+                "canvases": [
+                  {
+                    "diagId": "2",
+                    "diagIdx": "1",
+                    "w": 300,
+                    "h": 360,
+                    "rect": {
+                      "x": 38,
+                      "y": 212,
+                      "w": 300,
+                      "h": 360
+                    }
+                  }
+                ],
+                "stageRect": {
+                  "x": 38,
+                  "y": 212,
+                  "w": 300,
+                  "h": 360
+                }
+              }
+            },
+            "ok": true
+          }
+        ],
+        "failures": []
+      }
+    ],
+    "quiz": {
+      "items": [
+        {
+          "id": "hat-magnifier",
+          "name": "探索放大镜",
+          "group": "头饰",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 5
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 98940,
+            "hash": "db9a6813:98940"
+          },
+          "miniHash": "db9a6813:98940",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-magnifier",
+              "top": "history-robe",
+              "mask": "b6-mask-meteor-tear",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-pants",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-ink"
+            }
+          }
+        },
+        {
+          "id": "bot-cargo",
+          "name": "工装裤",
+          "group": "裤鞋",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 3
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 98956,
+            "hash": "1b0a27f3:98956"
+          },
+          "miniHash": "1b0a27f3:98956",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-magnifier",
+              "top": "history-robe",
+              "mask": "b6-mask-meteor-tear",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-cargo",
+              "shoes": "shoe-sneaker",
+              "hairColor": "hc-ink"
+            }
+          }
+        },
+        {
+          "id": "shoe-boot",
+          "name": "短靴",
+          "group": "裤鞋",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 4
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 98964,
+            "hash": "33facc93:98964"
+          },
+          "miniHash": "33facc93:98964",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-magnifier",
+              "top": "history-robe",
+              "mask": "b6-mask-meteor-tear",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-cargo",
+              "shoes": "shoe-boot",
+              "hairColor": "hc-ink"
+            }
+          }
+        },
+        {
+          "id": "hc-chestnut",
+          "name": "栗棕",
+          "group": "发色",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 4
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 99316,
+            "hash": "887dbc13:99316"
+          },
+          "miniHash": "887dbc13:99316",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-magnifier",
+              "top": "history-robe",
+              "mask": "b6-mask-meteor-tear",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-cargo",
+              "shoes": "shoe-boot",
+              "hairColor": "hc-chestnut"
+            }
+          }
+        },
+        {
+          "id": "hc-honey",
+          "name": "蜜金",
+          "group": "发色",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 3
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 99148,
+            "hash": "f9eb1293:99148"
+          },
+          "miniHash": "f9eb1293:99148",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "hat-magnifier",
+              "top": "history-robe",
+              "mask": "b6-mask-meteor-tear",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-cargo",
+              "shoes": "shoe-boot",
+              "hairColor": "hc-honey"
+            }
+          }
+        },
+        {
+          "id": "b6-hat-antenna",
+          "name": "灵感双星天线帽",
+          "group": "配饰",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 5
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 93788,
+            "hash": "46df9173:93788"
+          },
+          "miniHash": "46df9173:93788",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "b6-hat-antenna",
+              "top": "history-robe",
+              "mask": "b6-mask-meteor-tear",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-cargo",
+              "shoes": "shoe-boot",
+              "hairColor": "hc-honey"
+            }
+          }
+        },
+        {
+          "id": "b6-glass-bolt",
+          "name": "闪电圆框镜",
+          "group": "配饰",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 6
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 95364,
+            "hash": "32ded2d3:95364"
+          },
+          "miniHash": "32ded2d3:95364",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "b6-hat-antenna",
+              "top": "history-robe",
+              "glasses": "b6-glass-bolt",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-cargo",
+              "shoes": "shoe-boot",
+              "hairColor": "hc-honey"
+            }
+          }
+        },
+        {
+          "id": "b6-mask-lucky-star",
+          "name": "幸运星面颊贴",
+          "group": "配饰",
+          "failures": [],
+          "thumbChanged": {
+            "ok": true,
+            "miniOk": true,
+            "stickyOk": true,
+            "sigOk": true,
+            "sigMatched": true,
+            "ms": 5
+          },
+          "mascot": {
+            "hasData": true,
+            "len": 93492,
+            "hash": "5482d5b3:93492"
+          },
+          "miniHash": "5482d5b3:93492",
+          "matchMini": true,
+          "afterBack": {
+            "canvases": 1,
+            "look": {
+              "mood": "happy",
+              "headwear": "b6-hat-antenna",
+              "top": "history-robe",
+              "mask": "b6-mask-lucky-star",
+              "tool": "b6-tool-pencil",
+              "badge": "b6-badge-perfect-star",
+              "bottom": "bot-cargo",
+              "shoes": "shoe-boot",
+              "hairColor": "hc-honey"
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    "totalItems": 44,
+    "failures": []
+  },
+  "consoleErrors": [],
+  "failures": []
+}
