@@ -562,7 +562,7 @@ test('缺字段逐级回退：WebP -> PNG -> 原 2D -> 占位，缺 glb 则不�
   assert.equal(noImages.glbUrl, `${root}/models/new.glb`)
   const noImagesDetail = run({ glb: 'models/new.glb', fit: 'detail-only' }, 'detail')
   assert.deepEqual(noImagesDetail.sources, ['/static/collect/che-001.webp', PLACEHOLDER_ASSET])
-  assert.equal(noImagesDetail.liveEligible, true, '有 glb 且已拥有详情可实验实时 3D')
+  assert.equal(noImagesDetail.liveEligible, true, '有 glb 且已拥有详情可常开实时 3D')
   // 原 2D 也失败 → 占位
   const legacyFailed = run({ detail: { webp: 'assets/rendered/new.webp', png: 'assets/rendered/new.png' }, glb: null }, 'detail', true)
   assert.deepEqual(legacyFailed.sources, [`${root}/assets/rendered/new.webp`, `${root}/assets/rendered/new.png`, PLACEHOLDER_ASSET])
@@ -2612,6 +2612,34 @@ test('B10 特殊件几何：电解/蒸馏/过滤透明接地、分子模型与�
   }
 })
 
+test('详情实时 3D 常开资格：仅已拥有且有 GLB 映射的详情件可加载，未获得/未映射/缺 glb 不请求', () => {
+  const his001 = COLLECTIBLES.find((x) => x.id === 'his-001')
+  const ownedDetail = resolveCollectionObject({ item: his001, owned: true, context: 'detail', root })
+  assert.equal(ownedDetail.liveEligible, true)
+  assert.ok(ownedDetail.glbUrl && ownedDetail.glbUrl.endsWith('/models/his-001.glb'))
+  // 未获得：通用星印，无 GLB
+  const lockedDetail = resolveCollectionObject({ item: his001, owned: false, context: 'detail', root })
+  assert.equal(lockedDetail.kind, 'locked')
+  assert.equal(lockedDetail.liveEligible, false)
+  assert.equal(lockedDetail.glbUrl, null)
+  // 列表：不启用实时 3D
+  const list = resolveCollectionObject({ item: his001, owned: true, context: 'list', root })
+  assert.equal(list.liveEligible, false)
+  // 未映射件：走旧 2D，无 GLB / 不启用
+  const unmapped = resolveCollectionObject({ item: { id: 'unmapped-001', asset: '/static/collect/unmapped.webp', name: '未映射' }, owned: true, context: 'detail', root })
+  assert.equal(unmapped.kind, 'legacy-2d')
+  assert.equal(unmapped.liveEligible, false)
+  assert.equal(unmapped.glbUrl, null)
+  // 有映射但缺 glb：静态图，不启用
+  const noGlb = resolveCollectionObject({
+    item: { id: 'che-001', asset: '/static/collect/che-001.webp', name: '实验器皿' },
+    owned: true, context: 'detail', root,
+    objectMap: { 'che-001': { detail: { webp: 'assets/rendered/che-001.webp' }, glb: null, fit: 'preferred' } }
+  })
+  assert.equal(noGlb.liveEligible, false)
+  assert.equal(noGlb.glbUrl, null)
+})
+
 test('页面形式 B：详情静态图放大、单 canvas 释放、列表层零实时 3D、厚卡参数不变', () => {
   const page = fs.readFileSync(PAGE, 'utf8')
   const viewer = fs.readFileSync(VIEWER, 'utf8')
@@ -2622,16 +2650,19 @@ test('页面形式 B：详情静态图放大、单 canvas 释放、列表层零�
   const height = Number((/height:\s*(\d+)rpx/.exec(detailCss[1]) || [])[1])
   assert.equal(size, 236, `详情舞台宽应为 236rpx（当前 ${size}rpx）`)
   assert.equal(height, 236, `详情舞台高应为 236rpx（当前 ${height}rpx）`)
-  assert.ok(page.includes('const live3d = ref(false)'))
-  assert.ok(page.includes('实时 3D（实验）'))
+  // 详情实时 3D 常开（无实验开关）：打开详情自动加载，静态图只做加载中/失败占位
+  assert.ok(page.includes('const startLive3d = async'))
+  assert.equal(page.includes('实时 3D（实验）'), false)
+  assert.equal(page.includes('collection-live-toggle'), false)
+  assert.equal(page.includes('toggleLive3d'), false)
   assert.equal((page.match(/class="collection-live-slot"/g) || []).length, 1, '实时槽只在详情弹层出现一次')
   // 列表层不动态导入 viewer / 不建 WebGL
-  const scriptStart = page.indexOf('const toggleLive3d')
+  const scriptStart = page.indexOf('const startLive3d')
   const templateEnd = page.indexOf('</template>')
   const listTemplate = page.slice(page.indexOf('class="collection-grid"'), page.indexOf('class="collection-mask"'))
-  assert.equal(/collection-live-slot|canvas|toggleLive3d/.test(listTemplate), false, '列表模板不含实时 3D 节点')
+  assert.equal(/collection-live-slot|canvas|startLive3d|toggleLive3d/.test(listTemplate), false, '列表模板不含实时 3D 节点')
   assert.ok(scriptStart > templateEnd)
-  // 关闭/关闭开关/失败 → 销毁共享 viewer（renderer.dispose + forceContextLoss）
+  // 关闭/切换/失败 → 销毁共享 viewer（renderer.dispose + forceContextLoss）
   assert.ok(page.includes('destroySharedCollectionViewer'))
   assert.ok(page.includes('liveViewer.destroy'))
   assert.ok(page.includes('closeDetail'))

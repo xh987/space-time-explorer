@@ -208,11 +208,13 @@ test('列表改小厚卡：移除顶部大卡区域，保留卡壳参考参数�
   assert.equal(/:src="item\.asset"/.test(page), false)
   assert.ok(page.includes('@unavailable="onImageError"'))
   assert.ok(page.includes('@unavailable="onImageError(detail)"'))
-  // 默认关闭实时 3D，可实验开关；仅在 H5 动态导入
-  assert.ok(page.includes('const live3d = ref(false)'))
-  assert.ok(page.includes('实时 3D（实验）'))
+  // 详情实时 3D 常开：仅在 H5 动态导入并自动加载映射 GLB，不再有实验开关
   assert.ok(page.includes("await import('./collection-live-viewer.js')"))
   assert.ok(page.includes('// #ifdef H5'))
+  assert.ok(page.includes('const startLive3d = async'))
+  assert.equal(page.includes('实时 3D（实验）'), false)
+  assert.equal(page.includes('collection-live-toggle'), false)
+  assert.equal(page.includes('toggleLive3d'), false)
   // 列表不出现“2D 对照”切换文案/类名
   assert.equal(/old-artifact|data-object-view|2D\/3D|2D 对照/.test(page), false)
 })

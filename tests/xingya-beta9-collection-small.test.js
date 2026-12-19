@@ -85,7 +85,7 @@ test('列表去掉大卡区域与残留；网格只用 list 256 图并按需懒�
   assert.equal(/serial|item\.id|data-card-id/.test(small), false)
   // 列表模板不含 canvas / 实时查看器
   const listTemplate = page.slice(page.indexOf('class="collection-grid"'), page.indexOf('class="collection-mask"'))
-  assert.equal(/canvas|live-slot|toggleLive3d|CollectionObjectImage/.test(listTemplate), false)
+  assert.equal(/canvas|live-slot|toggleLive3d|collection-live-toggle|CollectionObjectImage/.test(listTemplate), false)
   // 详情卡改回原版倾斜厚卡：外层预留 572×827rpx，卡面 440×640rpx，圆角 40rpx，边框 2rpx
   const detail = block(page, '.collection-detail')
   assert.match(detail, /width:\s*596rpx/)
@@ -163,8 +163,10 @@ test('列表去掉大卡区域与残留；网格只用 list 256 图并按需懒�
   assert.ok(page.includes('collection-detail-intro'))
   assert.ok(page.includes('collection-detail-frags'))
   assert.ok(page.includes('collection-detail-actions'))
-  // 保留实时开关/关闭释放、未获得统一星印
-  assert.ok(page.includes("实时 3D（实验）"))
+  // 详情实时 3D 常开（无实验开关）：静态图仅作加载中/失败占位，保留未获得统一星印
+  assert.equal(page.includes('实时 3D（实验）'), false)
+  assert.equal(page.includes('collection-live-toggle'), false)
+  assert.equal(page.includes('toggleLive3d'), false)
   assert.ok(page.includes("v-show=\"!liveReady\""))
   assert.ok(page.includes("class=\"collection-live-slot\""))
   // 卡下不再重复名称/元信息
@@ -185,4 +187,34 @@ test('详情实时 3D 画布尺寸修复：动态 canvas 内联铺满 + 按类�
   assert.ok(viewer.includes('new THREE.Box3().setFromObject(scene)'))
   assert.ok(viewer.includes('modelBounds'))
   assert.ok(viewer.includes('ndc'))
+})
+
+test('详情实时 3D 常开：自动加载、竞态作废、关闭/切换/隐藏释放、失败回退静态', () => {
+  // 打开/切换藏品自动触发；仅 H5 + 已拥有 + 有映射 GLB 才有资格
+  assert.ok(page.includes('const startLive3d = async (itemId) =>'))
+  assert.ok(page.includes("if (!detail.value || detail.value.id !== itemId || !detailLiveEligible.value) return"))
+  assert.ok(page.includes('const detailLiveEligible = computed(() => H5 && !!(detailVisual.value && detailVisual.value.liveEligible && detailVisual.value.glbUrl))'))
+  assert.ok(page.includes("watch(() => (detail.value ? detail.value.id : ''), (id) => {"))
+  assert.ok(page.includes('if (id) startLive3d(id)'))
+  // 竞态：每次发起/释放递增序号，异步回来校验序号与当前藏品 id
+  assert.ok(page.includes('const requestId = ++liveRequestSeq'))
+  assert.ok(page.includes('if (requestId !== liveRequestSeq || !detail.value || detail.value.id !== itemId) return'))
+  assert.ok(page.includes('liveRequestSeq += 1'))
+  assert.ok(page.includes('if (requestId !== liveRequestSeq) return'))
+  // 关闭弹层 / 页面隐藏 / 卸载释放 canvas 与上下文
+  assert.ok(page.includes('const closeDetail = () => {\n  closeLiveViewer()\n  detail.value = null\n}'))
+  assert.ok(page.includes('onHide(() => {\n  closeDetail()\n})'))
+  assert.ok(page.includes('closeDetail()\n})'))
+  assert.ok(page.includes('destroySharedCollectionViewer'))
+  // 失败/超时回退：保留静态图（liveReady=false），释放 viewer
+  assert.ok(page.includes('onFallback: fallbackToStatic'))
+  assert.ok(page.includes("onContextLost: () => fallbackToStatic('context-lost')"))
+  assert.ok(page.includes("console.info('[collection3d] static fallback', reason)"))
+  assert.ok(page.includes('// GLB 加载失败/超时：保留静态图占位，释放 canvas 与上下文'))
+  // 768 静态图仅在加载中/失败时显示
+  assert.ok(page.includes('v-show="!liveReady"'))
+  // 常开后不存在开关状态/文案
+  assert.equal(page.includes('live3d = ref'), false)
+  assert.equal(page.includes('toggleLive3d'), false)
+  assert.equal(page.includes('collection-live-toggle'), false)
 })

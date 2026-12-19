@@ -138,9 +138,6 @@
             </view>
           </view>
         </view>
-        <view v-if="detailLiveEligible" class="collection-live-toggle" @tap.stop="toggleLive3d">
-          <text>{{ live3d ? '关闭实时 3D' : '实时 3D（实验）' }}</text>
-        </view>
         <text class="collection-detail-intro">{{ isOwned(detail.id) ? detail.intro : '尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。' }}</text>
         <template v-if="!isOwned(detail.id)">
           <view class="collection-detail-frags">
@@ -227,7 +224,6 @@ onHide(() => {
 onUnmounted(() => {
   uni.$off('ste:day-change', onDayChange)
   closeDetail()
-  if (liveApi && typeof liveApi.destroySharedCollectionViewer === 'function') liveApi.destroySharedCollectionViewer()
 })
 
 // 首屏只展开第一个学科，网格先渲染 9 件，避免一次性请求 100 张图
@@ -241,7 +237,6 @@ const limits = ref(COLLECT_SUBJECTS.reduce((map, item) => {
 }, {}))
 const failed = ref({})
 const detail = ref(null)
-const live3d = ref(false)
 const liveReady = ref(false)
 const liveSlotRef = ref(null)
 let liveViewer = null
@@ -290,7 +285,7 @@ const detailVisual = computed(() => {
 })
 const detailLiveEligible = computed(() => H5 && !!(detailVisual.value && detailVisual.value.liveEligible && detailVisual.value.glbUrl))
 
-// 关闭弹层 / 关闭实验开关 / 切换详情：销毁共享 viewer（dispose + forceContextLoss），
+// 关闭弹层 / 切换藏品 / 页面隐藏 / 失败回退：销毁共享 viewer（dispose + forceContextLoss），
 // 保证弹层最多 1 个 canvas，关闭后不残留 canvas 或 WebGL 上下文。
 const releaseLiveViewer = () => {
   if (liveApi && typeof liveApi.destroySharedCollectionViewer === 'function') {
@@ -299,6 +294,7 @@ const releaseLiveViewer = () => {
     try { liveViewer.destroy() } catch (error) { /* 已释放 */ }
   }
   liveViewer = null
+  liveApi = null
 }
 
 const closeLiveViewer = () => {
@@ -309,26 +305,17 @@ const closeLiveViewer = () => {
 
 const closeDetail = () => {
   closeLiveViewer()
-  live3d.value = false
   detail.value = null
 }
 
-const toggleLive3d = async () => {
-  if (!detailLiveEligible.value) {
-    live3d.value = false
-    closeLiveViewer()
-    return
-  }
-  if (live3d.value) {
-    live3d.value = false
-    closeLiveViewer()
-    return
-  }
-  live3d.value = true
-  liveReady.value = false
+// 详情常开实时 3D：仅 H5 + 已拥有 + 有映射 GLB 的藏品自动加载；768 静态图只在加载中/失败回退时占位。
+// 每次发起先递增序号，在途旧请求（快速切换藏品/关闭弹层/页面隐藏）一律作废，始终最多 1 个 canvas。
+const startLive3d = async (itemId) => {
+  if (!detail.value || detail.value.id !== itemId || !detailLiveEligible.value) return
   const requestId = ++liveRequestSeq
+  liveReady.value = false
   await nextTick()
-  if (requestId !== liveRequestSeq || !live3d.value || !detail.value) return
+  if (requestId !== liveRequestSeq || !detail.value || detail.value.id !== itemId) return
   let mod = null
   // #ifdef H5
   try {
@@ -341,32 +328,27 @@ const toggleLive3d = async () => {
   const liveRef = liveSlotRef.value
   const slotEl = liveRef && (liveRef.$el || liveRef)
   if (requestId !== liveRequestSeq) return
-  if (!mod || !detail.value || !slotEl) {
-    live3d.value = false
-    liveReady.value = false
-    closeLiveViewer()
+  if (!mod || !detail.value || detail.value.id !== itemId || !slotEl) {
+    if (requestId === liveRequestSeq) closeLiveViewer()
     return
   }
   liveApi = mod
   const fallbackToStatic = (reason) => {
     if (requestId !== liveRequestSeq) return
     console.info('[collection3d] static fallback', reason)
-    liveReady.value = false
-    live3d.value = false
     closeLiveViewer()
   }
   try {
     if (!liveViewer) {
       liveViewer = mod.getSharedCollectionViewer({
         fetchTimeoutMs: 4000,
-        onFallback: (reason) => fallbackToStatic(reason),
+        onFallback: fallbackToStatic,
         onContextLost: () => fallbackToStatic('context-lost')
       })
     }
     const visual = detailVisual.value
     if (!visual || !visual.glbUrl) {
-      live3d.value = false
-      closeLiveViewer()
+      if (requestId === liveRequestSeq) closeLiveViewer()
       return
     }
     const ok = await liveViewer.open({
@@ -377,29 +359,27 @@ const toggleLive3d = async () => {
       timeoutMs: 4000
     })
     if (requestId !== liveRequestSeq) return
-    if (ok && live3d.value && detail.value) {
+    if (ok && detail.value && detail.value.id === itemId) {
       liveReady.value = true
       await nextTick()
       if (requestId !== liveRequestSeq || !liveViewer) return
       liveViewer.resize()
       liveViewer.draw()
     } else {
-      liveReady.value = false
-      live3d.value = false
+      // GLB 加载失败/超时：保留静态图占位，释放 canvas 与上下文
       closeLiveViewer()
     }
   } catch (error) {
     if (requestId !== liveRequestSeq) return
     console.info('[collection3d] live failed', error)
-    liveReady.value = false
-    live3d.value = false
     closeLiveViewer()
   }
 }
 
-watch(() => (detail.value ? detail.value.id : ''), () => {
+watch(() => (detail.value ? detail.value.id : ''), (id) => {
+  // 切换藏品 / 关闭弹层：立即释放旧 canvas 与上下文，再为新藏品自动加载
   closeLiveViewer()
-  live3d.value = false
+  if (id) startLive3d(id)
 })
 
 const doExclusive = () => {
@@ -1193,15 +1173,6 @@ const doConvert = () => {
   width: 100% !important;
   height: 100% !important;
   pointer-events: none;
-}
-.collection-live-toggle {
-  margin-top: $spr-8;
-  padding: 6rpx 20rpx;
-  border-radius: $rr-pill;
-  background: $c-gray-50;
-  color: $c-gray-600;
-  font-size: 22rpx;
-  border: 1rpx solid $c-gray-100;
 }
 .collection-detail-intro {
   width: 100%;
