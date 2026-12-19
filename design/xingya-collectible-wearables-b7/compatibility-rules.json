@@ -229,64 +229,6 @@
       "tool": "independent"
     }
   ],
-  "b3ItemRules": [
-    {
-      "id": "cw3-hat-feather",
-      "slot": "headwear",
-      "hideSprout": true,
-      "clearSlotsOnWear": [],
-      "suppressVisualSlots": [],
-      "notes": "Same-slot replace all headwear. Side feather may intersect moon-cradle/rocket/lighthouse; pair-specific review before allowing those exact combinations."
-    },
-    {
-      "ids": [
-        "cw3-clip-oracle",
-        "cw3-clip-salt",
-        "cw3-clip-eco",
-        "cw3-clip-letter",
-        "cw3-clip-pinecone",
-        "cw3-clip-element"
-      ],
-      "slot": "hairClip",
-      "hideSprout": false,
-      "clearSlotsOnWear": [],
-      "suppressVisualSlots": [],
-      "notes": "Same-slot replace all b2/b3 clips. No hair ownership change. Hide under helm-diver and covering hoods; no automatic restore of cleared gear."
-    },
-    {
-      "id": "cw3-ear-shell",
-      "slot": "ear",
-      "clearSlotsOnWear": [],
-      "notes": "One pair occupies ear slot. helm-diver clears it on wear. Mask straps take precedence at overlap; local ear visual suppression is allowed without changing owned or equipped ID only if resolver records final visible look."
-    },
-    {
-      "id": "cw3-mask-scale",
-      "slot": "mask",
-      "coverage": "side-cheek-face-accessory",
-      "eyeCoverage": "none",
-      "mouthCoverage": "none",
-      "clearSlotsOnWear": [
-        "glasses"
-      ],
-      "clearMouthOrBeard": false,
-      "notes": "R1 only. Same-slot replace all masks. Existing full masks still execute R2 when equipped instead. b6 iris compatibility remains governed by iris rules; this piece does not cover eyes."
-    },
-    {
-      "id": "cw3-back-seedbag",
-      "slot": "back",
-      "clearSlotsOnWear": [],
-      "notes": "Same-slot replace all back items. Shoulder straps/cape/back hair require outfitZ and depth regression."
-    },
-    {
-      "ids": [
-        "cw3-tool-gavel",
-        "cw3-tool-potion"
-      ],
-      "slot": "tool",
-      "clearSlotsOnWear": [],
-      "notes": "Same-slot replace all tool/handheld items. No functional or animation semantics."
-    }
-  ],
   "representativeEvidence": [
     {
       "file": "qa/screenshots-final.jpg",
@@ -320,11 +262,6 @@
     "outfitZ and render order for top/cape/back",
     "3D hand socket or explicit palm-carry attachment before animation"
   ],
-  "b4ContentGate": {
-    "cw4-clip-flag": "Not approved for publication merely by asset delivery. Preserve the original flag texture, colors, star layout and upright display; no distortion, damage, commercial recoloring or occlusion. Suggested price 0 until compliance approval.",
-    "cw4-clip-founding-medal": "Historical-theme review; no added unverified text or official grant claim.",
-    "cw4-clip-medal-rays": "General gold-star commemorative interpretation; not a reproduction or grant credential; content review required."
-  },
   "b7ItemRules": [
     {
       "ids": [

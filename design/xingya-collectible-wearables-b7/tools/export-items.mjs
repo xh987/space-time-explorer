@@ -51,7 +51,7 @@ const items = ITEMS.map((item) => {
 
 const doc = {
   schema: 'xingya-wearable-design-handoff/v7', exportedAt: new Date().toISOString(), batch: 7,
-  sourcePack: { file: 'ste-collectibles-100-final-v1.zip', bytes: 10416225, sha256: 'b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258', selection: 'candidates/SELECTION-B7.csv: 10 RECONSIDERED from original HOLD/REJECT', sourceRoot: '/tmp/ste100-all/collectibles/<subject>' },
+  sourcePack: { file: 'ste-collectibles-100-final-v1.zip', bytes: 10416225, sha256: 'b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258', selection: 'candidates/SELECTION-B7.csv: 10 RECONSIDERED from original HOLD/REJECT', sourceRoot: '/tmp/ste100-all/collectibles/<subject>', packSha256Status: 'copied upstream identifier; zip not present/reverified in b7; source GLB/detail files read directly from sourceRoot' },
   status: 'design-candidate-only-not-registered-in-production-commerce; historical/civic/legal themes require explicit content review before publication; his-016 price 0 pending approval',
   coordinateSystem: COORDINATE_SPACE,
   avatar: { base: 'xingya-base.glb', sha256: 'c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51', normalizedHeight: 4.15, front: '+Z' },
