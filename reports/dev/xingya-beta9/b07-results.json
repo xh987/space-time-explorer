@@ -1,0 +1,978 @@
+{
+  "generatedAt": "2026-12-19T11:18:04.498Z",
+  "batch": "B07",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "叶脉书签",
+            "昆虫标本",
+            "鸟羽",
+            "松果",
+            "蘑菇标本",
+            "种子袋",
+            "贝壳",
+            "蜂巢块",
+            "蝴蝶翅",
+            "苔藓瓶"
+          ],
+          "ok256": 10,
+          "mappedCount": 10,
+          "tailLocked": 10,
+          "tailCount": 10
+        },
+        "firstRowX": [
+          28,
+          103,
+          178,
+          253,
+          328
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_bio-001": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-001.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "叶脉书签",
+          "newGlb": 0
+        },
+        "detail_bio-002": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-002.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "昆虫标本",
+          "newGlb": 0
+        },
+        "live_bio-002": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 507,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-002.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_bio-002": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_bio-003": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-003.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "鸟羽",
+          "newGlb": 0
+        },
+        "live_bio-003": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 458,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-003.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_bio-003": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "detail_bio-005": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-005.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "蘑菇标本",
+          "newGlb": 0
+        },
+        "detail_bio-006": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-006.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "种子袋",
+          "newGlb": 0
+        },
+        "detail_bio-009": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-009.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "蝴蝶翅",
+          "newGlb": 0
+        },
+        "live_bio-009": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 494,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-009.glb"
+          ],
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxOpen": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "liveOff_bio-009": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "detail_bio-010": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-010.webp",
+          "nw": 768,
+          "stageW": 241,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "苔藓瓶",
+          "newGlb": 0
+        },
+        "live_bio-010": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 484,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-010.glb"
+          ],
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxOpen": {
+            "created": 4,
+            "lost": 3
+          }
+        },
+        "liveOff_bio-010": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-002.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-003.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-009.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-010.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020",
+            "mor-001",
+            "mor-002",
+            "mor-003",
+            "mor-004",
+            "mor-005",
+            "mor-006",
+            "mor-007",
+            "mor-008",
+            "mor-009",
+            "mor-010",
+            "mor-011",
+            "mor-012",
+            "mor-013",
+            "mor-014",
+            "mor-015",
+            "mor-016",
+            "mor-017",
+            "mor-018",
+            "mor-019",
+            "mor-020",
+            "bio-001",
+            "bio-002",
+            "bio-003",
+            "bio-004",
+            "bio-005",
+            "bio-006",
+            "bio-007",
+            "bio-008",
+            "bio-009",
+            "bio-010"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "指南针",
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
+            "nw": 768,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "挑战三百星",
+            "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": false
+          },
+          {
+            "title": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+            "nw": 512,
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "locked": true
+          }
+        ],
+        "list": {
+          "count": 20,
+          "namesHead": [
+            "叶脉书签",
+            "昆虫标本",
+            "鸟羽",
+            "松果",
+            "蘑菇标本",
+            "种子袋",
+            "贝壳",
+            "蜂巢块",
+            "蝴蝶翅",
+            "苔藓瓶"
+          ],
+          "ok256": 10,
+          "mappedCount": 10,
+          "tailLocked": 10,
+          "tailCount": 10
+        },
+        "firstRowX": [
+          24,
+          89,
+          155,
+          220,
+          286
+        ],
+        "listStats": {
+          "canvases": 0,
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "glbRequests": 0,
+          "liveSlots": 0
+        },
+        "detail_bio-001": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-001.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "叶脉书签",
+          "newGlb": 0
+        },
+        "detail_bio-002": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-002.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "昆虫标本",
+          "newGlb": 0
+        },
+        "live_bio-002": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 518,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-002.glb"
+          ],
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxOpen": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff_bio-002": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "detail_bio-003": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-003.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "鸟羽",
+          "newGlb": 0
+        },
+        "live_bio-003": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 452,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-003.glb"
+          ],
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxOpen": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "liveOff_bio-003": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "detail_bio-005": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-005.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "蘑菇标本",
+          "newGlb": 0
+        },
+        "detail_bio-006": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-006.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "种子袋",
+          "newGlb": 0
+        },
+        "detail_bio-009": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-009.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "蝴蝶翅",
+          "newGlb": 0
+        },
+        "live_bio-009": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 489,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-009.glb"
+          ],
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxOpen": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "liveOff_bio-009": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "detail_bio-010": {
+          "src": "./static/collection-3d/v1.1/images/detail-768/bio-010.webp",
+          "nw": 768,
+          "stageW": 210,
+          "canvases": 0,
+          "toggle": "实时 3D（实验）",
+          "name": "苔藓瓶",
+          "newGlb": 0
+        },
+        "live_bio-010": {
+          "ready": true,
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "toggle": "关闭实时 3D",
+          "readyMs": 486,
+          "newGlb": 1,
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-010.glb"
+          ],
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxOpen": {
+            "created": 4,
+            "lost": 3
+          }
+        },
+        "liveOff_bio-010": {
+          "canvases": 0,
+          "staticDisplay": "block",
+          "toggle": "实时 3D（实验）",
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          }
+        },
+        "mainEnd": {
+          "canvases": 0,
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          },
+          "glbUrls": [
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-002.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-003.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-009.glb",
+            "http://127.0.0.1:8902/static/collection-3d/v1.1/models/bio-010.glb"
+          ]
+        },
+        "saved": {
+          "owned": [
+            "his-001",
+            "his-002",
+            "his-003",
+            "his-004",
+            "his-005",
+            "his-006",
+            "his-009",
+            "his-011",
+            "his-014",
+            "his-018",
+            "his-007",
+            "his-008",
+            "his-010",
+            "his-012",
+            "his-013",
+            "his-015",
+            "his-016",
+            "his-017",
+            "his-019",
+            "his-020",
+            "geo-001",
+            "geo-002",
+            "geo-003",
+            "geo-004",
+            "geo-005",
+            "geo-006",
+            "geo-007",
+            "geo-008",
+            "geo-009",
+            "geo-010",
+            "geo-011",
+            "geo-012",
+            "geo-013",
+            "geo-014",
+            "geo-015",
+            "geo-016",
+            "geo-017",
+            "geo-018",
+            "geo-019",
+            "geo-020",
+            "mor-001",
+            "mor-002",
+            "mor-003",
+            "mor-004",
+            "mor-005",
+            "mor-006",
+            "mor-007",
+            "mor-008",
+            "mor-009",
+            "mor-010",
+            "mor-011",
+            "mor-012",
+            "mor-013",
+            "mor-014",
+            "mor-015",
+            "mor-016",
+            "mor-017",
+            "mor-018",
+            "mor-019",
+            "mor-020",
+            "bio-001",
+            "bio-002",
+            "bio-003",
+            "bio-004",
+            "bio-005",
+            "bio-006",
+            "bio-007",
+            "bio-008",
+            "bio-009",
+            "bio-010"
+          ],
+          "fragments": 42,
+          "exclusive": {},
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ],
+  "unowned": [
+    {
+      "viewport": "430x932",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8902/",
+        "http://127.0.0.1:8902/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8902/assets/index-D3Gj4crw.js",
+        "http://127.0.0.1:8902/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8902/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/config/companion-style.json",
+        "http://127.0.0.1:8902/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8902/static/images/home-active.png",
+        "http://127.0.0.1:8902/static/images/profile.png",
+        "http://127.0.0.1:8902/assets/collection.DIaUwWUt.js",
+        "http://127.0.0.1:8902/assets/uni-app.es.D5OSSbR0.js",
+        "http://127.0.0.1:8902/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8902/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8902/static/config/chapter-extra.json",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8902/assets/scene.Iz_CMdzp.js",
+        "http://127.0.0.1:8902/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8902/assets/look-adapter.Bi5YjQzo.js",
+        "http://127.0.0.1:8902/static/xingya-base.glb",
+        "http://127.0.0.1:8902/static/xingya-mask.png",
+        "http://127.0.0.1:8902/static/xingya-lower-mask.png",
+        "blob:http://127.0.0.1:8902/eb32b8e1-6d99-4a60-b25b-681773a93c16",
+        "blob:http://127.0.0.1:8902/dbbf7ce3-547a-4092-8570-c869f6ed1186",
+        "blob:http://127.0.0.1:8902/c67f01a8-39eb-4285-9de3-d0d2819e5292",
+        "http://127.0.0.1:8902/version.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8902/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8902/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/images/list-256/bio-001.webp",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2"
+      ],
+      "owned": [
+        {
+          "name": "叶脉书签",
+          "src": "./static/collection-3d/v1.1/images/list-256/bio-001.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现生物 · 普通尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/24通用残片 10通用换专属 3:1专属兑换 24通用兑换 72",
+        "targetId": "bio-010",
+        "newReqs": []
+      },
+      "newGlb": 0
+    },
+    {
+      "viewport": "375x812",
+      "failures": [],
+      "consoleErrors": [],
+      "requests": [
+        "http://127.0.0.1:8902/",
+        "http://127.0.0.1:8902/assets/uni.6dd08a43.css",
+        "http://127.0.0.1:8902/assets/index-D3Gj4crw.js",
+        "http://127.0.0.1:8902/assets/nativeShell.2tp3E-ZP.js",
+        "http://127.0.0.1:8902/assets/index-Cq2Xd8cO.css",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2",
+        "http://127.0.0.1:8902/static/config/companion-style.json",
+        "http://127.0.0.1:8902/static/config/companion-theme-map.json",
+        "http://127.0.0.1:8902/static/images/home-active.png",
+        "http://127.0.0.1:8902/static/images/profile.png",
+        "http://127.0.0.1:8902/assets/collection.DIaUwWUt.js",
+        "http://127.0.0.1:8902/assets/uni-app.es.D5OSSbR0.js",
+        "http://127.0.0.1:8902/assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "http://127.0.0.1:8902/assets/collection-DNjZoTo_.css",
+        "http://127.0.0.1:8902/static/config/chapter-extra.json",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/assets/list/locked.webp",
+        "http://127.0.0.1:8902/assets/scene.Iz_CMdzp.js",
+        "http://127.0.0.1:8902/assets/GLTFLoader.CHNs8eVL.js",
+        "http://127.0.0.1:8902/assets/look-adapter.Bi5YjQzo.js",
+        "http://127.0.0.1:8902/static/xingya-base.glb",
+        "http://127.0.0.1:8902/static/xingya-mask.png",
+        "http://127.0.0.1:8902/static/xingya-lower-mask.png",
+        "blob:http://127.0.0.1:8902/1e0da0cd-e54b-497c-8836-a7b5de37d0de",
+        "blob:http://127.0.0.1:8902/01dc5902-ccd5-494b-8a45-78ff27e2d0ee",
+        "blob:http://127.0.0.1:8902/8188e487-bd2d-4ddf-bbfb-0fe49bf7b687",
+        "http://127.0.0.1:8902/version.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.b9c4161f57.index.json",
+        "http://127.0.0.1:8902/static/quiz/history-grade7-complete.e128038da1.json",
+        "http://127.0.0.1:8902/static/audio/sfx/correct.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/wrong.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/combo.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/sparkle.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/break.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/success.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/fail.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/reward.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/achievement.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/card.m4a",
+        "http://127.0.0.1:8902/static/audio/sfx/preview.m4a",
+        "http://127.0.0.1:8902/static/audio/bgm/lofi.m4a",
+        "http://127.0.0.1:8902/static/collection-3d/v1.1/images/list-256/bio-001.webp",
+        "http://127.0.0.1:8902/static/pwa/icon-192.png?sharecode=NIIFM7FMD2"
+      ],
+      "owned": [
+        {
+          "name": "叶脉书签",
+          "src": "./static/collection-3d/v1.1/images/list-256/bio-001.webp",
+          "nw": 256,
+          "locked": false,
+          "badge": false,
+          "frag": ""
+        }
+      ],
+      "lockedCount": 19,
+      "lockedSample": [
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        },
+        {
+          "name": "未发现",
+          "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+          "nw": 286,
+          "locked": true,
+          "badge": true,
+          "frag": "0/24"
+        }
+      ],
+      "listLeaks": [],
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+        "nw": 512,
+        "name": "未发现",
+        "canvases": 0,
+        "toggles": 0,
+        "text": "未发现生物 · 普通尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/24通用残片 10通用换专属 3:1专属兑换 24通用兑换 72",
+        "targetId": "bio-010",
+        "newReqs": []
+      },
+      "newGlb": 0
+    }
+  ],
+  "fallbacks": [
+    {
+      "name": "B07 webp blocked → legacy 2D; glb blocked → static",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/bio-001.webp",
+        "/static/collection-3d/v1.1/images/detail-768/bio-001.webp",
+        "bio-001.glb"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/bio-001.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/bio-001.webp",
+        "nw": 192
+      },
+      "liveFail": {
+        "canvases": 0,
+        "toggle": "实时 3D（实验）",
+        "imgDisplay": "block",
+        "imgSrc": "./static/collect/bio-001.webp",
+        "glbRequests": 1
+      }
+    },
+    {
+      "name": "B07 webp blocked → legacy blocked → placeholder",
+      "blocked": [
+        "/static/collection-3d/v1.1/images/list-256/bio-001.webp",
+        "/static/collection-3d/v1.1/images/detail-768/bio-001.webp",
+        "/static/collect/bio-001.webp"
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "list": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "liveFail": null
+    }
+  ]
+}

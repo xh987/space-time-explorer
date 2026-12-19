@@ -1,0 +1,1573 @@
+{
+  "generatedAt": "2026-12-19T11:17:44.524Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "items": [
+        {
+          "id": "bio-001",
+          "name": "叶脉书签",
+          "expectedBytes": 364884,
+          "triangles": 3756,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.06325,
+            "position": [
+              1.53588,
+              0.96611,
+              4.72696
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-001.webp",
+            "nw": 768
+          },
+          "openMs": 147,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-001.glb",
+              "status": 200,
+              "bytes": 364884
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 364884,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-002",
+          "name": "昆虫标本",
+          "expectedBytes": 722648,
+          "triangles": 7456,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.7443,
+            "position": [
+              1.74247,
+              1.09606,
+              5.36278
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-002.webp",
+            "nw": 768
+          },
+          "openMs": 142,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-002.glb",
+              "status": 200,
+              "bytes": 722648
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 722648,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-003",
+          "name": "鸟羽",
+          "expectedBytes": 298476,
+          "triangles": 3084,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.05613,
+            "position": [
+              1.53372,
+              0.96476,
+              4.72032
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-003.webp",
+            "nw": 768
+          },
+          "openMs": 117,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-003.glb",
+              "status": 200,
+              "bytes": 298476
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 298476,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-004",
+          "name": "松果",
+          "expectedBytes": 589528,
+          "triangles": 6096,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00185,
+              0
+            ],
+            "distance": 5.78717,
+            "position": [
+              1.75548,
+              1.1061,
+              5.4028
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0.00185,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-004.webp",
+            "nw": 768
+          },
+          "openMs": 104,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-004.glb",
+              "status": 200,
+              "bytes": 589528
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 589528,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-005",
+          "name": "蘑菇标本",
+          "expectedBytes": 842940,
+          "triangles": 8720,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.2271,
+            "position": [
+              1.88892,
+              1.18819,
+              5.81351
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-005.webp",
+            "nw": 768
+          },
+          "openMs": 116,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-005.glb",
+              "status": 200,
+              "bytes": 842940
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 842940,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-006",
+          "name": "种子袋",
+          "expectedBytes": 568492,
+          "triangles": 5860,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.96582,
+            "position": [
+              1.80967,
+              1.13833,
+              5.56958
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-006.webp",
+            "nw": 768
+          },
+          "openMs": 108,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-006.glb",
+              "status": 200,
+              "bytes": 568492
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 568492,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-007",
+          "name": "贝壳",
+          "expectedBytes": 407272,
+          "triangles": 4208,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.44955,
+            "position": [
+              1.65306,
+              1.03982,
+              5.0876
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-007.webp",
+            "nw": 768
+          },
+          "openMs": 111,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-007.glb",
+              "status": 200,
+              "bytes": 407272
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 407272,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-008",
+          "name": "蜂巢块",
+          "expectedBytes": 276764,
+          "triangles": 2848,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.26715,
+            "position": [
+              1.59773,
+              1.00502,
+              4.91732
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-008.webp",
+            "nw": 768
+          },
+          "openMs": 88,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-008.glb",
+              "status": 200,
+              "bytes": 276764
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 276764,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-009",
+          "name": "蝴蝶翅",
+          "expectedBytes": 447408,
+          "triangles": 4616,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.36356,
+            "position": [
+              1.62698,
+              1.02342,
+              5.00733
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-009.webp",
+            "nw": 768
+          },
+          "openMs": 93,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-009.glb",
+              "status": 200,
+              "bytes": 447408
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 447408,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-010",
+          "name": "苔藓瓶",
+          "expectedBytes": 844680,
+          "triangles": 8708,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.00385,
+            "position": [
+              1.8212,
+              1.14559,
+              5.60509
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-010.webp",
+            "nw": 768
+          },
+          "openMs": 170,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-010.glb",
+              "status": 200,
+              "bytes": 844680
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 844680,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    },
+    {
+      "viewport": "375x812",
+      "items": [
+        {
+          "id": "bio-001",
+          "name": "叶脉书签",
+          "expectedBytes": 364884,
+          "triangles": 3756,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.06325,
+            "position": [
+              1.53588,
+              0.96611,
+              4.72696
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-001.webp",
+            "nw": 768
+          },
+          "openMs": 190,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-001.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-001.glb",
+              "status": 200,
+              "bytes": 364884
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 364884,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-002",
+          "name": "昆虫标本",
+          "expectedBytes": 722648,
+          "triangles": 7456,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.7443,
+            "position": [
+              1.74247,
+              1.09606,
+              5.36278
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-002.webp",
+            "nw": 768
+          },
+          "openMs": 150,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-002.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-002.glb",
+              "status": 200,
+              "bytes": 722648
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 722648,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-003",
+          "name": "鸟羽",
+          "expectedBytes": 298476,
+          "triangles": 3084,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.05613,
+            "position": [
+              1.53372,
+              0.96476,
+              4.72032
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-003.webp",
+            "nw": 768
+          },
+          "openMs": 116,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-003.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-003.glb",
+              "status": 200,
+              "bytes": 298476
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 298476,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-004",
+          "name": "松果",
+          "expectedBytes": 589528,
+          "triangles": 6096,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00185,
+              0
+            ],
+            "distance": 5.78717,
+            "position": [
+              1.75548,
+              1.1061,
+              5.4028
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0.00185,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-004.webp",
+            "nw": 768
+          },
+          "openMs": 94,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-004.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-004.glb",
+              "status": 200,
+              "bytes": 589528
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 589528,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-005",
+          "name": "蘑菇标本",
+          "expectedBytes": 842940,
+          "triangles": 8720,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.2271,
+            "position": [
+              1.88892,
+              1.18819,
+              5.81351
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-005.webp",
+            "nw": 768
+          },
+          "openMs": 105,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-005.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-005.glb",
+              "status": 200,
+              "bytes": 842940
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 842940,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-006",
+          "name": "种子袋",
+          "expectedBytes": 568492,
+          "triangles": 5860,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.96582,
+            "position": [
+              1.80967,
+              1.13833,
+              5.56958
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-006.webp",
+            "nw": 768
+          },
+          "openMs": 132,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-006.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-006.glb",
+              "status": 200,
+              "bytes": 568492
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 568492,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-007",
+          "name": "贝壳",
+          "expectedBytes": 407272,
+          "triangles": 4208,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.44955,
+            "position": [
+              1.65306,
+              1.03982,
+              5.0876
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-007.webp",
+            "nw": 768
+          },
+          "openMs": 112,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-007.glb",
+              "status": 200,
+              "bytes": 407272
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 407272,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-008",
+          "name": "蜂巢块",
+          "expectedBytes": 276764,
+          "triangles": 2848,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.26715,
+            "position": [
+              1.59773,
+              1.00502,
+              4.91732
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-008.webp",
+            "nw": 768
+          },
+          "openMs": 99,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-008.glb",
+              "status": 200,
+              "bytes": 276764
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 276764,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-009",
+          "name": "蝴蝶翅",
+          "expectedBytes": 447408,
+          "triangles": 4616,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.36356,
+            "position": [
+              1.62698,
+              1.02342,
+              5.00733
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-009.webp",
+            "nw": 768
+          },
+          "openMs": 118,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-009.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-009.glb",
+              "status": 200,
+              "bytes": 447408
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 447408,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "bio-010",
+          "name": "苔藓瓶",
+          "expectedBytes": 844680,
+          "triangles": 8708,
+          "camera": {
+            "fov": 35,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.00385,
+            "position": [
+              1.8212,
+              1.14559,
+              5.60509
+            ],
+            "near": 0.05,
+            "far": 100,
+            "aspect": 1,
+            "coverage": 0.78,
+            "modelRoot": "preserve exported root; target and distance are in normalized model units",
+            "orbitTarget": [
+              0,
+              0,
+              0
+            ],
+            "modelRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/bio-010.webp",
+            "nw": 768
+          },
+          "openMs": 126,
+          "glblUrl": [
+            "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8908/static/collection-3d/v1.1/models/bio-010.glb",
+              "status": 200,
+              "bytes": 844680
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 844680,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    }
+  ]
+}
