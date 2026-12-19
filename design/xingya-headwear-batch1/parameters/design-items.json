@@ -135,7 +135,7 @@
       "minAvatarSize": 36,
       "risk": "纸折结构在侧视会变薄；船底与头顶是有意相接，不能再下移，否则遮住眼睛。",
       "v1Fit": {
-        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "source": "fit/xingya-headwear-batch1 @ 8965442, phase-2 height revision 2026-12-19",
         "formalWrapper": {
           "position": [
             0,
@@ -149,10 +149,19 @@
           ],
           "scale": 0.955
         },
-        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
-        "glbSha256": "d75a43c351059a32f5ddfb069ac99e7fea8e9c761efbae1b326c6736de14e362",
-        "changedInHeightRevision": false,
-        "maxY": null
+        "note": "Phase 2 geometry-only revision. Wrapper, camera and design Geometry transform preserved; no uniform hat scaling.",
+        "glbSha256": "cca24dffc7aa322bb932de1400daa40eff18d2de79d3d6f7562307f543f81edb",
+        "changedInHeightRevision": true,
+        "changedInPhase2HeightRevision": true,
+        "beforeMaxY": 4.7173,
+        "maxY": 4.4978,
+        "minY": 3.7432,
+        "quiz48Margin": 0.1027,
+        "hero327Margin": 0.2572,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper silhouette/local hull corners only; seat and drops/handle/lower crescent preserved; no uniform scale",
+        "results": "phase2-height-revision/v1-phase2-height-results.json"
       }
     },
     {
@@ -191,7 +200,7 @@
       "minAvatarSize": 36,
       "risk": "透明镜片在深色背景上可能丢失，需要保留浅色反光和深色外圈；实际镜腿要避开头发。",
       "v1Fit": {
-        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "source": "fit/xingya-headwear-batch1 @ 8965442, phase-2 height revision 2026-12-19",
         "formalWrapper": {
           "position": [
             0,
@@ -205,10 +214,19 @@
           ],
           "scale": 0.955
         },
-        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
-        "glbSha256": "002609edb4814e19d32d78703a426117cce56a522bdfb4691b9546cb0bd02834",
-        "changedInHeightRevision": false,
-        "maxY": null
+        "note": "Phase 2 geometry-only revision. Wrapper, camera and design Geometry transform preserved; no uniform hat scaling.",
+        "glbSha256": "e25f2834d39945ccb00bd7fadf74a1c069d5077b57ad61b6b23a543ad6fc7268",
+        "changedInHeightRevision": true,
+        "changedInPhase2HeightRevision": true,
+        "beforeMaxY": 4.9377,
+        "maxY": 4.5398,
+        "minY": 3.5605,
+        "quiz48Margin": 0.0607,
+        "hero327Margin": 0.2152,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper silhouette/local hull corners only; seat and drops/handle/lower crescent preserved; no uniform scale",
+        "results": "phase2-height-revision/v1-phase2-height-results.json"
       }
     },
     {
@@ -311,7 +329,7 @@
       "minAvatarSize": 36,
       "risk": "云团之间需要明暗分界；雨滴不能继续加长，否则会打到眼镜上沿或被误看成耳坠。",
       "v1Fit": {
-        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "source": "fit/xingya-headwear-batch1 @ 8965442, phase-2 height revision 2026-12-19",
         "formalWrapper": {
           "position": [
             0,
@@ -325,10 +343,19 @@
           ],
           "scale": 0.955
         },
-        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
-        "glbSha256": "aeb5c569a1a6797e12ef2754cc371c8d78452237aaf77d0ec46aeb3f80ba19d6",
-        "changedInHeightRevision": false,
-        "maxY": null
+        "note": "Phase 2 geometry-only revision. Wrapper, camera and design Geometry transform preserved; no uniform hat scaling.",
+        "glbSha256": "5f86adea6b5ffb8411b78f2efff4ec62f7cc43e26b9b5994e617bef7174394a7",
+        "changedInHeightRevision": true,
+        "changedInPhase2HeightRevision": true,
+        "beforeMaxY": 5.0257,
+        "maxY": 4.5126,
+        "minY": 3.7599,
+        "quiz48Margin": 0.0879,
+        "hero327Margin": 0.2424,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper silhouette/local hull corners only; seat and drops/handle/lower crescent preserved; no uniform scale",
+        "results": "phase2-height-revision/v1-phase2-height-results.json"
       }
     },
     {
@@ -557,7 +584,7 @@
       "minAvatarSize": 36,
       "risk": "月牙下端靠近左耳上沿，长耳线仍可能穿插；正式耳饰需逐件复测。垂星不使用细链，避免小尺寸消失。",
       "v1Fit": {
-        "source": "fit/xingya-headwear-batch1 @ 8965442, height revision 2026-12-19",
+        "source": "fit/xingya-headwear-batch1 @ 8965442, phase-2 height revision 2026-12-19",
         "formalWrapper": {
           "position": [
             0,
@@ -571,10 +598,19 @@
           ],
           "scale": 0.955
         },
-        "note": "Not modified in height revision. See development v1 report for original measurement and remaining small top crop. Diver final scale 0.99 and rocket y=2.98 preserved; rocket was subsequently geometry-shortened without changing its wrapper.",
-        "glbSha256": "d6d11f4ce2de93f85ad6ee33f726fc675d9f62081789ff9ec8704fd14b97d5ad",
-        "changedInHeightRevision": false,
-        "maxY": null
+        "note": "Phase 2 geometry-only revision. Wrapper, camera and design Geometry transform preserved; no uniform hat scaling.",
+        "glbSha256": "6dfa2a8d1271670dafff152016b698a45bd8d12eba6de6c27294ad024a481bfc",
+        "changedInHeightRevision": true,
+        "changedInPhase2HeightRevision": true,
+        "beforeMaxY": 5.0418,
+        "maxY": 4.495,
+        "minY": 3.5832,
+        "quiz48Margin": 0.1055,
+        "hero327Margin": 0.26,
+        "outsideRectVerts": 0,
+        "outsideCircleVerts": 0,
+        "heightRevision": "upper silhouette/local hull corners only; seat and drops/handle/lower crescent preserved; no uniform scale",
+        "results": "phase2-height-revision/v1-phase2-height-results.json"
       }
     }
   ]

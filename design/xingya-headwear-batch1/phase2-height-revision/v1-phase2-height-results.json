@@ -1,0 +1,295 @@
+{
+  "schema": "xingya-headwear-phase2-height-results/v1",
+  "date": "2026-12-19",
+  "sourceFitCommit": "8965442498f10185ac625a252acc363667781b0e",
+  "scope": "Only hat-paper-boat, hat-magnifier, hat-rain-cloud and hat-moon-cradle. Other four GLBs must remain byte-identical to the phase-2 baseline.",
+  "safety": {
+    "quiz48TopY": 4.6005,
+    "hero327TopY": 4.755,
+    "targetMaxY": 4.55,
+    "quizRectHalfWidth": 1.854,
+    "quizBottomY": 1.203,
+    "circleCenterY": 2.90175,
+    "circleRadius": 1.69875
+  },
+  "crop": {
+    "source": "300x300 quiz raw",
+    "fractions": [
+      0.14,
+      0.03,
+      0.72,
+      0.66
+    ],
+    "sourceBox": [
+      42,
+      9,
+      258,
+      207
+    ],
+    "master": 192,
+    "display": 48
+  },
+  "capture": {
+    "renderer": "three.js development v1 harness; ANGLE SwiftShader; gl.finish/readPixels via fit.render()",
+    "errors": [],
+    "nonemptyValidation": "44/44 raw PNGs passed alpha/RGB variance checks; before-vs-removed pixels identical for all four"
+  },
+  "items": {
+    "hat-paper-boat": {
+      "name": "小纸船航海帽",
+      "beforeMaxY": 4.7173,
+      "afterMaxY": 4.4978,
+      "delta": -0.2195,
+      "beforeMinY": 3.7432,
+      "minY": 3.7432,
+      "minYRaw": 3.74317607,
+      "beforeMaxX": 1.2772,
+      "beforeMinX": -1.2342,
+      "maxX": 1.2759,
+      "minX": -1.2425,
+      "quiz48Margin": 0.1027,
+      "hero327Margin": 0.2572,
+      "outsideRectVerts": 0,
+      "outsideCircleVerts": 0,
+      "topPart": "single-paper-sail",
+      "vertices": 945,
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "glbSha256": "cca24dffc7aa322bb932de1400daa40eff18d2de79d3d6f7562307f543f81edb",
+      "sproutRestoredPixelsIdentical": true,
+      "reviewScope": "Phase 2 height/top-crop revision only. No new all-hairstyle, earring, hood, beard or device performance claim.",
+      "screenshots": {
+        "raw300": "phase2-height-revision/screenshots/quiz/hat-paper-boat-raw300.png",
+        "192": "phase2-height-revision/screenshots/48px/hat-paper-boat-192.png",
+        "48": "phase2-height-revision/screenshots/48px/hat-paper-boat-48.png",
+        "48annotated": "phase2-height-revision/screenshots/48px/hat-paper-boat-48-annotated.png",
+        "hero327": "phase2-height-revision/screenshots/hero327/hat-paper-boat-front-327.png",
+        "hero327annotated": "phase2-height-revision/screenshots/hero327/hat-paper-boat-front-327-annotated.png",
+        "sizes": [
+          "phase2-height-revision/screenshots/sizes/hat-paper-boat-front-360.png",
+          "phase2-height-revision/screenshots/sizes/hat-paper-boat-front-375.png",
+          "phase2-height-revision/screenshots/sizes/hat-paper-boat-front-430.png"
+        ],
+        "sizesAnnotated": [
+          "phase2-height-revision/screenshots/sizes/hat-paper-boat-front-360-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-paper-boat-front-375-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-paper-boat-front-430-annotated.png"
+        ],
+        "views": [
+          "phase2-height-revision/screenshots/views/hat-paper-boat-front.png",
+          "phase2-height-revision/screenshots/views/hat-paper-boat-45.png",
+          "phase2-height-revision/screenshots/views/hat-paper-boat-side.png",
+          "phase2-height-revision/screenshots/views/hat-paper-boat-glasses.png"
+        ],
+        "sprout": [
+          "phase2-height-revision/screenshots/sprout/hat-paper-boat-before.png",
+          "phase2-height-revision/screenshots/sprout/hat-paper-boat-hidden.png",
+          "phase2-height-revision/screenshots/sprout/hat-paper-boat-removed.png"
+        ]
+      }
+    },
+    "hat-magnifier": {
+      "name": "探索放大镜",
+      "beforeMaxY": 4.9377,
+      "afterMaxY": 4.5398,
+      "delta": -0.3979,
+      "beforeMinY": 3.5605,
+      "minY": 3.5605,
+      "minYRaw": 3.56051755,
+      "beforeMaxX": 1.1457,
+      "beforeMinX": -0.5318,
+      "maxX": 1.1457,
+      "minX": -0.5318,
+      "quiz48Margin": 0.0607,
+      "hero327Margin": 0.2152,
+      "outsideRectVerts": 0,
+      "outsideCircleVerts": 0,
+      "topPart": "lens-rim",
+      "vertices": 1704,
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "glbSha256": "e25f2834d39945ccb00bd7fadf74a1c069d5077b57ad61b6b23a543ad6fc7268",
+      "sproutRestoredPixelsIdentical": true,
+      "reviewScope": "Phase 2 height/top-crop revision only. No new all-hairstyle, earring, hood, beard or device performance claim.",
+      "screenshots": {
+        "raw300": "phase2-height-revision/screenshots/quiz/hat-magnifier-raw300.png",
+        "192": "phase2-height-revision/screenshots/48px/hat-magnifier-192.png",
+        "48": "phase2-height-revision/screenshots/48px/hat-magnifier-48.png",
+        "48annotated": "phase2-height-revision/screenshots/48px/hat-magnifier-48-annotated.png",
+        "hero327": "phase2-height-revision/screenshots/hero327/hat-magnifier-front-327.png",
+        "hero327annotated": "phase2-height-revision/screenshots/hero327/hat-magnifier-front-327-annotated.png",
+        "sizes": [
+          "phase2-height-revision/screenshots/sizes/hat-magnifier-front-360.png",
+          "phase2-height-revision/screenshots/sizes/hat-magnifier-front-375.png",
+          "phase2-height-revision/screenshots/sizes/hat-magnifier-front-430.png"
+        ],
+        "sizesAnnotated": [
+          "phase2-height-revision/screenshots/sizes/hat-magnifier-front-360-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-magnifier-front-375-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-magnifier-front-430-annotated.png"
+        ],
+        "views": [
+          "phase2-height-revision/screenshots/views/hat-magnifier-front.png",
+          "phase2-height-revision/screenshots/views/hat-magnifier-45.png",
+          "phase2-height-revision/screenshots/views/hat-magnifier-side.png",
+          "phase2-height-revision/screenshots/views/hat-magnifier-glasses.png"
+        ],
+        "sprout": [
+          "phase2-height-revision/screenshots/sprout/hat-magnifier-before.png",
+          "phase2-height-revision/screenshots/sprout/hat-magnifier-hidden.png",
+          "phase2-height-revision/screenshots/sprout/hat-magnifier-removed.png"
+        ]
+      }
+    },
+    "hat-rain-cloud": {
+      "name": "积雨云小帽",
+      "beforeMaxY": 5.0257,
+      "afterMaxY": 4.5126,
+      "delta": -0.5131,
+      "beforeMinY": 3.7599,
+      "minY": 3.7599,
+      "minYRaw": 3.75990481,
+      "beforeMaxX": 1.0455,
+      "beforeMinX": -1.0333,
+      "maxX": 0.9307,
+      "minX": -0.7828,
+      "quiz48Margin": 0.0879,
+      "hero327Margin": 0.2424,
+      "outsideRectVerts": 0,
+      "outsideCircleVerts": 0,
+      "topPart": "cloud-5",
+      "vertices": 12762,
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "glbSha256": "5f86adea6b5ffb8411b78f2efff4ec62f7cc43e26b9b5994e617bef7174394a7",
+      "sproutRestoredPixelsIdentical": true,
+      "reviewScope": "Phase 2 height/top-crop revision only. No new all-hairstyle, earring, hood, beard or device performance claim.",
+      "screenshots": {
+        "raw300": "phase2-height-revision/screenshots/quiz/hat-rain-cloud-raw300.png",
+        "192": "phase2-height-revision/screenshots/48px/hat-rain-cloud-192.png",
+        "48": "phase2-height-revision/screenshots/48px/hat-rain-cloud-48.png",
+        "48annotated": "phase2-height-revision/screenshots/48px/hat-rain-cloud-48-annotated.png",
+        "hero327": "phase2-height-revision/screenshots/hero327/hat-rain-cloud-front-327.png",
+        "hero327annotated": "phase2-height-revision/screenshots/hero327/hat-rain-cloud-front-327-annotated.png",
+        "sizes": [
+          "phase2-height-revision/screenshots/sizes/hat-rain-cloud-front-360.png",
+          "phase2-height-revision/screenshots/sizes/hat-rain-cloud-front-375.png",
+          "phase2-height-revision/screenshots/sizes/hat-rain-cloud-front-430.png"
+        ],
+        "sizesAnnotated": [
+          "phase2-height-revision/screenshots/sizes/hat-rain-cloud-front-360-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-rain-cloud-front-375-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-rain-cloud-front-430-annotated.png"
+        ],
+        "views": [
+          "phase2-height-revision/screenshots/views/hat-rain-cloud-front.png",
+          "phase2-height-revision/screenshots/views/hat-rain-cloud-45.png",
+          "phase2-height-revision/screenshots/views/hat-rain-cloud-side.png",
+          "phase2-height-revision/screenshots/views/hat-rain-cloud-glasses.png"
+        ],
+        "sprout": [
+          "phase2-height-revision/screenshots/sprout/hat-rain-cloud-before.png",
+          "phase2-height-revision/screenshots/sprout/hat-rain-cloud-hidden.png",
+          "phase2-height-revision/screenshots/sprout/hat-rain-cloud-removed.png"
+        ]
+      }
+    },
+    "hat-moon-cradle": {
+      "name": "月牙摇篮帽",
+      "beforeMaxY": 5.0418,
+      "afterMaxY": 4.495,
+      "delta": -0.5468,
+      "beforeMinY": 3.5832,
+      "minY": 3.5832,
+      "minYRaw": 3.58316833,
+      "beforeMaxX": 0.9112,
+      "beforeMinX": -0.8103,
+      "maxX": 0.7807,
+      "minX": -0.7279,
+      "quiz48Margin": 0.1055,
+      "hero327Margin": 0.26,
+      "outsideRectVerts": 0,
+      "outsideCircleVerts": 0,
+      "topPart": "crescent",
+      "vertices": 2601,
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "glbSha256": "6dfa2a8d1271670dafff152016b698a45bd8d12eba6de6c27294ad024a481bfc",
+      "sproutRestoredPixelsIdentical": true,
+      "reviewScope": "Phase 2 height/top-crop revision only. No new all-hairstyle, earring, hood, beard or device performance claim.",
+      "screenshots": {
+        "raw300": "phase2-height-revision/screenshots/quiz/hat-moon-cradle-raw300.png",
+        "192": "phase2-height-revision/screenshots/48px/hat-moon-cradle-192.png",
+        "48": "phase2-height-revision/screenshots/48px/hat-moon-cradle-48.png",
+        "48annotated": "phase2-height-revision/screenshots/48px/hat-moon-cradle-48-annotated.png",
+        "hero327": "phase2-height-revision/screenshots/hero327/hat-moon-cradle-front-327.png",
+        "hero327annotated": "phase2-height-revision/screenshots/hero327/hat-moon-cradle-front-327-annotated.png",
+        "sizes": [
+          "phase2-height-revision/screenshots/sizes/hat-moon-cradle-front-360.png",
+          "phase2-height-revision/screenshots/sizes/hat-moon-cradle-front-375.png",
+          "phase2-height-revision/screenshots/sizes/hat-moon-cradle-front-430.png"
+        ],
+        "sizesAnnotated": [
+          "phase2-height-revision/screenshots/sizes/hat-moon-cradle-front-360-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-moon-cradle-front-375-annotated.png",
+          "phase2-height-revision/screenshots/sizes/hat-moon-cradle-front-430-annotated.png"
+        ],
+        "views": [
+          "phase2-height-revision/screenshots/views/hat-moon-cradle-front.png",
+          "phase2-height-revision/screenshots/views/hat-moon-cradle-45.png",
+          "phase2-height-revision/screenshots/views/hat-moon-cradle-side.png",
+          "phase2-height-revision/screenshots/views/hat-moon-cradle-glasses.png"
+        ],
+        "sprout": [
+          "phase2-height-revision/screenshots/sprout/hat-moon-cradle-before.png",
+          "phase2-height-revision/screenshots/sprout/hat-moon-cradle-hidden.png",
+          "phase2-height-revision/screenshots/sprout/hat-moon-cradle-removed.png"
+        ]
+      }
+    }
+  }
+}

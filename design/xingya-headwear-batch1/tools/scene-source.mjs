@@ -110,9 +110,12 @@ function createPaperBoat(root) {
   root.add(g)
   // One wide shallow hull and one offset sail deliberately avoid a three-point
   // crown silhouette. The raised bow/stern read as a boat even at 48px.
-  extrude(g, polygonShape([[-1.30, 1.06], [-0.91, 0.73], [0.88, 0.73], [1.27, 1.02], [0.84, 0.91], [-0.84, 0.91]]), 0.82, PALETTE.paper, { edges: true, name: 'boat-hull' })
-  extrude(g, polygonShape([[-0.30, 0.94], [0.02, 1.66], [0.55, 0.94]]), 0.16, '#C7DCE2', { position: [0, 0, 0.18], edges: true, name: 'single-paper-sail' })
-  extrude(g, polygonShape([[-0.30, 0.94], [0.02, 1.66], [0.04, 0.94]]), 0.18, PALETTE.paper, { position: [0, 0, 0.20], edges: true, name: 'sail-fold-light' })
+  // Phase 2: lower chine and overall X span frozen; only the raised bow/stern
+  // top corners are eased inward in Y to clear the existing circular crop.
+  extrude(g, polygonShape([[-1.30, 0.92], [-0.91, 0.73], [0.88, 0.73], [1.27, 0.92], [0.84, 0.91], [-0.84, 0.91]]), 0.82, PALETTE.paper, { position: [0, -0.00009, 0], edges: true, name: 'boat-hull' })
+  // Phase 2: hull and lowest Y frozen; only the sail apex is lowered.
+  extrude(g, polygonShape([[-0.30, 0.94], [0.02, 1.43], [0.55, 0.94]]), 0.16, '#C7DCE2', { position: [0, 0, 0.18], edges: true, name: 'single-paper-sail' })
+  extrude(g, polygonShape([[-0.30, 0.94], [0.02, 1.43], [0.04, 0.94]]), 0.18, PALETTE.paper, { position: [0, 0, 0.20], edges: true, name: 'sail-fold-light' })
   extrude(g, polygonShape([[-0.86, 0.87], [0.84, 0.87], [0.76, 0.79], [-0.78, 0.79]]), 0.84, PALETTE.coral, { position: [0, 0, 0.02], name: 'hull-color-band' })
   tube(g, [[-0.83, 0.90, 0.44], [0, 0.85, 0.46], [0.83, 0.90, 0.44]], 0.014, '#8C8174', { name: 'boat-crease' })
 }
@@ -120,14 +123,16 @@ function createPaperBoat(root) {
 function createMagnifier(root) {
   const g = new THREE.Group(); g.name = 'magnifier'
   root.add(g)
-  torus(g, 0.49, 0.075, [0.27, 1.35, 0.66], PALETTE.copper, { edges: false, name: 'lens-rim' })
-  addMesh(g, new THREE.CircleGeometry(0.425, 48), PALETTE.glass, {
-    position: [0.27, 1.35, 0.655], materialOptions: { transparent: true, opacity: 0.36, roughness: 0.12, metalness: 0, depthWrite: false, side: THREE.DoubleSide }, name: 'lens-glass'
+  // Phase 2: handle and head-band stay fixed; lens top is lowered and the
+  // circular rim is modestly reduced without uniformly scaling the hat.
+  torus(g, 0.36, 0.058, [0.27, 1.08, 0.66], PALETTE.copper, { edges: false, name: 'lens-rim' })
+  addMesh(g, new THREE.CircleGeometry(0.310, 48), PALETTE.glass, {
+    position: [0.27, 1.08, 0.655], materialOptions: { transparent: true, opacity: 0.36, roughness: 0.12, metalness: 0, depthWrite: false, side: THREE.DoubleSide }, name: 'lens-glass'
   })
   tube(g, [[0.03, 1.00, 0.57], [-0.22, 0.91, 0.34], [-0.48, 0.91, 0.05]], 0.055, PALETTE.navy, { name: 'head-band' })
   tube(g, [[0.63, 1.02, 0.64], [0.83, 0.83, 0.65], [1.04, 0.65, 0.57]], 0.065, PALETTE.copper, { name: 'handle' })
   cylinder(g, 0.078, 0.085, 0.3, [1.07, 0.61, 0.55], PALETTE.navy, { rotation: [0, 0, -0.72], name: 'handle-grip' })
-  tube(g, [[0.06, 1.56, 0.73], [0.20, 1.68, 0.73], [0.39, 1.69, 0.73]], 0.025, PALETTE.white, { name: 'lens-highlight' })
+  tube(g, [[0.12, 1.22, 0.73], [0.22, 1.31, 0.73], [0.34, 1.32, 0.73]], 0.020, PALETTE.white, { name: 'lens-highlight' })
 }
 
 function createHourglass(root) {
@@ -166,7 +171,17 @@ function createRainCloud(root) {
     [-0.65, 1.30, 0.00, 0.40], [-0.32, 1.48, 0.03, 0.48], [0.08, 1.55, -0.02, 0.53],
     [0.48, 1.40, 0.02, 0.43], [0.76, 1.25, -0.03, 0.31], [-0.05, 1.24, 0.10, 0.46]
   ]
-  blobs.forEach(([x, y, z, r], i) => sphere(g, [x, y, z], [r * 1.08, r * 0.88, r], i % 2 ? PALETTE.cloud : PALETTE.cloudDark, { name: `cloud-${i}` }))
+  // Phase 2: lower/side cloud masses and all raindrop positions are frozen;
+  // upper lobes become shallower to reduce the crown height, not its width.
+  const vertical = [0.65, 0.31, 0.33, 0.49, 0.65, 0.70]
+  const horizontal = [0.74, 0.96, 0.96, 0.66, 0.82, 1.0]
+  blobs.forEach(([x, y, z, r], i) => {
+    const inwardX = i === 0 ? x + 0.15 : i === 3 ? x - 0.13 : i === 4 ? x - 0.06 : x
+    const radiusY = r * vertical[i]
+    const originalBottomY = y - r * 0.88
+    const bottomLockedY = originalBottomY + radiusY
+    sphere(g, [inwardX, bottomLockedY, z], [r * 1.08 * horizontal[i], radiusY, r], i % 2 ? PALETTE.cloud : PALETTE.cloudDark, { name: `cloud-${i}` })
+  })
   const dropShape = new THREE.Shape()
   dropShape.moveTo(0, 0.18)
   dropShape.bezierCurveTo(0.12, 0.02, 0.14, -0.06, 0.10, -0.13)
@@ -267,13 +282,13 @@ function createMoon(root) {
   const g = new THREE.Group(); g.name = 'moon-cradle'
   root.add(g)
   const shape = new THREE.Shape()
-  shape.moveTo(0.47, 0.68)
-  shape.bezierCurveTo(-0.55, 0.70, -0.83, -0.30, -0.12, -0.72)
-  shape.bezierCurveTo(-0.39, -0.25, -0.20, 0.28, 0.47, 0.68)
-  const moon = extrude(g, shape, 0.30, PALETTE.moon, { position: [-0.22, 1.31, 0.02], rotation: [0, 0, -0.10], edges: true, name: 'crescent' })
-  moon.scale.set(1.08, 1.08, 1.08)
-  tube(g, [[0.25, 1.96, 0.18], [0.52, 1.88, 0.25], [0.70, 1.65, 0.28], [0.77, 1.40, 0.28]], 0.026, PALETTE.moonShade, { name: 'star-stem' })
-  extrude(g, starShape(0.20, 0.095), 0.10, PALETTE.coral, { position: [0.78, 1.20, 0.30], rotation: [0, 0, 0.12], edges: true, name: 'single-star' })
+  shape.moveTo(0.40, 0.14)
+  shape.bezierCurveTo(-0.40, 0.16, -0.78, -0.30, -0.12, -0.72)
+  shape.bezierCurveTo(-0.39, -0.25, -0.18, 0.01, 0.40, 0.14)
+  const moon = extrude(g, shape, 0.30, PALETTE.moon, { position: [-0.22, 1.3105, 0.02], rotation: [0, 0, -0.10], edges: true, name: 'crescent' })
+  moon.scale.set(1.00, 1.08, 1.08)
+  tube(g, [[0.23, 1.4305, 0.18], [0.46, 1.4105, 0.25], [0.60, 1.3605, 0.28], [0.65, 1.3005, 0.28]], 0.024, PALETTE.moonShade, { name: 'star-stem' })
+  extrude(g, starShape(0.18, 0.088), 0.10, PALETTE.coral, { position: [0.66, 1.1605, 0.30], rotation: [0, 0, 0.12], edges: true, name: 'single-star' })
 }
 
 const FACTORIES = {

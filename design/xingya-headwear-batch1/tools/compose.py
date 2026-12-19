@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import math
@@ -136,6 +137,13 @@ def make_2d_companion(item):
 def main():
     items = REPORT['items']
     full_items = json.loads((ROOT / 'parameters' / 'design-items.json').read_text())['items']
+    previous_manifest = {}
+    manifest_path = ROOT / 'parameters' / 'asset-manifest.json'
+    if manifest_path.exists():
+        try:
+            previous_manifest = {x['id']: x for x in json.loads(manifest_path.read_text()).get('items', [])}
+        except (json.JSONDecodeError, KeyError):
+            previous_manifest = {}
     manifest = []
     for item in items:
         item_id = item['id']
@@ -187,7 +195,7 @@ def main():
         proof.thumbnail((256, 384), Image.Resampling.LANCZOS)
         proof.save(ROOT / 'qa' / '2d-source' / f'{item_id}-anchor-proof.webp', 'WEBP', quality=86, method=6)
 
-        manifest.append({
+        record = {
             'id': item_id,
             'name': item['name'],
             'avatarFit': 'full-alpha-bbox contain, 3.5% padding; no per-item top crop',
@@ -202,21 +210,44 @@ def main():
                 'product176': prod_path.stat().st_size,
                 'avatars': {str(s): (ROOT / 'avatars' / f'{item_id}-{s}.png').stat().st_size for s in SIZES}
             }
-        })
+        }
+        for key in ['glbSha256', 'v1Height', 'phase2Results']:
+            if key in previous_manifest.get(item_id, {}):
+                record[key] = previous_manifest[item_id][key]
+        if 'glbSha256' not in record:
+            record['glbSha256'] = hashlib.sha256((ROOT / 'models' / f'{item_id}.glb').read_bytes()).hexdigest()
+        manifest.append(record)
 
     # Parameter CSV: one row per item, with explicit transform and conflict fields.
+    # Preserve v1 review columns across design-only recomposition; those values
+    # are produced by the separate formal-harness measurement pass.
     csv_path = ROOT / 'parameters' / 'headwear-parameters.csv'
+    previous_rows = {}
+    previous_fields = []
+    if csv_path.exists():
+        with csv_path.open(encoding='utf-8-sig', newline='') as f:
+            previous_reader = csv.DictReader(f)
+            previous_fields = list(previous_reader.fieldnames or [])
+            previous_rows = {r['id']: r for r in previous_reader}
+    v1_fields = ['v1Position', 'v1Rotation', 'v1Scale', 'v1MaxY', 'v1Quiz48Margin',
+                 'v1Hero327Margin', 'v1OutsideCircleVerts', 'heightRevision', 'v1GlbSha256',
+                 'v1OutsideRectVerts', 'v1MinY', 'v1BeforeMaxY', 'v1Phase2Results']
     with csv_path.open('w', newline='', encoding='utf-8-sig') as f:
         fields = ['id', 'name', 'slot', 'attach', 'position', 'rotationXYZ', 'scale', 'headCenterPx512',
                   'referencePixelsPerUnit', 'roundCropPx', 'headCropPx', 'priceCoins', 'achievement',
                   'condition', 'clearSlots', 'visualSuppress', 'hoodRule', 'glassesRule', 'earRule',
                   'sproutOnWear', 'sproutOnRemove', 'minAvatarSize', 'glbBytes', 'meshCount', 'vertexCount', 'risk']
-        w = csv.DictWriter(f, fieldnames=fields)
+        fields += [x for x in v1_fields if x in previous_fields or x in {
+            'v1Position', 'v1Rotation', 'v1Scale', 'v1MaxY', 'v1Quiz48Margin',
+            'v1Hero327Margin', 'v1OutsideCircleVerts', 'heightRevision', 'v1GlbSha256',
+            'v1OutsideRectVerts', 'v1MinY', 'v1BeforeMaxY', 'v1Phase2Results'
+        }]
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
         w.writeheader()
         for item in items:
             t = item['transform']
             acq = item['acquisition']
-            w.writerow({
+            row = {
                 'id': item['id'], 'name': item['name'], 'slot': 'headwear', 'attach': 'Head',
                 'position': ';'.join(map(str, t['translation'])),
                 'rotationXYZ': ';'.join(map(str, t['rotation'])),
@@ -233,7 +264,15 @@ def main():
                 'minAvatarSize': item['minAvatarSize'], 'glbBytes': item['glb']['bytes'],
                 'meshCount': item['glb']['reload']['meshes'], 'vertexCount': item['glb']['reload']['vertices'],
                 'risk': item['risk']
-            })
+            }
+            old = previous_rows.get(item['id'], {})
+            for col in v1_fields:
+                if col in fields:
+                    row[col] = old.get(col, '')
+            model = ROOT / 'models' / f"{item['id']}.glb"
+            if 'v1GlbSha256' in fields:
+                row['v1GlbSha256'] = hashlib.sha256(model.read_bytes()).hexdigest()
+            w.writerow(row)
 
     (ROOT / 'parameters' / 'asset-manifest.json').write_text(json.dumps({
         'batch': REPORT['batch'], 'version': REPORT['version'],
@@ -273,7 +312,7 @@ def make_overview(items, manifest):
     d.text((70, 48), '星芽 3D 头饰 · 第一批 8 件', font=font(50, True), fill=INK)
     d.text((72, 120), 'DESIGN PROPOSAL  /  轮廓优先 · 48px 主验收 · 未接入正式商品配置', font=font(23), fill=MUTED)
     d.rounded_rectangle((70, 170, 1730, 218), radius=14, fill='#EAE1D3')
-    d.text((92, 181), 'v1 降高：沙漏 4.5038 / 火箭 4.5412 / 灯塔 4.5468，48px 与 hero 顶线均通过；其余 5 件未改', font=font(21), fill=INK)
+    d.text((92, 181), 'v1 降高 7 件通过：纸船 4.4978 / 放大镜 4.5398 / 雨云 4.5126 / 月牙 4.4950；潜水盔未改', font=font(21), fill=INK)
 
     card_w, card_h = 398, 540
     for i, item in enumerate(items):
@@ -308,14 +347,14 @@ def make_overview(items, manifest):
             im.paste(thumb, (x + 22 + j * 112, y + 364), thumb)
         d.line((x + 24, y + 474, x + 374, y + 474), fill=LINE, width=1)
         risk_short = {
-            'hat-paper-boat': '船舷宽；需校准前发',
-            'hat-magnifier': '镜片需深色边与高光',
+            'hat-paper-boat': '已降高；48余量 +0.1027',
+            'hat-magnifier': '已降高；48余量 +0.0607',
             'hat-hourglass': '已降高；48余量 +0.0967',
-            'hat-rain-cloud': '雨滴限制在太阳穴上方',
-            'helm-diver': '全罩；正式发型/胡子待测',
+            'hat-rain-cloud': '已降高；48余量 +0.0879',
+            'helm-diver': '未降高；正式发型/胡子待测',
             'hat-rocket': '已降高；48余量 +0.0593',
             'hat-lighthouse': '已降高；48余量 +0.0537',
-            'hat-moon-cradle': '长耳线需逐件防穿插'
+            'hat-moon-cradle': '已降高；48余量 +0.1055'
         }[item['id']]
         draw_text_fit(d, (x + 24, y + 488), '风险：' + risk_short, 350, 19, MUTED)
 
