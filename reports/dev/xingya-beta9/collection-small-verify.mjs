@@ -401,6 +401,70 @@ async function runViewport(browser, vp) {
       await page.waitForFunction(() => !document.querySelector('.collection-detail'), null, { timeout: 5000, polling: 80 })
       await sleep(350)
     }
+    const readDetailCard = async () => page.evaluate(() => {
+      const modal = document.querySelector('.collection-detail')
+      const card = modal.querySelector('.collection-detail-card')
+      const face = modal.querySelector('.cd-face')
+      const win = modal.querySelector('.cd-window')
+      const stageEl = modal.querySelector('.collection-detail-img')
+      const sheets = [...modal.querySelectorAll('.cd-sheet')]
+      const px = (v) => Math.round(parseFloat(v) * 100) / 100
+      const rect = (el) => { const r = el.getBoundingClientRect(); return { x: px(r.x), y: px(r.y), w: px(r.width), h: px(r.height), right: px(r.right), bottom: px(r.bottom) } }
+      const cs = (el) => getComputedStyle(el)
+      const modalRect = rect(modal)
+      const cardRect = rect(card)
+      const faceRect = rect(face)
+      const winRect = rect(win)
+      const stageRect = rect(stageEl)
+      const sheetRects = sheets.map(rect)
+      return {
+        viewport: { w: innerWidth, h: innerHeight },
+        modal: modalRect,
+        modalOverflowY: cs(modal).overflowY,
+        card: cardRect,
+        face: faceRect,
+        win: winRect,
+        stage: stageRect,
+        sheets: sheets.length,
+        sheetRects: sheetRects.map((r) => ({ x: r.x, y: r.y, w: r.w, h: r.h, bottom: r.bottom })),
+        thickness: px(sheetRects[sheetRects.length - 1].bottom - faceRect.bottom),
+        sheetOffsets: sheetRects.map((r) => px(r.bottom - faceRect.bottom)),
+        faceRadius: px(cs(face).borderTopLeftRadius),
+        windowRadius: px(cs(win).borderTopLeftRadius),
+        sheetRadius: sheets.length ? px(cs(sheets[0]).borderTopLeftRadius) : null,
+        winOffX: px(winRect.x - faceRect.x),
+        winOffY: px(winRect.y - faceRect.y),
+        stageOffX: px(stageRect.x - winRect.x),
+        stageOffY: px(stageRect.y - winRect.y)
+      }
+    })
+    const checkDetailCard = (info) => {
+      const exp = {
+        cardW: 702 * R, cardH: 620 * R, faceW: 702 * R, faceH: 608 * R,
+        winW: 654 * R, winH: 560 * R, stageW: 536 * R, stageH: 536 * R,
+        winOff: 24 * R, stageOffX: 59 * R, stageOffY: 12 * R,
+        thickness: 12 * R, sheetOffsets: [4 * R, 8 * R, 12 * R], radius: 32 * R
+      }
+      const msgs = []
+      const check = (ok, msg) => { if (!ok) msgs.push(msg) }
+      check(approx(info.card.w, exp.cardW, 0.8), `大厚卡卡体宽=${info.card.w}，应=${r2(exp.cardW)}`)
+      check(approx(info.card.h, exp.cardH, 0.8), `大厚卡卡体高=${info.card.h}，应=${r2(exp.cardH)}`)
+      check(approx(info.face.w, exp.faceW, 0.8), `正面宽=${info.face.w}，应=${r2(exp.faceW)}`)
+      check(approx(info.face.h, exp.faceH, 0.8), `正面高=${info.face.h}，应=${r2(exp.faceH)}`)
+      check(approx(info.faceRadius, exp.radius, 0.4), `外壳圆角=${info.faceRadius}，应=${r2(exp.radius)}`)
+      check(approx(info.sheetRadius, exp.radius, 0.4), `纸坯圆角=${info.sheetRadius}，应=${r2(exp.radius)}`)
+      check(info.sheets === 3, `纸坯层数=${info.sheets}，应=3`)
+      check(approx(info.thickness, exp.thickness, 0.6), `底部厚度=${info.thickness}，应=${r2(exp.thickness)}`)
+      check(exp.sheetOffsets.every((v, i) => approx(info.sheetOffsets[i], v, 0.6)), `纸坯偏移=${JSON.stringify(info.sheetOffsets)}，应=${JSON.stringify(exp.sheetOffsets.map(r2))}`)
+      check(approx(info.win.w, exp.winW, 0.8) && approx(info.win.h, exp.winH, 0.8), `开窗=${info.win.w}x${info.win.h}，应=${r2(exp.winW)}x${r2(exp.winH)}`)
+      check(approx(info.winOffX, exp.winOff, 1), `开窗横向留白=${info.winOffX}，应=${r2(exp.winOff)}`)
+      check(approx(info.winOffY, exp.winOff, 1), `开窗纵向留白=${info.winOffY}，应=${r2(exp.winOff)}`)
+      check(approx(info.stage.w, exp.stageW, 0.8) && approx(info.stage.h, exp.stageH, 0.8), `方形舞台=${info.stage.w}x${info.stage.h}，应=${r2(exp.stageW)}x${r2(exp.stageH)}`)
+      check(approx(info.stageOffX, exp.stageOffX, 1.2), `舞台横向居中=${info.stageOffX}，应=${r2(exp.stageOffX)}`)
+      check(approx(info.stageOffY, exp.stageOffY, 1.2), `舞台纵向居中=${info.stageOffY}，应=${r2(exp.stageOffY)}`)
+      check(info.modal.x >= 0 && info.modal.y >= 0 && info.modal.right <= info.viewport.w + 0.5 && info.modal.bottom <= info.viewport.h + 0.5, `弹层越界 ${JSON.stringify(info.modal)} 视口=${JSON.stringify(info.viewport)}`)
+      return msgs
+    }
     const readLive = async () => page.evaluate(() => {
       const modal = document.querySelector('.collection-detail')
       const stage = modal.querySelector('.collection-detail-img')
@@ -450,11 +514,14 @@ async function runViewport(browser, vp) {
         }
       })
       row.detailBefore = detailBefore
+      const cardInfo = await readDetailCard()
+      row.detailCard = cardInfo
+      for (const msg of checkDetailCard(cardInfo)) rowFail(msg)
       if (!detailBefore.img || !detailBefore.img.src.includes(`/images/detail-768/${id}.webp`) || detailBefore.img.nw !== 768) rowFail(`详情静态图不是 768: ${JSON.stringify(detailBefore.img)}`)
       if (!detailBefore.toggle || !detailBefore.toggle.includes('实时 3D（实验）')) rowFail(`实验开关文案异常: ${detailBefore.toggle}`)
       if (detailBefore.canvases !== 0) rowFail(`开关打开前不应有 canvas: ${detailBefore.canvases}`)
       if (collectionGlbUrls().length !== glbBefore) rowFail('打开详情静态时不应加载 GLB')
-      if (first) await page.screenshot({ path: shot(`detail-static-${id}`) })
+      if (first) await page.screenshot({ path: shot('detail-static') })
 
       // 开启实验开关
       await page.locator('.collection-live-toggle').click()
@@ -508,7 +575,10 @@ async function runViewport(browser, vp) {
         if (live.sample.nonEmptyRatio < 0.02 || live.sample.bright <= 0 || live.sample.avgLuminance < 14) rowFail(`画面疑似黑屏/过暗 ${JSON.stringify(live.sample)}`)
       } else rowFail('缺少 __collection3dSample')
 
-      await page.screenshot({ path: shot(`detail-live-${id}`) })
+      if (first) await page.screenshot({ path: shot('detail-live') })
+      // 实时 canvas 必须与 536×536rpx 方形舞台完全重合
+      if (live.canvas && (!approx(live.canvas.rect.w, 536 * R, 0.8) || !approx(live.canvas.rect.h, 536 * R, 0.8))) rowFail(`实时 canvas 尺寸=${live.canvas.rect.w}x${live.canvas.rect.h}，应=${r2(536 * R)}x${r2(536 * R)}`)
+      if (live.canvas && live.stage && (!approx(live.canvas.rect.x, live.stage.x, 1) || !approx(live.canvas.rect.y, live.stage.y, 1) || !approx(live.canvas.rect.w, live.stage.w, 1) || !approx(live.canvas.rect.h, live.stage.h, 1))) rowFail(`实时 canvas 未与舞台重合 canvas=${JSON.stringify(live.canvas.rect)} stage=${JSON.stringify(live.stage)}`)
 
       if (first) {
         // 开关关闭：回到静态图，释放上下文（槽位 DOM 保留但移除 is-ready）
@@ -545,6 +615,59 @@ async function runViewport(browser, vp) {
       }
     }
 
+    // ---------- 未获得详情：大厚卡 + 通用星印 + 残片进度/兑换按钮，无实时 3D ----------
+    {
+      const glbBeforeLocked = collectionGlbUrls().length
+      await page.evaluate(() => {
+        const section = [...document.querySelectorAll('.collection-section')].find((s) => (s.querySelector('.collection-section-title')?.textContent || '').trim() === '历史')
+        const cells = [...section.querySelectorAll('.collection-cell')]
+        cells[1].click()
+      })
+      await page.waitForFunction(() => Boolean(document.querySelector('.collection-detail')), null, { timeout: 5000, polling: 80 })
+      await page.waitForFunction(() => {
+        const img = document.querySelector('.collection-detail .collection-object-image img')
+        return Boolean(img && img.complete && img.naturalWidth > 0)
+      }, null, { timeout: 10000, polling: 100 })
+      await sleep(200)
+      const lockedInfo = await page.evaluate((realName) => {
+        const modal = document.querySelector('.collection-detail')
+        const img = modal.querySelector('.collection-object-image img')
+        return {
+          name: (modal.querySelector('.collection-detail-name')?.textContent || '').trim(),
+          meta: (modal.querySelector('.collection-detail-meta')?.textContent || '').trim(),
+          intro: (modal.querySelector('.collection-detail-intro')?.textContent || '').trim(),
+          frags: (modal.querySelector('.collection-detail-frags')?.textContent || '').trim(),
+          actionButtons: [...modal.querySelectorAll('.collection-detail-actions .collection-detail-btn')].map((b) => (b.textContent || '').trim()),
+          toggle: modal.querySelectorAll('.collection-live-toggle').length,
+          slot: modal.querySelectorAll('.collection-live-slot').length,
+          canvases: document.querySelectorAll('canvas').length,
+          lockedClass: modal.classList.contains('is-locked'),
+          img: img ? { src: img.getAttribute('src'), nw: img.naturalWidth, nh: img.naturalHeight } : null,
+          hasRealName: modal.innerText.includes(realName),
+          text: modal.innerText.replace(/\s+/g, ' ').slice(0, 300)
+        }
+      }, ITEM_BY_ID['his-002'].name)
+      const lockedCard = await readDetailCard()
+      const lockedFails = checkDetailCard(lockedCard)
+      const lockedCheck = (ok, msg) => { if (!ok) lockedFails.push(msg) }
+      lockedCheck(lockedInfo.lockedClass, '未获得详情缺少 is-locked 风格')
+      lockedCheck(lockedInfo.name === '未发现', `未获得详情名称=${lockedInfo.name}`)
+      lockedCheck(lockedInfo.img && lockedInfo.img.src.includes('/assets/rendered/locked.webp') && lockedInfo.img.nw === 512, `未获得详情不是通用星印 512: ${JSON.stringify(lockedInfo.img)}`)
+      lockedCheck(!lockedInfo.hasRealName, '未获得详情泄露真实藏品名称')
+      lockedCheck(lockedInfo.toggle === 0 && lockedInfo.slot === 0 && lockedInfo.canvases === 0, `未获得详情不应有实时 3D: toggle=${lockedInfo.toggle} slot=${lockedInfo.slot} canvas=${lockedInfo.canvases}`)
+      lockedCheck(lockedInfo.meta.includes('历史') && lockedInfo.meta.includes('普通'), `未获得详情元信息=${lockedInfo.meta}`)
+      lockedCheck(lockedInfo.intro.includes('尚未发现'), `未获得详情简介=${lockedInfo.intro}`)
+      lockedCheck(lockedInfo.frags.includes('专属残片') && lockedInfo.frags.includes('通用残片'), `残片进度=${lockedInfo.frags}`)
+      lockedCheck(lockedInfo.actionButtons.length === 3 && lockedInfo.actionButtons.some((t) => t.includes('专属兑换')), `兑换按钮=${JSON.stringify(lockedInfo.actionButtons)}`)
+      lockedCheck(collectionGlbUrls().length === glbBeforeLocked, '未获得详情打开了 GLB')
+      await page.screenshot({ path: shot('detail-locked') })
+      await page.evaluate(() => { const mask = document.querySelector('.collection-mask'); if (mask) mask.click() })
+      await page.waitForFunction(() => !document.querySelector('.collection-detail'), null, { timeout: 5000, polling: 80 })
+      await sleep(200)
+      result.lockedDetail = { info: lockedInfo, card: lockedCard, failures: lockedFails }
+      if (lockedFails.length) fail('lockedDetail', lockedFails.join('; '))
+    }
+
     const afterAll = await page.evaluate(() => ({ canvases: document.querySelectorAll('canvas').length, slots: document.querySelectorAll('.collection-live-slot').length, ctx: { ...window.__ctxStats } }))
     result.requests.afterLive = {
       glb: collectionGlbUrls().length,
@@ -552,6 +675,8 @@ async function runViewport(browser, vp) {
       glbUrls: collectionGlbUrls().map((u) => u.split('/').pop())
     }
     result.checks.afterAllReleased = afterAll.canvases === 0 && afterAll.slots === 0 && afterAll.ctx.created === afterAll.ctx.lost && afterAll.ctx.created === 5
+    result.checks.detailCard = !result.live.some((row) => row.failures.some((f) => /大厚卡|正面|外壳|纸坯|底部厚度|开窗|方形舞台|舞台横向|舞台纵向|弹层越界|实时 canvas 尺寸|实时 canvas 未与舞台/.test(f)))
+    result.checks.lockedDetail = Boolean(result.lockedDetail && result.lockedDetail.failures.length === 0)
     if (!result.checks.afterAllReleased) fail('release', `全部关闭后上下文未完全释放 ${JSON.stringify(afterAll)}`)
   } catch (error) {
     fail('run', String(error && error.stack || error).slice(0, 500))

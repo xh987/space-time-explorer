@@ -75,26 +75,42 @@
     </view>
 
     <view v-if="detail" class="collection-mask" @tap="closeDetail">
-      <view class="collection-detail" @tap.stop>
-        <view class="collection-detail-img collection-detail-stage">
-          <CollectionObjectImage
-            v-show="!liveReady"
-            :item="detail"
-            :owned="isOwned(detail.id)"
-            context="detail"
-            :root="OBJECT_IMAGE_ROOT"
-            :legacy-failed="!!failed[detail.id]"
-            :lazy-load="false"
-            :dim-locked="false"
-            @unavailable="onImageError(detail)"
-          />
-          <view
-            v-if="detailLiveEligible"
-            ref="liveSlotRef"
-            class="collection-live-slot"
-            :class="{ 'is-ready': liveReady }"
-            aria-hidden="true"
-          ></view>
+      <view
+        class="collection-detail"
+        :class="[
+          { 'is-locked': !isOwned(detail.id) },
+          'subject-' + (detail.subject || 'his'),
+          'rarity-' + (detail.rarity || 'common')
+        ]"
+        @tap.stop
+      >
+        <!-- 详情大厚卡：卡体 702×620rpx（正面 702×608 + 三层纸坯底部厚 12rpx），开窗 654×560rpx，方形舞台 536×536rpx -->
+        <view class="collection-detail-card">
+          <view v-for="sheet in 3" :key="sheet" class="cd-sheet"></view>
+          <view class="cd-face">
+            <view class="cd-window">
+              <view class="collection-detail-img collection-detail-stage">
+                <CollectionObjectImage
+                  v-show="!liveReady"
+                  :item="detail"
+                  :owned="isOwned(detail.id)"
+                  context="detail"
+                  :root="OBJECT_IMAGE_ROOT"
+                  :legacy-failed="!!failed[detail.id]"
+                  :lazy-load="false"
+                  :dim-locked="false"
+                  @unavailable="onImageError(detail)"
+                />
+                <view
+                  v-if="detailLiveEligible"
+                  ref="liveSlotRef"
+                  class="collection-live-slot"
+                  :class="{ 'is-ready': liveReady }"
+                  aria-hidden="true"
+                ></view>
+              </view>
+            </view>
+          </view>
         </view>
         <view v-if="detailLiveEligible" class="collection-live-toggle" @tap.stop="toggleLive3d">
           <text>{{ live3d ? '关闭实时 3D' : '实时 3D（实验）' }}</text>
@@ -647,19 +663,99 @@ const doConvert = () => {
   background: rgba(0, 0, 0, 0.55);
 }
 .collection-detail {
-  width: 78%;
-  max-width: 560rpx;
-  padding: $spr-32;
-  border-radius: $rr-32;
+  --rarity-soft: rgba(155, 153, 141, 0.28);
+  --subject-soft: #f4e8d4;
+  --subject-ink: #6b4a1e;
+  width: 726rpx;
+  max-width: calc(100vw - 24rpx);
+  max-height: 94vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 12rpx 12rpx 32rpx;
+  border-radius: 36rpx;
   background: $c-surface;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.28);
+}
+.rarity-common { --rarity-soft: rgba(155, 153, 141, 0.32); }
+.rarity-rare { --rarity-soft: rgba(76, 111, 168, 0.34); }
+.rarity-epic { --rarity-soft: rgba(193, 138, 50, 0.38); }
+.rarity-legendary { --rarity-soft: rgba(152, 112, 196, 0.38); }
+.rarity-mythic { --rarity-soft: rgba(196, 119, 157, 0.4); }
+.subject-his { --subject-soft: #f4e8d4; --subject-ink: #6b4a1e; }
+.subject-geo { --subject-soft: #e1f1f2; --subject-ink: #255e66; }
+.subject-mor { --subject-soft: #f7e7e4; --subject-ink: #77302f; }
+.subject-bio { --subject-soft: #e5f2e9; --subject-ink: #2b5c46; }
+.subject-che { --subject-soft: #eee9fa; --subject-ink: #413579; }
+/* 详情大厚卡：宽 702rpx，正面高 608rpx，三层纸坯底部厚 12rpx，总高 620rpx，圆角 32rpx。 */
+.collection-detail-card {
+  position: relative;
+  width: 702rpx;
+  height: 620rpx;
+  flex: none;
+}
+.cd-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 702rpx;
+  height: 608rpx;
+  box-sizing: border-box;
+  border: 2rpx solid rgba(86, 67, 40, 0.16);
+  border-radius: 32rpx;
+  background: #e4dac8;
+  box-shadow: inset 0 0 0 1rpx rgba(255, 255, 255, 0.28);
+}
+/* 三层纸坯：自下而上偏移 4 / 8 / 12rpx，底部总厚度 12rpx。 */
+.cd-sheet:nth-child(1) { transform: translateY(4rpx); background: #e4dac8; }
+.cd-sheet:nth-child(2) { transform: translateY(8rpx); background: #d6cbb7; }
+.cd-sheet:nth-child(3) { transform: translateY(12rpx); background: #e8dfcf; }
+.cd-face {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 702rpx;
+  height: 608rpx;
+  box-sizing: border-box;
+  border-radius: 32rpx;
+  overflow: hidden;
+  border: 2rpx solid rgba(91, 72, 45, 0.24);
+  background:
+    radial-gradient(120% 75% at 12% 0%, rgba(255, 255, 255, 0.9), transparent 55%),
+    linear-gradient(145deg, #fffdf8 0%, #f8f1e5 68%, #f1e7d6 100%);
+  box-shadow:
+    inset 0 0 0 1rpx rgba(255, 253, 247, 0.55),
+    inset 0 0 0 4rpx var(--rarity-soft),
+    0 4rpx 10rpx rgba(50, 39, 23, 0.14);
+}
+/* 开窗 654×560rpx，在 702×608 正面上四周留 24rpx；内部舞台 536×536rpx 居中。 */
+.cd-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 654rpx;
+  height: 560rpx;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border-radius: 22rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(91, 72, 45, 0.16);
+  background: radial-gradient(82% 76% at 48% 38%, #fffaf0 0%, var(--subject-soft) 100%);
+  box-shadow:
+    inset 0 4rpx 10rpx rgba(60, 42, 20, 0.14),
+    0 1rpx 0 rgba(255, 255, 255, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .collection-detail-img {
-  width: 420rpx;
-  height: 420rpx;
+  width: 536rpx;
+  height: 536rpx;
   max-width: 100%;
+  flex: none;
 }
 .collection-detail-stage {
   position: relative;
@@ -671,6 +767,24 @@ const doConvert = () => {
   width: 100%;
   height: 100%;
 }
+.is-locked .cd-face {
+  border-color: rgba(112, 112, 101, 0.22);
+  background: linear-gradient(145deg, #f0ece4, #e4dfd5 72%, #d8d2c6);
+  box-shadow:
+    inset 0 0 0 1rpx rgba(255, 253, 247, 0.5),
+    inset 0 0 0 4rpx rgba(112, 112, 101, 0.2),
+    0 4rpx 10rpx rgba(50, 39, 23, 0.1);
+}
+.is-locked .cd-window {
+  background: radial-gradient(circle at 50% 42%, #ebe7df, #d7d2c8);
+  border-color: rgba(112, 112, 101, 0.2);
+  box-shadow: inset 0 4rpx 10rpx rgba(68, 52, 29, 0.1), 0 1rpx 0 rgba(255, 255, 255, 0.62);
+}
+.is-locked .cd-sheet {
+  background: #ddd7cb;
+}
+.is-locked .cd-sheet:nth-child(2) { background: #d1cabd; }
+.is-locked .cd-sheet:nth-child(3) { background: #e2dcd0; }
 .collection-live-slot {
   position: absolute;
   left: 0;
@@ -713,6 +827,7 @@ const doConvert = () => {
   color: $c-gray-500;
 }
 .collection-detail-intro {
+  width: 100%;
   margin-top: $spr-16;
   font-size: $fsr-24;
   color: $c-gray-900;
