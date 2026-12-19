@@ -1,0 +1,140 @@
+{
+  "schema": "xingya.collection-render-params/v1.1",
+  "version": "1.1.0",
+  "source": "approved v1.1 standalone design; object-renderer.js is authoritative for the H5 demo",
+  "three": {
+    "version": "r128",
+    "colorManagement": "renderer.outputEncoding = THREE.sRGBEncoding",
+    "alpha": true,
+    "antialias": true,
+    "powerPreference": "low-power",
+    "preserveDrawingBuffer": true,
+    "clearColor": "0x000000",
+    "clearAlpha": 0,
+    "toneMapping": "LinearToneMapping",
+    "shadowMapEnabled": false,
+    "pixelRatioMax": 2
+  },
+  "camera": {
+    "fov": 32,
+    "near": 0.1,
+    "far": 50,
+    "distance": 6.7,
+    "pitchDegrees": 8,
+    "yawDegrees": -28,
+    "rollDegrees": 0,
+    "lookAt": [0, 0, 0],
+    "positionApprox": [3.114848, 0.93246, 5.858177],
+    "implementation": "spherical position then lookAt(0,0,0); do not rotate the camera at the origin",
+    "modelRotation": [0, 0, 0],
+    "orbitControls": false,
+    "pointerFollowing": false,
+    "autoRotation": false
+  },
+  "lights": {
+    "order": ["hemisphere", "key", "fill", "rim"],
+    "unlocked": {
+      "exposure": 1.0,
+      "hemisphere": {"sky": "#FFF8E9", "ground": "#665D4F", "intensity": 0.48},
+      "key": {"color": "#FFF0D2", "intensity": 1.38, "position": [-3.5, 4.5, 5.5]},
+      "fill": {"color": "#DDE9FF", "intensity": 0.20, "position": [4, 1.2, 3.5]},
+      "rim": {"color": "#FFFFFF", "intensity": 0.34, "position": [2.5, 3, -4]}
+    },
+    "locked": {
+      "exposure": 0.66,
+      "hemisphere": {"intensity": 0.24},
+      "key": {"intensity": 0.62},
+      "fill": {"intensity": 0.10},
+      "rim": {"intensity": 0.16},
+      "materialOverride": "independent gray materials #85877E / #62655E; do not merely dim a real collectible"
+    }
+  },
+  "modelNormalization": {
+    "front": "+Z",
+    "up": "+Y",
+    "centeredAtOrigin": true,
+    "maxPlanarSizeWorldUnitsApprox": [2.4, 2.6],
+    "rootTransform": "Load the GLB and preserve its exported root; do not apply the avatar accessory anchors from other batches",
+    "anchorInWindow": {"left": "50%", "top": "47-48%"}
+  },
+  "cardShell": {
+    "referenceWidthPx": 220,
+    "referenceHeightPx": 320,
+    "radiusPx": 20,
+    "rpxAt375": {"width": 440, "height": 640, "radius": 40},
+    "perspectivePx": 1250,
+    "perspectiveOrigin": "50% 42%",
+    "rotorTransform": "rotateX(7deg) rotateY(-22deg) rotateZ(0)",
+    "paperSheets": 8,
+    "paperThicknessPx": 8,
+    "sheetStep": {"xEm": 0.052, "yEm": 0.072, "zEm": -0.094},
+    "note": "The card transform and object camera are separate. Do not rotate the model a second time with the card.",
+    "beta8GridWarning": "The approved standalone card is a large showcase component. Existing collection.vue uses a compact five-column 96rpx thumbnail. beta.8 should retain the compact grid and use its WebP, not compress the full 220x320 card with unreadable text into a cell."
+  },
+  "windowV11": {
+    "unlocked": {
+      "borderSubjectAlpha": 0.30,
+      "innerBorderInsetEm": 0.48,
+      "innerBorderSubjectAlpha": 0.20,
+      "whiteInsetRingEm": 0.18,
+      "whiteInsetRingAlpha": 0.46,
+      "gridOpacity": 0.10,
+      "sunOpacity": 0.45,
+      "embossOpacity": 0.025,
+      "embossTextShadow": "none",
+      "sheenWhitePeakAlpha": 0.16,
+      "sheenEndDarkAlpha": 0.035,
+      "background": "radial-gradient(82% 76% at 48% 38%, #fffaf0 0%, color-mix(subject-soft 80%, #f6e9d4) 61%, color-mix(subject-soft 82%, #d9bd93) 100%)"
+    },
+    "locked": {
+      "faceBackground": "linear-gradient(145deg, #EFEBE3, #E4DFD5 70%, #D8D2C6)",
+      "windowBackground": "radial-gradient(circle at 50% 42%, #E7E3DB, #D5D0C6)",
+      "windowBorder": "rgba(112,112,101,.20)",
+      "innerInsetEm": 0.58,
+      "innerBorder": "rgba(112,112,101,.14)",
+      "gridOpacity": 0.20,
+      "sunOpacity": 0.55,
+      "embossOpacity": 0.12,
+      "objectOpacity": 0.52,
+      "objectFilter": "grayscale(.85) drop-shadow(0 .6em .35em rgba(55,43,26,.10))"
+    },
+    "miniProgram": "Precompile subject colors and gradients. color-mix(), mask-image and CSS filter are not guaranteed in all uni-app targets."
+  },
+  "materialsV11": {
+    "bamboo": ["#966024", "#AE742E", "#7D4B1D"],
+    "bambooMarkAndCord": "#3F2917",
+    "brass": ["#B47A27", "#E7B958", "#5F3E18"],
+    "needleRed": "#A52F2C",
+    "needleLight": "#E7D6B7",
+    "gold": ["#D5A13A", "#F3C85E", "#825518"],
+    "purple": ["#45366A", "#241E36"],
+    "compassPaper": "#E7D5B2",
+    "compassInk": "#4E3820",
+    "note": "Roughness/metalness and geometry were not changed in v1.1. See model-builder.js and the actual GLB materials."
+  },
+  "models": {
+    "bamboo": {"triangles": 4168, "meshes": 5, "materials": 5, "embeddedTextures": 0},
+    "compass": {"triangles": 6128, "meshes": 8, "materials": 8, "embeddedTextures": 1, "texture": "1024x1024 RGBA PNG dial; no external runtime texture"},
+    "achievement": {"triangles": 6748, "meshes": 5, "materials": 5, "embeddedTextures": 0},
+    "locked": {"triangles": 2928, "meshes": 2, "materials": 2, "embeddedTextures": 0}
+  },
+  "totals": {"triangles": 19972, "meshes": 20, "uncompressedGlbBytes": 2100008},
+  "assets": {
+    "list": {"size": [286, 286], "format": ["WebP", "PNG"], "transparent": true, "webpBytes": {"bamboo": 7598, "compass": 12404, "achievement": 12064, "locked": 6192}},
+    "detail": {"size": [512, 512], "format": ["WebP", "PNG"], "transparent": true},
+    "compassSourceTexture": "assets/textures/compass-dial-1024.png"
+  },
+  "renderLoop": {
+    "continuousRequestAnimationFrame": false,
+    "drawOn": ["model switch", "resize", "detail attach", "explicit capture"],
+    "maxLiveContexts": 1,
+    "listContexts": 0
+  },
+  "devicePerformance": {
+    "measuredFps": null,
+    "measuredMemory": null,
+    "reason": "Only Chromium software-WebGL design verification was available. No real-device FPS or memory claim is made.",
+    "recommendedGlbBudgetPerModelBytes": [150000, 250000],
+    "currentGlbPolicy": "Design/source GLBs are uncompressed and total about 2.00 MiB. Serve lazily from a CDN after compression review; do not add all four to a Mini Program main package."
+  }
+}

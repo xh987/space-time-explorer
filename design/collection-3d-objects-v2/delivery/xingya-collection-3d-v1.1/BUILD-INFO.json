@@ -1,0 +1,82 @@
+{
+  "schema": "xingya.collection-3d-build-info/v1.1",
+  "packageVersion": "1.1.0",
+  "packageLabel": "xingya-collection-3d-v1.1",
+  "target": "space-time-explorer beta.8 development integration",
+  "exportedAt": "2026-12-19T14:14:23+08:00",
+  "source": {
+    "repository": "space-time-explorer",
+    "workspace": "/workspace/space-time-explorer-3htqdwmg",
+    "designDirectory": "design/collection-3d-objects-v2",
+    "cardHistoryDirectory": "design/collection-3d",
+    "commit": "b374cf2eca018ac717f3390973ef826feda88d20",
+    "commitShort": "b374cf2",
+    "commitSubject": "feat: update workspace",
+    "commitDate": "2026-12-19T12:35:08+08:00",
+    "branch": "trae/agent-b2459091d465ee5d",
+    "sourceStatus": "The approved design directory was untracked along with .attachments at final audit. No commit was created and no push was performed."
+  },
+  "constraintsObserved": {
+    "formalPagesModified": false,
+    "srcModifiedByExport": false,
+    "packageJsonModified": false,
+    "packageLockModified": false,
+    "viteConfigModified": false,
+    "commitCreated": false,
+    "pushed": false,
+    "appProductionBuildRun": false,
+    "formalReleasePackagingRun": false,
+    "integrationZipCreated": true,
+    "note": "The requested handoff ZIP is not an App/release package. Existing unrelated background commands were not restarted or stopped."
+  },
+  "baselineCollectionPage": {
+    "path": "src/packageQuiz/collection/collection.vue",
+    "grid": "five columns; .collection-cell width 20%; .collection-thumb and .collection-img 96rpx",
+    "detailImage": ".collection-detail-img 192rpx",
+    "detailState": "detail = ref(null); tapItem stores the original item",
+    "ownership": "userStore.companionCollection.owned via isOwned(id)",
+    "imageFunction": "imageSrc(item) returns PLACEHOLDER_ASSET for unowned/failed; onImageError updates failed",
+    "exchangeFunctions": ["doConvert", "doExclusive", "doGeneric"],
+    "unmount": "onUnmounted only removes the ste:day-change listener in the audited baseline",
+    "threeDependencyPresent": false
+  },
+  "contents": {
+    "glbModels": 4,
+    "glbBytes": 2100008,
+    "triangles": 19972,
+    "meshes": 20,
+    "listWebp": 4,
+    "listPng": 4,
+    "detailWebp": 4,
+    "detailPng": 4,
+    "mappedCollectibleIds": ["his-005", "his-009"],
+    "unmappedOwnedCollectibles": 98,
+    "achievementIdsSeparate": ["challenge_star_300"],
+    "lockedRealItemBinding": false,
+    "externalRuntimeTextures": 0
+  },
+  "verification": {
+    "nodeTests": "9/9 passed: tests/object-assets.test.mjs",
+    "sfcTemplateCompilation": ["CollectionObjectImage.vue", "CollectionDetailObject.vue", "CollectibleCard.vue"],
+    "jsSyntax": "passed for source/*.mjs and standalone app/model/renderer scripts",
+    "glbStructure": "header length, glTF 2.0 JSON chunk, required extensions and external URI checks passed",
+    "browser": "Chromium 157 with SwiftShader: demo 4 cards/1 canvas; all 3 live-eligible GLBs rendered with expected triangle/mesh counts; compass had 1 embedded texture; camera and exposure matched v1.1; close removed scene/canvas; 404 left no current model; locked open was rejected; ?webgl=0 produced 0 canvases and 4 visible 512px WebP",
+    "realDeviceFpsMeasured": false,
+    "realDeviceMemoryMeasured": false,
+    "miniProgramCanvasAdapterVerified": false,
+    "vueComponentsMountedInRealUniApp": false,
+    "formalProductionBuildRun": false,
+    "note": "The Vue SFC templates compile and pure mapping tests pass, but beta.8 must still integrate and test them in the real uni-app project. H5ObjectViewer was exercised directly in Chromium, not through a mounted uni-app page."
+  },
+  "entrypoints": {
+    "integration": "INTEGRATION.md",
+    "designHandoff": "collection-3d-objects-handoff.md",
+    "visualChanges": "v1.1-visual-adjustment.md",
+    "mapping": "params/collection-object-map.json",
+    "renderParams": "params/render-params.json",
+    "standaloneDemo": "index.html",
+    "fileManifest": "manifest.json",
+    "fileList": "FILELIST.tsv",
+    "sha256Sums": "SHA256SUMS"
+  }
+}

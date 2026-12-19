@@ -1,0 +1,38 @@
+{
+  "package": "xingya-collection-3d-v1.1",
+  "version": "1.1.0",
+  "target": "beta.8 development integration",
+  "exportedAt": "2026-12-19T14:14:23+08:00",
+  "archive": {
+    "sharedAbsolutePath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collection-3d-v1.1.zip",
+    "workspaceRelativePath": "design/collection-3d-objects-v2/delivery/xingya-collection-3d-v1.1.zip",
+    "bytes": 7383565,
+    "humanSize": "7.04 MiB (7,383,565 bytes)",
+    "sha256": "4c91dddf93ebcee1fbfe59901bf8c47dcc75e3a13ad92e05b26f2b2938a9ee0b",
+    "zipEntries": 61,
+    "integrity": "zip test passed; extracted SHA256SUMS 60/60, mapping tests 9/9 and asset validation passed"
+  },
+  "sharedDirectory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collection-3d-v1.1",
+  "workspaceDirectory": "design/collection-3d-objects-v2/delivery/xingya-collection-3d-v1.1",
+  "commit": "b374cf2eca018ac717f3390973ef826feda88d20",
+  "commitShort": "b374cf2",
+  "branch": "trae/agent-b2459091d465ee5d",
+  "commitCreated": false,
+  "pushed": false,
+  "formalSourceChanged": false,
+  "appProductionBuildRun": false,
+  "contents": {
+    "glb": 4,
+    "glbBytes": 2100008,
+    "triangles": 19972,
+    "meshes": 20,
+    "listImages": "286x286 WebP + PNG per model",
+    "detailImages": "512x512 WebP + PNG per model",
+    "compassTexture": "1024x1024 PNG extracted from GLB for rebuild; embedded at runtime",
+    "mappedCollectibles": ["his-005", "his-009"],
+    "unmappedCollectibles": 98,
+    "achievement": "challenge_star_300 separate only",
+    "locked": "generic static seal; no real item binding or live request"
+  },
+  "verificationBoundary": "Chromium/SwiftShader direct H5 viewer validation and Vue SFC template compilation passed. No real uni-app mount, Mini Program adapter, physical-device FPS/memory or production build verification was performed."
+}
