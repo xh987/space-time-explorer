@@ -1,0 +1,5923 @@
+{
+  "schema": "xingya-headwear-batch1/measurements/v1",
+  "generatedAt": "2026-12-19T05:01:11.446Z",
+  "harness": {
+    "url": "http://127.0.0.1:8840/reports/dev/xingya-headwear-batch1/harness/index.html",
+    "baseGlb": "assets/xingya-base.glb",
+    "baseGlbSha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "maskPngSha256": "ab3e2dc808cc9492d111b19c8282f1f330b0b73fd9b06bd96d1d308e216ab2f8",
+    "mount": [
+      0,
+      3.1,
+      0
+    ],
+    "baseScale": 0.955,
+    "baseModel": "feat/xingya-v1-enhance@5041575 src/v3 (catalog/look-adapter/wearables/model-character/appearance/state)",
+    "quizCrop": [
+      0.14,
+      0.03,
+      0.72,
+      0.66
+    ],
+    "quizTopWorldY": 4.6005,
+    "hero327TopWorldY": 4.755
+  },
+  "baseline": {
+    "avatarBox": {
+      "min": [
+        -0.9584,
+        0,
+        -0.9012
+      ],
+      "max": [
+        0.9584,
+        4.5042,
+        0.9012
+      ],
+      "size": [
+        1.9168,
+        4.5042,
+        1.8024
+      ]
+    },
+    "avatarMeshTopY": 4.15,
+    "avatarMeshVertices": 13188,
+    "sproutBox": {
+      "min": [
+        -0.2719,
+        4.0377,
+        -0.0521
+      ],
+      "max": [
+        0.3774,
+        4.5042,
+        0.0646
+      ],
+      "size": [
+        0.6493,
+        0.4665,
+        0.1167
+      ]
+    },
+    "sproutVisible": true,
+    "sproutName": "sprout",
+    "sproutParent": "star-accessories",
+    "avatarMeshName": "Mesh",
+    "avatarChildren": [
+      "",
+      "star-accessories",
+      "headwear-review-root",
+      "review-glasses-root"
+    ]
+  },
+  "items": {
+    "hat-paper-boat": {
+      "id": "hat-paper-boat",
+      "cn": "小纸船航海帽",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "adjusted": false,
+      "screenshots": {
+        "full_front_360": "screenshots/full/hat-paper-boat/hat-paper-boat-front-360.png",
+        "full_front_375": "screenshots/full/hat-paper-boat/hat-paper-boat-front-375.png",
+        "full_front_430": "screenshots/full/hat-paper-boat/hat-paper-boat-front-430.png",
+        "full_45_360": "screenshots/full/hat-paper-boat/hat-paper-boat-45-360.png",
+        "full_45_375": "screenshots/full/hat-paper-boat/hat-paper-boat-45-375.png",
+        "full_45_430": "screenshots/full/hat-paper-boat/hat-paper-boat-45-430.png",
+        "full_side_360": "screenshots/full/hat-paper-boat/hat-paper-boat-side-360.png",
+        "full_side_375": "screenshots/full/hat-paper-boat/hat-paper-boat-side-375.png",
+        "full_side_430": "screenshots/full/hat-paper-boat/hat-paper-boat-side-430.png",
+        "closeup_front": "screenshots/closeup/hat-paper-boat-front.png",
+        "closeup_45": "screenshots/closeup/hat-paper-boat-45.png",
+        "closeup_side": "screenshots/closeup/hat-paper-boat-side.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "hat-paper-boat",
+            "avatarBox": {
+              "min": [
+                -1.2467,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.2786,
+                4.7289,
+                0.9012
+              ],
+              "size": [
+                2.5253,
+                4.7289,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -1.2467,
+                3.7294,
+                -0.4154
+              ],
+              "max": [
+                1.2786,
+                4.7289,
+                0.4527
+              ],
+              "size": [
+                2.5253,
+                0.9995,
+                0.8681
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 945,
+            "penetration": {
+              "insideCount": 220,
+              "maxDepth": 0.147,
+              "minSigned": 0.8468
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 780,
+            "belowHoodCount": 242,
+            "below6cmCount": 224,
+            "maxEmbed": -0.1976,
+            "capMinGap": -0.1976,
+            "capMaxGap": 0.5849,
+            "contactCount": 25,
+            "contactMinGap": -0.1976,
+            "contactMaxGap": 0.5849
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 396,
+            "contact": 15,
+            "floating": 129,
+            "floatMax": 0.4577,
+            "embedded": 447,
+            "uncovered": 576,
+            "gapMin": 0.0002,
+            "gapMax": 0.5439,
+            "gapAvg": 0.1225
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 945,
+            "maxY": 4.7173,
+            "minY": 3.7432,
+            "maxX": 1.2772,
+            "minX": -1.2342,
+            "outsideRect": 88,
+            "outsideCircle": 156,
+            "topOver": 0.1168,
+            "hero327TopY": 4.755,
+            "hero327Over": 0
+          },
+          "parts": {
+            "boat-hull": {
+              "min": [
+                -1.247,
+                3.729,
+                -0.415
+              ],
+              "max": [
+                1.279,
+                4.173,
+                0.415
+              ],
+              "count": 276
+            },
+            "single-paper-sail": {
+              "min": [
+                -0.284,
+                3.959,
+                0.072
+              ],
+              "max": [
+                0.612,
+                4.729,
+                0.272
+              ],
+              "count": 132
+            },
+            "sail-fold-light": {
+              "min": [
+                -0.284,
+                3.971,
+                0.081
+              ],
+              "max": [
+                0.119,
+                4.728,
+                0.301
+              ],
+              "count": 132
+            },
+            "hull-color-band": {
+              "min": [
+                -0.826,
+                3.801,
+                -0.406
+              ],
+              "max": [
+                0.862,
+                3.973,
+                0.444
+              ],
+              "count": 180
+            },
+            "boat-crease": {
+              "min": [
+                -0.765,
+                3.87,
+                0.407
+              ],
+              "max": [
+                0.824,
+                4,
+                0.453
+              ],
+              "count": 225
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "hat-paper-boat",
+            "avatarBox": {
+              "min": [
+                -1.2467,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.2786,
+                4.7289,
+                0.9012
+              ],
+              "size": [
+                2.5253,
+                4.7289,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -1.2467,
+                3.7294,
+                -0.4154
+              ],
+              "max": [
+                1.2786,
+                4.7289,
+                0.4527
+              ],
+              "size": [
+                2.5253,
+                0.9995,
+                0.8681
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 945,
+            "penetration": {
+              "insideCount": 220,
+              "maxDepth": 0.147,
+              "minSigned": 0.8468
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 780,
+            "belowHoodCount": 242,
+            "below6cmCount": 224,
+            "maxEmbed": -0.1976,
+            "capMinGap": -0.1976,
+            "capMaxGap": 0.5849,
+            "contactCount": 25,
+            "contactMinGap": -0.1976,
+            "contactMaxGap": 0.5849
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 396,
+            "contact": 15,
+            "floating": 129,
+            "floatMax": 0.4577,
+            "embedded": 447,
+            "uncovered": 576,
+            "gapMin": 0.0002,
+            "gapMax": 0.5439,
+            "gapAvg": 0.1225
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 945,
+            "maxY": 4.7173,
+            "minY": 3.7432,
+            "maxX": 1.2772,
+            "minX": -1.2342,
+            "outsideRect": 88,
+            "outsideCircle": 156,
+            "topOver": 0.1168,
+            "hero327TopY": 4.755,
+            "hero327Over": 0
+          },
+          "parts": {
+            "boat-hull": {
+              "min": [
+                -1.247,
+                3.729,
+                -0.415
+              ],
+              "max": [
+                1.279,
+                4.173,
+                0.415
+              ],
+              "count": 276
+            },
+            "single-paper-sail": {
+              "min": [
+                -0.284,
+                3.959,
+                0.072
+              ],
+              "max": [
+                0.612,
+                4.729,
+                0.272
+              ],
+              "count": 132
+            },
+            "sail-fold-light": {
+              "min": [
+                -0.284,
+                3.971,
+                0.081
+              ],
+              "max": [
+                0.119,
+                4.728,
+                0.301
+              ],
+              "count": 132
+            },
+            "hull-color-band": {
+              "min": [
+                -0.826,
+                3.801,
+                -0.406
+              ],
+              "max": [
+                0.862,
+                3.973,
+                0.444
+              ],
+              "count": 180
+            },
+            "boat-crease": {
+              "min": [
+                -0.765,
+                3.87,
+                0.407
+              ],
+              "max": [
+                0.824,
+                4,
+                0.453
+              ],
+              "count": 225
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.5948,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0.871,
+              3.743,
+              0.392
+            ],
+            "glasses": [
+              0.6,
+              3.216,
+              0.43
+            ],
+            "hatMesh": "boat-hull"
+          }
+        }
+      }
+    },
+    "hat-magnifier": {
+      "id": "hat-magnifier",
+      "cn": "探索放大镜",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "adjusted": false,
+      "screenshots": {
+        "full_front_360": "screenshots/full/hat-magnifier/hat-magnifier-front-360.png",
+        "full_front_375": "screenshots/full/hat-magnifier/hat-magnifier-front-375.png",
+        "full_front_430": "screenshots/full/hat-magnifier/hat-magnifier-front-430.png",
+        "full_45_360": "screenshots/full/hat-magnifier/hat-magnifier-45-360.png",
+        "full_45_375": "screenshots/full/hat-magnifier/hat-magnifier-45-375.png",
+        "full_45_430": "screenshots/full/hat-magnifier/hat-magnifier-45-430.png",
+        "full_side_360": "screenshots/full/hat-magnifier/hat-magnifier-side-360.png",
+        "full_side_375": "screenshots/full/hat-magnifier/hat-magnifier-side-375.png",
+        "full_side_430": "screenshots/full/hat-magnifier/hat-magnifier-side-430.png",
+        "closeup_front": "screenshots/closeup/hat-magnifier-front.png",
+        "closeup_45": "screenshots/closeup/hat-magnifier-45.png",
+        "closeup_side": "screenshots/closeup/hat-magnifier-side.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "hat-magnifier",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.1509,
+                4.9593,
+                0.9012
+              ],
+              "size": [
+                2.1093,
+                4.9593,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.5373,
+                3.5605,
+                0.0127
+              ],
+              "max": [
+                1.1509,
+                4.9593,
+                0.721
+              ],
+              "size": [
+                1.6882,
+                1.3988,
+                0.7083
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 1704,
+            "penetration": {
+              "insideCount": 142,
+              "maxDepth": 0.1233,
+              "minSigned": 0.8716
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 1229,
+            "belowHoodCount": 234,
+            "below6cmCount": 137,
+            "maxEmbed": -0.1642,
+            "capMinGap": -0.1642,
+            "capMaxGap": 0.9147,
+            "contactCount": 87,
+            "contactMinGap": -0.1642,
+            "contactMaxGap": 0.9147
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 62,
+            "contact": 4,
+            "floating": 27,
+            "floatMax": 0.3898,
+            "embedded": 53,
+            "uncovered": 910,
+            "gapMin": 0.0016,
+            "gapMax": 0.7755,
+            "gapAvg": 0.1163
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 1704,
+            "maxY": 4.9377,
+            "minY": 3.5605,
+            "maxX": 1.1457,
+            "minX": -0.5318,
+            "outsideRect": 489,
+            "outsideCircle": 529,
+            "topOver": 0.3372,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.1827
+          },
+          "parts": {
+            "lens-rim": {
+              "min": [
+                -0.355,
+                3.838,
+                0.56
+              ],
+              "max": [
+                0.767,
+                4.959,
+                0.7
+              ],
+              "count": 735
+            },
+            "lens-glass": {
+              "min": [
+                -0.216,
+                3.977,
+                0.626
+              ],
+              "max": [
+                0.628,
+                4.82,
+                0.626
+              ],
+              "count": 50
+            },
+            "head-band": {
+              "min": [
+                -0.537,
+                3.889,
+                0.013
+              ],
+              "max": [
+                0.032,
+                4.108,
+                0.583
+              ],
+              "count": 225
+            },
+            "handle": {
+              "min": [
+                0.518,
+                3.696,
+                0.485
+              ],
+              "max": [
+                1.01,
+                4.16,
+                0.686
+              ],
+              "count": 225
+            },
+            "handle-grip": {
+              "min": [
+                0.845,
+                3.561,
+                0.444
+              ],
+              "max": [
+                1.151,
+                3.885,
+                0.606
+              ],
+              "count": 244
+            },
+            "lens-highlight": {
+              "min": [
+                -0.024,
+                4.572,
+                0.673
+              ],
+              "max": [
+                0.315,
+                4.754,
+                0.721
+              ],
+              "count": 225
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "hat-magnifier",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.1509,
+                4.9593,
+                0.9012
+              ],
+              "size": [
+                2.1093,
+                4.9593,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.5373,
+                3.5605,
+                0.0127
+              ],
+              "max": [
+                1.1509,
+                4.9593,
+                0.721
+              ],
+              "size": [
+                1.6882,
+                1.3988,
+                0.7083
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 1704,
+            "penetration": {
+              "insideCount": 142,
+              "maxDepth": 0.1233,
+              "minSigned": 0.8716
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 1229,
+            "belowHoodCount": 234,
+            "below6cmCount": 137,
+            "maxEmbed": -0.1642,
+            "capMinGap": -0.1642,
+            "capMaxGap": 0.9147,
+            "contactCount": 87,
+            "contactMinGap": -0.1642,
+            "contactMaxGap": 0.9147
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 62,
+            "contact": 4,
+            "floating": 27,
+            "floatMax": 0.3898,
+            "embedded": 53,
+            "uncovered": 910,
+            "gapMin": 0.0016,
+            "gapMax": 0.7755,
+            "gapAvg": 0.1163
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 1704,
+            "maxY": 4.9377,
+            "minY": 3.5605,
+            "maxX": 1.1457,
+            "minX": -0.5318,
+            "outsideRect": 489,
+            "outsideCircle": 529,
+            "topOver": 0.3372,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.1827
+          },
+          "parts": {
+            "lens-rim": {
+              "min": [
+                -0.355,
+                3.838,
+                0.56
+              ],
+              "max": [
+                0.767,
+                4.959,
+                0.7
+              ],
+              "count": 735
+            },
+            "lens-glass": {
+              "min": [
+                -0.216,
+                3.977,
+                0.626
+              ],
+              "max": [
+                0.628,
+                4.82,
+                0.626
+              ],
+              "count": 50
+            },
+            "head-band": {
+              "min": [
+                -0.537,
+                3.889,
+                0.013
+              ],
+              "max": [
+                0.032,
+                4.108,
+                0.583
+              ],
+              "count": 225
+            },
+            "handle": {
+              "min": [
+                0.518,
+                3.696,
+                0.485
+              ],
+              "max": [
+                1.01,
+                4.16,
+                0.686
+              ],
+              "count": 225
+            },
+            "handle-grip": {
+              "min": [
+                0.845,
+                3.561,
+                0.444
+              ],
+              "max": [
+                1.151,
+                3.885,
+                0.606
+              ],
+              "count": 244
+            },
+            "lens-highlight": {
+              "min": [
+                -0.024,
+                4.572,
+                0.673
+              ],
+              "max": [
+                0.315,
+                4.754,
+                0.721
+              ],
+              "count": 225
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.4963,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0.908,
+              3.612,
+              0.525
+            ],
+            "glasses": [
+              0.6,
+              3.222,
+              0.523
+            ],
+            "hatMesh": "handle-grip"
+          }
+        }
+      }
+    },
+    "hat-hourglass": {
+      "id": "hat-hourglass",
+      "cn": "时光沙漏帽",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "adjusted": false,
+      "screenshots": {
+        "full_front_360": "screenshots/full/hat-hourglass/hat-hourglass-front-360.png",
+        "full_front_375": "screenshots/full/hat-hourglass/hat-hourglass-front-375.png",
+        "full_front_430": "screenshots/full/hat-hourglass/hat-hourglass-front-430.png",
+        "full_45_360": "screenshots/full/hat-hourglass/hat-hourglass-45-360.png",
+        "full_45_375": "screenshots/full/hat-hourglass/hat-hourglass-45-375.png",
+        "full_45_430": "screenshots/full/hat-hourglass/hat-hourglass-45-430.png",
+        "full_side_360": "screenshots/full/hat-hourglass/hat-hourglass-side-360.png",
+        "full_side_375": "screenshots/full/hat-hourglass/hat-hourglass-side-375.png",
+        "full_side_430": "screenshots/full/hat-hourglass/hat-hourglass-side-430.png",
+        "closeup_front": "screenshots/closeup/hat-hourglass-front.png",
+        "closeup_45": "screenshots/closeup/hat-hourglass-45.png",
+        "closeup_side": "screenshots/closeup/hat-hourglass-side.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "hat-hourglass",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                0.9584,
+                5.1437,
+                0.9012
+              ],
+              "size": [
+                1.9168,
+                5.1437,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.6589,
+                3.9834,
+                -0.6589
+              ],
+              "max": [
+                0.6589,
+                5.1437,
+                0.6589
+              ],
+              "size": [
+                1.3178,
+                1.1603,
+                1.3178
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 3561,
+            "penetration": {
+              "insideCount": 185,
+              "maxDepth": 0.1495,
+              "minSigned": 0.8443
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 3561,
+            "belowHoodCount": 160,
+            "below6cmCount": 40,
+            "maxEmbed": -0.1579,
+            "capMinGap": -0.1579,
+            "capMaxGap": 1.0683,
+            "contactCount": 169,
+            "contactMinGap": -0.1579,
+            "contactMaxGap": 1.0683
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 553,
+            "contact": 48,
+            "floating": 210,
+            "floatMax": 0.2076,
+            "embedded": 295,
+            "uncovered": 419,
+            "gapMin": 0,
+            "gapMax": 0.2076,
+            "gapAvg": 0.0639
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 3561,
+            "maxY": 5.1437,
+            "minY": 3.9834,
+            "maxX": 0.6589,
+            "minX": -0.6589,
+            "outsideRect": 1996,
+            "outsideCircle": 1996,
+            "topOver": 0.5432,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.3887
+          },
+          "parts": {
+            "bottom-wood": {
+              "min": [
+                -0.659,
+                3.983,
+                -0.659
+              ],
+              "max": [
+                0.659,
+                4.108,
+                0.659
+              ],
+              "count": 244
+            },
+            "top-wood": {
+              "min": [
+                -0.659,
+                4.91,
+                -0.659
+              ],
+              "max": [
+                0.659,
+                5.034,
+                0.659
+              ],
+              "count": 244
+            },
+            "bottom-rim": {
+              "min": [
+                -0.544,
+                4.1,
+                -0.544
+              ],
+              "max": [
+                0.544,
+                4.153,
+                0.544
+              ],
+              "count": 244
+            },
+            "top-rim": {
+              "min": [
+                -0.544,
+                4.864,
+                -0.544
+              ],
+              "max": [
+                0.544,
+                4.917,
+                0.544
+              ],
+              "count": 244
+            },
+            "glass-double-cone": {
+              "min": [
+                -0.439,
+                4.141,
+                -0.439
+              ],
+              "max": [
+                0.439,
+                5.039,
+                0.439
+              ],
+              "count": 410
+            },
+            "upper-sand": {
+              "min": [
+                -0.325,
+                4.131,
+                -0.325
+              ],
+              "max": [
+                0.325,
+                4.456,
+                0.325
+              ],
+              "count": 131
+            },
+            "lower-sand": {
+              "min": [
+                -0.334,
+                4.108,
+                -0.334
+              ],
+              "max": [
+                0.334,
+                4.394,
+                0.334
+              ],
+              "count": 131
+            },
+            "sand-stream": {
+              "min": [
+                -0.021,
+                4.346,
+                -0.021
+              ],
+              "max": [
+                0.021,
+                4.776,
+                0.021
+              ],
+              "count": 244
+            },
+            "post": {
+              "min": [
+                -0.544,
+                4.122,
+                -0.306
+              ],
+              "max": [
+                -0.468,
+                4.905,
+                -0.229
+              ],
+              "count": 244
+            },
+            "post_1": {
+              "min": [
+                -0.544,
+                4.122,
+                0.229
+              ],
+              "max": [
+                -0.468,
+                4.905,
+                0.306
+              ],
+              "count": 244
+            },
+            "post_2": {
+              "min": [
+                0.468,
+                4.122,
+                -0.306
+              ],
+              "max": [
+                0.544,
+                4.905,
+                -0.229
+              ],
+              "count": 244
+            },
+            "post_3": {
+              "min": [
+                0.468,
+                4.122,
+                0.229
+              ],
+              "max": [
+                0.544,
+                4.905,
+                0.306
+              ],
+              "count": 244
+            },
+            "top-knob": {
+              "min": [
+                -0.105,
+                4.991,
+                -0.105
+              ],
+              "max": [
+                0.105,
+                5.144,
+                0.105
+              ],
+              "count": 693
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "hat-hourglass",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                0.9584,
+                5.1437,
+                0.9012
+              ],
+              "size": [
+                1.9168,
+                5.1437,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.6589,
+                3.9834,
+                -0.6589
+              ],
+              "max": [
+                0.6589,
+                5.1437,
+                0.6589
+              ],
+              "size": [
+                1.3178,
+                1.1603,
+                1.3178
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 3561,
+            "penetration": {
+              "insideCount": 185,
+              "maxDepth": 0.1495,
+              "minSigned": 0.8443
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 3561,
+            "belowHoodCount": 160,
+            "below6cmCount": 40,
+            "maxEmbed": -0.1579,
+            "capMinGap": -0.1579,
+            "capMaxGap": 1.0683,
+            "contactCount": 169,
+            "contactMinGap": -0.1579,
+            "contactMaxGap": 1.0683
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 553,
+            "contact": 48,
+            "floating": 210,
+            "floatMax": 0.2076,
+            "embedded": 295,
+            "uncovered": 419,
+            "gapMin": 0,
+            "gapMax": 0.2076,
+            "gapAvg": 0.0639
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 3561,
+            "maxY": 5.1437,
+            "minY": 3.9834,
+            "maxX": 0.6589,
+            "minX": -0.6589,
+            "outsideRect": 1996,
+            "outsideCircle": 1996,
+            "topOver": 0.5432,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.3887
+          },
+          "parts": {
+            "bottom-wood": {
+              "min": [
+                -0.659,
+                3.983,
+                -0.659
+              ],
+              "max": [
+                0.659,
+                4.108,
+                0.659
+              ],
+              "count": 244
+            },
+            "top-wood": {
+              "min": [
+                -0.659,
+                4.91,
+                -0.659
+              ],
+              "max": [
+                0.659,
+                5.034,
+                0.659
+              ],
+              "count": 244
+            },
+            "bottom-rim": {
+              "min": [
+                -0.544,
+                4.1,
+                -0.544
+              ],
+              "max": [
+                0.544,
+                4.153,
+                0.544
+              ],
+              "count": 244
+            },
+            "top-rim": {
+              "min": [
+                -0.544,
+                4.864,
+                -0.544
+              ],
+              "max": [
+                0.544,
+                4.917,
+                0.544
+              ],
+              "count": 244
+            },
+            "glass-double-cone": {
+              "min": [
+                -0.439,
+                4.141,
+                -0.439
+              ],
+              "max": [
+                0.439,
+                5.039,
+                0.439
+              ],
+              "count": 410
+            },
+            "upper-sand": {
+              "min": [
+                -0.325,
+                4.131,
+                -0.325
+              ],
+              "max": [
+                0.325,
+                4.456,
+                0.325
+              ],
+              "count": 131
+            },
+            "lower-sand": {
+              "min": [
+                -0.334,
+                4.108,
+                -0.334
+              ],
+              "max": [
+                0.334,
+                4.394,
+                0.334
+              ],
+              "count": 131
+            },
+            "sand-stream": {
+              "min": [
+                -0.021,
+                4.346,
+                -0.021
+              ],
+              "max": [
+                0.021,
+                4.776,
+                0.021
+              ],
+              "count": 244
+            },
+            "post": {
+              "min": [
+                -0.544,
+                4.122,
+                -0.306
+              ],
+              "max": [
+                -0.468,
+                4.905,
+                -0.229
+              ],
+              "count": 244
+            },
+            "post_1": {
+              "min": [
+                -0.544,
+                4.122,
+                0.229
+              ],
+              "max": [
+                -0.468,
+                4.905,
+                0.306
+              ],
+              "count": 244
+            },
+            "post_2": {
+              "min": [
+                0.468,
+                4.122,
+                -0.306
+              ],
+              "max": [
+                0.544,
+                4.905,
+                -0.229
+              ],
+              "count": 244
+            },
+            "post_3": {
+              "min": [
+                0.468,
+                4.122,
+                0.229
+              ],
+              "max": [
+                0.544,
+                4.905,
+                0.306
+              ],
+              "count": 244
+            },
+            "top-knob": {
+              "min": [
+                -0.105,
+                4.991,
+                -0.105
+              ],
+              "max": [
+                0.105,
+                5.144,
+                0.105
+              ],
+              "count": 693
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.6637,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0.204,
+              3.983,
+              0.627
+            ],
+            "glasses": [
+              0.266,
+              3.358,
+              0.84
+            ],
+            "hatMesh": "bottom-wood"
+          }
+        }
+      }
+    },
+    "hat-rain-cloud": {
+      "id": "hat-rain-cloud",
+      "cn": "积雨云小帽",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "adjusted": false,
+      "screenshots": {
+        "full_front_360": "screenshots/full/hat-rain-cloud/hat-rain-cloud-front-360.png",
+        "full_front_375": "screenshots/full/hat-rain-cloud/hat-rain-cloud-front-375.png",
+        "full_front_430": "screenshots/full/hat-rain-cloud/hat-rain-cloud-front-430.png",
+        "full_45_360": "screenshots/full/hat-rain-cloud/hat-rain-cloud-45-360.png",
+        "full_45_375": "screenshots/full/hat-rain-cloud/hat-rain-cloud-45-375.png",
+        "full_45_430": "screenshots/full/hat-rain-cloud/hat-rain-cloud-45-430.png",
+        "full_side_360": "screenshots/full/hat-rain-cloud/hat-rain-cloud-side-360.png",
+        "full_side_375": "screenshots/full/hat-rain-cloud/hat-rain-cloud-side-375.png",
+        "full_side_430": "screenshots/full/hat-rain-cloud/hat-rain-cloud-side-430.png",
+        "closeup_front": "screenshots/closeup/hat-rain-cloud-front.png",
+        "closeup_45": "screenshots/closeup/hat-rain-cloud-45.png",
+        "closeup_side": "screenshots/closeup/hat-rain-cloud-side.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "hat-rain-cloud",
+            "avatarBox": {
+              "min": [
+                -1.0333,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.0455,
+                5.0257,
+                0.977
+              ],
+              "size": [
+                2.0788,
+                5.0257,
+                1.8782
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -1.0333,
+                3.7599,
+                -0.5252
+              ],
+              "max": [
+                1.0455,
+                5.0257,
+                0.977
+              ],
+              "size": [
+                2.0788,
+                1.2658,
+                1.5022
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 12762,
+            "penetration": {
+              "insideCount": 208,
+              "maxDepth": 0.2211,
+              "minSigned": 0.7697
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 4788,
+            "belowHoodCount": 205,
+            "below6cmCount": 185,
+            "maxEmbed": -0.2498,
+            "capMinGap": -0.2498,
+            "capMaxGap": 0.974,
+            "contactCount": 169,
+            "contactMinGap": -0.2498,
+            "contactMaxGap": 0.974
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 590,
+            "contact": 16,
+            "floating": 409,
+            "floatMax": 0.7828,
+            "embedded": 165,
+            "uncovered": 382,
+            "gapMin": 0.0013,
+            "gapMax": 0.7828,
+            "gapAvg": 0.2347
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 12762,
+            "maxY": 5.0257,
+            "minY": 3.7599,
+            "maxX": 1.0455,
+            "minX": -1.0333,
+            "outsideRect": 1188,
+            "outsideCircle": 1680,
+            "topOver": 0.4252,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.2707
+          },
+          "parts": {
+            "cloud-0": {
+              "min": [
+                -1.033,
+                4.005,
+                -0.382
+              ],
+              "max": [
+                -0.208,
+                4.678,
+                0.382
+              ],
+              "count": 693
+            },
+            "cloud-1": {
+              "min": [
+                -0.801,
+                4.11,
+                -0.43
+              ],
+              "max": [
+                0.189,
+                4.917,
+                0.487
+              ],
+              "count": 693
+            },
+            "cloud-2": {
+              "min": [
+                -0.47,
+                4.135,
+                -0.525
+              ],
+              "max": [
+                0.623,
+                5.026,
+                0.487
+              ],
+              "count": 693
+            },
+            "cloud-3": {
+              "min": [
+                0.015,
+                4.076,
+                -0.392
+              ],
+              "max": [
+                0.902,
+                4.798,
+                0.43
+              ],
+              "count": 693
+            },
+            "cloud-4": {
+              "min": [
+                0.406,
+                4.033,
+                -0.325
+              ],
+              "max": [
+                1.046,
+                4.554,
+                0.267
+              ],
+              "count": 693
+            },
+            "cloud-5": {
+              "min": [
+                -0.522,
+                3.898,
+                -0.344
+              ],
+              "max": [
+                0.427,
+                4.671,
+                0.535
+              ],
+              "count": 693
+            },
+            "rain-drop": {
+              "min": [
+                -0.672,
+                3.862,
+                0.817
+              ],
+              "max": [
+                -0.455,
+                4.165,
+                0.921
+              ],
+              "count": 2868
+            },
+            "rain-drop_1": {
+              "min": [
+                -0.109,
+                3.76,
+                0.857
+              ],
+              "max": [
+                0.144,
+                4.113,
+                0.977
+              ],
+              "count": 2868
+            },
+            "rain-drop_2": {
+              "min": [
+                0.465,
+                3.904,
+                0.793
+              ],
+              "max": [
+                0.664,
+                4.181,
+                0.888
+              ],
+              "count": 2868
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "hat-rain-cloud",
+            "avatarBox": {
+              "min": [
+                -1.0333,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.0455,
+                5.0257,
+                0.977
+              ],
+              "size": [
+                2.0788,
+                5.0257,
+                1.8782
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -1.0333,
+                3.7599,
+                -0.5252
+              ],
+              "max": [
+                1.0455,
+                5.0257,
+                0.977
+              ],
+              "size": [
+                2.0788,
+                1.2658,
+                1.5022
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 12762,
+            "penetration": {
+              "insideCount": 208,
+              "maxDepth": 0.2211,
+              "minSigned": 0.7697
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 4788,
+            "belowHoodCount": 205,
+            "below6cmCount": 185,
+            "maxEmbed": -0.2498,
+            "capMinGap": -0.2498,
+            "capMaxGap": 0.974,
+            "contactCount": 169,
+            "contactMinGap": -0.2498,
+            "contactMaxGap": 0.974
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 590,
+            "contact": 16,
+            "floating": 409,
+            "floatMax": 0.7828,
+            "embedded": 165,
+            "uncovered": 382,
+            "gapMin": 0.0013,
+            "gapMax": 0.7828,
+            "gapAvg": 0.2347
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 12762,
+            "maxY": 5.0257,
+            "minY": 3.7599,
+            "maxX": 1.0455,
+            "minX": -1.0333,
+            "outsideRect": 1188,
+            "outsideCircle": 1680,
+            "topOver": 0.4252,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.2707
+          },
+          "parts": {
+            "cloud-0": {
+              "min": [
+                -1.033,
+                4.005,
+                -0.382
+              ],
+              "max": [
+                -0.208,
+                4.678,
+                0.382
+              ],
+              "count": 693
+            },
+            "cloud-1": {
+              "min": [
+                -0.801,
+                4.11,
+                -0.43
+              ],
+              "max": [
+                0.189,
+                4.917,
+                0.487
+              ],
+              "count": 693
+            },
+            "cloud-2": {
+              "min": [
+                -0.47,
+                4.135,
+                -0.525
+              ],
+              "max": [
+                0.623,
+                5.026,
+                0.487
+              ],
+              "count": 693
+            },
+            "cloud-3": {
+              "min": [
+                0.015,
+                4.076,
+                -0.392
+              ],
+              "max": [
+                0.902,
+                4.798,
+                0.43
+              ],
+              "count": 693
+            },
+            "cloud-4": {
+              "min": [
+                0.406,
+                4.033,
+                -0.325
+              ],
+              "max": [
+                1.046,
+                4.554,
+                0.267
+              ],
+              "count": 693
+            },
+            "cloud-5": {
+              "min": [
+                -0.522,
+                3.898,
+                -0.344
+              ],
+              "max": [
+                0.427,
+                4.671,
+                0.535
+              ],
+              "count": 693
+            },
+            "rain-drop": {
+              "min": [
+                -0.672,
+                3.862,
+                0.817
+              ],
+              "max": [
+                -0.455,
+                4.165,
+                0.921
+              ],
+              "count": 2868
+            },
+            "rain-drop_1": {
+              "min": [
+                -0.109,
+                3.76,
+                0.857
+              ],
+              "max": [
+                0.144,
+                4.113,
+                0.977
+              ],
+              "count": 2868
+            },
+            "rain-drop_2": {
+              "min": [
+                0.465,
+                3.904,
+                0.793
+              ],
+              "max": [
+                0.664,
+                4.181,
+                0.888
+              ],
+              "count": 2868
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.4532,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0.059,
+              3.769,
+              0.877
+            ],
+            "glasses": [
+              0.23,
+              3.35,
+              0.84
+            ],
+            "hatMesh": "rain-drop_1"
+          }
+        }
+      }
+    },
+    "helm-diver": {
+      "id": "helm-diver",
+      "cn": "深海潜水盔",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.99
+      },
+      "adjusted": true,
+      "screenshots": {
+        "full_front_360": "screenshots/full/helm-diver/helm-diver-front-360.png",
+        "full_front_375": "screenshots/full/helm-diver/helm-diver-front-375.png",
+        "full_front_430": "screenshots/full/helm-diver/helm-diver-front-430.png",
+        "full_45_360": "screenshots/full/helm-diver/helm-diver-45-360.png",
+        "full_45_375": "screenshots/full/helm-diver/helm-diver-45-375.png",
+        "full_45_430": "screenshots/full/helm-diver/helm-diver-45-430.png",
+        "full_side_360": "screenshots/full/helm-diver/helm-diver-side-360.png",
+        "full_side_375": "screenshots/full/helm-diver/helm-diver-side-375.png",
+        "full_side_430": "screenshots/full/helm-diver/helm-diver-side-430.png",
+        "closeup_front": "screenshots/closeup/helm-diver-front.png",
+        "before_front": "screenshots/before-after/helm-diver-front-before.png",
+        "after_front": "screenshots/before-after/helm-diver-front-after.png",
+        "closeup_45": "screenshots/closeup/helm-diver-45.png",
+        "before_45": "screenshots/before-after/helm-diver-45-before.png",
+        "after_45": "screenshots/before-after/helm-diver-45-after.png",
+        "closeup_side": "screenshots/closeup/helm-diver-side.png",
+        "before_side": "screenshots/before-after/helm-diver-side-before.png",
+        "after_side": "screenshots/before-after/helm-diver-side-after.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "helm-diver",
+            "avatarBox": {
+              "min": [
+                -1.2224,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.2224,
+                4.5075,
+                1.041
+              ],
+              "size": [
+                2.4448,
+                4.5075,
+                1.9422
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -1.2224,
+                1.9253,
+                -0.8882
+              ],
+              "max": [
+                1.2224,
+                4.5075,
+                1.041
+              ],
+              "size": [
+                2.4448,
+                2.5822,
+                1.9292
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 27665,
+            "penetration": {
+              "insideCount": 80,
+              "maxDepth": 0.1725,
+              "minSigned": 0.8203
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 13185,
+            "belowHoodCount": 6519,
+            "below6cmCount": 6485,
+            "maxEmbed": -2.2197,
+            "capMinGap": -2.2197,
+            "capMaxGap": 0.4201,
+            "contactCount": 0,
+            "contactMinGap": -2.2197,
+            "contactMaxGap": 0.4201
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 957,
+            "contact": 0,
+            "floating": 0,
+            "floatMax": 0,
+            "embedded": 972,
+            "uncovered": 15,
+            "gapMin": 0.0021,
+            "gapMax": 0.396,
+            "gapAvg": 0.193
+          },
+          "poke": {
+            "tested": 2029,
+            "poked": 244,
+            "maxProtrusion": 0.9449,
+            "worst": {
+              "vertex": [
+                0.055,
+                3.675,
+                -0.732
+              ],
+              "protrusion": 0.945
+            }
+          },
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 27665,
+            "maxY": 4.5075,
+            "minY": 1.9253,
+            "maxX": 1.2224,
+            "minX": -1.2224,
+            "outsideRect": 0,
+            "outsideCircle": 0,
+            "topOver": 0,
+            "hero327TopY": 4.755,
+            "hero327Over": 0
+          },
+          "parts": {
+            "open-face-shell": {
+              "min": [
+                -1.079,
+                1.925,
+                -0.888
+              ],
+              "max": [
+                1.079,
+                4.313,
+                0.888
+              ],
+              "count": 16281
+            },
+            "window-ring": {
+              "min": [
+                -0.745,
+                2.451,
+                0.838
+              ],
+              "max": [
+                0.745,
+                3.94,
+                1.005
+              ],
+              "count": 735
+            },
+            "window-inner-seal": {
+              "min": [
+                -0.587,
+                2.608,
+                0.956
+              ],
+              "max": [
+                0.587,
+                3.783,
+                1.002
+              ],
+              "count": 735
+            },
+            "window-glass": {
+              "min": [
+                -0.559,
+                2.637,
+                0.966
+              ],
+              "max": [
+                0.559,
+                3.754,
+                0.966
+              ],
+              "count": 50
+            },
+            "window-bolt": {
+              "min": [
+                0.616,
+                3.153,
+                0.974
+              ],
+              "max": [
+                0.702,
+                3.238,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_1": {
+              "min": [
+                0.49,
+                3.54,
+                0.974
+              ],
+              "max": [
+                0.576,
+                3.626,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_2": {
+              "min": [
+                0.161,
+                3.779,
+                0.974
+              ],
+              "max": [
+                0.247,
+                3.865,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_3": {
+              "min": [
+                -0.247,
+                3.779,
+                0.974
+              ],
+              "max": [
+                -0.161,
+                3.865,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_4": {
+              "min": [
+                -0.576,
+                3.54,
+                0.974
+              ],
+              "max": [
+                -0.49,
+                3.626,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_5": {
+              "min": [
+                -0.702,
+                3.153,
+                0.974
+              ],
+              "max": [
+                -0.616,
+                3.238,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_6": {
+              "min": [
+                -0.576,
+                2.765,
+                0.974
+              ],
+              "max": [
+                -0.49,
+                2.851,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_7": {
+              "min": [
+                -0.247,
+                2.526,
+                0.974
+              ],
+              "max": [
+                -0.161,
+                2.612,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_8": {
+              "min": [
+                0.161,
+                2.526,
+                0.974
+              ],
+              "max": [
+                0.247,
+                2.612,
+                1.041
+              ],
+              "count": 693
+            },
+            "window-bolt_9": {
+              "min": [
+                0.49,
+                2.765,
+                0.974
+              ],
+              "max": [
+                0.576,
+                2.851,
+                1.041
+              ],
+              "count": 693
+            },
+            "neck-seal": {
+              "min": [
+                -0.745,
+                2.03,
+                -0.745
+              ],
+              "max": [
+                0.745,
+                2.202,
+                0.745
+              ],
+              "count": 244
+            },
+            "collar-ring": {
+              "min": [
+                -0.797,
+                2.132,
+                -0.797
+              ],
+              "max": [
+                0.797,
+                2.272,
+                0.797
+              ],
+              "count": 735
+            },
+            "top-valve": {
+              "min": [
+                -0.229,
+                4.203,
+                -0.229
+              ],
+              "max": [
+                0.229,
+                4.442,
+                0.229
+              ],
+              "count": 244
+            },
+            "valve-handle": {
+              "min": [
+                -0.253,
+                4.424,
+                -0.253
+              ],
+              "max": [
+                0.253,
+                4.508,
+                0.253
+              ],
+              "count": 735
+            },
+            "ear-port": {
+              "min": [
+                -1.117,
+                2.804,
+                -0.22
+              ],
+              "max": [
+                -0.945,
+                3.243,
+                0.22
+              ],
+              "count": 244
+            },
+            "ear-cap": {
+              "min": [
+                -1.222,
+                2.88,
+                -0.143
+              ],
+              "max": [
+                -1.031,
+                3.167,
+                0.143
+              ],
+              "count": 244
+            },
+            "ear-port_1": {
+              "min": [
+                0.945,
+                2.804,
+                -0.22
+              ],
+              "max": [
+                1.117,
+                3.243,
+                0.22
+              ],
+              "count": 244
+            },
+            "ear-cap_1": {
+              "min": [
+                1.031,
+                2.88,
+                -0.143
+              ],
+              "max": [
+                1.222,
+                3.167,
+                0.143
+              ],
+              "count": 244
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": {
+            "windowAperture": 0.587,
+            "headVerts": 4212,
+            "insideShell": 3935,
+            "throughWindow": 4,
+            "backOpen": 244,
+            "outsideShell": 29,
+            "outsideSamples": [
+              [
+                0.24,
+                3.86,
+                0.74
+              ],
+              [
+                0.24,
+                3.86,
+                0.74
+              ],
+              [
+                0.2,
+                3.87,
+                0.75
+              ],
+              [
+                0.19,
+                3.9,
+                0.74
+              ],
+              [
+                0.19,
+                3.9,
+                0.74
+              ],
+              [
+                0.17,
+                3.92,
+                0.72
+              ]
+            ],
+            "shell": {
+              "minZ": -0.888,
+              "top": 4.313,
+              "bottom": 1.925
+            },
+            "hoodBackZ": -0.901,
+            "shellBackZ": -0.888,
+            "hoodInsideShellBack": false
+          },
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "helm-diver",
+            "avatarBox": {
+              "min": [
+                -1.2672,
+                0,
+                -0.9208
+              ],
+              "max": [
+                1.2672,
+                4.5591,
+                1.0791
+              ],
+              "size": [
+                2.5344,
+                4.5591,
+                1.9999
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -1.2672,
+                1.8823,
+                -0.9208
+              ],
+              "max": [
+                1.2672,
+                4.5591,
+                1.0791
+              ],
+              "size": [
+                2.5344,
+                2.6768,
+                1.9999
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 27665,
+            "penetration": {
+              "insideCount": 40,
+              "maxDepth": 0.143,
+              "minSigned": 0.851
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.99
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 11989,
+            "belowHoodCount": 5849,
+            "below6cmCount": 5849,
+            "maxEmbed": -2.2627,
+            "capMinGap": -2.2627,
+            "capMaxGap": 0.4748,
+            "contactCount": 0,
+            "contactMinGap": -2.2627,
+            "contactMaxGap": 0.4748
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 961,
+            "contact": 0,
+            "floating": 0,
+            "floatMax": 0,
+            "embedded": 972,
+            "uncovered": 11,
+            "gapMin": 0.0099,
+            "gapMax": 0.4725,
+            "gapAvg": 0.2367
+          },
+          "poke": {
+            "tested": 2029,
+            "poked": 244,
+            "maxProtrusion": 0.9449,
+            "worst": {
+              "vertex": [
+                0.055,
+                3.675,
+                -0.732
+              ],
+              "protrusion": 0.945
+            }
+          },
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 27665,
+            "maxY": 4.5591,
+            "minY": 1.8823,
+            "maxX": 1.2672,
+            "minX": -1.2672,
+            "outsideRect": 0,
+            "outsideCircle": 0,
+            "topOver": 0,
+            "hero327TopY": 4.755,
+            "hero327Over": 0
+          },
+          "parts": {
+            "open-face-shell": {
+              "min": [
+                -1.119,
+                1.882,
+                -0.921
+              ],
+              "max": [
+                1.119,
+                4.357,
+                0.921
+              ],
+              "count": 16281
+            },
+            "window-ring": {
+              "min": [
+                -0.772,
+                2.427,
+                0.868
+              ],
+              "max": [
+                0.772,
+                3.971,
+                1.042
+              ],
+              "count": 735
+            },
+            "window-inner-seal": {
+              "min": [
+                -0.609,
+                2.59,
+                0.991
+              ],
+              "max": [
+                0.609,
+                3.808,
+                1.039
+              ],
+              "count": 735
+            },
+            "window-glass": {
+              "min": [
+                -0.579,
+                2.62,
+                1.002
+              ],
+              "max": [
+                0.579,
+                3.778,
+                1.002
+              ],
+              "count": 50
+            },
+            "window-bolt": {
+              "min": [
+                0.639,
+                3.154,
+                1.01
+              ],
+              "max": [
+                0.728,
+                3.244,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_1": {
+              "min": [
+                0.508,
+                3.556,
+                1.01
+              ],
+              "max": [
+                0.597,
+                3.645,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_2": {
+              "min": [
+                0.167,
+                3.804,
+                1.01
+              ],
+              "max": [
+                0.256,
+                3.893,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_3": {
+              "min": [
+                -0.256,
+                3.804,
+                1.01
+              ],
+              "max": [
+                -0.167,
+                3.893,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_4": {
+              "min": [
+                -0.597,
+                3.556,
+                1.01
+              ],
+              "max": [
+                -0.508,
+                3.645,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_5": {
+              "min": [
+                -0.728,
+                3.154,
+                1.01
+              ],
+              "max": [
+                -0.639,
+                3.244,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_6": {
+              "min": [
+                -0.597,
+                2.753,
+                1.01
+              ],
+              "max": [
+                -0.508,
+                2.842,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_7": {
+              "min": [
+                -0.256,
+                2.505,
+                1.01
+              ],
+              "max": [
+                -0.167,
+                2.594,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_8": {
+              "min": [
+                0.167,
+                2.505,
+                1.01
+              ],
+              "max": [
+                0.256,
+                2.594,
+                1.079
+              ],
+              "count": 693
+            },
+            "window-bolt_9": {
+              "min": [
+                0.508,
+                2.753,
+                1.01
+              ],
+              "max": [
+                0.597,
+                2.842,
+                1.079
+              ],
+              "count": 693
+            },
+            "neck-seal": {
+              "min": [
+                -0.772,
+                1.991,
+                -0.772
+              ],
+              "max": [
+                0.772,
+                2.169,
+                0.772
+              ],
+              "count": 244
+            },
+            "collar-ring": {
+              "min": [
+                -0.827,
+                2.097,
+                -0.827
+              ],
+              "max": [
+                0.827,
+                2.242,
+                0.827
+              ],
+              "count": 735
+            },
+            "top-valve": {
+              "min": [
+                -0.238,
+                4.243,
+                -0.238
+              ],
+              "max": [
+                0.238,
+                4.491,
+                0.238
+              ],
+              "count": 244
+            },
+            "valve-handle": {
+              "min": [
+                -0.262,
+                4.472,
+                -0.262
+              ],
+              "max": [
+                0.262,
+                4.559,
+                0.262
+              ],
+              "count": 735
+            },
+            "ear-port": {
+              "min": [
+                -1.158,
+                2.793,
+                -0.228
+              ],
+              "max": [
+                -0.98,
+                3.249,
+                0.228
+              ],
+              "count": 244
+            },
+            "ear-cap": {
+              "min": [
+                -1.267,
+                2.872,
+                -0.149
+              ],
+              "max": [
+                -1.069,
+                3.169,
+                0.149
+              ],
+              "count": 244
+            },
+            "ear-port_1": {
+              "min": [
+                0.98,
+                2.793,
+                -0.228
+              ],
+              "max": [
+                1.158,
+                3.249,
+                0.228
+              ],
+              "count": 244
+            },
+            "ear-cap_1": {
+              "min": [
+                1.069,
+                2.872,
+                -0.149
+              ],
+              "max": [
+                1.267,
+                3.169,
+                0.149
+              ],
+              "count": 244
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": {
+            "windowAperture": 0.609,
+            "headVerts": 4212,
+            "insideShell": 3963,
+            "throughWindow": 5,
+            "backOpen": 244,
+            "outsideShell": 0,
+            "outsideSamples": [],
+            "shell": {
+              "minZ": -0.921,
+              "top": 4.357,
+              "bottom": 1.882
+            },
+            "hoodBackZ": -0.901,
+            "shellBackZ": -0.921,
+            "hoodInsideShellBack": true
+          },
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.1179,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0,
+              3.199,
+              1.002
+            ],
+            "glasses": [
+              0,
+              3.23,
+              0.888
+            ],
+            "hatMesh": "window-glass"
+          }
+        },
+        "glassesBefore": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.0856,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0,
+              3.196,
+              0.966
+            ],
+            "glasses": [
+              0,
+              3.23,
+              0.888
+            ],
+            "hatMesh": "window-glass"
+          }
+        }
+      }
+    },
+    "hat-rocket": {
+      "id": "hat-rocket",
+      "cn": "冲刺火箭帽",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          2.98,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "adjusted": true,
+      "screenshots": {
+        "full_front_360": "screenshots/full/hat-rocket/hat-rocket-front-360.png",
+        "full_front_375": "screenshots/full/hat-rocket/hat-rocket-front-375.png",
+        "full_front_430": "screenshots/full/hat-rocket/hat-rocket-front-430.png",
+        "full_45_360": "screenshots/full/hat-rocket/hat-rocket-45-360.png",
+        "full_45_375": "screenshots/full/hat-rocket/hat-rocket-45-375.png",
+        "full_45_430": "screenshots/full/hat-rocket/hat-rocket-45-430.png",
+        "full_side_360": "screenshots/full/hat-rocket/hat-rocket-side-360.png",
+        "full_side_375": "screenshots/full/hat-rocket/hat-rocket-side-375.png",
+        "full_side_430": "screenshots/full/hat-rocket/hat-rocket-side-430.png",
+        "closeup_front": "screenshots/closeup/hat-rocket-front.png",
+        "before_front": "screenshots/before-after/hat-rocket-front-before.png",
+        "after_front": "screenshots/before-after/hat-rocket-front-after.png",
+        "closeup_45": "screenshots/closeup/hat-rocket-45.png",
+        "before_45": "screenshots/before-after/hat-rocket-45-before.png",
+        "after_45": "screenshots/before-after/hat-rocket-45-after.png",
+        "closeup_side": "screenshots/closeup/hat-rocket-side.png",
+        "before_side": "screenshots/before-after/hat-rocket-side-before.png",
+        "after_side": "screenshots/before-after/hat-rocket-side-after.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "hat-rocket",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                0.9584,
+                5.5702,
+                0.9012
+              ],
+              "size": [
+                1.9168,
+                5.5702,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.6652,
+                3.9973,
+                -0.4154
+              ],
+              "max": [
+                0.8684,
+                5.5702,
+                0.5205
+              ],
+              "size": [
+                1.5336,
+                1.5729,
+                0.9359
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 2551,
+            "penetration": {
+              "insideCount": 44,
+              "maxDepth": 0.1097,
+              "minSigned": 0.8858
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 2551,
+            "belowHoodCount": 40,
+            "below6cmCount": 22,
+            "maxEmbed": -0.1001,
+            "capMinGap": -0.1001,
+            "capMaxGap": 1.4389,
+            "contactCount": 22,
+            "contactMinGap": -0.1001,
+            "contactMaxGap": 1.4389
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 315,
+            "contact": 2,
+            "floating": 307,
+            "floatMax": 0.7076,
+            "embedded": 6,
+            "uncovered": 657,
+            "gapMin": 0.0098,
+            "gapMax": 0.7076,
+            "gapAvg": 0.1988
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 2551,
+            "maxY": 5.5465,
+            "minY": 4.0088,
+            "maxX": 0.8489,
+            "minX": -0.6638,
+            "outsideRect": 1054,
+            "outsideCircle": 1054,
+            "topOver": 0.946,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.7915
+          },
+          "parts": {
+            "rocket-body": {
+              "min": [
+                -0.23,
+                4.245,
+                -0.325
+              ],
+              "max": [
+                0.483,
+                5.116,
+                0.325
+              ],
+              "count": 244
+            },
+            "nose": {
+              "min": [
+                -0.136,
+                5.066,
+                -0.296
+              ],
+              "max": [
+                0.491,
+                5.57,
+                0.296
+              ],
+              "count": 163
+            },
+            "rocket-base": {
+              "min": [
+                -0.254,
+                4.177,
+                -0.344
+              ],
+              "max": [
+                0.44,
+                4.346,
+                0.344
+              ],
+              "count": 244
+            },
+            "hat-band": {
+              "min": [
+                -0.33,
+                4.12,
+                -0.415
+              ],
+              "max": [
+                0.507,
+                4.288,
+                0.415
+              ],
+              "count": 735
+            },
+            "rocket-window-frame": {
+              "min": [
+                -0.058,
+                4.618,
+                0.251
+              ],
+              "max": [
+                0.333,
+                5.009,
+                0.335
+              ],
+              "count": 735
+            },
+            "rocket-window": {
+              "min": [
+                0.022,
+                4.698,
+                0.301
+              ],
+              "max": [
+                0.253,
+                4.929,
+                0.301
+              ],
+              "count": 34
+            },
+            "side-fin": {
+              "min": [
+                -0.665,
+                4.257,
+                0.282
+              ],
+              "max": [
+                -0.124,
+                4.558,
+                0.52
+              ],
+              "count": 132
+            },
+            "side-fin_1": {
+              "min": [
+                0.327,
+                4.177,
+                0.282
+              ],
+              "max": [
+                0.868,
+                4.478,
+                0.52
+              ],
+              "count": 132
+            },
+            "rear-fin": {
+              "min": [
+                -0.07,
+                3.997,
+                -0.32
+              ],
+              "max": [
+                0.239,
+                4.31,
+                -0.119
+              ],
+              "count": 132
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "hat-rocket",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                0.9584,
+                5.4502,
+                0.9012
+              ],
+              "size": [
+                1.9168,
+                5.4502,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.6652,
+                3.8773,
+                -0.4154
+              ],
+              "max": [
+                0.8684,
+                5.4502,
+                0.5205
+              ],
+              "size": [
+                1.5336,
+                1.5729,
+                0.9359
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 2551,
+            "penetration": {
+              "insideCount": 227,
+              "maxDepth": 0.2149,
+              "minSigned": 0.7762
+            },
+            "transform": {
+              "position": [
+                0,
+                2.98,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 2551,
+            "belowHoodCount": 211,
+            "below6cmCount": 76,
+            "maxEmbed": -0.2201,
+            "capMinGap": -0.2201,
+            "capMaxGap": 1.3189,
+            "contactCount": 404,
+            "contactMinGap": -0.2201,
+            "contactMaxGap": 1.3189
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 315,
+            "contact": 47,
+            "floating": 134,
+            "floatMax": 0.5876,
+            "embedded": 134,
+            "uncovered": 657,
+            "gapMin": 0.0009,
+            "gapMax": 0.5876,
+            "gapAvg": 0.1093
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 2551,
+            "maxY": 5.4265,
+            "minY": 3.8888,
+            "maxX": 0.8489,
+            "minX": -0.6638,
+            "outsideRect": 868,
+            "outsideCircle": 896,
+            "topOver": 0.826,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.6715
+          },
+          "parts": {
+            "rocket-body": {
+              "min": [
+                -0.23,
+                4.125,
+                -0.325
+              ],
+              "max": [
+                0.483,
+                4.996,
+                0.325
+              ],
+              "count": 244
+            },
+            "nose": {
+              "min": [
+                -0.136,
+                4.946,
+                -0.296
+              ],
+              "max": [
+                0.491,
+                5.45,
+                0.296
+              ],
+              "count": 163
+            },
+            "rocket-base": {
+              "min": [
+                -0.254,
+                4.057,
+                -0.344
+              ],
+              "max": [
+                0.44,
+                4.226,
+                0.344
+              ],
+              "count": 244
+            },
+            "hat-band": {
+              "min": [
+                -0.33,
+                4,
+                -0.415
+              ],
+              "max": [
+                0.507,
+                4.168,
+                0.415
+              ],
+              "count": 735
+            },
+            "rocket-window-frame": {
+              "min": [
+                -0.058,
+                4.498,
+                0.251
+              ],
+              "max": [
+                0.333,
+                4.889,
+                0.335
+              ],
+              "count": 735
+            },
+            "rocket-window": {
+              "min": [
+                0.022,
+                4.578,
+                0.301
+              ],
+              "max": [
+                0.253,
+                4.809,
+                0.301
+              ],
+              "count": 34
+            },
+            "side-fin": {
+              "min": [
+                -0.665,
+                4.137,
+                0.282
+              ],
+              "max": [
+                -0.124,
+                4.438,
+                0.52
+              ],
+              "count": 132
+            },
+            "side-fin_1": {
+              "min": [
+                0.327,
+                4.057,
+                0.282
+              ],
+              "max": [
+                0.868,
+                4.358,
+                0.52
+              ],
+              "count": 132
+            },
+            "rear-fin": {
+              "min": [
+                -0.07,
+                3.877,
+                -0.32
+              ],
+              "max": [
+                0.239,
+                4.19,
+                -0.119
+              ],
+              "count": 132
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              2.98,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              2.98,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.8137,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0.369,
+              4.098,
+              0.509
+            ],
+            "glasses": [
+              0.303,
+              3.354,
+              0.83
+            ],
+            "hatMesh": "side-fin_1"
+          }
+        },
+        "glassesBefore": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.9213,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0.187,
+              4.155,
+              0.382
+            ],
+            "glasses": [
+              0.267,
+              3.354,
+              0.83
+            ],
+            "hatMesh": "hat-band"
+          }
+        }
+      }
+    },
+    "hat-lighthouse": {
+      "id": "hat-lighthouse",
+      "cn": "领航灯塔帽",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "adjusted": false,
+      "screenshots": {
+        "full_front_360": "screenshots/full/hat-lighthouse/hat-lighthouse-front-360.png",
+        "full_front_375": "screenshots/full/hat-lighthouse/hat-lighthouse-front-375.png",
+        "full_front_430": "screenshots/full/hat-lighthouse/hat-lighthouse-front-430.png",
+        "full_45_360": "screenshots/full/hat-lighthouse/hat-lighthouse-45-360.png",
+        "full_45_375": "screenshots/full/hat-lighthouse/hat-lighthouse-45-375.png",
+        "full_45_430": "screenshots/full/hat-lighthouse/hat-lighthouse-45-430.png",
+        "full_side_360": "screenshots/full/hat-lighthouse/hat-lighthouse-side-360.png",
+        "full_side_375": "screenshots/full/hat-lighthouse/hat-lighthouse-side-375.png",
+        "full_side_430": "screenshots/full/hat-lighthouse/hat-lighthouse-side-430.png",
+        "closeup_front": "screenshots/closeup/hat-lighthouse-front.png",
+        "closeup_45": "screenshots/closeup/hat-lighthouse-45.png",
+        "closeup_side": "screenshots/closeup/hat-lighthouse-side.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "hat-lighthouse",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.2224,
+                5.3538,
+                0.9012
+              ],
+              "size": [
+                2.1808,
+                5.3538,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.6303,
+                3.9595,
+                -0.6303
+              ],
+              "max": [
+                1.2224,
+                5.3538,
+                0.6303
+              ],
+              "size": [
+                1.8527,
+                1.3943,
+                1.2606
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 4543,
+            "penetration": {
+              "insideCount": 160,
+              "maxDepth": 0.1709,
+              "minSigned": 0.822
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 4510,
+            "belowHoodCount": 184,
+            "below6cmCount": 120,
+            "maxEmbed": -0.1817,
+            "capMinGap": -0.1817,
+            "capMaxGap": 1.2132,
+            "contactCount": 56,
+            "contactMinGap": -0.1817,
+            "contactMaxGap": 1.2132
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 522,
+            "contact": 39,
+            "floating": 148,
+            "floatMax": 1.2611,
+            "embedded": 335,
+            "uncovered": 450,
+            "gapMin": 0.0001,
+            "gapMax": 1.2611,
+            "gapAvg": 0.1085
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 4543,
+            "maxY": 5.3538,
+            "minY": 3.9595,
+            "maxX": 1.2224,
+            "minX": -0.6303,
+            "outsideRect": 3689,
+            "outsideCircle": 3749,
+            "topOver": 0.7533,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.5988
+          },
+          "parts": {
+            "tower": {
+              "min": [
+                -0.583,
+                3.979,
+                -0.583
+              ],
+              "max": [
+                0.583,
+                4.609,
+                0.583
+              ],
+              "count": 244
+            },
+            "stripe-lower": {
+              "min": [
+                -0.568,
+                4.112,
+                -0.568
+              ],
+              "max": [
+                0.568,
+                4.303,
+                0.568
+              ],
+              "count": 244
+            },
+            "stripe-upper": {
+              "min": [
+                -0.501,
+                4.423,
+                -0.501
+              ],
+              "max": [
+                0.501,
+                4.604,
+                0.501
+              ],
+              "count": 244
+            },
+            "gallery": {
+              "min": [
+                -0.611,
+                4.585,
+                -0.611
+              ],
+              "max": [
+                0.611,
+                4.69,
+                0.611
+              ],
+              "count": 244
+            },
+            "lamp-glass": {
+              "min": [
+                -0.411,
+                4.676,
+                -0.411
+              ],
+              "max": [
+                0.411,
+                5,
+                0.411
+              ],
+              "count": 244
+            },
+            "lamp-mullion": {
+              "min": [
+                0.396,
+                4.666,
+                -0.024
+              ],
+              "max": [
+                0.444,
+                5.01,
+                0.024
+              ],
+              "count": 244
+            },
+            "lamp-mullion_1": {
+              "min": [
+                0.186,
+                4.666,
+                0.34
+              ],
+              "max": [
+                0.234,
+                5.01,
+                0.388
+              ],
+              "count": 244
+            },
+            "lamp-mullion_2": {
+              "min": [
+                -0.234,
+                4.666,
+                0.34
+              ],
+              "max": [
+                -0.186,
+                5.01,
+                0.388
+              ],
+              "count": 244
+            },
+            "lamp-mullion_3": {
+              "min": [
+                -0.444,
+                4.666,
+                -0.024
+              ],
+              "max": [
+                -0.396,
+                5.01,
+                0.024
+              ],
+              "count": 244
+            },
+            "lamp-mullion_4": {
+              "min": [
+                -0.234,
+                4.666,
+                -0.388
+              ],
+              "max": [
+                -0.186,
+                5.01,
+                -0.34
+              ],
+              "count": 244
+            },
+            "lamp-mullion_5": {
+              "min": [
+                0.186,
+                4.666,
+                -0.388
+              ],
+              "max": [
+                0.234,
+                5.01,
+                -0.34
+              ],
+              "count": 244
+            },
+            "lamp": {
+              "min": [
+                -0.124,
+                4.695,
+                -0.124
+              ],
+              "max": [
+                0.124,
+                4.981,
+                0.124
+              ],
+              "count": 693
+            },
+            "roof": {
+              "min": [
+                -0.516,
+                4.991,
+                -0.516
+              ],
+              "max": [
+                0.516,
+                5.258,
+                0.516
+              ],
+              "count": 163
+            },
+            "roof-finial": {
+              "min": [
+                -0.067,
+                5.22,
+                -0.067
+              ],
+              "max": [
+                0.067,
+                5.354,
+                0.067
+              ],
+              "count": 693
+            },
+            "light-beam": {
+              "min": [
+                0.363,
+                4.628,
+                -0.229
+              ],
+              "max": [
+                1.222,
+                5.086,
+                0.229
+              ],
+              "count": 66
+            },
+            "hat-brim": {
+              "min": [
+                -0.63,
+                3.96,
+                -0.63
+              ],
+              "max": [
+                0.63,
+                4.036,
+                0.63
+              ],
+              "count": 244
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "hat-lighthouse",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                1.2224,
+                5.3538,
+                0.9012
+              ],
+              "size": [
+                2.1808,
+                5.3538,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.6303,
+                3.9595,
+                -0.6303
+              ],
+              "max": [
+                1.2224,
+                5.3538,
+                0.6303
+              ],
+              "size": [
+                1.8527,
+                1.3943,
+                1.2606
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 4543,
+            "penetration": {
+              "insideCount": 160,
+              "maxDepth": 0.1709,
+              "minSigned": 0.822
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 4510,
+            "belowHoodCount": 184,
+            "below6cmCount": 120,
+            "maxEmbed": -0.1817,
+            "capMinGap": -0.1817,
+            "capMaxGap": 1.2132,
+            "contactCount": 56,
+            "contactMinGap": -0.1817,
+            "contactMaxGap": 1.2132
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 522,
+            "contact": 39,
+            "floating": 148,
+            "floatMax": 1.2611,
+            "embedded": 335,
+            "uncovered": 450,
+            "gapMin": 0.0001,
+            "gapMax": 1.2611,
+            "gapAvg": 0.1085
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 4543,
+            "maxY": 5.3538,
+            "minY": 3.9595,
+            "maxX": 1.2224,
+            "minX": -0.6303,
+            "outsideRect": 3689,
+            "outsideCircle": 3749,
+            "topOver": 0.7533,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.5988
+          },
+          "parts": {
+            "tower": {
+              "min": [
+                -0.583,
+                3.979,
+                -0.583
+              ],
+              "max": [
+                0.583,
+                4.609,
+                0.583
+              ],
+              "count": 244
+            },
+            "stripe-lower": {
+              "min": [
+                -0.568,
+                4.112,
+                -0.568
+              ],
+              "max": [
+                0.568,
+                4.303,
+                0.568
+              ],
+              "count": 244
+            },
+            "stripe-upper": {
+              "min": [
+                -0.501,
+                4.423,
+                -0.501
+              ],
+              "max": [
+                0.501,
+                4.604,
+                0.501
+              ],
+              "count": 244
+            },
+            "gallery": {
+              "min": [
+                -0.611,
+                4.585,
+                -0.611
+              ],
+              "max": [
+                0.611,
+                4.69,
+                0.611
+              ],
+              "count": 244
+            },
+            "lamp-glass": {
+              "min": [
+                -0.411,
+                4.676,
+                -0.411
+              ],
+              "max": [
+                0.411,
+                5,
+                0.411
+              ],
+              "count": 244
+            },
+            "lamp-mullion": {
+              "min": [
+                0.396,
+                4.666,
+                -0.024
+              ],
+              "max": [
+                0.444,
+                5.01,
+                0.024
+              ],
+              "count": 244
+            },
+            "lamp-mullion_1": {
+              "min": [
+                0.186,
+                4.666,
+                0.34
+              ],
+              "max": [
+                0.234,
+                5.01,
+                0.388
+              ],
+              "count": 244
+            },
+            "lamp-mullion_2": {
+              "min": [
+                -0.234,
+                4.666,
+                0.34
+              ],
+              "max": [
+                -0.186,
+                5.01,
+                0.388
+              ],
+              "count": 244
+            },
+            "lamp-mullion_3": {
+              "min": [
+                -0.444,
+                4.666,
+                -0.024
+              ],
+              "max": [
+                -0.396,
+                5.01,
+                0.024
+              ],
+              "count": 244
+            },
+            "lamp-mullion_4": {
+              "min": [
+                -0.234,
+                4.666,
+                -0.388
+              ],
+              "max": [
+                -0.186,
+                5.01,
+                -0.34
+              ],
+              "count": 244
+            },
+            "lamp-mullion_5": {
+              "min": [
+                0.186,
+                4.666,
+                -0.388
+              ],
+              "max": [
+                0.234,
+                5.01,
+                -0.34
+              ],
+              "count": 244
+            },
+            "lamp": {
+              "min": [
+                -0.124,
+                4.695,
+                -0.124
+              ],
+              "max": [
+                0.124,
+                4.981,
+                0.124
+              ],
+              "count": 693
+            },
+            "roof": {
+              "min": [
+                -0.516,
+                4.991,
+                -0.516
+              ],
+              "max": [
+                0.516,
+                5.258,
+                0.516
+              ],
+              "count": 163
+            },
+            "roof-finial": {
+              "min": [
+                -0.067,
+                5.22,
+                -0.067
+              ],
+              "max": [
+                0.067,
+                5.354,
+                0.067
+              ],
+              "count": 693
+            },
+            "light-beam": {
+              "min": [
+                0.363,
+                4.628,
+                -0.229
+              ],
+              "max": [
+                1.222,
+                5.086,
+                0.229
+              ],
+              "count": 66
+            },
+            "hat-brim": {
+              "min": [
+                -0.63,
+                3.96,
+                -0.63
+              ],
+              "max": [
+                0.63,
+                4.036,
+                0.63
+              ],
+              "count": 244
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.6517,
+          "contact": false,
+          "worst": {
+            "hat": [
+              0.195,
+              3.96,
+              0.599
+            ],
+            "glasses": [
+              0.266,
+              3.358,
+              0.84
+            ],
+            "hatMesh": "hat-brim"
+          }
+        }
+      }
+    },
+    "hat-moon-cradle": {
+      "id": "hat-moon-cradle",
+      "cn": "月牙摇篮帽",
+      "baseTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "adjusted": false,
+      "screenshots": {
+        "full_front_360": "screenshots/full/hat-moon-cradle/hat-moon-cradle-front-360.png",
+        "full_front_375": "screenshots/full/hat-moon-cradle/hat-moon-cradle-front-375.png",
+        "full_front_430": "screenshots/full/hat-moon-cradle/hat-moon-cradle-front-430.png",
+        "full_45_360": "screenshots/full/hat-moon-cradle/hat-moon-cradle-45-360.png",
+        "full_45_375": "screenshots/full/hat-moon-cradle/hat-moon-cradle-45-375.png",
+        "full_45_430": "screenshots/full/hat-moon-cradle/hat-moon-cradle-45-430.png",
+        "full_side_360": "screenshots/full/hat-moon-cradle/hat-moon-cradle-side-360.png",
+        "full_side_375": "screenshots/full/hat-moon-cradle/hat-moon-cradle-side-375.png",
+        "full_side_430": "screenshots/full/hat-moon-cradle/hat-moon-cradle-side-430.png",
+        "closeup_front": "screenshots/closeup/hat-moon-cradle-front.png",
+        "closeup_45": "screenshots/closeup/hat-moon-cradle-45.png",
+        "closeup_side": "screenshots/closeup/hat-moon-cradle-side.png"
+      },
+      "metrics": {
+        "before": {
+          "measure": {
+            "hatId": "hat-moon-cradle",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                0.9584,
+                5.1037,
+                0.9012
+              ],
+              "size": [
+                1.9168,
+                5.1037,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.8547,
+                3.5399,
+                -0.1614
+              ],
+              "max": [
+                0.9487,
+                5.1037,
+                0.3581
+              ],
+              "size": [
+                1.8034,
+                1.5638,
+                0.5195
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 2601,
+            "penetration": {
+              "insideCount": 324,
+              "maxDepth": 0.3388,
+              "minSigned": 0.6471
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 2601,
+            "belowHoodCount": 296,
+            "below6cmCount": 262,
+            "maxEmbed": -0.4271,
+            "capMinGap": -0.4271,
+            "capMaxGap": 0.9891,
+            "contactCount": 46,
+            "contactMinGap": -0.4271,
+            "contactMaxGap": 0.9891
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 189,
+            "contact": 1,
+            "floating": 154,
+            "floatMax": 0.9721,
+            "embedded": 34,
+            "uncovered": 783,
+            "gapMin": 0.02,
+            "gapMax": 0.9721,
+            "gapAvg": 0.6106
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 2601,
+            "maxY": 5.0418,
+            "minY": 3.5832,
+            "maxX": 0.9112,
+            "minX": -0.8103,
+            "outsideRect": 968,
+            "outsideCircle": 1174,
+            "topOver": 0.4413,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.2868
+          },
+          "parts": {
+            "crescent": {
+              "min": [
+                -0.855,
+                3.54,
+                -0.161
+              ],
+              "max": [
+                0.321,
+                5.104,
+                0.2
+              ],
+              "count": 1908
+            },
+            "star-stem": {
+              "min": [
+                0.173,
+                4.437,
+                0.148
+              ],
+              "max": [
+                0.719,
+                5.018,
+                0.294
+              ],
+              "count": 225
+            },
+            "single-star": {
+              "min": [
+                0.465,
+                4.056,
+                0.215
+              ],
+              "max": [
+                0.949,
+                4.522,
+                0.358
+              ],
+              "count": 468
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "after": {
+          "measure": {
+            "hatId": "hat-moon-cradle",
+            "avatarBox": {
+              "min": [
+                -0.9584,
+                0,
+                -0.9012
+              ],
+              "max": [
+                0.9584,
+                5.1037,
+                0.9012
+              ],
+              "size": [
+                1.9168,
+                5.1037,
+                1.8024
+              ]
+            },
+            "hatBox": {
+              "min": [
+                -0.8547,
+                3.5399,
+                -0.1614
+              ],
+              "max": [
+                0.9487,
+                5.1037,
+                0.3581
+              ],
+              "size": [
+                1.8034,
+                1.5638,
+                0.5195
+              ]
+            },
+            "sproutBox": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "sproutVisible": false,
+            "glassesBox": null,
+            "hatVertices": 2601,
+            "penetration": {
+              "insideCount": 324,
+              "maxDepth": 0.3388,
+              "minSigned": 0.6471
+            },
+            "transform": {
+              "position": [
+                0,
+                3.1,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": 0.955
+            }
+          },
+          "analyze": {
+            "hoodTopY": 4.1412,
+            "samples": 2601,
+            "belowHoodCount": 296,
+            "below6cmCount": 262,
+            "maxEmbed": -0.4271,
+            "capMinGap": -0.4271,
+            "capMaxGap": 0.9891,
+            "contactCount": 46,
+            "contactMinGap": -0.4271,
+            "contactMaxGap": 0.9891
+          },
+          "seat": {
+            "cols": 972,
+            "covered": 189,
+            "contact": 1,
+            "floating": 154,
+            "floatMax": 0.9721,
+            "embedded": 34,
+            "uncovered": 783,
+            "gapMin": 0.02,
+            "gapMax": 0.9721,
+            "gapAvg": 0.6106
+          },
+          "poke": null,
+          "quiz": {
+            "topY": 4.6005,
+            "bottomY": 1.2015,
+            "halfW": 1.854,
+            "radius": 1.6995,
+            "vcount": 2601,
+            "maxY": 5.0418,
+            "minY": 3.5832,
+            "maxX": 0.9112,
+            "minX": -0.8103,
+            "outsideRect": 968,
+            "outsideCircle": 1174,
+            "topOver": 0.4413,
+            "hero327TopY": 4.755,
+            "hero327Over": 0.2868
+          },
+          "parts": {
+            "crescent": {
+              "min": [
+                -0.855,
+                3.54,
+                -0.161
+              ],
+              "max": [
+                0.321,
+                5.104,
+                0.2
+              ],
+              "count": 1908
+            },
+            "star-stem": {
+              "min": [
+                0.173,
+                4.437,
+                0.148
+              ],
+              "max": [
+                0.719,
+                5.018,
+                0.294
+              ],
+              "count": 225
+            },
+            "single-star": {
+              "min": [
+                0.465,
+                4.056,
+                0.215
+              ],
+              "max": [
+                0.949,
+                4.522,
+                0.358
+              ],
+              "count": 468
+            }
+          },
+          "follow": {
+            "pose": {
+              "y": 0.06,
+              "rotZ": 0.08
+            },
+            "hatLocalBefore": [
+              0,
+              3.1,
+              0
+            ],
+            "hatLocalAfter": [
+              0,
+              3.1,
+              0
+            ],
+            "hatDrift": 0,
+            "sproutDrift": 0,
+            "hatRootParent": "normalized-avatar",
+            "sproutParentChain": "star-accessories → normalized-avatar"
+          },
+          "diver": null,
+          "sproutTest": {
+            "before": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "after": {
+              "min": [
+                -0.2719,
+                4.0377,
+                -0.0521
+              ],
+              "max": [
+                0.3774,
+                4.5042,
+                0.0646
+              ],
+              "size": [
+                0.6493,
+                0.4665,
+                0.1167
+              ]
+            },
+            "identical": true,
+            "hiddenWhileWorn": true
+          }
+        },
+        "glassesAfter": {
+          "glassesVertices": 1126,
+          "glassesBox": {
+            "min": [
+              -0.6216,
+              3.002,
+              0.2481
+            ],
+            "max": [
+              0.6216,
+              3.358,
+              0.888
+            ],
+            "size": [
+              1.2432,
+              0.356,
+              0.6399
+            ]
+          },
+          "minDistance": 0.4496,
+          "contact": false,
+          "worst": {
+            "hat": [
+              -0.401,
+              3.583,
+              0.174
+            ],
+            "glasses": [
+              -0.601,
+              3.188,
+              0.248
+            ],
+            "hatMesh": "crescent"
+          }
+        }
+      }
+    }
+  },
+  "renderErrors": []
+}

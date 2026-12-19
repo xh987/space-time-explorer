@@ -1,0 +1,1368 @@
+{
+  "schema": "xingya-headwear-batch1/rules-test/v1",
+  "generatedAt": "2026-12-19T04:50:41.371Z",
+  "source": {
+    "review": "headwear-review.json",
+    "formalMapping": "feat/xingya-v1-enhance@5041575 src/v3/{catalog,look-adapter}.js"
+  },
+  "summary": {
+    "checks": 135,
+    "passed": 135,
+    "failed": 0
+  },
+  "failures": [],
+  "formal": {
+    "itemMapHasBatch": {
+      "hat-paper-boat": false,
+      "hat-magnifier": false,
+      "hat-hourglass": false,
+      "hat-rain-cloud": false,
+      "helm-diver": false,
+      "hat-rocket": false,
+      "hat-lighthouse": false,
+      "hat-moon-cradle": false
+    },
+    "slotCounts": {
+      "headwear": 8,
+      "glasses": 6,
+      "top": 7,
+      "back": 8,
+      "tool": 5,
+      "badge": 5,
+      "bg": 5
+    },
+    "slotOrder": [
+      "headwear",
+      "glasses",
+      "top",
+      "back",
+      "tool",
+      "badge",
+      "bg"
+    ],
+    "hasMaskItem": false,
+    "hasEarSlot": false,
+    "hasHairSlot": false,
+    "adapt_hoodFallback": {
+      "look": {
+        "mood": "happy",
+        "headwear": "history-cap",
+        "glasses": "history-glasses"
+      },
+      "theme": "history",
+      "resolutions": [
+        {
+          "slot": "headwear",
+          "formalId": "hat-hood",
+          "modelId": "history-cap",
+          "status": "theme-fallback"
+        },
+        {
+          "slot": "glasses",
+          "formalId": "history-glasses",
+          "modelId": "history-glasses",
+          "status": "exact"
+        }
+      ]
+    },
+    "adapt_batchFallback": {
+      "look": {
+        "mood": "happy",
+        "headwear": "history-cap"
+      },
+      "theme": "history",
+      "resolutions": [
+        {
+          "slot": "headwear",
+          "formalId": "hat-paper-boat",
+          "modelId": "history-cap",
+          "status": "theme-fallback"
+        }
+      ]
+    },
+    "adapt_maskSuppressesGlasses": {
+      "look": {
+        "mood": "happy"
+      },
+      "theme": "history",
+      "resolutions": [
+        {
+          "slot": "glasses",
+          "formalId": "history-glasses",
+          "modelId": null,
+          "status": "suppressed-by-mask"
+        }
+      ]
+    },
+    "resolve_maskDeletesGlasses": {
+      "mask": "face-mask"
+    },
+    "resolve_glassesCoexist": {
+      "headwear": "history-cap",
+      "glasses": "history-glasses"
+    },
+    "presetHeadwear": "history-cap"
+  },
+  "formalGaps": [
+    "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+    "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+    "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+    "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+    "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+    "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+  ],
+  "contractChecks": [
+    {
+      "name": "hat-paper-boat: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "hat-paper-boat",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "hat-paper-boat: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-paper-boat: glasses 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "history-glasses",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-paper-boat: mask 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "face-mask",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-paper-boat: ear 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "ear-hoop",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-paper-boat: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout"
+        ]
+      }
+    },
+    {
+      "name": "hat-paper-boat: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "hat-paper-boat: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "hat-paper-boat: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-paper-boat→hat-magnifier: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-paper-boat→hat-magnifier: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-magnifier"
+    },
+    {
+      "name": "hat-paper-boat: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-paper-boat: 普通件卸下后眼镜/面具/耳饰仍在",
+      "ok": true,
+      "detail": {
+        "glasses": "history-glasses",
+        "mask": "face-mask",
+        "ear": "ear-hoop"
+      }
+    },
+    {
+      "name": "hat-paper-boat: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "hat-paper-boat: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout"
+      ]
+    },
+    {
+      "name": "hat-paper-boat: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "hat-magnifier: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "hat-magnifier",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "hat-magnifier: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-magnifier: glasses 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "history-glasses",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-magnifier: mask 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "face-mask",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-magnifier: ear 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "ear-hoop",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-magnifier: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout"
+        ]
+      }
+    },
+    {
+      "name": "hat-magnifier: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "hat-magnifier: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "hat-magnifier: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-magnifier→hat-paper-boat: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-magnifier→hat-paper-boat: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-paper-boat"
+    },
+    {
+      "name": "hat-magnifier: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-magnifier: 普通件卸下后眼镜/面具/耳饰仍在",
+      "ok": true,
+      "detail": {
+        "glasses": "history-glasses",
+        "mask": "face-mask",
+        "ear": "ear-hoop"
+      }
+    },
+    {
+      "name": "hat-magnifier: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "hat-magnifier: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout"
+      ]
+    },
+    {
+      "name": "hat-magnifier: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "hat-hourglass: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "hat-hourglass",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "hat-hourglass: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-hourglass: glasses 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "history-glasses",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-hourglass: mask 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "face-mask",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-hourglass: ear 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "ear-hoop",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-hourglass: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout"
+        ]
+      }
+    },
+    {
+      "name": "hat-hourglass: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "hat-hourglass: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "hat-hourglass: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-hourglass→hat-paper-boat: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-hourglass→hat-paper-boat: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-paper-boat"
+    },
+    {
+      "name": "hat-hourglass: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-hourglass: 普通件卸下后眼镜/面具/耳饰仍在",
+      "ok": true,
+      "detail": {
+        "glasses": "history-glasses",
+        "mask": "face-mask",
+        "ear": "ear-hoop"
+      }
+    },
+    {
+      "name": "hat-hourglass: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "hat-hourglass: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout"
+      ]
+    },
+    {
+      "name": "hat-hourglass: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "hat-rain-cloud: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "hat-rain-cloud",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "hat-rain-cloud: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rain-cloud: glasses 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "history-glasses",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-rain-cloud: mask 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "face-mask",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-rain-cloud: ear 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "ear-hoop",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-rain-cloud: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout"
+        ]
+      }
+    },
+    {
+      "name": "hat-rain-cloud: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "hat-rain-cloud: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "hat-rain-cloud: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rain-cloud→hat-paper-boat: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rain-cloud→hat-paper-boat: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-paper-boat"
+    },
+    {
+      "name": "hat-rain-cloud: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rain-cloud: 普通件卸下后眼镜/面具/耳饰仍在",
+      "ok": true,
+      "detail": {
+        "glasses": "history-glasses",
+        "mask": "face-mask",
+        "ear": "ear-hoop"
+      }
+    },
+    {
+      "name": "hat-rain-cloud: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "hat-rain-cloud: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout"
+      ]
+    },
+    {
+      "name": "hat-rain-cloud: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "helm-diver: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "helm-diver",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "helm-diver: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout",
+          "hair",
+          "hairFront",
+          "hairBack"
+        ],
+        "sproutVisible": false,
+        "hairVisible": false
+      }
+    },
+    {
+      "name": "helm-diver: glasses 戴帽真正清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "",
+        "removed": [
+          {
+            "slot": "glasses",
+            "itemId": "history-glasses"
+          },
+          {
+            "slot": "mask",
+            "itemId": "face-mask"
+          },
+          {
+            "slot": "ear",
+            "itemId": "ear-hoop"
+          }
+        ]
+      }
+    },
+    {
+      "name": "helm-diver: mask 戴帽真正清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "",
+        "removed": [
+          {
+            "slot": "glasses",
+            "itemId": "history-glasses"
+          },
+          {
+            "slot": "mask",
+            "itemId": "face-mask"
+          },
+          {
+            "slot": "ear",
+            "itemId": "ear-hoop"
+          }
+        ]
+      }
+    },
+    {
+      "name": "helm-diver: ear 戴帽真正清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "",
+        "removed": [
+          {
+            "slot": "glasses",
+            "itemId": "history-glasses"
+          },
+          {
+            "slot": "mask",
+            "itemId": "face-mask"
+          },
+          {
+            "slot": "ear",
+            "itemId": "ear-hoop"
+          }
+        ]
+      }
+    },
+    {
+      "name": "helm-diver: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout",
+          "hair",
+          "hairFront",
+          "hairBack"
+        ]
+      }
+    },
+    {
+      "name": "helm-diver: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "helm-diver: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "helm-diver: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout",
+          "hair",
+          "hairFront",
+          "hairBack"
+        ],
+        "sproutVisible": false,
+        "hairVisible": false
+      }
+    },
+    {
+      "name": "helm-diver→hat-paper-boat: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "helm-diver→hat-paper-boat: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-paper-boat"
+    },
+    {
+      "name": "helm-diver: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "helm-diver: 卸下不自动恢复被清空槽位",
+      "ok": true,
+      "detail": {
+        "cleared": [
+          "glasses",
+          "mask",
+          "ear"
+        ],
+        "layers": {
+          "glasses": "",
+          "mask": "",
+          "ear": ""
+        }
+      }
+    },
+    {
+      "name": "helm-diver: 卸下后已清空件仍保留在 owned",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "helm-diver: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "helm-diver: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout",
+        "hair",
+        "hairFront",
+        "hairBack"
+      ]
+    },
+    {
+      "name": "helm-diver: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "hat-rocket: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "hat-rocket",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "hat-rocket: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rocket: glasses 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "history-glasses",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-rocket: mask 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "face-mask",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-rocket: ear 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "ear-hoop",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-rocket: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout"
+        ]
+      }
+    },
+    {
+      "name": "hat-rocket: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "hat-rocket: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "hat-rocket: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rocket→hat-paper-boat: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rocket→hat-paper-boat: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-paper-boat"
+    },
+    {
+      "name": "hat-rocket: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-rocket: 普通件卸下后眼镜/面具/耳饰仍在",
+      "ok": true,
+      "detail": {
+        "glasses": "history-glasses",
+        "mask": "face-mask",
+        "ear": "ear-hoop"
+      }
+    },
+    {
+      "name": "hat-rocket: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "hat-rocket: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout"
+      ]
+    },
+    {
+      "name": "hat-rocket: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "hat-lighthouse: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "hat-lighthouse",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "hat-lighthouse: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-lighthouse: glasses 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "history-glasses",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-lighthouse: mask 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "face-mask",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-lighthouse: ear 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "ear-hoop",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-lighthouse: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout"
+        ]
+      }
+    },
+    {
+      "name": "hat-lighthouse: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "hat-lighthouse: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "hat-lighthouse: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-lighthouse→hat-paper-boat: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-lighthouse→hat-paper-boat: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-paper-boat"
+    },
+    {
+      "name": "hat-lighthouse: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-lighthouse: 普通件卸下后眼镜/面具/耳饰仍在",
+      "ok": true,
+      "detail": {
+        "glasses": "history-glasses",
+        "mask": "face-mask",
+        "ear": "ear-hoop"
+      }
+    },
+    {
+      "name": "hat-lighthouse: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "hat-lighthouse: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout"
+      ]
+    },
+    {
+      "name": "hat-lighthouse: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "hat-moon-cradle: 同槽替换 hat-hood",
+      "ok": true,
+      "detail": {
+        "headwear": "hat-moon-cradle",
+        "replaced": "hat-hood"
+      }
+    },
+    {
+      "name": "hat-moon-cradle: 戴帽隐藏 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-moon-cradle: glasses 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "glasses",
+        "after": "history-glasses",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-moon-cradle: mask 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "mask",
+        "after": "face-mask",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-moon-cradle: ear 允许共存不清空",
+      "ok": true,
+      "detail": {
+        "slot": "ear",
+        "after": "ear-hoop",
+        "removed": []
+      }
+    },
+    {
+      "name": "hat-moon-cradle: 仅渲染隐藏 hair 时不清 hair 存档",
+      "ok": true,
+      "detail": {
+        "hair": "hair-long",
+        "hidden": [
+          "Sprout"
+        ]
+      }
+    },
+    {
+      "name": "hat-moon-cradle: 触摸 owned 不变",
+      "ok": true,
+      "detail": [
+        "hat-hood",
+        "history-glasses",
+        "face-mask",
+        "ear-hoop",
+        "hat-paper-boat"
+      ]
+    },
+    {
+      "name": "hat-moon-cradle: 其他槽位（top 等）不变",
+      "ok": true,
+      "detail": "history-robe"
+    },
+    {
+      "name": "hat-moon-cradle: suppressVisualSlots 与 visibility 一致",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-moon-cradle→hat-paper-boat: 替换后嫩芽持续隐藏",
+      "ok": true,
+      "detail": {
+        "hidden": [
+          "Sprout"
+        ],
+        "sproutVisible": false,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-moon-cradle→hat-paper-boat: 替换后 headwear 为新件",
+      "ok": true,
+      "detail": "hat-paper-boat"
+    },
+    {
+      "name": "hat-moon-cradle: 卸下恢复 Sprout",
+      "ok": true,
+      "detail": {
+        "hidden": [],
+        "sproutVisible": true,
+        "hairVisible": true
+      }
+    },
+    {
+      "name": "hat-moon-cradle: 普通件卸下后眼镜/面具/耳饰仍在",
+      "ok": true,
+      "detail": {
+        "glasses": "history-glasses",
+        "mask": "face-mask",
+        "ear": "ear-hoop"
+      }
+    },
+    {
+      "name": "hat-moon-cradle: 未知 ID 拒绝且不改 layers",
+      "ok": true,
+      "detail": {
+        "reason": "unknown-item"
+      }
+    },
+    {
+      "name": "hat-moon-cradle: design contract hideNodesOnWear 含 Sprout",
+      "ok": true,
+      "detail": [
+        "Sprout"
+      ]
+    },
+    {
+      "name": "hat-moon-cradle: preserveOwned=true",
+      "ok": true,
+      "detail": {
+        "preserveOwned": true,
+        "restoreClearedGearOnRemove": false
+      }
+    },
+    {
+      "name": "正式映射层：8 件均尚未进入 ITEM_MAP（符合只复验不接商品）",
+      "ok": true,
+      "detail": {
+        "hat-paper-boat": false,
+        "hat-magnifier": false,
+        "hat-hourglass": false,
+        "hat-rain-cloud": false,
+        "helm-diver": false,
+        "hat-rocket": false,
+        "hat-lighthouse": false,
+        "hat-moon-cradle": false
+      }
+    },
+    {
+      "name": "正式映射层：现有眼镜↔面具互斥仍生效（resolveLook 删 glasses）",
+      "ok": true,
+      "detail": {
+        "mask": "face-mask"
+      }
+    },
+    {
+      "name": "正式映射层：adaptLayers 用 suppressed-by-mask 抑制眼镜",
+      "ok": true,
+      "detail": [
+        {
+          "slot": "glasses",
+          "formalId": "history-glasses",
+          "modelId": null,
+          "status": "suppressed-by-mask"
+        }
+      ]
+    },
+    {
+      "name": "正式映射层：眼镜与学科帽可共存",
+      "ok": true,
+      "detail": {
+        "headwear": "history-cap",
+        "glasses": "history-glasses"
+      }
+    },
+    {
+      "name": "正式映射层：hat-hood 不在 3D ITEM_MAP（3D 下走学科主题 fallback，不叠 2D 帽兜）",
+      "ok": true,
+      "detail": [
+        {
+          "slot": "headwear",
+          "formalId": "hat-hood",
+          "modelId": "history-cap",
+          "status": "theme-fallback"
+        },
+        {
+          "slot": "glasses",
+          "formalId": "history-glasses",
+          "modelId": "history-glasses",
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "name": "正式映射层：batch 一件当前按 theme-fallback 处理（接入前）",
+      "ok": true,
+      "detail": [
+        {
+          "slot": "headwear",
+          "formalId": "hat-paper-boat",
+          "modelId": "history-cap",
+          "status": "theme-fallback"
+        }
+      ]
+    }
+  ]
+}

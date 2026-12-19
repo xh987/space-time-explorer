@@ -1,0 +1,544 @@
+{
+  "schema": "xingya-headwear-batch1/v1-transform/v1",
+  "headUnitScale": 0.955,
+  "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+  "note": "position/rotation/scale 为正式 v1 归一化坐标下挂在 normalized-avatar 上的 wrapper（hatRoot 子节点）变换；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，勿重复施加",
+  "items": [
+    {
+      "id": "hat-paper-boat",
+      "cn": "小纸船航海帽",
+      "status": "PASS",
+      "glb": "models/hat-paper-boat.glb",
+      "glbSha256": "d75a43c351059a32f5ddfb069ac99e7fea8e9c761efbae1b326c6736de14e362",
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.035
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "notes": "基线映射即贴合，未改 transform。船底弦带贴兜帽（帽顶点最大嵌入 -0.198、近贴 25 个；两舷 x±1.28 自然外悬，45° 仍有船身厚度）；无穿镜（距 history-glasses 最小 0.5948）；嫩芽戴帽隐藏、卸帽恢复一致；48px 答题页顶部超框 +0.1168（4.717 > 4.6005），需高帽安全框或帆尖收 0.12。"
+    },
+    {
+      "id": "hat-magnifier",
+      "cn": "探索放大镜",
+      "status": "PASS",
+      "glb": "models/hat-magnifier.glb",
+      "glbSha256": "002609edb4814e19d32d78703a426117cce56a522bdfb4691b9546cb0bd02834",
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.04
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "notes": "基线映射即贴合，未改 transform。圆环在额前上方（下缘 3.838 轻贴兜帽额顶，头带最大嵌入 -0.164 属固定带）；45° 镜圈不压眼镜（距 history-glasses 最小 0.4963，镜片下缘距眼镜上沿约 0.48）；手柄悬在左耳侧不穿兜帽；嫩芽隐藏/恢复一致；48px 顶部超框 +0.3372，hero327 超 +0.1827，圆环顶部被裁，需高帽安全框。"
+    },
+    {
+      "id": "hat-hourglass",
+      "cn": "时光沙漏帽",
+      "status": "PASS",
+      "glb": "models/hat-hourglass.glb",
+      "glbSha256": "61b033c751d795a4114a19afc830abd54c52c34010d07f31dac32a722e24f923",
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "notes": "基线映射即贴合，未改 transform。下圆盘落在兜帽顶（座面网格接触 48、嵌入 295，最大嵌入 -0.158 被不透明木盘/沙堆遮住，无视觉穿出；圆盘外沿在兜帽坡面留空约 0.12–0.21（seat gapMax 0.208）属平面盘坐球顶的几何必然）；距 history-glasses 最小 0.6637；嫩芽隐藏后不从玻璃穿出；48px 顶部超框 +0.5432，hero327 超 +0.3887，需高帽安全框。"
+    },
+    {
+      "id": "hat-rain-cloud",
+      "cn": "积雨云小帽",
+      "status": "PASS",
+      "glb": "models/hat-rain-cloud.glb",
+      "glbSha256": "aeb5c569a1a6797e12ef2754cc371c8d78452237aaf77d0ec46aeb3f80ba19d6",
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "notes": "基线映射即贴合，未改 transform。云团中心压入兜帽顶（最大嵌入 -0.25），外侧云团沿兜帽坡面略悬（seat floating 409，floatMax 0.783）但正视/45°/侧视均读作云冠坐顶；三滴雨停在额前（最低 3.760，距 history-glasses 最小 0.4532）；嫩芽隐藏后不从云隙露出；48px 顶部超框 +0.4252，hero327 超 +0.2707，云顶被裁，需高帽安全框。"
+    },
+    {
+      "id": "helm-diver",
+      "cn": "深海潜水盔",
+      "status": "ADJUSTED",
+      "glb": "models/helm-diver.glb",
+      "glbSha256": "69b757e9ad4b9d5d06518b1fcbafcda8ff7b7b1ae3c9063ef3465eb1b1509974",
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.99
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.99
+      },
+      "notes": "scale 0.955→0.99（+3.7%），position/rotation 不变。改前（0.955）45° 圆窗上方有 29 个兜帽顶点穿出壳外（采样点 (0.24,3.86,0.74) 等），壳体后极 z=-0.888 兜帽后极 z=-0.901 外凸 0.013；改后壳外穿出 0、兜帽后极 -0.901 位于壳体后极 -0.921 内侧 0.020（后开口按设计露出兜帽后脑，与参考头模露出参考头一致）。圆窗内双眼/眉/嘴可读；窗玻璃距 history-glasses 最小 0.1179（仍按契约清空 glasses/mask/ear）；改后顶 4.559 < 4.6005，48px 完整无裁切；领圈/颈封未插肩（领圈半径 0.826 > 身体 y=2.16 处最大半径 0.68）。"
+    },
+    {
+      "id": "hat-rocket",
+      "cn": "冲刺火箭帽",
+      "status": "ADJUSTED",
+      "glb": "models/hat-rocket.glb",
+      "glbSha256": "77dad2553b9bb09581cdf9862906a28a896671b333fdb7409b6877bb8c2bd3ef",
+      "formalWrapper": {
+        "position": [
+          0,
+          2.98,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.08
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          2.98,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "notes": "position.y 3.10→2.98（-0.12），scale/rotation 不变。改前环座悬空：hat-band 相对兜帽最小间隙 +0.034（735 顶点 0 个触地），rocket-base 悬空 +0.070，仅后尾翼嵌入 0.10；改后 hat-band 最小间隙 -0.086（111/735 轻压入兜帽、310 个近贴），rocket-base 贴合（-0.05），后尾翼 -0.22 埋入但可见段完整，侧翼外掠最小间隙 0.041/0.084 不穿兜帽；距 history-glasses 最小 0.8137；嫩芽隐藏后不从箭体/尾翼间露出；48px 顶部仍超框 +0.826（5.426，全批最高），hero327 超 +0.6715，鼻尖被裁，必须启高帽安全框（见报告 G5 建议值）。"
+    },
+    {
+      "id": "hat-lighthouse",
+      "cn": "领航灯塔帽",
+      "status": "PASS",
+      "glb": "models/hat-lighthouse.glb",
+      "glbSha256": "55f8f37a441bcb55ce3b6f9054387633758600c1cd5267c8ab48085be5a781d9",
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "notes": "基线映射即贴合，未改 transform。宽塔座落兜帽顶（最大嵌入 -0.182，座面网格接触 39）；单侧光束 x 最大 1.222 < 48px 矩形半宽 1.854，不穿出矩形；距 history-glasses 最小 0.6517；嫩芽隐藏/恢复一致；48px 顶部超框 +0.7533、hero327 超 +0.5988（塔顶圆珠/灯室被裁），需高帽安全框。"
+    },
+    {
+      "id": "hat-moon-cradle",
+      "cn": "月牙摇篮帽",
+      "status": "PASS",
+      "glb": "models/hat-moon-cradle.glb",
+      "glbSha256": "d6d11f4ce2de93f85ad6ee33f726fc675d9f62081789ff9ec8704fd14b97d5ad",
+      "formalWrapper": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "designBaked": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.03
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "note": "以上 rotation 已烘焙进 GLB 的 Geometry 节点 matrix（已验证），wrapper 不要重复施加"
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design",
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "notes": "基线映射即贴合，未改 transform。月牙下弧按设计塞入兜帽左上侧（最大嵌入 -0.427，被兜帽遮住不外露），弧形包住头顶、挂星在右侧偏上（y 4.06..4.52）不落脸颊；距 history-glasses 最小 0.4496；嫩芽隐藏后不从弯月缺口冒出；48px 顶部超框 +0.4413、hero327 超 +0.2868（月牙尖与挂星上缘被裁），需高帽安全框。"
+    }
+  ]
+}

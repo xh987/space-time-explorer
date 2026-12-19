@@ -1,0 +1,950 @@
+{
+  "schema": "xingya-headwear-review/v1",
+  "batch": "xingya-headwear-batch1",
+  "purpose": "Formal v1 GLB fit review only; not production catalog data.",
+  "status": "PENDING_V1",
+  "createdForReview": "2026-12-19",
+  "source": {
+    "repository": "space-time-explorer",
+    "branch": "design/xingya-headwear-batch1",
+    "headCommit": "a467c538d4346d1e825fac300ccf7973b68e124d",
+    "mainCommit": "4a546c711828010481a3d05799bb1da7d7f81642",
+    "note": "HEAD a467c538 is a grafted workspace snapshot with no recorded parent; main 4a546c7 is separate/grafted. Production src tree is identical to main. No commit was created by this handoff.",
+    "designDirectory": "design/xingya-headwear-batch1",
+    "formalV1GlbAvailableInWorkspace": false
+  },
+  "rig": {
+    "origin": "HeadCenter",
+    "unit": "reference-head-radius",
+    "axes": {
+      "up": "+Y",
+      "face": "+Z",
+      "right": "+X",
+      "handedness": "right-handed"
+    },
+    "headCenter": [
+      0,
+      -0.03,
+      0
+    ],
+    "headRadii": [
+      1,
+      1.13,
+      0.92
+    ],
+    "anchors": {
+      "Head": [
+        0,
+        0,
+        0
+      ],
+      "HeadTop": [
+        0,
+        1.1,
+        0.02
+      ],
+      "Sprout": [
+        0.12,
+        1.12,
+        0.04
+      ],
+      "Glasses": [
+        0,
+        0.16,
+        0.91
+      ],
+      "EarL": [
+        -1.02,
+        -0.08,
+        0.08
+      ],
+      "EarR": [
+        1.02,
+        -0.08,
+        0.08
+      ],
+      "Hood": [
+        0,
+        0.02,
+        -0.08
+      ]
+    },
+    "sprout": {
+      "hideWhenHeadwear": true,
+      "restoreWhenHeadwearRemoved": true,
+      "mutation": "visibility-only"
+    },
+    "canvas2d": {
+      "width": 512,
+      "height": 768,
+      "headCenterPx": [
+        266,
+        300
+      ],
+      "pixelsPerUnit": 109,
+      "crownY": 180,
+      "chinY": 420,
+      "glassesBoxPx": [
+        165,
+        270,
+        367,
+        331
+      ],
+      "earBoxPx": [
+        133,
+        298,
+        397,
+        420
+      ],
+      "roundCropPx": [
+        86,
+        76,
+        360,
+        360
+      ],
+      "headCropPx": [
+        128,
+        61,
+        256,
+        371
+      ]
+    }
+  },
+  "globalRules": {
+    "sprout": "hide node on any batch headwear; restore on removal; never delete/persist visibility",
+    "hood": "same headwear slot replacement; replace-hood if split later",
+    "restoreClearedGear": false,
+    "unknownId": "reject without changing layers",
+    "productionImplementationStatus": "not implemented by this design batch"
+  },
+  "items": [
+    {
+      "id": "hat-paper-boat",
+      "name": "小纸船航海帽",
+      "shortName": "纸船",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        -0.035
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": null,
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hideNodesOnWear": [
+          "Sprout"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "coexist",
+        "ear": "coexist",
+        "mask": "subject to existing mask/glasses rules",
+        "beard": "existing beard/mask rules only",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 260,
+        "achievement": null,
+        "recommendation": "常规金币上架，定价 260；首批低门槛轮廓款。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "纸折结构在侧视会变薄；船底与头顶是有意相接，不能再下移，否则遮住眼睛。",
+      "designIntent": "把折纸船的宽船舷和一面偏置纸帆放大成帽子，非对称轮廓避开三尖王冠，48px 仍能认出船形。",
+      "silhouette": "宽船舷 + 单侧纸帆",
+      "minAvatarSize": 36,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        153,
+        167,
+        421,
+        455
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/hat-paper-boat.glb",
+        "product176": "product/hat-paper-boat-176.webp",
+        "avatars": {
+          "36": "avatars/hat-paper-boat-36.png",
+          "48": "avatars/hat-paper-boat-48.png",
+          "64": "avatars/hat-paper-boat-64.png"
+        },
+        "threeViews": "views/hat-paper-boat-three-views.webp",
+        "sproutToggle": "qa/hat-paper-boat-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 38980,
+        "sha256": "d75a43c351059a32f5ddfb069ac99e7fea8e9c761efbae1b326c6736de14e362",
+        "reloadMeshes": 5,
+        "reloadVertices": 945,
+        "boundsSizeReferenceUnits": [
+          2.6442040444960964,
+          1.046635210663578,
+          0.9090000092983246
+        ],
+        "dracoOrMeshopt": false
+      }
+    },
+    {
+      "id": "hat-magnifier",
+      "name": "探索放大镜",
+      "shortName": "放大镜",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0.04
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": null,
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hideNodesOnWear": [
+          "Sprout"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "coexist",
+        "ear": "coexist",
+        "mask": "subject to existing mask/glasses rules",
+        "beard": "existing beard/mask rules only",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 320,
+        "achievement": null,
+        "recommendation": "常规金币上架，定价 320；与探索/地图主题搭配。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "透明镜片在深色背景上可能丢失，需要保留浅色反光和深色外圈；实际镜腿要避开头发。",
+      "designIntent": "把放大镜推到额前，单侧大圆和斜柄形成不对称轮廓，不与圆框眼镜混在同一高度。",
+      "silhouette": "偏置圆环 + 斜手柄",
+      "minAvatarSize": 36,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        171,
+        135,
+        379,
+        485
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/hat-magnifier.glb",
+        "product176": "product/hat-magnifier-176.webp",
+        "avatars": {
+          "36": "avatars/hat-magnifier-36.png",
+          "48": "avatars/hat-magnifier-48.png",
+          "64": "avatars/hat-magnifier-64.png"
+        },
+        "threeViews": "views/hat-magnifier-three-views.webp",
+        "sproutToggle": "qa/hat-magnifier-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 78592,
+        "sha256": "002609edb4814e19d32d78703a426117cce56a522bdfb4691b9546cb0bd02834",
+        "reloadMeshes": 6,
+        "reloadVertices": 1704,
+        "boundsSizeReferenceUnits": [
+          1.7678104104067471,
+          1.4646419632321845,
+          0.7417117059230804
+        ],
+        "dracoOrMeshopt": false
+      }
+    },
+    {
+      "id": "hat-hourglass",
+      "name": "时光沙漏帽",
+      "shortName": "沙漏",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": null,
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hideNodesOnWear": [
+          "Sprout"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "coexist",
+        "ear": "coexist",
+        "mask": "subject to existing mask/glasses rules",
+        "beard": "existing beard/mask rules only",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "achievement",
+        "suggestedPriceCoins": 0,
+        "achievement": {
+          "id": "review_50",
+          "condition": "复习队列毕业 50 题"
+        },
+        "recommendation": "复用现有 review_50；当前未绑定头饰，不新增成就字段。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "玻璃与细沙在 36px 会弱化，因此用宽木盘和双锥轮廓识别；整体偏高，需检查圆形头像安全区。",
+      "designIntent": "纵向收腰的沙漏与学科帽、王冠完全不同，作为复习闭环的可见奖励。",
+      "silhouette": "上下圆盘 + 收腰玻璃",
+      "minAvatarSize": 36,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        171,
+        97,
+        378,
+        523
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/hat-hourglass.glb",
+        "product176": "product/hat-hourglass-176.webp",
+        "avatars": {
+          "36": "avatars/hat-hourglass-36.png",
+          "48": "avatars/hat-hourglass-48.png",
+          "64": "avatars/hat-hourglass-64.png"
+        },
+        "threeViews": "views/hat-hourglass-three-views.webp",
+        "sproutToggle": "qa/hat-hourglass-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 149928,
+        "sha256": "61b033c751d795a4114a19afc830abd54c52c34010d07f31dac32a722e24f923",
+        "reloadMeshes": 13,
+        "reloadVertices": 3561,
+        "boundsSizeReferenceUnits": [
+          1.3799999952316284,
+          1.2149999976158143,
+          1.3799999952316284
+        ],
+        "dracoOrMeshopt": false
+      }
+    },
+    {
+      "id": "hat-rain-cloud",
+      "name": "积雨云小帽",
+      "shortName": "雨云",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": null,
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hideNodesOnWear": [
+          "Sprout"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "coexist",
+        "ear": "coexist",
+        "mask": "subject to existing mask/glasses rules",
+        "beard": "existing beard/mask rules only",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 360,
+        "achievement": null,
+        "recommendation": "常规金币上架，定价 360；可与天气/地理内容做活动陈列。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "云团之间需要明暗分界；雨滴不能继续加长，否则会打到眼镜上沿或被误看成耳坠。",
+      "designIntent": "用五团云朵形成水平蓬松轮廓，雨滴停在太阳穴以上，不挡眼睛也不与耳饰重叠。",
+      "silhouette": "团块云冠 + 垂落雨滴",
+      "minAvatarSize": 36,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        171,
+        117,
+        378,
+        503
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/hat-rain-cloud.glb",
+        "product176": "product/hat-rain-cloud-176.webp",
+        "avatars": {
+          "36": "avatars/hat-rain-cloud-36.png",
+          "48": "avatars/hat-rain-cloud-48.png",
+          "64": "avatars/hat-rain-cloud-64.png"
+        },
+        "threeViews": "views/hat-rain-cloud-three-views.webp",
+        "sproutToggle": "qa/hat-rain-cloud-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 461984,
+        "sha256": "aeb5c569a1a6797e12ef2754cc371c8d78452237aaf77d0ec46aeb3f80ba19d6",
+        "reloadMeshes": 9,
+        "reloadVertices": 12762,
+        "boundsSizeReferenceUnits": [
+          2.1768,
+          1.3254001952648162,
+          1.573000002503395
+        ],
+        "dracoOrMeshopt": false
+      }
+    },
+    {
+      "id": "helm-diver",
+      "name": "深海潜水盔",
+      "shortName": "潜水盔",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": null,
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [
+          "glasses",
+          "mask",
+          "ear"
+        ],
+        "suppressVisualSlots": [
+          "hair"
+        ],
+        "hideNodesOnWear": [
+          "Sprout",
+          "hair",
+          "hairFront",
+          "hairBack"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout",
+          "hair",
+          "hairFront",
+          "hairBack"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "remove-on-wear",
+        "ear": "remove-on-wear",
+        "mask": "remove-on-wear",
+        "beard": "PENDING_V1: diver must define whether beard is visually hidden or cleared; no production rule yet",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 720,
+        "achievement": null,
+        "recommendation": "高价金币款，定价 720；作为首批“完整轮廓”收藏目标。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "参考头模已验证额前空间，但正式发型和胡子厚度未知；面罩与眼镜必须自动摘下，头发只做视觉隐藏、不改拥有状态。",
+      "designIntent": "铜色全罩头盔覆盖头部两侧，圆窗和螺栓在小尺寸下仍是一个明确的头盔，而不是耳机。",
+      "silhouette": "全罩圆盔 + 正面圆窗",
+      "minAvatarSize": 48,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        157,
+        201,
+        406,
+        430
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations",
+          "internal helmet clearance for largest head/hair/beard",
+          "glasses/mask/ear actually removed on wear",
+          "hair hidden visually without changing saved hair"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/helm-diver.glb",
+        "product176": "product/helm-diver-176.webp",
+        "avatars": {
+          "36": "avatars/helm-diver-36.png",
+          "48": "avatars/helm-diver-48.png",
+          "64": "avatars/helm-diver-64.png"
+        },
+        "threeViews": "views/helm-diver-three-views.webp",
+        "sproutToggle": "qa/helm-diver-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 889188,
+        "sha256": "69b757e9ad4b9d5d06518b1fcbafcda8ff7b7b1ae3c9063ef3465eb1b1509974",
+        "reloadMeshes": 22,
+        "reloadVertices": 27665,
+        "boundsSizeReferenceUnits": [
+          2.560000002980232,
+          2.703871775716543,
+          2.0200779700279234
+        ],
+        "dracoOrMeshopt": false
+      }
+    },
+    {
+      "id": "hat-rocket",
+      "name": "冲刺火箭帽",
+      "shortName": "火箭",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        -0.08
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": [
+        0,
+        0.2,
+        0
+      ],
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hideNodesOnWear": [
+          "Sprout"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "coexist",
+        "ear": "coexist",
+        "mask": "subject to existing mask/glasses rules",
+        "beard": "existing beard/mask rules only",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "achievement",
+        "suggestedPriceCoins": 0,
+        "achievement": {
+          "id": "sprint_12",
+          "condition": "抢答赛答对 12 题"
+        },
+        "recommendation": "复用现有 sprint_12；与速度、冲刺语义直接对应。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "倾斜后可能超出旧圆形头像 crop；建议头像框给头饰增加 8% 顶部安全区。尾翼尖端需做圆角，避免显得尖锐。",
+      "designIntent": "火箭垂直指向画面上方，底部三片尾翼像帽座；不用星形或轨道，避开近期灵感双星与全对星环。",
+      "silhouette": "竖立箭体 + 三片尾翼",
+      "minAvatarSize": 36,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        171,
+        31,
+        378,
+        589
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/hat-rocket.glb",
+        "product176": "product/hat-rocket-176.webp",
+        "avatars": {
+          "36": "avatars/hat-rocket-36.png",
+          "48": "avatars/hat-rocket-48.png",
+          "64": "avatars/hat-rocket-64.png"
+        },
+        "threeViews": "views/hat-rocket-three-views.webp",
+        "sproutToggle": "qa/hat-rocket-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 111128,
+        "sha256": "77dad2553b9bb09581cdf9862906a28a896671b333fdb7409b6877bb8c2bd3ef",
+        "reloadMeshes": 9,
+        "reloadVertices": 2551,
+        "boundsSizeReferenceUnits": [
+          1.6058635386405136,
+          1.6469436824135264,
+          0.9799999949336051
+        ],
+        "dracoOrMeshopt": false
+      }
+    },
+    {
+      "id": "hat-lighthouse",
+      "name": "领航灯塔帽",
+      "shortName": "灯塔",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": null,
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hideNodesOnWear": [
+          "Sprout"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "coexist",
+        "ear": "coexist",
+        "mask": "subject to existing mask/glasses rules",
+        "beard": "existing beard/mask rules only",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "achievement",
+        "suggestedPriceCoins": 0,
+        "achievement": {
+          "id": "level_50",
+          "condition": "通关 50 个关卡"
+        },
+        "recommendation": "复用现有 level_50；当前未绑定头饰，适合中期目标。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "横向光束在 36px 可能只剩一个小点，不能承担主要识别；识别依赖塔身边廓。灯室玻璃同样需要深色框。",
+      "designIntent": "以塔座、灯室和一束侧光组成“领航”剪影，和火箭的细长箭体通过宽灯廊与光束区分。",
+      "silhouette": "下宽塔座 + 灯室 + 横向光束",
+      "minAvatarSize": 36,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        171,
+        62,
+        391,
+        558
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/hat-lighthouse.glb",
+        "product176": "product/hat-lighthouse-176.webp",
+        "avatars": {
+          "36": "avatars/hat-lighthouse-36.png",
+          "48": "avatars/hat-lighthouse-48.png",
+          "64": "avatars/hat-lighthouse-64.png"
+        },
+        "threeViews": "views/hat-lighthouse-three-views.webp",
+        "sproutToggle": "qa/hat-lighthouse-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 190656,
+        "sha256": "55f8f37a441bcb55ce3b6f9054387633758600c1cd5267c8ab48085be5a781d9",
+        "reloadMeshes": 16,
+        "reloadVertices": 4543,
+        "boundsSizeReferenceUnits": [
+          1.9400000143051148,
+          1.4599999991059303,
+          1.3200000524520874
+        ],
+        "dracoOrMeshopt": false
+      }
+    },
+    {
+      "id": "hat-moon-cradle",
+      "name": "月牙摇篮帽",
+      "shortName": "月牙",
+      "slot": "headwear",
+      "attach": "ATTACH_Head",
+      "geometryNode": "Geometry",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0,
+        0.03
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "additionalInternalTransform": null,
+      "coordinateBaseline": "reference HeadCenter; +Y up, +Z face, +X character-left; unit = reference head radius; convert to v1 rig before production",
+      "mutualExclusion": {
+        "sameSlotReplace": [
+          "headwear"
+        ],
+        "hood": "same-slot-replace; if hood becomes independent slot, replace-hood",
+        "clearSlotsOnWear": [],
+        "suppressVisualSlots": [],
+        "hideNodesOnWear": [
+          "Sprout"
+        ],
+        "restoreVisibilityOnRemove": [
+          "Sprout"
+        ],
+        "restoreClearedGearOnRemove": false,
+        "preserveOwned": true,
+        "glasses": "coexist",
+        "ear": "coexist",
+        "mask": "subject to existing mask/glasses rules",
+        "beard": "existing beard/mask rules only",
+        "tryOnMustUseSameResolver": true
+      },
+      "acquisition": {
+        "type": "coins",
+        "suggestedPriceCoins": 420,
+        "achievement": null,
+        "recommendation": "常规金币上架，定价 420；挂星不可做成第二圈轨道，避开全对星环。",
+        "productionConfigChanged": false
+      },
+      "knownRisk": "月牙下端靠近左耳上沿，长耳线仍可能穿插；正式耳饰需逐件复测。垂星不使用细链，避免小尺寸消失。",
+      "designIntent": "一弯厚月牙从一侧抱住头顶，缺口朝右，只有一颗垂星；与对称王冠、双星天线拉开差异。",
+      "silhouette": "侧抱头部的弯月 + 单颗挂星",
+      "minAvatarSize": 36,
+      "avatarFit": "full-alpha-bbox contain with 3.5% padding in reference proof; not an app crop preset",
+      "avatarSourceBBox720": [
+        171,
+        113,
+        378,
+        507
+      ],
+      "fitCheck": {
+        "status": "PENDING_V1",
+        "formalModelTested": false,
+        "blockingChecks": [
+          "G1-G7 in FIT-CHECK.md",
+          "hood replacement and sprout restore",
+          "48px answer-page and 36px entry safety",
+          "long hair / long earring / glasses / mask combinations"
+        ],
+        "v1Transform": null,
+        "v1Result": null,
+        "v1Notes": null
+      },
+      "files": {
+        "glb": "models/hat-moon-cradle.glb",
+        "product176": "product/hat-moon-cradle-176.webp",
+        "avatars": {
+          "36": "avatars/hat-moon-cradle-36.png",
+          "48": "avatars/hat-moon-cradle-48.png",
+          "64": "avatars/hat-moon-cradle-64.png"
+        },
+        "threeViews": "views/hat-moon-cradle-three-views.webp",
+        "sproutToggle": "qa/hat-moon-cradle-sprout-toggle.webp"
+      },
+      "glbInfo": {
+        "bytes": 90216,
+        "sha256": "d6d11f4ce2de93f85ad6ee33f726fc675d9f62081789ff9ec8704fd14b97d5ad",
+        "reloadMeshes": 3,
+        "reloadVertices": 2601,
+        "boundsSizeReferenceUnits": [
+          1.8884165158049435,
+          1.6374907656022832,
+          0.5439999997615814
+        ],
+        "dracoOrMeshopt": false
+      }
+    }
+  ]
+}

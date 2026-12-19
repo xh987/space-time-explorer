@@ -1,0 +1,3545 @@
+{
+  "schema": "xingya-headwear-batch1/v1-fit-results/v1",
+  "reviewDate": "2026-12-19",
+  "reviewer": "开发工程师",
+  "branch": "fit/xingya-headwear-batch1 (from main 4a546c7)",
+  "scope": "只复验：不改正式商品配置、不接商店；不在 main 合并、不 push、不打包",
+  "statusLegend": {
+    "PASS": "设计基线映射直接贴合正式 v1 模型，未改 transform",
+    "ADJUSTED": "通过 position/rotation/scale 调整后在正式 v1 模型上贴合",
+    "BLOCKED": "调整 transform 后仍无法贴合/严重穿模，需改模型或方案",
+    "fitCheckConclusion": "PASS_WITH_FIX = 按 FIT-CHECK §0 完整口径（含 48px 安全框与 G3/G4/G7 正式接入规则）尚未全部满足；本轮为贴合复验，未改正式配置"
+  },
+  "summary": {
+    "total": 8,
+    "pass": 6,
+    "adjusted": 2,
+    "blocked": 0,
+    "topSafety48Pass": 1,
+    "topSafety48Fail": 7,
+    "maxFinalTopY": 5.426,
+    "highHatSafeFrame": {
+      "requiredTopY": 5.476,
+      "quiz": {
+        "viewHeight": 6.48,
+        "targetY": 2.43,
+        "crop": [
+          0.14,
+          0.03,
+          0.72,
+          0.66
+        ],
+        "keepsBottomWorldY": 1.2,
+        "note": "保持 beta.7 快照 crop 比例，全视拉远；48px 中人物约缩小到 0.79×"
+      },
+      "hero327": {
+        "viewHeight": 5.68,
+        "targetY": 2.64,
+        "note": "327×327 伙伴页 hero 全视"
+      }
+    }
+  },
+  "record": {
+    "v1Glb": "reports/dev/xingya-headwear-batch1/assets/xingya-base.glb",
+    "v1GlbVersion": "feat/xingya-v1-enhance@5041575 src/static/xingya-base.glb（beta.7 生产导出同文件）",
+    "v1GlbSha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "maskPngSha256": "ab3e2dc808cc9492d111b19c8282f1f330b0b73fd9b06bd96d1d308e216ab2f8",
+    "headBone": "无骨骼/无 Head 骨骼节点；正式模型为单一 Mesh（节点名 \"Mesh\"），经 normalizeAvatar(root, 4.15) 归一化：总高 4.15、底部 y=0、x/z 居中；兜帽顶实测 y=4.1412（x=0,z=0），网格最高点 4.1500（归一化前顶高 4.15 边界），x 半径 0.9584、z 半径 0.9012",
+    "headWorldMatrix": "identity（avatar root 位于世界原点；三个正式 v3 模块与 harness 均挂在其子节点下）",
+    "unitConversion": "设计参考单位 → 正式 v1 归一化坐标：formal = (0, 3.10, 0) + 0.955 × design（x、y、z 同比例）。校验：设计 HeadTop=1.1 → 3.10+0.955×1.1=4.1505，实测兜帽顶 4.1412（差 0.009）；设计头中心 y=-0.03 → 3.071，实测面部中心约 3.08",
+    "sprout": "节点名 \"sprout\"；父节点 \"star-accessories\"（父链到 normalized-avatar）；默认 visible=true（裸头基准）；改头像时由调用方按契约隐藏，卸帽恢复",
+    "hood": "正式 v1 无独立 hood 节点：兜帽是基础身体 Mesh 本体（base GLB 单 Mesh，刘海烘焙在贴图）；2D 遗留物 hat-hood 不在 3D ITEM_MAP",
+    "glasses": "正式 GLB 无眼镜节点；由 vendor/wearables.js buildWearable(ITEM_MAP.get(\"history-glasses\")) 生成并挂在 review-glasses-root",
+    "ear": "无 EarL / EarR 节点，正式 3D 无耳饰商品",
+    "hair": "无独立 hair/hairFront/hairBack 节点（仅贴图刘海）",
+    "client": "Chromium (Google Chrome) headless + SwiftShader 软件 WebGL；three.js 0.161.0；playwright-core；Node v22.23.4",
+    "device": "云端 Linux 容器（无硬 GPU）；仅做几何/贴合/外观复验，不做真机帧率",
+    "reviewer": "开发工程师",
+    "date": "2026-12-19",
+    "harness": "reports/dev/xingya-headwear-batch1/harness/（fit.js / run-review.mjs / rules-test.mjs / compose.py）",
+    "inputPackage": {
+      "file": "xingya-headwear-batch1-v1-fit-review.tar.gz",
+      "bytes": 5408416,
+      "sha256": "39ef0c5d6e151de711c1622483026756ffb8f7a250ad5fb137c2c8d481cc34e5",
+      "modelsDir": "reports/dev/xingya-headwear-batch1/models/",
+      "missingFromPackage": "rules.mjs 依赖的 ./items.mjs 未随包提供（SHA256SUMS/FILE-LIST 中均无），已按 headwear-review.json mutualExclusion 重建等价规则验证"
+    }
+  },
+  "rules": {
+    "schema": "xingya-headwear-batch1/rules-test/v1",
+    "generatedAt": "2026-12-19T04:50:41.371Z",
+    "source": {
+      "review": "headwear-review.json",
+      "formalMapping": "feat/xingya-v1-enhance@5041575 src/v3/{catalog,look-adapter}.js"
+    },
+    "summary": {
+      "checks": 135,
+      "passed": 135,
+      "failed": 0
+    },
+    "failures": [],
+    "formal": {
+      "itemMapHasBatch": {
+        "hat-paper-boat": false,
+        "hat-magnifier": false,
+        "hat-hourglass": false,
+        "hat-rain-cloud": false,
+        "helm-diver": false,
+        "hat-rocket": false,
+        "hat-lighthouse": false,
+        "hat-moon-cradle": false
+      },
+      "slotCounts": {
+        "headwear": 8,
+        "glasses": 6,
+        "top": 7,
+        "back": 8,
+        "tool": 5,
+        "badge": 5,
+        "bg": 5
+      },
+      "slotOrder": [
+        "headwear",
+        "glasses",
+        "top",
+        "back",
+        "tool",
+        "badge",
+        "bg"
+      ],
+      "hasMaskItem": false,
+      "hasEarSlot": false,
+      "hasHairSlot": false,
+      "adapt_hoodFallback": {
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "glasses": "history-glasses"
+        },
+        "theme": "history",
+        "resolutions": [
+          {
+            "slot": "headwear",
+            "formalId": "hat-hood",
+            "modelId": "history-cap",
+            "status": "theme-fallback"
+          },
+          {
+            "slot": "glasses",
+            "formalId": "history-glasses",
+            "modelId": "history-glasses",
+            "status": "exact"
+          }
+        ]
+      },
+      "adapt_batchFallback": {
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap"
+        },
+        "theme": "history",
+        "resolutions": [
+          {
+            "slot": "headwear",
+            "formalId": "hat-paper-boat",
+            "modelId": "history-cap",
+            "status": "theme-fallback"
+          }
+        ]
+      },
+      "adapt_maskSuppressesGlasses": {
+        "look": {
+          "mood": "happy"
+        },
+        "theme": "history",
+        "resolutions": [
+          {
+            "slot": "glasses",
+            "formalId": "history-glasses",
+            "modelId": null,
+            "status": "suppressed-by-mask"
+          }
+        ]
+      },
+      "resolve_maskDeletesGlasses": {
+        "mask": "face-mask"
+      },
+      "resolve_glassesCoexist": {
+        "headwear": "history-cap",
+        "glasses": "history-glasses"
+      },
+      "presetHeadwear": "history-cap"
+    },
+    "formalGaps": [
+      "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+      "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+      "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+      "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+      "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+      "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+    ],
+    "contractChecks": [
+      {
+        "name": "hat-paper-boat: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "hat-paper-boat",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "hat-paper-boat: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-paper-boat: glasses 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "history-glasses",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-paper-boat: mask 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "face-mask",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-paper-boat: ear 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "ear-hoop",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-paper-boat: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout"
+          ]
+        }
+      },
+      {
+        "name": "hat-paper-boat: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "hat-paper-boat: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "hat-paper-boat: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-paper-boat→hat-magnifier: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-paper-boat→hat-magnifier: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-magnifier"
+      },
+      {
+        "name": "hat-paper-boat: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-paper-boat: 普通件卸下后眼镜/面具/耳饰仍在",
+        "ok": true,
+        "detail": {
+          "glasses": "history-glasses",
+          "mask": "face-mask",
+          "ear": "ear-hoop"
+        }
+      },
+      {
+        "name": "hat-paper-boat: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "hat-paper-boat: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout"
+        ]
+      },
+      {
+        "name": "hat-paper-boat: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "hat-magnifier: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "hat-magnifier",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "hat-magnifier: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-magnifier: glasses 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "history-glasses",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-magnifier: mask 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "face-mask",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-magnifier: ear 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "ear-hoop",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-magnifier: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout"
+          ]
+        }
+      },
+      {
+        "name": "hat-magnifier: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "hat-magnifier: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "hat-magnifier: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-magnifier→hat-paper-boat: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-magnifier→hat-paper-boat: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-paper-boat"
+      },
+      {
+        "name": "hat-magnifier: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-magnifier: 普通件卸下后眼镜/面具/耳饰仍在",
+        "ok": true,
+        "detail": {
+          "glasses": "history-glasses",
+          "mask": "face-mask",
+          "ear": "ear-hoop"
+        }
+      },
+      {
+        "name": "hat-magnifier: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "hat-magnifier: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout"
+        ]
+      },
+      {
+        "name": "hat-magnifier: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "hat-hourglass: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "hat-hourglass",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "hat-hourglass: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-hourglass: glasses 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "history-glasses",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-hourglass: mask 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "face-mask",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-hourglass: ear 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "ear-hoop",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-hourglass: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout"
+          ]
+        }
+      },
+      {
+        "name": "hat-hourglass: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "hat-hourglass: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "hat-hourglass: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-hourglass→hat-paper-boat: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-hourglass→hat-paper-boat: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-paper-boat"
+      },
+      {
+        "name": "hat-hourglass: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-hourglass: 普通件卸下后眼镜/面具/耳饰仍在",
+        "ok": true,
+        "detail": {
+          "glasses": "history-glasses",
+          "mask": "face-mask",
+          "ear": "ear-hoop"
+        }
+      },
+      {
+        "name": "hat-hourglass: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "hat-hourglass: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout"
+        ]
+      },
+      {
+        "name": "hat-hourglass: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "hat-rain-cloud: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "hat-rain-cloud",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "hat-rain-cloud: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rain-cloud: glasses 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "history-glasses",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-rain-cloud: mask 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "face-mask",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-rain-cloud: ear 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "ear-hoop",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-rain-cloud: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout"
+          ]
+        }
+      },
+      {
+        "name": "hat-rain-cloud: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "hat-rain-cloud: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "hat-rain-cloud: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rain-cloud→hat-paper-boat: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rain-cloud→hat-paper-boat: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-paper-boat"
+      },
+      {
+        "name": "hat-rain-cloud: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rain-cloud: 普通件卸下后眼镜/面具/耳饰仍在",
+        "ok": true,
+        "detail": {
+          "glasses": "history-glasses",
+          "mask": "face-mask",
+          "ear": "ear-hoop"
+        }
+      },
+      {
+        "name": "hat-rain-cloud: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "hat-rain-cloud: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout"
+        ]
+      },
+      {
+        "name": "hat-rain-cloud: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "helm-diver: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "helm-diver",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "helm-diver: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout",
+            "hair",
+            "hairFront",
+            "hairBack"
+          ],
+          "sproutVisible": false,
+          "hairVisible": false
+        }
+      },
+      {
+        "name": "helm-diver: glasses 戴帽真正清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "",
+          "removed": [
+            {
+              "slot": "glasses",
+              "itemId": "history-glasses"
+            },
+            {
+              "slot": "mask",
+              "itemId": "face-mask"
+            },
+            {
+              "slot": "ear",
+              "itemId": "ear-hoop"
+            }
+          ]
+        }
+      },
+      {
+        "name": "helm-diver: mask 戴帽真正清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "",
+          "removed": [
+            {
+              "slot": "glasses",
+              "itemId": "history-glasses"
+            },
+            {
+              "slot": "mask",
+              "itemId": "face-mask"
+            },
+            {
+              "slot": "ear",
+              "itemId": "ear-hoop"
+            }
+          ]
+        }
+      },
+      {
+        "name": "helm-diver: ear 戴帽真正清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "",
+          "removed": [
+            {
+              "slot": "glasses",
+              "itemId": "history-glasses"
+            },
+            {
+              "slot": "mask",
+              "itemId": "face-mask"
+            },
+            {
+              "slot": "ear",
+              "itemId": "ear-hoop"
+            }
+          ]
+        }
+      },
+      {
+        "name": "helm-diver: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout",
+            "hair",
+            "hairFront",
+            "hairBack"
+          ]
+        }
+      },
+      {
+        "name": "helm-diver: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "helm-diver: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "helm-diver: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout",
+            "hair",
+            "hairFront",
+            "hairBack"
+          ],
+          "sproutVisible": false,
+          "hairVisible": false
+        }
+      },
+      {
+        "name": "helm-diver→hat-paper-boat: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "helm-diver→hat-paper-boat: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-paper-boat"
+      },
+      {
+        "name": "helm-diver: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "helm-diver: 卸下不自动恢复被清空槽位",
+        "ok": true,
+        "detail": {
+          "cleared": [
+            "glasses",
+            "mask",
+            "ear"
+          ],
+          "layers": {
+            "glasses": "",
+            "mask": "",
+            "ear": ""
+          }
+        }
+      },
+      {
+        "name": "helm-diver: 卸下后已清空件仍保留在 owned",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "helm-diver: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "helm-diver: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout",
+          "hair",
+          "hairFront",
+          "hairBack"
+        ]
+      },
+      {
+        "name": "helm-diver: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "hat-rocket: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "hat-rocket",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "hat-rocket: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rocket: glasses 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "history-glasses",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-rocket: mask 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "face-mask",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-rocket: ear 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "ear-hoop",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-rocket: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout"
+          ]
+        }
+      },
+      {
+        "name": "hat-rocket: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "hat-rocket: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "hat-rocket: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rocket→hat-paper-boat: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rocket→hat-paper-boat: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-paper-boat"
+      },
+      {
+        "name": "hat-rocket: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-rocket: 普通件卸下后眼镜/面具/耳饰仍在",
+        "ok": true,
+        "detail": {
+          "glasses": "history-glasses",
+          "mask": "face-mask",
+          "ear": "ear-hoop"
+        }
+      },
+      {
+        "name": "hat-rocket: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "hat-rocket: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout"
+        ]
+      },
+      {
+        "name": "hat-rocket: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "hat-lighthouse: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "hat-lighthouse",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "hat-lighthouse: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-lighthouse: glasses 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "history-glasses",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-lighthouse: mask 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "face-mask",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-lighthouse: ear 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "ear-hoop",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-lighthouse: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout"
+          ]
+        }
+      },
+      {
+        "name": "hat-lighthouse: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "hat-lighthouse: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "hat-lighthouse: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-lighthouse→hat-paper-boat: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-lighthouse→hat-paper-boat: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-paper-boat"
+      },
+      {
+        "name": "hat-lighthouse: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-lighthouse: 普通件卸下后眼镜/面具/耳饰仍在",
+        "ok": true,
+        "detail": {
+          "glasses": "history-glasses",
+          "mask": "face-mask",
+          "ear": "ear-hoop"
+        }
+      },
+      {
+        "name": "hat-lighthouse: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "hat-lighthouse: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout"
+        ]
+      },
+      {
+        "name": "hat-lighthouse: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "hat-moon-cradle: 同槽替换 hat-hood",
+        "ok": true,
+        "detail": {
+          "headwear": "hat-moon-cradle",
+          "replaced": "hat-hood"
+        }
+      },
+      {
+        "name": "hat-moon-cradle: 戴帽隐藏 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-moon-cradle: glasses 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "glasses",
+          "after": "history-glasses",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-moon-cradle: mask 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "mask",
+          "after": "face-mask",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-moon-cradle: ear 允许共存不清空",
+        "ok": true,
+        "detail": {
+          "slot": "ear",
+          "after": "ear-hoop",
+          "removed": []
+        }
+      },
+      {
+        "name": "hat-moon-cradle: 仅渲染隐藏 hair 时不清 hair 存档",
+        "ok": true,
+        "detail": {
+          "hair": "hair-long",
+          "hidden": [
+            "Sprout"
+          ]
+        }
+      },
+      {
+        "name": "hat-moon-cradle: 触摸 owned 不变",
+        "ok": true,
+        "detail": [
+          "hat-hood",
+          "history-glasses",
+          "face-mask",
+          "ear-hoop",
+          "hat-paper-boat"
+        ]
+      },
+      {
+        "name": "hat-moon-cradle: 其他槽位（top 等）不变",
+        "ok": true,
+        "detail": "history-robe"
+      },
+      {
+        "name": "hat-moon-cradle: suppressVisualSlots 与 visibility 一致",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-moon-cradle→hat-paper-boat: 替换后嫩芽持续隐藏",
+        "ok": true,
+        "detail": {
+          "hidden": [
+            "Sprout"
+          ],
+          "sproutVisible": false,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-moon-cradle→hat-paper-boat: 替换后 headwear 为新件",
+        "ok": true,
+        "detail": "hat-paper-boat"
+      },
+      {
+        "name": "hat-moon-cradle: 卸下恢复 Sprout",
+        "ok": true,
+        "detail": {
+          "hidden": [],
+          "sproutVisible": true,
+          "hairVisible": true
+        }
+      },
+      {
+        "name": "hat-moon-cradle: 普通件卸下后眼镜/面具/耳饰仍在",
+        "ok": true,
+        "detail": {
+          "glasses": "history-glasses",
+          "mask": "face-mask",
+          "ear": "ear-hoop"
+        }
+      },
+      {
+        "name": "hat-moon-cradle: 未知 ID 拒绝且不改 layers",
+        "ok": true,
+        "detail": {
+          "reason": "unknown-item"
+        }
+      },
+      {
+        "name": "hat-moon-cradle: design contract hideNodesOnWear 含 Sprout",
+        "ok": true,
+        "detail": [
+          "Sprout"
+        ]
+      },
+      {
+        "name": "hat-moon-cradle: preserveOwned=true",
+        "ok": true,
+        "detail": {
+          "preserveOwned": true,
+          "restoreClearedGearOnRemove": false
+        }
+      },
+      {
+        "name": "正式映射层：8 件均尚未进入 ITEM_MAP（符合只复验不接商品）",
+        "ok": true,
+        "detail": {
+          "hat-paper-boat": false,
+          "hat-magnifier": false,
+          "hat-hourglass": false,
+          "hat-rain-cloud": false,
+          "helm-diver": false,
+          "hat-rocket": false,
+          "hat-lighthouse": false,
+          "hat-moon-cradle": false
+        }
+      },
+      {
+        "name": "正式映射层：现有眼镜↔面具互斥仍生效（resolveLook 删 glasses）",
+        "ok": true,
+        "detail": {
+          "mask": "face-mask"
+        }
+      },
+      {
+        "name": "正式映射层：adaptLayers 用 suppressed-by-mask 抑制眼镜",
+        "ok": true,
+        "detail": [
+          {
+            "slot": "glasses",
+            "formalId": "history-glasses",
+            "modelId": null,
+            "status": "suppressed-by-mask"
+          }
+        ]
+      },
+      {
+        "name": "正式映射层：眼镜与学科帽可共存",
+        "ok": true,
+        "detail": {
+          "headwear": "history-cap",
+          "glasses": "history-glasses"
+        }
+      },
+      {
+        "name": "正式映射层：hat-hood 不在 3D ITEM_MAP（3D 下走学科主题 fallback，不叠 2D 帽兜）",
+        "ok": true,
+        "detail": [
+          {
+            "slot": "headwear",
+            "formalId": "hat-hood",
+            "modelId": "history-cap",
+            "status": "theme-fallback"
+          },
+          {
+            "slot": "glasses",
+            "formalId": "history-glasses",
+            "modelId": "history-glasses",
+            "status": "exact"
+          }
+        ]
+      },
+      {
+        "name": "正式映射层：batch 一件当前按 theme-fallback 处理（接入前）",
+        "ok": true,
+        "detail": [
+          {
+            "slot": "headwear",
+            "formalId": "hat-paper-boat",
+            "modelId": "history-cap",
+            "status": "theme-fallback"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "hat-paper-boat",
+      "name": "小纸船航海帽",
+      "cn": "小纸船航海帽",
+      "status": "PASS",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": false,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "FAIL",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "基线映射下正视/45°/侧视均无悬空、明显穿插",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "与 history-glasses 共存无接触（最小间距 0.5948）；正式 resolveLook/adaptLayers 的眼镜↔面具互斥已验证（mask 优先抑制 glasses）；正式 3D 无 mask 商品，仅层规则可测",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 4.717 > 答题页 48px 裁剪顶 4.6005，超框 +0.1168（hero327 超 +0）；当前裁剪下 48px/36px 顶部被裁，需高帽安全框或设计降高（本轮不改配置）",
+        "performancePass": "仅统计：945 顶点 / 5 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "正式 v1 无独立长发/耳饰几何；宽船舷到 x±1.28、前舷带位于 z≈0.44，未来长发若高出兜帽轮廓需复测",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "48px 答题页当前裁剪顶 4.6005 裁掉帽顶 +0.1168（hero327 顶 4.755 裁 +0）；需启用高帽安全框（quiz viewHeight≈6.48 / targetY≈2.43）或设计降高"
+      ],
+      "numbers": {
+        "final": {
+          "top": 4.717,
+          "bottom": 3.743,
+          "size": [
+            2.511,
+            0.974,
+            0.868
+          ],
+          "maxEmbed": -0.198,
+          "belowHoodCount": 242,
+          "nearHoodCount": 25,
+          "seat": {
+            "covered": 396,
+            "contact": 15,
+            "floating": 129,
+            "embedded": 447,
+            "floatMax": 0.458,
+            "gapMin": 0
+          },
+          "quizTopOverrun": 0.1168,
+          "hero327Overrun": 0,
+          "quizOutsideRectVerts": 88,
+          "quizOutsideCircleVerts": 156,
+          "quizMaxY": 4.717,
+          "quizMinY": 3.743,
+          "quizMaxX": 1.277,
+          "quizMinX": -1.234
+        },
+        "before": {
+          "top": 4.717,
+          "bottom": 3.743,
+          "quizTopOverrun": 0.117,
+          "hero327Overrun": 0,
+          "quizOutsideRectVerts": 88,
+          "maxEmbed": -0.198,
+          "belowHoodCount": 242
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.5948,
+          "minDistanceBefore": null,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              0.871,
+              3.743,
+              0.392
+            ],
+            "glasses": [
+              0.6,
+              3.216,
+              0.43
+            ],
+            "hatMesh": "boat-hull"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            3.1,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            3.1,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 945,
+          "meshCount": 5,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/hat-paper-boat/hat-paper-boat-45-360.png",
+            "375": "screenshots/full/hat-paper-boat/hat-paper-boat-45-375.png",
+            "430": "screenshots/full/hat-paper-boat/hat-paper-boat-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/hat-paper-boat/hat-paper-boat-front-360.png",
+            "375": "screenshots/full/hat-paper-boat/hat-paper-boat-front-375.png",
+            "430": "screenshots/full/hat-paper-boat/hat-paper-boat-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/hat-paper-boat/hat-paper-boat-side-360.png",
+            "375": "screenshots/full/hat-paper-boat/hat-paper-boat-side-375.png",
+            "430": "screenshots/full/hat-paper-boat/hat-paper-boat-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/hat-paper-boat-45.png",
+          "front": "screenshots/closeup/hat-paper-boat-front.png",
+          "side": "screenshots/closeup/hat-paper-boat-side.png"
+        },
+        "beforeAfter": null,
+        "quiz": {
+          "snapshot192": "screenshots/48px/hat-paper-boat-192.png",
+          "avatar48": "screenshots/48px/hat-paper-boat-48.png",
+          "avatar36": "screenshots/48px/hat-paper-boat-36.png",
+          "hero327": "screenshots/48px/hat-paper-boat-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/hat-paper-boat-bare-sprout.png",
+          "screenshots/sprout/hat-paper-boat-hat-sprout-hidden.png",
+          "screenshots/sprout/hat-paper-boat-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/hat-paper-boat-removed-restored.png",
+          "screenshots/sprout/sheet-hat-paper-boat.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/hat-paper-boat-front.png",
+          "screenshots/glasses/hat-paper-boat-45.png"
+        ],
+        "issues": [],
+        "forDesign": [
+          "screenshots/for-design/v1-hat-paper-boat-front.png",
+          "screenshots/for-design/v1-hat-paper-boat-45.png",
+          "screenshots/for-design/v1-hat-paper-boat-side.png",
+          "screenshots/for-design/v1-hat-paper-boat-48.png"
+        ]
+      },
+      "notes": "基线映射即贴合，未改 transform。船底弦带贴兜帽（帽顶点最大嵌入 -0.198、近贴 25 个；两舷 x±1.28 自然外悬，45° 仍有船身厚度）；无穿镜（距 history-glasses 最小 0.5948）；嫩芽戴帽隐藏、卸帽恢复一致；48px 答题页顶部超框 +0.1168（4.717 > 4.6005），需高帽安全框或帆尖收 0.12。"
+    },
+    {
+      "id": "hat-magnifier",
+      "name": "探索放大镜",
+      "cn": "探索放大镜",
+      "status": "PASS",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": false,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "FAIL",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "基线映射下正视/45°/侧视均无悬空、明显穿插",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "与 history-glasses 共存无接触（最小间距 0.4963）；正式 resolveLook/adaptLayers 的眼镜↔面具互斥已验证（mask 优先抑制 glasses）；正式 3D 无 mask 商品，仅层规则可测",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 4.938 > 答题页 48px 裁剪顶 4.6005，超框 +0.3372（hero327 超 +0.1827）；当前裁剪下 48px/36px 顶部被裁，需高帽安全框或设计降高（本轮不改配置）",
+        "performancePass": "仅统计：1704 顶点 / 6 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "手柄/握柄位于角色左侧 x 0.52..1.15、y 3.56..4.16，未来左侧高马尾/侧辫/丸子头/长耳线需重点并测（设计已预期）",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "48px 答题页当前裁剪顶 4.6005 裁掉帽顶 +0.3372（hero327 顶 4.755 裁 +0.1827）；需启用高帽安全框（quiz viewHeight≈6.48 / targetY≈2.43）或设计降高"
+      ],
+      "numbers": {
+        "final": {
+          "top": 4.938,
+          "bottom": 3.561,
+          "size": [
+            1.677,
+            1.377,
+            0.708
+          ],
+          "maxEmbed": -0.164,
+          "belowHoodCount": 234,
+          "nearHoodCount": 87,
+          "seat": {
+            "covered": 62,
+            "contact": 4,
+            "floating": 27,
+            "embedded": 53,
+            "floatMax": 0.39,
+            "gapMin": 0.002
+          },
+          "quizTopOverrun": 0.3372,
+          "hero327Overrun": 0.1827,
+          "quizOutsideRectVerts": 489,
+          "quizOutsideCircleVerts": 529,
+          "quizMaxY": 4.938,
+          "quizMinY": 3.561,
+          "quizMaxX": 1.146,
+          "quizMinX": -0.532
+        },
+        "before": {
+          "top": 4.938,
+          "bottom": 3.561,
+          "quizTopOverrun": 0.337,
+          "hero327Overrun": 0.183,
+          "quizOutsideRectVerts": 489,
+          "maxEmbed": -0.164,
+          "belowHoodCount": 234
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.4963,
+          "minDistanceBefore": null,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              0.908,
+              3.612,
+              0.525
+            ],
+            "glasses": [
+              0.6,
+              3.222,
+              0.523
+            ],
+            "hatMesh": "handle-grip"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            3.1,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            3.1,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 1704,
+          "meshCount": 6,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/hat-magnifier/hat-magnifier-45-360.png",
+            "375": "screenshots/full/hat-magnifier/hat-magnifier-45-375.png",
+            "430": "screenshots/full/hat-magnifier/hat-magnifier-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/hat-magnifier/hat-magnifier-front-360.png",
+            "375": "screenshots/full/hat-magnifier/hat-magnifier-front-375.png",
+            "430": "screenshots/full/hat-magnifier/hat-magnifier-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/hat-magnifier/hat-magnifier-side-360.png",
+            "375": "screenshots/full/hat-magnifier/hat-magnifier-side-375.png",
+            "430": "screenshots/full/hat-magnifier/hat-magnifier-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/hat-magnifier-45.png",
+          "front": "screenshots/closeup/hat-magnifier-front.png",
+          "side": "screenshots/closeup/hat-magnifier-side.png"
+        },
+        "beforeAfter": null,
+        "quiz": {
+          "snapshot192": "screenshots/48px/hat-magnifier-192.png",
+          "avatar48": "screenshots/48px/hat-magnifier-48.png",
+          "avatar36": "screenshots/48px/hat-magnifier-36.png",
+          "hero327": "screenshots/48px/hat-magnifier-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/hat-magnifier-bare-sprout.png",
+          "screenshots/sprout/hat-magnifier-hat-sprout-hidden.png",
+          "screenshots/sprout/hat-magnifier-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/hat-magnifier-removed-restored.png",
+          "screenshots/sprout/sheet-hat-magnifier.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/hat-magnifier-front.png",
+          "screenshots/glasses/hat-magnifier-45.png"
+        ],
+        "issues": [],
+        "forDesign": [
+          "screenshots/for-design/v1-hat-magnifier-front.png",
+          "screenshots/for-design/v1-hat-magnifier-45.png",
+          "screenshots/for-design/v1-hat-magnifier-side.png",
+          "screenshots/for-design/v1-hat-magnifier-48.png"
+        ]
+      },
+      "notes": "基线映射即贴合，未改 transform。圆环在额前上方（下缘 3.838 轻贴兜帽额顶，头带最大嵌入 -0.164 属固定带）；45° 镜圈不压眼镜（距 history-glasses 最小 0.4963，镜片下缘距眼镜上沿约 0.48）；手柄悬在左耳侧不穿兜帽；嫩芽隐藏/恢复一致；48px 顶部超框 +0.3372，hero327 超 +0.1827，圆环顶部被裁，需高帽安全框。"
+    },
+    {
+      "id": "hat-hourglass",
+      "name": "时光沙漏帽",
+      "cn": "时光沙漏帽",
+      "status": "PASS",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": false,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "FAIL",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "基线映射下正视/45°/侧视均无悬空、明显穿插",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "与 history-glasses 共存无接触（最小间距 0.6637）；正式 resolveLook/adaptLayers 的眼镜↔面具互斥已验证（mask 优先抑制 glasses）；正式 3D 无 mask 商品，仅层规则可测",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 5.144 > 答题页 48px 裁剪顶 4.6005，超框 +0.5432（hero327 超 +0.3887）；当前裁剪下 48px/36px 顶部被裁，需高帽安全框或设计降高（本轮不改配置）",
+        "performancePass": "仅统计：3561 顶点 / 13 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "下圆盘半径 0.66、位于 y 3.98..4.11；未来高发髻/丸子头若高出兜帽顶 0.15 以上会被下盘压入，需复测",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "48px 答题页当前裁剪顶 4.6005 裁掉帽顶 +0.5432（hero327 顶 4.755 裁 +0.3887）；需启用高帽安全框（quiz viewHeight≈6.48 / targetY≈2.43）或设计降高"
+      ],
+      "numbers": {
+        "final": {
+          "top": 5.144,
+          "bottom": 3.983,
+          "size": [
+            1.318,
+            1.16,
+            1.318
+          ],
+          "maxEmbed": -0.158,
+          "belowHoodCount": 160,
+          "nearHoodCount": 169,
+          "seat": {
+            "covered": 553,
+            "contact": 48,
+            "floating": 210,
+            "embedded": 295,
+            "floatMax": 0.208,
+            "gapMin": 0
+          },
+          "quizTopOverrun": 0.5432,
+          "hero327Overrun": 0.3887,
+          "quizOutsideRectVerts": 1996,
+          "quizOutsideCircleVerts": 1996,
+          "quizMaxY": 5.144,
+          "quizMinY": 3.983,
+          "quizMaxX": 0.659,
+          "quizMinX": -0.659
+        },
+        "before": {
+          "top": 5.144,
+          "bottom": 3.983,
+          "quizTopOverrun": 0.543,
+          "hero327Overrun": 0.389,
+          "quizOutsideRectVerts": 1996,
+          "maxEmbed": -0.158,
+          "belowHoodCount": 160
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.6637,
+          "minDistanceBefore": null,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              0.204,
+              3.983,
+              0.627
+            ],
+            "glasses": [
+              0.266,
+              3.358,
+              0.84
+            ],
+            "hatMesh": "bottom-wood"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            3.1,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            3.1,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 3561,
+          "meshCount": 13,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/hat-hourglass/hat-hourglass-45-360.png",
+            "375": "screenshots/full/hat-hourglass/hat-hourglass-45-375.png",
+            "430": "screenshots/full/hat-hourglass/hat-hourglass-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/hat-hourglass/hat-hourglass-front-360.png",
+            "375": "screenshots/full/hat-hourglass/hat-hourglass-front-375.png",
+            "430": "screenshots/full/hat-hourglass/hat-hourglass-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/hat-hourglass/hat-hourglass-side-360.png",
+            "375": "screenshots/full/hat-hourglass/hat-hourglass-side-375.png",
+            "430": "screenshots/full/hat-hourglass/hat-hourglass-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/hat-hourglass-45.png",
+          "front": "screenshots/closeup/hat-hourglass-front.png",
+          "side": "screenshots/closeup/hat-hourglass-side.png"
+        },
+        "beforeAfter": null,
+        "quiz": {
+          "snapshot192": "screenshots/48px/hat-hourglass-192.png",
+          "avatar48": "screenshots/48px/hat-hourglass-48.png",
+          "avatar36": "screenshots/48px/hat-hourglass-36.png",
+          "hero327": "screenshots/48px/hat-hourglass-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/hat-hourglass-bare-sprout.png",
+          "screenshots/sprout/hat-hourglass-hat-sprout-hidden.png",
+          "screenshots/sprout/hat-hourglass-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/hat-hourglass-removed-restored.png",
+          "screenshots/sprout/sheet-hat-hourglass.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/hat-hourglass-front.png",
+          "screenshots/glasses/hat-hourglass-45.png"
+        ],
+        "issues": [],
+        "forDesign": [
+          "screenshots/for-design/v1-hat-hourglass-front.png",
+          "screenshots/for-design/v1-hat-hourglass-45.png",
+          "screenshots/for-design/v1-hat-hourglass-side.png",
+          "screenshots/for-design/v1-hat-hourglass-48.png"
+        ]
+      },
+      "notes": "基线映射即贴合，未改 transform。下圆盘落在兜帽顶（座面网格接触 48、嵌入 295，最大嵌入 -0.158 被不透明木盘/沙堆遮住，无视觉穿出；圆盘外沿在兜帽坡面留空约 0.12–0.21（seat gapMax 0.208）属平面盘坐球顶的几何必然）；距 history-glasses 最小 0.6637；嫩芽隐藏后不从玻璃穿出；48px 顶部超框 +0.5432，hero327 超 +0.3887，需高帽安全框。"
+    },
+    {
+      "id": "hat-rain-cloud",
+      "name": "积雨云小帽",
+      "cn": "积雨云小帽",
+      "status": "PASS",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": false,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "FAIL",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "基线映射下正视/45°/侧视均无悬空、明显穿插",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "与 history-glasses 共存无接触（最小间距 0.4532）；正式 resolveLook/adaptLayers 的眼镜↔面具互斥已验证（mask 优先抑制 glasses）；正式 3D 无 mask 商品，仅层规则可测",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 5.026 > 答题页 48px 裁剪顶 4.6005，超框 +0.4252（hero327 超 +0.2707）；当前裁剪下 48px/36px 顶部被裁，需高帽安全框或设计降高（本轮不改配置）",
+        "performancePass": "仅统计：12762 顶点 / 9 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "三滴雨在 x -0.17..0.66、y 3.76..4.18、z≈0.8–0.98，位于前额/太阳穴前上方；未来丸子头/高马尾若在头顶前侧抬高会碰云底，耳羽/长耳链需与外侧雨滴并测",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "48px 答题页当前裁剪顶 4.6005 裁掉帽顶 +0.4252（hero327 顶 4.755 裁 +0.2707）；需启用高帽安全框（quiz viewHeight≈6.48 / targetY≈2.43）或设计降高"
+      ],
+      "numbers": {
+        "final": {
+          "top": 5.026,
+          "bottom": 3.76,
+          "size": [
+            2.079,
+            1.266,
+            1.502
+          ],
+          "maxEmbed": -0.25,
+          "belowHoodCount": 205,
+          "nearHoodCount": 169,
+          "seat": {
+            "covered": 590,
+            "contact": 16,
+            "floating": 409,
+            "embedded": 165,
+            "floatMax": 0.783,
+            "gapMin": 0.001
+          },
+          "quizTopOverrun": 0.4252,
+          "hero327Overrun": 0.2707,
+          "quizOutsideRectVerts": 1188,
+          "quizOutsideCircleVerts": 1680,
+          "quizMaxY": 5.026,
+          "quizMinY": 3.76,
+          "quizMaxX": 1.046,
+          "quizMinX": -1.033
+        },
+        "before": {
+          "top": 5.026,
+          "bottom": 3.76,
+          "quizTopOverrun": 0.425,
+          "hero327Overrun": 0.271,
+          "quizOutsideRectVerts": 1188,
+          "maxEmbed": -0.25,
+          "belowHoodCount": 205
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.4532,
+          "minDistanceBefore": null,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              0.059,
+              3.769,
+              0.877
+            ],
+            "glasses": [
+              0.23,
+              3.35,
+              0.84
+            ],
+            "hatMesh": "rain-drop_1"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            3.1,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            3.1,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 12762,
+          "meshCount": 9,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/hat-rain-cloud/hat-rain-cloud-45-360.png",
+            "375": "screenshots/full/hat-rain-cloud/hat-rain-cloud-45-375.png",
+            "430": "screenshots/full/hat-rain-cloud/hat-rain-cloud-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/hat-rain-cloud/hat-rain-cloud-front-360.png",
+            "375": "screenshots/full/hat-rain-cloud/hat-rain-cloud-front-375.png",
+            "430": "screenshots/full/hat-rain-cloud/hat-rain-cloud-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/hat-rain-cloud/hat-rain-cloud-side-360.png",
+            "375": "screenshots/full/hat-rain-cloud/hat-rain-cloud-side-375.png",
+            "430": "screenshots/full/hat-rain-cloud/hat-rain-cloud-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/hat-rain-cloud-45.png",
+          "front": "screenshots/closeup/hat-rain-cloud-front.png",
+          "side": "screenshots/closeup/hat-rain-cloud-side.png"
+        },
+        "beforeAfter": null,
+        "quiz": {
+          "snapshot192": "screenshots/48px/hat-rain-cloud-192.png",
+          "avatar48": "screenshots/48px/hat-rain-cloud-48.png",
+          "avatar36": "screenshots/48px/hat-rain-cloud-36.png",
+          "hero327": "screenshots/48px/hat-rain-cloud-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/hat-rain-cloud-bare-sprout.png",
+          "screenshots/sprout/hat-rain-cloud-hat-sprout-hidden.png",
+          "screenshots/sprout/hat-rain-cloud-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/hat-rain-cloud-removed-restored.png",
+          "screenshots/sprout/sheet-hat-rain-cloud.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/hat-rain-cloud-front.png",
+          "screenshots/glasses/hat-rain-cloud-45.png"
+        ],
+        "issues": [],
+        "forDesign": [
+          "screenshots/for-design/v1-hat-rain-cloud-front.png",
+          "screenshots/for-design/v1-hat-rain-cloud-45.png",
+          "screenshots/for-design/v1-hat-rain-cloud-side.png",
+          "screenshots/for-design/v1-hat-rain-cloud-48.png"
+        ]
+      },
+      "notes": "基线映射即贴合，未改 transform。云团中心压入兜帽顶（最大嵌入 -0.25），外侧云团沿兜帽坡面略悬（seat floating 409，floatMax 0.783）但正视/45°/侧视均读作云冠坐顶；三滴雨停在额前（最低 3.760，距 history-glasses 最小 0.4532）；嫩芽隐藏后不从云隙露出；48px 顶部超框 +0.4252，hero327 超 +0.2707，云顶被裁，需高帽安全框。"
+    },
+    {
+      "id": "helm-diver",
+      "name": "深海潜水盔",
+      "cn": "深海潜水盔",
+      "status": "ADJUSTED",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": true,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.99
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "PASS",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "按改后 transform 判定；改前问题见 before/after 图与数值",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "契约要求戴盔真正清空 glasses/mask/ear（不恢复、不动 owned），规则测试通过；模型层眼镜距窗玻璃 0.118 无穿插。正式 resolver 尚未实现 headwear clearSlots，接入前必须补（见 blockers）",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 4.559 < 答题页 48px 裁剪顶 4.6005，48px/36px 完整",
+        "performancePass": "仅统计：27665 顶点 / 22 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "正式 v1 无独立长发/胡子几何；若未来 3D 化发型/胡子，需按契约 hair 仅渲染隐藏、胡子按规则处理，并复测内腔",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "正式 catalog/look-adapter 未实现 headwear.clearSlotsOnWear=[glasses,mask,ear] 与 suppressVisualSlots=[hair]；需在接入时补规则解析（契约测试已通过）"
+      ],
+      "numbers": {
+        "final": {
+          "top": 4.559,
+          "bottom": 1.882,
+          "size": [
+            2.534,
+            2.677,
+            2
+          ],
+          "maxEmbed": -2.263,
+          "belowHoodCount": 5849,
+          "nearHoodCount": 0,
+          "seat": {
+            "covered": 961,
+            "contact": 0,
+            "floating": 0,
+            "embedded": 972,
+            "floatMax": 0,
+            "gapMin": 0.01
+          },
+          "quizTopOverrun": 0,
+          "hero327Overrun": 0,
+          "quizOutsideRectVerts": 0,
+          "quizOutsideCircleVerts": 0,
+          "quizMaxY": 4.559,
+          "quizMinY": 1.882,
+          "quizMaxX": 1.267,
+          "quizMinX": -1.267
+        },
+        "before": {
+          "top": 4.508,
+          "bottom": 1.925,
+          "quizTopOverrun": 0,
+          "hero327Overrun": 0,
+          "quizOutsideRectVerts": 0,
+          "maxEmbed": -2.22,
+          "belowHoodCount": 6519
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.1179,
+          "minDistanceBefore": 0.0856,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              0,
+              3.199,
+              1.002
+            ],
+            "glasses": [
+              0,
+              3.23,
+              0.888
+            ],
+            "hatMesh": "window-glass"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            3.1,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            3.1,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 27665,
+          "meshCount": 22,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        },
+        "diver": {
+          "before": {
+            "outsideShellVerts": 29,
+            "throughWindowVerts": 4,
+            "backOpenVerts": 244,
+            "hoodBackZ": -0.901,
+            "shellBackZ": -0.888,
+            "hoodInsideShellBack": false,
+            "samples": [
+              [
+                0.24,
+                3.86,
+                0.74
+              ],
+              [
+                0.24,
+                3.86,
+                0.74
+              ],
+              [
+                0.2,
+                3.87,
+                0.75
+              ],
+              [
+                0.19,
+                3.9,
+                0.74
+              ],
+              [
+                0.19,
+                3.9,
+                0.74
+              ],
+              [
+                0.17,
+                3.92,
+                0.72
+              ]
+            ]
+          },
+          "after": {
+            "outsideShellVerts": 0,
+            "throughWindowVerts": 5,
+            "backOpenVerts": 244,
+            "insideShellVerts": 3963,
+            "headVerts": 4212,
+            "hoodBackZ": -0.901,
+            "shellBackZ": -0.921,
+            "hoodInsideShellBack": true,
+            "shell": {
+              "minZ": -0.921,
+              "top": 4.357,
+              "bottom": 1.882
+            },
+            "windowAperture": 0.609,
+            "samples": []
+          }
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/helm-diver/helm-diver-45-360.png",
+            "375": "screenshots/full/helm-diver/helm-diver-45-375.png",
+            "430": "screenshots/full/helm-diver/helm-diver-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/helm-diver/helm-diver-front-360.png",
+            "375": "screenshots/full/helm-diver/helm-diver-front-375.png",
+            "430": "screenshots/full/helm-diver/helm-diver-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/helm-diver/helm-diver-side-360.png",
+            "375": "screenshots/full/helm-diver/helm-diver-side-375.png",
+            "430": "screenshots/full/helm-diver/helm-diver-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/helm-diver-45.png",
+          "front": "screenshots/closeup/helm-diver-front.png",
+          "side": "screenshots/closeup/helm-diver-side.png"
+        },
+        "beforeAfter": {
+          "45": {
+            "before": "screenshots/before-after/helm-diver-45-before.png",
+            "after": "screenshots/before-after/helm-diver-45-after.png"
+          },
+          "front": {
+            "before": "screenshots/before-after/helm-diver-front-before.png",
+            "after": "screenshots/before-after/helm-diver-front-after.png"
+          },
+          "side": {
+            "before": "screenshots/before-after/helm-diver-side-before.png",
+            "after": "screenshots/before-after/helm-diver-side-after.png"
+          }
+        },
+        "quiz": {
+          "snapshot192": "screenshots/48px/helm-diver-192.png",
+          "avatar48": "screenshots/48px/helm-diver-48.png",
+          "avatar36": "screenshots/48px/helm-diver-36.png",
+          "hero327": "screenshots/48px/helm-diver-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/helm-diver-bare-sprout.png",
+          "screenshots/sprout/helm-diver-hat-sprout-hidden.png",
+          "screenshots/sprout/helm-diver-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/helm-diver-removed-restored.png",
+          "screenshots/sprout/sheet-helm-diver.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/helm-diver-front.png",
+          "screenshots/glasses/helm-diver-45.png",
+          "screenshots/glasses/helm-diver-with-glasses-before.png",
+          "screenshots/glasses/helm-diver-with-glasses-before-45.png",
+          "screenshots/glasses/helm-diver-glasses-cleared-after.png"
+        ],
+        "issues": [
+          "screenshots/issues/helm-diver-shell-back.png",
+          "screenshots/issues/helm-diver-back.png",
+          "screenshots/issues/helm-diver-xray-45.png",
+          "screenshots/issues/helm-diver-xray-side.png",
+          "screenshots/issues/helm-diver-pose-tilt.png",
+          "screenshots/issues/sheet-diver.png"
+        ],
+        "forDesign": [
+          "screenshots/for-design/v1-helm-diver-front.png",
+          "screenshots/for-design/v1-helm-diver-45.png",
+          "screenshots/for-design/v1-helm-diver-side.png",
+          "screenshots/for-design/v1-helm-diver-48.png"
+        ]
+      },
+      "notes": "scale 0.955→0.99（+3.7%），position/rotation 不变。改前（0.955）45° 圆窗上方有 29 个兜帽顶点穿出壳外（采样点 (0.24,3.86,0.74) 等），壳体后极 z=-0.888 兜帽后极 z=-0.901 外凸 0.013；改后壳外穿出 0、兜帽后极 -0.901 位于壳体后极 -0.921 内侧 0.020（后开口按设计露出兜帽后脑，与参考头模露出参考头一致）。圆窗内双眼/眉/嘴可读；窗玻璃距 history-glasses 最小 0.1179（仍按契约清空 glasses/mask/ear）；改后顶 4.559 < 4.6005，48px 完整无裁切；领圈/颈封未插肩（领圈半径 0.826 > 身体 y=2.16 处最大半径 0.68）。"
+    },
+    {
+      "id": "hat-rocket",
+      "name": "冲刺火箭帽",
+      "cn": "冲刺火箭帽",
+      "status": "ADJUSTED",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": true,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          2.98,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "FAIL",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "按改后 transform 判定；改前问题见 before/after 图与数值",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "与 history-glasses 共存无接触（最小间距 0.8137）；正式 resolveLook/adaptLayers 的眼镜↔面具互斥已验证（mask 优先抑制 glasses）；正式 3D 无 mask 商品，仅层规则可测",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 5.426 > 答题页 48px 裁剪顶 4.6005，超框 +0.826（hero327 超 +0.6715）；当前裁剪下 48px/36px 顶部被裁，需高帽安全框或设计降高（本轮不改配置）",
+        "performancePass": "仅统计：2551 顶点 / 9 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "外展尾翼到 x -0.67..0.87、y 4.06..4.44；未来高马尾/丸子头/耳羽会与侧翼相交，需并测",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "48px 答题页当前裁剪顶 4.6005 裁掉帽顶 +0.826（hero327 顶 4.755 裁 +0.6715）；需启用高帽安全框（quiz viewHeight≈6.48 / targetY≈2.43）或设计降高"
+      ],
+      "numbers": {
+        "final": {
+          "top": 5.426,
+          "bottom": 3.889,
+          "size": [
+            1.513,
+            1.538,
+            0.936
+          ],
+          "maxEmbed": -0.22,
+          "belowHoodCount": 211,
+          "nearHoodCount": 404,
+          "seat": {
+            "covered": 315,
+            "contact": 47,
+            "floating": 134,
+            "embedded": 134,
+            "floatMax": 0.588,
+            "gapMin": 0.001
+          },
+          "quizTopOverrun": 0.826,
+          "hero327Overrun": 0.6715,
+          "quizOutsideRectVerts": 868,
+          "quizOutsideCircleVerts": 896,
+          "quizMaxY": 5.426,
+          "quizMinY": 3.889,
+          "quizMaxX": 0.849,
+          "quizMinX": -0.664
+        },
+        "before": {
+          "top": 5.546,
+          "bottom": 4.009,
+          "quizTopOverrun": 0.946,
+          "hero327Overrun": 0.791,
+          "quizOutsideRectVerts": 1054,
+          "maxEmbed": -0.1,
+          "belowHoodCount": 40
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.8137,
+          "minDistanceBefore": 0.9213,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              0.369,
+              4.098,
+              0.509
+            ],
+            "glasses": [
+              0.303,
+              3.354,
+              0.83
+            ],
+            "hatMesh": "side-fin_1"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            2.98,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            2.98,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 2551,
+          "meshCount": 9,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        },
+        "rocketRing": {
+          "before": {
+            "hatBandMinGap": 0.034,
+            "hatBandVertsBelow": 0,
+            "hatBandVertsNear": 6,
+            "hatBandVerts": 735,
+            "rocketBaseMinGap": 0.07,
+            "rearFinMinGap": -0.1,
+            "rearFinVertsBelow": 40,
+            "sideFinMinGap": 0.161,
+            "sideFin1MinGap": 0.204
+          },
+          "after": {
+            "hatBandMinGap": -0.086,
+            "hatBandVertsBelow": 111,
+            "hatBandVertsNear": 310,
+            "hatBandVerts": 735,
+            "rocketBaseMinGap": -0.05,
+            "rocketBaseVertsBelow": 56,
+            "rearFinMinGap": -0.22,
+            "rearFinVertsBelow": 44,
+            "sideFinMinGap": 0.041,
+            "sideFin1MinGap": 0.084
+          }
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/hat-rocket/hat-rocket-45-360.png",
+            "375": "screenshots/full/hat-rocket/hat-rocket-45-375.png",
+            "430": "screenshots/full/hat-rocket/hat-rocket-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/hat-rocket/hat-rocket-front-360.png",
+            "375": "screenshots/full/hat-rocket/hat-rocket-front-375.png",
+            "430": "screenshots/full/hat-rocket/hat-rocket-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/hat-rocket/hat-rocket-side-360.png",
+            "375": "screenshots/full/hat-rocket/hat-rocket-side-375.png",
+            "430": "screenshots/full/hat-rocket/hat-rocket-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/hat-rocket-45.png",
+          "front": "screenshots/closeup/hat-rocket-front.png",
+          "side": "screenshots/closeup/hat-rocket-side.png"
+        },
+        "beforeAfter": {
+          "45": {
+            "before": "screenshots/before-after/hat-rocket-45-before.png",
+            "after": "screenshots/before-after/hat-rocket-45-after.png"
+          },
+          "front": {
+            "before": "screenshots/before-after/hat-rocket-front-before.png",
+            "after": "screenshots/before-after/hat-rocket-front-after.png"
+          },
+          "side": {
+            "before": "screenshots/before-after/hat-rocket-side-before.png",
+            "after": "screenshots/before-after/hat-rocket-side-after.png"
+          }
+        },
+        "quiz": {
+          "snapshot192": "screenshots/48px/hat-rocket-192.png",
+          "avatar48": "screenshots/48px/hat-rocket-48.png",
+          "avatar36": "screenshots/48px/hat-rocket-36.png",
+          "hero327": "screenshots/48px/hat-rocket-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/hat-rocket-bare-sprout.png",
+          "screenshots/sprout/hat-rocket-hat-sprout-hidden.png",
+          "screenshots/sprout/hat-rocket-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/hat-rocket-removed-restored.png",
+          "screenshots/sprout/sheet-hat-rocket.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/hat-rocket-front.png",
+          "screenshots/glasses/hat-rocket-45.png"
+        ],
+        "issues": [
+          "screenshots/issues/hat-rocket-pose-tilt.png",
+          "screenshots/before-after/sheet-hat-rocket.png"
+        ],
+        "forDesign": [
+          "screenshots/for-design/v1-hat-rocket-front.png",
+          "screenshots/for-design/v1-hat-rocket-45.png",
+          "screenshots/for-design/v1-hat-rocket-side.png",
+          "screenshots/for-design/v1-hat-rocket-48.png"
+        ]
+      },
+      "notes": "position.y 3.10→2.98（-0.12），scale/rotation 不变。改前环座悬空：hat-band 相对兜帽最小间隙 +0.034（735 顶点 0 个触地），rocket-base 悬空 +0.070，仅后尾翼嵌入 0.10；改后 hat-band 最小间隙 -0.086（111/735 轻压入兜帽、310 个近贴），rocket-base 贴合（-0.05），后尾翼 -0.22 埋入但可见段完整，侧翼外掠最小间隙 0.041/0.084 不穿兜帽；距 history-glasses 最小 0.8137；嫩芽隐藏后不从箭体/尾翼间露出；48px 顶部仍超框 +0.826（5.426，全批最高），hero327 超 +0.6715，鼻尖被裁，必须启高帽安全框（见报告 G5 建议值）。"
+    },
+    {
+      "id": "hat-lighthouse",
+      "name": "领航灯塔帽",
+      "cn": "领航灯塔帽",
+      "status": "PASS",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": false,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "FAIL",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "基线映射下正视/45°/侧视均无悬空、明显穿插",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "与 history-glasses 共存无接触（最小间距 0.6517）；正式 resolveLook/adaptLayers 的眼镜↔面具互斥已验证（mask 优先抑制 glasses）；正式 3D 无 mask 商品，仅层规则可测",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 5.354 > 答题页 48px 裁剪顶 4.6005，超框 +0.7533（hero327 超 +0.5988）；当前裁剪下 48px/36px 顶部被裁，需高帽安全框或设计降高（本轮不改配置）",
+        "performancePass": "仅统计：4543 顶点 / 16 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "单侧光束向 +x 伸到 1.222、塔座半径 0.63；未来右侧（角色左）高发髻/耳饰需与光束下沿并测",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "48px 答题页当前裁剪顶 4.6005 裁掉帽顶 +0.7533（hero327 顶 4.755 裁 +0.5988）；需启用高帽安全框（quiz viewHeight≈6.48 / targetY≈2.43）或设计降高"
+      ],
+      "numbers": {
+        "final": {
+          "top": 5.354,
+          "bottom": 3.959,
+          "size": [
+            1.853,
+            1.394,
+            1.261
+          ],
+          "maxEmbed": -0.182,
+          "belowHoodCount": 184,
+          "nearHoodCount": 56,
+          "seat": {
+            "covered": 522,
+            "contact": 39,
+            "floating": 148,
+            "embedded": 335,
+            "floatMax": 1.261,
+            "gapMin": 0
+          },
+          "quizTopOverrun": 0.7533,
+          "hero327Overrun": 0.5988,
+          "quizOutsideRectVerts": 3689,
+          "quizOutsideCircleVerts": 3749,
+          "quizMaxY": 5.354,
+          "quizMinY": 3.959,
+          "quizMaxX": 1.222,
+          "quizMinX": -0.63
+        },
+        "before": {
+          "top": 5.354,
+          "bottom": 3.959,
+          "quizTopOverrun": 0.753,
+          "hero327Overrun": 0.599,
+          "quizOutsideRectVerts": 3689,
+          "maxEmbed": -0.182,
+          "belowHoodCount": 184
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.6517,
+          "minDistanceBefore": null,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              0.195,
+              3.96,
+              0.599
+            ],
+            "glasses": [
+              0.266,
+              3.358,
+              0.84
+            ],
+            "hatMesh": "hat-brim"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            3.1,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            3.1,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 4543,
+          "meshCount": 16,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/hat-lighthouse/hat-lighthouse-45-360.png",
+            "375": "screenshots/full/hat-lighthouse/hat-lighthouse-45-375.png",
+            "430": "screenshots/full/hat-lighthouse/hat-lighthouse-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/hat-lighthouse/hat-lighthouse-front-360.png",
+            "375": "screenshots/full/hat-lighthouse/hat-lighthouse-front-375.png",
+            "430": "screenshots/full/hat-lighthouse/hat-lighthouse-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/hat-lighthouse/hat-lighthouse-side-360.png",
+            "375": "screenshots/full/hat-lighthouse/hat-lighthouse-side-375.png",
+            "430": "screenshots/full/hat-lighthouse/hat-lighthouse-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/hat-lighthouse-45.png",
+          "front": "screenshots/closeup/hat-lighthouse-front.png",
+          "side": "screenshots/closeup/hat-lighthouse-side.png"
+        },
+        "beforeAfter": null,
+        "quiz": {
+          "snapshot192": "screenshots/48px/hat-lighthouse-192.png",
+          "avatar48": "screenshots/48px/hat-lighthouse-48.png",
+          "avatar36": "screenshots/48px/hat-lighthouse-36.png",
+          "hero327": "screenshots/48px/hat-lighthouse-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/hat-lighthouse-bare-sprout.png",
+          "screenshots/sprout/hat-lighthouse-hat-sprout-hidden.png",
+          "screenshots/sprout/hat-lighthouse-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/hat-lighthouse-removed-restored.png",
+          "screenshots/sprout/sheet-hat-lighthouse.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/hat-lighthouse-front.png",
+          "screenshots/glasses/hat-lighthouse-45.png"
+        ],
+        "issues": [],
+        "forDesign": [
+          "screenshots/for-design/v1-hat-lighthouse-front.png",
+          "screenshots/for-design/v1-hat-lighthouse-45.png",
+          "screenshots/for-design/v1-hat-lighthouse-side.png",
+          "screenshots/for-design/v1-hat-lighthouse-48.png"
+        ]
+      },
+      "notes": "基线映射即贴合，未改 transform。宽塔座落兜帽顶（最大嵌入 -0.182，座面网格接触 39）；单侧光束 x 最大 1.222 < 48px 矩形半宽 1.854，不穿出矩形；距 history-glasses 最小 0.6517；嫩芽隐藏/恢复一致；48px 顶部超框 +0.7533、hero327 超 +0.5988（塔顶圆珠/灯室被裁），需高帽安全框。"
+    },
+    {
+      "id": "hat-moon-cradle",
+      "name": "月牙摇篮帽",
+      "cn": "月牙摇篮帽",
+      "status": "PASS",
+      "fitCheckConclusion": "PASS_WITH_FIX",
+      "adjusted": false,
+      "beforeTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "finalTransform": {
+        "position": [
+          0,
+          3.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.955
+      },
+      "headUnitScale": 0.955,
+      "unitMapping": "formal = (0, 3.10, 0) + 0.955 × design（x/y/z 等比；设计 GLB 的 Geometry 节点已烘焙 design rotation 与内部偏移，wrapper rotation 保持 0）",
+      "checks": {
+        "front45SidePass": "PASS",
+        "longHairPass": "N/A",
+        "longEarringPass": "N/A",
+        "glassesMaskPass": "PASS",
+        "hoodPass": "PASS",
+        "sproutHideRestorePass": "PASS",
+        "topSafety48Pass": "FAIL",
+        "performancePass": "N/A"
+      },
+      "checkNotes": {
+        "front45SidePass": "基线映射下正视/45°/侧视均无悬空、明显穿插",
+        "longHairPass": "正式 v1 模型为单一 Mesh（兜帽+贴图刘海，无独立 hair 节点）；无法产生 3D 长发穿插，本项 N/A。未来发型风险见 futureHairRisk",
+        "longEarringPass": "正式 v1 无 EarL/EarR/耳饰 3D 几何；本项 N/A。未来耳饰风险见 futureHairRisk",
+        "glassesMaskPass": "与 history-glasses 共存无接触（最小间距 0.4496）；正式 resolveLook/adaptLayers 的眼镜↔面具互斥已验证（mask 优先抑制 glasses）；正式 3D 无 mask 商品，仅层规则可测",
+        "hoodPass": "同槽替换 hat-hood（契约测试通过，不双层）；正式 3D 的帽兜是烘焙在基础身体的兜帽本体，无独立 3D 帽兜可叠；注意正式 3D 当前把 hat-hood 走主题 fallback（历史遗留，与本批无关）",
+        "sproutHideRestorePass": "戴帽期间 sprout 节点隐藏；卸帽后 sproutBox 与戴前完全一致（identical=true）；戴帽+强制显示嫩芽证据图显示若不隐藏会从帽体/缺口露出；正式 scene.js 需把本批纳入隐藏集合（当前仅 5 顶学科帽）",
+        "topSafety48Pass": "终顶 5.042 > 答题页 48px 裁剪顶 4.6005，超框 +0.4413（hero327 超 +0.2868）；当前裁剪下 48px/36px 顶部被裁，需高帽安全框或设计降高（本轮不改配置）",
+        "performancePass": "仅统计：2601 顶点 / 3 个网格（正式渲染会同屏叠加基础角色 13,188 顶点）；云端 SwiftShader 无目标真机，未测帧率/内存"
+      },
+      "futureHairRisk": "月牙下端 x≈-0.85..-0.40、y 3.54..3.9 塞入兜帽左侧（贴左耳上方）；正式 v1 无耳饰/长发几何，未来左侧长耳线/耳羽/侧辫会与月牙下端重叠，按设计预期需并测或局部避让",
+      "blockersBeforeIntegration": [
+        "尚未进入正式商品配置（本轮只复验，不接商店/不改 catalog）",
+        "正式 scene.js syncSproutVisibility 当前只隐藏 ACADEMIC_HAT_IDS；接入前需将本批全部纳入隐藏嫩芽判定",
+        "48px 答题页当前裁剪顶 4.6005 裁掉帽顶 +0.4413（hero327 顶 4.755 裁 +0.2868）；需启用高帽安全框（quiz viewHeight≈6.48 / targetY≈2.43）或设计降高"
+      ],
+      "numbers": {
+        "final": {
+          "top": 5.042,
+          "bottom": 3.583,
+          "size": [
+            1.722,
+            1.459,
+            0.519
+          ],
+          "maxEmbed": -0.427,
+          "belowHoodCount": 296,
+          "nearHoodCount": 46,
+          "seat": {
+            "covered": 189,
+            "contact": 1,
+            "floating": 154,
+            "embedded": 34,
+            "floatMax": 0.972,
+            "gapMin": 0.02
+          },
+          "quizTopOverrun": 0.4413,
+          "hero327Overrun": 0.2868,
+          "quizOutsideRectVerts": 968,
+          "quizOutsideCircleVerts": 1174,
+          "quizMaxY": 5.042,
+          "quizMinY": 3.583,
+          "quizMaxX": 0.911,
+          "quizMinX": -0.81
+        },
+        "before": {
+          "top": 5.042,
+          "bottom": 3.583,
+          "quizTopOverrun": 0.441,
+          "hero327Overrun": 0.287,
+          "quizOutsideRectVerts": 968,
+          "maxEmbed": -0.427,
+          "belowHoodCount": 296
+        },
+        "glasses": {
+          "item": "history-glasses",
+          "minDistanceAfter": 0.4496,
+          "minDistanceBefore": null,
+          "contact": false,
+          "worstAfter": {
+            "hat": [
+              -0.401,
+              3.583,
+              0.174
+            ],
+            "glasses": [
+              -0.601,
+              3.188,
+              0.248
+            ],
+            "hatMesh": "crescent"
+          }
+        },
+        "follow": {
+          "pose": {
+            "y": 0.06,
+            "rotZ": 0.08
+          },
+          "hatLocalBefore": [
+            0,
+            3.1,
+            0
+          ],
+          "hatLocalAfter": [
+            0,
+            3.1,
+            0
+          ],
+          "hatDrift": 0,
+          "sproutDrift": 0,
+          "hatRootParent": "normalized-avatar",
+          "sproutParentChain": "star-accessories → normalized-avatar"
+        },
+        "sprout": {
+          "before": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "after": {
+            "min": [
+              -0.2719,
+              4.0377,
+              -0.0521
+            ],
+            "max": [
+              0.3774,
+              4.5042,
+              0.0646
+            ],
+            "size": [
+              0.6493,
+              0.4665,
+              0.1167
+            ]
+          },
+          "identical": true,
+          "hiddenWhileWorn": true
+        },
+        "model": {
+          "vertices": 2601,
+          "meshCount": 3,
+          "materials": null
+        },
+        "rules": {
+          "contractChecks": {
+            "checks": 135,
+            "passed": 135,
+            "failed": 0
+          },
+          "formalGaps": [
+            "正式 3D catalog 无 mask 槽商品（slots: headwear/glasses/top/back/tool/badge/bg）；面具互斥只能在映射层用层数据验证",
+            "正式 3D catalog 无 ear 槽与耳饰 3D 模型；潜水盔 clearSlots.ear 与长耳饰检查暂无 3D 对象",
+            "正式 v1 无独立 hair/hairFront/hairBack 3D 节点（base GLB 为单 Mesh，刘海烘焙在贴图）；长发/胡子/发型的渲染隐藏与穿插检查无可测几何",
+            "正式 scene.js syncSproutVisibility 目前仅对 5 顶学科帽（ACADEMIC_HAT_IDS）隐藏嫩芽；接入 8 件前需把「任意隐藏嫩芽头饰」纳入统一判定，且 helm-diver 需同步隐藏 hair 节点（若未来 3D 化）",
+            "正式 catalog.js resolveLook / look-adapter.adaptLayers 目前没有 headwear.clearSlotsOnWear 解析；helm-diver 的 glasses/mask/ear 清除与 tryOn 同解析需在接入时补入，且不能动 owned",
+            "设计包 rules.mjs 依赖的 ./items.mjs 未随输入包提供（SHA256SUMS 中也没有），本验证改用 headwear-review.json 的 mutualExclusion 重建规则"
+          ]
+        }
+      },
+      "screenshots": {
+        "full": {
+          "45": {
+            "360": "screenshots/full/hat-moon-cradle/hat-moon-cradle-45-360.png",
+            "375": "screenshots/full/hat-moon-cradle/hat-moon-cradle-45-375.png",
+            "430": "screenshots/full/hat-moon-cradle/hat-moon-cradle-45-430.png"
+          },
+          "front": {
+            "360": "screenshots/full/hat-moon-cradle/hat-moon-cradle-front-360.png",
+            "375": "screenshots/full/hat-moon-cradle/hat-moon-cradle-front-375.png",
+            "430": "screenshots/full/hat-moon-cradle/hat-moon-cradle-front-430.png"
+          },
+          "side": {
+            "360": "screenshots/full/hat-moon-cradle/hat-moon-cradle-side-360.png",
+            "375": "screenshots/full/hat-moon-cradle/hat-moon-cradle-side-375.png",
+            "430": "screenshots/full/hat-moon-cradle/hat-moon-cradle-side-430.png"
+          }
+        },
+        "closeup": {
+          "45": "screenshots/closeup/hat-moon-cradle-45.png",
+          "front": "screenshots/closeup/hat-moon-cradle-front.png",
+          "side": "screenshots/closeup/hat-moon-cradle-side.png"
+        },
+        "beforeAfter": null,
+        "quiz": {
+          "snapshot192": "screenshots/48px/hat-moon-cradle-192.png",
+          "avatar48": "screenshots/48px/hat-moon-cradle-48.png",
+          "avatar36": "screenshots/48px/hat-moon-cradle-36.png",
+          "hero327": "screenshots/48px/hat-moon-cradle-hero327.png"
+        },
+        "sprout": [
+          "screenshots/sprout/hat-moon-cradle-bare-sprout.png",
+          "screenshots/sprout/hat-moon-cradle-hat-sprout-hidden.png",
+          "screenshots/sprout/hat-moon-cradle-hat-sprout-visible-evidence.png",
+          "screenshots/sprout/hat-moon-cradle-removed-restored.png",
+          "screenshots/sprout/sheet-hat-moon-cradle.png"
+        ],
+        "glasses": [
+          "screenshots/glasses/hat-moon-cradle-front.png",
+          "screenshots/glasses/hat-moon-cradle-45.png"
+        ],
+        "issues": [],
+        "forDesign": [
+          "screenshots/for-design/v1-hat-moon-cradle-front.png",
+          "screenshots/for-design/v1-hat-moon-cradle-45.png",
+          "screenshots/for-design/v1-hat-moon-cradle-side.png",
+          "screenshots/for-design/v1-hat-moon-cradle-48.png"
+        ]
+      },
+      "notes": "基线映射即贴合，未改 transform。月牙下弧按设计塞入兜帽左上侧（最大嵌入 -0.427，被兜帽遮住不外露），弧形包住头顶、挂星在右侧偏上（y 4.06..4.52）不落脸颊；距 history-glasses 最小 0.4496；嫩芽隐藏后不从弯月缺口冒出；48px 顶部超框 +0.4413、hero327 超 +0.2868（月牙尖与挂星上缘被裁），需高帽安全框。"
+    }
+  ]
+}
