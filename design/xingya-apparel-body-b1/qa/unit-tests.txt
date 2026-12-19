@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: every visible outfit slot participates in canonical hash
+ok 1 - every visible outfit slot participates in canonical hash
+  ---
+  duration_ms: 2.502184
+  type: 'test'
+  ...
+# Subtest: object key order does not affect hash; cache version is explicit
+ok 2 - object key order does not affect hash; cache version is explicit
+  ---
+  duration_ms: 0.381696
+  type: 'test'
+  ...
+# Subtest: catalog has exactly 18 new design candidates: 6/4/4/2/2
+ok 3 - catalog has exactly 18 new design candidates: 6/4/4/2/2
+  ---
+  duration_ms: 1.510574
+  type: 'test'
+  ...
+# Subtest: b7-bottom-wide-denim: long pants continue over old boot region with low shoes
+ok 4 - b7-bottom-wide-denim: long pants continue over old boot region with low shoes
+  ---
+  duration_ms: 0.346102
+  type: 'test'
+  ...
+# Subtest: b7-bottom-side-track: long pants continue over old boot region with low shoes
+ok 5 - b7-bottom-side-track: long pants continue over old boot region with low shoes
+  ---
+  duration_ms: 0.095528
+  type: 'test'
+  ...
+# Subtest: b7-bottom-corduroy: long pants continue over old boot region with low shoes
+ok 6 - b7-bottom-corduroy: long pants continue over old boot region with low shoes
+  ---
+  duration_ms: 0.080493
+  type: 'test'
+  ...
+# Subtest: b7-bottom-winter-cargo: long pants continue over old boot region with low shoes
+ok 7 - b7-bottom-winter-cargo: long pants continue over old boot region with low shoes
+  ---
+  duration_ms: 0.143548
+  type: 'test'
+  ...
+# Subtest: legacy long pants + low sneakers keep trouser color in boots=3
+ok 8 - legacy long pants + low sneakers keep trouser color in boots=3
+  ---
+  duration_ms: 0.102217
+  type: 'test'
+  ...
+# Subtest: shorts + low shoes expose thighs and use socks in boots=3
+ok 9 - shorts + low shoes expose thighs and use socks in boots=3
+  ---
+  duration_ms: 0.139721
+  type: 'test'
+  ...
+# Subtest: shorts + low loafers use the shoe-specific sock color
+ok 10 - shorts + low loafers use the shoe-specific sock color
+  ---
+  duration_ms: 0.083727
+  type: 'test'
+  ...
+# Subtest: b7-shoe-high-canvas: shaft-covering boots keep own color with shorts or long pants
+ok 11 - b7-shoe-high-canvas: shaft-covering boots keep own color with shorts or long pants
+  ---
+  duration_ms: 0.33884
+  type: 'test'
+  ...
+# Subtest: b7-shoe-trail: shaft-covering boots keep own color with shorts or long pants
+ok 12 - b7-shoe-trail: shaft-covering boots keep own color with shorts or long pants
+  ---
+  duration_ms: 0.330302
+  type: 'test'
+  ...
+# Subtest: catalog arrays and plain objects are both supported
+ok 13 - catalog arrays and plain objects are both supported
+  ---
+  duration_ms: 0.220552
+  type: 'test'
+  ...
+# Subtest: pixel painter changes only mask ids 2 and 3 and preserves alpha
+ok 14 - pixel painter changes only mask ids 2 and 3 and preserves alpha
+  ---
+  duration_ms: 0.508078
+  type: 'test'
+  ...
+# Subtest: size mismatch fails loudly rather than silently leaving red pixels
+ok 15 - size mismatch fails loudly rather than silently leaving red pixels
+  ---
+  duration_ms: 0.366656
+  type: 'test'
+  ...
+# Subtest: all coat entries are role-1 UV recolors, not independent meshes
+ok 16 - all coat entries are role-1 UV recolors, not independent meshes
+  ---
+  duration_ms: 0.194475
+  type: 'test'
+  ...
+# Subtest: back/tool items occupy existing exclusive slots and use right-hand/back anchors
+ok 17 - back/tool items occupy existing exclusive slots and use right-hand/back anchors
+  ---
+  duration_ms: 0.111261
+  type: 'test'
+  ...
+# Subtest: new back replaces old back; new tool replaces old tool without clearing other slots
+ok 18 - new back replaces old back; new tool replaces old tool without clearing other slots
+  ---
+  duration_ms: 0.118975
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.998551

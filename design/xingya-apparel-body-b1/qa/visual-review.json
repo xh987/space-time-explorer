@@ -1,0 +1,27 @@
+{
+  "reviewedAt": "2026-12-19T18:02:57.435435+00:00",
+  "staticViews": "18 items captured on v1 base; quarter view inspected at 700 and 430/375 outputs generated",
+  "geometryViews": "front/side/back PNGs generated for 12 GLBs; generation is not equivalent to device QA",
+  "combinationChecks": [
+    "shorts + low sneakers",
+    "long pants + low sneakers",
+    "wide denim + low sneakers",
+    "track pants + high canvas",
+    "shorts + trail boots"
+  ],
+  "passed": [
+    "18 item coverage",
+    "12 GLB budgets and identity roots",
+    "6 coat-UV methods without independent mesh",
+    "pants/boots rule unit tests",
+    "back/tool replacement and cache-slot tests"
+  ],
+  "pending": [
+    "real device and DPR",
+    "walk/raise-arm animation",
+    "all legacy coat and bottom/shoe combinations",
+    "all existing back/tool visual conflicts",
+    "UV motif seam close-up review after integration",
+    "formal catalog/price/ownership registration"
+  ]
+}

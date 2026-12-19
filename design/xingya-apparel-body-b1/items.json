@@ -1,0 +1,2175 @@
+{
+  "schema": "xingya.apparel-body-integration-package/v1",
+  "exportedAt": "2026-12-19T18:02:57.677664+00:00",
+  "source": {
+    "repository": "space-time-explorer",
+    "designBranch": "design/xingya-apparel-body-b1",
+    "baseCommit": "1ad29bc8724160ce22e636781daed32e915aa9b3",
+    "referenceRuntimeBranch": "origin/feat/xingya-beta8",
+    "referenceRuntimeCommit": "e13d8dde931fceaf268a45892a75245b39d9803c",
+    "baseGlbSha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "originalMaskSha256": "ab3e2dc808cc9492d111b19c8282f1f330b0b73fd9b06bd96d1d308e216ab2f8",
+    "lowerMaskSha256": "c6643cf53bf9cf8deb53f31cdfa189dc83d671582916d3c5b162520dd68c4bf6",
+    "previousBatchDependency": "design/xingya-bottoms-shoes @ 1ad29bc; only for rendering and combination tests, not counted in 18"
+  },
+  "status": "Design handoff only. No formal catalog, price, ownership, payment, base-GLB or production-config changes. No push.",
+  "coordinateSystem": {
+    "units": "normalized v1 avatar units; feet approximately y=0",
+    "axes": "+Y up, +Z face, +X character-left, right-handed",
+    "root": "identity named root; geometry already in v1 root coordinates; do not reapply zero root transform",
+    "uvOrientation": "Reference GLTFLoader r160 + ImageBitmap/Canvas uses measured CPU row=V*height for diffuse, mask and overlay. Generators use that same convention; do not flip only one texture. Other loaders must be regression-tested for orientation."
+  },
+  "contents": {
+    "items": 18,
+    "topsCoatUv": 6,
+    "bottoms": 4,
+    "shoes": 4,
+    "backs": 2,
+    "tools": 2,
+    "independentGlbs": 12
+  },
+  "combinationRules": {
+    "maskPartIds": {
+      "coat": 1,
+      "pants": 2,
+      "boots": 3,
+      "iris": 4
+    },
+    "compositionOrder": [
+      "clone original diffuse",
+      "recolor current top",
+      "apply coat accent overlay",
+      "paint lower regions last",
+      "assign canvas map to every material slot and set needsUpdate"
+    ],
+    "longPantsAndLowShoes": {
+      "pants": "current pants color",
+      "boots": "continue current pants color"
+    },
+    "longPantsAndBoots": {
+      "pants": "current pants color",
+      "boots": "shoe/boot color when coversBootShaft=true"
+    },
+    "shortsAndLowShoes": {
+      "pants": "skin #f0c3a7",
+      "boots": "sock or shoe-specific region color"
+    },
+    "shortsAndBoots": {
+      "pants": "skin #f0c3a7",
+      "boots": "shoe/boot color"
+    },
+    "requiredVisualCases": [
+      "b7-bottom-star-shorts + shoe-sneaker",
+      "bot-pants + shoe-sneaker",
+      "b7-bottom-wide-denim + shoe-sneaker",
+      "b7-bottom-side-track + b7-shoe-high-canvas",
+      "b7-bottom-star-shorts + b7-shoe-trail"
+    ],
+    "note": "The supplemental mask is a design candidate; regression-test all existing coat/top islands before production adoption."
+  },
+  "slotPolicy": {
+    "top": "coat-uv role 1; same-slot replacement; no independent top mesh",
+    "bottom": "same-slot replacement; coexists with shoes/top/back/tool",
+    "shoes": "same-slot replacement; coexists with bottom/top/back/tool",
+    "back": "same-slot replacement with all existing back items; coexists with tool",
+    "tool": "same-slot replacement with all existing hand items; coexists with back",
+    "cacheSlots": [
+      "top",
+      "bottom",
+      "shoes",
+      "back",
+      "tool"
+    ]
+  },
+  "items": [
+    {
+      "id": "b7-coat-cloud",
+      "name": "云纹研学衣",
+      "slot": "top",
+      "renderMethod": "coat-uv",
+      "legacyFormalId": false,
+      "price": 190,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-coat-cloud-176.png",
+      "thumbnailWebp176": "thumbnails/b7-coat-cloud.webp",
+      "preview700": "previews/b7-coat-cloud-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-coat-cloud-quarter-430.png",
+        "375": "tryon/full/b7-coat-cloud-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": null,
+        "boundsMax": null,
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "青绿 coat 底色 + 奶白云纹，沿用原衣身与衣摆"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": null,
+      "geometry": null,
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-coat-orbit",
+          "b7-coat-wave",
+          "b7-coat-leaf",
+          "b7-coat-atom",
+          "b7-coat-sun"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "Texture design only; there is no independent top GLB in this batch",
+        "Role 1 coat composition must preserve skin, hair, white buttons and yellow seams",
+        "Long coats/dresses or future independent tops require a separate layer policy",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": null,
+      "independentMesh": false,
+      "coatRole": 1,
+      "coatColor": "#74b9a5",
+      "patternColor": "#f5edda",
+      "motif": "cloud",
+      "patternUv": "coat/overlays/b7-coat-cloud-pattern.png",
+      "colorCard": "coat/cards/b7-coat-cloud-card.png"
+    },
+    {
+      "id": "b7-coat-orbit",
+      "name": "星轨探索衣",
+      "slot": "top",
+      "renderMethod": "coat-uv",
+      "legacyFormalId": false,
+      "price": 210,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-coat-orbit-176.png",
+      "thumbnailWebp176": "thumbnails/b7-coat-orbit.webp",
+      "preview700": "previews/b7-coat-orbit-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-coat-orbit-quarter-430.png",
+        "375": "tryon/full/b7-coat-orbit-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": null,
+        "boundsMax": null,
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "雾蓝 coat 底色 + 金色星轨与小星"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": null,
+      "geometry": null,
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-coat-cloud",
+          "b7-coat-wave",
+          "b7-coat-leaf",
+          "b7-coat-atom",
+          "b7-coat-sun"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "Texture design only; there is no independent top GLB in this batch",
+        "Role 1 coat composition must preserve skin, hair, white buttons and yellow seams",
+        "Long coats/dresses or future independent tops require a separate layer policy",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": null,
+      "independentMesh": false,
+      "coatRole": 1,
+      "coatColor": "#5e83b8",
+      "patternColor": "#f1cd68",
+      "motif": "orbit",
+      "patternUv": "coat/overlays/b7-coat-orbit-pattern.png",
+      "colorCard": "coat/cards/b7-coat-orbit-card.png"
+    },
+    {
+      "id": "b7-coat-wave",
+      "name": "海浪考察衣",
+      "slot": "top",
+      "renderMethod": "coat-uv",
+      "legacyFormalId": false,
+      "price": 200,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-coat-wave-176.png",
+      "thumbnailWebp176": "thumbnails/b7-coat-wave.webp",
+      "preview700": "previews/b7-coat-wave-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-coat-wave-quarter-430.png",
+        "375": "tryon/full/b7-coat-wave-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": null,
+        "boundsMax": null,
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "海蓝 coat 底色 + 三层奶白浪纹"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": null,
+      "geometry": null,
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-coat-cloud",
+          "b7-coat-orbit",
+          "b7-coat-leaf",
+          "b7-coat-atom",
+          "b7-coat-sun"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "Texture design only; there is no independent top GLB in this batch",
+        "Role 1 coat composition must preserve skin, hair, white buttons and yellow seams",
+        "Long coats/dresses or future independent tops require a separate layer policy",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": null,
+      "independentMesh": false,
+      "coatRole": 1,
+      "coatColor": "#4f9fb4",
+      "patternColor": "#d9f0ec",
+      "motif": "wave",
+      "patternUv": "coat/overlays/b7-coat-wave-pattern.png",
+      "colorCard": "coat/cards/b7-coat-wave-card.png"
+    },
+    {
+      "id": "b7-coat-leaf",
+      "name": "叶脉自然衣",
+      "slot": "top",
+      "renderMethod": "coat-uv",
+      "legacyFormalId": false,
+      "price": 190,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-coat-leaf-176.png",
+      "thumbnailWebp176": "thumbnails/b7-coat-leaf.webp",
+      "preview700": "previews/b7-coat-leaf-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-coat-leaf-quarter-430.png",
+        "375": "tryon/full/b7-coat-leaf-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": null,
+        "boundsMax": null,
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "叶绿 coat 底色 + 浅金叶脉"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": null,
+      "geometry": null,
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-coat-cloud",
+          "b7-coat-orbit",
+          "b7-coat-wave",
+          "b7-coat-atom",
+          "b7-coat-sun"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "Texture design only; there is no independent top GLB in this batch",
+        "Role 1 coat composition must preserve skin, hair, white buttons and yellow seams",
+        "Long coats/dresses or future independent tops require a separate layer policy",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": null,
+      "independentMesh": false,
+      "coatRole": 1,
+      "coatColor": "#79a96b",
+      "patternColor": "#f2e7bc",
+      "motif": "leaf",
+      "patternUv": "coat/overlays/b7-coat-leaf-pattern.png",
+      "colorCard": "coat/cards/b7-coat-leaf-card.png"
+    },
+    {
+      "id": "b7-coat-atom",
+      "name": "原子实验衣",
+      "slot": "top",
+      "renderMethod": "coat-uv",
+      "legacyFormalId": false,
+      "price": 220,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-coat-atom-176.png",
+      "thumbnailWebp176": "thumbnails/b7-coat-atom.webp",
+      "preview700": "previews/b7-coat-atom-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-coat-atom-quarter-430.png",
+        "375": "tryon/full/b7-coat-atom-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": null,
+        "boundsMax": null,
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "雾紫 coat 底色 + 青色原子轨迹"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": null,
+      "geometry": null,
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-coat-cloud",
+          "b7-coat-orbit",
+          "b7-coat-wave",
+          "b7-coat-leaf",
+          "b7-coat-sun"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "Texture design only; there is no independent top GLB in this batch",
+        "Role 1 coat composition must preserve skin, hair, white buttons and yellow seams",
+        "Long coats/dresses or future independent tops require a separate layer policy",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": null,
+      "independentMesh": false,
+      "coatRole": 1,
+      "coatColor": "#8878b8",
+      "patternColor": "#bfe7e2",
+      "motif": "atom",
+      "patternUv": "coat/overlays/b7-coat-atom-pattern.png",
+      "colorCard": "coat/cards/b7-coat-atom-card.png"
+    },
+    {
+      "id": "b7-coat-sun",
+      "name": "暖阳骑行衣",
+      "slot": "top",
+      "renderMethod": "coat-uv",
+      "legacyFormalId": false,
+      "price": 200,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-coat-sun-176.png",
+      "thumbnailWebp176": "thumbnails/b7-coat-sun.webp",
+      "preview700": "previews/b7-coat-sun-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-coat-sun-quarter-430.png",
+        "375": "tryon/full/b7-coat-sun-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": null,
+        "boundsMax": null,
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "暖橙 coat 底色 + 小太阳与射线"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": null,
+      "geometry": null,
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-coat-cloud",
+          "b7-coat-orbit",
+          "b7-coat-wave",
+          "b7-coat-leaf",
+          "b7-coat-atom"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "Texture design only; there is no independent top GLB in this batch",
+        "Role 1 coat composition must preserve skin, hair, white buttons and yellow seams",
+        "Long coats/dresses or future independent tops require a separate layer policy",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": null,
+      "independentMesh": false,
+      "coatRole": 1,
+      "coatColor": "#d48a61",
+      "patternColor": "#ffe6a3",
+      "motif": "sun",
+      "patternUv": "coat/overlays/b7-coat-sun-pattern.png",
+      "colorCard": "coat/cards/b7-coat-sun-card.png"
+    },
+    {
+      "id": "b7-bottom-wide-denim",
+      "name": "宽腿牛仔裤",
+      "slot": "bottom",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 200,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-bottom-wide-denim-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-wide-denim.webp",
+      "preview700": "previews/b7-bottom-wide-denim-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-wide-denim-quarter-430.png",
+        "375": "tryon/full/b7-bottom-wide-denim-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-wide-denim-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-wide-denim-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-bottom-wide-denim-front.png",
+        "side": "qa/views/b7-bottom-wide-denim-side.png",
+        "back": "qa/views/b7-bottom-wide-denim-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.63963,
+          0.325,
+          -0.343
+        ],
+        "boundsMax": [
+          0.63963,
+          0.969,
+          0.353
+        ],
+        "waistY": 0.944,
+        "hemY": 0.325,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "宽腿牛仔轮廓 + 明线裤缝和前后贴袋"
+      },
+      "baseRecolor": {
+        "pants": "#527aa3",
+        "boots": "#3f5d7d"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#527aa3",
+        "deep": "#3f5d7d",
+        "seam": "#9bb5cc",
+        "accent": "#e7d7a6"
+      },
+      "geometry": {
+        "triangles": 2648,
+        "vertices": 3012,
+        "bytes": 126176,
+        "sha256": "4ab925b3a355a57a8998e2362849aed1d6138b45436e52a809ebb7b59aeb27e8",
+        "rootNode": "b7-bottom-wide-denim",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-bottom-side-track",
+          "b7-bottom-corduroy",
+          "b7-bottom-winter-cargo"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-bottom-wide-denim.glb"
+    },
+    {
+      "id": "b7-bottom-side-track",
+      "name": "星条运动裤",
+      "slot": "bottom",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 180,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-bottom-side-track-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-side-track.webp",
+      "preview700": "previews/b7-bottom-side-track-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-side-track-quarter-430.png",
+        "375": "tryon/full/b7-bottom-side-track-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-side-track-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-side-track-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-bottom-side-track-front.png",
+        "side": "qa/views/b7-bottom-side-track-side.png",
+        "back": "qa/views/b7-bottom-side-track-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.6216,
+          0.3105,
+          -0.343
+        ],
+        "boundsMax": [
+          0.6216,
+          0.969,
+          0.353
+        ],
+        "waistY": 0.944,
+        "hemY": 0.3105,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "青绿针织运动裤 + 双侧奶白星条和束脚"
+      },
+      "baseRecolor": {
+        "pants": "#4f8e87",
+        "boots": "#3b6e69"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#4f8e87",
+        "deep": "#3b6e69",
+        "seam": "#efe7cf",
+        "accent": "#f0c75b"
+      },
+      "geometry": {
+        "triangles": 2600,
+        "vertices": 2330,
+        "bytes": 108552,
+        "sha256": "c669b872d488974ebc4cdb65cb2eb2131572c7bea431fa1402661ff7ddab6512",
+        "rootNode": "b7-bottom-side-track",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-bottom-wide-denim",
+          "b7-bottom-corduroy",
+          "b7-bottom-winter-cargo"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-bottom-side-track.glb"
+    },
+    {
+      "id": "b7-bottom-corduroy",
+      "name": "灯芯绒直筒裤",
+      "slot": "bottom",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 190,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-bottom-corduroy-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-corduroy.webp",
+      "preview700": "previews/b7-bottom-corduroy-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-corduroy-quarter-430.png",
+        "375": "tryon/full/b7-bottom-corduroy-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-corduroy-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-corduroy-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-bottom-corduroy-front.png",
+        "side": "qa/views/b7-bottom-corduroy-side.png",
+        "back": "qa/views/b7-bottom-corduroy-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.6216,
+          0.325,
+          -0.343
+        ],
+        "boundsMax": [
+          0.6216,
+          0.969,
+          0.3575
+        ],
+        "waistY": 0.944,
+        "hemY": 0.325,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "暖棕直筒裤 + 细灯芯绒凸条和皮质腰牌"
+      },
+      "baseRecolor": {
+        "pants": "#9a7251",
+        "boots": "#73543d"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#9a7251",
+        "deep": "#73543d",
+        "seam": "#c4a17b",
+        "accent": "#e7d7a6"
+      },
+      "geometry": {
+        "triangles": 3568,
+        "vertices": 3584,
+        "bytes": 157596,
+        "sha256": "912508b739d5e8de3bb746c449697ac4214fbd89a803494217d5cefa5f1db34e",
+        "rootNode": "b7-bottom-corduroy",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-bottom-wide-denim",
+          "b7-bottom-side-track",
+          "b7-bottom-winter-cargo"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-bottom-corduroy.glb"
+    },
+    {
+      "id": "b7-bottom-winter-cargo",
+      "name": "御寒工装裤",
+      "slot": "bottom",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 220,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-bottom-winter-cargo-176.png",
+      "thumbnailWebp176": "thumbnails/b7-bottom-winter-cargo.webp",
+      "preview700": "previews/b7-bottom-winter-cargo-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-bottom-winter-cargo-quarter-430.png",
+        "375": "tryon/full/b7-bottom-winter-cargo-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-bottom-winter-cargo-quarter-430.png",
+        "375": "tryon/lower/b7-bottom-winter-cargo-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-bottom-winter-cargo-front.png",
+        "side": "qa/views/b7-bottom-winter-cargo-side.png",
+        "back": "qa/views/b7-bottom-winter-cargo-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.6591,
+          0.3005,
+          -0.343
+        ],
+        "boundsMax": [
+          0.6591,
+          0.969,
+          0.353
+        ],
+        "waistY": 0.944,
+        "hemY": 0.3005,
+        "soleBottomY": null,
+        "legCenterX": 0.285,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "加厚橄榄工装裤 + 大侧袋、膝盖拼接和防风裤口"
+      },
+      "baseRecolor": {
+        "pants": "#6b7552",
+        "boots": "#4d563d"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#6b7552",
+        "deep": "#4d563d",
+        "seam": "#a7ad83",
+        "accent": "#e0bd68"
+      },
+      "geometry": {
+        "triangles": 2768,
+        "vertices": 4430,
+        "bytes": 172688,
+        "sha256": "a197a914cab14a3f8efe5ede249b0aaddefe422dc5874fb44167258a6bb99bbd",
+        "rootNode": "b7-bottom-winter-cargo",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-bottom-wide-denim",
+          "b7-bottom-side-track",
+          "b7-bottom-corduroy"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-bottom-winter-cargo.glb"
+    },
+    {
+      "id": "b7-shoe-mary-jane",
+      "name": "星扣玛丽珍",
+      "slot": "shoes",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 160,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-shoe-mary-jane-176.png",
+      "thumbnailWebp176": "thumbnails/b7-shoe-mary-jane.webp",
+      "preview700": "previews/b7-shoe-mary-jane-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-shoe-mary-jane-quarter-430.png",
+        "375": "tryon/full/b7-shoe-mary-jane-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-shoe-mary-jane-quarter-430.png",
+        "375": "tryon/lower/b7-shoe-mary-jane-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-shoe-mary-jane-front.png",
+        "side": "qa/views/b7-shoe-mary-jane-side.png",
+        "back": "qa/views/b7-shoe-mary-jane-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.56717,
+          -0.004,
+          -0.27375
+        ],
+        "boundsMax": [
+          0.56717,
+          0.39,
+          0.70122
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": -0.004,
+        "legCenterX": null,
+        "footCenterX": 0.32,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "莓紫圆头玛丽珍 + 金色星扣和奶白鞋底"
+      },
+      "baseRecolor": {
+        "boots": "#8d5c72"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": "#f3ecd9",
+      "palette": {
+        "cloth": "#8d5c72",
+        "deep": "#653f52",
+        "sole": "#efe4cf",
+        "outsole": "#5b4050",
+        "lace": "#e8c66b",
+        "accent": "#f0cb66"
+      },
+      "geometry": {
+        "triangles": 3632,
+        "vertices": 6514,
+        "bytes": 236496,
+        "sha256": "a9600cc6025f0d5e04862098fa41deb0e0f0caee7c4d5c06796a4009d7d4df46",
+        "rootNode": "b7-shoe-mary-jane",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-shoe-high-canvas",
+          "b7-shoe-loafer",
+          "b7-shoe-trail"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-shoe-mary-jane.glb"
+    },
+    {
+      "id": "b7-shoe-high-canvas",
+      "name": "高帮星纹帆布鞋",
+      "slot": "shoes",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 170,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-shoe-high-canvas-176.png",
+      "thumbnailWebp176": "thumbnails/b7-shoe-high-canvas.webp",
+      "preview700": "previews/b7-shoe-high-canvas-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-shoe-high-canvas-quarter-430.png",
+        "375": "tryon/full/b7-shoe-high-canvas-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-shoe-high-canvas-quarter-430.png",
+        "375": "tryon/lower/b7-shoe-high-canvas-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-shoe-high-canvas-front.png",
+        "side": "qa/views/b7-shoe-high-canvas-side.png",
+        "back": "qa/views/b7-shoe-high-canvas-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.578,
+          -0.004,
+          -0.2738
+        ],
+        "boundsMax": [
+          0.578,
+          0.5095,
+          0.70122
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": -0.004,
+        "legCenterX": null,
+        "footCenterX": 0.32,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "奶白高帮帆布 + 蓝色橡胶边、星纹和系带"
+      },
+      "baseRecolor": {
+        "boots": "#e4dcc8"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": true,
+      "bootRegionWithShorts": "#e4dcc8",
+      "palette": {
+        "cloth": "#e4dcc8",
+        "deep": "#4d7895",
+        "sole": "#f5eddc",
+        "outsole": "#4d7895",
+        "lace": "#52677a",
+        "accent": "#e8c45e"
+      },
+      "geometry": {
+        "triangles": 6640,
+        "vertices": 11128,
+        "bytes": 420764,
+        "sha256": "f831ccc8646a5bfdb9062a2544c544745c9bb91feeb54b11211cc77a6826ef05",
+        "rootNode": "b7-shoe-high-canvas",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-shoe-mary-jane",
+          "b7-shoe-loafer",
+          "b7-shoe-trail"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-shoe-high-canvas.glb"
+    },
+    {
+      "id": "b7-shoe-loafer",
+      "name": "复古乐福鞋",
+      "slot": "shoes",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 180,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-shoe-loafer-176.png",
+      "thumbnailWebp176": "thumbnails/b7-shoe-loafer.webp",
+      "preview700": "previews/b7-shoe-loafer-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-shoe-loafer-quarter-430.png",
+        "375": "tryon/full/b7-shoe-loafer-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-shoe-loafer-quarter-430.png",
+        "375": "tryon/lower/b7-shoe-loafer-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-shoe-loafer-front.png",
+        "side": "qa/views/b7-shoe-loafer-side.png",
+        "back": "qa/views/b7-shoe-loafer-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.56717,
+          -0.0188,
+          -0.27375
+        ],
+        "boundsMax": [
+          0.56717,
+          0.39,
+          0.70122
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": -0.0188,
+        "legCenterX": null,
+        "footCenterX": 0.32,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "棕色乐福鞋 + 马鞍带、金扣和低跟鞋底"
+      },
+      "baseRecolor": {
+        "boots": "#6b4b3d"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": "#f3ecd9",
+      "palette": {
+        "cloth": "#6b4b3d",
+        "deep": "#49332b",
+        "sole": "#d8c3a2",
+        "outsole": "#3d2d28",
+        "lace": "#c6a16a",
+        "accent": "#d9b35f"
+      },
+      "geometry": {
+        "triangles": 3544,
+        "vertices": 7280,
+        "bytes": 257996,
+        "sha256": "f75fdf0a8125a921fd781b6328ea92adf05b475a59e2cf3f5f5ed6947ff0038f",
+        "rootNode": "b7-shoe-loafer",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-shoe-mary-jane",
+          "b7-shoe-high-canvas",
+          "b7-shoe-trail"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-shoe-loafer.glb"
+    },
+    {
+      "id": "b7-shoe-trail",
+      "name": "山野登山短靴",
+      "slot": "shoes",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 210,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-shoe-trail-176.png",
+      "thumbnailWebp176": "thumbnails/b7-shoe-trail.webp",
+      "preview700": "previews/b7-shoe-trail-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-shoe-trail-quarter-430.png",
+        "375": "tryon/full/b7-shoe-trail-quarter-375.png"
+      },
+      "tryonLower": {
+        "430": "tryon/lower/b7-shoe-trail-quarter-430.png",
+        "375": "tryon/lower/b7-shoe-trail-quarter-375.png"
+      },
+      "qaViews": {
+        "front": "qa/views/b7-shoe-trail-front.png",
+        "side": "qa/views/b7-shoe-trail-side.png",
+        "back": "qa/views/b7-shoe-trail-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.598,
+          -0.0093,
+          -0.3363
+        ],
+        "boundsMax": [
+          0.598,
+          0.4645,
+          0.70122
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": -0.0093,
+        "legCenterX": null,
+        "footCenterX": 0.32,
+        "backAnchorY": null,
+        "handAnchor": null,
+        "notes": "青绿登山靴 + 防撞鞋头、深齿底和金色鞋眼"
+      },
+      "baseRecolor": {
+        "boots": "#526f62"
+      },
+      "exposeThighs": false,
+      "coversBootShaft": true,
+      "bootRegionWithShorts": "#526f62",
+      "palette": {
+        "cloth": "#526f62",
+        "deep": "#384f47",
+        "sole": "#ddd4bd",
+        "outsole": "#303d38",
+        "lace": "#d8c493",
+        "accent": "#e0b95e"
+      },
+      "geometry": {
+        "triangles": 7120,
+        "vertices": 12814,
+        "bytes": 474920,
+        "sha256": "2e13ef7f6c9ec68d52d5ff55b0fd782ba2321d2993b2d542e0c57eff8a40270f",
+        "rootNode": "b7-shoe-trail",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-shoe-mary-jane",
+          "b7-shoe-high-canvas",
+          "b7-shoe-loafer"
+        ],
+        "excludesReferenceRuntimeIds": [],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-shoe-trail.glb"
+    },
+    {
+      "id": "b7-back-orbit-pack",
+      "name": "星轨探索包",
+      "slot": "back",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 360,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-back-orbit-pack-176.png",
+      "thumbnailWebp176": "thumbnails/b7-back-orbit-pack.webp",
+      "preview700": "previews/b7-back-orbit-pack-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-back-orbit-pack-quarter-430.png",
+        "375": "tryon/full/b7-back-orbit-pack-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": {
+        "front": "qa/views/b7-back-orbit-pack-front.png",
+        "side": "qa/views/b7-back-orbit-pack-side.png",
+        "back": "qa/views/b7-back-orbit-pack-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": "back-anchor",
+        "position": [
+          0,
+          2.23,
+          -0.585
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.4415,
+          1.82575,
+          -0.85405
+        ],
+        "boundsMax": [
+          0.4415,
+          2.814,
+          -0.03852
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": 2.23,
+        "handAnchor": null,
+        "notes": "居中贴背的轻量背包 + 星轨圆徽、侧袋和卷毯"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#527b83",
+        "deep": "#385b63",
+        "seam": "#9fc4bd",
+        "accent": "#efc862"
+      },
+      "geometry": {
+        "triangles": 2172,
+        "vertices": 4101,
+        "bytes": 153376,
+        "sha256": "8bb76485d406e6b39bf34098f719d28f4c3df9303403b3d3ee2ffb5b695d0144",
+        "rootNode": "b7-back-orbit-pack",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-back-cloud-cape"
+        ],
+        "excludesReferenceRuntimeIds": [
+          "history-scrollpack",
+          "geography-backpack",
+          "morality-satchel",
+          "biology-leafpack",
+          "chemistry-flaskpack"
+        ],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-back-orbit-pack.glb"
+    },
+    {
+      "id": "b7-back-cloud-cape",
+      "name": "云朵短斗篷",
+      "slot": "back",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 340,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-back-cloud-cape-176.png",
+      "thumbnailWebp176": "thumbnails/b7-back-cloud-cape.webp",
+      "preview700": "previews/b7-back-cloud-cape-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-back-cloud-cape-quarter-430.png",
+        "375": "tryon/full/b7-back-cloud-cape-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": {
+        "front": "qa/views/b7-back-cloud-cape-front.png",
+        "side": "qa/views/b7-back-cloud-cape-side.png",
+        "back": "qa/views/b7-back-cloud-cape-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": "back-anchor",
+        "position": [
+          0,
+          2.61,
+          -0.535
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          -0.555,
+          1.957,
+          -0.825
+        ],
+        "boundsMax": [
+          0.555,
+          2.97149,
+          -0.08753
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": 2.61,
+        "handAnchor": null,
+        "notes": "奶白云边短斗篷 + 金星领扣，背长不过裤腰"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#a9d7cb",
+        "deep": "#70a99c",
+        "seam": "#edf3df",
+        "accent": "#f0ca68"
+      },
+      "geometry": {
+        "triangles": 2180,
+        "vertices": 2244,
+        "bytes": 97432,
+        "sha256": "f127928d1c9b033afdd431fc541740f863d9ddacebc71c2224082eaab584b54e",
+        "rootNode": "b7-back-cloud-cape",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-back-orbit-pack"
+        ],
+        "excludesReferenceRuntimeIds": [
+          "history-scrollpack",
+          "geography-backpack",
+          "morality-satchel",
+          "biology-leafpack",
+          "chemistry-flaskpack"
+        ],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-back-cloud-cape.glb"
+    },
+    {
+      "id": "b7-tool-star-chart",
+      "name": "星图卷轴",
+      "slot": "tool",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 150,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-tool-star-chart-176.png",
+      "thumbnailWebp176": "thumbnails/b7-tool-star-chart.webp",
+      "preview700": "previews/b7-tool-star-chart-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-tool-star-chart-quarter-430.png",
+        "375": "tryon/full/b7-tool-star-chart-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": {
+        "front": "qa/views/b7-tool-star-chart-front.png",
+        "side": "qa/views/b7-tool-star-chart-side.png",
+        "back": "qa/views/b7-tool-star-chart-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": "right-hand-anchor",
+        "position": [
+          0.735,
+          1.155,
+          0.405
+        ],
+        "rotationEulerXYZ": [
+          -0.1,
+          -0.3,
+          -0.12
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          0.54235,
+          0.99585,
+          0.26472
+        ],
+        "boundsMax": [
+          0.95719,
+          1.69114,
+          0.53186
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": [
+          0.735,
+          1.155,
+          0.405
+        ],
+        "notes": "单手持握的半开星图，短握柄固定在右手前侧，金色星点"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#efe2bd",
+        "deep": "#76533c",
+        "seam": "#c5a46b",
+        "accent": "#e8bd55"
+      },
+      "geometry": {
+        "triangles": 1348,
+        "vertices": 3021,
+        "bytes": 116148,
+        "sha256": "f3c34d881eeda7e942242411a9fbccd55d04dcf4567715bd923ff1ff3c4b4a1b",
+        "rootNode": "b7-tool-star-chart",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-tool-field-lens"
+        ],
+        "excludesReferenceRuntimeIds": [
+          "history-scroll",
+          "geography-compass",
+          "morality-book",
+          "biology-lens",
+          "chemistry-flask",
+          "b6-tool-pencil"
+        ],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-tool-star-chart.glb"
+    },
+    {
+      "id": "b7-tool-field-lens",
+      "name": "山野观察镜",
+      "slot": "tool",
+      "renderMethod": "independent-glb",
+      "legacyFormalId": false,
+      "price": 160,
+      "priceStatus": "design-suggestion-only",
+      "productPng176": "products/b7-tool-field-lens-176.png",
+      "thumbnailWebp176": "thumbnails/b7-tool-field-lens.webp",
+      "preview700": "previews/b7-tool-field-lens-quarter-700.png",
+      "tryonFull": {
+        "430": "tryon/full/b7-tool-field-lens-quarter-430.png",
+        "375": "tryon/full/b7-tool-field-lens-quarter-375.png"
+      },
+      "tryonLower": null,
+      "qaViews": {
+        "front": "qa/views/b7-tool-field-lens-front.png",
+        "side": "qa/views/b7-tool-field-lens-side.png",
+        "back": "qa/views/b7-tool-field-lens-back.png"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "applyTransformAgain": false,
+        "note": "GLB root identity. Internal named anchor group listed separately for back/tool; do not move root."
+      },
+      "internalAnchor": {
+        "name": "right-hand-anchor",
+        "position": [
+          0.735,
+          1.185,
+          0.405
+        ],
+        "rotationEulerXYZ": [
+          -0.28,
+          0.1,
+          -0.2
+        ],
+        "units": "normalized-v1-root",
+        "note": "Informational as exported. The transform already exists inside the GLB; do not apply it a second time."
+      },
+      "fit": {
+        "units": "normalized-v1-root",
+        "boundsMin": [
+          0.62251,
+          0.80246,
+          0.19422
+        ],
+        "boundsMax": [
+          0.92795,
+          1.56093,
+          0.53948
+        ],
+        "waistY": null,
+        "hemY": null,
+        "soleBottomY": null,
+        "legCenterX": null,
+        "footCenterX": null,
+        "backAnchorY": null,
+        "handAnchor": [
+          0.735,
+          1.185,
+          0.405
+        ],
+        "notes": "单筒观察镜 + 皮握柄、金色镜圈和腕带；前移至衣面外侧减少遮挡"
+      },
+      "baseRecolor": null,
+      "exposeThighs": false,
+      "coversBootShaft": false,
+      "bootRegionWithShorts": null,
+      "palette": {
+        "cloth": "#c58b50",
+        "deep": "#49665e",
+        "seam": "#e1c28a",
+        "accent": "#e9c35e",
+        "lens": "#8fd3d5"
+      },
+      "geometry": {
+        "triangles": 824,
+        "vertices": 1073,
+        "bytes": 49024,
+        "sha256": "66a0b690fd309cef628ec163242303c80616b73ff80c27bb0e531275cdb18e44",
+        "rootNode": "b7-tool-field-lens",
+        "rootTransform": "identity",
+        "textures": 0,
+        "externalBufferViews": 0,
+        "animations": 0,
+        "skins": 0
+      },
+      "mutualExclusion": {
+        "sameSlot": "replace; never render two visible items from this slot",
+        "excludesNewDesignIds": [
+          "b7-tool-star-chart"
+        ],
+        "excludesReferenceRuntimeIds": [
+          "history-scroll",
+          "geography-compass",
+          "morality-book",
+          "biology-lens",
+          "chemistry-flask",
+          "b6-tool-pencil"
+        ],
+        "topBottomShoes": "top, bottom and shoes are independent and may coexist",
+        "backAndTool": "back and tool are different slots and may coexist"
+      },
+      "status": "static-v1-design-candidate; runtime registration, device and animation QA pending",
+      "knownLimits": [
+        "v1 has no skeleton; GLBs follow the avatar root only",
+        "right-hand items are fixed to the measured hand pose, not finger-grip animation",
+        "not validated with every existing top/back/tool or future animation",
+        "UV motif seams need on-device close-up review after integration"
+      ],
+      "model": "models/b7-tool-field-lens.glb"
+    }
+  ]
+}

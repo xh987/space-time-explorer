@@ -1,0 +1,87 @@
+{
+  "validatedAt": "2026-12-19T18:04:25.398374+00:00",
+  "scope": "18 manifest entries; 12 GLB parse/root/triangle/byte budgets; coat overlay/card paths; PNG/WebP dimensions and product alpha; mask hash. Does not validate app registration, device rendering, animation or every outfit combination.",
+  "counts": {
+    "top": 6,
+    "bottom": 4,
+    "shoes": 4,
+    "back": 2,
+    "tool": 2
+  },
+  "glbs": [
+    {
+      "id": "b7-bottom-wide-denim",
+      "triangles": 2648,
+      "bytes": 126176,
+      "status": "pass"
+    },
+    {
+      "id": "b7-bottom-side-track",
+      "triangles": 2600,
+      "bytes": 108552,
+      "status": "pass"
+    },
+    {
+      "id": "b7-bottom-corduroy",
+      "triangles": 3568,
+      "bytes": 157596,
+      "status": "pass"
+    },
+    {
+      "id": "b7-bottom-winter-cargo",
+      "triangles": 2768,
+      "bytes": 172688,
+      "status": "pass"
+    },
+    {
+      "id": "b7-shoe-mary-jane",
+      "triangles": 3632,
+      "bytes": 236496,
+      "status": "pass"
+    },
+    {
+      "id": "b7-shoe-high-canvas",
+      "triangles": 6640,
+      "bytes": 420764,
+      "status": "pass"
+    },
+    {
+      "id": "b7-shoe-loafer",
+      "triangles": 3544,
+      "bytes": 257996,
+      "status": "pass"
+    },
+    {
+      "id": "b7-shoe-trail",
+      "triangles": 7120,
+      "bytes": 474920,
+      "status": "pass"
+    },
+    {
+      "id": "b7-back-orbit-pack",
+      "triangles": 2172,
+      "bytes": 153376,
+      "status": "pass"
+    },
+    {
+      "id": "b7-back-cloud-cape",
+      "triangles": 2180,
+      "bytes": 97432,
+      "status": "pass"
+    },
+    {
+      "id": "b7-tool-star-chart",
+      "triangles": 1348,
+      "bytes": 116148,
+      "status": "pass"
+    },
+    {
+      "id": "b7-tool-field-lens",
+      "triangles": 824,
+      "bytes": 49024,
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

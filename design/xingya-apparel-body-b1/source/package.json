@@ -1,0 +1,10 @@
+{
+  "name": "xingya-apparel-body-b1-design-tools",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Reproducible design-package build scripts; not a runtime dependency or application package.",
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}

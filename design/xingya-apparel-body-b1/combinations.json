@@ -1,0 +1,73 @@
+{
+  "schema": "xingya.apparel-combination-rules/v1",
+  "mask": {
+    "pants": 2,
+    "boots": 3,
+    "topRole": 1
+  },
+  "order": [
+    "original diffuse copy",
+    "current coat recolor",
+    "coat pattern",
+    "lower regions last"
+  ],
+  "rules": [
+    {
+      "bottomLength": "shorts",
+      "shoeShaft": "low",
+      "pants2": "#f0c3a7 skin",
+      "boots3": "shoe.bootRegionWithShorts or #f3ecd9 socks",
+      "newExamples": [
+        "b7-bottom-star-shorts + shoe-sneaker",
+        "b7-bottom-star-shorts + b7-shoe-mary-jane",
+        "b7-bottom-star-shorts + b7-shoe-loafer"
+      ]
+    },
+    {
+      "bottomLength": "shorts",
+      "shoeShaft": "covering",
+      "pants2": "#f0c3a7 skin",
+      "boots3": "shoe.baseRecolor.boots",
+      "newExamples": [
+        "b7-bottom-star-shorts + b7-shoe-high-canvas",
+        "b7-bottom-star-shorts + b7-shoe-trail"
+      ]
+    },
+    {
+      "bottomLength": "long",
+      "shoeShaft": "low",
+      "pants2": "bottom.baseRecolor.pants",
+      "boots3": "same as pants2",
+      "newExamples": [
+        "b7-bottom-wide-denim + shoe-sneaker",
+        "b7-bottom-side-track + b7-shoe-mary-jane",
+        "b7-bottom-corduroy + b7-shoe-loafer",
+        "b7-bottom-winter-cargo + shoe-sneaker"
+      ]
+    },
+    {
+      "bottomLength": "long",
+      "shoeShaft": "covering",
+      "pants2": "bottom.baseRecolor.pants",
+      "boots3": "shoe.baseRecolor.boots",
+      "newExamples": [
+        "b7-bottom-side-track + b7-shoe-high-canvas",
+        "b7-bottom-winter-cargo + b7-shoe-trail"
+      ]
+    }
+  ],
+  "exclusive": {
+    "back": [
+      "all existing back IDs",
+      "b7-back-orbit-pack",
+      "b7-back-cloud-cape"
+    ],
+    "tool": [
+      "all existing hand IDs",
+      "b7-tool-star-chart",
+      "b7-tool-field-lens"
+    ],
+    "note": "Only one item per slot. Replacing must unload previous scene. Back/tool may coexist with each other and with top/bottom/shoes."
+  },
+  "verifiedBy": "source/lower-layers.test.mjs + source/outfit-slots.mjs; rendered spot checks are listed in qa/capture-report.json"
+}

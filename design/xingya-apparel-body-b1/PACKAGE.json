@@ -1,0 +1,1173 @@
+{
+  "schema": "xingya.design-package-seal/v1",
+  "batch": "xingya-apparel-body-b1",
+  "createdAt": "2026-12-19T18:04:25.482797+00:00",
+  "fileCountExcludingSealFiles": 232,
+  "payloadBytes": 31438803,
+  "excludedFromHashList": [
+    "SHA256SUMS"
+  ],
+  "sealNote": "PACKAGE.json and FILELIST.tsv are included in SHA256SUMS; only the sums file itself is excluded.",
+  "files": [
+    {
+      "path": "INTEGRATION.md",
+      "bytes": 6034,
+      "sha256": "ce7ebaf9689131c03d5b8fb2527cbc79f7eee80193f79e043453b5bf4fed47a4"
+    },
+    {
+      "path": "avatar-cache-key.mjs",
+      "bytes": 1719,
+      "sha256": "2a124d8628004b3f728cc42043670382e9fbe65f8ee0f6cf19e470dab5097625"
+    },
+    {
+      "path": "avatar-cache-key.test.mjs",
+      "bytes": 1523,
+      "sha256": "059da998bf4d4809973cb9d9905572e00cac19061f07f3939c2ce13541344125"
+    },
+    {
+      "path": "coat/cards/b7-coat-atom-card.png",
+      "bytes": 22882,
+      "sha256": "8da9451ddef7e812ddcc388de43fab01d880609a358a35a60828e3e989a5ba17"
+    },
+    {
+      "path": "coat/cards/b7-coat-cloud-card.png",
+      "bytes": 22485,
+      "sha256": "f5c2b47ba52fdb4a85e1fc43b7867650b4962c068a4a6662ae8344016ee0fd1e"
+    },
+    {
+      "path": "coat/cards/b7-coat-leaf-card.png",
+      "bytes": 22653,
+      "sha256": "db0daac871786f9212d95848fcccf2cb69e1a5bb8a216e6299e970b34e3938e4"
+    },
+    {
+      "path": "coat/cards/b7-coat-orbit-card.png",
+      "bytes": 23740,
+      "sha256": "5709737cc65904aea4f188d106591344e05817033e105fb3f4ceb275ce537acd"
+    },
+    {
+      "path": "coat/cards/b7-coat-sun-card.png",
+      "bytes": 23586,
+      "sha256": "56a9f6de58e97a29d4fcdea2d3b8e0075dc85de11b6c951952f2ccd107d8c863"
+    },
+    {
+      "path": "coat/cards/b7-coat-wave-card.png",
+      "bytes": 25056,
+      "sha256": "0e8f56c1a494220a74ad0146e753114302de68095b007663f747ffb0e8cfca5b"
+    },
+    {
+      "path": "coat/overlays/b7-coat-atom-pattern.png",
+      "bytes": 28253,
+      "sha256": "40cc24586570e84cc75ba29bcfb820bf328cdeaf4757c7ab3f30bc18420926a3"
+    },
+    {
+      "path": "coat/overlays/b7-coat-cloud-pattern.png",
+      "bytes": 27345,
+      "sha256": "556bd1fe99cce35cf27adb9fe372fd12938d958e4b082c5ed40035b2e8127bd1"
+    },
+    {
+      "path": "coat/overlays/b7-coat-leaf-pattern.png",
+      "bytes": 39193,
+      "sha256": "690abdf941456e06861f38ff136a6b32723bc1eba52774c3b88b61f87d96a651"
+    },
+    {
+      "path": "coat/overlays/b7-coat-orbit-pattern.png",
+      "bytes": 23509,
+      "sha256": "f71381c6b26222102e837c12f167409e671ea54caf0759f74a3214ec39b26441"
+    },
+    {
+      "path": "coat/overlays/b7-coat-sun-pattern.png",
+      "bytes": 24396,
+      "sha256": "6da88ea01109976a291a3c486720700505f0b34041b439d47f88d92ed3f30a94"
+    },
+    {
+      "path": "coat/overlays/b7-coat-wave-pattern.png",
+      "bytes": 41097,
+      "sha256": "3a250d6fe5712c656cde9ca873500701d101875a09747a3fc886706e0bf9cbe9"
+    },
+    {
+      "path": "combinations.json",
+      "bytes": 2063,
+      "sha256": "9fa20a71a089c5076b79456d657f5dd01f02f3671ae44db908b3f77c4697ef4a"
+    },
+    {
+      "path": "items.json",
+      "bytes": 68600,
+      "sha256": "be8c8025a699e917d0a3cd4653a2c767cd55dcba6e2cf6baa5fcb8766f4ac7f1"
+    },
+    {
+      "path": "models/b7-back-cloud-cape.glb",
+      "bytes": 97432,
+      "sha256": "f127928d1c9b033afdd431fc541740f863d9ddacebc71c2224082eaab584b54e"
+    },
+    {
+      "path": "models/b7-back-orbit-pack.glb",
+      "bytes": 153376,
+      "sha256": "8bb76485d406e6b39bf34098f719d28f4c3df9303403b3d3ee2ffb5b695d0144"
+    },
+    {
+      "path": "models/b7-bottom-corduroy.glb",
+      "bytes": 157596,
+      "sha256": "912508b739d5e8de3bb746c449697ac4214fbd89a803494217d5cefa5f1db34e"
+    },
+    {
+      "path": "models/b7-bottom-side-track.glb",
+      "bytes": 108552,
+      "sha256": "c669b872d488974ebc4cdb65cb2eb2131572c7bea431fa1402661ff7ddab6512"
+    },
+    {
+      "path": "models/b7-bottom-wide-denim.glb",
+      "bytes": 126176,
+      "sha256": "4ab925b3a355a57a8998e2362849aed1d6138b45436e52a809ebb7b59aeb27e8"
+    },
+    {
+      "path": "models/b7-bottom-winter-cargo.glb",
+      "bytes": 172688,
+      "sha256": "a197a914cab14a3f8efe5ede249b0aaddefe422dc5874fb44167258a6bb99bbd"
+    },
+    {
+      "path": "models/b7-shoe-high-canvas.glb",
+      "bytes": 420764,
+      "sha256": "f831ccc8646a5bfdb9062a2544c544745c9bb91feeb54b11211cc77a6826ef05"
+    },
+    {
+      "path": "models/b7-shoe-loafer.glb",
+      "bytes": 257996,
+      "sha256": "f75fdf0a8125a921fd781b6328ea92adf05b475a59e2cf3f5f5ed6947ff0038f"
+    },
+    {
+      "path": "models/b7-shoe-mary-jane.glb",
+      "bytes": 236496,
+      "sha256": "a9600cc6025f0d5e04862098fa41deb0e0f0caee7c4d5c06796a4009d7d4df46"
+    },
+    {
+      "path": "models/b7-shoe-trail.glb",
+      "bytes": 474920,
+      "sha256": "2e13ef7f6c9ec68d52d5ff55b0fd782ba2321d2993b2d542e0c57eff8a40270f"
+    },
+    {
+      "path": "models/b7-tool-field-lens.glb",
+      "bytes": 49024,
+      "sha256": "66a0b690fd309cef628ec163242303c80616b73ff80c27bb0e531275cdb18e44"
+    },
+    {
+      "path": "models/b7-tool-star-chart.glb",
+      "bytes": 116148,
+      "sha256": "f3c34d881eeda7e942242411a9fbccd55d04dcf4567715bd923ff1ff3c4b4a1b"
+    },
+    {
+      "path": "parameters/fit-parameters.csv",
+      "bytes": 1984,
+      "sha256": "a96edfbb9ee6a24ae9440af6fa681db87368a4ec7c28db44d2ae1025dcfe1cfc"
+    },
+    {
+      "path": "previews/b7-back-cloud-cape-quarter-700.png",
+      "bytes": 68117,
+      "sha256": "fc278608630e78eebf4c105c1f54fa48df5943f39423af6e23c4d884c1361230"
+    },
+    {
+      "path": "previews/b7-back-orbit-pack-quarter-700.png",
+      "bytes": 100880,
+      "sha256": "7233e63511564825c966b3bd2b902c8099deb0b33295e19f717c6b3c027c3132"
+    },
+    {
+      "path": "previews/b7-bottom-corduroy-quarter-700.png",
+      "bytes": 62802,
+      "sha256": "50f8cd656b744367f8fcf274703eaad5f8096a0bb357705d6a9050d03103c387"
+    },
+    {
+      "path": "previews/b7-bottom-side-track-quarter-700.png",
+      "bytes": 66135,
+      "sha256": "9a7de4313b88a99e97978298c6d37585b6b214c745fbe13c3d487ecc69e154fb"
+    },
+    {
+      "path": "previews/b7-bottom-wide-denim-quarter-700.png",
+      "bytes": 51063,
+      "sha256": "6045f5b1ecd80a96c7a685f587af248aa6a2e91fb5abd1574bd48c03b6473cee"
+    },
+    {
+      "path": "previews/b7-bottom-winter-cargo-quarter-700.png",
+      "bytes": 49566,
+      "sha256": "e0ea1f28e7983e99c8d70134b01d9911da02d615e0117257cf4b0a2f16bf45c1"
+    },
+    {
+      "path": "previews/b7-coat-atom-quarter-700.png",
+      "bytes": 409476,
+      "sha256": "0064dc7ac846b7ade99d7500fc6ba4000dbeb1ebe3e128b89b4adcd8248189dc"
+    },
+    {
+      "path": "previews/b7-coat-cloud-quarter-700.png",
+      "bytes": 410310,
+      "sha256": "5b72c4be346ac61543a1ef7aafe178aeee0e05e591c6b254e6cd78bf4fc5d9ed"
+    },
+    {
+      "path": "previews/b7-coat-leaf-quarter-700.png",
+      "bytes": 403339,
+      "sha256": "a2ebe2aea43b2dc2e45662f55df41c93e45a62ee140772db3fcb67d0bbbf7345"
+    },
+    {
+      "path": "previews/b7-coat-orbit-quarter-700.png",
+      "bytes": 405492,
+      "sha256": "3cc6f7f107a8c68a9693871b4d63c0794bcb5e4eacd2a7c33ca8c09646078b38"
+    },
+    {
+      "path": "previews/b7-coat-sun-quarter-700.png",
+      "bytes": 406895,
+      "sha256": "f653fb03e0f081ab1d9c74a0f37fe0bdf182a90701c3ceac16fe18b76e00ce25"
+    },
+    {
+      "path": "previews/b7-coat-wave-quarter-700.png",
+      "bytes": 416280,
+      "sha256": "57c760dd8400f8bd670b3f9571f8b431933c20e4c6b7587997ac3e2df0896307"
+    },
+    {
+      "path": "previews/b7-shoe-high-canvas-quarter-700.png",
+      "bytes": 88059,
+      "sha256": "3c47bb5cef8b96d4c3f31885960cc557cac2008ee6a09428e22e56857ddb224d"
+    },
+    {
+      "path": "previews/b7-shoe-loafer-quarter-700.png",
+      "bytes": 90695,
+      "sha256": "1d1e5b63126179b6cb4b5725d7bce433783dc851e29348f74aa6783d6bbe0749"
+    },
+    {
+      "path": "previews/b7-shoe-mary-jane-quarter-700.png",
+      "bytes": 91096,
+      "sha256": "f5b87771d1acc3f4b4c7d753a88ea0fb434aca164644103912c271ce1c3739df"
+    },
+    {
+      "path": "previews/b7-shoe-trail-quarter-700.png",
+      "bytes": 80415,
+      "sha256": "4a615d0a9adc5c77660fad3d5f5c958fff42abb112025e67fb3343df74c57c9c"
+    },
+    {
+      "path": "previews/b7-tool-field-lens-quarter-700.png",
+      "bytes": 74560,
+      "sha256": "0032c8381b40ab62b1b92378dee8d6ebb761d6e59fe810dcde8b97f5f7fd7f5c"
+    },
+    {
+      "path": "previews/b7-tool-star-chart-quarter-700.png",
+      "bytes": 79357,
+      "sha256": "25e6ed03fb3e724a928e4b9d231728a10c2da68246dbd581a1a4f1b1e6f129e6"
+    },
+    {
+      "path": "products/b7-back-cloud-cape-176.png",
+      "bytes": 21443,
+      "sha256": "8dbf6f16c3308d0ce5fadddc38e768c57aa13cdac3bace480185e38f6cdfe645"
+    },
+    {
+      "path": "products/b7-back-orbit-pack-176.png",
+      "bytes": 21801,
+      "sha256": "3133b9cfb3f3d032f92c03f056c60ab2bafdac3ca701b407a9df4bd5861b0c4b"
+    },
+    {
+      "path": "products/b7-bottom-corduroy-176.png",
+      "bytes": 15364,
+      "sha256": "11a59fcacfe9a75d37a6a39ae03d12a47f5f01445bfdb6e7802853a1ef81bf92"
+    },
+    {
+      "path": "products/b7-bottom-side-track-176.png",
+      "bytes": 15551,
+      "sha256": "b4b833917f97ba301d8db10384d642cea1ace47e290d68da97ba08fd5667b387"
+    },
+    {
+      "path": "products/b7-bottom-wide-denim-176.png",
+      "bytes": 13466,
+      "sha256": "652665d531e81f886f74e1e74c5ec143c815740ab086a8ec542f146fb6e00dd2"
+    },
+    {
+      "path": "products/b7-bottom-winter-cargo-176.png",
+      "bytes": 13869,
+      "sha256": "8cbae37aa7f4d99a30da0f11aeb891754ac1f9af779edefa1dbf1ba83e84417d"
+    },
+    {
+      "path": "products/b7-coat-atom-176.png",
+      "bytes": 31750,
+      "sha256": "bc69661ba7bd6384ef279d5262579ac5dad0866c93dc7ae3dabae389921b0e60"
+    },
+    {
+      "path": "products/b7-coat-cloud-176.png",
+      "bytes": 32020,
+      "sha256": "7ae0ff829f8f2ba618a03fefcdb0678cc250036ef898971a1b5e8391f0a35919"
+    },
+    {
+      "path": "products/b7-coat-leaf-176.png",
+      "bytes": 31432,
+      "sha256": "d84dff4736dbcaead2bb01267241044be6aa4c2abaad2819a37f1806e3d444e5"
+    },
+    {
+      "path": "products/b7-coat-orbit-176.png",
+      "bytes": 31568,
+      "sha256": "95dd0a1111525c905f7b631161d7112a259897df99f86f10a6eb373a09dc6efc"
+    },
+    {
+      "path": "products/b7-coat-sun-176.png",
+      "bytes": 31401,
+      "sha256": "5eac77efd98e0f7ff707a75746301e6ed004dc1cff97ab4591692a8b5abcd381"
+    },
+    {
+      "path": "products/b7-coat-wave-176.png",
+      "bytes": 32379,
+      "sha256": "9c9cbd9410118aa7c35084acba45a3afc6c6eee7464136ff61ebce79deb5636f"
+    },
+    {
+      "path": "products/b7-shoe-high-canvas-176.png",
+      "bytes": 20552,
+      "sha256": "04c2a462d34a100b695072702a6cb0c96884dfc4dbad5c4b045ba45a678b828b"
+    },
+    {
+      "path": "products/b7-shoe-loafer-176.png",
+      "bytes": 17308,
+      "sha256": "ac45cc9b588467c285fc169940ef06c1254eaff3f69d28ec54f49e9643f8b182"
+    },
+    {
+      "path": "products/b7-shoe-mary-jane-176.png",
+      "bytes": 18019,
+      "sha256": "57b7edead1febcaf8188c2e7502d6c4c868ede0102aba93dc9268792cddd33bd"
+    },
+    {
+      "path": "products/b7-shoe-trail-176.png",
+      "bytes": 17081,
+      "sha256": "9534c0a5ac84ce3550209655872bf79604a1f5f9290b5e15c9578171c1beec02"
+    },
+    {
+      "path": "products/b7-tool-field-lens-176.png",
+      "bytes": 14065,
+      "sha256": "e69a9d49d00ebb9d7a9964cec190f1d27c21ee8d6b70286315724b8ca46fcb34"
+    },
+    {
+      "path": "products/b7-tool-star-chart-176.png",
+      "bytes": 16941,
+      "sha256": "706c0d4c890a5b388c0c1f0fa3cbe1cf2486809629ca1aef64dcbb5369def9ee"
+    },
+    {
+      "path": "qa/18-items-contact-sheet.png",
+      "bytes": 473098,
+      "sha256": "8bba0ed0b95ba828ece56405ce8cbd970d1dfad51b1bc8a1d0ebe013c773c6ca"
+    },
+    {
+      "path": "qa/back-contact-sheet.png",
+      "bytes": 65477,
+      "sha256": "a45546ab3966d899baacf040f223e208fef7d712f3709446222ab854ba3907fe"
+    },
+    {
+      "path": "qa/bottom-contact-sheet.png",
+      "bytes": 92896,
+      "sha256": "1de446fb6da74c4a2f603b1e584a37b480442afca020a8a0bbda23607c020935"
+    },
+    {
+      "path": "qa/capture-report.json",
+      "bytes": 6757,
+      "sha256": "99dfc143dbb6e136b4de7e83b1c6b628d6eb6433c5452a04a07e8d3bbac447c3"
+    },
+    {
+      "path": "qa/combinations/pants-sneaker.png",
+      "bytes": 447726,
+      "sha256": "6fd9da4d6bc3ca51695bec45bb638c911d38c525c0c43e93bfa0d28c65a4d927"
+    },
+    {
+      "path": "qa/combinations/shorts-sneaker.png",
+      "bytes": 523562,
+      "sha256": "c570884dd9c80d63d3bcee7f60d23e5bbacefd707e4964639adfaa15abceb26b"
+    },
+    {
+      "path": "qa/combinations/shorts-trail.png",
+      "bytes": 471591,
+      "sha256": "ebba731c742f4a39a40abb11cdf0131970743011ee3fe9dc4c69eb74c087c96f"
+    },
+    {
+      "path": "qa/combinations/track-high-canvas.png",
+      "bytes": 419109,
+      "sha256": "b7c46fe257ef832a7e87813e4ad1e5110e125b995c88e64efcab4e0041e3ab0e"
+    },
+    {
+      "path": "qa/combinations/wide-denim-sneaker.png",
+      "bytes": 433012,
+      "sha256": "87ab1734e0092b74a2568c003643a08e12a3da8e3e92c3e121998e3272290cad"
+    },
+    {
+      "path": "qa/full-contact-sheet.png",
+      "bytes": 211504,
+      "sha256": "ebdfb70de929d4c5677d959db2872f4051171c4cdbe03896d7b59aeaf44921ac"
+    },
+    {
+      "path": "qa/geometry-report.json",
+      "bytes": 5964,
+      "sha256": "4fdede7a941331876767e3145bcea7141fb2d4786f5fb3fa71c5a3e2f2306fe9"
+    },
+    {
+      "path": "qa/lower-contact-sheet.png",
+      "bytes": 203706,
+      "sha256": "6dd2359086a05664070bb822b03eab6a541a85ad21f78aa60e6d824be2cb184b"
+    },
+    {
+      "path": "qa/shoes-contact-sheet.png",
+      "bytes": 110650,
+      "sha256": "b76c88a9efb67a683785cf357cb6a37a2b40788f3e4c93edfd0d433944928193"
+    },
+    {
+      "path": "qa/tool-contact-sheet.png",
+      "bytes": 49456,
+      "sha256": "d32f7c230e0f6cb07259e1236a9f5e2c2dc4d1e9f4a9567f36431ca36b30c514"
+    },
+    {
+      "path": "qa/top-contact-sheet.png",
+      "bytes": 204584,
+      "sha256": "07bd4ca77f305e33325a77369d95ff3a675805db1a6f1ad0ceb8c868304742ba"
+    },
+    {
+      "path": "qa/unit-tests.txt",
+      "bytes": 3844,
+      "sha256": "c226017a0090f7c0faec629f072b7c5b64197c51d01318c546444a5bdbbb3824"
+    },
+    {
+      "path": "qa/validation-report.json",
+      "bytes": 1859,
+      "sha256": "e867bd1e689918c8cc07d543259f75f5067c194e079fbc2b5ceb976ae7f969b2"
+    },
+    {
+      "path": "qa/views/b7-back-cloud-cape-back.png",
+      "bytes": 357021,
+      "sha256": "595589c5a36b32fd7057a0f403257142d7a2be00a091577557483da0f78c9a75"
+    },
+    {
+      "path": "qa/views/b7-back-cloud-cape-front.png",
+      "bytes": 549572,
+      "sha256": "05fbcee3082b23342c83156f0c5686e3336ea3b381aeb23a6d8f8aa876c9bd8c"
+    },
+    {
+      "path": "qa/views/b7-back-cloud-cape-side.png",
+      "bytes": 406385,
+      "sha256": "5c9b628b22361e1662a1fda90f07c4a7adfb62a0d609c0e61901ba2cd942b9f0"
+    },
+    {
+      "path": "qa/views/b7-back-orbit-pack-back.png",
+      "bytes": 337062,
+      "sha256": "a1d6318dba99dcd1a6598783dee33e49d3e6ddb0ac8df163f10357f96ea4de53"
+    },
+    {
+      "path": "qa/views/b7-back-orbit-pack-front.png",
+      "bytes": 549532,
+      "sha256": "931d2e1ecc72dc2dc1973be3320a21b2ec268982bbf586c48631c5d9f29e5d53"
+    },
+    {
+      "path": "qa/views/b7-back-orbit-pack-side.png",
+      "bytes": 400287,
+      "sha256": "df0dbb3ff4c47648f41036b12194792143e44749f87731a5cebf058fc4f45548"
+    },
+    {
+      "path": "qa/views/b7-bottom-corduroy-back.png",
+      "bytes": 271806,
+      "sha256": "4f348964ce3431519f41df61d2dd37fbd220442b21d7a12688ec8292ceb6f7da"
+    },
+    {
+      "path": "qa/views/b7-bottom-corduroy-front.png",
+      "bytes": 348488,
+      "sha256": "300c5a8b0699db1dfbc9416686532e02c4702ca31a3d0af6df1314f178fa619f"
+    },
+    {
+      "path": "qa/views/b7-bottom-corduroy-side.png",
+      "bytes": 298625,
+      "sha256": "ae54f618b0fa374520f6310ba5f7b2f063601952e5bb24b5d95520919d4cf9a2"
+    },
+    {
+      "path": "qa/views/b7-bottom-side-track-back.png",
+      "bytes": 272920,
+      "sha256": "85f2fd0146b5f0a84a9ac1feaf39ae08d97e86e19e9cef716be2d766e14cf56b"
+    },
+    {
+      "path": "qa/views/b7-bottom-side-track-front.png",
+      "bytes": 356841,
+      "sha256": "4f707a9353a19fd2fc67772f5a07035888468cddf8c796c94202968b91dc2053"
+    },
+    {
+      "path": "qa/views/b7-bottom-side-track-side.png",
+      "bytes": 301044,
+      "sha256": "0777460cf74aa9a3532bf294307d364b6e73f8af0ea20eb9be75008c9e9a44f1"
+    },
+    {
+      "path": "qa/views/b7-bottom-wide-denim-back.png",
+      "bytes": 265507,
+      "sha256": "b8be528de371b16ebc5b283b88f324375c1fffd88314e660486feff2584f4e22"
+    },
+    {
+      "path": "qa/views/b7-bottom-wide-denim-front.png",
+      "bytes": 341004,
+      "sha256": "d5b4780f0b90b09b8738ede224f63a2b75098df8009053215fb770ddb70a2a45"
+    },
+    {
+      "path": "qa/views/b7-bottom-wide-denim-side.png",
+      "bytes": 296614,
+      "sha256": "da69213a50674a7f59f1bf13c40694b5fa0a33ae58c5c0787a9ef870af868a27"
+    },
+    {
+      "path": "qa/views/b7-bottom-winter-cargo-back.png",
+      "bytes": 267514,
+      "sha256": "e7e464625b59e1742032543fbb4927a14cc764e59bee138e38027c1133022fc0"
+    },
+    {
+      "path": "qa/views/b7-bottom-winter-cargo-front.png",
+      "bytes": 341447,
+      "sha256": "2d66eceb42a88b6c61f8a139dbf2a44dd3017033727da8046999c1a2b8e951a1"
+    },
+    {
+      "path": "qa/views/b7-bottom-winter-cargo-side.png",
+      "bytes": 290057,
+      "sha256": "fbe5ddbd80efd37663da6e9c56268f8b947ad68611da98a97808d1e1a106811c"
+    },
+    {
+      "path": "qa/views/b7-shoe-high-canvas-back.png",
+      "bytes": 273770,
+      "sha256": "d92ba6291ef9f9a03b457e880c2498af8d1dd8c6ca762276cb4a275d88ef6115"
+    },
+    {
+      "path": "qa/views/b7-shoe-high-canvas-front.png",
+      "bytes": 322212,
+      "sha256": "f47bf26595387df028b5fba6b9a644189e43c504d24a55d059494ddc64351850"
+    },
+    {
+      "path": "qa/views/b7-shoe-high-canvas-side.png",
+      "bytes": 281879,
+      "sha256": "076feea66afdc7c62d8633abb8cb7481acd8d077d8247fd14644774f0a4f6dbe"
+    },
+    {
+      "path": "qa/views/b7-shoe-loafer-back.png",
+      "bytes": 264087,
+      "sha256": "61c39619b7b603bb2a124f610b0af98d64663883bc9b4194cfe76078051b8dfe"
+    },
+    {
+      "path": "qa/views/b7-shoe-loafer-front.png",
+      "bytes": 323862,
+      "sha256": "c308b30cc2eaefb6d5f7a83ba4b197425446b9ea76581bfc4f44a4c93eee087a"
+    },
+    {
+      "path": "qa/views/b7-shoe-loafer-side.png",
+      "bytes": 279576,
+      "sha256": "e1870560226faf93bf70eb9b681d836f6bec45851bf39e56846a8c65d7e9689c"
+    },
+    {
+      "path": "qa/views/b7-shoe-mary-jane-back.png",
+      "bytes": 269199,
+      "sha256": "34efb18960a5cadf84a70b1ac3a731b5c3e2ef5cc48ac027f7ec715ed48c645b"
+    },
+    {
+      "path": "qa/views/b7-shoe-mary-jane-front.png",
+      "bytes": 324523,
+      "sha256": "b4304fdb8e4d39ff29e956a33f286e16f7d4b0b0d82be4cf55570a541b465861"
+    },
+    {
+      "path": "qa/views/b7-shoe-mary-jane-side.png",
+      "bytes": 281303,
+      "sha256": "2aed0be02e5333dc9b84afbe64a9b8cb87f48ebbc7618d8512a156747c85f7dd"
+    },
+    {
+      "path": "qa/views/b7-shoe-trail-back.png",
+      "bytes": 265731,
+      "sha256": "717a41f9c4894386fe09b8d4ff12b225fe6ad3465f525d4ceff97dbe48612f00"
+    },
+    {
+      "path": "qa/views/b7-shoe-trail-front.png",
+      "bytes": 322304,
+      "sha256": "577e936e520062d4bd9cb3377189274676efe25d4cfb7f7f15014c9193f6c4da"
+    },
+    {
+      "path": "qa/views/b7-shoe-trail-side.png",
+      "bytes": 277671,
+      "sha256": "736272f68a587bac594ef5dfdb93b8bfcf81d3dedc39e5df77293957ea2c9469"
+    },
+    {
+      "path": "qa/views/b7-tool-field-lens-back.png",
+      "bytes": 308976,
+      "sha256": "e20eb61ed1eb0cf145fc1ba04c67feadb941b7dabb6db1ecd6574f3f24fdff38"
+    },
+    {
+      "path": "qa/views/b7-tool-field-lens-front.png",
+      "bytes": 400131,
+      "sha256": "05244239c2df6eb477791dc8ccf7a0645f3fcad3146a61c7ebdbdea2991f3a9b"
+    },
+    {
+      "path": "qa/views/b7-tool-field-lens-side.png",
+      "bytes": 283578,
+      "sha256": "d9c0266ab025b00161b7e2349cebe54f520d5fcd79f6d2ac482df86a2d5d8c82"
+    },
+    {
+      "path": "qa/views/b7-tool-star-chart-back.png",
+      "bytes": 306721,
+      "sha256": "ec9439fda9363d4bce26e953b605d9fa8b415834ec2fa053d4cd979da2838ab6"
+    },
+    {
+      "path": "qa/views/b7-tool-star-chart-front.png",
+      "bytes": 396975,
+      "sha256": "e0717d6b153de2c94c843a297c63f2258249eadfdb639b476f178f3cee689d29"
+    },
+    {
+      "path": "qa/views/b7-tool-star-chart-side.png",
+      "bytes": 277387,
+      "sha256": "9666a57e03088c2c02494926d1a54f28f6ed3107c9193faf23c1afa9a7e20b0b"
+    },
+    {
+      "path": "qa/visual-review.json",
+      "bytes": 959,
+      "sha256": "af6a67dc99744954784c464f58709b1368f7929ac54d2c811e3d30a3bbdf2354"
+    },
+    {
+      "path": "source/build-body-models.mjs",
+      "bytes": 18790,
+      "sha256": "a30c2f492acb52c1744b09a9136b9b2a34077417849f389723e8f34a35835652"
+    },
+    {
+      "path": "source/build-coat-patterns.py",
+      "bytes": 10300,
+      "sha256": "29bfdf834d1cf29e78b7f12163212477b98b2a15072e75cb36cc60fb5d964ed7"
+    },
+    {
+      "path": "source/build-lower-mask.py",
+      "bytes": 4864,
+      "sha256": "0f626b7e7249960dc0d9476347d4cc0452e2e1f40489f53950dde3915ac1f0a1"
+    },
+    {
+      "path": "source/build-manifest.py",
+      "bytes": 14826,
+      "sha256": "58b1178fe66fea36ff66bb964ce41fa9eb403c2bdeccea86bf89457aa40db39d"
+    },
+    {
+      "path": "source/catalog.mjs",
+      "bytes": 7207,
+      "sha256": "e92206b7840a51c72c27efc20af99753af13ec127736a1ef40ee8f99db78a065"
+    },
+    {
+      "path": "source/finish-images.py",
+      "bytes": 6351,
+      "sha256": "c0d058d22b1c5a05e1ff1e6ee9d29477a4e2cde865c85edd578bf214f02f4181"
+    },
+    {
+      "path": "source/lower-layers.js",
+      "bytes": 2984,
+      "sha256": "bd3e7413fa3517fc5deb7956a2c094296bffef68ad5a6380793367073f82f80d"
+    },
+    {
+      "path": "source/lower-layers.test.mjs",
+      "bytes": 5746,
+      "sha256": "206adb8f5dea7496c214a4acdd081cd64bb1bbff713cd7f834120ba441422aed"
+    },
+    {
+      "path": "source/outfit-slots.mjs",
+      "bytes": 922,
+      "sha256": "dd2090bdcc82b3ba392356aca4ed213ce90cf95afa439cee224c68e3f9a4d42f"
+    },
+    {
+      "path": "source/package-lock.json",
+      "bytes": 5357,
+      "sha256": "0d2b9e842ee89b024853b4df7c76e3249b0423c44fa7949663cd20ef87601286"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 273,
+      "sha256": "8df965b9b3b2b728b43224a6d8b7008ca0734e55c4c1bd932c041f86731e01fa"
+    },
+    {
+      "path": "source/verify-package.py",
+      "bytes": 8000,
+      "sha256": "ee369284da8b67a088987e4691f42b69634b888be992a952073a1671f3e5d81d"
+    },
+    {
+      "path": "thumbnails/b7-back-cloud-cape.webp",
+      "bytes": 3304,
+      "sha256": "bf28d560a8e17814f97f5c3bfbc1eff976c00660189c3960edddbb1f02b66fe2"
+    },
+    {
+      "path": "thumbnails/b7-back-orbit-pack.webp",
+      "bytes": 3828,
+      "sha256": "a944ee64db962da23bf23b08bda478a343c947b0917b20d095ce1064865f39ef"
+    },
+    {
+      "path": "thumbnails/b7-bottom-corduroy.webp",
+      "bytes": 2284,
+      "sha256": "2255d8f9fc21f59d8a2d34714d8d5945098324ee9f89688fd8d106003fe099be"
+    },
+    {
+      "path": "thumbnails/b7-bottom-side-track.webp",
+      "bytes": 2542,
+      "sha256": "d32e22f91a109ec6018670fd44fa2eb6b71cd01397269b66d0b4260885858a0b"
+    },
+    {
+      "path": "thumbnails/b7-bottom-wide-denim.webp",
+      "bytes": 2212,
+      "sha256": "751eb562bc64e18269e78a6d68fc44e92bc2f9c0276e62b7a6cf2c6044bfd445"
+    },
+    {
+      "path": "thumbnails/b7-bottom-winter-cargo.webp",
+      "bytes": 2138,
+      "sha256": "229b5d9bd69d83c80884c0b241466baa28bd13051bd3246b403768fa2aee3dd0"
+    },
+    {
+      "path": "thumbnails/b7-coat-atom.webp",
+      "bytes": 4758,
+      "sha256": "9d6da2b1fdebaecd598f8f2109c99d603649e84359362798f0add719cbea08bb"
+    },
+    {
+      "path": "thumbnails/b7-coat-cloud.webp",
+      "bytes": 4774,
+      "sha256": "ab05af2b10db9f727cb622ea57bc01ef5e9e37fe1c21fb3e3a28a78f71f4ea34"
+    },
+    {
+      "path": "thumbnails/b7-coat-leaf.webp",
+      "bytes": 4766,
+      "sha256": "87d41911df3952df780c3e3ff480bc836d59f323c917ef3bea395d10fdebf8d2"
+    },
+    {
+      "path": "thumbnails/b7-coat-orbit.webp",
+      "bytes": 4980,
+      "sha256": "782f1993d2f57abddbeb408abef034ddbca0a8b85f84a9ec23455b063e2a5001"
+    },
+    {
+      "path": "thumbnails/b7-coat-sun.webp",
+      "bytes": 4774,
+      "sha256": "c601b01b123277155f17b198d44fd30a81c5a64a8c5852add3a792e4f3153d1c"
+    },
+    {
+      "path": "thumbnails/b7-coat-wave.webp",
+      "bytes": 5156,
+      "sha256": "7cd5abc87a098ebbf098054bbe6c749c0b550f455a0639a6f21e604cce70b453"
+    },
+    {
+      "path": "thumbnails/b7-shoe-high-canvas.webp",
+      "bytes": 3662,
+      "sha256": "08d60587a9e43a224cacc296e474d5b9e3d8c7e392d3f3be891970b430f71774"
+    },
+    {
+      "path": "thumbnails/b7-shoe-loafer.webp",
+      "bytes": 2998,
+      "sha256": "3839801536cb1bebcdba606d575d2410839ee8426bcb24fa7be1c12a4e215fd9"
+    },
+    {
+      "path": "thumbnails/b7-shoe-mary-jane.webp",
+      "bytes": 3038,
+      "sha256": "eac54253eb33b6d9e698ff39bc7c12f6a6e46c5d11c4aef51933e67783e65a11"
+    },
+    {
+      "path": "thumbnails/b7-shoe-trail.webp",
+      "bytes": 2840,
+      "sha256": "c1bccaf7053471b7e2b3fdea8223ec6f3cec4c52b4f43b3de5f9d24fd6b369f5"
+    },
+    {
+      "path": "thumbnails/b7-tool-field-lens.webp",
+      "bytes": 2380,
+      "sha256": "ba8a23b0ef39ed9f96968abf41fa8ce0d8beee56067a2d2fe693ed4afc5f3cfa"
+    },
+    {
+      "path": "thumbnails/b7-tool-star-chart.webp",
+      "bytes": 2622,
+      "sha256": "55f688878d2404335ad0886ae9b8eda8122879a63fbae3f1766f1d6cc8edf53a"
+    },
+    {
+      "path": "tryon/full/b7-back-cloud-cape-quarter-375.png",
+      "bytes": 49041,
+      "sha256": "3599c88c0a0aff8e022b78e7da072af954e70d9a701dbe51a8392f62c81dfc1d"
+    },
+    {
+      "path": "tryon/full/b7-back-cloud-cape-quarter-430.png",
+      "bytes": 61068,
+      "sha256": "09fb0e8668455fc178305a06173f3e7d5433f94cd5a2bca139b434a7b4014f49"
+    },
+    {
+      "path": "tryon/full/b7-back-cloud-cape-quarter-700.png",
+      "bytes": 135251,
+      "sha256": "3ce4380b5c0a7b08acfbc4804de3d29dbce9d934e9bf48983f1d18aec1cd257d"
+    },
+    {
+      "path": "tryon/full/b7-back-orbit-pack-quarter-375.png",
+      "bytes": 49013,
+      "sha256": "9faf4d59871f447f1eb445512ac033853814bc80933df49ecc2f85a544d49621"
+    },
+    {
+      "path": "tryon/full/b7-back-orbit-pack-quarter-430.png",
+      "bytes": 60926,
+      "sha256": "61db6ac75617e1165ab73ab4127857b082a39e2bba66890a0fd1fe658e6ad5d4"
+    },
+    {
+      "path": "tryon/full/b7-back-orbit-pack-quarter-700.png",
+      "bytes": 134895,
+      "sha256": "e4c2be82f0a7d1ae8b57f849307585452bf63e52c9133495257313a4012e4207"
+    },
+    {
+      "path": "tryon/full/b7-bottom-corduroy-quarter-375.png",
+      "bytes": 48952,
+      "sha256": "44bd25ee2ae0da8cb7c716ea89b0d749761aebb4eaf8958529691b6c15b6448c"
+    },
+    {
+      "path": "tryon/full/b7-bottom-corduroy-quarter-430.png",
+      "bytes": 60810,
+      "sha256": "cef6d4d94f7eeb8a3d0a310b8475ec1fc4a745cf1163ecb1ea8d11a3aa5c2c90"
+    },
+    {
+      "path": "tryon/full/b7-bottom-corduroy-quarter-700.png",
+      "bytes": 134763,
+      "sha256": "405e434c4d8aeb1a556d168a453b0f92a59941a9904ade34cf9e42c92928baa9"
+    },
+    {
+      "path": "tryon/full/b7-bottom-side-track-quarter-375.png",
+      "bytes": 49122,
+      "sha256": "8083bb874669bf922d95517594828ffb62481c83d6878938c9e5c48b205e8707"
+    },
+    {
+      "path": "tryon/full/b7-bottom-side-track-quarter-430.png",
+      "bytes": 61107,
+      "sha256": "84e7418e58faf2b6a07689460517562e140318d1913f069e936c0b223bb22a9d"
+    },
+    {
+      "path": "tryon/full/b7-bottom-side-track-quarter-700.png",
+      "bytes": 135436,
+      "sha256": "9ec73ae1f63415904d868cefdf40162ed2b97e018e28163bf8a26de1dcc3534e"
+    },
+    {
+      "path": "tryon/full/b7-bottom-wide-denim-quarter-375.png",
+      "bytes": 48314,
+      "sha256": "974d8913e0ea0c3431702c0e29e13f360ff31d92b15f33f09f0bfcbab091f694"
+    },
+    {
+      "path": "tryon/full/b7-bottom-wide-denim-quarter-430.png",
+      "bytes": 60136,
+      "sha256": "230b0297e0c23f05e5fd69f5aa53d803434dc2db9a2edef79108359ecfc3e8b8"
+    },
+    {
+      "path": "tryon/full/b7-bottom-wide-denim-quarter-700.png",
+      "bytes": 131943,
+      "sha256": "33ad59b03498493b5db52e07c3aff2d2fad2e3571bb8ae9c71bf773b726c2cf1"
+    },
+    {
+      "path": "tryon/full/b7-bottom-winter-cargo-quarter-375.png",
+      "bytes": 48933,
+      "sha256": "3e64f17d70995f995cdda1cd736a715e33cf5d6059755576961cbea0474e879a"
+    },
+    {
+      "path": "tryon/full/b7-bottom-winter-cargo-quarter-430.png",
+      "bytes": 60754,
+      "sha256": "3bea17ea4cd8f2c6d914a4a0341aa4534b278c9da98497e3140c14fc239ea550"
+    },
+    {
+      "path": "tryon/full/b7-bottom-winter-cargo-quarter-700.png",
+      "bytes": 134442,
+      "sha256": "ca5de8c3051609922aa881ad547a9129d8b3fefc66c976891d6852086e04953e"
+    },
+    {
+      "path": "tryon/full/b7-coat-atom-quarter-375.png",
+      "bytes": 49088,
+      "sha256": "2728960bfcd1da8d45e7433fcc700f4d797a845b999b2a1a0bc9bb4ae049c3aa"
+    },
+    {
+      "path": "tryon/full/b7-coat-atom-quarter-430.png",
+      "bytes": 61069,
+      "sha256": "988b6eac106abf74595ad4ad521dc26903d055edfde4fe737231254cdf1aeb42"
+    },
+    {
+      "path": "tryon/full/b7-coat-atom-quarter-700.png",
+      "bytes": 134688,
+      "sha256": "f88c48bce817f1c868733711a620fbf82a939608c053a058a607487b0fa20617"
+    },
+    {
+      "path": "tryon/full/b7-coat-cloud-quarter-375.png",
+      "bytes": 49204,
+      "sha256": "d5c4ebeccde7361fd742087e04f1b0a1ae49c5c3261e33b5528eca5a950e2efc"
+    },
+    {
+      "path": "tryon/full/b7-coat-cloud-quarter-430.png",
+      "bytes": 61235,
+      "sha256": "0d3998fdbb48bc2a8132097fb04ea092ffe7904c66f7d059e3c9b742ec7c5611"
+    },
+    {
+      "path": "tryon/full/b7-coat-cloud-quarter-700.png",
+      "bytes": 135203,
+      "sha256": "0be2b42e03bdd67b9517b28fd0253c75a8a4cb0e50fc54fcceb74fa85e96415c"
+    },
+    {
+      "path": "tryon/full/b7-coat-leaf-quarter-375.png",
+      "bytes": 48699,
+      "sha256": "dd2499b566e49ad8acac9288c4417811d6a81f08462767cb0d5260cfb6015edf"
+    },
+    {
+      "path": "tryon/full/b7-coat-leaf-quarter-430.png",
+      "bytes": 60649,
+      "sha256": "7b0169f7bef98e3498146db07311b74064a3bfac9679bbf4fa5f68eed862730d"
+    },
+    {
+      "path": "tryon/full/b7-coat-leaf-quarter-700.png",
+      "bytes": 133170,
+      "sha256": "88706e54e7c4eaa950052cc63f6315276c739e9086edb4e21b00954fa971cf5e"
+    },
+    {
+      "path": "tryon/full/b7-coat-orbit-quarter-375.png",
+      "bytes": 48890,
+      "sha256": "5477519988b3239ec95859390212db16950c0980d664868a3636986b5f98de0f"
+    },
+    {
+      "path": "tryon/full/b7-coat-orbit-quarter-430.png",
+      "bytes": 60777,
+      "sha256": "a018ccb57b0f3e8ddcd22312a7e6121a9c37b4d9364ca5205e49f9976d84a36d"
+    },
+    {
+      "path": "tryon/full/b7-coat-orbit-quarter-700.png",
+      "bytes": 133933,
+      "sha256": "9dfc842dc5487381cf1ea619910b2b04e80790d93b623b844690a697956d13fa"
+    },
+    {
+      "path": "tryon/full/b7-coat-sun-quarter-375.png",
+      "bytes": 48494,
+      "sha256": "04a7ce3a48d289426f28bc39b40437be915db32706e0d36ad5bfe0eea756b9db"
+    },
+    {
+      "path": "tryon/full/b7-coat-sun-quarter-430.png",
+      "bytes": 60276,
+      "sha256": "e1ebb9565ca78ea8732cd855a0471c7f24b403243635d0541c283bba93afb4dc"
+    },
+    {
+      "path": "tryon/full/b7-coat-sun-quarter-700.png",
+      "bytes": 133163,
+      "sha256": "e369f646b6eb146c0bcee1da3025099a879becc41d11e700b9c303d63dd4f54e"
+    },
+    {
+      "path": "tryon/full/b7-coat-wave-quarter-375.png",
+      "bytes": 50092,
+      "sha256": "80a5927c6f89dce052b8df79956f5fb94a3affb6ef628ae9c071257247fe1e4f"
+    },
+    {
+      "path": "tryon/full/b7-coat-wave-quarter-430.png",
+      "bytes": 62193,
+      "sha256": "de60c5159913f782611001e7da5aa47c3d07efaadee8c161bca564fdf5af6be8"
+    },
+    {
+      "path": "tryon/full/b7-coat-wave-quarter-700.png",
+      "bytes": 136798,
+      "sha256": "4c38d9e0407bbb1d38079fad82fe4bb1aff0b29bb94e4d6107eb914e82b982f0"
+    },
+    {
+      "path": "tryon/full/b7-shoe-high-canvas-quarter-375.png",
+      "bytes": 49013,
+      "sha256": "173a445d1add546815d5835d45577d768bae9a38b079ff45403dc0881defba18"
+    },
+    {
+      "path": "tryon/full/b7-shoe-high-canvas-quarter-430.png",
+      "bytes": 60903,
+      "sha256": "d7011fda1de4bd96232195989f80bbc26bc83d29e2e4d0fda5453e438c12aea8"
+    },
+    {
+      "path": "tryon/full/b7-shoe-high-canvas-quarter-700.png",
+      "bytes": 133603,
+      "sha256": "90bf0e4d7a80d9d3d76e30b03879f0c4c5ff6096f60fce149937885ae26ab4de"
+    },
+    {
+      "path": "tryon/full/b7-shoe-loafer-quarter-375.png",
+      "bytes": 48369,
+      "sha256": "01513325d2a0fed2e32f470b46cf754dc0cc95881944359feae696b8dc14d4e4"
+    },
+    {
+      "path": "tryon/full/b7-shoe-loafer-quarter-430.png",
+      "bytes": 60179,
+      "sha256": "146a676fa7765d0d6f02bfb64ed18b0280c34401fba7cd3b513b6444d076d182"
+    },
+    {
+      "path": "tryon/full/b7-shoe-loafer-quarter-700.png",
+      "bytes": 132633,
+      "sha256": "584fe88f2a4105e04cad7b15429f88e5b7f0ffcad1dd37e15f7d278673d5d4e2"
+    },
+    {
+      "path": "tryon/full/b7-shoe-mary-jane-quarter-375.png",
+      "bytes": 48309,
+      "sha256": "7d529eaef21f0dcc260e78b692c77ea2a8526d170134c2827b245fcc72ac0895"
+    },
+    {
+      "path": "tryon/full/b7-shoe-mary-jane-quarter-430.png",
+      "bytes": 60130,
+      "sha256": "d911d6734e6aa11f6aac9493af73b76c41823c50962a4c6ee630d516f520cf81"
+    },
+    {
+      "path": "tryon/full/b7-shoe-mary-jane-quarter-700.png",
+      "bytes": 132371,
+      "sha256": "dae06790a30c531648d5de5ae67b9e843021fd553529fdfae5532ac9e6c2a23e"
+    },
+    {
+      "path": "tryon/full/b7-shoe-trail-quarter-375.png",
+      "bytes": 48484,
+      "sha256": "98a7e1d52a38260845c96c90d4e7a27da8b01dadde29bcb032ae400319282882"
+    },
+    {
+      "path": "tryon/full/b7-shoe-trail-quarter-430.png",
+      "bytes": 60286,
+      "sha256": "76ab52ac683b19ea62376600debb7d918f76e26d428562cb995ce57fc2629847"
+    },
+    {
+      "path": "tryon/full/b7-shoe-trail-quarter-700.png",
+      "bytes": 132606,
+      "sha256": "84888f82d7eb9efcd7f32992490fdb28deb3788644b5ee5e863b7f574523abfd"
+    },
+    {
+      "path": "tryon/full/b7-tool-field-lens-quarter-375.png",
+      "bytes": 49353,
+      "sha256": "82eb411e2cc24cf3ecb721b688792d2d5474d65f8f91366a138166a5f19555a8"
+    },
+    {
+      "path": "tryon/full/b7-tool-field-lens-quarter-430.png",
+      "bytes": 61364,
+      "sha256": "2e749d75b257c31e6fca92b0091fb49f50aef2ab6606fb6f3d81104e7a595ec2"
+    },
+    {
+      "path": "tryon/full/b7-tool-field-lens-quarter-700.png",
+      "bytes": 135900,
+      "sha256": "f65515a0e04caee71e9762bfcb898d1c841a7cf08927fb0dd5b3fd52edcf6a84"
+    },
+    {
+      "path": "tryon/full/b7-tool-star-chart-quarter-375.png",
+      "bytes": 49277,
+      "sha256": "1649e87f06c07fefe3a73fdc8aa667da90f63287d79490424950d307d75775a2"
+    },
+    {
+      "path": "tryon/full/b7-tool-star-chart-quarter-430.png",
+      "bytes": 61264,
+      "sha256": "c54051240c79e703f534f7c57ee2851399b4fe020af50f2f30ddc64062b1ec5d"
+    },
+    {
+      "path": "tryon/full/b7-tool-star-chart-quarter-700.png",
+      "bytes": 135118,
+      "sha256": "affe46d2877456b41f51c5392a0fd4169b210d461f60c777a4294d570695b0ef"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-corduroy-quarter-375.png",
+      "bytes": 72301,
+      "sha256": "5e1140bff8af0ae112789b071856a6487446ddf84c51d1c2adf10960eaa5cef1"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-corduroy-quarter-430.png",
+      "bytes": 90365,
+      "sha256": "b6286b514991215d136c5fb9509e9a6c5f751c2bc30948d0f1f0b75abdfb2657"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-corduroy-quarter-800.png",
+      "bytes": 239481,
+      "sha256": "6a7c73acc085166cc8885b4aa39dc96bf25e2c641ed8b24b47bb5a2af68a4664"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-side-track-quarter-375.png",
+      "bytes": 74289,
+      "sha256": "0d0e0a2ea18fd17c39bbf01d1167d08451ab0adaaa067c1a1c060b55e1bfe599"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-side-track-quarter-430.png",
+      "bytes": 92444,
+      "sha256": "5fb7835bcfa0bc8ac58c91e0bce05a60172d2dd31b1f7f8318bea6ba91942f79"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-side-track-quarter-800.png",
+      "bytes": 245366,
+      "sha256": "f4394954355e4613c7d8dc4bd103fe942a9456665658886fb701e9e7bc179f3e"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-wide-denim-quarter-375.png",
+      "bytes": 66748,
+      "sha256": "9cecf1302f3915501ca04326f1342fb20282fbb51b1db95b1278c66b2aef8f8c"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-wide-denim-quarter-430.png",
+      "bytes": 83047,
+      "sha256": "7b36566ceb863ff62396ef341036ddf9bddc27e2f0c06d1edbe1e1f2791fcb36"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-wide-denim-quarter-800.png",
+      "bytes": 219893,
+      "sha256": "87cdab4ba5a6b63f84ff817fa98a0412962093e8d850fd4f01682e34ebe77cdf"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-winter-cargo-quarter-375.png",
+      "bytes": 71291,
+      "sha256": "b620f31c440e0b27f82f84b73715030822d7f610b8f472c7e9eb08cafe1462c0"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-winter-cargo-quarter-430.png",
+      "bytes": 88871,
+      "sha256": "cac10bb34fc1044276f25ea41ec9e973f89d5f63558358749c3b803fd4f3e5e9"
+    },
+    {
+      "path": "tryon/lower/b7-bottom-winter-cargo-quarter-800.png",
+      "bytes": 235099,
+      "sha256": "b8c85c9ae29359c6dd32f4ef9203b01a4a27da2a8c28252dfb2e4278b034cb0b"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-high-canvas-quarter-375.png",
+      "bytes": 69205,
+      "sha256": "63d0430e209a1d2d6d41b209ec276819f64c404a74b710cc09f492f8b20e6bd1"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-high-canvas-quarter-430.png",
+      "bytes": 86024,
+      "sha256": "a839b4eaff16a31ae96768d9452009ecf83e40679cd87fa5043679673808347d"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-high-canvas-quarter-800.png",
+      "bytes": 227423,
+      "sha256": "1c1564112b37791fe27378c7557ed31b3c20f818668dd1f99ac87b53218d59c5"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-loafer-quarter-375.png",
+      "bytes": 68327,
+      "sha256": "b29ec1f38188b1e7ad801b59ecaae1c4925ecbb71b553d5c57f1e9cb0f1bc078"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-loafer-quarter-430.png",
+      "bytes": 85032,
+      "sha256": "a39f06df12b3645c642d99de83e70d8404c199d24372d0578adbfa95a3172502"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-loafer-quarter-800.png",
+      "bytes": 225415,
+      "sha256": "3b2a08ebe5b910624c966e6553308e67add373c4ac1663a28cbfb26a67493f72"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-mary-jane-quarter-375.png",
+      "bytes": 68105,
+      "sha256": "4bd7769aa73688b043aaad9acb3bd8ed07111b30501e5ed2b51dce8b67cda926"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-mary-jane-quarter-430.png",
+      "bytes": 84640,
+      "sha256": "80ca446f42a4cd75b2f6c491df52561fdd97552c3985770764238085272c1fc0"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-mary-jane-quarter-800.png",
+      "bytes": 225047,
+      "sha256": "d3495c8aa7e048bb62e1113e5824366b97648779b80f4cc40d404c3a248e894d"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-trail-quarter-375.png",
+      "bytes": 67828,
+      "sha256": "c77d9185d7cbaa5838f66d960e8ce57ca1528567377e4dfb47fa41de058b0286"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-trail-quarter-430.png",
+      "bytes": 84309,
+      "sha256": "9219143cf3b2b2e8c1dfcdfef66e571f6eebf202dbeb7e610383be44c457515c"
+    },
+    {
+      "path": "tryon/lower/b7-shoe-trail-quarter-800.png",
+      "bytes": 223716,
+      "sha256": "507e7f8da3767244b3a6a5e869aea558b2525d83efc17a6eb8c1bdb1e775f7af"
+    },
+    {
+      "path": "uv/xingya-base-diffuse.jpg",
+      "bytes": 264102,
+      "sha256": "469d2605cf5a2ed2dd644be77cb9ec31f27cf914b221417173c613737c96ee4d"
+    },
+    {
+      "path": "uv/xingya-base-reference.glb",
+      "bytes": 1440768,
+      "sha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51"
+    },
+    {
+      "path": "uv/xingya-lower-mask.png",
+      "bytes": 73486,
+      "sha256": "c6643cf53bf9cf8deb53f31cdfa189dc83d671582916d3c5b162520dd68c4bf6"
+    },
+    {
+      "path": "uv/xingya-mask-original.png",
+      "bytes": 60618,
+      "sha256": "ab3e2dc808cc9492d111b19c8282f1f330b0b73fd9b06bd96d1d308e216ab2f8"
+    }
+  ]
+}
