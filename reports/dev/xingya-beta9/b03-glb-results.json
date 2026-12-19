@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:23:14.190Z",
+  "generatedAt": "2026-12-19T10:32:42.576Z",
   "viewports": [
     {
       "viewport": "430x932",
@@ -35,7 +35,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-001.webp",
             "nw": 768
           },
-          "openMs": 127,
+          "openMs": 142,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-001.glb"
           ],
@@ -101,7 +101,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-002.webp",
             "nw": 768
           },
-          "openMs": 101,
+          "openMs": 116,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-002.glb"
           ],
@@ -167,7 +167,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-003.webp",
             "nw": 768
           },
-          "openMs": 109,
+          "openMs": 133,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-003.glb"
           ],
@@ -233,7 +233,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-004.webp",
             "nw": 768
           },
-          "openMs": 105,
+          "openMs": 169,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-004.glb"
           ],
@@ -299,7 +299,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-005.webp",
             "nw": 768
           },
-          "openMs": 106,
+          "openMs": 125,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-005.glb"
           ],
@@ -365,7 +365,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-006.webp",
             "nw": 768
           },
-          "openMs": 109,
+          "openMs": 197,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-006.glb"
           ],
@@ -431,7 +431,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-007.webp",
             "nw": 768
           },
-          "openMs": 103,
+          "openMs": 113,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-007.glb"
           ],
@@ -497,7 +497,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-008.webp",
             "nw": 768
           },
-          "openMs": 102,
+          "openMs": 158,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-008.glb"
           ],
@@ -563,7 +563,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-009.webp",
             "nw": 768
           },
-          "openMs": 111,
+          "openMs": 280,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-009.glb"
           ],
@@ -629,7 +629,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-010.webp",
             "nw": 768
           },
-          "openMs": 120,
+          "openMs": 119,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-010.glb"
           ],
@@ -709,7 +709,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-001.webp",
             "nw": 768
           },
-          "openMs": 117,
+          "openMs": 156,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-001.glb"
           ],
@@ -775,7 +775,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-002.webp",
             "nw": 768
           },
-          "openMs": 320,
+          "openMs": 197,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-002.glb"
           ],
@@ -841,7 +841,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-003.webp",
             "nw": 768
           },
-          "openMs": 102,
+          "openMs": 113,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-003.glb"
           ],
@@ -907,7 +907,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-004.webp",
             "nw": 768
           },
-          "openMs": 102,
+          "openMs": 104,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-004.glb"
           ],
@@ -973,7 +973,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-005.webp",
             "nw": 768
           },
-          "openMs": 88,
+          "openMs": 119,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-005.glb"
           ],
@@ -1039,7 +1039,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-006.webp",
             "nw": 768
           },
-          "openMs": 110,
+          "openMs": 114,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-006.glb"
           ],
@@ -1105,7 +1105,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-007.webp",
             "nw": 768
           },
-          "openMs": 88,
+          "openMs": 111,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-007.glb"
           ],
@@ -1171,7 +1171,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-008.webp",
             "nw": 768
           },
-          "openMs": 117,
+          "openMs": 141,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-008.glb"
           ],
@@ -1237,7 +1237,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-009.webp",
             "nw": 768
           },
-          "openMs": 82,
+          "openMs": 180,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-009.glb"
           ],
@@ -1303,7 +1303,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/geo-010.webp",
             "nw": 768
           },
-          "openMs": 107,
+          "openMs": 155,
           "glblUrl": [
             "http://127.0.0.1:8901/static/collection-3d/v1.1/models/geo-010.glb"
           ],
