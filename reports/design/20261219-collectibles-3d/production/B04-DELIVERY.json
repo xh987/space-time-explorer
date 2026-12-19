@@ -3,8 +3,8 @@
   "date": "2026-12-19",
   "branch": "trae/agent-3cebf99948bb2cb8",
   "assetCommit": "b248453f467c6bba8abc884da30034f4509428cf",
-  "zipCommit": null,
-  "finalHead": null,
+  "zipCommit": "fcd665d70f95fbe7a5ea7df9342b793ae92a5a1c",
+  "finalHead": "fcd665d70f95fbe7a5ea7df9342b793ae92a5a1c",
   "push": false,
   "businessCodeChanged": false,
   "zip": {
