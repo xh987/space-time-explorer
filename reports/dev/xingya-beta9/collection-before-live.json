@@ -1,0 +1,63 @@
+{
+  "site": "/tmp/beta9-release-h5/h5",
+  "list": {
+    "showcase": 1,
+    "showcaseCards": 4,
+    "showcaseText": true,
+    "cells": 9,
+    "firstCell": {
+      "w": 75,
+      "h": 136.421875,
+      "text": "燧石火种\n普通"
+    },
+    "canvases": 0
+  },
+  "live": {
+    "ctx": {
+      "created": 1,
+      "lost": 0
+    },
+    "dpr": 3,
+    "stage": {
+      "x": 82.5,
+      "y": 210.36,
+      "w": 210,
+      "h": 210
+    },
+    "slot": {
+      "rect": {
+        "x": 82.5,
+        "y": 210.36,
+        "w": 210,
+        "h": 210
+      },
+      "clientW": 210,
+      "clientH": 210
+    },
+    "canvas": {
+      "rect": {
+        "x": 82.5,
+        "y": 210.36,
+        "w": 420,
+        "h": 420
+      },
+      "attrW": 420,
+      "attrH": 420,
+      "clientW": 420,
+      "clientH": 420,
+      "computedWidth": "420px",
+      "computedHeight": "420px",
+      "display": "inline",
+      "position": "static",
+      "styleAttr": null,
+      "parentClass": "collection-live-slot is-ready"
+    },
+    "modal": {
+      "x": 47.5,
+      "y": 194.36,
+      "w": 280,
+      "h": 423.28
+    },
+    "overflow": "visible"
+  }
+}

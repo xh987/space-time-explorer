@@ -13,28 +13,6 @@
         </view>
       </view>
 
-      <view class="collection-showcase">
-        <view class="showcase-head">
-          <text class="showcase-title">3D 藏品陈列</text>
-          <text class="showcase-sub">厚纸卡外壳保留 · 仅 3D 藏品 · 固定机位 · 未获得为通用星印</text>
-        </view>
-        <view class="showcase-grid">
-          <view v-for="row in showcaseItems" :key="row.key" class="showcase-cell">
-            <CollectibleCard
-              :item="row.item"
-              :owned="row.owned"
-              :fragments="row.fragments"
-              :cost="row.cost"
-              :subtitle="row.subtitle"
-              :serial="row.serial"
-              :object-root="OBJECT_IMAGE_ROOT"
-              image-context="detail"
-              @open="onShowcaseOpen"
-            />
-          </view>
-        </view>
-      </view>
-
       <view
         v-for="section in sections"
         :key="section.id"
@@ -72,24 +50,14 @@
             :class="{ 'is-locked': !isOwned(item.id) }"
             @tap="tapItem(item)"
           >
-            <view class="collection-thumb" :class="'rarity-' + item.rarity">
-              <view class="collection-img">
-                <CollectionObjectImage
-                  :item="item"
-                  :owned="isOwned(item.id)"
-                  context="list"
-                  :root="OBJECT_IMAGE_ROOT"
-                  :legacy-failed="!!failed[item.id]"
-                  :lazy-load="true"
-                  :dim-locked="false"
-                  @unavailable="onImageError(item)"
-                />
-              </view>
-              <text v-if="!isOwned(item.id)" class="collection-lock">?</text>
-            </view>
+            <CollectibleSmallCard
+              :item="item"
+              :owned="isOwned(item.id)"
+              :root="OBJECT_IMAGE_ROOT"
+              @unavailable="onImageError"
+            />
             <text class="collection-name">{{ isOwned(item.id) ? item.name : '未发现' }}</text>
             <text class="collection-rarity">{{ rarityLabel(item.rarity) }}</text>
-            <text v-if="!isOwned(item.id)" class="collection-frag">{{ exclusiveCount(item) }}/{{ exchangeCostOf(item.rarity) }}</text>
           </view>
         </view>
         <view
@@ -168,13 +136,13 @@ import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
 import { onLoad, onHide } from '@dcloudio/uni-app'
 import { useUserStore } from '../../stores/user'
 import { useGameStore } from '../../stores'
-import { COLLECT_SUBJECTS, COLLECT_TOTAL, COLLECTIBLES, collectiblesOfSubject } from '../../data/collectibles'
+import { COLLECT_SUBJECTS, COLLECT_TOTAL, collectiblesOfSubject } from '../../data/collectibles'
 import { collectionProgress, exchangeCostOf, rarityLabel, weeklyProgress } from '../../utils/collectibles'
 import { subjectSuitState } from '../../utils/subjectSuits'
 import { getLocalDateKey } from '../../utils/localDate'
 import { playCardReveal } from '../../utils/sfx'
 import CollectionObjectImage from './CollectionObjectImage.vue'
-import CollectibleCard from './CollectibleCard.vue'
+import CollectibleSmallCard from './CollectibleSmallCard.vue'
 import { resolveCollectionObject } from './object-assets.mjs'
 
 const userStore = useUserStore()
@@ -281,79 +249,6 @@ const detailVisual = computed(() => {
   })
 })
 const detailLiveEligible = computed(() => H5 && !!(detailVisual.value && detailVisual.value.liveEligible && detailVisual.value.glbUrl))
-
-const achievementOwned = computed(() => (gameStore.achievements || []).includes('challenge_star_300'))
-
-// 四张 3D 厚卡并列陈列：竹简 / 指南针 / 挑战三百星 / 通用未获得星印
-const showcaseItems = computed(() => {
-  const findItem = (id) => COLLECTIBLES.find((entry) => entry.id === id) || null
-  const bamboo = findItem('his-005')
-  const compass = findItem('his-009')
-  const star = {
-    id: 'challenge_star_300',
-    subject: 'his',
-    subjectName: '历史',
-    rarity: 'legendary',
-    name: '挑战三百星',
-    kind: 'achievement',
-    subtitle: '挑战关累计获得 300 星'
-  }
-  const lockedPool = COLLECTIBLES.find((entry) => !isOwned(entry.id)) || null
-  const lockedItem = {
-    id: '__locked_generic_seal__',
-    subject: lockedPool ? lockedPool.subject : 'his',
-    subjectName: lockedPool ? lockedPool.subjectName : '历史',
-    rarity: lockedPool ? lockedPool.rarity : 'mythic',
-    name: '未发现',
-    locked: true
-  }
-  return [
-    {
-      key: 'his-005',
-      item: bamboo,
-      owned: isOwned('his-005'),
-      fragments: bamboo ? exclusiveCount(bamboo) : 0,
-      cost: bamboo ? exchangeCostOf(bamboo.rarity) : 0,
-      subtitle: '编连成册 · 书写历史',
-      serial: 'NO. HIS—005'
-    },
-    {
-      key: 'his-009',
-      item: compass,
-      owned: isOwned('his-009'),
-      fragments: compass ? exclusiveCount(compass) : 0,
-      cost: compass ? exchangeCostOf(compass.rarity) : 0,
-      subtitle: '磁石指方 · 舟行辨向',
-      serial: 'NO. HIS—009'
-    },
-    {
-      key: 'challenge_star_300',
-      item: star,
-      owned: achievementOwned.value,
-      fragments: 0,
-      cost: 0,
-      subtitle: '挑战关累计获得 300 星',
-      serial: 'ACH / 300★'
-    },
-    {
-      key: 'locked',
-      item: lockedItem,
-      owned: false,
-      fragments: lockedPool ? exclusiveCount(lockedPool) : 0,
-      cost: exchangeCostOf(lockedPool ? lockedPool.rarity : 'mythic'),
-      subtitle: '',
-      serial: 'NO. ???'
-    }
-  ].filter((row) => !!row.item)
-})
-
-const onShowcaseOpen = (item) => {
-  if (!item) return
-  if (item.id === 'his-005' || item.id === 'his-009') {
-    const real = COLLECTIBLES.find((entry) => entry.id === item.id)
-    if (real) tapItem(real)
-  }
-}
 
 // 关闭弹层 / 关闭实验开关 / 切换详情：销毁共享 viewer（dispose + forceContextLoss），
 // 保证弹层最多 1 个 canvas，关闭后不残留 canvas 或 WebGL 上下文。
@@ -610,49 +505,6 @@ const doConvert = () => {
   font-size: $fsr-24;
   color: $c-gray-500;
 }
-/* 3D 藏品陈列：四张厚纸卡并列；卡壳（角度/纸层/厚度）在 CollectibleCard 内保持不变 */
-.collection-showcase {
-  background: $c-surface;
-  border-radius: $rr-32;
-  padding: $spr-24 $spr-8 $spr-8;
-  margin-bottom: $spr-24;
-  box-shadow: $shadow-1;
-  overflow: hidden;
-}
-.showcase-head {
-  padding: 0 $spr-16 $spr-8;
-}
-.showcase-title {
-  display: block;
-  font-size: $fsr-32;
-  font-weight: bold;
-  color: $c-gray-900;
-}
-.showcase-sub {
-  display: block;
-  margin-top: 4rpx;
-  font-size: $fsr-24;
-  color: $c-gray-500;
-}
-.showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  align-items: start;
-  justify-items: center;
-}
-.showcase-cell {
-  width: 100%;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-}
-@media (max-width: 640px) {
-  .showcase-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 4px;
-  }
-}
 .collection-section {
   background: $c-surface;
   border-radius: $rr-32;
@@ -726,73 +578,29 @@ const doConvert = () => {
   font-size: $fsr-24;
   color: $c-brand-ink;
 }
+/* 五列小厚卡网格：卡宽 124.4rpx，整格（卡 140 + 名称 30 + 品质 28 + 间距）约 206rpx，行距 12rpx。 */
 .collection-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, 124.4rpx);
+  justify-content: space-between;
+  row-gap: 12rpx;
   margin-top: $spr-16;
 }
 .collection-cell {
-  width: 20%;
+  width: 124.4rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8rpx 0 $spr-16;
-}
-.collection-thumb {
-  position: relative;
-  width: 96rpx;
-  height: 96rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: $rr-16;
-  border: 2rpx solid transparent;
-  background: $c-gray-50;
   box-sizing: border-box;
 }
-.collection-img {
-  width: 96rpx;
-  height: 96rpx;
-}
-.rarity-rare {
-  border-color: $c-brand-ink;
-  background: $c-brand-soft;
-}
-.rarity-epic {
-  border-color: $c-warning;
-  background: $c-warning-bg;
-}
-.rarity-legendary {
-  border-color: #c084fc;
-  background: rgba(192, 132, 252, 0.14);
-  box-shadow: 0 0 0 2rpx rgba(192, 132, 252, 0.35);
-}
-.rarity-mythic {
-  border-color: #f0abfc;
-  background: rgba(240, 171, 252, 0.16);
-  box-shadow: 0 0 0 2rpx rgba(240, 171, 252, 0.45), 0 0 12rpx rgba(240, 171, 252, 0.45);
-}
-.collection-cell.is-locked .collection-thumb {
-  opacity: 0.45;
-}
-.collection-lock {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 30rpx;
-  height: 30rpx;
-  line-height: 30rpx;
-  text-align: center;
-  border-radius: 50%;
-  background: $c-gray-400;
-  color: $c-white;
-  font-size: 24rpx;
-}
 .collection-name {
-  margin-top: $spr-8;
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  margin-top: 6rpx;
   font-size: 24rpx;
+  line-height: 30rpx;
   color: $c-gray-900;
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -801,13 +609,15 @@ const doConvert = () => {
   color: $c-gray-400;
 }
 .collection-rarity {
-  font-size: 24rpx;
-  color: $c-gray-500;
-}
-.collection-frag {
+  display: block;
+  width: 100%;
   margin-top: 2rpx;
-  font-size: 24rpx;
-  color: $c-brand-ink;
+  font-size: 22rpx;
+  line-height: 28rpx;
+  color: $c-gray-500;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
 }
 .collection-more {
   margin-top: $spr-8;
@@ -874,7 +684,9 @@ const doConvert = () => {
 .collection-live-slot.is-ready {
   display: block;
 }
-.collection-live-slot :deep(canvas) {
+/* 编译后 uni-app 会把 :deep(canvas) 改写成 uni-canvas，匹配不到 JS 动态创建的
+   <canvas class="collection-object-canvas">；这里按类名约束，同时 viewer 内联兜底。 */
+.collection-live-slot :deep(.collection-object-canvas) {
   display: block;
   width: 100% !important;
   height: 100% !important;

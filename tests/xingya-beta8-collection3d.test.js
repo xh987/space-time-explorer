@@ -177,7 +177,7 @@ test('旧成就/星印 286 列表 / 512 详情静态图与 GLB 均已入库且�
   }
 })
 
-test('厚卡卡壳参数不变：7°/-22°、8 层纸坯、8px 总厚；无 2D 对照残留', () => {
+test('列表改小厚卡：移除顶部大卡区域，保留卡壳参考参数且无 2D 对照残留', () => {
   const shell = fs.readFileSync(SHELL, 'utf8')
   assert.ok(shell.includes('rotateX(7deg) rotateY(-22deg)'))
   assert.ok(shell.includes('--card-w: 220px'))
@@ -195,25 +195,25 @@ test('厚卡卡壳参数不变：7°/-22°、8 层纸坯、8px 总厚；无 2D �
   assert.equal(/old-artifact|<img\b/.test(card), false)
 
   const page = fs.readFileSync(PAGE, 'utf8')
-  assert.ok(page.includes('CollectibleCard'))
+  assert.ok(page.includes('CollectibleSmallCard'))
   assert.ok(page.includes('CollectionObjectImage'))
   assert.ok(page.includes('resolveCollectionObject'))
   assert.ok(page.includes("const OBJECT_IMAGE_ROOT = '/static/collection-3d/v1.1'"))
-  // 四张并列卡：竹简、指南针、挑战三百星、通用未获得
-  for (const key of ['his-005', 'his-009', 'challenge_star_300', 'locked']) {
-    assert.ok(page.includes(`key: '${key}'`), key)
-  }
+  // 顶部四张大卡区域已移除，列表不再引用旧 CollectibleCard
+  assert.equal(page.includes('CollectibleCard'), false)
+  assert.equal(page.includes('collection-showcase'), false)
+  assert.equal(/showcaseItems|onShowcaseOpen/.test(page), false)
   // 网格与详情不再直接使用旧 imageSrc / item.asset
   assert.equal(/imageSrc\(/.test(page), false)
   assert.equal(/:src="item\.asset"/.test(page), false)
-  assert.ok(page.includes('@unavailable="onImageError(item)"'))
+  assert.ok(page.includes('@unavailable="onImageError"'))
   assert.ok(page.includes('@unavailable="onImageError(detail)"'))
   // 默认关闭实时 3D，可实验开关；仅在 H5 动态导入
   assert.ok(page.includes('const live3d = ref(false)'))
   assert.ok(page.includes('实时 3D（实验）'))
   assert.ok(page.includes("await import('./collection-live-viewer.js')"))
   assert.ok(page.includes('// #ifdef H5'))
-  // 四张卡不出现“2D 对照”切换文案/类名
+  // 列表不出现“2D 对照”切换文案/类名
   assert.equal(/old-artifact|data-object-view|2D\/3D|2D 对照/.test(page), false)
 })
 
