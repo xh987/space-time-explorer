@@ -1,8 +1,93 @@
-/** 6 槽 3D 配件装配（由原型 src/v3/wearables.ts 转译）。 */
+/** 3D 配件装配（由原型 src/v3/wearables.ts 转译，beta.8 接入 20 件 GLB 配饰）。 */
 import * as THREE from 'three'
-import { ITEM_MAP, resolveLook } from './catalog.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { ITEM_MAP, SLOT_RENDER_ORDER, resolveLook } from './catalog.js'
 
 const VIEW_RANK = { head: 0, bust: 1, full: 2 }
+const RIG_SLOTS = ['headwear', 'glasses', 'mask', 'iris', 'top', 'back', 'tool', 'badge', 'bg']
+const GLB_BUFFERS = new Map()
+
+function assetUrl(path) {
+  try {
+    if (typeof document !== 'undefined' && document.baseURI) return new URL(path, document.baseURI).href
+  } catch (error) {
+    /* 非浏览器环境回退原路径 */
+  }
+  return path
+}
+
+/** 解析单件 GLB（Node 测试可直接传入 fs 读出的 ArrayBuffer） */
+export async function parseAccessoryGlb(buffer, item, topId) {
+  const gltf = await new GLTFLoader().parseAsync(buffer, '')
+  return decorateAccessoryScene(item, gltf.scene, topId)
+}
+
+/** 统一材质/阴影/渲染顺序，并按当前上衣设置奖章 outfitZ */
+export function decorateAccessoryScene(item, root, topId) {
+  const order = Number.isFinite(item.renderOrder)
+    ? item.renderOrder
+    : (SLOT_RENDER_ORDER[item.slot] ?? 0)
+  root.traverse((object) => {
+    if (!object.isMesh) return
+    object.castShadow = true
+    object.receiveShadow = true
+    object.renderOrder = order
+    const materials = Array.isArray(object.material) ? object.material : [object.material]
+    materials.forEach((mat) => {
+      if (!mat) return
+      // 透明镜片不写深度，避免遮住更早渲染的 iris；双面由 GLB 自带声明决定。
+      if (mat.transparent) {
+        mat.depthWrite = false
+        mat.needsUpdate = true
+      }
+    })
+  })
+  applyOutfitZ(item, root, topId)
+  return root
+}
+
+export function applyOutfitZ(item, root, topId) {
+  if (!item || !item.outfitZ || !root) return
+  const node = root.getObjectByName(item.id)
+  if (!node) return
+  const z = typeof topId === 'string' && Number.isFinite(item.outfitZ[topId])
+    ? item.outfitZ[topId]
+    : item.outfitZ.clean
+  if (Number.isFinite(z)) node.position.z = z
+}
+
+async function fetchAccessoryBuffer(item) {
+  const key = item.model
+  if (!GLB_BUFFERS.has(key)) {
+    const url = assetUrl(key)
+    const promise = fetch(url, { cache: 'force-cache' })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return response.arrayBuffer()
+      })
+      .catch((error) => {
+        GLB_BUFFERS.delete(key)
+        throw error
+      })
+    GLB_BUFFERS.set(key, promise)
+  }
+  return GLB_BUFFERS.get(key)
+}
+
+export async function loadAccessoryScene(item, topId) {
+  const buffer = await fetchAccessoryBuffer(item)
+  return parseAccessoryGlb(buffer, item, topId)
+}
+
+function disposeSceneTree(root) {
+  if (!root) return
+  root.traverse((object) => {
+    if (!object.isMesh) return
+    object.geometry?.dispose?.()
+    const materials = Array.isArray(object.material) ? object.material : [object.material]
+    materials.forEach((mat) => mat?.dispose?.())
+  })
+}
 
 // 学科帽戴上进行帽座下压：帽兜是蛋形曲面，默认 4.02 的座面在帽檐半径处悬空，
 // 下压后帽檐/帽带贴住帽兜；学士帽帽顶更扁（0.22 半高），压 0.06 会被帽兜吞掉半个帽体，
@@ -18,9 +103,11 @@ const HEADWEAR_SEAT = {
 // 背视复核：这 4 个学科背包居中背负；morality-satchel 是侧挎设计，不参与居中。
 const ACADEMIC_PACKS = ['history-scrollpack', 'geography-backpack', 'biology-leafpack', 'chemistry-flaskpack']
 
-export function itemAnchor(slot) {
+export function itemAnchor(slot, itemId) {
+  // 满分铅笔按 items.json 交付为衣襟口袋固定位，不挂 handR（v1 左右手命名有陷阱）。
+  if (slot === 'tool' && itemId === 'b6-tool-pencil') return 'pocket'
   const anchors = {
-    headwear: 'crown', glasses: 'face', mask: 'face', top: 'torso',
+    headwear: 'crown', glasses: 'face', mask: 'face', iris: 'iris', top: 'torso',
     back: 'back', tool: 'right-hand', badge: 'chest', bg: 'stage'
   }
   return anchors[slot]
@@ -528,19 +615,34 @@ function buildBackground(item, color) {
   return group
 }
 
+function buildAccessoryPlaceholder(item) {
+  const object = new THREE.Group()
+  object.userData.accessoryModel = item.model
+  object.userData.renderOrder = Number.isFinite(item.renderOrder)
+    ? item.renderOrder
+    : (SLOT_RENDER_ORDER[item.slot] ?? 0)
+  object.userData.outfitZ = item.outfitZ || null
+  return object
+}
+
 export function buildWearable(item, context = {}) {
-  const color = item.color || context.themeColor || (item.slot === 'top' ? outfitColor(item.id) : '#cba45d')
-  const deep = context.themeDeep || color
   let object
-  switch (item.slot) {
-    case 'headwear': object = buildHeadwear(item, color, deep); break
-    case 'glasses': case 'mask': object = buildGlasses(item, color, deep); break
-    case 'top': object = buildTop(item, color, deep); break
-    case 'back': object = buildBack(item, color, deep); break
-    case 'tool': object = buildTool(item, color, deep); break
-    case 'badge': object = buildBadge(item, color); break
-    case 'bg': object = buildBackground(item, color); break
-    default: object = new THREE.Group()
+  if (item.model) {
+    // beta.8 GLB 配饰：根矩阵已含默认 transform，加载后直接挂到 normalized avatar root。
+    object = buildAccessoryPlaceholder(item)
+  } else {
+    const color = item.color || context.themeColor || (item.slot === 'top' ? outfitColor(item.id) : '#cba45d')
+    const deep = context.themeDeep || color
+    switch (item.slot) {
+      case 'headwear': object = buildHeadwear(item, color, deep); break
+      case 'glasses': case 'mask': object = buildGlasses(item, color, deep); break
+      case 'top': object = buildTop(item, color, deep); break
+      case 'back': object = buildBack(item, color, deep); break
+      case 'tool': object = buildTool(item, color, deep); break
+      case 'badge': object = buildBadge(item, color); break
+      case 'bg': object = buildBackground(item, color); break
+      default: object = new THREE.Group()
+    }
   }
   object.name = `wear-${item.id}`
   object.userData.itemId = item.id
@@ -550,17 +652,20 @@ export function buildWearable(item, context = {}) {
 }
 
 export class WearableRig {
-  constructor() {
+  constructor(options = {}) {
     this.root = new THREE.Group()
     this.root.name = 'wardrobe-wearables'
     this.view = 'full'
     this.look = {}
+    this.loading = new Set()
+    this.disposed = false
+    this.loadAccessory = options.loadAccessory || loadAccessoryScene
   }
 
   applyLook(look) {
+    if (this.disposed) return
     this.look = resolveLook(look)
-    const slots = ['headwear', 'glasses', 'mask', 'top', 'back', 'tool', 'badge', 'bg']
-    for (const slot of slots) {
+    for (const slot of RIG_SLOTS) {
       const id = this.look[slot]
       const item = id ? ITEM_MAP.get(id) : undefined
       const previous = this.root.children.find((child) => child.userData.slot === slot)
@@ -570,8 +675,44 @@ export class WearableRig {
       if (!object) {
         object = buildWearable(item, { themeColor: item.color, themeDeep: item.color })
         this.root.add(object)
+        if (item.model) this.startAccessoryLoad(object, item)
       }
+      if (item.outfitZ) applyOutfitZ(item, object, this.look.top)
       object.visible = VIEW_RANK[item.visibility] <= VIEW_RANK[this.view]
+    }
+  }
+
+  startAccessoryLoad(object, item) {
+    const token = Symbol('accessory-load')
+    object.userData.loadToken = token
+    const job = Promise.resolve(this.loadAccessory(item, this.look?.top))
+      .then((scene) => {
+        if (!scene) return
+        const stale = this.disposed
+          || object.userData.loadToken !== token
+          || !this.root.children.includes(object)
+        if (stale) {
+          disposeSceneTree(scene)
+          return
+        }
+        // 加载完成前可能已经换过上衣，按当前 look.top 再对齐一次徽章 z
+        applyOutfitZ(item, scene, this.look?.top)
+        object.add(scene)
+        object.userData.loaded = true
+      })
+      .catch((error) => {
+        console.warn(`[xingya] 配饰模型加载失败 ${item.id}:`, error)
+      })
+      .finally(() => {
+        this.loading.delete(job)
+      })
+    this.loading.add(job)
+  }
+
+  /** 等待当前所有 GLB 配饰加载完成（快照渲染前调用，避免截到空配饰） */
+  async whenReady() {
+    while (this.loading.size && !this.disposed) {
+      await Promise.allSettled([...this.loading])
     }
   }
 
@@ -589,6 +730,7 @@ export class WearableRig {
   }
 
   remove(child) {
+    child.userData.loadToken = null
     child.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
       object.geometry.dispose()
@@ -603,6 +745,8 @@ export class WearableRig {
   }
 
   dispose() {
+    this.disposed = true
     this.clear()
+    this.loading.clear()
   }
 }

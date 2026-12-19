@@ -2,8 +2,8 @@
   <view class="companion-mascot" :class="mascotClass">
     <!-- 反馈环：绝对定位叠在头像下，不占位、不接收点击 -->
     <view v-if="ringType" class="mascot-ring" :class="'ring-' + ringType"></view>
-    <!-- 头像接当前 look：换装后走正面快照，换帽/镜/手持/徽章在小题图也能看出来 -->
-    <XingyaThumb :w="56" :h="80" view="head" round framing="quiz" :layers="lookLayers" :mood="mood" :theme="lookTheme" />
+    <!-- 头像接当前 look：换装/换 iris 后走正面快照与组合缓存键，旧快照自动失效 -->
+    <XingyaThumb :w="64" :h="88" view="head" round framing="quiz" :layers="lookLayers" :mood="mood" :theme="lookTheme" />
     <text v-if="reaction === 'correct'" class="mascot-float mascot-heart">❤+1</text>
     <image v-else-if="badgeSrc" class="mascot-badge" :src="badgeSrc" mode="aspectFit" />
   </view>
@@ -130,8 +130,8 @@ defineExpose({ react })
 <style scoped>
 .companion-mascot {
   position: relative;
-  width: 56px;
-  height: 80px;
+  width: 64px;
+  height: 88px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -163,13 +163,13 @@ defineExpose({ react })
   animation: mascot-nudge 2400ms ease-in-out;
 }
 /* 环与飘字都绝对定位，不参与布局，全部穿透点击 */
-/* 圆形头像 56×56 在 56×80 带内居中（上下各 12px），反馈环套在头像外圈 */
+/* 圆形头像 64×64 在 64×88 带内居中（上下各 12px），反馈环套在头像外圈 */
 .mascot-ring {
   position: absolute;
   left: 4px;
   top: 16px;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   border: 3px solid transparent;
   box-sizing: border-box;

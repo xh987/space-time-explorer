@@ -3,6 +3,7 @@
  * 只放渲染必需内容；商品名称/价格/缩略图在 partnerItems.js。
  * 素材全部走运行时字符串 /static/partner/*.png，禁止构建期 import。
  */
+import { resolveFaceMutex } from '../v3/face-rules.js'
 
 export const BASE_ID = 'base-1'
 
@@ -100,7 +101,8 @@ export function resolveFace(layers) {
   }
   const beard = KNOWN.has(out.beard) ? itemMeta(out.beard) : null
   if (beard && beard.hidesMouth) out.mouth = ''
-  return out
+  // beta.8 正式脸部规则：mask 抑制 glasses/face-mark；iris 与不透明/未知覆盖保守互斥
+  return resolveFaceMutex(out)
 }
 
 export function lookHasLayers(layers) {

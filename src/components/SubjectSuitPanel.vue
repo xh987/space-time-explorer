@@ -41,10 +41,11 @@
         >
           <view class="ssp-piece-top">
             <image
-              v-if="entry.item.thumbImage"
+              v-if="entry.item.thumbImage && !thumbFailed[entry.item.id]"
               class="ssp-thumb"
               :src="entry.item.thumbImage"
               mode="aspectFit"
+              @error="markThumbFailed(entry.item)"
             />
             <view
               v-else
@@ -67,9 +68,16 @@
  * pickLayer 流程（未拥有→试穿预览；已授权→穿戴；徽章/背景不可直接购买）。
  * 进度/解锁全部来自 utils/subjectSuits.js 的纯函数，与称号、收藏册边框同一口径。
  */
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { SUBJECT_SUITS, suitProgress } from '../utils/subjectSuits.js'
 import { itemById } from '../utils/partnerItems.js'
+
+// 商品图加载失败时回退学科色块，保证面板不出现空白
+const thumbFailed = ref({})
+const markThumbFailed = (item) => {
+  if (!item || thumbFailed.value[item.id]) return
+  thumbFailed.value = { ...thumbFailed.value, [item.id]: true }
+}
 
 const props = defineProps({
   owned: { type: Array, default: () => [] },

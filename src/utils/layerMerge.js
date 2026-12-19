@@ -89,7 +89,7 @@ export const DEFAULT_COMPANION = {
     // 整套退款账本：{ outfitId: 已退金额 }，用于跨端去重
     outfitRefunds: {},
     layers: {
-      back: '', hair: '', face: '', mouth: '', beard: '', glasses: '', mask: '', ear: '',
+      back: '', hair: '', face: '', mouth: '', beard: '', glasses: '', mask: '', iris: '', ear: '',
       top: '', bottom: '', shoes: '', gloves: '', headwear: '', bg: '', hairColor: ''
     }
   },
@@ -388,6 +388,7 @@ const LAYER_PREFIX = {
   beard: ['beard-'],
   glasses: ['glass-', 'face-glasses'],
   mask: ['mask-', 'face-mask'],
+  iris: ['b6-iris-'],
   ear: ['ear-'],
   top: ['top-'],
   bottom: ['bot-'],

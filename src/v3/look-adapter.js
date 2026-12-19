@@ -1,17 +1,19 @@
 /**
- * 正式 17 槽（含五学科新增 tool/badge）+ 0-100 心情 → 3D look + mood enum 的只读映射层。
+ * 正式 18 槽（含五学科 tool/badge 与 beta.8 iris）+ 0-100 心情 → 3D look + mood enum 的只读映射层。
  *
  * 心情校准依据 utils/companionPersona.js：答题最多回补到 60，喂食一次 +25。
  * 商品原则：已建模的正式 ID 原样保留；未建模的头饰/眼镜/上衣/背饰才使用
  * 当前学科主题件，并在 resolutions 中明确标记 theme-fallback。
- * 五学科 35 件（含 tool/badge/bg）已升格为正式商品 ID。
+ * 五学科 35 件（含 tool/badge/bg）与 beta.8 20 件配饰已升格为正式商品 ID。
  *
- * beta.7 起：没有显式穿戴的槽位一律留空——空装扮渲染模型自带的基础身体与初始服装，
- * 不再整包套用学科主题（旧的「绿色历史全套」会让新用户看起来像已经买了整套）。
- * 学科主题只作为未建模商品的同槽回退，拥有/购买/穿戴仍以 utils/partnerItems.js 与 store 为准。
+ * beta.7 起：没有显式穿戴的槽位一律留空——空装扮渲染模型自带的基础身体与初始服装。
+ * beta.8 起：保留 mask 到渲染（不再 delete look.mask），新增 iris 独立槽；
+ * 脸部互斥走 v3/face-rules.js：任意 mask 抑制 glasses；iris 与不透明/未知覆盖的
+ * glasses/mask 保守拒绝（含老存档 face-glasses / face-mask 与五学科眼镜）。
  */
 
-import { lookForTheme, resolveLook, ITEM_MAP } from './catalog.js'
+import { lookForTheme, resolveLook, lookItem } from './catalog.js'
+import { faceConflict, getFaceProfile } from './face-rules.js'
 
 const THEME_ALIASES = {
   his: 'history', history: 'history',
@@ -21,7 +23,7 @@ const THEME_ALIASES = {
   che: 'chemistry', chemistry: 'chemistry'
 }
 
-const THEME_SLOTS = ['headwear', 'glasses', 'top', 'back']
+const THEME_SLOTS = ['headwear', 'top', 'back']
 
 export function normalizeThemeId(theme) {
   return THEME_ALIASES[theme] || 'history'
@@ -54,6 +56,23 @@ export function normalizeExpression(value) {
   return EXPRESSION_ALIASES[key] || ''
 }
 
+// 未建模或未知眼镜按未知眼部覆盖处理（宁可保守拒绝 iris，也不默认透明）
+function glassesProfileOf(id) {
+  if (typeof id !== 'string' || !id) return null
+  const profile = getFaceProfile(id)
+  if (profile && profile.slot === 'glasses') return profile
+  const item = lookItem(id)
+  if (item && item.slot !== 'glasses') return null
+  return { id, slot: 'glasses', eyeCoverage: 'unknown' }
+}
+
+function maskProfileOf(id) {
+  if (typeof id !== 'string' || !id) return null
+  const profile = getFaceProfile(id)
+  if (profile && profile.slot === 'mask') return profile
+  return { id, slot: 'mask', eyeCoverage: 'unknown' }
+}
+
 export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   const themeId = normalizeThemeId(theme)
   const preset = lookForTheme(themeId)
@@ -65,11 +84,8 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
   for (const slot of THEME_SLOTS) {
     const formalId = source[slot]
     if (!formalId) continue
-    if (slot === 'glasses' && source.mask) {
-      resolutions.push({ slot, formalId, modelId: null, status: 'suppressed-by-mask' })
-      continue
-    }
-    if (ITEM_MAP.has(formalId)) {
+    const item = lookItem(formalId)
+    if (item && item.slot === slot && !item.renderless) {
       look[slot] = formalId
       resolutions.push({ slot, formalId, modelId: formalId, status: 'exact' })
     } else {
@@ -78,13 +94,83 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
     }
   }
 
+  // mask：保留到渲染，任意 mask（含老存档 face-mask / 旧面罩）都抑制 glasses。
+  const requestedMask = typeof source.mask === 'string' ? source.mask : ''
+  const maskProfile = requestedMask ? maskProfileOf(requestedMask) : null
+  if (requestedMask) {
+    const maskItem = lookItem(requestedMask)
+    if (maskItem && maskItem.slot === 'mask') {
+      look.mask = requestedMask
+      const exact = !maskItem.renderless
+      resolutions.push({ slot: 'mask', formalId: requestedMask, modelId: exact ? requestedMask : null, status: exact ? 'exact' : 'not-3d' })
+    } else {
+      resolutions.push({ slot: 'mask', formalId: requestedMask, modelId: null, status: 'not-3d' })
+    }
+  }
+
+  // 旧 face 槽（face-mark 等）只参与互斥判定，不进 3D look。
+  const requestedFace = typeof source.face === 'string' ? source.face : ''
+  if (requestedFace && maskProfile && faceConflict(requestedFace, maskProfile)) {
+    resolutions.push({ slot: 'face', formalId: requestedFace, modelId: null, status: 'suppressed-by-mask' })
+  }
+
+  // glasses：mask 存在时一律抑制；未建模走学科主题回退（beta.7 行为）。
+  const requestedGlasses = typeof source.glasses === 'string' ? source.glasses : ''
+  if (requestedGlasses) {
+    if (requestedMask) {
+      resolutions.push({ slot: 'glasses', formalId: requestedGlasses, modelId: null, status: 'suppressed-by-mask' })
+    } else {
+      const glassesItem = lookItem(requestedGlasses)
+      if (glassesItem && glassesItem.slot === 'glasses' && !glassesItem.renderless) {
+        look.glasses = requestedGlasses
+        resolutions.push({ slot: 'glasses', formalId: requestedGlasses, modelId: requestedGlasses, status: 'exact' })
+      } else {
+        // 未建模眼镜（含老 face-glasses）沿用同学科主题镜；覆盖声明仍按原 ID 计算。
+        look.glasses = preset.glasses
+        resolutions.push({ slot: 'glasses', formalId: requestedGlasses, modelId: preset.glasses, status: 'theme-fallback' })
+      }
+    }
+  }
+
+  // iris：独立槽。与不透明/未知覆盖的 glasses 或 mask 保守拒绝。
+  // 允许的 iris 在校验后显式保留：旧透明镜 glass-round 会回退渲染成同学科主题镜
+  // （主题镜按 unknown 处理），但互斥应按请求商品的透明声明判定。
+  const requestedIris = typeof source.iris === 'string' ? source.iris : ''
+  let allowedIris = ''
+  if (requestedIris) {
+    const irisItem = lookItem(requestedIris)
+    if (!irisItem || irisItem.slot !== 'iris') {
+      resolutions.push({ slot: 'iris', formalId: requestedIris, modelId: null, status: 'not-3d' })
+    } else {
+      let conflict = null
+      if (maskProfile) {
+        conflict = faceConflict(requestedIris, maskProfile)
+      } else if (requestedGlasses) {
+        conflict = faceConflict(requestedIris, glassesProfileOf(requestedGlasses))
+      }
+      if (conflict) {
+        resolutions.push({
+          slot: 'iris',
+          formalId: requestedIris,
+          modelId: null,
+          status: 'suppressed-by-face-cover',
+          conflict: conflict.code
+        })
+      } else {
+        look.iris = requestedIris
+        allowedIris = requestedIris
+        resolutions.push({ slot: 'iris', formalId: requestedIris, modelId: requestedIris, status: 'exact' })
+      }
+    }
+  }
+
   // tool/badge 是正式槽位：显式传入有效正式 ID 时精确穿戴，未建模的 ID 回退同槽主题件；
   // 未穿戴时留空，不再用学科套装冒充已穿戴。
   for (const slot of ['tool', 'badge']) {
     const requestedId = source[slot]
     if (!requestedId) continue
-    const requested = ITEM_MAP.get(requestedId)
-    if (requested && requested.slot === slot) {
+    const item = lookItem(requestedId)
+    if (item && item.slot === slot && !item.renderless) {
       look[slot] = requestedId
       resolutions.push({ slot, formalId: requestedId, modelId: requestedId, status: 'exact' })
     } else {
@@ -95,16 +181,17 @@ export function adaptLayers(layers = {}, moodValue = 60, theme = 'history') {
 
   // 场景背景不随学科套装自动套用；只有显式选择有效正式背景时才进入场景。
   const backgroundId = source.bg
-  const background = backgroundId ? ITEM_MAP.get(backgroundId) : null
-  if (background && background.slot === 'bg') {
+  const background = backgroundId ? lookItem(backgroundId) : null
+  if (background && background.slot === 'bg' && !background.renderless) {
     look.bg = backgroundId
     resolutions.push({ slot: 'bg', formalId: backgroundId, modelId: backgroundId, status: 'exact' })
   } else if (backgroundId) {
     resolutions.push({ slot: 'bg', formalId: backgroundId, modelId: null, status: 'not-3d' })
   }
 
-  delete look.mask
-  return { look: resolveLook(look), theme: themeId, resolutions }
+  const finalLook = resolveLook(look)
+  if (allowedIris) finalLook.iris = allowedIris
+  return { look: finalLook, theme: themeId, resolutions }
 }
 
 export function layersToLook(layers = {}, moodValue = 60, theme = 'history') {

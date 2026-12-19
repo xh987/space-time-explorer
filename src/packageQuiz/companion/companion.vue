@@ -177,7 +177,7 @@
                 >
                   <text v-if="isTrying(row.slot, item.id)" class="partner-chip-tag">试穿</text>
                   <view class="partner-chip-thumb">
-                    <image v-if="item.thumbImage" class="partner-thumb-fill" :src="item.thumbImage" mode="aspectFit" />
+                    <image v-if="item.thumbImage && !thumbFailed[item.id]" class="partner-thumb-fill" :src="item.thumbImage" mode="aspectFit" @error="markThumbFailed(item)" />
                     <view v-else-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
                     <view v-else-if="item.color" class="partner-swatch" :style="{ backgroundColor: item.color }"></view>
                     <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
@@ -531,15 +531,23 @@ const tryOnMiniHint = computed(() => {
   const small = tryOnItems.value.filter((entry) => entry.item.minSize >= 72).map((entry) => entry.item.name)
   return small.length ? `${small.join('、')} 答题页不显示` : ''
 })
+// 缩略图加载失败时回退旧图/色块，避免 404 时出现空白
+const thumbFailed = ref({})
+const markThumbFailed = (item) => {
+  if (!item || thumbFailed.value[item.id]) return
+  thumbFailed.value = { ...thumbFailed.value, [item.id]: true }
+}
 const chipState = (slot, item) => {
   if (isTrying(slot, item.id)) {
     if (item.achievement) return '试穿中 · 成就解锁'
+    if (item.achievementPending) return '试穿中 · 成就待定'
     if (item.suitUnlock) return '试穿中 · 套装解锁'
     return `试穿中 · ${item.price} 金币`
   }
   if (isWorn(slot, item.id)) return isHiddenByTryOn(item.id) ? '试穿中隐藏' : '使用中'
   if (layerOwned(item.id)) return '已拥有'
   if (item.achievement) return '成就解锁'
+  if (item.achievementPending) return '成就待定'
   if (item.suitUnlock) return '集满本科解锁'
   return item.price + ' 金币'
 }
@@ -611,6 +619,8 @@ const pickLayer = (slot, item) => {
     addTryOn(slot, item)
     if (item.achievement) {
       uni.showToast({ title: `试穿预览 · 达成成就后解锁：${item.condition}`, icon: 'none' })
+    } else if (item.achievementPending) {
+      uni.showToast({ title: `试穿预览 · 成就待产品定义，暂不可获得：${item.condition}`, icon: 'none' })
     } else if (item.suitUnlock) {
       uni.showToast({ title: `试穿预览 · ${item.condition || '集满本学科 6 件后解锁'}`, icon: 'none' })
     }
@@ -635,7 +645,7 @@ const buyAllTryOn = () => {
   const res = userStore.buyPartnerLayers(entries)
   if (!res.ok) {
     if (res.reason === 'poor') poorToast(res.cost || total)
-    else if (res.reason === 'locked') uni.showToast({ title: '含成就/套装解锁件，无法购买', icon: 'none' })
+    else if (res.reason === 'locked') uni.showToast({ title: '含成就/套装解锁或成就待定件，无法购买', icon: 'none' })
     else uni.showToast({ title: '购买未完成，金币未变', icon: 'none' })
     return
   }

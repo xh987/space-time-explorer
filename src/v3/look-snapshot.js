@@ -3,18 +3,23 @@
  * 2D 位置直接使用，避免每个小图都跑一遍 3D。
  *
  * 规则：
- *   - 快照按 `槽位签名 + 取景` 缓存；换装即换签名，天然失效，旧条目按上限淘汰；
+ *   - 快照按组合头像缓存键缓存（xingya-avatar-v1:...，含 iris 与 renderVersion）；
+ *     换装/换 iris/换表情即换键，天然失效，旧条目按上限淘汰；
  *   - 生成走一个离屏场景（可见容器之外），串行排队，空闲后自动 dispose；
  *   - 最近一组快照写进本地存储，冷启动时直接命中，不用等 3D；
  *   - 仅 H5 生成；小程序端仍用 static 静帧。
  */
 
-import { SLOT_ORDER } from './catalog.js'
+import { resolveLook } from './catalog.js'
+import { createAvatarCacheKey, outfitHash } from './avatar-cache-key.js'
 
 const STORAGE_KEY = 'ste_look_snapshot_v1'
 const STORAGE_LIMIT = 220000
 const MEMORY_LIMIT = 24
 const IDLE_DISPOSE_MS = 15000
+// 基础模型 hash 前缀（sha256(src/static/xingya-base.glb) 前 8 位）与渲染器版本。
+export const AVATAR_BASE_VERSION = 'v1-c12e55be'
+export const AVATAR_RENDER_VERSION = 'r2-beta8'
 
 // 取景 → 离屏容器尺寸（相机取景同 scene.js 的 view）与输出像素
 // quiz：给答题页小图用，按全身取景渲染（手持/背饰只有全身档才显示），
@@ -36,9 +41,30 @@ let idleTimer = null
 let stored = null
 let storedLoaded = false
 
+// 只保留最终可见槽位（resolveLook 已按 mask/iris 规则剔除被抑制件），并去掉 mood。
+function outfitOnly(look = {}) {
+  const resolved = resolveLook(look || {})
+  const { mood, ...outfit } = resolved
+  return outfit
+}
+
 export function lookSignature(look = {}) {
-  const slots = SLOT_ORDER.map((slot) => look[slot] || '')
-  return `${look.mood || ''}|${slots.join('|')}`
+  return `${AVATAR_RENDER_VERSION}|${look?.mood || 'neutral'}|${outfitHash(outfitOnly(look))}`
+}
+
+/** 组合头像缓存键（含 iris / 上衣 / 尺寸 / DPR / 渲染版本） */
+export function lookSnapshotKey(look = {}, view = 'face', size, dpr = 1) {
+  const spec = VIEW_SPEC[view] ? view : 'face'
+  const logicalSize = Number.isFinite(Number(size)) ? Number(size) : VIEW_SPEC[spec].out[0]
+  return createAvatarCacheKey({
+    baseVersion: AVATAR_BASE_VERSION,
+    view: spec,
+    outfit: outfitOnly(look),
+    mood: look?.mood || 'neutral',
+    size: logicalSize,
+    dpr,
+    renderVersion: AVATAR_RENDER_VERSION
+  })
 }
 
 function readStored() {
@@ -103,7 +129,7 @@ export function peekLookSnapshot(look, view = 'face') {
   if (!look) return ''
   const spec = VIEW_SPEC[view] ? view : 'face'
   const sig = lookSignature(look)
-  const key = `${spec}|${sig}`
+  const key = lookSnapshotKey(look, spec)
   if (memory.has(key)) return memory.get(key)
   const saved = storedCache()
   if (saved && saved.sig === sig && saved[spec]) {
@@ -237,6 +263,8 @@ async function renderJob(job) {
   entry.scene.resize()
   entry.scene.setLook(job.look)
   entry.scene.setWardrobeView(spec.camera)
+  // GLB 配饰异步加载：等它们挂上再截，避免快照缺件
+  if (typeof entry.scene.whenWearablesReady === 'function') await entry.scene.whenWearablesReady()
   // 取景切换后等两帧，保证相机与可穿戴件都已完成一次渲染
   await nextFrame()
   await nextFrame()
@@ -283,7 +311,7 @@ export function warmLookSnapshot(look, views = ['face']) {
   let added = false
   list.forEach((raw) => {
     const view = VIEW_SPEC[raw] ? raw : 'face'
-    const key = `${view}|${sig}`
+    const key = lookSnapshotKey(look, view)
     if (memory.has(key) || pending.has(key)) return
     // 试穿连点时只保留最近几单，避免排队把旧形象也渲一遍
     if (queue.length >= 6) {

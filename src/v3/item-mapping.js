@@ -4,6 +4,7 @@
  */
 import { WARDROBE_SLOTS, SLOT_ITEMS, LEGACY_LAYER_ITEMS, itemById } from '../utils/partnerItems.js'
 import { ALL_ITEMS as THEME_ITEMS, ITEM_MAP as MODEL_ITEMS } from './catalog.js'
+import { ACCESSORY_ITEMS } from './accessory-catalog.js'
 
 export const RENDER_SUPPORT = Object.freeze({
   EXACT: 'exact',
@@ -13,8 +14,7 @@ export const RENDER_SUPPORT = Object.freeze({
   DEFINITION_NEEDED: 'definition-needed'
 })
 
-// 已按正式商品 ID 独立建模的 P1 外观。
-export const EXACT_MODEL_IDS = Object.freeze([
+export const P1_MODEL_IDS = Object.freeze([
   'crown-cards',
   'crown-atlas',
   'headwear-fivecrown',
@@ -26,10 +26,16 @@ export const EXACT_MODEL_IDS = Object.freeze([
   'back-expedition'
 ])
 
+// beta.8 Phase 1：20 件 GLB 配饰（含 mask / iris）
+export const GLTF_MODEL_IDS = Object.freeze(ACCESSORY_ITEMS.map((item) => item.id))
+
+// 已按正式商品 ID 独立建模的外观：P1 九件 + beta.8 二十件配饰。
+export const EXACT_MODEL_IDS = Object.freeze([...P1_MODEL_IDS, ...GLTF_MODEL_IDS])
+
 // 正式衣橱的这些槽位尚无对应 3D 商品；五学科原型 bg 是单独实现的舞台装饰，
-// 不会因此把正式背景 ID 误标为精确模型。
+// 不会因此把正式背景 ID 误标为精确模型。mask / iris 已有 beta.8 模型，不再列入。
 export const NON_3D_SLOTS = new Set([
-  'hair', 'hairColor', 'ear', 'face', 'mouth', 'beard', 'mask',
+  'hair', 'hairColor', 'ear', 'face', 'mouth', 'beard',
   'bottom', 'shoes', 'gloves', 'bg'
 ])
 
@@ -72,7 +78,9 @@ export function createItemMapping({ achievementIds = null } = {}) {
       ? 'achievement'
       : item.suitUnlock
         ? 'suit-unlock'
-        : 'formal-catalog'
+        : item.achievementPending
+          ? 'achievement-pending'
+          : 'formal-catalog'
 
     return {
       formalId: item.id,
@@ -128,6 +136,7 @@ export function mappingSummary(rows) {
     // 正式化后的获取方式分布
     accessAchievement: count((row) => row.accessStatus === 'achievement'),
     suitUnlock: count((row) => row.accessStatus === 'suit-unlock'),
+    achievementPending: count((row) => row.accessStatus === 'achievement-pending'),
     formalCatalog: count((row) => row.accessStatus === 'formal-catalog')
   }
 }

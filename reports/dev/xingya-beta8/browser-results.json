@@ -1,0 +1,190 @@
+{
+  "asserts": [
+    {
+      "name": "伙伴页货架包含 20 件新配饰",
+      "ok": true,
+      "detail": "chips=64 slots=头饰,眼镜,面具,虹膜,上衣,背饰,手持,徽章,背景"
+    },
+    {
+      "name": "虹膜槽出现在换装货架",
+      "ok": true
+    },
+    {
+      "name": "两件成就待定配饰显示「成就待定」",
+      "ok": true,
+      "detail": "[\"全对星环\",\"全对勾星奖章\"]"
+    },
+    {
+      "name": "货架缩略图无破图",
+      "ok": true,
+      "detail": "count=64 broken=0"
+    },
+    {
+      "name": "伙伴页答题页预览首帧为快照 data URL",
+      "ok": true
+    },
+    {
+      "name": "伙伴页可点击配饰「闪电圆框镜」",
+      "ok": true
+    },
+    {
+      "name": "点击眼镜写入 layers.glasses",
+      "ok": true
+    },
+    {
+      "name": "眼镜 GLB 已加载到 3D 舞台",
+      "ok": true
+    },
+    {
+      "name": "答题页预览快照更新：戴闪电圆框镜",
+      "ok": true
+    },
+    {
+      "name": "伙伴页可点击配饰「星澜虹膜」",
+      "ok": true
+    },
+    {
+      "name": "点击虹膜写入 layers.iris",
+      "ok": true
+    },
+    {
+      "name": "虹膜 GLB 已加载到 3D 舞台",
+      "ok": true
+    },
+    {
+      "name": "答题页预览快照更新：换星澜虹膜",
+      "ok": true
+    },
+    {
+      "name": "伙伴页可点击配饰「灵感双星天线帽」",
+      "ok": true
+    },
+    {
+      "name": "新头饰写入 layers.headwear",
+      "ok": true
+    },
+    {
+      "name": "头饰 GLB 已加载到 3D 舞台",
+      "ok": true
+    },
+    {
+      "name": "答题页预览快照更新：换灵感双星天线帽",
+      "ok": true
+    },
+    {
+      "name": "伙伴页可点击配饰「月影遮光眼罩」",
+      "ok": true
+    },
+    {
+      "name": "戴遮光眼罩自动摘下眼镜与虹膜",
+      "ok": true,
+      "detail": "{\"hair\":\"\",\"hairColor\":\"\",\"headwear\":\"b6-hat-antenna\",\"ear\":\"\",\"face\":\"\",\"mouth\":\"\",\"beard\":\"\",\"glasses\":\"\",\"mask\":\"b6-mask-moon-blindfold\",\"iris\":\"\",\"top\":\"\",\"bottom\":\"\",\"shoes\":\"\",\"gloves\":\"\",\"back\":\"\",\"tool\":\"\",\"badge\":\"\",\"bg\":\"\"}"
+    },
+    {
+      "name": "遮光眼罩 GLB 已加载",
+      "ok": true
+    },
+    {
+      "name": "换遮光眼罩后旧眼镜/虹膜对象已卸下",
+      "ok": true
+    },
+    {
+      "name": "答题页预览快照更新：换月影遮光眼罩",
+      "ok": true
+    },
+    {
+      "name": "伙伴页可点击配饰「星澜虹膜」",
+      "ok": true
+    },
+    {
+      "name": "戴虹膜自动摘下遮光眼罩（新件优先）",
+      "ok": true,
+      "detail": "{\"hair\":\"\",\"hairColor\":\"\",\"headwear\":\"b6-hat-antenna\",\"ear\":\"\",\"face\":\"\",\"mouth\":\"\",\"beard\":\"\",\"glasses\":\"\",\"mask\":\"\",\"iris\":\"b6-iris-galaxy\",\"top\":\"\",\"bottom\":\"\",\"shoes\":\"\",\"gloves\":\"\",\"back\":\"\",\"tool\":\"\",\"badge\":\"\",\"bg\":\"\"}"
+    },
+    {
+      "name": "答题页预览快照更新：虹膜摘下眼罩",
+      "ok": true
+    },
+    {
+      "name": "伙伴页可点击配饰「赤狐半脸面具」",
+      "ok": true
+    },
+    {
+      "name": "赤狐半脸面具与虹膜允许共存",
+      "ok": true,
+      "detail": "{\"hair\":\"\",\"hairColor\":\"\",\"headwear\":\"b6-hat-antenna\",\"ear\":\"\",\"face\":\"\",\"mouth\":\"\",\"beard\":\"\",\"glasses\":\"\",\"mask\":\"b6-mask-fox\",\"iris\":\"b6-iris-galaxy\",\"top\":\"\",\"bottom\":\"\",\"shoes\":\"\",\"gloves\":\"\",\"back\":\"\",\"tool\":\"\",\"badge\":\"\",\"bg\":\"\"}"
+    },
+    {
+      "name": "赤狐面具 GLB 已加载",
+      "ok": true
+    },
+    {
+      "name": "答题页预览快照更新：戴赤狐半脸面具",
+      "ok": true
+    },
+    {
+      "name": "430 伙伴页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "答题页出现伙伴头像挂件",
+      "ok": true
+    },
+    {
+      "name": "答题页头像渲染为当前 look 快照",
+      "ok": true
+    },
+    {
+      "name": "答题页头像保持 64px 圆形",
+      "ok": true,
+      "detail": "{\"frameW\":64,\"frameH\":64,\"frameRound\":true,\"mascotW\":64,\"mascotH\":88,\"ringW\":0,\"imgSrcLen\":46266}"
+    },
+    {
+      "name": "答题页换 iris 后头像缓存失效并重绘",
+      "ok": true,
+      "detail": "newLen=45338"
+    },
+    {
+      "name": "答题页换头饰后头像缓存失效并重绘",
+      "ok": true
+    },
+    {
+      "name": "375 伙伴页无横向溢出",
+      "ok": true,
+      "detail": "delta=0"
+    },
+    {
+      "name": "375 伙伴页 3D 舞台就绪",
+      "ok": true
+    },
+    {
+      "name": "375 答题页出现伙伴头像挂件",
+      "ok": true
+    },
+    {
+      "name": "375 答题页头像渲染为当前 look 快照",
+      "ok": true
+    },
+    {
+      "name": "375 答题页头像保持 64px 且无横向溢出",
+      "ok": true,
+      "detail": "{\"w\":64,\"h\":64,\"overflow\":0}"
+    },
+    {
+      "name": "金币商店单品缩略图优先透明单品图，无空白/破图",
+      "ok": true,
+      "detail": "{\"count\":64,\"fillCount\":64,\"swatchCount\":0,\"broken\":[],\"pending\":[\"全对星环\",\"全对勾星奖章\"],\"b6\":[\"灵感双星天线帽:金币不足\",\"星澜虹膜:金币不足\",\"满分铅笔:金币不足\"]}"
+    },
+    {
+      "name": "金币商店两件成就待定配饰按钮为「成就待定」",
+      "ok": true,
+      "detail": "[\"全对星环\",\"全对勾星奖章\"]"
+    }
+  ],
+  "passed": 42,
+  "failed": 0,
+  "consoleErrors": [],
+  "failedResponses": [],
+  "passedCheck": true
+}

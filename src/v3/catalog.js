@@ -1,20 +1,48 @@
 /**
  * 星芽 3D 衣柜商品目录（由原型 src/catalog.ts 转译，去掉 TypeScript 类型）。
- * 35 件商品 / 5 个学科主题 / 6 个可渲染槽位 + bg，visibility 三级沿用原型。
+ * 35 件学科商品 / 5 个学科主题 / 20 件 beta.8 配饰（含 mask / iris 槽），visibility 三级沿用原型。
  */
+import { ACCESSORY_ITEMS } from './accessory-catalog.js'
+import { resolveFaceMutex } from './face-rules.js'
 
-export const SLOT_ORDER = ['headwear', 'glasses', 'top', 'back', 'tool', 'badge', 'bg']
+// 规范化与签名顺序：脸部层在服装/手持之前，iris 独立于 mask/glasses。
+export const SLOT_ORDER = ['headwear', 'glasses', 'mask', 'iris', 'top', 'back', 'tool', 'badge', 'bg']
 
 export const SLOT_NAMES = {
   headwear: '头饰',
   glasses: '眼镜',
   mask: '面饰',
+  iris: '虹膜',
   top: '服装',
   back: '背饰',
   tool: '手持',
   badge: '徽章',
   bg: '场景'
 }
+
+// 渲染优先级（数值越大越晚画；透明件按此顺序叠在脸部之上）。
+export const SLOT_RENDER_ORDER = {
+  bg: -10,
+  back: 0,
+  top: 1,
+  tool: 2,
+  badge: 2,
+  mask: 3,
+  iris: 4,
+  glasses: 5,
+  headwear: 6
+}
+
+// 老存档 / 旧 2D 件：保留在 look 中参与互斥与抑制，但 v1 没有独立 3D 模型。
+export const RENDERLESS_FACE_ITEMS = Object.freeze([
+  { id: 'face-glasses', slot: 'glasses', name: '圆框眼镜（旧版）', visibility: 'head', renderless: true },
+  { id: 'face-mask', slot: 'mask', name: '口罩（旧版）', visibility: 'head', renderless: true },
+  { id: 'mask-eye', slot: 'mask', name: '半脸眼罩', visibility: 'head', renderless: true },
+  { id: 'mask-butterfly', slot: 'mask', name: '蝴蝶面具', visibility: 'head', renderless: true },
+  { id: 'mask-full', slot: 'mask', name: '全脸面罩', visibility: 'head', renderless: true },
+  { id: 'mask-companion', slot: 'mask', name: '同行面罩', visibility: 'head', renderless: true }
+])
+const RENDERLESS_MAP = new Map(RENDERLESS_FACE_ITEMS.map((item) => [item.id, item]))
 
 const themeSeeds = [
   {
@@ -177,7 +205,13 @@ export const LEGACY_3D_ITEMS = Object.entries(LEGACY_3D_VISIBILITY).map(([id, vi
   color: undefined
 }))
 
-export const ITEM_MAP = new Map([...ALL_ITEMS, ...LEGACY_3D_ITEMS].map((item) => [item.id, item]))
+export const ITEM_MAP = new Map([...ALL_ITEMS, ...LEGACY_3D_ITEMS, ...ACCESSORY_ITEMS].map((item) => [item.id, item]))
+
+/** 3D 渲染目录项；老存档无模型件走 RENDERLESS_FACE_ITEMS */
+export function lookItem(id) {
+  if (!id) return null
+  return ITEM_MAP.get(id) || RENDERLESS_MAP.get(id) || null
+}
 
 export function themeById(id) {
   return THEMES.find((theme) => theme.id === id) || THEMES[0]
@@ -208,13 +242,21 @@ export function toggleItem(look, item) {
 
 export function resolveLook(look, extraItems = ALL_ITEMS) {
   const next = { ...look }
-  const known = new Set([...ITEM_MAP.values(), ...extraItems].map((item) => item.id))
+  const known = new Set([
+    ...ITEM_MAP.keys(),
+    ...RENDERLESS_MAP.keys(),
+    ...extraItems.map((item) => item.id)
+  ])
   for (const slot of SLOT_ORDER) {
     const id = next[slot]
     if (id && !known.has(id)) delete next[slot]
   }
-  if (next.mask) delete next.glasses
-  return next
+  // 脸部互斥：任意 mask 抑制 glasses、mask 抑制 face-mark、不透明/未知覆盖抑制 iris。
+  const resolved = resolveFaceMutex(next)
+  for (const slot of SLOT_ORDER) {
+    if (resolved[slot] === '') delete resolved[slot]
+  }
+  return resolved
 }
 
 export function visibleLayers(look, view) {
@@ -224,7 +266,7 @@ export function visibleLayers(look, view) {
   return SLOT_ORDER.filter((slot) => {
     const id = resolved[slot]
     if (!id) return false
-    const item = ITEM_MAP.get(id)
+    const item = lookItem(id)
     return item && viewRank[item.visibility] <= rank
   })
 }

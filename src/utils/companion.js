@@ -6,6 +6,7 @@
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
 import { itemMeta } from './partnerCatalog'
+import { faceConflictSlots } from '../v3/face-rules.js'
 import { moodCurveOf, personaExpPercent } from './companionPersona'
 import { buildChapterTag } from './levelUtils'
 import { canonicalCardId } from './cardIds'
@@ -802,6 +803,11 @@ export function applyFaceConflicts(outfits, slot, id) {
     removed.push({ slot: key, itemId: current, name: (item && item.name) || current })
     outfits.layers[key] = ''
   }
+  // beta.8：先用正式脸部规则收集冲突（新件优先），再做旧版全脸面具/胡子吞嘴规则。
+  const faceSlots = ['glasses', 'mask', 'face', 'iris']
+  if (faceSlots.includes(slot)) {
+    faceConflictSlots(outfits.layers, slot, id).forEach(clear)
+  }
   if (slot === 'mask') {
     clear('glasses')
     const meta = itemMeta(id)
@@ -855,8 +861,8 @@ export function buyLayer(user, slot, id) {
   if (!item || item.slot !== slot) {
     return { data: u, result: { ok: false, reason: 'invalid' } }
   }
-  // 成就件（徽章）与套装解锁件（学科背景）都不直接售卖
-  if (item.achievement || item.suitUnlock) {
+  // 成就件（徽章）、套装解锁件（学科背景）与成就待定件都不直接售卖
+  if (item.achievement || item.suitUnlock || item.achievementPending) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
   const outfits = u.companionOutfits
@@ -910,7 +916,7 @@ export function buyLayers(user, entries) {
     if (!item || item.slot !== entry.slot) {
       return { data: u, result: { ok: false, reason: 'invalid' } }
     }
-    if (item.achievement || item.suitUnlock) {
+    if (item.achievement || item.suitUnlock || item.achievementPending) {
       return { data: u, result: { ok: false, reason: 'locked', itemId: item.id } }
     }
     if (seen.has(item.id)) continue

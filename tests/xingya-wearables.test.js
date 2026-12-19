@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import * as THREE from 'three'
 import { ITEM_MAP } from '../src/v3/catalog.js'
 import { WearableRig, buildWearable, outfitColor } from '../src/v3/wearables.js'
-import { EXACT_MODEL_IDS } from '../src/v3/item-mapping.js'
+import { P1_MODEL_IDS } from '../src/v3/item-mapping.js'
 
 test('P1 九件均创建独立 3D 模型并包含原商品 ID', () => {
-  for (const id of EXACT_MODEL_IDS) {
+  for (const id of P1_MODEL_IDS) {
     const item = ITEM_MAP.get(id)
     const object = buildWearable(item)
     assert.equal(object.name, `wear-${id}`)
@@ -40,7 +40,7 @@ test('五学科 30 件商品均有独立模型，名称、槽位和取景级别�
 })
 
 test('五学科眼镜与 P1 一致，在头部小头像档保持可见', () => {
-  const glasses = [...ITEM_MAP.values()].filter((item) => item.theme !== 'legacy' && item.slot === 'glasses')
+  const glasses = [...ITEM_MAP.values()].filter((item) => !['legacy', 'b6'].includes(item.theme) && item.slot === 'glasses')
   assert.equal(glasses.length, 5)
   for (const item of glasses) {
     assert.equal(item.visibility, 'head', item.id)

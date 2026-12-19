@@ -584,7 +584,8 @@
               <view class="shop-list">
                 <view v-for="item in group.items" :key="item.id" class="shop-row">
                   <view class="shop-row-thumb layer-thumb">
-                    <view v-if="item.bg" class="layer-swatch" :style="{ backgroundImage: item.bg }"></view>
+                    <image v-if="item.thumbImage && !thumbFailed[item.id]" class="layer-thumb-fill" :src="item.thumbImage" mode="aspectFit" @error="markThumbFailed(item)" />
+                    <view v-else-if="item.bg" class="layer-swatch" :style="{ backgroundImage: item.bg }"></view>
                     <view v-else-if="item.color" class="layer-swatch" :style="{ backgroundColor: item.color }"></view>
                     <image v-else class="layer-thumb-img" :src="item.thumb" :style="thumbStyle(item, 28)" mode="scaleToFill" />
                   </view>
@@ -592,19 +593,20 @@
                     <text class="shop-row-name">{{ item.name }}</text>
                     <text class="shop-row-sub">{{ layerItemSub(item) }}</text>
                   </view>
-                  <view v-if="!layerItemOwned(item.id) && !item.achievement" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
+                  <view v-if="!layerItemOwned(item.id) && !item.achievement && !item.achievementPending" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
                     <text class="shop-row-price-num">{{ item.price }}</text>
                     <text class="shop-row-price-unit">金币</text>
                   </view>
                   <text v-else-if="layerItemOwned(item.id)" class="shop-row-owned">已拥有</text>
+                  <text v-else-if="item.achievementPending" class="shop-row-owned">成就待定</text>
                   <text v-else class="shop-row-owned">成就</text>
                   <view
                     class="shop-btn"
-                    :class="{ active: layerItemWorn(item), disabled: !layerItemOwned(item.id) && (item.achievement || userStore.coins < item.price) }"
+                    :class="{ active: layerItemWorn(item), disabled: !layerItemOwned(item.id) && (item.achievement || item.achievementPending || userStore.coins < item.price) }"
                     @tap="tapLayerShop(item)"
                   >
                     <text v-if="layerItemOwned(item.id)" class="shop-btn-state">{{ layerItemWorn(item) ? '使用中' : '穿戴' }}</text>
-                    <text v-else-if="item.achievement" class="shop-btn-state">成就解锁</text>
+                    <text v-else-if="item.achievement || item.achievementPending" class="shop-btn-state">{{ item.achievementPending ? '成就待定' : '成就解锁' }}</text>
                     <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
                   </view>
                 </view>
@@ -1178,8 +1180,16 @@ const ownedLayerCount = computed(() => layerShopItems.value.filter((i) => layerI
 const layerItemOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)
 const layerItemWorn = (item) => userStore.companionOutfits.layers[item.slot] === item.id
 // 小尺寸档不可见的件，购买前就把话说清
+// 缩略图加载失败时回退旧图/色块，避免 404 时出现空白
+const thumbFailed = ref({})
+const markThumbFailed = (item) => {
+  if (!item || thumbFailed.value[item.id]) return
+  thumbFailed.value = { ...thumbFailed.value, [item.id]: true }
+}
 const layerItemSub = (item) => {
-  const base = layerItemOwned(item.id) ? '已拥有' : item.achievement ? item.condition : '自由搭配单品'
+  const base = layerItemOwned(item.id)
+    ? '已拥有'
+    : item.achievement || item.achievementPending ? item.condition : '自由搭配单品'
   return item.minSize >= 72 ? `${base} · 答题页不显示` : base
 }
 const layerResultToast = (res, okText) => {
@@ -1199,6 +1209,10 @@ const tapLayerShop = (item) => {
   }
   if (item.achievement) {
     uni.showToast({ title: `成就解锁 · ${item.condition}`, icon: 'none' })
+    return
+  }
+  if (item.achievementPending) {
+    uni.showToast({ title: `成就待产品定义 · ${item.condition}`, icon: 'none' })
     return
   }
   if (userStore.coins < item.price) {
@@ -2322,6 +2336,7 @@ const showDataStats = () => {
 /* 伙伴单品缩略图：只显示该件在画布上的裁剪区，不合成全身 */
 .layer-thumb { position: relative; overflow: hidden; border-radius: 8rpx; background: $c-brand-soft; }
 .layer-thumb-img { position: absolute; display: block; }
+.layer-thumb-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 .layer-swatch { width: 100%; height: 100%; }
 .shop-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rpx; }
 .shop-row-name { font-size: 26rpx; font-weight: bold; color: $c-ink; line-height: 1.25; }

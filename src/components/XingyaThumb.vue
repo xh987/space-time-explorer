@@ -19,7 +19,7 @@
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { layersToLook } from '../v3/look-adapter.js'
-import { peekLookSnapshot, subscribeLookSnapshot, warmLookSnapshot, lookSignature } from '../v3/look-snapshot.js'
+import { peekLookSnapshot, subscribeLookSnapshot, warmLookSnapshot, lookSignature, lookSnapshotKey } from '../v3/look-snapshot.js'
 
 const props = defineProps({
   w: { type: Number, default: 44 },
@@ -57,6 +57,7 @@ const snapView = computed(() => {
 })
 const look = computed(() => (H5 && props.layers ? layersToLook(props.layers, props.mood, props.theme) : null))
 const signature = computed(() => (look.value ? lookSignature(look.value) : ''))
+const cacheKey = computed(() => (look.value ? lookSnapshotKey(look.value, snapView.value) : ''))
 const snapshot = ref('')
 let mounted = false
 let unsubscribe = null
@@ -77,7 +78,7 @@ onMounted(() => {
   sync()
   unsubscribe = subscribeLookSnapshot((key) => {
     if (!look.value) return
-    if (key === `${snapView.value}|${signature.value}`) sync()
+    if (key === cacheKey.value) sync()
   })
 })
 

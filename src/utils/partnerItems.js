@@ -6,6 +6,7 @@
 import { HAIR_COLORS, BACKGROUNDS, minSizeOf } from './partnerCatalog'
 import { ATLAS_TOTAL, ATLAS_LEVEL_TOTAL } from './knowledgeAtlas'
 import { ALL_ITEMS, ITEM_MAP as CATALOG_ITEM_MAP } from '../v3/catalog'
+import { ACCESSORY_ITEMS } from '../v3/accessory-catalog'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
 
 export const SLOT_NAMES = {
@@ -18,6 +19,7 @@ export const SLOT_NAMES = {
   beard: '胡子',
   glasses: '眼镜',
   mask: '面具',
+  iris: '虹膜',
   top: '上衣',
   bottom: '下衣',
   shoes: '鞋',
@@ -93,6 +95,9 @@ export const MASK = [
   ['mask-companion', '同行面罩', 0]
 ]
 
+// beta.8 新增独立 iris 槽（id/名称/价格来自 b6 接入包 items.json）
+export const IRIS = []
+
 export const TOP = [
   ['top-tee', '短袖', 160],
   ['top-tunic', '长衫', 200],
@@ -142,6 +147,7 @@ export const SLOT_ITEMS = {
   beard: BEARD,
   glasses: GLASSES,
   mask: MASK,
+  iris: IRIS,
   top: TOP,
   bottom: BOTTOM,
   shoes: SHOES,
@@ -172,7 +178,13 @@ ALL_ITEMS.forEach((item) => {
   }
 })
 
-export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'top', 'bottom', 'shoes', 'gloves', 'back', 'tool', 'badge', 'bg']
+// beta.8 Phase 1：20 件配饰按 items.json 进正式货架；两个 0 金币成就款标记 achievementPending。
+ACCESSORY_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
+  SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+})
+
+export const WARDROBE_SLOTS = ['hair', 'hairColor', 'headwear', 'ear', 'face', 'mouth', 'beard', 'glasses', 'mask', 'iris', 'top', 'bottom', 'shoes', 'gloves', 'back', 'tool', 'badge', 'bg']
 
 // 3D 取景级别 -> 货架 chip 最小显示尺寸（与 v3/catalog.js visibility 对齐）
 const THEME_MIN_SIZE = { head: 56, bust: 72, full: 327 }
@@ -278,8 +290,22 @@ export function itemsOfSlot(slot) {
         item.condition = suit ? `集齐${suit.shortName || suit.name}科 6 件外观后解锁` : '集齐本学科套装后解锁'
       }
     }
+    // beta.8 新配饰：主题/获取类型/取景尺寸来自 3D 目录；成就款无正式成就 ID 时只标记待定
+    const v3Accessory = CATALOG_ITEM_MAP.get(item.id)
+    if (v3Accessory && v3Accessory.theme === 'b6') {
+      item.theme = v3Accessory.theme
+      item.kind = v3Accessory.kind
+      item.color = v3Accessory.color
+      if (v3Accessory.achievementPending) {
+        item.achievementPending = true
+        item.condition = v3Accessory.condition || v3Accessory.unlock
+      } else if (v3Accessory.kind === 'achievement' && !item.condition) {
+        item.condition = v3Accessory.unlock
+      }
+    }
     // 小尺寸档不发请求的件，商店/换装页要在购买前说清
-    item.minSize = themeVisibility ? THEME_MIN_SIZE[themeVisibility] : minSizeOf(item.id)
+    const visibility = themeVisibility || (v3Accessory && v3Accessory.theme === 'b6' ? v3Accessory.visibility : '')
+    item.minSize = visibility ? THEME_MIN_SIZE[visibility] : minSizeOf(item.id)
     // 已在 3D 衣柜注册的正式商品：货架/橱窗优先用渲染出的真实正面小图，
     // 缺图时才回退到上面的学科色块或旧 2D 立绘。
     if (CATALOG_ITEM_MAP.has(item.id)) item.thumbImage = `/static/xingya-thumbs/${item.id}.webp`

@@ -294,6 +294,11 @@ export class XingyaScene {
     this.applyExpression()
   }
 
+  /** 等待 GLB 配饰加载完成（快照/截图前保证配饰已挂上） */
+  whenWearablesReady() {
+    return this.wearables.whenReady()
+  }
+
   // v1 模型无面部骨骼/形变，手动表情只能切换四档 3D 嘴型；空值 = 跟随心情。
   setFaceExpression(name) {
     this.expression = normalizeExpression(name)
@@ -452,6 +457,7 @@ export class XingyaScene {
     cancelAnimationFrame(this.frame)
     this.resizeObserver.disconnect()
     this.controls.dispose()
+    this.wearables.dispose()
     this.disposeObject(this.scene)
     Object.values(this.outfitTextures).forEach((texture) => texture?.dispose())
     this.renderer.dispose()
