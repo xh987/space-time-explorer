@@ -1,0 +1,309 @@
+{
+  "schema": "xingya-collectible-wearables-compatibility/v7",
+  "batch": "xingya-collectible-wearables-b7",
+  "status": "design-contract-not-executed-in-production",
+  "runtimeBaseline": {
+    "formal2dRepository": "space-time-explorer",
+    "observedAtCommit": "bc5997bcb3b89397d2f0e7e34d9db4b38a35042a",
+    "layerKeys": [
+      "back",
+      "hair",
+      "face",
+      "mouth",
+      "beard",
+      "glasses",
+      "mask",
+      "ear",
+      "top",
+      "bottom",
+      "shoes",
+      "gloves",
+      "headwear",
+      "bg",
+      "hairColor"
+    ],
+    "hairClipLayerPresent": false,
+    "toolLayerPresent": false,
+    "rules": {
+      "R1": "Any known mask clears glasses.",
+      "R2": "coverage=full masks also clear mouth and beard.",
+      "R3": "beard-full and beard-long hide mouth.",
+      "R4": "minSize filtering can omit small face/ear layers without changing ownership."
+    },
+    "source": "src/utils/partnerCatalog.js L9-L13, L61-L104, L135-L167",
+    "warning": "b7 3D GLBs are design/harness renders, not current 2D PartnerAvatar screenshots."
+  },
+  "newSlots": {
+    "hairClip": {
+      "implementation": "Add an independent layer; do not map to hair/hairstyle and do not replace front/back hair.",
+      "sameSlot": "replace among all b2/b3/b4/b6/b7 hairClip items",
+      "coexist": "All eight hair colors and all nine formal hairstyles by slot design; depth/position must be checked for each actual hairstyle.",
+      "ordinaryHeadwear": "coexist after per-ID position/depth check",
+      "fullCoverageHeadwear": "hide or suppress the clip when the hat/hood covers its anchor; do not clear ownership",
+      "currentB3Exceptions": {
+        "helm-diver": "suppress all hairClip visuals, hide hair/hairFront/hairBack and clear glasses/mask/ear under b1 rule; owned items remain owned.",
+        "hat-hood-and-other-enclosing-hoods": "default suppress hairClip while worn unless a specific clip/hood pair passes fitting; same-slot headwear replacement still applies to new hats.",
+        "hat-rocket": "right-side clip anchors need depth review around fins; no blanket promise.",
+        "hat-lighthouse": "right/top clip anchors need review around tower and light room.",
+        "hat-moon-cradle": "side clips/long earrings need per-ID review against cradle and hanging elements.",
+        "hat-paper-boat": "left oracle clip and right-side clips are visually clear in the representative front render; other clips still need regression.",
+        "hat-rain-cloud": "left letter clip remains visible; rain droplets require depth review for other clips.",
+        "b6-hat-antenna": "eco clip and shell earrings rendered as a representative combination; other side positions remain untested."
+      },
+      "currentB4Notes": "Nine b4 clips use the same left/right anchor family as b3. Ordinary hats require per-ID depth review; helm-diver and covering hoods suppress clips. No new hair or hairColor ownership changes.",
+      "currentB7Notes": "Five b7 clips use the left/right hair anchors. Covering hoods and full-coverage helmets suppress them; ordinary headwear requires per-ID depth review. No hairstyle or hairColor ownership changes."
+    },
+    "tool": {
+      "sameSlot": "replace all b2/b3/b4/b6 tools; b7 adds no tool",
+      "bottomShoes": "independent; may coexist",
+      "back": "independent by slot; visually check that tool and backpack do not share the same hand/side silhouette",
+      "grip": "palm-side carry sleeve and wrist loop only; no articulated finger pose or functional animation"
+    }
+  },
+  "legacySets": {
+    "headwear8": [
+      "hat-paper-boat",
+      "hat-rocket",
+      "hat-hourglass",
+      "hat-rain-cloud",
+      "hat-moon-cradle",
+      "helm-diver",
+      "hat-lighthouse",
+      "hat-magnifier"
+    ],
+    "b6Headwear4": [
+      "b6-hat-antenna",
+      "b6-hat-perfect-orbit",
+      "b6-hat-open-book",
+      "b6-hat-planet-phone"
+    ],
+    "b6Glasses5": [
+      "b6-glass-bolt",
+      "b6-glass-cat-eye",
+      "b6-glass-check-visor",
+      "b6-glass-heart",
+      "b6-glass-monocle"
+    ],
+    "formalGlasses5": [
+      "glass-round",
+      "glass-square",
+      "glass-sun",
+      "glass-star",
+      "face-glasses"
+    ],
+    "subjectGlasses5": [
+      "history-glasses",
+      "geography-glasses",
+      "morality-glasses",
+      "biology-goggles",
+      "chemistry-goggles"
+    ],
+    "b6Masks7": [
+      "b6-mask-check-blush",
+      "b6-mask-fox",
+      "b6-mask-lucky-star",
+      "b6-mask-meteor-tear",
+      "b6-mask-moon-blindfold",
+      "b6-mask-peacock",
+      "b6-mask-rainbow"
+    ],
+    "formalMasks4": [
+      "mask-eye",
+      "mask-butterfly",
+      "mask-full",
+      "mask-companion",
+      "face-mask"
+    ],
+    "b2Mask1": [
+      "cw2-mask-butterfly"
+    ],
+    "earExisting6": [
+      "ear-stud",
+      "ear-hoop",
+      "ear-wing",
+      "ear-chain",
+      "ear-peak",
+      "ear-day300"
+    ],
+    "b2Ear2": [
+      "cw2-ear-leaf",
+      "cw2-ear-crystal"
+    ],
+    "backExisting4": [
+      "back-pack",
+      "back-cape",
+      "back-halo",
+      "back-expedition"
+    ],
+    "b2Back1": [
+      "cw2-back-yarn"
+    ],
+    "bottom4": [
+      "bot-pants",
+      "bot-cargo",
+      "b7-bottom-cloud-jogger",
+      "b7-bottom-star-shorts"
+    ],
+    "shoes4": [
+      "shoe-sneaker",
+      "shoe-boot",
+      "shoe-tall",
+      "b7-shoe-orbit-runner"
+    ],
+    "hairColors8": [
+      "hc-ink",
+      "hc-chestnut",
+      "hc-honey",
+      "hc-mint",
+      "hc-silver",
+      "hc-flame",
+      "hc-mist",
+      "hc-violet"
+    ],
+    "b6OtherSlots": {
+      "badge": [
+        "b6-badge-perfect-star"
+      ],
+      "iris": [
+        "b6-iris-galaxy",
+        "b6-iris-amber-cat"
+      ],
+      "tool": [
+        "b6-tool-pencil"
+      ]
+    }
+  },
+  "matrix": [
+    {
+      "with": "b7 five hairClip + two headwear + three back",
+      "headwear": "b7 camel/frog and all existing headwear same-slot replace; hideSprout=true for both b7 hats",
+      "hairClip": "all clips same-slot replace across b2/b3/b4/b6/b7; independent from hairstyle",
+      "ear": "coexist except helm-diver and documented coverage exceptions; no new b7 ear",
+      "mask": "R1 glasses removal remains; no new b7 mask",
+      "back": "three b7 backs replace all existing/b2/b3/b4/b6 backs; straps and outfitZ require regression",
+      "tool": "independent; no new b7 tool"
+    },
+    {
+      "with": "all ordinary headwear and covering hoods/helmets",
+      "headwear": "same-slot replacement; b7 hats hideSprout",
+      "hairClip": "coexist except covering hood/helmet suppression and per-ID depth exceptions",
+      "ear": "unchanged legacy rules",
+      "mask": "R1 remains; helm-diver suppression unchanged",
+      "back": "independent",
+      "tool": "independent"
+    },
+    {
+      "with": "8 hair colors + 9 hairstyles",
+      "headwear": "visibility-only hide Sprout; ownership retained",
+      "hairClip": "does not replace hair or hairColor; actual hairstyle depth needs QA",
+      "ear": "independent; long hair may occlude hooks",
+      "mask": "independent",
+      "back": "back hair may need depth order",
+      "tool": "independent"
+    },
+    {
+      "with": "all glasses/masks/ear items",
+      "headwear": "helm-diver rules unchanged",
+      "hairClip": "coexist away from eyes except coverage exceptions",
+      "ear": "same-slot replacement for ears; no b7 ear",
+      "mask": "R1 unequips glasses for any mask; R2 only for declared full coverage",
+      "back": "independent",
+      "tool": "independent"
+    },
+    {
+      "with": "4 existing back + all earlier batch backs",
+      "headwear": "independent",
+      "hairClip": "independent",
+      "ear": "independent",
+      "mask": "independent",
+      "back": "same-slot replace across all batches; b7 straps/default coat checked only",
+      "tool": "independent"
+    },
+    {
+      "with": "4 bottom + 4 shoes + b6 badge/iris",
+      "headwear": "independent",
+      "hairClip": "independent",
+      "ear": "independent",
+      "mask": "iris rules unchanged",
+      "back": "outfitZ/top/cape review still required",
+      "tool": "independent"
+    }
+  ],
+  "representativeEvidence": [
+    {
+      "file": "qa/screenshots-final.jpg",
+      "result": "static-default-base-only",
+      "proves": "Single-slot b7 front/quarter/side appearance; does not execute the production resolver."
+    },
+    {
+      "file": "qa/avatars-final.jpg",
+      "result": "static-default-hood-only",
+      "proves": "Five clips and two hats at avatar sizes with hideSprout applied; not a hairstyle/helmet matrix."
+    },
+    {
+      "file": "qa/back-contact-final.jpg",
+      "result": "static-default-coat-back-view-only",
+      "proves": "Three backs stay on the back with visible straps; same-slot replacement is a design contract, not an executed equip test."
+    }
+  ],
+  "notActuallyRendered": [
+    "all alternate hairstyles and hair-color filters",
+    "4 bottom and 4 shoe models",
+    "all legacy accessories/glasses/masks",
+    "all capes and alternate tops",
+    "skeletal poses and mobile runtime",
+    "production resolver state transitions"
+  ],
+  "integrationRequiredTests": [
+    "resolver unit tests for R1/R2/R3 plus hairClip/tool same-slot replacement",
+    "owned vs currently equipped vs visually suppressed state",
+    "combination avatar cache key includes hairClip/tool and every visible suppression",
+    "all exact headwear/hairstyle/hairColor/ear/mask combinations at 36/48/64",
+    "outfitZ and render order for top/cape/back",
+    "3D hand socket or explicit palm-carry attachment before animation"
+  ],
+  "b7ItemRules": [
+    {
+      "ids": [
+        "cw7-clip-may-fourth",
+        "cw7-clip-class-scroll",
+        "cw7-clip-insect",
+        "cw7-clip-bronze-ding",
+        "cw7-clip-balance"
+      ],
+      "slot": "hairClip",
+      "hideSprout": false,
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": [],
+      "notes": "Same-slot replace all clips. No hair ownership change. Hide under covering hoods/full helmets; no automatic restoration of cleared gear."
+    },
+    {
+      "ids": [
+        "cw7-hat-camel",
+        "cw7-hat-frog"
+      ],
+      "slot": "headwear",
+      "hideSprout": true,
+      "clearSlotsOnWear": [],
+      "suppressVisualSlots": [],
+      "notes": "Same-slot replace all headwear. Static prone hat seat; alternate hairstyles and enclosing hoods need regression."
+    },
+    {
+      "ids": [
+        "cw7-back-bamboo-roll",
+        "cw7-back-civil-code-scroll",
+        "cw7-back-folded-carpet"
+      ],
+      "slot": "back",
+      "clearSlotsOnWear": [],
+      "notes": "Same-slot replace all backs. Fixed straps and pad; capes/tops/long hair and outfitZ require runtime regression."
+    }
+  ],
+  "b7ContentGate": {
+    "cw7-clip-may-fourth": "Preserve original visible historical print and red star; do not add/rewrite text. Content/compliance review before publication; suggested price 0 until approval.",
+    "cw7-clip-class-scroll": "Original class-convention title only; no added clauses/signatures. Civic/school-theme review before publish.",
+    "cw7-back-civil-code-scroll": "Original civil-code title and existing scales only; no added legal text or claims. Legal/civic content review before publish.",
+    "cw7-back-bamboo-roll": "No new, copied or interpreted bamboo text; decorative rolled strips only.",
+    "cw7-clip-bronze-ding": "No inscription or ritual-function claim; historical-theme review."
+  }
+}

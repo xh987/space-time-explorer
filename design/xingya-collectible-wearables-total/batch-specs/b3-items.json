@@ -1,0 +1,2476 @@
+{
+  "schema": "xingya-wearable-design-handoff/v3",
+  "exportedAt": "2026-12-19T15:38:21.976Z",
+  "sourcePack": {
+    "file": "ste-collectibles-100-final-v1.zip",
+    "bytes": 10416225,
+    "sha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+    "manifestRows": 100,
+    "selection": "NEXT-24",
+    "selected": 12
+  },
+  "status": "design-candidate-only-not-registered-in-production-commerce",
+  "coordinateSystem": "v1-normalized-avatar-root",
+  "avatar": {
+    "base": "xingya-base.glb",
+    "sha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "normalizedHeight": 4.15,
+    "front": "+Z"
+  },
+  "slotRules": {
+    "headwear": "与现有 headwear 互斥；侧戴鸟羽隐藏 Sprout。潜水盔等全包头盔按 b1 规则清空 glasses/mask/ear 并隐藏 hair/hairFront/hairBack；其他头部覆盖件需逐件复核。",
+    "hairClip": "建议新增独立 hairClip 渲染层，不占用 hairstyle/hair 前后发；同槽互斥，可与普通 headwear/ear/glasses/mask 组合，但全包头盔、帽兜或覆盖夹位的头部件隐藏对应发夹。",
+    "ear": "一对资产占一个 ear 槽，与现有 ear 互斥；可与 hairClip、普通 glasses/mask 共存，潜水盔按 b1 清空 ear。大耳坠与面具绑带重叠时优先保留面具并将耳饰设为局部隐藏，不自动删除 owned。",
+    "mask": "与现有 mask 互斥；按当前 R1 卸下所有 glasses，包括旧 5 款、b6 眼镜及旧学科眼镜。鱼鳞为无眼部/嘴部覆盖的面饰，不清空 mouth/beard；full 全脸旧面具仍执行 R2。",
+    "back": "与现有 back 互斥；与 bottom/shoes 无槽位冲突；和 top/cape 按 outfitZ、渲染顺序和肩带实测决定，不承诺所有上衣已通过。",
+    "tool": "与 b6-tool-pencil 及其他手持/tool 同槽互斥；与 bottom/shoes 独立。v1 沿用 +X 右手视觉坐标和掌侧握套/腕带，不套用未校准的 handR 骨骼变换。"
+  },
+  "compatibility": "compatibility-rules.json",
+  "files": [
+    {
+      "id": "cw3-hat-feather",
+      "model": "models/cw3-hat-feather.glb",
+      "thumbnail176": "thumbs/cw3-hat-feather-176.webp",
+      "tryOn430": "tryon/cw3-hat-feather-430.png",
+      "tryOn375": "tryon/cw3-hat-feather-375.png",
+      "front520": "screenshots/cw3-hat-feather-front520.png",
+      "quarter520": "screenshots/cw3-hat-feather-quarter520.png",
+      "side520": "screenshots/cw3-hat-feather-side520.png",
+      "hero327": "tryon/cw3-hat-feather-hero327.png",
+      "avatar36": "avatars/cw3-hat-feather-36.png",
+      "avatar48": "avatars/cw3-hat-feather-48.png",
+      "avatar64": "avatars/cw3-hat-feather-64.png",
+      "avatar36@2x": "avatars/cw3-hat-feather-36@2x.png",
+      "avatar48@2x": "avatars/cw3-hat-feather-48@2x.png",
+      "avatar64@2x": "avatars/cw3-hat-feather-64@2x.png"
+    },
+    {
+      "id": "cw3-clip-oracle",
+      "model": "models/cw3-clip-oracle.glb",
+      "thumbnail176": "thumbs/cw3-clip-oracle-176.webp",
+      "tryOn430": "tryon/cw3-clip-oracle-430.png",
+      "tryOn375": "tryon/cw3-clip-oracle-375.png",
+      "front520": "screenshots/cw3-clip-oracle-front520.png",
+      "quarter520": "screenshots/cw3-clip-oracle-quarter520.png",
+      "side520": "screenshots/cw3-clip-oracle-side520.png",
+      "hero327": "tryon/cw3-clip-oracle-hero327.png",
+      "avatar36": "avatars/cw3-clip-oracle-36.png",
+      "avatar48": "avatars/cw3-clip-oracle-48.png",
+      "avatar64": "avatars/cw3-clip-oracle-64.png",
+      "avatar36@2x": "avatars/cw3-clip-oracle-36@2x.png",
+      "avatar48@2x": "avatars/cw3-clip-oracle-48@2x.png",
+      "avatar64@2x": "avatars/cw3-clip-oracle-64@2x.png"
+    },
+    {
+      "id": "cw3-clip-salt",
+      "model": "models/cw3-clip-salt.glb",
+      "thumbnail176": "thumbs/cw3-clip-salt-176.webp",
+      "tryOn430": "tryon/cw3-clip-salt-430.png",
+      "tryOn375": "tryon/cw3-clip-salt-375.png",
+      "front520": "screenshots/cw3-clip-salt-front520.png",
+      "quarter520": "screenshots/cw3-clip-salt-quarter520.png",
+      "side520": "screenshots/cw3-clip-salt-side520.png",
+      "hero327": "tryon/cw3-clip-salt-hero327.png",
+      "avatar36": "avatars/cw3-clip-salt-36.png",
+      "avatar48": "avatars/cw3-clip-salt-48.png",
+      "avatar64": "avatars/cw3-clip-salt-64.png",
+      "avatar36@2x": "avatars/cw3-clip-salt-36@2x.png",
+      "avatar48@2x": "avatars/cw3-clip-salt-48@2x.png",
+      "avatar64@2x": "avatars/cw3-clip-salt-64@2x.png"
+    },
+    {
+      "id": "cw3-clip-eco",
+      "model": "models/cw3-clip-eco.glb",
+      "thumbnail176": "thumbs/cw3-clip-eco-176.webp",
+      "tryOn430": "tryon/cw3-clip-eco-430.png",
+      "tryOn375": "tryon/cw3-clip-eco-375.png",
+      "front520": "screenshots/cw3-clip-eco-front520.png",
+      "quarter520": "screenshots/cw3-clip-eco-quarter520.png",
+      "side520": "screenshots/cw3-clip-eco-side520.png",
+      "hero327": "tryon/cw3-clip-eco-hero327.png",
+      "avatar36": "avatars/cw3-clip-eco-36.png",
+      "avatar48": "avatars/cw3-clip-eco-48.png",
+      "avatar64": "avatars/cw3-clip-eco-64.png",
+      "avatar36@2x": "avatars/cw3-clip-eco-36@2x.png",
+      "avatar48@2x": "avatars/cw3-clip-eco-48@2x.png",
+      "avatar64@2x": "avatars/cw3-clip-eco-64@2x.png"
+    },
+    {
+      "id": "cw3-clip-letter",
+      "model": "models/cw3-clip-letter.glb",
+      "thumbnail176": "thumbs/cw3-clip-letter-176.webp",
+      "tryOn430": "tryon/cw3-clip-letter-430.png",
+      "tryOn375": "tryon/cw3-clip-letter-375.png",
+      "front520": "screenshots/cw3-clip-letter-front520.png",
+      "quarter520": "screenshots/cw3-clip-letter-quarter520.png",
+      "side520": "screenshots/cw3-clip-letter-side520.png",
+      "hero327": "tryon/cw3-clip-letter-hero327.png",
+      "avatar36": "avatars/cw3-clip-letter-36.png",
+      "avatar48": "avatars/cw3-clip-letter-48.png",
+      "avatar64": "avatars/cw3-clip-letter-64.png",
+      "avatar36@2x": "avatars/cw3-clip-letter-36@2x.png",
+      "avatar48@2x": "avatars/cw3-clip-letter-48@2x.png",
+      "avatar64@2x": "avatars/cw3-clip-letter-64@2x.png"
+    },
+    {
+      "id": "cw3-clip-pinecone",
+      "model": "models/cw3-clip-pinecone.glb",
+      "thumbnail176": "thumbs/cw3-clip-pinecone-176.webp",
+      "tryOn430": "tryon/cw3-clip-pinecone-430.png",
+      "tryOn375": "tryon/cw3-clip-pinecone-375.png",
+      "front520": "screenshots/cw3-clip-pinecone-front520.png",
+      "quarter520": "screenshots/cw3-clip-pinecone-quarter520.png",
+      "side520": "screenshots/cw3-clip-pinecone-side520.png",
+      "hero327": "tryon/cw3-clip-pinecone-hero327.png",
+      "avatar36": "avatars/cw3-clip-pinecone-36.png",
+      "avatar48": "avatars/cw3-clip-pinecone-48.png",
+      "avatar64": "avatars/cw3-clip-pinecone-64.png",
+      "avatar36@2x": "avatars/cw3-clip-pinecone-36@2x.png",
+      "avatar48@2x": "avatars/cw3-clip-pinecone-48@2x.png",
+      "avatar64@2x": "avatars/cw3-clip-pinecone-64@2x.png"
+    },
+    {
+      "id": "cw3-clip-element",
+      "model": "models/cw3-clip-element.glb",
+      "thumbnail176": "thumbs/cw3-clip-element-176.webp",
+      "tryOn430": "tryon/cw3-clip-element-430.png",
+      "tryOn375": "tryon/cw3-clip-element-375.png",
+      "front520": "screenshots/cw3-clip-element-front520.png",
+      "quarter520": "screenshots/cw3-clip-element-quarter520.png",
+      "side520": "screenshots/cw3-clip-element-side520.png",
+      "hero327": "tryon/cw3-clip-element-hero327.png",
+      "avatar36": "avatars/cw3-clip-element-36.png",
+      "avatar48": "avatars/cw3-clip-element-48.png",
+      "avatar64": "avatars/cw3-clip-element-64.png",
+      "avatar36@2x": "avatars/cw3-clip-element-36@2x.png",
+      "avatar48@2x": "avatars/cw3-clip-element-48@2x.png",
+      "avatar64@2x": "avatars/cw3-clip-element-64@2x.png"
+    },
+    {
+      "id": "cw3-ear-shell",
+      "model": "models/cw3-ear-shell.glb",
+      "thumbnail176": "thumbs/cw3-ear-shell-176.webp",
+      "tryOn430": "tryon/cw3-ear-shell-430.png",
+      "tryOn375": "tryon/cw3-ear-shell-375.png",
+      "front520": "screenshots/cw3-ear-shell-front520.png",
+      "quarter520": "screenshots/cw3-ear-shell-quarter520.png",
+      "side520": "screenshots/cw3-ear-shell-side520.png",
+      "hero327": "tryon/cw3-ear-shell-hero327.png",
+      "avatar36": "avatars/cw3-ear-shell-36.png",
+      "avatar48": "avatars/cw3-ear-shell-48.png",
+      "avatar64": "avatars/cw3-ear-shell-64.png",
+      "avatar36@2x": "avatars/cw3-ear-shell-36@2x.png",
+      "avatar48@2x": "avatars/cw3-ear-shell-48@2x.png",
+      "avatar64@2x": "avatars/cw3-ear-shell-64@2x.png"
+    },
+    {
+      "id": "cw3-mask-scale",
+      "model": "models/cw3-mask-scale.glb",
+      "thumbnail176": "thumbs/cw3-mask-scale-176.webp",
+      "tryOn430": "tryon/cw3-mask-scale-430.png",
+      "tryOn375": "tryon/cw3-mask-scale-375.png",
+      "front520": "screenshots/cw3-mask-scale-front520.png",
+      "quarter520": "screenshots/cw3-mask-scale-quarter520.png",
+      "side520": "screenshots/cw3-mask-scale-side520.png",
+      "hero327": "tryon/cw3-mask-scale-hero327.png",
+      "avatar36": "avatars/cw3-mask-scale-36.png",
+      "avatar48": "avatars/cw3-mask-scale-48.png",
+      "avatar64": "avatars/cw3-mask-scale-64.png",
+      "avatar36@2x": "avatars/cw3-mask-scale-36@2x.png",
+      "avatar48@2x": "avatars/cw3-mask-scale-48@2x.png",
+      "avatar64@2x": "avatars/cw3-mask-scale-64@2x.png"
+    },
+    {
+      "id": "cw3-back-seedbag",
+      "model": "models/cw3-back-seedbag.glb",
+      "thumbnail176": "thumbs/cw3-back-seedbag-176.webp",
+      "tryOn430": "tryon/cw3-back-seedbag-430.png",
+      "tryOn375": "tryon/cw3-back-seedbag-375.png",
+      "front520": "screenshots/cw3-back-seedbag-front520.png",
+      "quarter520": "screenshots/cw3-back-seedbag-quarter520.png",
+      "side520": "screenshots/cw3-back-seedbag-side520.png",
+      "back520": "screenshots/cw3-back-seedbag-back520.png"
+    },
+    {
+      "id": "cw3-tool-gavel",
+      "model": "models/cw3-tool-gavel.glb",
+      "thumbnail176": "thumbs/cw3-tool-gavel-176.webp",
+      "tryOn430": "tryon/cw3-tool-gavel-430.png",
+      "tryOn375": "tryon/cw3-tool-gavel-375.png",
+      "front520": "screenshots/cw3-tool-gavel-front520.png",
+      "quarter520": "screenshots/cw3-tool-gavel-quarter520.png",
+      "side520": "screenshots/cw3-tool-gavel-side520.png",
+      "back520": "screenshots/cw3-tool-gavel-back520.png"
+    },
+    {
+      "id": "cw3-tool-potion",
+      "model": "models/cw3-tool-potion.glb",
+      "thumbnail176": "thumbs/cw3-tool-potion-176.webp",
+      "tryOn430": "tryon/cw3-tool-potion-430.png",
+      "tryOn375": "tryon/cw3-tool-potion-375.png",
+      "front520": "screenshots/cw3-tool-potion-front520.png",
+      "quarter520": "screenshots/cw3-tool-potion-quarter520.png",
+      "side520": "screenshots/cw3-tool-potion-side520.png",
+      "back520": "screenshots/cw3-tool-potion-back520.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "cw3-hat-feather",
+      "name": "灰羽侧戴头饰",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "headwear",
+      "slot": "headwear",
+      "slotImplementation": "headwear",
+      "v1Anchor": "hat-side-right",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          0.55,
+          3.43,
+          0.35
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          -0.16,
+          -0.3
+        ],
+        "scale": [
+          0.92,
+          0.92,
+          0.92
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0.55,
+        3.43,
+        0.35
+      ],
+      "rootRotation": [
+        0.03,
+        -0.16,
+        -0.3
+      ],
+      "rootScale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "bio-003",
+        "name": "鸟羽",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": "不直接保留原细羽枝；以原轮廓为依据重建合并羽片、羽轴和圆头。",
+        "omittedSourceParts": [],
+        "conversion": "合并细密羽枝为三片圆滑羽片，保留灰白羽面、浅金羽轴和微弯轮廓；羽尖加圆头，底部接弧形帽梳与软垫，控制在头顶安全区内。",
+        "recognition": "灰白长羽、浅金中轴、分层羽枝",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": "不直接保留原细羽枝；以原轮廓为依据重建合并羽片、羽轴和圆头。",
+        "scaling": "羽化高度约 0.95–1.05 世界单位；根缩放 0.92，最高点低于 4.6005 安全线。",
+        "connectors": [
+          "弧形深色帽垫",
+          "隐藏鸭嘴夹"
+        ],
+        "materials": [
+          "灰白哑光羽片 #DED9C8/#F0ECDF",
+          "浅金羽轴 #B99B63",
+          "深棕软垫 #5B4A43"
+        ],
+        "recognitionPoints": [
+          "长卵羽轮廓",
+          "中央羽轴",
+          "左右分层羽枝"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.38027518619554346,
+            3.3443721138826863,
+            0.15162207638797887
+          ],
+          "max": [
+            1.0084918897458997,
+            4.423140980086714,
+            0.48484398332317674
+          ],
+          "size": [
+            0.6282167035503562,
+            1.0787688662040278,
+            0.3332219069351979
+          ]
+        },
+        "measuredSize": [
+          0.6282167035503562,
+          1.0787688662040278,
+          0.3332219069351979
+        ],
+        "measuredGeometry": {
+          "vertices": 6190,
+          "triangles": 5684
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "All exposed tips, edges and loose small parts are rounded, fixed or attached as relief."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 180,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "headwear"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 42,
+      "camera": "head",
+      "hideSprout": true,
+      "knownRisks": [
+        "Static v1 fit checked; alternate hairstyles, hats and facial expressions need runtime regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5684,
+        "bounds": {
+          "min": [
+            0.38027518619554346,
+            3.3443721138826863,
+            0.15162207638797887
+          ],
+          "max": [
+            1.0084918897458997,
+            4.423140980086714,
+            0.48484398332317674
+          ],
+          "size": [
+            0.6282167035503562,
+            1.0787688662040278,
+            0.3332219069351979
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 247188,
+        "glbSha256": "a15ba5dc52fa7bba5340ac40debb99fb059ee8e09b88e489c1b37f6cdb165265",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-hat-feather.glb",
+        "thumbnail176": "thumbs/cw3-hat-feather-176.webp",
+        "tryOn430": "tryon/cw3-hat-feather-430.png",
+        "tryOn375": "tryon/cw3-hat-feather-375.png",
+        "front520": "screenshots/cw3-hat-feather-front520.png",
+        "quarter520": "screenshots/cw3-hat-feather-quarter520.png",
+        "side520": "screenshots/cw3-hat-feather-side520.png",
+        "hero327": "tryon/cw3-hat-feather-hero327.png",
+        "avatar36": "avatars/cw3-hat-feather-36.png",
+        "avatar48": "avatars/cw3-hat-feather-48.png",
+        "avatar64": "avatars/cw3-hat-feather-64.png",
+        "avatar36@2x": "avatars/cw3-hat-feather-36@2x.png",
+        "avatar48@2x": "avatars/cw3-hat-feather-48@2x.png",
+        "avatar64@2x": "avatars/cw3-hat-feather-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-clip-oracle",
+      "name": "甲骨刻符圆边发夹",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          -0.69,
+          3.47,
+          0.51
+        ],
+        "rotationEulerXYZ": [
+          0.04,
+          0.16,
+          0.12
+        ],
+        "scale": [
+          0.82,
+          0.82,
+          0.82
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        -0.69,
+        3.47,
+        0.51
+      ],
+      "rootRotation": [
+        0.04,
+        0.16,
+        0.12
+      ],
+      "rootScale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "his-003",
+        "name": "甲骨片",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          "mesh 0 / 原骨片与刻符贴图，保留原 UV；嵌套父节点矩阵已随克隆保留"
+        ],
+        "omittedSourceParts": [],
+        "conversion": "保留不规则骨片、暖色骨质和现有刻符贴图；外缘加骨质包边并磨圆，减薄背面，安装隐藏鸭嘴夹。不释读、不改写、不仿造新的卜辞。",
+        "recognition": "不规则骨片、深色刻符、米黄骨质",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          "mesh 0 / 原骨片与刻符贴图，保留原 UV；嵌套父节点矩阵已随克隆保留"
+        ],
+        "scaling": "原片统一缩至宽约 0.56、高约 0.68、厚约 0.10；根缩放 0.82。",
+        "connectors": [
+          "放大 5.5% 的圆角骨质背框",
+          "隐藏鸭嘴夹"
+        ],
+        "materials": [
+          "原刻符 PNG 内嵌",
+          "暖骨色 #C7AB78 包边",
+          "金色夹件"
+        ],
+        "recognitionPoints": [
+          "不规则骨片",
+          "原刻符",
+          "米黄骨质"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -1.0492510678214804,
+            3.3789984556698514,
+            0.3628412496121771
+          ],
+          "max": [
+            -0.3967823988713181,
+            4.098508388866437,
+            0.6074258644031463
+          ],
+          "size": [
+            0.6524686689501622,
+            0.7195099331965853,
+            0.24458461479096916
+          ]
+        },
+        "measuredSize": [
+          0.6524686689501622,
+          0.7195099331965853,
+          0.24458461479096916
+        ],
+        "measuredGeometry": {
+          "vertices": 8442,
+          "triangles": 2124
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "Edges rounded; existing glyph texture retained without deciphering, rewriting or adding purported oracle-bone inscriptions."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 190,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 190,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "May coexist with ordinary headwear, earrings, glasses and side-cheek masks except full-coverage helmets/hoods or a specific clip-covering exception.",
+        "Mutually exclusive with other hairClip items."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer required; long/alternate hairstyles, hoods and full-coverage helmets need depth-order regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 2124,
+        "bounds": {
+          "min": [
+            -1.0492510678214804,
+            3.3789984556698514,
+            0.3628412496121771
+          ],
+          "max": [
+            -0.3967823988713181,
+            4.098508388866437,
+            0.6074258644031463
+          ],
+          "size": [
+            0.6524686689501622,
+            0.7195099331965853,
+            0.24458461479096916
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 334444,
+        "glbSha256": "487053003cd55f4314cd197a035859c7ff8146151f3ca4af250fa4a1484792e2",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-clip-oracle.glb",
+        "thumbnail176": "thumbs/cw3-clip-oracle-176.webp",
+        "tryOn430": "tryon/cw3-clip-oracle-430.png",
+        "tryOn375": "tryon/cw3-clip-oracle-375.png",
+        "front520": "screenshots/cw3-clip-oracle-front520.png",
+        "quarter520": "screenshots/cw3-clip-oracle-quarter520.png",
+        "side520": "screenshots/cw3-clip-oracle-side520.png",
+        "hero327": "tryon/cw3-clip-oracle-hero327.png",
+        "avatar36": "avatars/cw3-clip-oracle-36.png",
+        "avatar48": "avatars/cw3-clip-oracle-48.png",
+        "avatar64": "avatars/cw3-clip-oracle-64.png",
+        "avatar36@2x": "avatars/cw3-clip-oracle-36@2x.png",
+        "avatar48@2x": "avatars/cw3-clip-oracle-48@2x.png",
+        "avatar64@2x": "avatars/cw3-clip-oracle-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-clip-salt",
+      "name": "死海晶簇圆尖发夹",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-right",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          0.69,
+          3.45,
+          0.5
+        ],
+        "rotationEulerXYZ": [
+          0.04,
+          -0.12,
+          -0.1
+        ],
+        "scale": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0.69,
+        3.45,
+        0.5
+      ],
+      "rootRotation": [
+        0.04,
+        -0.12,
+        -0.1
+      ],
+      "rootScale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "geo-019",
+        "name": "死海盐晶",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": "删除原石座，不沿用原透明材质；重建三枚六边圆头晶柱。",
+        "omittedSourceParts": [],
+        "conversion": "去除低石座，保留三枚浅蓝白晶柱的簇状关系；晶柱改为六边圆头实体，降低透明高光，背面加弧面金托和鸭嘴夹。不宣称天然宝石。",
+        "recognition": "三枚浅蓝白晶柱、几何折面、金色底托",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": "删除原石座，不沿用原透明材质；重建三枚六边圆头晶柱。",
+        "scaling": "三晶柱高约 0.40/0.64/0.43，整体目标宽约 0.50；根缩放 0.90。",
+        "connectors": [
+          "浅金椭圆底托",
+          "棕色软质背 plate",
+          "隐藏鸭嘴夹"
+        ],
+        "materials": [
+          "浅蓝绿晶体 #8FC8C4/#B9DDD8",
+          "金托 #D8B36A",
+          "软背 #806B4D"
+        ],
+        "recognitionPoints": [
+          "三根高低错落晶柱",
+          "六边折面",
+          "浅蓝白盐晶"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.42895961671546673,
+            3.4064743631596857,
+            0.20927749523570993
+          ],
+          "max": [
+            0.9871888036635033,
+            4.071355153421488,
+            0.7703029016519692
+          ],
+          "size": [
+            0.5582291869480365,
+            0.6648807902618019,
+            0.5610254064162593
+          ]
+        },
+        "measuredSize": [
+          0.5582291869480365,
+          0.6648807902618019,
+          0.5610254064162593
+        ],
+        "measuredGeometry": {
+          "vertices": 3790,
+          "triangles": 2316
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "All exposed tips, edges and loose small parts are rounded, fixed or attached as relief."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 200,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 200,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "May coexist with ordinary headwear, earrings, glasses and side-cheek masks except full-coverage helmets/hoods or a specific clip-covering exception.",
+        "Mutually exclusive with other hairClip items."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer required; long/alternate hairstyles, hoods and full-coverage helmets need depth-order regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 2316,
+        "bounds": {
+          "min": [
+            0.42895961671546673,
+            3.4064743631596857,
+            0.20927749523570993
+          ],
+          "max": [
+            0.9871888036635033,
+            4.071355153421488,
+            0.7703029016519692
+          ],
+          "size": [
+            0.5582291869480365,
+            0.6648807902618019,
+            0.5610254064162593
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 140252,
+        "glbSha256": "317fe127d3395500efd17f8d086b9a25a42148777755cc46938b38eb84051602",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-clip-salt.glb",
+        "thumbnail176": "thumbs/cw3-clip-salt-176.webp",
+        "tryOn430": "tryon/cw3-clip-salt-430.png",
+        "tryOn375": "tryon/cw3-clip-salt-375.png",
+        "front520": "screenshots/cw3-clip-salt-front520.png",
+        "quarter520": "screenshots/cw3-clip-salt-quarter520.png",
+        "side520": "screenshots/cw3-clip-salt-side520.png",
+        "hero327": "tryon/cw3-clip-salt-hero327.png",
+        "avatar36": "avatars/cw3-clip-salt-36.png",
+        "avatar48": "avatars/cw3-clip-salt-48.png",
+        "avatar64": "avatars/cw3-clip-salt-64.png",
+        "avatar36@2x": "avatars/cw3-clip-salt-36@2x.png",
+        "avatar48@2x": "avatars/cw3-clip-salt-48@2x.png",
+        "avatar64@2x": "avatars/cw3-clip-salt-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-clip-eco",
+      "name": "绿叶环保徽章发夹",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          -0.73,
+          3.47,
+          0.52
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.16,
+          -0.08
+        ],
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        -0.73,
+        3.47,
+        0.52
+      ],
+      "rootRotation": [
+        0.03,
+        0.16,
+        -0.08
+      ],
+      "rootScale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-009",
+        "name": "环保徽章",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "omittedSourceParts": [],
+        "conversion": "保留金色外圈、蓝底、绿色圆面和白绿叶片；简化为三片清楚叶脉，圆化徽章边缘并减薄，后别针改隐藏发夹。仅作环保主题纪念设计，不使用官方组织标识。",
+        "recognition": "金蓝圆章、绿底白叶、简洁叶脉",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "scaling": "整章缩至约 0.58×0.58，厚度随原模型；根缩放 0.80。",
+        "connectors": [
+          "隐藏式背面鸭嘴夹；删除原别针功能表达"
+        ],
+        "materials": [
+          "金外圈",
+          "蓝底",
+          "绿色圆面",
+          "白绿叶片，沿用源材质"
+        ],
+        "recognitionPoints": [
+          "圆形金框",
+          "绿底白叶",
+          "蓝色底托"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.9489778337324931,
+            3.4618889035597515,
+            0.3705607966117773
+          ],
+          "max": [
+            -0.4794915815816582,
+            3.941944899967159,
+            0.6066643350984395
+          ],
+          "size": [
+            0.4694862521508349,
+            0.48005599640740737,
+            0.2361035384866622
+          ]
+        },
+        "measuredSize": [
+          0.4694862521508349,
+          0.48005599640740737,
+          0.2361035384866622
+        ],
+        "measuredGeometry": {
+          "vertices": 9306,
+          "triangles": 3924
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "Generic environmental-leaf commemorative design; no official volunteer or environmental-organization emblem is claimed."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 170,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 170,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "May coexist with ordinary headwear, earrings, glasses and side-cheek masks except full-coverage helmets/hoods or a specific clip-covering exception.",
+        "Mutually exclusive with other hairClip items."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer required; long/alternate hairstyles, hoods and full-coverage helmets need depth-order regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 3924,
+        "bounds": {
+          "min": [
+            -0.9489778337324931,
+            3.4618889035597515,
+            0.3705607966117773
+          ],
+          "max": [
+            -0.4794915815816582,
+            3.941944899967159,
+            0.6066643350984395
+          ],
+          "size": [
+            0.4694862521508349,
+            0.48005599640740737,
+            0.2361035384866622
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 313824,
+        "glbSha256": "d4135c7cdcadec248b7735bb6dd1fd7e065956745570eb9979ad74afd5ef42f3",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-clip-eco.glb",
+        "thumbnail176": "thumbs/cw3-clip-eco-176.webp",
+        "tryOn430": "tryon/cw3-clip-eco-430.png",
+        "tryOn375": "tryon/cw3-clip-eco-375.png",
+        "front520": "screenshots/cw3-clip-eco-front520.png",
+        "quarter520": "screenshots/cw3-clip-eco-quarter520.png",
+        "side520": "screenshots/cw3-clip-eco-side520.png",
+        "hero327": "tryon/cw3-clip-eco-hero327.png",
+        "avatar36": "avatars/cw3-clip-eco-36.png",
+        "avatar48": "avatars/cw3-clip-eco-48.png",
+        "avatar64": "avatars/cw3-clip-eco-64.png",
+        "avatar36@2x": "avatars/cw3-clip-eco-36@2x.png",
+        "avatar48@2x": "avatars/cw3-clip-eco-48@2x.png",
+        "avatar64@2x": "avatars/cw3-clip-eco-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-clip-letter",
+      "name": "红心感恩信发夹",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left-back",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          -0.67,
+          3.42,
+          0.5
+        ],
+        "rotationEulerXYZ": [
+          0.04,
+          0.13,
+          0.08
+        ],
+        "scale": [
+          0.92,
+          0.92,
+          0.92
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        -0.67,
+        3.42,
+        0.5
+      ],
+      "rootRotation": [
+        0.04,
+        0.13,
+        0.08
+      ],
+      "rootScale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-010",
+        "name": "感恩信",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "omittedSourceParts": [],
+        "conversion": "信封与露出的信纸固定为一体，不展开；保留米白信封、红心封蜡和原有无字纸面，圆角封边、减薄背面并加软质鸭嘴夹，不添加真实信件文字。",
+        "recognition": "米白信封、信纸边、红色心形封蜡",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "scaling": "信封统一缩至宽约 0.66、高约 0.50；根缩放 0.92。",
+        "connectors": [
+          "背后圆角封片",
+          "隐藏鸭嘴夹；信纸与信封固定，不做展开"
+        ],
+        "materials": [
+          "米白信封/信纸",
+          "红心封蜡",
+          "金色小夹件"
+        ],
+        "recognitionPoints": [
+          "信封折痕",
+          "露出的信纸",
+          "红色心形封蜡"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.9851751672772717,
+            3.396379745339713,
+            0.30520749325449226
+          ],
+          "max": [
+            -0.4025889990401913,
+            3.902381285517972,
+            0.5778302327948566
+          ],
+          "size": [
+            0.5825861682370804,
+            0.5060015401782589,
+            0.2726227395403643
+          ]
+        },
+        "measuredSize": [
+          0.5825861682370804,
+          0.5060015401782589,
+          0.2726227395403643
+        ],
+        "measuredGeometry": {
+          "vertices": 13230,
+          "triangles": 5232
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "All exposed tips, edges and loose small parts are rounded, fixed or attached as relief."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 170,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 170,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "May coexist with ordinary headwear, earrings, glasses and side-cheek masks except full-coverage helmets/hoods or a specific clip-covering exception.",
+        "Mutually exclusive with other hairClip items."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer required; long/alternate hairstyles, hoods and full-coverage helmets need depth-order regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5232,
+        "bounds": {
+          "min": [
+            -0.9851751672772717,
+            3.396379745339713,
+            0.30520749325449226
+          ],
+          "max": [
+            -0.4025889990401913,
+            3.902381285517972,
+            0.5778302327948566
+          ],
+          "size": [
+            0.5825861682370804,
+            0.5060015401782589,
+            0.2726227395403643
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 439376,
+        "glbSha256": "a3a4d1b0afbd15bfebf4f0fe9f4bb98e0caf76ba09eae98053b7c25a1ee0ffa9",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-clip-letter.glb",
+        "thumbnail176": "thumbs/cw3-clip-letter-176.webp",
+        "tryOn430": "tryon/cw3-clip-letter-430.png",
+        "tryOn375": "tryon/cw3-clip-letter-375.png",
+        "front520": "screenshots/cw3-clip-letter-front520.png",
+        "quarter520": "screenshots/cw3-clip-letter-quarter520.png",
+        "side520": "screenshots/cw3-clip-letter-side520.png",
+        "hero327": "tryon/cw3-clip-letter-hero327.png",
+        "avatar36": "avatars/cw3-clip-letter-36.png",
+        "avatar48": "avatars/cw3-clip-letter-48.png",
+        "avatar64": "avatars/cw3-clip-letter-64.png",
+        "avatar36@2x": "avatars/cw3-clip-letter-36@2x.png",
+        "avatar48@2x": "avatars/cw3-clip-letter-48@2x.png",
+        "avatar64@2x": "avatars/cw3-clip-letter-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-clip-pinecone",
+      "name": "松果鳞片发夹",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-right",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          0.72,
+          3.41,
+          0.49
+        ],
+        "rotationEulerXYZ": [
+          0.04,
+          -0.15,
+          -0.12
+        ],
+        "scale": [
+          0.92,
+          0.92,
+          0.92
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0.72,
+        3.41,
+        0.49
+      ],
+      "rootRotation": [
+        0.04,
+        -0.15,
+        -0.12
+      ],
+      "rootScale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "bio-004",
+        "name": "松果",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "omittedSourceParts": [],
+        "conversion": "保留卵形松果、层叠木质鳞片和短柄；合并过密鳞片、提高明暗对比，所有鳞缘与短柄磨圆，底部加贴合发面的夹座。",
+        "recognition": "棕色卵形松果、层叠六边形鳞片、短柄",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "scaling": "松果缩至约 0.38 宽、0.62 高、0.34 深；根缩放 0.92。",
+        "connectors": [
+          "棕色弧形夹杯",
+          "隐藏鸭嘴夹；短柄保留但不做尖锐端点"
+        ],
+        "materials": [
+          "四层棕色源木质材质",
+          "深棕夹杯 #76513E"
+        ],
+        "recognitionPoints": [
+          "卵形松果",
+          "层叠鳞片",
+          "短木柄"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.5683667660868419,
+            3.3878349416886175,
+            0.19494740321518972
+          ],
+          "max": [
+            0.9637065235930529,
+            3.977806058993615,
+            0.673306729432591
+          ],
+          "size": [
+            0.395339757506211,
+            0.5899711173049975,
+            0.47835932621740124
+          ]
+        },
+        "measuredSize": [
+          0.395339757506211,
+          0.5899711173049975,
+          0.47835932621740124
+        ],
+        "measuredGeometry": {
+          "vertices": 19129,
+          "triangles": 7512
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "All exposed tips, edges and loose small parts are rounded, fixed or attached as relief."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 170,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 170,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "May coexist with ordinary headwear, earrings, glasses and side-cheek masks except full-coverage helmets/hoods or a specific clip-covering exception.",
+        "Mutually exclusive with other hairClip items."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer required; long/alternate hairstyles, hoods and full-coverage helmets need depth-order regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 7512,
+        "bounds": {
+          "min": [
+            0.5683667660868419,
+            3.3878349416886175,
+            0.19494740321518972
+          ],
+          "max": [
+            0.9637065235930529,
+            3.977806058993615,
+            0.673306729432591
+          ],
+          "size": [
+            0.395339757506211,
+            0.5899711173049975,
+            0.47835932621740124
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 630804,
+        "glbSha256": "c69727bcaa69a6cd297d002cb1acf7dc5ce77d8fa3e8323cda63e22416cd6460",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-clip-pinecone.glb",
+        "thumbnail176": "thumbs/cw3-clip-pinecone-176.webp",
+        "tryOn430": "tryon/cw3-clip-pinecone-430.png",
+        "tryOn375": "tryon/cw3-clip-pinecone-375.png",
+        "front520": "screenshots/cw3-clip-pinecone-front520.png",
+        "quarter520": "screenshots/cw3-clip-pinecone-quarter520.png",
+        "side520": "screenshots/cw3-clip-pinecone-side520.png",
+        "hero327": "tryon/cw3-clip-pinecone-hero327.png",
+        "avatar36": "avatars/cw3-clip-pinecone-36.png",
+        "avatar48": "avatars/cw3-clip-pinecone-48.png",
+        "avatar64": "avatars/cw3-clip-pinecone-64.png",
+        "avatar36@2x": "avatars/cw3-clip-pinecone-36@2x.png",
+        "avatar48@2x": "avatars/cw3-clip-pinecone-48@2x.png",
+        "avatar64@2x": "avatars/cw3-clip-pinecone-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-clip-element",
+      "name": "碳氧元素方块发夹",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-right-front",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          0.73,
+          3.48,
+          0.53
+        ],
+        "rotationEulerXYZ": [
+          0.06,
+          -0.18,
+          0.08
+        ],
+        "scale": [
+          0.82,
+          0.82,
+          0.82
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0.73,
+        3.48,
+        0.53
+      ],
+      "rootRotation": [
+        0.06,
+        -0.18,
+        0.08
+      ],
+      "rootScale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "che-001",
+        "name": "元素方块",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "omittedSourceParts": [],
+        "conversion": "保留圆角白色立方体及现有 C、O 元素面与数字贴图，不扩展周期表、不改原子数据；缩小字面边框，背面加隐藏发夹。",
+        "recognition": "白色圆角方块、深青 C 与蓝色 O、原子序数 6/8",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "scaling": "立方体等比缩至约 0.55；根缩放 0.82。",
+        "connectors": [
+          "隐藏鸭嘴夹贴于背面"
+        ],
+        "materials": [
+          "浅蓝白立方体",
+          "原 C/O 与原子序数 PNG 贴图全部内嵌"
+        ],
+        "recognitionPoints": [
+          "白色圆角方块",
+          "C 与 O 字面",
+          "原子序数 6/8"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.43373433445839993,
+            3.4512843287275548,
+            0.21981658800228465
+          ],
+          "max": [
+            0.9888085923450605,
+            3.955071681054589,
+            0.8098794352518828
+          ],
+          "size": [
+            0.5550742578866605,
+            0.5037873523270342,
+            0.5900628472495981
+          ]
+        },
+        "measuredSize": [
+          0.5550742578866605,
+          0.5037873523270342,
+          0.5900628472495981
+        ],
+        "measuredGeometry": {
+          "vertices": 1512,
+          "triangles": 1326
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "Only existing C/O faces and atomic numbers retained; no added elements, periodic-table completion or altered reference data."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 190,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 190,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "May coexist with ordinary headwear, earrings, glasses and side-cheek masks except full-coverage helmets/hoods or a specific clip-covering exception.",
+        "Mutually exclusive with other hairClip items."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer required; long/alternate hairstyles, hoods and full-coverage helmets need depth-order regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 1326,
+        "bounds": {
+          "min": [
+            0.43373433445839993,
+            3.4512843287275548,
+            0.21981658800228465
+          ],
+          "max": [
+            0.9888085923450605,
+            3.955071681054589,
+            0.8098794352518828
+          ],
+          "size": [
+            0.5550742578866605,
+            0.5037873523270342,
+            0.5900628472495981
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 94432,
+        "glbSha256": "8172755f55e8bd39d2752e1df66f5fc567c799e2e76f3753765dedac3969cacd",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-clip-element.glb",
+        "thumbnail176": "thumbs/cw3-clip-element-176.webp",
+        "tryOn430": "tryon/cw3-clip-element-430.png",
+        "tryOn375": "tryon/cw3-clip-element-375.png",
+        "front520": "screenshots/cw3-clip-element-front520.png",
+        "quarter520": "screenshots/cw3-clip-element-quarter520.png",
+        "side520": "screenshots/cw3-clip-element-side520.png",
+        "hero327": "tryon/cw3-clip-element-hero327.png",
+        "avatar36": "avatars/cw3-clip-element-36.png",
+        "avatar48": "avatars/cw3-clip-element-48.png",
+        "avatar64": "avatars/cw3-clip-element-64.png",
+        "avatar36@2x": "avatars/cw3-clip-element-36@2x.png",
+        "avatar48@2x": "avatars/cw3-clip-element-48@2x.png",
+        "avatar64@2x": "avatars/cw3-clip-element-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-ear-shell",
+      "name": "橙红扇贝耳坠",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "ear",
+      "slot": "ear",
+      "slotImplementation": "ear",
+      "v1Anchor": "ear-pair",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0,
+        0,
+        0
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "bio-007",
+        "name": "贝壳",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": "不直接复用原壳网格；重建带厚度的圆边扇壳、七条放射肋和铰合部。",
+        "omittedSourceParts": [],
+        "conversion": "保留橙红扇壳、浅色铰合部和放射肋；壳缘全部圆化，背面补平，做左右一对并加金耳钩与防磨透明垫。",
+        "recognition": "橙红扇形壳、放射肋、奶白铰合部",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": "不直接复用原壳网格；重建带厚度的圆边扇壳、七条放射肋和铰合部。",
+        "scaling": "单壳宽约 0.62、高约 0.50；左右中心 X=±0.97、Y=2.73、Z=0.36。",
+        "connectors": [
+          "金色耳钩",
+          "跳环",
+          "奶白铰合垫；一对占一个 ear 槽"
+        ],
+        "materials": [
+          "橙红壳 #D97945",
+          "浅橙放射肋 #EFAA70",
+          "奶白铰合 #F0D6AE"
+        ],
+        "recognitionPoints": [
+          "扇形轮廓",
+          "放射肋",
+          "浅色铰合部"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -1.2421695007442173,
+            2.7083288074105343,
+            0.1312988471970457
+          ],
+          "max": [
+            1.2427770399690887,
+            3.3756304052463926,
+            0.6126029453434141
+          ],
+          "size": [
+            2.484946540713306,
+            0.6673015978358583,
+            0.4813040981463684
+          ]
+        },
+        "measuredSize": [
+          2.484946540713306,
+          0.6673015978358583,
+          0.4813040981463684
+        ],
+        "measuredGeometry": {
+          "vertices": 10952,
+          "triangles": 7440
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "All exposed tips, edges and loose small parts are rounded, fixed or attached as relief."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 150,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 150,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "ear"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 36,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "v1 hood covers anatomical ears; hooks are placed on the outer hood edge and may need alternate-hairstyle adjustment."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 7440,
+        "bounds": {
+          "min": [
+            -1.2421695007442173,
+            2.7083288074105343,
+            0.1312988471970457
+          ],
+          "max": [
+            1.2427770399690887,
+            3.3756304052463926,
+            0.6126029453434141
+          ],
+          "size": [
+            2.484946540713306,
+            0.6673015978358583,
+            0.4813040981463684
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 403644,
+        "glbSha256": "c7f1fc373b12a19998a8276fee28edd0e13bd719703b2408a3b241c15d2da9b4",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-ear-shell.glb",
+        "thumbnail176": "thumbs/cw3-ear-shell-176.webp",
+        "tryOn430": "tryon/cw3-ear-shell-430.png",
+        "tryOn375": "tryon/cw3-ear-shell-375.png",
+        "front520": "screenshots/cw3-ear-shell-front520.png",
+        "quarter520": "screenshots/cw3-ear-shell-quarter520.png",
+        "side520": "screenshots/cw3-ear-shell-side520.png",
+        "hero327": "tryon/cw3-ear-shell-hero327.png",
+        "avatar36": "avatars/cw3-ear-shell-36.png",
+        "avatar48": "avatars/cw3-ear-shell-48.png",
+        "avatar64": "avatars/cw3-ear-shell-64.png",
+        "avatar36@2x": "avatars/cw3-ear-shell-36@2x.png",
+        "avatar48@2x": "avatars/cw3-ear-shell-48@2x.png",
+        "avatar64@2x": "avatars/cw3-ear-shell-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-mask-scale",
+      "name": "珠光鱼鳞侧颊面饰",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "mask",
+      "slot": "mask",
+      "slotImplementation": "mask",
+      "v1Anchor": "face-right-cheek",
+      "v1Socket": "mask",
+      "v1SocketParent": "avatar-root",
+      "v1SocketWorldReference": [
+        0,
+        3.12,
+        0.8
+      ],
+      "v1LocalOffsetIfParentedToSocket": [
+        0,
+        -3.12,
+        -0.8
+      ],
+      "socketConversion": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both.",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0,
+        0,
+        0
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "bio-013",
+        "name": "鱼鳞片",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": "参考原鳞片生长纹重建单片薄壳、内外双层与包边；由 ear 调整为 right-cheek mask。",
+        "omittedSourceParts": [],
+        "conversion": "相对初筛由 ear 调整为 mask：取单片不对称扇鳞置于右颊外侧，保留灰白珠光和同心生长纹；增加圆润包边与薄壳厚度，加透明固定丝和软垫，不遮眼、不遮嘴。",
+        "recognition": "灰白珠光扇鳞、同心弧线、浅色包边",
+        "slotAdjustment": {
+          "from": "ear",
+          "to": "mask",
+          "reason": "NEXT 24 件没有 proposedSlot=mask；为覆盖面饰且避免与扇贝耳饰同形，评估后将薄片鱼鳞改为侧颊面饰。"
+        }
+      },
+      "construction": {
+        "sourceParts": "参考原鳞片生长纹重建单片薄壳、内外双层与包边；由 ear 调整为 right-cheek mask。",
+        "scaling": "鳞片面约 0.62 宽、0.54 高；pivot=[0.77,2.76,0.61]，旋转 [-0.04,0.60,-0.25] rad。",
+        "connectors": [
+          "浅色圆钝包边",
+          "透明固定丝",
+          "脸颊软垫"
+        ],
+        "materials": [
+          "灰白珠光 #C8D2BD",
+          "浅包边 #E7E6CD",
+          "同心纹 #879781"
+        ],
+        "recognitionPoints": [
+          "不对称扇鳞",
+          "五条同心生长纹",
+          "珠光灰白表面"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.48359643456017337,
+            2.629992169428836,
+            0.01576245203614235
+          ],
+          "max": [
+            1.1458078495157813,
+            3.3574285717781005,
+            0.8182008532590985
+          ],
+          "size": [
+            0.662211414955608,
+            0.7274364023492645,
+            0.8024384012229562
+          ]
+        },
+        "measuredSize": [
+          0.662211414955608,
+          0.7274364023492645,
+          0.8024384012229562
+        ],
+        "measuredGeometry": {
+          "vertices": 9331,
+          "triangles": 4824
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "All exposed tips, edges and loose small parts are rounded, fixed or attached as relief."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 180,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 180,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "mask"
+      ],
+      "crossSlotRules": [
+        "R1: unequip glasses when this mask is equipped.",
+        "No eye or mouth coverage; do not clear beard or mouth for this item.",
+        "Existing full-coverage masks still execute R2."
+      ],
+      "eyeCoverage": "none",
+      "mouthCoverage": "none",
+      "renderOrderHint": 40,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "Side-cheek piece avoids eyes and mouth in base hood; glasses are still unequipped under current R1. Mask straps and large earrings need combination review."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 4824,
+        "bounds": {
+          "min": [
+            0.48359643456017337,
+            2.629992169428836,
+            0.01576245203614235
+          ],
+          "max": [
+            1.1458078495157813,
+            3.3574285717781005,
+            0.8182008532590985
+          ],
+          "size": [
+            0.662211414955608,
+            0.7274364023492645,
+            0.8024384012229562
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "avatarCrop": "v1-head-bust-360-full-frame-36-48-64",
+        "glbBytes": 322688,
+        "glbSha256": "5af300954ee495dff8d6cceacae2090f0e649bcaa04fd8653c3189715e288833",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw3-mask-scale.glb",
+        "thumbnail176": "thumbs/cw3-mask-scale-176.webp",
+        "tryOn430": "tryon/cw3-mask-scale-430.png",
+        "tryOn375": "tryon/cw3-mask-scale-375.png",
+        "front520": "screenshots/cw3-mask-scale-front520.png",
+        "quarter520": "screenshots/cw3-mask-scale-quarter520.png",
+        "side520": "screenshots/cw3-mask-scale-side520.png",
+        "hero327": "tryon/cw3-mask-scale-hero327.png",
+        "avatar36": "avatars/cw3-mask-scale-36.png",
+        "avatar48": "avatars/cw3-mask-scale-48.png",
+        "avatar64": "avatars/cw3-mask-scale-64.png",
+        "avatar36@2x": "avatars/cw3-mask-scale-36@2x.png",
+        "avatar48@2x": "avatars/cw3-mask-scale-48@2x.png",
+        "avatar64@2x": "avatars/cw3-mask-scale-64@2x.png"
+      }
+    },
+    {
+      "id": "cw3-back-seedbag",
+      "name": "自然种子小背袋",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "back",
+      "slot": "back",
+      "slotImplementation": "back",
+      "v1Anchor": "back-torso",
+      "v1Socket": "back",
+      "v1SocketParent": "avatar-root",
+      "v1SocketWorldReference": [
+        0,
+        2.1,
+        -0.43
+      ],
+      "v1LocalOffsetIfParentedToSocket": [
+        0,
+        -0.4,
+        -0.43
+      ],
+      "socketConversion": "Identity socket rotation/scale only: local = rootPosition - socketWorldPosition. The GLB already has rootPosition baked in; choose either baked-world loading or socket parenting, not both.",
+      "transform": {
+        "position": [
+          0,
+          1.7,
+          -0.86
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.94
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0,
+        1.7,
+        -0.86
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "bio-006",
+        "name": "种子袋",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "omittedSourceParts": [
+          2,
+          3
+        ],
+        "conversion": "保留土黄布袋、深色束绳和绿色叶补丁；删除两颗落地散种，袋口种子改为固定浮雕，绳端圆钝，加贴背软垫、双肩带与顶部提手。布袋外观面朝 -Z（背视），商品图采用背视。不标注物种、种植功效或食用含义。",
+        "recognition": "土黄软袋、绿叶补丁、束口绳与固定种子浮雕",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "omitted": [
+          2,
+          3
+        ],
+        "scaling": "袋身目标约 0.66 宽、0.76 高、0.48 深；根位置 [0,1.70,-0.86]、缩放 0.94。",
+        "connectors": [
+          "卷边束口",
+          "固定绳结与三枚种子浮雕",
+          "双肩带",
+          "顶部提手",
+          "贴背软垫"
+        ],
+        "materials": [
+          "土黄袋身/绿色叶补丁沿用源材质",
+          "深棕绳带 #5D4630/#6B5144",
+          "种子 #B78036",
+          "金扣"
+        ],
+        "recognitionPoints": [
+          "土黄布袋",
+          "绿色叶补丁",
+          "束口绳",
+          "固定种子浮雕"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.3568749749660492,
+            1.6999999999999997,
+            -1.059584341095607
+          ],
+          "max": [
+            0.35412894070148465,
+            2.6099735581874848,
+            -0.22361306548118598
+          ],
+          "size": [
+            0.7110039156675338,
+            0.909973558187485,
+            0.835971275614421
+          ]
+        },
+        "measuredSize": [
+          0.7110039156675338,
+          0.909973558187485,
+          0.835971275614421
+        ],
+        "measuredGeometry": {
+          "vertices": 10444,
+          "triangles": 6136
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "All exposed tips, edges and loose small parts are rounded, fixed or attached as relief."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 230,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 230,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "back"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": -20,
+      "camera": "full",
+      "hideSprout": false,
+      "knownRisks": [
+        "Static back/side fit checked; alternate tops and capes require outfitZ/render-order adjustment and shoulder-strap review.",
+        "All seeds and rope ends are attached relief/fixed components; no loose pieces, planting or consumption interaction."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 6136,
+        "bounds": {
+          "min": [
+            -0.3568749749660492,
+            1.6999999999999997,
+            -1.059584341095607
+          ],
+          "max": [
+            0.35412894070148465,
+            2.6099735581874848,
+            -0.22361306548118598
+          ],
+          "size": [
+            0.7110039156675338,
+            0.909973558187485,
+            0.835971275614421
+          ]
+        },
+        "quizSafe": "not-applicable-full-body-slot",
+        "hero327Safe": "not-applicable-full-body-slot",
+        "avatarCrop": null,
+        "glbBytes": 372108,
+        "glbSha256": "d26fc47d244a184bc9d5c976628222976b2d61cb31c5eedf1456c2bf83263192",
+        "under1MiB": true,
+        "avatarSizes": []
+      },
+      "assets": {
+        "model": "models/cw3-back-seedbag.glb",
+        "thumbnail176": "thumbs/cw3-back-seedbag-176.webp",
+        "tryOn430": "tryon/cw3-back-seedbag-430.png",
+        "tryOn375": "tryon/cw3-back-seedbag-375.png",
+        "front520": "screenshots/cw3-back-seedbag-front520.png",
+        "quarter520": "screenshots/cw3-back-seedbag-quarter520.png",
+        "side520": "screenshots/cw3-back-seedbag-side520.png",
+        "back520": "screenshots/cw3-back-seedbag-back520.png"
+      }
+    },
+    {
+      "id": "cw3-tool-gavel",
+      "name": "圆边木法槌握具",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "tool",
+      "slot": "tool",
+      "slotImplementation": "tool",
+      "v1Anchor": "handR-legacy-plusX",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          0.72,
+          1.5,
+          0.63
+        ],
+        "rotationEulerXYZ": [
+          0.1,
+          -0.12,
+          -0.12
+        ],
+        "scale": [
+          1.06,
+          1.06,
+          1.06
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0.72,
+        1.5,
+        0.63
+      ],
+      "rootRotation": [
+        0.1,
+        -0.12,
+        -0.12
+      ],
+      "rootScale": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-006",
+        "name": "法槌模型",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          3,
+          4,
+          5
+        ],
+        "omittedSourceParts": [
+          0,
+          1,
+          2
+        ],
+        "conversion": "删除蓝色底座与击发声块，只保留木色槌头、金箍和短柄；槌头、柄尾全部倒圆，加固定握套与腕带。仅作静态主题握具，不做敲击动作、声效或伤害表达。",
+        "recognition": "木色横向槌头、金色环箍、短握柄",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          3,
+          4,
+          5
+        ],
+        "omitted": [
+          0,
+          1,
+          2
+        ],
+        "scaling": "槌头/柄整体目标约 0.50 宽、0.62 高、0.30 深；根位置 [0.72,1.50,0.63]、缩放 1.06。",
+        "connectors": [
+          "沿原斜柄放置的皮套",
+          "金色箍",
+          "腕带；不增加第二根竖柄"
+        ],
+        "materials": [
+          "原木色/金色环箍",
+          "棕皮握套 #76513E"
+        ],
+        "recognitionPoints": [
+          "横向木槌头",
+          "双金箍",
+          "斜短柄"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.45200232858110323,
+            1.0661301260124916,
+            0.481743129663005
+          ],
+          "max": [
+            1.1676786861248638,
+            1.8570047346066252,
+            0.808550581140243
+          ],
+          "size": [
+            0.7156763575437606,
+            0.7908746085941336,
+            0.32680745147723805
+          ]
+        },
+        "measuredSize": [
+          0.7156763575437606,
+          0.7908746085941336,
+          0.32680745147723805
+        ],
+        "measuredGeometry": {
+          "vertices": 1934,
+          "triangles": 1304
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "De-functionalized static gavel; no striking action, sound, damage or weapon-use interaction."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 190,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 190,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "tool"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 30,
+      "camera": "full",
+      "hideSprout": false,
+      "knownRisks": [
+        "v1 default hands are in pockets; this is a visible palm-side carry grip with wrist loop, not articulated finger gripping.",
+        "Static pose checked; dynamic arm poses, alternate outfits and hand-bone retargeting require runtime regression.",
+        "Mallet head and handle are fixed and rounded; no striking animation, sound effect or damage semantics are included."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 1304,
+        "bounds": {
+          "min": [
+            0.45200232858110323,
+            1.0661301260124916,
+            0.481743129663005
+          ],
+          "max": [
+            1.1676786861248638,
+            1.8570047346066252,
+            0.808550581140243
+          ],
+          "size": [
+            0.7156763575437606,
+            0.7908746085941336,
+            0.32680745147723805
+          ]
+        },
+        "quizSafe": "not-applicable-full-body-slot",
+        "hero327Safe": "not-applicable-full-body-slot",
+        "avatarCrop": null,
+        "glbBytes": 74580,
+        "glbSha256": "36c95f1703a7e78d304ad4698d0f60ca39bdf3e108f8cdb3a56d7b11594c56b8",
+        "under1MiB": true,
+        "avatarSizes": []
+      },
+      "assets": {
+        "model": "models/cw3-tool-gavel.glb",
+        "thumbnail176": "thumbs/cw3-tool-gavel-176.webp",
+        "tryOn430": "tryon/cw3-tool-gavel-430.png",
+        "tryOn375": "tryon/cw3-tool-gavel-375.png",
+        "front520": "screenshots/cw3-tool-gavel-front520.png",
+        "quarter520": "screenshots/cw3-tool-gavel-quarter520.png",
+        "side520": "screenshots/cw3-tool-gavel-side520.png",
+        "back520": "screenshots/cw3-tool-gavel-back520.png"
+      }
+    },
+    {
+      "id": "cw3-tool-potion",
+      "name": "星纹紫晶装饰瓶握具",
+      "batch": 3,
+      "collectionBatch": "xingya-collectible-wearables-b3",
+      "category": "tool",
+      "slot": "tool",
+      "slotImplementation": "tool",
+      "v1Anchor": "handR-legacy-plusX",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket exists for this proposed slot. Load in v1-normalized avatar-root coordinates exactly as supplied; do not invent a hand bone transform.",
+      "transform": {
+        "position": [
+          0.72,
+          1.47,
+          0.62
+        ],
+        "rotationEulerXYZ": [
+          0.06,
+          -0.1,
+          0.1
+        ],
+        "scale": [
+          1.02,
+          1.02,
+          1.02
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root",
+        "units": "normalized-v1-character-height-4.15"
+      },
+      "rootPosition": [
+        0.72,
+        1.47,
+        0.62
+      ],
+      "rootRotation": [
+        0.06,
+        -0.1,
+        0.1
+      ],
+      "rootScale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "che-020",
+        "name": "炼金瓶",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "retainedSourceParts": [
+          1,
+          3
+        ],
+        "omittedSourceParts": [
+          0,
+          2
+        ],
+        "conversion": "删除三足支架与外置环架，保留圆肚玻璃瓶、固定瓶塞和紫色装饰内芯；瓶口封死，新增短握套、腕带与圆钝星纹。不添加药剂名称、配方、功效、饮用或倾倒玩法。",
+        "recognition": "圆肚浅蓝瓶、紫色内芯、金色星形装饰",
+        "slotAdjustment": null
+      },
+      "construction": {
+        "sourceParts": [
+          1,
+          3
+        ],
+        "omitted": [
+          0,
+          2
+        ],
+        "scaling": "瓶身目标约 0.40 宽、0.62 高、0.40 深；根位置 [0.72,1.47,0.62]、缩放 1.02。",
+        "connectors": [
+          "固定瓶塞",
+          "瓶颈金环",
+          "下部皮套",
+          "腕绳；删除支架和外置环架"
+        ],
+        "materials": [
+          "浅蓝透明玻璃 opacity≈0.40、depthWrite=false",
+          "紫色装饰内芯",
+          "金星与金环",
+          "棕皮套"
+        ],
+        "recognitionPoints": [
+          "圆肚瓶",
+          "紫色内芯",
+          "金色星纹",
+          "固定瓶塞"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.4696089680648574,
+            1.0968251426276623,
+            0.3818926086906572
+          ],
+          "max": [
+            1.0883308848179518,
+            1.8872512093984386,
+            0.8654815439256643
+          ],
+          "size": [
+            0.6187219167530944,
+            0.7904260667707763,
+            0.4835889352350071
+          ]
+        },
+        "measuredSize": [
+          0.6187219167530944,
+          0.7904260667707763,
+          0.4835889352350071
+        ],
+        "measuredGeometry": {
+          "vertices": 5518,
+          "triangles": 2660
+        },
+        "note": "sourceParts indices are direct mesh descendants in the extracted source order; reference-only rebuilds are explicitly marked. Scaling text describes design targets; measured bounds and root transform are authoritative for integration."
+      },
+      "safetyAndSemantics": [
+        "Purple decorative inner core only; no potion name, formula, efficacy or consumption interaction."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 200,
+        "achievementId": null,
+        "suggestion": "金币购买"
+      },
+      "price": 200,
+      "acquisitionSuggestion": "金币购买",
+      "achievement": null,
+      "mutexGroups": [
+        "tool"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "none",
+      "renderOrderHint": 30,
+      "camera": "full",
+      "hideSprout": false,
+      "knownRisks": [
+        "v1 default hands are in pockets; this is a visible palm-side carry grip with wrist loop, not articulated finger gripping.",
+        "Static pose checked; dynamic arm poses, alternate outfits and hand-bone retargeting require runtime regression.",
+        "Stopper and decorative inner core are fixed; no recipe, efficacy, drinking, pouring or potion-use behavior is included."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 2660,
+        "bounds": {
+          "min": [
+            0.4696089680648574,
+            1.0968251426276623,
+            0.3818926086906572
+          ],
+          "max": [
+            1.0883308848179518,
+            1.8872512093984386,
+            0.8654815439256643
+          ],
+          "size": [
+            0.6187219167530944,
+            0.7904260667707763,
+            0.4835889352350071
+          ]
+        },
+        "quizSafe": "not-applicable-full-body-slot",
+        "hero327Safe": "not-applicable-full-body-slot",
+        "avatarCrop": null,
+        "glbBytes": 194332,
+        "glbSha256": "8a12e83da8ee152ca9131c328eaeea28dc6d2526de41925e68be005dcb688b05",
+        "under1MiB": true,
+        "avatarSizes": []
+      },
+      "assets": {
+        "model": "models/cw3-tool-potion.glb",
+        "thumbnail176": "thumbs/cw3-tool-potion-176.webp",
+        "tryOn430": "tryon/cw3-tool-potion-430.png",
+        "tryOn375": "tryon/cw3-tool-potion-375.png",
+        "front520": "screenshots/cw3-tool-potion-front520.png",
+        "quarter520": "screenshots/cw3-tool-potion-quarter520.png",
+        "side520": "screenshots/cw3-tool-potion-side520.png",
+        "back520": "screenshots/cw3-tool-potion-back520.png"
+      }
+    }
+  ]
+}

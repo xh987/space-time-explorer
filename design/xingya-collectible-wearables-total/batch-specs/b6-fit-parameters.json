@@ -1,0 +1,862 @@
+[
+  {
+    "id": "cw6-clip-coral",
+    "name": "主枝珊瑚圆头发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.72,
+      3.32,
+      0.51
+    ],
+    "rootRotation": [
+      0.03,
+      0.15,
+      0.04
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.9205154292084283,
+        3.3017749573439663,
+        0.346442727208459
+      ],
+      "max": [
+        -0.5301847978964089,
+        3.934537205381264,
+        0.6310295373809556
+      ],
+      "size": [
+        0.3903306313120194,
+        0.6327622480372979,
+        0.2845868101724966
+      ]
+    },
+    "measuredSize": [
+      0.3903306313120194,
+      0.6327622480372979,
+      0.2845868101724966
+    ],
+    "triangles": 2976,
+    "glbBytes": 88220,
+    "scaling": "去礁座后主枝目标高约0.66、宽约0.32；仅保留三枚圆钝端头，根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "参考原珊瑚的橙红/浅桃色",
+      "圆钝枝端",
+      "深色薄软垫"
+    ],
+    "recognitionPoints": [
+      "收拢主枝",
+      "三枚圆头"
+    ],
+    "retainedSourceParts": "reference-only-compact-three-tip-main-branch",
+    "omittedSourceParts": "原礁座、基底散粒和多叉外展网格；为消除异常放大改为参考重建，bio-011 排除。",
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-clip-leaf",
+    "name": "绿叶叶脉圆角封边发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.79,
+      3.34,
+      0.66
+    ],
+    "rootRotation": [
+      0.03,
+      0.14,
+      -0.03
+    ],
+    "rootScale": [
+      0.84,
+      0.84,
+      0.84
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.0033261324499445,
+        3.3127738697059526,
+        0.5024351769845907
+      ],
+      "max": [
+        -0.563164184741277,
+        3.964636426119764,
+        0.7293399427311552
+      ],
+      "size": [
+        0.44016194770866746,
+        0.6518625564138114,
+        0.22690476574656449
+      ]
+    },
+    "measuredSize": [
+      0.44016194770866746,
+      0.6518625564138114,
+      0.22690476574656449
+    ],
+    "triangles": 5256,
+    "glbBytes": 331232,
+    "scaling": "叶片目标高约0.72、宽约0.48；根缩放0.84并前移至Z=0.66，外加圆角透明封片。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "原深绿叶片",
+      "浅绿叶脉",
+      "透明封边"
+    ],
+    "recognitionPoints": [
+      "羽状叶脉",
+      "纯绿叶形"
+    ],
+    "retainedSourceParts": [
+      2,
+      3
+    ],
+    "omittedSourceParts": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-clip-family-house",
+    "name": "家风信字房屋木牌发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.77,
+      3.35,
+      0.66
+    ],
+    "rootRotation": [
+      0.03,
+      0.15,
+      0.05
+    ],
+    "rootScale": [
+      0.84,
+      0.84,
+      0.84
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.0398568957264,
+        3.3374873115478936,
+        0.4940811226752091
+      ],
+      "max": [
+        -0.5430824705748526,
+        3.9338572291572333,
+        0.7529446510062024
+      ],
+      "size": [
+        0.49677442515154746,
+        0.5963699176093398,
+        0.25886352833099335
+      ]
+    },
+    "measuredSize": [
+      0.49677442515154746,
+      0.5963699176093398,
+      0.25886352833099335
+    ],
+    "triangles": 3210,
+    "glbBytes": 254700,
+    "scaling": "房屋牌目标高约0.68、宽约0.60；根缩放0.84并前移至Z=0.66，使用减薄夹座。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "深蓝房屋牌体",
+      "红色屋顶",
+      "原“信”字 PNG 贴图",
+      "金色细节"
+    ],
+    "recognitionPoints": [
+      "房屋轮廓",
+      "红屋顶",
+      "原“信”字"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-tool-honesty-seal",
+    "name": "诚信信字印章握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.61,
+      1.48,
+      0.72
+    ],
+    "rootRotation": [
+      0.08,
+      -0.12,
+      -0.08
+    ],
+    "rootScale": [
+      0.86,
+      0.86,
+      0.86
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.3981787852174611,
+        1.1361604432919088,
+        0.5343204874112455
+      ],
+      "max": [
+        0.8128836706434648,
+        1.8067746158098592,
+        0.8833318504452494
+      ],
+      "size": [
+        0.4147048854260037,
+        0.6706141725179504,
+        0.34901136303400393
+      ]
+    },
+    "measuredSize": [
+      0.4147048854260037,
+      0.6706141725179504,
+      0.34901136303400393
+    ],
+    "triangles": 2306,
+    "glbBytes": 169632,
+    "scaling": "去底座章体与握钮目标高约0.72、宽约0.46；补连接颈，sourceGroup使用center锚点，根缩放0.86。",
+    "connectors": [
+      "掌侧棕色短握套",
+      "固定腕带",
+      "圆钝握钮"
+    ],
+    "materials": [
+      "原红金章体",
+      "蓝色握钮",
+      "原“信”字 PNG 贴图"
+    ],
+    "recognitionPoints": [
+      "红金印章轮廓",
+      "原“信”字",
+      "顶部握钮"
+    ],
+    "retainedSourceParts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "omittedSourceParts": [
+      0,
+      5
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-back-time-capsule",
+    "name": "心形窗时间胶囊背包",
+    "slot": "back",
+    "anchor": "back-torso",
+    "rootPosition": [
+      0,
+      1.58,
+      -0.82
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.3190508544445038,
+        1.58,
+        -1.045
+      ],
+      "max": [
+        0.3163307189941406,
+        2.412258098298297,
+        -0.23544993519783008
+      ],
+      "size": [
+        0.6353815734386444,
+        0.832258098298297,
+        0.8095500648021698
+      ]
+    },
+    "measuredSize": [
+      0.6353815734386444,
+      0.832258098298297,
+      0.8095500648021698
+    ],
+    "triangles": 7888,
+    "glbBytes": 696848,
+    "scaling": "筒身含提手目标高约0.96、直径约0.50；根缩放0.90，外观组转向-Back。",
+    "connectors": [
+      "固定提手",
+      "固定筒盖",
+      "双肩带",
+      "贴背软垫"
+    ],
+    "materials": [
+      "深蓝筒身",
+      "金色环带",
+      "原红心窗饰",
+      "单层浅蓝透明窗"
+    ],
+    "recognitionPoints": [
+      "心形窗",
+      "金色环带",
+      "顶部提手"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "omittedSourceParts": [],
+    "v1SocketWorldReference": [
+      0,
+      2.1,
+      -0.43
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.52,
+      -0.39
+    ],
+    "note": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice."
+  },
+  {
+    "id": "cw6-tool-protection-handbook",
+    "name": "深蓝守护手册握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.62,
+      1.48,
+      0.72
+    ],
+    "rootRotation": [
+      0.07,
+      -0.12,
+      -0.08
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.3567093191942592,
+        1.152226930577879,
+        0.5594856363000491
+      ],
+      "max": [
+        0.8908669708648986,
+        1.812355085891757,
+        0.8135992394234737
+      ],
+      "size": [
+        0.5341576516706394,
+        0.660128155313878,
+        0.25411360312342457
+      ]
+    },
+    "measuredSize": [
+      0.5341576516706394,
+      0.660128155313878,
+      0.25411360312342457
+    ],
+    "triangles": 3798,
+    "glbBytes": 330292,
+    "scaling": "闭合手册目标高约0.70、宽约0.56；sourceGroup使用center锚点，根缩放0.88。",
+    "connectors": [
+      "固定书脊与合页",
+      "掌侧薄握套",
+      "腕带"
+    ],
+    "materials": [
+      "深蓝封面",
+      "白盾、红星与红心",
+      "原标题 PNG 贴图",
+      "金色书边"
+    ],
+    "recognitionPoints": [
+      "原“未成年人保护手册”标题",
+      "白盾",
+      "红心"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "omittedSourceParts": [
+      2
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-tool-labor-hammer",
+    "name": "圆钝劳动锤握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.63,
+      1.48,
+      0.72
+    ],
+    "rootRotation": [
+      0.1,
+      -0.12,
+      -0.1
+    ],
+    "rootScale": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.4545262213833288,
+        1.151761033831673,
+        0.6178697347327387
+      ],
+      "max": [
+        0.9246966171375199,
+        1.8268790792163927,
+        0.8581254860842773
+      ],
+      "size": [
+        0.4701703957541911,
+        0.6751180453847196,
+        0.24025575135153865
+      ]
+    },
+    "measuredSize": [
+      0.4701703957541911,
+      0.6751180453847196,
+      0.24025575135153865
+    ],
+    "triangles": 3540,
+    "glbBytes": 245688,
+    "scaling": "单锤目标高约0.62、宽约0.43、深约0.19；根缩放0.90。",
+    "connectors": [
+      "沿原木柄的固定握套",
+      "腕带",
+      "圆钝柄尾"
+    ],
+    "materials": [
+      "原木色柄",
+      "哑光银灰锤头",
+      "棕皮握套"
+    ],
+    "recognitionPoints": [
+      "单件锤头",
+      "木柄",
+      "无交叉支架"
+    ],
+    "retainedSourceParts": "reference-only-single-blunt-hammer",
+    "omittedSourceParts": "原交叉双工具、弯钩、转轴和底座；因原锤与弯钩合并在同一网格，改为参考重建单件圆头锤。",
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-tool-red-storybook",
+    "name": "红星山形故事书握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.62,
+      1.48,
+      0.72
+    ],
+    "rootRotation": [
+      0.07,
+      -0.12,
+      0.06
+    ],
+    "rootScale": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.3299902549044707,
+        1.1599060777262844,
+        0.5674226076790616
+      ],
+      "max": [
+        0.9083259836653089,
+        1.8031259440817204,
+        0.8251832432232485
+      ],
+      "size": [
+        0.5783357287608382,
+        0.643219866355436,
+        0.25776063554418693
+      ]
+    },
+    "measuredSize": [
+      0.5783357287608382,
+      0.643219866355436,
+      0.25776063554418693
+    ],
+    "triangles": 3146,
+    "glbBytes": 256664,
+    "scaling": "闭合书体目标高约0.68、宽约0.62；sourceGroup使用center锚点，根缩放0.90。",
+    "connectors": [
+      "固定书脊",
+      "掌侧薄握套",
+      "腕带"
+    ],
+    "materials": [
+      "红色封面",
+      "金色星与山形",
+      "原“故事” PNG 贴图",
+      "米白书边"
+    ],
+    "recognitionPoints": [
+      "红封",
+      "金星与山形",
+      "原“故事”封面"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "omittedSourceParts": [
+      2
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-clip-mushroom",
+    "name": "双颗圆润蘑菇发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.7,
+      3.36,
+      0.51
+    ],
+    "rootRotation": [
+      0.03,
+      -0.14,
+      -0.04
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.41351372733391634,
+        3.3537207562854676,
+        0.33815044600788835
+      ],
+      "max": [
+        0.9786652642607154,
+        3.750576002245856,
+        0.7009752070010877
+      ],
+      "size": [
+        0.5651515369267991,
+        0.39685524596038846,
+        0.3628247609931994
+      ]
+    },
+    "measuredSize": [
+      0.5651515369267991,
+      0.39685524596038846,
+      0.3628247609931994
+    ],
+    "triangles": 3556,
+    "glbBytes": 100924,
+    "scaling": "双菇目标宽约0.58、高约0.50；大菇高约0.47、小菇高约0.33，根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "原标本概括棕伞色",
+      "米白菌柄",
+      "无苔藓无土座"
+    ],
+    "recognitionPoints": [
+      "一大一小两颗蘑菇",
+      "圆润伞盖"
+    ],
+    "retainedSourceParts": "reference-only-two-mushrooms",
+    "omittedSourceParts": "原土座、苔藓和第三颗蘑菇；参考重建而非原网格直接保留",
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-back-moss-bottle",
+    "name": "封闭苔藓小瓶背包",
+    "slot": "back",
+    "anchor": "back-torso",
+    "rootPosition": [
+      0,
+      1.62,
+      -0.82
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      0.92,
+      0.92,
+      0.92
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.3261408734321594,
+        1.62,
+        -1.0131999999999999
+      ],
+      "max": [
+        0.3233602905273438,
+        2.405575017929077,
+        -0.22245993375778195
+      ],
+      "size": [
+        0.6495011639595032,
+        0.785575017929077,
+        0.7907400662422179
+      ]
+    },
+    "measuredSize": [
+      0.6495011639595032,
+      0.785575017929077,
+      0.7907400662422179
+    ],
+    "triangles": 5704,
+    "glbBytes": 427424,
+    "scaling": "小瓶含盖目标高约0.82、宽约0.42；根缩放0.92，外观组转向-Back。",
+    "connectors": [
+      "固定密封瓶盖",
+      "双肩带",
+      "贴背软垫"
+    ],
+    "materials": [
+      "单层浅透明瓶身",
+      "深灰金属盖",
+      "固定绿色苔藓"
+    ],
+    "recognitionPoints": [
+      "封闭小瓶",
+      "绿色苔藓",
+      "深灰瓶盖"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "omittedSourceParts": [
+      6
+    ],
+    "v1SocketWorldReference": [
+      0,
+      2.1,
+      -0.43
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.48,
+      -0.39
+    ],
+    "note": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice."
+  },
+  {
+    "id": "cw6-ear-blue-glass-pair",
+    "name": "蓝芯封闭玻璃管耳饰",
+    "slot": "ear",
+    "anchor": "ear-pair",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.135568567216084,
+        2.5020013184530043,
+        0.19648977465421796
+      ],
+      "max": [
+        1.135568567216084,
+        3.3260458584565162,
+        0.5035102253457819
+      ],
+      "size": [
+        2.271137134432168,
+        0.8240445400035119,
+        0.307020450691564
+      ]
+    },
+    "measuredSize": [
+      2.271137134432168,
+      0.8240445400035119,
+      0.307020450691564
+    ],
+    "triangles": 2872,
+    "glbBytes": 88364,
+    "scaling": "单管高约0.62、直径约0.21；左右中心X=±0.98、Y=2.50、Z=0.35，一对占ear。",
+    "connectors": [
+      "低敏金色耳钩",
+      "跳环",
+      "透明防磨垫；左右一对为一个资产"
+    ],
+    "materials": [
+      "浅蓝透明玻璃 opacity≈0.22、depthWrite=false",
+      "纯色蓝内芯",
+      "金色耳钩"
+    ],
+    "recognitionPoints": [
+      "一对圆头短玻璃管",
+      "纯蓝内芯",
+      "无刻度标签"
+    ],
+    "retainedSourceParts": "reference-only-pair",
+    "omittedSourceParts": "原刻度、液面分层和实验语义；参考重建为封闭装饰耳饰",
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw6-clip-ore",
+    "name": "灰黑母岩紫蓝晶点发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.7,
+      3.37,
+      0.52
+    ],
+    "rootRotation": [
+      0.03,
+      -0.14,
+      -0.05
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.3676752974735777,
+        3.3254133508716737,
+        0.26525819868320355
+      ],
+      "max": [
+        1.0797865363325558,
+        3.841770889320771,
+        0.7991900382957
+      ],
+      "size": [
+        0.7121112388589781,
+        0.5163575384490975,
+        0.5339318396124965
+      ]
+    },
+    "measuredSize": [
+      0.7121112388589781,
+      0.5163575384490975,
+      0.5339318396124965
+    ],
+    "triangles": 2100,
+    "glbBytes": 65400,
+    "scaling": "母岩与晶点目标宽约0.66、高约0.48；根缩放0.88，使用封闭圆润岩体。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "灰黑母岩",
+      "紫色晶点",
+      "浅蓝晶点",
+      "磨圆晶体边缘"
+    ],
+    "recognitionPoints": [
+      "灰黑岩块",
+      "紫/浅蓝点缀"
+    ],
+    "retainedSourceParts": "reference-only-closed-rounded-rock-and-crystals",
+    "omittedSourceParts": "原非连续粗糙碎面；为避免平滑开裂改为封闭参考重建，不新增矿物名称或含量",
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  }
+]

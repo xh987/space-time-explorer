@@ -1,0 +1,874 @@
+[
+  {
+    "id": "cw8-tool-weight",
+    "name": "双圆顶砝码掌侧握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.72,
+      1.46,
+      0.64
+    ],
+    "rootRotation": [
+      0.08,
+      -0.1,
+      -0.1
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.46670101890918436,
+        1.112837824119915,
+        0.4952831405353827
+      ],
+      "max": [
+        0.9878041253580435,
+        1.9431240788749182,
+        0.8018545366970337
+      ],
+      "size": [
+        0.5211031064488592,
+        0.8302862547550032,
+        0.30657139616165097
+      ]
+    },
+    "measuredSize": [
+      0.5211031064488592,
+      0.8302862547550032,
+      0.30657139616165097
+    ],
+    "scaling": "双码与托座目标宽约0.52、高约0.60；掌套向下延伸。",
+    "connectors": [
+      "固定短托座",
+      "皮质掌侧握套",
+      "固定腕带"
+    ],
+    "materials": [
+      "深灰绿哑光金属",
+      "黄铜托座",
+      "棕皮握套"
+    ],
+    "recognitionPoints": [
+      "大小两枚砝码",
+      "圆顶小钮",
+      "无天平"
+    ],
+    "knownRisks": [
+      "Static palm-side carry sleeve/wrist loop; no articulated finger grip or functional navigation.",
+      "Alternate poses and hand-bone retargeting require runtime regression."
+    ],
+    "retainedSourceParts": "reference-only-two-weights-rebuilt; source mesh 4 inspected but not retained wholesale",
+    "omittedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      "balance chains from 4"
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-hat-general-plume",
+    "name": "棕金兜鍪红缨头饰",
+    "slot": "headwear",
+    "anchor": "hat",
+    "rootPosition": [
+      0,
+      3.73,
+      0.47
+    ],
+    "rootRotation": [
+      0.02,
+      0,
+      -0.03
+    ],
+    "rootScale": [
+      0.94,
+      0.94,
+      0.94
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.39857070588248666,
+        3.7564634346252457,
+        0.0686402048491409
+      ],
+      "max": [
+        0.4146422948909838,
+        4.573115479438736,
+        0.8820702592482506
+      ],
+      "size": [
+        0.8132130007734705,
+        0.8166520448134906,
+        0.8134300543991096
+      ]
+    },
+    "measuredSize": [
+      0.8132130007734705,
+      0.8166520448134906,
+      0.8134300543991096
+    ],
+    "scaling": "盔体宽约0.79，红缨缩短并圆钝；根位置 [0,3.73,0.47]，根缩放0.94；以最终安全框验收。",
+    "connectors": [
+      "弧形贴头软垫",
+      "隐蔽帽梳"
+    ],
+    "materials": [
+      "棕褐盔体",
+      "哑金帽檐和顶座",
+      "朱红冠缨"
+    ],
+    "recognitionPoints": [
+      "圆顶兜鍪",
+      "金色横檐",
+      "红色短缨"
+    ],
+    "knownRisks": [
+      "Static v1 fit; alternate hairstyles and accessories require runtime regression."
+    ],
+    "retainedSourceParts": "reference-only-helmet-and-plume-rebuilt; source mesh 6 plume inspected",
+    "omittedSourceParts": [
+      0,
+      1,
+      2,
+      5,
+      "face/body parts of 3/4"
+    ],
+    "v1SocketWorldReference": [
+      0,
+      4,
+      0.02
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.27,
+      0.45
+    ],
+    "note": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice."
+  },
+  {
+    "id": "cw8-clip-armor",
+    "name": "圆边陶棕甲片发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.84,
+      3.34,
+      0.68
+    ],
+    "rootRotation": [
+      0.02,
+      0.08,
+      0.04
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.1436326194978121,
+        3.3789723480738987,
+        0.4978635424491154
+      ],
+      "max": [
+        -0.4229197255595296,
+        3.9583623486986497,
+        0.8132381083861094
+      ],
+      "size": [
+        0.7207128939382825,
+        0.579390000624751,
+        0.31537456593699403
+      ]
+    },
+    "measuredSize": [
+      0.7207128939382825,
+      0.579390000624751,
+      0.31537456593699403
+    ],
+    "scaling": "三层弧形甲片宽约0.62、高约0.55，侧带向右延伸；根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "弧形叠压陶棕甲片",
+      "深棕侧带",
+      "压平铆钉",
+      "圆角带扣"
+    ],
+    "recognitionPoints": [
+      "肩部弧线",
+      "三层叠压",
+      "侧边连接带"
+    ],
+    "knownRisks": [
+      "Independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression.",
+      "Small relief details can simplify at 36px; inspect actual runtime mipmaps."
+    ],
+    "retainedSourceParts": "reference-only-shoulder-lame-layering-rebuilt; no square stud board or fragmented silhouette retained",
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-tool-bronze-jue",
+    "name": "圆腹流影青铜握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.72,
+      1.45,
+      0.64
+    ],
+    "rootRotation": [
+      0.08,
+      -0.1,
+      -0.08
+    ],
+    "rootScale": [
+      0.81,
+      0.81,
+      0.81
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.38481268606238817,
+        1.180320215062649,
+        0.4446413250723267
+      ],
+      "max": [
+        1.132032609305337,
+        1.978667908135169,
+        0.8837164683130487
+      ],
+      "size": [
+        0.7472199232429488,
+        0.79834769307252,
+        0.43907514324072205
+      ]
+    },
+    "measuredSize": [
+      0.7472199232429488,
+      0.79834769307252,
+      0.43907514324072205
+    ],
+    "scaling": "腹与短流尾保持本地比例；根缩放0.81，最终复测世界总高约0.80（含握套腕带），不是整体缩小旧长流模型。",
+    "connectors": [
+      "三足固定座",
+      "掌侧皮质握套",
+      "腕带"
+    ],
+    "materials": [
+      "青铜棕金",
+      "深色腹部",
+      "棕皮握套"
+    ],
+    "recognitionPoints": [
+      "圆腹",
+      "流与尾的不对称轮廓",
+      "双短柱"
+    ],
+    "knownRisks": [
+      "Static palm-side carry sleeve/wrist loop; no articulated finger grip or functional navigation.",
+      "Alternate poses and hand-bone retargeting require runtime regression."
+    ],
+    "retainedSourceParts": "reference-only-vessel-profile-rebuilt; source mesh 0 body/spout and mesh 1 legs inspected",
+    "omittedSourceParts": [
+      "long legs and original tall posts not retained at original scale"
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-clip-ammonite",
+    "name": "螺旋菊石印记圆角发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.84,
+      3.34,
+      0.68
+    ],
+    "rootRotation": [
+      0.02,
+      0.08,
+      -0.03
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.1150277868223855,
+        3.369762924281461,
+        0.5087546132507028
+      ],
+      "max": [
+        -0.5465540806551336,
+        3.925866286120378,
+        0.8303413529047856
+      ],
+      "size": [
+        0.5684737061672519,
+        0.5561033618389173,
+        0.3215867396540828
+      ]
+    },
+    "measuredSize": [
+      0.5684737061672519,
+      0.5561033618389173,
+      0.3215867396540828
+    ],
+    "scaling": "螺壳直径约0.61、厚约0.25；螺旋与短肋贴合壳面；根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "深灰立体螺壳",
+      "灰绿体螺层",
+      "米白螺旋与短肋",
+      "隐藏薄夹座"
+    ],
+    "recognitionPoints": [
+      "圆形螺壳轮廓",
+      "白色螺旋",
+      "少量短肋"
+    ],
+    "knownRisks": [
+      "Independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression.",
+      "Small relief details can simplify at 36px; inspect actual runtime mipmaps."
+    ],
+    "retainedSourceParts": "reference-only-ammonite-spiral-rebuilt-as-rounded-solid-shell; source slab parts 0 and 1 not retained",
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-clip-cell-slide",
+    "name": "绿色细胞阵列透明封片发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.84,
+      3.35,
+      0.68
+    ],
+    "rootRotation": [
+      0.02,
+      -0.08,
+      -0.04
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.5138549892916573,
+        3.3829586555970335,
+        0.4655324444562078
+      ],
+      "max": [
+        1.1874663968162165,
+        3.9141733324727426,
+        0.8198670038475022
+      ],
+      "size": [
+        0.6736114075245592,
+        0.5312146768757091,
+        0.35433455939129443
+      ]
+    },
+    "measuredSize": [
+      0.6736114075245592,
+      0.5312146768757091,
+      0.35433455939129443
+    ],
+    "scaling": "只保留中央组织区的视觉特征；封片目标宽约0.72、高约0.58。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "绿色组织底",
+      "浅绿细胞环",
+      "紫色中心点",
+      "透明圆角封壳"
+    ],
+    "recognitionPoints": [
+      "四列三行细胞环",
+      "绿色阵列",
+      "透明薄片"
+    ],
+    "knownRisks": [
+      "Independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression.",
+      "Small relief details can simplify at 36px; inspect actual runtime mipmaps."
+    ],
+    "retainedSourceParts": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-back-closed-bottle",
+    "name": "空瓶植物浮雕小背包",
+    "slot": "back",
+    "anchor": "back-torso",
+    "rootPosition": [
+      0,
+      1.67,
+      -0.83
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.33553860783576966,
+        1.67,
+        -1.109
+      ],
+      "max": [
+        0.33553860783576966,
+        2.5821704697608947,
+        -0.2332387495040893
+      ],
+      "size": [
+        0.6710772156715393,
+        0.9121704697608948,
+        0.8757612504959107
+      ]
+    },
+    "measuredSize": [
+      0.6710772156715393,
+      0.9121704697608948,
+      0.8757612504959107
+    ],
+    "scaling": "空瓶目标高约0.88、直径约0.62；根缩放0.90，外观朝 -Z。",
+    "connectors": [
+      "固定瓶盖",
+      "圆滑底托",
+      "贴背软垫",
+      "双肩带",
+      "顶部提手"
+    ],
+    "materials": [
+      "浅青透明瓶壳",
+      "哑金瓶盖",
+      "固定绿叶浮雕",
+      "棕皮肩带"
+    ],
+    "recognitionPoints": [
+      "圆腹玻璃瓶轮廓",
+      "金色瓶盖",
+      "绿色枝叶"
+    ],
+    "knownRisks": [
+      "Default outfit static fit only; tops, capes, long hair and shoulder straps require outfitZ regression.",
+      "Empty sealed bottle and fixed plant relief only; transparent layers are sorted in the harness, mobile transparency and cape depth must be rechecked."
+    ],
+    "retainedSourceParts": [
+      1,
+      2,
+      7
+    ],
+    "omittedSourceParts": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "v1SocketWorldReference": [
+      0,
+      2.1,
+      -0.43
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.43,
+      -0.4
+    ],
+    "note": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice."
+  },
+  {
+    "id": "cw8-clip-plant-cell",
+    "name": "圆角植物细胞浮雕发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.84,
+      3.34,
+      0.68
+    ],
+    "rootRotation": [
+      0.02,
+      0.08,
+      0.04
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.1362771104563647,
+        3.3409738072692488,
+        0.46208152885243126
+      ],
+      "max": [
+        -0.5689790957424391,
+        3.971952272234865,
+        0.8342091087043018
+      ],
+      "size": [
+        0.5672980147139256,
+        0.630978464965616,
+        0.3721275798518705
+      ]
+    },
+    "measuredSize": [
+      0.5672980147139256,
+      0.630978464965616,
+      0.3721275798518705
+    ],
+    "scaling": "只复用植物细胞主体；目标宽约0.58、高约0.68，去除支架和文字牌。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "绿色细胞壁",
+      "浅绿液泡",
+      "紫色细胞核",
+      "深绿叶绿体"
+    ],
+    "recognitionPoints": [
+      "圆角方形细胞",
+      "大液泡",
+      "紫色核与绿叶"
+    ],
+    "knownRisks": [
+      "Independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression.",
+      "Small relief details can simplify at 36px; inspect actual runtime mipmaps."
+    ],
+    "retainedSourceParts": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-clip-rubber-drop",
+    "name": "米白橡胶液滴浮雕发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.84,
+      3.35,
+      0.68
+    ],
+    "rootRotation": [
+      0.02,
+      -0.08,
+      -0.04
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.5304076281260885,
+        3.3730229045314912,
+        0.45761079153713796
+      ],
+      "max": [
+        1.1748553301672298,
+        3.8902797566466676,
+        0.8643740270891064
+      ],
+      "size": [
+        0.6444477020411412,
+        0.5172568521151764,
+        0.4067632355519684
+      ]
+    },
+    "measuredSize": [
+      0.6444477020411412,
+      0.5172568521151764,
+      0.4067632355519684
+    ],
+    "scaling": "胶块目标宽约0.68、高约0.54；液滴放大并固定于正面，根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "米白胶块",
+      "奶白固定液滴",
+      "浅棕包边"
+    ],
+    "recognitionPoints": [
+      "圆角方块",
+      "奶白水滴浮雕"
+    ],
+    "knownRisks": [
+      "Independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression.",
+      "Material identification is weak: the cream rounded block can read as white soap or eraser. Preserve dependence on the milky fixed drop and source comparison; do not use it for rubber-performance, sap, adhesive or industrial claims."
+    ],
+    "retainedSourceParts": [
+      0,
+      2
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-clip-charcoal",
+    "name": "圆孔灰黑炭块金属包边发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.84,
+      3.34,
+      0.68
+    ],
+    "rootRotation": [
+      0.02,
+      0.08,
+      -0.05
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.1631158422091232,
+        3.28760032454843,
+        0.3987292103711744
+      ],
+      "max": [
+        -0.4907180133633199,
+        4.000347738666088,
+        0.9457057785043959
+      ],
+      "size": [
+        0.6723978288458033,
+        0.7127474141176577,
+        0.5469765681332215
+      ]
+    },
+    "measuredSize": [
+      0.6723978288458033,
+      0.7127474141176577,
+      0.5469765681332215
+    ],
+    "scaling": "从三块组合中只取上方一块并重建圆钝孔缘；目标宽约0.58、高约0.64。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "灰黑炭体",
+      "深黑孔底",
+      "灰绿孔壁",
+      "哑金包边"
+    ],
+    "recognitionPoints": [
+      "单块多孔炭",
+      "圆形深孔",
+      "金属窄边"
+    ],
+    "knownRisks": [
+      "Independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression.",
+      "Charcoal pore recognition is reviewed on the default hood at 36–176px; it may still read as ordinary coal at very small sizes; no purification/adsorption claim."
+    ],
+    "retainedSourceParts": [
+      0,
+      1
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-ear-yak-tassel",
+    "name": "深棕牦牛毛短束耳坠",
+    "slot": "ear",
+    "anchor": "ear-pair",
+    "rootPosition": [
+      0,
+      0,
+      0
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.2490203416627783,
+        2.797049270066156,
+        0.25649417064181645
+      ],
+      "max": [
+        1.2490203416627783,
+        3.3605816331687985,
+        0.6954121937081996
+      ],
+      "size": [
+        2.4980406833255566,
+        0.5635323631026425,
+        0.43891802306638317
+      ]
+    },
+    "measuredSize": [
+      2.4980406833255566,
+      0.5635323631026425,
+      0.43891802306638317
+    ],
+    "scaling": "单束高约0.50、宽约0.28；左右中心 X=±1.04、Y=2.69、Z=0.46，略外移前移以离开帽兜。",
+    "connectors": [
+      "细金耳钩",
+      "固定跳环",
+      "青绿双束带",
+      "圆钝毛端封套"
+    ],
+    "materials": [
+      "深棕毛束",
+      "暖棕高光毛缕",
+      "青绿束带",
+      "哑金耳钩"
+    ],
+    "recognitionPoints": [
+      "短束毛发轮廓",
+      "青绿双带",
+      "左右成对"
+    ],
+    "knownRisks": [
+      "One fixed pair occupies ear; no swing simulation. Long hair, hood, helmet and mask-strap occlusion need runtime regression."
+    ],
+    "retainedSourceParts": [
+      2,
+      3
+    ],
+    "omittedSourceParts": [
+      0
+    ],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw8-clip-color-chart",
+    "name": "圆环比色卡圆角发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.84,
+      3.29,
+      0.69
+    ],
+    "rootRotation": [
+      0.02,
+      0.08,
+      0.03
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.167934500544959,
+        3.297464231241344,
+        0.47612236321705603
+      ],
+      "max": [
+        -0.5310046710495854,
+        3.881044476652188,
+        0.8194659690670014
+      ],
+      "size": [
+        0.6369298294953737,
+        0.5835802454108441,
+        0.3433436058499454
+      ]
+    },
+    "measuredSize": [
+      0.6369298294953737,
+      0.5835802454108441,
+      0.3433436058499454
+    ],
+    "scaling": "近方卡宽约0.70、高约0.64；右环比旧版放大约1.4倍；根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "六块原色标",
+      "六段圆形比色环",
+      "浅色观察窗",
+      "米白近方卡面",
+      "浅青圆角包边"
+    ],
+    "recognitionPoints": [
+      "双列六色块",
+      "右下大圆环",
+      "近方轮廓"
+    ],
+    "knownRisks": [
+      "Independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression.",
+      "Small relief details can simplify at 36px; inspect actual runtime mipmaps."
+    ],
+    "retainedSourceParts": "reference-only-six-swatches-and-lower-right-ring-rebuilt; title texture part 2 and bottom strip part 10 deliberately omitted",
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  }
+]

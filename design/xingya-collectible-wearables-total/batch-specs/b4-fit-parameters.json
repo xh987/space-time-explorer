@@ -1,0 +1,852 @@
+[
+  {
+    "id": "cw4-tool-compass-history",
+    "name": "旧学堂指南针对表握具",
+    "slot": "tool",
+    "anchor": "handR-legacy-plusX",
+    "rootPosition": [
+      0.72,
+      1.48,
+      0.64
+    ],
+    "rootRotation": [
+      0.08,
+      -0.1,
+      -0.1
+    ],
+    "rootScale": [
+      1,
+      1,
+      1
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.3776191217504455,
+        0.9248693198749732,
+        0.48068755890547793
+      ],
+      "max": [
+        1.0677839458860534,
+        1.8741404927998981,
+        0.7417277645881502
+      ],
+      "size": [
+        0.690164824135608,
+        0.9492711729249249,
+        0.2610402056826722
+      ]
+    },
+    "measuredSize": [
+      0.690164824135608,
+      0.9492711729249249,
+      0.2610402056826722
+    ],
+    "scaling": "整枚指南针目标高约0.78、宽约0.62；根缩放1.0。",
+    "connectors": [
+      "背面皮质短握套",
+      "固定腕带",
+      "圆钝顶环"
+    ],
+    "materials": [
+      "原表盘贴图内嵌",
+      "黄铜外壳",
+      "红白指针",
+      "棕皮握套"
+    ],
+    "recognitionPoints": [
+      "圆表盘",
+      "红白星形指针",
+      "顶部挂环"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-founding-medal",
+    "name": "红星庆典纪念章发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.7,
+      3.34,
+      0.51
+    ],
+    "rootRotation": [
+      0.03,
+      0.15,
+      0.06
+    ],
+    "rootScale": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.9370319353778123,
+        3.326490402953441,
+        0.2968206267272368
+      ],
+      "max": [
+        -0.4949121794068586,
+        3.995660405104327,
+        0.5994146448724198
+      ],
+      "size": [
+        0.44211975597095365,
+        0.669170002150886,
+        0.302594018145183
+      ]
+    },
+    "measuredSize": [
+      0.44211975597095365,
+      0.669170002150886,
+      0.302594018145183
+    ],
+    "scaling": "完整绶带与圆章目标高约0.72；根缩放0.90。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "原金色章体与红星",
+      "红黑绶带",
+      "原正面贴图"
+    ],
+    "recognitionPoints": [
+      "金星圆章",
+      "红绶带"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-back-spicepouch",
+    "name": "香料色浮雕小背袋",
+    "slot": "back",
+    "anchor": "back-torso",
+    "rootPosition": [
+      0,
+      1.67,
+      -0.84
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      0.94,
+      0.94,
+      0.94
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.35388230383396146,
+        1.6700000000000002,
+        -1.07218
+      ],
+      "max": [
+        0.35073869228363036,
+        2.5125519359111785,
+        -0.21883961439132693
+      ],
+      "size": [
+        0.7046209961175918,
+        0.8425519359111784,
+        0.853340385608673
+      ]
+    },
+    "measuredSize": [
+      0.7046209961175918,
+      0.8425519359111784,
+      0.853340385608673
+    ],
+    "scaling": "袋身目标约0.66宽、0.74高；根缩放0.94并整体转向 -Z 外观面。",
+    "connectors": [
+      "固定提手",
+      "双肩带",
+      "贴背软垫",
+      "束口绳"
+    ],
+    "materials": [
+      "土黄布袋",
+      "红褐/深褐固定浮雕",
+      "棕绳与肩带"
+    ],
+    "recognitionPoints": [
+      "方形软袋",
+      "红褐颗粒簇",
+      "顶部提手"
+    ],
+    "retainedSourceParts": [
+      0,
+      1
+    ],
+    "omittedSourceParts": [
+      2,
+      3,
+      4
+    ],
+    "v1SocketWorldReference": [
+      0,
+      2.1,
+      -0.43
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.43,
+      -0.41
+    ],
+    "note": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice."
+  },
+  {
+    "id": "cw4-back-icecore",
+    "name": "极地冰层研究筒背包",
+    "slot": "back",
+    "anchor": "back-torso",
+    "rootPosition": [
+      0,
+      1.58,
+      -0.82
+    ],
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.33129407167434693,
+        1.58,
+        -1.0312
+      ],
+      "max": [
+        0.3283511161804199,
+        2.4567720460891724,
+        -0.2384881496429443
+      ],
+      "size": [
+        0.6596451878547669,
+        0.8767720460891724,
+        0.7927118503570556
+      ]
+    },
+    "measuredSize": [
+      0.6596451878547669,
+      0.8767720460891724,
+      0.7927118503570556
+    ],
+    "scaling": "整筒含顶环目标高约0.98、直径约0.48；根缩放0.88。",
+    "connectors": [
+      "背部弧面软垫",
+      "双肩带",
+      "固定顶环"
+    ],
+    "materials": [
+      "浅蓝透明外筒",
+      "深蓝冰层",
+      "白色分层",
+      "棕色底座"
+    ],
+    "recognitionPoints": [
+      "细长透明筒",
+      "蓝色冰层",
+      "顶部圆环"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "omittedSourceParts": [],
+    "v1SocketWorldReference": [
+      0,
+      2.1,
+      -0.43
+    ],
+    "localOffsetIfParentedToSocket": [
+      0,
+      -0.52,
+      -0.39
+    ],
+    "note": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice."
+  },
+  {
+    "id": "cw4-clip-volunteer-heart",
+    "name": "红心白星纪念发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.72,
+      3.35,
+      0.52
+    ],
+    "rootRotation": [
+      0.03,
+      0.15,
+      -0.05
+    ],
+    "rootScale": [
+      0.86,
+      0.86,
+      0.86
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.9701575702894769,
+        3.3400290720922157,
+        0.3117050561901371
+      ],
+      "max": [
+        -0.4382531124194866,
+        3.9469025461795084,
+        0.6307448161961092
+      ],
+      "size": [
+        0.5319044578699903,
+        0.6068734740872928,
+        0.3190397600059721
+      ]
+    },
+    "measuredSize": [
+      0.5319044578699903,
+      0.6068734740872928,
+      0.3190397600059721
+    ],
+    "scaling": "红心与托座目标高约0.68；根缩放0.86。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "红心",
+      "白星",
+      "蓝托座",
+      "金色细条"
+    ],
+    "recognitionPoints": [
+      "红心白星",
+      "蓝色底托"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-flag",
+    "name": "五星红旗圆角封装发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.66,
+      3.43,
+      0.53
+    ],
+    "rootRotation": [
+      0.02,
+      0.1,
+      0
+    ],
+    "rootScale": [
+      0.86,
+      0.86,
+      0.86
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.971702213195853,
+        3.42091193549184,
+        0.3037882014915
+      ],
+      "max": [
+        -0.35259062371996047,
+        3.8440628737391656,
+        0.5869129896607393
+      ],
+      "size": [
+        0.6191115894758925,
+        0.42315093824732575,
+        0.28312478816923936
+      ]
+    },
+    "measuredSize": [
+      0.6191115894758925,
+      0.42315093824732575,
+      0.28312478816923936
+    ],
+    "scaling": "仅保留原旗面网格，目标宽约0.68、高约0.45；根缩放0.86，不做图案重绘。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "原五星红旗贴图",
+      "透明圆角封装",
+      "金色隐藏夹件"
+    ],
+    "recognitionPoints": [
+      "原旗面红黄配色",
+      "五星布局"
+    ],
+    "retainedSourceParts": [
+      2
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-unity",
+    "name": "红星彩珠团结纪念发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.7,
+      3.32,
+      0.51
+    ],
+    "rootRotation": [
+      0.03,
+      0.15,
+      0.05
+    ],
+    "rootScale": [
+      0.86,
+      0.86,
+      0.86
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.9443616478815378,
+        3.310085943335365,
+        0.3075253036700733
+      ],
+      "max": [
+        -0.5012811063316027,
+        3.967935874447903,
+        0.5989848584571551
+      ],
+      "size": [
+        0.44308054154993504,
+        0.6578499311125383,
+        0.2914595547870818
+      ]
+    },
+    "measuredSize": [
+      0.44308054154993504,
+      0.6578499311125383,
+      0.2914595547870818
+    ],
+    "scaling": "章体与绶带目标高约0.74；根缩放0.86。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "金色外圈",
+      "红色章面",
+      "六色彩珠",
+      "红蓝绶带"
+    ],
+    "recognitionPoints": [
+      "中央白星",
+      "彩色围珠",
+      "双绶带"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-civilized-web",
+    "name": "网络文明盾牌书签发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.72,
+      3.35,
+      0.51
+    ],
+    "rootRotation": [
+      0.03,
+      0.15,
+      0.07
+    ],
+    "rootScale": [
+      0.86,
+      0.86,
+      0.86
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.8901649157370922,
+        3.3156006014032036,
+        0.31997623610889
+      ],
+      "max": [
+        -0.5994446127511309,
+        4.011624891526713,
+        0.5755446897656915
+      ],
+      "size": [
+        0.2907203029859613,
+        0.6960242901235096,
+        0.25556845365680153
+      ]
+    },
+    "measuredSize": [
+      0.2907203029859613,
+      0.6960242901235096,
+      0.25556845365680153
+    ],
+    "scaling": "狭长牌体目标高约0.76；根缩放0.86，底端加圆头。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "深蓝牌体",
+      "金色顶饰",
+      "白色盾牌",
+      "绿色对勾"
+    ],
+    "recognitionPoints": [
+      "WiFi 弧线",
+      "盾牌对勾",
+      "狭长书签轮廓"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-dove",
+    "name": "和平鸽橄榄枝纪念发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.7,
+      3.32,
+      0.52
+    ],
+    "rootRotation": [
+      0.03,
+      0.15,
+      -0.04
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.9173372857560739,
+        3.312712826323267,
+        0.3087062223238781
+      ],
+      "max": [
+        -0.4622809517446712,
+        3.979974453672817,
+        0.63506873986516
+      ],
+      "size": [
+        0.45505633401140266,
+        0.66726162734955,
+        0.32636251754128187
+      ]
+    },
+    "measuredSize": [
+      0.45505633401140266,
+      0.66726162734955,
+      0.32636251754128187
+    ],
+    "scaling": "圆章、鸽翼和绶带目标高约0.74；根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "白鸽与橄榄枝",
+      "蓝绿章面",
+      "金色外圈",
+      "蓝绿绶带"
+    ],
+    "recognitionPoints": [
+      "白鸽侧影",
+      "橄榄枝",
+      "双绶带"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-medal-rays",
+    "name": "金星放射纪念章发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.7,
+      3.33,
+      0.52
+    ],
+    "rootRotation": [
+      0.03,
+      0.14,
+      0.03
+    ],
+    "rootScale": [
+      0.86,
+      0.86,
+      0.86
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -1.088289580410667,
+        3.3257351388020737,
+        0.31581533447235044
+      ],
+      "max": [
+        -0.34943318934394785,
+        4.0929483173236845,
+        0.611849748975073
+      ],
+      "size": [
+        0.7388563910667191,
+        0.7672131785216108,
+        0.2960344145027226
+      ]
+    },
+    "measuredSize": [
+      0.7388563910667191,
+      0.7672131785216108,
+      0.2960344145027226
+    ],
+    "scaling": "章体与绶带目标高约0.76；放射条全部使用圆头几何。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "金色圆章与星",
+      "红色章心和绶带",
+      "圆头金色放射条"
+    ],
+    "recognitionPoints": [
+      "中央金星",
+      "放射光芒",
+      "红绶带"
+    ],
+    "retainedSourceParts": "central-star-and-ribbons-retained-plus-rounded-ray-rebuild",
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-honeycomb",
+    "name": "圆润蜂巢块发夹",
+    "slot": "hairClip",
+    "anchor": "hair-right",
+    "rootPosition": [
+      0.7,
+      3.39,
+      0.5
+    ],
+    "rootRotation": [
+      0.03,
+      -0.14,
+      -0.06
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        0.40546725278827256,
+        3.370665131161711,
+        0.28190383939087893
+      ],
+      "max": [
+        1.0198159668190652,
+        3.8667085088288364,
+        0.6146466294668107
+      ],
+      "size": [
+        0.6143487140307926,
+        0.49604337766712536,
+        0.33274279007593177
+      ]
+    },
+    "measuredSize": [
+      0.6143487140307926,
+      0.49604337766712536,
+      0.33274279007593177
+    ],
+    "scaling": "蜡块目标宽约0.74、高约0.52；根缩放0.88。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "棕色蜡底",
+      "金色六边巢室",
+      "加厚圆钝孔缘"
+    ],
+    "recognitionPoints": [
+      "六边形巢格",
+      "金黄蜡色"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  },
+  {
+    "id": "cw4-clip-ph-strip",
+    "name": "圆边色阶纸条发夹",
+    "slot": "hairClip",
+    "anchor": "hair-left",
+    "rootPosition": [
+      -0.73,
+      3.35,
+      0.52
+    ],
+    "rootRotation": [
+      0.03,
+      0.14,
+      0.05
+    ],
+    "rootScale": [
+      0.88,
+      0.88,
+      0.88
+    ],
+    "measuredWorldBounds": {
+      "min": [
+        -0.8940386144596328,
+        3.3394076932248806,
+        0.32817113105553397
+      ],
+      "max": [
+        -0.6085272960736297,
+        4.047512067158393,
+        0.5701300437996988
+      ],
+      "size": [
+        0.2855113183860032,
+        0.7081043739335122,
+        0.2419589127441648
+      ]
+    },
+    "measuredSize": [
+      0.2855113183860032,
+      0.7081043739335122,
+      0.2419589127441648
+    ],
+    "scaling": "长条目标高约0.76、宽约0.23；根缩放0.88，外加透明圆角封片。",
+    "connectors": [
+      "隐藏式圆角鸭嘴夹",
+      "薄软胶垫"
+    ],
+    "materials": [
+      "原 pH 标题贴图",
+      "六块原有色阶",
+      "透明封装",
+      "白色纸基"
+    ],
+    "recognitionPoints": [
+      "竖长条",
+      "六色彩块",
+      "pH 字样"
+    ],
+    "retainedSourceParts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "omittedSourceParts": [],
+    "localOffsetIfParentedToSocket": null,
+    "note": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform."
+  }
+]

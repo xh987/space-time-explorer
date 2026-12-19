@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-19T18:05:03.303332+00:00",
+  "packages": [
+    {
+      "batch": "b2",
+      "directory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b2",
+      "directoryBytes": 20315332,
+      "directoryFiles": 199,
+      "zipPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b2.zip",
+      "zipBytes": 11522199,
+      "zipSha256": "8e60a68fbf0d80a6be2e2ff82990077149ae86b998cea03d9f6dc4c40b6ffdb3",
+      "checksummedFiles": 198,
+      "commit": "296c45908ecd36d5c4c7066d4d8b7b144bb267ee"
+    },
+    {
+      "batch": "b3",
+      "directory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b3",
+      "directoryBytes": 22038974,
+      "directoryFiles": 236,
+      "zipPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b3.zip",
+      "zipBytes": 13944249,
+      "zipSha256": "dcfc0d88fab0d0d9e737560da1627e544892743c4536907bfc2c01ff6107ce32",
+      "checksummedFiles": 235,
+      "commit": "bc5997bcb3b89397d2f0e7e34d9db4b38a35042a"
+    },
+    {
+      "batch": "b4",
+      "directory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b4",
+      "directoryBytes": 22964057,
+      "directoryFiles": 226,
+      "zipPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b4.zip",
+      "zipBytes": 12629314,
+      "zipSha256": "f827084ebef5d0d5a483deabbba63a4329d3286b182c64b39fa60229a5d6b3eb",
+      "checksummedFiles": 225,
+      "commit": "5359bf03baf98e20cfcec27f43a6ea19ced3f3a5"
+    },
+    {
+      "batch": "b5",
+      "directory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b5",
+      "directoryBytes": 23657960,
+      "directoryFiles": 229,
+      "zipPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b5.zip",
+      "zipBytes": 13747257,
+      "zipSha256": "b6a14409c82d5aca36f98ff21bb1d1e143469152b9d87e640dc644202a2b8bd3",
+      "checksummedFiles": 228,
+      "commit": "1d56e9c2f1e03b0379d667667a64af10dbed8236"
+    },
+    {
+      "batch": "b6",
+      "directory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b6",
+      "directoryBytes": 17947108,
+      "directoryFiles": 195,
+      "zipPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b6.zip",
+      "zipBytes": 10764326,
+      "zipSha256": "918deed12c80fc63c3de4083d9712f1667641e8b61a134656132688410c5faf2",
+      "checksummedFiles": 194,
+      "commit": "d90918990b9cb3c1bdc3fe0e4f15706a0ad9dfeb"
+    },
+    {
+      "batch": "b7",
+      "directory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b7",
+      "directoryBytes": 15653533,
+      "directoryFiles": 192,
+      "zipPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b7.zip",
+      "zipBytes": 10630040,
+      "zipSha256": "b57180c8532871d2066dc146c03e42de36ed4a974edfdb2c6220805568e76234",
+      "checksummedFiles": 191,
+      "commit": "d60fa99f51a75c9fbbf790a19e7f932481dd137d"
+    },
+    {
+      "batch": "b8",
+      "directory": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b8",
+      "directoryBytes": 17894321,
+      "directoryFiles": 235,
+      "zipPath": "/trae/shared/agv2_97119af71f6d6b53a7c27dcfc7d668e4fb3d9a15/xingya-collectible-wearables-b8.zip",
+      "zipBytes": 13572986,
+      "zipSha256": "b876ba60f18a22380cc01cef264ed4c407d3e732d40a92fd635ef4715169878d",
+      "checksummedFiles": 234,
+      "commit": "5f554467c6eedcb263617703166fdc937ec8dd39"
+    }
+  ]
+}

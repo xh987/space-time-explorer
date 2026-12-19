@@ -1,0 +1,2523 @@
+{
+  "schema": "xingya-wearable-design-handoff/v4",
+  "exportedAt": "2026-12-19T16:58:29.337Z",
+  "batch": 4,
+  "sourcePack": {
+    "file": "ste-collectibles-100-final-v1.zip",
+    "bytes": 10416225,
+    "sha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+    "selection": "remaining-NEXT-12"
+  },
+  "status": "design-candidate-only-not-registered-in-production-commerce; mor-007 requires explicit content/compliance approval before any publication",
+  "coordinateSystem": "v1-normalized-avatar-root",
+  "avatar": {
+    "base": "xingya-base.glb",
+    "sha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "normalizedHeight": 4.15,
+    "front": "+Z"
+  },
+  "slotRules": {
+    "headwear": "与现有 headwear 互斥；全包头盔/帽兜覆盖发夹时隐藏对应发夹，潜水盔沿用清空 glasses/mask/ear、隐藏 hair 的旧规则。",
+    "hairClip": "新增独立 hairClip 层，不占用 hair/hairstyle；与 b2/b3/b4 所有发夹同槽互斥，可与普通 headwear、ear、glasses、mask 按例外规则共存。",
+    "ear": "与现有 ear 互斥；本批无新增耳饰。潜水盔清空 ear，大耳饰与面具绑带重叠时局部隐藏耳饰。",
+    "mask": "与现有 mask 互斥；任何 mask 按 R1 卸下 glasses，full 全脸面具执行 R2。本批无新增面饰。",
+    "back": "与现有 back、b2 毛线包、b3 种子袋及彼此互斥；与 bottom/shoes 无直接冲突，上衣/披风/长发需做出衣深和肩带回归。",
+    "tool": "与 b6-tool-pencil、b2 罗盘/沙瓶、b3 法槌/装饰瓶及彼此互斥；沿用掌侧握套和腕带，不声称手指骨骼握持或导航功能。"
+  },
+  "compatibility": "compatibility-rules.json",
+  "files": [
+    {
+      "id": "cw4-tool-compass-history",
+      "model": "models/cw4-tool-compass-history.glb",
+      "thumbnail176": "thumbs/cw4-tool-compass-history-176.webp",
+      "tryOn430": "tryon/cw4-tool-compass-history-430.png",
+      "tryOn375": "tryon/cw4-tool-compass-history-375.png",
+      "front520": "screenshots/cw4-tool-compass-history-front520.png",
+      "quarter520": "screenshots/cw4-tool-compass-history-quarter520.png",
+      "side520": "screenshots/cw4-tool-compass-history-side520.png",
+      "back520": "screenshots/cw4-tool-compass-history-back520.png"
+    },
+    {
+      "id": "cw4-clip-founding-medal",
+      "model": "models/cw4-clip-founding-medal.glb",
+      "thumbnail176": "thumbs/cw4-clip-founding-medal-176.webp",
+      "tryOn430": "tryon/cw4-clip-founding-medal-430.png",
+      "tryOn375": "tryon/cw4-clip-founding-medal-375.png",
+      "front520": "screenshots/cw4-clip-founding-medal-front520.png",
+      "quarter520": "screenshots/cw4-clip-founding-medal-quarter520.png",
+      "side520": "screenshots/cw4-clip-founding-medal-side520.png",
+      "hero327": "tryon/cw4-clip-founding-medal-hero327.png",
+      "avatar36": "avatars/cw4-clip-founding-medal-36.png",
+      "avatar48": "avatars/cw4-clip-founding-medal-48.png",
+      "avatar64": "avatars/cw4-clip-founding-medal-64.png",
+      "avatar36@2x": "avatars/cw4-clip-founding-medal-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-founding-medal-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-founding-medal-64@2x.png"
+    },
+    {
+      "id": "cw4-back-spicepouch",
+      "model": "models/cw4-back-spicepouch.glb",
+      "thumbnail176": "thumbs/cw4-back-spicepouch-176.webp",
+      "tryOn430": "tryon/cw4-back-spicepouch-430.png",
+      "tryOn375": "tryon/cw4-back-spicepouch-375.png",
+      "front520": "screenshots/cw4-back-spicepouch-front520.png",
+      "quarter520": "screenshots/cw4-back-spicepouch-quarter520.png",
+      "side520": "screenshots/cw4-back-spicepouch-side520.png",
+      "back520": "screenshots/cw4-back-spicepouch-back520.png"
+    },
+    {
+      "id": "cw4-back-icecore",
+      "model": "models/cw4-back-icecore.glb",
+      "thumbnail176": "thumbs/cw4-back-icecore-176.webp",
+      "tryOn430": "tryon/cw4-back-icecore-430.png",
+      "tryOn375": "tryon/cw4-back-icecore-375.png",
+      "front520": "screenshots/cw4-back-icecore-front520.png",
+      "quarter520": "screenshots/cw4-back-icecore-quarter520.png",
+      "side520": "screenshots/cw4-back-icecore-side520.png",
+      "back520": "screenshots/cw4-back-icecore-back520.png"
+    },
+    {
+      "id": "cw4-clip-volunteer-heart",
+      "model": "models/cw4-clip-volunteer-heart.glb",
+      "thumbnail176": "thumbs/cw4-clip-volunteer-heart-176.webp",
+      "tryOn430": "tryon/cw4-clip-volunteer-heart-430.png",
+      "tryOn375": "tryon/cw4-clip-volunteer-heart-375.png",
+      "front520": "screenshots/cw4-clip-volunteer-heart-front520.png",
+      "quarter520": "screenshots/cw4-clip-volunteer-heart-quarter520.png",
+      "side520": "screenshots/cw4-clip-volunteer-heart-side520.png",
+      "hero327": "tryon/cw4-clip-volunteer-heart-hero327.png",
+      "avatar36": "avatars/cw4-clip-volunteer-heart-36.png",
+      "avatar48": "avatars/cw4-clip-volunteer-heart-48.png",
+      "avatar64": "avatars/cw4-clip-volunteer-heart-64.png",
+      "avatar36@2x": "avatars/cw4-clip-volunteer-heart-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-volunteer-heart-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-volunteer-heart-64@2x.png"
+    },
+    {
+      "id": "cw4-clip-flag",
+      "model": "models/cw4-clip-flag.glb",
+      "thumbnail176": "thumbs/cw4-clip-flag-176.webp",
+      "tryOn430": "tryon/cw4-clip-flag-430.png",
+      "tryOn375": "tryon/cw4-clip-flag-375.png",
+      "front520": "screenshots/cw4-clip-flag-front520.png",
+      "quarter520": "screenshots/cw4-clip-flag-quarter520.png",
+      "side520": "screenshots/cw4-clip-flag-side520.png",
+      "hero327": "tryon/cw4-clip-flag-hero327.png",
+      "avatar36": "avatars/cw4-clip-flag-36.png",
+      "avatar48": "avatars/cw4-clip-flag-48.png",
+      "avatar64": "avatars/cw4-clip-flag-64.png",
+      "avatar36@2x": "avatars/cw4-clip-flag-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-flag-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-flag-64@2x.png"
+    },
+    {
+      "id": "cw4-clip-unity",
+      "model": "models/cw4-clip-unity.glb",
+      "thumbnail176": "thumbs/cw4-clip-unity-176.webp",
+      "tryOn430": "tryon/cw4-clip-unity-430.png",
+      "tryOn375": "tryon/cw4-clip-unity-375.png",
+      "front520": "screenshots/cw4-clip-unity-front520.png",
+      "quarter520": "screenshots/cw4-clip-unity-quarter520.png",
+      "side520": "screenshots/cw4-clip-unity-side520.png",
+      "hero327": "tryon/cw4-clip-unity-hero327.png",
+      "avatar36": "avatars/cw4-clip-unity-36.png",
+      "avatar48": "avatars/cw4-clip-unity-48.png",
+      "avatar64": "avatars/cw4-clip-unity-64.png",
+      "avatar36@2x": "avatars/cw4-clip-unity-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-unity-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-unity-64@2x.png"
+    },
+    {
+      "id": "cw4-clip-civilized-web",
+      "model": "models/cw4-clip-civilized-web.glb",
+      "thumbnail176": "thumbs/cw4-clip-civilized-web-176.webp",
+      "tryOn430": "tryon/cw4-clip-civilized-web-430.png",
+      "tryOn375": "tryon/cw4-clip-civilized-web-375.png",
+      "front520": "screenshots/cw4-clip-civilized-web-front520.png",
+      "quarter520": "screenshots/cw4-clip-civilized-web-quarter520.png",
+      "side520": "screenshots/cw4-clip-civilized-web-side520.png",
+      "hero327": "tryon/cw4-clip-civilized-web-hero327.png",
+      "avatar36": "avatars/cw4-clip-civilized-web-36.png",
+      "avatar48": "avatars/cw4-clip-civilized-web-48.png",
+      "avatar64": "avatars/cw4-clip-civilized-web-64.png",
+      "avatar36@2x": "avatars/cw4-clip-civilized-web-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-civilized-web-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-civilized-web-64@2x.png"
+    },
+    {
+      "id": "cw4-clip-dove",
+      "model": "models/cw4-clip-dove.glb",
+      "thumbnail176": "thumbs/cw4-clip-dove-176.webp",
+      "tryOn430": "tryon/cw4-clip-dove-430.png",
+      "tryOn375": "tryon/cw4-clip-dove-375.png",
+      "front520": "screenshots/cw4-clip-dove-front520.png",
+      "quarter520": "screenshots/cw4-clip-dove-quarter520.png",
+      "side520": "screenshots/cw4-clip-dove-side520.png",
+      "hero327": "tryon/cw4-clip-dove-hero327.png",
+      "avatar36": "avatars/cw4-clip-dove-36.png",
+      "avatar48": "avatars/cw4-clip-dove-48.png",
+      "avatar64": "avatars/cw4-clip-dove-64.png",
+      "avatar36@2x": "avatars/cw4-clip-dove-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-dove-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-dove-64@2x.png"
+    },
+    {
+      "id": "cw4-clip-medal-rays",
+      "model": "models/cw4-clip-medal-rays.glb",
+      "thumbnail176": "thumbs/cw4-clip-medal-rays-176.webp",
+      "tryOn430": "tryon/cw4-clip-medal-rays-430.png",
+      "tryOn375": "tryon/cw4-clip-medal-rays-375.png",
+      "front520": "screenshots/cw4-clip-medal-rays-front520.png",
+      "quarter520": "screenshots/cw4-clip-medal-rays-quarter520.png",
+      "side520": "screenshots/cw4-clip-medal-rays-side520.png",
+      "hero327": "tryon/cw4-clip-medal-rays-hero327.png",
+      "avatar36": "avatars/cw4-clip-medal-rays-36.png",
+      "avatar48": "avatars/cw4-clip-medal-rays-48.png",
+      "avatar64": "avatars/cw4-clip-medal-rays-64.png",
+      "avatar36@2x": "avatars/cw4-clip-medal-rays-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-medal-rays-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-medal-rays-64@2x.png"
+    },
+    {
+      "id": "cw4-clip-honeycomb",
+      "model": "models/cw4-clip-honeycomb.glb",
+      "thumbnail176": "thumbs/cw4-clip-honeycomb-176.webp",
+      "tryOn430": "tryon/cw4-clip-honeycomb-430.png",
+      "tryOn375": "tryon/cw4-clip-honeycomb-375.png",
+      "front520": "screenshots/cw4-clip-honeycomb-front520.png",
+      "quarter520": "screenshots/cw4-clip-honeycomb-quarter520.png",
+      "side520": "screenshots/cw4-clip-honeycomb-side520.png",
+      "hero327": "tryon/cw4-clip-honeycomb-hero327.png",
+      "avatar36": "avatars/cw4-clip-honeycomb-36.png",
+      "avatar48": "avatars/cw4-clip-honeycomb-48.png",
+      "avatar64": "avatars/cw4-clip-honeycomb-64.png",
+      "avatar36@2x": "avatars/cw4-clip-honeycomb-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-honeycomb-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-honeycomb-64@2x.png"
+    },
+    {
+      "id": "cw4-clip-ph-strip",
+      "model": "models/cw4-clip-ph-strip.glb",
+      "thumbnail176": "thumbs/cw4-clip-ph-strip-176.webp",
+      "tryOn430": "tryon/cw4-clip-ph-strip-430.png",
+      "tryOn375": "tryon/cw4-clip-ph-strip-375.png",
+      "front520": "screenshots/cw4-clip-ph-strip-front520.png",
+      "quarter520": "screenshots/cw4-clip-ph-strip-quarter520.png",
+      "side520": "screenshots/cw4-clip-ph-strip-side520.png",
+      "hero327": "tryon/cw4-clip-ph-strip-hero327.png",
+      "avatar36": "avatars/cw4-clip-ph-strip-36.png",
+      "avatar48": "avatars/cw4-clip-ph-strip-48.png",
+      "avatar64": "avatars/cw4-clip-ph-strip-64.png",
+      "avatar36@2x": "avatars/cw4-clip-ph-strip-36@2x.png",
+      "avatar48@2x": "avatars/cw4-clip-ph-strip-48@2x.png",
+      "avatar64@2x": "avatars/cw4-clip-ph-strip-64@2x.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "cw4-tool-compass-history",
+      "name": "旧学堂指南针对表握具",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "tool",
+      "slot": "tool",
+      "slotImplementation": "tool",
+      "v1Anchor": "handR-legacy-plusX",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          0.72,
+          1.48,
+          0.64
+        ],
+        "rotationEulerXYZ": [
+          0.08,
+          -0.1,
+          -0.1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        0.72,
+        1.48,
+        0.64
+      ],
+      "rootRotation": [
+        0.08,
+        -0.1,
+        -0.1
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "his-009",
+        "name": "指南针",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留黄铜圆壳、顶环、红白指针和原有方位盘面；简化外缘刻度反光，顶环与外壳倒圆。背面加皮质握套和腕带，不做指向动画、导航功能或敲击动作。",
+        "recognition": "圆形黄铜表盘、红白指针、顶环",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "scaling": "整枚指南针目标高约0.78、宽约0.62；根缩放1.0。",
+        "connectors": [
+          "背面皮质短握套",
+          "固定腕带",
+          "圆钝顶环"
+        ],
+        "materials": [
+          "原表盘贴图内嵌",
+          "黄铜外壳",
+          "红白指针",
+          "棕皮握套"
+        ],
+        "recognitionPoints": [
+          "圆表盘",
+          "红白星形指针",
+          "顶部挂环"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.3776191217504455,
+            0.9248693198749732,
+            0.48068755890547793
+          ],
+          "max": [
+            1.0677839458860534,
+            1.8741404927998981,
+            0.7417277645881502
+          ],
+          "size": [
+            0.690164824135608,
+            0.9492711729249249,
+            0.2610402056826722
+          ]
+        },
+        "measuredSize": [
+          0.690164824135608,
+          0.9492711729249249,
+          0.2610402056826722
+        ],
+        "measuredGeometry": {
+          "vertices": 21468,
+          "triangles": 7380
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "No navigation or functional pointing behavior."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 190,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 190,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "tool"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 30,
+      "camera": "full",
+      "hideSprout": false,
+      "knownRisks": [
+        "Static palm-side carry sleeve/wrist loop; no articulated finger grip or functional navigation.",
+        "Alternate poses and hand-bone retargeting require runtime regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 7380,
+        "bounds": {
+          "min": [
+            0.3776191217504455,
+            0.9248693198749732,
+            0.48068755890547793
+          ],
+          "max": [
+            1.0677839458860534,
+            1.8741404927998981,
+            0.7417277645881502
+          ],
+          "size": [
+            0.690164824135608,
+            0.9492711729249249,
+            0.2610402056826722
+          ]
+        },
+        "quizSafe": "not-applicable-full-body-slot",
+        "hero327Safe": "not-applicable-full-body-slot",
+        "glbBytes": 726916,
+        "glbSha256": "9a3c1e0a4b8c6cf97c58b69944b3b17403394eff64e7125e0255ca0a8dabe2f8",
+        "under1MiB": true,
+        "avatarSizes": []
+      },
+      "assets": {
+        "model": "models/cw4-tool-compass-history.glb",
+        "thumbnail176": "thumbs/cw4-tool-compass-history-176.webp",
+        "tryOn430": "tryon/cw4-tool-compass-history-430.png",
+        "tryOn375": "tryon/cw4-tool-compass-history-375.png",
+        "front520": "screenshots/cw4-tool-compass-history-front520.png",
+        "quarter520": "screenshots/cw4-tool-compass-history-quarter520.png",
+        "side520": "screenshots/cw4-tool-compass-history-side520.png",
+        "back520": "screenshots/cw4-tool-compass-history-back520.png"
+      }
+    },
+    {
+      "id": "cw4-clip-founding-medal",
+      "name": "红星庆典纪念章发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.7,
+          3.34,
+          0.51
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.15,
+          0.06
+        ],
+        "scale": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.7,
+        3.34,
+        0.51
+      ],
+      "rootRotation": [
+        0.03,
+        0.15,
+        0.06
+      ],
+      "rootScale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "his-017",
+        "name": "开国大典纪念章",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留原金章、五角星和红黑绶带，缩短并固定绶带；章缘、星角和绶带末端圆钝化，后别针改隐藏发夹。不新增或改写历史文字，不宣称官方授予凭证。",
+        "recognition": "金色圆章、立体五角星、红黑绶带",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "omittedSourceParts": [],
+        "contentReview": "historical/official-theme content review required; no new claims or insignia"
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaling": "完整绶带与圆章目标高约0.72；根缩放0.90。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "原金色章体与红星",
+          "红黑绶带",
+          "原正面贴图"
+        ],
+        "recognitionPoints": [
+          "金星圆章",
+          "红绶带"
+        ],
+        "review": "历史题材与既有文字需在接入时做内容审核；本包不新增文字。",
+        "measuredWorldBounds": {
+          "min": [
+            -0.9370319353778123,
+            3.326490402953441,
+            0.2968206267272368
+          ],
+          "max": [
+            -0.4949121794068586,
+            3.995660405104327,
+            0.5994146448724198
+          ],
+          "size": [
+            0.44211975597095365,
+            0.669170002150886,
+            0.302594018145183
+          ]
+        },
+        "measuredSize": [
+          0.44211975597095365,
+          0.669170002150886,
+          0.302594018145183
+        ],
+        "measuredGeometry": {
+          "vertices": 12648,
+          "triangles": 5038
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 200,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 200,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5038,
+        "bounds": {
+          "min": [
+            -0.9370319353778123,
+            3.326490402953441,
+            0.2968206267272368
+          ],
+          "max": [
+            -0.4949121794068586,
+            3.995660405104327,
+            0.5994146448724198
+          ],
+          "size": [
+            0.44211975597095365,
+            0.669170002150886,
+            0.302594018145183
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 426892,
+        "glbSha256": "8d83da32f9c381e71f618436b8a4c78a909fee745d401f38ef7d539ad103aa52",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-founding-medal.glb",
+        "thumbnail176": "thumbs/cw4-clip-founding-medal-176.webp",
+        "tryOn430": "tryon/cw4-clip-founding-medal-430.png",
+        "tryOn375": "tryon/cw4-clip-founding-medal-375.png",
+        "front520": "screenshots/cw4-clip-founding-medal-front520.png",
+        "quarter520": "screenshots/cw4-clip-founding-medal-quarter520.png",
+        "side520": "screenshots/cw4-clip-founding-medal-side520.png",
+        "hero327": "tryon/cw4-clip-founding-medal-hero327.png",
+        "avatar36": "avatars/cw4-clip-founding-medal-36.png",
+        "avatar48": "avatars/cw4-clip-founding-medal-48.png",
+        "avatar64": "avatars/cw4-clip-founding-medal-64.png",
+        "avatar36@2x": "avatars/cw4-clip-founding-medal-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-founding-medal-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-founding-medal-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-back-spicepouch",
+      "name": "香料色浮雕小背袋",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "back",
+      "slot": "back",
+      "slotImplementation": "back",
+      "v1Anchor": "back-torso",
+      "v1Socket": "back",
+      "v1SocketParent": "avatar-root",
+      "v1SocketWorldReference": [
+        0,
+        2.1,
+        -0.43
+      ],
+      "v1LocalOffsetIfParentedToSocket": [
+        0,
+        -0.43,
+        -0.41
+      ],
+      "socketConversion": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice.",
+      "transform": {
+        "position": [
+          0,
+          1.67,
+          -0.84
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.94
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        0,
+        1.67,
+        -0.84
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "geo-006",
+        "name": "香料包",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "只保留袋身、提手和概括色块，不沿用全部高面数散粒；表面颗粒改为固定的红褐/深褐圆钝浮雕。加贴背软垫、双肩带和固定束口，不表达香味、可食用或功效。",
+        "recognition": "土黄布袋、红褐颗粒浮雕、弧形提手",
+        "retainedSourceParts": [
+          0,
+          1
+        ],
+        "omittedSourceParts": [
+          2,
+          3,
+          4
+        ],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1
+        ],
+        "omittedSourceParts": [
+          2,
+          3,
+          4
+        ],
+        "scaling": "袋身目标约0.66宽、0.74高；根缩放0.94并整体转向 -Z 外观面。",
+        "connectors": [
+          "固定提手",
+          "双肩带",
+          "贴背软垫",
+          "束口绳"
+        ],
+        "materials": [
+          "土黄布袋",
+          "红褐/深褐固定浮雕",
+          "棕绳与肩带"
+        ],
+        "recognitionPoints": [
+          "方形软袋",
+          "红褐颗粒簇",
+          "顶部提手"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.35388230383396146,
+            1.6700000000000002,
+            -1.07218
+          ],
+          "max": [
+            0.35073869228363036,
+            2.5125519359111785,
+            -0.21883961439132693
+          ],
+          "size": [
+            0.7046209961175918,
+            0.8425519359111784,
+            0.853340385608673
+          ]
+        },
+        "measuredSize": [
+          0.7046209961175918,
+          0.8425519359111784,
+          0.853340385608673
+        ],
+        "measuredGeometry": {
+          "vertices": 8839,
+          "triangles": 5100
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "No scent, flavor or consumption claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 220,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 220,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "back"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": -20,
+      "camera": "full",
+      "hideSprout": false,
+      "knownRisks": [
+        "Default outfit static fit only; tops, capes, long hair and shoulder straps require outfitZ regression.",
+        "All surface particles and cord ends are fixed; no loose spice, scent or consumption interaction."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5100,
+        "bounds": {
+          "min": [
+            -0.35388230383396146,
+            1.6700000000000002,
+            -1.07218
+          ],
+          "max": [
+            0.35073869228363036,
+            2.5125519359111785,
+            -0.21883961439132693
+          ],
+          "size": [
+            0.7046209961175918,
+            0.8425519359111784,
+            0.853340385608673
+          ]
+        },
+        "quizSafe": "not-applicable-full-body-slot",
+        "hero327Safe": "not-applicable-full-body-slot",
+        "glbBytes": 316764,
+        "glbSha256": "5837b2e1cbb5b6e0a512eb4b3dcff819bcd9b99060661cd769d5c0fd37319272",
+        "under1MiB": true,
+        "avatarSizes": []
+      },
+      "assets": {
+        "model": "models/cw4-back-spicepouch.glb",
+        "thumbnail176": "thumbs/cw4-back-spicepouch-176.webp",
+        "tryOn430": "tryon/cw4-back-spicepouch-430.png",
+        "tryOn375": "tryon/cw4-back-spicepouch-375.png",
+        "front520": "screenshots/cw4-back-spicepouch-front520.png",
+        "quarter520": "screenshots/cw4-back-spicepouch-quarter520.png",
+        "side520": "screenshots/cw4-back-spicepouch-side520.png",
+        "back520": "screenshots/cw4-back-spicepouch-back520.png"
+      }
+    },
+    {
+      "id": "cw4-back-icecore",
+      "name": "极地冰层研究筒背包",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "back",
+      "slot": "back",
+      "slotImplementation": "back",
+      "v1Anchor": "back-torso",
+      "v1Socket": "back",
+      "v1SocketParent": "avatar-root",
+      "v1SocketWorldReference": [
+        0,
+        2.1,
+        -0.43
+      ],
+      "v1LocalOffsetIfParentedToSocket": [
+        0,
+        -0.52,
+        -0.39
+      ],
+      "socketConversion": "Identity socket: local=rootPosition-socketWorldPosition; do not apply baked world transform twice.",
+      "transform": {
+        "position": [
+          0,
+          1.58,
+          -0.82
+        ],
+        "rotationEulerXYZ": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        0,
+        1.58,
+        -0.82
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "geo-018",
+        "name": "极地冰芯模型",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留透明外筒、蓝色冰层、棕色底座和顶部圆环；固定内芯与筒盖，降低透明层数和高光排序风险。加贴背弧垫、双肩带与顶部提环，不表达真实采样、实验操作或冰冷功效。",
+        "recognition": "蓝白分层冰芯、透明圆筒、顶环",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "scaling": "整筒含顶环目标高约0.98、直径约0.48；根缩放0.88。",
+        "connectors": [
+          "背部弧面软垫",
+          "双肩带",
+          "固定顶环"
+        ],
+        "materials": [
+          "浅蓝透明外筒",
+          "深蓝冰层",
+          "白色分层",
+          "棕色底座"
+        ],
+        "recognitionPoints": [
+          "细长透明筒",
+          "蓝色冰层",
+          "顶部圆环"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.33129407167434693,
+            1.58,
+            -1.0312
+          ],
+          "max": [
+            0.3283511161804199,
+            2.4567720460891724,
+            -0.2384881496429443
+          ],
+          "size": [
+            0.6596451878547669,
+            0.8767720460891724,
+            0.7927118503570556
+          ]
+        },
+        "measuredSize": [
+          0.6596451878547669,
+          0.8767720460891724,
+          0.7927118503570556
+        ],
+        "measuredGeometry": {
+          "vertices": 12195,
+          "triangles": 4964
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 240,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 240,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "back"
+      ],
+      "crossSlotRules": [],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": -20,
+      "camera": "full",
+      "hideSprout": false,
+      "knownRisks": [
+        "Default outfit static fit only; tops, capes, long hair and shoulder straps require outfitZ regression.",
+        "Transparent layers are fixed and sorted for the harness; mobile transparency must be rechecked."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 4964,
+        "bounds": {
+          "min": [
+            -0.33129407167434693,
+            1.58,
+            -1.0312
+          ],
+          "max": [
+            0.3283511161804199,
+            2.4567720460891724,
+            -0.2384881496429443
+          ],
+          "size": [
+            0.6596451878547669,
+            0.8767720460891724,
+            0.7927118503570556
+          ]
+        },
+        "quizSafe": "not-applicable-full-body-slot",
+        "hero327Safe": "not-applicable-full-body-slot",
+        "glbBytes": 409612,
+        "glbSha256": "1358c8191318dfc649c8fad2b074cc7e00d2f8088f8f12e20dfe44346f56c8b1",
+        "under1MiB": true,
+        "avatarSizes": []
+      },
+      "assets": {
+        "model": "models/cw4-back-icecore.glb",
+        "thumbnail176": "thumbs/cw4-back-icecore-176.webp",
+        "tryOn430": "tryon/cw4-back-icecore-430.png",
+        "tryOn375": "tryon/cw4-back-icecore-375.png",
+        "front520": "screenshots/cw4-back-icecore-front520.png",
+        "quarter520": "screenshots/cw4-back-icecore-quarter520.png",
+        "side520": "screenshots/cw4-back-icecore-side520.png",
+        "back520": "screenshots/cw4-back-icecore-back520.png"
+      }
+    },
+    {
+      "id": "cw4-clip-volunteer-heart",
+      "name": "红心白星纪念发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.72,
+          3.35,
+          0.52
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.15,
+          -0.05
+        ],
+        "scale": [
+          0.86,
+          0.86,
+          0.86
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.72,
+        3.35,
+        0.52
+      ],
+      "rootRotation": [
+        0.03,
+        0.15,
+        -0.05
+      ],
+      "rootScale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-003",
+        "name": "志愿徽章",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留红心、白星和蓝色托座，删除原底部横杆的摆件感并减薄托座；心形与星角全部圆化，后别针改发夹。仅作通用红心白星纪念设计，不添加官方志愿组织标识。",
+        "recognition": "红色心形、白色五角星、蓝色底托",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaling": "红心与托座目标高约0.68；根缩放0.86。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "红心",
+          "白星",
+          "蓝托座",
+          "金色细条"
+        ],
+        "recognitionPoints": [
+          "红心白星",
+          "蓝色底托"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.9701575702894769,
+            3.3400290720922157,
+            0.3117050561901371
+          ],
+          "max": [
+            -0.4382531124194866,
+            3.9469025461795084,
+            0.6307448161961092
+          ],
+          "size": [
+            0.5319044578699903,
+            0.6068734740872928,
+            0.3190397600059721
+          ]
+        },
+        "measuredSize": [
+          0.5319044578699903,
+          0.6068734740872928,
+          0.3190397600059721
+        ],
+        "measuredGeometry": {
+          "vertices": 13002,
+          "triangles": 5156
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 170,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 170,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5156,
+        "bounds": {
+          "min": [
+            -0.9701575702894769,
+            3.3400290720922157,
+            0.3117050561901371
+          ],
+          "max": [
+            -0.4382531124194866,
+            3.9469025461795084,
+            0.6307448161961092
+          ],
+          "size": [
+            0.5319044578699903,
+            0.6068734740872928,
+            0.3190397600059721
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 434188,
+        "glbSha256": "825dfa328992308df205db1a011c90b735ac4aefc18b7e58b7f9d7a24a3b2a02",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-volunteer-heart.glb",
+        "thumbnail176": "thumbs/cw4-clip-volunteer-heart-176.webp",
+        "tryOn430": "tryon/cw4-clip-volunteer-heart-430.png",
+        "tryOn375": "tryon/cw4-clip-volunteer-heart-375.png",
+        "front520": "screenshots/cw4-clip-volunteer-heart-front520.png",
+        "quarter520": "screenshots/cw4-clip-volunteer-heart-quarter520.png",
+        "side520": "screenshots/cw4-clip-volunteer-heart-side520.png",
+        "hero327": "tryon/cw4-clip-volunteer-heart-hero327.png",
+        "avatar36": "avatars/cw4-clip-volunteer-heart-36.png",
+        "avatar48": "avatars/cw4-clip-volunteer-heart-48.png",
+        "avatar64": "avatars/cw4-clip-volunteer-heart-64.png",
+        "avatar36@2x": "avatars/cw4-clip-volunteer-heart-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-volunteer-heart-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-volunteer-heart-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-clip-flag",
+      "name": "五星红旗圆角封装发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.66,
+          3.43,
+          0.53
+        ],
+        "rotationEulerXYZ": [
+          0.02,
+          0.1,
+          0
+        ],
+        "scale": [
+          0.86,
+          0.86,
+          0.86
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.66,
+        3.43,
+        0.53
+      ],
+      "rootRotation": [
+        0.02,
+        0.1,
+        0
+      ],
+      "rootScale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-007",
+        "name": "国旗徽章",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "只取原旗面及五星贴图，保留标准红底、黄色五星位置和比例；不倾斜、不污损、不改色。去除长旗杆和尖锐杆顶，以透明圆角薄片做边缘封装，背面加隐藏发夹。仅作佩戴展示，接入前须由内容/合规审核确认最终角度、遮挡与商品使用。",
+        "recognition": "五星红旗原有红黄配色与五星布局",
+        "retainedSourceParts": [
+          2
+        ],
+        "omittedSourceParts": [],
+        "contentReview": "required-before-publish: preserve original flag texture/proportions; no distortion, damage, occlusion or commercial recoloring; price suggestion 0"
+      },
+      "construction": {
+        "sourceParts": [
+          2
+        ],
+        "scaling": "仅保留原旗面网格，目标宽约0.68、高约0.45；根缩放0.86，不做图案重绘。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "原五星红旗贴图",
+          "透明圆角封装",
+          "金色隐藏夹件"
+        ],
+        "recognitionPoints": [
+          "原旗面红黄配色",
+          "五星布局"
+        ],
+        "review": "合规门：不得变形、污损、遮挡或商业化改色；未通过审核则不投放，资产包不等于上架许可。",
+        "priceSuggestion": 0,
+        "measuredWorldBounds": {
+          "min": [
+            -0.971702213195853,
+            3.42091193549184,
+            0.3037882014915
+          ],
+          "max": [
+            -0.35259062371996047,
+            3.8440628737391656,
+            0.5869129896607393
+          ],
+          "size": [
+            0.6191115894758925,
+            0.42315093824732575,
+            0.28312478816923936
+          ]
+        },
+        "measuredSize": [
+          0.6191115894758925,
+          0.42315093824732575,
+          0.28312478816923936
+        ],
+        "measuredGeometry": {
+          "vertices": 4806,
+          "triangles": 2424
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "review-before-unlock",
+        "price": 0,
+        "achievementId": null,
+        "suggestion": "审核后决定；暂不建议商业化定价"
+      },
+      "price": 0,
+      "acquisitionSuggestion": "审核后决定；暂不建议商业化定价",
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 2424,
+        "bounds": {
+          "min": [
+            -0.971702213195853,
+            3.42091193549184,
+            0.3037882014915
+          ],
+          "max": [
+            -0.35259062371996047,
+            3.8440628737391656,
+            0.5869129896607393
+          ],
+          "size": [
+            0.6191115894758925,
+            0.42315093824732575,
+            0.28312478816923936
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 171248,
+        "glbSha256": "a9c82ae9e84125b2cee4a23e105714c0d6466721b20cc18d5d4d6328f66ee0ff",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-flag.glb",
+        "thumbnail176": "thumbs/cw4-clip-flag-176.webp",
+        "tryOn430": "tryon/cw4-clip-flag-430.png",
+        "tryOn375": "tryon/cw4-clip-flag-375.png",
+        "front520": "screenshots/cw4-clip-flag-front520.png",
+        "quarter520": "screenshots/cw4-clip-flag-quarter520.png",
+        "side520": "screenshots/cw4-clip-flag-side520.png",
+        "hero327": "tryon/cw4-clip-flag-hero327.png",
+        "avatar36": "avatars/cw4-clip-flag-36.png",
+        "avatar48": "avatars/cw4-clip-flag-48.png",
+        "avatar64": "avatars/cw4-clip-flag-64.png",
+        "avatar36@2x": "avatars/cw4-clip-flag-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-flag-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-flag-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-clip-unity",
+      "name": "红星彩珠团结纪念发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.7,
+          3.32,
+          0.51
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.15,
+          0.05
+        ],
+        "scale": [
+          0.86,
+          0.86,
+          0.86
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.7,
+        3.32,
+        0.51
+      ],
+      "rootRotation": [
+        0.03,
+        0.15,
+        0.05
+      ],
+      "rootScale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-013",
+        "name": "民族团结徽章",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留金框、红星、六颗彩色固定珠和红蓝绶带；彩珠与圆环固定，不减成散落小件，外缘和星角磨圆，后别针改隐藏发夹。仅作主题纪念设计，不宣称官方标识。",
+        "recognition": "圆形金章、白星与彩色圆珠、红蓝绶带",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "scaling": "章体与绶带目标高约0.74；根缩放0.86。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "金色外圈",
+          "红色章面",
+          "六色彩珠",
+          "红蓝绶带"
+        ],
+        "recognitionPoints": [
+          "中央白星",
+          "彩色围珠",
+          "双绶带"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.9443616478815378,
+            3.310085943335365,
+            0.3075253036700733
+          ],
+          "max": [
+            -0.5012811063316027,
+            3.967935874447903,
+            0.5989848584571551
+          ],
+          "size": [
+            0.44308054154993504,
+            0.6578499311125383,
+            0.2914595547870818
+          ]
+        },
+        "measuredSize": [
+          0.44308054154993504,
+          0.6578499311125383,
+          0.2914595547870818
+        ],
+        "measuredGeometry": {
+          "vertices": 13083,
+          "triangles": 5210
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 190,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 190,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5210,
+        "bounds": {
+          "min": [
+            -0.9443616478815378,
+            3.310085943335365,
+            0.3075253036700733
+          ],
+          "max": [
+            -0.5012811063316027,
+            3.967935874447903,
+            0.5989848584571551
+          ],
+          "size": [
+            0.44308054154993504,
+            0.6578499311125383,
+            0.2914595547870818
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 440932,
+        "glbSha256": "2e93d4f69c15a4b8db53e46bde11f4c33454917af53b13906a1b5493eec4bc4f",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-unity.glb",
+        "thumbnail176": "thumbs/cw4-clip-unity-176.webp",
+        "tryOn430": "tryon/cw4-clip-unity-430.png",
+        "tryOn375": "tryon/cw4-clip-unity-375.png",
+        "front520": "screenshots/cw4-clip-unity-front520.png",
+        "quarter520": "screenshots/cw4-clip-unity-quarter520.png",
+        "side520": "screenshots/cw4-clip-unity-side520.png",
+        "hero327": "tryon/cw4-clip-unity-hero327.png",
+        "avatar36": "avatars/cw4-clip-unity-36.png",
+        "avatar48": "avatars/cw4-clip-unity-48.png",
+        "avatar64": "avatars/cw4-clip-unity-64.png",
+        "avatar36@2x": "avatars/cw4-clip-unity-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-unity-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-unity-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-clip-civilized-web",
+      "name": "网络文明盾牌书签发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.72,
+          3.35,
+          0.51
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.15,
+          0.07
+        ],
+        "scale": [
+          0.86,
+          0.86,
+          0.86
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.72,
+        3.35,
+        0.51
+      ],
+      "rootRotation": [
+        0.03,
+        0.15,
+        0.07
+      ],
+      "rootScale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-015",
+        "name": "网络文明书签",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留深蓝长牌、WiFi 弧线、盾牌对勾和金色顶饰；底部尖角加同色圆钝封头，短流苏固定或取消活动结构，后夹隐藏。不新增网络行为评分或官方认证含义。",
+        "recognition": "深蓝长书签、金色 WiFi、绿色对勾盾牌",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "scaling": "狭长牌体目标高约0.76；根缩放0.86，底端加圆头。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "深蓝牌体",
+          "金色顶饰",
+          "白色盾牌",
+          "绿色对勾"
+        ],
+        "recognitionPoints": [
+          "WiFi 弧线",
+          "盾牌对勾",
+          "狭长书签轮廓"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.8901649157370922,
+            3.3156006014032036,
+            0.31997623610889
+          ],
+          "max": [
+            -0.5994446127511309,
+            4.011624891526713,
+            0.5755446897656915
+          ],
+          "size": [
+            0.2907203029859613,
+            0.6960242901235096,
+            0.25556845365680153
+          ]
+        },
+        "measuredSize": [
+          0.2907203029859613,
+          0.6960242901235096,
+          0.25556845365680153
+        ],
+        "measuredGeometry": {
+          "vertices": 9565,
+          "triangles": 4236
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 170,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 170,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 4236,
+        "bounds": {
+          "min": [
+            -0.8901649157370922,
+            3.3156006014032036,
+            0.31997623610889
+          ],
+          "max": [
+            -0.5994446127511309,
+            4.011624891526713,
+            0.5755446897656915
+          ],
+          "size": [
+            0.2907203029859613,
+            0.6960242901235096,
+            0.25556845365680153
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 326780,
+        "glbSha256": "efa3c5a81bc84ba66b39ec1baaf61dcf7134b3d17a86989a1878f8db624b81a2",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-civilized-web.glb",
+        "thumbnail176": "thumbs/cw4-clip-civilized-web-176.webp",
+        "tryOn430": "tryon/cw4-clip-civilized-web-430.png",
+        "tryOn375": "tryon/cw4-clip-civilized-web-375.png",
+        "front520": "screenshots/cw4-clip-civilized-web-front520.png",
+        "quarter520": "screenshots/cw4-clip-civilized-web-quarter520.png",
+        "side520": "screenshots/cw4-clip-civilized-web-side520.png",
+        "hero327": "tryon/cw4-clip-civilized-web-hero327.png",
+        "avatar36": "avatars/cw4-clip-civilized-web-36.png",
+        "avatar48": "avatars/cw4-clip-civilized-web-48.png",
+        "avatar64": "avatars/cw4-clip-civilized-web-64.png",
+        "avatar36@2x": "avatars/cw4-clip-civilized-web-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-civilized-web-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-civilized-web-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-clip-dove",
+      "name": "和平鸽橄榄枝纪念发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.7,
+          3.32,
+          0.52
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.15,
+          -0.04
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.7,
+        3.32,
+        0.52
+      ],
+      "rootRotation": [
+        0.03,
+        0.15,
+        -0.04
+      ],
+      "rootScale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-019",
+        "name": "和平鸽徽章",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留白鸽、橄榄枝、蓝绿章面和双绶带；合并过密羽线、圆化鸽翼与枝端，所有浮雕固定于章面，后别针改发夹。不宣称官方和平组织标识。",
+        "recognition": "白色和平鸽、橄榄枝、蓝绿圆章与绶带",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "scaling": "圆章、鸽翼和绶带目标高约0.74；根缩放0.88。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "白鸽与橄榄枝",
+          "蓝绿章面",
+          "金色外圈",
+          "蓝绿绶带"
+        ],
+        "recognitionPoints": [
+          "白鸽侧影",
+          "橄榄枝",
+          "双绶带"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            -0.9173372857560739,
+            3.312712826323267,
+            0.3087062223238781
+          ],
+          "max": [
+            -0.4622809517446712,
+            3.979974453672817,
+            0.63506873986516
+          ],
+          "size": [
+            0.45505633401140266,
+            0.66726162734955,
+            0.32636251754128187
+          ]
+        },
+        "measuredSize": [
+          0.45505633401140266,
+          0.66726162734955,
+          0.32636251754128187
+        ],
+        "measuredGeometry": {
+          "vertices": 10760,
+          "triangles": 5092
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 200,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 200,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5092,
+        "bounds": {
+          "min": [
+            -0.9173372857560739,
+            3.312712826323267,
+            0.3087062223238781
+          ],
+          "max": [
+            -0.4622809517446712,
+            3.979974453672817,
+            0.63506873986516
+          ],
+          "size": [
+            0.45505633401140266,
+            0.66726162734955,
+            0.32636251754128187
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 373944,
+        "glbSha256": "9115405a3667219612712c2ddf86310012f5cd60ad8b42526bb4de5284dacf97",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-dove.glb",
+        "thumbnail176": "thumbs/cw4-clip-dove-176.webp",
+        "tryOn430": "tryon/cw4-clip-dove-430.png",
+        "tryOn375": "tryon/cw4-clip-dove-375.png",
+        "front520": "screenshots/cw4-clip-dove-front520.png",
+        "quarter520": "screenshots/cw4-clip-dove-quarter520.png",
+        "side520": "screenshots/cw4-clip-dove-side520.png",
+        "hero327": "tryon/cw4-clip-dove-hero327.png",
+        "avatar36": "avatars/cw4-clip-dove-36.png",
+        "avatar48": "avatars/cw4-clip-dove-48.png",
+        "avatar64": "avatars/cw4-clip-dove-64.png",
+        "avatar36@2x": "avatars/cw4-clip-dove-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-dove-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-dove-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-clip-medal-rays",
+      "name": "金星放射纪念章发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.7,
+          3.33,
+          0.52
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.14,
+          0.03
+        ],
+        "scale": [
+          0.86,
+          0.86,
+          0.86
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.7,
+        3.33,
+        0.52
+      ],
+      "rootRotation": [
+        0.03,
+        0.14,
+        0.03
+      ],
+      "rootScale": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "mor-020",
+        "name": "共和国勋章模型",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留金星、红色章心、金色放射结构和红绶带；放射条改为圆头短胶囊并减少数量，不复制官方勋章的精确授予细节，不宣称官方凭证。后别针改隐藏发夹。",
+        "recognition": "金色金星、放射光芒、红色绶带",
+        "retainedSourceParts": "central-star-and-ribbons-retained-plus-rounded-ray-rebuild",
+        "omittedSourceParts": [],
+        "contentReview": "historical/official-theme content review required; no new claims or insignia"
+      },
+      "construction": {
+        "sourceParts": "central-star-and-ribbons-retained-plus-rounded-ray-rebuild",
+        "scaling": "章体与绶带目标高约0.76；放射条全部使用圆头几何。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "金色圆章与星",
+          "红色章心和绶带",
+          "圆头金色放射条"
+        ],
+        "recognitionPoints": [
+          "中央金星",
+          "放射光芒",
+          "红绶带"
+        ],
+        "review": "仅作通用金星纪念主题；接入前进行历史/官方标识审核。",
+        "measuredWorldBounds": {
+          "min": [
+            -1.088289580410667,
+            3.3257351388020737,
+            0.31581533447235044
+          ],
+          "max": [
+            -0.34943318934394785,
+            4.0929483173236845,
+            0.611849748975073
+          ],
+          "size": [
+            0.7388563910667191,
+            0.7672131785216108,
+            0.2960344145027226
+          ]
+        },
+        "measuredSize": [
+          0.7388563910667191,
+          0.7672131785216108,
+          0.2960344145027226
+        ],
+        "measuredGeometry": {
+          "vertices": 6877,
+          "triangles": 4119
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "Decorative static wearable only; no official certification or functional claim."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 210,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 210,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 4119,
+        "bounds": {
+          "min": [
+            -1.088289580410667,
+            3.3257351388020737,
+            0.31581533447235044
+          ],
+          "max": [
+            -0.34943318934394785,
+            4.0929483173236845,
+            0.611849748975073
+          ],
+          "size": [
+            0.7388563910667191,
+            0.7672131785216108,
+            0.2960344145027226
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 257932,
+        "glbSha256": "bf5488cc88e9088adc98328b2f172749777eb440029859f0e768ec7334109113",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-medal-rays.glb",
+        "thumbnail176": "thumbs/cw4-clip-medal-rays-176.webp",
+        "tryOn430": "tryon/cw4-clip-medal-rays-430.png",
+        "tryOn375": "tryon/cw4-clip-medal-rays-375.png",
+        "front520": "screenshots/cw4-clip-medal-rays-front520.png",
+        "quarter520": "screenshots/cw4-clip-medal-rays-quarter520.png",
+        "side520": "screenshots/cw4-clip-medal-rays-side520.png",
+        "hero327": "tryon/cw4-clip-medal-rays-hero327.png",
+        "avatar36": "avatars/cw4-clip-medal-rays-36.png",
+        "avatar48": "avatars/cw4-clip-medal-rays-48.png",
+        "avatar64": "avatars/cw4-clip-medal-rays-64.png",
+        "avatar36@2x": "avatars/cw4-clip-medal-rays-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-medal-rays-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-medal-rays-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-clip-honeycomb",
+      "name": "圆润蜂巢块发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-right",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          0.7,
+          3.39,
+          0.5
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          -0.14,
+          -0.06
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        0.7,
+        3.39,
+        0.5
+      ],
+      "rootRotation": [
+        0.03,
+        -0.14,
+        -0.06
+      ],
+      "rootScale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "bio-008",
+        "name": "蜂巢块",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留棕色蜡块和金色六边形巢室，减少过密小孔并将巢室边缘加厚磨圆；背面加薄软垫和隐藏发夹。不添加蜜蜂、蜂蜜流动或可食用、药用暗示。",
+        "recognition": "金黄六边形巢格、棕色蜡块",
+        "retainedSourceParts": [
+          0,
+          1,
+          2
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2
+        ],
+        "scaling": "蜡块目标宽约0.74、高约0.52；根缩放0.88。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "棕色蜡底",
+          "金色六边巢室",
+          "加厚圆钝孔缘"
+        ],
+        "recognitionPoints": [
+          "六边形巢格",
+          "金黄蜡色"
+        ],
+        "measuredWorldBounds": {
+          "min": [
+            0.40546725278827256,
+            3.370665131161711,
+            0.28190383939087893
+          ],
+          "max": [
+            1.0198159668190652,
+            3.8667085088288364,
+            0.6146466294668107
+          ],
+          "size": [
+            0.6143487140307926,
+            0.49604337766712536,
+            0.33274279007593177
+          ]
+        },
+        "measuredSize": [
+          0.6143487140307926,
+          0.49604337766712536,
+          0.33274279007593177
+        ],
+        "measuredGeometry": {
+          "vertices": 12054,
+          "triangles": 4840
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "No bees, flowing honey, edible or medicinal claims."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 170,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 170,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 4840,
+        "bounds": {
+          "min": [
+            0.40546725278827256,
+            3.370665131161711,
+            0.28190383939087893
+          ],
+          "max": [
+            1.0198159668190652,
+            3.8667085088288364,
+            0.6146466294668107
+          ],
+          "size": [
+            0.6143487140307926,
+            0.49604337766712536,
+            0.33274279007593177
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 400824,
+        "glbSha256": "579de2c3f12728d4e5d57aa8a3cd2eb86ee2c42dbcf7f4967b6a1c95a557342a",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-honeycomb.glb",
+        "thumbnail176": "thumbs/cw4-clip-honeycomb-176.webp",
+        "tryOn430": "tryon/cw4-clip-honeycomb-430.png",
+        "tryOn375": "tryon/cw4-clip-honeycomb-375.png",
+        "front520": "screenshots/cw4-clip-honeycomb-front520.png",
+        "quarter520": "screenshots/cw4-clip-honeycomb-quarter520.png",
+        "side520": "screenshots/cw4-clip-honeycomb-side520.png",
+        "hero327": "tryon/cw4-clip-honeycomb-hero327.png",
+        "avatar36": "avatars/cw4-clip-honeycomb-36.png",
+        "avatar48": "avatars/cw4-clip-honeycomb-48.png",
+        "avatar64": "avatars/cw4-clip-honeycomb-64.png",
+        "avatar36@2x": "avatars/cw4-clip-honeycomb-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-honeycomb-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-honeycomb-64@2x.png"
+      }
+    },
+    {
+      "id": "cw4-clip-ph-strip",
+      "name": "圆边色阶纸条发夹",
+      "batch": 4,
+      "collectionBatch": "xingya-collectible-wearables-b4",
+      "category": "hairClip",
+      "slot": "hairClip",
+      "slotImplementation": "new-independent-hairClip-layer-do-not-use-hairstyle-or-hair",
+      "v1Anchor": "hair-left",
+      "v1Socket": "avatar-root-world-transform",
+      "v1SocketParent": "avatar-root",
+      "v1LocalOffsetIfParentedToSocket": null,
+      "socketConversion": "No calibrated bone/socket; load in v1-normalized avatar-root coordinates. Do not invent a hand-bone transform.",
+      "transform": {
+        "position": [
+          -0.73,
+          3.35,
+          0.52
+        ],
+        "rotationEulerXYZ": [
+          0.03,
+          0.14,
+          0.05
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ],
+        "rotationUnit": "radians",
+        "space": "v1-normalized-avatar-root"
+      },
+      "rootPosition": [
+        -0.73,
+        3.35,
+        0.52
+      ],
+      "rootRotation": [
+        0.03,
+        0.14,
+        0.05
+      ],
+      "rootScale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "glbRootTransform": "baked-default-world-transform",
+      "source": {
+        "id": "che-005",
+        "name": "pH 试纸",
+        "pack": "ste-collectibles-100-final-v1.zip",
+        "packSha256": "b932d00b6f6f72e6b04b13e07f507372f1273b3d7822473d12b06e9d7e84d258",
+        "conversion": "保留原长条、pH 标题和六块现有色阶，不写数值、不添加测量结论或真实比色映射；纸缘封入透明圆角薄片，背面加隐藏发夹。仅作彩色科学主题装饰。",
+        "recognition": "白色长条、pH 标题、六色彩块",
+        "retainedSourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "omittedSourceParts": [],
+        "contentReview": null
+      },
+      "construction": {
+        "sourceParts": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "scaling": "长条目标高约0.76、宽约0.23；根缩放0.88，外加透明圆角封片。",
+        "connectors": [
+          "隐藏式圆角鸭嘴夹",
+          "薄软胶垫"
+        ],
+        "materials": [
+          "原 pH 标题贴图",
+          "六块原有色阶",
+          "透明封装",
+          "白色纸基"
+        ],
+        "recognitionPoints": [
+          "竖长条",
+          "六色彩块",
+          "pH 字样"
+        ],
+        "review": "不得新增数值或检测结论；色阶不代表真实检测结果。",
+        "measuredWorldBounds": {
+          "min": [
+            -0.8940386144596328,
+            3.3394076932248806,
+            0.32817113105553397
+          ],
+          "max": [
+            -0.6085272960736297,
+            4.047512067158393,
+            0.5701300437996988
+          ],
+          "size": [
+            0.2855113183860032,
+            0.7081043739335122,
+            0.2419589127441648
+          ]
+        },
+        "measuredSize": [
+          0.2855113183860032,
+          0.7081043739335122,
+          0.2419589127441648
+        ],
+        "measuredGeometry": {
+          "vertices": 13632,
+          "triangles": 5366
+        }
+      },
+      "safetyAndSemantics": [
+        "All exposed edges, tips and loose decorative parts are rounded, fixed or enclosed.",
+        "No pH values, measurement conclusions or real color-chart mapping."
+      ],
+      "unlock": {
+        "type": "coins-suggestion",
+        "price": 160,
+        "achievementId": null,
+        "suggestion": null
+      },
+      "price": 160,
+      "acquisitionSuggestion": null,
+      "achievement": null,
+      "mutexGroups": [
+        "hairClip"
+      ],
+      "crossSlotRules": [
+        "Same-slot replace with all b2/b3/b4 clips.",
+        "Coexist with ordinary headwear except covering hood/helmet exceptions; hide under helm-diver."
+      ],
+      "eyeCoverage": "not-applicable",
+      "mouthCoverage": "not-applicable",
+      "renderOrderHint": 34,
+      "camera": "head",
+      "hideSprout": false,
+      "knownRisks": [
+        "New independent hairClip layer; alternate hairstyles, hoods and full-coverage helmets need depth/visibility regression."
+      ],
+      "validation": {
+        "status": "static-design-review",
+        "triangles": 5366,
+        "bounds": {
+          "min": [
+            -0.8940386144596328,
+            3.3394076932248806,
+            0.32817113105553397
+          ],
+          "max": [
+            -0.6085272960736297,
+            4.047512067158393,
+            0.5701300437996988
+          ],
+          "size": [
+            0.2855113183860032,
+            0.7081043739335122,
+            0.2419589127441648
+          ]
+        },
+        "quizSafe": true,
+        "hero327Safe": true,
+        "glbBytes": 460792,
+        "glbSha256": "ca47663027cfa585b14bf517f00d4dde29d399639ef816c46bbe593832ba4189",
+        "under1MiB": true,
+        "avatarSizes": [
+          36,
+          48,
+          64
+        ]
+      },
+      "assets": {
+        "model": "models/cw4-clip-ph-strip.glb",
+        "thumbnail176": "thumbs/cw4-clip-ph-strip-176.webp",
+        "tryOn430": "tryon/cw4-clip-ph-strip-430.png",
+        "tryOn375": "tryon/cw4-clip-ph-strip-375.png",
+        "front520": "screenshots/cw4-clip-ph-strip-front520.png",
+        "quarter520": "screenshots/cw4-clip-ph-strip-quarter520.png",
+        "side520": "screenshots/cw4-clip-ph-strip-side520.png",
+        "hero327": "tryon/cw4-clip-ph-strip-hero327.png",
+        "avatar36": "avatars/cw4-clip-ph-strip-36.png",
+        "avatar48": "avatars/cw4-clip-ph-strip-48.png",
+        "avatar64": "avatars/cw4-clip-ph-strip-64.png",
+        "avatar36@2x": "avatars/cw4-clip-ph-strip-36@2x.png",
+        "avatar48@2x": "avatars/cw4-clip-ph-strip-48@2x.png",
+        "avatar64@2x": "avatars/cw4-clip-ph-strip-64@2x.png"
+      }
+    }
+  ]
+}
