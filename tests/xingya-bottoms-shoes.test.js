@@ -389,7 +389,7 @@ test('look 映射保留 bottom/shoes 独立双槽；未知值忽略；缓存键�
   assert.equal(visibleLayers(both, 'head').includes('bottom'), false)
   // 缓存键：换裤/换鞋/加裤鞋都要区分；renderVersion 已按包内要求提升
   assert.equal(AVATAR_BASE_VERSION, 'v1-c12e55be')
-  assert.equal(AVATAR_RENDER_VERSION, 'r7-collectible-wearables-b4-b8')
+  assert.equal(AVATAR_RENDER_VERSION, 'r8-collectible-wearables-b3')
   const none = layersToLook({ top: 'history-robe' }, 60)
   const pants = layersToLook({ top: 'history-robe', bottom: 'bot-pants' }, 60)
   const pantsShoes = layersToLook({ top: 'history-robe', bottom: 'bot-pants', shoes: 'shoe-sneaker' }, 60)
@@ -399,7 +399,7 @@ test('look 映射保留 bottom/shoes 独立双槽；未知值忽略；缓存键�
   assert.notEqual(lookSnapshotKey(pantsShoes, 'full', 160), lookSnapshotKey(cargo, 'full', 160))
   assert.notEqual(lookSignature(pantsShoes), lookSignature(cargo))
   // 不涉及时装的老 look 键只随 renderVersion 变化，格式仍一致
-  assert.ok(lookSnapshotKey(none, 'quiz', 64).endsWith(':r7-collectible-wearables-b4-b8'))
+  assert.ok(lookSnapshotKey(none, 'quiz', 64).endsWith(':r8-collectible-wearables-b3'))
 })
 
 test('购买/穿戴/试穿：新设计扣建议价、旧商品复用原价、裤鞋双槽独立共存', () => {

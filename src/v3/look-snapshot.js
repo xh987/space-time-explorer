@@ -22,7 +22,8 @@ export const AVATAR_BASE_VERSION = 'v1-c12e55be'
 // beta.9 裤装与鞋：新增 bottom/shoes 槽与下半身合成，提升渲染版本避免旧头像缓存缺裤鞋信息。
 // 头面部 / 身体足部服饰 B1：新增 36 件（发夹/眼镜/耳饰/上衣 coat pattern/裤鞋/背饰/手持），再提升一次。
 // 藏品改服装饰品 B4–B8：新增 58 件（发夹/头饰/耳饰/背饰/手持），再提升一次使旧头像缓存失效。
-export const AVATAR_RENDER_VERSION = 'r7-collectible-wearables-b4-b8'
+// 藏品改服装饰品 B3：补入 12 件（头饰/发夹/耳饰/面饰/背饰/手持），再提升一次使旧头像缓存失效。
+export const AVATAR_RENDER_VERSION = 'r8-collectible-wearables-b3'
 
 // 取景 → 离屏容器尺寸（相机取景同 scene.js 的 view）与输出像素
 // quiz：给答题页小图用，按全身取景渲染（手持/背饰只有全身档才显示），

@@ -1,0 +1,1374 @@
+{
+  "startedAt": "2026-12-19T19:39:01.461Z",
+  "viewports": [
+    {
+      "tag": "430x932-dpr2",
+      "viewport": "430x932",
+      "dpr": 2,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "cw3-hat-feather": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-clip-oracle": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-mask-scale": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-back-seedbag": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-tool-gavel": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw3-hat-feather": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7487
+          },
+          "cw3-clip-oracle": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 7697
+          },
+          "cw3-clip-salt": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7637
+          },
+          "cw3-clip-eco": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7653
+          },
+          "cw3-clip-letter": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7494
+          },
+          "cw3-clip-pinecone": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7680
+          },
+          "cw3-clip-element": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7736
+          },
+          "cw3-ear-shell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 150,
+            "locked": true,
+            "meshes": 22,
+            "bytes": 7826
+          },
+          "cw3-mask-scale": {
+            "ok": true,
+            "slot": "mask",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7637
+          },
+          "cw3-back-seedbag": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 7513
+          },
+          "cw3-tool-gavel": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 7756
+          },
+          "cw3-tool-potion": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7651
+          }
+        },
+        "tryOnCount": 12,
+        "avatars": {
+          "total": 54,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-b3-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-scale-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-b3-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b3",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b3-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 6,
+          "total": 6
+        },
+        "oldLower": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldHairColors": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldB2": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldApparel": {
+          "pass": 8,
+          "total": 8
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw3-hat-feather": {
+            "name": "灰羽侧戴头饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4363
+          },
+          "cw3-clip-oracle": {
+            "name": "甲骨刻符圆边发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4676
+          },
+          "cw3-clip-salt": {
+            "name": "死海晶簇圆尖发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4881
+          },
+          "cw3-clip-eco": {
+            "name": "绿叶环保徽章发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4720
+          },
+          "cw3-clip-letter": {
+            "name": "红心感恩信发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4603
+          },
+          "cw3-clip-pinecone": {
+            "name": "松果鳞片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4445
+          },
+          "cw3-clip-element": {
+            "name": "碳氧元素方块发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4764
+          },
+          "cw3-ear-shell": {
+            "name": "橙红扇贝耳坠",
+            "price": "150",
+            "btn": "成就待定",
+            "bytes": 4411
+          },
+          "cw3-mask-scale": {
+            "name": "珠光鱼鳞侧颊面饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4793
+          },
+          "cw3-back-seedbag": {
+            "name": "自然种子小背袋",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4725
+          },
+          "cw3-tool-gavel": {
+            "name": "圆边木法槌握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4713
+          },
+          "cw3-tool-potion": {
+            "name": "星纹紫晶装饰瓶握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4736
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 100476,
+          "bLen": 99380,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "430x932-dpr3",
+      "viewport": "430x932",
+      "dpr": 3,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "cw3-hat-feather": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-clip-oracle": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-mask-scale": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-back-seedbag": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-tool-gavel": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw3-hat-feather": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 7504
+          },
+          "cw3-clip-oracle": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 7715
+          },
+          "cw3-clip-salt": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7654
+          },
+          "cw3-clip-eco": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7622
+          },
+          "cw3-clip-letter": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7520
+          },
+          "cw3-clip-pinecone": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 7643
+          },
+          "cw3-clip-element": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 7747
+          },
+          "cw3-ear-shell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 150,
+            "locked": true,
+            "meshes": 22,
+            "bytes": 7794
+          },
+          "cw3-mask-scale": {
+            "ok": true,
+            "slot": "mask",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7621
+          },
+          "cw3-back-seedbag": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 7528
+          },
+          "cw3-tool-gavel": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 7763
+          },
+          "cw3-tool-potion": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 7642
+          }
+        },
+        "tryOnCount": 12,
+        "avatars": {
+          "total": 54,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-b3-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-scale-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-b3-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b3",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b3-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 6,
+          "total": 6
+        },
+        "oldLower": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldHairColors": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldB2": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldApparel": {
+          "pass": 8,
+          "total": 8
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw3-hat-feather": {
+            "name": "灰羽侧戴头饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4363
+          },
+          "cw3-clip-oracle": {
+            "name": "甲骨刻符圆边发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4676
+          },
+          "cw3-clip-salt": {
+            "name": "死海晶簇圆尖发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4881
+          },
+          "cw3-clip-eco": {
+            "name": "绿叶环保徽章发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4720
+          },
+          "cw3-clip-letter": {
+            "name": "红心感恩信发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4603
+          },
+          "cw3-clip-pinecone": {
+            "name": "松果鳞片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 4445
+          },
+          "cw3-clip-element": {
+            "name": "碳氧元素方块发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4764
+          },
+          "cw3-ear-shell": {
+            "name": "橙红扇贝耳坠",
+            "price": "150",
+            "btn": "成就待定",
+            "bytes": 4411
+          },
+          "cw3-mask-scale": {
+            "name": "珠光鱼鳞侧颊面饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 4793
+          },
+          "cw3-back-seedbag": {
+            "name": "自然种子小背袋",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 4725
+          },
+          "cw3-tool-gavel": {
+            "name": "圆边木法槌握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 4713
+          },
+          "cw3-tool-potion": {
+            "name": "星纹紫晶装饰瓶握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 4736
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 100476,
+          "bLen": 99380,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "375x812-dpr2",
+      "viewport": "375x812",
+      "dpr": 2,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "cw3-hat-feather": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-clip-oracle": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-mask-scale": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-back-seedbag": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-tool-gavel": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw3-hat-feather": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9100
+          },
+          "cw3-clip-oracle": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 9353
+          },
+          "cw3-clip-salt": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9294
+          },
+          "cw3-clip-eco": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9243
+          },
+          "cw3-clip-letter": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9081
+          },
+          "cw3-clip-pinecone": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9242
+          },
+          "cw3-clip-element": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9242
+          },
+          "cw3-ear-shell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 150,
+            "locked": true,
+            "meshes": 22,
+            "bytes": 9376
+          },
+          "cw3-mask-scale": {
+            "ok": true,
+            "slot": "mask",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9173
+          },
+          "cw3-back-seedbag": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 9066
+          },
+          "cw3-tool-gavel": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 9242
+          },
+          "cw3-tool-potion": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9178
+          }
+        },
+        "tryOnCount": 12,
+        "avatars": {
+          "total": 54,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-b3-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-scale-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-b3-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b3",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b3-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 6,
+          "total": 6
+        },
+        "oldLower": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldHairColors": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldB2": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldApparel": {
+          "pass": 8,
+          "total": 8
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw3-hat-feather": {
+            "name": "灰羽侧戴头饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3566
+          },
+          "cw3-clip-oracle": {
+            "name": "甲骨刻符圆边发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3823
+          },
+          "cw3-clip-salt": {
+            "name": "死海晶簇圆尖发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3836
+          },
+          "cw3-clip-eco": {
+            "name": "绿叶环保徽章发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3879
+          },
+          "cw3-clip-letter": {
+            "name": "红心感恩信发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3662
+          },
+          "cw3-clip-pinecone": {
+            "name": "松果鳞片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3642
+          },
+          "cw3-clip-element": {
+            "name": "碳氧元素方块发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3813
+          },
+          "cw3-ear-shell": {
+            "name": "橙红扇贝耳坠",
+            "price": "150",
+            "btn": "成就待定",
+            "bytes": 3614
+          },
+          "cw3-mask-scale": {
+            "name": "珠光鱼鳞侧颊面饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3777
+          },
+          "cw3-back-seedbag": {
+            "name": "自然种子小背袋",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3790
+          },
+          "cw3-tool-gavel": {
+            "name": "圆边木法槌握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3743
+          },
+          "cw3-tool-potion": {
+            "name": "星纹紫晶装饰瓶握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3898
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 100476,
+          "bLen": 99380,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "tag": "375x812-dpr3",
+      "viewport": "375x812",
+      "dpr": 3,
+      "checks": {
+        "shelfRows": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "lockedBuyBlocked": {
+          "cw3-hat-feather": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-clip-oracle": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-mask-scale": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-back-seedbag": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          },
+          "cw3-tool-gavel": {
+            "beforeCoins": 1000,
+            "afterCoins": 1000,
+            "owned": false,
+            "ok": true
+          }
+        },
+        "tryOn": {
+          "cw3-hat-feather": {
+            "ok": true,
+            "slot": "headwear",
+            "price": 180,
+            "locked": true,
+            "meshes": 19,
+            "bytes": 9104
+          },
+          "cw3-clip-oracle": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 5,
+            "bytes": 9360
+          },
+          "cw3-clip-salt": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 200,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9364
+          },
+          "cw3-clip-eco": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9260
+          },
+          "cw3-clip-letter": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9107
+          },
+          "cw3-clip-pinecone": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 170,
+            "locked": true,
+            "meshes": 8,
+            "bytes": 9238
+          },
+          "cw3-clip-element": {
+            "ok": true,
+            "slot": "hairClip",
+            "price": 190,
+            "locked": true,
+            "meshes": 7,
+            "bytes": 9262
+          },
+          "cw3-ear-shell": {
+            "ok": true,
+            "slot": "ear",
+            "price": 150,
+            "locked": true,
+            "meshes": 22,
+            "bytes": 9350
+          },
+          "cw3-mask-scale": {
+            "ok": true,
+            "slot": "mask",
+            "price": 180,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9123
+          },
+          "cw3-back-seedbag": {
+            "ok": true,
+            "slot": "back",
+            "price": 230,
+            "locked": true,
+            "meshes": 16,
+            "bytes": 9070
+          },
+          "cw3-tool-gavel": {
+            "ok": true,
+            "slot": "tool",
+            "price": 190,
+            "locked": true,
+            "meshes": 6,
+            "bytes": 9292
+          },
+          "cw3-tool-potion": {
+            "ok": true,
+            "slot": "tool",
+            "price": 200,
+            "locked": true,
+            "meshes": 9,
+            "bytes": 9192
+          }
+        },
+        "tryOnCount": 12,
+        "avatars": {
+          "total": 54,
+          "bad": [],
+          "ok": true
+        },
+        "combos": [
+          {
+            "name": "full-b3-outfit",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-scale-coexist-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "mask-b6-hides-b3-clip",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "diver-clears-b3",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "b3-back-tool",
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "name": "old-combo-whitelist",
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "oldHeadwear": {
+          "pass": 8,
+          "total": 8
+        },
+        "oldAccessories": {
+          "pass": 6,
+          "total": 6
+        },
+        "oldLower": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldHairColors": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldB2": {
+          "pass": 4,
+          "total": 4
+        },
+        "oldApparel": {
+          "pass": 8,
+          "total": 8
+        },
+        "shopGroups": [
+          "发色:8",
+          "头饰:34",
+          "发夹:46",
+          "耳饰:8",
+          "眼镜:15",
+          "面具:9",
+          "虹膜:2",
+          "上衣:13",
+          "下衣:8",
+          "鞋:8",
+          "背饰:23",
+          "手持:20",
+          "徽章:6",
+          "背景:5"
+        ],
+        "shopRows": {
+          "cw3-hat-feather": {
+            "name": "灰羽侧戴头饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3566
+          },
+          "cw3-clip-oracle": {
+            "name": "甲骨刻符圆边发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3823
+          },
+          "cw3-clip-salt": {
+            "name": "死海晶簇圆尖发夹",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3836
+          },
+          "cw3-clip-eco": {
+            "name": "绿叶环保徽章发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3879
+          },
+          "cw3-clip-letter": {
+            "name": "红心感恩信发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3662
+          },
+          "cw3-clip-pinecone": {
+            "name": "松果鳞片发夹",
+            "price": "170",
+            "btn": "成就待定",
+            "bytes": 3642
+          },
+          "cw3-clip-element": {
+            "name": "碳氧元素方块发夹",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3813
+          },
+          "cw3-ear-shell": {
+            "name": "橙红扇贝耳坠",
+            "price": "150",
+            "btn": "成就待定",
+            "bytes": 3614
+          },
+          "cw3-mask-scale": {
+            "name": "珠光鱼鳞侧颊面饰",
+            "price": "180",
+            "btn": "成就待定",
+            "bytes": 3777
+          },
+          "cw3-back-seedbag": {
+            "name": "自然种子小背袋",
+            "price": "230",
+            "btn": "成就待定",
+            "bytes": 3790
+          },
+          "cw3-tool-gavel": {
+            "name": "圆边木法槌握具",
+            "price": "190",
+            "btn": "成就待定",
+            "bytes": 3743
+          },
+          "cw3-tool-potion": {
+            "name": "星纹紫晶装饰瓶握具",
+            "price": "200",
+            "btn": "成就待定",
+            "bytes": 3898
+          }
+        },
+        "shopLockedTap": {
+          "ok": true,
+          "beforeCoins": 1000,
+          "afterCoins": 1000
+        },
+        "quizAvatar": {
+          "hasA": true,
+          "changed": true,
+          "aLen": 100476,
+          "bLen": 99380,
+          "renderVersionInStorage": true
+        }
+      },
+      "failures": [],
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "430x932-dpr2": {
+      "tryOn": 12,
+      "tryOnPass": 12,
+      "shopRows": 12,
+      "avatarsBad": 0,
+      "combos": 6,
+      "combosPass": 6,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "6/6",
+      "oldLower": "4/4",
+      "oldHairColors": "4/4",
+      "oldB2": "4/4",
+      "oldApparel": "8/8",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 100476,
+        "bLen": 99380,
+        "renderVersionInStorage": true
+      }
+    },
+    "430x932-dpr3": {
+      "tryOn": 12,
+      "tryOnPass": 12,
+      "shopRows": 12,
+      "avatarsBad": 0,
+      "combos": 6,
+      "combosPass": 6,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "6/6",
+      "oldLower": "4/4",
+      "oldHairColors": "4/4",
+      "oldB2": "4/4",
+      "oldApparel": "8/8",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 100476,
+        "bLen": 99380,
+        "renderVersionInStorage": true
+      }
+    },
+    "375x812-dpr2": {
+      "tryOn": 12,
+      "tryOnPass": 12,
+      "shopRows": 12,
+      "avatarsBad": 0,
+      "combos": 6,
+      "combosPass": 6,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "6/6",
+      "oldLower": "4/4",
+      "oldHairColors": "4/4",
+      "oldB2": "4/4",
+      "oldApparel": "8/8",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 100476,
+        "bLen": 99380,
+        "renderVersionInStorage": true
+      }
+    },
+    "375x812-dpr3": {
+      "tryOn": 12,
+      "tryOnPass": 12,
+      "shopRows": 12,
+      "avatarsBad": 0,
+      "combos": 6,
+      "combosPass": 6,
+      "oldHeadwear": "8/8",
+      "oldAccessories": "6/6",
+      "oldLower": "4/4",
+      "oldHairColors": "4/4",
+      "oldB2": "4/4",
+      "oldApparel": "8/8",
+      "quizAvatar": {
+        "hasA": true,
+        "changed": true,
+        "aLen": 100476,
+        "bLen": 99380,
+        "renderVersionInStorage": true
+      }
+    }
+  },
+  "finishedAt": "2026-12-19T19:44:13.659Z",
+  "ok": true
+}

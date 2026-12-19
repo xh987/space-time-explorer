@@ -598,7 +598,7 @@ test('36 件资产入库校验：GLB SHA256 / 字节 / 包围盒 / renderOrder /
 })
 
 test('头像缓存键 / 快照 / 云存档合并 / 旧存档兼容覆盖新 36 件；列表收藏页不受影响', () => {
-  assert.equal(AVATAR_RENDER_VERSION, 'r7-collectible-wearables-b4-b8')
+  assert.equal(AVATAR_RENDER_VERSION, 'r8-collectible-wearables-b3')
   const baseLook = layersToLook({}, 60, 'history')
   const newLooks = [
     { headwear: 'ah1-hat-crane' }, { glasses: 'ah1-glass-hex' }, { hairClip: 'ah1-clip-music' },
@@ -686,13 +686,13 @@ test('映射汇总与旧批次回归：36 件精确呈现；头饰 8 / 配饰 20
   assert.equal(COLLECTIBLE_WEARABLES_B2_ITEMS.length, 12)
   assert.equal(APPAREL_HEAD_B1_MODEL_IDS.length, 18)
   assert.equal(APPAREL_BODY_B1_MODEL_IDS.length, 18)
-  assert.equal(EXACT_MODEL_IDS.length, 151)
+  assert.equal(EXACT_MODEL_IDS.length, 163)
   const rows = createItemMapping()
   const summary = mappingSummary(rows)
-  assert.equal(summary.exact, 186)
+  assert.equal(summary.exact, 198)
   assert.equal(summary.accessAchievement, 18)
-  assert.equal(summary.achievementPending, 90)
-  assert.equal(summary.definitionNeeded, 90)
+  assert.equal(summary.achievementPending, 102)
+  assert.equal(summary.definitionNeeded, 102)
   assert.equal(summary.previewOnly, 0)
   assert.equal(summary.prototypeOnly, 0)
   for (const [id, expected] of Object.entries(HEAD)) {
@@ -720,8 +720,8 @@ test('映射汇总与旧批次回归：36 件精确呈现；头饰 8 / 配饰 20
   // 旧批次关键互斥不回归：潜水盔 clearSlotsOnWear、B2 发夹表、默认发夹槽、旧裤鞋字段
   assert.deepEqual(ITEM_MAP.get('helm-diver').clearSlotsOnWear, ['glasses', 'mask', 'ear', 'hairClip'])
   assert.equal(DEFAULT_COMPANION.companionOutfits.layers.hairClip, '')
-  assert.equal(itemsOfSlot('hairClip').length, 41)
-  assert.equal(itemsOfSlot('ear').length, 13)
+  assert.equal(itemsOfSlot('hairClip').length, 47)
+  assert.equal(itemsOfSlot('ear').length, 14)
   assert.equal(itemsOfSlot('glasses').length, 18)
   assert.equal(itemsOfSlot('bottom').length, 9)
   assert.equal(itemsOfSlot('shoes').length, 8)

@@ -227,7 +227,7 @@ test('B4–B8 58 件进入 catalog / 商店 / 3D 目录，名称/槽位/价格/�
       assert.equal(onShelf, true, `${id} 应上架`)
     }
   }
-  assert.equal(shelfItemsOfSlot('hairClip').length, 40)
+  assert.equal(shelfItemsOfSlot('hairClip').length, 46)
   assert.equal(shelfItemsOfSlot('hairClip').filter((item) => /^cw[4-8]-clip-/.test(item.id)).length, 30)
   assert.equal(SLOT_ITEMS.hairClip.filter((row) => row[0] === HOLD_ID).length, 1)
 })
@@ -394,7 +394,7 @@ test('适配器 / WearableRig / 快照缓存键：58 件精确进入 look，rend
   assert.ok(visibleLayers(fullLook, 'full').includes('tool'))
 
   // 缓存键 / 签名：每件新衣都会改变签名；renderVersion 已提升
-  assert.equal(AVATAR_RENDER_VERSION, 'r7-collectible-wearables-b4-b8')
+  assert.equal(AVATAR_RENDER_VERSION, 'r8-collectible-wearables-b3')
   const baseLook = layersToLook({}, 60, 'history')
   const baseSig = lookSignature(baseLook)
   const baseKey = lookSnapshotKey(baseLook, 'quiz', 64)
@@ -584,7 +584,7 @@ test('映射汇总与旧批次回归：58 件精确呈现；旧 8 头饰 / 20 �
   assert.equal(ACCESSORY_ITEMS.length, 20)
   assert.equal(BOTTOMS_SHOES_ITEMS.length, 8)
   assert.equal(COLLECTIBLE_WEARABLES_B2_ITEMS.length, 12)
-  assert.equal(EXACT_MODEL_IDS.length, 151)
+  assert.equal(EXACT_MODEL_IDS.length, 163)
   assert.equal(WEARABLES_B4_B8_MODEL_IDS.length, 58)
   assert.equal(itemsOfSlot('hairColor').length, 8)
   // 潜水盔旧规则保留 + 新批沿用
@@ -600,11 +600,11 @@ test('映射汇总与旧批次回归：58 件精确呈现；旧 8 头饰 / 20 �
   // 映射汇总：旧 128 + 新 58 = 186 精确；成就待定 32 + 58 = 90
   const rows = createItemMapping()
   const summary = mappingSummary(rows)
-  assert.equal(summary.exact, 186)
+  assert.equal(summary.exact, 198)
   assert.equal(summary.accessAchievement, 18)
   assert.equal(summary.suitUnlock, 5)
-  assert.equal(summary.achievementPending, 90)
-  assert.equal(summary.definitionNeeded, 90)
+  assert.equal(summary.achievementPending, 102)
+  assert.equal(summary.definitionNeeded, 102)
   assert.equal(summary.previewOnly, 0)
   assert.equal(summary.prototypeOnly, 0)
   assert.equal(summary.themePrototypeOnly, 0)

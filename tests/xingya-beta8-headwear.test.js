@@ -38,7 +38,7 @@ test('8 件头饰进入 catalog / 商店 / 3D 目录，id/名称/价格/成就�
   assert.equal(HEADWEAR_BATCH1_IDS.length, 8)
   assert.equal(new Set(HEADWEAR_BATCH1_IDS).size, 8)
   assert.equal(HEADWEAR_MODEL_IDS.length, 8)
-  assert.equal(EXACT_MODEL_IDS.length, 151)
+  assert.equal(EXACT_MODEL_IDS.length, 163)
   for (const [id, name, price, achievement, placement, scale, minAvatarSize, clearSlots, suppress] of EXPECTED) {
     const item = ITEM_MAP.get(id)
     const shop = itemById(id)
@@ -352,7 +352,7 @@ test('头像缓存键含头饰与 renderVersion；换帽后签名 / 快照键 / 
   const diver = layersToLook({ headwear: 'helm-diver', iris: 'b6-iris-galaxy' }, 60, 'history')
   assert.notEqual(lookSignature(boat), lookSignature(rocket))
   assert.notEqual(lookSignature(rocket), lookSignature(diver))
-  assert.equal(AVATAR_RENDER_VERSION, 'r7-collectible-wearables-b4-b8')
+  assert.equal(AVATAR_RENDER_VERSION, 'r8-collectible-wearables-b3')
   assert.ok(lookSignature(rocket).startsWith(`${AVATAR_RENDER_VERSION}|`))
   const key48 = lookSnapshotKey(rocket, 'quiz', 48, 1)
   const key64 = lookSnapshotKey(rocket, 'quiz', 64, 1)
@@ -412,9 +412,9 @@ test('WearableRig 为 8 件头饰创建模型对象、同槽替换并释放旧�
     assert.equal(row.modelId, id, id)
   }
   const summary = mappingSummary(rows)
-  assert.equal(summary.exact, 186)
+  assert.equal(summary.exact, 198)
   assert.equal(summary.accessAchievement, 18)
-  assert.equal(summary.achievementPending, 90)
+  assert.equal(summary.achievementPending, 102)
   // 单件 2D 回退不存在的 partner PNG 不报错（lookItem 拿得到 avatars）
   assert.ok(lookItem('helm-diver').avatars[48].endsWith('helm-diver-48.png'))
 })

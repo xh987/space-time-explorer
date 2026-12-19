@@ -34,6 +34,9 @@ export function headwearBlocksHairClip(headwearId, hairClipId) {
 // 仅影响渲染可见性：佩戴/拥有中的 hairClip ID 不在读档或穿戴时删除。
 export function maskHidesHairClip(maskId, hairClipId) {
   if (!maskId || !hairClipId) return false
+  // B3 珠光鱼鳞侧颊面饰（y≤3.36）与发夹锚位（y≥3.38）无覆盖，按包内规则与发夹共存；
+  // 仍保留 R1「任意面具清 glasses」与既有其它面具隐藏发夹的保守规则。
+  if (maskId === 'cw3-mask-scale') return false
   if (maskId === 'cw2-mask-butterfly' && hairClipId.startsWith('cw2-clip-')) return false
   return true
 }

@@ -41,7 +41,9 @@ const B6_FACE_PROFILES = {
   'b6-iris-galaxy': { slot: 'iris', faceCategory: 'iris', eyeCoverage: 'iris-only' },
   'b6-iris-amber-cat': { slot: 'iris', faceCategory: 'iris', eyeCoverage: 'iris-only' },
   // beta.10 藏品改服装饰品：蝶翼侧颊面具不遮眼，可与 iris 共存
-  'cw2-mask-butterfly': { slot: 'mask', faceCategory: 'face-accessory', eyeCoverage: 'none' }
+  'cw2-mask-butterfly': { slot: 'mask', faceCategory: 'face-accessory', eyeCoverage: 'none' },
+  // beta.11 藏品改服装饰品 B3：珠光鱼鳞侧颊面饰不遮眼/嘴，R1 清 glasses，可与 iris 共存
+  'cw3-mask-scale': { slot: 'mask', faceCategory: 'face-accessory', eyeCoverage: 'none' }
 }
 
 export const FACE_MUTEX_RULES = Object.freeze({

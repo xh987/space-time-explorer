@@ -9,6 +9,7 @@ import { ALL_ITEMS, ITEM_MAP as CATALOG_ITEM_MAP } from '../v3/catalog'
 import { HEADWEAR_BATCH1_ITEMS } from '../v3/headwear-batch1'
 import { ACCESSORY_ITEMS } from '../v3/accessory-catalog'
 import { COLLECTIBLE_WEARABLES_B2_ITEMS } from '../v3/collectible-wearables-b2'
+import { COLLECTIBLE_WEARABLES_B3_ITEMS } from '../v3/collectible-wearables-b3'
 import { COLLECTIBLE_WEARABLES_B4_B8_ITEMS } from '../v3/collectible-wearables-b4-b8'
 import { APPAREL_HEAD_B1_ITEMS } from '../v3/apparel-head-b1'
 import { APPAREL_BODY_B1_ITEMS } from '../v3/apparel-body-b1'
@@ -205,6 +206,12 @@ ACCESSORY_ITEMS.forEach((item) => {
 
 // beta.10：12 件藏品改服装饰品 B2 按包内 items.json 进正式货架（新 hairClip 独立槽）。
 COLLECTIBLE_WEARABLES_B2_ITEMS.forEach((item) => {
+  if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
+  SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
+})
+
+// 藏品改服装饰品 B3（12 件）进正式目录（新面饰 mask / 耳饰 / 背饰 / 手持与独立发夹）。
+COLLECTIBLE_WEARABLES_B3_ITEMS.forEach((item) => {
   if (!SLOT_ITEMS[item.slot]) SLOT_ITEMS[item.slot] = []
   SLOT_ITEMS[item.slot].push([item.id, item.name, item.price])
 })

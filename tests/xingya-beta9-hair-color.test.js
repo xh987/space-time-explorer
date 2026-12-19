@@ -144,7 +144,7 @@ test('8 个 hc-* 发色透传到 3D look，色值与 2D 目录一致；未知值
 })
 
 test('发色进头像缓存键：有发色换键、无发色键不变；答题页头像可用签名失效', () => {
-  assert.equal(AVATAR_RENDER_VERSION, 'r7-collectible-wearables-b4-b8', 'beta.10 接入 B2 藏品改服装饰品后提升 renderVersion，旧缓存失效一次')
+  assert.equal(AVATAR_RENDER_VERSION, 'r8-collectible-wearables-b3', 'beta.10 接入 B2 藏品改服装饰品后提升 renderVersion，旧缓存失效一次')
   assert.equal(AVATAR_BASE_VERSION, 'v1-c12e55be')
   const baseLayers = { top: 'history-robe', headwear: 'hat-paper-boat' }
   const noHair = layersToLook(baseLayers, 60, 'history')
