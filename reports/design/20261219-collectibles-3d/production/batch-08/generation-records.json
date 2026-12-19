@@ -1,0 +1,472 @@
+[
+  {
+    "id": "bio-011",
+    "name": "珊瑚枝",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.84926,
+      "position": [
+        1.77431,
+        1.11609,
+        5.46077
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6596,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.96431,
+        -1.2,
+        -0.45756
+      ],
+      "boundsMax": [
+        0.96431,
+        1.2,
+        0.45756
+      ],
+      "size": [
+        1.92863,
+        2.4,
+        0.91511
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-012",
+    "name": "蛙类标本",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0.00026,
+        0
+      ],
+      "distance": 5.31857,
+      "position": [
+        1.61333,
+        1.01509,
+        4.96533
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 6656,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.98808,
+        -0.38839
+      ],
+      "boundsMax": [
+        1.2,
+        0.9886,
+        0.38839
+      ],
+      "size": [
+        2.4,
+        1.97668,
+        0.77677
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-013",
+    "name": "鱼鳞片",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.35095,
+      "position": [
+        1.62315,
+        1.02101,
+        4.99556
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 3236,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.12697,
+        -1.2,
+        -0.10658
+      ],
+      "boundsMax": [
+        1.12697,
+        1.2,
+        0.10658
+      ],
+      "size": [
+        2.25394,
+        2.4,
+        0.21316
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-014",
+    "name": "鸟巢模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        -0.01164,
+        -0.00171,
+        0
+      ],
+      "distance": 6.24291,
+      "position": [
+        1.88208,
+        1.18949,
+        5.82827
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 5688,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.19855,
+        -0.66149,
+        -0.86166
+      ],
+      "boundsMax": [
+        1.17526,
+        0.65806,
+        0.86166
+      ],
+      "size": [
+        2.37382,
+        1.31955,
+        1.72332
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-015",
+    "name": "化石拓片",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.22921,
+      "position": [
+        1.58623,
+        0.99778,
+        4.8819
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 1852,
+      "meshes": 2,
+      "materials": 2,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.97101,
+        -1.2,
+        -0.08442
+      ],
+      "boundsMax": [
+        0.97101,
+        1.2,
+        0.08442
+      ],
+      "size": [
+        1.94202,
+        2.4,
+        0.16884
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-016",
+    "name": "显微切片",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.12817,
+      "position": [
+        1.55558,
+        0.9785,
+        4.78758
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 4812,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.48713,
+        -0.09493
+      ],
+      "boundsMax": [
+        1.2,
+        0.48713,
+        0.09493
+      ],
+      "size": [
+        2.4,
+        0.97426,
+        0.18986
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-017",
+    "name": "生态瓶",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 6.31521,
+      "position": [
+        1.91565,
+        1.205,
+        5.89577
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 7336,
+      "meshes": 12,
+      "materials": 12,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.79223,
+        -1.2,
+        -0.79223
+      ],
+      "boundsMax": [
+        0.79223,
+        1.2,
+        0.79223
+      ],
+      "size": [
+        1.58447,
+        2.4,
+        1.58447
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-018",
+    "name": "恐龙化石模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        -0.00153
+      ],
+      "distance": 5.26403,
+      "position": [
+        1.59679,
+        1.00442,
+        4.91288
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 8410,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -1.2,
+        -0.87992,
+        -0.28507
+      ],
+      "boundsMax": [
+        1.2,
+        0.87992,
+        0.28201
+      ],
+      "size": [
+        2.4,
+        1.75984,
+        0.56707
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-019",
+    "name": "人体骨骼模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.42548,
+      "position": [
+        1.64576,
+        1.03523,
+        5.06514
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 7968,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "boundsMin": [
+        -0.6349,
+        -1.2,
+        -0.31105
+      ],
+      "boundsMax": [
+        0.6349,
+        1.2,
+        0.31105
+      ],
+      "size": [
+        1.2698,
+        2.4,
+        0.62211
+      ],
+      "source": "procedural-b08"
+    }
+  },
+  {
+    "id": "bio-020",
+    "name": "细胞模型",
+    "camera": {
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "distance": 5.30044,
+      "position": [
+        1.60783,
+        1.01137,
+        4.9484
+      ],
+      "near": 0.05,
+      "far": 100,
+      "aspect": 1,
+      "coverage": 0.78
+    },
+    "metrics": {
+      "triangles": 8124,
+      "meshes": 17,
+      "materials": 17,
+      "embeddedTextures": 2,
+      "boundsMin": [
+        -1.2,
+        -0.95746,
+        -0.35047
+      ],
+      "boundsMax": [
+        1.2,
+        0.95746,
+        0.35047
+      ],
+      "size": [
+        2.4,
+        1.91492,
+        0.70093
+      ],
+      "source": "procedural-b08"
+    }
+  }
+]

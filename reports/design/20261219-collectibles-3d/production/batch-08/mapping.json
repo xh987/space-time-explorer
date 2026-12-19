@@ -1,0 +1,951 @@
+{
+  "schema": "space-time-explorer.collectible-3d-map/v1",
+  "batch": {
+    "id": "B08",
+    "order": 8,
+    "totalBatches": 10,
+    "batchSize": 10,
+    "scope": "all 100 collectibles, subjects his/geo/mor/bio/che, 20 each",
+    "ids": [
+      "bio-011",
+      "bio-012",
+      "bio-013",
+      "bio-014",
+      "bio-015",
+      "bio-016",
+      "bio-017",
+      "bio-018",
+      "bio-019",
+      "bio-020"
+    ],
+    "status": "structure-template-validation",
+    "nextBatch": "B09 che-001 through che-010; wait for user approval"
+  },
+  "policy": {
+    "ownedOnly": true,
+    "unowned": "development must not request GLB or reveal id/name/silhouette/number; no mapping entry is a permission to bypass owned state",
+    "onDemand": true,
+    "listRealtime3D": false,
+    "maxActiveDetailModels": 1,
+    "byteBudget": "withdrawn by user on 2026-12-19: no 16MB total target, 25MB hard cap or derived per-item GLB cap; use visual quality first and flag large items",
+    "triangleGuidance": "1500-10000 per item for this batch; later high-complexity items record exceptions rather than silently degrading recognition",
+    "texture": "512x512 preferred; complex rare items up to 1024x1024 after review; textures embedded in GLB",
+    "listImage": [
+      256,
+      256
+    ],
+    "detailImage": [
+      768,
+      768
+    ],
+    "format": "WebP with alpha",
+    "camera": {
+      "projection": "perspective",
+      "fov": 35,
+      "yawDegrees": -18,
+      "pitchDegrees": 11,
+      "rollDegrees": 0,
+      "aspect": 1,
+      "fit": "bounding-box corner fit; maximum projected NDC abs <= 0.78; per-item target/distance below",
+      "front": "+Z",
+      "up": "+Y",
+      "autoRotate": false,
+      "initialModelRotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lighting": {
+      "hemisphere": {
+        "sky": "#fff8e9",
+        "ground": "#665d4f",
+        "intensity": 1.35
+      },
+      "key": {
+        "color": "#fff0d2",
+        "intensity": 2.35,
+        "position": [
+          -2.2,
+          6.5,
+          4.2
+        ]
+      },
+      "fill": {
+        "color": "#dde9ff",
+        "intensity": 0.72,
+        "position": [
+          4,
+          1.2,
+          3.5
+        ]
+      },
+      "rim": {
+        "color": "#ffffff",
+        "intensity": 1.05,
+        "position": [
+          2.5,
+          3,
+          -4
+        ]
+      },
+      "toneMapping": "ACESFilmic",
+      "exposure": 1.04,
+      "contactShadow": "shared soft transparent shadow; do not export ground/lights/camera"
+    },
+    "fallback": [
+      "GLB -> detail WebP -> existing legacy WebP -> common placeholder"
+    ],
+    "finalBundleRequirement": "At completion, zip all 100 collectible 3D assets plus existing 4 showcase/state 3D images; keep showcase/state separate from the 100 collectible ids."
+  },
+  "assets": {
+    "bio-011": {
+      "id": "bio-011",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "rare",
+      "name": "珊瑚枝",
+      "intro": "珊瑚虫分泌的石灰质骨骼，构成珊瑚礁的基础。",
+      "legacyAsset": "/static/collect/bio-011.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-011.glb",
+        "list": "images/list-256/bio-011.webp",
+        "detail": "images/detail-768/bio-011.webp",
+        "legacyFallback": "/static/collect/bio-011.webp"
+      },
+      "sha256": {
+        "glb": "d8a1256e4864d909aff329facde33699ae62349ce5e41820f92042ea70c3caa4",
+        "list": "918e45b2f70a2a456d5c5e78b59965a5e3d6941ecffc52ed4192a04e2967fab9",
+        "detail": "bee1d28328fe254534b235d65870031bfcf37e75f73b1c854768e797e55008d6"
+      },
+      "bytes": {
+        "glb": 637320,
+        "list": 9990,
+        "detail": 23648
+      },
+      "triangles": 6596,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.84926,
+        "position": [
+          1.77431,
+          1.11609,
+          5.46077
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "coral-calcareous-branch-and-reef",
+      "support": "branching coral and integrated reef stone as one asset; no separate pedestal; do not break branches into collectibles",
+      "loadObservation": {
+        "softwareGlbParseMs": 4.5,
+        "estimatedSecondsAt1_6Mbps": 3.19,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.96431,
+          -1.2,
+          -0.45756
+        ],
+        "max": [
+          0.96431,
+          1.2,
+          0.45756
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-012": {
+      "id": "bio-012",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "rare",
+      "name": "蛙类标本",
+      "intro": "两栖动物代表，展示皮肤、四肢与水陆两栖生活。",
+      "legacyAsset": "/static/collect/bio-012.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-012.glb",
+        "list": "images/list-256/bio-012.webp",
+        "detail": "images/detail-768/bio-012.webp",
+        "legacyFallback": "/static/collect/bio-012.webp"
+      },
+      "sha256": {
+        "glb": "a281eae2ddbbcc7be05c831ad7888827963b5d5894c4f0b12803a26b0c19100c",
+        "list": "3a96d9ac60524a96facb65e7a7faf5a2d3b553793ae2296b0accc236a751164d",
+        "detail": "4c80e3c7d303d660c9c065eabb3e118a2e3802216cbf537fc7715c550d02902c"
+      },
+      "bytes": {
+        "glb": 645756,
+        "list": 7978,
+        "detail": 25350
+      },
+      "triangles": 6656,
+      "meshes": 7,
+      "materials": 7,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0.00026,
+          0
+        ],
+        "distance": 5.31857,
+        "position": [
+          1.61333,
+          1.01509,
+          4.96533
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0.00026,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "painted-amphibian-specimen-and-board",
+      "support": "frog body, limbs, toes, specimen board and pins as one static teaching exhibit; optional transparent easel; no dissection or realistic wound detail",
+      "loadObservation": {
+        "softwareGlbParseMs": 2.1,
+        "estimatedSecondsAt1_6Mbps": 3.23,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.98808,
+          -0.38839
+        ],
+        "max": [
+          1.2,
+          0.9886,
+          0.38839
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-013": {
+      "id": "bio-013",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "rare",
+      "name": "鱼鳞片",
+      "intro": "鱼体表面的鳞片，可推测年龄与生活环境。",
+      "legacyAsset": "/static/collect/bio-013.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-013.glb",
+        "list": "images/list-256/bio-013.webp",
+        "detail": "images/detail-768/bio-013.webp",
+        "legacyFallback": "/static/collect/bio-013.webp"
+      },
+      "sha256": {
+        "glb": "520310a9c83480042c332ef0d5b73d4e309cf221fcfe552d83d1ffd81845534a",
+        "list": "a5b395cb4e00852a14f58f93135eeb470a3c28992671b6dfb2daf1b287df5ade",
+        "detail": "9ccc559f062408cff76b0838e2ae7260dfd66b075b5461895907bc381b2b8af8"
+      },
+      "bytes": {
+        "glb": 313908,
+        "list": 7970,
+        "detail": 24702
+      },
+      "triangles": 3236,
+      "meshes": 3,
+      "materials": 3,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.35095,
+        "position": [
+          1.62315,
+          1.02101,
+          4.99556
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "translucent-fish-scale-growth-rings",
+      "support": "single thin fish scale with growth rings; upright invisible target or optional transparent easel; do not add a fish or second shell",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.9,
+        "estimatedSecondsAt1_6Mbps": 1.57,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -1.12697,
+          -1.2,
+          -0.10658
+        ],
+        "max": [
+          1.12697,
+          1.2,
+          0.10658
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-014": {
+      "id": "bio-014",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "rare",
+      "name": "鸟巢模型",
+      "intro": "模拟鸟类筑巢，理解繁殖行为与栖息地选择。",
+      "legacyAsset": "/static/collect/bio-014.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-014.glb",
+        "list": "images/list-256/bio-014.webp",
+        "detail": "images/detail-768/bio-014.webp",
+        "legacyFallback": "/static/collect/bio-014.webp"
+      },
+      "sha256": {
+        "glb": "2d0851c907e4d4f5e5d93c890d2cfe81ea6be550342926173e57d5ab8066dc0f",
+        "list": "1217e4d1d6e3a02e4939fef4ea096012f733d7ab0c1d099f5c4cd00d390693c6",
+        "detail": "7a962df300f247f77252a57abdb69cb578576ce988115abf225dedc0ed3f7b81"
+      },
+      "bytes": {
+        "glb": 551296,
+        "list": 5592,
+        "detail": 13906
+      },
+      "triangles": 5688,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          -0.01164,
+          -0.00171,
+          0
+        ],
+        "distance": 6.24291,
+        "position": [
+          1.88208,
+          1.18949,
+          5.82827
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          -0.01164,
+          -0.00171,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "woven-nest-eggs-and-branch",
+      "support": "nest, three eggs, supporting branch and leaves as one asset; lowest branch defines contact; no floating eggs or animated birds",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.8,
+        "estimatedSecondsAt1_6Mbps": 2.76,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.19855,
+          -0.66149,
+          -0.86166
+        ],
+        "max": [
+          1.17526,
+          0.65806,
+          0.86166
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-015": {
+      "id": "bio-015",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "rare",
+      "name": "化石拓片",
+      "intro": "古生物遗骸在岩层中留下的印痕，连接地质与演化。",
+      "legacyAsset": "/static/collect/bio-015.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-015.glb",
+        "list": "images/list-256/bio-015.webp",
+        "detail": "images/detail-768/bio-015.webp",
+        "legacyFallback": "/static/collect/bio-015.webp"
+      },
+      "sha256": {
+        "glb": "bdad50ddd23eee7e19a9fd646d4120200de6dbf5305f24aaf84c4f3c3a1b8c37",
+        "list": "91694147c33454a0707d427716176fd61d0225578a03e1b40fc5e1345218ba00",
+        "detail": "c10db0e5fcbe3e771f27b1c16ac3355074de06bfb49159a1cced07e61be41a59"
+      },
+      "bytes": {
+        "glb": 180160,
+        "list": 7902,
+        "detail": 23678
+      },
+      "triangles": 1852,
+      "meshes": 2,
+      "materials": 2,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.22921,
+        "position": [
+          1.58623,
+          0.99778,
+          4.8819
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "stone-rubbing-and-chalk-relief",
+      "support": "flat fossil rubbing board with raised chalk spiral relief; optional transparent easel; no scientific species name or real excavation claim",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.4,
+        "estimatedSecondsAt1_6Mbps": 0.9,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.97101,
+          -1.2,
+          -0.08442
+        ],
+        "max": [
+          0.97101,
+          1.2,
+          0.08442
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-016": {
+      "id": "bio-016",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "rare",
+      "name": "显微切片",
+      "intro": "植物茎或叶的永久切片，观察细胞与组织。",
+      "legacyAsset": "/static/collect/bio-016.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-016.glb",
+        "list": "images/list-256/bio-016.webp",
+        "detail": "images/detail-768/bio-016.webp",
+        "legacyFallback": "/static/collect/bio-016.webp"
+      },
+      "sha256": {
+        "glb": "4fe832c6f0e67e32ded5ce0d4fe2dec68adcfc9cd37753d5391077527cbab39a",
+        "list": "a44e5398722e5786afa714080a60e4bcf649127193a29cdddd44e25b961417d1",
+        "detail": "43e473dac1c9e66169933c94ef5d678c15a6801ad6228568099fea1e5987aaa1"
+      },
+      "bytes": {
+        "glb": 467916,
+        "list": 6724,
+        "detail": 21692
+      },
+      "triangles": 4812,
+      "meshes": 6,
+      "materials": 6,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.12817,
+        "position": [
+          1.55558,
+          0.9785,
+          4.78758
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "glass-slide-and-stained-plant-tissue",
+      "support": "horizontal glass slide, frosted ends, cover slip and simplified plant tissue; keep horizontal orientation; transparent order requires device review",
+      "loadObservation": {
+        "softwareGlbParseMs": 0.8,
+        "estimatedSecondsAt1_6Mbps": 2.34,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.48713,
+          -0.09493
+        ],
+        "max": [
+          1.2,
+          0.48713,
+          0.09493
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-017": {
+      "id": "bio-017",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "rare",
+      "name": "生态瓶",
+      "intro": "密封小生态系，观察生产者、消费者与分解者。",
+      "legacyAsset": "/static/collect/bio-017.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-017.glb",
+        "list": "images/list-256/bio-017.webp",
+        "detail": "images/detail-768/bio-017.webp",
+        "legacyFallback": "/static/collect/bio-017.webp"
+      },
+      "sha256": {
+        "glb": "1945c775e07b20c3f84e14113077006595251d25533612805a24c43ca4bf71aa",
+        "list": "f17e1e9c77e2f9e6648229a741317fbdc80445312e1b04bfbf762dba4ea1e84a",
+        "detail": "5e5166bc987eea29e2e7b0b276ed4dec296084b46673089d3bd3184d517ffc6e"
+      },
+      "bytes": {
+        "glb": 716016,
+        "list": 7300,
+        "detail": 21550
+      },
+      "triangles": 7336,
+      "meshes": 12,
+      "materials": 12,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.31521,
+        "position": [
+          1.91565,
+          1.205,
+          5.89577
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "sealed-glass-water-plants-and-small-consumer",
+      "support": "sealed eco bottle, brass cap, water, plants, fish, snail and substrate as one static asset; transparent order requires device review; no live simulation",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.5,
+        "estimatedSecondsAt1_6Mbps": 3.58,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -0.79223,
+          -1.2,
+          -0.79223
+        ],
+        "max": [
+          0.79223,
+          1.2,
+          0.79223
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-018": {
+      "id": "bio-018",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "epic",
+      "name": "恐龙化石模型",
+      "intro": "中生代爬行动物的骨骼复原，理解灭绝与地层。",
+      "legacyAsset": "/static/collect/bio-018.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-018.glb",
+        "list": "images/list-256/bio-018.webp",
+        "detail": "images/detail-768/bio-018.webp",
+        "legacyFallback": "/static/collect/bio-018.webp"
+      },
+      "sha256": {
+        "glb": "4be0f799c0479f3a6c9f222d495d194137c2b3e22718528e2de680de8b9fbf36",
+        "list": "ca209e45aab8fe46723fdae6ba99c6c6f2de8b2af5317dcbd97064768b25a35c",
+        "detail": "f04b6cca7f98d58c018844391b71bf022875391edbad9c8c5ffad0e60cfb2d4f"
+      },
+      "bytes": {
+        "glb": 811544,
+        "list": 10634,
+        "detail": 26202
+      },
+      "triangles": 8410,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          -0.00153
+        ],
+        "distance": 5.26403,
+        "position": [
+          1.59679,
+          1.00442,
+          4.91288
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          -0.00153
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "museum-dinosaur-bone-and-metal-support",
+      "support": "dinosaur skeleton, skull, continuous neck, tail, limbs, metal supports and rectangular base; preserve full tail and snout bounds; no species-specific accuracy claim",
+      "loadObservation": {
+        "softwareGlbParseMs": 1,
+        "estimatedSecondsAt1_6Mbps": 4.06,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.87992,
+          -0.28507
+        ],
+        "max": [
+          1.2,
+          0.87992,
+          0.28201
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-019": {
+      "id": "bio-019",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "legendary",
+      "name": "人体骨骼模型",
+      "intro": "缩小的人体骨架，认识运动系统与器官位置。",
+      "legacyAsset": "/static/collect/bio-019.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-019.glb",
+        "list": "images/list-256/bio-019.webp",
+        "detail": "images/detail-768/bio-019.webp",
+        "legacyFallback": "/static/collect/bio-019.webp"
+      },
+      "sha256": {
+        "glb": "43d4a8b3aa12f6cc9535414210a156229d6bdb633d4fc739f60c9c5a6321a915",
+        "list": "3f3c0dd8269b6813ef5019991f42e54f837583cab6bf804af580dd9c21d49a14",
+        "detail": "9cb29f36ed6fae829b414a0544c8bbc77ae1da8f33989bc9d8248f071e5f4336"
+      },
+      "bytes": {
+        "glb": 769952,
+        "list": 12708,
+        "detail": 34190
+      },
+      "triangles": 7968,
+      "meshes": 5,
+      "materials": 5,
+      "embeddedTextures": 0,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.42548,
+        "position": [
+          1.64576,
+          1.03523,
+          5.06514
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "stylized-human-bone-and-support-rods",
+      "support": "stylized human skeleton with skull, ribcage, pelvis, limbs, two rear support rods and integrated round base; no organs, medical diagnosis or realistic gore",
+      "loadObservation": {
+        "softwareGlbParseMs": 1.9,
+        "estimatedSecondsAt1_6Mbps": 3.85,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [],
+      "bounds": {
+        "min": [
+          -0.6349,
+          -1.2,
+          -0.31105
+        ],
+        "max": [
+          0.6349,
+          1.2,
+          0.31105
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    },
+    "bio-020": {
+      "id": "bio-020",
+      "subject": "bio",
+      "subjectName": "生物",
+      "rarity": "mythic",
+      "name": "细胞模型",
+      "intro": "动植物细胞的三维模型，展示细胞膜、核与细胞器。",
+      "legacyAsset": "/static/collect/bio-020.webp",
+      "ownedResourceOnly": true,
+      "files": {
+        "glb": "models/bio-020.glb",
+        "list": "images/list-256/bio-020.webp",
+        "detail": "images/detail-768/bio-020.webp",
+        "legacyFallback": "/static/collect/bio-020.webp"
+      },
+      "sha256": {
+        "glb": "6f37e7e230799ef6ef0c9beafddfb653485e5f7d71e366557f8e4dad2ac00a1f",
+        "list": "f6114e7fc765ec33264ef3c1563ae3782f118a728b906f3222f390494644a8b3",
+        "detail": "2317d6632451d0ad0f0042c85ae2cf0353b6598beae24eec9e8c646fec547d9b"
+      },
+      "bytes": {
+        "glb": 827312,
+        "list": 11942,
+        "detail": 35346
+      },
+      "triangles": 8124,
+      "meshes": 17,
+      "materials": 17,
+      "embeddedTextures": 2,
+      "maxTextureSize": 512,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.30044,
+        "position": [
+          1.60783,
+          1.01137,
+          4.9484
+        ],
+        "near": 0.05,
+        "far": 100,
+        "aspect": 1,
+        "coverage": 0.78,
+        "modelRoot": "preserve exported root; target and distance are in normalized model units",
+        "orbitTarget": [
+          0,
+          0,
+          0
+        ],
+        "modelRotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "materialProfile": "animal-plant-cell-teaching-models-with-nameplates",
+      "support": "animal and plant cell models, two supports, shared base and two Chinese nameplates; labels are embedded textures at 512x158; do not mirror into a single cell",
+      "loadObservation": {
+        "softwareGlbParseMs": 11.6,
+        "estimatedSecondsAt1_6Mbps": 4.14,
+        "measurementNote": "Chromium software parse on the build machine; not mobile FPS, decode time or memory. Network estimate excludes CDN latency and decoding."
+      },
+      "flags": [
+        "transparent-or-texture-order-device-review"
+      ],
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.95746,
+          -0.35047
+        ],
+        "max": [
+          1.2,
+          0.95746,
+          0.35047
+        ]
+      },
+      "status": "design-validated-pending-user-and-device-review"
+    }
+  }
+}
