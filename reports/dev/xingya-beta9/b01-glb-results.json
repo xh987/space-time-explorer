@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:43:32.613Z",
+  "generatedAt": "2026-12-19T09:52:58.061Z",
   "viewports": [
     {
       "viewport": "430x932",
@@ -35,7 +35,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
             "nw": 768
           },
-          "openMs": 148,
+          "openMs": 158,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-001.glb"
           ],
@@ -167,7 +167,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-003.webp",
             "nw": 768
           },
-          "openMs": 145,
+          "openMs": 155,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-003.glb"
           ],
@@ -233,7 +233,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-004.webp",
             "nw": 768
           },
-          "openMs": 176,
+          "openMs": 161,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-004.glb"
           ],
@@ -299,7 +299,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
             "nw": 768
           },
-          "openMs": 128,
+          "openMs": 125,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-005.glb"
           ],
@@ -365,7 +365,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-006.webp",
             "nw": 768
           },
-          "openMs": 139,
+          "openMs": 146,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-006.glb"
           ],
@@ -431,7 +431,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
             "nw": 768
           },
-          "openMs": 166,
+          "openMs": 164,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-009.glb"
           ],
@@ -497,7 +497,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-011.webp",
             "nw": 768
           },
-          "openMs": 132,
+          "openMs": 121,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-011.glb"
           ],
@@ -563,7 +563,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-014.webp",
             "nw": 768
           },
-          "openMs": 180,
+          "openMs": 193,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-014.glb"
           ],
@@ -629,7 +629,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-018.webp",
             "nw": 768
           },
-          "openMs": 123,
+          "openMs": 124,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-018.glb"
           ],
@@ -709,7 +709,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-001.webp",
             "nw": 768
           },
-          "openMs": 127,
+          "openMs": 119,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-001.glb"
           ],
@@ -775,7 +775,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-002.webp",
             "nw": 768
           },
-          "openMs": 144,
+          "openMs": 142,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-002.glb"
           ],
@@ -841,7 +841,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-003.webp",
             "nw": 768
           },
-          "openMs": 140,
+          "openMs": 127,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-003.glb"
           ],
@@ -907,7 +907,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-004.webp",
             "nw": 768
           },
-          "openMs": 148,
+          "openMs": 149,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-004.glb"
           ],
@@ -973,7 +973,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-005.webp",
             "nw": 768
           },
-          "openMs": 120,
+          "openMs": 114,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-005.glb"
           ],
@@ -1039,7 +1039,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-006.webp",
             "nw": 768
           },
-          "openMs": 118,
+          "openMs": 99,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-006.glb"
           ],
@@ -1105,7 +1105,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-009.webp",
             "nw": 768
           },
-          "openMs": 149,
+          "openMs": 139,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-009.glb"
           ],
@@ -1171,7 +1171,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-011.webp",
             "nw": 768
           },
-          "openMs": 121,
+          "openMs": 116,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-011.glb"
           ],
@@ -1237,7 +1237,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-014.webp",
             "nw": 768
           },
-          "openMs": 179,
+          "openMs": 167,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-014.glb"
           ],
@@ -1303,7 +1303,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/his-018.webp",
             "nw": 768
           },
-          "openMs": 120,
+          "openMs": 111,
           "glblUrl": [
             "http://127.0.0.1:8897/static/collection-3d/v1.1/models/his-018.glb"
           ],

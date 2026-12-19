@@ -522,6 +522,516 @@
         }
       }
     },
+    "his-007": {
+      "model": "his-007",
+      "glb": "models/his-007.glb",
+      "list": {
+        "webp": "images/list-256/his-007.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-007.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "丝绸卷",
+      "kind": "collectible",
+      "sourceRarity": "common",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-007.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0.00127,
+          0
+        ],
+        "distance": 5.50323,
+        "position": [
+          1.66935,
+          1.05134,
+          5.13772
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 1868,
+        "glbBytes": 183352,
+        "sha256": {
+          "glb": "bb2de30c9cdb1ed316a3f1e70cbf9af62a5457ec5ccda5c158f7bd57f5382064",
+          "list": "7e2a784b27d8250ad7220b3c131f7e184b6bef34ec365bcbb2f88c097380e70b",
+          "detail": "5b58fe8cd5cdeeede15748c4ea70d895c47346f52e91d00e68783b07048306fc"
+        }
+      }
+    },
+    "his-008": {
+      "model": "his-008",
+      "glb": "models/his-008.glb",
+      "list": {
+        "webp": "images/list-256/his-008.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-008.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "青花瓷片",
+      "kind": "collectible",
+      "sourceRarity": "common",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-008.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.37388,
+        "position": [
+          1.63011,
+          1.02538,
+          5.01696
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 1212,
+        "glbBytes": 143164,
+        "sha256": {
+          "glb": "d2b25dd665e4e9668762948c10e4ea307b33ec5ae64b4d0fbf1ca801a53799a0",
+          "list": "ccf65dc8a88c2ef316a274fc59761d637078678af95754b489f5b4d72aa44e2a",
+          "detail": "5e24bb41a1580189b3ba18c92dedf5a8ba77e789234d1273faf57ddd7b774863"
+        }
+      }
+    },
+    "his-010": {
+      "model": "his-010",
+      "glb": "models/his-010.glb",
+      "list": {
+        "webp": "images/list-256/his-010.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-010.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "老式电话机",
+      "kind": "collectible",
+      "sourceRarity": "common",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-010.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.96887,
+        "position": [
+          1.81059,
+          1.13891,
+          5.57244
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 4744,
+        "glbBytes": 459416,
+        "sha256": {
+          "glb": "48485498c8fbe8b1b19cfbff1a1587fcde118d5c74df14f8709401e2a275c337",
+          "list": "486d586e4dcc91f533d55a0a32068839841b3eaa571fd79f29bb1d8c59c6b26d",
+          "detail": "5b84fc6493e7ae156e5b6fa5f966507f3147a501b4abf7ef48ce3b494a8f30bb"
+        }
+      }
+    },
+    "his-012": {
+      "model": "his-012",
+      "glb": "models/his-012.glb",
+      "list": {
+        "webp": "images/list-256/his-012.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-012.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "将军俑",
+      "kind": "collectible",
+      "sourceRarity": "rare",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-012.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.58383,
+        "position": [
+          1.6938,
+          1.06545,
+          5.21297
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 7700,
+        "glbBytes": 746052,
+        "sha256": {
+          "glb": "727c9dd07ecbeeea261ee84952cdf0d8e0c2ebba9f374c1bdd0cb4eb9cf172d3",
+          "list": "b02f93f4654909be1bf671d8dca7099f27c56711d1959e1dc94e7c2c5149eb08",
+          "detail": "110814c58e4707bf5d2f71246d46b28c44743ce09155d5d6d4c1943058f8e094"
+        }
+      }
+    },
+    "his-013": {
+      "model": "his-013",
+      "glb": "models/his-013.glb",
+      "list": {
+        "webp": "images/list-256/his-013.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-013.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "活字块",
+      "kind": "collectible",
+      "sourceRarity": "rare",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-013.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.66762,
+        "position": [
+          1.71921,
+          1.08143,
+          5.29119
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 1802,
+        "glbBytes": 196444,
+        "sha256": {
+          "glb": "07bb1ed1f7910b07b70877ada4a45632486493d04664aa609817bf6d635864d9",
+          "list": "51954bb7dc6bc1dda115d8eb21fe5f2dd09bcc3948807a5c537704493415e934",
+          "detail": "d4e557d42dc840a02e6fad93d745555d201c288300550b50d700424b85feb44d"
+        }
+      }
+    },
+    "his-015": {
+      "model": "his-015",
+      "glb": "models/his-015.glb",
+      "list": {
+        "webp": "images/list-256/his-015.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-015.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "蒸汽机模型",
+      "kind": "collectible",
+      "sourceRarity": "rare",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-015.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.72604,
+        "position": [
+          1.73693,
+          1.09258,
+          5.34573
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 6744,
+        "glbBytes": 653272,
+        "sha256": {
+          "glb": "d6837c5e07ad6635d2cb5a3b21acfb145cfc0ba8869f02c158a1cbd729845b36",
+          "list": "254a01111c76266e57905e949d593f65e61e03f65de8954b1931afca33e5cfc4",
+          "detail": "73e3f4f17809ff6442a7f308474181e56ff0b5423e7e92d6c231b96ee1dc7a91"
+        }
+      }
+    },
+    "his-016": {
+      "model": "his-016",
+      "glb": "models/his-016.glb",
+      "list": {
+        "webp": "images/list-256/his-016.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-016.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "五四传单",
+      "kind": "collectible",
+      "sourceRarity": "rare",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-016.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.34789,
+        "position": [
+          1.62222,
+          1.02042,
+          4.99269
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 604,
+        "glbBytes": 110292,
+        "sha256": {
+          "glb": "f8a47f8eeee88a50511a526e5ba3b09f3fb3469a83fdf7e521a216ce29d486c8",
+          "list": "e2178c008cdb0b7a352482fc90bccfe66aad0c6c3afc291b0f19c98b948cc991",
+          "detail": "8667d486e1c7e0ccc7a8179cd16ceaf377e6ba7a52f8a304f7916793d9e44697"
+        }
+      }
+    },
+    "his-017": {
+      "model": "his-017",
+      "glb": "models/his-017.glb",
+      "list": {
+        "webp": "images/list-256/his-017.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-017.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "开国大典纪念章",
+      "kind": "collectible",
+      "sourceRarity": "rare",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-017.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.2535,
+        "position": [
+          1.59359,
+          1.00241,
+          4.90458
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 3046,
+        "glbBytes": 309844,
+        "sha256": {
+          "glb": "c577f6daa678ee473dd15c02563d9bf621c46acefbb202aa60898b75a759a7dc",
+          "list": "000da0d37a32f54046be24b9d8f510adaceb36521db1e526a15d5d4f488a4f3b",
+          "detail": "f87564e269e22eb6a92d62e8cb5aab64b5fa920e06e9d6f64eb345891dfa0d30"
+        }
+      }
+    },
+    "his-019": {
+      "model": "his-019",
+      "glb": "models/his-019.glb",
+      "list": {
+        "webp": "images/list-256/his-019.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-019.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "敦煌经卷",
+      "kind": "collectible",
+      "sourceRarity": "legendary",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-019.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 5.27896,
+        "position": [
+          1.60132,
+          1.00727,
+          4.92835
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 2096,
+        "glbBytes": 275912,
+        "sha256": {
+          "glb": "bf979d296395f7e51cf47299dfed19a541bac555f10573bc8ebe4b520996065e",
+          "list": "97ddf5d92a27feaf8d2199d4901d22088a317592820354be796792179cddaa23",
+          "detail": "93d1607c9f59ab8fcff12bb98da067800993642b1d5ab48a771a79bae384988d"
+        }
+      }
+    },
+    "his-020": {
+      "model": "his-020",
+      "glb": "models/his-020.glb",
+      "list": {
+        "webp": "images/list-256/his-020.webp",
+        "width": 256,
+        "height": 256
+      },
+      "detail": {
+        "webp": "images/detail-768/his-020.webp",
+        "width": 768,
+        "height": 768
+      },
+      "name": "东方红一号模型",
+      "kind": "collectible",
+      "sourceRarity": "mythic",
+      "fit": "preferred",
+      "live3d": "h5-experimental-toggle-default-off",
+      "legacyAsset": "/static/collect/his-020.webp",
+      "camera": {
+        "fov": 35,
+        "near": 0.05,
+        "far": 100,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 6.02295,
+        "position": [
+          1.827,
+          1.14923,
+          5.62292
+        ],
+        "aspect": 1,
+        "coverage": 0.78
+      },
+      "source": {
+        "batch": "B02",
+        "triangles": 4632,
+        "glbBytes": 449760,
+        "sha256": {
+          "glb": "25d44dcd632055b09515c10d8f0fe65686966325f69ea90b623a3862bfc65c43",
+          "list": "910c3eb1141fdf439f14fb42974ded4dc10fcb7eedba8715fdfea716cd460e5d",
+          "detail": "9ab389903835c28867745014176149905cdfe99e5cc02cb801f26930eb4ca016"
+        }
+      }
+    },
     "challenge_star_300": {
       "model": "achievement",
       "glb": "models/achievement.glb",
@@ -574,9 +1084,9 @@
     "detailBehavior": "Keep the original item for exchange actions only; render generic seal, never real name/serial/silhouette/asset, never request GLB."
   },
   "unmappedCollectibles": {
-    "count": 90,
+    "count": 80,
     "behavior": "legacy-2d",
-    "rule": "Only mapped IDs (B01 10 history collectibles) use static 3D images. Any owned unmapped item falls back to item.asset (WebP -> PNG -> original 2D -> placeholder); no pending-model block and no page code changes when new mappings are added."
+    "rule": "Only mapped IDs (B01+B02: all 20 history collectibles) use static 3D images. Any owned unmapped item falls back to item.asset (WebP -> PNG -> original 2D -> placeholder); no pending-model block and no page code changes when new mappings are added."
   },
   "list": {
     "webglContexts": 0,
@@ -649,6 +1159,38 @@
         "coverage": 0.78,
         "note": "per-item target/distance in items[id].camera; unified design lighting and ACESFilmic exposure 1.04"
       }
+    },
+    {
+      "id": "B02",
+      "ids": [
+        "his-007",
+        "his-008",
+        "his-010",
+        "his-012",
+        "his-013",
+        "his-015",
+        "his-016",
+        "his-017",
+        "his-019",
+        "his-020"
+      ],
+      "designZip": "ste-collectibles-B02-history-10-v1.zip",
+      "designZipSha256": "2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10",
+      "glbCount": 10,
+      "triangles": 34448,
+      "glbBytes": 3527508,
+      "listWidth": 256,
+      "detailWidth": 768,
+      "camera": {
+        "fov": 35,
+        "yawDegrees": -18,
+        "pitchDegrees": 11,
+        "rollDegrees": 0,
+        "aspect": 1,
+        "coverage": 0.78,
+        "note": "per-item target/distance in items[id].camera; unified design lighting and ACESFilmic exposure 1.04"
+      },
+      "progress": "history 20/20; allCollectibles 20/100; remaining 80"
     }
   ],
   "cameraPolicy": {
@@ -661,6 +1203,10 @@
     "aspect": 1,
     "coverage": 0.78,
     "perItem": "items[id].camera.target / distance",
-    "lighting": "hemisphere #fff8e9/#665d4f 1.35；key #fff0d2 2.35 (-2.2,6.5,4.2)；fill #dde9ff 0.72 (4,1.2,3.5)；rim #ffffff 1.05 (2.5,3,-4)；ACESFilmic exposure 1.04"
+    "lighting": "hemisphere #fff8e9/#665d4f 1.35；key #fff0d2 2.35 (-2.2,6.5,4.2)；fill #dde9ff 0.72 (4,1.2,3.5)；rim #ffffff 1.05 (2.5,3,-4)；ACESFilmic exposure 1.04",
+    "batches": [
+      "B01",
+      "B02"
+    ]
   }
 }

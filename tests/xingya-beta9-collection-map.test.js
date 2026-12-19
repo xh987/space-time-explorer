@@ -35,6 +35,24 @@ const B01 = [
   ['his-018', '青铜爵', 'epic', 5252, 507272, [0, 0.00336, 0.0017], 6.03544, [1.83079, 1.15497, 5.63629]]
 ]
 
+// 设计 B02 交付的 10 件（历史科补齐 20/20）：id, 名称, 稀有度, 面数, GLB 字节, target, distance, position
+const B02 = [
+  ['his-007', '丝绸卷', 'common', 1868, 183352, [0, 0.00127, 0], 5.50323, [1.66935, 1.05134, 5.13772]],
+  ['his-008', '青花瓷片', 'common', 1212, 143164, [0, 0, 0], 5.37388, [1.63011, 1.02538, 5.01696]],
+  ['his-010', '老式电话机', 'common', 4744, 459416, [0, 0, 0], 5.96887, [1.81059, 1.13891, 5.57244]],
+  ['his-012', '将军俑', 'rare', 7700, 746052, [0, 0, 0], 5.58383, [1.6938, 1.06545, 5.21297]],
+  ['his-013', '活字块', 'rare', 1802, 196444, [0, 0, 0], 5.66762, [1.71921, 1.08143, 5.29119]],
+  ['his-015', '蒸汽机模型', 'rare', 6744, 653272, [0, 0, 0], 5.72604, [1.73693, 1.09258, 5.34573]],
+  ['his-016', '五四传单', 'rare', 604, 110292, [0, 0, 0], 5.34789, [1.62222, 1.02042, 4.99269]],
+  ['his-017', '开国大典纪念章', 'rare', 3046, 309844, [0, 0, 0], 5.2535, [1.59359, 1.00241, 4.90458]],
+  ['his-019', '敦煌经卷', 'legendary', 2096, 275912, [0, 0, 0], 5.27896, [1.60132, 1.00727, 4.92835]],
+  ['his-020', '东方红一号模型', 'mythic', 4632, 449760, [0, 0, 0], 6.02295, [1.827, 1.14923, 5.62292]]
+]
+const ALL_MAPPED_BATCHES = [
+  { name: 'B01', rows: B01, triangles: 50296, bytes: 5094832, zipSha: '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51' },
+  { name: 'B02', rows: B02, triangles: 34448, bytes: 3527508, zipSha: '2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10' }
+]
+
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 
 // 读取 WebP 画布尺寸（VP8X / VP8 lossy / VP8L）
@@ -93,7 +111,7 @@ const recursiveFreezeCheck = (entry, label) => {
   }
 }
 
-test('B01 映射形状：10 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
+test('B01+B02 映射形状：历史 20 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
   assert.equal(COLLECTION_OBJECT_MAP, OBJECT_3D_MAP)
   const map = JSON.parse(fs.readFileSync(MAP_JSON, 'utf8'))
   assert.equal(map.pageForm, 'B')
@@ -108,71 +126,93 @@ test('B01 映射形状：10 件按设计接入，与 JSON 单一映射、文件 
   assert.equal(map.detail.width, 512, '成就/星印保留旧 512 详情图')
   assert.equal(map.detail.singleWebglContext, true)
   assert.equal(map.detail.closeReleasesRuntimeResources, true)
-  assert.equal(map.batches.length, 1)
-  assert.equal(map.batches[0].id, 'B01')
-  assert.deepEqual(map.batches[0].ids, B01.map((row) => row[0]))
-  assert.equal(map.batches[0].glbCount, 10)
-  assert.equal(map.batches[0].triangles, 50296)
-  assert.equal(map.batches[0].glbBytes, 5094832)
-  assert.equal(map.batches[0].designZipSha256, '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51')
-
-  assert.deepEqual(
-    Object.keys(OBJECT_3D_MAP).sort(),
-    [...B01.map((row) => row[0]), 'challenge_star_300'].sort()
+  assert.equal(map.batches.length, 2)
+  assert.equal(map.unmappedCollectibles.count, 80, '历史 20 件映射后剩余未映射 80 件')
+  assert.equal(
+    Object.keys(OBJECT_3D_MAP).sort().join(','),
+    [...B01, ...B02].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
   )
   let totalTriangles = 0
   let totalBytes = 0
-  for (const [id, name, rarity, triangles, glbBytes, target, distance, position] of B01) {
-    const entry = OBJECT_3D_MAP[id]
-    const json = map.items[id]
-    recursiveFreezeCheck(entry, id)
-    assert.equal(entry.model, id, `${id} model`)
-    assert.equal(entry.glb, `models/${id}.glb`, `${id} glb`)
-    assert.deepEqual(entry.list, { webp: `images/list-256/${id}.webp`, width: 256, height: 256 }, `${id} list`)
-    assert.deepEqual(entry.detail, { webp: `images/detail-768/${id}.webp`, width: 768, height: 768 }, `${id} detail`)
-    assert.equal(entry.name, name, id)
-    assert.equal(entry.kind, 'collectible', id)
-    assert.equal(entry.sourceRarity, rarity, id)
-    assert.equal(entry.fit, 'preferred', id)
-    assert.equal(entry.legacyAsset, `/static/collect/${id}.webp`, id)
-    assert.equal(entry.camera.fov, 35, id)
-    assert.equal(entry.camera.near, 0.05, id)
-    assert.equal(entry.camera.far, 100, id)
-    assert.equal(entry.camera.yawDegrees, -18, id)
-    assert.equal(entry.camera.pitchDegrees, 11, id)
-    assert.equal(entry.camera.rollDegrees, 0, id)
-    assert.deepEqual(entry.camera.target, target, `${id} camera target`)
-    assert.equal(entry.camera.distance, distance, `${id} camera distance`)
-    assert.deepEqual(entry.camera.position, position, `${id} camera position`)
-    assert.equal(entry.source.batch, 'B01', id)
-    assert.equal(entry.source.triangles, triangles, id)
-    assert.equal(entry.source.glbBytes, glbBytes, id)
-    // JS 映射与 JSON 单一来源逐字段一致
-    assert.deepEqual(entry.glb, json.glb, `${id} json glb`)
-    assert.deepEqual(entry.list, json.list, `${id} json list`)
-    assert.deepEqual(entry.detail, json.detail, `${id} json detail`)
-    assert.equal(entry.fit, json.fit, `${id} json fit`)
-    assert.equal(entry.model, json.model, `${id} json model`)
-    assert.deepEqual(entry.camera, json.camera, `${id} json camera`)
-    assert.deepEqual(entry.source, json.source, `${id} json source`)
-    // 文件完整性：SHA256、体积、GLB 面数、WebP 256/768 尺寸
-    const glbFile = path.join(STATIC_ROOT, entry.glb)
-    const listFile = path.join(STATIC_ROOT, entry.list.webp)
-    const detailFile = path.join(STATIC_ROOT, entry.detail.webp)
-    for (const file of [glbFile, listFile, detailFile]) assert.ok(fs.existsSync(file), file)
-    assert.equal(sha256(glbFile), entry.source.sha256.glb, `${id} glb sha`)
-    assert.equal(sha256(listFile), entry.source.sha256.list, `${id} list sha`)
-    assert.equal(sha256(detailFile), entry.source.sha256.detail, `${id} detail sha`)
-    const glb = glbStats(glbFile)
-    assert.equal(glb.bytes, glbBytes, `${id} 体积`)
-    assert.equal(glb.triangles, triangles, `${id} 面数`)
-    assert.deepEqual(webpSize(fs.readFileSync(listFile)), { width: 256, height: 256 }, `${id} 列表图 256`)
-    assert.deepEqual(webpSize(fs.readFileSync(detailFile)), { width: 768, height: 768 }, `${id} 详情图 768`)
-    totalTriangles += triangles
-    totalBytes += glbBytes
+  ALL_MAPPED_BATCHES.forEach((batch, index) => {
+    const meta = map.batches[index]
+    assert.equal(meta.id, batch.name)
+    assert.deepEqual(meta.ids, batch.rows.map((row) => row[0]))
+    assert.equal(meta.glbCount, 10)
+    assert.equal(meta.triangles, batch.triangles)
+    assert.equal(meta.glbBytes, batch.bytes)
+    assert.equal(meta.designZipSha256, batch.zipSha)
+    assert.equal(meta.listWidth, 256)
+    assert.equal(meta.detailWidth, 768)
+    let batchTriangles = 0
+    let batchBytes = 0
+    for (const [id, name, rarity, triangles, glbBytes, target, distance, position] of batch.rows) {
+      const entry = OBJECT_3D_MAP[id]
+      const json = map.items[id]
+      recursiveFreezeCheck(entry, id)
+      assert.equal(entry.model, id, `${id} model`)
+      assert.equal(entry.glb, `models/${id}.glb`, `${id} glb`)
+      assert.deepEqual(entry.list, { webp: `images/list-256/${id}.webp`, width: 256, height: 256 }, `${id} list`)
+      assert.deepEqual(entry.detail, { webp: `images/detail-768/${id}.webp`, width: 768, height: 768 }, `${id} detail`)
+      assert.equal(entry.name, name, id)
+      assert.equal(entry.kind, 'collectible', id)
+      assert.equal(entry.sourceRarity, rarity, id)
+      assert.equal(entry.fit, 'preferred', id)
+      assert.equal(entry.legacyAsset, `/static/collect/${id}.webp`, id)
+      assert.equal(entry.camera.fov, 35, id)
+      assert.equal(entry.camera.near, 0.05, id)
+      assert.equal(entry.camera.far, 100, id)
+      assert.equal(entry.camera.yawDegrees, -18, id)
+      assert.equal(entry.camera.pitchDegrees, 11, id)
+      assert.equal(entry.camera.rollDegrees, 0, id)
+      assert.deepEqual(entry.camera.target, target, `${id} camera target`)
+      assert.equal(entry.camera.distance, distance, `${id} camera distance`)
+      assert.deepEqual(entry.camera.position, position, `${id} camera position`)
+      assert.equal(entry.source.batch, batch.name, id)
+      assert.equal(entry.source.triangles, triangles, id)
+      assert.equal(entry.source.glbBytes, glbBytes, id)
+      // JS 映射与 JSON 单一来源逐字段一致
+      assert.deepEqual(entry.glb, json.glb, `${id} json glb`)
+      assert.deepEqual(entry.list, json.list, `${id} json list`)
+      assert.deepEqual(entry.detail, json.detail, `${id} json detail`)
+      assert.equal(entry.fit, json.fit, `${id} json fit`)
+      assert.equal(entry.model, json.model, `${id} json model`)
+      assert.deepEqual(entry.camera, json.camera, `${id} json camera`)
+      assert.deepEqual(entry.source, json.source, `${id} json source`)
+      // 文件完整性：SHA256、体积、GLB 面数、WebP 256/768 尺寸
+      const glbFile = path.join(STATIC_ROOT, entry.glb)
+      const listFile = path.join(STATIC_ROOT, entry.list.webp)
+      const detailFile = path.join(STATIC_ROOT, entry.detail.webp)
+      for (const file of [glbFile, listFile, detailFile]) assert.ok(fs.existsSync(file), file)
+      assert.equal(sha256(glbFile), entry.source.sha256.glb, `${id} glb sha`)
+      assert.equal(sha256(listFile), entry.source.sha256.list, `${id} list sha`)
+      assert.equal(sha256(detailFile), entry.source.sha256.detail, `${id} detail sha`)
+      const glb = glbStats(glbFile)
+      assert.equal(glb.bytes, glbBytes, `${id} 体积`)
+      assert.equal(glb.triangles, triangles, `${id} 面数`)
+      assert.deepEqual(webpSize(fs.readFileSync(listFile)), { width: 256, height: 256 }, `${id} 列表图 256`)
+      assert.deepEqual(webpSize(fs.readFileSync(detailFile)), { width: 768, height: 768 }, `${id} 详情图 768`)
+      batchTriangles += triangles
+      batchBytes += glbBytes
+    }
+    assert.equal(batchTriangles, batch.triangles)
+    assert.equal(batchBytes, batch.bytes)
+    totalTriangles += batchTriangles
+    totalBytes += batchBytes
+  })
+  assert.equal(totalTriangles, 50296 + 34448)
+  assert.equal(totalBytes, 5094832 + 3527508)
+  // 历史科 20 件全部映射：his-001..his-020 无遗漏
+  for (let n = 1; n <= 20; n += 1) {
+    const id = `his-${String(n).padStart(3, '0')}`
+    assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
+    assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
-  assert.equal(totalTriangles, 50296)
-  assert.equal(totalBytes, 5094832)
+  assert.equal(map.batches[1].progress, 'history 20/20; allCollectibles 20/100; remaining 80')
+  // B02 五四传单 604 面薄片例外（设计包映射面数）
+  assert.equal(OBJECT_3D_MAP['his-016'].source.triangles, 604)
+  assert.equal(OBJECT_3D_MAP['his-016'].source.glbBytes, 110292)
+  assert.equal(OBJECT_3D_MAP['his-015'].name, '蒸汽机模型')
   // his-005 / his-009 已用新机位替换旧 286/512 与旧 bamboo/compass
   for (const id of ['his-005', 'his-009']) {
     assert.equal(OBJECT_3D_MAP[id].model, id)
@@ -287,11 +327,27 @@ test('映射解析：B01 256/768 与统一机位；成就/星印/旧 2D 回退�
   assert.equal(futureDetail.src, `${root}/assets/rendered/future-date.webp`)
   assert.equal(futureDetail.imageWidth, DEFAULT_DETAIL_IMAGE_SIZE)
   assert.equal(futureDetail.liveEligible, true)
-  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退
+  // B02 新接入：his-007 已从旧 2D 改为 256/768 映射；his-016 薄片使用统一相机
   const his007 = COLLECTIBLES.find((x) => x.id === 'his-007')
-  const legacy = resolveCollectionObject({ item: his007, owned: true, context: 'list', root })
+  const list007 = resolveCollectionObject({ item: his007, owned: true, context: 'list', root })
+  assert.equal(list007.kind, 'mapped')
+  assert.equal(list007.src, `${root}/images/list-256/his-007.webp`)
+  assert.equal(list007.imageWidth, 256)
+  assert.equal(list007.glbUrl, `${root}/models/his-007.glb`)
+  const detail016 = resolveCollectionObject({ item: COLLECTIBLES.find((x) => x.id === 'his-016'), owned: true, context: 'detail', root })
+  assert.equal(detail016.src, `${root}/images/detail-768/his-016.webp`)
+  assert.equal(detail016.imageWidth, 768)
+  assert.equal(detail016.camera.distance, 5.34789)
+  assert.equal(detail016.camera.fov, 35)
+  assert.equal(detail016.liveEligible, true)
+  const detail020 = resolveCollectionObject({ item: COLLECTIBLES.find((x) => x.id === 'his-020'), owned: true, context: 'detail', root })
+  assert.equal(detail020.camera.distance, 6.02295)
+  assert.equal(detail020.objectKind, 'collectible')
+  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史科已全部映射，取地理件验证）
+  const geo001 = { id: 'geo-001', asset: '/static/collect/geo-001.webp', name: '待建模件' }
+  const legacy = resolveCollectionObject({ item: geo001, owned: true, context: 'list', root })
   assert.equal(legacy.kind, 'legacy-2d')
-  assert.equal(legacy.src, '/static/collect/his-007.webp')
+  assert.equal(legacy.src, '/static/collect/geo-001.webp')
   assert.equal(legacy.camera, null)
   // 容器自适应：图片组件 width/height 100% + aspectFit；页面不写死 286/256 像素
   const image = fs.readFileSync(IMAGE, 'utf8')
@@ -375,6 +431,18 @@ test('统一机位：fov 35 / yaw -18 / pitch 11，target+distance 与设计一�
   const pose018 = computeCameraPose(OBJECT_3D_MAP['his-018'].camera, 1)
   pose018.position.forEach((value, index) => {
     assert.ok(Math.abs(value - [1.83079, 1.15497, 5.63629][index]) < 1e-4, `his-018 position[${index}]=${value}`)
+  })
+  // B02 沿用同一 profile：his-007 / his-020 相机位姿与设计 position 一致
+  const pose007 = computeCameraPose(OBJECT_3D_MAP['his-007'].camera, 1)
+  assert.equal(pose007.fov, 35)
+  assert.equal(pose007.distance, 5.50323)
+  pose007.position.forEach((value, index) => {
+    assert.ok(Math.abs(value - [1.66935, 1.05134, 5.13772][index]) < 1e-4, `his-007 position[${index}]=${value}`)
+  })
+  const pose020 = computeCameraPose(OBJECT_3D_MAP['his-020'].camera, 1)
+  assert.equal(pose020.distance, 6.02295)
+  pose020.position.forEach((value, index) => {
+    assert.ok(Math.abs(value - [1.827, 1.14923, 5.62292][index]) < 1e-4, `his-020 position[${index}]=${value}`)
   })
   // 竖屏: 保持高度并保证宽度安全区，距离按 1/aspect 增大；横屏不额外缩小高度
   const portrait = computeCameraPose(OBJECT_3D_MAP['his-005'].camera, 0.8)

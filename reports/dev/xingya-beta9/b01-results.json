@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:43:07.949Z",
+  "generatedAt": "2026-12-19T09:52:33.687Z",
   "viewports": [
     {
       "viewport": "430x932",
@@ -122,14 +122,7 @@
           }
         ],
         "lockedListCount": 11,
-        "legacy2d": {
-          "name": "丝绸卷",
-          "src": "./static/collect/his-007.webp",
-          "nw": 192,
-          "locked": false,
-          "lockBadge": false,
-          "frag": ""
-        },
+        "legacy2d": null,
         "listStats": {
           "canvases": 0,
           "ctx": {
@@ -153,7 +146,7 @@
         },
         "live": {
           "ready": true,
-          "readyMs": 511,
+          "readyMs": 500,
           "liveReady": true,
           "canvases": 1,
           "modalCanvases": 1,
@@ -176,7 +169,7 @@
               "url": "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb",
               "status": 200,
               "bytes": 0,
-              "t": 1797673376077
+              "t": 1797673941717
             }
           ],
           "newGlbRequests": 1,
@@ -362,14 +355,7 @@
           }
         ],
         "lockedListCount": 11,
-        "legacy2d": {
-          "name": "丝绸卷",
-          "src": "./static/collect/his-007.webp",
-          "nw": 192,
-          "locked": false,
-          "lockBadge": false,
-          "frag": ""
-        },
+        "legacy2d": null,
         "listStats": {
           "canvases": 0,
           "ctx": {
@@ -393,7 +379,7 @@
         },
         "live": {
           "ready": true,
-          "readyMs": 468,
+          "readyMs": 483,
           "liveReady": true,
           "canvases": 1,
           "modalCanvases": 1,
@@ -416,7 +402,7 @@
               "url": "http://127.0.0.1:8896/static/collection-3d/v1.1/models/his-005.glb",
               "status": 200,
               "bytes": 0,
-              "t": 1797673381226
+              "t": 1797673947113
             }
           ],
           "newGlbRequests": 1,

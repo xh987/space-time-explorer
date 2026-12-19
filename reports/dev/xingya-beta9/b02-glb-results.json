@@ -1,0 +1,1353 @@
+{
+  "generatedAt": "2026-12-19T09:52:15.764Z",
+  "viewports": [
+    {
+      "viewport": "430x932",
+      "items": [
+        {
+          "id": "his-007",
+          "name": "丝绸卷",
+          "expectedBytes": 183352,
+          "triangles": 1868,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00127,
+              0
+            ],
+            "distance": 5.50323,
+            "position": [
+              1.66935,
+              1.05134,
+              5.13772
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-007.webp",
+            "nw": 768
+          },
+          "openMs": 155,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-007.glb",
+              "status": 200,
+              "bytes": 183352
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 183352,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-008",
+          "name": "青花瓷片",
+          "expectedBytes": 143164,
+          "triangles": 1212,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.37388,
+            "position": [
+              1.63011,
+              1.02538,
+              5.01696
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-008.webp",
+            "nw": 768
+          },
+          "openMs": 163,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-008.glb",
+              "status": 200,
+              "bytes": 143164
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 143164,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-010",
+          "name": "老式电话机",
+          "expectedBytes": 459416,
+          "triangles": 4744,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.96887,
+            "position": [
+              1.81059,
+              1.13891,
+              5.57244
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-010.webp",
+            "nw": 768
+          },
+          "openMs": 135,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-010.glb",
+              "status": 200,
+              "bytes": 459416
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 459416,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-012",
+          "name": "将军俑",
+          "expectedBytes": 746052,
+          "triangles": 7700,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.58383,
+            "position": [
+              1.6938,
+              1.06545,
+              5.21297
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-012.webp",
+            "nw": 768
+          },
+          "openMs": 120,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-012.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-012.glb",
+              "status": 200,
+              "bytes": 746052
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 746052,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-013",
+          "name": "活字块",
+          "expectedBytes": 196444,
+          "triangles": 1802,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.66762,
+            "position": [
+              1.71921,
+              1.08143,
+              5.29119
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-013.webp",
+            "nw": 768
+          },
+          "openMs": 132,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-013.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-013.glb",
+              "status": 200,
+              "bytes": 196444
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 196444,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-015",
+          "name": "蒸汽机模型",
+          "expectedBytes": 653272,
+          "triangles": 6744,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.72604,
+            "position": [
+              1.73693,
+              1.09258,
+              5.34573
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-015.webp",
+            "nw": 768
+          },
+          "openMs": 130,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-015.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-015.glb",
+              "status": 200,
+              "bytes": 653272
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 653272,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-016",
+          "name": "五四传单",
+          "expectedBytes": 110292,
+          "triangles": 604,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.34789,
+            "position": [
+              1.62222,
+              1.02042,
+              4.99269
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-016.webp",
+            "nw": 768
+          },
+          "openMs": 120,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-016.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-016.glb",
+              "status": 200,
+              "bytes": 110292
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 110292,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-017",
+          "name": "开国大典纪念章",
+          "expectedBytes": 309844,
+          "triangles": 3046,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.2535,
+            "position": [
+              1.59359,
+              1.00241,
+              4.90458
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-017.webp",
+            "nw": 768
+          },
+          "openMs": 119,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-017.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-017.glb",
+              "status": 200,
+              "bytes": 309844
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 309844,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-019",
+          "name": "敦煌经卷",
+          "expectedBytes": 275912,
+          "triangles": 2096,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.27896,
+            "position": [
+              1.60132,
+              1.00727,
+              4.92835
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-019.webp",
+            "nw": 768
+          },
+          "openMs": 118,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-019.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-019.glb",
+              "status": 200,
+              "bytes": 275912
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 275912,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-020",
+          "name": "东方红一号模型",
+          "expectedBytes": 449760,
+          "triangles": 4632,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.02295,
+            "position": [
+              1.827,
+              1.14923,
+              5.62292
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-020.webp",
+            "nw": 768
+          },
+          "openMs": 97,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-020.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-020.glb",
+              "status": 200,
+              "bytes": 449760
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 241,
+            "h": 241
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 449760,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    },
+    {
+      "viewport": "375x812",
+      "items": [
+        {
+          "id": "his-007",
+          "name": "丝绸卷",
+          "expectedBytes": 183352,
+          "triangles": 1868,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0.00127,
+              0
+            ],
+            "distance": 5.50323,
+            "position": [
+              1.66935,
+              1.05134,
+              5.13772
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-007.webp",
+            "nw": 768
+          },
+          "openMs": 118,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-007.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-007.glb",
+              "status": 200,
+              "bytes": 183352
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 0,
+            "lost": 0
+          },
+          "ctxAfter": {
+            "created": 1,
+            "lost": 0
+          },
+          "bytes": 183352,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 1,
+              "lost": 1
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-008",
+          "name": "青花瓷片",
+          "expectedBytes": 143164,
+          "triangles": 1212,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.37388,
+            "position": [
+              1.63011,
+              1.02538,
+              5.01696
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-008.webp",
+            "nw": 768
+          },
+          "openMs": 130,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-008.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-008.glb",
+              "status": 200,
+              "bytes": 143164
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 1,
+            "lost": 1
+          },
+          "ctxAfter": {
+            "created": 2,
+            "lost": 1
+          },
+          "bytes": 143164,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 2,
+              "lost": 2
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-010",
+          "name": "老式电话机",
+          "expectedBytes": 459416,
+          "triangles": 4744,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.96887,
+            "position": [
+              1.81059,
+              1.13891,
+              5.57244
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-010.webp",
+            "nw": 768
+          },
+          "openMs": 110,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-010.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-010.glb",
+              "status": 200,
+              "bytes": 459416
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 2,
+            "lost": 2
+          },
+          "ctxAfter": {
+            "created": 3,
+            "lost": 2
+          },
+          "bytes": 459416,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 3,
+              "lost": 3
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-012",
+          "name": "将军俑",
+          "expectedBytes": 746052,
+          "triangles": 7700,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.58383,
+            "position": [
+              1.6938,
+              1.06545,
+              5.21297
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-012.webp",
+            "nw": 768
+          },
+          "openMs": 127,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-012.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-012.glb",
+              "status": 200,
+              "bytes": 746052
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 3,
+            "lost": 3
+          },
+          "ctxAfter": {
+            "created": 4,
+            "lost": 3
+          },
+          "bytes": 746052,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 4,
+              "lost": 4
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-013",
+          "name": "活字块",
+          "expectedBytes": 196444,
+          "triangles": 1802,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.66762,
+            "position": [
+              1.71921,
+              1.08143,
+              5.29119
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-013.webp",
+            "nw": 768
+          },
+          "openMs": 136,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-013.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-013.glb",
+              "status": 200,
+              "bytes": 196444
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 4,
+            "lost": 4
+          },
+          "ctxAfter": {
+            "created": 5,
+            "lost": 4
+          },
+          "bytes": 196444,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 5,
+              "lost": 5
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-015",
+          "name": "蒸汽机模型",
+          "expectedBytes": 653272,
+          "triangles": 6744,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.72604,
+            "position": [
+              1.73693,
+              1.09258,
+              5.34573
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-015.webp",
+            "nw": 768
+          },
+          "openMs": 106,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-015.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-015.glb",
+              "status": 200,
+              "bytes": 653272
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 5,
+            "lost": 5
+          },
+          "ctxAfter": {
+            "created": 6,
+            "lost": 5
+          },
+          "bytes": 653272,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 6,
+              "lost": 6
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-016",
+          "name": "五四传单",
+          "expectedBytes": 110292,
+          "triangles": 604,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.34789,
+            "position": [
+              1.62222,
+              1.02042,
+              4.99269
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-016.webp",
+            "nw": 768
+          },
+          "openMs": 124,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-016.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-016.glb",
+              "status": 200,
+              "bytes": 110292
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 6,
+            "lost": 6
+          },
+          "ctxAfter": {
+            "created": 7,
+            "lost": 6
+          },
+          "bytes": 110292,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 7,
+              "lost": 7
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-017",
+          "name": "开国大典纪念章",
+          "expectedBytes": 309844,
+          "triangles": 3046,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.2535,
+            "position": [
+              1.59359,
+              1.00241,
+              4.90458
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-017.webp",
+            "nw": 768
+          },
+          "openMs": 122,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-017.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-017.glb",
+              "status": 200,
+              "bytes": 309844
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 7,
+            "lost": 7
+          },
+          "ctxAfter": {
+            "created": 8,
+            "lost": 7
+          },
+          "bytes": 309844,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 8,
+              "lost": 8
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-019",
+          "name": "敦煌经卷",
+          "expectedBytes": 275912,
+          "triangles": 2096,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 5.27896,
+            "position": [
+              1.60132,
+              1.00727,
+              4.92835
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-019.webp",
+            "nw": 768
+          },
+          "openMs": 142,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-019.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-019.glb",
+              "status": 200,
+              "bytes": 275912
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 8,
+            "lost": 8
+          },
+          "ctxAfter": {
+            "created": 9,
+            "lost": 8
+          },
+          "bytes": 275912,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 9,
+              "lost": 9
+            },
+            "slots": 0
+          }
+        },
+        {
+          "id": "his-020",
+          "name": "东方红一号模型",
+          "expectedBytes": 449760,
+          "triangles": 4632,
+          "camera": {
+            "fov": 35,
+            "near": 0.05,
+            "far": 100,
+            "yawDegrees": -18,
+            "pitchDegrees": 11,
+            "rollDegrees": 0,
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "distance": 6.02295,
+            "position": [
+              1.827,
+              1.14923,
+              5.62292
+            ],
+            "aspect": 1,
+            "coverage": 0.78
+          },
+          "ok": true,
+          "static": {
+            "src": "./static/collection-3d/v1.1/images/detail-768/his-020.webp",
+            "nw": 768
+          },
+          "openMs": 110,
+          "glblUrl": [
+            "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-020.glb"
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:8898/static/collection-3d/v1.1/models/his-020.glb",
+              "status": 200,
+              "bytes": 449760
+            }
+          ],
+          "canvases": 1,
+          "canvasSize": {
+            "w": 210,
+            "h": 210
+          },
+          "staticDisplay": "none",
+          "ctxBefore": {
+            "created": 9,
+            "lost": 9
+          },
+          "ctxAfter": {
+            "created": 10,
+            "lost": 9
+          },
+          "bytes": 449760,
+          "afterClose": {
+            "canvases": 0,
+            "ctx": {
+              "created": 10,
+              "lost": 10
+            },
+            "slots": 0
+          }
+        }
+      ],
+      "failures": [],
+      "consoleErrors": [],
+      "totals": {
+        "glbRequests": 10,
+        "contextsCreated": 10,
+        "contextsLost": 10,
+        "canvases": 0,
+        "glbOnListCheck": 0
+      }
+    }
+  ]
+}

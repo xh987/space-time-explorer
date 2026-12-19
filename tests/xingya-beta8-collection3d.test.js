@@ -17,16 +17,18 @@ const ASSET_ROOT = path.join(ROOT, 'src/static/collection-3d/v1.1')
 const root = '/static/collection-3d/v1.1'
 const item = (id, asset = `/static/collect/${id}.webp`) => ({ id, asset, name: id, rarity: 'common' })
 
-const B01_IDS = ['his-001', 'his-002', 'his-003', 'his-004', 'his-005', 'his-006', 'his-009', 'his-011', 'his-014', 'his-018']
+const MAPPED_HIS_IDS = Array.from({ length: 20 }, (_, i) => `his-${String(i + 1).padStart(3, '0')}`)
 
-test('收藏 3D 映射与包内一致：100 件池接入 B01 十件，成就独立', () => {
+test('收藏 3D 映射与包内一致：100 件池接入历史 20 件（B01+B02），成就独立', () => {
   assert.equal(COLLECT_TOTAL, 100)
   assert.equal(COLLECTIBLES.length, 100)
-  assert.deepEqual(Object.keys(OBJECT_3D_MAP).sort(), [...B01_IDS, 'challenge_star_300'].sort())
+  assert.deepEqual(Object.keys(OBJECT_3D_MAP).sort(), [...MAPPED_HIS_IDS, 'challenge_star_300'].sort())
   assert.equal(COLLECTIBLES.some((entry) => entry.id === 'challenge_star_300'), false)
-  for (const id of B01_IDS) {
+  for (const id of MAPPED_HIS_IDS) {
     assert.equal(OBJECT_3D_MAP[id].model, id, id)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件收藏池`)
+    assert.equal(OBJECT_3D_MAP[id].list.width, 256, `${id} 列表 256`)
+    assert.equal(OBJECT_3D_MAP[id].detail.width, 768, `${id} 详情 768`)
   }
   assert.equal(OBJECT_3D_MAP.challenge_star_300.model, 'achievement')
   assert.equal(LOCKED_OBJECT.model, 'locked')
@@ -34,12 +36,12 @@ test('收藏 3D 映射与包内一致：100 件池接入 B01 十件，成就独�
   assert.equal(PLACEHOLDER_ASSET, '/static/collect/placeholder.webp')
   // 与 collection-object-map.json 一致
   const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/packageQuiz/collection/collection-object-map.json'), 'utf8'))
-  for (const id of [...B01_IDS, 'challenge_star_300']) {
+  for (const id of [...MAPPED_HIS_IDS, 'challenge_star_300']) {
     assert.equal(OBJECT_3D_MAP[id].model, map.items[id].model, id)
   }
 })
 
-test('已拥有映射件：B01 列表 256 / 详情 768 WebP，逐级回退旧图与占位；其余 90 件继续旧图', () => {
+test('已拥有映射件：历史 20 件列表 256 / 详情 768 WebP，逐级回退旧图与占位；其余 80 件继续旧图', () => {
   const list = resolveCollectionObject({ item: { ...item('his-005'), name: '竹简' }, owned: true, context: 'list', root })
   assert.equal(list.kind, 'mapped')
   assert.equal(list.model, 'his-005')
@@ -61,6 +63,13 @@ test('已拥有映射件：B01 列表 256 / 详情 768 WebP，逐级回退旧图
   ])
   assert.equal(detail.liveEligible, true)
 
+  // B02 新件（原 his-007 旧 2D 已切换为 256/768 映射）
+  const b02 = resolveCollectionObject({ item: item('his-007'), owned: true, context: 'detail', root })
+  assert.equal(b02.kind, 'mapped')
+  assert.equal(b02.src, `${root}/images/detail-768/his-007.webp`)
+  assert.equal(b02.glbUrl, `${root}/models/his-007.glb`)
+  assert.equal(b02.liveEligible, true)
+
   // 逐项 fallback 不循环
   let src = list.src
   const seen = []
@@ -76,9 +85,8 @@ test('已拥有映射件：B01 列表 256 / 详情 768 WebP，逐级回退旧图
   assert.equal(noLegacy.sources.at(-1), PLACEHOLDER_ASSET)
   assert.equal(noLegacy.sources.includes('/static/collect/his-005.webp'), false)
 
-  // 其余 90 件未映射收藏已拥有继续旧 2D，不出现 GLB
-  for (const id of ['his-007', 'his-020', 'geo-020', 'mor-005', 'bio-010', 'che-001']) {
-    if (B01_IDS.includes(id)) continue
+  // 其余 80 件未映射收藏已拥有继续旧 2D，不出现 GLB
+  for (const id of ['geo-001', 'geo-020', 'mor-005', 'bio-010', 'che-001']) {
     const legacy = resolveCollectionObject({ item: item(id), owned: true, context: 'detail', root })
     assert.equal(legacy.kind, 'legacy-2d', id)
     assert.equal(legacy.src, `/static/collect/${id}.webp`, id)

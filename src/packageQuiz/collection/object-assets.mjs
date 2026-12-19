@@ -53,7 +53,7 @@ function freezeSource(source) {
   })
 }
 
-function b01Entry(id, { name, rarity, camera, source, legacyAsset }) {
+function mappedEntry(id, { name, rarity, camera, source, legacyAsset }) {
   return Object.freeze({
     model: id,
     glb: `models/${id}.glb`,
@@ -79,75 +79,145 @@ function b01Entry(id, { name, rarity, camera, source, legacyAsset }) {
 }
 
 export const OBJECT_3D_MAP = Object.freeze({
-  'his-001': b01Entry('his-001', {
+  'his-001': mappedEntry('his-001', {
     name: '燧石火种',
     rarity: 'common',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [-0.03156, 0, 0.03056], distance: 6.01821, position: [1.79401, 1.14833, 5.64906], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 2804, glbBytes: 277068, sha256: { glb: '455183df7e4c382c89c7d99de5a70f7f79ffaf7cf0f283f71e35287c1bc7cb84', list: '9b761cc9c90067fc86514b2f7c8e558f9e98741f15a9bf90e19de50662070077', detail: '35aee8ca4bfbdac27e1f90d26a2f5ca5a9f3ef44fe454abd8a6ad3092aa02117' } },
     legacyAsset: '/static/collect/his-001.webp'
   }),
-  'his-002': b01Entry('his-002', {
+  'his-002': mappedEntry('his-002', {
     name: '彩陶罐',
     rarity: 'common',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 6.57039, position: [1.99306, 1.25369, 6.134], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 4720, glbBytes: 499288, sha256: { glb: 'a048f96c4d2b346f5c857624460d3aa86c18f0dcb3cef77a0418e724972f2d36', list: '82facf6fbdee75596d5bebc4ccb20e7a55bb8789f09eb691fef688f459e87121', detail: '3d1878442124959a8f86b76f9d1d98cd86471a0176828ec7894306de6459b5cf' } },
     legacyAsset: '/static/collect/his-002.webp'
   }),
-  'his-003': b01Entry('his-003', {
+  'his-003': mappedEntry('his-003', {
     name: '甲骨片',
     rarity: 'common',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.20043, position: [1.57749, 0.99229, 4.85503], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 1724, glbBytes: 237504, sha256: { glb: '235c010e20f18954a8971da7534c834b118c2ede70771bf77a65b9d06828a2b9', list: 'aa23a9f886e665ffae72e5cfd61a489b3dd0e3167949e328ddc09d41fb82b0f0', detail: 'd4e9db7864353aa9ad68bc04377c9b33e89f9d8a28903cc49cd464fc67c43cc3' } },
     legacyAsset: '/static/collect/his-003.webp'
   }),
-  'his-004': b01Entry('his-004', {
+  'his-004': mappedEntry('his-004', {
     name: '半两钱',
     rarity: 'common',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.47146, position: [1.65971, 1.044, 5.10807], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 6338, glbBytes: 627712, sha256: { glb: 'b604f37baaf8eebc8916bf3ced792cf8a4bc3c978de85588f803850ad15ee77e', list: '2334e3a1c60a20f5b0f7089a1855aecee44d06edefdcabac2773431f6b753290', detail: 'd73b6c934f03605a40f0d9be3acf1a7c65eb50f90806ca9cf91b8676cfe5548a' } },
     legacyAsset: '/static/collect/his-004.webp'
   }),
-  'his-005': b01Entry('his-005', {
+  'his-005': mappedEntry('his-005', {
     name: '竹简',
     rarity: 'common',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.55184, position: [1.68409, 1.05934, 5.1831], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 4168, glbBytes: 405396, sha256: { glb: '1cca08a7264cd102f29ed11c04331352864b48d509a11612587e2b0761fa59d8', list: '03ed9547dd195d5c10879230ef116b78e326e1a303e197047d2996e83942bd67', detail: '07d6ab2107ecfcf0b0b2375a589636de0fdf0b3f5064cc9830ad1df3cd686249' } },
     legacyAsset: '/static/collect/his-005.webp'
   }),
-  'his-006': b01Entry('his-006', {
+  'his-006': mappedEntry('his-006', {
     name: '兵马俑残片',
     rarity: 'common',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0.07523, -0.04782], distance: 5.45124, position: [1.65358, 1.11538, 5.04137], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 4348, glbBytes: 421452, sha256: { glb: '39211342541c8bd121b14502d75484f7f74e342093bc6d9c7546568a05ba399a', list: 'd86e652e5d289d6f6954b905ade93bafe4d75b6e72a3a0e64bc2823a141da145', detail: '6cf78b9545dac193cbb1da89689366ddb8329988fe913914d7da564d5e62e363' } },
     legacyAsset: '/static/collect/his-006.webp'
   }),
-  'his-009': b01Entry('his-009', {
+  'his-009': mappedEntry('his-009', {
     name: '指南针',
     rarity: 'common',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.40949, position: [1.64091, 1.03218, 5.05021], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 6128, glbBytes: 677864, sha256: { glb: '98cff30883594eb819b8d997debc817928e29b1131fa77dd77ed5d5c40ef659f', list: '9adb37a000872ffc52a5245d224037055b3cfe5eb5d81327955fd89281bd7e25', detail: 'a1064c44cdb0069036d2a7c4eaadb6461e90319121f5107be410855c336ebb97' } },
     legacyAsset: '/static/collect/his-009.webp'
   }),
-  'his-011': b01Entry('his-011', {
+  'his-011': mappedEntry('his-011', {
     name: '青铜鼎',
     rarity: 'rare',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 6.30979, position: [1.91401, 1.20396, 5.89071], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 7304, glbBytes: 704236, sha256: { glb: '03bb858bdec10a0ee32cd3ec1a088c3d21c51e96185af2cb16b4c70f2d54d548', list: 'e0047b4f34b9c6c8137541d0b0015a1f1cff729095b95df74c1e6906c6ba4b33', detail: '1f5ed321c4375add7f49252f52aba63a871f55b0c440cda87c608a441bdb831b' } },
     legacyAsset: '/static/collect/his-011.webp'
   }),
-  'his-014': b01Entry('his-014', {
+  'his-014': mappedEntry('his-014', {
     name: '郑和宝船模型',
     rarity: 'rare',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.81638, position: [1.76434, 1.10982, 5.43008], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 7510, glbBytes: 737040, sha256: { glb: 'd9cf596514e9a3d6ac96dcbc39395d46ece20403735ecdcc9b24cfb5674fbc9f', list: '0af0ddd3ddcee9384240445841b7549cba26bc7ff2e4c79f1d2548d022a42b4c', detail: '9e65cabf08a7f53e3a2f5c09338eb159db961374bf20e4972bfa626b657c794b' } },
     legacyAsset: '/static/collect/his-014.webp'
   }),
-  'his-018': b01Entry('his-018', {
+  'his-018': mappedEntry('his-018', {
     name: '青铜爵',
     rarity: 'epic',
     camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0.00336, 0.0017], distance: 6.03544, position: [1.83079, 1.15497, 5.63629], aspect: 1, coverage: 0.78 },
     source: { batch: 'B01', triangles: 5252, glbBytes: 507272, sha256: { glb: '90e140e3bb42e3b58aa67590b27f455f63682922f5221479b3ac45f5b2ff12b2', list: '38d3cdd98cca87ba803ecc5dbae8e35d794f264ef3cc8e9c19e2f7bf45a608ee', detail: '5efd4b938615615d5844db0d40422908608b4d09f2dc89823f20f0ac64f53168' } },
     legacyAsset: '/static/collect/his-018.webp'
+  }),
+  'his-007': mappedEntry('his-007', {
+    name: '丝绸卷',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0.00127, 0], distance: 5.50323, position: [1.66935, 1.05134, 5.13772], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 1868, glbBytes: 183352, sha256: { glb: 'bb2de30c9cdb1ed316a3f1e70cbf9af62a5457ec5ccda5c158f7bd57f5382064', list: '7e2a784b27d8250ad7220b3c131f7e184b6bef34ec365bcbb2f88c097380e70b', detail: '5b58fe8cd5cdeeede15748c4ea70d895c47346f52e91d00e68783b07048306fc' } },
+    legacyAsset: '/static/collect/his-007.webp'
+  }),
+  'his-008': mappedEntry('his-008', {
+    name: '青花瓷片',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.37388, position: [1.63011, 1.02538, 5.01696], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 1212, glbBytes: 143164, sha256: { glb: 'd2b25dd665e4e9668762948c10e4ea307b33ec5ae64b4d0fbf1ca801a53799a0', list: 'ccf65dc8a88c2ef316a274fc59761d637078678af95754b489f5b4d72aa44e2a', detail: '5e24bb41a1580189b3ba18c92dedf5a8ba77e789234d1273faf57ddd7b774863' } },
+    legacyAsset: '/static/collect/his-008.webp'
+  }),
+  'his-010': mappedEntry('his-010', {
+    name: '老式电话机',
+    rarity: 'common',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.96887, position: [1.81059, 1.13891, 5.57244], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 4744, glbBytes: 459416, sha256: { glb: '48485498c8fbe8b1b19cfbff1a1587fcde118d5c74df14f8709401e2a275c337', list: '486d586e4dcc91f533d55a0a32068839841b3eaa571fd79f29bb1d8c59c6b26d', detail: '5b84fc6493e7ae156e5b6fa5f966507f3147a501b4abf7ef48ce3b494a8f30bb' } },
+    legacyAsset: '/static/collect/his-010.webp'
+  }),
+  'his-012': mappedEntry('his-012', {
+    name: '将军俑',
+    rarity: 'rare',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.58383, position: [1.6938, 1.06545, 5.21297], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 7700, glbBytes: 746052, sha256: { glb: '727c9dd07ecbeeea261ee84952cdf0d8e0c2ebba9f374c1bdd0cb4eb9cf172d3', list: 'b02f93f4654909be1bf671d8dca7099f27c56711d1959e1dc94e7c2c5149eb08', detail: '110814c58e4707bf5d2f71246d46b28c44743ce09155d5d6d4c1943058f8e094' } },
+    legacyAsset: '/static/collect/his-012.webp'
+  }),
+  'his-013': mappedEntry('his-013', {
+    name: '活字块',
+    rarity: 'rare',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.66762, position: [1.71921, 1.08143, 5.29119], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 1802, glbBytes: 196444, sha256: { glb: '07bb1ed1f7910b07b70877ada4a45632486493d04664aa609817bf6d635864d9', list: '51954bb7dc6bc1dda115d8eb21fe5f2dd09bcc3948807a5c537704493415e934', detail: 'd4e557d42dc840a02e6fad93d745555d201c288300550b50d700424b85feb44d' } },
+    legacyAsset: '/static/collect/his-013.webp'
+  }),
+  'his-015': mappedEntry('his-015', {
+    name: '蒸汽机模型',
+    rarity: 'rare',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.72604, position: [1.73693, 1.09258, 5.34573], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 6744, glbBytes: 653272, sha256: { glb: 'd6837c5e07ad6635d2cb5a3b21acfb145cfc0ba8869f02c158a1cbd729845b36', list: '254a01111c76266e57905e949d593f65e61e03f65de8954b1931afca33e5cfc4', detail: '73e3f4f17809ff6442a7f308474181e56ff0b5423e7e92d6c231b96ee1dc7a91' } },
+    legacyAsset: '/static/collect/his-015.webp'
+  }),
+  'his-016': mappedEntry('his-016', {
+    name: '五四传单',
+    rarity: 'rare',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.34789, position: [1.62222, 1.02042, 4.99269], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 604, glbBytes: 110292, sha256: { glb: 'f8a47f8eeee88a50511a526e5ba3b09f3fb3469a83fdf7e521a216ce29d486c8', list: 'e2178c008cdb0b7a352482fc90bccfe66aad0c6c3afc291b0f19c98b948cc991', detail: '8667d486e1c7e0ccc7a8179cd16ceaf377e6ba7a52f8a304f7916793d9e44697' } },
+    legacyAsset: '/static/collect/his-016.webp'
+  }),
+  'his-017': mappedEntry('his-017', {
+    name: '开国大典纪念章',
+    rarity: 'rare',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.2535, position: [1.59359, 1.00241, 4.90458], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 3046, glbBytes: 309844, sha256: { glb: 'c577f6daa678ee473dd15c02563d9bf621c46acefbb202aa60898b75a759a7dc', list: '000da0d37a32f54046be24b9d8f510adaceb36521db1e526a15d5d4f488a4f3b', detail: 'f87564e269e22eb6a92d62e8cb5aab64b5fa920e06e9d6f64eb345891dfa0d30' } },
+    legacyAsset: '/static/collect/his-017.webp'
+  }),
+  'his-019': mappedEntry('his-019', {
+    name: '敦煌经卷',
+    rarity: 'legendary',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 5.27896, position: [1.60132, 1.00727, 4.92835], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 2096, glbBytes: 275912, sha256: { glb: 'bf979d296395f7e51cf47299dfed19a541bac555f10573bc8ebe4b520996065e', list: '97ddf5d92a27feaf8d2199d4901d22088a317592820354be796792179cddaa23', detail: '93d1607c9f59ab8fcff12bb98da067800993642b1d5ab48a771a79bae384988d' } },
+    legacyAsset: '/static/collect/his-019.webp'
+  }),
+  'his-020': mappedEntry('his-020', {
+    name: '东方红一号模型',
+    rarity: 'mythic',
+    camera: { fov: 35, near: 0.05, far: 100, yawDegrees: -18, pitchDegrees: 11, rollDegrees: 0, target: [0, 0, 0], distance: 6.02295, position: [1.827, 1.14923, 5.62292], aspect: 1, coverage: 0.78 },
+    source: { batch: 'B02', triangles: 4632, glbBytes: 449760, sha256: { glb: '25d44dcd632055b09515c10d8f0fe65686966325f69ea90b623a3862bfc65c43', list: '910c3eb1141fdf439f14fb42974ded4dc10fcb7eedba8715fdfea716cd460e5d', detail: '9ab389903835c28867745014176149905cdfe99e5cc02cb801f26930eb4ca016' } },
+    legacyAsset: '/static/collect/his-020.webp'
   }),
   challenge_star_300: Object.freeze({
     model: 'achievement',
