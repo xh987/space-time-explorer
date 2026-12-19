@@ -1,0 +1,52 @@
+{
+  "batch": "B04",
+  "date": "2026-12-19",
+  "branch": "trae/agent-3cebf99948bb2cb8",
+  "assetCommit": "b248453f467c6bba8abc884da30034f4509428cf",
+  "zipCommit": null,
+  "finalHead": null,
+  "push": false,
+  "businessCodeChanged": false,
+  "zip": {
+    "name": "ste-collectibles-B04-geography-final-10-v1.zip",
+    "bytes": 2083123,
+    "sha256": "96330d6c3e97ff126b7cc714b8607b8d423ddf3f2db2797f92339c1cb3ba2f9e",
+    "entries": 57,
+    "integrityTest": "passed; 10 GLB entries"
+  },
+  "contents": {
+    "glb": 10,
+    "list256Webp": 10,
+    "detail768Webp": 10,
+    "phoneMockups": 4,
+    "triangles": 49876,
+    "glbBytes": 4840988,
+    "glbMiB": 4.617
+  },
+  "progress": {
+    "history": "20/20",
+    "geography": "20/20",
+    "allCollectibles": "40/100",
+    "remaining": 60
+  },
+  "transformValidation": {
+    "allGlbs": 10,
+    "nodesChecked": 72,
+    "verticesChecked": 149628,
+    "allFinite": true,
+    "fox": {
+      "nodes": 7,
+      "vertices": 14868,
+      "report": "batch-04/fox-transform-check.json",
+      "result": "PASS"
+    }
+  },
+  "validation": {
+    "glbReimportedAndRendered": 10,
+    "mappingHashesChecked": true,
+    "webpDimensionsChecked": true,
+    "realDeviceTested": false,
+    "appIntegrated": false
+  },
+  "next": "STOP after B04. Wait for explicit confirmation before B05 mor-001..010."
+}
