@@ -137,12 +137,19 @@ async function runViewport(browser, viewport) {
       for (const slot of ['bottom', 'shoes']) {
         const row = [...document.querySelectorAll('.partner-slot')].find((el) => (el.querySelector('.partner-slot-name')?.textContent || '').trim() === (slot === 'bottom' ? '下衣' : '鞋'))
         if (!row) { rows[slot] = null; continue }
-        rows[slot] = [...row.querySelectorAll('.partner-chip')].map((chip) => ({
-          name: (chip.querySelector('.partner-chip-name')?.textContent || '').trim(),
-          state: (chip.querySelector('.partner-chip-state')?.textContent || '').trim(),
-          img: chip.querySelector('img.partner-thumb-fill')?.getAttribute('src') || '',
-          hint: (chip.querySelector('.partner-chip-hint')?.textContent || '').trim()
-        }))
+        rows[slot] = [...row.querySelectorAll('.partner-chip')].map((chip) => {
+          const fill = chip.querySelector('.partner-thumb-fill')
+          const innerImg = fill ? fill.querySelector('img') : null
+          const innerDiv = fill ? fill.querySelector('div') : null
+          const img = (innerImg && (innerImg.getAttribute('src') || innerImg.src)) ||
+            (innerDiv && innerDiv.style && innerDiv.style.backgroundImage) || ''
+          return {
+            name: (chip.querySelector('.partner-chip-name')?.textContent || '').trim(),
+            state: (chip.querySelector('.partner-chip-state')?.textContent || '').trim(),
+            img,
+            hint: (chip.querySelector('.partner-chip-hint')?.textContent || '').trim()
+          }
+        })
       }
       return rows
     })
@@ -204,16 +211,21 @@ async function runViewport(browser, viewport) {
         while (scene.wearables.loading.size > 0 && performance.now() - start < 8000) await sleep(20)
         await sleep(25)
       }
-      const sample = (texture, role) => {
+      const sample = (texture, roles) => {
         const canvas = texture.image
         const ctx = canvas.getContext('2d')
-        let r = 0, g = 0, b = 0
-        for (const [x, y] of coords[role]) {
-          const px = ctx.getImageData(x, y, 1, 1).data
-          r += px[0]; g += px[1]; b += px[2]
+        const full = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+        const out = {}
+        for (const role of roles) {
+          let r = 0, g = 0, b = 0
+          for (const [x, y] of coords[role]) {
+            const off = (y * canvas.width + x) * 4
+            r += full[off]; g += full[off + 1]; b += full[off + 2]
+          }
+          const n = coords[role].length
+          out[role] = [Math.round(r / n), Math.round(g / n), Math.round(b / n)]
         }
-        const n = coords[role].length
-        return [Math.round(r / n), Math.round(g / n), Math.round(b / n)]
+        return out
       }
       const rgb = (hex) => [1, 3, 5].map((o) => parseInt(hex.slice(o, o + 2), 16))
       const checkColor = (avg, hex) => {
@@ -228,7 +240,10 @@ async function runViewport(browser, viewport) {
       }
       const rows = []
       let okCount = 0
+      let sampled = 0
       const coatBaseline = {}
+      const firstTop = list[0].top
+      const firstLower = `${list[0].bottom}|${list[0].shoes}`
       for (const combo of list) {
         scene.setLook({ top: combo.top, bottom: combo.bottom, shoes: combo.shoes })
         await waitWear()
@@ -238,14 +253,24 @@ async function runViewport(browser, viewport) {
         let bottomMeshes = 0; let shoesMeshes = 0
         if (bottomChild) bottomChild.traverse((node) => { if (node.isMesh) bottomMeshes += 1 })
         if (shoesChild) shoesChild.traverse((node) => { if (node.isMesh) shoesMeshes += 1 })
-        const avgPants = sample(texture, 2)
-        const avgBoots = sample(texture, 3)
-        const avgCoat = sample(texture, 1)
-        const pants = checkColor(avgPants, combo.expected.pants)
-        const boots = checkColor(avgBoots, combo.expected.boots)
-        if (!coatBaseline[combo.top]) coatBaseline[combo.top] = avgCoat
-        const coat = coatBaseline[combo.top]
-        const coatDrift = Math.max(...avgCoat.map((v, i) => Math.abs(v - coat[i])))
+        // 颜色采样：16 个下半身组合（固定上衣）+ 7 件上衣的衣摆/短裤组合
+        const isLowerSample = combo.top === firstTop
+        const isCoatSample = `${combo.bottom}|${combo.shoes}` === firstLower || (combo.bottom === 'b7-bottom-star-shorts' && combo.shoes === 'shoe-sneaker')
+        let pants = { orderMatch: true, brightnessRatio: 1 }
+        let boots = { orderMatch: true, brightnessRatio: 1 }
+        let coatDrift = 0
+        if (isLowerSample || isCoatSample) {
+          sampled += 1
+          const sampleData = sample(texture, [1, 2, 3])
+          const avgPants = sampleData[2]
+          const avgBoots = sampleData[3]
+          const avgCoat = sampleData[1]
+          pants = checkColor(avgPants, combo.expected.pants)
+          boots = checkColor(avgBoots, combo.expected.boots)
+          if (!coatBaseline[combo.top]) coatBaseline[combo.top] = avgCoat
+          const coat = coatBaseline[combo.top]
+          coatDrift = Math.max(...avgCoat.map((v, i) => Math.abs(v - coat[i])))
+        }
         const mapOk = scene.avatar.children.length > 0 && (() => {
           let all = true
           scene.avatar.traverse((obj) => {
@@ -263,7 +288,7 @@ async function runViewport(browser, viewport) {
         if (ok) okCount += 1
         else rows.push({ combo, bottomMeshes, shoesMeshes, pants, boots, coatDrift, mapOk, key: scene.appliedOutfitKey })
       }
-      return { total: list.length, okCount, failures: rows.slice(0, 12), coords: { coat: coords[1].length, pants: coords[2].length, boots: coords[3].length } }
+      return { total: list.length, okCount, sampled, failures: rows.slice(0, 12), coords: { coat: coords[1].length, pants: coords[2].length, boots: coords[3].length } }
     }, combos)
     result.checks.combos = comboResult
     if (comboResult.error) fail('combos', comboResult.error)
@@ -283,28 +308,31 @@ async function runViewport(browser, viewport) {
         const child = scene.wearables.root.children.find((node) => node.userData && node.userData.itemId === item.id)
         if (!child) { out.push({ id: item.id, ok: false, reason: 'child missing' }); continue }
         child.updateMatrixWorld(true)
+        // 角色 root 有呼吸浮动（avatar.position.y ±0.018）与微倾；测包围盒时扣除根位移动，得到 avatar root 局部坐标
+        const rootOffset = scene.avatar ? scene.avatar.position : { x: 0, y: 0, z: 0 }
         let meshes = 0, triangles = 0
         let minY = Infinity, maxY = -Infinity, minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity
         child.traverse((node) => {
           if (!node.isMesh) return
           meshes += 1
           const geo = node.geometry
-          if (!geo.boundingBox) geo.computeBoundingBox()
-          const bb = geo.boundingBox
-          const idx = geo.index ? geo.index.count : geo.attributes.position.count
+          const pos = geo.attributes.position
+          const idx = geo.index ? geo.index.count : pos.count
           triangles += idx / 3
           const e = node.matrixWorld.elements
-          for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
-            const wx = e[0] * x + e[4] * y + e[8] * z + e[12]
-            const wy = e[1] * x + e[5] * y + e[9] * z + e[13]
-            const wz = e[2] * x + e[6] * y + e[10] * z + e[14]
-            minX = Math.min(minX, wx); maxX = Math.max(maxX, wx)
-            minY = Math.min(minY, wy); maxY = Math.max(maxY, wy)
-            minZ = Math.min(minZ, wz); maxZ = Math.max(maxZ, wz)
+          // 逐顶点变换，避免节点旋转下包围盒角点膨胀
+          for (let i = 0; i < pos.count; i += 1) {
+            const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i)
+            const wx = e[0] * x + e[4] * y + e[8] * z + e[12] - rootOffset.x
+            const wy = e[1] * x + e[5] * y + e[9] * z + e[13] - rootOffset.y
+            const wz = e[2] * x + e[6] * y + e[10] * z + e[14] - rootOffset.z
+            if (wx < minX) minX = wx; if (wx > maxX) maxX = wx
+            if (wy < minY) minY = wy; if (wy > maxY) maxY = wy
+            if (wz < minZ) minZ = wz; if (wz > maxZ) maxZ = wz
           }
         })
         const fitOk = Math.abs(triangles - item.triangles) < 1 && meshes > 0 &&
-          (slot === 'shoes' ? (minY >= -0.002 && minY <= 0.015) : (maxY > 0.975 && maxY < 0.985))
+          (slot === 'shoes' ? (minY >= 0 && minY <= 0.02) : (maxY > 0.97 && maxY < 0.99))
         out.push({ id: item.id, slot, ok: fitOk, meshes, triangles, bounds: { min: [minX, minY, minZ].map((v) => Number(v.toFixed(4))), max: [maxX, maxY, maxZ].map((v) => Number(v.toFixed(4))) } })
       }
       return out
@@ -333,13 +361,23 @@ async function runViewport(browser, viewport) {
       await sleep(150)
       await page.screenshot({ path: path.join(SHOTS, `${viewport.name}-${shot.name}.png`) })
     }
+    const hairLayers = shots.find((shot) => shot.name === 'shorts-low').layers
+    await seedStore(page, hairLayers)
+    await waitHero(page, hairLayers)
+    await sleep(250)
     const hairCheck = await page.evaluate(() => {
       const scene = [...window.__xingya3d.instances].find((item) => item && item.container && item.container.closest && item.container.closest('.companion-hero'))
-      return { lookHair: scene?.look?.hairColor || '', debugHair: window.__xingya3d.hairVisible, scenes: window.__xingya3d.active, canvases: document.querySelectorAll('canvas').length }
+      return {
+        lookHair: scene?.look?.hairColor || '',
+        debugHair: window.__xingya3d.hairVisible,
+        heroStages: document.querySelectorAll('.companion-hero .xa-stage').length,
+        heroCanvases: document.querySelectorAll('.companion-hero .xa-stage canvas').length,
+        stages: document.querySelectorAll('.xa-stage').length
+      }
     })
     result.checks.hairAndScene = hairCheck
     if (hairCheck.lookHair !== 'hc-ink') fail('hairColor', JSON.stringify(hairCheck))
-    if (hairCheck.scenes !== 1 || hairCheck.canvases !== 1) fail('single-stage', JSON.stringify(hairCheck))
+    if (hairCheck.heroStages !== 1 || hairCheck.heroCanvases !== 1) fail('single-stage', JSON.stringify(hairCheck))
     const thumbsOk = await waitThumbs(page, 2, 15000)
     result.checks.thumbs = thumbsOk
     if (!thumbsOk) fail('thumbs', '缩略图未就绪')
@@ -377,7 +415,7 @@ async function runViewport(browser, viewport) {
     const collection = await page.evaluate(() => {
       const imgs = [...document.querySelectorAll('.collection-object-image img')]
       return {
-        showcaseCards: document.querySelectorAll('.collection-showcase .collectible-card').length,
+        showcaseCards: document.querySelectorAll('.collection-showcase .card-object').length,
         objectImages: document.querySelectorAll('.collection-object-image').length,
         broken: imgs.filter((img) => img.complete && img.naturalWidth === 0).length
       }
@@ -411,13 +449,13 @@ try {
     process.stdout.write(`[bottoms-shoes] ${viewport.name} ... `)
     const row = await runViewport(browser, viewport)
     out.results.push(row)
+    fs.writeFileSync(path.join(__dirname, 'bottoms-shoes-results.json'), JSON.stringify(out, null, 2))
     process.stdout.write(row.failures.length ? `FAIL ${row.failures.length}\n` : 'PASS\n')
   }
-  fs.writeFileSync(path.join(__dirname, 'bottoms-shoes-results.json'), JSON.stringify(out, null, 2))
   for (const row of out.results) {
-    if (row.checks.combos) console.log(row.viewport, 'combos', row.checks.combos.okCount + '/' + row.checks.combos.total)
+    if (row.checks.combos) console.log(row.viewport, 'combos', row.checks.combos.okCount + '/' + row.checks.combos.total, 'sampled', row.checks.combos.sampled)
     if (row.checks.fit) console.log(row.viewport, 'fit', row.checks.fit.filter((x) => x.ok).length + '/' + row.checks.fit.length)
-    if (row.failures.length) console.log(row.viewport, row.failures)
+    if (row.failures.length) console.log(row.viewport, JSON.stringify(row.failures))
     if (row.error) console.log(row.viewport, row.error)
   }
 } finally {

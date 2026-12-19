@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T08:43:29.332Z",
+  "at": "2026-12-19T11:14:19.309Z",
   "results": [
     {
       "viewport": "430x932",
@@ -68,7 +68,7 @@
         },
         "hairSelect": {
           "ok": true,
-          "ms": 1586
+          "ms": 2902
         },
         "hairTryOn": {
           "trying": true,
@@ -359,7 +359,7 @@
         ],
         "quizHair": {
           "changed": true,
-          "ms": 339,
+          "ms": 319,
           "lenA": 90724,
           "lenB": 91140
         },
@@ -438,7 +438,7 @@
         "hairColors": {
           "hc-ink": {
             "ok": true,
-            "ms": 647,
+            "ms": 1367,
             "bytes": 52726,
             "sha256": "1b0a45bd063adbfed90876d918f7a5998f43ffea8c5a7ce19d86d545545c3c5f",
             "file": "430x932-hair-hc-ink.png",
@@ -455,7 +455,7 @@
           },
           "hc-chestnut": {
             "ok": true,
-            "ms": 469,
+            "ms": 711,
             "bytes": 52946,
             "sha256": "2c7050d8ec2a2fda3e7dd0df98362ca9c816e032cb2dcdbd7f40cf72ad67d441",
             "file": "430x932-hair-hc-chestnut.png",
@@ -472,7 +472,7 @@
           },
           "hc-honey": {
             "ok": true,
-            "ms": 434,
+            "ms": 467,
             "bytes": 52792,
             "sha256": "c7fd3c59f02362a1cee67b3992d0193af869c9c3ddc27aea64201730215afcba",
             "file": "430x932-hair-hc-honey.png",
@@ -489,7 +489,7 @@
           },
           "hc-mint": {
             "ok": true,
-            "ms": 459,
+            "ms": 426,
             "bytes": 52710,
             "sha256": "8004e382721b3bba31cc720cc8aabcadb6274d458a5f0739879abee95db27eee",
             "file": "430x932-hair-hc-mint.png",
@@ -506,7 +506,7 @@
           },
           "hc-silver": {
             "ok": true,
-            "ms": 443,
+            "ms": 417,
             "bytes": 52361,
             "sha256": "85fa126e352ec2f9db788f394f24d034711e03df7a1f1b1610b392df859a2f6a",
             "file": "430x932-hair-hc-silver.png",
@@ -523,7 +523,7 @@
           },
           "hc-flame": {
             "ok": true,
-            "ms": 488,
+            "ms": 412,
             "bytes": 52972,
             "sha256": "9a070b44ae142ba4c5cfadfe5c8347dd98d56b286d0cac08db3f28a690d0842a",
             "file": "430x932-hair-hc-flame.png",
@@ -540,7 +540,7 @@
           },
           "hc-mist": {
             "ok": true,
-            "ms": 436,
+            "ms": 407,
             "bytes": 52677,
             "sha256": "6088d23e87c52503d7127c70416c333ae336588e85d220b8efa5457c7eb749f8",
             "file": "430x932-hair-hc-mist.png",
@@ -695,7 +695,7 @@
         },
         "hairSelect": {
           "ok": true,
-          "ms": 1448
+          "ms": 1427
         },
         "hairTryOn": {
           "trying": true,
@@ -722,7 +722,7 @@
         },
         "quizHair": {
           "changed": true,
-          "ms": 469,
+          "ms": 321,
           "lenA": 90724,
           "lenB": 91140
         },
@@ -801,7 +801,7 @@
         "hairColors": {
           "hc-ink": {
             "ok": true,
-            "ms": 587,
+            "ms": 743,
             "bytes": 52726,
             "sha256": "1b0a45bd063adbfed90876d918f7a5998f43ffea8c5a7ce19d86d545545c3c5f",
             "file": "375x812-hair-hc-ink.png",
@@ -818,7 +818,7 @@
           },
           "hc-chestnut": {
             "ok": true,
-            "ms": 448,
+            "ms": 446,
             "bytes": 52946,
             "sha256": "2c7050d8ec2a2fda3e7dd0df98362ca9c816e032cb2dcdbd7f40cf72ad67d441",
             "file": "375x812-hair-hc-chestnut.png",
@@ -835,7 +835,7 @@
           },
           "hc-honey": {
             "ok": true,
-            "ms": 467,
+            "ms": 435,
             "bytes": 52792,
             "sha256": "c7fd3c59f02362a1cee67b3992d0193af869c9c3ddc27aea64201730215afcba",
             "file": "375x812-hair-hc-honey.png",
@@ -852,7 +852,7 @@
           },
           "hc-mint": {
             "ok": true,
-            "ms": 481,
+            "ms": 443,
             "bytes": 52710,
             "sha256": "8004e382721b3bba31cc720cc8aabcadb6274d458a5f0739879abee95db27eee",
             "file": "375x812-hair-hc-mint.png",
@@ -869,7 +869,7 @@
           },
           "hc-silver": {
             "ok": true,
-            "ms": 450,
+            "ms": 411,
             "bytes": 52361,
             "sha256": "85fa126e352ec2f9db788f394f24d034711e03df7a1f1b1610b392df859a2f6a",
             "file": "375x812-hair-hc-silver.png",
@@ -886,7 +886,7 @@
           },
           "hc-flame": {
             "ok": true,
-            "ms": 425,
+            "ms": 467,
             "bytes": 52972,
             "sha256": "9a070b44ae142ba4c5cfadfe5c8347dd98d56b286d0cac08db3f28a690d0842a",
             "file": "375x812-hair-hc-flame.png",
@@ -903,7 +903,7 @@
           },
           "hc-mist": {
             "ok": true,
-            "ms": 446,
+            "ms": 421,
             "bytes": 52677,
             "sha256": "6088d23e87c52503d7127c70416c333ae336588e85d220b8efa5457c7eb749f8",
             "file": "375x812-hair-hc-mist.png",
@@ -920,7 +920,7 @@
           },
           "hc-violet": {
             "ok": true,
-            "ms": 469,
+            "ms": 390,
             "bytes": 52823,
             "sha256": "55b86470e9a56897e6ea88f7c4f875ca15f40b6720c402b5de7be125edef0fd1",
             "file": "375x812-hair-hc-violet.png",

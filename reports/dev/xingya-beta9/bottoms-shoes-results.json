@@ -1,0 +1,487 @@
+{
+  "at": "2026-12-19T11:07:55.922Z",
+  "results": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "shelf": {
+          "bottom": [
+            {
+              "name": "长裤",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/bot-pants.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "工装裤",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/bot-cargo.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "云朵束脚裤",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/b7-bottom-cloud-jogger.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "星章短裤套装",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/b7-bottom-star-shorts.webp",
+              "hint": "答题页不显示"
+            }
+          ],
+          "shoes": [
+            {
+              "name": "帆布鞋",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/shoe-sneaker.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "短靴",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/shoe-boot.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "长靴",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/shoe-tall.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "星轨运动鞋",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/b7-shoe-orbit-runner.webp",
+              "hint": "答题页不显示"
+            }
+          ]
+        },
+        "uiTryOn": true,
+        "combos": {
+          "total": 112,
+          "okCount": 112,
+          "sampled": 28,
+          "failures": [],
+          "coords": {
+            "coat": 12,
+            "pants": 12,
+            "boots": 12
+          }
+        },
+        "fit": [
+          {
+            "id": "bot-pants",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 9,
+            "triangles": 1452,
+            "bounds": {
+              "min": [
+                -0.6054,
+                0.3134,
+                -0.345
+              ],
+              "max": [
+                0.6103,
+                0.9822,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "bot-cargo",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 15,
+            "triangles": 3252,
+            "bounds": {
+              "min": [
+                -0.6209,
+                0.3135,
+                -0.345
+              ],
+              "max": [
+                0.6252,
+                0.9821,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "b7-bottom-cloud-jogger",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 21,
+            "triangles": 3484,
+            "bounds": {
+              "min": [
+                -0.6049,
+                0.3087,
+                -0.345
+              ],
+              "max": [
+                0.6087,
+                0.9819,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "b7-bottom-star-shorts",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 14,
+            "triangles": 1792,
+            "bounds": {
+              "min": [
+                -0.6423,
+                0.334,
+                -0.345
+              ],
+              "max": [
+                0.6454,
+                0.9818,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "shoe-sneaker",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22,
+            "triangles": 4264,
+            "bounds": {
+              "min": [
+                -0.5776,
+                0.0111,
+                -0.2854
+              ],
+              "max": [
+                0.5788,
+                0.4005,
+                0.577
+              ]
+            }
+          },
+          {
+            "id": "shoe-boot",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 20,
+            "triangles": 3648,
+            "bounds": {
+              "min": [
+                -0.6728,
+                0.0113,
+                -0.3416
+              ],
+              "max": [
+                0.674,
+                0.4738,
+                0.577
+              ]
+            }
+          },
+          {
+            "id": "shoe-tall",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22,
+            "triangles": 3936,
+            "bounds": {
+              "min": [
+                -0.6849,
+                0.0116,
+                -0.3535
+              ],
+              "max": [
+                0.6859,
+                0.6535,
+                0.577
+              ]
+            }
+          },
+          {
+            "id": "b7-shoe-orbit-runner",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 34,
+            "triangles": 6208,
+            "bounds": {
+              "min": [
+                -0.5815,
+                0.0038,
+                -0.2888
+              ],
+              "max": [
+                0.5818,
+                0.4202,
+                0.577
+              ]
+            }
+          }
+        ],
+        "hairAndScene": {
+          "lookHair": "hc-ink",
+          "debugHair": true,
+          "heroStages": 1,
+          "heroCanvases": 1,
+          "stages": 1
+        },
+        "thumbs": true,
+        "quizAvatar": true,
+        "collection": {
+          "showcaseCards": 4,
+          "objectImages": 13,
+          "broken": 0
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "shelf": {
+          "bottom": [
+            {
+              "name": "长裤",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/bot-pants.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "工装裤",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/bot-cargo.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "云朵束脚裤",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/b7-bottom-cloud-jogger.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "星章短裤套装",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/b7-bottom-star-shorts.webp",
+              "hint": "答题页不显示"
+            }
+          ],
+          "shoes": [
+            {
+              "name": "帆布鞋",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/shoe-sneaker.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "短靴",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/shoe-boot.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "长靴",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/shoe-tall.webp",
+              "hint": "答题页不显示"
+            },
+            {
+              "name": "星轨运动鞋",
+              "state": "已拥有",
+              "img": "./static/xingya-thumbs/b7-shoe-orbit-runner.webp",
+              "hint": "答题页不显示"
+            }
+          ]
+        },
+        "uiTryOn": true,
+        "combos": {
+          "total": 112,
+          "okCount": 112,
+          "sampled": 28,
+          "failures": [],
+          "coords": {
+            "coat": 12,
+            "pants": 12,
+            "boots": 12
+          }
+        },
+        "fit": [
+          {
+            "id": "bot-pants",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 9,
+            "triangles": 1452,
+            "bounds": {
+              "min": [
+                -0.6048,
+                0.313,
+                -0.345
+              ],
+              "max": [
+                0.6108,
+                0.9825,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "bot-cargo",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 15,
+            "triangles": 3252,
+            "bounds": {
+              "min": [
+                -0.6205,
+                0.3131,
+                -0.345
+              ],
+              "max": [
+                0.6257,
+                0.9823,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "b7-bottom-cloud-jogger",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 21,
+            "triangles": 3484,
+            "bounds": {
+              "min": [
+                -0.6044,
+                0.3084,
+                -0.345
+              ],
+              "max": [
+                0.6093,
+                0.9822,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "b7-bottom-star-shorts",
+            "slot": "bottom",
+            "ok": true,
+            "meshes": 14,
+            "triangles": 1792,
+            "bounds": {
+              "min": [
+                -0.6418,
+                0.3337,
+                -0.345
+              ],
+              "max": [
+                0.6459,
+                0.982,
+                0.355
+              ]
+            }
+          },
+          {
+            "id": "shoe-sneaker",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22,
+            "triangles": 4264,
+            "bounds": {
+              "min": [
+                -0.5774,
+                0.0107,
+                -0.2854
+              ],
+              "max": [
+                0.579,
+                0.4008,
+                0.577
+              ]
+            }
+          },
+          {
+            "id": "shoe-boot",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 20,
+            "triangles": 3648,
+            "bounds": {
+              "min": [
+                -0.6725,
+                0.0109,
+                -0.3416
+              ],
+              "max": [
+                0.6743,
+                0.4743,
+                0.577
+              ]
+            }
+          },
+          {
+            "id": "shoe-tall",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 22,
+            "triangles": 3936,
+            "bounds": {
+              "min": [
+                -0.6844,
+                0.0111,
+                -0.3535
+              ],
+              "max": [
+                0.6865,
+                0.6541,
+                0.577
+              ]
+            }
+          },
+          {
+            "id": "b7-shoe-orbit-runner",
+            "slot": "shoes",
+            "ok": true,
+            "meshes": 34,
+            "triangles": 6208,
+            "bounds": {
+              "min": [
+                -0.5812,
+                0.0035,
+                -0.2888
+              ],
+              "max": [
+                0.5821,
+                0.4206,
+                0.577
+              ]
+            }
+          }
+        ],
+        "hairAndScene": {
+          "lookHair": "hc-ink",
+          "debugHair": true,
+          "heroStages": 1,
+          "heroCanvases": 1,
+          "stages": 1
+        },
+        "thumbs": true,
+        "quizAvatar": true,
+        "collection": {
+          "showcaseCards": 4,
+          "objectImages": 13,
+          "broken": 0
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ]
+}
