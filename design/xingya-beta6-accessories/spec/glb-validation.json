@@ -1,0 +1,176 @@
+{
+  "checkedAt": "2026-12-19",
+  "count": 13,
+  "errors": [],
+  "models": [
+    {
+      "id": "b6-hat-antenna",
+      "file": "models/b6-hat-antenna.glb",
+      "bytes": 56468,
+      "meshes": 6,
+      "triangles": 1452,
+      "rootPosition": [
+        0,
+        3.9,
+        0.02
+      ],
+      "sha256": "931fa511345fb9bfe314c8b4daa837c78993a63623dbc842693fefacf755973c"
+    },
+    {
+      "id": "b6-hat-perfect-orbit",
+      "file": "models/b6-hat-perfect-orbit.glb",
+      "bytes": 84936,
+      "meshes": 7,
+      "triangles": 2060,
+      "rootPosition": [
+        0,
+        3.9,
+        0
+      ],
+      "sha256": "3aa9d09cfbe4d932244701b6b0527ee86e4e2bf1312fe61afad99b1a65271247"
+    },
+    {
+      "id": "b6-glass-bolt",
+      "file": "models/b6-glass-bolt.glb",
+      "bytes": 72864,
+      "meshes": 8,
+      "triangles": 2420,
+      "rootPosition": [
+        0,
+        3.1,
+        0.78
+      ],
+      "sha256": "06d2331d21ee3fbfb0c81d0b99db80343e711f897965ed96a718a6ede21f986e"
+    },
+    {
+      "id": "b6-mask-lucky-star",
+      "file": "models/b6-mask-lucky-star.glb",
+      "bytes": 53388,
+      "meshes": 4,
+      "triangles": 1272,
+      "rootPosition": [
+        0.455,
+        2.925,
+        0.735
+      ],
+      "sha256": "2496985ef8a1ef42198a3702cf2f898d19d79252b22d9dcc46952a662fb8e727"
+    },
+    {
+      "id": "b6-badge-perfect-star",
+      "file": "models/b6-badge-perfect-star.glb",
+      "bytes": 45208,
+      "meshes": 6,
+      "triangles": 808,
+      "rootPosition": [
+        0.18,
+        2.24,
+        0.665
+      ],
+      "sha256": "a92f494eb0de7901e1d45702c44f94a4bafcb817e273a74b931ad4b1881f9efb"
+    },
+    {
+      "id": "b6-tool-pencil",
+      "file": "models/b6-tool-pencil.glb",
+      "bytes": 26656,
+      "meshes": 9,
+      "triangles": 276,
+      "rootPosition": [
+        0.32,
+        1.88,
+        0.675
+      ],
+      "sha256": "32973d21351660f36ef9aba21eea2121f92b9ed712a9de41cb846f46c1c7bfc1"
+    },
+    {
+      "id": "b6-tool-pencil",
+      "file": "models/b6-tool-pencil-grip.glb",
+      "bytes": 26648,
+      "meshes": 9,
+      "triangles": 276,
+      "rootPosition": [
+        0.66,
+        1.53,
+        0.61
+      ],
+      "sha256": "812794127a376074fc4e02355cb7da3ca6282c7b4bff550f0c0ce4071ee22b9e"
+    },
+    {
+      "id": "b6-hat-open-book",
+      "file": "models/b6-hat-open-book.glb",
+      "bytes": 40056,
+      "meshes": 14,
+      "triangles": 324,
+      "rootPosition": [
+        0,
+        4.04,
+        0.34
+      ],
+      "sha256": "3c32265deafaa9f074572265ed86a416a5382dd70650292fb4879abf96a412b5"
+    },
+    {
+      "id": "b6-hat-planet-phone",
+      "file": "models/b6-hat-planet-phone.glb",
+      "bytes": 120500,
+      "meshes": 10,
+      "triangles": 3868,
+      "rootPosition": [
+        0,
+        3.88,
+        0
+      ],
+      "sha256": "acc3cd9b11b33adb3c6bdbfce031199bc1e3899ec249bfb97fa7ef5ea0965204"
+    },
+    {
+      "id": "b6-glass-heart",
+      "file": "models/b6-glass-heart.glb",
+      "bytes": 386856,
+      "meshes": 8,
+      "triangles": 5172,
+      "rootPosition": [
+        0,
+        3.1,
+        0.79
+      ],
+      "sha256": "2511cf427c2f2409510bb737c7a70ed3ce7093e130def3fa0e8dfcbeff440af0"
+    },
+    {
+      "id": "b6-glass-check-visor",
+      "file": "models/b6-glass-check-visor.glb",
+      "bytes": 48892,
+      "meshes": 6,
+      "triangles": 1486,
+      "rootPosition": [
+        0,
+        3.08,
+        0.86
+      ],
+      "sha256": "02fff1fc6f4128c457651be50924c475030b6dd73d13e5c6470310aca7207afd"
+    },
+    {
+      "id": "b6-mask-check-blush",
+      "file": "models/b6-mask-check-blush.glb",
+      "bytes": 68236,
+      "meshes": 6,
+      "triangles": 2168,
+      "rootPosition": [
+        0,
+        2.7,
+        0.755
+      ],
+      "sha256": "1334ba578f8d60116f28ff880cccd1efa4b1deed69c664fa3507e2c63f9e483f"
+    },
+    {
+      "id": "b6-mask-rainbow",
+      "file": "models/b6-mask-rainbow.glb",
+      "bytes": 87000,
+      "meshes": 8,
+      "triangles": 3056,
+      "rootPosition": [
+        0,
+        2.7,
+        0.755
+      ],
+      "sha256": "693ca2f8b7d9b8077a662821a1fcd4d2ac7be9f5ce3f3bccef9e97aee0826fba"
+    }
+  ]
+}

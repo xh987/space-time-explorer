@@ -1,121 +1,49 @@
 {
+  "checkedAt": "2026-12-19",
   "errors": [],
-  "loaded": [
-    {
-      "id": "b6-hat-antenna",
-      "meshes": 6,
-      "triangles": 1452,
-      "rootName": "b6-hat-antenna",
-      "min": [
-        -0.445,
-        3.894999999850988,
-        -0.025000000894069674
-      ],
-      "max": [
-        0.6408161777698828,
-        4.591273856911246,
-        0.255
-      ]
-    },
-    {
-      "id": "b6-hat-perfect-orbit",
-      "meshes": 7,
-      "triangles": 2060,
-      "rootName": "b6-hat-perfect-orbit",
-      "min": [
-        -0.555,
-        3.875,
-        0.028969544917345047
-      ],
-      "max": [
-        0.7161054899261284,
-        4.513652570414339,
-        0.34096269290021464
-      ]
-    },
-    {
-      "id": "b6-glass-bolt",
-      "meshes": 8,
-      "triangles": 2420,
-      "rootName": "b6-glass-bolt",
-      "min": [
-        -0.6234843134880066,
-        2.966800001859665,
-        0.23746541023254397
-      ],
-      "max": [
-        0.6234843134880066,
-        3.447114379244444,
-        0.9019999993294477
-      ]
-    },
-    {
-      "id": "b6-mask-lucky-star",
-      "meshes": 4,
-      "triangles": 1272,
-      "rootName": "b6-mask-lucky-star",
-      "min": [
-        0.3399571946349374,
-        2.817029779224503,
-        0.669047699842403
-      ],
-      "max": [
-        0.5990575667341927,
-        3.055769362656004,
-        0.8188424915702337
-      ]
-    },
-    {
-      "id": "b6-badge-perfect-star",
-      "meshes": 6,
-      "triangles": 808,
-      "rootName": "b6-badge-perfect-star",
-      "min": [
-        -0.038384634172985876,
-        2.0566697812080386,
-        0.6294493528737831
-      ],
-      "max": [
-        0.3944677852101499,
-        2.554406123451572,
-        0.7839198995763712
-      ]
-    },
-    {
-      "id": "b6-tool-pencil",
-      "meshes": 7,
-      "triangles": 252,
-      "rootName": "b6-tool-pencil",
-      "min": [
-        0.5661681237428827,
-        1.354919399498522,
-        0.5063483106228239
-      ],
-      "max": [
-        0.8107723014175753,
-        2.070388187455233,
-        0.6705938767968419
-      ]
-    }
-  ],
-  "avatarSizes": "36/48/64 at 1x and 2x: all 36 PNG dimensions verified against expected nominal/2x pixels",
-  "webp": "all 6 thumbnails verified as 176x176 by ffprobe",
-  "imageCheck": {
-    "checkedAt": "2026-12-18",
-    "avatarPng": 36,
-    "thumbnailWebp": 6,
+  "scope": {
+    "branch": "design/xingya-beta6-accessories",
+    "v1SourceGlbSha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
+    "v2GlbSha256": "fcc46be69eb450d6fd89338b69b478b970c173122834f2565846e516535ca1e6",
+    "v1OrV2SourceChanged": false,
+    "srcV3Changed": false,
+    "formalCatalogPricingAchievementsOrPaymentChanged": false,
+    "quizManifestExcludedFromDesignCommit": true
+  },
+  "glb": {
+    "loader": "Three.js GLTFLoader.parseAsync",
+    "validatedModels": 13,
+    "mainItems": 12,
+    "additionalPencilGripVariant": 1,
+    "allRootNamesPositionsBoundsAndTrianglesValid": true,
+    "details": "spec/glb-validation.json"
+  },
+  "images": {
+    "avatarPngChecked": 84,
+    "avatarRule": "12 items x 36/48/64 x 1x/2x; actual PNG dimensions equal nominal or 2x",
+    "thumbnailWebpChecked": 12,
+    "thumbnailDimensions": "176x176 verified individually by ffprobe",
     "errors": []
   },
+  "visualReview": {
+    "frontAndQuarterReviewedForAll12": true,
+    "avatar48ReviewedForAll12": true,
+    "badgeOutfitRenders": 8,
+    "badgeOutfitContactSheet": "badge-outfit-checks.png",
+    "twelveItemContactSheet": "beta6-twelve-contact-sheet.png",
+    "note": "Static v1 fixed-pose review only; animation, hairstyles, devices and dynamic face fitting remain integration checks."
+  },
   "browserCheck": {
-    "selectionCards": 6,
-    "decisionAndNotePersistence": true,
-    "clipboardAndJsonDownload": true,
-    "allSixPreviewModelsSwitched": true,
-    "previewConsoleErrors": [],
-    "brokenStaticPreviewImagesFixed": true,
-    "directGlbDownloads": "all 6 hrefs verified; b6-glass-bolt downloaded byte-for-byte (72,788 bytes)",
-    "webglUnavailableFallback": "verified in managed desktop Chrome: all 6 static images, angle switch and disabled unsupported controls",
-    "full3DModeAfterFallbackChanges": "6 items switched; canvas active; static image hidden; no page errors"
+    "selectionCards": 12,
+    "decisionAndNotePersistenceAfterReload": true,
+    "jsonDownloadContains12ItemsAndDecision": true,
+    "full3DItemsSwitched": 12,
+    "detailImageLoadChecks": 72,
+    "badgeTopTransformsVerifiedThroughSceneRoot": 8,
+    "pencilPocketAndGripRootsVerified": true,
+    "pencilGlbDownloadByteExact": true,
+    "pageErrors": [],
+    "webglUnavailableFallback": "managed desktop Chrome verified all 12 static items and disabled unsupported variant controls"
   },
   "regression": {
     "command": "nine v1-focused xingya test files",
@@ -124,10 +52,10 @@
     "fail": 0,
     "v2TestsExcluded": true
   },
-  "scope": {
-    "branch": "design/xingya-beta6-accessories",
-    "v1GlbSha256": "c12e55bef08da55bd2fdd1103353551428619338b34cd3db4887582f26e9dd51",
-    "v2FilesChanged": false,
-    "formalCatalogOrPricingChanged": false
+  "assets": {
+    "mainGlbTriangles": 24362,
+    "mainGlbBytes": 1091060,
+    "thumbnailWebpBytes": 26466,
+    "additionalGripGlbBytes": 26648
   }
 }

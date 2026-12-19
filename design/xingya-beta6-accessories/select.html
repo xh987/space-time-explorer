@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星芽 beta.6 · 选款投票</title>
+  <title>星芽 beta.6 · 12 件配饰评审</title>
   <style>
     :root{--paper:#f5f1e7;--card:#fffdf7;--ink:#203d3b;--muted:#6b7d76;--teal:#2f8f83;--gold:#d9a73d;--line:#ded9ca}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -14,9 +14,9 @@
   </style>
 </head>
 <body>
-<header><p class="kicker">XINGYA / BETA.6 SELECTION</p><h1>六件新配饰，先选再扩</h1><p>重点看 48px 头像，而不是只看大图。徽章和手持在头部圆裁中天然不明显，请同时看胸像/全身。选择只保存在当前浏览器，可导出文本交给设计与开发。</p></header>
+<header><p class="kicker">XINGYA / BETA.6 SELECTION · 12 PIECES</p><h1>首批 6 件保留，第二批 6 件评审</h1><p>第一批仅执行已确认的技术修正；新增款集中在头饰、眼镜和面饰。重点看 48px 头像，徽章和手持请同时看胸像/全身。选择只保存在当前浏览器，可导出 JSON 交给设计与开发。</p></header>
 <main>
-  <div class="toolbar"><strong>我的选择</strong><span id="summary">0 / 6 已标记</span><button id="copy" class="primary">复制选择结果</button><button id="download">下载 JSON</button><button id="reset">清空</button></div>
+  <div class="toolbar"><strong>我的选择</strong><span id="summary">0 / 12 已标记</span><button id="copy" class="primary">复制选择结果</button><button id="download">下载 JSON</button><button id="reset">清空</button></div>
   <section class="grid" id="grid"></section>
   <textarea id="export" readonly aria-label="选择结果"></textarea>
   <p class="foot">价格与获取方式均为建议，未写入正式商品或支付。GLB 为 v1 固定站姿小样；手持无手指动画，面贴/眼镜需互斥，徽章需逐件上衣复核。答题页小头像目前读取预渲染 PNG，正式接入还需生成对应头像缓存。</p>
@@ -24,12 +24,18 @@
 <script type="module">
 import { ACCESSORY_DRAFTS } from './accessories.js'
 const reviews = {
-  'b6-hat-antenna': '48px：红球/金星可见，天线偏弱；与嫩芽局部重叠。',
-  'b6-hat-perfect-orbit': '48px：大星最清楚；细弧需加粗，确认嫩芽层次。',
-  'b6-glass-bolt': '48px：圆框和闪电清楚；镜腿/透明镜片待复核。',
-  'b6-mask-lucky-star': '48px：星点清楚且不遮瞳孔；需与眼镜互斥。',
-  'b6-badge-perfect-star': '头部圆裁不可见；胸像清楚，需逐件上衣调 z。',
-  'b6-tool-pencil': '头部圆裁不可见；全身可见，握持仍偏夹手/口袋。'
+  'b6-hat-antenna': '已修正：天线加粗至 .032，右星外移至 x=.64；48px 双识别点清楚。嫩芽层次与动态仍待接入复核。',
+  'b6-hat-perfect-orbit': '已修正：主弧加粗至 .041、内弧 .020；不遮眼，45° 已检查。',
+  'b6-glass-bolt': '造型未改；48px 圆框与闪电清楚。镜腿和多发型仍待正式化复核。',
+  'b6-mask-lucky-star': '造型未改；位于外脸颊、不遮瞳孔。需与眼镜/全脸面具互斥并复测头部动画。',
+  'b6-badge-perfect-star': '已补基础衣 + 7 件学科/扩展上衣的 outfitZ 和实截图；头部圆裁不可见，需看胸像/全身。',
+  'b6-tool-pencil': '已改为衣襟/口袋固定位并补口袋夹，另存 grip 近似握点；无手指骨骼和动画。',
+  'b6-hat-open-book': '48px：奶白书页 + 青绿封面呈清楚 V 形；与学士帽方板不同，45° 可辨。',
+  'b6-hat-planet-phone': '48px：双侧耳罩、弧梁、土星和金星清楚；件面较宽，需复核其他发型。',
+  'b6-glass-heart': '48px：珊瑚红双爱心剪影最直观；已挖镜片孔，不把眼睛整块遮住。',
+  'b6-glass-check-visor': '48px：一体宽框和对勾可辨；透明镜片不投影，对勾位于外上缘。',
+  'b6-mask-check-blush': '48px：双侧腮红和折线对勾可见；不遮瞳孔，需与眼镜互斥。',
+  'b6-mask-rainbow': '48px：双侧三道彩弧比单颗小面贴更醒目；不遮瞳孔，需与眼镜互斥。'
 }
 const saved = JSON.parse(localStorage.getItem('xingya-b6-selection') || '{}')
 const state = { ...saved }
@@ -37,12 +43,12 @@ const grid = document.querySelector('#grid')
 function persist() { localStorage.setItem('xingya-b6-selection', JSON.stringify(state)); updateSummary() }
 function updateSummary() {
   const values = Object.values(state)
-  document.querySelector('#summary').textContent = `${values.filter(v => v.decision).length} / 6 已标记 · 保留 ${values.filter(v => v.decision === 'keep').length} · 改款 ${values.filter(v => v.decision === 'revise').length} · 淘汰 ${values.filter(v => v.decision === 'drop').length}`
+  document.querySelector('#summary').textContent = `${values.filter(v => v.decision).length} / ${ACCESSORY_DRAFTS.length} 已标记 · 保留 ${values.filter(v => v.decision === 'keep').length} · 改款 ${values.filter(v => v.decision === 'revise').length} · 淘汰 ${values.filter(v => v.decision === 'drop').length}`
 }
 for (const item of ACCESSORY_DRAFTS) {
   state[item.id] = state[item.id] || { decision: '', note: '' }
   const card = document.createElement('article'); card.className = 'card'
-  card.innerHTML = `<div><div class="meta">${item.slot} · ${item.price ? `${item.price} 金币建议` : '成就建议'}</div><h2>${item.name}</h2><div class="id">${item.id}</div></div>
+  card.innerHTML = `<div><div class="meta">${item.batch === 1 ? '首批 · 已确认保留' : '第二批 · 待评审'} · ${item.slot} · ${item.price ? `${item.price} 金币建议` : '成就建议'}</div><h2>${item.name}</h2><div class="id">${item.id}</div></div>
     <div class="images"><img src="previews/${item.id}-front.png" alt="${item.name}正面"><img src="previews/${item.id}-quarter.png" alt="${item.name}45°"></div>
     <div class="avatar-row"><img src="avatar48/${item.id}-36.png" width="36" height="36"><img src="avatar48/${item.id}-48.png" width="48" height="48"><img src="avatar48/${item.id}-64.png" width="64" height="64"><span>36 / 48 / 64px 实测</span></div>
     <p class="desc">${reviews[item.id]}<br>${item.acquisition}</p>
@@ -61,7 +67,7 @@ function resultText() { return JSON.stringify({ batch: 'xingya-beta6-accessories
 function showExport() { const box = document.querySelector('#export'); box.hidden = false; box.style.display = 'block'; box.value = resultText(); box.select() }
 document.querySelector('#copy').addEventListener('click', async () => { showExport(); try { await navigator.clipboard.writeText(resultText()); document.querySelector('#copy').textContent = '已复制' } catch {} })
 document.querySelector('#download').addEventListener('click', () => { const blob = new Blob([resultText()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'xingya-b6-selection.json'; a.click(); URL.revokeObjectURL(a.href) })
-document.querySelector('#reset').addEventListener('click', () => { if (!confirm('清空当前浏览器中的六件选择？')) return; for (const id of Object.keys(state)) state[id] = { decision: '', note: '' }; localStorage.removeItem('xingya-b6-selection'); location.reload() })
+document.querySelector('#reset').addEventListener('click', () => { if (!confirm('清空当前浏览器中的 12 件选择？')) return; for (const id of Object.keys(state)) state[id] = { decision: '', note: '' }; localStorage.removeItem('xingya-b6-selection'); location.reload() })
 updateSummary()
 </script>
 </body>

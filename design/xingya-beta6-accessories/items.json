@@ -1,26 +1,40 @@
 {
-  "schema": "xingya.beta6-accessory-drafts/v1",
-  "status": "design-selection-only; not registered in catalog, pricing, achievements or payment",
+  "schema": "xingya.beta6-accessory-drafts/v2",
+  "status": "design-review-only; not registered in catalog, pricing, achievements, ownership or payment",
   "createdAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "base": "v1 only; no v2 bones/GLB/socket work introduced",
-  "coordinateWarning": "Do not apply v2 handR/handedness or socket local transforms to these v1 values. Existing WearableRig legacy models are authored in v1 root space; itemAnchor(tool)=right-hand while v1 tools visually use +X. Formal import must choose one convention and avoid double translation.",
+  "selection": {
+    "firstBatch": "all-6-confirmed-retained",
+    "secondBatch": "6-new-awaiting-review",
+    "noExpansionBeyond12": true
+  },
+  "coordinateWarning": "Do not apply v2 handR/handedness or socket local transforms to these v1 values. itemAnchor(tool)=right-hand while v1 tools visually use +X; socket handR is -X. Formal import must choose one convention and avoid double translation.",
   "avatarWarning": "Home/quiz small avatars use XingyaThumb prerendered PNG, not live 3D. New items require regenerated avatar caches/composites or a live-head replacement; wearing a GLB alone will not change those images.",
   "totals": {
-    "count": 6,
-    "glbBytes": 335080,
-    "thumbnailBytes": 13538,
-    "triangles": 8264
+    "count": 12,
+    "firstBatch": 6,
+    "secondBatch": 6,
+    "headRelevant": 10,
+    "badge": 1,
+    "tool": 1,
+    "glbBytes": 1091060,
+    "thumbnailBytes": 26466,
+    "triangles": 24362,
+    "additionalGripGlbBytes": 26648
   },
   "items": [
     {
       "id": "b6-hat-antenna",
       "name": "灵感双星天线帽",
+      "batch": 1,
+      "status": "confirmed-retained; requested-fixes-applied",
       "slot": "headwear",
       "anchor": "hat",
       "price": 220,
       "acquisition": "金币购买",
       "rarity": "清新",
-      "hook": "头顶双星 + 弹簧天线，48px 仍有双轮廓",
+      "hook": "头顶双星 + 加粗弹簧天线，48px 仍有双轮廓",
       "rootPosition": [
         0,
         3.9,
@@ -37,59 +51,64 @@
         1
       ],
       "camera": "head",
-      "recommended": "优先批量",
+      "recommended": "已确认保留；天线加粗、右星外移",
       "nominalSocketReference": [
         0,
         4,
         0.02
       ],
       "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
-      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale. All child geometry is local to that root. For v1 WearableRig-style integration, apply the listed root transform in normalized avatar-root space; do not also treat child vertices as world coordinates or apply v2 socket local transforms.",
-      "glbBytes": 56400,
-      "thumbnailBytes": 1724,
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 56468,
+      "thumbnailBytes": 1658,
       "triangles": 1452,
       "bounds": {
         "min": [
-          -0.445,
+          -0.512,
           3.894999999850988,
-          -0.025000000894069674
+          -0.027999999523162844
         ],
         "max": [
-          0.6408161777698828,
-          4.591273856911246,
-          0.255
+          0.8180056796154844,
+          4.598903515524521,
+          0.292
         ],
         "size": [
-          1.0858161777698827,
-          0.696273857060258,
-          0.2800000008940697
+          1.3300056796154844,
+          0.7039035156735327,
+          0.3199999995231628
         ]
       },
       "review": {
-        "visibility48": "medium",
-        "fit": "needs-polish",
-        "issue": "星饰与原嫩芽局部重叠；天线偏细，48px 下红球和金星可辨、连接线弱。",
-        "next": "加粗天线至 0.030，星星外移；正式接入前复核帽兜与嫩芽。"
+        "visibility48": "high-after-fix",
+        "fit": "static-pass",
+        "issue": "原嫩芽与天线/星饰仍有局部层次重叠；未做动态头部验证。",
+        "next": "正式接入检查嫩芽层次与 3/4 动态；天线半径 .032，右星 x=.64。"
       },
       "assets": {
         "front": "previews/b6-hat-antenna-front.png",
         "quarter": "previews/b6-hat-antenna-quarter.png",
+        "avatar36": "avatar48/b6-hat-antenna-36.png",
         "avatar48": "avatar48/b6-hat-antenna-48.png",
+        "avatar64": "avatar48/b6-hat-antenna-64.png",
+        "avatar36At2x": "avatar48/b6-hat-antenna-36@2x.png",
         "avatar48At2x": "avatar48/b6-hat-antenna-48@2x.png",
+        "avatar64At2x": "avatar48/b6-hat-antenna-64@2x.png",
         "thumbnail": "thumbnails/b6-hat-antenna.webp",
-        "model": "models/b6-hat-antenna.glb",
-        "source": "accessories.js"
+        "model": "models/b6-hat-antenna.glb"
       }
     },
     {
       "id": "b6-hat-perfect-orbit",
       "name": "全对星环",
+      "batch": 1,
+      "status": "confirmed-retained; requested-fixes-applied",
       "slot": "headwear",
       "anchor": "hat",
       "price": 0,
       "acquisition": "建议：连续 3 次答题全对成就",
       "rarity": "成就",
-      "hook": "单侧大金星 + 细星环，区别于旧王冠和学士帽",
+      "hook": "单侧大金星 + 加粗星环，区别于旧王冠和学士帽",
       "rootPosition": [
         0,
         3.9,
@@ -106,53 +125,58 @@
         1
       ],
       "camera": "head",
-      "recommended": "成就展示",
+      "recommended": "已确认保留；星环弧加粗",
       "nominalSocketReference": [
         0,
         4,
         0.02
       ],
       "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
-      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale. All child geometry is local to that root. For v1 WearableRig-style integration, apply the listed root transform in normalized avatar-root space; do not also treat child vertices as world coordinates or apply v2 socket local transforms.",
-      "glbBytes": 84864,
-      "thumbnailBytes": 2496,
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 84936,
+      "thumbnailBytes": 2502,
       "triangles": 2060,
       "bounds": {
         "min": [
           -0.555,
           3.875,
-          0.028969544917345047
+          0.021615907549858093
         ],
         "max": [
           0.7161054899261284,
           4.513652570414339,
-          0.34096269290021464
+          0.35089966654777527
         ],
         "size": [
           1.2711054899261285,
           0.6386525704143393,
-          0.3119931479828696
+          0.3292837589979172
         ]
       },
       "review": {
-        "visibility48": "high",
-        "fit": "acceptable-static",
-        "issue": "大星与嫩芽接近，细弧线在 48px 下弱化；不遮眼。",
-        "next": "保留大星，弧线加粗；与现有 headwear 同槽替换。"
+        "visibility48": "high-after-fix",
+        "fit": "static-pass",
+        "issue": "星环与嫩芽的前后层次需随头部动画复核。",
+        "next": "主弧半径 .041、内弧 .020；正式化复核侧视与动态。"
       },
       "assets": {
         "front": "previews/b6-hat-perfect-orbit-front.png",
         "quarter": "previews/b6-hat-perfect-orbit-quarter.png",
+        "avatar36": "avatar48/b6-hat-perfect-orbit-36.png",
         "avatar48": "avatar48/b6-hat-perfect-orbit-48.png",
+        "avatar64": "avatar48/b6-hat-perfect-orbit-64.png",
+        "avatar36At2x": "avatar48/b6-hat-perfect-orbit-36@2x.png",
         "avatar48At2x": "avatar48/b6-hat-perfect-orbit-48@2x.png",
+        "avatar64At2x": "avatar48/b6-hat-perfect-orbit-64@2x.png",
         "thumbnail": "thumbnails/b6-hat-perfect-orbit.webp",
-        "model": "models/b6-hat-perfect-orbit.glb",
-        "source": "accessories.js"
+        "model": "models/b6-hat-perfect-orbit.glb"
       }
     },
     {
       "id": "b6-glass-bolt",
       "name": "闪电圆框镜",
+      "batch": 1,
+      "status": "confirmed-retained; requested-fixes-applied",
       "slot": "glasses",
       "anchor": "face",
       "price": 180,
@@ -175,15 +199,15 @@
         1
       ],
       "camera": "head",
-      "recommended": "优先批量",
+      "recommended": "已确认保留；造型不变",
       "nominalSocketReference": [
         0,
         3.1,
         0.66
       ],
       "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
-      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale. All child geometry is local to that root. For v1 WearableRig-style integration, apply the listed root transform in normalized avatar-root space; do not also treat child vertices as world coordinates or apply v2 socket local transforms.",
-      "glbBytes": 72788,
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 72864,
       "thumbnailBytes": 2630,
       "triangles": 2420,
       "bounds": {
@@ -205,23 +229,28 @@
       },
       "review": {
         "visibility48": "high",
-        "fit": "acceptable-static",
-        "issue": "粗圆框与闪电清楚；镜片反光/透明度和镜腿侧后方仍需真机复核。",
-        "next": "可优先进入正式化；与 mask 互斥。"
+        "fit": "static-pass",
+        "issue": "透明镜片、镜腿与多发型/动态未验证。",
+        "next": "造型未改；与全脸面具互斥，正式接入做真机与多发型复核。"
       },
       "assets": {
         "front": "previews/b6-glass-bolt-front.png",
         "quarter": "previews/b6-glass-bolt-quarter.png",
+        "avatar36": "avatar48/b6-glass-bolt-36.png",
         "avatar48": "avatar48/b6-glass-bolt-48.png",
+        "avatar64": "avatar48/b6-glass-bolt-64.png",
+        "avatar36At2x": "avatar48/b6-glass-bolt-36@2x.png",
         "avatar48At2x": "avatar48/b6-glass-bolt-48@2x.png",
+        "avatar64At2x": "avatar48/b6-glass-bolt-64@2x.png",
         "thumbnail": "thumbnails/b6-glass-bolt.webp",
-        "model": "models/b6-glass-bolt.glb",
-        "source": "accessories.js"
+        "model": "models/b6-glass-bolt.glb"
       }
     },
     {
       "id": "b6-mask-lucky-star",
       "name": "幸运星面颊贴",
+      "batch": 1,
+      "status": "confirmed-retained; requested-fixes-applied",
       "slot": "mask",
       "anchor": "face",
       "price": 120,
@@ -244,15 +273,15 @@
         0.82
       ],
       "camera": "head",
-      "recommended": "低价引流",
+      "recommended": "已确认保留；造型不变",
       "nominalSocketReference": [
         0,
         3.1,
         0.66
       ],
       "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
-      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale. All child geometry is local to that root. For v1 WearableRig-style integration, apply the listed root transform in normalized avatar-root space; do not also treat child vertices as world coordinates or apply v2 socket local transforms.",
-      "glbBytes": 53308,
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 53388,
       "thumbnailBytes": 1592,
       "triangles": 1272,
       "bounds": {
@@ -274,23 +303,28 @@
       },
       "review": {
         "visibility48": "high",
-        "fit": "acceptable-static",
-        "issue": "星贴位于右外侧脸颊，不遮瞳孔；45°贴合可接受，动态头部需复测。",
-        "next": "可作为低价引流款；与 glasses/mask 互斥，避免与眼镜叠加。"
+        "fit": "static-pass",
+        "issue": "固定站姿曲面近似，不随眨眼/嘴部/头部动画自动变形。",
+        "next": "造型未改；与眼镜/全脸面具互斥，动态前复测。"
       },
       "assets": {
         "front": "previews/b6-mask-lucky-star-front.png",
         "quarter": "previews/b6-mask-lucky-star-quarter.png",
+        "avatar36": "avatar48/b6-mask-lucky-star-36.png",
         "avatar48": "avatar48/b6-mask-lucky-star-48.png",
+        "avatar64": "avatar48/b6-mask-lucky-star-64.png",
+        "avatar36At2x": "avatar48/b6-mask-lucky-star-36@2x.png",
         "avatar48At2x": "avatar48/b6-mask-lucky-star-48@2x.png",
+        "avatar64At2x": "avatar48/b6-mask-lucky-star-64@2x.png",
         "thumbnail": "thumbnails/b6-mask-lucky-star.webp",
-        "model": "models/b6-mask-lucky-star.glb",
-        "source": "accessories.js"
+        "model": "models/b6-mask-lucky-star.glb"
       }
     },
     {
       "id": "b6-badge-perfect-star",
       "name": "全对勾星奖章",
+      "batch": 1,
+      "status": "confirmed-retained; requested-fixes-applied",
       "slot": "badge",
       "anchor": "chest",
       "price": 0,
@@ -312,16 +346,27 @@
         0.92,
         0.92
       ],
+      "outfitZ": {
+        "clean": 0.665,
+        "history-robe": 0.69,
+        "geography-jacket": 0.705,
+        "morality-vest": 0.65,
+        "biology-coat": 0.68,
+        "chemistry-robe": 0.7,
+        "top-robe": 0.705,
+        "top-jacket": 0.71
+      },
+      "outfitZNote": "Replace only rootPosition[2] for the selected top ID; clean means base coat. Values are initial v1 static-fit offsets, not v2 socket local positions.",
       "camera": "bust",
-      "recommended": "章节目标",
+      "recommended": "已确认保留；按上衣使用 outfitZ",
       "nominalSocketReference": [
         0,
         2.18,
         0.02
       ],
       "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
-      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale. All child geometry is local to that root. For v1 WearableRig-style integration, apply the listed root transform in normalized avatar-root space; do not also treat child vertices as world coordinates or apply v2 socket local transforms.",
-      "glbBytes": 44976,
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 45208,
       "thumbnailBytes": 3490,
       "triangles": 808,
       "bounds": {
@@ -342,88 +387,586 @@
         ]
       },
       "review": {
-        "visibility48": "low-head-only",
-        "fit": "needs-outfit-check",
-        "issue": "胸像清楚，但头部圆裁几乎不可见；绶带和胸前纽扣可能重叠，学科上衣厚度不同。",
-        "next": "作为章节成就和胸像/全身展示款；逐件上衣复核 z。"
+        "visibility48": "not-visible-in-head-crop",
+        "fit": "static-pass-eight-tops",
+        "issue": "头部圆裁不可见；outfitZ 是当前八件上衣的初始值，不是所有体型/动画的通用值。",
+        "next": "按 top ID 使用 outfitZ；已出 8 套上衣实截图，正式接入仍需真机与动作复核。"
       },
       "assets": {
         "front": "previews/b6-badge-perfect-star-front.png",
         "quarter": "previews/b6-badge-perfect-star-quarter.png",
+        "avatar36": "avatar48/b6-badge-perfect-star-36.png",
         "avatar48": "avatar48/b6-badge-perfect-star-48.png",
+        "avatar64": "avatar48/b6-badge-perfect-star-64.png",
+        "avatar36At2x": "avatar48/b6-badge-perfect-star-36@2x.png",
         "avatar48At2x": "avatar48/b6-badge-perfect-star-48@2x.png",
+        "avatar64At2x": "avatar48/b6-badge-perfect-star-64@2x.png",
         "thumbnail": "thumbnails/b6-badge-perfect-star.webp",
-        "model": "models/b6-badge-perfect-star.glb",
-        "source": "accessories.js"
+        "model": "models/b6-badge-perfect-star.glb"
       }
     },
     {
       "id": "b6-tool-pencil",
       "name": "满分铅笔",
+      "batch": 1,
+      "status": "confirmed-retained; requested-fixes-applied",
       "slot": "tool",
-      "anchor": "right-hand-v1-root-space",
+      "anchor": "handR",
+      "anchorNote": "Existing v1 legacy tools visually use +X in avatar root space. Do not apply the v2 handR local transform or mirror this value.",
       "price": 120,
       "acquisition": "金币购买",
       "rarity": "日常",
-      "hook": "加粗六角笔杆 + 粉色橡皮，手持轮廓明确",
+      "hook": "加粗六角笔杆 + 粉色橡皮，握持/口袋两种固定位",
       "rootPosition": [
-        0.69,
-        1.76,
-        0.59
+        0.32,
+        1.88,
+        0.675
       ],
       "rootRotation": [
-        0.08,
+        0.04,
         0,
-        -0.22
+        -0.1
       ],
       "rootScale": [
-        0.75,
-        0.75,
-        0.75
+        0.62,
+        0.62,
+        0.62
       ],
+      "defaultVariant": "pocket",
+      "variants": {
+        "pocket": {
+          "position": [
+            0.32,
+            1.88,
+            0.675
+          ],
+          "rotation": [
+            0.04,
+            0,
+            -0.1
+          ],
+          "scale": [
+            0.62,
+            0.62,
+            0.62
+          ],
+          "model": "models/b6-tool-pencil.glb",
+          "glbBytes": 26656,
+          "sha256": "32973d21351660f36ef9aba21eea2121f92b9ed712a9de41cb846f46c1c7bfc1",
+          "status": "default-pocket-placement"
+        },
+        "grip": {
+          "position": [
+            0.66,
+            1.53,
+            0.61
+          ],
+          "rotation": [
+            0.08,
+            0,
+            -0.28
+          ],
+          "scale": [
+            0.7,
+            0.7,
+            0.7
+          ],
+          "model": "models/b6-tool-pencil-grip.glb",
+          "glbBytes": 26648,
+          "sha256": "812794127a376074fc4e02355cb7da3ca6282c7b4bff550f0c0ce4071ee22b9e",
+          "status": "static-approximate-no-finger-animation"
+        }
+      },
       "camera": "full",
-      "recommended": "低价加购",
+      "recommended": "已确认保留；默认口袋位，握持位见 variants.grip",
       "nominalSocketReference": [
-        0.6,
+        -0.6,
         1.4,
         0.46
       ],
       "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
-      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale. All child geometry is local to that root. For v1 WearableRig-style integration, apply the listed root transform in normalized avatar-root space; do not also treat child vertices as world coordinates or apply v2 socket local transforms.",
-      "glbBytes": 22744,
-      "thumbnailBytes": 1606,
-      "triangles": 252,
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 26656,
+      "thumbnailBytes": 1406,
+      "triangles": 276,
       "bounds": {
         "min": [
-          0.5661681237428827,
-          1.354919399498522,
-          0.5063483106228239
+          0.25137379842918794,
+          1.5403220731545448,
+          0.6174033965194381
         ],
         "max": [
-          0.8107723014175753,
-          2.070388187455233,
-          0.6705938767968419
+          0.3973315670433828,
+          2.134602719080381,
+          0.7321292905868229
         ],
         "size": [
-          0.24460417767469256,
-          0.715468787956711,
-          0.16424556617401798
+          0.14595776861419485,
+          0.5942806459258363,
+          0.11472589406738476
         ]
       },
       "review": {
-        "visibility48": "none-head-only",
-        "fit": "needs-grip-review",
-        "issue": "固定在身体 +X 侧，近手但无独立手指握持，45°像夹在手臂/口袋边；头部头像不可见。",
-        "next": "只做静态手持；正式化需调手位/握点，并明确不随动作。"
+        "visibility48": "not-visible-in-head-crop",
+        "fit": "pocket-static-pass-grip-approximate",
+        "issue": "无手指骨骼、无握持动画；grip 仅为静态近似。",
+        "next": "默认 pocket 衣襟/口袋位；grip 为备选。不要宣称真实抓握通过。"
       },
       "assets": {
         "front": "previews/b6-tool-pencil-front.png",
         "quarter": "previews/b6-tool-pencil-quarter.png",
+        "avatar36": "avatar48/b6-tool-pencil-36.png",
         "avatar48": "avatar48/b6-tool-pencil-48.png",
+        "avatar64": "avatar48/b6-tool-pencil-64.png",
+        "avatar36At2x": "avatar48/b6-tool-pencil-36@2x.png",
         "avatar48At2x": "avatar48/b6-tool-pencil-48@2x.png",
+        "avatar64At2x": "avatar48/b6-tool-pencil-64@2x.png",
         "thumbnail": "thumbnails/b6-tool-pencil.webp",
-        "model": "models/b6-tool-pencil.glb",
-        "source": "accessories.js"
+        "model": "models/b6-tool-pencil.glb"
+      }
+    },
+    {
+      "id": "b6-hat-open-book",
+      "name": "翻开答案书",
+      "batch": 2,
+      "status": "second-batch-design-review",
+      "slot": "headwear",
+      "anchor": "hat",
+      "price": 220,
+      "acquisition": "金币购买",
+      "rarity": "清新",
+      "hook": "头顶一本摊开的书，奶白书页 + 青绿封面，远看也是清楚的 V 形剪影",
+      "rootPosition": [
+        0,
+        4.04,
+        0.34
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "camera": "head",
+      "recommended": "第二批优先；与学士帽的方板轮廓区分",
+      "nominalSocketReference": [
+        0,
+        4,
+        0.02
+      ],
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 40056,
+      "thumbnailBytes": 3240,
+      "triangles": 324,
+      "bounds": {
+        "min": [
+          -0.3861758306210259,
+          4.024620721192308,
+          0.32944231380163147
+        ],
+        "max": [
+          0.3861758306210259,
+          4.520777241885662,
+          0.49252000092864034
+        ],
+        "size": [
+          0.7723516612420518,
+          0.49615652069335425,
+          0.16307768712700887
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-pass",
+        "issue": "书页是硬质头饰的风格化造型；与嫩芽局部相邻，未验证其他发型。",
+        "next": "复核动态与帽子同槽替换。"
+      },
+      "assets": {
+        "front": "previews/b6-hat-open-book-front.png",
+        "quarter": "previews/b6-hat-open-book-quarter.png",
+        "avatar36": "avatar48/b6-hat-open-book-36.png",
+        "avatar48": "avatar48/b6-hat-open-book-48.png",
+        "avatar64": "avatar48/b6-hat-open-book-64.png",
+        "avatar36At2x": "avatar48/b6-hat-open-book-36@2x.png",
+        "avatar48At2x": "avatar48/b6-hat-open-book-48@2x.png",
+        "avatar64At2x": "avatar48/b6-hat-open-book-64@2x.png",
+        "thumbnail": "thumbnails/b6-hat-open-book.webp",
+        "model": "models/b6-hat-open-book.glb"
+      }
+    },
+    {
+      "id": "b6-hat-planet-phone",
+      "name": "星球通讯耳机",
+      "batch": 2,
+      "status": "second-batch-design-review",
+      "slot": "headwear",
+      "anchor": "hat",
+      "price": 240,
+      "acquisition": "金币购买",
+      "rarity": "探索",
+      "hook": "一侧土星环、一侧金星，宽大耳罩和头顶弧梁形成双侧轮廓",
+      "rootPosition": [
+        0,
+        3.88,
+        0
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "camera": "head",
+      "recommended": "第二批优先；星球环是主识别物",
+      "nominalSocketReference": [
+        0,
+        4,
+        0.02
+      ],
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 120500,
+      "thumbnailBytes": 2738,
+      "triangles": 3868,
+      "bounds": {
+        "min": [
+          -0.781911611090145,
+          3.655,
+          -0.2149999439716339
+        ],
+        "max": [
+          0.8505782238787378,
+          4.533886556625366,
+          0.32
+        ],
+        "size": [
+          1.6324898349688828,
+          0.8788865566253663,
+          0.534999943971634
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-pass",
+        "issue": "耳罩和土星较宽，其他发型/头部转动可能增加穿插。",
+        "next": "复核多发型和 45° 之后的侧后方；与旧耳机同槽替换。"
+      },
+      "assets": {
+        "front": "previews/b6-hat-planet-phone-front.png",
+        "quarter": "previews/b6-hat-planet-phone-quarter.png",
+        "avatar36": "avatar48/b6-hat-planet-phone-36.png",
+        "avatar48": "avatar48/b6-hat-planet-phone-48.png",
+        "avatar64": "avatar48/b6-hat-planet-phone-64.png",
+        "avatar36At2x": "avatar48/b6-hat-planet-phone-36@2x.png",
+        "avatar48At2x": "avatar48/b6-hat-planet-phone-48@2x.png",
+        "avatar64At2x": "avatar48/b6-hat-planet-phone-64@2x.png",
+        "thumbnail": "thumbnails/b6-hat-planet-phone.webp",
+        "model": "models/b6-hat-planet-phone.glb"
+      }
+    },
+    {
+      "id": "b6-glass-heart",
+      "name": "心动爱心镜",
+      "batch": 2,
+      "status": "second-batch-design-review",
+      "slot": "glasses",
+      "anchor": "face",
+      "price": 180,
+      "acquisition": "金币购买",
+      "rarity": "活力",
+      "hook": "两枚珊瑚红爱心粗框，48px 不依赖细节也能辨认",
+      "rootPosition": [
+        0,
+        3.1,
+        0.79
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "camera": "head",
+      "recommended": "第二批优先；与圆框/方框/护目镜拉开剪影",
+      "nominalSocketReference": [
+        0,
+        3.1,
+        0.66
+      ],
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 386856,
+      "thumbnailBytes": 2512,
+      "triangles": 5172,
+      "bounds": {
+        "min": [
+          -0.5754195523262025,
+          2.9509587649628797,
+          0.3273147225379944
+        ],
+        "max": [
+          0.5754195523262025,
+          3.3959070276473384,
+          0.91788
+        ],
+        "size": [
+          1.150839104652405,
+          0.44494826268445875,
+          0.5905652774620056
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-pass",
+        "issue": "爱心下尖靠近面颊，镜腿和多发型待复核。",
+        "next": "保持镜片孔与透明镜片；与面饰/全脸面具按互斥规则处理。"
+      },
+      "assets": {
+        "front": "previews/b6-glass-heart-front.png",
+        "quarter": "previews/b6-glass-heart-quarter.png",
+        "avatar36": "avatar48/b6-glass-heart-36.png",
+        "avatar48": "avatar48/b6-glass-heart-48.png",
+        "avatar64": "avatar48/b6-glass-heart-64.png",
+        "avatar36At2x": "avatar48/b6-glass-heart-36@2x.png",
+        "avatar48At2x": "avatar48/b6-glass-heart-48@2x.png",
+        "avatar64At2x": "avatar48/b6-glass-heart-64@2x.png",
+        "thumbnail": "thumbnails/b6-glass-heart.webp",
+        "model": "models/b6-glass-heart.glb"
+      }
+    },
+    {
+      "id": "b6-glass-check-visor",
+      "name": "全对一体护目镜",
+      "batch": 2,
+      "status": "second-batch-design-review",
+      "slot": "glasses",
+      "anchor": "face",
+      "price": 200,
+      "acquisition": "金币购买；答题全对礼包推荐位",
+      "rarity": "活力",
+      "hook": "一体式青绿挡风镜片 + 右侧奶白大对勾，答题反馈直接",
+      "rootPosition": [
+        0,
+        3.08,
+        0.86
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        1,
+        1,
+        1
+      ],
+      "camera": "head",
+      "recommended": "第二批优先；与闪电圆框互补",
+      "nominalSocketReference": [
+        0,
+        3.1,
+        0.66
+      ],
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 48892,
+      "thumbnailBytes": 1824,
+      "triangles": 1486,
+      "bounds": {
+        "min": [
+          -0.6302095055580139,
+          2.9417872148752213,
+          0.35594295024871825
+        ],
+        "max": [
+          0.6302095055580139,
+          3.425507526397705,
+          0.9900000002682209
+        ],
+        "size": [
+          1.2604190111160278,
+          0.48372031152248374,
+          0.6340570500195026
+        ]
+      },
+      "review": {
+        "visibility48": "medium-high",
+        "fit": "static-pass",
+        "issue": "一体宽框会覆盖较大眼周区域；对勾位于外上缘，透明镜片不投影。",
+        "next": "确认产品是否允许与其他面饰组合；正式接入复核动态和反光。"
+      },
+      "assets": {
+        "front": "previews/b6-glass-check-visor-front.png",
+        "quarter": "previews/b6-glass-check-visor-quarter.png",
+        "avatar36": "avatar48/b6-glass-check-visor-36.png",
+        "avatar48": "avatar48/b6-glass-check-visor-48.png",
+        "avatar64": "avatar48/b6-glass-check-visor-64.png",
+        "avatar36At2x": "avatar48/b6-glass-check-visor-36@2x.png",
+        "avatar48At2x": "avatar48/b6-glass-check-visor-48@2x.png",
+        "avatar64At2x": "avatar48/b6-glass-check-visor-64@2x.png",
+        "thumbnail": "thumbnails/b6-glass-check-visor.webp",
+        "model": "models/b6-glass-check-visor.glb"
+      }
+    },
+    {
+      "id": "b6-mask-check-blush",
+      "name": "对勾腮红",
+      "batch": 2,
+      "status": "second-batch-design-review",
+      "slot": "mask",
+      "anchor": "face",
+      "price": 120,
+      "acquisition": "金币购买",
+      "rarity": "轻量",
+      "hook": "双侧珊瑚腮红 + 奶白小对勾，不遮瞳孔且左右都有识别点",
+      "rootPosition": [
+        0,
+        2.7,
+        0.755
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "camera": "head",
+      "recommended": "第二批低价引流；与眼镜互斥",
+      "nominalSocketReference": [
+        0,
+        3.1,
+        0.66
+      ],
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 68236,
+      "thumbnailBytes": 1464,
+      "triangles": 2168,
+      "bounds": {
+        "min": [
+          -0.5165789265859433,
+          2.61904,
+          0.6893544530795326
+        ],
+        "max": [
+          0.5165789265859433,
+          2.8203873304367066,
+          0.8291988770228131
+        ],
+        "size": [
+          1.0331578531718866,
+          0.2013473304367066,
+          0.13984442394328056
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-pass",
+        "issue": "固定站姿贴面近似；与眼镜争抢面部区域。",
+        "next": "与眼镜/全脸面具互斥；动态前复测。"
+      },
+      "assets": {
+        "front": "previews/b6-mask-check-blush-front.png",
+        "quarter": "previews/b6-mask-check-blush-quarter.png",
+        "avatar36": "avatar48/b6-mask-check-blush-36.png",
+        "avatar48": "avatar48/b6-mask-check-blush-48.png",
+        "avatar64": "avatar48/b6-mask-check-blush-64.png",
+        "avatar36At2x": "avatar48/b6-mask-check-blush-36@2x.png",
+        "avatar48At2x": "avatar48/b6-mask-check-blush-48@2x.png",
+        "avatar64At2x": "avatar48/b6-mask-check-blush-64@2x.png",
+        "thumbnail": "thumbnails/b6-mask-check-blush.webp",
+        "model": "models/b6-mask-check-blush.glb"
+      }
+    },
+    {
+      "id": "b6-mask-rainbow",
+      "name": "彩虹好运面绘",
+      "batch": 2,
+      "status": "second-batch-design-review",
+      "slot": "mask",
+      "anchor": "face",
+      "price": 120,
+      "acquisition": "金币购买",
+      "rarity": "清新",
+      "hook": "双侧三道彩虹弧，色彩面积大于单颗星贴，48px 更活泼",
+      "rootPosition": [
+        0,
+        2.7,
+        0.755
+      ],
+      "rootRotation": [
+        0,
+        0,
+        0
+      ],
+      "rootScale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "camera": "head",
+      "recommended": "第二批低价引流；与眼镜互斥",
+      "nominalSocketReference": [
+        0,
+        3.1,
+        0.66
+      ],
+      "units": "v1-normalized-root; feet y=0; face +Z; character left +X",
+      "exportTransform": "GLB named root contains a matrix equivalent to rootPosition/rootRotation/rootScale (or the selected variant for an alternate GLB). Child geometry is local. Do not apply root transform twice or mix in v2 socket local transforms.",
+      "glbBytes": 87000,
+      "thumbnailBytes": 1410,
+      "triangles": 3056,
+      "bounds": {
+        "min": [
+          -0.491513189325129,
+          2.6343,
+          0.6879318054902703
+        ],
+        "max": [
+          0.5102263383094533,
+          2.7515520025491718,
+          0.8431512294817094
+        ],
+        "size": [
+          1.0017395276345824,
+          0.11725200254917167,
+          0.15521942399143906
+        ]
+      },
+      "review": {
+        "visibility48": "high",
+        "fit": "static-pass",
+        "issue": "固定站姿贴面近似；三道弧在 36px 时会合并成色块。",
+        "next": "与眼镜/全脸面具互斥；以 48px 为主要验收尺寸。"
+      },
+      "assets": {
+        "front": "previews/b6-mask-rainbow-front.png",
+        "quarter": "previews/b6-mask-rainbow-quarter.png",
+        "avatar36": "avatar48/b6-mask-rainbow-36.png",
+        "avatar48": "avatar48/b6-mask-rainbow-48.png",
+        "avatar64": "avatar48/b6-mask-rainbow-64.png",
+        "avatar36At2x": "avatar48/b6-mask-rainbow-36@2x.png",
+        "avatar48At2x": "avatar48/b6-mask-rainbow-48@2x.png",
+        "avatar64At2x": "avatar48/b6-mask-rainbow-64@2x.png",
+        "thumbnail": "thumbnails/b6-mask-rainbow.webp",
+        "model": "models/b6-mask-rainbow.glb"
       }
     }
   ]

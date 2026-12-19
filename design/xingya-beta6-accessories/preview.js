@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
 import { XingyaScene } from '/src/v3/scene.js'
-import { ACCESSORY_DRAFTS, DRAFT_MAP, buildDraftAccessory, disposeObject } from './accessories.js'
+import { ACCESSORY_DRAFTS, DRAFT_MAP, buildDraftAccessory, disposeObject, resolveDraftTransform } from './accessories.js'
 
 const stage = document.querySelector('#stage')
 const status = document.querySelector('#status')
@@ -9,7 +9,7 @@ const params = new URLSearchParams(location.search)
 const ASSET_BASE = '/design/xingya-beta6-accessories'
 const state = {
   id: DRAFT_MAP.has(params.get('id')) ? params.get('id') : ACCESSORY_DRAFTS[0].id,
-  view: 'head', angle: 'front', base: 'clean', ready: false, fallback: false
+  view: 'head', angle: 'front', base: 'clean', variant: 'pocket', ready: false, fallback: false
 }
 let scene
 let current = null
@@ -23,7 +23,7 @@ const wait = (frames = 3) => new Promise((resolve) => {
 function cleanLook() {
   const look = { mood: 'happy' }
   for (const slot of ['headwear', 'glasses', 'mask', 'ear', 'beard', 'top', 'back', 'bottom', 'shoes', 'gloves', 'tool', 'badge', 'bg']) look[slot] = null
-  if (state.base === 'subject') look.top = 'history-robe'
+  if (state.base !== 'clean') look.top = state.base
   return look
 }
 
@@ -39,8 +39,9 @@ function updateInfo() {
   document.querySelector('#price').textContent = item.price ? `${item.price} 金币` : '成就解锁'
   document.querySelector('#acquisition').textContent = item.acquisition
   document.querySelector('#anchor').textContent = `${item.slot} / ${item.anchor}（v1 root-space）`
-  document.querySelector('#position').textContent = vector(item.rootPosition)
-  document.querySelector('#rotation').textContent = `${vector(item.rootRotation)} / ${vector(item.rootScale)}`
+  const transform = resolveDraftTransform(item, { top: state.base, variant: state.variant })
+  document.querySelector('#position').textContent = vector(transform.position)
+  document.querySelector('#rotation').textContent = `${vector(transform.rotation)} / ${vector(transform.scale)}`
   document.querySelector('#camera').textContent = item.camera === 'head' ? 'head（答题头像可见）' : 'bust / full（头部圆裁中不可见或仅少量可见）'
   document.querySelector('#triangles').textContent = currentTriangles
     ? `${currentTriangles.toLocaleString()} triangles · 程序化 MeshStandardMaterial`
@@ -59,9 +60,9 @@ function updateInfo() {
   document.querySelector('#warning').textContent = item.slot === 'mask'
     ? '与眼镜共用面部显眼区域，建议正式规则中 glasses/mask 二选一；面贴需随头部动画逐帧贴合，当前仅验证 v1 固定站姿。'
     : item.slot === 'tool'
-      ? '当前 v1 没有手指骨骼，只能固定在右手近似握点；不会随行走/答题动作变化，也不能声称已验证握持。'
+      ? '默认是衣襟/口袋固定位，带口袋夹；grip 是无手指骨骼下的静态近似握点，不会随手臂动作，也不代表真实握持动画通过。'
       : item.slot === 'badge'
-        ? '胸前曲面受上衣厚度影响，正式接入需按基础衣和学科上衣分别复核；头部圆裁基本看不到。'
+        ? `当前上衣 z=${transform.position[2].toFixed(3)}；outfitZ 已覆盖基础衣和 7 件学科/扩展上衣，仍需真机复核。头部圆裁基本看不到。`
         : item.slot === 'headwear'
           ? '保留原帽兜和嫩芽；若后续与帽子/耳机同槽，直接替换。当前仅验证 v1 固定站姿，不随头部独立转动。'
           : '透明镜片和粗框在 48px 下以框形/闪电为主；与全脸面具需互斥，镜腿仍需侧视复核。'
@@ -69,6 +70,9 @@ function updateInfo() {
   document.querySelectorAll('#views button').forEach((button) => button.classList.toggle('active', button.dataset.view === state.view))
   document.querySelectorAll('#angles button').forEach((button) => button.classList.toggle('active', button.dataset.angle === state.angle))
   document.querySelectorAll('#base button').forEach((button) => button.classList.toggle('active', button.dataset.base === state.base))
+  const variantBar = document.querySelector('#tool-variant')
+  variantBar.hidden = !item.variants
+  document.querySelectorAll('#tool-variant button').forEach((button) => button.classList.toggle('active', button.dataset.variant === state.variant))
 }
 
 function renderList() {
@@ -123,7 +127,7 @@ async function select(id) {
     scene.avatar.remove(current)
     disposeObject(current)
   }
-  current = buildDraftAccessory(id)
+  current = buildDraftAccessory(id, { top: state.base, variant: state.variant })
   currentTriangles = 0
   current.traverse((object) => {
     if (object.isMesh) currentTriangles += (object.geometry.index?.count || object.geometry.attributes.position.count) / 3
@@ -136,8 +140,8 @@ async function select(id) {
   updateInfo()
 }
 
-async function exportGlb(id) {
-  const root = buildDraftAccessory(id)
+async function exportGlb(id, options = {}) {
+  const root = buildDraftAccessory(id, options)
   const exporter = new GLTFExporter()
   try {
     return await new Promise((resolve, reject) => exporter.parse(root, resolve, reject, { binary: true, onlyVisible: true }))
@@ -154,10 +158,20 @@ const api = {
   select,
   async setView(view) { if (!scene) return; state.view = view; frameCamera(); updateInfo(); await wait(2) },
   async setAngle(angle) { state.angle = angle; if (scene) frameCamera(); updateInfo(); await wait(scene ? 2 : 0) },
-  async setBase(base) { if (!scene) return; state.base = base; scene.setLook(cleanLook()); await wait(2); frameCamera() },
+  async setBase(base) {
+    state.base = base
+    if (!scene) { updateInfo(); return }
+    await select(state.id)
+  },
+  async setToolVariant(variant) {
+    if (!DRAFT_MAP.get(state.id).variants?.[variant]) return
+    state.variant = variant
+    if (scene) await select(state.id)
+    else updateInfo()
+  },
   frame: frameCamera,
   canvas: canvasData,
-  async glb(id = state.id) { return exportGlb(id) },
+  async glb(id = state.id, options = {}) { return exportGlb(id, options) },
   bounds() {
     if (!current) return null
     current.updateMatrixWorld(true)
@@ -171,7 +185,7 @@ function enableFallback(message) {
   status.textContent = message
   document.documentElement.dataset.ready = 'fallback'
   document.querySelector('#stage-static').hidden = false
-  document.querySelectorAll('#views button, #base button').forEach((button) => { button.disabled = true })
+  document.querySelectorAll('#views button, #base button, #tool-variant button').forEach((button) => { button.disabled = true })
   updateInfo()
 }
 window.__B6__ = api
@@ -179,6 +193,7 @@ window.__B6__ = api
 document.querySelectorAll('#views button').forEach((button) => button.addEventListener('click', () => api.setView(button.dataset.view)))
 document.querySelectorAll('#angles button').forEach((button) => button.addEventListener('click', () => api.setAngle(button.dataset.angle)))
 document.querySelectorAll('#base button').forEach((button) => button.addEventListener('click', () => api.setBase(button.dataset.base)))
+document.querySelectorAll('#tool-variant button').forEach((button) => button.addEventListener('click', () => api.setToolVariant(button.dataset.variant)))
 
 renderList()
 updateInfo()
