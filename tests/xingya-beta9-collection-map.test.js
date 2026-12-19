@@ -126,6 +126,19 @@ const B08 = [
   ['bio-019', '人体骨骼模型', 'legendary', 7968, 769952, [0, 0, 0], 5.42548, [1.64576, 1.03523, 5.06514]],
   ['bio-020', '细胞模型', 'mythic', 8124, 827312, [0, 0, 0], 5.30044, [1.60783, 1.01137, 4.9484]]
 ]
+// 设计 B09 交付的化学前 10 件（che-001..010）：id, 名称, 稀有度, 面数, GLB 字节, target, distance, position
+const B09 = [
+  ['che-001', '元素方块', 'common', 306, 86392, [0, 0, 0], 7.21823, [2.18957, 1.3773, 6.73882]],
+  ['che-002', '试管', 'common', 3344, 326100, [0, 0, 0], 5.42962, [1.64702, 1.03602, 5.069]],
+  ['che-003', '烧瓶', 'common', 3644, 354028, [0, 0, 0], 6.3909, [1.93861, 1.21944, 5.96644]],
+  ['che-004', '明矾晶体', 'common', 220, 24536, [-0.04771, -0.04499, 0.03474], 5.5137, [1.62481, 1.00707, 5.18223]],
+  ['che-005', 'pH 试纸', 'common', 2402, 245560, [0, 0, 0], 5.05324, [1.53285, 0.9642, 4.71762]],
+  ['che-006', '酒精灯', 'common', 3504, 343928, [0, 0, 0], 6.05558, [1.8369, 1.15546, 5.65338]],
+  ['che-007', '火柴', 'common', 2044, 201136, [0, 0, 0], 5.29466, [1.60608, 1.01027, 4.943]],
+  ['che-008', '活性炭', 'common', 3060, 297108, [0.01982, 0.01401, -0.00248], 5.58601, [1.71428, 1.07987, 5.21253]],
+  ['che-009', '比色卡', 'common', 3166, 325960, [0, 0, 0], 5.30221, [1.60837, 1.01171, 4.95005]],
+  ['che-010', '矿石标本', 'common', 684, 70872, [0.01813, 0.01896, -0.03802], 5.31549, [1.63053, 1.03321, 4.92443]]
+]
 const ALL_MAPPED_BATCHES = [
   { name: 'B01', rows: B01, triangles: 50296, bytes: 5094832, zipSha: '1eba5f4e2d4b93d83c23a6172ce436040f0a30d29237e9220b78ab73ac42cb51' },
   { name: 'B02', rows: B02, triangles: 34448, bytes: 3527508, zipSha: '2458e1b74269d933e1a69cb2183693fc70acbe55f4eb066e659156bb75650b10' },
@@ -134,7 +147,8 @@ const ALL_MAPPED_BATCHES = [
   { name: 'B05', rows: B05, triangles: 23378, bytes: 2363784, zipSha: '77b71006258f68ae1b057ebc24b991344f576b80d941dd8c32a36b70f619bff7' },
   { name: 'B06', rows: B06, triangles: 41372, bytes: 4113972, zipSha: 'f87f9758a8ca7277307fb53b66a1086060cce8f8405cadb811932c68b8e34475' },
   { name: 'B07', rows: B07, triangles: 55352, bytes: 5363092, zipSha: 'ae64c479ef47159deacbbe8d73c9969ae390cd18d4d6e2d940f7f69d823836f9' },
-  { name: 'B08', rows: B08, triangles: 60678, bytes: 5921180, zipSha: '0d498ace61f33e00e572f358c7045cad8be00dd271ed6346f272a66c64c0d814' }
+  { name: 'B08', rows: B08, triangles: 60678, bytes: 5921180, zipSha: '0d498ace61f33e00e572f358c7045cad8be00dd271ed6346f272a66c64c0d814' },
+  { name: 'B09', rows: B09, triangles: 22374, bytes: 2275620, zipSha: '0f7db3b99a317b58efd64ef4c9703877f8fe3d620bb74d4e74c0282b12e0fe88' }
 ]
 
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
@@ -195,7 +209,7 @@ const recursiveFreezeCheck = (entry, label) => {
   }
 }
 
-test('B01–B08 映射形状：历史 20 + 地理 20 + 道法 20 + 生物 20 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
+test('B01–B09 映射形状：历史 20 + 地理 20 + 道法 20 + 生物 20 + 化学前 10 件按设计接入，与 JSON 单一映射、文件 SHA/面数/体积/图片尺寸一致', () => {
   assert.equal(COLLECTION_OBJECT_MAP, OBJECT_3D_MAP)
   const map = JSON.parse(fs.readFileSync(MAP_JSON, 'utf8'))
   assert.equal(map.pageForm, 'B')
@@ -210,11 +224,11 @@ test('B01–B08 映射形状：历史 20 + 地理 20 + 道法 20 + 生物 20 件
   assert.equal(map.detail.width, 512, '成就/星印保留旧 512 详情图')
   assert.equal(map.detail.singleWebglContext, true)
   assert.equal(map.detail.closeReleasesRuntimeResources, true)
-  assert.equal(map.batches.length, 8)
-  assert.equal(map.unmappedCollectibles.count, 20, '历史 20 + 地理 20 + 道法 20 + 生物 20 映射后剩余未映射 20 件')
+  assert.equal(map.batches.length, 9)
+  assert.equal(map.unmappedCollectibles.count, 10, '历史 20 + 地理 20 + 道法 20 + 生物 20 + 化学前 10 映射后剩余未映射 10 件')
   assert.equal(
     Object.keys(OBJECT_3D_MAP).sort().join(','),
-    [...B01, ...B02, ...B03, ...B04, ...B05, ...B06, ...B07, ...B08].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
+    [...B01, ...B02, ...B03, ...B04, ...B05, ...B06, ...B07, ...B08, ...B09].map((row) => row[0]).concat('challenge_star_300').sort().join(',')
   )
   let totalTriangles = 0
   let totalBytes = 0
@@ -284,15 +298,15 @@ test('B01–B08 映射形状：历史 20 + 地理 20 + 道法 20 + 生物 20 件
     totalTriangles += batchTriangles
     totalBytes += batchBytes
   })
-  assert.equal(totalTriangles, 50296 + 34448 + 63590 + 49876 + 23378 + 41372 + 55352 + 60678)
-  assert.equal(totalBytes, 5094832 + 3527508 + 6155200 + 4840988 + 2363784 + 4113972 + 5363092 + 5921180)
+  assert.equal(totalTriangles, 50296 + 34448 + 63590 + 49876 + 23378 + 41372 + 55352 + 60678 + 22374)
+  assert.equal(totalBytes, 5094832 + 3527508 + 6155200 + 4840988 + 2363784 + 4113972 + 5363092 + 5921180 + 2275620)
   // 历史科 20 件 + 地理 20 件 + 道法 20 件全部映射且名称与 100 件池一致
   for (let n = 1; n <= 20; n += 1) {
     const id = `his-${String(n).padStart(3, '0')}`
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
-  for (const [id, name] of [...B03, ...B04, ...B05, ...B06, ...B07, ...B08]) {
+  for (const [id, name] of [...B03, ...B04, ...B05, ...B06, ...B07, ...B08, ...B09]) {
     assert.equal(OBJECT_3D_MAP[id].name, name, `${id} 映射名称`)
     const catalog = COLLECTIBLES.find((entry) => entry.id === id)
     assert.ok(catalog, `${id} 属于 100 件池`)
@@ -309,6 +323,11 @@ test('B01–B08 映射形状：历史 20 + 地理 20 + 道法 20 + 生物 20 件
     assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
     assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
   }
+  for (let n = 1; n <= 10; n += 1) {
+    const id = `che-${String(n).padStart(3, '0')}`
+    assert.ok(OBJECT_3D_MAP[id], `${id} 应已映射`)
+    assert.ok(COLLECTIBLES.some((entry) => entry.id === id), `${id} 属于 100 件池`)
+  }
   // 道法只使用现有 mor-* id，不得新建 dao-* 映射
   assert.equal(Object.keys(OBJECT_3D_MAP).some((id) => id.startsWith('dao-')), false, '不得新建 dao-* id')
   assert.equal(map.batches[1].progress, 'history 20/20; allCollectibles 20/100; remaining 80')
@@ -318,6 +337,7 @@ test('B01–B08 映射形状：历史 20 + 地理 20 + 道法 20 + 生物 20 件
   assert.equal(map.batches[5].progress, 'history 20/20; geography 20/20; morality 20/20; allCollectibles 60/100; remaining 40')
   assert.equal(map.batches[6].progress, 'history 20/20; geography 20/20; morality 20/20; biology 10/20; allCollectibles 70/100; remaining 30')
   assert.equal(map.batches[7].progress, 'history 20/20; geography 20/20; morality 20/20; biology 20/20; allCollectibles 80/100; remaining 20')
+  assert.equal(map.batches[8].progress, 'history 20/20; geography 20/20; morality 20/20; biology 20/20; chemistry 10/20; allCollectibles 90/100; remaining 10')
   // B02 五四传单 604 面薄片例外（设计包映射面数）
   assert.equal(OBJECT_3D_MAP['his-016'].source.triangles, 604)
   assert.equal(OBJECT_3D_MAP['his-016'].source.glbBytes, 110292)
@@ -469,11 +489,11 @@ test('映射解析：B01 256/768 与统一机位；成就/星印/旧 2D 回退�
     assert.equal(detail.camera.pitchDegrees, 11, id)
     assert.equal(detail.liveEligible, true, id)
   }
-  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（历史/地理/道法/生物 80 件已映射，取尚未接入的化学件验证）
-  const che010 = { id: 'che-010', asset: '/static/collect/che-010.webp', name: '待建模件' }
-  const legacy = resolveCollectionObject({ item: che010, owned: true, context: 'list', root })
+  // 不传 objectMap 的其它 2D 藏品仍走原 2D 回退（B01–B09 共 90 件已映射，取尚未接入的化学后 10 件验证）
+  const che020 = { id: 'che-020', asset: '/static/collect/che-020.webp', name: '待建模件' }
+  const legacy = resolveCollectionObject({ item: che020, owned: true, context: 'list', root })
   assert.equal(legacy.kind, 'legacy-2d')
-  assert.equal(legacy.src, '/static/collect/che-010.webp')
+  assert.equal(legacy.src, '/static/collect/che-020.webp')
   assert.equal(legacy.camera, null)
   // 容器自适应：图片组件 width/height 100% + aspectFit；页面不写死 286/256 像素
   const image = fs.readFileSync(IMAGE, 'utf8')
@@ -1739,6 +1759,401 @@ test('B08 特殊件几何：珊瑚/化石/骨骼/细胞接地与朝向、透明�
     assert.ok(transparent.min[2] > 0, '透明细胞器位于细胞正面层')
     const b = boundsExpect['bio-020']
     assert.ok((b.max[0] - b.min[0]) > (b.max[1] - b.min[1]) * 1.2, '双细胞横向展开')
+  }
+})
+
+test('B09 特殊件几何：试管/烧瓶/酒精灯透明接地、晶体/矿石切面朝向、火柴闭合盒、元素块 C/6 O/8 Fe/26 与 pH/比色卡无数值', () => {
+  const boundsExpect = {
+    'che-001': { min: [-1.2, -1.2, -1.2], max: [1.2, 1.2, 1.2] },
+    'che-002': { min: [-0.39234, -1.2, -0.39234], max: [0.39234, 1.2, 0.39234] },
+    'che-003': { min: [-0.82642, -1.2, -0.82642], max: [0.82642, 1.2, 0.82642] },
+    'che-004': { min: [-0.94344, -1.05796, -0.66962], max: [0.84802, 0.96798, 0.7391] },
+    'che-005': { min: [-0.36464, -1.2, -0.05801], max: [0.36464, 1.2, 0.05801] },
+    'che-006': { min: [-0.82204, -1.2, -0.62722], max: [0.82204, 1.2, 0.62722] },
+    'che-007': { min: [-1.2, -0.89336, -0.37044], max: [1.2, 0.89336, 0.37044] },
+    'che-008': { min: [-1.00517, -1.03014, -0.63721], max: [1.04481, 1.05815, 0.63225] },
+    'che-009': { min: [-1.00851, -1.2, -0.11591], max: [1.00851, 1.2, 0.11591] },
+    'che-010': { min: [-0.94538, -0.87255, -0.81954], max: [0.98165, 0.91047, 0.7435] }
+  }
+  const expectedBlend = { 'che-001': 3, 'che-002': 4, 'che-003': 4, 'che-004': 2, 'che-005': 1, 'che-006': 2, 'che-007': 0, 'che-008': 0, 'che-009': 1, 'che-010': 0 }
+  const expectedMeshes = { 'che-001': 4, 'che-002': 5, 'che-003': 4, 'che-004': 3, 'che-005': 9, 'che-006': 7, 'che-007': 5, 'che-008': 3, 'che-009': 11, 'che-010': 5 }
+  const expectedImages = { 'che-001': [[512, 512], [512, 512], [512, 512]], 'che-005': [[512, 256]], 'che-009': [[512, 256]] }
+  const finiteArr = (v) => Array.isArray(v) && v.every(Number.isFinite)
+  const ndcMax = (bounds, camera) => {
+    const pose = computeCameraPose(camera, 1)
+    const [px, py, pz] = pose.position
+    const [tx, ty, tz] = pose.target
+    const f0 = [tx - px, ty - py, tz - pz]
+    const fl = Math.hypot(...f0)
+    const f = f0.map((v) => v / fl)
+    const r0 = [-f[2], 0, f[0]]
+    const rl = Math.hypot(...r0)
+    const r = r0.map((v) => v / rl)
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    const tanHalf = Math.tan((pose.fov * Math.PI / 180) / 2)
+    let mx = 0
+    let my = 0
+    for (const x of [bounds.min[0], bounds.max[0]]) for (const y of [bounds.min[1], bounds.max[1]]) for (const z of [bounds.min[2], bounds.max[2]]) {
+      const rel = [x - px, y - py, z - pz]
+      const cz = rel[0] * f[0] + rel[1] * f[1] + rel[2] * f[2]
+      assert.ok(cz > 0.1)
+      mx = Math.max(mx, Math.abs((rel[0] * r[0] + rel[1] * r[1] + rel[2] * r[2]) / (cz * tanHalf)))
+      my = Math.max(my, Math.abs((rel[0] * u[0] + rel[1] * u[1] + rel[2] * u[2]) / (cz * tanHalf)))
+    }
+    return { mx, my }
+  }
+  const meshBox = (json, mesh) => {
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const p of mesh.primitives) {
+      const acc = json.accessors[p.attributes.POSITION]
+      for (let i = 0; i < 3; i += 1) {
+        min[i] = Math.min(min[i], acc.min[i])
+        max[i] = Math.max(max[i], acc.max[i])
+      }
+    }
+    return { min, max, mat: mesh.primitives[0].material }
+  }
+  const meshTris = (json, mesh) => mesh.primitives.reduce((sum, p) => {
+    const acc = json.accessors[p.indices !== undefined ? p.indices : p.attributes.POSITION]
+    return sum + acc.count / 3
+  }, 0)
+  const loaded = {}
+  const imageInfo = {}
+  for (const [id, expected] of Object.entries(boundsExpect)) {
+    const glbFile = path.join(STATIC_ROOT, OBJECT_3D_MAP[id].glb)
+    const glb = glbStats(glbFile)
+    const json = glb.json
+    loaded[id] = json
+    const raw = fs.readFileSync(glbFile)
+    const jsonLength = raw.readUInt32LE(12)
+    const allNodesFinite = (json.nodes || []).every((node) => ['matrix', 'translation', 'rotation', 'scale'].every((key) => node[key] == null || finiteArr(node[key])))
+    assert.equal(allNodesFinite, true, `${id} 节点存在非有限值`)
+    const rootNode = json.nodes.find((node) => node.name === id)
+    assert.ok(rootNode, `${id} 根节点`)
+    assert.equal(rootNode.extras.up, '+Y', `${id} up`)
+    assert.equal(rootNode.extras.front, '+Z', `${id} front`)
+    assert.equal(rootNode.extras.collectibleId, id, `${id} collectibleId`)
+    assert.equal(rootNode.extras.batch, '2026-12-b09', `${id} batch`)
+    assert.equal(rootNode.rotation, undefined, `${id} 根节点不应有残留旋转`)
+    assert.equal(rootNode.scale, undefined, `${id} 根节点不应有残留缩放`)
+    assert.equal(rootNode.matrix, undefined, `${id} 根节点不应有残留矩阵`)
+    assert.equal(json.animations, undefined, `${id} 不应含自动动画`)
+    assert.equal(json.meshes.length, expectedMeshes[id], `${id} mesh 数`)
+    const min = [Infinity, Infinity, Infinity]
+    const max = [-Infinity, -Infinity, -Infinity]
+    for (const mesh of json.meshes) {
+      for (const p of mesh.primitives) {
+        const acc = json.accessors[p.attributes.POSITION]
+        assert.ok(finiteArr(acc.min) && finiteArr(acc.max), `${id} POSITION 非有限`)
+        for (let i = 0; i < 3; i += 1) {
+          min[i] = Math.min(min[i], acc.min[i])
+          max[i] = Math.max(max[i], acc.max[i])
+        }
+      }
+    }
+    for (let i = 0; i < 3; i += 1) {
+      assert.ok(Math.abs(min[i] - expected.min[i]) < 1e-3, `${id} min[${i}]=${min[i]}`)
+      assert.ok(Math.abs(max[i] - expected.max[i]) < 1e-3, `${id} max[${i}]=${max[i]}`)
+    }
+    const blendCount = (json.materials || []).filter((m) => m.alphaMode === 'BLEND').length
+    assert.equal(blendCount, expectedBlend[id] || 0, `${id} BLEND 材质数量`)
+    const { mx, my } = ndcMax({ min, max }, OBJECT_3D_MAP[id].camera)
+    assert.ok(mx <= 0.785 && my <= 0.785, `${id} 投影越界 ${mx}/${my}`)
+    assert.ok(Math.max(mx, my) >= 0.65, `${id} 模型过小 ${mx}/${my}`)
+    const wantImages = expectedImages[id] || []
+    const gotImages = json.images || []
+    assert.equal(gotImages.length, wantImages.length, `${id} 内嵌贴图数量`)
+    const info = []
+    for (const im of gotImages) {
+      assert.equal(im.mimeType, 'image/png')
+      const bv = json.bufferViews[im.bufferView]
+      const binStart = 20 + jsonLength + 8
+      const u8 = raw.subarray(binStart + (bv.byteOffset || 0), binStart + (bv.byteOffset || 0) + bv.byteLength)
+      assert.equal(u8[0], 0x89)
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength)
+      info.push({ width: dv.getUint32(16), height: dv.getUint32(20), bytes: bv.byteLength })
+    }
+    info.forEach((entry, i) => {
+      assert.equal(entry.width, wantImages[i][0], `${id} image${i} 宽`)
+      assert.equal(entry.height, wantImages[i][1], `${id} image${i} 高`)
+      assert.ok(entry.bytes > 4000, `${id} image${i} 不应为空白`)
+    })
+    imageInfo[id] = info
+  }
+  // che-001 元素方块：圆角立方体 + C/6(+Z)、O/8(+X)、Fe/26(+Y) 三个独立贴面
+  {
+    const json = loaded['che-001']
+    assert.equal(meshTris(json, json.meshes[0]), 300)
+    assert.equal(json.materials[json.meshes[0].primitives[0].material].alphaMode || 'OPAQUE', 'OPAQUE')
+    const front = meshBox(json, json.meshes[1])
+    const right = meshBox(json, json.meshes[2])
+    const top = meshBox(json, json.meshes[3])
+    assert.ok(Math.abs(front.min[2] - 1.2) < 1e-3 && Math.abs(front.max[2] - 1.2) < 1e-3 && Math.abs(front.min[0] + front.max[0]) < 0.02, 'C/6 贴面在 +Z 正面')
+    assert.ok(Math.abs(right.min[0] - 1.2) < 1e-3 && Math.abs(right.max[0] - 1.2) < 1e-3 && Math.abs(right.min[2] + right.max[2]) < 0.02, 'O/8 贴面在 +X 右侧面')
+    assert.ok(Math.abs(top.min[1] - 1.2) < 1e-3 && Math.abs(top.max[1] - 1.2) < 1e-3 && Math.abs(top.min[0] + top.max[0]) < 0.02, 'Fe/26 贴面在 +Y 顶面')
+    for (const [mesh, idx, name] of [[json.meshes[1], 0, 'C/6'], [json.meshes[2], 1, 'O/8'], [json.meshes[3], 2, 'Fe/26']]) {
+      const mat = json.materials[mesh.primitives[0].material]
+      assert.equal(mat.alphaMode, 'BLEND')
+      assert.equal(mat.pbrMetallicRoughness.baseColorTexture.index, idx, `${name} 贴图索引`)
+    }
+    const meshMap = { 0: [0, 0, 0], 1: [0, 0, 1.2], 2: [1.2, 0, 0], 3: [0, 1.2, 0] }
+    for (let i = 1; i <= 3; i += 1) {
+      const b = meshBox(json, json.meshes[i])
+      const c = meshMap[i]
+      for (let k = 0; k < 3; k += 1) assert.ok(Math.abs((b.min[k] + b.max[k]) / 2 - c[k]) < 0.03, `贴面 ${i} 中心轴 ${k}`)
+    }
+    // 三张贴面各 2 三角面且不叠在立方体表面（z-fighting）
+    for (let i = 1; i <= 3; i += 1) assert.equal(meshTris(json, json.meshes[i]), 2)
+  }
+  // che-002 试管：圆底竖直，玻璃 0.2 + 液体 0.72 + 气泡 0.62 透明，液体/气泡/弯月面在玻璃内层
+  {
+    const json = loaded['che-002']
+    const glass = meshBox(json, json.meshes[0])
+    const lip = meshBox(json, json.meshes[1])
+    const liquid = meshBox(json, json.meshes[2])
+    const meniscus = meshBox(json, json.meshes[3])
+    const bubbles = meshBox(json, json.meshes[4])
+    const glassMat = json.materials[glass.mat]
+    assert.equal(glassMat.alphaMode, 'BLEND')
+    assert.equal(glassMat.doubleSided, true)
+    assert.ok(Math.abs(glassMat.pbrMetallicRoughness.baseColorFactor[3] - 0.2) < 0.03, '试管玻璃透明度 0.2')
+    assert.ok(Math.abs(glass.min[1] + 1.2) < 1e-3 && Math.abs(glass.max[1] - 1.2) < 2e-3, '试管竖直占满 2.4 高')
+    const b = boundsExpect['che-002']
+    assert.ok((b.max[1] - b.min[1]) > (b.max[0] - b.min[0]) * 2.5, '圆底试管竖向细长')
+    assert.ok(Math.abs(b.min[0] + b.max[0]) < 1e-4 && Math.abs(b.min[2] + b.max[2]) < 1e-4, '试管左右/前后居中')
+    const liquidMat = json.materials[liquid.mat]
+    assert.equal(liquidMat.alphaMode, 'BLEND')
+    assert.ok(Math.abs(liquidMat.pbrMetallicRoughness.baseColorFactor[3] - 0.72) < 0.04, '蓝色液体透明度 0.72')
+    assert.ok(liquid.min[0] >= glass.min[0] && liquid.max[0] <= glass.max[0] && liquid.min[2] >= glass.min[2] && liquid.max[2] <= glass.max[2], '液体不穿出管壁')
+    assert.ok(liquid.min[1] > glass.min[1] && liquid.max[1] < 0, '液体位于圆底玻璃内')
+    assert.ok(Math.abs(meniscus.min[1] - liquid.max[1]) < 0.03 && meniscus.max[1] > meniscus.min[1], '弯月面位于液面顶部')
+    assert.equal(json.materials[meniscus.mat].alphaMode || 'OPAQUE', 'OPAQUE')
+    assert.equal(json.materials[bubbles.mat].alphaMode, 'BLEND')
+    assert.ok(bubbles.min[0] >= liquid.min[0] && bubbles.max[0] <= liquid.max[0] && bubbles.min[2] >= liquid.min[2] && bubbles.max[2] <= liquid.max[2], '气泡在液体内部')
+    assert.ok(bubbles.min[1] >= liquid.min[1] && bubbles.max[1] <= liquid.max[1], '气泡位于液体内高度范围')
+    assert.ok(lip.max[1] >= 1.19 && lip.max[0] <= glass.max[0] + 0.005, '管口唇环在顶部且不超出外径')
+  }
+  // che-003 烧瓶：锥形瓶平底接地，玻璃 0.2 + 绿色液体 0.76 + 气泡 0.62，全部在瓶内
+  {
+    const json = loaded['che-003']
+    const glass = meshBox(json, json.meshes[0])
+    const liquid = meshBox(json, json.meshes[2])
+    const bubbles = meshBox(json, json.meshes[3])
+    const glassMat = json.materials[glass.mat]
+    const liquidMat = json.materials[liquid.mat]
+    assert.equal(glassMat.alphaMode, 'BLEND')
+    assert.equal(glassMat.doubleSided, true)
+    assert.ok(Math.abs(glassMat.pbrMetallicRoughness.baseColorFactor[3] - 0.2) < 0.03)
+    assert.ok(Math.abs(glass.min[1] + 1.2) < 1e-3, '锥形瓶平底接地 minY=-1.2')
+    assert.equal(liquidMat.alphaMode, 'BLEND')
+    assert.ok(Math.abs(liquidMat.pbrMetallicRoughness.baseColorFactor[3] - 0.76) < 0.04, '绿色液体透明度 0.76')
+    assert.ok(liquid.min[0] > glass.min[0] && liquid.max[0] < glass.max[0] && liquid.min[2] > glass.min[2] && liquid.max[2] < glass.max[2], '液体在瓶壁内')
+    assert.ok(liquid.min[1] > glass.min[1] && liquid.max[1] < 0, '液体在瓶底上方、液面低于瓶颈')
+    assert.ok(bubbles.min[0] >= liquid.min[0] && bubbles.max[0] <= liquid.max[0] && bubbles.min[2] >= liquid.min[2] && bubbles.max[2] <= liquid.max[2], '气泡在液体范围内')
+    assert.ok(bubbles.min[1] >= liquid.min[1] && bubbles.max[1] <= liquid.max[1], '气泡高度在液面以下')
+    assert.equal(json.materials[bubbles.mat].alphaMode, 'BLEND')
+    const b = boundsExpect['che-003']
+    assert.ok(Math.abs(b.min[0] + b.max[0]) < 1e-4 && Math.abs(b.min[2] + b.max[2]) < 1e-4, '烧瓶居中')
+  }
+  // che-004 明矾晶体：5 枚八面体（3+2）冰蓝透明晶面嵌在基质石上，基质石最低点接地
+  {
+    const json = loaded['che-004']
+    const matrix = meshBox(json, json.meshes[0])
+    const crystalA = meshBox(json, json.meshes[1])
+    const crystalB = meshBox(json, json.meshes[2])
+    assert.ok(Math.abs(matrix.min[1] - boundsExpect['che-004'].min[1]) < 1e-3, '基质最低石面接地')
+    assert.equal(json.materials[matrix.mat].alphaMode || 'OPAQUE', 'OPAQUE')
+    for (const [b, idx] of [[crystalA, 1], [crystalB, 2]]) {
+      const mat = json.materials[b.mat]
+      assert.equal(mat.alphaMode, 'BLEND', `晶面 ${idx} 透明`)
+      assert.ok(mat.pbrMetallicRoughness.baseColorFactor[3] <= 0.9 && mat.pbrMetallicRoughness.baseColorFactor[3] >= 0.75, `晶面透明度 ${mat.pbrMetallicRoughness.baseColorFactor[3]}`)
+      const c = mat.pbrMetallicRoughness.baseColorFactor
+      assert.ok(c[2] > c[0] && c[1] > c[0], '晶面应为冰蓝（蓝绿 > 红）')
+      assert.ok(b.min[1] < matrix.max[1] - 0.1, `晶簇底部嵌入基质石，不悬空 ${b.min[1]} vs ${matrix.max[1]}`)
+      assert.ok(b.max[1] > matrix.max[1] + 0.5, '晶簇穿出基质向上生长')
+    }
+    assert.equal(meshTris(json, json.meshes[1]), 24, '3 枚八面体 ×8 面')
+    assert.equal(meshTris(json, json.meshes[2]), 16, '2 枚八面体 ×8 面')
+    assert.equal(meshTris(json, json.meshes[0]) + meshTris(json, json.meshes[1]) + meshTris(json, json.meshes[2]), 220)
+    assert.ok((crystalA.max[1] - crystalA.min[1]) >= (crystalA.max[2] - crystalA.min[2]), '主晶簇竖向生长')
+    assert.ok(crystalB.max[1] > matrix.max[1] + 0.5)
+  }
+  // che-005 pH 试纸：竖向单条薄片，pH 标签（唯一 512×256 贴图）在顶部、六块通用色阶等距排列，无数值标签
+  {
+    const json = loaded['che-005']
+    const paper = meshBox(json, json.meshes[0])
+    const label = meshBox(json, json.meshes[2])
+    const b = boundsExpect['che-005']
+    assert.ok((b.max[1] - b.min[1]) > (b.max[0] - b.min[0]) * 3, 'pH 试纸竖向长条')
+    assert.ok((b.max[2] - b.min[2]) < 0.13 && (b.max[0] - b.min[0]) < 0.75, '单条薄试纸')
+    assert.equal(imageInfo['che-005'].length, 1)
+    const texturedMats = json.materials.filter((m) => m.pbrMetallicRoughness?.baseColorTexture?.index !== undefined)
+    assert.equal(texturedMats.length, 1, '仅 pH 标签使用贴图，无额外数值/判定文案')
+    assert.equal(texturedMats[0].pbrMetallicRoughness.baseColorTexture.index, 0)
+    assert.equal(texturedMats[0].alphaMode, 'BLEND')
+    assert.equal(texturedMats[0].doubleSided, true)
+    const labelAspect = (label.max[0] - label.min[0]) / (label.max[1] - label.min[1])
+    assert.ok(Math.abs(labelAspect - 2) / 2 < 0.06, `pH 标签贴面比例 ${labelAspect}`)
+    assert.ok(label.min[2] >= paper.max[2] - 0.01 && label.min[1] > 0.6, 'pH 标签贴在正面上部')
+    let prevMin = Infinity
+    const colors = new Set()
+    for (let i = 3; i <= 8; i += 1) {
+      const swatch = meshBox(json, json.meshes[i])
+      const mat = json.materials[swatch.mat]
+      assert.equal(mat.alphaMode || 'OPAQUE', 'OPAQUE')
+      assert.equal(mat.pbrMetallicRoughness?.baseColorTexture, undefined, `色阶 ${i - 2} 不应带文字贴图`)
+      assert.ok(swatch.min[2] >= paper.max[2] - 0.01, `色阶 ${i - 2} 在试纸正面`)
+      assert.ok(swatch.max[1] <= prevMin + 0.01, `色阶 ${i - 2} 自上而下不重叠`)
+      prevMin = swatch.min[1]
+      const c = mat.pbrMetallicRoughness.baseColorFactor.slice(0, 3).map((v) => Math.round(v * 100)).join(',')
+      colors.add(c)
+    }
+    assert.equal(colors.size, 6, '六块通用色阶颜色互不相同')
+    // 除 pH 标签外无第二个贴图平面（无数字/酸性碱性判定）
+    assert.equal(json.meshes.filter((mesh) => mesh.primitives.some((p) => json.materials[p.material].pbrMetallicRoughness?.baseColorTexture?.index !== undefined)).length, 1)
+  }
+  // che-006 酒精灯：玻璃 0.2 + 液体 0.72，灯体接地、火焰静态自发光连接灯芯、灯帽在右侧并落地
+  {
+    const json = loaded['che-006']
+    const glass = meshBox(json, json.meshes[0])
+    const liquid = meshBox(json, json.meshes[1])
+    const metal = meshBox(json, json.meshes[2])
+    const dark = meshBox(json, json.meshes[3])
+    const wick = meshBox(json, json.meshes[4])
+    const flameOuter = meshBox(json, json.meshes[5])
+    const flameInner = meshBox(json, json.meshes[6])
+    assert.equal(json.materials[glass.mat].alphaMode, 'BLEND')
+    assert.equal(json.materials[glass.mat].doubleSided, true)
+    assert.ok(Math.abs(json.materials[glass.mat].pbrMetallicRoughness.baseColorFactor[3] - 0.2) < 0.03)
+    assert.ok(Math.abs(glass.min[1] + 1.2) < 1e-3, '灯体玻璃底部接地 minY=-1.2')
+    assert.equal(json.materials[liquid.mat].alphaMode, 'BLEND')
+    assert.ok(Math.abs(liquid.min[1] - glass.min[1]) > 0.02 && liquid.min[1] > glass.min[1], '液体在灯体内底部上方')
+    assert.ok(liquid.min[0] >= glass.min[0] && liquid.max[0] <= glass.max[0] && liquid.min[2] >= glass.min[2] && liquid.max[2] <= glass.max[2], '液体不穿出灯壁')
+    const lampCenter = (glass.min[0] + glass.max[0]) / 2
+    const wickCenter = (wick.min[0] + wick.max[0]) / 2
+    assert.ok(Math.abs(wickCenter - lampCenter) < 0.06, '灯芯居中插在灯口')
+    assert.ok(wick.min[1] <= glass.max[1] + 0.02 && wick.max[1] > glass.max[1], '灯芯下端伸入灯口')
+    assert.ok(flameOuter.min[1] <= wick.max[1] + 0.02 && flameOuter.max[1] >= 1.19, '火焰底部连接灯芯、顶部到安全区顶')
+    assert.ok(flameInner.min[0] >= flameOuter.min[0] - 0.01 && flameInner.max[0] <= flameOuter.max[0] + 0.01, '内焰在外焰内部')
+    assert.equal(json.materials[flameOuter.mat].alphaMode || 'OPAQUE', 'OPAQUE')
+    assert.equal(json.materials[flameInner.mat].alphaMode || 'OPAQUE', 'OPAQUE')
+    assert.ok(Array.isArray(json.materials[flameOuter.mat].emissiveFactor) && json.materials[flameOuter.mat].emissiveFactor.some((v) => v > 0.05), '外焰自发光')
+    assert.ok(Array.isArray(json.materials[flameInner.mat].emissiveFactor) && json.materials[flameInner.mat].emissiveFactor.some((v) => v > 0.05), '内焰自发光')
+    assert.equal(json.extensions?.KHR_lights_punctual, undefined, '静态火焰不带动态光源')
+    // 灯帽在右侧、开口朝下、底部触地
+    assert.ok(dark.max[0] > glass.max[0] + 0.25, '灯帽位于灯体右侧')
+    const capMinX = glass.max[0] + 0.05
+    assert.ok(metal.max[0] > capMinX || dark.max[0] > capMinX, '灯帽横向伸出')
+    assert.ok(Math.abs(dark.min[1] + 1.2) < 1e-3, '灯帽底部接地 minY=-1.2')
+    assert.ok(dark.max[1] < wick.min[1], '灯帽高度低于灯芯/火焰')
+    assert.equal(json.materials[dark.mat].alphaMode || 'OPAQUE', 'OPAQUE')
+    assert.ok(glass.min[0] < -0.7 && glass.max[0] < 0.5, '灯体主体居中偏左（整体含右侧灯帽居中）')
+  }
+  // che-007 火柴：封闭盒 + 4 根平放盒顶 + 1 根斜靠前侧，全部未点燃不透
+  {
+    const json = loaded['che-007']
+    const boxBody = meshBox(json, json.meshes[0])
+    const lid = meshBox(json, json.meshes[1])
+    const striker = meshBox(json, json.meshes[2])
+    const wood = meshBox(json, json.meshes[3])
+    const heads = meshBox(json, json.meshes[4])
+    assert.equal((json.materials || []).every((m) => (m.alphaMode || 'OPAQUE') === 'OPAQUE'), true)
+    assert.equal((json.materials || []).every((m) => !m.pbrMetallicRoughness?.baseColorTexture), true)
+    assert.ok(lid.max[1] >= boxBody.max[1] + 0.09, '盒盖封闭在盒体顶部')
+    assert.ok(lid.max[0] >= boxBody.max[0] - 0.01 && lid.min[0] <= boxBody.min[0] + 0.01 && lid.max[2] >= boxBody.max[2] && lid.min[2] <= boxBody.min[2], '盒盖覆盖封闭盒体')
+    assert.ok(striker.min[2] > lid.max[2] - 0.04 && striker.min[2] > 0.1, '擦火条在盒前侧面')
+    assert.ok(heads.min[1] >= lid.max[1] - 0.04, `平放火柴头不得穿过封闭盒盖 heads.minY=${heads.min[1]} lid.maxY=${lid.max[1]}`)
+    assert.ok(heads.max[1] > lid.max[1] + 0.6, '斜靠火柴头高于盒盖')
+    assert.ok(wood.min[1] > boxBody.min[1] + 0.02, '火柴杆不穿出盒底')
+    assert.ok(wood.max[0] > boxBody.max[0] + 0.3 && wood.max[2] > lid.max[2] + 0.05, '斜靠火柴在盒体前侧外，不穿入封闭盒盖')
+    assert.ok(heads.max[0] > boxBody.max[0] + 0.3, '斜靠火柴头在盒外上方')
+    assert.equal(json.extensions?.KHR_lights_punctual, undefined)
+  }
+  // che-008 活性炭：三块多孔碳体整体展示，深色孔点在正面，均为不透明实体
+  {
+    const json = loaded['che-008']
+    const piecesA = meshBox(json, json.meshes[0])
+    const pores = meshBox(json, json.meshes[1])
+    const piecesB = meshBox(json, json.meshes[2])
+    assert.equal((json.materials || []).every((m) => (m.alphaMode || 'OPAQUE') === 'OPAQUE'), true)
+    assert.equal((json.materials || []).every((m) => !m.pbrMetallicRoughness?.baseColorTexture), true)
+    assert.ok(pores.min[2] > 0.3, '深色孔点在碳体正面 +Z')
+    assert.ok(pores.min[0] >= boundsExpect['che-008'].min[0] && pores.max[0] <= boundsExpect['che-008'].max[0] && pores.min[1] >= boundsExpect['che-008'].min[1] && pores.max[1] <= boundsExpect['che-008'].max[1], '孔点在碳体轮廓内')
+    const poreColor = json.materials[pores.mat].pbrMetallicRoughness.baseColorFactor
+    const pieceColor = json.materials[piecesA.mat].pbrMetallicRoughness.baseColorFactor
+    assert.ok(poreColor[0] + poreColor[1] + poreColor[2] < pieceColor[0] + pieceColor[1] + pieceColor[2], '孔点比碳体更深')
+    assert.ok(piecesB.min[2] < 0.3, '碳体有厚度')
+  }
+  // che-009 比色卡：正面 +Z，仅标题 512×256 贴图，6 块色样 + 空白圆 + 填写线均无文字/数值
+  {
+    const json = loaded['che-009']
+    const cardBack = meshBox(json, json.meshes[0])
+    const cardFace = meshBox(json, json.meshes[1])
+    const title = meshBox(json, json.meshes[2])
+    const blankCircle = meshBox(json, json.meshes[9])
+    const writeLine = meshBox(json, json.meshes[10])
+    const b = boundsExpect['che-009']
+    assert.ok((b.max[1] - b.min[1]) > (b.max[0] - b.min[0]) && (b.max[2] - b.min[2]) < 0.25, '比色卡竖向薄板')
+    assert.ok(Math.abs(cardBack.min[2] + 0.12) < 0.01 && cardBack.max[2] >= 0.11, '卡框正面朝 +Z')
+    const texturedMats = json.materials.filter((m) => m.pbrMetallicRoughness?.baseColorTexture?.index !== undefined)
+    assert.equal(texturedMats.length, 1, '仅标题使用贴图，空白圆/填写线无数值或文字贴图')
+    assert.equal(texturedMats[0].alphaMode, 'BLEND')
+    assert.equal(texturedMats[0].doubleSided, true)
+    assert.ok(title.max[1] > 1.0 && title.min[0] < -0.6, '「比色卡」标题在卡片上部')
+    assert.ok(title.min[2] > cardFace.max[2] - 0.01, '标题位于卡面正面')
+    assert.equal(imageInfo['che-009'][0].width, 512)
+    assert.equal(imageInfo['che-009'][0].height, 256)
+    // 六块通用色样 2 列 × 3 行
+    const swatches = []
+    for (let i = 3; i <= 8; i += 1) {
+      const s = meshBox(json, json.meshes[i])
+      const mat = json.materials[s.mat]
+      assert.equal(mat.alphaMode || 'OPAQUE', 'OPAQUE')
+      assert.equal(mat.pbrMetallicRoughness?.baseColorTexture, undefined)
+      assert.ok(s.min[2] > cardFace.max[2] - 0.01, '色样在卡面正面')
+      swatches.push({ ...s, color: mat.pbrMetallicRoughness.baseColorFactor.slice(0, 3).map((v) => Math.round(v * 100)).join(',') })
+    }
+    assert.equal(new Set(swatches.map((s) => s.color)).size, 6, '六块色样颜色互不相同')
+    const leftCol = swatches.filter((s) => s.max[0] < -0.15)
+    const rightCol = swatches.filter((s) => s.min[0] > -0.15)
+    assert.equal(leftCol.length, 3)
+    assert.equal(rightCol.length, 3)
+    const rows = [...new Set(swatches.map((s) => Math.round(s.min[1] * 100)))].sort((a, b2) => b2 - a)
+    assert.equal(rows.length, 3, '色样分三行')
+    // 空白比对圆：白色无贴图、圆形（x/y 等宽）
+    const circle = json.materials[blankCircle.mat]
+    assert.equal(circle.pbrMetallicRoughness?.baseColorTexture, undefined, '空白圆不带贴图')
+    const w = blankCircle.max[0] - blankCircle.min[0]
+    const h = blankCircle.max[1] - blankCircle.min[1]
+    assert.ok(Math.abs(w - h) < 0.03, `空白比对圆应为正圆 ${w}×${h}`)
+    assert.ok(blankCircle.min[2] > cardFace.max[2] - 0.01, '空白圆在卡面正面')
+    const c = circle.pbrMetallicRoughness.baseColorFactor
+    assert.ok(c[0] > 0.8 && c[1] > 0.8 && c[2] > 0.8, '空白比对圆为白色未填写')
+    assert.ok(writeLine.min[2] > cardFace.max[2] - 0.01 && writeLine.max[1] < -0.6, '空白填写线在卡片下部')
+    assert.equal(json.materials[writeLine.mat].pbrMetallicRoughness?.baseColorTexture, undefined)
+  }
+  // che-010 矿石标本：围岩 + 三处六边形包裹体切面朝 +Z，扁平六边棱柱不竖立
+  {
+    const json = loaded['che-010']
+    const host = meshBox(json, json.meshes[0])
+    assert.equal((json.materials || []).every((m) => (m.alphaMode || 'OPAQUE') === 'OPAQUE'), true)
+    assert.equal((json.materials || []).every((m) => !m.pbrMetallicRoughness?.baseColorTexture), true)
+    assert.equal((json.materials || []).every((m) => !m.emissiveFactor || !m.emissiveFactor.some((v) => v > 0.01)), true, '无稀有度光效/自发光')
+    assert.ok(Math.abs(host.min[1] - boundsExpect['che-010'].min[1]) < 1e-3, '围岩最低点接地')
+    const colors = new Set()
+    for (let i = 2; i <= 4; i += 1) {
+      const m = meshBox(json, json.meshes[i])
+      const w = m.max[0] - m.min[0]
+      const h = m.max[1] - m.min[1]
+      const d = m.max[2] - m.min[2]
+      assert.ok(d < w * 0.75 && d < h * 0.75, `包裹体 ${i - 1} 六边形切面应朝向 +Z（薄于宽高）w=${w} h=${h} d=${d}`)
+      assert.ok(m.min[2] > 0.3, `包裹体 ${i - 1} 位于围岩正面`)
+      assert.ok(m.min[0] >= host.min[0] && m.max[0] <= host.max[0] && m.min[1] >= host.min[1] && m.max[1] <= host.max[1], `包裹体 ${i - 1} 不超出围岩轮廓`)
+      colors.add(json.materials[m.mat].pbrMetallicRoughness.baseColorFactor.slice(0, 3).map((v) => Math.round(v * 100)).join(','))
+    }
+    assert.equal(colors.size, 3, '三处包裹体颜色各不相同')
+    assert.ok(meshBox(json, json.meshes[1]).min[2] < 0.4, '深色围岩块在主体底部/侧面')
   }
 })
 

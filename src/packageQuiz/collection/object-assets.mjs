@@ -640,6 +640,76 @@ export const OBJECT_3D_MAP = Object.freeze({
     source: { batch: 'B08', triangles: 8124, glbBytes: 827312, sha256: { glb: '6f37e7e230799ef6ef0c9beafddfb653485e5f7d71e366557f8e4dad2ac00a1f', list: 'f6114e7fc765ec33264ef3c1563ae3782f118a728b906f3222f390494644a8b3', detail: '2317d6632451d0ad0f0042c85ae2cf0353b6598beae24eec9e8c646fec547d9b' } },
     legacyAsset: '/static/collect/bio-020.webp'
   }),
+  'che-001': mappedEntry('che-001', {
+    name: "元素方块",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":7.21823,"position":[2.18957,1.3773,6.73882],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 306, glbBytes: 86392, sha256: { glb: '475e323089c5ad585b140c6c2f28c3bd88a576897d4c90f95aaaa02936e11096', list: '63205937edf527fcf6de081d916cae5ab0be6140b0250a74fa8d15712c61bd70', detail: '2cf3fe3bd4790ba00904f6209c9c9930be0699055e2116fcbe39301c64acf06e' } },
+    legacyAsset: '/static/collect/che-001.webp'
+  }),
+  'che-002': mappedEntry('che-002', {
+    name: "试管",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.42962,"position":[1.64702,1.03602,5.069],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 3344, glbBytes: 326100, sha256: { glb: '30a5ed8765d809a559c9f8fb437ef7acce78dbca9fb6d3995728b350ffec5b7b', list: '22788389400691cf57149dd39090e7cb0881598893f8b2a09bfb678688651479', detail: '03cd61735faff67df5678e46927e47fc9e60f3ef669bc7853197e3a00525a11e' } },
+    legacyAsset: '/static/collect/che-002.webp'
+  }),
+  'che-003': mappedEntry('che-003', {
+    name: "烧瓶",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":6.3909,"position":[1.93861,1.21944,5.96644],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 3644, glbBytes: 354028, sha256: { glb: '8fd80141007c5ea1cec1b42bacbe7d282838b7b7c6810e20a2763c5c435ee660', list: 'dd327e0d203e284d2467d39b5f8e5a29fb3759ffbf8596524ece70bc12760769', detail: '79d05d3d885f0395029256dbacf750e5c6e2eb7692c678270760fee3336a4ef9' } },
+    legacyAsset: '/static/collect/che-003.webp'
+  }),
+  'che-004': mappedEntry('che-004', {
+    name: "明矾晶体",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[-0.04771,-0.04499,0.03474],"distance":5.5137,"position":[1.62481,1.00707,5.18223],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[-0.04771,-0.04499,0.03474],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 220, glbBytes: 24536, sha256: { glb: '2deaa56843d1f6be46103c95eb04bfb848576a6b78df48b64c52ece0f34e7163', list: 'fc0432d6763033857ccfea9db303f2ed89b29d98500a56ed6bd8c252f968448f', detail: '7a7e29868d306986542f386ad678a6885818caff272da6ae51629c61aa672498' } },
+    legacyAsset: '/static/collect/che-004.webp'
+  }),
+  'che-005': mappedEntry('che-005', {
+    name: "pH 试纸",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.05324,"position":[1.53285,0.9642,4.71762],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 2402, glbBytes: 245560, sha256: { glb: '91808c6f9dfe9e3b8d0aa78ac17f6f40f379303cdb647ce06547517e9370df2e', list: 'cbe433a42507ef083502fa63df875dd0f705cd064b84bdc7c5639ac60b90572f', detail: '17e3dce3965107f78f2b0f7ad0d0ea338390f03501807e6ae7283ed816008aea' } },
+    legacyAsset: '/static/collect/che-005.webp'
+  }),
+  'che-006': mappedEntry('che-006', {
+    name: "酒精灯",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":6.05558,"position":[1.8369,1.15546,5.65338],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 3504, glbBytes: 343928, sha256: { glb: '6fed2e751fb1a72fb5c15f7d6613db341a8bf50634961738c648cd4a41aeba67', list: '973e9b8872f145f97c969efd3720c9268eebd91161879e3055c093bcc1f91cc4', detail: 'd34155b6eee357597ef5b157d6a871c2d338c9f75691b974cc75d2095f486d6a' } },
+    legacyAsset: '/static/collect/che-006.webp'
+  }),
+  'che-007': mappedEntry('che-007', {
+    name: "火柴",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.29466,"position":[1.60608,1.01027,4.943],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 2044, glbBytes: 201136, sha256: { glb: '30919e9bffb64aaf6b843b42e3b2a1dea70301ca4427d2960fa531a8551e4ace', list: 'fa60413b21b70b7eebaff03a238064f0d3524223e474d0a90ef884ce83c523b0', detail: 'd79458200b2885bb43ce14e491852161a4bb3704605b5a9b9d4de746fece7a8b' } },
+    legacyAsset: '/static/collect/che-007.webp'
+  }),
+  'che-008': mappedEntry('che-008', {
+    name: "活性炭",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0.01982,0.01401,-0.00248],"distance":5.58601,"position":[1.71428,1.07987,5.21253],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0.01982,0.01401,-0.00248],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 3060, glbBytes: 297108, sha256: { glb: 'a3fa06b4029e74f794930cfa2be74bfc130adb87a2acb48b8d50a3fb728a5927', list: 'd5e5162dcd52992495f0d4dc08e09fb42bbf1f1b8909139fcdf17e079f36aa58', detail: '36b2fa2ab8210da1106e92f34c0f383f9e7d25f2dd9800a58cc04687f389b399' } },
+    legacyAsset: '/static/collect/che-008.webp'
+  }),
+  'che-009': mappedEntry('che-009', {
+    name: "比色卡",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0,0,0],"distance":5.30221,"position":[1.60837,1.01171,4.95005],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0,0,0],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 3166, glbBytes: 325960, sha256: { glb: '1701c6e38c1ffb49baaccedbd926f862899e8f4e7d7d7cbe8c77d819a029764a', list: '84c270ee83fa656a919e9498404fabf7c44936bd86a809760d9f6f8526e3f32c', detail: '5be528bb864e921ca18fd1ccd95048f81683ef852a5c831472674593ba3ba678' } },
+    legacyAsset: '/static/collect/che-009.webp'
+  }),
+  'che-010': mappedEntry('che-010', {
+    name: "矿石标本",
+    rarity: 'common',
+    camera: {"fov":35,"yawDegrees":-18,"pitchDegrees":11,"rollDegrees":0,"target":[0.01813,0.01896,-0.03802],"distance":5.31549,"position":[1.63053,1.03321,4.92443],"near":0.05,"far":100,"aspect":1,"coverage":0.78,"modelRoot":"preserve exported root; target and distance are in normalized model units","orbitTarget":[0.01813,0.01896,-0.03802],"modelRotation":[0,0,0]},
+    source: { batch: 'B09', triangles: 684, glbBytes: 70872, sha256: { glb: '160cdfe4132ac0b34ae3ac94a155d8c1727628fccd4f55a3f3a5966333c3f212', list: 'b6fa91b14339be34bf42b45fa4c0bbe3e5205a240b289eecb43a93f23ce02d9e', detail: '4360b9432e7570a2e116d029fcb9e8781a34289eefa2b5d42282985c4590793d' } },
+    legacyAsset: '/static/collect/che-010.webp'
+  }),
   challenge_star_300: Object.freeze({
     model: 'achievement',
     glb: 'models/achievement.glb',

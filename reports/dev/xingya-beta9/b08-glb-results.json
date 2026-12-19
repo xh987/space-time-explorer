@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:29:05.962Z",
+  "generatedAt": "2026-12-19T11:41:24.610Z",
   "viewports": [
     {
       "viewport": "430x932",
@@ -46,7 +46,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-011.webp",
             "nw": 768
           },
-          "openMs": 119,
+          "openMs": 214,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-011.glb"
           ],
@@ -123,7 +123,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-012.webp",
             "nw": 768
           },
-          "openMs": 209,
+          "openMs": 183,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-012.glb"
           ],
@@ -200,7 +200,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-013.webp",
             "nw": 768
           },
-          "openMs": 137,
+          "openMs": 185,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-013.glb"
           ],
@@ -277,7 +277,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-014.webp",
             "nw": 768
           },
-          "openMs": 101,
+          "openMs": 129,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-014.glb"
           ],
@@ -354,7 +354,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-015.webp",
             "nw": 768
           },
-          "openMs": 187,
+          "openMs": 200,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-015.glb"
           ],
@@ -431,7 +431,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-016.webp",
             "nw": 768
           },
-          "openMs": 120,
+          "openMs": 137,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-016.glb"
           ],
@@ -508,7 +508,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-017.webp",
             "nw": 768
           },
-          "openMs": 185,
+          "openMs": 247,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-017.glb"
           ],
@@ -585,7 +585,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-018.webp",
             "nw": 768
           },
-          "openMs": 112,
+          "openMs": 138,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-018.glb"
           ],
@@ -662,7 +662,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-019.webp",
             "nw": 768
           },
-          "openMs": 109,
+          "openMs": 155,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-019.glb"
           ],
@@ -739,7 +739,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-020.webp",
             "nw": 768
           },
-          "openMs": 272,
+          "openMs": 205,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-020.glb"
           ],
@@ -830,7 +830,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-011.webp",
             "nw": 768
           },
-          "openMs": 119,
+          "openMs": 183,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-011.glb"
           ],
@@ -907,7 +907,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-012.webp",
             "nw": 768
           },
-          "openMs": 172,
+          "openMs": 202,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-012.glb"
           ],
@@ -984,7 +984,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-013.webp",
             "nw": 768
           },
-          "openMs": 134,
+          "openMs": 170,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-013.glb"
           ],
@@ -1061,7 +1061,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-014.webp",
             "nw": 768
           },
-          "openMs": 100,
+          "openMs": 183,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-014.glb"
           ],
@@ -1138,7 +1138,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-015.webp",
             "nw": 768
           },
-          "openMs": 101,
+          "openMs": 198,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-015.glb"
           ],
@@ -1215,7 +1215,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-016.webp",
             "nw": 768
           },
-          "openMs": 117,
+          "openMs": 227,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-016.glb"
           ],
@@ -1292,7 +1292,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-017.webp",
             "nw": 768
           },
-          "openMs": 114,
+          "openMs": 130,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-017.glb"
           ],
@@ -1369,7 +1369,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-018.webp",
             "nw": 768
           },
-          "openMs": 183,
+          "openMs": 135,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-018.glb"
           ],
@@ -1446,7 +1446,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-019.webp",
             "nw": 768
           },
-          "openMs": 89,
+          "openMs": 122,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-019.glb"
           ],
@@ -1523,7 +1523,7 @@
             "src": "./static/collection-3d/v1.1/images/detail-768/bio-020.webp",
             "nw": 768
           },
-          "openMs": 170,
+          "openMs": 228,
           "glblUrl": [
             "http://127.0.0.1:8909/static/collection-3d/v1.1/models/bio-020.glb"
           ],

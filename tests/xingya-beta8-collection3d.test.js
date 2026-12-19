@@ -21,9 +21,10 @@ const MAPPED_HIS_IDS = Array.from({ length: 20 }, (_, i) => `his-${String(i + 1)
 const MAPPED_GEO_IDS = Array.from({ length: 20 }, (_, i) => `geo-${String(i + 1).padStart(3, '0')}`)
 const MAPPED_MOR_IDS = Array.from({ length: 20 }, (_, i) => `mor-${String(i + 1).padStart(3, '0')}`)
 const MAPPED_BIO_IDS = Array.from({ length: 20 }, (_, i) => `bio-${String(i + 1).padStart(3, '0')}`)
-const MAPPED_IDS = [...MAPPED_HIS_IDS, ...MAPPED_GEO_IDS, ...MAPPED_MOR_IDS, ...MAPPED_BIO_IDS]
+const MAPPED_CHE_IDS = Array.from({ length: 10 }, (_, i) => `che-${String(i + 1).padStart(3, '0')}`)
+const MAPPED_IDS = [...MAPPED_HIS_IDS, ...MAPPED_GEO_IDS, ...MAPPED_MOR_IDS, ...MAPPED_BIO_IDS, ...MAPPED_CHE_IDS]
 
-test('收藏 3D 映射与包内一致：100 件池接入历史 20 + 地理 20 + 道法 20 + 生物 20 件（B01–B08），成就独立', () => {
+test('收藏 3D 映射与包内一致：100 件池接入历史 20 + 地理 20 + 道法 20 + 生物 20 + 化学前 10 件（B01–B09），成就独立', () => {
   assert.equal(COLLECT_TOTAL, 100)
   assert.equal(COLLECTIBLES.length, 100)
   assert.deepEqual(Object.keys(OBJECT_3D_MAP).sort(), [...MAPPED_IDS, 'challenge_star_300'].sort())
@@ -45,7 +46,7 @@ test('收藏 3D 映射与包内一致：100 件池接入历史 20 + 地理 20 + 
   }
 })
 
-test('已拥有映射件：历史 20 + 地理 20 + 道法 20 + 生物 20 件列表 256 / 详情 768 WebP，逐级回退旧图与占位；其余 20 件继续旧图', () => {
+test('已拥有映射件：历史 20 + 地理 20 + 道法 20 + 生物 20 + 化学前 10 件列表 256 / 详情 768 WebP，逐级回退旧图与占位；其余 10 件继续旧图', () => {
   const list = resolveCollectionObject({ item: { ...item('his-005'), name: '竹简' }, owned: true, context: 'list', root })
   assert.equal(list.kind, 'mapped')
   assert.equal(list.model, 'his-005')
@@ -89,8 +90,8 @@ test('已拥有映射件：历史 20 + 地理 20 + 道法 20 + 生物 20 件列�
   assert.equal(noLegacy.sources.at(-1), PLACEHOLDER_ASSET)
   assert.equal(noLegacy.sources.includes('/static/collect/his-005.webp'), false)
 
-  // 其余 20 件（化学未接入）未映射收藏已拥有继续旧 2D，不出现 GLB
-  for (const id of ['che-001', 'che-010', 'che-020']) {
+  // 其余 10 件（化学后 10 件未接入）未映射收藏已拥有继续旧 2D，不出现 GLB
+  for (const id of ['che-011', 'che-020']) {
     const legacy = resolveCollectionObject({ item: item(id), owned: true, context: 'detail', root })
     assert.equal(legacy.kind, 'legacy-2d', id)
     assert.equal(legacy.src, `/static/collect/${id}.webp`, id)
