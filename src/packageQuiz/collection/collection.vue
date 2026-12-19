@@ -133,7 +133,7 @@
         </view>
         <text class="collection-detail-name">{{ isOwned(detail.id) ? detail.name : '未发现' }}</text>
         <text class="collection-detail-meta">{{ detail.subjectName }} · {{ rarityLabel(detail.rarity) }}</text>
-        <text class="collection-detail-intro">{{ detail.intro }}</text>
+        <text class="collection-detail-intro">{{ isOwned(detail.id) ? detail.intro : '尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。' }}</text>
         <template v-if="!isOwned(detail.id)">
           <view class="collection-detail-frags">
             <text>专属残片 {{ detailExclusive }}/{{ detailCost }}</text>
@@ -238,6 +238,7 @@ const liveReady = ref(false)
 const liveSlotRef = ref(null)
 let liveViewer = null
 let liveApi = null
+let liveRequestSeq = 0
 
 const itemsOf = (subjectId) => collectiblesOfSubject(subjectId)
 const limitOf = (subjectId) => limits.value[subjectId] || 9
@@ -354,11 +355,21 @@ const onShowcaseOpen = (item) => {
   }
 }
 
-const closeLiveViewer = () => {
-  liveReady.value = false
-  if (liveViewer) {
-    try { liveViewer.close() } catch (error) { /* 已释放 */ }
+// 关闭弹层 / 关闭实验开关 / 切换详情：销毁共享 viewer（dispose + forceContextLoss），
+// 保证弹层最多 1 个 canvas，关闭后不残留 canvas 或 WebGL 上下文。
+const releaseLiveViewer = () => {
+  if (liveApi && typeof liveApi.destroySharedCollectionViewer === 'function') {
+    try { liveApi.destroySharedCollectionViewer() } catch (error) { /* 已释放 */ }
+  } else if (liveViewer) {
+    try { liveViewer.destroy() } catch (error) { /* 已释放 */ }
   }
+  liveViewer = null
+}
+
+const closeLiveViewer = () => {
+  liveRequestSeq += 1
+  liveReady.value = false
+  releaseLiveViewer()
 }
 
 const closeDetail = () => {
@@ -370,6 +381,7 @@ const closeDetail = () => {
 const toggleLive3d = async () => {
   if (!detailLiveEligible.value) {
     live3d.value = false
+    closeLiveViewer()
     return
   }
   if (live3d.value) {
@@ -379,7 +391,9 @@ const toggleLive3d = async () => {
   }
   live3d.value = true
   liveReady.value = false
+  const requestId = ++liveRequestSeq
   await nextTick()
+  if (requestId !== liveRequestSeq || !live3d.value || !detail.value) return
   let mod = null
   // #ifdef H5
   try {
@@ -391,30 +405,33 @@ const toggleLive3d = async () => {
   // uni-app H5 的 <view> 模板 ref 是组件实例，取 $el 交给 WebGL 容器
   const liveRef = liveSlotRef.value
   const slotEl = liveRef && (liveRef.$el || liveRef)
+  if (requestId !== liveRequestSeq) return
   if (!mod || !detail.value || !slotEl) {
     live3d.value = false
+    liveReady.value = false
+    closeLiveViewer()
     return
   }
   liveApi = mod
+  const fallbackToStatic = (reason) => {
+    if (requestId !== liveRequestSeq) return
+    console.info('[collection3d] static fallback', reason)
+    liveReady.value = false
+    live3d.value = false
+    closeLiveViewer()
+  }
   try {
     if (!liveViewer) {
       liveViewer = mod.getSharedCollectionViewer({
         fetchTimeoutMs: 4000,
-        onFallback: (reason) => {
-          console.info('[collection3d] static fallback', reason)
-          liveReady.value = false
-          live3d.value = false
-        },
-        onContextLost: () => {
-          console.info('[collection3d] context lost, static fallback')
-          liveReady.value = false
-          live3d.value = false
-        }
+        onFallback: (reason) => fallbackToStatic(reason),
+        onContextLost: () => fallbackToStatic('context-lost')
       })
     }
     const visual = detailVisual.value
     if (!visual || !visual.glbUrl) {
       live3d.value = false
+      closeLiveViewer()
       return
     }
     const ok = await liveViewer.open({
@@ -423,20 +440,24 @@ const toggleLive3d = async () => {
       model: visual.model,
       timeoutMs: 4000
     })
+    if (requestId !== liveRequestSeq) return
     if (ok && live3d.value && detail.value) {
       liveReady.value = true
       await nextTick()
+      if (requestId !== liveRequestSeq || !liveViewer) return
       liveViewer.resize()
       liveViewer.draw()
-    } else if (ok) closeLiveViewer()
-    else {
+    } else {
       liveReady.value = false
       live3d.value = false
+      closeLiveViewer()
     }
   } catch (error) {
+    if (requestId !== liveRequestSeq) return
     console.info('[collection3d] live failed', error)
     liveReady.value = false
     live3d.value = false
+    closeLiveViewer()
   }
 }
 
@@ -825,8 +846,9 @@ const doConvert = () => {
   align-items: center;
 }
 .collection-detail-img {
-  width: 192rpx;
-  height: 192rpx;
+  width: 420rpx;
+  height: 420rpx;
+  max-width: 100%;
 }
 .collection-detail-stage {
   position: relative;

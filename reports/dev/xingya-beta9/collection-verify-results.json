@@ -1,0 +1,685 @@
+{
+  "at": "2026-12-19T09:13:16.820Z",
+  "results": [
+    {
+      "viewport": "430x932",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "serial": "NO. HIS—005",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/bamboo.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          },
+          {
+            "title": "指南针",
+            "serial": "NO. HIS—009",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/compass.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          },
+          {
+            "title": "挑战三百星",
+            "serial": "ACH / 300★",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          },
+          {
+            "title": "未发现",
+            "serial": "NO. ???",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": true,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          }
+        ],
+        "no2dCompare": {
+          "oldArtifact": 0,
+          "text": false
+        },
+        "gridInitial": 9,
+        "columns": {
+          "firstRowX": [
+            28,
+            103,
+            178,
+            253,
+            328
+          ],
+          "widths": [
+            75,
+            75,
+            75,
+            75,
+            75
+          ]
+        },
+        "gridAll": 20,
+        "listSample": [
+          {
+            "name": "燧石火种",
+            "src": "./static/collect/his-001.webp",
+            "nw": 192,
+            "locked": false,
+            "lockBadge": false,
+            "frag": "",
+            "text": "燧石火种普通"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "竹简",
+            "src": "./static/collection-3d/v1.1/assets/list/bamboo.webp",
+            "nw": 286,
+            "locked": false,
+            "lockBadge": false,
+            "frag": "",
+            "text": "竹简普通"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "5/24",
+            "text": "?未发现普通5/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          }
+        ],
+        "listContainers": {
+          "checked": 20,
+          "sample": [
+            {
+              "src": "./static/collect/his-001.webp",
+              "nw": 192,
+              "nh": 192,
+              "w": 53,
+              "h": 55,
+              "holderW": 53,
+              "holderH": 55
+            },
+            {
+              "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+              "nw": 286,
+              "nh": 286,
+              "w": 53,
+              "h": 55,
+              "holderW": 53,
+              "holderH": 55
+            },
+            {
+              "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+              "nw": 286,
+              "nh": 286,
+              "w": 53,
+              "h": 55,
+              "holderW": 53,
+              "holderH": 55
+            }
+          ],
+          "overflow": 0
+        },
+        "detailStatic": {
+          "imgSrc": "./static/collection-3d/v1.1/assets/rendered/bamboo.webp",
+          "nw": 512,
+          "stage": {
+            "x": 94.59375,
+            "y": 241.828125,
+            "width": 240.796875,
+            "height": 240.796875,
+            "top": 241.828125,
+            "right": 335.390625,
+            "bottom": 482.625,
+            "left": 94.59375
+          },
+          "thumb": {
+            "x": 37.484375,
+            "y": 606.6875,
+            "width": 55.03125,
+            "height": 55.03125,
+            "top": 606.6875,
+            "right": 92.515625,
+            "bottom": 661.71875,
+            "left": 37.484375
+          },
+          "toggle": "实时 3D（实验）",
+          "canvases": 0,
+          "hasLiveSlot": true,
+          "name": "竹简",
+          "stageW": 241,
+          "thumbW": 55
+        },
+        "liveOn": {
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 241,
+            "h": 241
+          },
+          "toggle": "关闭实时 3D",
+          "staticHidden": true,
+          "ctx": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff": {
+          "canvases": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "liveOn2": {
+          "canvases": 1,
+          "ctx": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "detailClosed": {
+          "canvases": 0,
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          },
+          "liveSlots": 0
+        },
+        "compassLive": {
+          "canvases": 1,
+          "ctx": {
+            "created": 3,
+            "lost": 2
+          },
+          "glb": 1
+        },
+        "compassClosed": {
+          "canvases": 0,
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "legacyDetail": {
+          "src": "./static/collect/his-001.webp",
+          "toggle": 0,
+          "canvas": 0,
+          "name": "燧石火种"
+        },
+        "lockedDetail": {
+          "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+          "nw": 512,
+          "toggle": 0,
+          "canvas": 0,
+          "text": "未发现历史 · 普通尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/24通用残片 42通用换专属 3:1专属兑换 24通用兑换 72",
+          "name": "未发现",
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+          "buttons": [
+            "通用换专属 3:1",
+            "专属兑换 24",
+            "通用兑换 72"
+          ],
+          "frags": "专属残片 0/24通用残片 42"
+        },
+        "saved": {
+          "owned": [
+            "his-005",
+            "his-009",
+            "his-001"
+          ],
+          "fragments": 42,
+          "exclusive": {
+            "his-006": 5
+          },
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "375x812",
+      "checks": {
+        "cards": [
+          {
+            "title": "竹简",
+            "serial": "NO. HIS—005",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/bamboo.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          },
+          {
+            "title": "指南针",
+            "serial": "NO. HIS—009",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/compass.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          },
+          {
+            "title": "挑战三百星",
+            "serial": "ACH / 300★",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": false,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/achievement.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          },
+          {
+            "title": "未发现",
+            "serial": "NO. ???",
+            "sheets": 8,
+            "fixed": "7/-22/0",
+            "transformMatch": true,
+            "locked": true,
+            "imgs": [
+              {
+                "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+                "nw": 512,
+                "nh": 512
+              }
+            ]
+          }
+        ],
+        "no2dCompare": {
+          "oldArtifact": 0,
+          "text": false
+        },
+        "gridInitial": 9,
+        "columns": {
+          "firstRowX": [
+            24,
+            89,
+            155,
+            220,
+            286
+          ],
+          "widths": [
+            65,
+            65,
+            65,
+            65,
+            65
+          ]
+        },
+        "gridAll": 20,
+        "listSample": [
+          {
+            "name": "燧石火种",
+            "src": "./static/collect/his-001.webp",
+            "nw": 192,
+            "locked": false,
+            "lockBadge": false,
+            "frag": "",
+            "text": "燧石火种普通"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "竹简",
+            "src": "./static/collection-3d/v1.1/assets/list/bamboo.webp",
+            "nw": 286,
+            "locked": false,
+            "lockBadge": false,
+            "frag": "",
+            "text": "竹简普通"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "5/24",
+            "text": "?未发现普通5/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          },
+          {
+            "name": "未发现",
+            "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+            "nw": 286,
+            "locked": true,
+            "lockBadge": true,
+            "frag": "0/24",
+            "text": "?未发现普通0/24"
+          }
+        ],
+        "listContainers": {
+          "checked": 20,
+          "sample": [
+            {
+              "src": "./static/collect/his-001.webp",
+              "nw": 192,
+              "nh": 192,
+              "w": 46,
+              "h": 48,
+              "holderW": 46,
+              "holderH": 48
+            },
+            {
+              "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+              "nw": 286,
+              "nh": 286,
+              "w": 46,
+              "h": 48,
+              "holderW": 46,
+              "holderH": 48
+            },
+            {
+              "src": "./static/collection-3d/v1.1/assets/list/locked.webp",
+              "nw": 286,
+              "nh": 286,
+              "w": 46,
+              "h": 48,
+              "holderW": 46,
+              "holderH": 48
+            }
+          ],
+          "overflow": 0
+        },
+        "detailStatic": {
+          "imgSrc": "./static/collection-3d/v1.1/assets/rendered/bamboo.webp",
+          "nw": 512,
+          "stage": {
+            "x": 82.5,
+            "y": 210.359375,
+            "width": 210,
+            "height": 210,
+            "top": 210.359375,
+            "right": 292.5,
+            "bottom": 420.359375,
+            "left": 82.5
+          },
+          "thumb": {
+            "x": 32.6875,
+            "y": 299.4375,
+            "width": 48,
+            "height": 48,
+            "top": 299.4375,
+            "right": 80.6875,
+            "bottom": 347.4375,
+            "left": 32.6875
+          },
+          "toggle": "实时 3D（实验）",
+          "canvases": 0,
+          "hasLiveSlot": true,
+          "name": "竹简",
+          "stageW": 210,
+          "thumbW": 48
+        },
+        "liveOn": {
+          "canvases": 1,
+          "modalCanvases": 1,
+          "canvas": {
+            "w": 210,
+            "h": 210
+          },
+          "toggle": "关闭实时 3D",
+          "staticHidden": true,
+          "ctx": {
+            "created": 1,
+            "lost": 0
+          }
+        },
+        "liveOff": {
+          "canvases": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "liveOn2": {
+          "canvases": 1,
+          "ctx": {
+            "created": 2,
+            "lost": 1
+          }
+        },
+        "detailClosed": {
+          "canvases": 0,
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          },
+          "liveSlots": 0
+        },
+        "compassLive": {
+          "canvases": 1,
+          "ctx": {
+            "created": 3,
+            "lost": 2
+          },
+          "glb": 1
+        },
+        "compassClosed": {
+          "canvases": 0,
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "legacyDetail": {
+          "src": "./static/collect/his-001.webp",
+          "toggle": 0,
+          "canvas": 0,
+          "name": "燧石火种"
+        },
+        "lockedDetail": {
+          "src": "./static/collection-3d/v1.1/assets/rendered/locked.webp",
+          "nw": 512,
+          "toggle": 0,
+          "canvas": 0,
+          "text": "未发现历史 · 普通尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。专属残片 0/24通用残片 42通用换专属 3:1专属兑换 24通用兑换 72",
+          "name": "未发现",
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+          "buttons": [
+            "通用换专属 3:1",
+            "专属兑换 24",
+            "通用兑换 72"
+          ],
+          "frags": "专属残片 0/24通用残片 42"
+        },
+        "saved": {
+          "owned": [
+            "his-005",
+            "his-009",
+            "his-001"
+          ],
+          "fragments": 42,
+          "exclusive": {
+            "his-006": 5
+          },
+          "achievements": [
+            "challenge_star_300"
+          ]
+        }
+      },
+      "failures": [],
+      "consoleErrors": []
+    }
+  ],
+  "fallbacks": [
+    {
+      "blocked": [
+        "assets/list/bamboo.webp",
+        "assets/rendered/bamboo.webp"
+      ],
+      "list": {
+        "src": "./static/collection-3d/v1.1/assets/list/bamboo.png",
+        "nw": 286
+      },
+      "detail": {
+        "src": "./static/collection-3d/v1.1/assets/rendered/bamboo.png",
+        "nw": 512
+      },
+      "failures": []
+    },
+    {
+      "blocked": [
+        "assets/list/bamboo.webp",
+        "assets/list/bamboo.png",
+        "assets/rendered/bamboo.webp",
+        "assets/rendered/bamboo.png"
+      ],
+      "list": {
+        "src": "./static/collect/his-005.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/his-005.webp",
+        "nw": 192
+      },
+      "failures": []
+    },
+    {
+      "blocked": [
+        "assets/list/bamboo.webp",
+        "assets/list/bamboo.png",
+        "assets/rendered/bamboo.webp",
+        "assets/rendered/bamboo.png",
+        "/static/collect/his-005.webp"
+      ],
+      "list": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "detail": {
+        "src": "./static/collect/placeholder.webp",
+        "nw": 192
+      },
+      "failures": []
+    }
+  ]
+}

@@ -1,40 +1,76 @@
 {
   "schema": "xingya.collection-3d-map/v1.1",
   "version": "1.1.0",
-  "target": "beta.8",
+  "target": "beta.9",
   "updatedAt": "2026-12-19",
+  "pageForm": "B",
   "pathPolicy": {
     "rootPlaceholder": "{COLLECTION_3D_ROOT}",
     "recommendedRoot": "https://<your-versioned-cdn>/collection-3d/v1.1",
     "localReviewRoot": "/static/collection-3d/v1.1",
-    "model": "{root}/models/{model}.glb",
-    "listWebp": "{root}/assets/list/{model}.webp",
-    "listPng": "{root}/assets/list/{model}.png",
-    "detailWebp": "{root}/assets/rendered/{model}.webp",
-    "detailPng": "{root}/assets/rendered/{model}.png",
+    "mappingShape": "collectible id -> { glb, list, detail, fit }（相对路径拼到 root；绝对 URL 原样使用）",
     "note": "Replace the CDN origin at build/deploy time. Do not reference design/ from the App or Mini Program runtime. The ZIP root is the v1.1 directory."
   },
   "items": {
     "his-005": {
       "model": "bamboo",
+      "glb": "models/bamboo.glb",
+      "list": {
+        "webp": "assets/list/bamboo.webp",
+        "png": "assets/list/bamboo.png",
+        "width": 286,
+        "height": 286
+      },
+      "detail": {
+        "webp": "assets/rendered/bamboo.webp",
+        "png": "assets/rendered/bamboo.png",
+        "width": 512,
+        "height": 512
+      },
       "name": "竹简",
       "kind": "collectible",
       "sourceRarity": "common",
       "fit": "detail-only",
-      "live3d": "h5-after-device-check",
+      "live3d": "h5-experimental-toggle-default-off",
       "legacyAsset": "/static/collect/his-005.webp"
     },
     "his-009": {
       "model": "compass",
+      "glb": "models/compass.glb",
+      "list": {
+        "webp": "assets/list/compass.webp",
+        "png": "assets/list/compass.png",
+        "width": 286,
+        "height": 286
+      },
+      "detail": {
+        "webp": "assets/rendered/compass.webp",
+        "png": "assets/rendered/compass.png",
+        "width": 512,
+        "height": 512
+      },
       "name": "指南针",
       "kind": "collectible",
       "sourceRarity": "common",
       "fit": "preferred",
-      "live3d": "h5-after-device-check",
+      "live3d": "h5-experimental-toggle-default-off",
       "legacyAsset": "/static/collect/his-009.webp"
     },
     "challenge_star_300": {
       "model": "achievement",
+      "glb": "models/achievement.glb",
+      "list": {
+        "webp": "assets/list/achievement.webp",
+        "png": "assets/list/achievement.png",
+        "width": 286,
+        "height": 286
+      },
+      "detail": {
+        "webp": "assets/rendered/achievement.webp",
+        "png": "assets/rendered/achievement.png",
+        "width": 512,
+        "height": 512
+      },
       "name": "挑战三百星",
       "kind": "achievement",
       "sourceRarity": "legendary",
@@ -49,43 +85,61 @@
     "state": "unowned",
     "virtualItemId": "__locked_generic_seal__",
     "model": "locked",
+    "glb": null,
+    "list": {
+      "webp": "assets/list/locked.webp",
+      "png": "assets/list/locked.png",
+      "width": 286,
+      "height": 286
+    },
+    "detail": {
+      "webp": "assets/rendered/locked.webp",
+      "png": "assets/rendered/locked.png",
+      "width": 512,
+      "height": 512
+    },
     "name": "未发现",
     "kind": "generic-state",
+    "fit": "generic-seal",
     "bindToRealCollectibleId": false,
     "loadRealModel": false,
     "loadRealLegacyImage": false,
     "loadLiveModel": false,
-    "detailBehavior": "Keep the original item object for subjectName, rarity, intro, fragment counts, cost and exchange actions. Only the visual source is generic. The demo GLB is a design/reference asset; beta.8 locked UI should use the static WebP."
+    "detailBehavior": "Keep the original item for exchange actions only; render generic seal, never real name/serial/silhouette/asset, never request GLB."
   },
   "unmappedCollectibles": {
     "count": 98,
     "behavior": "legacy-2d",
-    "rule": "Only his-005 and his-009 are remapped inside the 100-item pool. The other 98 owned items keep item.asset. Unowned items keep the existing placeholder/locked behavior. Do not show a pending-model block."
+    "rule": "Only mapped IDs use static 3D images. Any owned unmapped item falls back to item.asset (WebP -> PNG -> original 2D -> placeholder); no pending-model block and no page code changes when new mappings are added."
   },
   "list": {
     "webglContexts": 0,
     "imageSet": "list",
-    "width": 286,
-    "height": 286,
-    "display": "Preserve the existing five-column grid, labels, rarity, lock badge and fragment count. Do not put the 220x320 demo card inside a 96rpx thumbnail."
+    "existingListWidth": 286,
+    "newBatchListWidth": 256,
+    "containerAdaptive": true,
+    "display": "Preserve the existing five-column grid, labels, rarity, lock badge and fragment count. Containers use 100% width/height + aspectFit so 286 and future 256 list images share the same layout without regenerating old images."
   },
   "detail": {
     "imageSet": "rendered",
     "width": 512,
     "height": 512,
+    "staticStageRpx": 420,
     "showStaticFirst": true,
     "liveOnlyForOwnedMappedItem": true,
+    "liveToggle": "实验开关保留、默认关闭",
     "singleWebglContext": true,
-    "loadOnOpen": true,
+    "loadOnOpen": false,
+    "loadOnToggle": true,
     "timeoutMs": 4000,
     "closeReleasesRuntimeResources": true
   },
   "fallbackOrder": [
-    "live GLB only on an approved H5/canvas adapter",
-    "same-camera 512px transparent WebP",
-    "same-camera 512px transparent PNG",
-    "for an owned unmapped collectible: its original item.asset, then PLACEHOLDER_ASSET",
-    "for an unowned item: generic locked WebP/PNG, then the existing PLACEHOLDER_ASSET and lock text"
+    "static WebP (mapped list/detail)",
+    "static PNG (mapped list/detail)",
+    "original 2D item.asset / legacyAsset",
+    "PLACEHOLDER_ASSET",
+    "live GLB only on owned detail + explicit experimental toggle (H5 dynamic import), single canvas, released on close"
   ],
   "cacheKey": {
     "binary": "collection3d:{model}:1.1.0:{sha256}",
