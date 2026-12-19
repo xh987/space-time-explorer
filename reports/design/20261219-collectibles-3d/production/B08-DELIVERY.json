@@ -7,7 +7,7 @@
   "cleanupCommit": "672c6af8862e60b26566e5ee4d090af78e9ec06e",
   "zipCommit": "56734c117c8a3316c5363a5ee868e1f3f39d407c",
   "finalHeadBeforeDeliveryMetadata": "56734c117c8a3316c5363a5ee868e1f3f39d407c",
-  "finalHead": "PENDING_DELIVERY_METADATA_COMMIT",
+  "finalHead": "f17a3960195d4438a4525536ee511d81a91ef402",
   "push": false,
   "businessCodeChanged": false,
   "commitsNote": "Four commits including the final delivery metadata commit; cleanup commit removes an unused copied B07 source file before packaging.",
@@ -36,10 +36,24 @@
     "remaining": 20
   },
   "rarities": {
-    "rare": ["bio-011", "bio-012", "bio-013", "bio-014", "bio-015", "bio-016", "bio-017"],
-    "epic": ["bio-018"],
-    "legendary": ["bio-019"],
-    "mythic": ["bio-020"]
+    "rare": [
+      "bio-011",
+      "bio-012",
+      "bio-013",
+      "bio-014",
+      "bio-015",
+      "bio-016",
+      "bio-017"
+    ],
+    "epic": [
+      "bio-018"
+    ],
+    "legendary": [
+      "bio-019"
+    ],
+    "mythic": [
+      "bio-020"
+    ]
   },
   "transformValidation": {
     "allGlbs": 10,
