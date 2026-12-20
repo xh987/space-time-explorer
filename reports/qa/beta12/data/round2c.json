@@ -1,0 +1,887 @@
+{
+  "name": "round2c",
+  "startedAt": "2026-12-20T03:59:43.175Z",
+  "finishedAt": "2026-12-20T04:02:50.430Z",
+  "checks": [
+    {
+      "id": "B12-R2-7",
+      "name": "快速连续开关/切换藏品 + 页面隐藏返回：无残留 canvas、上下文无泄漏",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "8 次快速开关后无残留详情/canvas/slot"
+        },
+        {
+          "ok": true,
+          "msg": "快速开关后上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "同一藏品 6 次快速开关后平衡"
+        },
+        {
+          "ok": true,
+          "msg": "快速开关后最终打开正常实时 3D+阴影"
+        },
+        {
+          "ok": true,
+          "msg": "最终关闭后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "快速开关期间无 console error/pageerror"
+        },
+        {
+          "ok": true,
+          "msg": "隐藏前实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "返回触发 onHide：关闭详情并释放上下文"
+        },
+        {
+          "ok": true,
+          "msg": "前进返回后可重开实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "返回重开并关闭后上下文平衡"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "afterRapid": {
+          "ctx": {
+            "created": 4,
+            "lost": 4
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "detail": 0,
+          "heap": 98550471,
+          "nodes": 1873,
+          "hash": "#/packageQuiz/collection/collection"
+        },
+        "mid": {
+          "ctx": {
+            "created": 10,
+            "lost": 10
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "detail": 0,
+          "heap": 98669337,
+          "nodes": 1873,
+          "hash": "#/packageQuiz/collection/collection"
+        },
+        "end": {
+          "ctx": {
+            "created": 11,
+            "lost": 11
+          },
+          "active": 0,
+          "disposed": 0,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "detail": 0,
+          "heap": 105589873,
+          "nodes": 1873,
+          "hash": "#/packageQuiz/collection/collection"
+        },
+        "open": {
+          "created": 12,
+          "lost": 11
+        },
+        "hidden": {
+          "ctx": {
+            "created": 0,
+            "lost": 0
+          },
+          "active": null,
+          "disposed": null,
+          "canvases": 0,
+          "detailCanvases": 0,
+          "slots": 0,
+          "detail": 0,
+          "heap": 100999520,
+          "nodes": 3,
+          "hash": ""
+        },
+        "fin": {
+          "created": 1,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "id": "B12-R2-8",
+      "name": "反复进出伙伴页+试穿 6 轮：WebGL 场景池/DOM/JS 堆无泄漏迹象",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "第 1 轮伙伴 3D+试穿正常"
+        },
+        {
+          "ok": true,
+          "msg": "第 2 轮伙伴 3D+试穿正常"
+        },
+        {
+          "ok": true,
+          "msg": "第 3 轮伙伴 3D+试穿正常"
+        },
+        {
+          "ok": true,
+          "msg": "第 4 轮伙伴 3D+试穿正常"
+        },
+        {
+          "ok": true,
+          "msg": "第 5 轮伙伴 3D+试穿正常"
+        },
+        {
+          "ok": true,
+          "msg": "第 6 轮伙伴 3D+试穿正常"
+        },
+        {
+          "ok": true,
+          "msg": "第 2→6 轮返回后新建上下文增量 ≤1（场景池复用）"
+        },
+        {
+          "ok": true,
+          "msg": "活跃场景 ≤3"
+        },
+        {
+          "ok": true,
+          "msg": "返回首页 canvas 数稳定 ≤2"
+        },
+        {
+          "ok": true,
+          "msg": "第 2→6 轮 JS 堆增长 <25MB"
+        },
+        {
+          "ok": true,
+          "msg": "6 轮期间无 console error/pageerror"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "cycles": [
+          {
+            "i": 1,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "retCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "activeR": 2,
+            "activeBack": 2,
+            "disposed": 0,
+            "cvR": 2,
+            "cvBack": 1,
+            "heapR": 107111042,
+            "heapBack": 109395198,
+            "nodesBack": 312
+          },
+          {
+            "i": 2,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "retCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "activeR": 2,
+            "activeBack": 2,
+            "disposed": 0,
+            "cvR": 2,
+            "cvBack": 1,
+            "heapR": 103082099,
+            "heapBack": 122284127,
+            "nodesBack": 312
+          },
+          {
+            "i": 3,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "retCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "activeR": 2,
+            "activeBack": 2,
+            "disposed": 0,
+            "cvR": 2,
+            "cvBack": 1,
+            "heapR": 117066843,
+            "heapBack": 102037010,
+            "nodesBack": 312
+          },
+          {
+            "i": 4,
+            "readyCtx": {
+              "created": 2,
+              "lost": 0
+            },
+            "retCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "activeR": 2,
+            "activeBack": 1,
+            "disposed": 1,
+            "cvR": 2,
+            "cvBack": 0,
+            "heapR": 118092888,
+            "heapBack": 112669536,
+            "nodesBack": 310
+          },
+          {
+            "i": 5,
+            "readyCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "retCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "activeR": 1,
+            "activeBack": 1,
+            "disposed": 1,
+            "cvR": 1,
+            "cvBack": 0,
+            "heapR": 103784454,
+            "heapBack": 122982248,
+            "nodesBack": 310
+          },
+          {
+            "i": 6,
+            "readyCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "retCtx": {
+              "created": 2,
+              "lost": 1
+            },
+            "activeR": 1,
+            "activeBack": 1,
+            "disposed": 1,
+            "cvR": 1,
+            "cvBack": 0,
+            "heapR": 117070484,
+            "heapBack": 108647381,
+            "nodesBack": 310
+          }
+        ],
+        "createdDelta": 0,
+        "activeMax": 2,
+        "heapDelta": -13636746
+      }
+    },
+    {
+      "id": "B12-R2-9-375x812-dpr2",
+      "name": "视口 375x812-dpr2：首页/伙伴 3D/试穿/商店/收藏详情（含阴影）版式与溢出",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "试穿条落在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 3D 生效"
+        },
+        {
+          "ok": true,
+          "msg": "商店无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情上下文平衡"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 2
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 24,
+          "t": 164,
+          "r": 351,
+          "b": 491,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "l": 16,
+          "t": 740,
+          "r": 359,
+          "b": 800,
+          "w": 343,
+          "h": 60
+        },
+        "shopOverflow": 0,
+        "shopLayer": {
+          "l": 0,
+          "t": 110,
+          "r": 375,
+          "b": 812,
+          "w": 375,
+          "h": 702
+        },
+        "collectionOverflow": 0,
+        "grid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 350,
+          "minW": 62.1875
+        },
+        "card": {
+          "l": 39,
+          "t": 138,
+          "r": 337,
+          "b": 674,
+          "w": 298,
+          "h": 536
+        },
+        "canvas": {
+          "l": 133,
+          "t": 225,
+          "r": 243,
+          "b": 348,
+          "w": 110,
+          "h": 123
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        }
+      }
+    },
+    {
+      "id": "B12-R2-9-375x812-dpr3",
+      "name": "视口 375x812-dpr3：首页/伙伴 3D/试穿/商店/收藏详情（含阴影）版式与溢出",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "试穿条落在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 3D 生效"
+        },
+        {
+          "ok": true,
+          "msg": "商店无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 展开 100 格无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 长列表逐段懒加载无破图"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 3
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 24,
+          "t": 164,
+          "r": 351,
+          "b": 491,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "l": 16,
+          "t": 740,
+          "r": 359,
+          "b": 800,
+          "w": 343,
+          "h": 60
+        },
+        "shopOverflow": 0,
+        "shopLayer": {
+          "l": 0,
+          "t": 110,
+          "r": 375,
+          "b": 812,
+          "w": 375,
+          "h": 702
+        },
+        "collectionOverflow": 0,
+        "grid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 350,
+          "minW": 62.1875
+        },
+        "card": {
+          "l": 39,
+          "t": 138,
+          "r": 337,
+          "b": 674,
+          "w": 298,
+          "h": 536
+        },
+        "canvas": {
+          "l": 133,
+          "t": 225,
+          "r": 243,
+          "b": 348,
+          "w": 110,
+          "h": 123
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        },
+        "longList": {
+          "cells": 100,
+          "ov": 0,
+          "rendered": 30,
+          "steps": [
+            {
+              "r": 0.33,
+              "rendered": 55,
+              "broken": 0
+            },
+            {
+              "r": 0.66,
+              "rendered": 85,
+              "broken": 0
+            },
+            {
+              "r": 1,
+              "rendered": 100,
+              "broken": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "B12-R2-9-430x932-dpr2",
+      "name": "视口 430x932-dpr2：首页/伙伴 3D/试穿/商店/收藏详情（含阴影）版式与溢出",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "试穿条落在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 3D 生效"
+        },
+        {
+          "ok": true,
+          "msg": "商店无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情上下文平衡"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 2
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 52,
+          "t": 206,
+          "r": 379,
+          "b": 533,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "l": 16,
+          "t": 860,
+          "r": 414,
+          "b": 920,
+          "w": 398,
+          "h": 60
+        },
+        "shopOverflow": 0,
+        "shopLayer": {
+          "l": 0,
+          "t": 133,
+          "r": 430,
+          "b": 932,
+          "w": 430,
+          "h": 799
+        },
+        "collectionOverflow": 0,
+        "grid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 401.5,
+          "minW": 71.3125
+        },
+        "card": {
+          "l": 44,
+          "t": 159,
+          "r": 386,
+          "b": 773,
+          "w": 342,
+          "h": 615
+        },
+        "canvas": {
+          "l": 153,
+          "t": 258,
+          "r": 279,
+          "b": 399,
+          "w": 126,
+          "h": 141
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        }
+      }
+    },
+    {
+      "id": "B12-R2-9-430x932-dpr3",
+      "name": "视口 430x932-dpr3：首页/伙伴 3D/试穿/商店/收藏详情（含阴影）版式与溢出",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "试穿条落在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 3D 生效"
+        },
+        {
+          "ok": true,
+          "msg": "商店无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店弹层完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情上下文平衡"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 3
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 52,
+          "t": 206,
+          "r": 379,
+          "b": 533,
+          "w": 327,
+          "h": 327
+        },
+        "trybar": {
+          "l": 16,
+          "t": 860,
+          "r": 414,
+          "b": 920,
+          "w": 398,
+          "h": 60
+        },
+        "shopOverflow": 0,
+        "shopLayer": {
+          "l": 0,
+          "t": 133,
+          "r": 430,
+          "b": 932,
+          "w": 430,
+          "h": 799
+        },
+        "collectionOverflow": 0,
+        "grid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 401.5,
+          "minW": 71.3125
+        },
+        "card": {
+          "l": 44,
+          "t": 159,
+          "r": 386,
+          "b": 773,
+          "w": 342,
+          "h": 615
+        },
+        "canvas": {
+          "l": 153,
+          "t": 258,
+          "r": 279,
+          "b": 399,
+          "w": 126,
+          "h": 141
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 6,
+    "assertions": 87,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [
+    "由 round2c7/round2c8/round2c9 合并"
+  ],
+  "passed": true,
+  "environment": {}
+}
