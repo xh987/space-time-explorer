@@ -1,0 +1,2962 @@
+{
+  "status": "PASS",
+  "date": "2026-12-20",
+  "checksPassed": 582,
+  "achievementCount": 23,
+  "mappedItems": 100,
+  "rewardCounts": {
+    "5": 8,
+    "4": 15
+  },
+  "rarityCounts": {
+    "common": 4,
+    "rare": 9,
+    "epic": 6,
+    "legendary": 3,
+    "mythic": 1
+  },
+  "ordinaryAchievements": 20,
+  "contentHoldAchievements": 3,
+  "contentHoldItems": 14,
+  "categoryCounts": {
+    "answer": 1,
+    "study": 1,
+    "streak": 1,
+    "collection": 3,
+    "wrong": 1,
+    "cards": 1,
+    "accuracy": 2,
+    "subject": 6,
+    "challenge": 2,
+    "levels": 2,
+    "contentHold": 3
+  },
+  "questionBankUniqueIds": {
+    "history": 6044,
+    "morality": 2346,
+    "geography": 2091,
+    "biology": 1308,
+    "chemistry": 813
+  },
+  "files": {
+    "achievements.json": "8f7ffaf302758a0d791b31f45a613d3b3c9bec80747705caacc97ae08933ed96",
+    "item-achievement-map.csv": "11b3e2d1e2a0c6d70783e9d0f578cb0a97caafe0b0c734ee9d0a3b404cefc719"
+  },
+  "notes": [
+    "Validation covers design data and source-ID collision, not runtime implementation.",
+    "Biology/chemistry entry reachability remains a product/development gate.",
+    "No business code was modified by this validator."
+  ],
+  "checks": [
+    {
+      "name": "scope exactly 100 authoritative item IDs",
+      "pass": true,
+      "detail": "100"
+    },
+    {
+      "name": "achievement IDs unique",
+      "pass": true,
+      "detail": "23"
+    },
+    {
+      "name": "all achievement IDs have ach- prefix",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no empty achievement list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-answers required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-first-answers reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-first-answers condition complete",
+      "pass": true,
+      "detail": "totalAnsweredAll >= 30"
+    },
+    {
+      "name": "ach-first-answers progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-answers rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-answers category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-study-seven-days required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-study-seven-days reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-study-seven-days condition complete",
+      "pass": true,
+      "detail": "studyDays >= 7"
+    },
+    {
+      "name": "ach-study-seven-days progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-study-seven-days rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-study-seven-days category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-streak-seven required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-streak-seven reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-streak-seven condition complete",
+      "pass": true,
+      "detail": "streakDays >= 7"
+    },
+    {
+      "name": "ach-streak-seven progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-streak-seven rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-streak-seven category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-ten-collectibles required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-first-ten-collectibles reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-first-ten-collectibles condition complete",
+      "pass": true,
+      "detail": "collectionUniqueOwned >= 10"
+    },
+    {
+      "name": "ach-first-ten-collectibles progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-ten-collectibles rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-ten-collectibles category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-mastered-thirty required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-mastered-thirty reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-mastered-thirty condition complete",
+      "pass": true,
+      "detail": "masteredCount >= 30"
+    },
+    {
+      "name": "ach-mastered-thirty progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-mastered-thirty rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-mastered-thirty category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-card-read-fifty required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-card-read-fifty reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-card-read-fifty condition complete",
+      "pass": true,
+      "detail": "cardReadDistinct >= 50"
+    },
+    {
+      "name": "ach-card-read-fifty progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-card-read-fifty rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-card-read-fifty category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-75 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-first-pass-accuracy-75 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-first-pass-accuracy-75 condition complete",
+      "pass": true,
+      "detail": "firstPassAnswered30d >= 100 AND floor(100 * firstPassCorrect30d / firstPassAnswered30d) >= 75"
+    },
+    {
+      "name": "ach-first-pass-accuracy-75 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-75 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-75 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-75 accuracy has sample and rate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-history-100 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-subject-history-100 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-subject-history-100 condition complete",
+      "pass": true,
+      "detail": "subjectCorrectDistinct.history >= 100"
+    },
+    {
+      "name": "ach-subject-history-100 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-history-100 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-history-100 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-history-100 subject key valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-geography-100 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-subject-geography-100 reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-subject-geography-100 condition complete",
+      "pass": true,
+      "detail": "subjectCorrectDistinct.geography >= 100"
+    },
+    {
+      "name": "ach-subject-geography-100 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-geography-100 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-geography-100 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-geography-100 subject key valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-morality-100 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-subject-morality-100 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-subject-morality-100 condition complete",
+      "pass": true,
+      "detail": "subjectCorrectDistinct.morality >= 100"
+    },
+    {
+      "name": "ach-subject-morality-100 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-morality-100 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-morality-100 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-morality-100 subject key valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-biology-100 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-subject-biology-100 reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-subject-biology-100 condition complete",
+      "pass": true,
+      "detail": "subjectCorrectDistinct.biology >= 100"
+    },
+    {
+      "name": "ach-subject-biology-100 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-biology-100 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-biology-100 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-biology-100 subject key valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-chemistry-100 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-subject-chemistry-100 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-subject-chemistry-100 condition complete",
+      "pass": true,
+      "detail": "subjectCorrectDistinct.chemistry >= 100"
+    },
+    {
+      "name": "ach-subject-chemistry-100 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-chemistry-100 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-chemistry-100 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-subject-chemistry-100 subject key valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-fragments-120 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-fragments-120 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-fragments-120 condition complete",
+      "pass": true,
+      "detail": "fragmentsBalance >= 120"
+    },
+    {
+      "name": "ach-fragments-120 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-fragments-120 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-fragments-120 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-collection-forty required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-collection-forty reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-collection-forty condition complete",
+      "pass": true,
+      "detail": "collectionUniqueOwned >= 40"
+    },
+    {
+      "name": "ach-collection-forty progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-collection-forty rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-collection-forty category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-challenge-stars-80 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-challenge-stars-80 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-challenge-stars-80 condition complete",
+      "pass": true,
+      "detail": "challengeStarsSum >= 80"
+    },
+    {
+      "name": "ach-challenge-stars-80 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-challenge-stars-80 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-challenge-stars-80 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-levels-100 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-levels-100 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-levels-100 condition complete",
+      "pass": true,
+      "detail": "completedLevels >= 100"
+    },
+    {
+      "name": "ach-levels-100 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-levels-100 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-levels-100 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-three-star-50 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-three-star-50 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-three-star-50 condition complete",
+      "pass": true,
+      "detail": "threeStarLevels >= 50"
+    },
+    {
+      "name": "ach-three-star-50 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-three-star-50 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-three-star-50 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-five-subjects-300 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-five-subjects-300 reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-five-subjects-300 condition complete",
+      "pass": true,
+      "detail": "min(history, geography, morality, biology, chemistry of subjectCorrectDistinct) >= 300"
+    },
+    {
+      "name": "ach-five-subjects-300 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-five-subjects-300 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-five-subjects-300 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-90 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-first-pass-accuracy-90 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-first-pass-accuracy-90 condition complete",
+      "pass": true,
+      "detail": "firstPassAnswered30d >= 500 AND floor(100 * firstPassCorrect30d / firstPassAnswered30d) >= 90"
+    },
+    {
+      "name": "ach-first-pass-accuracy-90 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-90 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-90 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-first-pass-accuracy-90 accuracy has sample and rate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-challenge-stars-300 required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-challenge-stars-300 reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-challenge-stars-300 condition complete",
+      "pass": true,
+      "detail": "challengeStarsSum >= 300"
+    },
+    {
+      "name": "ach-challenge-stars-300 progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-challenge-stars-300 rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-challenge-stars-300 category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-civic-law-review required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-content-civic-law-review reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-content-civic-law-review condition complete",
+      "pass": true,
+      "detail": "subjectCorrectDistinct.morality >= 150"
+    },
+    {
+      "name": "ach-content-civic-law-review progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-civic-law-review rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-civic-law-review category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-civic-law-review subject key valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-history-print-review required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-content-history-print-review reward count 3-6",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "ach-content-history-print-review condition complete",
+      "pass": true,
+      "detail": "subjectCorrectDistinct.history >= 150"
+    },
+    {
+      "name": "ach-content-history-print-review progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-history-print-review rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-history-print-review category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-history-print-review subject key valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-bronze-review required fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ach-content-bronze-review reward count 3-6",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "ach-content-bronze-review condition complete",
+      "pass": true,
+      "detail": "completedLevels >= 30"
+    },
+    {
+      "name": "ach-content-bronze-review progress complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-bronze-review rarity valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ach-content-bronze-review category valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no duplicate item binding",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "no unknown reward IDs",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no missing item binding",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "100 reward bindings",
+      "pass": true,
+      "detail": "100"
+    },
+    {
+      "name": "CSV has 100 rows",
+      "pass": true,
+      "detail": "100"
+    },
+    {
+      "name": "CSV IDs unique",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV exactly matches scope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-music achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-music name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-music hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-music formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-bow achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-bow name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-bow hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-bow formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-daisy achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-daisy name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-daisy hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-daisy formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-pearl achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-pearl name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-pearl hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-pearl formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-key achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-key name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-key hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-key formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-hex achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-hex name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-hex hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-hex formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-browline achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-browline name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-browline hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-browline formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-rimless achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-rimless name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-rimless hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-rimless formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-shutter achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-shutter name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-shutter hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-glass-shutter formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-brush achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-brush name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-brush hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-clip-brush formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-crane achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-crane name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-crane hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-crane formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-windmill achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-windmill name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-windmill hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-windmill formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-strawberry achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-strawberry name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-strawberry hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-strawberry formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-acorn achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-acorn name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-acorn hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-acorn formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-cherry achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-cherry name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-cherry hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-cherry formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-bell achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-bell name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-bell hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-ear-bell formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-teapot achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-teapot name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-teapot hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-teapot formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-kite achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-kite name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-kite hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV ah1-hat-kite formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-back-seedbag achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-back-seedbag name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-back-seedbag hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-back-seedbag formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-ear-shell achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-ear-shell name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-ear-shell hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-ear-shell formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-honeycomb achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-honeycomb name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-honeycomb hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-honeycomb formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-mask-butterfly achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-mask-butterfly name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-mask-butterfly hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-mask-butterfly formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-frog achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-frog name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-frog hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-frog formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-mask-scale achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-mask-scale name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-mask-scale hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-mask-scale formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-nest achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-nest name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-nest hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-nest formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-eco achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-eco name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-eco hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-eco formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-ammonite achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-ammonite name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-ammonite hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-ammonite formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-cell-slide achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-cell-slide name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-cell-slide hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-cell-slide formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-molecule achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-molecule name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-molecule hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-molecule formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-charcoal achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-charcoal name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-charcoal hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-charcoal formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-coin achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-coin name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-coin hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-coin formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-oracle achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-oracle name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-oracle hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-oracle formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-silkroll achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-silkroll name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-silkroll hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-silkroll formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-porcelain achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-porcelain name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-porcelain hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-porcelain formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-dates achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-dates name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-dates hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-dates formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-ear-coffee achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-ear-coffee name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-ear-coffee hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-ear-coffee formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-rubber-drop achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-rubber-drop name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-rubber-drop hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-rubber-drop formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-woodenshoe achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-woodenshoe name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-woodenshoe hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-woodenshoe formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-leaf achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-leaf name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-leaf hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-leaf formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-balance achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-balance name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-balance hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-balance formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-volunteer-heart achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-volunteer-heart name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-volunteer-heart hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-volunteer-heart formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-family-house achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-family-house name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-family-house hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-family-house formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-honesty-seal achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-honesty-seal name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-honesty-seal hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-honesty-seal formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-leaf achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-leaf name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-leaf hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-leaf formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-insect achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-insect name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-insect hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-insect formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-hat-feather achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-hat-feather name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-hat-feather hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-hat-feather formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-pinecone achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-pinecone name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-pinecone hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-pinecone formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-mushroom achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-mushroom name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-mushroom hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-mushroom formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-element achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-element name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-element hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-element formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-ear-blue-glass-pair achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-ear-blue-glass-pair name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-ear-blue-glass-pair hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-ear-blue-glass-pair formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-crystal achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-crystal name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-crystal hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-ear-crystal formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-ph-strip achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-ph-strip name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-ph-strip hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-ph-strip formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-ore achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-ore name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-ore hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-ore formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-weight achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-weight name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-weight hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-weight formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-protection-handbook achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-protection-handbook name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-protection-handbook hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-protection-handbook formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-red-storybook achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-red-storybook name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-red-storybook hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-red-storybook formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-paintedpot achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-paintedpot name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-paintedpot hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-paintedpot formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-back-yarn achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-back-yarn name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-back-yarn hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-back-yarn formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-spicepouch achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-spicepouch name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-spicepouch hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-spicepouch formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-teatin achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-teatin name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-teatin hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-teatin formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-sand achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-sand name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-sand hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-sand formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-icecore achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-icecore name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-icecore hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-back-icecore formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-camel achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-camel name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-camel hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-hat-camel formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-folded-carpet achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-folded-carpet name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-folded-carpet hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-folded-carpet formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-ear-yak-tassel achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-ear-yak-tassel name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-ear-yak-tassel hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-ear-yak-tassel formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-tool-compass-history achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-tool-compass-history name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-tool-compass-history hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-tool-compass-history formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-tool-telephone achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-tool-telephone name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-tool-telephone hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-tool-telephone formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-gavel achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-gavel name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-gavel hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-gavel formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-labor-hammer achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-labor-hammer name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-labor-hammer hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-tool-labor-hammer formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-koala achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-koala name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-koala hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-koala formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-penguin achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-penguin name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-penguin hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-hat-penguin formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-fox achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-fox name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-fox hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-hat-fox formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-coral achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-coral name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-coral hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-clip-coral formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-dove achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-dove name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-dove hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-dove formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-salt achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-salt name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-salt hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-salt formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-time-capsule achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-time-capsule name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-time-capsule hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-time-capsule formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-moss-bottle achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-moss-bottle name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-moss-bottle hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw6-back-moss-bottle formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-back-closed-bottle achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-back-closed-bottle name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-back-closed-bottle hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-back-closed-bottle formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-letter achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-letter name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-letter hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-clip-letter formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-civilized-web achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-civilized-web name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-civilized-web hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-civilized-web formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-color-chart achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-color-chart name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-color-chart hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-color-chart formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-unity achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-unity name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-unity hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-unity formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-satellite achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-satellite name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-satellite hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-satellite formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-compass achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-compass name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-compass hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-tool-compass formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-plant-cell achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-plant-cell name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-plant-cell hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-plant-cell formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-potion achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-potion name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-potion hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw3-tool-potion formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-flag achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-flag name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-flag hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-flag formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-constitution achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-constitution name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-constitution hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw2-clip-constitution formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-class-scroll achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-class-scroll name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-class-scroll hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-class-scroll formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-civil-code-scroll achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-civil-code-scroll name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-civil-code-scroll hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-civil-code-scroll formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-medal-rays achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-medal-rays name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-medal-rays hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-medal-rays formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-founding-medal achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-founding-medal name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-founding-medal hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw4-clip-founding-medal formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-typeblock achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-typeblock name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-typeblock hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-clip-typeblock formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-scroll achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-scroll name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-scroll hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw5-back-scroll formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-may-fourth achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-may-fourth name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-may-fourth hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-may-fourth formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-bamboo-roll achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-bamboo-roll name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-bamboo-roll hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-back-bamboo-roll formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-bronze-ding achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-bronze-ding name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-bronze-ding hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw7-clip-bronze-ding formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-hat-general-plume achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-hat-general-plume name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-hat-general-plume hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-hat-general-plume formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-armor achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-armor name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-armor hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-clip-armor formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-bronze-jue achievement agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-bronze-jue name agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-bronze-jue hold agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV cw8-tool-bronze-jue formula agrees",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no collision with legacy achievement IDs",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "challenge_star_300 remains present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "new challenge 300 uses ach- prefix",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no collision with legacy item rewards",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "100 item IDs have no existing src references",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "flag has exactly one binding",
+      "pass": true,
+      "detail": "['ach-content-civic-law-review']"
+    },
+    {
+      "name": "flag is content-held and not ordinary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flag no coin sale in CSV",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all held items are in held achievement",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ordinary tracks do not contain held items",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: subject",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: collection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: challenge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: accuracy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: study",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: streak",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: levels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: wrong",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "category track present: cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "five subject tracks present",
+      "pass": true,
+      "detail": "['biology', 'chemistry', 'geography', 'history', 'morality']"
+    },
+    {
+      "name": "question capacity covers distinct thresholds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "biology/chemistry currently visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "subject visibility regression note recorded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "capacity audit matches current quiz assets",
+      "pass": true,
+      "detail": "{'recorded': {'history': 6044, 'morality': 2346, 'geography': 2091, 'biology': 1308, 'chemistry': 813}, 'actual': {'history': 6044, 'morality': 2346, 'geography': 2091, 'biology': 1308, 'chemistry': 813}}"
+    }
+  ]
+}

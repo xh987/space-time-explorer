@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-20",
+  "achievementCount": 23,
+  "mappedItemCount": 100,
+  "uniqueItemCount": 100,
+  "rewardCountHistogram": {
+    "5": 8,
+    "4": 15
+  },
+  "rarityCounts": {
+    "common": 4,
+    "rare": 9,
+    "epic": 6,
+    "legendary": 3,
+    "mythic": 1
+  },
+  "categoryCounts": {
+    "answer": 1,
+    "study": 1,
+    "streak": 1,
+    "collection": 3,
+    "wrong": 1,
+    "cards": 1,
+    "accuracy": 2,
+    "subject": 6,
+    "challenge": 2,
+    "levels": 2,
+    "contentHold": 3
+  },
+  "slotCounts": {
+    "hairClip": 47,
+    "glasses": 4,
+    "headwear": 14,
+    "ear": 8,
+    "back": 13,
+    "mask": 2,
+    "tool": 12
+  },
+  "ordinaryAchievements": [
+    "ach-first-answers",
+    "ach-study-seven-days",
+    "ach-streak-seven",
+    "ach-first-ten-collectibles",
+    "ach-mastered-thirty",
+    "ach-card-read-fifty",
+    "ach-first-pass-accuracy-75",
+    "ach-subject-history-100",
+    "ach-subject-geography-100",
+    "ach-subject-morality-100",
+    "ach-subject-biology-100",
+    "ach-subject-chemistry-100",
+    "ach-fragments-120",
+    "ach-collection-forty",
+    "ach-challenge-stars-80",
+    "ach-levels-100",
+    "ach-three-star-50",
+    "ach-five-subjects-300",
+    "ach-first-pass-accuracy-90",
+    "ach-challenge-stars-300"
+  ],
+  "contentHoldAchievements": [
+    "ach-content-civic-law-review",
+    "ach-content-history-print-review",
+    "ach-content-bronze-review"
+  ],
+  "contentHoldItemIds": [
+    "cw4-clip-flag",
+    "cw2-clip-constitution",
+    "cw7-clip-class-scroll",
+    "cw7-back-civil-code-scroll",
+    "cw4-clip-medal-rays",
+    "cw4-clip-founding-medal",
+    "cw5-clip-typeblock",
+    "cw5-back-scroll",
+    "cw7-clip-may-fourth",
+    "cw7-back-bamboo-roll",
+    "cw7-clip-bronze-ding",
+    "cw8-hat-general-plume",
+    "cw8-clip-armor",
+    "cw8-tool-bronze-jue"
+  ],
+  "existingIdCollisionCount": 0,
+  "legacyRewardItemCollisionCount": 0,
+  "checks": [
+    "100 scope item identities loaded from authoritative batch/head packs",
+    "every item appears exactly once in rewardItemIds and CSV",
+    "every achievement has 3-6 rewards and non-empty condition/progress",
+    "all new IDs use ach- prefix and avoid all scanned legacy IDs",
+    "no item already listed in legacy ACHIEVEMENT_UNLOCK",
+    "mor-007/cw4-clip-flag only in the content-gated civic/law achievement",
+    "five subjects, collection, fragments, mastered questions, distinct cards, first-pass accuracy, streak, study, levels and challenge tracks present"
+  ]
+}

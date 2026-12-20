@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星芽 · 100 件配饰成就获取设计</title>
+<style>
+:root{--ink:#18231c;--muted:#66736a;--paper:#f5f3ea;--card:#fffdf7;--line:#dfe3d8;--green:#285943}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#e1eee2,transparent 34rem),var(--paper);color:var(--ink);font:14px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{max-width:1320px;margin:auto;padding:44px 28px 22px}.eyebrow{color:var(--green);font-weight:750;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:10px 0 14px;letter-spacing:-.03em}header p{max-width:850px;color:var(--muted);margin:6px 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:#ffffffa8;border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:110px}.stat b{display:block;font-size:24px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:3;background:#f5f3eae8;backdrop-filter:blur(12px);border-block:1px solid var(--line)}.nav-inner{max-width:1320px;margin:auto;padding:12px 28px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}button.active{background:var(--green);color:white;border-color:var(--green)}select{margin-left:auto;border-radius:10px}
+main{max-width:1320px;margin:26px auto 70px;padding:0 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 26px #263d2b08;display:flex;flex-direction:column;min-width:0}.card.held{border-style:dashed;border-color:#c59342;background:#fffaf0}
+.top{display:flex;justify-content:space-between;align-items:center}.rarity{color:var(--rarity);background:color-mix(in srgb,var(--rarity) 9%,white);border:1px solid color-mix(in srgb,var(--rarity) 28%,white);padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px}.count{color:var(--muted);font-size:12px}
+h3{font-size:19px;margin:13px 0 2px}code{font-size:10.5px;color:#78847c;word-break:break-all}.desc{color:#46534a;min-height:46px}.condition{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef2eb;border-radius:9px;padding:8px 10px;overflow-wrap:anywhere}.progress{font-size:12px;color:var(--green);margin:9px 0}.hold{font-size:12px;color:#8a5815;background:#fff0d4;border-radius:9px;padding:8px 10px;margin-bottom:8px}
+.rewards{list-style:none;padding:12px 0 0;margin:10px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}.rewards li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.rewards small{color:var(--muted);white-space:nowrap;font-size:11px}
+footer{max-width:1320px;margin:0 auto 50px;padding:0 28px;color:var(--muted);font-size:12px}.note{background:#fff8e8;border:1px solid #ead7ad;border-radius:14px;padding:14px 18px;margin-top:16px}[hidden]{display:none!important}
+@media(max-width:600px){header{padding-top:28px}main{grid-template-columns:1fr;padding-inline:16px}nav .nav-inner{padding-inline:16px}select{margin-left:0}}
+</style></head><body>
+<header><div class="eyebrow">XINGYA · ACHIEVEMENT DESIGN</div><h1>让 100 件配饰<br>通过正常玩法找到主人</h1>
+<p>23 个新成就，每件物品恰好绑定一次。4 个普通、9 个稀有、6 个史诗、3 个传说、1 个神话；另设 3 个内容审核门。</p>
+<div class="note"><b>待开发核对：</b>五科“不同题至少答对一次”selector、去重收藏、残片余额和 30 日首通双指标需要接入；神话成就页样式需补充。生物/化学当前已开放，仍需回归学科可见性开关。此页只是交付示意，不是正式 UI。</div>
+<div class="stats"><div class="stat"><b>100</b><span>唯一物品</span></div><div class="stat"><b>23</b><span>成就</span></div><div class="stat"><b>86</b><span>普通玩法发放</span></div><div class="stat"><b>14</b><span>审核后逐件发放</span></div></div></header>
+<nav><div class="nav-inner"><button class="active" data-filter="all">全部</button><button data-filter="normal">普通玩法</button><button data-filter="hold">内容审核门</button><select id="rarity" aria-label="按稀有度筛选"><option value="all">全部稀有度</option><option value="common">普通</option><option value="rare">稀有</option><option value="epic">史诗</option><option value="legendary">传说</option><option value="mythic">神话</option></select></div></nav>
+<main id="cards">
+    <article class="card " data-rarity="common" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#64748b">普通</span><span class="count">5 件</span></div>
+      <h3>开学新装扮</h3>
+      <code>ach-first-answers</code>
+      <p class="desc">累计作答 30 题，领取五件音符与蝴蝶结发夹。</p>
+      <div class="condition">totalAnsweredAll &gt;= 30</div>
+      <div class="progress">{current}/30 题</div>
+      
+      <ul class="rewards"><li title="ah1-clip-music"><span>音符发夹</span><small>发夹</small></li><li title="ah1-clip-bow"><span>圆角蝴蝶结发夹</span><small>发夹</small></li><li title="ah1-clip-daisy"><span>小雏菊发夹</span><small>发夹</small></li><li title="ah1-clip-pearl"><span>三珍珠发夹</span><small>发夹</small></li><li title="ah1-clip-key"><span>小圆钥匙发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="common" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#64748b">普通</span><span class="count">5 件</span></div>
+      <h3>七日共读</h3>
+      <code>ach-study-seven-days</code>
+      <p class="desc">累计学习 7 天，领取五件轻量眼镜与画笔画夹。</p>
+      <div class="condition">studyDays &gt;= 7</div>
+      <div class="progress">{current}/7 天</div>
+      
+      <ul class="rewards"><li title="ah1-glass-hex"><span>蜂巢六边镜</span><small>眼镜</small></li><li title="ah1-glass-browline"><span>复古眉线半框镜</span><small>眼镜</small></li><li title="ah1-glass-rimless"><span>轻量无框椭圆镜</span><small>眼镜</small></li><li title="ah1-glass-shutter"><span>圆钝百叶镜</span><small>眼镜</small></li><li title="ah1-clip-brush"><span>小画笔画夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="common" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#64748b">普通</span><span class="count">4 件</span></div>
+      <h3>连续一周</h3>
+      <code>ach-streak-seven</code>
+      <p class="desc">统一天数口径下连续打卡 7 天。</p>
+      <div class="condition">streakDays &gt;= 7</div>
+      <div class="progress">{current}/7 天</div>
+      
+      <ul class="rewards"><li title="ah1-hat-crane"><span>纸鹤侧戴小帽</span><small>头饰</small></li><li title="ah1-hat-windmill"><span>四叶风车小帽</span><small>头饰</small></li><li title="ah1-hat-strawberry"><span>草莓甜心小帽</span><small>头饰</small></li><li title="ah1-hat-acorn"><span>圆顶橡果小帽</span><small>头饰</small></li></ul>
+    </article>
+    <article class="card " data-rarity="common" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#64748b">普通</span><span class="count">4 件</span></div>
+      <h3>初次拾遗</h3>
+      <code>ach-first-ten-collectibles</code>
+      <p class="desc">旅途收藏达到 10 种，领取樱桃、圆铃与两顶小帽。</p>
+      <div class="condition">collectionUniqueOwned &gt;= 10</div>
+      <div class="progress">{current}/10 种</div>
+      
+      <ul class="rewards"><li title="ah1-ear-cherry"><span>樱桃耳坠</span><small>耳饰</small></li><li title="ah1-ear-bell"><span>圆铃耳坠</span><small>耳饰</small></li><li title="ah1-hat-teapot"><span>暖暖小茶壶帽</span><small>头饰</small></li><li title="ah1-hat-kite"><span>菱格风筝小帽</span><small>头饰</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">4 件</span></div>
+      <h3>错题修补师</h3>
+      <code>ach-mastered-thirty</code>
+      <p class="desc">彻底掌握 30 道不同的错题。</p>
+      <div class="condition">masteredCount &gt;= 30</div>
+      <div class="progress">{current}/30 题</div>
+      
+      <ul class="rewards"><li title="bio-006 → cw3-back-seedbag"><span>自然种子小背袋</span><small>背饰</small></li><li title="bio-007 → cw3-ear-shell"><span>橙红扇贝耳坠</span><small>耳饰</small></li><li title="bio-008 → cw4-clip-honeycomb"><span>圆润蜂巢块发夹</span><small>发夹</small></li><li title="bio-009 → cw2-mask-butterfly"><span>蝶翼侧颊面具</span><small>面饰</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">4 件</span></div>
+      <h3>卡片研读五十</h3>
+      <code>ach-card-read-fifty</code>
+      <p class="desc">翻开 50 张不同的知识卡。</p>
+      <div class="condition">cardReadDistinct &gt;= 50</div>
+      <div class="progress">{current}/50 张</div>
+      
+      <ul class="rewards"><li title="bio-012 → cw7-hat-frog"><span>圆润趴蛙帽座头饰</span><small>头饰</small></li><li title="bio-013 → cw3-mask-scale"><span>珠光鱼鳞侧颊面饰</span><small>面饰</small></li><li title="bio-014 → cw2-hat-nest"><span>栖枝鸟巢帽</span><small>头饰</small></li><li title="mor-009 → cw3-clip-eco"><span>绿叶环保徽章发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">4 件</span></div>
+      <h3>稳准第一步</h3>
+      <code>ach-first-pass-accuracy-75</code>
+      <p class="desc">近 30 个本地自然日首通作答满 100 题，且首通正确率不低于 75%。</p>
+      <div class="condition">firstPassAnswered30d &gt;= 100 AND floor(100 * firstPassCorrect30d / firstPassAnswered30d) &gt;= 75</div>
+      <div class="progress">首通 {answered}/100 题 · 正确率 {accuracy}%（需 ≥75%）</div>
+      
+      <ul class="rewards"><li title="bio-015 → cw8-clip-ammonite"><span>螺旋菊石印记圆角发夹</span><small>发夹</small></li><li title="bio-016 → cw8-clip-cell-slide"><span>绿色细胞阵列透明封片发夹</span><small>发夹</small></li><li title="che-011 → cw2-clip-molecule"><span>分子彩球发夹</span><small>发夹</small></li><li title="che-008 → cw8-clip-charcoal"><span>圆孔灰黑炭块金属包边发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">4 件</span></div>
+      <h3>历史百题掌握</h3>
+      <code>ach-subject-history-100</code>
+      <p class="desc">历史学科有 100 道不同题目至少答对一次。</p>
+      <div class="condition">subjectCorrectDistinct.history &gt;= 100</div>
+      <div class="progress">{current}/100 题</div>
+      
+      <ul class="rewards"><li title="his-004 → cw2-clip-coin"><span>半两方孔发扣</span><small>发夹</small></li><li title="his-003 → cw3-clip-oracle"><span>甲骨刻符圆边发夹</span><small>发夹</small></li><li title="his-007 → cw5-clip-silkroll"><span>米白双红带丝绸卷发夹</span><small>发夹</small></li><li title="his-008 → cw5-clip-porcelain"><span>青花随形圆角瓷片发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">5 件</span></div>
+      <h3>地理百题掌握</h3>
+      <code>ach-subject-geography-100</code>
+      <p class="desc">地理学科有 100 道不同题目至少答对一次。</p>
+      <div class="condition">subjectCorrectDistinct.geography &gt;= 100</div>
+      <div class="progress">{current}/100 题</div>
+      
+      <ul class="rewards"><li title="geo-001 → cw5-clip-dates"><span>四果双叶椰枣发夹</span><small>发夹</small></li><li title="geo-002 → cw5-ear-coffee"><span>双豆中线咖啡豆耳饰</span><small>耳饰</small></li><li title="geo-003 → cw8-clip-rubber-drop"><span>米白橡胶液滴浮雕发夹</span><small>发夹</small></li><li title="geo-007 → cw5-clip-woodenshoe"><span>单只金黄木鞋发夹</span><small>发夹</small></li><li title="geo-015 → cw6-clip-leaf"><span>绿叶叶脉圆角封边发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">4 件</span></div>
+      <h3>道德与法治百题掌握</h3>
+      <code>ach-subject-morality-100</code>
+      <p class="desc">道德与法治学科有 100 道不同题目至少答对一次。</p>
+      <div class="condition">subjectCorrectDistinct.morality &gt;= 100</div>
+      <div class="progress">{current}/100 题</div>
+      
+      <ul class="rewards"><li title="mor-002 → cw7-clip-balance"><span>蓝金天平固定发夹</span><small>发夹</small></li><li title="mor-003 → cw4-clip-volunteer-heart"><span>红心白星纪念发夹</span><small>发夹</small></li><li title="mor-004 → cw6-clip-family-house"><span>家风信字房屋木牌发夹</span><small>发夹</small></li><li title="mor-005 → cw6-tool-honesty-seal"><span>诚信信字印章握具</span><small>手持</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">5 件</span></div>
+      <h3>生物百题掌握</h3>
+      <code>ach-subject-biology-100</code>
+      <p class="desc">生物学科有 100 道不同题目至少答对一次。</p>
+      <div class="condition">subjectCorrectDistinct.biology &gt;= 100</div>
+      <div class="progress">{current}/100 题</div>
+      
+      <ul class="rewards"><li title="bio-001 → cw2-ear-leaf"><span>叶脉垂坠耳饰</span><small>耳饰</small></li><li title="bio-002 → cw7-clip-insect"><span>墨绿浅翅昆虫圆边发夹</span><small>发夹</small></li><li title="bio-003 → cw3-hat-feather"><span>灰羽侧戴头饰</span><small>头饰</small></li><li title="bio-004 → cw3-clip-pinecone"><span>松果鳞片发夹</span><small>发夹</small></li><li title="bio-005 → cw6-clip-mushroom"><span>双颗圆润蘑菇发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">4 件</span></div>
+      <h3>化学百题掌握</h3>
+      <code>ach-subject-chemistry-100</code>
+      <p class="desc">化学学科有 100 道不同题目至少答对一次。</p>
+      <div class="condition">subjectCorrectDistinct.chemistry &gt;= 100</div>
+      <div class="progress">{current}/100 题</div>
+      
+      <ul class="rewards"><li title="che-001 → cw3-clip-element"><span>碳氧元素方块发夹</span><small>发夹</small></li><li title="che-002 → cw6-ear-blue-glass-pair"><span>蓝芯封闭玻璃管耳饰</span><small>耳饰</small></li><li title="che-004 → cw2-ear-crystal"><span>明矾晶簇耳坠</span><small>耳饰</small></li><li title="che-005 → cw4-clip-ph-strip"><span>圆边色阶纸条发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="rare" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#2563eb">稀有</span><span class="count">4 件</span></div>
+      <h3>残片储蓄罐</h3>
+      <code>ach-fragments-120</code>
+      <p class="desc">当前通用残片余额达到 120。达成后即永久解锁，之后兑换消耗不回收饰品。</p>
+      <div class="condition">fragmentsBalance &gt;= 120</div>
+      <div class="progress">{current}/120 片</div>
+      
+      <ul class="rewards"><li title="che-010 → cw6-clip-ore"><span>灰黑母岩紫蓝晶点发夹</span><small>发夹</small></li><li title="che-014 → cw8-tool-weight"><span>双圆顶砝码掌侧握具</span><small>手持</small></li><li title="mor-014 → cw6-tool-protection-handbook"><span>深蓝守护手册握具</span><small>手持</small></li><li title="mor-017 → cw6-tool-red-storybook"><span>红星山形故事书握具</span><small>手持</small></li></ul>
+    </article>
+    <article class="card " data-rarity="epic" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#7c3aed">史诗</span><span class="count">5 件</span></div>
+      <h3>收藏成册</h3>
+      <code>ach-collection-forty</code>
+      <p class="desc">旅途收藏达到 40 种。</p>
+      <div class="condition">collectionUniqueOwned &gt;= 40</div>
+      <div class="progress">{current}/40 种</div>
+      
+      <ul class="rewards"><li title="his-002 → cw5-back-paintedpot"><span>彩陶纹单罐小背包</span><small>背饰</small></li><li title="geo-004 → cw2-back-yarn"><span>毛线团小背包</span><small>背饰</small></li><li title="geo-006 → cw4-back-spicepouch"><span>香料色浮雕小背袋</span><small>背饰</small></li><li title="geo-005 → cw5-back-teatin"><span>绿叶标茶叶罐小背包</span><small>背饰</small></li><li title="geo-017 → cw2-tool-sand"><span>撒哈拉沙瓶握具</span><small>手持</small></li></ul>
+    </article>
+    <article class="card " data-rarity="epic" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#7c3aed">史诗</span><span class="count">4 件</span></div>
+      <h3>挑战星途</h3>
+      <code>ach-challenge-stars-80</code>
+      <p class="desc">真实挑战关累计获得 80 星。</p>
+      <div class="condition">challengeStarsSum &gt;= 80</div>
+      <div class="progress">{current}/80 星</div>
+      
+      <ul class="rewards"><li title="geo-018 → cw4-back-icecore"><span>极地冰层研究筒背包</span><small>背饰</small></li><li title="geo-010 → cw7-hat-camel"><span>趴卧双峰骆驼帽</span><small>头饰</small></li><li title="geo-012 → cw7-back-folded-carpet"><span>红底菱纹折叠厚毯背饰</span><small>背饰</small></li><li title="geo-016 → cw8-ear-yak-tassel"><span>深棕牦牛毛短束耳坠</span><small>耳饰</small></li></ul>
+    </article>
+    <article class="card " data-rarity="epic" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#7c3aed">史诗</span><span class="count">4 件</span></div>
+      <h3>百关行者</h3>
+      <code>ach-levels-100</code>
+      <p class="desc">累计完成 100 个真实关卡。</p>
+      <div class="condition">completedLevels &gt;= 100</div>
+      <div class="progress">{current}/100 关</div>
+      
+      <ul class="rewards"><li title="his-009 → cw4-tool-compass-history"><span>旧学堂指南针对表握具</span><small>手持</small></li><li title="his-010 → cw5-tool-telephone"><span>复古圆角电话静态握具</span><small>手持</small></li><li title="mor-006 → cw3-tool-gavel"><span>圆边木法槌握具</span><small>手持</small></li><li title="mor-016 → cw6-tool-labor-hammer"><span>圆钝劳动锤握具</span><small>手持</small></li></ul>
+    </article>
+    <article class="card " data-rarity="epic" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#7c3aed">史诗</span><span class="count">4 件</span></div>
+      <h3>五十颗完美星</h3>
+      <code>ach-three-star-50</code>
+      <p class="desc">50 个真实关卡达到三星。</p>
+      <div class="condition">threeStarLevels &gt;= 50</div>
+      <div class="progress">{current}/50 关</div>
+      
+      <ul class="rewards"><li title="geo-008 → cw5-hat-koala"><span>趴伏考拉低帽座头饰</span><small>头饰</small></li><li title="geo-009 → cw5-hat-penguin"><span>侧身趴伏红围巾企鹅帽</span><small>头饰</small></li><li title="geo-013 → cw2-hat-fox"><span>趴趴狐头顶帽</span><small>头饰</small></li><li title="geo-014 → cw6-clip-coral"><span>主枝珊瑚圆头发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="legendary" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#d97706">传说</span><span class="count">5 件</span></div>
+      <h3>五科根基</h3>
+      <code>ach-five-subjects-300</code>
+      <p class="desc">五个学科各有 300 道不同题目至少答对一次。</p>
+      <div class="condition">min(history, geography, morality, biology, chemistry of subjectCorrectDistinct) &gt;= 300</div>
+      <div class="progress">{current}/300 题（五科各自）</div>
+      
+      <ul class="rewards"><li title="mor-019 → cw4-clip-dove"><span>和平鸽橄榄枝纪念发夹</span><small>发夹</small></li><li title="geo-019 → cw3-clip-salt"><span>死海晶簇圆尖发夹</span><small>发夹</small></li><li title="mor-011 → cw6-back-time-capsule"><span>心形窗时间胶囊背包</span><small>背饰</small></li><li title="bio-010 → cw6-back-moss-bottle"><span>封闭苔藓小瓶背包</span><small>背饰</small></li><li title="bio-017 → cw8-back-closed-bottle"><span>空瓶植物浮雕小背包</span><small>背饰</small></li></ul>
+    </article>
+    <article class="card " data-rarity="legendary" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#d97706">传说</span><span class="count">4 件</span></div>
+      <h3>严谨学者</h3>
+      <code>ach-first-pass-accuracy-90</code>
+      <p class="desc">近 30 个本地自然日首通作答满 500 题，且首通正确率不低于 90%。</p>
+      <div class="condition">firstPassAnswered30d &gt;= 500 AND floor(100 * firstPassCorrect30d / firstPassAnswered30d) &gt;= 90</div>
+      <div class="progress">首通 {answered}/500 题 · 正确率 {accuracy}%（需 ≥90%）</div>
+      
+      <ul class="rewards"><li title="mor-010 → cw3-clip-letter"><span>红心感恩信发夹</span><small>发夹</small></li><li title="mor-015 → cw4-clip-civilized-web"><span>网络文明盾牌书签发夹</span><small>发夹</small></li><li title="che-009 → cw8-clip-color-chart"><span>圆环比色卡圆角发夹</span><small>发夹</small></li><li title="mor-013 → cw4-clip-unity"><span>红星彩珠团结纪念发夹</span><small>发夹</small></li></ul>
+    </article>
+    <article class="card " data-rarity="mythic" data-hold="false">
+      <div class="top"><span class="rarity" style="--rarity:#e11d48">神话</span><span class="count">4 件</span></div>
+      <h3>三百星远征</h3>
+      <code>ach-challenge-stars-300</code>
+      <p class="desc">真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。</p>
+      <div class="condition">challengeStarsSum &gt;= 300</div>
+      <div class="progress">{current}/300 星</div>
+      
+      <ul class="rewards"><li title="his-020 → cw2-clip-satellite"><span>东方红卫星发夹</span><small>发夹</small></li><li title="geo-020 → cw2-tool-compass"><span>航海罗盘握具</span><small>手持</small></li><li title="bio-020 → cw8-clip-plant-cell"><span>圆角植物细胞浮雕发夹</span><small>发夹</small></li><li title="che-020 → cw3-tool-potion"><span>星纹紫晶装饰瓶握具</span><small>手持</small></li></ul>
+    </article>
+    <article class="card held" data-rarity="epic" data-hold="true">
+      <div class="top"><span class="rarity" style="--rarity:#7c3aed">史诗</span><span class="count">5 件</span></div>
+      <h3>法治与公共记忆·审核后发放</h3>
+      <code>ach-content-civic-law-review</code>
+      <p class="desc">道德与法治有 150 道不同题目至少答对一次；组内物品须逐件完成内容审核后发放。</p>
+      <div class="condition">subjectCorrectDistinct.morality &gt;= 150</div>
+      <div class="progress">{current}/150 题</div>
+      <div class="hold">内容审核门：玩法进度可先完成，物品逐件批准后发放。</div>
+      <ul class="rewards"><li title="mor-007 → cw4-clip-flag"><span>五星红旗圆角封装发夹</span><small>发夹 · 审核锁定</small></li><li title="mor-001 → cw2-clip-constitution"><span>宪法书签流苏发夹</span><small>发夹 · 审核锁定</small></li><li title="mor-012 → cw7-clip-class-scroll"><span>班级公约短卷标题发夹</span><small>发夹 · 审核锁定</small></li><li title="mor-018 → cw7-back-civil-code-scroll"><span>民法典短卷背饰</span><small>背饰 · 审核锁定</small></li><li title="mor-020 → cw4-clip-medal-rays"><span>金星放射纪念章发夹</span><small>发夹 · 审核锁定</small></li></ul>
+    </article>
+    <article class="card held" data-rarity="epic" data-hold="true">
+      <div class="top"><span class="rarity" style="--rarity:#7c3aed">史诗</span><span class="count">5 件</span></div>
+      <h3>历史记忆与文字·审核后发放</h3>
+      <code>ach-content-history-print-review</code>
+      <p class="desc">历史有 150 道不同题目至少答对一次；原有文字、纪念符号和历史主题物品须审核后发放。</p>
+      <div class="condition">subjectCorrectDistinct.history &gt;= 150</div>
+      <div class="progress">{current}/150 题</div>
+      <div class="hold">内容审核门：玩法进度可先完成，物品逐件批准后发放。</div>
+      <ul class="rewards"><li title="his-017 → cw4-clip-founding-medal"><span>红星庆典纪念章发夹</span><small>发夹 · 审核锁定</small></li><li title="his-013 → cw5-clip-typeblock"><span>原字活字薄座发夹</span><small>发夹 · 审核锁定</small></li><li title="his-019 → cw5-back-scroll"><span>短纸面敦煌木轴卷背包</span><small>背饰 · 审核锁定</small></li><li title="his-016 → cw7-clip-may-fourth"><span>五四印刷页透明封片发夹</span><small>发夹 · 审核锁定</small></li><li title="his-005 → cw7-back-bamboo-roll"><span>编绳半卷竹简背饰</span><small>背饰 · 审核锁定</small></li></ul>
+    </article>
+    <article class="card held" data-rarity="legendary" data-hold="true">
+      <div class="top"><span class="rarity" style="--rarity:#d97706">传说</span><span class="count">4 件</span></div>
+      <h3>青铜与军阵·审核后发放</h3>
+      <code>ach-content-bronze-review</code>
+      <p class="desc">完成 30 个真实关卡；组内历史器物与甲胄须完成内容审核后发放。</p>
+      <div class="condition">completedLevels &gt;= 30</div>
+      <div class="progress">{current}/30 关</div>
+      <div class="hold">内容审核门：玩法进度可先完成，物品逐件批准后发放。</div>
+      <ul class="rewards"><li title="his-011 → cw7-clip-bronze-ding"><span>圆腹青铜鼎发夹</span><small>发夹 · 审核锁定</small></li><li title="his-012 → cw8-hat-general-plume"><span>棕金兜鍪红缨头饰</span><small>头饰 · 审核锁定</small></li><li title="his-006 → cw8-clip-armor"><span>圆边陶棕甲片发夹</span><small>发夹 · 审核锁定</small></li><li title="his-018 → cw8-tool-bronze-jue"><span>圆腹流影青铜握具</span><small>手持 · 审核锁定</small></li></ul>
+    </article></main>
+<footer>数据源：achievements.json / item-achievement-map.csv。未改业务代码、未注册正式成就、未 push。mor-007 国旗款只在 content hold 组，审核通过前保持锁定且不售卖。</footer>
+<script>
+const buttons=[...document.querySelectorAll('button[data-filter]')];const rarity=document.querySelector('#rarity');let mode='all';
+function apply(){document.querySelectorAll('.card').forEach(c=>{const okMode=mode==='all'||(mode==='hold'?c.dataset.hold==='true':c.dataset.hold==='false');const okRarity=rarity.value==='all'||c.dataset.rarity===rarity.value;c.hidden=!(okMode&&okRarity)})}
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.filter;apply()}));rarity.addEventListener('change',apply);
+</script></body></html>
