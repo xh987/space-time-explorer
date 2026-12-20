@@ -168,6 +168,33 @@ test('2.1.6 内置罗盘不作为初始胸章显示', () => {
   assert.ok(/compass\.visible\s*=\s*false/.test(source))
 })
 
+test('2.1.6 试穿页浮动小预览：全身跟随 look、层级别被衣橱盖住、避让 dock、点击回顶', () => {
+  const source = read('src/packageQuiz/companion/companion.vue')
+  const floatTag = source.match(/<view v-if="!previewOpen" class="partner-float"[\s\S]*?<\/view>/)?.[0] || ''
+  assert.ok(floatTag.includes('data-role="tryon-float"'))
+  assert.ok(floatTag.includes('@tap="scrollToHero"'))
+  assert.equal(floatTag.includes('openPreview'), false)
+  assert.ok(floatTag.includes('view="full"'))
+  assert.ok(floatTag.includes(':layers="previewLayers"'))
+  assert.ok(floatTag.includes('floatLift'))
+  const scrollFn = source.match(/const scrollToHero = \(\) => \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.ok(scrollFn.includes('window.scrollTo(0, 0)'))
+  const wardrobeCss = source.match(/\.partner-wardrobe \{[^}]*\}/)?.[0] || ''
+  assert.equal(/z-index\s*:\s*17/.test(wardrobeCss), false)
+  const floatCss = source.match(/\.partner-float \{[^}]*\}/)?.[0] || ''
+  assert.match(floatCss, /position:\s*fixed/)
+  assert.match(floatCss, /z-index:\s*24/)
+  assert.match(floatCss, /bottom:\s*calc\(88px/)
+  assert.ok(source.includes('const updateFloatLayout'))
+  assert.ok(source.includes("document.querySelector('.pw-dock')"))
+  assert.ok(source.includes('vh - rect.top + 12'))
+  assert.ok(source.includes("window.addEventListener('scroll', scheduleFloatLayout"))
+  assert.ok(source.includes('watch(tryOnCount'))
+  // 商店页复用 PartnerWardrobe 但不渲染伙伴页浮窗
+  assert.equal(read('src/components/PartnerWardrobe.vue').includes('partner-float'), false)
+  assert.equal(read('src/pages/profile/profile.vue').includes('partner-float'), false)
+})
+
 test('2.1.6 旅途收藏预览：三件已映射收藏走 256 WebP，未映射才回退旧 2D', () => {
   const expected = {
     'his-004': '半两钱',

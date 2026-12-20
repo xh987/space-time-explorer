@@ -230,9 +230,10 @@
       </view>
     </view>
 
-    <!-- 右下角小预览：只占 64px 触控区，点开可看整体；不挡列表滑动 -->
-    <view v-if="!previewOpen" class="partner-float" :class="{ 'with-trybar': tryOnCount > 0 }" @tap="openPreview">
-      <XingyaThumb v-if="useLayered" :w="44" :h="60" view="head" :layers="previewLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
+    <!-- 2.1.6：试穿页滚动浮动小预览。始终位于右下角、高于衣橱内容但低于底部 dock 与弹层，
+         显示当前 look 的全身快照（实时跟随试穿换装）；点击直接回到顶部主预览。 -->
+    <view v-if="!previewOpen" class="partner-float" :style="floatLift ? { bottom: floatLift + 'px' } : null" data-role="tryon-float" role="button" aria-label="回到顶部主预览" @tap="scrollToHero">
+      <XingyaThumb v-if="useLayered" :w="56" :h="70" view="full" :layers="previewLayers" :mood="userStore.companionMood.value" :theme="targetSubjectItem.id" />
       <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '48px', height: '48px' }" />
       <text v-if="tryOnCount" class="partner-float-tag">{{ tryOnCount }}</text>
     </view>
@@ -297,7 +298,7 @@
 </template>
 
 <script setup>
-import { ref, computed, nextTick, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
 import { useUserStore } from '../../stores/user'
@@ -503,6 +504,35 @@ const scrollToWardrobe = () => {
   if (typeof uni !== 'undefined' && uni.pageScrollTo) uni.pageScrollTo({ scrollTop: top, duration: 240 })
   else window.scrollTo({ top, behavior: 'smooth' })
 }
+// 2.1.6：点右下角浮动小预览直接回到顶部主预览（不打开放大弹层，避免打断选款）
+const scrollToHero = () => {
+  if (typeof window !== 'undefined') {
+    window.scrollTo(0, 0)
+    return
+  }
+  if (typeof uni !== 'undefined' && uni.pageScrollTo) uni.pageScrollTo({ scrollTop: 0, duration: 0 })
+}
+// 2.1.6：浮动小预览避让底部 dock。dock 吸底时用 88px 基础位；滚到衣橱末尾 dock
+// 回到文档底部时，按 dock 实时位置抬高小预览，保证始终可见且不压住「清空 / 购买并穿戴」。
+const floatLift = ref(0)
+let floatRaf = 0
+let floatObserver = null
+const updateFloatLayout = () => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  const dock = document.querySelector('.pw-dock')
+  if (!dock) { floatLift.value = 0; return }
+  const rect = dock.getBoundingClientRect()
+  const vh = window.innerHeight || document.documentElement.clientHeight || 0
+  if (!vh || rect.bottom <= 0 || rect.top >= vh) { floatLift.value = 0; return }
+  const needed = Math.max(88, Math.ceil(vh - rect.top + 12))
+  if (needed !== floatLift.value) floatLift.value = needed
+}
+const scheduleFloatLayout = () => {
+  if (typeof window === 'undefined') return
+  if (floatRaf) return
+  const raf = window.requestAnimationFrame || ((fn) => setTimeout(fn, 16))
+  floatRaf = raf(() => { floatRaf = 0; updateFloatLayout() })
+}
 const openShopEntry = () => {
   try { uni.setStorageSync('ste.pending-open-shop', '1') } catch (error) { /* 忽略存储异常 */ }
   uni.switchTab({ url: '/pages/profile/profile' })
@@ -561,6 +591,7 @@ const closePreview = () => {
 const tryOnMap = ref({}) // slot -> { slot, item }
 const tryOnItems = computed(() => Object.values(tryOnMap.value))
 const tryOnCount = computed(() => tryOnItems.value.length)
+watch(tryOnCount, () => { nextTick(scheduleFloatLayout) }, { flush: 'post' })
 // 试穿结算口径（beta.13）：只有未拥有的金币件计入可购件数与金额；
 // 成就/审核/待定/套装件只算预览，不参与批量购买事务。
 const tryOnBuyableEntries = computed(() => tryOnItems.value.filter((entry) => (
@@ -785,8 +816,28 @@ onLoad((options) => {
   }
 })
 
+onMounted(() => {
+  if (typeof window !== 'undefined') {
+    window.addEventListener('scroll', scheduleFloatLayout, { passive: true })
+    window.addEventListener('resize', scheduleFloatLayout)
+  }
+  if (typeof ResizeObserver !== 'undefined' && typeof document !== 'undefined') {
+    const ward = document.querySelector('.partner-wardrobe')
+    if (ward) {
+      floatObserver = new ResizeObserver(scheduleFloatLayout)
+      floatObserver.observe(ward)
+    }
+  }
+  nextTick(scheduleFloatLayout)
+})
+
 onUnmounted(() => {
   if (outingTimer) clearTimeout(outingTimer)
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', scheduleFloatLayout)
+    window.removeEventListener('resize', scheduleFloatLayout)
+  }
+  if (floatObserver) { floatObserver.disconnect(); floatObserver = null }
   uni.$off('ste:day-change', onDayChange)
   restoreHeroStage()
   // 试穿只在本页内存，离开页面即清空
@@ -1173,9 +1224,10 @@ const doOuting = () => {
 .partner-ai-head { display: block; border-radius: 50%; background: $c-surface; }
 /* 吸顶预览：固定 64px 高，纯 sticky，不读滚动位置、不触发布局重排；
    beta.13 衣橱操作栏收进 PartnerWardrobe 底部 dock，不再额外留固定浮条高度 */
-/* 衣橱面板独立成层：高于右下角浮动预览（z16），避免 375 宽度下浮钮盖住底部
-   “清空/购买/全部分类”按钮；吸顶预览（z14）在面板内部仍高于网格内容 */
-.partner-wardrobe { position: relative; z-index: 17; padding-bottom: 0; }
+/* 2.1.6：衣橱不再抬升为独立层（原 z17 会把 z16 的浮动小预览盖住，滚动选款时小预览消失）。
+   浮动小预览 z24 高于网格与吸顶预览、低于底部 dock（z25）与弹层（z1200+）；同时始终停在
+   dock 上方，滚动到列表底部也不压住「清空 / 购买并穿戴」按钮。 */
+.partner-wardrobe { position: relative; padding-bottom: 0; }
 .partner-sticky {
   position: sticky; top: var(--window-top, 0px); z-index: 14;
   height: 64px; box-sizing: border-box;
@@ -1197,15 +1249,20 @@ const doOuting = () => {
   padding: 0 12px; box-sizing: border-box;
   font-size: 13px; color: $c-white; background: $c-brand; border-radius: $rr-pill;
 }
-/* 小预览浮层：收起时只占右下 64px 圆钮 */
+/* 2.1.6：右下角浮动小预览（全身快照，随试穿实时更新）
+   底部留出 64px dock + 安全区 + 24px 间距，不遮挡底部「清空 / 购买并穿戴」操作区 */
 .partner-float {
-  position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom));
-  z-index: 16; width: 64px; height: 64px;
+  position: fixed; right: 12px; bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 24; width: 64px; height: 80px; padding: 3px 4px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: center;
-  background: $c-surface; border-radius: 50%;
+  background: $c-surface; border-radius: 16px;
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
-.partner-float.with-trybar { bottom: calc(88px + env(safe-area-inset-bottom)); }
+.partner-float::after {
+  content: ''; position: absolute; left: 50%; bottom: 3px; width: 14px; height: 3px;
+  margin-left: -7px; border-radius: 2px; background: rgba(89, 97, 115, 0.35);
+}
 .partner-float-tag {
   position: absolute; top: 0; right: 0; min-width: 20px; height: 20px; line-height: 20px;
   text-align: center; border-radius: $rr-pill;
