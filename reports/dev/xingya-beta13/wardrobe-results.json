@@ -1,0 +1,209 @@
+{
+  "ok": true,
+  "totalProfiles": 4,
+  "failedProfiles": 0,
+  "totalConsoleErrors": 0,
+  "totalPageErrors": 0,
+  "results": [
+    {
+      "profile": "430x932-dpr2",
+      "failures": [],
+      "checks": {
+        "collapsed": {
+          "cats": 14,
+          "toolsSub": "已拥有 2/205 · 一次只展开一类",
+          "groups": 4
+        },
+        "opened": {
+          "summary": "发夹 · 0/46",
+          "cards": 12,
+          "cols": 3
+        },
+        "lazy": {
+          "afterScroll": 24,
+          "allCount": 46,
+          "thumbRequests": 89
+        },
+        "shopOpen": {
+          "back": "‹返回商品总览",
+          "summary": "眼镜 · 1/15",
+          "dock": "余额 1280 金币",
+          "mode": "shop",
+          "cards": 12,
+          "shopOverviewVisible": false
+        },
+        "regression": {
+          "ssp": 5,
+          "sticky": true,
+          "mini": true,
+          "float": true,
+          "sections": 4,
+          "collection": true,
+          "cards": true,
+          "summaryCats": 14
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "shots": [
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr2-01-collapsed.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr2-02-expanded-hairclip.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr2-03-tryon-glasses-selected.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr2-04-shop-glasses.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr2-05-shop-after-buy.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr2-06-companion-regressed.png"
+      ],
+      "ok": true
+    },
+    {
+      "profile": "430x932-dpr3",
+      "failures": [],
+      "checks": {
+        "collapsed": {
+          "cats": 14,
+          "toolsSub": "已拥有 2/205 · 一次只展开一类",
+          "groups": 4
+        },
+        "opened": {
+          "summary": "发夹 · 0/46",
+          "cards": 12,
+          "cols": 3
+        },
+        "lazy": {
+          "afterScroll": 24,
+          "allCount": 46,
+          "thumbRequests": 89
+        },
+        "shopOpen": {
+          "back": "‹返回商品总览",
+          "summary": "眼镜 · 1/15",
+          "dock": "余额 1280 金币",
+          "mode": "shop",
+          "cards": 12,
+          "shopOverviewVisible": false
+        },
+        "regression": {
+          "ssp": 5,
+          "sticky": true,
+          "mini": true,
+          "float": true,
+          "sections": 4,
+          "collection": true,
+          "cards": true,
+          "summaryCats": 14
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "shots": [
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr3-01-collapsed.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr3-02-expanded-hairclip.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr3-03-tryon-glasses-selected.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr3-04-shop-glasses.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr3-05-shop-after-buy.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/430x932-dpr3-06-companion-regressed.png"
+      ],
+      "ok": true
+    },
+    {
+      "profile": "375x812-dpr2",
+      "failures": [],
+      "checks": {
+        "collapsed": {
+          "cats": 14,
+          "toolsSub": "已拥有 2/205 · 一次只展开一类",
+          "groups": 4
+        },
+        "opened": {
+          "summary": "发夹 · 0/46",
+          "cards": 12,
+          "cols": 3
+        },
+        "lazy": {
+          "afterScroll": 24,
+          "allCount": 46,
+          "thumbRequests": 89
+        },
+        "shopOpen": {
+          "back": "‹返回商品总览",
+          "summary": "眼镜 · 1/15",
+          "dock": "余额 1280 金币",
+          "mode": "shop",
+          "cards": 12,
+          "shopOverviewVisible": false
+        },
+        "regression": {
+          "ssp": 5,
+          "sticky": true,
+          "mini": true,
+          "float": true,
+          "sections": 4,
+          "collection": true,
+          "cards": true,
+          "summaryCats": 14
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "shots": [
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr2-01-collapsed.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr2-02-expanded-hairclip.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr2-03-tryon-glasses-selected.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr2-04-shop-glasses.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr2-05-shop-after-buy.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr2-06-companion-regressed.png"
+      ],
+      "ok": true
+    },
+    {
+      "profile": "375x812-dpr3",
+      "failures": [],
+      "checks": {
+        "collapsed": {
+          "cats": 14,
+          "toolsSub": "已拥有 2/205 · 一次只展开一类",
+          "groups": 4
+        },
+        "opened": {
+          "summary": "发夹 · 0/46",
+          "cards": 12,
+          "cols": 3
+        },
+        "lazy": {
+          "afterScroll": 24,
+          "allCount": 46,
+          "thumbRequests": 89
+        },
+        "shopOpen": {
+          "back": "‹返回商品总览",
+          "summary": "眼镜 · 1/15",
+          "dock": "余额 1280 金币",
+          "mode": "shop",
+          "cards": 12,
+          "shopOverviewVisible": false
+        },
+        "regression": {
+          "ssp": 5,
+          "sticky": true,
+          "mini": true,
+          "float": true,
+          "sections": 4,
+          "collection": true,
+          "cards": true,
+          "summaryCats": 14
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "shots": [
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr3-01-collapsed.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr3-02-expanded-hairclip.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr3-03-tryon-glasses-selected.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr3-04-shop-glasses.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr3-05-shop-after-buy.png",
+        "/workspace/space-time-explorer-rbcsle3h/reports/dev/xingya-beta13/wardrobe-shots/375x812-dpr3-06-companion-regressed.png"
+      ],
+      "ok": true
+    }
+  ]
+}

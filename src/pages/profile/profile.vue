@@ -483,7 +483,7 @@
           <text class="shop-layer-coins">余额 {{ userStore.coins }}</text>
           <text class="shop-layer-close" @tap="closeShop">✕</text>
         </view>
-        <scroll-view scroll-y class="shop-layer-scroll">
+        <scroll-view v-show="!shopPartnerOpen" scroll-y class="shop-layer-scroll">
           <!-- 徽章：一次性购买，买完可切换佩戴 -->
           <view class="shop-group">
             <view class="shop-group-head">
@@ -570,49 +570,21 @@
 
           <!-- 伙伴角色（学者 / 侦察）已下架：入口与选择器同步移除，老档字段只读保留 -->
 
-          <!-- 自由搭配单品：与伙伴页共用同一套购买/穿戴事务，买完立即穿上 -->
+          <!-- 自由搭配单品：beta.13 与伙伴页共用同一套分类衣橱子视图；入口只做摘要，进入后返回保留列表位置 -->
           <view class="shop-group">
             <view class="shop-group-head">
               <text class="shop-group-title">🧥 伙伴单品</text>
-              <text class="shop-group-meta">已拥有 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 按槽位分组</text>
+              <text class="shop-group-meta">已拥有 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 分类衣橱</text>
             </view>
-            <view v-for="group in layerShopGroups" :key="group.slot" class="shop-slot-group">
-              <view class="shop-slot-head">
-                <text class="shop-slot-name">{{ group.name }}</text>
-                <text class="shop-slot-meta">{{ group.owned }}/{{ group.items.length }}</text>
+            <view class="shop-partner-entry" data-entry="partner-wardrobe" @tap="openShopPartner">
+              <view class="shop-partner-entry-icon">
+                <text>🧥</text>
               </view>
-              <view class="shop-list">
-                <view v-for="item in group.items" :key="item.id" class="shop-row">
-                  <view class="shop-row-thumb layer-thumb">
-                    <image v-if="item.thumbImage && !thumbFailed[item.id]" class="layer-thumb-fill" :src="item.thumbImage" mode="aspectFit" @error="markThumbFailed(item)" />
-                    <view v-else-if="item.bg" class="layer-swatch" :style="{ backgroundImage: item.bg }"></view>
-                    <view v-else-if="item.color" class="layer-swatch" :style="{ backgroundColor: item.color }"></view>
-                    <image v-else class="layer-thumb-img" :src="item.thumb" :style="thumbStyle(item, 28)" mode="scaleToFill" />
-                  </view>
-                  <view class="shop-row-info">
-                    <text class="shop-row-name">{{ item.name }}</text>
-                    <text class="shop-row-sub">{{ layerItemSub(item) }}</text>
-                  </view>
-                  <view v-if="!layerItemOwned(item.id) && !item.achievement && (!item.achievementPending || item.price > 0)" class="shop-row-price" :class="{ poor: userStore.coins < item.price }">
-                    <text class="shop-row-price-num">{{ item.price }}</text>
-                    <text class="shop-row-price-unit">金币</text>
-                  </view>
-                  <text v-else-if="layerItemOwned(item.id)" class="shop-row-owned">已拥有</text>
-                  <text v-else-if="item.contentHold" class="shop-row-owned">内容审核中</text>
-                  <text v-else-if="item.achievementPending" class="shop-row-owned">成就待定</text>
-                  <text v-else class="shop-row-owned">成就</text>
-                  <view
-                    class="shop-btn"
-                    :class="{ active: layerItemWorn(item), disabled: !layerItemOwned(item.id) && (item.achievement || item.achievementPending || userStore.coins < item.price) }"
-                    @tap="tapLayerShop(item)"
-                  >
-                    <text v-if="layerItemOwned(item.id)" class="shop-btn-state">{{ layerItemWorn(item) ? '使用中' : '穿戴' }}</text>
-                    <text v-else-if="item.contentHold" class="shop-btn-state">审核中</text>
-                    <text v-else-if="item.achievement || item.achievementPending" class="shop-btn-state">{{ item.achievementPending ? '成就待定' : '成就解锁' }}</text>
-                    <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
-                  </view>
-                </view>
+              <view class="shop-partner-entry-info">
+                <text class="shop-partner-entry-title">进入伙伴单品衣橱</text>
+                <text class="shop-partner-entry-sub">{{ layerShopGroups.length }} 个分类 · {{ layerShopItems.length }} 件在售 · 金币 / 成就 / 套装件分开筛选</text>
               </view>
+              <text class="shop-partner-entry-btn">进入 ›</text>
             </view>
           </view>
 
@@ -647,6 +619,21 @@
           </view>
 
         </scroll-view>
+        <!-- 伙伴单品子视图：复用伙伴页的 PartnerWardrobe，分类状态与试穿页共享，操作走购买/穿戴事务 -->
+        <view v-if="shopPartnerOpen" class="shop-partner-view">
+          <PartnerWardrobe
+            mode="shop"
+            :owned="userStore.companionOutfits.owned"
+            :achievements="store.achievements"
+            :layers="companionLookLayers"
+            :try-on-map="EMPTY_TRY_ON"
+            :coins="userStore.coins"
+            @wear="onWardrobeWear"
+            @buy="onWardrobeBuy"
+            @remove="onWardrobeRemove"
+            @done="closeShopPartner"
+          />
+        </view>
       </view>
     </view>
 
@@ -844,7 +831,8 @@ import {
 } from '../../utils/companion'
 import XingyaThumb from '../../components/XingyaThumb.vue'
 import UserAvatar from '../../components/UserAvatar.vue'
-import { WARDROBE_SLOTS, SLOT_NAMES, thumbStyle, layerOwnedBy } from '../../utils/partnerItems'
+import PartnerWardrobe from '../../components/PartnerWardrobe.vue'
+import { WARDROBE_SLOTS, SLOT_NAMES, layerOwnedBy } from '../../utils/partnerItems'
 import { shelfItemsOfSlot } from '../../utils/partnerShelf'
 import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
 import { COLLECTIBLES } from '../../utils/contentCoinPolicy'
@@ -960,6 +948,7 @@ const pickTitle = (item) => {
 // 否则锁计数会带到其它页面、body 一直 overflow:hidden
 const releaseOverlays = () => {
   showShop.value = false
+  shopPartnerOpen.value = false
   profileEditorOpen.value = false
   titleSheetOpen.value = false
   resetPageScroll()
@@ -975,6 +964,10 @@ onBackPress(() => {
     return true
   }
   if (showShop.value) {
+    if (shopPartnerOpen.value) {
+      closeShopPartner()
+      return true
+    }
     closeShop()
     return true
   }
@@ -1153,6 +1146,15 @@ const companionLevelTitle = computed(() => (userStore.companionLevel >= 10 ? '�
 const companionLookLayers = computed(() => (userStore.companionOutfits && userStore.companionOutfits.layers) || {})
 // 金币商店：独立展示层，个人页只留入口
 const showShop = ref(false)
+// 伙伴单品子视图：在商店半屏内切换，不关闭商店；v-show 保留商品总览滚动位置
+const shopPartnerOpen = ref(false)
+const EMPTY_TRY_ON = Object.freeze({})
+const openShopPartner = () => {
+  shopPartnerOpen.value = true
+}
+const closeShopPartner = () => {
+  shopPartnerOpen.value = false
+}
 const openShop = () => {
   // 与称号半屏同口径的幂等开关：连点不重复 lockPageScroll，避免计数漂移后页面锁死
   if (showShop.value) return
@@ -1161,6 +1163,7 @@ const openShop = () => {
 }
 const closeShop = () => {
   if (!showShop.value) return
+  shopPartnerOpen.value = false
   showShop.value = false
   unlockPageScroll()
 }
@@ -1180,20 +1183,6 @@ const layerShopGroups = computed(() => WARDROBE_SLOTS.map((slot) => {
 const layerShopItems = computed(() => layerShopGroups.value.reduce((list, group) => list.concat(group.items), []))
 const ownedLayerCount = computed(() => layerShopItems.value.filter((i) => layerItemOwned(i.id)).length)
 const layerItemOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)
-const layerItemWorn = (item) => userStore.companionOutfits.layers[item.slot] === item.id
-// 小尺寸档不可见的件，购买前就把话说清
-// 缩略图加载失败时回退旧图/色块，避免 404 时出现空白
-const thumbFailed = ref({})
-const markThumbFailed = (item) => {
-  if (!item || thumbFailed.value[item.id]) return
-  thumbFailed.value = { ...thumbFailed.value, [item.id]: true }
-}
-const layerItemSub = (item) => {
-  const base = layerItemOwned(item.id)
-    ? '已拥有'
-    : item.achievement || item.achievementPending ? item.condition : '自由搭配单品'
-  return item.minSize >= 72 ? `${base} · 答题页不显示` : base
-}
 const layerResultToast = (res, okText) => {
   if (!res || !res.ok) return
   const removed = res.removed || []
@@ -1202,32 +1191,32 @@ const layerResultToast = (res, okText) => {
     : okText
   uni.showToast({ title, icon: 'none' })
 }
-const tapLayerShop = (item) => {
-  if (layerItemOwned(item.id)) {
-    if (layerItemWorn(item)) return
-    const res = userStore.wearPartnerLayer(item.slot, item.id, layerItemOwned(item.id))
-    layerResultToast(res, `已换上${item.name}`)
-    return
-  }
-  if (item.contentHold) {
-    uni.showToast({ title: '内容审核中 · 审核通过并达成成就后发放', icon: 'none' })
-    return
-  }
-  if (item.achievement) {
-    uni.showToast({ title: `成就解锁 · ${item.condition}`, icon: 'none' })
-    return
-  }
-  if (item.achievementPending) {
-    uni.showToast({ title: `成就待产品定义 · ${item.condition}`, icon: 'none' })
-    return
-  }
+// PartnerWardrobe（商店模式）事件：确认层已在组件内完成，这里只做真实事务与提示
+const onWardrobeWear = (slot, item) => {
+  if (!item) return
+  const res = userStore.wearPartnerLayer(slot, item.id, layerItemOwned(item.id))
+  layerResultToast(res, `已换上${item.name}`)
+}
+const onWardrobeBuy = (slot, item) => {
+  if (!item) return
   if (userStore.coins < item.price) {
     poorToast(item.price)
     return
   }
-  const res = userStore.buyPartnerLayer(item.slot, item.id)
+  const res = userStore.buyPartnerLayer(slot, item.id)
+  if (!res || !res.ok) {
+    if (res && res.reason === 'poor') poorToast(item.price)
+    else if (res && res.reason === 'locked') {
+      uni.showToast({ title: item.contentHold ? '内容审核中，暂不可购买' : '该件已锁定，暂不可购买', icon: 'none' })
+    }
+    return
+  }
   layerResultToast(res, `已获得 ${item.name}`)
-  if (!res.ok && res.reason === 'poor') poorToast(item.price)
+}
+const onWardrobeRemove = (slot, item) => {
+  const res = userStore.removePartnerLayer(slot)
+  if (!res || !res.ok) return
+  uni.showToast({ title: `已取下${(item && item.name) || '当前件'}；拥有权已保留`, icon: 'none' })
 }
 
 // 头像库：选择器 + 商店共用同一份拥有判定（金币已购 ∪ 成就达成）
@@ -2299,6 +2288,28 @@ const showDataStats = () => {
 /* #endif */
 
 .shop-group { padding: 4rpx 0 8rpx; }
+/* 伙伴单品子视图：与商品总览的滚动区同高，内部由 PartnerWardrobe 独占滚动 */
+.shop-partner-view {
+  flex: none; height: calc(78 * var(--vh1)); padding: 8rpx 12rpx 0; box-sizing: border-box;
+  overflow: hidden;
+}
+.shop-partner-entry {
+  display: flex; align-items: center; gap: $spr-16;
+  padding: 16rpx $spr-16; box-sizing: border-box;
+  background: $c-surface-2; border-radius: $rr-16;
+}
+.shop-partner-entry-icon {
+  width: 64rpx; height: 64rpx; flex: none; border-radius: $rr-16;
+  display: flex; align-items: center; justify-content: center;
+  background: $c-brand-soft; font-size: 30rpx;
+}
+.shop-partner-entry-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rpx; }
+.shop-partner-entry-title { font-size: 26rpx; font-weight: bold; color: $c-ink; }
+.shop-partner-entry-sub { font-size: 24rpx; color: $c-ink-3; line-height: 1.35; }
+.shop-partner-entry-btn {
+  flex: none; min-height: 44px; padding: 0 12rpx; display: flex; align-items: center;
+  color: $c-brand-ink; font-size: 24rpx; font-weight: bold; white-space: nowrap;
+}
 /* 伙伴单品按槽位分组：组内再列单品，避免 72 行平铺 */
 .shop-slot-group { margin-top: 10rpx; }
 .shop-slot-group:first-child { margin-top: 0; }

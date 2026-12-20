@@ -138,7 +138,7 @@
       <!-- Lv9 专属外观入口：当前没有对应的可陈列单品，先不渲染空区块 -->
 
       <!-- 自由搭配：唯一外观路径，点已拥有立即穿，点未拥有先试穿再购买 -->
-      <view class="companion-section partner-wardrobe" :class="{ 'has-trybar': tryOnCount > 0 }">
+      <view class="companion-section partner-wardrobe">
         <view class="companion-section-head">
           <view class="companion-section-label">
             <image class="companion-section-icon" src="/static/companion/icon-outfit.webp" mode="aspectFit" />
@@ -157,51 +157,25 @@
             <image v-else class="partner-ai-head" :src="companionMoodFace" mode="aspectFit" :style="{ width: '44px', height: '44px' }" />
             <view class="partner-sticky-info">
               <text class="partner-sticky-title">{{ tryOnCount ? '试穿 ' + tryOnCount + ' 件' : '当前形象' }}</text>
-              <text class="partner-sticky-sub">{{ tryOnCount ? '合计 ' + tryOnTotal + ' 金币' : (wornOutfitName || '点下方配饰开始搭配') }}</text>
+              <text class="partner-sticky-sub">{{ tryOnCount ? '可购 ' + tryOnBuyableCount + ' 件 · 合计 ' + tryOnTotal + ' 金币' : (wornOutfitName || '点下方配饰开始搭配') }}</text>
             </view>
           </view>
           <text class="partner-sticky-btn" @tap="openPreview">放大</text>
         </view>
-        <view class="partner-slot-list">
-          <view v-for="row in wardrobeRows" :key="row.slot" class="partner-slot">
-            <text class="partner-slot-name">{{ row.name }}</text>
-            <scroll-view scroll-x class="partner-slot-scroll">
-              <view class="partner-chips">
-                <view
-                  v-for="item in row.items"
-                  :key="item.id"
-                  class="partner-chip"
-                  :class="{
-                    active: isWorn(row.slot, item.id),
-                    owned: layerOwned(item.id),
-                    trying: isTrying(row.slot, item.id),
-                    hidden: isHiddenByTryOn(item.id)
-                  }"
-                  @tap="pickLayer(row.slot, item)"
-                >
-                  <text v-if="isTrying(row.slot, item.id)" class="partner-chip-tag">试穿</text>
-                  <view class="partner-chip-thumb">
-                    <image v-if="item.thumbImage && !thumbFailed[item.id]" class="partner-thumb-fill" :src="item.thumbImage" mode="aspectFit" @error="markThumbFailed(item)" />
-                    <view v-else-if="item.bg" class="partner-swatch" :style="{ backgroundImage: item.bg }"></view>
-                    <view v-else-if="item.color" class="partner-swatch" :style="{ backgroundColor: item.color }"></view>
-                    <image v-else class="partner-thumb-img" :src="item.thumb" :style="thumbStyle(item, 40)" mode="scaleToFill" />
-                  </view>
-                  <text class="partner-chip-name">{{ item.name }}</text>
-                  <text class="partner-chip-state">{{ chipState(row.slot, item) }}</text>
-                  <text v-if="item.minSize >= 72" class="partner-chip-hint">答题页不显示</text>
-                </view>
-              </view>
-            </scroll-view>
-          </view>
-        </view>
-        <view v-if="tryOnCount > 0" class="partner-trybar partner-trybar-fixed">
-          <view class="partner-trybar-info">
-            <text class="partner-trybar-title">试穿 {{ tryOnCount }} 件 · 合计 {{ tryOnTotal }} 金币</text>
-            <text v-if="tryOnMiniHint" class="partner-trybar-hint">{{ tryOnMiniHint }}</text>
-          </view>
-          <text class="partner-trybar-btn" @tap="buyAllTryOn">全部购买</text>
-          <text class="partner-trybar-cancel" @tap="clearTryOn">清空试穿</text>
-        </view>
+        <!-- beta.13 A 方案：单开手风琴分类衣橱，试穿与商店共用数据口径与偏好 -->
+        <PartnerWardrobe
+          mode="tryon"
+          :owned="userStore.companionOutfits.owned"
+          :achievements="store.achievements"
+          :layers="lookLayers"
+          :try-on-map="tryOnMap"
+          :coins="userStore.coins"
+          @tryon="pickLayer"
+          @wear="onWardrobeWear"
+          @remove="onWardrobeRemove"
+          @clear-tryon="clearTryOn"
+          @buy-all="buyAllTryOn"
+        />
       </view>
 
       <!-- 五学科 35 件正式外观：套装进度 + 逐件试穿/穿戴，复用上方 pickLayer 流程 -->
@@ -247,7 +221,7 @@
           <PartnerFigure v-if="!useLayered" :w="260" :h="360" :mood="userStore.companionMood.value" :express="facePick" :theme="figureTheme" />
         </view>
         <text v-if="!useLayered" class="partner-preview-model">整体效果示意 · 按当前搭配展示对应整套立绘</text>
-        <text class="partner-preview-meta">{{ tryOnCount ? ('试穿 ' + tryOnCount + ' 件 · 合计 ' + tryOnTotal + ' 金币') : (wornOutfitName || '还没有试穿，点配饰即可预览') }}</text>
+        <text class="partner-preview-meta">{{ tryOnCount ? ('试穿 ' + tryOnCount + ' 件 · 可购 ' + tryOnBuyableCount + ' 件 · 合计 ' + tryOnTotal + ' 金币') : (wornOutfitName || '还没有试穿，点配饰即可预览') }}</text>
         <text class="partner-preview-tip">点击空白处或右上角关闭</text>
       </view>
     </view>
@@ -305,8 +279,8 @@ import {
   companionTitleFor,
   DECAY_MAX_DAYS
 } from '../../utils/companion'
-import { WARDROBE_SLOTS, SLOT_NAMES, thumbStyle, layerOwnedBy, itemById } from '../../utils/partnerItems'
-import { shelfItemsOfSlot, shelfLegacyItemsOfSlot } from '../../utils/partnerShelf'
+import { WARDROBE_SLOTS, layerOwnedBy, itemById } from '../../utils/partnerItems'
+import { itemAccessState } from '../../utils/wardrobeCategories'
 import { moodCurveOf, personaOutingCoinPercent } from '../../utils/companionPersona'
 import { COLLECT_SUBJECTS, COLLECT_TOTAL, PLACEHOLDER_ASSET } from '../../data/collectibles'
 import { collectibleById, collectionProgress, normalizeTargetSubject, rarityLabel, weeklyProgress } from '../../utils/collectibles'
@@ -316,6 +290,7 @@ import { countOwnedCards } from '../../utils/cardUnlock'
 import XingyaThumb from '../../components/XingyaThumb.vue'
 import Xingya3DAvatar from '../../components/Xingya3DAvatar.vue'
 import SubjectSuitPanel from '../../components/SubjectSuitPanel.vue'
+import PartnerWardrobe from '../../components/PartnerWardrobe.vue'
 import PartnerFigure from '../../components/PartnerFigure.vue'
 import CompanionStage from '../../components/CompanionStage.vue'
 import { getImageUrl } from '../../utils/questionConfig'
@@ -530,7 +505,14 @@ const closePreview = () => {
 const tryOnMap = ref({}) // slot -> { slot, item }
 const tryOnItems = computed(() => Object.values(tryOnMap.value))
 const tryOnCount = computed(() => tryOnItems.value.length)
-const tryOnTotal = computed(() => tryOnItems.value.reduce((sum, entry) => sum + (Number(entry.item.price) || 0), 0))
+// 试穿结算口径（beta.13）：只有未拥有的金币件计入可购件数与金额；
+// 成就/审核/待定/套装件只算预览，不参与批量购买事务。
+const tryOnBuyableEntries = computed(() => tryOnItems.value.filter((entry) => (
+  itemAccessState(entry.item) === 'coins'
+  && !layerOwnedBy(entry.item.id, userStore.companionOutfits.owned, store.achievements)
+)))
+const tryOnBuyableCount = computed(() => tryOnBuyableEntries.value.length)
+const tryOnTotal = computed(() => tryOnBuyableEntries.value.reduce((sum, entry) => sum + (Number(entry.item.price) || 0), 0))
 const isTrying = (slot, id) => Boolean(tryOnMap.value[slot]) && tryOnMap.value[slot].item.id === id
 // 试穿与已穿件叠成完整形象；互斥规则与正式穿戴同一份实现，逐件按加入顺序解析
 const tryOnEntries = computed(() => tryOnItems.value.map((entry) => ({ slot: entry.slot, id: entry.item.id })))
@@ -539,42 +521,6 @@ const previewLayers = computed(() => composedTryOn.value.layers)
 // 整套立绘主题：槽位→主题映射由内容包配置驱动（utils/companionThemeMap + companion-theme-map.json），
 // 同一件物品只归属一个主题；同时命中按 themePriority 取第一个，未命中回落校服
 const figureTheme = computed(() => resolveFigureTheme(previewLayers.value))
-// 被试穿件按互斥规则暂时隐藏的已穿件：只用于界面标记，存储不变
-const hiddenByTryOn = computed(() => new Set(composedTryOn.value.removed.map((r) => r.itemId)))
-const isHiddenByTryOn = (id) => hiddenByTryOn.value.has(id)
-const tryOnMiniHint = computed(() => {
-  const small = tryOnItems.value.filter((entry) => entry.item.minSize >= 72).map((entry) => entry.item.name)
-  return small.length ? `${small.join('、')} 答题页不显示` : ''
-})
-// 缩略图加载失败时回退旧图/色块，避免 404 时出现空白
-const thumbFailed = ref({})
-const markThumbFailed = (item) => {
-  if (!item || thumbFailed.value[item.id]) return
-  thumbFailed.value = { ...thumbFailed.value, [item.id]: true }
-}
-const chipState = (slot, item) => {
-  if (isTrying(slot, item.id)) {
-    if (item.contentHold && !layerOwned(item.id)) return '试穿中 · 内容审核中'
-    if (item.achievement) return '试穿中 · 成就解锁'
-    if (item.achievementPending) return '试穿中 · 成就待定'
-    if (item.suitUnlock) return '试穿中 · 套装解锁'
-    return `试穿中 · ${item.price} 金币`
-  }
-  if (isWorn(slot, item.id)) return isHiddenByTryOn(item.id) ? '试穿中隐藏' : '使用中'
-  if (layerOwned(item.id)) return '已拥有'
-  if (item.contentHold) return '内容审核中'
-  if (item.achievement) return '成就解锁'
-  if (item.achievementPending) return '成就待定'
-  if (item.suitUnlock) return '集满本科解锁'
-  return item.price + ' 金币'
-}
-// 老档案迁走的 face-glasses / face-mask 原本只对拥有者回显；
-// 调试期货架展示层统一过滤旧配饰，穿戴与渲染仍读原 layers。
-const wardrobeRows = computed(() => WARDROBE_SLOTS.map((slot) => {
-  const items = shelfItemsOfSlot(slot)
-  shelfLegacyItemsOfSlot(slot, userStore.companionOutfits.owned).forEach((item) => items.push(item))
-  return { slot, name: SLOT_NAMES[slot], items }
-}).filter((row) => row.items.length > 0))
 // 已拥有 = 金币买过 ∪ 绑定成就已达成（成就型不出售）
 const layerOwned = (id) => layerOwnedBy(id, userStore.companionOutfits.owned, store.achievements)
 const isWorn = (slot, id) => lookLayers.value[slot] === id
@@ -652,9 +598,24 @@ const pickLayer = (slot, item) => {
 const poorToast = (price) => {
   uni.showToast({ title: `金币不足 · 差 ${price - userStore.coins}`, icon: 'none' })
 }
-// 全部购买：一次事务扣总价，整单成功或整单拒绝；成功后清空试穿态
+// 衣橱正式穿戴：只换指定槽位并清掉该槽试穿；互斥冲突已在组件确认层确认
+const onWardrobeWear = (slot, item) => {
+  if (!item) return
+  const res = userStore.wearPartnerLayer(slot, item.id, layerOwned(item.id))
+  removeTryOn(slot)
+  layerResultToast(res, `已换上${item.name}`)
+}
+// 取下当前件：只清该槽，拥有权保留；不自动恢复之前被互斥摘下的件
+const onWardrobeRemove = (slot, item) => {
+  const res = userStore.removePartnerLayer(slot)
+  if (!res || !res.ok) return
+  removeTryOn(slot)
+  uni.showToast({ title: `已取下${(item && item.name) || '当前件'}；拥有权已保留`, icon: 'none' })
+}
+// 全部购买：只提交未拥有的金币件，一次事务扣总价；成功后只移除已购件的试穿态，
+// 成就/审核/待定等仅预览件保留（仍不写存档、不计入金额）。
 const buyAllTryOn = () => {
-  const entries = tryOnItems.value.map((entry) => ({ slot: entry.slot, id: entry.item.id }))
+  const entries = tryOnBuyableEntries.value.map((entry) => ({ slot: entry.slot, id: entry.item.id }))
   if (!entries.length) return
   const total = tryOnTotal.value
   if (userStore.coins < total) {
@@ -664,15 +625,23 @@ const buyAllTryOn = () => {
   const res = userStore.buyPartnerLayers(entries)
   if (!res.ok) {
     if (res.reason === 'poor') poorToast(res.cost || total)
-    else if (res.reason === 'locked') uni.showToast({ title: '含成就/套装解锁或成就待定件，无法购买', icon: 'none' })
+    else if (res.reason === 'locked') uni.showToast({ title: '含内容审核中或已锁定的件，无法购买', icon: 'none' })
     else uni.showToast({ title: '购买未完成，金币未变', icon: 'none' })
     return
   }
-  clearTryOn()
+  const boughtIds = new Set(entries.map((entry) => entry.id))
+  const next = { ...tryOnMap.value }
+  Object.keys(next).forEach((slotKey) => {
+    const entry = next[slotKey]
+    if (entry && entry.item && boughtIds.has(entry.item.id)) delete next[slotKey]
+  })
+  tryOnMap.value = next
+  const lockedLeft = Object.keys(next).length
+  const keptText = lockedLeft ? `；另有 ${lockedLeft} 件仅预览保留` : ''
   const removed = res.removed || []
   const title = removed.length
-    ? `已购入 ${res.count} 件 · ${res.cost} 金币，已自动摘下${removed.map((r) => r.name).join('、')}`
-    : `已购入 ${res.count} 件 · ${res.cost} 金币`
+    ? `已购入 ${res.count} 件 · ${res.cost} 金币，已自动摘下${removed.map((r) => r.name).join('、')}${keptText}`
+    : `已购入 ${res.count} 件 · ${res.cost} 金币${keptText}`
   uni.showToast({ title, icon: 'none' })
 }
 const wornOutfitName = computed(() => {
@@ -1095,9 +1064,11 @@ const doOuting = () => {
 /* 自由搭配：横向 chips + 44×64 小预览 */
 .partner-mini { display: flex; align-items: center; gap: 8rpx; }
 .partner-ai-head { display: block; border-radius: 50%; background: $c-surface; }
-/* 吸顶预览：固定 64px 高，纯 sticky，不读滚动位置、不触发布局重排 */
-.partner-wardrobe { padding-bottom: 110px; }
-.partner-wardrobe.has-trybar { padding-bottom: 176px; }
+/* 吸顶预览：固定 64px 高，纯 sticky，不读滚动位置、不触发布局重排；
+   beta.13 衣橱操作栏收进 PartnerWardrobe 底部 dock，不再额外留固定浮条高度 */
+/* 衣橱面板独立成层：高于右下角浮动预览（z16），避免 375 宽度下浮钮盖住底部
+   “清空/购买/全部分类”按钮；吸顶预览（z14）在面板内部仍高于网格内容 */
+.partner-wardrobe { position: relative; z-index: 17; padding-bottom: 0; }
 .partner-sticky {
   position: sticky; top: var(--window-top, 0px); z-index: 14;
   height: 64px; box-sizing: border-box;
@@ -1157,63 +1128,6 @@ const doOuting = () => {
 .partner-preview-tip { font-size: 24rpx; color: $c-gray-400; margin-top: 6px; }
 .partner-preview-model { font-size: 22rpx; color: $c-gray-400; margin-top: 6px; text-align: center; }
 .partner-mini-label { font-size: 24rpx; color: $c-gray-400; }
-.partner-trybar {
-  display: flex; align-items: center; gap: 12rpx;
-  background: $c-brand-soft; border-radius: $rr-16;
-  padding: 12rpx 16rpx; margin-bottom: 12rpx;
-}
-/* 试穿浮条固定在底部：浮层抬高，不与小预览互相遮挡 */
-.partner-trybar-fixed {
-  position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom));
-  z-index: 17; width: calc(100% - 32px); max-width: 688px;
-  min-height: 60px; margin: 0 auto; box-sizing: border-box;
-  padding: 8px 12px;
-  background: $c-brand-soft; border-radius: $rr-24;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-}
-.partner-trybar-fixed .partner-trybar-info { min-width: 0; }
-.partner-trybar-fixed .partner-trybar-title {
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.partner-trybar-fixed .partner-trybar-btn { min-height: 44px; display: flex; align-items: center; }
-.partner-trybar-fixed .partner-trybar-cancel { min-height: 44px; display: flex; align-items: center; padding: 0 12px; }
-.partner-trybar-info { flex: 1; display: flex; flex-direction: column; }
-.partner-trybar-title { font-size: 24rpx; color: $c-brand-ink; }
-.partner-trybar-hint { font-size: 24rpx; color: $c-warning-text; margin-top: 2rpx; }
-.partner-trybar-btn {
-  background: $c-brand; color: $c-white; font-size: 24rpx;
-  padding: 8rpx 20rpx; border-radius: $rr-pill;
-}
-.partner-trybar-cancel { font-size: 24rpx; color: $c-gray-400; padding: 8rpx; }
-.partner-slot { margin-top: 16rpx; }
-.partner-slot-name { display: block; font-size: 24rpx; color: $c-gray-500; margin-bottom: 8rpx; }
-.partner-slot-scroll { width: 100%; white-space: nowrap; }
-.partner-chips { display: inline-flex; gap: 12rpx; padding-bottom: 4rpx; }
-.partner-chip {
-  position: relative;
-  width: 56px; flex: none; display: flex; flex-direction: column; align-items: center;
-  border: 2rpx solid transparent; border-radius: $rr-16; padding: 8rpx 4rpx;
-  background: $c-gray-50;
-}
-.partner-chip.active { border-color: $c-brand-ink; background: $c-brand-soft; }
-/* 试穿件：虚线框 + 角标，明确不是已拥有 */
-.partner-chip.trying { border-style: dashed; border-color: $c-brand-ink; background: $c-brand-soft; }
-.partner-chip-tag {
-  position: absolute; top: -8rpx; right: -4rpx; z-index: 1;
-  font-size: 24rpx; line-height: 1.5; color: $c-white; background: $c-brand;
-  border-radius: $rr-pill; padding: 0 8rpx;
-}
-.partner-chip.hidden .partner-chip-state { color: $c-warning-text; }
-.partner-chip-thumb {
-  position: relative; width: 40px; height: 40px; overflow: hidden;
-  border-radius: 8px; background: $c-surface;
-}
-.partner-thumb-img { position: absolute; display: block; max-width: none; }
-.partner-thumb-fill { display: block; width: 100%; height: 100%; }
-.partner-swatch { width: 100%; height: 100%; border-radius: 8px; }
-.partner-chip-name { font-size: 24rpx; color: $c-gray-900; margin-top: 4rpx; }
-.partner-chip-state { font-size: 24rpx; color: $c-gray-400; }
-.partner-chip-hint { font-size: 24rpx; color: $c-warning-text; }
 .companion-passive { font-size: $fsr-24; color: $c-gray-500; line-height: 1.5; }
 .companion-last { margin-top: $spr-32; background: $c-gray-50; border-radius: $rr-24; padding: $spr-24; }
 .companion-last-title { font-size: $fsr-24; color: $c-gray-500; display: block; margin-bottom: 4rpx; }

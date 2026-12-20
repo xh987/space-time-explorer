@@ -28,6 +28,7 @@ import {
   buyCharacter as buyCharacterState,
   refundDelistedIllustration as refundIllustrationState,
   wearLayer as wearLayerState,
+  removeLayer as removeLayerState,
   buyLayer as buyLayerState,
   buyLayers as buyLayersState,
   unlockKnowledgeCards as unlockKnowledgeCardsState,
@@ -633,6 +634,11 @@ export const useUserStore = defineStore('user', {
 
     buyPartnerLayer(slot, id) {
       const res = this._companionTx((payload) => buyLayerState(payload, slot, id))
+      return (res && res.result) || { ok: false, reason: 'abort' }
+    },
+
+    removePartnerLayer(slot) {
+      const res = this._companionTx((payload) => removeLayerState(payload, slot))
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 

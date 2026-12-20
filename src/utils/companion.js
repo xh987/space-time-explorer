@@ -872,6 +872,20 @@ export function wearLayer(user, slot, id, granted = false) {
 }
 
 /**
+ * 取下单槽当前穿戴（beta.13 衣橱详情）：只清 layers[slot]，不动 owned，
+ * 不自动恢复此前因互斥被摘下的件（与 wearLayer 的互斥口径一致）。
+ */
+export function removeLayer(user, slot) {
+  const u = normalizeCompanionFields(user)
+  if (!slot || !u.companionOutfits.layers[slot]) {
+    return { data: u, result: { ok: false, reason: 'empty' } }
+  }
+  const itemId = u.companionOutfits.layers[slot]
+  u.companionOutfits.layers[slot] = ''
+  return { data: u, result: { ok: true, slot, itemId } }
+}
+
+/**
  * 分层直购：未购扣币并入 owned，已购只切换；购买后立即穿上。
  * 成就型条目不出售，只能靠达成成就解锁。
  */
