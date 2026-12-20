@@ -6,17 +6,21 @@
 - 本地提交（分支 `feat/xingya-beta9`，未 push、未打包 APK）：
   - `9089c00` feat(xingya): 2.1.5 UI 审查剩余 17 条修复
   - `4e05207` chore(xingya): 版本 2.1.5 / versionCode 2028
-  - 本报告随后单独提交（`docs(xingya): 2.1.5 发布与归档报告`）
-- H5 归档（由干净 HEAD `4e05207` 构建，`git status` 干净，构建后已还原被改写的 `src/static/quiz/manifest.json`）：
-  - 路径：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e05207.tar.gz`
-  - 大小：**44,818,989 B**（42.74 MiB）
-  - sha256：**`77ed7be5eae6beee5a34bc3bcce3055221c9b0c8f644272cc43ef6e1401cd708`**
+  - `5c0f056` docs(xingya): 2.1.5 发布与归档报告
+  - `328d7df` feat(xingya): 旧服装配饰下架退款与迁移账本（本次追加，版本仍 `2.1.5 / 2028`）
+  - 本报告随后单独提交（`docs(xingya): 2.1.5 旧件退款与替代归档报告`）
+- H5 归档（**当前有效**；由干净 HEAD `328d7df` 构建，`git status` 干净，构建后已还原被改写的 `src/static/quiz/manifest.json`）：
+  - 路径：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-328d7df.tar.gz`
+  - 大小：**44,830,762 B**（42.75 MiB）
+  - sha256：**`a4af07d083aec5250b3710a66af972c119c1f2e21c6c2efc52347eb5f5499e31`**
   - 条目数：**2280**（普通文件 **2206** + 目录 **74**，含 `h5/` 根）
+  - 构建：`attach-pwa` 外壳 `006e6e30af61`、SW 缓存名 `v2.1.5-006e6e30`、预缓存 101 assets、102 组 `.gz/.br`
+  - **替代关系：本包替代 `4e05207` 的归档 `xingya-h5-2.1.5-4e05207.tar.gz`（44,818,989 B / sha256 `77ed7be5…cd708`）。旧包缺少旧件下架退款与迁移账本，发布请只使用 `328d7df` 新包。**
 - 验收环境：Playwright + 本机 Chrome（headless，`serviceWorkers: block`，`reducedMotion: reduce`），430×932 / 375×812 × DPR2 / DPR3；Asia/Shanghai 2026-12-20。
 
 ## 1. 范围与原则
 
-本次只处理审查报告剩余 17 条，并回归 beta.14 已修的 22 条与 QA-B13-01：
+本次包含两部分：① 处理 UI 审查报告剩余 17 条，并回归 beta.14 已修的 22 条与 QA-B13-01；② 追加旧服装配饰下架退款（第 4 节）。版本仍 `2.1.5 / 2028`，未另起版本。
 
 - 首页/伙伴：H03、H04、C03
 - 衣橱：W04、W05、W06
@@ -26,7 +30,7 @@
 - 成就：A01、A03
 - 个人/关于/更新：P03、P04、U01
 
-**17 条全部 fixed，无 blocked、无静默跳过。** 未改存档结构、核心业务规则、题库/内容包数据；S04 只加可重复商品的通用数量层与事务入口（当前商店目录没有任何 `repeatable: true` 商品，未伪造商品，唯一商品仍保持单件）；A03 只加批量庆祝层界面与“收下/查看成就墙”编排，未伪造成就。QA beta.14 新缺陷不在本次范围，未处理。
+**17 条全部 fixed，无 blocked、无静默跳过。** 17 条部分未改存档结构、核心业务规则、题库/内容包数据；S04 只加可重复商品的通用数量层与事务入口（当前商店目录没有任何 `repeatable: true` 商品，未伪造商品，唯一商品仍保持单件）；A03 只加批量庆祝层界面与“收下/查看成就墙”编排，未伪造成就。QA beta.14 新缺陷不在本次范围，未处理。追加的旧件退款按需求**仅新增** `companionOutfits.legacyItemRefunds` 退款账本字段，其余存档结构与业务进度不变。
 
 ## 2. 17 条逐条结论与实测
 
@@ -149,27 +153,132 @@
 
 说明：上表共 22 条已修项（14 条 P1：H01、H02、C01、C02、W01、W02、W03、S01、Q01、K01、K02、K04、P01、X01；Top10 去重 8 条：X04、Q02、P02、K06、K05、X02、X03、A02），另加 QA-B13-01 一行为验收项，共 23 行无重复。
 
-## 4. 命令与构建输出
+## 4. 旧服装配饰下架退款（本次追加）
 
-- `npm run test:xingya`：**193 tests / 193 pass / 0 fail**（含新增 `tests/xingya-2-1-5-ui-review.test.js` 17 项与既有测试规格同步）。
+### 4.1 结论与规则
+
+- **fixed / 已落地**：旧服装配饰全部下架，旧档已购旧件按原标价退金币，退款后移除 owned、清空对应 layers，「我的旧款」条件组与旧件区清零。
+- **旧件范围（先盘点后改）**：`partnerItems` 中不在 3D 分层目录、也不可上架的旧 2D 服装配饰（`markShelfItem(item).deprecated`）共 52 件，加仅用于老档兼容的 `face-glasses`、`face-mask` 2 件，合计 **54 件**：金币来源 **45 件**、成就来源 **5 件**、集卡免费赠品 **4 件**（`hair-buns`、`hat-graduate`、`ear-chain`、`back-pack`）。逐件清单见 4.2。
+- **只对真实金币购买退原标价**：
+  - 金币来源（45 件，目录标价合计 10,840 金币）：仅当旧档 `owned` 含该 id 时按目录原标价退；`owned` 的写入路径仅购买/集卡赠品/成就发放，赠品与成就已在下面剔除。
+  - 免费来源（4 件集卡赠品）：标价虽 >0，但可免费获得，旧档无来源/购买凭证，按 0 退，不伪造购买记录。
+  - 成就来源（5 件：`hair-galaxy`、`ear-peak`、`ear-day300`、`beard-long`、`mask-companion`）：按 0 退，不伪造购买记录。
+  - 仅穿戴、未 `owned` 的旧件（如验证档的 `face-mark` / `face-mask`）：不退，只清对应层。
+- **持久化退款账本**：`companionOutfits.legacyItemRefunds = { [itemId]: 已退金额 }`。金币件记原标价且归一时强制为目录固定价；免费/成就件保留 0 记录（表示已处理、不再重复退）；未知 id 丢弃。
+- **事务与防重复**：`migrateLegacyWardrobe` 在 `App.vue` onLaunch 调 `userStore.refundLegacyWardrobeItems()`，直接读原始载荷并在一次 `transactLayer` 内完成“加币 + 写账本 + 移除 owned + 清层”；账本按 item id 去重；无旧件无旧层返回 `nochange`，新用户不写盘、不弹提示。
+- **首次迁移提示**：仅老档首次迁移时 `uni.showModal`，标题“旧件下架”，内容“旧件下架，已返还 X 金币。已移除 N 件旧件并清空对应穿戴。”；二次启动不再提示。
+- **下架与拦截**：`wardrobeCategories` 移除 `legacy` 分组且不再生成「我的旧款」；`wearLayer` / `buyLayer` / `buyLayers` 对旧件返回 `reason:'locked'`，不能购买或试穿；伙伴页货架与金币商店「伙伴单品」均复用同一视图模型，无旧件类别、无旧件卡。
+- **云合并**：`normalizeCompanionOutfits` 归一账本；`mergeCompanionOutfits` 对 base/local/remote 的 `legacyItemRefunds` 按 item id **并集去重**；`refundSum`/`correctRefundCoins` 把旧件退款与整套退款一起做补币校正；`normalizeLayerPayload('user')` 对合并后新出现的旧 owned 自动补退一次并清层，不覆盖其他进度。
+- **头像缓存失效（041）**：`AVATAR_RENDER_VERSION` 从 `r8-collectible-wearables-b3` 提升为 `r9-legacy-wardrobe-delist`，旧快照签名失配后重绘；store 中 layers 清空后立绘、试穿、答题头像同步读取新 look。
+
+### 4.2 旧件逐件清单（54 件）
+
+说明：“当前默认档 owned / 穿戴”指 2.1.5 默认新档基线（默认无旧件 owned、无旧件穿戴，全部为否/否）；最后一列为本次验证老档（4.3）中该件的状态与退款。金币来源件在默认档未拥有，故当前退款为 0；仅当旧档 owned 时才按下表标价退。
+
+| # | 旧件 id | 名称 | 槽位 | 标价 | 来源 | 是否金币购买（退款口径） | 当前默认档 owned / 穿戴 | 验证老档状态（owned / 穿戴 / 退款） |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `hair-short` | 短发 | 发型（`hair`） | 180 | 金币 | 是（金币来源；old档 owned 时退 180） | 否 / 否 | owned / 穿戴中 hair / 退 180 |
+| 2 | `hair-wave` | 波浪 | 发型（`hair`） | 200 | 金币 | 是（金币来源；old档 owned 时退 200） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 3 | `hair-pony` | 马尾 | 发型（`hair`） | 240 | 金币 | 是（金币来源；old档 owned 时退 240） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 4 | `hair-short2` | 齐耳短发 | 发型（`hair`） | 240 | 金币 | 是（金币来源；old档 owned 时退 240） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 5 | `hair-pony2` | 高马尾 | 发型（`hair`） | 320 | 金币 | 是（金币来源；old档 owned 时退 320） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 6 | `hair-buns` | 双丸子 | 发型（`hair`） | 420 | 免费（集卡赠品） | 否（集卡免费赠品，退 0） | 否 / 否 | owned / 未穿戴 / 退 0（免费赠品） |
+| 7 | `hair-braid` | 侧编发 | 发型（`hair`） | 560 | 金币 | 是（金币来源；old档 owned 时退 560） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 8 | `hair-long` | 及腰长发 | 发型（`hair`） | 720 | 金币 | 是（金币来源；old档 owned 时退 720） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 9 | `hair-galaxy` | 星海长发 | 发型（`hair`） | 0 | 成就 | 否（成就获取，退 0） | 否 / 否 | owned / 未穿戴 / 退 0（成就件） |
+| 10 | `hat-beret` | 贝雷帽 | 头饰（`headwear`） | 140 | 金币 | 是（金币来源；old档 owned 时退 140） | 否 / 否 | owned / 未穿戴 / 退 140 |
+| 11 | `hat-crown` | 小皇冠 | 头饰（`headwear`） | 260 | 金币 | 是（金币来源；old档 owned 时退 260） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 12 | `hat-phones` | 耳机 | 头饰（`headwear`） | 180 | 金币 | 是（金币来源；old档 owned 时退 180） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 13 | `hat-hood` | 兜帽 | 头饰（`headwear`） | 160 | 金币 | 是（金币来源；old档 owned 时退 160） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 14 | `hat-cap` | 鸭舌帽 | 头饰（`headwear`） | 160 | 金币 | 是（金币来源；old档 owned 时退 160） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 15 | `hat-beret2` | 格纹贝雷帽 | 头饰（`headwear`） | 240 | 金币 | 是（金币来源；old档 owned 时退 240） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 16 | `headband-bunny` | 兔耳发箍 | 头饰（`headwear`） | 320 | 金币 | 是（金币来源；old档 owned 时退 320） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 17 | `hat-graduate` | 学士帽 | 头饰（`headwear`） | 420 | 免费（集卡赠品） | 否（集卡免费赠品，退 0） | 否 / 否 | owned / 未穿戴 / 退 0（免费赠品） |
+| 18 | `headset-cat` | 猫耳耳机 | 头饰（`headwear`） | 560 | 金币 | 是（金币来源；old档 owned 时退 560） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 19 | `helm-knight` | 骑士头盔 | 头饰（`headwear`） | 720 | 金币 | 是（金币来源；old档 owned 时退 720） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 20 | `ear-stud` | 圆珠耳钉 | 耳饰（`ear`） | 140 | 金币 | 是（金币来源；old档 owned 时退 140） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 21 | `ear-hoop` | 月牙耳环 | 耳饰（`ear`） | 220 | 金币 | 是（金币来源；old档 owned 时退 220） | 否 / 否 | owned / 未穿戴 / 退 220 |
+| 22 | `ear-wing` | 羽骨耳翼 | 耳饰（`ear`） | 320 | 金币 | 是（金币来源；old档 owned 时退 320） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 23 | `ear-chain` | 星垂长耳线 | 耳饰（`ear`） | 460 | 免费（集卡赠品） | 否（集卡免费赠品，退 0） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 24 | `ear-peak` | 登峰耳羽 | 耳饰（`ear`） | 0 | 成就 | 否（成就获取，退 0） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 25 | `ear-day300` | 三百日垂饰 | 耳饰（`ear`） | 0 | 成就 | 否（成就获取，退 0） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 26 | `face-mark` | 面纹 | 面纹（`face`） | 190 | 金币 | 是（金币来源；old档 owned 时退 190） | 否 / 否 | 未拥有 / 穿戴中 face（未购旧件） / 退 0，只清层 |
+| 27 | `mouth-smile` | 微笑 | 嘴型（`mouth`） | 120 | 金币 | 是（金币来源；old档 owned 时退 120） | 否 / 否 | owned / 穿戴中 mouth / 退 120 |
+| 28 | `mouth-press` | 抿嘴 | 嘴型（`mouth`） | 160 | 金币 | 是（金币来源；old档 owned 时退 160） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 29 | `mouth-laugh` | 大笑 | 嘴型（`mouth`） | 220 | 金币 | 是（金币来源；old档 owned 时退 220） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 30 | `mouth-pout` | 嘟嘴 | 嘴型（`mouth`） | 300 | 金币 | 是（金币来源；old档 owned 时退 300） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 31 | `beard-stache` | 小胡子 | 胡子（`beard`） | 140 | 金币 | 是（金币来源；old档 owned 时退 140） | 否 / 否 | owned / 未穿戴 / 退 140 |
+| 32 | `beard-goatee` | 山羊胡 | 胡子（`beard`） | 200 | 金币 | 是（金币来源；old档 owned 时退 200） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 33 | `beard-full` | 络腮胡 | 胡子（`beard`） | 280 | 金币 | 是（金币来源；old档 owned 时退 280） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 34 | `beard-long` | 岁月长须 | 胡子（`beard`） | 0 | 成就 | 否（成就获取，退 0） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 35 | `glass-round` | 圆框眼镜 | 眼镜（`glasses`） | 160 | 金币 | 是（金币来源；old档 owned 时退 160） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 36 | `glass-square` | 方框眼镜 | 眼镜（`glasses`） | 240 | 金币 | 是（金币来源；old档 owned 时退 240） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 37 | `glass-sun` | 墨镜 | 眼镜（`glasses`） | 340 | 金币 | 是（金币来源；old档 owned 时退 340） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 38 | `mask-eye` | 半脸眼罩 | 面具（`mask`） | 220 | 金币 | 是（金币来源；old档 owned 时退 220） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 39 | `mask-butterfly` | 蝴蝶面具 | 面具（`mask`） | 320 | 金币 | 是（金币来源；old档 owned 时退 320） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 40 | `mask-full` | 全脸面罩 | 面具（`mask`） | 460 | 金币 | 是（金币来源；old档 owned 时退 460） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 41 | `mask-companion` | 同行面罩 | 面具（`mask`） | 0 | 成就 | 否（成就获取，退 0） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 42 | `top-tee` | 短袖 | 上衣（`top`） | 160 | 金币 | 是（金币来源；old档 owned 时退 160） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 43 | `top-tunic` | 长衫 | 上衣（`top`） | 200 | 金币 | 是（金币来源；old档 owned 时退 200） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 44 | `bot-skirt` | 短裙 | 下衣（`bottom`） | 170 | 金币 | 是（金币来源；old档 owned 时退 170） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 45 | `glove-knit` | 针织手套 | 手饰（`gloves`） | 140 | 金币 | 是（金币来源；old档 owned 时退 140） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 46 | `glove-bracelet` | 手环 | 手饰（`gloves`） | 160 | 金币 | 是（金币来源；old档 owned 时退 160） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 47 | `glove-ring` | 戒指 | 手饰（`gloves`） | 180 | 金币 | 是（金币来源；old档 owned 时退 180） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 48 | `back-pack` | 双肩包 | 背饰（`back`） | 380 | 免费（集卡赠品） | 否（集卡免费赠品，退 0） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 49 | `bg-dawn` | 晨曦 | 背景（`bg`） | 80 | 金币 | 是（金币来源；old档 owned 时退 80） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 50 | `bg-forest` | 林间 | 背景（`bg`） | 80 | 金币 | 是（金币来源；old档 owned 时退 80） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 51 | `bg-night` | 星夜 | 背景（`bg`） | 100 | 金币 | 是（金币来源；old档 owned 时退 100） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 52 | `bg-paper` | 素纸 | 背景（`bg`） | 60 | 金币 | 是（金币来源；old档 owned 时退 60） | 否 / 否 | 未拥有 / 未穿戴 / 不退 |
+| 53 | `face-glasses` | 圆框眼镜（旧版） | 眼镜（`glasses`） | 120 | 金币 | 是（金币来源；old档 owned 时退 120） | 否 / 否 | owned / 穿戴中 glasses / 退 120 |
+| 54 | `face-mask` | 口罩（旧版） | 面具（`mask`） | 160 | 金币 | 是（金币来源；old档 owned 时退 160） | 否 / 否 | 未拥有 / 穿戴中 mask（未购旧件） / 退 0，只清层 |
+
+### 4.3 验证结果（4 档 430/375 × DPR2/DPR3）
+
+**验证脚本**：`reports/dev/xingya-2.1.5/verify-legacy-refund.mjs`；原始指标 `legacy-refund-results.json`；截图 `legacy-shots/`（4 档共 32 张）。4 档结果均为 **8/8 步通过、console error 0、文档横向溢出 0**。
+
+1. **新用户不触发**：4 档新档进入后无弹窗（`modal.found=false`、无“旧件下架”文案），coins=0，owned=[]，账本无新增。
+2. **老档首次迁移（4 档逐件一致）**：种子 coins=500；`owned` 含 9 件旧件（`hair-short`、`hat-beret`、`ear-hoop`、`mouth-smile`、`face-glasses`、`beard-stache`、`hair-buns`、`hair-galaxy`、`hat-graduate`）+ 2 件新件（`hat-paper-boat`、`cw2-ear-leaf`）；`layers` 含旧穿戴 `hair-short`/`face-glasses`/`mouth-smile`/`face-mark`/`face-mask` 与新穿戴 `hat-paper-boat`/`cw2-ear-leaf`。
+   - 迁移弹窗实测：标题 `旧件下架`，内容 `旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。`，按钮“知道了”高 48px，弹窗覆盖整屏遮罩；点击后关闭且不再出现。
+   - 退款逐件等式：`hair-short 180 + hat-beret 140 + ear-hoop 220 + mouth-smile 120 + face-glasses 120 + beard-stache 140 = 920`；免费赠品 `hair-buns`/`hat-graduate` 各 0、成就 `hair-galaxy` 0；未购 `face-mark`/`face-mask` 0。
+   - 最终金币：`500 + 920 = 1420`（4 档一致）；账本 9 条：`hair-short 180`、`hat-beret 140`、`ear-hoop 220`、`mouth-smile 120`、`face-glasses 120`、`beard-stache 140`、`hair-buns 0`、`hair-galaxy 0`、`hat-graduate 0`，账本金额和 = 920 = 退款总额。
+   - 清理结果：`owned = ['cw2-ear-leaf', 'hat-paper-boat']`；旧槽位 `hair`/`glasses`/`mouth`/`face`/`mask` 全部为 `''`；新件层 `headwear=hat-paper-boat`、`ear=cw2-ear-leaf` 保留；其他进度 `nickname='老玩家'`、`totalAnswered=12` 保留。
+3. **二次启动不重复退**：重载后无弹窗，coins 仍为 1420，账本、owned 不变，ledger 合计 920。
+4. **迁移中断/残留重跑不重复退**：模拟账本已记 `hair-short:180`、coins 已加 180（=720），但 owned 仍残留 `hair-short` 与未退的 `ear-hoop`、hair 层仍穿 `hair-short`；重载后弹窗 `旧件下架，已返还 220 金币。已移除 2 件旧件并清空对应穿戴。`，最终 coins=**940**（只退 `ear-hoop` 220），账本 `hair-short 180 + ear-hoop 220`（合计 400，没有二次加 180），owned 仅 `hat-paper-boat`，hair 层清空，新层 headwear 保留。
+5. **货架 / 商店 / 旧件区 0 残留**：
+   - 伙伴页衣橱总览 **14 个分类**（头饰、发夹、眼镜、耳饰、面具、发色、上衣、下衣、鞋、背饰、手持、虹膜、徽章、背景），无“我的旧款/旧件”，`[data-category="legacy"]` 数量 0；打开首个分类“头饰”显示 12 张商品卡，旧件 id 命中 0。
+   - 金币商店「伙伴单品」入口文案 `14 个分类 · 205 件在售`，进入后总览 14 个分类、无旧件类别；打开首个分类 12 张商品卡，旧件 id 命中 0；4 档 `leftoverIds=[]`、`leftoverCardNames=[]`、`legacyCatCount=0`。
+6. **头像缓存失效重绘（041）**：种子前写入 `r8-collectible-wearables-b3` 假快照（face 含旧数据标记 `T0xEX1NOQVBTSE9U`，91KB 级存储）；迁移前读取仍是 r8 旧快照；进入伙伴页后本地快照被覆写为新签名 `r9-legacy-wardrobe-delist|happy|296752…`，`hasStaleOld=false`；伙伴页与答题页 `img` 均未使用旧数据 URI，旧层已清空，新层生效；答题页题目区可见且无溢出。
+7. **云合并单元测试（`tests/xingya-2-1-5-legacy-refund.test.js`，四档共同逻辑）**：
+   - base=旧档、本地已迁移、远端仍旧档：合并 coins=**1420**（不是 2340），账本 9 条，owned 只留 `['cw2-ear-leaf','hat-paper-boat']`。
+   - base 缺失：coins=1420；两端各自从旧档独立迁移：coins=1420（只保留一份退款）；base 已迁移 + 远端旧档迟到：coins=1420。
+   - 远端旧档额外花 140 买旧件 `beard-stache`、并新增新件 `cw3-ear-shell`：合并后 `beard-stache` 再退 140 一次，最终 coins=**1420**（500 − 140 花费 + 920 本地退款 + 140 新增旧件退款），账本记 `beard-stache:140`，owned=`['cw2-ear-leaf','cw3-ear-shell','hat-paper-boat']`（新件并集保留、不覆盖其他进度）；base 推进后再合并仍为 1420。
+   - `normalizeLayerPayload('user', 旧档)` 自动结清 coins=1420；再次归一化仍 1420。
+8. **命令与构建**：`npm run test:xingya` → **203 tests / 203 pass / 0 fail**（新增旧件退款 10 项）；`npm run check-version` → OK（`2.1.5 / 2028 / contentVersion 2026121503`）；`npm run build:h5` 退出码 0（干净 HEAD `328d7df`，外壳 `006e6e30af61`，SW `v2.1.5-006e6e30`，102 组 gzip/br）；追加后重新跑既有回归：`verify-2-1-5.mjs` 4 档各 9/9 步通过、`verify-regression.mjs` 4 档全部步骤通过（DPR2 两档 8 步含 K05 失败重试，DPR3 两档 7 步），非预期 console error 0、文档横向溢出 0。
+
+## 5. 命令与构建输出
+
+- `npm run test:xingya`：**203 tests / 203 pass / 0 fail**（含 `tests/xingya-2-1-5-ui-review.test.js` 17 项、`tests/xingya-2-1-5-legacy-refund.test.js` 10 项与既有测试规格同步）。
 - `npm run check-version`：
   - `[check-version] OK`
   - `versionName 2.1.5`
   - `versionCode 2028（单调发布序号）`
   - `contentVersion 2026121503`
   - `下一版 versionCode 至少 2029`
-- `npm run build:h5`（干净 HEAD `4e05207`）：退出码 0；`attach-pwa` 外壳版本 `590615cdd6e2`、SW 缓存名 `v2.1.5-590615cd`、预缓存 101 assets、102 组 `.gz/.br`；构建改写的 `src/static/quiz/manifest.json` 已 `git checkout --` 还原。
-- 浏览器回归：`verify-2-1-5.mjs` 4 档（430/375 × DPR2/DPR3）26 类状态/档共 104 张截图，所有步骤 ok，控制台错误 **0**，所有页面文档横向溢出 **0**；`verify-regression.mjs` 4 档所有步骤 ok，非预期控制台错误 **0**，文档横向溢出 **0**。A01 第二行分类条与 S02 分组滚动为设计内横向滚动容器，不是页面溢出。
+- `npm run build:h5`（干净 HEAD `328d7df`）：退出码 0；`attach-pwa` 外壳版本 `006e6e30af61`、SW 缓存名 `v2.1.5-006e6e30`、预缓存 101 assets、102 组 `.gz/.br`；构建改写的 `src/static/quiz/manifest.json` 已 `git checkout --` 还原。
+- 浏览器回归（追加旧件退款后重新执行）：`verify-2-1-5.mjs` 4 档（430/375 × DPR2/DPR3）各 9/9 步、104 张截图，所有步骤 ok，控制台错误 **0**，文档横向溢出 **0**；`verify-regression.mjs` 4 档所有步骤 ok（DPR2 8 步 / DPR3 7 步），非预期控制台错误 **0**，文档横向溢出 **0**；`verify-legacy-refund.mjs` 4 档各 8/8 步，console error 0，文档横向溢出 0。A01 第二行分类条与 S02 分组滚动为设计内横向滚动容器，不是页面溢出。
 
-## 5. 交接与回归要点
+## 6. 交接与回归要点
 
 - 复现脚本：
   - `node reports/dev/xingya-2.1.5/verify-2-1-5.mjs`（430/375 × DPR2/DPR3，17 条 + QA + 专项截图，端口 8987）
   - `node reports/dev/xingya-2.1.5/verify-regression.mjs`（beta.14 22 条 + QA-B13-01，端口 8986）
+  - `node reports/dev/xingya-2.1.5/verify-legacy-refund.mjs`（430/375 × DPR2/DPR3，旧件退款 8 步 + 32 张截图，端口 8988）
   - 测试：`npm run test:xingya`、`npm run check-version`、`npm run build:h5`
 - 建议测试工程师重点回归：
   1. 商店数量层：当前目录无 `repeatable` 商品，需在后续加入可重复商品后回归“− 1 + / 快捷 1·5·10 / 单价 / 合计 / 差额 / 确认一次扣款”；唯一商品保持单件、已拥有显示使用/穿戴中。
   2. A03：多枚解锁摘要（5 枚 + “+N 更多”）、“全部收下”“查看成就墙”、关闭热区 44px；结果页触发批量解锁后跳成就墙；单枚仍逐条展示。
   3. U01：H5/浏览器 `unsupported` 已实测；Android 客户端需真机回归 `latest` / `available` 与下载中取消/重试。
   4. QA-B13-01：详情弹层内三种 toast 仍置顶可见；K05 失败重试与 DPR 缓冲、K06 兑换确认层在 4 档下无回归。
-  5. 存档结构、题库/内容包、`contentVersion` 与 APK 指针均未改；APK 打包与 `packages.apk` 指针由发布工程师处理。
+  5. 旧件退款：H5 已验证 4 档迁移提示/逐件退款/二次启动/中断重跑/货架商店旧件区清零/头像 r9 重绘；云合并与账本归一在本机单元测试覆盖，联网云同步环境建议再跑一次“本地迁移 + 远端旧档合并”确认不二次退款。新用户不弹提示；老档首次进入才弹“旧件下架，已返还 X 金币”。
+  6. 存档仅新增 `companionOutfits.legacyItemRefunds`；题库/内容包、`contentVersion` 与 APK 指针均未改；APK 打包与 `packages.apk` 指针由发布工程师处理。
+  7. **H5 发布包使用 `xingya-h5-2.1.5-328d7df.tar.gz`，替代 `4e05207` 归档。**
