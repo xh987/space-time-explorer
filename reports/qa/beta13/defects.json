@@ -1,0 +1,97 @@
+{
+  "project": "space-time-explorer",
+  "version": "2.1.5-beta.13",
+  "versionCode": 2026,
+  "branch": "feat/xingya-beta9",
+  "commit": "7e9092fa0acf2f1d4b817dd3d2a6cbc448ad5c9a",
+  "testedAt": "2026-12-20",
+  "environment": {
+    "h5Url": "http://127.0.0.1:8973/",
+    "h5Archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-beta13/xingya-h5-beta13-7e9092f.tar.gz",
+    "h5ArchiveSize": 44780133,
+    "h5ArchiveSha256": "bb70ca92f26cff4c59ca4aa586c4e6b9be4c9c379bb0fb0edc29b76d45d70777",
+    "h5ArchiveFiles": 2206,
+    "sw": "v2.1.5-beta.13-9908293d",
+    "versionJson": "9908293dcabc",
+    "node": "v22.23.4",
+    "chrome": "157.0.8103.38",
+    "playwright": "1.67.0-alpha-2026-12-17",
+    "adb": false,
+    "apkFileProvided": false,
+    "apkInstallVerified": false,
+    "apkNote": "环境无 adb、未提供 APK 文件；APK 安装与覆盖升级未验证，以该 commit H5 归档等价验证",
+    "tests": { "xingya": "158 tests / 158 pass / 0 fail", "checkVersion": "EXIT=0 (2.1.5-beta.13 / 2026)" }
+  },
+  "releaseBlocking": false,
+  "newDefectCounts": { "P0": 0, "P1": 0, "P2": 1, "P3": 0 },
+  "defects": [
+    {
+      "id": "QA-B13-01",
+      "severity": "P2",
+      "round": 1,
+      "status": "open",
+      "blocksBeta13Install": false,
+      "area": "衣橱详情弹层 / 操作反馈",
+      "title": "衣橱详情弹层内主按钮触发的 toast 被 .pw-modal-mask（z-index 1200）遮挡不可见",
+      "reproSteps": [
+        "新档进入 我的 → 金币商店 → 伙伴单品衣橱，打开发夹分类，点击审核件「宪法书签流苏发夹」弹出详情弹层",
+        "点击主按钮「审核中」（或待定件「成就待定」/ 套装件「集满解锁」/ 金币不足件「金币不足 · 还差 X」详情主按钮）",
+        "观察 0–800ms 屏幕：toast 文本在 DOM 存在但屏幕不可见"
+      ],
+      "expected": "弹层内点击后的拒绝/条件提示 toast 可见，或改用弹层内联提示 / 先关闭弹层",
+      "actual": "uni-toast（fixed z-index 999，500ms 时 opacity=1，文本「内容审核中，暂不可购买」，123,447,183×39）被 .pw-modal-mask（fixed z-index 1200，全屏 rgba(15,20,35,.48)）覆盖，500ms 截图无任何 toast 可见；审核中/成就待定/集满解锁/金币不足均受影响",
+      "impact": "详情弹层内所有 toast 反馈不可见，用户可能误以为点击无响应；业务结果正确（扣款/入库/拒绝均正确）",
+      "evidence": [
+        "data/round1.json#B13-R1-6",
+        "data/round1.json#B13-R1-7",
+        "screenshots/round1/09a-shop-review-detail.jpg",
+        "screenshots/round1/09c-toast-behind-modal-500ms.jpg",
+        "screenshots/round1/09-shop-review-toast.jpg",
+        "src/components/PartnerWardrobe.vue:1369-1372"
+      ],
+      "screenshots": [
+        "screenshots/round1/09a-shop-review-detail.jpg",
+        "screenshots/round1/09c-toast-behind-modal-500ms.jpg",
+        "screenshots/round1/09-shop-review-toast.jpg"
+      ],
+      "recommendation": "将 .pw-modal-mask z-index 降到 999 以下（如 900），或弹层内改用内联反馈条，或在 requestBuy 拒绝时先 closeDetail() 再 toast"
+    }
+  ],
+  "regression": [
+    {
+      "id": "P3-1",
+      "title": "审核件被拒 toast 应为「内容审核中」",
+      "status": "已修复",
+      "detail": "toast 文本为「内容审核中，暂不可购买」，不含旧词「成就待定」；构建产物中旧文案「成就待定件，无法购买」0 处，新文案「含内容审核中或已锁定的件，无法购买」存在（可见性受 QA-B13-01 影响）",
+      "evidence": ["data/round1.json#B13-R1-6"]
+    },
+    {
+      "id": "P3-2",
+      "title": "没有可购项时「购买」禁用且不提交",
+      "status": "已修复",
+      "detail": "仅锁定件试穿时 dock「试穿 4 件 · 可购 0 件 · 0 金币」，购买按钮 data-disabled=true / aria-disabled=true / is-disabled / 购买 0；触发点击不扣款、不入库、不弹确认；事务层 buyPartnerLayer(s) 返回 locked",
+      "evidence": ["data/round1.json#B13-R1-7", "screenshots/round1/12-locked-only-dock.jpg"]
+    }
+  ],
+  "knownTodo": [
+    {
+      "id": "KNOWN-APK-POINTER",
+      "title": "updates/version.json → packages.apk 仍指 2.1.4/2014",
+      "detail": "顶层 apkVersionName=2.1.5-beta.13 / apkVersion=2026 已对齐；packages.apk.url=apk/spacetime-2.1.4-2014.apk、size=14139420、sha256=2b938179…a16789f。按任务口径为已知发布前待办，不计本轮新缺陷",
+      "evidence": ["data/round2a.json#B13-R2-1"]
+    }
+  ],
+  "observations": [
+    { "id": "OBS-01", "text": "SPA 直接 hash 跳回缓存伙伴页实例时不重读商店偏好；刷新/重新进入（真实路径）正确恢复分类与筛选" },
+    { "id": "OBS-02", "text": "14 槽位依次预览时 mask 按 applyFaceConflicts 自动替换 glasses，dock 最终 13 件，符合互斥规则" },
+    { "id": "OBS-03", "text": "375 下浮钮与 dock 右缘相交但 z 层级正确，dock 按钮命中测试与真实点击均通过" },
+    { "id": "OBS-04", "text": "默认件 hat-graduate 归入我的旧款 1/1 不计入 205；旧档审核旧持有件不计入分类已得（31+5+1=37）" },
+    { "id": "OBS-05", "text": "成就种子二次启动时其他经典成就批量结算（金币 500→780、经验 120→295、成就 4→15），发饰账本与 owned 不重复" },
+    { "id": "OBS-06", "text": "第一轮 failedRequests=6 均为 R1-2 主动 reload 取消的预取 chunk/icon（net::ERR_ABORTED，同一毫秒），failedResponses=0、consoleErrors=0，非产品错误" }
+  ],
+  "statistics": {
+    "round1": { "tests": 8, "assertions": 123, "failedTests": 0, "failedAssertions": 0, "consoleErrors": 0, "failedResponses": 0, "pageErrors": 0, "failedRequests": 6, "failedRequestsNote": "全部为 reload 取消预取，预期注入" },
+    "round2": { "tests": 12, "assertions": 541, "failedTests": 0, "failedAssertions": 0, "consoleErrors": 0, "failedResponses": 0, "pageErrors": 0, "failedRequests": 0 },
+    "total": { "tests": 20, "assertions": 664, "failedTests": 0, "failedAssertions": 0, "consoleErrors": 0, "failedResponses": 0, "pageErrors": 0, "failedRequests": 6 }
+  }
+}

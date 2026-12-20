@@ -1,0 +1,355 @@
+{
+  "name": "round2a",
+  "startedAt": "2026-12-20T03:27:17.993Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "B12-R2-1",
+      "name": "118 件新服饰：货架/商店覆盖、22 件逐槽位抽样试穿、商店购买与锁定",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "117 件可见新件全部在货架（仅 mor-007 排除）"
+        },
+        {
+          "ok": true,
+          "msg": "货架标签：86 成就解锁 / 13 内容审核中 / 18 金币价"
+        },
+        {
+          "ok": true,
+          "msg": "新件槽位行正确"
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-hat-feather 灰羽侧戴头饰] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-hat-crane 纸鹤侧戴小帽] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw5-hat-koala 趴伏考拉低帽座头饰] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-clip-oracle 甲骨刻符圆边发夹] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-clip-daisy 小雏菊发夹] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw8-clip-armor 圆边陶棕甲片发夹] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-ear-shell 橙红扇贝耳坠] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-ear-cherry 樱桃耳坠] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-mask-scale 珠光鱼鳞侧颊面饰] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw2-mask-butterfly 蝶翼侧颊面具] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-back-seedbag 自然种子小背袋] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-back-orbit-pack 星轨探索包] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[cw3-tool-gavel 圆边木法槌握具] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-tool-field-lens 山野观察镜] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-glass-hex 蜂巢六边镜] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[ah1-glass-browline 复古眉线半框镜] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-coat-cloud 云纹研学衣] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-coat-sun 暖阳骑行衣] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-bottom-wide-denim 宽腿牛仔裤] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-bottom-winter-cargo 御寒工装裤] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-shoe-mary-jane 星扣玛丽珍] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "[b7-shoe-trail 山野登山短靴] 试穿/3D/清空"
+        },
+        {
+          "ok": true,
+          "msg": "试穿不改 owned/金币"
+        },
+        {
+          "ok": true,
+          "msg": "抽样 22 件全部通过"
+        },
+        {
+          "ok": true,
+          "msg": "商店 117 件新件状态正确、无 mor-007"
+        },
+        {
+          "ok": true,
+          "msg": "身体件云纹研学衣金币购买/穿戴"
+        },
+        {
+          "ok": true,
+          "msg": "成就解锁/审核中件点击不扣款不入库"
+        },
+        {
+          "ok": true,
+          "msg": "API：成就/审核/mor-007 不可购买、不可强制穿戴、批量整单拒绝"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "shelfRows": 14,
+        "shelfNew": 117,
+        "shelfBad": 0,
+        "sample": 22,
+        "sampleFail": [],
+        "shopRows": 248,
+        "shopMissing": [],
+        "shopBad": 0,
+        "api": [
+          "locked",
+          "locked",
+          "locked",
+          "locked"
+        ]
+      }
+    },
+    {
+      "id": "B12-R2-2",
+      "name": "发色、7 槽位组合、面具冲突、透明镜片+虹膜、潜水盔清件",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "发色 hc-honey 生效"
+        },
+        {
+          "ok": true,
+          "msg": "发色切回 hc-ink"
+        },
+        {
+          "ok": true,
+          "msg": "7 槽位组合 look 生效"
+        },
+        {
+          "ok": true,
+          "msg": "组合 headwear 子对象可见"
+        },
+        {
+          "ok": true,
+          "msg": "组合 hairClip 子对象可见"
+        },
+        {
+          "ok": true,
+          "msg": "组合 glasses 子对象可见"
+        },
+        {
+          "ok": true,
+          "msg": "组合 iris 子对象可见"
+        },
+        {
+          "ok": true,
+          "msg": "组合 ear 子对象可见"
+        },
+        {
+          "ok": true,
+          "msg": "组合 back 子对象可见"
+        },
+        {
+          "ok": true,
+          "msg": "组合 tool 子对象可见"
+        },
+        {
+          "ok": true,
+          "msg": "scale 面具清眼镜且与发夹/虹膜共存"
+        },
+        {
+          "ok": true,
+          "msg": "狐狸面具隐藏发夹渲染但保留 ID"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔清发夹/眼镜/耳饰/面具"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔保留虹膜/背饰/手持"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔隐藏头发且 owned 不减"
+        },
+        {
+          "ok": true,
+          "msg": "换帽后头发恢复"
+        },
+        {
+          "ok": true,
+          "msg": "被清配件不自动恢复"
+        },
+        {
+          "ok": true,
+          "msg": "透明镜片与虹膜共存"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "finalLook": {
+          "mood": "happy",
+          "headwear": "hat-paper-boat",
+          "back": "cw3-back-seedbag",
+          "glasses": "ah1-glass-hex",
+          "iris": "b6-iris-galaxy",
+          "tool": "cw3-tool-gavel",
+          "hairColor": "hc-ink"
+        },
+        "children": {
+          "iris": {
+            "itemId": "b6-iris-galaxy",
+            "meshes": 14,
+            "visible": true
+          },
+          "back": {
+            "itemId": "cw3-back-seedbag",
+            "meshes": 16,
+            "visible": true
+          },
+          "tool": {
+            "itemId": "cw3-tool-gavel",
+            "meshes": 6,
+            "visible": true
+          },
+          "headwear": {
+            "itemId": "hat-paper-boat",
+            "meshes": 5,
+            "visible": true
+          },
+          "glasses": {
+            "itemId": "ah1-glass-hex",
+            "meshes": 11,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "id": "B12-R2-3",
+      "name": "beta.10 旧存档升级：旧数据不丢、新件状态正确、不误发成就、二次启动持久",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧档首页渲染"
+        },
+        {
+          "ok": true,
+          "msg": "金币/等级/经验/答题累计保留"
+        },
+        {
+          "ok": true,
+          "msg": "37 件旧 owned 全部保留"
+        },
+        {
+          "ok": true,
+          "msg": "19 个旧外观字段全部保留"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 6 件 + 残片 23 保留"
+        },
+        {
+          "ok": true,
+          "msg": "5 项旧成就与旧账本保留"
+        },
+        {
+          "ok": true,
+          "msg": "未达 30 题不触发补发，非旧档持有的 88 件成就绑定件未自动拥有"
+        },
+        {
+          "ok": true,
+          "msg": "旧外观正常渲染 3D"
+        },
+        {
+          "ok": true,
+          "msg": "新件状态正确 & mor-007 货架隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动旧档持久"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": 37,
+        "layers": 19,
+        "achievements": [
+          "first_blood",
+          "answer_30",
+          "correct_30",
+          "combo_5",
+          "review_50"
+        ],
+        "newStates": {
+          "sMusic": "成就解锁",
+          "sLaw": "内容审核中",
+          "sBody": "190 金币",
+          "sMor": 0
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 3,
+    "assertions": 59,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T03:30:58.958Z",
+  "passed": true
+}

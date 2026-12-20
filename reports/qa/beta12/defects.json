@@ -1,0 +1,124 @@
+{
+  "project": "space-time-explorer",
+  "version": "2.1.5-beta.12",
+  "versionCode": 2025,
+  "commit": "8c8f0c9fd2a79c54b938f6b42674c191f2115142",
+  "testedAt": "2026-12-20",
+  "environment": {
+    "h5Url": "http://127.0.0.1:8972/",
+    "sw": "v2.1.5-beta.12-00523a89",
+    "node": "v22.23.4",
+    "chrome": "157.0.8103.38",
+    "playwright": "1.67.0-alpha-2026-12-17",
+    "adb": false,
+    "apkFileProvided": false,
+    "apkInstallVerified": false,
+    "apkNote": "环境无 adb、未提供 APK 文件；APK 安装与覆盖升级未验证，以该 commit 生产 H5 等价验证"
+  },
+  "expectedApk": {
+    "versionName": "2.1.5-beta.12",
+    "versionCode": 2025,
+    "size": 41853922,
+    "sha256Prefix": "c977a78e",
+    "sha256Suffix": "c07c2aa"
+  },
+  "regression": [
+    {
+      "id": "DEF-01/02",
+      "title": "版本口径 2.1.4/2014 未对齐",
+      "status": "部分修复（未关闭）",
+      "detail": "package.json / manifest / gradle / 关于页 / 服务端 SW / updates/version.json 顶层均已为 2.1.5-beta.12 / 2025，npm run check-version EXIT=0；但 updates/version.json 的 packages.apk 仍指向 2.1.4/2014 旧包，见 QA-B12-01",
+      "evidence": ["data/round1.json#B12-R1-1", "logs/check-version.log", "logs/round1.log"]
+    },
+    {
+      "id": "DEF-03",
+      "title": "断网首开未看藏品详情空白",
+      "status": "已修复",
+      "detail": "断网首开显示本地占位图（192px data:image/webp）+「图片加载失败｜重试」；离线重试仍占位不空白；恢复网络重试回到实时 3D（单 canvas、阴影开启、上下文平衡）",
+      "evidence": ["data/round1.json#B12-R1-2", "data/round2b.json#B12-R2-6", "screenshots/round1/02-def03-offline-local-placeholder.jpg", "screenshots/round1/03-def03-offline-retry.jpg", "screenshots/round1/04-def03-online-retry-live.jpg"]
+    }
+  ],
+  "defects": [
+    {
+      "id": "QA-B12-01",
+      "severity": "P1",
+      "round": 1,
+      "status": "open",
+      "area": "版本/云更新清单",
+      "title": "updates/version.json 的 packages.apk 仍指向旧包 2.1.4/2014（且 updates/apk 下无 beta.12 APK）",
+      "reproSteps": [
+        "git checkout 8c8f0c9fd2a79c54b938f6b42674c191f2115142",
+        "查看 updates/version.json 的 packages.apk 字段",
+        "查看 updates/apk/ 目录与 updates/apk/README.md",
+        "运行 npm run check-version"
+      ],
+      "expected": "packages.apk 指向 beta.12/2025 的 APK（url 如 apk/spacetime-2.1.5-beta.12-2025.apk，size 41853922，sha256 c977a78e…c07c2aa）；updates/apk/ 存在对应 APK；check-version 能校验该字段",
+      "actual": "顶层 apkVersionName=2.1.5-beta.12 / apkVersion=2025 / contentVersion=2026121503 已更新，但 packages.apk={url:'apk/spacetime-2.1.4-2014.apk', sha256:'2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f', size:14139420}；updates/apk/ 仅有 README.md；npm run check-version EXIT=0（脚本仅校验顶层字段，不校验 packages.apk）",
+      "impact": "应用内更新检查/云更新下发会把旧版 2.1.4/2014 APK 当作最新包；beta.12 覆盖升级链路不可用；校验和与任务口径 APK 不一致",
+      "evidence": ["data/round1.json#B12-R1-1", "logs/round1.log", "logs/check-version.log", "updates/version.json", "updates/apk/README.md"],
+      "screenshots": [],
+      "recommendation": "打包后将 beta.12 APK 放入 updates/apk/ 并更新 packages.apk 的 url/size/sha256；在 scripts/check-version.mjs 增加 packages.apk 文件名/大小/存在性校验",
+      "note": "本环境无 adb、无 APK 文件，已安装包与覆盖升级本身未验证"
+    },
+    {
+      "id": "QA-B12-02",
+      "severity": "P3",
+      "round": 1,
+      "status": "open",
+      "area": "弱网性能（实时 3D）",
+      "title": "480kbps/120ms 首开详情耗时临界：归档 5 次中 1 次 18188ms，超 18s 阈值 188ms",
+      "reproSteps": [
+        "打开 http://127.0.0.1:8972/#/packageQuiz/collection/collection（新 context，阻断 SW，仅拥有 his-001 燧石火种）",
+        "CDP Network.emulateNetworkConditions：latency=120，downloadThroughput=uploadThroughput=480*1024/8 B/s",
+        "点击未看过的「燧石火种」详情，计时到 .collection-live-slot.is-ready"
+      ],
+      "expected": "≤ 18000 ms 成功出实时 3D",
+      "actual": "归档 5 次：18188 / 14321 / 14164 / 17224 / 14003 ms；全部成功出实时 3D（非回退、0 console error），第 1 次超阈值 188ms；GLB 277368 B 弱网传输 12.0–15.1s；软件渲染环境 SwiftShader",
+      "impact": "极弱网首开详情可能略超 18s 验收线，临界情况下可能触发 18s GLB 超时回退到 768 静态图",
+      "evidence": ["data/round1.json#B12-R1-5", "data/round2b.json#B12-R2-6", "logs/round1.log", "logs/weaknet-supplement.log"],
+      "screenshots": ["screenshots/round1/05-weaknet-480kbps-loading.jpg", "screenshots/round1/06-weaknet-480kbps-live.jpg"],
+      "recommendation": "在验收口径注明软件渲染 ±1s 抖动，或把详情 GLB 超时与验收阈值统一上调到 20–25s，或进一步压缩 GLB 体积"
+    },
+    {
+      "id": "QA-B12-03",
+      "severity": "P3",
+      "round": 1,
+      "status": "open",
+      "area": "成就/货架文案与交互",
+      "title": "审核件点「全部购买」被拒 toast 仍用旧词「成就待定」，且主按钮未禁用/隐藏",
+      "reproSteps": [
+        "新档进入伙伴页货架，滑到含审核件的分类（如发夹「宪法书签流苏发夹」标「内容审核中」）",
+        "点击该审核件进入试穿/待购状态，点击底部「全部购买」",
+        "观察 toast 与按钮状态"
+      ],
+      "expected": "文案与现有术语一致（「内容审核中」）；审核件不进入可购买集合或主按钮明确禁用",
+      "actual": "购买被正确拒绝（未扣金币、未发放审核件），toast 显示「含成就/套装解锁或成就待定件，无法购买」；「全部购买」仍为主按钮样式",
+      "impact": "仅文案与提示不一致，不影响资产与发放正确性（审核 14 件均不发放）",
+      "evidence": ["data/round1.json#B12-R1-8", "screenshots/round1/11-shelf-after-grant.jpg"],
+      "screenshots": ["screenshots/round1/11-shelf-after-grant.jpg"],
+      "recommendation": "toast 改为「含成就/套装解锁或内容审核中件，无法购买」；审核件试穿时隐藏或禁用「全部购买」"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-01",
+      "area": "阴影采样",
+      "text": "his-005 竹简实时阴影采样 touchesEdge=true（maxX=1），其余 3 件 false；alphaAvg 36.38、ratio 2.50% 正常，live/static 截图未见明显截断"
+    },
+    {
+      "id": "OBS-02",
+      "area": "375 视口版式",
+      "text": "375×812 收藏网格 5 列，单格约 62.2px，无横向溢出，长名称省略号截断；430 宽为 71.3px"
+    },
+    {
+      "id": "OBS-03",
+      "area": "WebGL 场景池",
+      "text": "反复进出伙伴页 6 轮：created 恒为 2（第 2→6 轮增量 0），active 最大 2，第 4 轮回收 1 个（disposed=1），JS 堆增量 -13.6MB，DOM 312→310，无泄漏"
+    },
+    {
+      "id": "OBS-04",
+      "area": "GLB 超时兜底",
+      "text": "his-007 挂起场景 18538ms 回退 768 静态图（18s 超时），期间无异常；与 18s 弱网验收线耦合"
+    }
+  ]
+}
