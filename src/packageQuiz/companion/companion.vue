@@ -23,7 +23,7 @@
         <view class="companion-hero" :class="{ 'is-poked': heroPoked }">
           <view ref="heroHomeRef" class="companion-hero-slot">
             <view ref="heroMoverRef" class="companion-hero-mover">
-              <Xingya3DAvatar v-if="useLayered" :w="previewOpen ? 300 : 300" :h="previewOpen ? 360 : 300" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" :express="face3dPick" />
+              <Xingya3DAvatar v-if="useLayered" :w="previewOpen ? 300 : 300" :h="previewOpen ? 360 : 300" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :theme="targetSubjectItem.id" :express="heroExpress" />
               <CompanionStage v-else :w="300" :h="300" view="full" :mood="userStore.companionMood.value" :layers="previewLayers" :express="facePick" :theme="figureTheme" />
             </view>
           </view>
@@ -187,7 +187,7 @@
         </view>
         <view class="collection-entry">
           <view v-for="item in collectionRecent" :key="item.id" class="collection-entry-item" @tap="goCollection">
-            <image class="collection-entry-img" :src="collectionFailed[item.id] ? PLACEHOLDER_ASSET : item.asset" mode="aspectFit" @error="collectionImgError(item)" />
+            <CollectionObjectImage class="collection-entry-img" :item="item" :owned="true" context="list" :lazy-load="false" />
             <text class="collection-entry-name">{{ item.name }}</text>
           </view>
           <text v-if="!collectionRecent.length" class="collection-entry-empty">还没发现收藏品，出游带一件回来</text>
@@ -329,6 +329,8 @@ import { lookHasLayers } from '../../utils/partnerCatalog'
 import { countOwnedCards } from '../../utils/cardUnlock'
 import XingyaThumb from '../../components/XingyaThumb.vue'
 import Xingya3DAvatar from '../../components/Xingya3DAvatar.vue'
+import CollectionObjectImage from '../collection/CollectionObjectImage.vue'
+import { normalizeExpression } from '../../v3/look-adapter.js'
 import SubjectSuitPanel from '../../components/SubjectSuitPanel.vue'
 import PartnerWardrobe from '../../components/PartnerWardrobe.vue'
 import PartnerFigure from '../../components/PartnerFigure.vue'
@@ -350,11 +352,12 @@ const faceOptions = [
   { key: 'surprised', label: '惊讶' },
   { key: 'sad', label: '低落' }
 ]
-// 3D 形象只复用 v1 四档嘴型，键名与 mood 枚举一致；空字符串 = 跟随心情
+// 3D 形象只保留 calm / happy / surprise 三档嘴型；空字符串 = 跟随心情。
+// 2.1.6：「思考」与「平静」是同一张脸，下架思考并隐藏入口；旧值统一回退平静。
 const face3dPick = ref('')
+const heroExpress = computed(() => normalizeExpression(face3dPick.value))
 const face3dOptions = [
   { key: 'calm', label: '平静' },
-  { key: 'think', label: '思考' },
   { key: 'happy', label: '开心' },
   { key: 'surprise', label: '惊讶' }
 ]
@@ -429,7 +432,6 @@ const onTargetChange = (e) => {
 const collectionState = computed(() => collectionProgress(userStore.companionCollection))
 const collectionOwned = computed(() => collectionState.value.subjects.reduce((sum, item) => sum + item.owned, 0))
 const collectionTotal = COLLECT_TOTAL
-const collectionFailed = ref({})
 const collectionRecent = computed(() => {
   const collection = userStore.companionCollection || {}
   const owned = collection.owned || []
@@ -442,10 +444,6 @@ const collectionRecent = computed(() => {
   }
   return items.slice(0, 3).map((item) => collectibleById(item.id)).filter(Boolean)
 })
-const collectionImgError = (item) => {
-  if (!item) return
-  collectionFailed.value = { ...collectionFailed.value, [item.id]: true }
-}
 const goCollection = () => {
   uni.navigateTo({ url: '/packageQuiz/collection/collection' })
 }

@@ -310,7 +310,7 @@ test('B3 云合并 / 旧存档 / 缓存键 / 渲染版本', () => {
   assert.equal(DEFAULT_COMPANION.companionOutfits.layers.mask, '')
 
   // 渲染版本提升；缓存键区分发夹/面具/耳饰/背饰/手持
-  assert.equal(AVATAR_RENDER_VERSION, 'r9-legacy-wardrobe-delist')
+  assert.equal(AVATAR_RENDER_VERSION, 'r10-2.1.6-initial-look')
   const baseOutfit = { top: 'history-robe', hairColor: 'hc-ink' }
   for (const change of [
     { hairClip: 'cw3-clip-oracle' }, { mask: 'cw3-mask-scale' }, { ear: 'cw3-ear-shell' },
@@ -319,7 +319,7 @@ test('B3 云合并 / 旧存档 / 缓存键 / 渲染版本', () => {
     const changed = { ...baseOutfit, ...change }
     assert.notEqual(outfitHash(changed), outfitHash(baseOutfit), JSON.stringify(change))
     const key = createAvatarCacheKey({ baseVersion: 'v1-x', view: 'quiz', outfit: changed, mood: 'neutral', size: 48, dpr: 2, renderVersion: AVATAR_RENDER_VERSION })
-    assert.ok(key.includes('r9-legacy-wardrobe-delist'), key)
+    assert.ok(key.includes('r10-2.1.6-initial-look'), key)
     assert.ok(key.includes(outfitHash(changed)), key)
     assert.notEqual(lookSnapshotKey(changed, 'quiz'), lookSnapshotKey(baseOutfit, 'quiz'), JSON.stringify(change))
   }

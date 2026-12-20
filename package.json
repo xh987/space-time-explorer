@@ -1,6 +1,6 @@
 {
   "name": "space-time-explorer-uniapp",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "scripts": {
     "dev:h5": "node scripts/build-quiz-assets.mjs && DEV_PORT=5273 uni",
     "test:xingya": "node --experimental-loader ./scripts/test-node-loader.mjs --test tests/xingya-*.test.js",

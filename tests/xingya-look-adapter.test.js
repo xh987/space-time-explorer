@@ -93,9 +93,10 @@ test('场景背景只在显式传入有效原型 ID 时启用，不随学科主�
   assert.equal(unknown.look.bg, undefined)
 })
 
-test('心情区间沿用已验收的 20/40/80 分界', () => {
+test('心情区间沿用已验收的 40/80 分界，20-39 回落平静（思考已下架）', () => {
   assert.equal(moodNumberToEnum(10), 'calm')
-  assert.equal(moodNumberToEnum(30), 'think')
+  assert.equal(moodNumberToEnum(30), 'calm')
+  assert.equal(moodNumberToEnum(39), 'calm')
   assert.equal(moodNumberToEnum(60), 'happy')
   assert.equal(moodNumberToEnum(85), 'surprise')
   assert.equal(moodNumberToEnum(NaN), 'happy')

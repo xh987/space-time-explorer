@@ -101,7 +101,8 @@ export function buildStarSproutAccessories() {
 
   // 嘴部位置由基础模型的脸部比例确定；使用独立的三维小嘴，避免改坏 UV 贴图。
   const mouths = {}
-  for (const mood of ['calm', 'happy', 'think', 'surprise']) {
+  // 2.1.6：思考嘴型（mouth-think）与平静同一张脸，已下架；旧调用传入 think 时回退 calm
+  for (const mood of ['calm', 'happy', 'surprise']) {
     const mouth = new THREE.Group()
     mouth.name = `mouth-${mood}`
     mouth.position.set(0, 2.68, 0.835)
@@ -115,8 +116,6 @@ export function buildStarSproutAccessories() {
       const tongue = mesh(mouth, 'happy-tongue', new THREE.SphereGeometry(1, 16, 10), material(0xe58d91), [0, -0.041, 0.018])
       tongue.scale.set(0.047, 0.022, 0.007)
       tube(mouth, [[-0.085, 0.012, 0.006], [-0.04, 0.033, 0.012], [0, 0.026, 0.014], [0.04, 0.033, 0.012], [0.085, 0.012, 0.006]], 0.007, material(DARK))
-    } else if (mood === 'think') {
-      tube(mouth, [[-0.045, -0.004, 0], [0.006, -0.014, 0.008], [0.052, 0.009, 0]], 0.008, material(DARK))
     } else {
       const open = mesh(mouth, 'surprised-mouth', new THREE.SphereGeometry(1, 18, 12), material(0x75434a), [0, -0.012, 0.008])
       open.scale.set(0.037, 0.052, 0.014)
@@ -134,7 +133,8 @@ export function buildStarSproutAccessories() {
     root,
     mouths,
     setMood(mood) {
-      for (const [name, mouth] of Object.entries(mouths)) mouth.visible = name === mood
+      const target = mood === 'think' ? 'calm' : mood
+      for (const [name, mouth] of Object.entries(mouths)) mouth.visible = name === target
     }
   }
 }

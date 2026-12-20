@@ -316,12 +316,12 @@ test('下架拦截：旧件不能穿戴/购买/批量购买；货架、商店衣
 })
 
 test('041 头像缓存失效重绘：渲染版本提升到 r9，旧件 look 与清层后 look 签名/快照键不同', () => {
-  assert.equal(AVATAR_RENDER_VERSION, 'r9-legacy-wardrobe-delist')
+  assert.equal(AVATAR_RENDER_VERSION, 'r10-2.1.6-initial-look')
   const oldLook = { hair: 'hair-short', glasses: 'face-glasses', mood: 'neutral' }
   const clearedLook = { mood: 'neutral' }
   assert.notEqual(lookSignature(oldLook), lookSignature(clearedLook))
   assert.notEqual(lookSnapshotKey(oldLook, 'quiz', 192, 2), lookSnapshotKey(clearedLook, 'quiz', 192, 2))
-  assert.ok(lookSignature(clearedLook).startsWith('r9-legacy-wardrobe-delist|'))
+  assert.ok(lookSignature(clearedLook).startsWith('r10-2.1.6-initial-look|'))
   const raw = oldSave()
   const migrated = migrateLegacyWardrobe(raw).data
   const oldSigFromLook = lookSignature({ hair: raw.companionOutfits.layers.hair, glasses: raw.companionOutfits.layers.glasses })

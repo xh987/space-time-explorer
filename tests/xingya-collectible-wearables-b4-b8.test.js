@@ -414,7 +414,7 @@ test('适配器 / WearableRig / 快照缓存键：58 件精确进入 look，rend
   assert.ok(visibleLayers(fullLook, 'full').includes('tool'))
 
   // 缓存键 / 签名：每件新衣都会改变签名；renderVersion 已提升
-  assert.equal(AVATAR_RENDER_VERSION, 'r9-legacy-wardrobe-delist')
+  assert.equal(AVATAR_RENDER_VERSION, 'r10-2.1.6-initial-look')
   const baseLook = layersToLook({}, 60, 'history')
   const baseSig = lookSignature(baseLook)
   const baseKey = lookSnapshotKey(baseLook, 'quiz', 64)

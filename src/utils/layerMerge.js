@@ -443,6 +443,22 @@ export function normalizeCompanionLayers(value) {
 // 迁移只处理整包命中同一学科套装（≥5 槽）且大多数件从未购买的情况：
 // 清空这些槽位，不动 owned（库存、已购与成就件全部保留）。
 const THEME_PRESET_SLOTS = ['headwear', 'glasses', 'top', 'back', 'tool', 'badge']
+// 2.1.6：旧版曾把历史主题的金币件整套写进 owned（对应 catalog.ownedByDefault('history')），
+// 玩家从未购买却默认穿着绿色 history 全套。只清这些默认穿戴层，不动 owned，避免误删付费件；
+// 若已持有历史成就徽章（history-badge）则视为活跃/已购存档，不参与清理。
+const LEGACY_HISTORY_THEME = THEMES.find((theme) => theme.id === 'history') || null
+const LEGACY_HISTORY_PAID_IDS = LEGACY_HISTORY_THEME
+  ? LEGACY_HISTORY_THEME.items.filter((item) => item.price > 0).map((item) => item.id)
+  : []
+function clearLegacyHistoryAutoGrant(layers, owned) {
+  if (!LEGACY_HISTORY_PAID_IDS.length) return
+  if (!LEGACY_HISTORY_PAID_IDS.every((id) => owned.includes(id))) return
+  if (owned.includes('history-badge')) return
+  const historyIds = new Set(LEGACY_HISTORY_THEME.items.map((item) => item.id))
+  Object.keys(layers).forEach((slot) => {
+    if (historyIds.has(layers[slot])) layers[slot] = ''
+  })
+}
 function clearDefaultThemePreset(layers, owned) {
   for (const theme of THEMES) {
     const preset = {}
@@ -481,6 +497,8 @@ export function normalizeCompanionOutfits(value) {
   const layers = normalizeCompanionLayers(v.layers)
   // 默认赠送装备迁移：整包学科套装且从未购买时清空，库存与已购件不动
   clearDefaultThemePreset(layers, owned)
+  // 旧版历史全套默认拥有遗留：清默认穿戴层，库存保留
+  clearLegacyHistoryAutoGrant(layers, owned)
   // 只保留已购件或成就件：旧版整套预设曾把未购单品直接写进 layers，
   // 等于绕过单件购买就能长期穿戴；读档/云合并时统一清掉，已合法购买的件不受影响。
   Object.keys(layers).forEach((key) => {

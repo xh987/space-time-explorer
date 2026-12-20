@@ -41,21 +41,21 @@ export function normalizeThemeId(theme) {
 export function moodNumberToEnum(value) {
   const raw = Number(value)
   const v = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 60
-  if (v < 20) return 'calm'
-  if (v < 40) return 'think'
+  // 2.1.6：思考（think）与平静共用同一张脸，已下架并回退平静；心情 20-39 同样回落平静
+  if (v < 40) return 'calm'
   if (v < 80) return 'happy'
   return 'surprise'
 }
 
 /**
- * 手动表情归一。v1 模型没有面部骨骼/morph，只能复用四档 3D 嘴型
- * （calm / think / happy / surprise），未知值与空值一律回落到“跟随心情”。
- * 旧 2D 立绘的 thinking / surprised / sad 在这里做别名；sad 没有对应嘴型，
- * 落到嘴角下垂的 think，避免误显示成微笑。
+ * 手动表情归一。v1 模型没有面部骨骼/morph，只保留三档 3D 嘴型
+ * （calm / happy / surprise），未知值与空值一律回落到“跟随心情”。
+ * 旧 2D 立绘的 thinking / surprised / sad 在这里做别名；思考（think）已下架，
+ * 旧存档或旧调用传入的 think/thinking/sad/low/down 一律回退 calm。
  */
 const EXPRESSION_ALIASES = {
   calm: 'calm', neutral: 'calm', peace: 'calm',
-  think: 'think', thinking: 'think', sad: 'think', low: 'think', down: 'think',
+  think: 'calm', thinking: 'calm', sad: 'calm', low: 'calm', down: 'calm',
   happy: 'happy', joy: 'happy', smile: 'happy',
   surprise: 'surprise', surprised: 'surprise', wow: 'surprise'
 }

@@ -213,8 +213,9 @@ export class XingyaScene {
       this.avatar = normalizeAvatar(source)
       this.scene.add(this.avatar)
       this.accessories = buildStarSproutAccessories()
+      // 2.1.6：seed-compass 是基础模型自带装饰，不是已购徽章；默认隐藏，避免被误认作初始佩戴的胸章
       const compass = this.accessories.root.getObjectByName('seed-compass')
-      if (compass) compass.visible = !this.wardrobeMode || !this.look?.badge
+      if (compass) compass.visible = false
       this.applyExpression()
       this.avatar.add(this.accessories.root)
       this.avatar.add(this.wearables.root)
@@ -271,7 +272,7 @@ export class XingyaScene {
     xingyaDebug.look = { ...look }
     this.wearables.applyLook(look)
     const compass = this.accessories?.root.getObjectByName('seed-compass')
-    if (compass) compass.visible = !this.wardrobeMode || !look.badge
+    if (compass) compass.visible = false
     this.syncSproutVisibility()
     this.applyTopColor()
     // 换上衣只重建 diffuse 贴图，嘴型是独立网格；这里显式补一次，避免任何重建流程清掉手动表情。

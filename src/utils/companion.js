@@ -4,7 +4,7 @@
  */
 
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
-import { itemById } from './partnerItems'
+import { itemById, WARDROBE_SLOTS } from './partnerItems'
 import { applyLegacyWardrobeRefund, isLegacyWardrobeItem, stripLegacyWardrobeItems } from './legacyWardrobeRefund'
 import { itemMeta } from './partnerCatalog'
 import { faceConflictSlots } from '../v3/face-rules.js'
@@ -38,6 +38,7 @@ import {
   normalizeCompanionCards,
   normalizeCompanionCardSets,
   normalizeCompanionOutfits,
+  normalizeCompanionLayers,
   normalizeCompanionExpedition,
   normalizeCompanionPassive,
   normalizeCompanionExpDaily,
@@ -840,6 +841,30 @@ export function migrateLegacyWardrobe(user) {
       ledger: next.companionOutfits.legacyItemRefunds
     }
   }
+}
+
+/**
+ * 2.1.6 默认穿戴清理迁移（持久化）：
+ * 只清「未拥有却被默认穿上」的层（含旧绿色历史全套遗留），owned 与已购件原样保留。
+ * 返回 clearedSlots 供测试/日志核对；无变化时 nochange 不写盘。
+ */
+export function migrateLegacyDefaultWear(user) {
+  const raw = user && typeof user === 'object' ? user : {}
+  const rawOutfits = raw.companionOutfits && typeof raw.companionOutfits === 'object'
+    ? raw.companionOutfits
+    : {}
+  const before = normalizeCompanionLayers(rawOutfits.layers)
+  const next = normalizeCompanionFields(raw)
+  const after = next.companionOutfits.layers
+  const clearedSlots = []
+  WARDROBE_SLOTS.forEach((slot) => {
+    const id = before[slot]
+    if (id && after[slot] !== id) clearedSlots.push({ slot, id })
+  })
+  if (!clearedSlots.length) {
+    return { reason: 'nochange', result: { ok: true, skipped: true, migrated: false, clearedSlots: [] } }
+  }
+  return { data: next, result: { ok: true, skipped: false, migrated: true, clearedSlots } }
 }
 
 /**

@@ -24,7 +24,8 @@ export const AVATAR_BASE_VERSION = 'v1-c12e55be'
 // 藏品改服装饰品 B4–B8：新增 58 件（发夹/头饰/耳饰/背饰/手持），再提升一次使旧头像缓存失效。
 // 藏品改服装饰品 B3：补入 12 件（头饰/发夹/耳饰/面饰/背饰/手持），再提升一次使旧头像缓存失效。
 // beta.15 旧服装配饰下架（QA 041）：旧件穿戴层清空后提升渲染版本，旧头像快照缓存失效重绘。
-export const AVATAR_RENDER_VERSION = 'r9-legacy-wardrobe-delist'
+// 2.1.6：初始形象去掉默认绿色历史外套与内置罗盘、下架思考表情，提升渲染版本让旧头像快照失效。
+export const AVATAR_RENDER_VERSION = 'r10-2.1.6-initial-look'
 
 // 取景 → 离屏容器尺寸（相机取景同 scene.js 的 view）与输出像素
 // quiz：给答题页小图用，按全身取景渲染（手持/背饰只有全身档才显示），

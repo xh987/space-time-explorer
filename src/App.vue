@@ -98,6 +98,12 @@ export default {
     } catch (e) {
       console.warn('[companion] illustration refund skipped:', e)
     }
+    // 2.1.6 默认穿戴清理：旧档未拥有却被默认穿上的层持久清掉（保留 owned 与已购件），静默幂等
+    try {
+      useUserStore().cleanLegacyDefaultWear()
+    } catch (e) {
+      console.warn('[companion] default wear cleanup skipped:', e)
+    }
     // 云服务：单机模式完全不初始化同步；否则恢复上次登录并按需静默同步一次
     if (STANDALONE) {
       // 单机：每天首次启动留一份本机四层快照，个人页「本机备份」始终可用

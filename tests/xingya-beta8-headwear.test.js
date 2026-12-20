@@ -352,7 +352,7 @@ test('头像缓存键含头饰与 renderVersion；换帽后签名 / 快照键 / 
   const diver = layersToLook({ headwear: 'helm-diver', iris: 'b6-iris-galaxy' }, 60, 'history')
   assert.notEqual(lookSignature(boat), lookSignature(rocket))
   assert.notEqual(lookSignature(rocket), lookSignature(diver))
-  assert.equal(AVATAR_RENDER_VERSION, 'r9-legacy-wardrobe-delist')
+  assert.equal(AVATAR_RENDER_VERSION, 'r10-2.1.6-initial-look')
   assert.ok(lookSignature(rocket).startsWith(`${AVATAR_RENDER_VERSION}|`))
   const key48 = lookSnapshotKey(rocket, 'quiz', 48, 1)
   const key64 = lookSnapshotKey(rocket, 'quiz', 64, 1)

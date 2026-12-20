@@ -1,0 +1,929 @@
+{
+  "site": "/workspace/space-time-explorer-rbcsle3h/dist/build/h5",
+  "profiles": {
+    "430x932-dpr2": {
+      "steps": [
+        {
+          "step": "fresh_initial_look",
+          "ok": true,
+          "ms": 2195,
+          "value": {
+            "owned": [],
+            "layerCount": 0,
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "heroLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            },
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ]
+          }
+        },
+        {
+          "step": "fresh_quiz_avatar",
+          "ok": true,
+          "ms": 3074,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "legacy_green_save",
+          "ok": true,
+          "ms": 7855,
+          "value": {
+            "owned": [
+              "history-cap",
+              "history-glasses",
+              "history-robe",
+              "history-scroll",
+              "history-scrollpack"
+            ],
+            "layers": {
+              "top": "",
+              "glasses": "",
+              "headwear": "",
+              "badge": ""
+            },
+            "rawTop": null,
+            "heroLook": {
+              "mood": "happy"
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "legacy_quiz_avatar",
+          "ok": true,
+          "ms": 2766,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "expression_delist_think",
+          "ok": true,
+          "ms": 3357,
+          "value": {
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ],
+            "clickResult": {
+              "clicked": true,
+              "chips": [
+                "平静",
+                "开心",
+                "惊讶"
+              ]
+            },
+            "legacyCall": {
+              "expression": "calm",
+              "mouths": {
+                "mouth-calm": true,
+                "mouth-happy": false,
+                "mouth-surprise": false
+              },
+              "hasThinkMesh": false
+            }
+          }
+        },
+        {
+          "step": "collection_preview_256",
+          "ok": true,
+          "ms": 9830,
+          "value": {
+            "previewImgs": [
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+                "w": 55,
+                "h": 55
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+                "w": 55,
+                "h": 55
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+                "w": 55,
+                "h": 55
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "old2d": [],
+            "allRequests": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "collection_page_compare",
+          "ok": true,
+          "ms": 4187,
+          "value": {
+            "historyCells": [
+              {
+                "name": "燧石火种",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "半两钱",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-001.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+            ],
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    "430x932-dpr3": {
+      "steps": [
+        {
+          "step": "fresh_initial_look",
+          "ok": true,
+          "ms": 2566,
+          "value": {
+            "owned": [],
+            "layerCount": 0,
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "heroLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            },
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ]
+          }
+        },
+        {
+          "step": "fresh_quiz_avatar",
+          "ok": true,
+          "ms": 2835,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "legacy_green_save",
+          "ok": true,
+          "ms": 7993,
+          "value": {
+            "owned": [
+              "history-cap",
+              "history-glasses",
+              "history-robe",
+              "history-scroll",
+              "history-scrollpack"
+            ],
+            "layers": {
+              "top": "",
+              "glasses": "",
+              "headwear": "",
+              "badge": ""
+            },
+            "rawTop": null,
+            "heroLook": {
+              "mood": "happy"
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "legacy_quiz_avatar",
+          "ok": true,
+          "ms": 2043,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "expression_delist_think",
+          "ok": true,
+          "ms": 3611,
+          "value": {
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ],
+            "clickResult": {
+              "clicked": true,
+              "chips": [
+                "平静",
+                "开心",
+                "惊讶"
+              ]
+            },
+            "legacyCall": {
+              "expression": "calm",
+              "mouths": {
+                "mouth-calm": true,
+                "mouth-happy": false,
+                "mouth-surprise": false
+              },
+              "hasThinkMesh": false
+            }
+          }
+        },
+        {
+          "step": "collection_preview_256",
+          "ok": true,
+          "ms": 9739,
+          "value": {
+            "previewImgs": [
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+                "w": 55,
+                "h": 55
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+                "w": 55,
+                "h": 55
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+                "w": 55,
+                "h": 55
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "old2d": [],
+            "allRequests": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        },
+        {
+          "step": "collection_page_compare",
+          "ok": true,
+          "ms": 4263,
+          "value": {
+            "historyCells": [
+              {
+                "name": "燧石火种",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "半两钱",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-001.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+            ],
+            "doc": {
+              "sw": 430,
+              "inner": 430
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    "375x812-dpr2": {
+      "steps": [
+        {
+          "step": "fresh_initial_look",
+          "ok": true,
+          "ms": 2191,
+          "value": {
+            "owned": [],
+            "layerCount": 0,
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "heroLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            },
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ]
+          }
+        },
+        {
+          "step": "fresh_quiz_avatar",
+          "ok": true,
+          "ms": 2833,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "legacy_green_save",
+          "ok": true,
+          "ms": 8014,
+          "value": {
+            "owned": [
+              "history-cap",
+              "history-glasses",
+              "history-robe",
+              "history-scroll",
+              "history-scrollpack"
+            ],
+            "layers": {
+              "top": "",
+              "glasses": "",
+              "headwear": "",
+              "badge": ""
+            },
+            "rawTop": null,
+            "heroLook": {
+              "mood": "happy"
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "legacy_quiz_avatar",
+          "ok": true,
+          "ms": 1969,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "expression_delist_think",
+          "ok": true,
+          "ms": 3336,
+          "value": {
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ],
+            "clickResult": {
+              "clicked": true,
+              "chips": [
+                "平静",
+                "开心",
+                "惊讶"
+              ]
+            },
+            "legacyCall": {
+              "expression": "calm",
+              "mouths": {
+                "mouth-calm": true,
+                "mouth-happy": false,
+                "mouth-surprise": false
+              },
+              "hasThinkMesh": false
+            }
+          }
+        },
+        {
+          "step": "collection_preview_256",
+          "ok": true,
+          "ms": 9677,
+          "value": {
+            "previewImgs": [
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+                "w": 48,
+                "h": 48
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+                "w": 48,
+                "h": 48
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+                "w": 48,
+                "h": 48
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "old2d": [],
+            "allRequests": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "collection_page_compare",
+          "ok": true,
+          "ms": 4063,
+          "value": {
+            "historyCells": [
+              {
+                "name": "燧石火种",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "半两钱",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-001.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+            ],
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    "375x812-dpr3": {
+      "steps": [
+        {
+          "step": "fresh_initial_look",
+          "ok": true,
+          "ms": 2190,
+          "value": {
+            "owned": [],
+            "layerCount": 0,
+            "layers": {
+              "hair": "",
+              "hairColor": "",
+              "headwear": "",
+              "hairClip": "",
+              "ear": "",
+              "face": "",
+              "mouth": "",
+              "beard": "",
+              "glasses": "",
+              "mask": "",
+              "iris": "",
+              "top": "",
+              "bottom": "",
+              "shoes": "",
+              "gloves": "",
+              "back": "",
+              "tool": "",
+              "badge": "",
+              "bg": ""
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "heroLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            },
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ]
+          }
+        },
+        {
+          "step": "fresh_quiz_avatar",
+          "ok": true,
+          "ms": 2805,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "legacy_green_save",
+          "ok": true,
+          "ms": 7808,
+          "value": {
+            "owned": [
+              "history-cap",
+              "history-glasses",
+              "history-robe",
+              "history-scroll",
+              "history-scrollpack"
+            ],
+            "layers": {
+              "top": "",
+              "glasses": "",
+              "headwear": "",
+              "badge": ""
+            },
+            "rawTop": null,
+            "heroLook": {
+              "mood": "happy"
+            },
+            "debugLook": {
+              "mood": "happy"
+            },
+            "compassVisible": false,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "legacy_quiz_avatar",
+          "ok": true,
+          "ms": 2016,
+          "value": {
+            "questionVisible": true,
+            "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "layers": {
+              "top": ""
+            },
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "expression_delist_think",
+          "ok": true,
+          "ms": 3413,
+          "value": {
+            "chips": [
+              "平静",
+              "开心",
+              "惊讶"
+            ],
+            "clickResult": {
+              "clicked": true,
+              "chips": [
+                "平静",
+                "开心",
+                "惊讶"
+              ]
+            },
+            "legacyCall": {
+              "expression": "calm",
+              "mouths": {
+                "mouth-calm": true,
+                "mouth-happy": false,
+                "mouth-surprise": false
+              },
+              "hasThinkMesh": false
+            }
+          }
+        },
+        {
+          "step": "collection_preview_256",
+          "ok": true,
+          "ms": 9739,
+          "value": {
+            "previewImgs": [
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+                "w": 48,
+                "h": 48
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+                "w": 48,
+                "h": 48
+              },
+              {
+                "src": "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+                "w": 48,
+                "h": 48
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "old2d": [],
+            "allRequests": [
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+            ],
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        },
+        {
+          "step": "collection_page_compare",
+          "ok": true,
+          "ms": 4168,
+          "value": {
+            "historyCells": [
+              {
+                "name": "燧石火种",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "半两钱",
+                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              },
+              {
+                "name": "未发现",
+                "img": ""
+              }
+            ],
+            "list256": [
+              "/static/collection-3d/v1.1/images/list-256/his-001.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+            ],
+            "doc": {
+              "sw": 375,
+              "inner": 375
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    }
+  }
+}

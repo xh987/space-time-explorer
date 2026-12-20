@@ -26,6 +26,7 @@ import {
   outingCompanion as outingCompanionState,
   refundLegacyOutfits as refundLegacyOutfitsState,
   migrateLegacyWardrobe as migrateLegacyWardrobeState,
+  migrateLegacyDefaultWear as migrateLegacyDefaultWearState,
   buyCharacter as buyCharacterState,
   refundDelistedIllustration as refundIllustrationState,
   wearLayer as wearLayerState,
@@ -623,6 +624,16 @@ export const useUserStore = defineStore('user', {
       }
       if (res && res.result && typeof res.result === 'object') return res.result
       return { ok: false, reason: (res && res.reason) || 'abort', migrated: false, refunded: 0, items: [], clearedSlots: [] }
+    },
+
+    // 2.1.6 默认穿戴清理：把「未拥有却默认穿上」的旧层从存储里持久清掉，保留 owned/已购件
+    cleanLegacyDefaultWear() {
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => migrateLegacyDefaultWearState(payload))
+      if (res && res.data && res.reason !== 'damaged' && res.reason !== 'nochange') {
+        this.applyCompanionData(res.data)
+      }
+      if (res && res.result && typeof res.result === 'object') return res.result
+      return { ok: false, reason: (res && res.reason) || 'abort', migrated: false, clearedSlots: [] }
     },
 
     // 角色购买/切换：未拥有扣币入库并切换，已拥有只切换性格
