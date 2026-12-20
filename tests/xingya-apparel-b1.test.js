@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ACHIEVEMENT_ITEM_BINDINGS } from '../src/utils/achievementUnlocks.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -93,7 +94,7 @@ const BODY = {
 
 const LOWER_CATALOG = new Map([...BOTTOMS_SHOES_ITEM_MAP, ...APPAREL_BODY_B1_MAP])
 
-test('头面部 18 件进入 catalog / 商店，名称槽位价格按 items.json；achievementId=null 锁成就待定、不可购买、不伪造成就', () => {
+test('头面部 18 件进入 catalog / 商店，名称槽位价格按 items.json；绑定星芽成就、不可金币购买', () => {
   assert.equal(APPAREL_HEAD_B1_TAG, 'ah1')
   assert.equal(APPAREL_HEAD_B1_ITEMS.length, 18)
   assert.equal(APPAREL_HEAD_B1_IDS.length, 18)
@@ -119,18 +120,22 @@ test('头面部 18 件进入 catalog / 商店，名称槽位价格按 items.json
     assert.equal(item.hideSprout, expected.slot === 'headwear', id)
     assert.equal(item.placement, undefined, `${id} 不得重复叠加 placement`)
     assert.ok(item.model.endsWith(`xingya-apparel-head-b1/models/${id}.glb`), id)
-    // 18 件显式 achievementId=null：不得伪造任何成就 ID
-    assert.equal(item.achievement, null, `${id} 不得伪造成就 ID`)
-    assert.equal(item.achievementPending, true, id)
-    assert.ok(item.condition.includes('待定'), id)
+    // 18 件绑定星芽成就：不可金币购买，未达成前锁定
+    const binding = ACHIEVEMENT_ITEM_BINDINGS[id]
+    assert.ok(binding, `${id} 应有星芽成就绑定`)
+    assert.equal(item.achievement, binding.achievementId, id)
+    assert.equal(item.achievementPending, false, id)
+    assert.equal(item.kind, 'achievement', id)
+    assert.ok(item.condition.includes(binding.achievementName), id)
     const formal = itemById(id)
     assert.ok(formal, `${id} 应在正式商店目录`)
     assert.equal(formal.name, expected.name, id)
     assert.equal(formal.slot, expected.slot, id)
     assert.equal(formal.price, expected.price, id)
-    assert.equal(formal.achievement, undefined, `${id} 商店不得出现伪造成就`)
-    assert.equal(formal.achievementPending, true, id)
-    assert.equal(formal.condition, '成就绑定待定（暂按锁定处理）', id)
+    assert.equal(formal.achievement, binding.achievementId, id)
+    assert.equal(formal.achievementPending, undefined, id)
+    assert.equal(formal.kind, 'achievement', id)
+    assert.ok(formal.condition.includes(binding.achievementName), id)
     assert.equal(formal.theme, 'ah1', id)
     assert.equal(formal.visibility, 'head', id)
     assert.equal(formal.minSize, 56, id)
@@ -690,9 +695,9 @@ test('映射汇总与旧批次回归：36 件精确呈现；头饰 8 / 配饰 20
   const rows = createItemMapping()
   const summary = mappingSummary(rows)
   assert.equal(summary.exact, 198)
-  assert.equal(summary.accessAchievement, 18)
-  assert.equal(summary.achievementPending, 102)
-  assert.equal(summary.definitionNeeded, 102)
+  assert.equal(summary.accessAchievement, 118)
+  assert.equal(summary.achievementPending, 2)
+  assert.equal(summary.definitionNeeded, 2)
   assert.equal(summary.previewOnly, 0)
   assert.equal(summary.prototypeOnly, 0)
   for (const [id, expected] of Object.entries(HEAD)) {
@@ -702,9 +707,9 @@ test('映射汇总与旧批次回归：36 件精确呈现；头饰 8 / 配饰 20
     assert.equal(row.renderStatus, 'exact', id)
     assert.equal(row.slot, expected.slot, id)
     assert.equal(row.price, expected.price, id)
-    assert.equal(row.achievement, null, id)
-    assert.equal(row.accessStatus, 'achievement-pending', id)
-    assert.equal(row.achievementStatus, 'missing-definition', id)
+    assert.equal(row.achievement, ACHIEVEMENT_ITEM_BINDINGS[id].achievementId, id)
+    assert.equal(row.accessStatus, 'achievement', id)
+    assert.equal(row.achievementStatus, 'linked', id)
   }
   for (const [id, expected] of Object.entries(BODY)) {
     const row = rows.find((entry) => entry.formalId === id)

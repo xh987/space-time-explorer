@@ -23,7 +23,7 @@ test('调试开关默认开启，货架只陈列新分层件', () => {
   assert.equal(SHELF_ONLY_NEW_LAYERS, true)
   // beta.9：发色（hc-*）已上架，不依赖 3D 目录条目，单独放行
   const expected = WARDROBE_SLOTS.flatMap((slot) => itemsOfSlot(slot)
-    .filter((item) => (ITEM_MAP.has(item.id) && !item.shelfHidden && !item.contentHold) || item.slot === 'hairColor')
+    .filter((item) => (ITEM_MAP.has(item.id) && !item.shelfHidden) || item.slot === 'hairColor')
     .map((item) => item.id))
   assert.deepEqual(shelfIds().sort(), expected.sort())
   assert.ok(expected.length >= 9)

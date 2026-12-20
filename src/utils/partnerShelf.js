@@ -31,8 +31,9 @@ export function markShelfItem(item) {
 
 export function shelfItemsOfSlot(slot, { onlyNewLayers = SHELF_ONLY_NEW_LAYERS } = {}) {
   const rows = itemsOfSlot(slot).map(markShelfItem)
-  // 内容审核未通过的件（如 mor-007 / cw4-clip-flag）不得出现在货架与可售列表。
-  const visible = rows.filter((item) => !item.shelfHidden && !item.contentHold)
+  // 仅 shelfHidden 件（mor-007 / cw4-clip-flag）不上架；其余内容审核件按成就锁定展示，
+  // 未批准前不可购买、不发放、不视为已拥有。
+  const visible = rows.filter((item) => !item.shelfHidden)
   return onlyNewLayers ? visible.filter((item) => !item.deprecated) : visible
 }
 

@@ -477,9 +477,13 @@ export function normalizeCompanionOutfits(value) {
     const id = layers[key]
     if (!id) return
     const item = itemById(id)
-    // 成就件（徽章）与套装解锁件（学科背景）同属「非金币拥有」的合法目录件，
-    // 真正的达成/集齐校验在穿戴动作 layerOwnedBy 与 store 层完成。
-    if (!owned.includes(id) && !(item && (item.achievement || item.suitUnlock))) layers[key] = ''
+    // 旧成就件（徽章）与套装解锁件（学科背景）同属「非金币拥有」的合法目录件；
+    // 星芽成就饰品必须已按账本发放入 owned，审核锁定件未批准时连脏档层也清掉。
+    const nonCoinAllowed = item && (
+      item.suitUnlock
+      || (item.achievement && !item.achievementPending && !item.contentHold && !item.achievementRewardOnly)
+    )
+    if (!owned.includes(id) && !nonCoinAllowed) layers[key] = ''
   })
   // 历史冲突组合（面罩+眼镜、全脸面具+嘴胡）在读取时就清掉，
   // 让存储与界面一致，而不是只在渲染层隐藏。
@@ -650,6 +654,10 @@ export function normalizeLayerPayload(layer, payload) {
     // 成就奖励账本：跨端按并集合并，同一成就只发一次
     data.achievementRewardPaid = unionList(data.achievementRewardPaid)
       .filter(v => typeof v === 'string')
+      .sort()
+    // 星芽成就饰品发放账本（achievementId:itemId）：同账本按并集合并，重复端不重发
+    data.achievementItemRewardPaid = unionList(data.achievementItemRewardPaid)
+      .filter(v => typeof v === 'string' && v.includes(':'))
       .sort()
     // 间隔重复队列：老存档补空队列，非法条目在归一化时丢弃
     data.reviewQueue = normalizeReviewQueue(data.reviewQueue)
@@ -1356,6 +1364,9 @@ function mergeGame(base, local, remote) {
     ...l,
     achievements: unionList(b.achievements, l.achievements, r.achievements),
     achievementRewardPaid: unionList(b.achievementRewardPaid, l.achievementRewardPaid, r.achievementRewardPaid),
+    achievementItemRewardPaid: unionList(b.achievementItemRewardPaid, l.achievementItemRewardPaid, r.achievementItemRewardPaid)
+      .filter(v => typeof v === 'string' && v.includes(':'))
+      .sort(),
     perfectRounds: counter(b.perfectRounds, l.perfectRounds, r.perfectRounds),
     completedChapters: unionList(b.completedChapters, l.completedChapters, r.completedChapters),
     streakDays: maxNum(b.streakDays, l.streakDays, r.streakDays),

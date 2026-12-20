@@ -598,6 +598,7 @@
                     <text class="shop-row-price-unit">金币</text>
                   </view>
                   <text v-else-if="layerItemOwned(item.id)" class="shop-row-owned">已拥有</text>
+                  <text v-else-if="item.contentHold" class="shop-row-owned">内容审核中</text>
                   <text v-else-if="item.achievementPending" class="shop-row-owned">成就待定</text>
                   <text v-else class="shop-row-owned">成就</text>
                   <view
@@ -606,6 +607,7 @@
                     @tap="tapLayerShop(item)"
                   >
                     <text v-if="layerItemOwned(item.id)" class="shop-btn-state">{{ layerItemWorn(item) ? '使用中' : '穿戴' }}</text>
+                    <text v-else-if="item.contentHold" class="shop-btn-state">审核中</text>
                     <text v-else-if="item.achievement || item.achievementPending" class="shop-btn-state">{{ item.achievementPending ? '成就待定' : '成就解锁' }}</text>
                     <text v-else class="shop-btn-state" :class="{ poor: userStore.coins < item.price }">{{ userStore.coins < item.price ? '金币不足' : '购买' }}</text>
                   </view>
@@ -1205,6 +1207,10 @@ const tapLayerShop = (item) => {
     if (layerItemWorn(item)) return
     const res = userStore.wearPartnerLayer(item.slot, item.id, layerItemOwned(item.id))
     layerResultToast(res, `已换上${item.name}`)
+    return
+  }
+  if (item.contentHold) {
+    uni.showToast({ title: '内容审核中 · 审核通过并达成成就后发放', icon: 'none' })
     return
   }
   if (item.achievement) {

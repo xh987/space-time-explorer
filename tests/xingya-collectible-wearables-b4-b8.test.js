@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ACHIEVEMENT_ITEM_BINDINGS } from '../src/utils/achievementUnlocks.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -113,7 +114,7 @@ const EXPECTED = {
 const ALL_IDS = Object.keys(EXPECTED)
 const HOLD_ID = 'cw4-clip-flag'
 
-test('B4–B8 58 件进入 catalog / 商店 / 3D 目录，名称/槽位/价格/来源按各包 items.json；全部成就待定锁定', () => {
+test('B4–B8 58 件进入 catalog / 商店 / 3D 目录，名称/槽位/价格/来源按各包 items.json；绑定星芽成就', () => {
   assert.equal(COLLECTIBLE_WEARABLES_B4_B8_ITEMS.length, 58)
   assert.equal(COLLECTIBLE_WEARABLES_B4_B8_IDS.length, 58)
   assert.equal(new Set(COLLECTIBLE_WEARABLES_B4_B8_IDS).size, 58)
@@ -143,7 +144,12 @@ test('B4–B8 58 件进入 catalog / 商店 / 3D 目录，名称/槽位/价格/�
   assert.equal(COLLECTIBLE_WEARABLES_B4_B8_ITEMS.filter((item) => item.visibility === 'head').length, 39)
   assert.equal(COLLECTIBLE_WEARABLES_B4_B8_ITEMS.filter((item) => item.visibility === 'full').length, 19)
   assert.equal(COLLECTIBLE_WEARABLES_B4_B8_ITEMS.filter((item) => item.avatars).length, 39)
-  assert.deepEqual([...COLLECTIBLE_WEARABLES_B4_B8_CONTENT_HOLD_IDS], [HOLD_ID])
+  assert.deepEqual(
+    [...COLLECTIBLE_WEARABLES_B4_B8_CONTENT_HOLD_IDS],
+    COLLECTIBLE_WEARABLES_B4_B8_ITEMS.filter((item) => ACHIEVEMENT_ITEM_BINDINGS[item.id].contentHold).map((item) => item.id)
+  )
+  assert.equal(COLLECTIBLE_WEARABLES_B4_B8_CONTENT_HOLD_IDS.length, 13)
+  assert.ok(COLLECTIBLE_WEARABLES_B4_B8_CONTENT_HOLD_IDS.includes(HOLD_ID))
 
   // 不与现有 B2 / 头饰 / 配饰 / 裤鞋 / apparel 36 件重复
   const existing = new Set([
@@ -174,11 +180,14 @@ test('B4–B8 58 件进入 catalog / 商店 / 3D 目录，名称/槽位/价格/�
     assert.equal(item.glbBytes, expected.bytes, id)
     assert.ok(item.model.endsWith(`xingya-wearables-b${expected.batch}/models/${id}.glb`), id)
     assert.equal(item.placement, undefined, `${id} GLB 根变换已烘焙，不得重复叠加`)
-    // 成就绑定 null：不伪造任何成就 ID，按 achievementPending 锁定
-    assert.equal(item.achievement, null, `${id} 不得伪造成就 ID`)
-    assert.equal(item.achievementPending, true, `${id} 按锁定处理`)
-    assert.equal(item.kind, 'buy', id)
-    assert.ok(item.condition.includes('锁定'), id)
+    // 绑定星芽成就：不可金币购买；内容审核组未批准前不发放
+    const binding = ACHIEVEMENT_ITEM_BINDINGS[id]
+    assert.ok(binding, `${id} 应有星芽成就绑定`)
+    assert.equal(item.achievement, binding.achievementId, id)
+    assert.equal(item.achievementPending, false, id)
+    assert.equal(item.kind, 'achievement', id)
+    assert.equal(Boolean(item.contentHold), binding.contentHold, id)
+    assert.ok(item.condition.includes(binding.achievementName), id)
     assert.ok(collectibleSource.includes(`id: '${expected.source}'`), `${id} 来源藏品 ${expected.source}`)
 
     const formal = itemById(id)
@@ -186,9 +195,9 @@ test('B4–B8 58 件进入 catalog / 商店 / 3D 目录，名称/槽位/价格/�
     assert.equal(formal.name, expected.name, id)
     assert.equal(formal.slot, expected.slot, id)
     assert.equal(formal.price, expected.price, id)
-    assert.equal(formal.achievement, undefined, `${id} 商店不得出现伪造成就 ID`)
-    assert.equal(formal.achievementPending, true, id)
-    assert.equal(formal.kind, 'buy', id)
+    assert.equal(formal.achievement, binding.achievementId, id)
+    assert.equal(formal.achievementPending, undefined, id)
+    assert.equal(formal.kind, 'achievement', id)
     assert.equal(formal.theme, `cw${expected.batch}`, id)
     assert.equal(formal.thumbImage, `/static/xingya-thumbs/${id}.webp`, id)
     assert.equal(formal.sourceCollectibleId, expected.source, id)
@@ -215,16 +224,26 @@ test('B4–B8 58 件进入 catalog / 商店 / 3D 目录，名称/槽位/价格/�
     if (id === HOLD_ID) {
       assert.equal(item.contentHold, true, id)
       assert.equal(item.shelfHidden, true, id)
+      assert.equal(item.achievement, 'ach-content-civic-law-review', id)
       assert.equal(formal.contentHold, true, id)
       assert.equal(formal.shelfHidden, true, id)
+      assert.equal(formal.achievement, 'ach-content-civic-law-review', id)
       assert.equal(onShelf, false, `${id} 内容审核前不得出现在可售列表`)
       assert.equal(shelfItemsOfSlot(expected.slot, { onlyNewLayers: false }).some((entry) => entry.id === id), false, id)
-      // 即使伪造已拥有/授权也不可穿戴
+      // 即使伪造已拥有/授权，未逐件批准前也不可穿戴
       const ownedHold = { coins: 100, companionOutfits: { owned: [id], layers: {} } }
       assert.equal(wearLayer(ownedHold, expected.slot, id, true).result.ok, false, id)
+      assert.equal(layerOwnedBy(id, [id], ['ach-content-civic-law-review']), false, id)
     } else {
-      assert.equal(item.contentHold, undefined, id)
+      assert.equal(Boolean(item.contentHold), binding.contentHold, id)
+      assert.equal(item.shelfHidden, undefined, id)
       assert.equal(onShelf, true, `${id} 应上架`)
+      if (item.contentHold) {
+        assert.equal(formal.contentHold, true, id)
+        const ownedHold = { coins: 100, companionOutfits: { owned: [id], layers: {} } }
+        assert.equal(wearLayer(ownedHold, expected.slot, id, true).result.ok, false, id)
+        assert.equal(layerOwnedBy(id, [id], [binding.achievementId]), false, id)
+      }
     }
   }
   assert.equal(shelfItemsOfSlot('hairClip').length, 46)
@@ -239,8 +258,9 @@ test('mor-007 五星红旗发夹（cw4-clip-flag）内容审核前不上架：�
   assert.equal(item.name, '五星红旗圆角封装发夹')
   assert.equal(item.slot, 'hairClip')
   assert.equal(item.price, 0)
-  assert.equal(item.achievement, null)
-  assert.equal(item.achievementPending, true)
+  assert.equal(item.achievement, 'ach-content-civic-law-review')
+  assert.equal(item.achievementPending, false)
+  assert.equal(item.kind, 'achievement')
   assert.equal(item.contentHold, true)
   assert.equal(item.shelfHidden, true)
   // 可售列表/货架（伙伴页与个人页共用 shelfItemsOfSlot）完全不显示；底层目录与资产保留等待审核放行
@@ -601,10 +621,10 @@ test('映射汇总与旧批次回归：58 件精确呈现；旧 8 头饰 / 20 �
   const rows = createItemMapping()
   const summary = mappingSummary(rows)
   assert.equal(summary.exact, 198)
-  assert.equal(summary.accessAchievement, 18)
+  assert.equal(summary.accessAchievement, 118)
   assert.equal(summary.suitUnlock, 5)
-  assert.equal(summary.achievementPending, 102)
-  assert.equal(summary.definitionNeeded, 102)
+  assert.equal(summary.achievementPending, 2)
+  assert.equal(summary.definitionNeeded, 2)
   assert.equal(summary.previewOnly, 0)
   assert.equal(summary.prototypeOnly, 0)
   assert.equal(summary.themePrototypeOnly, 0)
@@ -613,9 +633,9 @@ test('映射汇总与旧批次回归：58 件精确呈现；旧 8 头饰 / 20 �
     assert.ok(row, id)
     assert.equal(row.modelId, id, id)
     assert.equal(row.renderStatus, 'exact', id)
-    assert.equal(row.achievement, null, id)
-    assert.equal(row.accessStatus, 'achievement-pending', id)
-    assert.equal(row.achievementStatus, 'missing-definition', id)
+    assert.equal(row.achievement, ACHIEVEMENT_ITEM_BINDINGS[id].achievementId, id)
+    assert.equal(row.accessStatus, 'achievement', id)
+    assert.equal(row.achievementStatus, 'linked', id)
     assert.equal(row.price, expected.price, id)
   }
 })

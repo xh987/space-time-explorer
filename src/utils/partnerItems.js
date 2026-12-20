@@ -14,6 +14,7 @@ import { COLLECTIBLE_WEARABLES_B4_B8_ITEMS } from '../v3/collectible-wearables-b
 import { APPAREL_HEAD_B1_ITEMS } from '../v3/apparel-head-b1'
 import { APPAREL_BODY_B1_ITEMS } from '../v3/apparel-body-b1'
 import { SUBJECT_SUITS, suitProgress } from './subjectSuits'
+import { isAchievementItemApproved, ACHIEVEMENT_ITEM_BINDINGS } from './achievementUnlocks'
 
 export const SLOT_NAMES = {
   hair: '发型',
@@ -374,7 +375,16 @@ export function itemsOfSlot(slot) {
       if (v3Accessory.motif) item.motif = v3Accessory.motif
       if (v3Accessory.patternOverlay) item.patternOverlay = v3Accessory.patternOverlay
       if (v3Accessory.shelfHidden) item.shelfHidden = true
-      if (v3Accessory.contentHold) item.contentHold = true
+      if (v3Accessory.contentHold) {
+        item.contentHold = true
+        item.contentApproved = isAchievementItemApproved(item.id)
+      }
+      if (v3Accessory.achievement) {
+        item.achievement = v3Accessory.achievement
+        item.condition = v3Accessory.condition || v3Accessory.unlock || item.condition
+        // 星芽成就饰品：必须已按账本发放入 owned，不能靠状态直接授权穿戴
+        if (ACHIEVEMENT_ITEM_BINDINGS[item.id]) item.achievementRewardOnly = true
+      }
       if (v3Accessory.sourceBatch) item.sourceBatch = v3Accessory.sourceBatch
       if (v3Accessory.productImage) item.productImage = v3Accessory.productImage
       if (v3Accessory.achievementPending) {
@@ -402,6 +412,9 @@ LEGACY_LAYER_ITEMS.forEach((item) => { ITEM_MAP[item.id] = item })
 
 // 已拥有 = 金币买过 ∪ 绑定成就已达成 ∪ 套装背景随「集满本科」派生解锁
 export function layerOwnedBy(id, owned, achievements) {
+  // 内容审核件未逐件批准前一律视为未拥有（即使脏档中出现在 owned）
+  const held = itemById(id)
+  if (held && held.contentHold && !isAchievementItemApproved(id)) return false
   if (Array.isArray(owned) && owned.includes(id)) return true
   const unlock = ACHIEVEMENT_UNLOCK[id]
   if (unlock && Array.isArray(achievements) && achievements.includes(unlock.achievement)) return true

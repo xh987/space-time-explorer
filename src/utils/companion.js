@@ -852,12 +852,16 @@ export function wearLayer(user, slot, id, granted = false) {
   const item = itemById(id)
   // granted 由页面用 layerOwnedBy 实时推导：成就件看成就、套装背景看集满进度。
   // 这里只对「非金币售卖的合法目录件」放行授权，普通金币件仍必须在 owned 中。
-  if (item && item.contentHold) {
+  // 内容审核件：必须逐件批准且已发放入 owned 后才允许穿戴；未批准前即使伪造拥有/授权也不放行
+  if (item && item.contentHold && (item.contentApproved === false || !u.companionOutfits.owned.includes(id))) {
     return { data: u, result: { ok: false, reason: 'locked' } }
   }
   const owned = item && (
     u.companionOutfits.owned.includes(id)
-    || (granted && Boolean(item.achievement || item.suitUnlock))
+    || (granted && Boolean(
+      item.suitUnlock
+      || (item.achievement && !item.achievementRewardOnly && !item.achievementPending && !item.contentHold)
+    ))
   )
   if (!item || item.slot !== slot || !owned) {
     return { data: u, result: { ok: false, reason: 'locked' } }

@@ -196,6 +196,17 @@
               <text class="tag" :style="{ color: item.rarityColor, background: item.rarityBg }">{{ item.rarityName }}</text>
               <text class="desc">{{ item.description }}</text>
               <text v-if="item.detail" class="detail">{{ item.detail }}</text>
+              <view v-if="item.rewards && item.rewards.length" class="rewards">
+                <text class="rewards-label">奖励</text>
+                <view class="rewards-list">
+                  <text
+                    v-for="r in item.rewards"
+                    :key="r.itemId"
+                    class="reward-chip"
+                    :class="{ owned: r.owned, pending: !r.owned && r.pendingContent }"
+                  >{{ r.name }}{{ !r.owned && r.pendingContent ? ' · 审核中' : '' }}</text>
+                </view>
+              </view>
               <view class="track">
                 <view
                   class="fill"
@@ -204,7 +215,7 @@
               </view>
               <view class="foot">
                 <text class="num">{{ item.current }}/{{ item.target }}</text>
-                <text class="state" :class="{ done: item.unlocked }">{{ item.stateText }}</text>
+                <text class="state" :class="{ done: item.unlocked && item.stateText !== '内容审核中', review: item.stateText === '内容审核中' }">{{ item.stateText }}</text>
               </view>
             </view>
           </view>
@@ -220,6 +231,7 @@
 import { ref, computed } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useGameStore } from '../../stores'
+import { useUserStore } from '../../stores/user'
 import {
   ACHIEVEMENT_SERIES,
   achievements,
@@ -228,13 +240,15 @@ import {
   rarityConfig,
   checkAchievements
 } from '../../utils/achievements'
+import { getAchievementRewardItems } from '../../utils/achievementUnlocks'
 import { ATLAS_SUBJECTS } from '../../utils/knowledgeAtlas'
 import AchievementUnlock from '../../components/AchievementUnlock.vue'
 import EmptyState from '../../components/EmptyState.vue'
 
-const RARITY_KEYS = ['common', 'rare', 'epic', 'legendary']
+const RARITY_KEYS = ['common', 'rare', 'epic', 'legendary', 'mythic']
 
 const store = useGameStore()
+const userStore = useUserStore()
 const stats = ref(calculateStats(store))
 const activeSeries = ref('overview')
 const statusFilter = ref('all')
@@ -271,6 +285,27 @@ const list = computed(() => achievements.map(item => {
   const progress = getAchievementProgress(item.id, stats.value) || { current: 0, target: 1, percentage: 0, detail: '' }
   const rarity = rarityConfig[item.rarity] || rarityConfig.common
   const percent = unlocked ? 100 : progress.percentage
+  const rewards = item.unlockDef
+    ? getAchievementRewardItems(item.id, {
+      achievements: store.achievements || [],
+      owned: (userStore.companionOutfits && userStore.companionOutfits.owned) || [],
+      ledger: store.achievementItemRewardPaid || []
+    })
+    : []
+  const pendingRewards = rewards.filter(r => !r.owned)
+  const pendingContent = pendingRewards.filter(r => r.pendingContent)
+  let detail = unlocked ? '' : progress.detail
+  let stateText = unlocked ? '已获得' : (percent >= 100 ? '可解锁' : (percent > 0 ? '进行中' : '未获得'))
+  if (item.unlockDef && unlocked && pendingRewards.length) {
+    // 已达成但内容审核未批准：只显示进度已达成 / 内容审核中，绝不显示已拥有
+    if (pendingContent.length) {
+      stateText = '内容审核中'
+      const grantedCount = rewards.length - pendingRewards.length
+      detail = `进度已达成 · 内容审核中${grantedCount > 0 ? `（已发放 ${grantedCount}/${rewards.length} 件）` : ''}`
+    } else {
+      detail = '奖励发放中'
+    }
+  }
   return {
     id: item.id,
     series: item.series,
@@ -281,9 +316,10 @@ const list = computed(() => achievements.map(item => {
     unlocked,
     current: unlocked ? progress.target : progress.current,
     target: progress.target,
-    detail: unlocked ? '' : progress.detail,
+    detail,
     percent,
-    stateText: unlocked ? '已获得' : (percent >= 100 ? '可解锁' : (percent > 0 ? '进行中' : '未获得')),
+    stateText,
+    rewards: rewards.map(r => ({ itemId: r.itemId, name: r.name, owned: r.owned, pendingContent: r.pendingContent })),
     rarityKey: item.rarity,
     rarityName: rarity.name,
     rarityColor: rarity.color,
@@ -920,6 +956,47 @@ const emptyCopy = computed(() => {
   text-align: center;
 }
 
+.rewards {
+  width: 100%;
+  margin-top: 8rpx;
+  padding-top: 8rpx;
+  border-top: 2rpx dashed $c-line;
+}
+
+.rewards-label {
+  display: block;
+  font-size: 22rpx;
+  color: $c-ink-3;
+  text-align: center;
+}
+
+.rewards-list {
+  margin-top: 4rpx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.reward-chip {
+  margin: 4rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background: $c-surface-3;
+  font-size: 22rpx;
+  color: $c-gray-500;
+  line-height: 1.5;
+}
+
+.reward-chip.owned {
+  background: #e9f7ef;
+  color: $c-success-text;
+}
+
+.reward-chip.pending {
+  background: #fdf3e1;
+  color: #8a5a12;
+}
+
 .track {
   width: 100%;
   height: 8rpx;
@@ -955,6 +1032,10 @@ const emptyCopy = computed(() => {
 .state.done {
   /* 浅色下 #27ae60 对白底仅 2.87，统一用 ≥4.5 的成功文字 token */
   color: $c-success-text;
+}
+
+.state.review {
+  color: #8a5a12;
 }
 
 </style>

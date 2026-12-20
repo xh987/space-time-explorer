@@ -1,0 +1,2800 @@
+{
+  "ok": true,
+  "totalFailures": 0,
+  "generatedAt": "2026-12-20T02:42:32.552Z",
+  "packageSha256": "42915c4fa1268e1d746464cc5e3ff5d48044657aea5c7fda234a60cbb8ac5f3e",
+  "results": [
+    {
+      "profile": "430x932-dpr2",
+      "failures": [],
+      "consoleErrors": [],
+      "locked": {
+        "tileCount": 23,
+        "lockedCount": 23,
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "0/30",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "accuracy75": {
+          "name": "稳准第一步",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "近 30 个本地自然日首通作答满 100 题，且首通正确率不低于 75%。",
+          "detail": "首通 0/100 题 · 正确率 0%（需 ≥75%）",
+          "num": "0/100",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "螺旋菊石印记圆角发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "绿色细胞阵列透明封片发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "分子彩球发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆孔灰黑炭块金属包边发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "seriesChips": [
+          "答题量",
+          "答对量",
+          "正确率",
+          "连击",
+          "冲刺",
+          "周常",
+          "知识卡",
+          "图鉴",
+          "伙伴成长",
+          "伙伴出游",
+          "旅途收藏",
+          "学习天数",
+          "连续打卡",
+          "错题攻克",
+          "复习巩固",
+          "关卡通关",
+          "三星关卡",
+          "章节覆盖",
+          "册别通关",
+          "学科制霸",
+          "时间轴",
+          "阅读",
+          "挑战关",
+          "完美与速通",
+          "衣橱收藏",
+          "卡片研读",
+          "每日一题",
+          "限时小卷",
+          "五科均衡",
+          "星芽装扮",
+          "成就收集"
+        ],
+        "overviewSeriesCount": 31,
+        "firstShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-ach-locked.jpg"
+      },
+      "unlocked": {
+        "detailCount": "9/23",
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "30/30",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "studySeven": {
+          "name": "七日共读",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计学习 7 天，领取五件轻量眼镜与画笔画夹。",
+          "detail": "",
+          "num": "7/7",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "蜂巢六边镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "复古眉线半框镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "轻量无框椭圆镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆钝百叶镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小画笔画夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "fragments": {
+          "name": "残片储蓄罐",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "当前通用残片余额达到 120。达成后即永久解锁，之后兑换消耗不回收饰品。",
+          "detail": "",
+          "num": "120/120",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "灰黑母岩紫蓝晶点发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "双圆顶砝码掌侧握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "深蓝守护手册握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "红星山形故事书握具",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentCivic": {
+          "name": "法治与公共记忆·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "道德与法治有 150 道不同题目至少答对一次；组内物品须逐件完成内容审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "五星红旗圆角封装发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "宪法书签流苏发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "班级公约短卷标题发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "民法典短卷背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "金星放射纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentHistory": {
+          "name": "历史记忆与文字·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "历史有 150 道不同题目至少答对一次；原有文字、纪念符号和历史主题物品须审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "红星庆典纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "原字活字薄座发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "短纸面敦煌木轴卷背包 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "五四印刷页透明封片发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "编绳半卷竹简背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "store": {
+          "achievements": [
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "collector"
+          ],
+          "rewardPaid": [
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "collector"
+          ],
+          "itemRewardPaid": [
+            "ach-collection-forty:cw2-back-yarn",
+            "ach-collection-forty:cw2-tool-sand",
+            "ach-collection-forty:cw4-back-spicepouch",
+            "ach-collection-forty:cw5-back-paintedpot",
+            "ach-collection-forty:cw5-back-teatin",
+            "ach-first-answers:ah1-clip-bow",
+            "ach-first-answers:ah1-clip-daisy",
+            "ach-first-answers:ah1-clip-key",
+            "ach-first-answers:ah1-clip-music",
+            "ach-first-answers:ah1-clip-pearl",
+            "ach-first-ten-collectibles:ah1-ear-bell",
+            "ach-first-ten-collectibles:ah1-ear-cherry",
+            "ach-first-ten-collectibles:ah1-hat-kite",
+            "ach-first-ten-collectibles:ah1-hat-teapot",
+            "ach-fragments-120:cw6-clip-ore",
+            "ach-fragments-120:cw6-tool-protection-handbook",
+            "ach-fragments-120:cw6-tool-red-storybook",
+            "ach-fragments-120:cw8-tool-weight",
+            "ach-study-seven-days:ah1-clip-brush",
+            "ach-study-seven-days:ah1-glass-browline",
+            "ach-study-seven-days:ah1-glass-hex",
+            "ach-study-seven-days:ah1-glass-rimless",
+            "ach-study-seven-days:ah1-glass-shutter",
+            "ach-subject-history-100:cw2-clip-coin",
+            "ach-subject-history-100:cw3-clip-oracle",
+            "ach-subject-history-100:cw5-clip-porcelain",
+            "ach-subject-history-100:cw5-clip-silkroll",
+            "ach-subject-morality-100:cw4-clip-volunteer-heart",
+            "ach-subject-morality-100:cw6-clip-family-house",
+            "ach-subject-morality-100:cw6-tool-honesty-seal",
+            "ach-subject-morality-100:cw7-clip-balance"
+          ],
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "coins": 200,
+          "totalAnswered": 30,
+          "fragments": 120
+        },
+        "topShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-ach-unlocked.jpg",
+        "civicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-ach-contenthold.jpg",
+        "mythicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-ach-mythic.jpg"
+      },
+      "companion": {
+        "beforeWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ]
+        },
+        "musicInfo": {
+          "state": "已拥有",
+          "ownedClass": true,
+          "active": false
+        },
+        "afterWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "ah1-clip-music",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "state": "使用中",
+          "active": true,
+          "ownedClass": true
+        },
+        "wornShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-worn-unlocked.jpg",
+        "auditInfo": {
+          "state": "内容审核中",
+          "ownedClass": false,
+          "active": false
+        },
+        "auditAfter": {
+          "state": "试穿中 · 内容审核中",
+          "trying": true,
+          "owned": false,
+          "hairClip": "ah1-clip-music"
+        },
+        "auditShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-audit-pending.jpg"
+      },
+      "oldSeries": {
+        "detailName": "答题量",
+        "detailCount": "1/10",
+        "tileCount": 10,
+        "tileNames": [
+          "初出茅庐",
+          "渐入佳境",
+          "勤学苦练",
+          "学海无涯",
+          "题海行者",
+          "万题归一",
+          "题海巡航",
+          "半程题海",
+          "题海领航",
+          "全库贯通"
+        ],
+        "firstState": "已获得",
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-old-series.jpg"
+      },
+      "oldSaveBackfill": {
+        "achievements": [
+          "total_100",
+          "suit_history",
+          "ach-first-answers"
+        ],
+        "rewardPaid": [
+          "total_100"
+        ],
+        "itemRewardPaid": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl"
+        ],
+        "owned": [
+          "ah1-clip-bow",
+          "ah1-clip-daisy",
+          "ah1-clip-key",
+          "ah1-clip-music",
+          "ah1-clip-pearl",
+          "history-robe"
+        ],
+        "coins": 500,
+        "fragments": 0,
+        "afterVisit": {
+          "ownedCount": 6,
+          "ledgerCount": 5,
+          "tileState": "已获得",
+          "rewardOwned": 5
+        },
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr2-old-save-backfill.jpg"
+      },
+      "elapsedMs": 24882
+    },
+    {
+      "profile": "430x932-dpr3",
+      "failures": [],
+      "consoleErrors": [],
+      "locked": {
+        "tileCount": 23,
+        "lockedCount": 23,
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "0/30",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "accuracy75": {
+          "name": "稳准第一步",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "近 30 个本地自然日首通作答满 100 题，且首通正确率不低于 75%。",
+          "detail": "首通 0/100 题 · 正确率 0%（需 ≥75%）",
+          "num": "0/100",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "螺旋菊石印记圆角发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "绿色细胞阵列透明封片发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "分子彩球发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆孔灰黑炭块金属包边发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "seriesChips": [
+          "答题量",
+          "答对量",
+          "正确率",
+          "连击",
+          "冲刺",
+          "周常",
+          "知识卡",
+          "图鉴",
+          "伙伴成长",
+          "伙伴出游",
+          "旅途收藏",
+          "学习天数",
+          "连续打卡",
+          "错题攻克",
+          "复习巩固",
+          "关卡通关",
+          "三星关卡",
+          "章节覆盖",
+          "册别通关",
+          "学科制霸",
+          "时间轴",
+          "阅读",
+          "挑战关",
+          "完美与速通",
+          "衣橱收藏",
+          "卡片研读",
+          "每日一题",
+          "限时小卷",
+          "五科均衡",
+          "星芽装扮",
+          "成就收集"
+        ],
+        "overviewSeriesCount": 31,
+        "firstShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-ach-locked.jpg"
+      },
+      "unlocked": {
+        "detailCount": "9/23",
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "30/30",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "studySeven": {
+          "name": "七日共读",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计学习 7 天，领取五件轻量眼镜与画笔画夹。",
+          "detail": "",
+          "num": "7/7",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "蜂巢六边镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "复古眉线半框镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "轻量无框椭圆镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆钝百叶镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小画笔画夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "fragments": {
+          "name": "残片储蓄罐",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "当前通用残片余额达到 120。达成后即永久解锁，之后兑换消耗不回收饰品。",
+          "detail": "",
+          "num": "120/120",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "灰黑母岩紫蓝晶点发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "双圆顶砝码掌侧握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "深蓝守护手册握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "红星山形故事书握具",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentCivic": {
+          "name": "法治与公共记忆·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "道德与法治有 150 道不同题目至少答对一次；组内物品须逐件完成内容审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "五星红旗圆角封装发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "宪法书签流苏发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "班级公约短卷标题发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "民法典短卷背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "金星放射纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentHistory": {
+          "name": "历史记忆与文字·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "历史有 150 道不同题目至少答对一次；原有文字、纪念符号和历史主题物品须审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "红星庆典纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "原字活字薄座发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "短纸面敦煌木轴卷背包 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "五四印刷页透明封片发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "编绳半卷竹简背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "store": {
+          "achievements": [
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "collector"
+          ],
+          "rewardPaid": [
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "collector"
+          ],
+          "itemRewardPaid": [
+            "ach-collection-forty:cw2-back-yarn",
+            "ach-collection-forty:cw2-tool-sand",
+            "ach-collection-forty:cw4-back-spicepouch",
+            "ach-collection-forty:cw5-back-paintedpot",
+            "ach-collection-forty:cw5-back-teatin",
+            "ach-first-answers:ah1-clip-bow",
+            "ach-first-answers:ah1-clip-daisy",
+            "ach-first-answers:ah1-clip-key",
+            "ach-first-answers:ah1-clip-music",
+            "ach-first-answers:ah1-clip-pearl",
+            "ach-first-ten-collectibles:ah1-ear-bell",
+            "ach-first-ten-collectibles:ah1-ear-cherry",
+            "ach-first-ten-collectibles:ah1-hat-kite",
+            "ach-first-ten-collectibles:ah1-hat-teapot",
+            "ach-fragments-120:cw6-clip-ore",
+            "ach-fragments-120:cw6-tool-protection-handbook",
+            "ach-fragments-120:cw6-tool-red-storybook",
+            "ach-fragments-120:cw8-tool-weight",
+            "ach-study-seven-days:ah1-clip-brush",
+            "ach-study-seven-days:ah1-glass-browline",
+            "ach-study-seven-days:ah1-glass-hex",
+            "ach-study-seven-days:ah1-glass-rimless",
+            "ach-study-seven-days:ah1-glass-shutter",
+            "ach-subject-history-100:cw2-clip-coin",
+            "ach-subject-history-100:cw3-clip-oracle",
+            "ach-subject-history-100:cw5-clip-porcelain",
+            "ach-subject-history-100:cw5-clip-silkroll",
+            "ach-subject-morality-100:cw4-clip-volunteer-heart",
+            "ach-subject-morality-100:cw6-clip-family-house",
+            "ach-subject-morality-100:cw6-tool-honesty-seal",
+            "ach-subject-morality-100:cw7-clip-balance"
+          ],
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "coins": 200,
+          "totalAnswered": 30,
+          "fragments": 120
+        },
+        "topShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-ach-unlocked.jpg",
+        "civicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-ach-contenthold.jpg",
+        "mythicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-ach-mythic.jpg"
+      },
+      "companion": {
+        "beforeWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ]
+        },
+        "musicInfo": {
+          "state": "已拥有",
+          "ownedClass": true,
+          "active": false
+        },
+        "afterWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "ah1-clip-music",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "state": "使用中",
+          "active": true,
+          "ownedClass": true
+        },
+        "wornShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-worn-unlocked.jpg",
+        "auditInfo": {
+          "state": "内容审核中",
+          "ownedClass": false,
+          "active": false
+        },
+        "auditAfter": {
+          "state": "试穿中 · 内容审核中",
+          "trying": true,
+          "owned": false,
+          "hairClip": "ah1-clip-music"
+        },
+        "auditShot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-audit-pending.jpg"
+      },
+      "oldSeries": {
+        "detailName": "答题量",
+        "detailCount": "1/10",
+        "tileCount": 10,
+        "tileNames": [
+          "初出茅庐",
+          "渐入佳境",
+          "勤学苦练",
+          "学海无涯",
+          "题海行者",
+          "万题归一",
+          "题海巡航",
+          "半程题海",
+          "题海领航",
+          "全库贯通"
+        ],
+        "firstState": "已获得",
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-old-series.jpg"
+      },
+      "oldSaveBackfill": {
+        "achievements": [
+          "total_100",
+          "suit_history",
+          "ach-first-answers"
+        ],
+        "rewardPaid": [
+          "total_100"
+        ],
+        "itemRewardPaid": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl"
+        ],
+        "owned": [
+          "ah1-clip-bow",
+          "ah1-clip-daisy",
+          "ah1-clip-key",
+          "ah1-clip-music",
+          "ah1-clip-pearl",
+          "history-robe"
+        ],
+        "coins": 500,
+        "fragments": 0,
+        "afterVisit": {
+          "ownedCount": 6,
+          "ledgerCount": 5,
+          "tileState": "已获得",
+          "rewardOwned": 5
+        },
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/430x932-dpr3-old-save-backfill.jpg"
+      },
+      "elapsedMs": 25174
+    },
+    {
+      "profile": "375x812-dpr2",
+      "failures": [],
+      "consoleErrors": [],
+      "locked": {
+        "tileCount": 23,
+        "lockedCount": 23,
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "0/30",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "accuracy75": {
+          "name": "稳准第一步",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "近 30 个本地自然日首通作答满 100 题，且首通正确率不低于 75%。",
+          "detail": "首通 0/100 题 · 正确率 0%（需 ≥75%）",
+          "num": "0/100",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "螺旋菊石印记圆角发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "绿色细胞阵列透明封片发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "分子彩球发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆孔灰黑炭块金属包边发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "seriesChips": [
+          "答题量",
+          "答对量",
+          "正确率",
+          "连击",
+          "冲刺",
+          "周常",
+          "知识卡",
+          "图鉴",
+          "伙伴成长",
+          "伙伴出游",
+          "旅途收藏",
+          "学习天数",
+          "连续打卡",
+          "错题攻克",
+          "复习巩固",
+          "关卡通关",
+          "三星关卡",
+          "章节覆盖",
+          "册别通关",
+          "学科制霸",
+          "时间轴",
+          "阅读",
+          "挑战关",
+          "完美与速通",
+          "衣橱收藏",
+          "卡片研读",
+          "每日一题",
+          "限时小卷",
+          "五科均衡",
+          "星芽装扮",
+          "成就收集"
+        ],
+        "overviewSeriesCount": 31,
+        "firstShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-ach-locked.jpg"
+      },
+      "unlocked": {
+        "detailCount": "9/23",
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "30/30",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "studySeven": {
+          "name": "七日共读",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计学习 7 天，领取五件轻量眼镜与画笔画夹。",
+          "detail": "",
+          "num": "7/7",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "蜂巢六边镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "复古眉线半框镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "轻量无框椭圆镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆钝百叶镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小画笔画夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "fragments": {
+          "name": "残片储蓄罐",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "当前通用残片余额达到 120。达成后即永久解锁，之后兑换消耗不回收饰品。",
+          "detail": "",
+          "num": "120/120",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "灰黑母岩紫蓝晶点发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "双圆顶砝码掌侧握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "深蓝守护手册握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "红星山形故事书握具",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentCivic": {
+          "name": "法治与公共记忆·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "道德与法治有 150 道不同题目至少答对一次；组内物品须逐件完成内容审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "五星红旗圆角封装发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "宪法书签流苏发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "班级公约短卷标题发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "民法典短卷背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "金星放射纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentHistory": {
+          "name": "历史记忆与文字·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "历史有 150 道不同题目至少答对一次；原有文字、纪念符号和历史主题物品须审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "红星庆典纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "原字活字薄座发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "短纸面敦煌木轴卷背包 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "五四印刷页透明封片发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "编绳半卷竹简背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "store": {
+          "achievements": [
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "collector"
+          ],
+          "rewardPaid": [
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "collector"
+          ],
+          "itemRewardPaid": [
+            "ach-collection-forty:cw2-back-yarn",
+            "ach-collection-forty:cw2-tool-sand",
+            "ach-collection-forty:cw4-back-spicepouch",
+            "ach-collection-forty:cw5-back-paintedpot",
+            "ach-collection-forty:cw5-back-teatin",
+            "ach-first-answers:ah1-clip-bow",
+            "ach-first-answers:ah1-clip-daisy",
+            "ach-first-answers:ah1-clip-key",
+            "ach-first-answers:ah1-clip-music",
+            "ach-first-answers:ah1-clip-pearl",
+            "ach-first-ten-collectibles:ah1-ear-bell",
+            "ach-first-ten-collectibles:ah1-ear-cherry",
+            "ach-first-ten-collectibles:ah1-hat-kite",
+            "ach-first-ten-collectibles:ah1-hat-teapot",
+            "ach-fragments-120:cw6-clip-ore",
+            "ach-fragments-120:cw6-tool-protection-handbook",
+            "ach-fragments-120:cw6-tool-red-storybook",
+            "ach-fragments-120:cw8-tool-weight",
+            "ach-study-seven-days:ah1-clip-brush",
+            "ach-study-seven-days:ah1-glass-browline",
+            "ach-study-seven-days:ah1-glass-hex",
+            "ach-study-seven-days:ah1-glass-rimless",
+            "ach-study-seven-days:ah1-glass-shutter",
+            "ach-subject-history-100:cw2-clip-coin",
+            "ach-subject-history-100:cw3-clip-oracle",
+            "ach-subject-history-100:cw5-clip-porcelain",
+            "ach-subject-history-100:cw5-clip-silkroll",
+            "ach-subject-morality-100:cw4-clip-volunteer-heart",
+            "ach-subject-morality-100:cw6-clip-family-house",
+            "ach-subject-morality-100:cw6-tool-honesty-seal",
+            "ach-subject-morality-100:cw7-clip-balance"
+          ],
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "coins": 200,
+          "totalAnswered": 30,
+          "fragments": 120
+        },
+        "topShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-ach-unlocked.jpg",
+        "civicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-ach-contenthold.jpg",
+        "mythicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-ach-mythic.jpg"
+      },
+      "companion": {
+        "beforeWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ]
+        },
+        "musicInfo": {
+          "state": "已拥有",
+          "ownedClass": true,
+          "active": false
+        },
+        "afterWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "ah1-clip-music",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "state": "使用中",
+          "active": true,
+          "ownedClass": true
+        },
+        "wornShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-worn-unlocked.jpg",
+        "auditInfo": {
+          "state": "内容审核中",
+          "ownedClass": false,
+          "active": false
+        },
+        "auditAfter": {
+          "state": "试穿中 · 内容审核中",
+          "trying": true,
+          "owned": false,
+          "hairClip": "ah1-clip-music"
+        },
+        "auditShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-audit-pending.jpg"
+      },
+      "oldSeries": {
+        "detailName": "答题量",
+        "detailCount": "1/10",
+        "tileCount": 10,
+        "tileNames": [
+          "初出茅庐",
+          "渐入佳境",
+          "勤学苦练",
+          "学海无涯",
+          "题海行者",
+          "万题归一",
+          "题海巡航",
+          "半程题海",
+          "题海领航",
+          "全库贯通"
+        ],
+        "firstState": "已获得",
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-old-series.jpg"
+      },
+      "oldSaveBackfill": {
+        "achievements": [
+          "total_100",
+          "suit_history",
+          "ach-first-answers"
+        ],
+        "rewardPaid": [
+          "total_100"
+        ],
+        "itemRewardPaid": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl"
+        ],
+        "owned": [
+          "ah1-clip-bow",
+          "ah1-clip-daisy",
+          "ah1-clip-key",
+          "ah1-clip-music",
+          "ah1-clip-pearl",
+          "history-robe"
+        ],
+        "coins": 500,
+        "fragments": 0,
+        "afterVisit": {
+          "ownedCount": 6,
+          "ledgerCount": 5,
+          "tileState": "已获得",
+          "rewardOwned": 5
+        },
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr2-old-save-backfill.jpg"
+      },
+      "elapsedMs": 23154
+    },
+    {
+      "profile": "375x812-dpr3",
+      "failures": [],
+      "consoleErrors": [],
+      "locked": {
+        "tileCount": 23,
+        "lockedCount": 23,
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "0/30",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "accuracy75": {
+          "name": "稳准第一步",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "近 30 个本地自然日首通作答满 100 题，且首通正确率不低于 75%。",
+          "detail": "首通 0/100 题 · 正确率 0%（需 ≥75%）",
+          "num": "0/100",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "螺旋菊石印记圆角发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "绿色细胞阵列透明封片发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "分子彩球发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆孔灰黑炭块金属包边发夹",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "seriesChips": [
+          "答题量",
+          "答对量",
+          "正确率",
+          "连击",
+          "冲刺",
+          "周常",
+          "知识卡",
+          "图鉴",
+          "伙伴成长",
+          "伙伴出游",
+          "旅途收藏",
+          "学习天数",
+          "连续打卡",
+          "错题攻克",
+          "复习巩固",
+          "关卡通关",
+          "三星关卡",
+          "章节覆盖",
+          "册别通关",
+          "学科制霸",
+          "时间轴",
+          "阅读",
+          "挑战关",
+          "完美与速通",
+          "衣橱收藏",
+          "卡片研读",
+          "每日一题",
+          "限时小卷",
+          "五科均衡",
+          "星芽装扮",
+          "成就收集"
+        ],
+        "overviewSeriesCount": 31,
+        "firstShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-ach-locked.jpg"
+      },
+      "unlocked": {
+        "detailCount": "9/23",
+        "firstAnswers": {
+          "name": "开学新装扮",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计作答 30 题，领取五件音符与蝴蝶结发夹。",
+          "detail": "",
+          "num": "30/30",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "音符发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆角蝴蝶结发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小雏菊发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "三珍珠发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小圆钥匙发夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "studySeven": {
+          "name": "七日共读",
+          "tag": "普通",
+          "tagColor": "rgb(149, 165, 166)",
+          "desc": "累计学习 7 天，领取五件轻量眼镜与画笔画夹。",
+          "detail": "",
+          "num": "7/7",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "蜂巢六边镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "复古眉线半框镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "轻量无框椭圆镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "圆钝百叶镜",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "小画笔画夹",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "fragments": {
+          "name": "残片储蓄罐",
+          "tag": "稀有",
+          "tagColor": "rgb(52, 152, 219)",
+          "desc": "当前通用残片余额达到 120。达成后即永久解锁，之后兑换消耗不回收饰品。",
+          "detail": "",
+          "num": "120/120",
+          "state": "已获得",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "灰黑母岩紫蓝晶点发夹",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "双圆顶砝码掌侧握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "深蓝守护手册握具",
+              "owned": true,
+              "pending": false
+            },
+            {
+              "text": "红星山形故事书握具",
+              "owned": true,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentCivic": {
+          "name": "法治与公共记忆·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "道德与法治有 150 道不同题目至少答对一次；组内物品须逐件完成内容审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "五星红旗圆角封装发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "宪法书签流苏发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "班级公约短卷标题发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "民法典短卷背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "金星放射纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "contentHistory": {
+          "name": "历史记忆与文字·审核后发放",
+          "tag": "史诗",
+          "tagColor": "rgb(155, 89, 182)",
+          "desc": "历史有 150 道不同题目至少答对一次；原有文字、纪念符号和历史主题物品须审核后发放。",
+          "detail": "进度已达成 · 内容审核中",
+          "num": "150/150",
+          "state": "内容审核中",
+          "locked": false,
+          "hasLock": false,
+          "rewards": [
+            {
+              "text": "红星庆典纪念章发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "原字活字薄座发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "短纸面敦煌木轴卷背包 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "五四印刷页透明封片发夹 · 审核中",
+              "owned": false,
+              "pending": true
+            },
+            {
+              "text": "编绳半卷竹简背饰 · 审核中",
+              "owned": false,
+              "pending": true
+            }
+          ],
+          "hasRewards": true
+        },
+        "mythic": {
+          "name": "三百星远征",
+          "tag": "神话",
+          "tagColor": "rgb(184, 50, 128)",
+          "desc": "真实挑战关累计获得 300 星。不替换、不改名旧 challenge_star_300。",
+          "detail": "",
+          "num": "0/300",
+          "state": "未获得",
+          "locked": true,
+          "hasLock": true,
+          "rewards": [
+            {
+              "text": "东方红卫星发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "航海罗盘握具",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "圆角植物细胞浮雕发夹",
+              "owned": false,
+              "pending": false
+            },
+            {
+              "text": "星纹紫晶装饰瓶握具",
+              "owned": false,
+              "pending": false
+            }
+          ],
+          "hasRewards": true
+        },
+        "store": {
+          "achievements": [
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "collector"
+          ],
+          "rewardPaid": [
+            "first_blood",
+            "collection_10",
+            "collection_30",
+            "study_3",
+            "timeline_first",
+            "timeline_10",
+            "ach-first-answers",
+            "ach-study-seven-days",
+            "ach-first-ten-collectibles",
+            "ach-subject-history-100",
+            "ach-subject-morality-100",
+            "ach-fragments-120",
+            "ach-collection-forty",
+            "ach-content-civic-law-review",
+            "ach-content-history-print-review",
+            "collector"
+          ],
+          "itemRewardPaid": [
+            "ach-collection-forty:cw2-back-yarn",
+            "ach-collection-forty:cw2-tool-sand",
+            "ach-collection-forty:cw4-back-spicepouch",
+            "ach-collection-forty:cw5-back-paintedpot",
+            "ach-collection-forty:cw5-back-teatin",
+            "ach-first-answers:ah1-clip-bow",
+            "ach-first-answers:ah1-clip-daisy",
+            "ach-first-answers:ah1-clip-key",
+            "ach-first-answers:ah1-clip-music",
+            "ach-first-answers:ah1-clip-pearl",
+            "ach-first-ten-collectibles:ah1-ear-bell",
+            "ach-first-ten-collectibles:ah1-ear-cherry",
+            "ach-first-ten-collectibles:ah1-hat-kite",
+            "ach-first-ten-collectibles:ah1-hat-teapot",
+            "ach-fragments-120:cw6-clip-ore",
+            "ach-fragments-120:cw6-tool-protection-handbook",
+            "ach-fragments-120:cw6-tool-red-storybook",
+            "ach-fragments-120:cw8-tool-weight",
+            "ach-study-seven-days:ah1-clip-brush",
+            "ach-study-seven-days:ah1-glass-browline",
+            "ach-study-seven-days:ah1-glass-hex",
+            "ach-study-seven-days:ah1-glass-rimless",
+            "ach-study-seven-days:ah1-glass-shutter",
+            "ach-subject-history-100:cw2-clip-coin",
+            "ach-subject-history-100:cw3-clip-oracle",
+            "ach-subject-history-100:cw5-clip-porcelain",
+            "ach-subject-history-100:cw5-clip-silkroll",
+            "ach-subject-morality-100:cw4-clip-volunteer-heart",
+            "ach-subject-morality-100:cw6-clip-family-house",
+            "ach-subject-morality-100:cw6-tool-honesty-seal",
+            "ach-subject-morality-100:cw7-clip-balance"
+          ],
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "coins": 200,
+          "totalAnswered": 30,
+          "fragments": 120
+        },
+        "topShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-ach-unlocked.jpg",
+        "civicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-ach-contenthold.jpg",
+        "mythicShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-ach-mythic.jpg"
+      },
+      "companion": {
+        "beforeWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ]
+        },
+        "musicInfo": {
+          "state": "已拥有",
+          "ownedClass": true,
+          "active": false
+        },
+        "afterWear": {
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "ah1-clip-music",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "owned": [
+            "ah1-clip-bow",
+            "ah1-clip-brush",
+            "ah1-clip-daisy",
+            "ah1-clip-key",
+            "ah1-clip-music",
+            "ah1-clip-pearl",
+            "ah1-ear-bell",
+            "ah1-ear-cherry",
+            "ah1-glass-browline",
+            "ah1-glass-hex",
+            "ah1-glass-rimless",
+            "ah1-glass-shutter",
+            "ah1-hat-kite",
+            "ah1-hat-teapot",
+            "cw2-back-yarn",
+            "cw2-clip-coin",
+            "cw2-tool-sand",
+            "cw3-clip-oracle",
+            "cw4-back-spicepouch",
+            "cw4-clip-volunteer-heart",
+            "cw5-back-paintedpot",
+            "cw5-back-teatin",
+            "cw5-clip-porcelain",
+            "cw5-clip-silkroll",
+            "cw6-clip-family-house",
+            "cw6-clip-ore",
+            "cw6-tool-honesty-seal",
+            "cw6-tool-protection-handbook",
+            "cw6-tool-red-storybook",
+            "cw7-clip-balance",
+            "cw8-tool-weight"
+          ],
+          "state": "使用中",
+          "active": true,
+          "ownedClass": true
+        },
+        "wornShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-worn-unlocked.jpg",
+        "auditInfo": {
+          "state": "内容审核中",
+          "ownedClass": false,
+          "active": false
+        },
+        "auditAfter": {
+          "state": "试穿中 · 内容审核中",
+          "trying": true,
+          "owned": false,
+          "hairClip": "ah1-clip-music"
+        },
+        "auditShot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-audit-pending.jpg"
+      },
+      "oldSeries": {
+        "detailName": "答题量",
+        "detailCount": "1/10",
+        "tileCount": 10,
+        "tileNames": [
+          "初出茅庐",
+          "渐入佳境",
+          "勤学苦练",
+          "学海无涯",
+          "题海行者",
+          "万题归一",
+          "题海巡航",
+          "半程题海",
+          "题海领航",
+          "全库贯通"
+        ],
+        "firstState": "已获得",
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-old-series.jpg"
+      },
+      "oldSaveBackfill": {
+        "achievements": [
+          "total_100",
+          "suit_history",
+          "ach-first-answers"
+        ],
+        "rewardPaid": [
+          "total_100"
+        ],
+        "itemRewardPaid": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl"
+        ],
+        "owned": [
+          "ah1-clip-bow",
+          "ah1-clip-daisy",
+          "ah1-clip-key",
+          "ah1-clip-music",
+          "ah1-clip-pearl",
+          "history-robe"
+        ],
+        "coins": 500,
+        "fragments": 0,
+        "afterVisit": {
+          "ownedCount": 6,
+          "ledgerCount": 5,
+          "tileState": "已获得",
+          "rewardOwned": 5
+        },
+        "shot": "reports/dev/xingya-beta9/achievement-unlock-shots/375x812-dpr3-old-save-backfill.jpg"
+      },
+      "elapsedMs": 24914
+    }
+  ]
+}

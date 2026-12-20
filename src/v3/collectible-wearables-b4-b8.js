@@ -1223,6 +1223,8 @@ const ITEM_SEEDS = [
   },
 ]
 
+import { ACHIEVEMENT_ITEM_BINDINGS } from '../utils/achievementUnlocks.js'
+
 const AVATAR_BASE = (batch) => `/static/xingya-wearables-b${batch}/avatars`
 const MODEL_BASE = (batch) => `static/xingya-wearables-b${batch}/models`
 const PENDING_CONDITION = '成就绑定待定（暂按锁定处理）'
@@ -1235,22 +1237,23 @@ function avatarMap(id, batch, suffix = '') {
 }
 
 function expand(seed) {
+  const binding = ACHIEVEMENT_ITEM_BINDINGS[seed.id]
   const item = {
     id: seed.id,
     name: seed.name,
     slot: seed.slot,
     batch: seed.batch,
     theme: seed.theme,
-    kind: 'buy',
+    kind: binding ? 'achievement' : 'buy',
     price: seed.price,
     color: seed.color,
     visibility: seed.visibility,
     renderOrder: seed.renderOrder,
-    // 成就绑定为 null：不伪造 ID，按成就待定锁定（不可金币购买）
-    achievement: null,
-    achievementPending: true,
-    unlock: seed.contentHold ? CONTENT_HOLD_CONDITION : PENDING_CONDITION,
-    condition: seed.contentHold ? CONTENT_HOLD_CONDITION : PENDING_CONDITION,
+    // 成就解锁件：绑定唯一成就，不可金币购买；达成后由账本幂等发放
+    achievement: binding ? binding.achievementId : null,
+    achievementPending: !binding,
+    unlock: binding ? binding.condition : (seed.contentHold ? CONTENT_HOLD_CONDITION : PENDING_CONDITION),
+    condition: binding ? binding.condition : (seed.contentHold ? CONTENT_HOLD_CONDITION : PENDING_CONDITION),
     model: `${MODEL_BASE(seed.batch)}/${seed.id}.glb`,
     sourceCollectibleId: seed.sourceCollectibleId,
     sourceCollectibleName: seed.sourceCollectibleName,
@@ -1270,10 +1273,10 @@ function expand(seed) {
     // 兜鍪覆盖发夹锚位：按包内 suppressVisualSlots 语义隐藏发夹渲染层（不退拥有权）
     item.suppressVisualSlots = ['hairClip']
   }
-  if (seed.contentHold) {
-    item.contentHold = true
-    item.shelfHidden = true
-  }
+  // 内容审核组：未批准前由 achievementUnlocks 的逐件批准门控不发放、不可购买；
+  // 仅 mor-007（cw4-clip-flag）保持 shelfHidden（审核前不上架），其余按件批准后可见。
+  if ((binding && binding.contentHold) || seed.contentHold) item.contentHold = true
+  if (seed.shelfHidden) item.shelfHidden = true
   return Object.freeze(item)
 }
 

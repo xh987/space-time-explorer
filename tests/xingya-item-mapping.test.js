@@ -7,6 +7,7 @@ import { ALL_ITEMS, ITEM_MAP } from '../src/v3/catalog.js'
 import { ATLAS_SUBJECTS } from '../src/utils/knowledgeAtlas.js'
 import { createItemMapping, mappingSummary, EXACT_MODEL_IDS } from '../src/v3/item-mapping.js'
 import { SUBJECT_SUITS } from '../src/utils/subjectSuits.js'
+import { ACHIEVEMENT_UNLOCK_DEFS } from '../src/utils/achievementUnlockData.js'
 
 const formalIds = [
   ...WARDROBE_SLOTS.flatMap((slot) => (SLOT_ITEMS[slot] || []).map((row) => row[0])),
@@ -17,7 +18,8 @@ const formalIds = [
 const achievementSource = await readFile(fileURLToPath(new URL('../src/utils/achievements.js', import.meta.url)), 'utf8')
 const achievementIdSet = new Set([
   ...[...achievementSource.matchAll(/\{ id: '([^']+)'/g)].map((match) => match[1]),
-  ...ATLAS_SUBJECTS.map((subject) => `subject_${subject.id}`)
+  ...ATLAS_SUBJECTS.map((subject) => `subject_${subject.id}`),
+  ...ACHIEVEMENT_UNLOCK_DEFS.map((def) => def.id)
 ])
 
 test('35 个学科原型 ID 直接升格为正式商品，全部进入正式目录且无重复 ID', () => {
@@ -118,7 +120,7 @@ test('35 件学科商品全部有精确 3D 模型映射，不再有 preview-only
 test('正式商品引用的成就 ID 全部真实存在（含五枚学科徽章）', () => {
   const rows = createItemMapping({ achievementIds: achievementIdSet })
   const linked = rows.filter((row) => row.achievement)
-  assert.equal(linked.length, 18)
+  assert.equal(linked.length, 118)
   assert.ok(linked.every((row) => row.achievementStatus === 'linked'))
 })
 
@@ -134,11 +136,11 @@ test('汇总数量可用于交接报告', () => {
   assert.ok(summary.formal >= 85)
   assert.equal(summary.themePrototypeOnly, 0)
   assert.equal(summary.exact, 198)
-  assert.equal(summary.accessAchievement, 18)
+  assert.equal(summary.accessAchievement, 118)
   assert.equal(summary.suitUnlock, 5)
-  // B2 12 件 achievement=null 按锁定处理（缺失解锁定义），与 b6 两件待定合计 14
-  assert.equal(summary.definitionNeeded, 102)
-  assert.equal(summary.achievementPending, 102)
+  // 100 件星芽饰品已绑定achievement；剩余 b6 2 件成就待定（缺失解锁定义）
+  assert.equal(summary.definitionNeeded, 2)
+  assert.equal(summary.achievementPending, 2)
   // 旧的非 3D 正式背景（纯色/图片背景）仍如实标记为暂无 3D
   assert.ok(summary.not3d >= 5)
 })

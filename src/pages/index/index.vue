@@ -306,7 +306,7 @@ import { getLocalDateKey } from '../../utils/localDate'
 import { getReviewDailyStats } from '../../utils/reviewQueue'
 import { refreshDailyPlan } from '../../utils/dailyPlan'
 import { buildWeeklyList, WEEKLY_TOTAL_COINS } from '../../utils/weeklyTasks'
-import { achievements as achievementList } from '../../utils/achievements'
+import { achievements as achievementList, backfillAchievementUnlocks } from '../../utils/achievements'
 import { dataManager } from '../../utils/dataManager'
 import { getUnifiedAnswerTotals } from '../../utils/metrics'
 import { getSyncState, onSyncStateChange } from '../../utils/cloudSync'
@@ -712,6 +712,10 @@ onShow(() => {
   refreshUnlockFlags()
   // 首页卡片数按通关进度对齐，避免老存档/跨页进入时显示 0
   unlockCardsFromProgress(store, userStore)
+  // 老存档首次进入：按当前进度补算星芽 23 个成就并补发已批准饰品（不触碰旧成就金币/经验）
+  try {
+    backfillAchievementUnlocks(store, userStore)
+  } catch (e) {}
 })
 
 // ===== 经验条 =====

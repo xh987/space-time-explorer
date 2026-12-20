@@ -636,6 +636,34 @@ export const useUserStore = defineStore('user', {
       return (res && res.result) || { ok: false, reason: 'abort' }
     },
 
+    // 成就饰品幂等发放：只追加未拥有的件，不扣金币、不写穿戴层
+    grantCompanionLayers(ids) {
+      const list = Array.isArray(ids) ? ids.filter((id) => typeof id === 'string' && id) : []
+      if (!list.length) return { ok: true, added: [] }
+      const res = this._companionTx((payload) => {
+        const owned = payload.companionOutfits && Array.isArray(payload.companionOutfits.owned)
+          ? payload.companionOutfits.owned
+          : []
+        const nextOwned = owned.slice()
+        const added = []
+        list.forEach((id) => {
+          if (!nextOwned.includes(id)) {
+            nextOwned.push(id)
+            added.push(id)
+          }
+        })
+        if (!added.length) return { reason: 'nochange', result: { ok: true, added: [] } }
+        return {
+          data: {
+            ...payload,
+            companionOutfits: { ...(payload.companionOutfits || {}), owned: nextOwned }
+          },
+          result: { ok: true, added }
+        }
+      })
+      return (res && res.result) || { ok: false, added: [] }
+    },
+
     // 批量试穿结算：一次事务扣总价，整单成功或整单拒绝（余额不足零扣费）
     buyPartnerLayers(entries) {
       const res = this._companionTx((payload) => buyLayersState(payload, entries))

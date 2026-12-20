@@ -413,8 +413,8 @@ test('WearableRig 为 8 件头饰创建模型对象、同槽替换并释放旧�
   }
   const summary = mappingSummary(rows)
   assert.equal(summary.exact, 198)
-  assert.equal(summary.accessAchievement, 18)
-  assert.equal(summary.achievementPending, 102)
+  assert.equal(summary.accessAchievement, 118)
+  assert.equal(summary.achievementPending, 2)
   // 单件 2D 回退不存在的 partner PNG 不报错（lookItem 拿得到 avatars）
   assert.ok(lookItem('helm-diver').avatars[48].endsWith('helm-diver-48.png'))
 })

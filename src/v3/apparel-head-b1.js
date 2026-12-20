@@ -9,6 +9,8 @@
  * - 互斥规则（潜水盔清眼镜/耳饰/发夹、面具隐藏发夹、全包帽隐藏发夹）见 wearable-conflicts.js。
  */
 
+import { ACHIEVEMENT_ITEM_BINDINGS } from '../utils/achievementUnlocks.js'
+
 export const APPAREL_HEAD_B1_TAG = 'ah1'
 
 const MODEL_BASE = 'static/xingya-apparel-head-b1/models'
@@ -152,22 +154,24 @@ function avatarMap(id, suffix = '') {
   return map
 }
 
-export const APPAREL_HEAD_B1_ITEMS = Object.freeze(ITEM_SEEDS.map((seed) => Object.freeze({
+export const APPAREL_HEAD_B1_ITEMS = Object.freeze(ITEM_SEEDS.map((seed) => {
+  const binding = ACHIEVEMENT_ITEM_BINDINGS[seed.id]
+  return Object.freeze({
   id: seed.id,
   name: seed.name,
   slot: seed.slot,
   theme: APPAREL_HEAD_B1_TAG,
-  kind: 'buy',
+  kind: binding ? 'achievement' : 'buy',
   price: seed.price,
   color: seed.color,
   visibility: 'head',
   renderOrder: seed.renderOrder,
   hideSprout: seed.hideSprout,
-  // 成就绑定为 null：不伪造 ID，按成就待定锁定（不可金币购买）
-  achievement: null,
-  achievementPending: true,
-  unlock: LOCK_TEXT,
-  condition: LOCK_TEXT,
+  // 成就解锁件：绑定唯一成就，不可金币购买；达成后由账本幂等发放
+  achievement: binding ? binding.achievementId : null,
+  achievementPending: !binding,
+  unlock: binding ? binding.condition : LOCK_TEXT,
+  condition: binding ? binding.condition : LOCK_TEXT,
   model: `${MODEL_BASE}/${seed.id}.glb`,
   productImage: `${PRODUCT_BASE}/${seed.id}-176.png`,
   thumbImage: `/static/xingya-thumbs/${seed.id}.webp`,
@@ -180,8 +184,10 @@ export const APPAREL_HEAD_B1_ITEMS = Object.freeze(ITEM_SEEDS.map((seed) => Obje
   bounds: Object.freeze({
     min: Object.freeze([...seed.bounds.min]),
     max: Object.freeze([...seed.bounds.max])
+  }),
+  ...(binding && binding.contentHold ? { contentHold: true } : {})
   })
-})))
+}))
 
 export const APPAREL_HEAD_B1_IDS = Object.freeze(APPAREL_HEAD_B1_ITEMS.map((item) => item.id))
 export const APPAREL_HEAD_B1_MAP = new Map(APPAREL_HEAD_B1_ITEMS.map((item) => [item.id, item]))

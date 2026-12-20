@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ACHIEVEMENT_ITEM_BINDINGS } from '../src/utils/achievementUnlocks.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -68,7 +69,7 @@ const BOUNDS = {
   'cw2-tool-sand': { min: [0.503, 0.864, 0.438], max: [1.0, 1.692, 0.797] }
 }
 
-test('beta.10 B2 12 件进入 catalog / 商店 / 3D 目录，条目与价格按 items.json；成就绑定 null 按锁定处理', () => {
+test('beta.10 B2 12 件进入 catalog / 商店 / 3D 目录，条目与价格按 items.json；绑定星芽成就', () => {
   assert.equal(COLLECTIBLE_WEARABLES_B2_ITEMS.length, 12)
   assert.equal(COLLECTIBLE_WEARABLES_B2_IDS.length, 12)
   assert.equal(new Set(COLLECTIBLE_WEARABLES_B2_IDS).size, 12)
@@ -92,18 +93,22 @@ test('beta.10 B2 12 件进入 catalog / 商店 / 3D 目录，条目与价格按 
     assert.equal(item.visibility, expected.visibility, id)
     assert.equal(item.sourceCollectibleId, expected.source, id)
     assert.ok(item.model.endsWith(`xingya-wearables-b2/models/${id}.glb`), id)
-    // 成就绑定 null：不伪造任何成就 ID，按 achievementPending 锁定
-    assert.equal(item.achievement, null, `${id} 不得伪造成就 ID`)
-    assert.equal(item.achievementPending, true, `${id} 按锁定处理`)
-    assert.ok(item.condition.includes('锁定'), id)
+    // 绑定星芽成就：不可金币购买；内容审核件未批准前锁定
+    const binding = ACHIEVEMENT_ITEM_BINDINGS[id]
+    assert.ok(binding, `${id} 应有星芽成就绑定`)
+    assert.equal(item.achievement, binding.achievementId, id)
+    assert.equal(item.achievementPending, false, id)
+    assert.equal(item.kind, 'achievement', id)
+    assert.equal(Boolean(item.contentHold), binding.contentHold, id)
+    assert.ok(item.condition.includes(binding.achievementName), id)
     const formal = itemById(id)
     assert.ok(formal, `${id} 应在正式商店目录`)
     assert.equal(formal.name, expected.name, id)
     assert.equal(formal.slot, expected.slot, id)
     assert.equal(formal.price, expected.price, id)
-    assert.equal(formal.achievement, undefined, `${id} 商店不得出现伪造成就 ID`)
-    assert.equal(formal.achievementPending, true, id)
-    assert.equal(formal.kind, 'buy', id)
+    assert.equal(formal.achievement, binding.achievementId, id)
+    assert.equal(formal.achievementPending, undefined, id)
+    assert.equal(formal.kind, 'achievement', id)
     assert.equal(formal.theme, 'cw2', id)
     assert.equal(formal.thumbImage, `/static/xingya-thumbs/${id}.webp`, id)
     assert.equal(formal.sourceCollectibleId, expected.source, id)
@@ -424,9 +429,9 @@ test('旧批次不回归：8 头饰 / 20 配饰 / 8 裤鞋 / 8 发色 / 潜水�
   const rows = createItemMapping()
   const summary = mappingSummary(rows)
   assert.equal(summary.exact, 198)
-  assert.equal(summary.accessAchievement, 18)
-  assert.equal(summary.achievementPending, 102)
-  assert.equal(summary.definitionNeeded, 102)
+  assert.equal(summary.accessAchievement, 118)
+  assert.equal(summary.achievementPending, 2)
+  assert.equal(summary.definitionNeeded, 2)
   assert.equal(summary.previewOnly, 0)
   assert.equal(summary.prototypeOnly, 0)
   for (const id of COLLECTIBLE_WEARABLES_B2_IDS) {
@@ -434,9 +439,9 @@ test('旧批次不回归：8 头饰 / 20 配饰 / 8 裤鞋 / 8 发色 / 潜水�
     assert.ok(row, id)
     assert.equal(row.modelId, id, id)
     assert.equal(row.renderStatus, 'exact', id)
-    assert.equal(row.achievement, null, id)
-    assert.equal(row.accessStatus, 'achievement-pending', id)
-    assert.equal(row.achievementStatus, 'missing-definition', id)
+    assert.equal(row.achievement, ACHIEVEMENT_ITEM_BINDINGS[id].achievementId, id)
+    assert.equal(row.accessStatus, 'achievement', id)
+    assert.equal(row.achievementStatus, 'linked', id)
     assert.equal(row.price, EXPECTED[id].price, id)
   }
   assert.equal(NON_3D_SLOTS.has('ear'), false)

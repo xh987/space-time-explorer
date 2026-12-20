@@ -48,6 +48,7 @@ function hasGameProgress(data) {
     'answerHistory',
     'wrongQuestions',
     'achievements',
+    'achievementItemRewardPaid',
     'completedChapters',
     'checkInDates'
   ]

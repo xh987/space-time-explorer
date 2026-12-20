@@ -10,6 +10,8 @@
  *   可与 iris 共存），详见 face-rules.js / wearable-conflicts.js。
  */
 
+import { ACHIEVEMENT_ITEM_BINDINGS } from '../utils/achievementUnlocks.js'
+
 export const COLLECTIBLE_WEARABLES_B3_TAG = 'cw3'
 
 export const COLLECTIBLE_WEARABLES_B3_PACKAGE = Object.freeze({
@@ -241,22 +243,23 @@ function avatarMap(id, suffix = '') {
 }
 
 function expand(seed) {
+  const binding = ACHIEVEMENT_ITEM_BINDINGS[seed.id]
   const item = {
     id: seed.id,
     name: seed.name,
     slot: seed.slot,
     batch: 3,
     theme: COLLECTIBLE_WEARABLES_B3_TAG,
-    kind: 'buy',
+    kind: binding ? 'achievement' : 'buy',
     price: seed.price,
     color: seed.color,
     visibility: seed.visibility,
     renderOrder: seed.renderOrder,
-    // 成就绑定为 null：不伪造 ID，按成就待定锁定（不可金币购买）
-    achievement: null,
-    achievementPending: true,
-    unlock: PENDING_CONDITION,
-    condition: PENDING_CONDITION,
+    // 成就解锁件：绑定唯一成就，不可金币购买；达成后由账本幂等发放
+    achievement: binding ? binding.achievementId : null,
+    achievementPending: !binding,
+    unlock: binding ? binding.condition : PENDING_CONDITION,
+    condition: binding ? binding.condition : PENDING_CONDITION,
     model: `${MODEL_BASE}/${seed.id}.glb`,
     sourceCollectibleId: seed.sourceCollectibleId,
     sourceCollectibleName: seed.sourceCollectibleName,
@@ -267,6 +270,7 @@ function expand(seed) {
     triangles: seed.triangles,
     bounds: { min: seed.boundsMin, max: seed.boundsMax }
   }
+  if (binding && binding.contentHold) item.contentHold = true
   if (seed.visibility === 'head') {
     item.minAvatarSize = 36
     item.avatars = avatarMap(seed.id)

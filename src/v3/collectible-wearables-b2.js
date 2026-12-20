@@ -8,6 +8,8 @@
  * - hairClip 为独立层，不复用 hair/hairstyle 槽；互斥规则见 wearable-conflicts.js。
  */
 
+import { ACHIEVEMENT_ITEM_BINDINGS } from '../utils/achievementUnlocks.js'
+
 export const COLLECTIBLE_WEARABLES_B2_TAG = 'cw2'
 
 const MODEL_BASE = 'static/xingya-wearables-b2/models'
@@ -97,26 +99,28 @@ function avatarMap(id, suffix = '') {
 }
 
 export const COLLECTIBLE_WEARABLES_B2_ITEMS = ITEM_SEEDS.map((seed) => {
+  const binding = ACHIEVEMENT_ITEM_BINDINGS[seed.id]
   const item = {
     id: seed.id,
     name: seed.name,
     slot: seed.slot,
     theme: COLLECTIBLE_WEARABLES_B2_TAG,
-    kind: 'buy',
+    kind: binding ? 'achievement' : 'buy',
     price: seed.price,
     color: seed.color,
     visibility: seed.visibility,
     renderOrder: seed.renderOrder,
-    // 成就绑定为 null：不伪造 ID，按成就待定锁定（不可金币购买）
-    achievement: null,
-    achievementPending: true,
-    unlock: '成就绑定待定（暂按锁定处理）',
-    condition: '成就绑定待定（暂按锁定处理）',
+    // 成就解锁件：绑定唯一成就，不可金币购买；达成后由账本幂等发放
+    achievement: binding ? binding.achievementId : null,
+    achievementPending: !binding,
+    unlock: binding ? binding.condition : '成就绑定待定（暂按锁定处理）',
+    condition: binding ? binding.condition : '成就绑定待定（暂按锁定处理）',
     model: `${MODEL_BASE}/${seed.id}.glb`,
     sourceCollectibleId: seed.sourceCollectibleId,
     sourceCollectibleName: seed.sourceCollectibleName,
     hideSprout: seed.hideSprout
   }
+  if (binding && binding.contentHold) item.contentHold = true
   if (seed.hasAvatars) {
     item.minAvatarSize = 36
     item.avatars = avatarMap(seed.id)

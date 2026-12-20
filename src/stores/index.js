@@ -298,6 +298,10 @@ export const useGameStore = defineStore('game', {
       achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
         ? saved.achievementRewardPaid.filter(id => typeof id === 'string')
         : (Array.isArray(saved.achievements) ? saved.achievements.filter(id => typeof id === 'string') : []),
+      // 星芽成就饰品发放账本（achievementId:itemId），跨端并集合并、幂等不重发
+      achievementItemRewardPaid: Array.isArray(saved.achievementItemRewardPaid)
+        ? saved.achievementItemRewardPaid.filter(id => typeof id === 'string' && id.includes(':'))
+        : [],
       // 奖励迁移版本：1 = 老存档，新增成就首次判定时补标不补发；2 = 新档正常发放
       achievementRewardVersion: detectAchievementRewardVersion(saved),
       perfectRounds: saved.perfectRounds || 0,
@@ -1940,6 +1944,7 @@ export const useGameStore = defineStore('game', {
         levelStarBonus: this.levelStarBonus,
         achievements: this.achievements,
         achievementRewardPaid: this.achievementRewardPaid,
+        achievementItemRewardPaid: this.achievementItemRewardPaid,
         achievementRewardVersion: this.achievementRewardVersion,
         reviewGraduatedTotal: this.reviewGraduatedTotal,
         perfectRounds: this.perfectRounds,
@@ -1993,6 +1998,9 @@ export const useGameStore = defineStore('game', {
         achievementRewardPaid: Array.isArray(saved.achievementRewardPaid)
           ? saved.achievementRewardPaid.filter(id => typeof id === 'string')
           : (Array.isArray(saved.achievements) ? saved.achievements.filter(id => typeof id === 'string') : []),
+        achievementItemRewardPaid: Array.isArray(saved.achievementItemRewardPaid)
+          ? saved.achievementItemRewardPaid.filter(id => typeof id === 'string' && id.includes(':'))
+          : [],
         achievementRewardVersion: detectAchievementRewardVersion(saved),
         perfectRounds: saved.perfectRounds || 0,
         completedChapters: saved.completedChapters || [],

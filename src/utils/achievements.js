@@ -13,8 +13,17 @@ import { getDailyQuizState, getLocalDateKey, getQuestionSubjectById } from './da
 import { useGameStore } from '../stores'
 import { useUserStore } from '../stores/user'
 import { dataManager } from './dataManager'
-import { WEEKLY_TASKS, getWeekKey, isAnsweredExam } from './weeklyTasks'
+import { WEEKLY_TASKS, getWeekKey, isAnsweredExam, getAnswerStatsInRange } from './weeklyTasks'
 import { getUnifiedAnswerTotals } from './metrics'
+import { collectibleById } from './collectibles'
+import {
+  ACHIEVEMENT_UNLOCK_DEFS,
+  ACHIEVEMENT_UNLOCK_SERIES_KEY,
+  evaluateUnlockCondition,
+  getUnlockAchievementProgress,
+  settleAchievementUnlocks,
+  summarizeUnlockStats
+} from './achievementUnlocks'
 
 // 当前周常任务 id 集合：成就计数只认当前 8 条，旧版遗留 id 不参与
 const WEEKLY_TASK_IDS = new Set(WEEKLY_TASKS.map((t) => t.id))
@@ -61,8 +70,24 @@ export const ACHIEVEMENT_SERIES = [
   { key: 'daily', name: '每日一题', icon: '📅', desc: '每日一题的完成天数与连签' },
   { key: 'exam', name: '限时小卷', icon: '📝', desc: '完成限时小卷的场次' },
   { key: 'balance', name: '五科均衡', icon: '⚖️', desc: '五个学科各自答对的题量' },
+  { key: ACHIEVEMENT_UNLOCK_SERIES_KEY, name: '星芽装扮', icon: '🎁', desc: '完成学习与收藏目标，解锁 100 件星芽成就饰品' },
   { key: 'meta', name: '成就收集', icon: '🏅', desc: '累计解锁的成就数量' }
 ]
+
+const UNLOCK_CATEGORY_ICONS = {
+  answer: '📝',
+  study: '📅',
+  streak: '🔥',
+  collection: '🧳',
+  wrong: '🧠',
+  cards: '🃏',
+  accuracy: '🎯',
+  subject: '⚖️',
+  challenge: '🏆',
+  levels: '🗺️',
+  contentHold: '🛡️',
+  contentReview: '🛡️'
+}
 
 // 每档字段：
 // id 保持历史 id 不变，老存档已解锁的成就不会丢失
@@ -366,34 +391,53 @@ const accuracyOf = (stats) => {
   return (toNumber(stats.totalCorrectAll) / answered) * 100
 }
 
+// 星芽成就饰品批次：不发金币/经验，奖励由 achievementUnlocks 按件幂等发放
+const UNLOCK_DEFS = ACHIEVEMENT_UNLOCK_DEFS.map((def) => ({
+  id: def.id,
+  name: def.name,
+  description: def.desc,
+  icon: UNLOCK_CATEGORY_ICONS[def.category] || '🎁',
+  rarity: def.rarity,
+  metric: def.condition.metric,
+  target: def.condition.target,
+  reward: ZERO_REWARD,
+  unlockDef: def,
+  condition: (stats) => evaluateUnlockCondition(def, stats)
+}))
+
 // 平铺成就列表，补齐系列信息、奖励与判定函数
 export const achievements = ACHIEVEMENT_SERIES.reduce((list, series) => {
   const defs = series.key === 'volume'
     ? VOLUME_DEFS
-    : (series.key === 'subject' ? SUBJECT_DEFS : (SERIES_DEFS[series.key] || []))
+    : (series.key === 'subject'
+      ? SUBJECT_DEFS
+      : (series.key === ACHIEVEMENT_UNLOCK_SERIES_KEY ? UNLOCK_DEFS : (SERIES_DEFS[series.key] || [])))
   defs.forEach((def) => {
     list.push({
       ...def,
       series: series.key,
       seriesName: series.name,
       reward: def.reward || ACHIEVEMENT_REWARDS[def.rarity] || ACHIEVEMENT_REWARDS.common,
-      condition: (stats) => {
-        if (def.sample) {
-          return toNumber(stats.totalAnsweredAll) >= def.sample && accuracyOf(stats) >= def.target
+      condition: typeof def.condition === 'function'
+        ? def.condition
+        : (stats) => {
+          if (def.sample) {
+            return toNumber(stats.totalAnsweredAll) >= def.sample && accuracyOf(stats) >= def.target
+          }
+          return toNumber(stats[def.metric]) >= def.target
         }
-        return toNumber(stats[def.metric]) >= def.target
-      }
     })
   })
   return list
 }, [])
 
-// 稀有度配置
+// 稀有度配置（神话档用于星芽最高档奖励饰品）
 export const rarityConfig = {
   common: { color: '#95a5a6', name: '普通', bg: '#ecf0f1' },
   rare: { color: '#3498db', name: '稀有', bg: '#d6eaf8' },
   epic: { color: '#9b59b6', name: '史诗', bg: '#e8daef' },
-  legendary: { color: '#f39c12', name: '传说', bg: '#fdebd0' }
+  legendary: { color: '#f39c12', name: '传说', bg: '#fdebd0' },
+  mythic: { color: '#b83280', name: '神话', bg: '#fbe3f0' }
 }
 
 // 成就 id -> 定义，供解锁浮层与进度查询复用
@@ -515,9 +559,39 @@ export function checkAchievements(currentAchievements = [], stats = {}) {
       gameStore.saveToStorage()
     }
     grantAchievementRewards(gameStore, newlyUnlocked.map(item => item.id))
+    // 星芽 23 个成就与 100 件饰品：达成即闩锁、按账本幂等发放入 owned；老存档同样补算补发
+    try {
+      settleAchievementUnlocks(gameStore, useUserStore(), stats)
+    } catch (e) {}
   }
 
   return newlyUnlocked
+}
+
+/**
+ * 老存档/跨端回填入口：只补算星芽 23 个成就及饰品，不触碰旧成就金币/经验。
+ * 首页 onShow 与成就页 onShow 调用，保证首次进入即补算补发。
+ */
+export function backfillAchievementUnlocks(gameStore = null, userStore = null, options = {}) {
+  let gs = gameStore
+  if (!gs) {
+    try {
+      gs = resolveGameStore()
+    } catch (e) {
+      gs = null
+    }
+  }
+  if (!gs) return null
+  let us = userStore
+  if (!us) {
+    try {
+      us = useUserStore()
+    } catch (e) {
+      us = null
+    }
+  }
+  const stats = options.stats || calculateStats(gs)
+  return settleAchievementUnlocks(gs, us, stats, options)
 }
 
 /**
@@ -530,6 +604,10 @@ export function checkAchievements(currentAchievements = [], stats = {}) {
 export function getAchievementProgress(achievementId, stats = {}) {
   const achievement = ACHIEVEMENT_MAP[achievementId]
   if (!achievement) return null
+
+  if (achievement.unlockDef) {
+    return getUnlockAchievementProgress(achievement.unlockDef, stats)
+  }
 
   if (achievement.sample) {
     const answered = toNumber(stats.totalAnsweredAll)
@@ -672,18 +750,40 @@ export function calculateStats(store) {
   const cardReadDistinct = Object.keys(cardReview).filter((id) => toNumber(cardReview[id] && cardReview[id].views) > 0).length
   // 按卷计数只认实际作答的卷：0 答题的空卷不计入「廿卷」类成就
   const examCount = (store.examHistory || []).filter((item) => item && item.mode === 'exam' && isAnsweredExam(item)).length
-  const subjectCorrect = {}
-  ATLAS_SUBJECTS.forEach((subject) => { subjectCorrect[subject.id] = 0 })
-  Object.keys(questionStats).forEach((questionId) => {
-    const subject = getQuestionSubjectById(questionId)
-    if (!subject || subjectCorrect[subject] === undefined) return
-    const row = questionStats[questionId]
-    subjectCorrect[subject] += toNumber(row && row.correct)
+  // 近 30 个本地自然日（今天−29 天 00:00 至明天 00:00）：首通样本与正确率双条件
+  const nowDate = new Date()
+  const firstPassStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - 29).getTime()
+  const firstPassEnd = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1).getTime()
+  let firstPass = { answered: 0, correct: 0 }
+  try {
+    firstPass = getAnswerStatsInRange(store, firstPassStart, firstPassEnd) || firstPass
+  } catch (e) {
+    firstPass = { answered: 0, correct: 0 }
+  }
+  const ownedCollectibles = (user.companionCollection && Array.isArray(user.companionCollection.owned))
+    ? user.companionCollection.owned
+    : []
+  const unlockStats = summarizeUnlockStats({
+    questionStats,
+    subjectOf: getQuestionSubjectById,
+    atlasSubjects: ATLAS_SUBJECTS,
+    ownedCollectibles,
+    collectibleLookup: collectibleById,
+    fragments: user.companionCollection && user.companionCollection.fragments,
+    masteredIds: store.masteredQuestionIds || [],
+    firstPass
   })
-  const subjectCorrectMin = ATLAS_SUBJECTS.reduce(
-    (min, subject) => Math.min(min, toNumber(subjectCorrect[subject.id])),
-    Number.MAX_SAFE_INTEGER
-  )
+  const {
+    subjectCorrectDistinct,
+    subjectCorrectDistinctMin,
+    firstPassAnswered30d,
+    firstPassCorrect30d,
+    firstPassAccuracy30d,
+    collectionUniqueOwned,
+    fragmentsBalance,
+    masteredCountDistinct
+  } = unlockStats
+  const subjectCorrectMin = unlockStats.subjectCorrectMin
 
   return {
     ...volumeMetrics,
@@ -705,6 +805,7 @@ export function calculateStats(store) {
     completedChaptersCount: (store.completedChapters || []).length,
     wrongPracticeCorrect: toNumber(store.wrongPracticeCorrect),
     masteredCount: (store.masteredQuestionIds || []).length,
+    masteredCountDistinct,
     reviewGraduatedTotal: toNumber(store.reviewGraduatedTotal),
     perfectAccuracyRounds: toNumber(store.perfectAccuracyRounds),
     fastRounds: toNumber(store.fastRounds),
@@ -731,8 +832,15 @@ export function calculateStats(store) {
     companionCardsOwned: countOwnedCards(companionCards.owned),
     companionOutings: toNumber(companionExpedition.seq),
     collectionOwned: ((user.companionCollection && user.companionCollection.owned) || []).length,
+    collectionUniqueOwned,
+    fragmentsBalance,
     companionOutfitsOwned: (user.companionOutfits && user.companionOutfits.owned || []).length,
     // 扩容批次的新维度
+    subjectCorrectDistinct,
+    subjectCorrectDistinctMin,
+    firstPassAnswered30d,
+    firstPassCorrect30d,
+    firstPassAccuracy30d,
     cardReadDistinct,
     dailyCompletedDays: toNumber(dailyState.completedDays),
     dailyLongestStreak: toNumber(dailyState.longestStreak),

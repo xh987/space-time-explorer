@@ -554,6 +554,7 @@ const markThumbFailed = (item) => {
 }
 const chipState = (slot, item) => {
   if (isTrying(slot, item.id)) {
+    if (item.contentHold && !layerOwned(item.id)) return '试穿中 · 内容审核中'
     if (item.achievement) return '试穿中 · 成就解锁'
     if (item.achievementPending) return '试穿中 · 成就待定'
     if (item.suitUnlock) return '试穿中 · 套装解锁'
@@ -561,6 +562,7 @@ const chipState = (slot, item) => {
   }
   if (isWorn(slot, item.id)) return isHiddenByTryOn(item.id) ? '试穿中隐藏' : '使用中'
   if (layerOwned(item.id)) return '已拥有'
+  if (item.contentHold) return '内容审核中'
   if (item.achievement) return '成就解锁'
   if (item.achievementPending) return '成就待定'
   if (item.suitUnlock) return '集满本科解锁'
@@ -632,7 +634,9 @@ const pickLayer = (slot, item) => {
     // 金币、成就与套装解锁件都可先预览；试穿只存在本页内存，不写拥有权。
     // 成就/套装件不能购买，正式穿戴必须等 layerOwnedBy 校验通过。
     addTryOn(slot, item)
-    if (item.achievement) {
+    if (item.contentHold) {
+      uni.showToast({ title: '试穿预览 · 内容审核中，审核通过并达成成就后发放', icon: 'none' })
+    } else if (item.achievement) {
       uni.showToast({ title: `试穿预览 · 达成成就后解锁：${item.condition}`, icon: 'none' })
     } else if (item.achievementPending) {
       uni.showToast({ title: `试穿预览 · 成就待产品定义，暂不可获得：${item.condition}`, icon: 'none' })
