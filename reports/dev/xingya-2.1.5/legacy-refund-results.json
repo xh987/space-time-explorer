@@ -1,0 +1,1406 @@
+{
+ "430x932-dpr2": {
+  "steps": [
+   {
+    "step": "fresh_user_no_notice",
+    "ok": true,
+    "ms": 1793,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {}
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 916,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "beard-stache",
+      "cw2-ear-leaf",
+      "ear-hoop",
+      "face-glasses",
+      "hair-buns",
+      "hair-galaxy",
+      "hair-short",
+      "hat-beret",
+      "hat-graduate",
+      "hat-paper-boat",
+      "mouth-smile"
+     ],
+     "layers": {
+      "hair": "hair-short",
+      "glasses": "face-glasses",
+      "mouth": "mouth-smile",
+      "face": "face-mark",
+      "mask": "face-mask",
+      "headwear": "hat-paper-boat",
+      "ear": "cw2-ear-leaf"
+     },
+     "ledger": {},
+     "snapshotSet": true
+    }
+   },
+   {
+    "step": "first_launch_migration",
+    "ok": true,
+    "ms": 3188,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "cls": "",
+      "text": "旧件下架旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。知道了",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 932
+      },
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。",
+      "btns": [
+       {
+        "text": "知道了",
+        "cls": "uni-modal__btn uni-modal__btn_primary",
+        "h": 48
+       }
+      ]
+     },
+     "afterDismiss": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "state": {
+      "coins": 1420,
+      "nickname": "老玩家",
+      "totalAnswered": 12,
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ],
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "ledger": {
+       "beard-stache": 140,
+       "ear-hoop": 220,
+       "face-glasses": 120,
+       "hair-buns": 0,
+       "hair-galaxy": 0,
+       "hair-short": 180,
+       "hat-beret": 140,
+       "hat-graduate": 0,
+       "mouth-smile": 120
+      },
+      "outfitRefunds": {},
+      "snapshot": {
+       "sig": "r8-collectible-wearables-b3|happy|legacy-old",
+       "facePrefix": "data:image/png;base64,T0xEX1NOQVBTSE9U",
+       "hasStaleOld": true
+      },
+      "oldSnapshotImgUsed": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "checks": {
+      "refunded": 920,
+      "refundMatchesLedger": true,
+      "expectedCoins": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "oldLayersCleared": true,
+      "newLayersKept": true,
+      "otherProgressKept": true,
+      "docNoOverflow": true
+     }
+    }
+   },
+   {
+    "step": "second_launch_idempotent",
+    "ok": true,
+    "ms": 2173,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "coins": 1420,
+     "ledgerSum": 920,
+     "checks": {
+      "noModal": true,
+      "noDoubleRefund": true,
+      "ledgerKept": true,
+      "ownedKept": true
+     }
+    }
+   },
+   {
+    "step": "companion_wardrobe_no_legacy",
+    "ok": true,
+    "ms": 4543,
+    "value": {
+     "catNames": [],
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "state": {
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ]
+     },
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "facePrefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL",
+      "hasStaleOld": false
+     },
+     "oldSnapshotImgUsed": false,
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "step": "coin_shop_partner_no_legacy",
+    "ok": true,
+    "ms": 3686,
+    "value": {
+     "shopOpen": true,
+     "partnerViewOpen": true,
+     "entryText": "🧥 进入伙伴单品衣橱 14 个分类 · 205 件在售 · 金币 / 成就 / 套装件分开筛选 进入 ›",
+     "catCountBeforeOpen": 14,
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "activeTab": null,
+     "catNames": [],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "step": "quiz_avatar_redraw",
+    "ok": true,
+    "ms": 3214,
+    "value": {
+     "questionVisible": true,
+     "oldSnapshotImgUsed": false,
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "hasStaleOld": false
+     },
+     "layers": {
+      "hair": "",
+      "hairColor": "",
+      "headwear": "hat-paper-boat",
+      "hairClip": "",
+      "ear": "cw2-ear-leaf",
+      "face": "",
+      "mouth": "",
+      "beard": "",
+      "glasses": "",
+      "mask": "",
+      "iris": "",
+      "top": "",
+      "bottom": "",
+      "shoes": "",
+      "gloves": "",
+      "back": "",
+      "tool": "",
+      "badge": "",
+      "bg": ""
+     },
+     "owned": [
+      "cw2-ear-leaf",
+      "hat-paper-boat"
+     ],
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "step": "interrupted_rerun_no_double_refund",
+    "ok": true,
+    "ms": 3655,
+    "value": {
+     "modal": {
+      "found": true,
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 220 金币。已移除 2 件旧件并清空对应穿戴。"
+     },
+     "coins": 940,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "ear-hoop": 220,
+      "hair-short": 180
+     },
+     "layers": {
+      "hair": "",
+      "headwear": "hat-paper-boat"
+     },
+     "checks": {
+      "refundedOnlyEarHoops": true,
+      "hairShortNotRefundedTwice": true,
+      "earHoopsRefundedOnce": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "ownedCleaned": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "docNoOverflow": true
+ },
+ "430x932-dpr3": {
+  "steps": [
+   {
+    "step": "fresh_user_no_notice",
+    "ok": true,
+    "ms": 1768,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {}
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 906,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "beard-stache",
+      "cw2-ear-leaf",
+      "ear-hoop",
+      "face-glasses",
+      "hair-buns",
+      "hair-galaxy",
+      "hair-short",
+      "hat-beret",
+      "hat-graduate",
+      "hat-paper-boat",
+      "mouth-smile"
+     ],
+     "layers": {
+      "hair": "hair-short",
+      "glasses": "face-glasses",
+      "mouth": "mouth-smile",
+      "face": "face-mark",
+      "mask": "face-mask",
+      "headwear": "hat-paper-boat",
+      "ear": "cw2-ear-leaf"
+     },
+     "ledger": {},
+     "snapshotSet": true
+    }
+   },
+   {
+    "step": "first_launch_migration",
+    "ok": true,
+    "ms": 3252,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "cls": "",
+      "text": "旧件下架旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。知道了",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 932
+      },
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。",
+      "btns": [
+       {
+        "text": "知道了",
+        "cls": "uni-modal__btn uni-modal__btn_primary",
+        "h": 48
+       }
+      ]
+     },
+     "afterDismiss": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "state": {
+      "coins": 1420,
+      "nickname": "老玩家",
+      "totalAnswered": 12,
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ],
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "ledger": {
+       "beard-stache": 140,
+       "ear-hoop": 220,
+       "face-glasses": 120,
+       "hair-buns": 0,
+       "hair-galaxy": 0,
+       "hair-short": 180,
+       "hat-beret": 140,
+       "hat-graduate": 0,
+       "mouth-smile": 120
+      },
+      "outfitRefunds": {},
+      "snapshot": {
+       "sig": "r8-collectible-wearables-b3|happy|legacy-old",
+       "facePrefix": "data:image/png;base64,T0xEX1NOQVBTSE9U",
+       "hasStaleOld": true
+      },
+      "oldSnapshotImgUsed": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "checks": {
+      "refunded": 920,
+      "refundMatchesLedger": true,
+      "expectedCoins": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "oldLayersCleared": true,
+      "newLayersKept": true,
+      "otherProgressKept": true,
+      "docNoOverflow": true
+     }
+    }
+   },
+   {
+    "step": "second_launch_idempotent",
+    "ok": true,
+    "ms": 2225,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "coins": 1420,
+     "ledgerSum": 920,
+     "checks": {
+      "noModal": true,
+      "noDoubleRefund": true,
+      "ledgerKept": true,
+      "ownedKept": true
+     }
+    }
+   },
+   {
+    "step": "companion_wardrobe_no_legacy",
+    "ok": true,
+    "ms": 4840,
+    "value": {
+     "catNames": [],
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "state": {
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ]
+     },
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "facePrefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL",
+      "hasStaleOld": false
+     },
+     "oldSnapshotImgUsed": false,
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "step": "coin_shop_partner_no_legacy",
+    "ok": true,
+    "ms": 3898,
+    "value": {
+     "shopOpen": true,
+     "partnerViewOpen": true,
+     "entryText": "🧥 进入伙伴单品衣橱 14 个分类 · 205 件在售 · 金币 / 成就 / 套装件分开筛选 进入 ›",
+     "catCountBeforeOpen": 14,
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "activeTab": null,
+     "catNames": [],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "step": "quiz_avatar_redraw",
+    "ok": true,
+    "ms": 3272,
+    "value": {
+     "questionVisible": true,
+     "oldSnapshotImgUsed": false,
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "hasStaleOld": false
+     },
+     "layers": {
+      "hair": "",
+      "hairColor": "",
+      "headwear": "hat-paper-boat",
+      "hairClip": "",
+      "ear": "cw2-ear-leaf",
+      "face": "",
+      "mouth": "",
+      "beard": "",
+      "glasses": "",
+      "mask": "",
+      "iris": "",
+      "top": "",
+      "bottom": "",
+      "shoes": "",
+      "gloves": "",
+      "back": "",
+      "tool": "",
+      "badge": "",
+      "bg": ""
+     },
+     "owned": [
+      "cw2-ear-leaf",
+      "hat-paper-boat"
+     ],
+     "doc": {
+      "sw": 430,
+      "inner": 430
+     }
+    }
+   },
+   {
+    "step": "interrupted_rerun_no_double_refund",
+    "ok": true,
+    "ms": 3565,
+    "value": {
+     "modal": {
+      "found": true,
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 220 金币。已移除 2 件旧件并清空对应穿戴。"
+     },
+     "coins": 940,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "ear-hoop": 220,
+      "hair-short": 180
+     },
+     "layers": {
+      "hair": "",
+      "headwear": "hat-paper-boat"
+     },
+     "checks": {
+      "refundedOnlyEarHoops": true,
+      "hairShortNotRefundedTwice": true,
+      "earHoopsRefundedOnce": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "ownedCleaned": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "docNoOverflow": true
+ },
+ "375x812-dpr2": {
+  "steps": [
+   {
+    "step": "fresh_user_no_notice",
+    "ok": true,
+    "ms": 1784,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {}
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 905,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "beard-stache",
+      "cw2-ear-leaf",
+      "ear-hoop",
+      "face-glasses",
+      "hair-buns",
+      "hair-galaxy",
+      "hair-short",
+      "hat-beret",
+      "hat-graduate",
+      "hat-paper-boat",
+      "mouth-smile"
+     ],
+     "layers": {
+      "hair": "hair-short",
+      "glasses": "face-glasses",
+      "mouth": "mouth-smile",
+      "face": "face-mark",
+      "mask": "face-mask",
+      "headwear": "hat-paper-boat",
+      "ear": "cw2-ear-leaf"
+     },
+     "ledger": {},
+     "snapshotSet": true
+    }
+   },
+   {
+    "step": "first_launch_migration",
+    "ok": true,
+    "ms": 2997,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "cls": "",
+      "text": "旧件下架旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。知道了",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 812
+      },
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。",
+      "btns": [
+       {
+        "text": "知道了",
+        "cls": "uni-modal__btn uni-modal__btn_primary",
+        "h": 48
+       }
+      ]
+     },
+     "afterDismiss": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "state": {
+      "coins": 1420,
+      "nickname": "老玩家",
+      "totalAnswered": 12,
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ],
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "ledger": {
+       "beard-stache": 140,
+       "ear-hoop": 220,
+       "face-glasses": 120,
+       "hair-buns": 0,
+       "hair-galaxy": 0,
+       "hair-short": 180,
+       "hat-beret": 140,
+       "hat-graduate": 0,
+       "mouth-smile": 120
+      },
+      "outfitRefunds": {},
+      "snapshot": {
+       "sig": "r8-collectible-wearables-b3|happy|legacy-old",
+       "facePrefix": "data:image/png;base64,T0xEX1NOQVBTSE9U",
+       "hasStaleOld": true
+      },
+      "oldSnapshotImgUsed": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "checks": {
+      "refunded": 920,
+      "refundMatchesLedger": true,
+      "expectedCoins": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "oldLayersCleared": true,
+      "newLayersKept": true,
+      "otherProgressKept": true,
+      "docNoOverflow": true
+     }
+    }
+   },
+   {
+    "step": "second_launch_idempotent",
+    "ok": true,
+    "ms": 2125,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "coins": 1420,
+     "ledgerSum": 920,
+     "checks": {
+      "noModal": true,
+      "noDoubleRefund": true,
+      "ledgerKept": true,
+      "ownedKept": true
+     }
+    }
+   },
+   {
+    "step": "companion_wardrobe_no_legacy",
+    "ok": true,
+    "ms": 4469,
+    "value": {
+     "catNames": [],
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "state": {
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ]
+     },
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "facePrefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL",
+      "hasStaleOld": false
+     },
+     "oldSnapshotImgUsed": false,
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "step": "coin_shop_partner_no_legacy",
+    "ok": true,
+    "ms": 3652,
+    "value": {
+     "shopOpen": true,
+     "partnerViewOpen": true,
+     "entryText": "🧥 进入伙伴单品衣橱 14 个分类 · 205 件在售 · 金币 / 成就 / 套装件分开筛选 进入 ›",
+     "catCountBeforeOpen": 14,
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "activeTab": null,
+     "catNames": [],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "step": "quiz_avatar_redraw",
+    "ok": true,
+    "ms": 2575,
+    "value": {
+     "questionVisible": true,
+     "oldSnapshotImgUsed": false,
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "hasStaleOld": false
+     },
+     "layers": {
+      "hair": "",
+      "hairColor": "",
+      "headwear": "hat-paper-boat",
+      "hairClip": "",
+      "ear": "cw2-ear-leaf",
+      "face": "",
+      "mouth": "",
+      "beard": "",
+      "glasses": "",
+      "mask": "",
+      "iris": "",
+      "top": "",
+      "bottom": "",
+      "shoes": "",
+      "gloves": "",
+      "back": "",
+      "tool": "",
+      "badge": "",
+      "bg": ""
+     },
+     "owned": [
+      "cw2-ear-leaf",
+      "hat-paper-boat"
+     ],
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "step": "interrupted_rerun_no_double_refund",
+    "ok": true,
+    "ms": 3658,
+    "value": {
+     "modal": {
+      "found": true,
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 220 金币。已移除 2 件旧件并清空对应穿戴。"
+     },
+     "coins": 940,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "ear-hoop": 220,
+      "hair-short": 180
+     },
+     "layers": {
+      "hair": "",
+      "headwear": "hat-paper-boat"
+     },
+     "checks": {
+      "refundedOnlyEarHoops": true,
+      "hairShortNotRefundedTwice": true,
+      "earHoopsRefundedOnce": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "ownedCleaned": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "docNoOverflow": true
+ },
+ "375x812-dpr3": {
+  "steps": [
+   {
+    "step": "fresh_user_no_notice",
+    "ok": true,
+    "ms": 1756,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false,
+      "bodyHasOldModal": false
+     },
+     "state": {
+      "coins": 0,
+      "owned": [],
+      "ledger": {}
+     }
+    }
+   },
+   {
+    "step": "seed_old_save",
+    "ok": true,
+    "ms": 906,
+    "value": {
+     "coins": 500,
+     "owned": [
+      "beard-stache",
+      "cw2-ear-leaf",
+      "ear-hoop",
+      "face-glasses",
+      "hair-buns",
+      "hair-galaxy",
+      "hair-short",
+      "hat-beret",
+      "hat-graduate",
+      "hat-paper-boat",
+      "mouth-smile"
+     ],
+     "layers": {
+      "hair": "hair-short",
+      "glasses": "face-glasses",
+      "mouth": "mouth-smile",
+      "face": "face-mark",
+      "mask": "face-mask",
+      "headwear": "hat-paper-boat",
+      "ear": "cw2-ear-leaf"
+     },
+     "ledger": {},
+     "snapshotSet": true
+    }
+   },
+   {
+    "step": "first_launch_migration",
+    "ok": true,
+    "ms": 3114,
+    "value": {
+     "modal": {
+      "found": true,
+      "hasLegacyNotice": true,
+      "cls": "",
+      "text": "旧件下架旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。知道了",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 812
+      },
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 920 金币。已移除 11 件旧件并清空对应穿戴。",
+      "btns": [
+       {
+        "text": "知道了",
+        "cls": "uni-modal__btn uni-modal__btn_primary",
+        "h": 48
+       }
+      ]
+     },
+     "afterDismiss": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "state": {
+      "coins": 1420,
+      "nickname": "老玩家",
+      "totalAnswered": 12,
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ],
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "ledger": {
+       "beard-stache": 140,
+       "ear-hoop": 220,
+       "face-glasses": 120,
+       "hair-buns": 0,
+       "hair-galaxy": 0,
+       "hair-short": 180,
+       "hat-beret": 140,
+       "hat-graduate": 0,
+       "mouth-smile": 120
+      },
+      "outfitRefunds": {},
+      "snapshot": {
+       "sig": "r8-collectible-wearables-b3|happy|legacy-old",
+       "facePrefix": "data:image/png;base64,T0xEX1NOQVBTSE9U",
+       "hasStaleOld": true
+      },
+      "oldSnapshotImgUsed": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "checks": {
+      "refunded": 920,
+      "refundMatchesLedger": true,
+      "expectedCoins": true,
+      "expectedOwned": true,
+      "expectedLedger": true,
+      "oldLayersCleared": true,
+      "newLayersKept": true,
+      "otherProgressKept": true,
+      "docNoOverflow": true
+     }
+    }
+   },
+   {
+    "step": "second_launch_idempotent",
+    "ok": true,
+    "ms": 2183,
+    "value": {
+     "modal": {
+      "found": false,
+      "hasLegacyNotice": false
+     },
+     "coins": 1420,
+     "ledgerSum": 920,
+     "checks": {
+      "noModal": true,
+      "noDoubleRefund": true,
+      "ledgerKept": true,
+      "ownedKept": true
+     }
+    }
+   },
+   {
+    "step": "companion_wardrobe_no_legacy",
+    "ok": true,
+    "ms": 4645,
+    "value": {
+     "catNames": [],
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "state": {
+      "layers": {
+       "hair": "",
+       "hairColor": "",
+       "headwear": "hat-paper-boat",
+       "hairClip": "",
+       "ear": "cw2-ear-leaf",
+       "face": "",
+       "mouth": "",
+       "beard": "",
+       "glasses": "",
+       "mask": "",
+       "iris": "",
+       "top": "",
+       "bottom": "",
+       "shoes": "",
+       "gloves": "",
+       "back": "",
+       "tool": "",
+       "badge": "",
+       "bg": ""
+      },
+      "owned": [
+       "cw2-ear-leaf",
+       "hat-paper-boat"
+      ]
+     },
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "facePrefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL",
+      "hasStaleOld": false
+     },
+     "oldSnapshotImgUsed": false,
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "step": "coin_shop_partner_no_legacy",
+    "ok": true,
+    "ms": 3741,
+    "value": {
+     "shopOpen": true,
+     "partnerViewOpen": true,
+     "entryText": "🧥 进入伙伴单品衣橱 14 个分类 · 205 件在售 · 金币 / 成就 / 套装件分开筛选 进入 ›",
+     "catCountBeforeOpen": 14,
+     "overviewCatNames": [
+      "头饰",
+      "发夹",
+      "眼镜",
+      "耳饰",
+      "面具",
+      "发色",
+      "上衣",
+      "下衣",
+      "鞋",
+      "背饰",
+      "手持",
+      "虹膜",
+      "徽章",
+      "背景"
+     ],
+     "activeTab": null,
+     "catNames": [],
+     "hasLegacyCategory": false,
+     "hasLegacyText": false,
+     "legacyCatCount": 0,
+     "leftoverIds": [],
+     "leftoverCardNames": [],
+     "cardCount": 12,
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "step": "quiz_avatar_redraw",
+    "ok": true,
+    "ms": 2511,
+    "value": {
+     "questionVisible": true,
+     "oldSnapshotImgUsed": false,
+     "snapshot": {
+      "sig": "r9-legacy-wardrobe-delist|happy|296752aeb2b721cf8c892617b2a8649384267ea2cba9f152faaef35ff8120f76",
+      "hasStaleOld": false
+     },
+     "layers": {
+      "hair": "",
+      "hairColor": "",
+      "headwear": "hat-paper-boat",
+      "hairClip": "",
+      "ear": "cw2-ear-leaf",
+      "face": "",
+      "mouth": "",
+      "beard": "",
+      "glasses": "",
+      "mask": "",
+      "iris": "",
+      "top": "",
+      "bottom": "",
+      "shoes": "",
+      "gloves": "",
+      "back": "",
+      "tool": "",
+      "badge": "",
+      "bg": ""
+     },
+     "owned": [
+      "cw2-ear-leaf",
+      "hat-paper-boat"
+     ],
+     "doc": {
+      "sw": 375,
+      "inner": 375
+     }
+    }
+   },
+   {
+    "step": "interrupted_rerun_no_double_refund",
+    "ok": true,
+    "ms": 3691,
+    "value": {
+     "modal": {
+      "found": true,
+      "title": "旧件下架",
+      "content": "旧件下架，已返还 220 金币。已移除 2 件旧件并清空对应穿戴。"
+     },
+     "coins": 940,
+     "owned": [
+      "hat-paper-boat"
+     ],
+     "ledger": {
+      "ear-hoop": 220,
+      "hair-short": 180
+     },
+     "layers": {
+      "hair": "",
+      "headwear": "hat-paper-boat"
+     },
+     "checks": {
+      "refundedOnlyEarHoops": true,
+      "hairShortNotRefundedTwice": true,
+      "earHoopsRefundedOnce": true,
+      "hairLayerCleared": true,
+      "newLayerKept": true,
+      "ownedCleaned": true
+     }
+    }
+   }
+  ],
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "allOk": true,
+  "docNoOverflow": true
+ }
+}

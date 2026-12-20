@@ -201,44 +201,25 @@ test('状态优先级互斥：审核 > 已拥有 > 待定 > 套装 > 成就 > �
   assert.match(categorySummary(fullGlasses), /已得 15\/15/)
 })
 
-test('我的旧款：仅已拥有或当前穿着的旧件进入条件组，不计数入 205，不泄露未拥有旧件', () => {
+test('旧服装配饰下架：不渲染「我的旧款」条件组，旧件不进入货架/衣橱视图', () => {
   const empty = buildWardrobeViewModel({})
   assert.equal(empty.groups.some((group) => group.key === 'legacy'), false)
+  assert.equal(empty.legacyCategory, null)
 
+  // 脏档里即使仍有旧件 owned / 穿戴，视图层也不再生成旧件组；旧件计数不进入货架 205 件
   const vm = buildWardrobeViewModel({
     owned: ['face-glasses', 'hair-short', 'b6-hat-perfect-orbit'],
     layers: { glasses: 'face-glasses', face: 'face-mark', mouth: 'mouth-smile' }
   })
-  assert.ok(vm.legacyCategory)
-  assert.equal(vm.legacyCategory.name, '我的旧款')
-  assert.equal(vm.legacyCategory.legacyOnly, true)
-  assert.equal(vm.legacyCategory.missingCount, 0)
-  assert.equal(vm.legacyCategory.hint, '仅已拥有')
-  assert.match(vm.legacyCategory.summary, /旧款不再出售/)
-  assert.deepEqual(categoryTopStatus(vm.legacyCategory), { text: '仅已拥有', tone: 'default' })
-  assert.equal(vm.totals.total, 205, '旧款不重复计入上架 205 件')
-  assert.equal(vm.categories[vm.categories.length - 1].key, 'legacy')
-  assert.equal(vm.groups[vm.groups.length - 1].key, 'legacy')
-  const legacyIds = vm.legacyCategory.items.map((item) => item.id)
-  assert.ok(legacyIds.includes('face-glasses'))
-  assert.ok(legacyIds.includes('hair-short'))
-  assert.ok(legacyIds.includes('face-mark'), '当前穿着的未拥有旧件也要回显以便取下')
-  assert.ok(legacyIds.includes('mouth-smile'))
-  assert.equal(legacyIds.includes('b6-hat-perfect-orbit'), false, '在售待定件不属于旧款')
-  assert.equal(legacyIds.includes('hair-galaxy'), false, '未拥有/未穿着的旧件不回显')
-  const faceGlasses = vm.legacyCategory.items.find((item) => item.id === 'face-glasses')
-  assert.equal(faceGlasses.accessState, 'legacy')
-  assert.equal(faceGlasses.owned, true)
-  const faceMark = vm.legacyCategory.items.find((item) => item.id === 'face-mark')
-  assert.equal(faceMark.owned, false)
-  assert.equal(faceMark.worn, true)
-  assert.ok(['face-glasses', 'face-mark', 'mouth-smile'].includes(vm.legacyCategory.wornItem.id))
-  assert.ok(vm.legacyCategory.items.filter((item) => item.worn).length >= 3)
-
-  // 只穿在平台上但未拥有的旧件也进入旧款组
-  const wornOnly = buildWardrobeViewModel({ layers: { face: 'face-mark' } })
-  const wornIds = wornOnly.legacyCategory ? wornOnly.legacyCategory.items.map((item) => item.id) : []
-  assert.ok(wornIds.includes('face-mark'))
+  assert.equal(vm.legacyCategory, null)
+  assert.equal(vm.groups.some((group) => group.key === 'legacy'), false)
+  assert.equal(vm.categories.some((category) => category.key === 'legacy'), false)
+  assert.equal(vm.totals.total, 205, '旧件不重复计入上架 205 件')
+  assert.equal(vm.totals.legacyCount, 0)
+  const allItemIds = vm.categories.flatMap((category) => category.items.map((item) => item.id))
+  for (const id of ['face-glasses', 'hair-short', 'face-mark', 'mouth-smile', 'hair-galaxy']) {
+    assert.equal(allItemIds.includes(id), false, id)
+  }
 })
 
 test('试穿与商店共享计数/拥有权，但试穿隐藏与试穿金额只影响试穿模式', () => {

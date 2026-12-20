@@ -76,6 +76,27 @@ export default {
     } catch (e) {
       console.warn('[companion] illustration refund skipped:', e)
     }
+    // 旧服装配饰下架退款：老存档首次进入迁移一次，给汇总提示；新用户不触发
+    try {
+      const legacy = useUserStore().refundLegacyWardrobeItems()
+      if (legacy && legacy.migrated) {
+        const removedIds = new Set([
+          ...(Array.isArray(legacy.removedOwned) ? legacy.removedOwned : []),
+          ...(Array.isArray(legacy.clearedSlots) ? legacy.clearedSlots.map((entry) => entry && entry.id).filter(Boolean) : [])
+        ])
+        const refunded = Number(legacy.refunded) || 0
+        setTimeout(() => {
+          uni.showModal({
+            title: '旧件下架',
+            content: `旧件下架，已返还 ${refunded} 金币。已移除 ${removedIds.size} 件旧件并清空对应穿戴。`,
+            showCancel: false,
+            confirmText: '知道了'
+          })
+        }, 0)
+      }
+    } catch (e) {
+      console.warn('[companion] legacy wardrobe refund skipped:', e)
+    }
     // 云服务：单机模式完全不初始化同步；否则恢复上次登录并按需静默同步一次
     if (STANDALONE) {
       // 单机：每天首次启动留一份本机四层快照，个人页「本机备份」始终可用

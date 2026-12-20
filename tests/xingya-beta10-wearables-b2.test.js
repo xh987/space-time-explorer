@@ -309,7 +309,7 @@ test('适配器 / 渲染器 / 快照：新槽位精确进入 look、RIG 支持�
   assert.equal(visibleLayers(fullLook, 'head').includes('back'), false)
   assert.ok(visibleLayers(fullLook, 'full').includes('back'))
   // 缓存签名随发夹/耳饰/面具/背饰/手持变化；renderVersion 已提升
-  assert.equal(AVATAR_RENDER_VERSION, 'r8-collectible-wearables-b3')
+  assert.equal(AVATAR_RENDER_VERSION, 'r9-legacy-wardrobe-delist')
   const base = layersToLook({}, 60, 'history')
   const clipLook = layersToLook({ hairClip: 'cw2-clip-satellite' }, 60, 'history')
   const clipLook2 = layersToLook({ hairClip: 'cw2-clip-coin' }, 60, 'history')

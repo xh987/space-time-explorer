@@ -5,6 +5,7 @@
 
 import { ATLAS_SUBJECTS } from './knowledgeAtlas'
 import { itemById } from './partnerItems'
+import { applyLegacyWardrobeRefund, isLegacyWardrobeItem } from './legacyWardrobeRefund'
 import { itemMeta } from './partnerCatalog'
 import { faceConflictSlots } from '../v3/face-rules.js'
 import { wearableConflictSlots } from '../v3/wearable-conflicts.js'
@@ -791,6 +792,54 @@ export function refundLegacyOutfits(user) {
 }
 
 /**
+ * 旧服装配饰下架退款（2.1.5）：一次性迁移并返回汇总。
+ * 直接处理原始 user 载荷（不先归一化丢旧 layers），账本 legacyItemRefunds 去重：
+ * - 金币来源且 owned 的旧件按原标价退；免费/成就来源退 0；
+ * - 所有旧件从 owned 移除、对应 layers 清空；
+ * - 无旧件/无旧层时返回 nochange，新用户不触发、不写盘、不弹提示。
+ */
+export function migrateLegacyWardrobe(user) {
+  const raw = user && typeof user === 'object' ? user : {}
+  const res = applyLegacyWardrobeRefund(raw)
+  if (!res.changed) {
+    return {
+      reason: 'nochange',
+      result: {
+        ok: true,
+        skipped: true,
+        migrated: false,
+        refunded: 0,
+        items: [],
+        removedOwned: [],
+        clearedSlots: [],
+        ledger: res.ledger
+      }
+    }
+  }
+  const rawOutfits = raw.companionOutfits && typeof raw.companionOutfits === 'object'
+    ? raw.companionOutfits
+    : {}
+  const next = normalizeCompanionFields({
+    ...raw,
+    coins: Math.max(0, (Number(raw.coins) || 0) + res.refunded),
+    companionOutfits: { ...rawOutfits, ...res.outfitsPatch }
+  })
+  return {
+    data: next,
+    result: {
+      ok: true,
+      skipped: false,
+      migrated: res.migrated,
+      refunded: res.refunded,
+      items: res.items,
+      removedOwned: res.removedOwned,
+      clearedSlots: res.clearedSlots,
+      ledger: next.companionOutfits.legacyItemRefunds
+    }
+  }
+}
+
+/**
  * 面部互斥：穿戴/购买时把冲突件从 layers 写掉，保证存储与界面一致。
  * 与 resolveFace 同一条规则，只是方向反过来：新戴的件优先，旧冲突件被摘下。
  * 返回被摘下的件，供 UI 提示；读不到明确冲突时不动其它槽。
@@ -849,6 +898,10 @@ export function applyFaceConflicts(outfits, slot, id) {
  */
 export function wearLayer(user, slot, id, granted = false) {
   const u = normalizeCompanionFields(user)
+  // 旧服装配饰已下架：不能再穿戴/试穿旧件
+  if (isLegacyWardrobeItem(id)) {
+    return { data: u, result: { ok: false, reason: 'locked' } }
+  }
   const item = itemById(id)
   // granted 由页面用 layerOwnedBy 实时推导：成就件看成就、套装背景看集满进度。
   // 这里只对「非金币售卖的合法目录件」放行授权，普通金币件仍必须在 owned 中。
@@ -891,6 +944,10 @@ export function removeLayer(user, slot) {
  */
 export function buyLayer(user, slot, id) {
   const u = normalizeCompanionFields(user)
+  // 旧服装配饰已下架：禁止再购买
+  if (isLegacyWardrobeItem(id)) {
+    return { data: u, result: { ok: false, reason: 'locked' } }
+  }
   const item = itemById(id)
   if (!item || item.slot !== slot) {
     return { data: u, result: { ok: false, reason: 'invalid' } }
@@ -949,6 +1006,9 @@ export function buyLayers(user, entries) {
     const item = itemById(entry.id)
     if (!item || item.slot !== entry.slot) {
       return { data: u, result: { ok: false, reason: 'invalid' } }
+    }
+    if (isLegacyWardrobeItem(item.id)) {
+      return { data: u, result: { ok: false, reason: 'locked', itemId: item.id } }
     }
     if (item.achievement || item.suitUnlock || item.achievementPending || item.contentHold || item.shelfHidden) {
       return { data: u, result: { ok: false, reason: 'locked', itemId: item.id } }

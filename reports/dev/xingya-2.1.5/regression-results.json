@@ -16,7 +16,7 @@
     "profile": "430x932-dpr2",
     "step": "home",
     "ok": true,
-    "ms": 2575,
+    "ms": 2790,
     "value": {
      "doc": {
       "sw": 430,
@@ -44,7 +44,7 @@
     "profile": "430x932-dpr2",
     "step": "companion+wardrobe",
     "ok": true,
-    "ms": 8193,
+    "ms": 8973,
     "value": {
      "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
      "comp": {
@@ -376,7 +376,7 @@
     "profile": "430x932-dpr2",
     "step": "companion-disabled",
     "ok": true,
-    "ms": 5233,
+    "ms": 5171,
     "value": {
      "actions": [
       {
@@ -448,7 +448,7 @@
     "profile": "430x932-dpr2",
     "step": "profile+shop",
     "ok": true,
-    "ms": 8686,
+    "ms": 9093,
     "value": {
      "prof": {
       "doc": {
@@ -587,7 +587,7 @@
     "profile": "430x932-dpr2",
     "step": "collection+live3d",
     "ok": true,
-    "ms": 9953,
+    "ms": 10329,
     "value": {
      "grid": {
       "doc": {
@@ -800,7 +800,7 @@
     "profile": "430x932-dpr2",
     "step": "k05-fail-retry",
     "ok": true,
-    "ms": 3025,
+    "ms": 3129,
     "value": {
      "failState": "retry-chip",
      "failInfo": {
@@ -817,7 +817,7 @@
     "profile": "430x932-dpr2",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 11906,
+    "ms": 11885,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -1078,7 +1078,7 @@
     "profile": "430x932-dpr2",
     "step": "game+achievements",
     "ok": true,
-    "ms": 8223,
+    "ms": 9310,
     "value": {
      "before": {
       "doc": {
@@ -1197,9 +1197,9 @@
        "x": 0,
        "y": 537,
        "w": 430,
-       "h": 170.2,
+       "h": 187.8,
        "right": 430,
-       "bottom": 707.2
+       "bottom": 724.8
       },
       "footer": {
        "x": 0,
@@ -1211,7 +1211,7 @@
       },
       "footerPad": "10px 20px",
       "gamePadBottom": "140px",
-      "resultBottomVsFooter": -99.8
+      "resultBottomVsFooter": -82.2
      },
      "ach": {
       "doc": {
@@ -1298,7 +1298,7 @@
     "profile": "430x932-dpr3",
     "step": "home",
     "ok": true,
-    "ms": 2579,
+    "ms": 2577,
     "value": {
      "doc": {
       "sw": 430,
@@ -1326,7 +1326,7 @@
     "profile": "430x932-dpr3",
     "step": "companion+wardrobe",
     "ok": true,
-    "ms": 7954,
+    "ms": 8279,
     "value": {
      "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
      "comp": {
@@ -1658,7 +1658,7 @@
     "profile": "430x932-dpr3",
     "step": "companion-disabled",
     "ok": true,
-    "ms": 5055,
+    "ms": 5449,
     "value": {
      "actions": [
       {
@@ -1730,7 +1730,7 @@
     "profile": "430x932-dpr3",
     "step": "profile+shop",
     "ok": true,
-    "ms": 8828,
+    "ms": 9105,
     "value": {
      "prof": {
       "doc": {
@@ -1869,7 +1869,7 @@
     "profile": "430x932-dpr3",
     "step": "collection+live3d",
     "ok": true,
-    "ms": 10186,
+    "ms": 10538,
     "value": {
      "grid": {
       "doc": {
@@ -2082,7 +2082,7 @@
     "profile": "430x932-dpr3",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 11532,
+    "ms": 11614,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -2343,7 +2343,7 @@
     "profile": "430x932-dpr3",
     "step": "game+achievements",
     "ok": true,
-    "ms": 6480,
+    "ms": 11867,
     "value": {
      "before": {
       "doc": {
@@ -2462,9 +2462,9 @@
        "x": 0,
        "y": 537,
        "w": 430,
-       "h": 213.4,
+       "h": 187.8,
        "right": 430,
-       "bottom": 750.4
+       "bottom": 724.8
       },
       "footer": {
        "x": 0,
@@ -2476,7 +2476,7 @@
       },
       "footerPad": "10px 20px",
       "gamePadBottom": "140px",
-      "resultBottomVsFooter": -56.6
+      "resultBottomVsFooter": -82.2
      },
      "ach": {
       "doc": {
@@ -2572,7 +2572,7 @@
     "profile": "375x812-dpr2",
     "step": "home",
     "ok": true,
-    "ms": 2497,
+    "ms": 2640,
     "value": {
      "doc": {
       "sw": 375,
@@ -2600,7 +2600,7 @@
     "profile": "375x812-dpr2",
     "step": "companion+wardrobe",
     "ok": true,
-    "ms": 7884,
+    "ms": 8171,
     "value": {
      "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
      "comp": {
@@ -2932,7 +2932,7 @@
     "profile": "375x812-dpr2",
     "step": "companion-disabled",
     "ok": true,
-    "ms": 5158,
+    "ms": 5302,
     "value": {
      "actions": [
       {
@@ -3004,7 +3004,7 @@
     "profile": "375x812-dpr2",
     "step": "profile+shop",
     "ok": true,
-    "ms": 8930,
+    "ms": 9245,
     "value": {
      "prof": {
       "doc": {
@@ -3143,7 +3143,7 @@
     "profile": "375x812-dpr2",
     "step": "collection+live3d",
     "ok": true,
-    "ms": 10277,
+    "ms": 10354,
     "value": {
      "grid": {
       "doc": {
@@ -3356,7 +3356,7 @@
     "profile": "375x812-dpr2",
     "step": "k05-fail-retry",
     "ok": true,
-    "ms": 2980,
+    "ms": 3150,
     "value": {
      "failState": "retry-chip",
      "failInfo": {
@@ -3373,7 +3373,7 @@
     "profile": "375x812-dpr2",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 12025,
+    "ms": 12015,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -3634,7 +3634,7 @@
     "profile": "375x812-dpr2",
     "step": "game+achievements",
     "ok": true,
-    "ms": 9174,
+    "ms": 6630,
     "value": {
      "before": {
       "doc": {
@@ -3716,24 +3716,24 @@
       },
       "options": [
        {
-        "y": 141,
+        "y": 194,
         "h": 60,
-        "bottom": 201
+        "bottom": 254
        },
        {
-        "y": 213,
+        "y": 266,
         "h": 60,
-        "bottom": 273
+        "bottom": 326
        },
        {
-        "y": 285,
+        "y": 338,
         "h": 60,
-        "bottom": 345
+        "bottom": 398
        },
        {
-        "y": 357,
+        "y": 410,
         "h": 60,
-        "bottom": 417
+        "bottom": 470
        }
       ],
       "optH": [
@@ -3751,11 +3751,11 @@
       "dimBg": "rgb(249, 250, 251)",
       "result": {
        "x": 0,
-       "y": 437,
+       "y": 490,
        "w": 375,
-       "h": 266,
+       "h": 213.4,
        "right": 375,
-       "bottom": 703
+       "bottom": 703.4
       },
       "footer": {
        "x": 0,
@@ -3767,7 +3767,7 @@
       },
       "footerPad": "10px 20px",
       "gamePadBottom": "140px",
-      "resultBottomVsFooter": 16
+      "resultBottomVsFooter": 16.4
      },
      "ach": {
       "doc": {
@@ -3854,7 +3854,7 @@
     "profile": "375x812-dpr3",
     "step": "home",
     "ok": true,
-    "ms": 2487,
+    "ms": 2646,
     "value": {
      "doc": {
       "sw": 375,
@@ -3882,7 +3882,7 @@
     "profile": "375x812-dpr3",
     "step": "companion+wardrobe",
     "ok": true,
-    "ms": 7899,
+    "ms": 7894,
     "value": {
      "rulesText": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片",
      "comp": {
@@ -4214,7 +4214,7 @@
     "profile": "375x812-dpr3",
     "step": "companion-disabled",
     "ok": true,
-    "ms": 5716,
+    "ms": 5201,
     "value": {
      "actions": [
       {
@@ -4286,7 +4286,7 @@
     "profile": "375x812-dpr3",
     "step": "profile+shop",
     "ok": true,
-    "ms": 9168,
+    "ms": 9068,
     "value": {
      "prof": {
       "doc": {
@@ -4425,7 +4425,7 @@
     "profile": "375x812-dpr3",
     "step": "collection+live3d",
     "ok": true,
-    "ms": 9995,
+    "ms": 10126,
     "value": {
      "grid": {
       "doc": {
@@ -4638,7 +4638,7 @@
     "profile": "375x812-dpr3",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 11508,
+    "ms": 11485,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -4899,7 +4899,7 @@
     "profile": "375x812-dpr3",
     "step": "game+achievements",
     "ok": true,
-    "ms": 7956,
+    "ms": 7853,
     "value": {
      "before": {
       "doc": {
@@ -4940,31 +4940,31 @@
       },
       "options": [
        {
-        "y": 273,
+        "y": 241,
         "h": 60,
-        "bottom": 333
+        "bottom": 301
        },
        {
-        "y": 345,
+        "y": 313,
         "h": 60,
-        "bottom": 405
+        "bottom": 373
        },
        {
-        "y": 417,
+        "y": 385,
         "h": 60,
-        "bottom": 477
+        "bottom": 445
        },
        {
-        "y": 489,
+        "y": 457,
         "h": 60,
-        "bottom": 549
+        "bottom": 517
        }
       ],
       "optionsRelQ": [
-       150,
-       222,
-       294,
-       366
+       118,
+       190,
+       262,
+       334
       ],
       "gaps": [
        12,
@@ -4981,24 +4981,24 @@
       },
       "options": [
        {
-        "y": 141,
+        "y": 241,
         "h": 60,
-        "bottom": 201
+        "bottom": 301
        },
        {
-        "y": 213,
+        "y": 313,
         "h": 60,
-        "bottom": 273
+        "bottom": 373
        },
        {
-        "y": 285,
+        "y": 385,
         "h": 60,
-        "bottom": 345
+        "bottom": 445
        },
        {
-        "y": 357,
+        "y": 457,
         "h": 60,
-        "bottom": 417
+        "bottom": 517
        }
       ],
       "optH": [
@@ -5016,11 +5016,11 @@
       "dimBg": "rgb(249, 250, 251)",
       "result": {
        "x": 0,
-       "y": 437,
+       "y": 537,
        "w": 375,
-       "h": 266,
+       "h": 144.6,
        "right": 375,
-       "bottom": 703
+       "bottom": 681.6
       },
       "footer": {
        "x": 0,
@@ -5032,7 +5032,7 @@
       },
       "footerPad": "10px 20px",
       "gamePadBottom": "140px",
-      "resultBottomVsFooter": 16
+      "resultBottomVsFooter": -5.4
      },
      "ach": {
       "doc": {

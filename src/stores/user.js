@@ -25,6 +25,7 @@ import {
   feedCompanion as feedCompanionState,
   outingCompanion as outingCompanionState,
   refundLegacyOutfits as refundLegacyOutfitsState,
+  migrateLegacyWardrobe as migrateLegacyWardrobeState,
   buyCharacter as buyCharacterState,
   refundDelistedIllustration as refundIllustrationState,
   wearLayer as wearLayerState,
@@ -612,6 +613,16 @@ export const useUserStore = defineStore('user', {
     refundLegacyCompanionOutfits() {
       const res = this._companionTx((payload) => refundLegacyOutfitsState(payload))
       return (res && res.result) || { ok: false, refunded: 0 }
+    },
+
+    // 旧服装配饰下架退款：读原始载荷（先不归一化丢旧层），事务内加币 + 移除 owned + 清层 + 记账
+    refundLegacyWardrobeItems() {
+      const res = transactLayer(STORAGE_KEYS.USER, (payload) => migrateLegacyWardrobeState(payload))
+      if (res && res.data && res.reason !== 'damaged' && res.reason !== 'nochange') {
+        this.applyCompanionData(res.data)
+      }
+      if (res && res.result && typeof res.result === 'object') return res.result
+      return { ok: false, reason: (res && res.reason) || 'abort', migrated: false, refunded: 0, items: [], clearedSlots: [] }
     },
 
     // 角色购买/切换：未拥有扣币入库并切换，已拥有只切换性格

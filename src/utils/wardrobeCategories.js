@@ -26,8 +26,7 @@ export const WARDROBE_GROUPS = Object.freeze([
   { key: 'head', name: '头部造型', slots: ['headwear', 'hairClip', 'glasses', 'ear', 'mask', 'hairColor'] },
   { key: 'body', name: '身上穿搭', slots: ['top', 'bottom', 'shoes'] },
   { key: 'carry', name: '随行搭配', slots: ['back', 'tool'] },
-  { key: 'more', name: '更多细节', slots: ['iris', 'badge', 'bg'] },
-  { key: 'legacy', name: '我的旧款', slots: ['legacy'] }
+  { key: 'more', name: '更多细节', slots: ['iris', 'badge', 'bg'] }
 ])
 
 export const WARDROBE_CATEGORY_ORDER = Object.freeze(
@@ -264,19 +263,9 @@ export function buildWardrobeViewModel(options = {}) {
     })
   })
 
-  const legacyItems = buildLegacyItems({ isOwned, layers, tryOnMap, mode, hiddenIds })
-  let legacyCategory = null
-  if (legacyItems.length) {
-    legacyCategory = summarizeCategory({
-      key: 'legacy',
-      name: '我的旧款',
-      groupKey: 'legacy',
-      items: legacyItems,
-      legacyOnly: true
-    })
-  }
-
-  const categories = legacyCategory ? [...legendCategories, legacyCategory] : [...legendCategories]
+  // 旧服装配饰已下架退款：不再生成「我的旧款」条件组，旧件区清空
+  const legacyCategory = null
+  const categories = [...legendCategories]
   const groups = []
   WARDROBE_GROUPS.forEach((group) => {
     const list = categories.filter((category) => category.groupKey === group.key)

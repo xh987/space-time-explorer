@@ -16,6 +16,12 @@
  */
 import { resolveFace } from './partnerCatalog'
 import { itemById, WARDROBE_SLOTS } from './partnerItems'
+import {
+  applyLegacyWardrobeRefund,
+  normalizeLegacyWardrobeRefundLedger,
+  legacyWardrobeRefundSum,
+  legacyWardrobeRefundAmount
+} from './legacyWardrobeRefund'
 
 import { normalizeSprintBest, mergeSprintBestLayers, normalizeSprintBestByVolume, mergeSprintBestByVolumeLayers, normalizeSprintCoinDate, mergeSprintCoinDate } from './sprintQuiz'
 import { getLocalDateKey, getLocalWeekKey } from './localDate'
@@ -88,6 +94,8 @@ export const DEFAULT_COMPANION = {
     illustrationRefunded: false,
     // 整套退款账本：{ outfitId: 已退金额 }，用于跨端去重
     outfitRefunds: {},
+    // 旧服装配饰下架退款账本：{ itemId: 已退金额 }，用于跨端去重
+    legacyItemRefunds: {},
     layers: {
       back: '', hair: '', face: '', mouth: '', beard: '', glasses: '', mask: '', iris: '', ear: '',
       top: '', bottom: '', shoes: '', gloves: '', headwear: '', hairClip: '', bg: '', hairColor: ''
@@ -468,6 +476,8 @@ export function normalizeCompanionOutfits(value) {
   Object.keys(LEGACY_OUTFIT_REFUNDS).forEach((id) => {
     if (refundsSrc[id]) outfitRefunds[id] = LEGACY_OUTFIT_REFUNDS[id]
   })
+  // 旧件下架退款账本：只认旧件目录 id，金额由目录口径归一（金币件原标价 / 免费成就 0）
+  const legacyItemRefunds = normalizeLegacyWardrobeRefundLedger(v.legacyItemRefunds)
   const layers = normalizeCompanionLayers(v.layers)
   // 默认赠送装备迁移：整包学科套装且从未购买时清空，库存与已购件不动
   clearDefaultThemePreset(layers, owned)
@@ -495,6 +505,7 @@ export function normalizeCompanionOutfits(value) {
     // 返还标记只认显式 true，老存档缺省 false
     illustrationRefunded: v.illustrationRefunded === true,
     outfitRefunds,
+    legacyItemRefunds,
     layers
   }
 }
@@ -703,6 +714,16 @@ export function normalizeLayerPayload(layer, payload) {
     data.cardReview = normalizeCardReview(data.cardReview)
     data.cardNotes = normalizeCardNotes(data.cardNotes)
     data.dailyPlan = normalizeDailyPlan(data.dailyPlan)
+    // 旧服装配饰下架：任何进入存储/云端的 user 载荷都在这里一次性结清旧件退款并清掉旧件；
+    // 账本按 item id 去重，重复归一化/合并不会二次加币。
+    const legacy = applyLegacyWardrobeRefund(data)
+    if (legacy.changed) {
+      data.coins = Math.max(0, toNum(data.coins, 0) + legacy.refunded)
+      data.companionOutfits = normalizeCompanionOutfits({
+        ...data.companionOutfits,
+        ...legacy.outfitsPatch
+      })
+    }
   }
   return data
 }
@@ -1100,6 +1121,17 @@ function mergeCompanionOutfits(base, local, remote) {
       outfitRefunds[id] = LEGACY_OUTFIT_REFUNDS[id]
     }
   })
+  // 旧件退款账本按 item id 并集去重，不覆盖其它进度
+  const legacyItemRefunds = {}
+  const legacyIds = new Set([
+    ...Object.keys(b.legacyItemRefunds || {}),
+    ...Object.keys(l.legacyItemRefunds || {}),
+    ...Object.keys(r.legacyItemRefunds || {})
+  ])
+  legacyIds.forEach((id) => {
+    const normalized = normalizeLegacyWardrobeRefundLedger({ [id]: 1 })[id]
+    if (normalized !== undefined) legacyItemRefunds[id] = legacyWardrobeRefundAmount(id)
+  })
   return {
     owned: unionList(b.owned, l.owned, r.owned).sort(),
     // 整套已下架：不再保留 wearing
@@ -1108,16 +1140,19 @@ function mergeCompanionOutfits(base, local, remote) {
     // 一次性返还标记：任一端已返还即视为已返还，避免多端重复补币
     illustrationRefunded: b.illustrationRefunded || l.illustrationRefunded || r.illustrationRefunded,
     outfitRefunds,
+    legacyItemRefunds,
     layers
   }
 }
 
 function refundSum(outfits) {
-  const refunds = toObject(toObject(outfits).outfitRefunds)
-  return Object.keys(LEGACY_OUTFIT_REFUNDS).reduce(
+  const o = toObject(outfits)
+  const refunds = toObject(o.outfitRefunds)
+  const outfitTotal = Object.keys(LEGACY_OUTFIT_REFUNDS).reduce(
     (sum, id) => sum + (refunds[id] ? LEGACY_OUTFIT_REFUNDS[id] : 0),
     0
   )
+  return outfitTotal + legacyWardrobeRefundSum(o.legacyItemRefunds)
 }
 
 /**

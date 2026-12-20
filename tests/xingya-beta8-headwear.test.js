@@ -209,13 +209,13 @@ test('装帽隐藏嫩芽、卸帽恢复；潜水盔额外视觉隐藏头发但�
 })
 
 test('头饰互斥契约：普通帽保留眼镜/面具/耳饰，潜水盔清 glasses/mask/ear 且不恢复、不动 owned', () => {
-  const owned = ['helm-diver', 'hat-paper-boat', 'b6-glass-bolt', 'b6-mask-fox', 'ear-hoop', 'b6-iris-galaxy', 'hair-wave']
+  const owned = ['helm-diver', 'hat-paper-boat', 'b6-glass-bolt', 'b6-mask-fox', 'cw2-ear-leaf', 'b6-iris-galaxy', 'hair-wave']
   const base = {
     coins: 10000,
     companionOutfits: {
       owned: [...owned],
       layers: {
-        hair: 'hair-wave', glasses: 'b6-glass-bolt', ear: 'ear-hoop',
+        hair: 'hair-wave', glasses: 'b6-glass-bolt', ear: 'cw2-ear-leaf',
         iris: 'b6-iris-galaxy', headwear: 'hat-paper-boat', face: ''
       }
     }
@@ -225,7 +225,7 @@ test('头饰互斥契约：普通帽保留眼镜/面具/耳饰，潜水盔清 gl
   assert.equal(normal.result.ok, true)
   assert.equal(normal.data.companionOutfits.layers.headwear, 'hat-paper-boat')
   assert.equal(normal.data.companionOutfits.layers.glasses, 'b6-glass-bolt')
-  assert.equal(normal.data.companionOutfits.layers.ear, 'ear-hoop')
+  assert.equal(normal.data.companionOutfits.layers.ear, 'cw2-ear-leaf')
   assert.equal(normal.data.companionOutfits.layers.iris, 'b6-iris-galaxy')
   assert.equal(normal.data.companionOutfits.layers.hair, 'hair-wave')
   assert.deepEqual(normal.result.removed, [])
@@ -244,7 +244,7 @@ test('头饰互斥契约：普通帽保留眼镜/面具/耳饰，潜水盔清 gl
   // 戴盔同时清掉已有面具
   const masked = {
     coins: 0,
-    companionOutfits: { owned: [...owned], layers: { mask: 'b6-mask-fox', ear: 'ear-hoop', iris: 'b6-iris-galaxy', hair: 'hair-wave' } }
+    companionOutfits: { owned: [...owned], layers: { mask: 'b6-mask-fox', ear: 'cw2-ear-leaf', iris: 'b6-iris-galaxy', hair: 'hair-wave' } }
   }
   const maskedWorn = wearLayer(masked, 'headwear', 'helm-diver')
   assert.equal(maskedWorn.result.ok, true)
@@ -269,9 +269,9 @@ test('头饰互斥契约：普通帽保留眼镜/面具/耳饰，潜水盔清 gl
   assert.equal(newGlasses.data.companionOutfits.layers.glasses, 'b6-glass-bolt')
   assert.equal(newGlasses.data.companionOutfits.layers.headwear, '')
   assert.ok(newGlasses.result.removed.some((r) => r.slot === 'headwear' && r.itemId === 'helm-diver'))
-  const newEar = wearLayer(structuredClone(onHelmet), 'ear', 'ear-hoop')
+  const newEar = wearLayer(structuredClone(onHelmet), 'ear', 'cw2-ear-leaf')
   assert.equal(newEar.result.ok, true)
-  assert.equal(newEar.data.companionOutfits.layers.ear, 'ear-hoop')
+  assert.equal(newEar.data.companionOutfits.layers.ear, 'cw2-ear-leaf')
   assert.equal(newEar.data.companionOutfits.layers.headwear, '')
   // 未知头饰 ID 拒绝且不改任何槽位
   const unknown = wearLayer(structuredClone(base), 'headwear', 'hat-not-in-batch')
@@ -295,7 +295,7 @@ test('适配器 / 解析器 / 读档：8 件精确渲染；潜水盔抑制 glass
   assert.equal(normal.look.mask, undefined)
   // 潜水盔：抑制 glasses / mask，保留头饰与虹膜；ear 不进入 3D look
   const diver = adaptLayers({
-    headwear: 'helm-diver', glasses: 'b6-glass-bolt', mask: 'b6-mask-fox', ear: 'ear-hoop', iris: 'b6-iris-galaxy'
+    headwear: 'helm-diver', glasses: 'b6-glass-bolt', mask: 'b6-mask-fox', ear: 'cw2-ear-leaf', iris: 'b6-iris-galaxy'
   }, 60, 'history')
   assert.equal(diver.look.headwear, 'helm-diver')
   assert.equal(diver.look.glasses, undefined)
@@ -315,7 +315,7 @@ test('适配器 / 解析器 / 读档：8 件精确渲染；潜水盔抑制 glass
   // 老存档 / 脏档：潜水盔 + glasses/mask/ear 读档真删；owned 保留
   const dirty = normalizeCompanionOutfits({
     owned: ['helm-diver', 'b6-glass-bolt', 'b6-mask-fox', 'ear-hoop', 'hair-wave'],
-    layers: { headwear: 'helm-diver', glasses: 'b6-glass-bolt', mask: 'b6-mask-fox', ear: 'ear-hoop', hair: 'hair-wave' }
+    layers: { headwear: 'helm-diver', glasses: 'b6-glass-bolt', mask: 'b6-mask-fox', ear: 'cw2-ear-leaf', hair: 'hair-wave' }
   })
   assert.equal(dirty.layers.headwear, 'helm-diver')
   assert.equal(dirty.layers.glasses, '')
@@ -336,7 +336,7 @@ test('适配器 / 解析器 / 读档：8 件精确渲染；潜水盔抑制 glass
   assert.equal(legacyHat.headwear, 'hat-beret')
   assert.equal(legacyHat.glasses, 'b6-glass-bolt')
   // applyFaceConflicts 直调：新戴潜水盔清三槽；新戴普通帽只替换同槽
-  const outfits = { layers: { glasses: 'b6-glass-bolt', mask: 'b6-mask-fox', ear: 'ear-hoop', hair: 'hair-wave' } }
+  const outfits = { layers: { glasses: 'b6-glass-bolt', mask: 'b6-mask-fox', ear: 'cw2-ear-leaf', hair: 'hair-wave' } }
   const removed = applyFaceConflicts(outfits, 'headwear', 'helm-diver')
   assert.deepEqual(removed.map((r) => r.slot).sort(), ['ear', 'glasses', 'mask'])
   assert.equal(outfits.layers.glasses, '')
@@ -352,7 +352,7 @@ test('头像缓存键含头饰与 renderVersion；换帽后签名 / 快照键 / 
   const diver = layersToLook({ headwear: 'helm-diver', iris: 'b6-iris-galaxy' }, 60, 'history')
   assert.notEqual(lookSignature(boat), lookSignature(rocket))
   assert.notEqual(lookSignature(rocket), lookSignature(diver))
-  assert.equal(AVATAR_RENDER_VERSION, 'r8-collectible-wearables-b3')
+  assert.equal(AVATAR_RENDER_VERSION, 'r9-legacy-wardrobe-delist')
   assert.ok(lookSignature(rocket).startsWith(`${AVATAR_RENDER_VERSION}|`))
   const key48 = lookSnapshotKey(rocket, 'quiz', 48, 1)
   const key64 = lookSnapshotKey(rocket, 'quiz', 64, 1)
