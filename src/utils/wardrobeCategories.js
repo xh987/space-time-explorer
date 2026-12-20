@@ -83,22 +83,26 @@ export function categoryHintTone(category) {
 export function categorySummary(category) {
   if (!category || !category.total) return ''
   if (category.legacyOnly) {
-    return `已得 ${category.ownedCount}/${category.total} · 旧款仅回显已拥有，不再出售`
+    return `已得 ${category.ownedCount}/${category.total} · 旧款不再出售`
   }
-  const parts = []
-  if (category.coinCount > 0) {
-    const range = category.coinMin === category.coinMax
-      ? `${category.coinMin} 金币`
-      : `${category.coinMin}–${category.coinMax} 金币`
-    parts.push(`${category.coinCount} 件可购 · ${range}`)
-  }
-  if (category.reviewCount > 0) parts.push(`${category.reviewCount} 件审核中，暂不可购买`)
-  if (category.reviewPendingCount > 0) parts.push(`${category.reviewPendingCount} 件待发放`)
-  if (category.pendingCount > 0) parts.push(`${category.pendingCount} 件待定`)
-  if (category.suitCount > 0) parts.push(`${category.suitCount} 件套装解锁`)
-  if (category.achievementCount > 0) parts.push(`${category.achievementCount} 件成就`)
-  if (!parts.length) parts.push('暂未开放')
-  return `已得 ${category.ownedCount}/${category.total} · ${parts.join(' · ')}`
+  const base = `已得 ${category.ownedCount}/${category.total}`
+  if (category.missingCount === 0) return `${base} · 已集齐`
+  if (category.coinCount > 0) return `${base} · ${category.coinCount} 件可购`
+  return base
+}
+
+// W06：收起态每类只显示最高优先级状态（审核中 > 待定 > 可购 > 成就）
+export function categoryTopStatus(category) {
+  if (!category || !category.total) return null
+  if (category.legacyOnly) return { text: '仅已拥有', tone: 'default' }
+  if (category.missingCount === 0) return { text: '已全部拥有', tone: 'owned' }
+  if (category.reviewCount > 0) return { text: `审核中 ${category.reviewCount}`, tone: 'warning' }
+  if (category.reviewPendingCount > 0) return { text: `待发放 ${category.reviewPendingCount}`, tone: 'warning' }
+  if (category.pendingCount > 0) return { text: `待定 ${category.pendingCount}`, tone: 'warning' }
+  if (category.coinCount > 0) return { text: `可购 ${category.coinCount}`, tone: 'gold' }
+  if (category.achievementCount > 0) return { text: `成就 ${category.achievementCount}`, tone: 'neutral' }
+  if (category.suitCount > 0) return { text: `套装 ${category.suitCount}`, tone: 'brand' }
+  return { text: '暂未开放', tone: 'default' }
 }
 
 export function categoryCurrentText(category, mode = 'tryon') {

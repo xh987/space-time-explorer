@@ -702,7 +702,8 @@ const doConvert = () => {
   display: grid;
   grid-template-columns: repeat(5, 124.4rpx);
   justify-content: space-between;
-  row-gap: 12rpx;
+  /* K03：行间距 10–12px（20rpx：375 屏 10px、430 屏 11.5px） */
+  row-gap: 20rpx;
   margin-top: $spr-16;
 }
 .collection-cell {
@@ -712,31 +713,36 @@ const doConvert = () => {
   align-items: center;
   box-sizing: border-box;
 }
+/* K03：卡外名称 12px/16px 深灰 #3D3F45；375 屏整格高度保持 103px */
 .collection-name {
   display: block;
   width: 100%;
-  margin-top: 3px;
+  margin-top: 2px;
   font-size: 12px;
-  line-height: 15px;
-  color: $c-gray-900;
+  line-height: 16px;
+  color: #3D3F45;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .collection-cell.is-locked .collection-name {
-  color: #6B7280;
+  color: #7D807D;
 }
+/* K03：稀有度统一中性 #6F726C（或品质色），11px/14px */
 .collection-rarity {
   display: block;
   width: 100%;
   margin-top: 1px;
   font-size: 11px;
   line-height: 14px;
-  color: #596173;
+  color: #6F726C;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
+}
+.collection-cell.is-locked .collection-rarity {
+  color: #7D807D;
 }
 .collection-more {
   margin-top: 8px;

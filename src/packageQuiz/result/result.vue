@@ -389,6 +389,7 @@
     <AchievementUnlock
       :queue="newAchievementIds"
       :paused="levelUpPending || showLevelUp"
+      @view-wall="viewAchievementsWall"
     />
   </view>
 </template>
@@ -1736,6 +1737,10 @@ const reviewWrong = () => {
     success: () => { store.resetGame() },
     fail: () => { uni.showToast({ title: '跳转失败', icon: 'none' }) }
   })
+}
+
+const viewAchievementsWall = () => {
+  uni.navigateTo({ url: '/packageQuiz/achievements/achievements' })
 }
 
 const goMap = () => {

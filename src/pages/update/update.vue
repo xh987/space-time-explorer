@@ -8,10 +8,34 @@
         <view class="hero" :class="'tone-' + tone">
           <view class="hero-icon">{{ heroIcon }}</view>
           <view class="hero-texts">
-            <text class="hero-title">{{ phaseTitle }}</text>
+            <text class="hero-title" data-role="update-title">{{ phaseTitle }}</text>
             <text v-if="subtitle" class="hero-sub">{{ subtitle }}</text>
           </view>
           <text v-if="demoMode" class="demo-chip">浏览器验证</text>
+        </view>
+
+        <!-- U01：版本号、最近检查时间与真实检查状态；未检查时不显示“已是最新” -->
+        <view class="update-meta" data-role="update-meta">
+          <view class="meta-row">
+            <text class="meta-label">当前版本</text>
+            <text class="meta-value" data-role="app-version">v{{ appVersion }}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-label">最近检查</text>
+            <text class="meta-value" data-role="last-check">{{ lastCheckText }}</text>
+          </view>
+          <text v-if="updateJob.phase === 'idle' && checkState === 'unsupported'" class="meta-note" data-role="check-note">
+            当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。
+          </text>
+          <text v-else-if="updateJob.phase === 'idle' && checkState === 'error'" class="meta-note is-error" data-role="check-note">
+            {{ checkError || '网络异常，请稍后重试' }}
+          </text>
+          <text v-else-if="updateJob.phase === 'idle' && checkState === 'available'" class="meta-note" data-role="check-note">
+            发现 {{ lastCheck.version ? 'v' + lastCheck.version : '新版本' }}，可在 Android 客户端下载安装包更新。
+          </text>
+          <text v-else-if="updateJob.phase === 'idle' && checkState === 'latest'" class="meta-note" data-role="check-note">
+            内容包与安装包均为最新；拉取新内容包时会自动更新。
+          </text>
         </view>
 
         <view v-if="showProgress" class="progress-block">
@@ -58,7 +82,21 @@
           <text class="notice-text">{{ updateJob.message }}</text>
         </view>
 
-        <view class="actions">
+        <!-- U01：无下载任务时主按钮“检查更新”、次按钮“返回” -->
+        <view v-if="updateJob.phase === 'idle'" class="actions" data-role="idle-actions">
+          <view class="btn btn-ghost" data-action="update-back" @tap="handleClose">
+            <text class="btn-text">返回</text>
+          </view>
+          <view
+            class="btn btn-primary"
+            :class="{ 'is-disabled': checkState === 'checking' }"
+            data-action="check-update"
+            @tap="runManualCheck"
+          >
+            <text class="btn-text">{{ checkState === 'checking' ? '检查中…' : '检查更新' }}</text>
+          </view>
+        </view>
+        <view v-else class="actions">
           <view v-if="canCancel" class="btn btn-ghost" @tap="handleCancel">
             <text class="btn-text">取消下载</text>
           </view>
@@ -66,12 +104,21 @@
             <text class="btn-text">重新下载</text>
           </view>
           <view v-if="canClose" class="btn btn-ghost" @tap="handleClose">
-            <text class="btn-text">{{ updateJob.phase === 'idle' ? '返回' : '关闭' }}</text>
+            <text class="btn-text">关闭</text>
           </view>
           <view v-if="canDone" class="btn btn-primary" @tap="handleClose">
             <text class="btn-text">完成</text>
           </view>
         </view>
+      </view>
+
+      <!-- U01：更新说明与网络/取消规则 -->
+      <view class="update-notes" data-role="update-notes">
+        <text class="notes-title">更新说明</text>
+        <text class="notes-item">· 内容包（题库、知识卡、配图）会自动静默更新，不打断答题。</text>
+        <text class="notes-item">· 安装包更新由用户确认后下载；下载过程可随时取消，取消后不会保留未完成的安装包。</text>
+        <text class="notes-item">· 检查更新需要网络连接；网络断开或检查失败会明确提示，不会误报“已是最新”。</text>
+        <text class="notes-item">· 当前 v{{ appVersion }} · 内容包 {{ contentPackVersion || '包内资源' }}</text>
       </view>
 
       <text class="foot-hint">{{ footHint }}</text>
@@ -91,8 +138,39 @@ import {
   retryUpdateDownload,
   closeUpdateJob
 } from '../../utils/appUpdate/downloadJob'
+import { checkForUpdates } from '../../utils/appUpdate/updater'
+import { getActiveContentVersion } from '../../utils/appUpdate/contentStore'
 
 const { navBarPlaceholderHeight } = useNavBar()
+
+const appVersion = __APP_VERSION__
+const contentPackVersion = ref(getActiveContentVersion())
+const LAST_CHECK_KEY = 'ste.update.lastCheck.v1'
+const checkState = ref('idle')
+const checkError = ref('')
+const lastCheck = ref(null)
+
+const readLastCheck = () => {
+  try {
+    const raw = uni.getStorageSync(LAST_CHECK_KEY)
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (parsed && Number(parsed.at) > 0) {
+      lastCheck.value = { at: Number(parsed.at), result: parsed.result || '', version: parsed.version || '' }
+      if (parsed.result === 'latest' || parsed.result === 'unsupported' || parsed.result === 'available') {
+        checkState.value = parsed.result
+      }
+    }
+  } catch (e) { /* 首次或存储异常按未检查处理 */ }
+}
+readLastCheck()
+
+const pad2 = (n) => String(n).padStart(2, '0')
+const lastCheckText = computed(() => {
+  if (!lastCheck.value || !lastCheck.value.at) return '尚未检查'
+  const d = new Date(lastCheck.value.at)
+  if (Number.isNaN(d.getTime())) return '尚未检查'
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`
+})
 
 const demoMode = ref(false)
 const now = ref(Date.now())
@@ -109,13 +187,33 @@ const PHASES = {
   done: '下载完成',
   error: '下载失败',
   cancelled: '已取消下载',
-  idle: '没有进行中的下载'
+  idle: '暂无下载任务'
 }
 
-const phaseTitle = computed(() => PHASES[updateJob.phase] || '应用更新')
+const idleTitle = computed(() => {
+  if (checkState.value === 'checking') return '正在检查更新'
+  if (checkState.value === 'latest') return '当前已是最新版本'
+  if (checkState.value === 'available') return lastCheck.value && lastCheck.value.version
+    ? `发现新版本 v${lastCheck.value.version}`
+    : '发现新版本'
+  if (checkState.value === 'unsupported') return '当前环境不支持应用内更新'
+  if (checkState.value === 'error') return '检查更新失败'
+  return '暂无下载任务'
+})
+
+const phaseTitle = computed(() => (
+  updateJob.phase === 'idle' ? idleTitle.value : (PHASES[updateJob.phase] || '应用更新')
+))
 
 const subtitle = computed(() => {
-  if (updateJob.phase === 'idle') return ''
+  if (updateJob.phase === 'idle') {
+    if (checkState.value === 'checking') return '正在比对内容包与安装包版本…'
+    if (checkState.value === 'latest') return `当前 v${appVersion} · 内容包与安装包均为最新`
+    if (checkState.value === 'available') return `当前 v${appVersion} · 可在 Android 客户端下载安装包`
+    if (checkState.value === 'unsupported') return `当前 v${appVersion} · 仅 Android 客户端支持应用内更新`
+    if (checkState.value === 'error') return checkError.value || '网络异常，请稍后重试'
+    return `当前 v${appVersion} · 尚未检查更新`
+  }
   const name = updateJob.versionName ? `v${updateJob.versionName}` : ''
   if (updateJob.phase === 'downloading') {
     return updateJob.hintTotal > 0
@@ -129,14 +227,26 @@ const subtitle = computed(() => {
 })
 
 const tone = computed(() => {
+  if (updateJob.phase === 'idle') {
+    if (checkState.value === 'latest') return 'ok'
+    if (checkState.value === 'error') return 'error'
+    if (checkState.value === 'available' || checkState.value === 'checking') return 'busy'
+    return 'muted'
+  }
   if (updateJob.phase === 'error') return 'error'
   if (updateJob.phase === 'cancelled') return 'muted'
   if (['ready', 'installing', 'done'].includes(updateJob.phase)) return 'ok'
-  if (updateJob.phase === 'idle') return 'muted'
   return 'busy'
 })
 
 const heroIcon = computed(() => {
+  if (updateJob.phase === 'idle') {
+    if (checkState.value === 'latest') return '✓'
+    if (checkState.value === 'available') return '↓'
+    if (checkState.value === 'error') return '!'
+    if (checkState.value === 'checking') return '…'
+    return 'i'
+  }
   switch (updateJob.phase) {
     case 'verifying': return '✓'
     case 'ready':
@@ -144,7 +254,6 @@ const heroIcon = computed(() => {
     case 'done': return '✓'
     case 'error': return '!'
     case 'cancelled': return '×'
-    case 'idle': return 'i'
     default: return '↓'
   }
 })
@@ -313,6 +422,44 @@ function navigateBack() {
   } catch (e) { /* 页面栈异常时保持当前页 */ }
 }
 
+function persistLastCheck(result, version = '') {
+  const next = { at: Date.now(), result, version }
+  lastCheck.value = next
+  try { uni.setStorageSync(LAST_CHECK_KEY, JSON.stringify(next)) } catch (e) { /* 存储失败只影响展示 */ }
+}
+
+// U01：检查更新按真实结果进入 latest / available / unsupported / error，不做“假已是最新”
+async function runManualCheck() {
+  if (checkState.value === 'checking' || updateJob.active) return
+  checkState.value = 'checking'
+  checkError.value = ''
+  let res = null
+  try {
+    res = await checkForUpdates({ manual: true })
+  } catch (err) {
+    res = { supported: true, error: (err && err.message) || '检查更新失败', apkUpdate: null }
+  }
+  if (res && res.supported === false) {
+    checkState.value = 'unsupported'
+    persistLastCheck('unsupported')
+    return
+  }
+  if (res && res.error) {
+    checkState.value = 'error'
+    checkError.value = String(res.error)
+    persistLastCheck('error')
+    return
+  }
+  contentPackVersion.value = getActiveContentVersion()
+  if (res && res.apkUpdate) {
+    checkState.value = 'available'
+    persistLastCheck('available', res.apkUpdate.versionName || String(res.apkUpdate.version || ''))
+    return
+  }
+  checkState.value = 'latest'
+  persistLastCheck('latest')
+}
+
 function handleCancel() {
   cancelUpdateDownload()
 }
@@ -373,6 +520,7 @@ onLoad((options = {}) => {
 onShow(() => {
   startTicker()
   now.value = Date.now()
+  contentPackVersion.value = getActiveContentVersion()
   refreshNetwork()
   if (!netBound) {
     try {
@@ -496,6 +644,64 @@ onBackPress(() => {
   color: $c-brand-ink;
   background: $c-brand-soft;
   border: 1px solid rgba(90, 103, 216, 0.25);
+}
+
+.update-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 0 4px;
+}
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.meta-label {
+  font-size: 13px;
+  line-height: 18px;
+  color: $c-gray-500;
+}
+.meta-value {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: $c-ink;
+  font-variant-numeric: tabular-nums;
+}
+.meta-note {
+  margin-top: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: $c-surface-2;
+  color: $c-ink-2;
+  font-size: 12px;
+  line-height: 18px;
+}
+.meta-note.is-error { background: $c-error-bg; color: $c-error-text; }
+
+.update-notes {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: $r-lg;
+  background: $c-surface;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.notes-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  color: $c-ink;
+  margin-bottom: 2px;
+}
+.notes-item {
+  font-size: 12px;
+  line-height: 19px;
+  color: #596173;
 }
 
 .progress-block {
@@ -654,6 +860,7 @@ onBackPress(() => {
 }
 
 .btn:active { opacity: 0.82; }
+.btn.is-disabled { opacity: 0.55; }
 
 .btn-primary {
   background: linear-gradient(135deg, $c-brand-light, $c-brand-deep);

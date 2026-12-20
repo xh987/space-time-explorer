@@ -129,6 +129,7 @@
               <text class="collect-entry-title">学习伙伴</text>
               <text class="collect-entry-desc">装扮 · 出游</text>
             </view>
+            <text class="collect-entry-arrow" aria-hidden="true">›</text>
           </view>
           <view class="collect-entry collect-entry-atlas" data-entry="atlas" @tap="openAtlas">
             <view class="collect-entry-icon">
@@ -138,6 +139,7 @@
               <text class="collect-entry-title">知识图鉴</text>
               <text class="collect-entry-desc">已收录 {{ atlasOwnedCount }}/{{ ATLAS_TOTAL }}</text>
             </view>
+            <text class="collect-entry-arrow" aria-hidden="true">›</text>
           </view>
         </view>
       </view>
@@ -175,26 +177,25 @@
         </view>
         <!-- 第二行：历史时间轴 + 地理探索 -->
         <view class="grid-row">
+          <!-- H04：锁定时不再盖 92% 白遮罩，左上保留原标题，下方单行显示解锁原因 -->
           <view class="grid-item grid-item-timeline" :class="{ locked: !isTimelineUnlocked }" @tap="handleModuleClick('timeline')">
             <text class="grid-icon">📅</text>
             <view class="grid-body">
               <text class="grid-title">历史时间轴</text>
-            </view>
-            <!-- 锁定遮罩 -->
-            <view v-if="!isTimelineUnlocked" class="lock-overlay">
-              <view class="app-icon icon-lock lock-icon"></view>
-              <text class="lock-hint">{{ timelineUnlockHint }}</text>
+              <view v-if="!isTimelineUnlocked" class="grid-lock-hint" data-lock="timeline">
+                <view class="app-icon icon-lock grid-lock-icon"></view>
+                <text class="grid-lock-text">{{ timelineUnlockHint }}</text>
+              </view>
             </view>
           </view>
           <view class="grid-item grid-item-geo" :class="{ locked: !isGeoUnlocked }" @tap="handleModuleClick('geo')">
             <text class="grid-icon">🌍</text>
             <view class="grid-body">
               <text class="grid-title">地理探索图谱</text>
-            </view>
-            <!-- 锁定遮罩 -->
-            <view v-if="!isGeoUnlocked" class="lock-overlay">
-              <view class="app-icon icon-lock lock-icon"></view>
-              <text class="lock-hint">{{ geoUnlockHint }}</text>
+              <view v-if="!isGeoUnlocked" class="grid-lock-hint" data-lock="geo">
+                <view class="app-icon icon-lock grid-lock-icon"></view>
+                <text class="grid-lock-text">{{ geoUnlockHint }}</text>
+              </view>
             </view>
           </view>
         </view>
@@ -1435,8 +1436,10 @@ onMounted(async () => {
   background: $c-surface;
   box-shadow: $shadow-token;
 }
-.collect-entry-partner { background: linear-gradient(135deg, rgba(90, 103, 216, 0.1) 0%, $c-surface 72%); }
-.collect-entry-atlas { background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, $c-surface 72%); }
+/* H03：伙伴入口用品牌浅紫，图鉴保留浅黄语义；标题/描述统一中性色 */
+.collect-entry-partner { background: #EEF0FF; }
+.collect-entry-atlas { background: #FFF7E6; }
+.collect-entry-arrow { flex: none; margin-left: 2px; font-size: 16px; line-height: 1; color: #8A909C; }
 .collect-entry-icon {
   width: 32px;
   height: 44px;
@@ -1597,33 +1600,29 @@ onMounted(async () => {
 .rec-row.primary .rec-row-label { color: $c-brand-ink; font-weight: 600; }
 .rec-row-arrow { font-size: 26rpx; line-height: 1.2; color: $c-gray-300; flex-shrink: 0; }
 
-/* 锁定遮罩 */
-.lock-overlay {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: var(--c-lock-overlay);
+/* H04：锁定态改为「左上原标题 + 下方解锁原因」，去掉覆盖整卡的白遮罩，避免重影 */
+.grid-item.locked .grid-title { color: #6B7280; }
+.grid-lock-hint {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: $spr-8;
-  border-radius: $r-card;
-  z-index: 2;
-  padding: 0 $spr-8;
+  gap: 4px;
+  margin-top: 4px;
+  color: #6B7280;
+  font-size: 12px;
+  line-height: 16px;
+  min-width: 0;
 }
-
-.lock-icon {
-  width: 36rpx;
-  height: 36rpx;
-  color: $c-gray-400;
+.grid-lock-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #6B7280;
 }
-
-.lock-hint {
-  font-size: 24rpx;
-  color: $c-gray-600;
-  font-weight: 500;
-  text-align: center;
-  line-height: 1.3;
+.grid-lock-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ===== 每日任务：每日一题 / 抢答赛 / 周常 合并组 ===== */

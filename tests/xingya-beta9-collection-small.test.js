@@ -47,16 +47,17 @@ test('列表小厚卡规格：五列 124.4rpx、正面 136 / 含厚 140rpx、开
   assert.match(win, /height:\s*112rpx/)
   assert.match(win, /border-radius:\s*10rpx/)
 
-  // 网格五列，行距 12rpx；beta.14 X01：名称/第二行收敛到 12px/15px 与 11px/14px（不小于 11px）
+  // 网格五列；K03：行距 20rpx（10–12px），名称 12px/16px #3D3F45，稀有度 11px/14px #6F726C
   const grid = block(page, '.collection-grid')
   assert.match(grid, /grid-template-columns:\s*repeat\(5,\s*124\.4rpx\)/)
-  assert.match(grid, /row-gap:\s*12rpx/)
+  assert.match(grid, /row-gap:\s*20rpx/)
   const cell = block(page, '.collection-cell')
   assert.match(cell, /width:\s*124\.4rpx/)
   const name = block(page, '.collection-name')
-  assert.match(name, /margin-top:\s*3px/)
+  assert.match(name, /margin-top:\s*2px/)
   assert.match(name, /font-size:\s*12px/)
-  assert.match(name, /line-height:\s*15px/)
+  assert.match(name, /line-height:\s*16px/)
+  assert.match(name, /color:\s*#3D3F45/)
   assert.match(name, /white-space:\s*nowrap/)
   assert.match(name, /overflow:\s*hidden/)
   assert.match(name, /text-overflow:\s*ellipsis/)
@@ -64,6 +65,9 @@ test('列表小厚卡规格：五列 124.4rpx、正面 136 / 含厚 140rpx、开
   assert.match(rarity, /margin-top:\s*1px/)
   assert.match(rarity, /font-size:\s*11px/)
   assert.match(rarity, /line-height:\s*14px/)
+  assert.match(rarity, /color:\s*#6F726C/)
+  assert.ok(page.includes('.collection-cell.is-locked .collection-name'))
+  assert.ok(page.includes('color: #7D807D'))
 })
 
 test('列表去掉大卡区域与残留；网格只用 list 256 图并按需懒加载；未获得统一星印不泄露', () => {

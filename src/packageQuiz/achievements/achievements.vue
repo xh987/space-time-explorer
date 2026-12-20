@@ -14,30 +14,59 @@
       <text class="weekly-entry-tip">每周一重置 · 完成任务领金币</text>
     </view>
 
-    <scroll-view class="series-rail" scroll-x :show-scrollbar="false">
-      <view class="rail-inner">
-        <view
-          class="series-chip"
-          :class="{ active: activeSeries === 'overview' }"
-          @tap="selectSeries('overview')"
-        >
-          <text class="chip-icon">🗂️</text>
-          <text class="chip-name">系列总览</text>
-          <text class="chip-count">{{ unlockedCount }}/{{ totalCount }}</text>
-        </view>
-        <view
-          v-for="s in seriesStats"
-          :key="s.key"
-          class="series-chip"
-          :class="{ active: activeSeries === s.key }"
-          @tap="selectSeries(s.key)"
-        >
-          <text class="chip-icon">{{ s.icon }}</text>
-          <text class="chip-name">{{ s.name }}</text>
-          <text class="chip-count">{{ s.unlocked }}/{{ s.total }}</text>
-        </view>
+    <!-- A01：首行固定三个筛选；总览 chip 不重复总数，只写“全部系列” -->
+    <view class="filter-primary" data-role="primary-filters">
+      <view
+        class="primary-chip"
+        :class="{ active: activeSeries === 'overview' }"
+        data-series="overview"
+        @tap="selectSeries('overview')"
+      >
+        <text class="primary-chip-name">全部系列</text>
       </view>
-    </scroll-view>
+      <view
+        class="primary-chip"
+        :class="{ active: activeSeries === 'recent' }"
+        data-series="recent"
+        @tap="selectSeries('recent')"
+      >
+        <text class="primary-chip-name">最近可拿</text>
+        <text v-if="recentFilterItems.length" class="primary-chip-count">{{ recentFilterItems.length }}</text>
+      </view>
+      <view
+        class="primary-chip"
+        :class="{ active: activeSeries === 'unlocked' }"
+        data-series="unlocked"
+        @tap="selectSeries('unlocked')"
+      >
+        <text class="primary-chip-name">已获得</text>
+        <text class="primary-chip-count">{{ unlockedCount }}</text>
+      </view>
+    </view>
+
+    <!-- A01：学科/能力分类收进第二行“全部分类”横向 chips，右缘 16px 渐隐提示可横滑 -->
+    <view class="series-sub-row">
+      <text class="series-sub-label">全部分类</text>
+      <view class="series-rail-wrap">
+        <scroll-view class="series-rail" scroll-x :show-scrollbar="false">
+          <view class="rail-inner">
+            <view
+              v-for="s in seriesStats"
+              :key="s.key"
+              class="series-chip"
+              :class="{ active: activeSeries === s.key }"
+              :data-series="s.key"
+              @tap="selectSeries(s.key)"
+            >
+              <text class="chip-icon">{{ s.icon }}</text>
+              <text class="chip-name">{{ s.name }}</text>
+              <text class="chip-count">{{ s.unlocked }}/{{ s.total }}</text>
+            </view>
+          </view>
+        </scroll-view>
+        <view class="rail-fade" aria-hidden="true"></view>
+      </view>
+    </view>
 
     <template v-if="activeSeries === 'overview'">
       <view class="panel">
@@ -124,6 +153,69 @@
                 <view class="fill" :class="progressTone(item.percent, false)" :style="{ width: item.percent + '%' }"></view>
               </view>
               <text class="focus-detail">{{ item.detail || (item.current + '/' + item.target) }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </template>
+
+    <template v-else-if="activeSeries === 'recent'">
+      <view class="panel">
+        <view class="panel-head">
+          <text class="panel-title">最近可拿</text>
+          <text class="panel-sub">跨系列 · 共 {{ recentFilterItems.length }} 项</text>
+        </view>
+        <view v-if="recentFilterItems.length === 0" class="panel-empty">
+          目前没有进行中的成就，去“全部系列”挑一档开始
+        </view>
+        <view v-else class="focus-list">
+          <view
+            v-for="item in recentFilterItems"
+            :key="item.id"
+            class="focus-item"
+            @tap="selectSeries(item.series)"
+          >
+            <text class="focus-icon">{{ item.icon }}</text>
+            <view class="focus-body">
+              <view class="focus-top">
+                <text class="focus-name">{{ item.name }}</text>
+                <text class="focus-series">{{ item.seriesName }}</text>
+                <text class="focus-pct">{{ item.percent }}%</text>
+              </view>
+              <view class="track">
+                <view class="fill" :class="progressTone(item.percent, false)" :style="{ width: item.percent + '%' }"></view>
+              </view>
+              <text class="focus-detail">{{ item.detail || (item.current + '/' + item.target) }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </template>
+
+    <template v-else-if="activeSeries === 'unlocked'">
+      <view class="panel">
+        <view class="panel-head">
+          <text class="panel-title">已获得</text>
+          <text class="panel-sub">共 {{ unlockedList.length }} 枚 · 点击查看所属系列</text>
+        </view>
+        <view v-if="unlockedList.length === 0" class="panel-empty">
+          还没有已获得的成就，去“全部系列”挑一档开始
+        </view>
+        <view v-else class="focus-list">
+          <view
+            v-for="item in unlockedList"
+            :key="item.id"
+            class="focus-item"
+            @tap="selectSeries(item.series)"
+          >
+            <text class="focus-icon">{{ item.icon }}</text>
+            <view class="focus-body">
+              <view class="focus-top">
+                <text class="focus-name">{{ item.name }}</text>
+                <text class="focus-series">{{ item.seriesName }}</text>
+                <text class="focus-pct">已获得</text>
+              </view>
+              <text class="focus-detail">{{ item.description }}</text>
             </view>
           </view>
         </view>
@@ -224,7 +316,7 @@
       </view>
     </template>
 
-    <AchievementUnlock :queue="achievementQueue" />
+    <AchievementUnlock :queue="achievementQueue" @view-wall="closeAchievementWall" />
   </view>
 </template>
 
@@ -279,6 +371,11 @@ const selectSeries = (key) => {
   activeSeries.value = key
   statusFilter.value = 'all'
   rarityFilter.value = 'all'
+}
+
+// A03：查看成就墙时关闭批量解锁浮层，保留当前成就墙内容
+const closeAchievementWall = () => {
+  achievementQueue.value = []
 }
 
 const list = computed(() => achievements.map(item => {
@@ -400,11 +497,21 @@ const rarityFilters = computed(() => {
   ]
 })
 
-// 最近可拿：跨系列，只取已启动且未解锁的，按完成度排序取 5 条
-const recentItems = computed(() => list.value
+// A01：最近可拿（全部进行中）与已获得列表，供首行固定筛选切换
+const recentFilterItems = computed(() => list.value
   .filter(item => !item.unlocked && item.percent > 0)
-  .sort((a, b) => b.percent - a.percent || a.target - b.target)
-  .slice(0, 5))
+  .sort((a, b) => b.percent - a.percent || a.target - b.target))
+
+const unlockedList = computed(() => {
+  const order = {}
+  ACHIEVEMENT_SERIES.forEach((series, index) => { order[series.key] = index })
+  return list.value
+    .filter(item => item.unlocked)
+    .sort((a, b) => (order[a.series] ?? 99) - (order[b.series] ?? 99) || a.target - b.target)
+})
+
+// 最近可拿：跨系列，只取已启动且未解锁的，按完成度排序取 5 条
+const recentItems = computed(() => recentFilterItems.value.slice(0, 5))
 
 // 长期目标：每个系列取目标最大的一档，固定入口，避免高档成就无处可看
 const longTermItems = computed(() => {
@@ -624,30 +731,97 @@ const emptyCopy = computed(() => {
   color: $c-ink-3;
 }
 
+/* A01：首行固定三个筛选 chip */
+.filter-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 0;
+}
+.primary-chip {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: $rr-pill;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: $c-surface;
+  border: 1px solid #E9ECF2;
+  color: $c-ink;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.primary-chip.active {
+  background: $c-brand;
+  border-color: $c-brand-ink;
+  color: $c-white;
+  font-weight: bold;
+}
+.primary-chip-count {
+  font-size: 12px;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A01：第二行“全部分类”紧凑 chips，横向滚动 + 右缘 16px 渐隐 */
+.series-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 16px;
+}
+.series-sub-label {
+  flex: none;
+  font-size: 12px;
+  line-height: 18px;
+  color: #596173;
+  white-space: nowrap;
+}
+.series-rail-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
 .series-rail {
   width: 100%;
-  margin-top: 16rpx;
   white-space: nowrap;
 }
 
 .rail-inner {
   display: inline-flex;
-  padding: 0 24rpx 4rpx;
+  padding: 0 20px 4px 0;
 }
 
 .series-chip {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: 8rpx;
-  height: 88rpx;
-  margin-right: 12rpx;
-  padding: 0 20rpx;
+  gap: 4rpx;
+  height: 64rpx;
+  margin-right: 8rpx;
+  padding: 0 12rpx;
   border-radius: $rr-pill;
   background: $c-surface;
   border: 2rpx solid transparent;
   box-shadow: $shadow-near;
   box-sizing: border-box;
+}
+.series-sub-row .chip-icon { font-size: 22rpx; }
+.series-sub-row .chip-name,
+.series-sub-row .chip-count { font-size: 24rpx; }
+.rail-fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(245, 245, 245, 0) 0%, $c-bg 100%);
 }
 
 .series-chip.active {

@@ -41,11 +41,25 @@
           </view>
           <text class="story-text">{{ storyOpenText }}</text>
           <StoryNarration v-if="storyNarration.open" :src="storyNarration.open" />
+          <!-- Q04：线索默认只展示第一条，其余点击“查看线索”展开 -->
           <view v-if="storyClues.length" class="story-clues">
             <text class="story-clues-title">线索</text>
-            <view v-for="(clue, index) in storyClues" :key="index" class="story-clue">
+            <view
+              v-for="(clue, index) in storyClues"
+              v-show="storyCluesExpanded || index === 0"
+              :key="index"
+              class="story-clue"
+            >
               <text class="story-clue-index">{{ index + 1 }}</text>
               <text class="story-clue-text">{{ clue }}</text>
+            </view>
+            <view
+              v-if="storyClues.length > 1"
+              class="story-clues-toggle"
+              data-action="toggle-clues"
+              @tap="storyCluesExpanded = !storyCluesExpanded"
+            >
+              <text>{{ storyCluesExpanded ? '收起线索' : `查看线索（共 ${storyClues.length} 条）` }}</text>
             </view>
           </view>
           <!-- 分子搭建试点：只在本节有模型时出现，和「开始答题」并列，可随时跳过 -->
@@ -288,14 +302,12 @@
 
       <!-- 结果反馈：解析位于选项下方 -->
       <view v-if="showResult" class="result-section">
+        <!-- Q03：答错只保留红色描边/字母与一个叉；“回答错误”与正确答案合并为一行 -->
         <view class="result-line">
           <text class="result-mark" :class="{ correct: isCorrect, wrong: !isCorrect }">{{ isCorrect ? '✓' : '✗' }}</text>
           <text class="result-text" :class="{ correct: isCorrect, wrong: !isCorrect }">
-            {{ isCorrect ? '回答正确！' : '回答错误' }}
+            {{ isCorrect ? '回答正确！' : '回答错误 · 正确答案：' + getCorrectAnswerText() }}
           </text>
-        </view>
-        <view v-if="!isCorrect" class="correct-answer">
-          正确答案: {{ getCorrectAnswerText() }}
         </view>
         <!-- 伙伴台词：答对/答错都贴在反馈区上方，跟着视线走，2.6 秒自动消失 -->
         <view v-if="companionTip" class="companion-tip" :class="'tone-' + companionTipTone">{{ companionTip }}</view>
@@ -578,6 +590,7 @@ const armBossTip = () => {
 }
 const storyOpenText = ref('')
 const storyClues = ref([])
+const storyCluesExpanded = ref(false)
 const storyImages = ref([])
 const storyNarration = ref({ open: '', close: '' })
 const dismissStoryOpen = () => {
@@ -679,7 +692,8 @@ const afterAnswerFeedback = () => {
     }
   } else {
     if (mascotRef.value) mascotRef.value.react('wrong')
-    showCompanionTip(companionLineFor('wrong', currentIndex.value).text, 'bad', 2600)
+    // Q03：答错文案改为中性提示，不责备
+    showCompanionTip('看看解析，下一题再试', 'bad', 2600)
   }
 }
 
@@ -2598,6 +2612,7 @@ onMounted(async () => {
       await loadStoryBook(subject.value, volume.value)
       const intro = getStoryIntro(subject.value, volume.value, chapter.value)
       storyClues.value = []
+      storyCluesExpanded.value = false
       storyImages.value = []
       storyNarration.value = { open: '', close: '' }
       if (intro) {
@@ -2899,10 +2914,11 @@ onUnload(() => {
   border-left: 4px solid transparent;
   animation: companion-tip-in 200ms ease-out;
 }
+/* Q03：鼓励文案改中性色，不用浅红底 + 红左边框 */
 .companion-tip.tone-bad {
-  background: $c-error-bg;
-  color: $c-error-text;
-  border-left-color: $c-error-text;
+  background: $c-gray-50;
+  color: #596173;
+  border-left-color: transparent;
 }
 .companion-tip.tone-ok {
   background: $c-success-bg;
@@ -2984,7 +3000,8 @@ onUnload(() => {
 }
 .option-item.selected { border-color: $c-brand-ink; background: $c-brand-soft; }
 .option-item.correct { border-color: $c-green; background: $c-green-soft; }
-.option-item.wrong { border-color: $c-red; background: $c-red-soft; }
+/* Q03：错项只保留红色描边/红字母/红叉，底色降到 #FEF2F2，不再整块泛红 */
+.option-item.wrong { border-color: $c-error-text; background: #FEF2F2; }
 /* 未选中项只用浅底/灰字弱化，保持文字对比度与完整换行 */
 .option-item.dim { opacity: 1; background: $c-gray-50; border-color: #E9ECF2; }
 .option-item.dim .option-text { color: #596173; }
@@ -3045,7 +3062,7 @@ onUnload(() => {
 }
 .judge-option.selected { border-color: $c-brand-ink; background: $c-brand-soft; }
 .judge-option.correct { border-color: $c-green; background: $c-green-soft; color: var(--c-success-text); }
-.judge-option.wrong { border-color: $c-red; background: $c-red-soft; color: var(--c-error-text); }
+.judge-option.wrong { border-color: $c-error-text; background: #FEF2F2; color: $c-gray-900; }
 .judge-option.dim { opacity: 1; background: $c-gray-50; border-color: #E9ECF2; color: #596173; }
 .judge-icon { font-size: 28px; }
 .judge-state { position: absolute; top: $sp-8; right: 10px; font-size: $fs-16; font-weight: bold; }
@@ -3098,13 +3115,14 @@ onUnload(() => {
   font-size: $fs-14; font-weight: bold; color: $c-surface; flex-shrink: 0;
 }
 .result-mark.correct { background: $c-success-text; }
-.result-mark.wrong { background: $c-error-text; }
+.result-mark.wrong { background: transparent; border: 1.5px solid $c-error-text; color: $c-error-text; box-sizing: border-box; }
 .result-text { font-size: $fs-18; font-weight: bold; }
 .result-text.correct { color: $c-success-text; }
-.result-text.wrong { color: $c-error-text; }
+/* Q03：错误文案恢复中性深色，正确答案并入同一行 */
+.result-text.wrong { color: $c-gray-900; }
 .correct-answer { font-size: $fs-16; color: $c-success-text; margin-bottom: $sp-12; font-weight: bold; }
 .explanation { background: $c-surface; padding: $sp-16; border-radius: $r-12; text-align: left; margin-bottom: $sp-8; }
-.explanation-title { font-weight: bold; color: $c-brand-ink; margin-bottom: $sp-8; font-size: $fs-16; display: block; }
+.explanation-title { font-weight: bold; color: $c-brand; margin-bottom: $sp-8; font-size: $fs-16; display: block; }
 .explanation-content { color: $c-gray-600; line-height: 1.6; font-size: $fs-16; display: block; }
 
 /* 答错入口：紧随解析，一次点击开本课卡 */
@@ -3271,9 +3289,12 @@ onUnload(() => {
 }
 
 /* 剧情引子卡片 */
+/* Q04：遮罩加深并加轻微背景模糊，让引子卡层级更清晰 */
 .story-overlay {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(17, 24, 39, 0.68);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   display: flex; align-items: center; justify-content: center;
   padding: $sp-24; z-index: 9998;
 }
@@ -3314,7 +3335,7 @@ onUnload(() => {
   padding: 0 $sp-8 $sp-8;
   font-size: 10px; color: $c-gray-500;
 }
-.story-text { font-size: $fs-18; color: $c-gray-900; line-height: 1.8; margin: $sp-8 0 0; }
+.story-text { font-size: 17px; color: $c-gray-900; line-height: 29px; margin: $sp-8 0 0; }
 .story-clues {
   display: flex; flex-direction: column; gap: $sp-4;
   padding: $sp-8 $sp-12; border-radius: $r-12;
@@ -3328,6 +3349,11 @@ onUnload(() => {
   color: $c-white; background: $c-brand-ink;
 }
 .story-clue-text { flex: 1; font-size: $fs-14; color: $c-gray-900; line-height: 1.6; }
+.story-clues-toggle {
+  min-height: 44px; display: flex; align-items: center; justify-content: center;
+  margin-top: 4px; border-radius: 10px; background: $c-surface;
+  color: $c-brand-ink; font-size: 13px; font-weight: 600;
+}
 /* 分子搭建入口：引子卡内的次要入口，不抢「开始答题」的主按钮位 */
 .story-puzzle-link {
   display: flex; align-items: center; gap: $sp-8;
@@ -3340,12 +3366,17 @@ onUnload(() => {
 .story-puzzle-link:active { opacity: 0.8; }
 .story-actions { display: flex; align-items: center; justify-content: space-between; gap: $sp-16; }
 .story-start-btn {
-  flex: 1; background: $c-brand;
+  flex: 1; min-height: 46px; background: $c-brand;
   color: $c-white; border: none; border-radius: $r-20;
-  padding: $sp-12; font-size: $fs-16; font-weight: bold;
+  padding: 0 $sp-16; display: flex; align-items: center; justify-content: center;
+  font-size: $fs-16; font-weight: bold;
 }
 .story-start-btn:active { background: $c-brand-pressed; }
-.story-skip-btn { font-size: $fs-14; color: $c-gray-500; padding: $sp-8 $sp-12; }
+/* Q04：跳过保持至少 44px 点击区 */
+.story-skip-btn {
+  min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: $fs-14; color: $c-gray-500; padding: 0 $sp-12;
+}
 
 /* 限时倒计时 */
 .timer-section { padding: $sp-8 $sp-16; background: $c-surface; }

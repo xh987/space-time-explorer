@@ -10,6 +10,7 @@ import {
   itemAccessState,
   categoryHint,
   categorySummary,
+  categoryTopStatus,
   categoryCurrentText,
   buildWardrobeViewModel,
   summarizeTryOn,
@@ -88,7 +89,11 @@ test('真实数据口径：19 槽 258 条登记、14 个上架分类 205 件（�
   assert.equal(hairClip.coinCount, 0)
   assert.equal(hairClip.hint, '8 件审核中')
   assert.equal(hairClip.hintTone, 'warning')
-  assert.match(hairClip.summary, /8 件审核中，暂不可购买/)
+  // W04：展开摘要首行只保留“已得 x/y · n 件可购”，不再塞价格区间/审核/成就长句
+  assert.equal(hairClip.summary, '已得 0/46')
+  assert.equal(categorySummary(hairClip).includes('审核中'), false)
+  // W06：收起态最高优先级状态
+  assert.deepEqual(categoryTopStatus(hairClip), { text: '审核中 8', tone: 'warning' })
   const glasses = vm.categories.find((category) => category.key === 'glasses')
   assert.equal(glasses.total, 15)
   assert.equal(glasses.coinCount, 10)
@@ -96,14 +101,18 @@ test('真实数据口径：19 槽 258 条登记、14 个上架分类 205 件（�
   assert.equal(glasses.hintTone, 'gold')
   assert.equal(glasses.coinMin, 180)
   assert.equal(glasses.coinMax, 220)
-  assert.match(glasses.summary, /10 件可购 · 180–220 金币/)
-  assert.match(glasses.summary, /5 件成就/)
+  assert.equal(glasses.summary, '已得 0/15 · 10 件可购')
+  assert.equal(glasses.summary.includes('金币'), false)
+  assert.deepEqual(categoryTopStatus(glasses), { text: '可购 10', tone: 'gold' })
   const headwear = vm.categories.find((category) => category.key === 'headwear')
   assert.equal(headwear.total, 34)
   assert.equal(headwear.coinCount, 13)
   assert.equal(headwear.reviewCount, 1)
   assert.equal(headwear.pendingCount, 1)
   assert.equal(headwear.achievementCount, 19)
+  assert.equal(headwear.summary, '已得 0/34 · 13 件可购')
+  // 优先级：审核中 > 待定 > 可购 > 成就
+  assert.deepEqual(categoryTopStatus(headwear), { text: '审核中 1', tone: 'warning' })
 
   // 身体足部 B1 的 18 件金币商品仍全部在架可购
   assert.equal(APPAREL_BODY_B1_IDS.length, 18)
@@ -205,7 +214,8 @@ test('我的旧款：仅已拥有或当前穿着的旧件进入条件组，不�
   assert.equal(vm.legacyCategory.legacyOnly, true)
   assert.equal(vm.legacyCategory.missingCount, 0)
   assert.equal(vm.legacyCategory.hint, '仅已拥有')
-  assert.match(vm.legacyCategory.summary, /旧款仅回显已拥有，不再出售/)
+  assert.match(vm.legacyCategory.summary, /旧款不再出售/)
+  assert.deepEqual(categoryTopStatus(vm.legacyCategory), { text: '仅已拥有', tone: 'default' })
   assert.equal(vm.totals.total, 205, '旧款不重复计入上架 205 件')
   assert.equal(vm.categories[vm.categories.length - 1].key, 'legacy')
   assert.equal(vm.groups[vm.groups.length - 1].key, 'legacy')
@@ -418,11 +428,14 @@ test('A 方案组件与两页接线：单开手风琴、默认收起、三列纵
   assert.equal(/scroll-x/.test(companion), false)
   assert.equal(/partner-slot-scroll/.test(companion), false)
 
-  // 分类行展示当前穿戴、已得/总数、未得、获取提示
+  // W06：分类行展示当前穿戴、已得/总数；右侧只保留最高优先级状态（12px 中性文字 + 8px 状态点）
   assert.match(template, /pw-cat-current/)
   assert.match(template, /pw-cat-count.*ownedCount.*total/)
-  assert.match(template, /pw-cat-missing/)
-  assert.match(template, /pw-cat-hint/)
+  assert.match(template, /data-role="cat-status"/)
+  assert.match(template, /topStatus\(category\)\.text/)
+  assert.match(template, /pw-cat-status-dot/)
+  assert.equal(template.includes('pw-cat-missing'), false)
+  assert.equal(template.includes('pw-cat-hint'), false)
   assert.match(template, /data-category=/)
   assert.match(template, /上架 \{\{ viewModel\.totals\.total \}\} 件 · \{\{ viewModel\.totals\.coinCount \}\} 件金币 · \{\{ viewModel\.totals\.achievementReviewCount \}\} 件成就\/审核 · \{\{ viewModel\.totals\.pendingCount \}\} 件待定 · \{\{ viewModel\.totals\.suitCount \}\} 件套装/)
 
@@ -493,10 +506,10 @@ test('P3：审核件拒绝文案统一为内容审核中；无可购项时全部
   assert.match(companion, /含内容审核中或已锁定的件，无法购买/)
   assert.match(comp, /内容审核中，暂不可购买/)
   assert.match(profile, /内容审核中，暂不可购买/)
-  // 审核件优先于成就件判定
-  const shopReviewCheck = comp.slice(comp.indexOf("item.accessState === 'review'"), comp.indexOf("item.accessState === 'pending'"))
+  // 审核件优先于成就件判定（W04 新增状态筛选分支后，取 actionFor 的审核段检查）
+  const shopReviewCheck = comp.slice(comp.indexOf("if (item.accessState === 'review') return { label: '审核中'"), comp.indexOf("if (item.accessState === 'pending') return { label: '成就待定'"))
   assert.match(shopReviewCheck, /审核中/)
-  assert.match(comp, /review-pending'\]?\s*\??.*待发放|item\.accessState === 'review-pending'\) return \{ label: '待发放'/)
+  assert.match(comp, /item\.accessState === 'review-pending'\) return \{ label: '待发放'/)
 
   // P3-2：试穿汇总只提交可购金币件；可购为 0 时“购买”按钮禁用且 handler 直接 return
   assert.match(companion, /const tryOnBuyableEntries = computed/)

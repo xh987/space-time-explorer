@@ -42,7 +42,7 @@
             <text>‹ 全部分类</text>
           </view>
           <view class="pw-summary-title">
-            <text class="pw-summary-name">{{ currentCategory.name }} · {{ currentCategory.ownedCount }}/{{ currentCategory.total }}</text>
+            <text class="pw-summary-name">{{ currentCategory.name }}</text>
             <text class="pw-summary-sub">{{ currentCategory.summary }}</text>
           </view>
         </view>
@@ -72,6 +72,22 @@
             @tap="setFilter('missing')"
           >
             <text>未得 {{ currentCategory.missingCount }}</text>
+          </view>
+        </view>
+
+        <!-- W04：审核中/待定/成就等状态改为独立小筛选 chip，没有该类时不显示 -->
+        <view v-if="statusChips.length" class="pw-status-row" data-role="status-chips">
+          <view
+            v-for="chip in statusChips"
+            :key="chip.key"
+            class="pw-status-chip"
+            :class="['tone-' + chip.tone, { 'is-active': activeFilter === chip.key }]"
+            :data-filter="chip.key"
+            :title="chip.title || ''"
+            @tap="setFilter(chip.key)"
+          >
+            <view class="pw-status-dot"></view>
+            <text>{{ chip.label }}</text>
           </view>
         </view>
       </template>
@@ -135,7 +151,7 @@
               </view>
               <view class="pw-card-info">
                 <text class="pw-card-name">{{ item.name }}</text>
-                <text class="pw-card-sub" :class="'tone-' + subTone(item)" :title="subFor(item)">{{ subFor(item) }}</text>
+                <text v-if="subFor(item)" class="pw-card-sub" :class="'tone-' + subTone(item)" :title="subFor(item)">{{ subFor(item) }}</text>
               </view>
             </view>
             <view class="pw-card-bottom">
@@ -234,9 +250,12 @@
             </view>
             <text class="pw-cat-current">{{ currentText(category) }}</text>
           </view>
-          <view class="pw-cat-side">
-            <text class="pw-cat-missing">{{ missingText(category) }}</text>
-            <text class="pw-cat-hint" :class="'tone-' + category.hintTone">{{ category.hint }}</text>
+          <!-- W06：右侧只保留最高优先级的一项状态；装备副状态已移到分类名下方 -->
+          <view class="pw-cat-side" data-role="cat-status">
+            <view class="pw-cat-status" :class="'tone-' + topStatus(category).tone">
+              <view class="pw-cat-status-dot"></view>
+              <text class="pw-cat-status-text">{{ topStatus(category).text }}</text>
+            </view>
           </view>
         </view>
       </view>
@@ -388,6 +407,7 @@ import { itemById, thumbStyle } from '../utils/partnerItems'
 import {
   buildWardrobeViewModel,
   categoryCurrentText,
+  categoryTopStatus,
   conflictNames,
   previewConflicts,
   readWardrobePref,
@@ -447,9 +467,22 @@ const persistPref = () => {
   })
 }
 
+// W04：筛选除全部/已得/未得外，支持状态 chip；某个状态不存在时回退到 all
+const STATUS_COUNT_KEY = {
+  review: 'reviewCount',
+  'review-pending': 'reviewPendingCount',
+  pending: 'pendingCount',
+  coins: 'coinCount',
+  achievement: 'achievementCount',
+  suit: 'suitCount'
+}
 const normalizeFilter = (value, category = null) => {
   if (category && category.legacyOnly) return value === 'owned' ? 'owned' : 'all'
   if (value === 'owned' || value === 'missing') return value
+  if (STATUS_COUNT_KEY[value]) {
+    if (!category || !(category[STATUS_COUNT_KEY[value]] > 0)) return 'all'
+    return value
+  }
   return 'all'
 }
 
@@ -492,12 +525,41 @@ const activeFilter = computed(() => {
   return normalizeFilter(filter.value, currentCategory.value)
 })
 
+const statusChips = computed(() => {
+  const category = currentCategory.value
+  if (!category || category.legacyOnly) return []
+  const chips = []
+  if (category.reviewCount > 0) chips.push({ key: 'review', label: `审核${category.reviewCount}`, tone: 'warning' })
+  if (category.reviewPendingCount > 0) chips.push({ key: 'review-pending', label: `待发${category.reviewPendingCount}`, tone: 'warning' })
+  if (category.pendingCount > 0) chips.push({ key: 'pending', label: `待定${category.pendingCount}`, tone: 'warning' })
+  if (category.coinCount > 0) {
+    const range = category.coinMin === category.coinMax
+      ? `${category.coinMin} 金币`
+      : `${category.coinMin}–${category.coinMax} 金币`
+    chips.push({
+      key: 'coins',
+      label: `可购${category.coinCount}`,
+      tone: 'gold',
+      title: `可购 ${category.coinCount} 件 · ${range}`
+    })
+  }
+  if (category.achievementCount > 0) chips.push({ key: 'achievement', label: `成就${category.achievementCount}`, tone: 'neutral' })
+  if (category.suitCount > 0) chips.push({ key: 'suit', label: `套装${category.suitCount}`, tone: 'brand' })
+  return chips
+})
+
 const filteredItems = computed(() => {
   const category = currentCategory.value
   if (!category) return []
   let items = category.items
   if (activeFilter.value === 'owned') items = items.filter((item) => item.owned)
   else if (activeFilter.value === 'missing') items = items.filter((item) => !item.owned)
+  else if (activeFilter.value === 'review') items = items.filter((item) => item.accessState === 'review')
+  else if (activeFilter.value === 'review-pending') items = items.filter((item) => item.accessState === 'review-pending')
+  else if (activeFilter.value === 'pending') items = items.filter((item) => item.accessState === 'pending')
+  else if (activeFilter.value === 'coins') items = items.filter((item) => item.accessState === 'coins')
+  else if (activeFilter.value === 'achievement') items = items.filter((item) => item.accessState === 'achievement')
+  else if (activeFilter.value === 'suit') items = items.filter((item) => item.accessState === 'suit')
   const q = String(query.value || '').trim().toLowerCase()
   if (q) {
     items = items.filter((item) => {
@@ -709,17 +771,12 @@ const currentText = (category) => {
   return categoryCurrentText(category, 'tryon')
 }
 
-const missingText = (category) => {
-  if (!category) return ''
-  if (category.legacyOnly) return `已得 ${category.ownedCount}/${category.total}`
-  if (category.missingCount <= 0) return '已集齐'
-  return `未得 ${category.missingCount}`
-}
+const topStatus = (category) => categoryTopStatus(category) || { text: '', tone: 'default' }
 
 const flagFor = (item) => {
   if (!item) return null
-  if (item.trying) return { text: '试穿中', kind: 'worn' }
-  if (item.worn) return item.hiddenByTryOn ? { text: '试穿隐藏', kind: 'review' } : { text: '穿着中', kind: 'worn' }
+  if (item.trying) return { text: '试穿中', kind: 'trying' }
+  if (item.worn) return item.hiddenByTryOn ? { text: '试穿隐藏', kind: 'review' } : { text: '穿戴中', kind: 'worn' }
   if (item.owned) return { text: '已拥有', kind: 'owned' }
   if (item.accessState === 'review') return { text: '审核中', kind: 'review' }
   if (item.accessState === 'review-pending') return { text: '待发放', kind: 'review' }
@@ -734,7 +791,8 @@ const flagFor = (item) => {
 // W02：状态行只保留一句短说明（单行省略 + title 完整）；金币价不在此重复，改为下方价格行「数字 + 金币图标」
 const subFor = (item) => {
   if (!item) return ''
-  if (item.trying) return '预览不保存'
+  // W05：试穿中不再叠“预览不保存”，只保留右上角“试穿中”胶囊与下方“取消”文字按钮
+  if (item.trying) return ''
   if (item.worn && item.hiddenByTryOn) return '试穿时隐藏 · 未改存档'
   if (item.owned) return item.worn ? '使用中' : '已拥有'
   if (item.accessState === 'review') return '审核中 · 暂不可获得'
@@ -777,7 +835,7 @@ const actionFor = (item) => {
     if (props.coins < item.price) return { label: '金币不足', cls: 'poor' }
     return { label: '购买', cls: 'gold' }
   }
-  if (trying) return { label: '取消试穿', cls: 'try' }
+  if (trying) return { label: '取消', cls: 'try-text' }
   if (worn) return { label: '使用中', cls: 'worn', detailOnly: true }
   if (owned) return { label: '穿戴', cls: 'owned' }
   if (item.accessState === 'review') return { label: '审核预览', cls: 'locked' }
@@ -1191,10 +1249,10 @@ defineExpose({
 
 .pw-summary {
   flex: none; display: flex; align-items: center; gap: 8px;
-  padding: 6px 12px; background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
+  padding: 4px 12px; background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
 }
 .pw-back-categories {
-  flex: none; min-height: 38px; padding: 0 10px; border-radius: 10px;
+  flex: none; min-height: 34px; padding: 0 9px; border-radius: 10px;
   display: flex; align-items: center;
   background: var(--pw-brand-soft); color: var(--pw-brand-ink); font-size: 13px; font-weight: 700;
   white-space: nowrap;
@@ -1202,17 +1260,17 @@ defineExpose({
 .pw-summary-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pw-summary-name { font-size: 15px; font-weight: 700; color: var(--pw-ink); line-height: 1.3; }
 .pw-summary-sub {
-  margin-top: 2px; color: var(--pw-ink-3); font-size: 12px; line-height: 1.35;
+  margin-top: 1px; color: var(--pw-ink-3); font-size: 12px; line-height: 1.35;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 .pw-filter-row {
   flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-  padding: 6px 12px; background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
+  padding: 4px 12px 5px; background: var(--pw-surface);
 }
 .pw-filter-row.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pw-filter-btn {
-  min-height: 38px; border: 1px solid transparent; border-radius: 10px;
+  min-height: 34px; border: 1px solid transparent; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   background: var(--pw-surface-2); color: var(--pw-ink-3); font-size: 13px;
   white-space: nowrap;
@@ -1221,6 +1279,28 @@ defineExpose({
   background: var(--pw-brand-soft); border-color: rgba(90, 103, 216, .18);
   color: var(--pw-brand-ink); font-weight: 700;
 }
+
+/* W04：审核/待定/可购/成就等状态 chip，单独一行，横向可滑且不出现时不占位 */
+.pw-status-row {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  padding: 0 12px 6px; background: var(--pw-surface); border-bottom: 1px solid #E9ECF2;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.pw-status-row::-webkit-scrollbar { display: none; }
+.pw-status-chip {
+  flex: none; min-height: 30px; padding: 0 9px; border-radius: 999px;
+  border: 1px solid #E9ECF2; background: #fff;
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--pw-ink-2); font-size: 12px; line-height: 1.2; white-space: nowrap;
+}
+.pw-status-chip.is-active {
+  background: var(--pw-brand-soft); border-color: rgba(90, 103, 216, .28);
+  color: var(--pw-brand-ink); font-weight: 700;
+}
+.pw-status-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #9aa0a6; }
+.pw-status-chip.tone-warning .pw-status-dot { background: #d97706; }
+.pw-status-chip.tone-gold .pw-status-dot { background: #c08a3e; }
+.pw-status-chip.tone-brand .pw-status-dot { background: #5a67d8; }
 
 .pw-scroll {
   flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
@@ -1293,15 +1373,18 @@ defineExpose({
   display: block; margin-top: 4px; color: var(--pw-ink-3); font-size: 12px; line-height: 1.35;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.pw-cat-side { flex: none; text-align: right; max-width: 104px; min-width: 0; }
-.pw-cat-missing { display: block; font-size: 13px; color: var(--pw-ink-2); font-weight: 700; }
-.pw-cat-hint {
-  display: block; margin-top: 4px; font-size: 12px; color: var(--pw-gold);
+/* W06：右侧只显示最高优先级状态：12px 中性文字 + 8px 状态点 */
+.pw-cat-side { flex: none; text-align: right; max-width: 108px; min-width: 0; }
+.pw-cat-status { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; max-width: 100%; }
+.pw-cat-status-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #9aa0a6; }
+.pw-cat-status-text {
+  min-width: 0; color: var(--pw-ink-3); font-size: 12px; line-height: 1.35;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.pw-cat-hint.tone-warning { color: var(--pw-warning); }
-.pw-cat-hint.tone-brand { color: var(--pw-brand-ink); }
-.pw-cat-hint.tone-owned { color: var(--pw-success); }
+.pw-cat-status.tone-warning .pw-cat-status-dot { background: #d97706; }
+.pw-cat-status.tone-gold .pw-cat-status-dot { background: #c08a3e; }
+.pw-cat-status.tone-brand .pw-cat-status-dot { background: #5a67d8; }
+.pw-cat-status.tone-owned .pw-cat-status-dot { background: #2e9e6b; }
 
 .pw-cat-glyph, .pw-art-fallback { font-size: 20px; color: #a7adbd; }
 
@@ -1312,8 +1395,9 @@ defineExpose({
   background: var(--pw-surface); overflow: hidden;
   display: flex; flex-direction: column; position: relative;
 }
-.pw-card.is-worn { border: 2px solid var(--pw-brand); background: var(--pw-brand-soft); }
-.pw-card.is-trying { border: 2px dashed var(--pw-brand); background: #f8f9ff; }
+/* W05：穿戴中用绿色系区分；试穿中用 2px 品牌紫实线内描边 + 浅紫底，不用虚线 */
+.pw-card.is-worn { border: 1px solid #a7dcc6; background: #f4fbf7; box-shadow: inset 0 0 0 1px rgba(4, 120, 87, .18); }
+.pw-card.is-trying { border: 1px solid var(--pw-brand); background: var(--pw-brand-soft); box-shadow: inset 0 0 0 1px var(--pw-brand); }
 .pw-card.is-hidden { opacity: .66; }
 .pw-card-main { padding: 0; min-width: 0; flex: 1; display: flex; flex-direction: column; }
 .pw-art {
@@ -1331,7 +1415,7 @@ defineExpose({
 .pw-art-old { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .pw-art-old-img { position: absolute; display: block; max-width: none; }
 .pw-flag {
-  position: absolute; left: 4px; top: 4px; max-width: calc(100% - 8px);
+  position: absolute; right: 4px; top: 4px; left: auto; max-width: calc(100% - 8px);
   min-height: 18px; padding: 2px 6px; border-radius: 999px;
   background: rgba(255, 255, 255, .94); color: var(--pw-ink-2);
   font-size: 11px; line-height: 1.25; font-weight: 700;
@@ -1339,7 +1423,9 @@ defineExpose({
 }
 .pw-flag.is-review, .pw-flag.is-pending { color: var(--pw-warning); background: var(--pw-warning-soft); }
 .pw-flag.is-achievement, .pw-flag.is-suit { color: var(--pw-brand-ink); background: var(--pw-brand-soft); }
-.pw-flag.is-owned, .pw-flag.is-worn { color: var(--pw-success); background: var(--pw-success-soft); }
+.pw-flag.is-owned { color: var(--pw-success); background: var(--pw-success-soft); }
+.pw-flag.is-worn { color: var(--pw-success); background: var(--pw-success-soft); }
+.pw-flag.is-trying { color: #fff; background: var(--pw-brand); }
 .pw-full-only {
   position: absolute; right: 4px; bottom: 4px; padding: 2px 5px; border-radius: 999px;
   background: rgba(23, 26, 35, .66); color: #fff; font-size: 11px; line-height: 1.25;
@@ -1372,6 +1458,10 @@ defineExpose({
 }
 .pw-action.is-gold { background: var(--pw-gold-soft); color: var(--pw-gold); }
 .pw-action.is-try { background: var(--pw-brand-soft); color: var(--pw-brand-ink); }
+.pw-action.is-try-text {
+  background: transparent; color: var(--pw-brand-ink);
+  text-decoration: underline; text-underline-offset: 2px;
+}
 .pw-action.is-owned, .pw-action.is-worn { background: var(--pw-surface-3); color: var(--pw-brand-ink); }
 .pw-action.is-locked, .pw-action.is-poor { background: var(--pw-surface-2); color: var(--pw-ink-3); }
 

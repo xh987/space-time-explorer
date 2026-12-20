@@ -203,11 +203,13 @@
       <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="startWrongPractice">
         <text class="menu-icon-text">🔄</text>
         <text class="menu-text">错题重练</text>
+        <text v-if="store.wrongQuestions.length === 0" class="menu-reason">暂无错题</text>
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-item" :class="{ disabled: store.wrongQuestions.length === 0 }" @tap="clearWrongQuestions">
         <text class="menu-icon-text">🗑️</text>
         <text class="menu-text">清除错题本</text>
+        <text v-if="store.wrongQuestions.length === 0" class="menu-reason">暂无可清</text>
         <text class="menu-arrow">›</text>
       </view>
     </view>
@@ -382,22 +384,23 @@
       <text class="sfx-hint">音乐默认压低垫底，答题反馈音优先；拖到 0 即关闭</text>
     </view>
 
-    <!-- 高级设置：只收真正低频的项（数据、关于），默认不展开 -->
+    <!-- P04：关于与更新从「高级设置」移出，直接一行可见；进入半屏后才展示题库/内容包/署名与折叠诊断信息 -->
+    <view class="settings-card about-entry-card">
+      <view class="menu-item about-entry" data-entry="about-update" @tap="openAbout">
+        <text class="menu-icon-text">ℹ️</text>
+        <text class="menu-text">关于与更新</text>
+        <text class="menu-about-version">v{{ appVersion }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 高级设置：只收真正低频的项（数据管理），默认不展开 -->
     <view class="settings-card advanced-card">
       <view class="card-collapse-head" @tap="showAdvanced = !showAdvanced">
         <text class="card-title card-title-inline">🧩 高级设置</text>
         <text class="collapse-arrow" :class="{ open: showAdvanced }">›</text>
       </view>
       <view v-if="showAdvanced" class="advanced-body">
-    <!-- 应用更新：内容包与 APK 都从同一份 version.json 检查 -->
-    <view class="menu-section">
-      <text class="section-title">🔄 应用更新</text>
-      <view class="menu-item" @tap="checkAppUpdate">
-        <text class="menu-icon-text">📲</text>
-        <text class="menu-text">检查更新</text>
-        <text class="menu-arrow">›</text>
-      </view>
-    </view>
     <!-- 数据管理 -->
     <view class="menu-section">
       <text class="section-title">💾 数据管理</text>
@@ -423,34 +426,58 @@
       </view>
     </view>
 
-    <!-- 关于：版本号构建期取自 package.json -->
-    <view class="settings-card about-card">
-      <text class="card-title">ℹ️ 关于</text>
-      <view class="about-row">
-        <text class="about-label">版本</text>
-        <text class="about-value">v{{ appVersion }}</text>
-      </view>
-      <view class="about-row">
-        <text class="about-label">题库</text>
-        <text class="about-value">{{ quizVersion || '待同步' }}</text>
-      </view>
-      <view class="about-row">
-        <text class="about-label">内容包</text>
-        <text class="about-value">{{ contentPackVersion || '包内资源' }}</text>
-      </view>
-      <view class="about-row">
-        <text class="about-label">内容</text>
-        <text class="about-value">知识卡 {{ ATLAS_TOTAL }} 张 · {{ getCardPackGroups().length }} 册</text>
-      </view>
-      <view class="about-row about-row-col">
-        <text class="about-label">答题音乐</text>
-        <text class="about-value">李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0</text>
-      </view>
-      <view class="about-row about-row-col">
-        <text class="about-label">平时音乐</text>
-        <text class="about-value">Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名</text>
       </view>
     </view>
+
+    <!-- P04：关于与更新半屏：题库/内容包/署名；诊断信息默认折叠、等宽 12px、可复制 -->
+    <view v-if="showAbout" class="popup-mask about-mask" data-role="about-sheet" @tap="closeAbout">
+      <view class="popup-bottom about-sheet" @tap.stop>
+        <view class="popup-header">
+          <text class="popup-title">关于与更新</text>
+          <text class="close-btn" data-action="close-about" @tap="closeAbout">✕</text>
+        </view>
+        <view class="about-sheet-body">
+          <view class="about-hero">
+            <text class="about-hero-name">星芽 · 时空探索</text>
+            <text class="about-hero-version">v{{ appVersion }}</text>
+          </view>
+          <view class="about-row">
+            <text class="about-label">题库</text>
+            <text class="about-value">{{ quizVersion ? '已同步 · 25 册' : '待同步' }}</text>
+          </view>
+          <view class="about-row">
+            <text class="about-label">内容包</text>
+            <text class="about-value">{{ contentPackVersion || '包内资源' }}</text>
+          </view>
+          <view class="about-row">
+            <text class="about-label">内容</text>
+            <text class="about-value">知识卡 {{ ATLAS_TOTAL }} 张 · {{ getCardPackGroups().length }} 册</text>
+          </view>
+          <view class="about-row about-row-col">
+            <text class="about-label">答题音乐</text>
+            <text class="about-value">李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0</text>
+          </view>
+          <view class="about-row about-row-col">
+            <text class="about-label">平时音乐</text>
+            <text class="about-value">Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名</text>
+          </view>
+
+          <view class="diag-head" data-action="toggle-diag" @tap="showDiagnostics = !showDiagnostics">
+            <text class="diag-head-title">诊断信息</text>
+            <text class="diag-head-link">{{ showDiagnostics ? '收起' : '展开' }} ›</text>
+          </view>
+          <view v-if="showDiagnostics" class="diag-body" data-role="diagnostics">
+            <text class="diag-mono">题库哈希：{{ quizVersion || '待同步' }}</text>
+            <text class="diag-mono">内容包版本：{{ contentPackVersion || '包内资源' }}</text>
+            <text class="diag-mono">应用版本：v{{ appVersion }}</text>
+            <view class="diag-copy" data-action="copy-diag" @tap="copyDiagnostics"><text>复制诊断信息</text></view>
+          </view>
+
+          <view class="about-actions">
+            <view class="about-update-btn" data-action="open-update" @tap="openUpdatePage"><text>应用更新</text></view>
+            <text class="about-update-note">查看版本说明、检查更新与下载状态</text>
+          </view>
+        </view>
       </view>
     </view>
 
@@ -483,15 +510,42 @@
 
     <!-- 金币商店展示层：分组陈列全部消费项；金币直接读 userStore，买完即时刷新 -->
     <view v-if="showShop" class="shop-layer-mask" @tap="closeShop">
-      <view class="shop-layer" @tap.stop>
+      <view class="shop-layer" :class="{ 'has-earn': shopEarnOpen }" @tap.stop>
         <view class="shop-layer-head">
-          <text class="shop-layer-title">🪙 金币商店</text>
-          <text class="shop-layer-coins">余额 {{ userStore.coins }}</text>
-          <text class="shop-layer-close" @tap="closeShop">✕</text>
+          <text class="shop-layer-title">金币商店</text>
+          <view class="shop-balance" :class="{ 'is-open': shopEarnOpen }" data-role="shop-balance" @tap.stop="toggleShopEarn">
+            <view class="app-icon icon-coin shop-balance-icon"></view>
+            <text class="shop-balance-num">{{ shopBalanceText }}</text>
+            <text class="shop-balance-get" data-action="shop-earn">获取</text>
+          </view>
+          <text class="shop-layer-close" data-action="close-shop" @tap="closeShop">✕</text>
         </view>
-        <scroll-view v-show="!shopPartnerOpen" scroll-y class="shop-layer-scroll">
+        <!-- S03：不足/获取入口展开答题与任务途径，不再只靠 toast -->
+        <view v-if="shopEarnOpen" class="shop-earn-panel" data-role="shop-earn-panel">
+          <text class="shop-earn-title">怎么获得金币？</text>
+          <text class="shop-earn-line">· 每日一题、闯关答题与周常任务都会奖励金币</text>
+          <text class="shop-earn-line">· 完成每日任务/周常进度还能领取额外金币</text>
+          <view class="shop-earn-actions">
+            <text class="shop-earn-go" data-action="shop-go-earn" @tap.stop="goEarnCoins">去答题赚金币 ›</text>
+            <text class="shop-earn-close" @tap.stop="shopEarnOpen = false">收起</text>
+          </view>
+        </view>
+        <!-- S02：吸顶四段页签，固定在商店标题下方 -->
+        <view v-if="!shopPartnerOpen" class="shop-tabs" data-role="shop-tabs">
+          <view
+            v-for="tab in shopTabs"
+            :key="tab.key"
+            class="shop-tab"
+            :class="{ 'is-active': shopActiveTab === tab.key }"
+            :data-tab="tab.key"
+            @tap="jumpShopTab(tab)"
+          >
+            <text>{{ tab.label }}</text>
+          </view>
+        </view>
+        <scroll-view v-show="!shopPartnerOpen" scroll-y class="shop-layer-scroll" :scroll-into-view="shopScrollInto" :scroll-with-animation="true">
           <!-- 徽章：一次性购买，买完可切换佩戴 -->
-          <view class="shop-group">
+          <view id="shop-sec-badges" class="shop-group">
             <view class="shop-group-head">
               <text class="shop-group-title">🏅 徽章</text>
               <text class="shop-group-meta">已拥有 {{ ownedBadgeCount }}/{{ shopItems.length }}</text>
@@ -507,7 +561,8 @@
                 <view
                   class="shop-btn"
                   :class="shopBtnClass(item.price, isOwned(item.id), userStore.activeBadge === item.id)"
-                  @tap="isOwned(item.id) ? equip(item.id) : buy(item)"
+                  :data-repeatable="shopItemRepeatable(item) ? 'true' : 'false'"
+                  @tap="handleShopBuy(item, 'badge')"
                 >
                   <text class="shop-btn-state">{{ shopBtnState(item.price, isOwned(item.id), userStore.activeBadge === item.id, '使用中', '佩戴') }}</text>
                 </view>
@@ -515,30 +570,8 @@
             </view>
           </view>
 
-          <!-- 旅程藏品：首通 / 章节点亮 / 首读改发的收录物，不出售 -->
-          <view class="shop-group">
-            <view class="shop-group-head">
-              <text class="shop-group-title">🧭 旅程藏品</text>
-              <text class="shop-group-meta">已收录 {{ ownedCollectibleCount }}/{{ collectibles.length }}</text>
-            </view>
-            <view class="collect-list">
-              <view
-                v-for="item in collectibles"
-                :key="item.id"
-                class="collect-item"
-                :class="{ owned: userStore.hasShopItem(item.id) }"
-              >
-                <text class="collect-icon">{{ item.icon }}</text>
-                <view class="collect-info">
-                  <text class="collect-name">{{ item.name }}</text>
-                  <text class="collect-desc">{{ userStore.hasShopItem(item.id) ? '已收录' : item.desc }}</text>
-                </view>
-              </view>
-            </view>
-          </view>
-
           <!-- 个人头像：金币购买，成就型可在成就达成后白拿 -->
-          <view class="shop-group">
+          <view id="shop-sec-avatars" class="shop-group">
             <view class="shop-group-head">
               <text class="shop-group-title">🖼️ 个人头像</text>
               <text class="shop-group-meta">已拥有 {{ ownedAvatarCount }}/{{ shopAvatars.length }} · 成就头像达成即得</text>
@@ -556,7 +589,8 @@
                 <view
                   class="shop-btn"
                   :class="shopBtnClass(item.price, avatarItemOwned(item), userStore.avatar === item.id)"
-                  @tap="avatarItemOwned(item) ? useAvatarItem(item) : buyAvatarItem(item)"
+                  :data-repeatable="shopItemRepeatable(item) ? 'true' : 'false'"
+                  @tap="handleShopBuy(item, 'avatar')"
                 >
                   <text class="shop-btn-state">{{ shopBtnState(item.price, avatarItemOwned(item), userStore.avatar === item.id, '使用中', '使用') }}</text>
                 </view>
@@ -564,10 +598,8 @@
             </view>
           </view>
 
-          <!-- 伙伴角色（学者 / 侦察）已下架：入口与选择器同步移除，老档字段只读保留 -->
-
-          <!-- 自由搭配单品：beta.13 与伙伴页共用同一套分类衣橱子视图；入口只做摘要，进入后返回保留列表位置 -->
-          <view class="shop-group">
+          <!-- 伙伴单品：与伙伴页共用同一套分类衣橱子视图；入口只做摘要，进入后返回保留列表位置 -->
+          <view id="shop-sec-partner" class="shop-group">
             <view class="shop-group-head">
               <text class="shop-group-title">🧥 伙伴单品</text>
               <text class="shop-group-meta">已拥有 {{ ownedLayerCount }}/{{ layerShopItems.length }} · 分类衣橱</text>
@@ -584,10 +616,10 @@
             </view>
           </view>
 
-          <!-- 典藏商店：只卖外观，按季分批上架，未上架只展示不可购买 -->
-          <view class="shop-group">
+          <!-- 典藏商店（主题外观）：只卖外观，按季分批上架，未上架只展示不可购买 -->
+          <view id="shop-sec-theme" class="shop-group">
             <view class="shop-group-head">
-              <text class="shop-group-title">🏛 典藏商店</text>
+              <text class="shop-group-title">🏛 典藏商店 · 主题</text>
               <text class="shop-group-meta">已拥有 {{ ownedShopCount }}/{{ shopList.length }} · 第 {{ shopSeason }} 季</text>
             </view>
             <view class="shop-list">
@@ -601,9 +633,32 @@
                 <view
                   class="shop-btn"
                   :class="shopBtnClass(item.price, item.owned, isShopActive(item), item.available)"
-                  @tap="onShopTap(item)"
+                  :data-repeatable="shopItemRepeatable(item) ? 'true' : 'false'"
+                  @tap="handleShopBuy(item, 'shop')"
                 >
                   <text class="shop-btn-state">{{ shopBtnState(item.price, item.owned, isShopActive(item), '使用中', '使用', item.available) }}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 旅程藏品：成就/探索收录物，不出售，独立成组不混进购买列表 -->
+          <view id="shop-sec-collectibles" class="shop-group shop-group-collectibles" data-group="collectibles">
+            <view class="shop-group-head">
+              <text class="shop-group-title">🧭 成就 / 藏品</text>
+              <text class="shop-group-meta">已收录 {{ ownedCollectibleCount }}/{{ collectibles.length }} · 仅展示不出售</text>
+            </view>
+            <view class="collect-list">
+              <view
+                v-for="item in collectibles"
+                :key="item.id"
+                class="collect-item"
+                :class="{ owned: userStore.hasShopItem(item.id) }"
+              >
+                <text class="collect-icon">{{ item.icon }}</text>
+                <view class="collect-info">
+                  <text class="collect-name">{{ item.name }}</text>
+                  <text class="collect-desc">{{ userStore.hasShopItem(item.id) ? '已收录' : item.desc }}</text>
                 </view>
               </view>
             </view>
@@ -624,6 +679,64 @@
             @remove="onWardrobeRemove"
             @done="closeShopPartner"
           />
+        </view>
+        <!-- S04：可重复购买商品数量确认层（− 1 + / 快捷 1·5·10 / 单价 / 合计 / 差额 / 确认）；唯一商品不会进入这里 -->
+        <view v-if="shopQty" class="shop-qty-mask" data-role="shop-qty-mask" @tap="closeShopQty">
+          <view class="shop-qty-panel" data-role="shop-qty-panel" @tap.stop>
+            <view class="shop-qty-head">
+              <text class="shop-qty-title">{{ shopQty.item.name }}</text>
+              <text class="shop-qty-close" data-action="qty-close" @tap="closeShopQty">✕</text>
+            </view>
+            <text class="shop-qty-unit">单价 {{ shopQtyView.unitPrice }} 金币</text>
+            <view class="shop-qty-stepper">
+              <view
+                class="shop-qty-step"
+                :class="{ 'is-disabled': shopQty.quantity <= 1 }"
+                data-action="qty-minus"
+                @tap="changeShopQty(-1)"
+              >
+                <text>−</text>
+              </view>
+              <text class="shop-qty-num" data-role="qty-num">{{ shopQty.quantity }}</text>
+              <view class="shop-qty-step" data-action="qty-plus" @tap="changeShopQty(1)">
+                <text>＋</text>
+              </view>
+            </view>
+            <view class="shop-qty-quick">
+              <text
+                v-for="q in shopQtyView.quick"
+                :key="q.value"
+                class="shop-qty-chip"
+                :class="{ 'is-active': q.active }"
+                :data-qty="q.value"
+                @tap="setShopQty(q.value)"
+              >
+                {{ q.value }}
+              </text>
+            </view>
+            <view class="shop-qty-summary">
+              <text class="shop-qty-summary-label">合计</text>
+              <text class="shop-qty-summary-total" data-role="qty-total">{{ shopQtyView.total }} 金币</text>
+            </view>
+            <text v-if="shopQtyView.shortfall > 0" class="shop-qty-short" data-role="qty-short">
+              金币不足 · 还差 {{ shopQtyView.shortfall }} 金币
+            </text>
+            <text v-else class="shop-qty-balance" data-role="qty-balance">
+              余额 {{ shopQtyView.coins }} 金币 · 剩余 {{ shopQtyView.coins - shopQtyView.total }}
+            </text>
+            <view class="shop-qty-actions">
+              <view class="shop-qty-btn is-ghost" data-action="qty-cancel" @tap="closeShopQty"><text>取消</text></view>
+              <view
+                class="shop-qty-btn is-primary"
+                :class="{ 'is-disabled': !shopQtyView.canConfirm }"
+                :data-disabled="shopQtyView.canConfirm ? 'false' : 'true'"
+                data-action="qty-confirm"
+                @tap="confirmShopQty"
+              >
+                <text>{{ shopQtyView.shortfall > 0 ? '余额不足' : '确认购买' }}</text>
+              </view>
+            </view>
+          </view>
         </view>
       </view>
     </view>
@@ -826,6 +939,12 @@ import PartnerWardrobe from '../../components/PartnerWardrobe.vue'
 import { WARDROBE_SLOTS, SLOT_NAMES, layerOwnedBy } from '../../utils/partnerItems'
 import { shelfItemsOfSlot } from '../../utils/partnerShelf'
 import { AVATAR_TIERS, SHOP_AVATARS, avatarsOfTier, avatarOwned } from '../../utils/avatarLibrary'
+import {
+  buildShopQuantityView,
+  isRepeatableShopItem,
+  normalizeShopQuantity,
+  runRepeatShopOrder
+} from '../../utils/shopQuantity'
 import { COLLECTIBLES } from '../../utils/contentCoinPolicy'
 import { collectionProgress as buildCollectionProgress } from '../../utils/collectibles'
 import { lockPageScroll, unlockPageScroll, resetPageScroll } from '../../utils/scrollLock'
@@ -950,6 +1069,10 @@ onHide(() => {
   resetPageScroll()
 })
 onBackPress(() => {
+  if (showAbout.value) {
+    closeAbout()
+    return true
+  }
   if (titleSheetOpen.value) {
     closeTitleSheet()
     return true
@@ -1146,12 +1269,94 @@ const companionLookLayers = computed(() => (userStore.companionOutfits && userSt
 const showShop = ref(false)
 // 伙伴单品子视图：在商店半屏内切换，不关闭商店；v-show 保留商品总览滚动位置
 const shopPartnerOpen = ref(false)
+// S02：吸顶四段页签，锚点滚动到各分组（旅程藏品归入成就/藏品，不混进购买组）
+const shopTabs = [
+  { key: 'badges', label: '徽章', id: 'shop-sec-badges' },
+  { key: 'avatars', label: '头像', id: 'shop-sec-avatars' },
+  { key: 'partner', label: '伙伴单品', id: 'shop-sec-partner' },
+  { key: 'theme', label: '主题', id: 'shop-sec-theme' }
+]
+const shopActiveTab = ref('badges')
+const shopScrollInto = ref('')
+const shopEarnOpen = ref(false)
+// S04：数量确认层（只对 repeatable === true 的商品生效）
+const shopQty = ref(null)
 const EMPTY_TRY_ON = Object.freeze({})
+const formatShopCoins = (value) => Math.max(0, Math.floor(Number(value) || 0)).toLocaleString('en-US')
+const shopBalanceText = computed(() => formatShopCoins(userStore.coins))
+const shopQtyView = computed(() => {
+  if (!shopQty.value) return buildShopQuantityView({ price: 0 }, 1, userStore.coins)
+  return buildShopQuantityView(shopQty.value.item, shopQty.value.quantity, userStore.coins)
+})
+const shopItemRepeatable = (item) => isRepeatableShopItem(item)
+const toggleShopEarn = () => {
+  shopEarnOpen.value = !shopEarnOpen.value
+}
+const jumpShopTab = (tab) => {
+  if (!tab) return
+  shopActiveTab.value = tab.key
+  // 同一页签连点也重新滚动到分组顶部
+  shopScrollInto.value = ''
+  setTimeout(() => { shopScrollInto.value = tab.id }, 0)
+}
 const openShopPartner = () => {
   shopPartnerOpen.value = true
 }
 const closeShopPartner = () => {
   shopPartnerOpen.value = false
+}
+const openShopQuantity = (item, kind = '') => {
+  if (!isRepeatableShopItem(item)) return false
+  shopQty.value = { item, kind, quantity: 1 }
+  return true
+}
+const closeShopQty = () => {
+  shopQty.value = null
+}
+const setShopQty = (value) => {
+  if (!shopQty.value) return
+  shopQty.value = { ...shopQty.value, quantity: normalizeShopQuantity(value) }
+}
+const changeShopQty = (delta) => {
+  if (!shopQty.value) return
+  setShopQty(Number(shopQty.value.quantity || 1) + Number(delta || 0))
+}
+const confirmShopQty = () => {
+  if (!shopQty.value) return
+  const { item, quantity } = shopQty.value
+  const res = runRepeatShopOrder({
+    item,
+    quantity,
+    coins: userStore.coins,
+    execute: item && typeof item.repeatPurchase === 'function' ? item.repeatPurchase : null
+  })
+  if (!res.ok) {
+    if (res.reason === 'poor') uni.showToast({ title: `金币不足 · 还差 ${res.shortfall}`, icon: 'none' })
+    else if (res.reason === 'unavailable') uni.showToast({ title: '该商品暂不支持批量购买', icon: 'none' })
+    else if (res.reason === 'failed') uni.showToast({ title: '购买未完成，请重试', icon: 'none' })
+    return
+  }
+  closeShopQty()
+  uni.showToast({ title: `已购买 ${res.order.quantity} 件`, icon: 'none' })
+}
+// 唯一商品仍走原单件事务；只有 repeatable 商品才打开数量确认层
+const handleShopBuy = (item, kind) => {
+  if (!item) return
+  if (kind === 'badge') {
+    if (isOwned(item.id)) return equip(item.id)
+    if (openShopQuantity(item, kind)) return
+    return buy(item)
+  }
+  if (kind === 'avatar') {
+    if (avatarItemOwned(item)) return useAvatarItem(item)
+    if (openShopQuantity(item, kind)) return
+    return buyAvatarItem(item)
+  }
+  if (kind === 'shop') {
+    if (!item.available || item.owned) return onShopTap(item)
+    if (openShopQuantity(item, kind)) return
+    return onShopTap(item)
+  }
 }
 const openShop = () => {
   // 与称号半屏同口径的幂等开关：连点不重复 lockPageScroll，避免计数漂移后页面锁死
@@ -1162,6 +1367,8 @@ const openShop = () => {
 const closeShop = () => {
   if (!showShop.value) return
   shopPartnerOpen.value = false
+  shopQty.value = null
+  shopEarnOpen.value = false
   showShop.value = false
   unlockPageScroll()
 }
@@ -1477,6 +1684,36 @@ const useAdaptive = ref(false)
 // 折叠态：答题设置与高级设置默认收起，避免个人页首屏被长表单占满
 const showQuizSettings = ref(false)
 const showAdvanced = ref(false)
+// P04：关于与更新半屏（诊断信息默认折叠）
+const showAbout = ref(false)
+const showDiagnostics = ref(false)
+const openAbout = () => {
+  if (showAbout.value) return
+  showDiagnostics.value = false
+  showAbout.value = true
+  lockPageScroll()
+}
+const closeAbout = () => {
+  if (!showAbout.value) return
+  showAbout.value = false
+  unlockPageScroll()
+}
+const copyDiagnostics = () => {
+  const text = [
+    `应用版本：v${appVersion}`,
+    `题库哈希：${quizVersion.value || '待同步'}`,
+    `内容包版本：${contentPackVersion.value || '包内资源'}`,
+    `内容：知识卡 ${ATLAS_TOTAL} 张 · ${getCardPackGroups().length} 册`
+  ].join('\n')
+  uni.setClipboardData({
+    data: text,
+    success: () => uni.showToast({ title: '已复制诊断信息', icon: 'none' })
+  })
+}
+const openUpdatePage = () => {
+  closeAbout()
+  uni.navigateTo({ url: '/pages/update/update' })
+}
 
 // 导入
 const showImportPanel = ref(false)
@@ -2284,27 +2521,61 @@ const showDataStats = () => {
   overflow: hidden; overscroll-behavior: none;
 }
 .shop-layer {
-  width: 100%; max-height: calc(92 * var(--vh1)); min-height: 0; background: $c-surface;
+  position: relative; overflow: hidden;
+  width: 100%; max-height: calc(94 * var(--vh1)); min-height: 0; background: $c-surface;
   border-radius: $r-sheet $r-sheet 0 0; display: flex; flex-direction: column;
 }
 .shop-layer-head {
   display: flex; align-items: center;
-  padding: $spr-24 $spr-32; border-bottom: 1rpx solid $c-gray-100;
+  padding: 12px 12px 12px 16px; border-bottom: 1rpx solid $c-gray-100;
 }
-.shop-layer-title { flex: 1; font-size: $fsr-32; font-weight: bold; color: $c-gray-900; }
-.shop-layer-coins { font-size: $fsr-24; color: $c-warning-text; margin-right: $spr-16; }
+.shop-layer-title { flex: 1; font-size: 17px; font-weight: bold; color: $c-gray-900; }
+/* S03：金币图标 + 千分位余额 + 「获取」文字按钮；与关闭按钮至少 24px 间距 */
+.shop-balance {
+  flex: none; display: flex; align-items: center; gap: 4px;
+  min-height: 44px; margin-right: 24px; padding: 0 4px;
+  color: $c-warning-text; font-size: 15px; font-weight: bold;
+}
+.shop-balance-icon { width: 18px; height: 18px; flex: none; color: #B4762A; }
+.shop-balance-num { line-height: 1.2; font-variant-numeric: tabular-nums; }
+.shop-balance-get { margin-left: 4px; color: $c-brand-ink; font-size: 13px; font-weight: bold; }
+.shop-balance.is-open .shop-balance-get { text-decoration: underline; }
 .shop-layer-close {
   display: flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px;
-  font-size: $fsr-32; color: $c-gray-400;
+  width: 44px; height: 44px; flex: none;
+  font-size: 18px; color: $c-gray-400;
 }
+/* S03：获取途径内联展开面板 */
+.shop-earn-panel {
+  flex: none; margin: 8px 16px 4px; padding: 10px 12px;
+  border-radius: $r-card; background: $c-brand-soft;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.shop-earn-title { font-size: 13px; line-height: 18px; font-weight: bold; color: $c-brand-ink; }
+.shop-earn-line { font-size: 12px; line-height: 17px; color: $c-ink-2; }
+.shop-earn-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+.shop-earn-go { min-height: 40px; display: inline-flex; align-items: center; color: $c-brand-ink; font-size: 13px; font-weight: bold; }
+.shop-earn-close { min-height: 40px; display: inline-flex; align-items: center; padding: 0 8px; color: $c-ink-3; font-size: 12px; }
+/* S02：吸顶四段页签（徽章 / 头像 / 伙伴单品 / 主题） */
+.shop-tabs {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; background: $c-surface; border-bottom: 1px solid #E9ECF2;
+}
+.shop-tab {
+  flex: 1; min-height: 36px; padding: 0 6px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  background: $c-surface-2; color: $c-gray-600; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.shop-tab.is-active { background: $c-brand-soft; color: $c-brand-ink; font-weight: 700; }
 /* 垂直滚动契约：外层给确定高度，不能再叠 flex:1；内层两层显式 100% 才有滚动范围 */
 .shop-layer-scroll {
-  flex: none; height: calc(78 * var(--vh1));
+  flex: none; height: calc(74 * var(--vh1));
   padding: $spr-8 $spr-24 $spr-32; box-sizing: border-box;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
+.shop-layer.has-earn .shop-layer-scroll,
+.shop-layer.has-earn .shop-partner-view { height: calc(62 * var(--vh1)); }
 /* #ifdef H5 */
 .shop-layer-scroll :deep(.uni-scroll-view) {
   height: 100%;
@@ -2316,9 +2587,68 @@ const showDataStats = () => {
 .shop-group { padding: 4rpx 0 8rpx; }
 /* 伙伴单品子视图：与商品总览的滚动区同高，内部由 PartnerWardrobe 独占滚动 */
 .shop-partner-view {
-  flex: none; height: calc(78 * var(--vh1)); padding: 8rpx 12rpx 0; box-sizing: border-box;
+  flex: none; height: calc(74 * var(--vh1)); padding: 8rpx 12rpx 0; box-sizing: border-box;
   overflow: hidden;
 }
+/* S02：旅程藏品独立成组，与购买组视觉分隔 */
+.shop-group-collectibles {
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid #E9ECF2;
+}
+/* S04：可重复购买商品数量确认层（局部遮罩，只覆盖商店层） */
+.shop-qty-mask {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: rgba(15, 20, 35, .42);
+  display: flex; align-items: flex-end;
+  border-radius: $r-sheet $r-sheet 0 0;
+}
+.shop-qty-panel {
+  width: 100%; max-height: 86%; overflow-y: auto;
+  background: $c-surface; border-radius: $r-sheet $r-sheet 0 0;
+  padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 36px rgba(15, 20, 35, .18);
+  display: flex; flex-direction: column;
+}
+.shop-qty-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shop-qty-title { flex: 1; min-width: 0; font-size: 17px; line-height: 24px; font-weight: bold; color: $c-ink; }
+.shop-qty-close {
+  width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
+  color: $c-gray-400; font-size: 18px;
+}
+.shop-qty-unit { margin-top: 4px; font-size: 13px; line-height: 18px; color: #596173; }
+.shop-qty-stepper {
+  margin: 16px auto 12px; display: flex; align-items: center; gap: 18px;
+}
+.shop-qty-step {
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid #E9ECF2;
+  display: flex; align-items: center; justify-content: center;
+  background: $c-surface-2; color: $c-ink; font-size: 20px; font-weight: bold;
+}
+.shop-qty-step.is-disabled { color: #B6BAC4; }
+.shop-qty-num { min-width: 48px; text-align: center; font-size: 20px; line-height: 28px; font-weight: bold; color: $c-ink; font-variant-numeric: tabular-nums; }
+.shop-qty-quick { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.shop-qty-chip {
+  min-width: 52px; min-height: 36px; padding: 0 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #E9ECF2; background: #fff; color: #596173; font-size: 13px;
+}
+.shop-qty-chip.is-active { background: $c-brand-soft; border-color: rgba(90, 103, 216, .28); color: $c-brand-ink; font-weight: bold; }
+.shop-qty-summary {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 10px 12px; border-radius: $r-card; background: $c-surface-2;
+}
+.shop-qty-summary-label { font-size: 13px; color: #596173; }
+.shop-qty-summary-total { font-size: 17px; font-weight: bold; color: $c-warning-text; font-variant-numeric: tabular-nums; }
+.shop-qty-short { margin-top: 8px; font-size: 13px; line-height: 18px; color: #B45309; font-weight: 600; }
+.shop-qty-balance { margin-top: 8px; font-size: 13px; line-height: 18px; color: #596173; }
+.shop-qty-actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.shop-qty-btn {
+  flex: 1; min-height: 44px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: bold;
+}
+.shop-qty-btn.is-ghost { background: $c-surface-2; color: #596173; }
+.shop-qty-btn.is-primary { background: $c-brand; color: #fff; }
+.shop-qty-btn.is-disabled { background: #F2F4F8; color: #596173; opacity: 1; }
 .shop-partner-entry {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 10px; box-sizing: border-box;
@@ -2497,27 +2827,40 @@ const showDataStats = () => {
   border-radius: $r-lg; box-shadow: $shadow-token;
 }
 .section-title { font-size: 17px; line-height: 24px; font-weight: bold; color: $c-gray-900; margin-bottom: 6px; display: block; }
+/* P03：行高 60–64px、标题 16px、辅助值 13px；分隔线左缩进 72px；禁用行不再整行 0.4 */
 .menu-item {
-  display: flex; align-items: center; padding: 12px 0;
-  border-bottom: 1rpx solid $c-gray-100;
+  display: flex; align-items: center; padding: 8px 0; min-height: 60px; box-sizing: border-box;
+  border-bottom: none; position: relative;
 }
-.menu-item:last-child { border-bottom: none; }
-.menu-item.disabled { opacity: 0.4; }
-/* X03：emoji / 定制图标统一 24×24 居中槽位、无底色 */
+.menu-item::after {
+  content: ''; position: absolute; left: 72px; right: 0; bottom: 0;
+  height: 1px; background: $c-gray-100;
+}
+.menu-item:last-child::after { display: none; }
+.menu-item.disabled { opacity: 1; }
+.menu-item.disabled .menu-text,
+.menu-item.disabled .menu-arrow { color: #9AA0A6; }
+.menu-item.disabled .menu-icon-text { filter: grayscale(1); opacity: .55; }
+/* X03：emoji / 定制图标统一 24×24 居中槽位、无底色；P03 统一品牌灰 */
 .menu-icon-text {
   display: inline-flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; font-size: 18px; line-height: 24px;
-  margin-right: 14px; flex: none; text-align: center; color: $c-gray-600;
+  margin-right: 14px; flex: none; text-align: center; color: #596173;
 }
 .menu-text { flex: 1; font-size: 16px; line-height: 22px; color: $c-gray-900; }
 .menu-badge {
-  background: $c-error-text; color: $c-surface; font-size: 12px; line-height: 18px;
-  padding: 2px 8px; border-radius: $rr-pill; margin-right: 8px; white-space: nowrap;
+  background: $c-error-text; color: $c-surface; font-size: 13px; line-height: 20px;
+  padding: 1px 8px; border-radius: $rr-pill; margin-right: 8px; white-space: nowrap;
 }
 .menu-badge.is-neutral { background: #EEF0F4; color: #6B7280; }
 /* P02：进度型角标统一浅紫底深紫字，不再与操作提醒共用红色/实心蓝 */
 .atlas-badge { background: $c-brand-soft; color: $c-brand-ink; }
 .menu-arrow { font-size: 17px; color: #6B7280; }
+.menu-reason { font-size: 13px; line-height: 18px; color: #9AA0A6; margin-right: 8px; white-space: nowrap; }
+.menu-about-version { font-size: 13px; line-height: 18px; color: #596173; margin-right: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.about-entry-card { padding: 4px 14px; }
+.about-entry { padding: 0; min-height: 60px; }
+.about-entry::after { display: none; }
 
 .about-row {
   display: flex; justify-content: space-between; align-items: center;
@@ -2529,6 +2872,53 @@ const showDataStats = () => {
 /* 曲目署名较长：标签与值上下排列，避免小屏被挤成一行截断 */
 .about-row-col { flex-direction: column; align-items: flex-start; gap: $spr-8; }
 .about-row-col .about-value { line-height: 1.5; }
+/* P04：关于与更新半屏；诊断信息默认折叠、等宽 12px、可复制 */
+.about-mask { z-index: 1500; }
+.about-sheet {
+  max-height: calc(86 * var(--vh1)); border-radius: $r-sheet $r-sheet 0 0;
+  display: flex; flex-direction: column;
+}
+.about-sheet .popup-header { padding: 14px 16px; flex: none; }
+.about-sheet .close-btn {
+  min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center;
+}
+.about-sheet-body { padding: 0 16px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; }
+.about-hero {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 12px 0 10px;
+}
+.about-hero-name { font-size: 18px; line-height: 26px; font-weight: bold; color: $c-ink; }
+.about-hero-version { font-size: 14px; line-height: 20px; font-weight: bold; color: #596173; font-variant-numeric: tabular-nums; }
+.about-sheet .about-row { padding: 10px 0; gap: 12px; }
+.about-sheet .about-label { font-size: 14px; line-height: 20px; color: #596173; flex: none; }
+.about-sheet .about-value { font-size: 14px; line-height: 20px; color: $c-ink; font-weight: 600; text-align: right; }
+.about-sheet .about-row-col { align-items: flex-start; gap: 4px; }
+.about-sheet .about-row-col .about-value { text-align: left; font-weight: 500; line-height: 1.5; }
+.diag-head {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px; margin-top: 8px; border-top: 1px solid $c-gray-100;
+}
+.diag-head-title { font-size: 14px; line-height: 20px; color: #596173; }
+.diag-head-link { font-size: 13px; line-height: 18px; color: $c-brand-ink; font-weight: 600; }
+.diag-body {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 10px 12px; border-radius: 10px; background: #F7F8FC;
+}
+.diag-mono {
+  display: block; width: 100%; font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px; line-height: 18px; color: #596173; word-break: break-all;
+}
+.diag-copy {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px;
+  color: $c-brand-ink; font-size: 13px; font-weight: 600;
+}
+.about-actions { margin-top: 12px; }
+.about-update-btn {
+  min-height: 44px; border-radius: $r-card; border: 1px solid #E9ECF2; background: $c-surface;
+  display: flex; align-items: center; justify-content: center;
+  color: $c-brand-ink; font-size: 14px; font-weight: 600;
+}
+.about-update-note { display: block; margin-top: 6px; font-size: 12px; line-height: 17px; color: #596173; }
 
 /* 弹窗 */
 .popup-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
