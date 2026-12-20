@@ -7,7 +7,7 @@
     "profile": "430x932-dpr2",
     "step": "home",
     "ok": true,
-    "ms": 2976,
+    "ms": 3460,
     "value": {
      "doc": {
       "sw": 430,
@@ -70,7 +70,7 @@
     "profile": "430x932-dpr2",
     "step": "companion-wardrobe",
     "ok": true,
-    "ms": 10982,
+    "ms": 11306,
     "value": {
      "comp": {
       "doc": {
@@ -489,7 +489,7 @@
     "profile": "430x932-dpr2",
     "step": "profile-shop-about",
     "ok": true,
-    "ms": 13115,
+    "ms": 13383,
     "value": {
      "prof": {
       "doc": {
@@ -735,7 +735,7 @@
      "diag": {
       "monos": [
        {
-        "text": "题库哈希：006e6e30af61",
+        "text": "题库哈希：8ae92addc972",
         "font": "12px",
         "lh": "18px",
         "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
@@ -979,7 +979,7 @@
     "profile": "430x932-dpr2",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 12107,
+    "ms": 12446,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -1216,7 +1216,7 @@
     "profile": "430x932-dpr2",
     "step": "collection",
     "ok": true,
-    "ms": 5057,
+    "ms": 5309,
     "value": {
      "grid": {
       "doc": {
@@ -1419,7 +1419,7 @@
     "profile": "430x932-dpr2",
     "step": "update",
     "ok": true,
-    "ms": 5782,
+    "ms": 5892,
     "value": {
      "idle": {
       "title": "暂无下载任务",
@@ -1472,7 +1472,7 @@
      "checked": {
       "title": "当前环境不支持应用内更新",
       "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
-      "lastCheck": "2026-12-20 18:15",
+      "lastCheck": "2026-12-20 18:31",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "btnText": "检查更新",
       "tone": "hero tone-muted",
@@ -1483,7 +1483,7 @@
      },
      "reloaded": {
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:15",
+      "lastCheck": "2026-12-20 18:31",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "appVersion": "v2.1.5"
      },
@@ -1491,7 +1491,7 @@
       "hash": "#/pages/update/update",
       "updateVisible": true,
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:15"
+      "lastCheck": "2026-12-20 18:31"
      },
      "backNav": {
       "hash": "#/pages/profile/profile",
@@ -1504,54 +1504,20 @@
     "profile": "430x932-dpr2",
     "step": "game-q03",
     "ok": true,
-    "ms": 4551,
+    "ms": 4204,
     "value": {
      "wrongInfo": {
-      "pick": {
-       "idx": 0,
-       "text": "完全像现代人"
-      },
+      "kind": "judge",
       "res": {
        "found": true,
-       "resultText": "回答错误 · 正确答案：保留了猿的某些特征",
-       "resultFont": "18px",
-       "resultColor": "rgb(31, 41, 55)",
-       "markText": "✗",
-       "markCls": "result-mark wrong",
-       "markBg": "rgba(0, 0, 0, 0)",
-       "markBorder": "rgb(185, 28, 28)",
-       "markBorderStyle": "solid",
-       "markColor": "rgb(185, 28, 28)",
+       "resultText": "回答错误 · 正确答案：错误",
        "correctAnswerBlock": false,
-       "sessionCorrectAnswerCount": 0,
-       "wrongOption": {
+       "wrongJudge": {
         "border": "rgb(185, 28, 28)",
         "bg": "rgb(254, 242, 242)",
-        "labelBg": "rgb(185, 28, 28)",
-        "labelColor": "rgb(255, 255, 255)"
+        "color": "rgb(31, 41, 55)"
        },
-       "correctOption": {
-        "border": "rgb(23, 163, 74)",
-        "bg": "rgb(235, 247, 239)"
-       },
-       "dimCount": 2,
-       "tip": {
-        "text": "看看解析，下一题再试",
-        "bg": "rgb(249, 250, 251)",
-        "color": "rgb(89, 97, 115)",
-        "borderLeft": "rgba(0, 0, 0, 0)",
-        "borderLeftWidth": "4px"
-       },
-       "explanationTitle": {
-        "text": "📖 解析",
-        "color": "rgb(90, 103, 216)"
-       },
-       "resultLineH": 27,
-       "resultLineDisplay": "flex",
-       "doc": {
-        "sw": 430,
-        "inner": 430
-       }
+       "tip": "看看解析，下一题再试"
       },
       "attempts": 1
      },
@@ -1562,7 +1528,7 @@
     "profile": "430x932-dpr2",
     "step": "story-q04",
     "ok": true,
-    "ms": 3524,
+    "ms": 3741,
     "value": {
      "overlayAppeared": true,
      "initial": {
@@ -1625,7 +1591,7 @@
     "profile": "430x932-dpr2",
     "step": "achievements",
     "ok": true,
-    "ms": 10407,
+    "ms": 10791,
     "value": {
      "unlock": {
       "visible": true,
@@ -1854,7 +1820,7 @@
     "profile": "430x932-dpr3",
     "step": "home",
     "ok": true,
-    "ms": 2792,
+    "ms": 2942,
     "value": {
      "doc": {
       "sw": 430,
@@ -1917,7 +1883,7 @@
     "profile": "430x932-dpr3",
     "step": "companion-wardrobe",
     "ok": true,
-    "ms": 10646,
+    "ms": 10545,
     "value": {
      "comp": {
       "doc": {
@@ -2336,7 +2302,7 @@
     "profile": "430x932-dpr3",
     "step": "profile-shop-about",
     "ok": true,
-    "ms": 13479,
+    "ms": 13837,
     "value": {
      "prof": {
       "doc": {
@@ -2582,7 +2548,7 @@
      "diag": {
       "monos": [
        {
-        "text": "题库哈希：006e6e30af61",
+        "text": "题库哈希：8ae92addc972",
         "font": "12px",
         "lh": "18px",
         "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
@@ -2826,7 +2792,7 @@
     "profile": "430x932-dpr3",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 12230,
+    "ms": 12248,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -3063,7 +3029,7 @@
     "profile": "430x932-dpr3",
     "step": "collection",
     "ok": true,
-    "ms": 5585,
+    "ms": 5743,
     "value": {
      "grid": {
       "doc": {
@@ -3266,7 +3232,7 @@
     "profile": "430x932-dpr3",
     "step": "update",
     "ok": true,
-    "ms": 5983,
+    "ms": 6073,
     "value": {
      "idle": {
       "title": "暂无下载任务",
@@ -3319,7 +3285,7 @@
      "checked": {
       "title": "当前环境不支持应用内更新",
       "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
-      "lastCheck": "2026-12-20 18:16",
+      "lastCheck": "2026-12-20 18:33",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "btnText": "检查更新",
       "tone": "hero tone-muted",
@@ -3330,7 +3296,7 @@
      },
      "reloaded": {
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:16",
+      "lastCheck": "2026-12-20 18:33",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "appVersion": "v2.1.5"
      },
@@ -3338,7 +3304,7 @@
       "hash": "#/pages/update/update",
       "updateVisible": true,
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:16"
+      "lastCheck": "2026-12-20 18:33"
      },
      "backNav": {
       "hash": "#/pages/profile/profile",
@@ -3351,65 +3317,31 @@
     "profile": "430x932-dpr3",
     "step": "game-q03",
     "ok": true,
-    "ms": 4720,
+    "ms": 5952,
     "value": {
      "wrongInfo": {
-      "pick": {
-       "idx": 0,
-       "text": "会建造干栏式房屋"
-      },
+      "kind": "judge",
       "res": {
        "found": true,
-       "resultText": "回答错误 · 正确答案：会磨制石器并钻孔",
-       "resultFont": "18px",
-       "resultColor": "rgb(31, 41, 55)",
-       "markText": "✗",
-       "markCls": "result-mark wrong",
-       "markBg": "rgba(0, 0, 0, 0)",
-       "markBorder": "rgb(185, 28, 28)",
-       "markBorderStyle": "solid",
-       "markColor": "rgb(185, 28, 28)",
+       "resultText": "回答错误 · 正确答案：错误",
        "correctAnswerBlock": false,
-       "sessionCorrectAnswerCount": 0,
-       "wrongOption": {
+       "wrongJudge": {
         "border": "rgb(185, 28, 28)",
         "bg": "rgb(254, 242, 242)",
-        "labelBg": "rgb(185, 28, 28)",
-        "labelColor": "rgb(255, 255, 255)"
+        "color": "rgb(31, 41, 55)"
        },
-       "correctOption": {
-        "border": "rgb(23, 163, 74)",
-        "bg": "rgb(235, 247, 239)"
-       },
-       "dimCount": 2,
-       "tip": {
-        "text": "看看解析，下一题再试",
-        "bg": "rgb(249, 250, 251)",
-        "color": "rgb(89, 97, 115)",
-        "borderLeft": "rgba(0, 0, 0, 0)",
-        "borderLeftWidth": "4px"
-       },
-       "explanationTitle": {
-        "text": "📖 解析",
-        "color": "rgb(90, 103, 216)"
-       },
-       "resultLineH": 27,
-       "resultLineDisplay": "flex",
-       "doc": {
-        "sw": 430,
-        "inner": 430
-       }
+       "tip": "看看解析，下一题再试"
       },
-      "attempts": 1
+      "attempts": 2
      },
-     "attempts": 1
+     "attempts": 2
     }
    },
    {
     "profile": "430x932-dpr3",
     "step": "story-q04",
     "ok": true,
-    "ms": 3962,
+    "ms": 3932,
     "value": {
      "overlayAppeared": true,
      "initial": {
@@ -3472,7 +3404,7 @@
     "profile": "430x932-dpr3",
     "step": "achievements",
     "ok": true,
-    "ms": 10939,
+    "ms": 11082,
     "value": {
      "unlock": {
       "visible": true,
@@ -3560,7 +3492,7 @@
        },
        {
         "series": "recent",
-        "text": "最近可拿44",
+        "text": "最近可拿45",
         "active": false,
         "rect": {
          "x": 151.3,
@@ -3635,7 +3567,7 @@
      "recentView": {
       "active": "recent",
       "panelTitle": "最近可拿",
-      "focusCards": 44,
+      "focusCards": 45,
       "seriesCards": 0,
       "doc": {
        "sw": 430,
@@ -3701,7 +3633,7 @@
     "profile": "375x812-dpr2",
     "step": "home",
     "ok": true,
-    "ms": 2731,
+    "ms": 2736,
     "value": {
      "doc": {
       "sw": 375,
@@ -3748,10 +3680,10 @@
      ],
      "collect": {
       "x": 16,
-      "y": 233,
+      "y": 218,
       "w": 343,
       "h": 64,
-      "bottom": 297
+      "bottom": 282
      },
      "entries": 2,
      "fourName": "12px",
@@ -3764,7 +3696,7 @@
     "profile": "375x812-dpr2",
     "step": "companion-wardrobe",
     "ok": true,
-    "ms": 9955,
+    "ms": 9917,
     "value": {
      "comp": {
       "doc": {
@@ -4183,7 +4115,7 @@
     "profile": "375x812-dpr2",
     "step": "profile-shop-about",
     "ok": true,
-    "ms": 13000,
+    "ms": 12965,
     "value": {
      "prof": {
       "doc": {
@@ -4429,7 +4361,7 @@
      "diag": {
       "monos": [
        {
-        "text": "题库哈希：006e6e30af61",
+        "text": "题库哈希：8ae92addc972",
         "font": "12px",
         "lh": "18px",
         "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
@@ -4673,7 +4605,7 @@
     "profile": "375x812-dpr2",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 11869,
+    "ms": 11999,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -4910,7 +4842,7 @@
     "profile": "375x812-dpr2",
     "step": "collection",
     "ok": true,
-    "ms": 5045,
+    "ms": 4912,
     "value": {
      "grid": {
       "doc": {
@@ -5113,7 +5045,7 @@
     "profile": "375x812-dpr2",
     "step": "update",
     "ok": true,
-    "ms": 5768,
+    "ms": 5894,
     "value": {
      "idle": {
       "title": "暂无下载任务",
@@ -5166,7 +5098,7 @@
      "checked": {
       "title": "当前环境不支持应用内更新",
       "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
-      "lastCheck": "2026-12-20 18:17",
+      "lastCheck": "2026-12-20 18:34",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "btnText": "检查更新",
       "tone": "hero tone-muted",
@@ -5177,7 +5109,7 @@
      },
      "reloaded": {
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:17",
+      "lastCheck": "2026-12-20 18:34",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "appVersion": "v2.1.5"
      },
@@ -5185,7 +5117,7 @@
       "hash": "#/pages/update/update",
       "updateVisible": true,
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:17"
+      "lastCheck": "2026-12-20 18:34"
      },
      "backNav": {
       "hash": "#/pages/profile/profile",
@@ -5198,16 +5130,16 @@
     "profile": "375x812-dpr2",
     "step": "game-q03",
     "ok": true,
-    "ms": 4602,
+    "ms": 5920,
     "value": {
      "wrongInfo": {
       "pick": {
        "idx": 0,
-       "text": "直立行走"
+       "text": "会建造干栏式房屋"
       },
       "res": {
        "found": true,
-       "resultText": "回答错误 · 正确答案：制作和使用工具",
+       "resultText": "回答错误 · 正确答案：会磨制石器并钻孔",
        "resultFont": "18px",
        "resultColor": "rgb(31, 41, 55)",
        "markText": "✗",
@@ -5247,16 +5179,16 @@
         "inner": 375
        }
       },
-      "attempts": 1
+      "attempts": 2
      },
-     "attempts": 1
+     "attempts": 2
     }
    },
    {
     "profile": "375x812-dpr2",
     "step": "story-q04",
     "ok": true,
-    "ms": 3434,
+    "ms": 3467,
     "value": {
      "overlayAppeared": true,
      "initial": {
@@ -5319,7 +5251,7 @@
     "profile": "375x812-dpr2",
     "step": "achievements",
     "ok": true,
-    "ms": 10187,
+    "ms": 10218,
     "value": {
      "unlock": {
       "visible": true,
@@ -5407,7 +5339,7 @@
        },
        {
         "series": "recent",
-        "text": "最近可拿44",
+        "text": "最近可拿45",
         "active": false,
         "rect": {
          "x": 133,
@@ -5482,7 +5414,7 @@
      "recentView": {
       "active": "recent",
       "panelTitle": "最近可拿",
-      "focusCards": 44,
+      "focusCards": 45,
       "seriesCards": 0,
       "doc": {
        "sw": 375,
@@ -5548,7 +5480,7 @@
     "profile": "375x812-dpr3",
     "step": "home",
     "ok": true,
-    "ms": 2712,
+    "ms": 2679,
     "value": {
      "doc": {
       "sw": 375,
@@ -5595,10 +5527,10 @@
      ],
      "collect": {
       "x": 16,
-      "y": 233,
+      "y": 218,
       "w": 343,
       "h": 64,
-      "bottom": 297
+      "bottom": 282
      },
      "entries": 2,
      "fourName": "12px",
@@ -5611,7 +5543,7 @@
     "profile": "375x812-dpr3",
     "step": "companion-wardrobe",
     "ok": true,
-    "ms": 10063,
+    "ms": 10112,
     "value": {
      "comp": {
       "doc": {
@@ -6030,7 +5962,7 @@
     "profile": "375x812-dpr3",
     "step": "profile-shop-about",
     "ok": true,
-    "ms": 13193,
+    "ms": 13369,
     "value": {
      "prof": {
       "doc": {
@@ -6276,7 +6208,7 @@
      "diag": {
       "monos": [
        {
-        "text": "题库哈希：006e6e30af61",
+        "text": "题库哈希：8ae92addc972",
         "font": "12px",
         "lh": "18px",
         "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
@@ -6520,7 +6452,7 @@
     "profile": "375x812-dpr3",
     "step": "qa-b13-01-toasts",
     "ok": true,
-    "ms": 12086,
+    "ms": 12127,
     "value": {
      "catCount": 14,
      "evaluated": [
@@ -6757,7 +6689,7 @@
     "profile": "375x812-dpr3",
     "step": "collection",
     "ok": true,
-    "ms": 5361,
+    "ms": 5448,
     "value": {
      "grid": {
       "doc": {
@@ -6960,7 +6892,7 @@
     "profile": "375x812-dpr3",
     "step": "update",
     "ok": true,
-    "ms": 5907,
+    "ms": 5832,
     "value": {
      "idle": {
       "title": "暂无下载任务",
@@ -7013,7 +6945,7 @@
      "checked": {
       "title": "当前环境不支持应用内更新",
       "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
-      "lastCheck": "2026-12-20 18:19",
+      "lastCheck": "2026-12-20 18:35",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "btnText": "检查更新",
       "tone": "hero tone-muted",
@@ -7024,7 +6956,7 @@
      },
      "reloaded": {
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:19",
+      "lastCheck": "2026-12-20 18:35",
       "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
       "appVersion": "v2.1.5"
      },
@@ -7032,7 +6964,7 @@
       "hash": "#/pages/update/update",
       "updateVisible": true,
       "title": "当前环境不支持应用内更新",
-      "lastCheck": "2026-12-20 18:19"
+      "lastCheck": "2026-12-20 18:35"
      },
      "backNav": {
       "hash": "#/pages/profile/profile",
@@ -7045,16 +6977,16 @@
     "profile": "375x812-dpr3",
     "step": "game-q03",
     "ok": true,
-    "ms": 4471,
+    "ms": 7122,
     "value": {
      "wrongInfo": {
       "pick": {
        "idx": 0,
-       "text": "已经进入农耕时代"
+       "text": "磨制石器"
       },
       "res": {
        "found": true,
-       "resultText": "回答错误 · 正确答案：已有审美意识和缝衣能力",
+       "resultText": "回答错误 · 正确答案：打制石器",
        "resultFont": "18px",
        "resultColor": "rgb(31, 41, 55)",
        "markText": "✗",
@@ -7087,23 +7019,23 @@
         "text": "📖 解析",
         "color": "rgb(90, 103, 216)"
        },
-       "resultLineH": 54,
+       "resultLineH": 27,
        "resultLineDisplay": "flex",
        "doc": {
         "sw": 375,
         "inner": 375
        }
       },
-      "attempts": 1
+      "attempts": 3
      },
-     "attempts": 1
+     "attempts": 3
     }
    },
    {
     "profile": "375x812-dpr3",
     "step": "story-q04",
     "ok": true,
-    "ms": 3728,
+    "ms": 3705,
     "value": {
      "overlayAppeared": true,
      "initial": {
@@ -7166,7 +7098,7 @@
     "profile": "375x812-dpr3",
     "step": "achievements",
     "ok": true,
-    "ms": 10398,
+    "ms": 10476,
     "value": {
      "unlock": {
       "visible": true,
@@ -7254,7 +7186,7 @@
        },
        {
         "series": "recent",
-        "text": "最近可拿44",
+        "text": "最近可拿45",
         "active": false,
         "rect": {
          "x": 133,
@@ -7329,7 +7261,7 @@
      "recentView": {
       "active": "recent",
       "panelTitle": "最近可拿",
-      "focusCards": 44,
+      "focusCards": 45,
       "seriesCards": 0,
       "doc": {
        "sw": 375,

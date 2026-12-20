@@ -1,0 +1,2522 @@
+{
+  "430x932-dpr2": {
+    "profile": {
+      "name": "430x932-dpr2",
+      "width": 430,
+      "height": 932,
+      "dpr": 2
+    },
+    "steps": [
+      {
+        "step": "home_four_tasks",
+        "value": {
+          "items": [
+            {
+              "name": "复习",
+              "text": "0/20 · 无到期0/20 · 无到期",
+              "visibleText": "0/20 · 无到期",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            },
+            {
+              "name": "闯关",
+              "text": "0/60 · 还差60关0/60 · 差60关",
+              "visibleText": "0/60 · 还差60关",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            },
+            {
+              "name": "喂饼干",
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次",
+              "visibleText": "0/1 · 还差 1 次",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            },
+            {
+              "name": "出游",
+              "text": "0/3 · 先答题0/3 · 先答题",
+              "visibleText": "0/3 · 先答题",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            }
+          ],
+          "daily": {
+            "name": "闯关",
+            "text": "0/60 · 还差60关0/60 · 差60关",
+            "visibleText": "0/60 · 还差60关",
+            "fontSize": "11px",
+            "lineHeight": "15px",
+            "whiteSpace": "normal",
+            "height": 15,
+            "width": 84.98,
+            "scrollWidth": 85,
+            "clientWidth": 85,
+            "lines": 1,
+            "fullDisplay": "inline",
+            "shortDisplay": "none"
+          },
+          "allSingle": true,
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      },
+      {
+        "step": "suit_panel_typography",
+        "value": {
+          "states": [
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            }
+          ],
+          "rewards": [
+            {
+              "text": "奖励称号「青衿学士」 · 收藏册历史边框 · 场景「编年史卷」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「山河行者」 · 收藏册地理边框 · 场景「云海等高线」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「明德议事官」 · 收藏册道德与法治边框 · 场景「晨光议事厅」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「万物观察师」 · 收藏册生物边框 · 场景「温室标本墙」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「元素炼金师」 · 收藏册化学边框 · 场景「光谱实验室」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            }
+          ],
+          "counts": {
+            "states": 35,
+            "rewards": 5
+          },
+          "minStateFont": 11.4667,
+          "minRewardFont": 12.04,
+          "overflowStates": 0,
+          "overflowRewards": 0,
+          "overflowPieces": 0,
+          "overflowCards": 0,
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      },
+      {
+        "step": "wardrobe_action_hit_area",
+        "value": {
+          "totalCards": 12,
+          "totalActions": 12,
+          "actions": [
+            {
+              "label": "成就预览",
+              "width": 103.09,
+              "height": 38,
+              "top": 447,
+              "bottom": 485,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 44,
+              "hitMin": 444,
+              "hitMax": 487
+            },
+            {
+              "label": "成就预览",
+              "width": 103.11,
+              "height": 38,
+              "top": 447,
+              "bottom": 485,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 44,
+              "hitMin": 444,
+              "hitMax": 487
+            },
+            {
+              "label": "成就预览",
+              "width": 103.09,
+              "height": 38,
+              "top": 447,
+              "bottom": 485,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 44,
+              "hitMin": 444,
+              "hitMax": 487
+            },
+            {
+              "label": "试穿",
+              "width": 103.09,
+              "height": 38,
+              "top": 446.55,
+              "bottom": 484.55,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 443,
+              "hitMax": 487
+            },
+            {
+              "label": "试穿",
+              "width": 103.11,
+              "height": 38,
+              "top": 446.55,
+              "bottom": 484.55,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 443,
+              "hitMax": 487
+            },
+            {
+              "label": "试穿",
+              "width": 103.09,
+              "height": 38,
+              "top": 446.55,
+              "bottom": 484.55,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 443,
+              "hitMax": 487
+            }
+          ],
+          "minVisualHeight": 38,
+          "minHitHeight": 44,
+          "afterHeights": [
+            "44px"
+          ],
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "ok": true
+  },
+  "430x932-dpr3": {
+    "profile": {
+      "name": "430x932-dpr3",
+      "width": 430,
+      "height": 932,
+      "dpr": 3
+    },
+    "steps": [
+      {
+        "step": "home_four_tasks",
+        "value": {
+          "items": [
+            {
+              "name": "复习",
+              "text": "0/20 · 无到期0/20 · 无到期",
+              "visibleText": "0/20 · 无到期",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            },
+            {
+              "name": "闯关",
+              "text": "0/60 · 还差60关0/60 · 差60关",
+              "visibleText": "0/60 · 还差60关",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            },
+            {
+              "name": "喂饼干",
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次",
+              "visibleText": "0/1 · 还差 1 次",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            },
+            {
+              "name": "出游",
+              "text": "0/3 · 先答题0/3 · 先答题",
+              "visibleText": "0/3 · 先答题",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "normal",
+              "height": 15,
+              "width": 84.98,
+              "scrollWidth": 85,
+              "clientWidth": 85,
+              "lines": 1,
+              "fullDisplay": "inline",
+              "shortDisplay": "none"
+            }
+          ],
+          "daily": {
+            "name": "闯关",
+            "text": "0/60 · 还差60关0/60 · 差60关",
+            "visibleText": "0/60 · 还差60关",
+            "fontSize": "11px",
+            "lineHeight": "15px",
+            "whiteSpace": "normal",
+            "height": 15,
+            "width": 84.98,
+            "scrollWidth": 85,
+            "clientWidth": 85,
+            "lines": 1,
+            "fullDisplay": "inline",
+            "shortDisplay": "none"
+          },
+          "allSingle": true,
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      },
+      {
+        "step": "suit_panel_typography",
+        "value": {
+          "states": [
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11.4667px",
+              "lineHeight": "16.0533px",
+              "width": 88.7,
+              "height": 32.1,
+              "scrollWidth": 89,
+              "clientWidth": 89,
+              "overflow": false
+            }
+          ],
+          "rewards": [
+            {
+              "text": "奖励称号「青衿学士」 · 收藏册历史边框 · 场景「编年史卷」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「山河行者」 · 收藏册地理边框 · 场景「云海等高线」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「明德议事官」 · 收藏册道德与法治边框 · 场景「晨光议事厅」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「万物观察师」 · 收藏册生物边框 · 场景「温室标本墙」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「元素炼金师」 · 收藏册化学边框 · 场景「光谱实验室」",
+              "fontSize": "12.04px",
+              "lineHeight": "18.06px",
+              "width": 264.9,
+              "height": 36.1,
+              "scrollWidth": 265,
+              "clientWidth": 265,
+              "overflow": false
+            }
+          ],
+          "counts": {
+            "states": 35,
+            "rewards": 5
+          },
+          "minStateFont": 11.4667,
+          "minRewardFont": 12.04,
+          "overflowStates": 0,
+          "overflowRewards": 0,
+          "overflowPieces": 0,
+          "overflowCards": 0,
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      },
+      {
+        "step": "wardrobe_action_hit_area",
+        "value": {
+          "totalCards": 12,
+          "totalActions": 12,
+          "actions": [
+            {
+              "label": "成就预览",
+              "width": 103.09,
+              "height": 38,
+              "top": 447,
+              "bottom": 485,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 44,
+              "hitMin": 444,
+              "hitMax": 487
+            },
+            {
+              "label": "成就预览",
+              "width": 103.11,
+              "height": 38,
+              "top": 447,
+              "bottom": 485,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 44,
+              "hitMin": 444,
+              "hitMax": 487
+            },
+            {
+              "label": "成就预览",
+              "width": 103.09,
+              "height": 38,
+              "top": 447,
+              "bottom": 485,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 44,
+              "hitMin": 444,
+              "hitMax": 487
+            },
+            {
+              "label": "试穿",
+              "width": 103.09,
+              "height": 38,
+              "top": 446.55,
+              "bottom": 484.55,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 443,
+              "hitMax": 487
+            },
+            {
+              "label": "试穿",
+              "width": 103.11,
+              "height": 38,
+              "top": 446.55,
+              "bottom": 484.55,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 443,
+              "hitMax": 487
+            },
+            {
+              "label": "试穿",
+              "width": 103.09,
+              "height": 38,
+              "top": 446.55,
+              "bottom": 484.55,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 443,
+              "hitMax": 487
+            }
+          ],
+          "minVisualHeight": 38,
+          "minHitHeight": 44,
+          "afterHeights": [
+            "44px"
+          ],
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "ok": true
+  },
+  "375x812-dpr2": {
+    "profile": {
+      "name": "375x812-dpr2",
+      "width": 375,
+      "height": 812,
+      "dpr": 2
+    },
+    "steps": [
+      {
+        "step": "home_four_tasks",
+        "value": {
+          "items": [
+            {
+              "name": "复习",
+              "text": "0/20 · 无到期0/20 · 无到期",
+              "visibleText": "0/20 · 无到期",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            },
+            {
+              "name": "闯关",
+              "text": "0/60 · 还差60关0/60 · 差60关",
+              "visibleText": "0/60 · 差60关",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            },
+            {
+              "name": "喂饼干",
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次",
+              "visibleText": "0/1 · 还差 1 次",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            },
+            {
+              "name": "出游",
+              "text": "0/3 · 先答题0/3 · 先答题",
+              "visibleText": "0/3 · 先答题",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            }
+          ],
+          "daily": {
+            "name": "闯关",
+            "text": "0/60 · 还差60关0/60 · 差60关",
+            "visibleText": "0/60 · 差60关",
+            "fontSize": "11px",
+            "lineHeight": "15px",
+            "whiteSpace": "nowrap",
+            "height": 15,
+            "width": 76,
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "lines": 1,
+            "fullDisplay": "none",
+            "shortDisplay": "inline"
+          },
+          "allSingle": true,
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      },
+      {
+        "step": "suit_panel_typography",
+        "value": {
+          "states": [
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            }
+          ],
+          "rewards": [
+            {
+              "text": "奖励称号「青衿学士」 · 收藏册历史边框 · 场景「编年史卷」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「山河行者」 · 收藏册地理边框 · 场景「云海等高线」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「明德议事官」 · 收藏册道德与法治边框 · 场景「晨光议事厅」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「万物观察师」 · 收藏册生物边框 · 场景「温室标本墙」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「元素炼金师」 · 收藏册化学边框 · 场景「光谱实验室」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            }
+          ],
+          "counts": {
+            "states": 35,
+            "rewards": 5
+          },
+          "minStateFont": 11,
+          "minRewardFont": 11,
+          "overflowStates": 0,
+          "overflowRewards": 0,
+          "overflowPieces": 0,
+          "overflowCards": 0,
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      },
+      {
+        "step": "wardrobe_action_hit_area",
+        "value": {
+          "totalCards": 12,
+          "totalActions": 12,
+          "actions": [
+            {
+              "label": "成就预览",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.98,
+              "bottom": 424.98,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "成就预览",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.98,
+              "bottom": 424.98,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "成就预览",
+              "width": 86.34,
+              "height": 38,
+              "top": 386.98,
+              "bottom": 424.98,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "试穿",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.78,
+              "bottom": 424.78,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "试穿",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.78,
+              "bottom": 424.78,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "试穿",
+              "width": 86.34,
+              "height": 38,
+              "top": 386.78,
+              "bottom": 424.78,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            }
+          ],
+          "minVisualHeight": 38,
+          "minHitHeight": 45,
+          "afterHeights": [
+            "44px"
+          ],
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "ok": true
+  },
+  "375x812-dpr3": {
+    "profile": {
+      "name": "375x812-dpr3",
+      "width": 375,
+      "height": 812,
+      "dpr": 3
+    },
+    "steps": [
+      {
+        "step": "home_four_tasks",
+        "value": {
+          "items": [
+            {
+              "name": "复习",
+              "text": "0/20 · 无到期0/20 · 无到期",
+              "visibleText": "0/20 · 无到期",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            },
+            {
+              "name": "闯关",
+              "text": "0/60 · 还差60关0/60 · 差60关",
+              "visibleText": "0/60 · 差60关",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            },
+            {
+              "name": "喂饼干",
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次",
+              "visibleText": "0/1 · 还差 1 次",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            },
+            {
+              "name": "出游",
+              "text": "0/3 · 先答题0/3 · 先答题",
+              "visibleText": "0/3 · 先答题",
+              "fontSize": "11px",
+              "lineHeight": "15px",
+              "whiteSpace": "nowrap",
+              "height": 15,
+              "width": 76,
+              "scrollWidth": 76,
+              "clientWidth": 76,
+              "lines": 1,
+              "fullDisplay": "none",
+              "shortDisplay": "inline"
+            }
+          ],
+          "daily": {
+            "name": "闯关",
+            "text": "0/60 · 还差60关0/60 · 差60关",
+            "visibleText": "0/60 · 差60关",
+            "fontSize": "11px",
+            "lineHeight": "15px",
+            "whiteSpace": "nowrap",
+            "height": 15,
+            "width": 76,
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "lines": 1,
+            "fullDisplay": "none",
+            "shortDisplay": "inline"
+          },
+          "allSingle": true,
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      },
+      {
+        "step": "suit_panel_typography",
+        "value": {
+          "states": [
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "180 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "240 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "220 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "200 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "260 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "120 金币 · 点击试穿",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "学科制霸成就解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            },
+            {
+              "text": "集满本科 6 件解锁",
+              "fontSize": "11px",
+              "lineHeight": "15.4px",
+              "width": 77,
+              "height": 30.8,
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "overflow": false
+            }
+          ],
+          "rewards": [
+            {
+              "text": "奖励称号「青衿学士」 · 收藏册历史边框 · 场景「编年史卷」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「山河行者」 · 收藏册地理边框 · 场景「云海等高线」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「明德议事官」 · 收藏册道德与法治边框 · 场景「晨光议事厅」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「万物观察师」 · 收藏册生物边框 · 场景「温室标本墙」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            },
+            {
+              "text": "奖励称号「元素炼金师」 · 收藏册化学边框 · 场景「光谱实验室」",
+              "fontSize": "11px",
+              "lineHeight": "16.5px",
+              "width": 230.7,
+              "height": 33,
+              "scrollWidth": 231,
+              "clientWidth": 231,
+              "overflow": false
+            }
+          ],
+          "counts": {
+            "states": 35,
+            "rewards": 5
+          },
+          "minStateFont": 11,
+          "minRewardFont": 11,
+          "overflowStates": 0,
+          "overflowRewards": 0,
+          "overflowPieces": 0,
+          "overflowCards": 0,
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      },
+      {
+        "step": "wardrobe_action_hit_area",
+        "value": {
+          "totalCards": 12,
+          "totalActions": 12,
+          "actions": [
+            {
+              "label": "成就预览",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.98,
+              "bottom": 424.98,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "成就预览",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.98,
+              "bottom": 424.98,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "成就预览",
+              "width": 86.34,
+              "height": 38,
+              "top": 386.98,
+              "bottom": 424.98,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "试穿",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.78,
+              "bottom": 424.78,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "试穿",
+              "width": 86.33,
+              "height": 38,
+              "top": 386.78,
+              "bottom": 424.78,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            },
+            {
+              "label": "试穿",
+              "width": 86.34,
+              "height": 38,
+              "top": 386.78,
+              "bottom": 424.78,
+              "position": "relative",
+              "overflow": "visible",
+              "afterContent": "\"\"",
+              "afterHeight": "44px",
+              "afterTop": "-3px",
+              "hitHeight": 45,
+              "hitMin": 383,
+              "hitMax": 427
+            }
+          ],
+          "minVisualHeight": 38,
+          "minHitHeight": 45,
+          "afterHeights": [
+            "44px"
+          ],
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "ok": true
+  }
+}
