@@ -1450,11 +1450,21 @@ defineExpose({
 .pw-price.is-poor { color: var(--pw-ink-3); }
 .pw-coin-icon { width: 12px; height: 12px; flex: none; color: var(--pw-gold); opacity: .9; }
 .pw-action {
+  position: relative;
   width: 100%; height: 38px; min-height: 38px; border-radius: 999px;
   display: flex; align-items: center; justify-content: center;
   background: var(--pw-gold-soft); color: var(--pw-gold);
   font-size: 12px; font-weight: 700; padding: 0 4px; text-align: center;
-  white-space: nowrap; overflow: hidden;
+  white-space: nowrap; overflow: visible;
+}
+/* QA-B14-01：视觉高度保持 38px，伪元素把实际可点击热区补到 44px，不改变布局 */
+.pw-action::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 44px;
 }
 .pw-action.is-gold { background: var(--pw-gold-soft); color: var(--pw-gold); }
 .pw-action.is-try { background: var(--pw-brand-soft); color: var(--pw-brand-ink); }

@@ -264,4 +264,11 @@ const onPick = (item) => {
   color: #2b2f36;
   font-weight: bold;
 }
+/* QA-B14-02：375 档把状态与奖励说明抬到至少 11px；430 保持原字号 */
+@media screen and (max-width: 400px) {
+  .ssp-reward,
+  .ssp-piece-state {
+    font-size: 22rpx;
+  }
+}
 </style>

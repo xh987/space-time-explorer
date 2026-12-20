@@ -109,7 +109,7 @@
               >⚙</text>
               <text class="four-check" :class="{ on: item.done }">{{ item.done ? '✓' : '○' }}</text>
             </view>
-            <text class="four-status" :class="{ done: item.done }">{{ item.meta }} · {{ item.status }}</text>
+            <text class="four-status" :class="{ done: item.done }"><text class="four-status-full">{{ item.meta }} · {{ item.status }}</text><text class="four-status-short">{{ item.meta }} · {{ item.statusShort || item.status }}</text></text>
           </view>
         </view>
       </view>
@@ -504,6 +504,7 @@ const fourTasks = computed(() => {
       meta: `${book.completed}/${book.total}`,
       done: book.clearedToday,
       status: book.clearedToday ? '今日已闯' : `还差${remaining}关`,
+      statusShort: book.clearedToday ? '今日已闯' : `差${remaining}关`,
       mode: 'level'
     }
   } else {
@@ -1526,6 +1527,14 @@ onMounted(async () => {
   word-break: break-word;
 }
 .four-status.done { color: #6B7280; }
+.four-status-short { display: none; }
+/* QA-B14-03：375 档「闯关」缩短为“差N关”并加宽内容区，保持单行；430 维持原状 */
+@media screen and (max-width: 400px) {
+  .four-item { padding-left: 6rpx; padding-right: 6rpx; }
+  .four-status { white-space: nowrap; }
+  .four-status-full { display: none; }
+  .four-status-short { display: inline; }
+}
 /* 4/4 时只收敛底色，不再整体降透明度，保证完成态对比度 ≥4.5:1 */
 .four-card.all { background: transparent; padding-top: 4rpx; padding-bottom: 0; }
 .four-card.all .four-item { opacity: 1; }
