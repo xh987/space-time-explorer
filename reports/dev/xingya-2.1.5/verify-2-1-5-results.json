@@ -1,0 +1,7356 @@
+{
+ "430x932-dpr2": {
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "430x932-dpr2",
+    "step": "home",
+    "ok": true,
+    "ms": 3074,
+    "value": {
+     "doc": {
+      "sw": 430,
+      "inner": 430,
+      "sh": 982
+     },
+     "overflow": 0,
+     "partnerBg": "rgb(238, 240, 255)",
+     "atlasBg": "rgb(255, 247, 230)",
+     "titleColor": "rgb(47, 50, 56)",
+     "titleFont": "16px",
+     "descColor": "rgb(97, 104, 117)",
+     "descFont": "12px",
+     "arrow": {
+      "text": "›",
+      "color": "rgb(138, 144, 156)",
+      "font": "16px",
+      "visible": true
+     },
+     "lockOverlayCount": 0,
+     "locked": [
+      {
+       "title": "历史时间轴",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      },
+      {
+       "title": "地理探索图谱",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      }
+     ],
+     "collect": {
+      "x": 18.3,
+      "y": 239.5,
+      "w": 393.3,
+      "h": 64,
+      "bottom": 303.5
+     },
+     "entries": 2,
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "allOpacity": null,
+     "taskTop": 140.7
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "companion-wardrobe",
+    "ok": true,
+    "ms": 10032,
+    "value": {
+     "comp": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "vital": {
+       "x": 18.3,
+       "y": 583.3,
+       "w": 393.3,
+       "h": 93
+      },
+      "vitalHead": "Lv.1 初识经验 0/40 · 还差 40",
+      "lv": "Lv.1 初识",
+      "exp": "经验 0/40 · 还差 40",
+      "rows": [
+       {
+        "text": "升级0%",
+        "label": "升级",
+        "fillH": 6,
+        "fillBg": "rgb(90, 103, 216)",
+        "trackH": null,
+        "trackBg": null
+       },
+       {
+        "text": "心情60/100",
+        "label": "心情",
+        "fillH": 6,
+        "fillBg": "rgb(233, 112, 95)",
+        "trackH": null,
+        "trackBg": null
+       }
+      ],
+      "hero": {
+       "x": 65,
+       "y": 161.8,
+       "w": 300,
+       "h": 300
+      },
+      "quickCount": 3,
+      "actions": [
+       {
+        "rect": {
+         "x": 26.3,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1"
+       },
+       {
+        "rect": {
+         "x": 221,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1"
+       }
+      ]
+     },
+     "overview": {
+      "count": 14,
+      "cats": [
+       {
+        "name": "头饰",
+        "count": "0/34",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发夹",
+        "count": "0/46",
+        "current": "未穿戴",
+        "statusText": "审核中 8",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "眼镜",
+        "count": "1/15",
+        "current": "当前 · 史官明镜",
+        "statusText": "可购 10",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "耳饰",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "成就 8",
+        "statusTone": "tone-neutral",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(154, 160, 166)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "面具",
+        "count": "0/9",
+        "current": "未穿戴",
+        "statusText": "可购 7",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发色",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "上衣",
+        "count": "1/13",
+        "current": "当前 · 长袍",
+        "statusText": "可购 13",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "下衣",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "鞋",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背饰",
+        "count": "0/23",
+        "current": "未穿戴",
+        "statusText": "审核中 3",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "手持",
+        "count": "0/20",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "虹膜",
+        "count": "0/2",
+        "current": "未穿戴",
+        "statusText": "可购 2",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "徽章",
+        "count": "0/6",
+        "current": "未穿戴",
+        "statusText": "待定 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背景",
+        "count": "0/5",
+        "current": "未穿戴",
+        "statusText": "套装 5",
+        "statusTone": "tone-brand",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(90, 103, 216)",
+        "sideOverflow": 0,
+        "rowH": 72
+       }
+      ],
+      "legacyMissing": 0,
+      "legacyHint": 0,
+      "headRect": {
+       "x": 19.3,
+       "y": -223.2,
+       "w": 391.3,
+       "h": 53
+      },
+      "firstCatRect": {
+       "x": 31.3,
+       "y": -68.2,
+       "w": 367.3,
+       "h": 72
+      }
+     },
+     "w04": {
+      "name": "头饰",
+      "sub": "已得 0/34 · 13 件可购",
+      "subFont": "12px",
+      "subLh": "16.2px",
+      "subH": 16.2,
+      "subOverflow": 0,
+      "summaryH": 45.7,
+      "chips": [
+       {
+        "key": "review",
+        "text": "审核1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "pending",
+        "text": "待定1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "coins",
+        "text": "可购13",
+        "title": "可购 13 件 · 180–720 金币",
+        "cls": "pw-status-chip tone-gold",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "achievement",
+        "text": "成就19",
+        "title": "",
+        "cls": "pw-status-chip tone-neutral",
+        "h": 30,
+        "font": "12px"
+       }
+      ],
+      "filters": [
+       "全部 34",
+       "已得 0",
+       "未得 34"
+      ],
+      "filterH": 34,
+      "statusRowH": 37,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "beforeTry": {
+      "cardCount": 34,
+      "worn": null,
+      "coinsAction": {
+       "name": "青衿学士冠",
+       "action": "试穿"
+      }
+     },
+     "picked": {
+      "id": "history-cap",
+      "name": "青衿学士冠"
+     },
+     "trying": {
+      "found": true,
+      "name": "青衿学士冠",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderColor": "rgb(90, 103, 216)",
+      "bg": "rgb(240, 243, 255)",
+      "boxShadow": "rgb(90, 103, 216) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "试穿中",
+       "cls": "pw-flag is-trying",
+       "bg": "rgb(90, 103, 216)",
+       "color": "rgb(255, 255, 255)",
+       "right": 4,
+       "top": 4
+      },
+      "sub": null,
+      "action": {
+       "text": "取消",
+       "cls": "pw-action is-try-text",
+       "bg": "rgba(0, 0, 0, 0)",
+       "color": "rgb(30, 58, 138)",
+       "underline": "underline",
+       "h": 38
+      },
+      "cardsTrying": 1,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "wornSample": {
+      "found": true,
+      "name": "史官明镜",
+      "border": "rgb(167, 220, 198)",
+      "bg": "rgb(244, 251, 247)",
+      "boxShadow": "rgba(4, 120, 87, 0.18) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "穿戴中",
+       "cls": "pw-flag is-worn",
+       "bg": "rgb(236, 253, 245)",
+       "color": "rgb(4, 120, 87)"
+      },
+      "action": {
+       "text": "使用中",
+       "cls": "pw-action is-worn"
+      },
+      "sub": "使用中"
+     },
+     "bottom": {
+      "scrollY": 3198,
+      "lastCard": {
+       "top": 616.4,
+       "bottom": 843
+      },
+      "lastAction": {
+       "top": 798,
+       "bottom": 836,
+       "h": 38
+      },
+      "dock": {
+       "top": 867,
+       "bottom": 932,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "gapAboveDock": 24,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "statusFilter": {
+      "key": "review",
+      "label": "审核1",
+      "result": {
+       "total": 1,
+       "states": [
+        "review"
+       ],
+       "activeChip": "审核1"
+      }
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "profile-shop-about",
+    "ok": true,
+    "ms": 12798,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "headerBottom": 277,
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 138
+      },
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 398,
+       "h": 95
+      },
+      "firstMenuTop": 289,
+      "redZero": false,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       }
+      ],
+      "menuItems": [
+       {
+        "text": "周常任务",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "家长周报",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "知识图鉴",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "我的摘录",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题本",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题复习",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题重练",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无错题",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "清除错题本",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无可清",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       },
+       {
+        "text": "关于与更新",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       }
+      ],
+      "menuTextFont": "16px",
+      "aboutEntry": {
+       "visible": true,
+       "text": "ℹ️关于与更新v2.1.5›",
+       "version": "v2.1.5",
+       "versionFont": "13px",
+       "h": 60,
+       "y": 1656
+      },
+      "aboutCard": {
+       "x": 16,
+       "y": 1652,
+       "w": 398,
+       "h": 68
+      },
+      "aboutInAdvanced": false,
+      "advancedTextLen": 8,
+      "legacyBadgeFont": "13px"
+     },
+     "about": {
+      "sheet": {
+       "x": 0,
+       "y": 409,
+       "w": 430,
+       "h": 523
+      },
+      "text": "关于与更新✕星芽 · 时空探索v2.1.5题库已同步 · 25 册内容包包内资源内容知识卡 299 张 · 25 册答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名诊断信息展开 ›应用更新查看版本说明、检查更新与下载状态",
+      "version": "v2.1.5",
+      "rows": [
+       "题库已同步 · 25 册",
+       "内容包包内资源",
+       "内容知识卡 299 张 · 25 册",
+       "答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0",
+       "平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名"
+      ],
+      "diagDefaultOpen": false,
+      "diagHead": "诊断信息展开 ›",
+      "openUpdateBtn": {
+       "text": "应用更新",
+       "h": 44
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "diag": {
+      "monos": [
+       {
+        "text": "题库哈希：590615cdd6e2",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "内容包版本：包内资源",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "应用版本：v2.1.5",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       }
+      ],
+      "copyText": "复制诊断信息",
+      "copyH": 44
+     },
+     "copyToast": {
+      "label": "copy-diag",
+      "found": true,
+      "text": "已复制诊断信息",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 149.5,
+       "y": 446.5,
+       "w": 131,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "aboutToUpdate": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "aboutOpen": false
+     },
+     "shop": {
+      "balance": {
+       "rect": {
+        "x": 248.4,
+        "y": 132.3,
+        "w": 101.6,
+        "h": 44,
+        "right": 350,
+        "bottom": 176.3
+       },
+       "minH": "44px",
+       "marginRight": "24px",
+       "iconW": 18,
+       "num": "1,280",
+       "numFont": "15px",
+       "getText": "获取",
+       "gapToClose": 24
+      },
+      "close": {
+       "x": 374,
+       "y": 132.3,
+       "w": 44,
+       "h": 44,
+       "right": 418,
+       "bottom": 176.3
+      },
+      "tabs": {
+       "count": 4,
+       "items": [
+        {
+         "key": "badges",
+         "text": "徽章",
+         "active": true,
+         "rect": {
+          "x": 16,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 109.5,
+          "bottom": 233.3
+         }
+        },
+        {
+         "key": "avatars",
+         "text": "头像",
+         "active": false,
+         "rect": {
+          "x": 117.5,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 211,
+          "bottom": 233.3
+         }
+        },
+        {
+         "key": "partner",
+         "text": "伙伴单品",
+         "active": false,
+         "rect": {
+          "x": 219,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 312.5,
+          "bottom": 233.3
+         }
+        },
+        {
+         "key": "theme",
+         "text": "主题",
+         "active": false,
+         "rect": {
+          "x": 320.5,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 414,
+          "bottom": 233.3
+         }
+        }
+       ],
+       "rect": {
+        "x": 0,
+        "y": 189.3,
+        "w": 430,
+        "h": 53,
+        "right": 430,
+        "bottom": 242.3
+       }
+      },
+      "headRect": {
+       "x": 0,
+       "y": 120.3,
+       "w": 430,
+       "h": 69,
+       "right": 430,
+       "bottom": 189.3
+      },
+      "scrollRect": {
+       "x": 0,
+       "y": 242.3,
+       "w": 430,
+       "h": 689.7,
+       "right": 430,
+       "bottom": 932
+      },
+      "scrollTop": 0,
+      "sections": [
+       {
+        "key": "badges",
+        "el": "ref: <Node>",
+        "top": 246.9
+       },
+       {
+        "key": "avatars",
+        "el": "ref: <Node>",
+        "top": 488.7
+       },
+       {
+        "key": "partner",
+        "el": "ref: <Node>",
+        "top": 2550.5
+       },
+       {
+        "key": "theme",
+        "el": "ref: <Node>",
+        "top": 2665
+       },
+       {
+        "key": "collectibles",
+        "el": "ref: <Node>",
+        "top": 3646.8
+       }
+      ],
+      "order": [
+       "shop-sec-badges",
+       "shop-sec-avatars",
+       "shop-sec-partner",
+       "shop-sec-theme",
+       "shop-sec-collectibles"
+      ],
+      "collectibleMeta": "已收录 0/3 · 仅展示不出售",
+      "collectibleTitle": "🧭 成就 / 藏品",
+      "buttons": {
+       "count": 43,
+       "repeatableTrue": 0,
+       "repeatableFalse": 43
+      }
+     },
+     "earn": {
+      "panel": {
+       "text": "怎么获得金币？· 每日一题、闯关答题与周常任务都会奖励金币· 完成每日任务/周常进度还能领取额外金币去答题赚金币 ›收起",
+       "h": 123
+      },
+      "go": {
+       "text": "去答题赚金币 ›",
+       "h": 40
+      },
+      "layerClass": "shop-layer has-earn"
+     },
+     "tabJump": {
+      "active": "头像",
+      "scrollTop": 0,
+      "secTopVsScrollTop": 4.4,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "beforeBuy": {
+      "name": "星际旅人",
+      "repeatable": "false",
+      "coinsBefore": 1280
+     },
+     "afterBuy": {
+      "qtyMaskEver": false,
+      "qtyPanel": false,
+      "coinsAfter": 1200,
+      "ownedBadges": 1,
+      "rowStateText": "使用中"
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 11793,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 139.2,
+         "y": 446.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 123.5,
+         "y": 446.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 130,
+         "y": 446.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 123.5,
+        "y": 446.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 130,
+        "y": 446.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 139.2,
+        "y": 446.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "collection",
+    "ok": true,
+    "ms": 4942,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "gridRect": {
+       "x": 27.8,
+       "y": 263,
+       "w": 374.5,
+       "h": 238
+      },
+      "rowGap": "11.4667px",
+      "colGap": "normal",
+      "measuredRowGap": 11.5,
+      "cellCount": 9,
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(61, 63, 69)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(111, 114, 108)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       }
+      ],
+      "head": {
+       "x": 13.8,
+       "y": 57.8,
+       "w": 402.5,
+       "h": 121
+      },
+      "firstCell": {
+       "x": 27.8,
+       "y": 263,
+       "w": 71.3,
+       "h": 113.3
+      },
+      "hiddenImgsInLocked": 0
+     },
+     "liveState": "ready",
+     "detail": {
+      "card": {
+       "x": 84.3,
+       "y": 84,
+       "w": 261.4,
+       "h": 383
+      },
+      "intro": {
+       "x": 56.1,
+       "y": 487,
+       "w": 317.7,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "close": {
+       "x": 374,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "dpr": 2,
+      "canvas": {
+       "width": 284,
+       "height": 284,
+       "css": {
+        "w": 142.3,
+        "h": 142.3
+       }
+      },
+      "slotCss": {
+       "w": 142.3,
+       "h": 142.3
+      },
+      "bufferExpected": {
+       "w": 284,
+       "h": 284
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "locked": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "h": 48
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 129.5,
+       "y": 446.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "update",
+    "ok": true,
+    "ms": 5676,
+    "value": {
+     "idle": {
+      "title": "暂无下载任务",
+      "subtitle": "当前 v2.1.5 · 尚未检查更新",
+      "appVersion": "v2.1.5",
+      "lastCheck": "尚未检查",
+      "note": null,
+      "btns": [
+       {
+        "action": "update-back",
+        "text": "返回",
+        "cls": "btn btn-ghost",
+        "rect": {
+         "x": 36,
+         "y": 243,
+         "w": 174,
+         "h": 46
+        }
+       },
+       {
+        "action": "check-update",
+        "text": "检查更新",
+        "cls": "btn btn-primary",
+        "rect": {
+         "x": 222,
+         "y": 243,
+         "w": 172,
+         "h": 46
+        }
+       }
+      ],
+      "meta": {
+       "x": 36,
+       "y": 159,
+       "w": 358,
+       "h": 62
+      },
+      "notes": {
+       "text": "更新说明· 内容包（题库、知识卡、配图）会自动静默更新，不打断答题。· 安装包更新由用户确认后下载；下载过程可随时取消，取消后不会保留未完成的安装包。· 检查更新需要网络连接；网络断开或检查失败会明确提示，不会误报“已是最新”。· 当前 v2.1.5 · 内容包 包内资源",
+       "h": 190,
+       "count": 4
+      },
+      "pageH": 932,
+      "hasLatestClaim": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "checked": {
+      "title": "当前环境不支持应用内更新",
+      "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
+      "lastCheck": "2026-12-20 17:44",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "btnText": "检查更新",
+      "tone": "hero tone-muted",
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "reloaded": {
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:44",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "appVersion": "v2.1.5"
+     },
+     "viaAbout": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:44"
+     },
+     "backNav": {
+      "hash": "#/pages/profile/profile",
+      "updateVisible": false,
+      "profileVisible": true
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "game-q03",
+    "ok": true,
+    "ms": 4409,
+    "value": {
+     "wrongInfo": {
+      "kind": "judge",
+      "res": {
+       "found": true,
+       "resultText": "回答错误 · 正确答案：错误",
+       "correctAnswerBlock": false,
+       "wrongJudge": {
+        "border": "rgb(185, 28, 28)",
+        "bg": "rgb(254, 242, 242)",
+        "color": "rgb(31, 41, 55)"
+       },
+       "tip": "看看解析，下一题再试"
+      },
+      "attempts": 1
+     },
+     "attempts": 1
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "story-q04",
+    "ok": true,
+    "ms": 3492,
+    "value": {
+     "overlayAppeared": true,
+     "initial": {
+      "overlayBg": "rgba(17, 24, 39, 0.68)",
+      "overlayBackdrop": "blur(3px)",
+      "overlayZ": "9998",
+      "overlayRect": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 932
+      },
+      "cardRect": {
+       "x": 24,
+       "y": 259.1,
+       "w": 382,
+       "h": 413.8
+      },
+      "textFont": "17px",
+      "textLh": "29px",
+      "textLen": 55,
+      "totalClues": 3,
+      "visibleClues": 1,
+      "toggle": {
+       "text": "查看线索（共 3 条）",
+       "h": 44,
+       "exists": true
+      },
+      "start": {
+       "text": "开始答题",
+       "h": 46
+      },
+      "skip": {
+       "text": "跳过",
+       "h": 44
+      },
+      "backgroundOptionVisible": 446,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "expanded": {
+      "visibleClues": 3,
+      "totalClues": 3,
+      "toggleText": "收起线索",
+      "overlayStillOpen": true,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "dismissed": {
+      "overlayOpen": false,
+      "questionVisible": true
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr2",
+    "step": "achievements",
+    "ok": true,
+    "ms": 10100,
+    "value": {
+     "unlock": {
+      "visible": true,
+      "summaryMode": true,
+      "title": "成就解锁",
+      "name": "获得 12 枚成就",
+      "sub": "展示前 5 枚，完整列表见成就墙",
+      "items": [
+       {
+        "text": "🏆收藏家",
+        "w": 66.5
+       },
+       {
+        "text": "🟩基础扎实",
+        "w": 66.5
+       },
+       {
+        "text": "🎯初出茅庐",
+        "w": 66.5
+       },
+       {
+        "text": "📗渐入佳境",
+        "w": 66.5
+       },
+       {
+        "text": "🌱小有所成",
+        "w": 66.5
+       },
+       {
+        "text": "+7更多",
+        "w": 66.5
+       }
+      ],
+      "icon": "🏆",
+      "close": {
+       "x": 342,
+       "y": 131.5,
+       "w": 44,
+       "h": 44
+      },
+      "closeFont": "16px",
+      "acceptAll": {
+       "text": "全部收下",
+       "h": 63.9,
+       "bg": "linear-gradient(135deg, rgb(102, 126, 234), rgb(118, 75, 162))",
+       "color": "rgb(255, 255, 255)"
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 57,
+       "color": "rgba(255, 255, 255, 0.75)"
+      },
+      "card": {
+       "x": 43,
+       "y": 130.5,
+       "w": 344,
+       "h": 459.3
+      },
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "cardRadius": "18.3467px",
+      "legacyNextBtn": false,
+      "legacyQueueTip": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "afterViewWall": {
+      "overlayOpen": false,
+      "wallVisible": true,
+      "hash": "#/packageQuiz/achievements/achievements"
+     },
+     "a01": {
+      "primary": [
+       {
+        "series": "overview",
+        "text": "全部系列",
+        "active": true,
+        "rect": {
+         "x": 16,
+         "y": 254.8,
+         "w": 127.3,
+         "h": 36
+        }
+       },
+       {
+        "series": "recent",
+        "text": "最近可拿44",
+        "active": false,
+        "rect": {
+         "x": 151.3,
+         "y": 254.8,
+         "w": 127.3,
+         "h": 36
+        }
+       },
+       {
+        "series": "unlocked",
+        "text": "已获得12",
+        "active": false,
+        "rect": {
+         "x": 286.7,
+         "y": 254.8,
+         "w": 127.3,
+         "h": 36
+        }
+       }
+      ],
+      "subCount": 31,
+      "subFirst": [
+       {
+        "series": "answer",
+        "text": "📝答题量2/10",
+        "rect": {
+         "x": 72,
+         "y": 298.8,
+         "w": 104.1,
+         "h": 36.7
+        }
+       },
+       {
+        "series": "correct",
+        "text": "✅答对量1/10",
+        "rect": {
+         "x": 180.7,
+         "y": 298.8,
+         "w": 104.1,
+         "h": 36.7
+        }
+       },
+       {
+        "series": "accuracy",
+        "text": "🎯正确率2/8",
+        "rect": {
+         "x": 289.3,
+         "y": 298.8,
+         "w": 96.4,
+         "h": 36.7
+        }
+       }
+      ],
+      "subLabel": "全部分类",
+      "rail": {
+       "clientW": 358,
+       "innerW": 3439.2,
+       "overflow": 3081.2
+      },
+      "fade": {
+       "w": 16,
+       "display": "block"
+      },
+      "chipH": 36.7,
+      "hasOverviewChip": false,
+      "hasLegacyOverviewLabel": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "recentView": {
+      "active": "recent",
+      "panelTitle": "最近可拿",
+      "focusCards": 44,
+      "seriesCards": 0,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "unlockedView": {
+      "active": "unlocked",
+      "panelTitle": "已获得",
+      "bodyText": "已获得共 12 枚 · 点击查看所属系列🎯初出茅庐答题量已获得完成首次答题📗渐入佳境答题量已获得累计答题 50 题🌱小有所成答对量已获得累计答对 60 题🟢稳过及格线正确率已获得答满 50 题且正确率 ≥60%🟩基础扎实正确率已获",
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "beforeAccept": {
+      "overlay": true,
+      "unlocked": 12,
+      "summary": true
+     },
+     "afterAccept": {
+      "overlay": false,
+      "unlocked": 12,
+      "storageUnlocked": 12
+     },
+     "single": {
+      "visible": true,
+      "summaryMode": false,
+      "title": "成就解锁",
+      "name": "初出茅庐",
+      "desc": "完成首次答题",
+      "summaryItems": [],
+      "next": {
+       "text": "继续探索",
+       "h": 63.9
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 57
+      },
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "afterSingle": {
+      "overlay": false,
+      "wallVisible": true
+     }
+    }
+   }
+  ]
+ },
+ "430x932-dpr3": {
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "430x932-dpr3",
+    "step": "home",
+    "ok": true,
+    "ms": 2714,
+    "value": {
+     "doc": {
+      "sw": 430,
+      "inner": 430,
+      "sh": 982
+     },
+     "overflow": 0,
+     "partnerBg": "rgb(238, 240, 255)",
+     "atlasBg": "rgb(255, 247, 230)",
+     "titleColor": "rgb(47, 50, 56)",
+     "titleFont": "16px",
+     "descColor": "rgb(97, 104, 117)",
+     "descFont": "12px",
+     "arrow": {
+      "text": "›",
+      "color": "rgb(138, 144, 156)",
+      "font": "16px",
+      "visible": true
+     },
+     "lockOverlayCount": 0,
+     "locked": [
+      {
+       "title": "历史时间轴",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      },
+      {
+       "title": "地理探索图谱",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      }
+     ],
+     "collect": {
+      "x": 18.3,
+      "y": 239.5,
+      "w": 393.3,
+      "h": 64,
+      "bottom": 303.5
+     },
+     "entries": 2,
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "allOpacity": null,
+     "taskTop": 140.7
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "companion-wardrobe",
+    "ok": true,
+    "ms": 10091,
+    "value": {
+     "comp": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "vital": {
+       "x": 18.3,
+       "y": 583.3,
+       "w": 393.3,
+       "h": 93
+      },
+      "vitalHead": "Lv.1 初识经验 0/40 · 还差 40",
+      "lv": "Lv.1 初识",
+      "exp": "经验 0/40 · 还差 40",
+      "rows": [
+       {
+        "text": "升级0%",
+        "label": "升级",
+        "fillH": 6,
+        "fillBg": "rgb(90, 103, 216)",
+        "trackH": null,
+        "trackBg": null
+       },
+       {
+        "text": "心情60/100",
+        "label": "心情",
+        "fillH": 6,
+        "fillBg": "rgb(233, 112, 95)",
+        "trackH": null,
+        "trackBg": null
+       }
+      ],
+      "hero": {
+       "x": 65,
+       "y": 161.8,
+       "w": 300,
+       "h": 300
+      },
+      "quickCount": 3,
+      "actions": [
+       {
+        "rect": {
+         "x": 26.3,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1"
+       },
+       {
+        "rect": {
+         "x": 221,
+         "y": 696.3,
+         "w": 182.7,
+         "h": 87
+        },
+        "opacity": "1"
+       }
+      ]
+     },
+     "overview": {
+      "count": 14,
+      "cats": [
+       {
+        "name": "头饰",
+        "count": "0/34",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发夹",
+        "count": "0/46",
+        "current": "未穿戴",
+        "statusText": "审核中 8",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "眼镜",
+        "count": "1/15",
+        "current": "当前 · 史官明镜",
+        "statusText": "可购 10",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "耳饰",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "成就 8",
+        "statusTone": "tone-neutral",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(154, 160, 166)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "面具",
+        "count": "0/9",
+        "current": "未穿戴",
+        "statusText": "可购 7",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发色",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "上衣",
+        "count": "1/13",
+        "current": "当前 · 长袍",
+        "statusText": "可购 13",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "下衣",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "鞋",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背饰",
+        "count": "0/23",
+        "current": "未穿戴",
+        "statusText": "审核中 3",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "手持",
+        "count": "0/20",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "虹膜",
+        "count": "0/2",
+        "current": "未穿戴",
+        "statusText": "可购 2",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "徽章",
+        "count": "0/6",
+        "current": "未穿戴",
+        "statusText": "待定 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背景",
+        "count": "0/5",
+        "current": "未穿戴",
+        "statusText": "套装 5",
+        "statusTone": "tone-brand",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(90, 103, 216)",
+        "sideOverflow": 0,
+        "rowH": 72
+       }
+      ],
+      "legacyMissing": 0,
+      "legacyHint": 0,
+      "headRect": {
+       "x": 19.3,
+       "y": -223.2,
+       "w": 391.3,
+       "h": 53
+      },
+      "firstCatRect": {
+       "x": 31.3,
+       "y": -68.2,
+       "w": 367.3,
+       "h": 72
+      }
+     },
+     "w04": {
+      "name": "头饰",
+      "sub": "已得 0/34 · 13 件可购",
+      "subFont": "12px",
+      "subLh": "16.2px",
+      "subH": 16.2,
+      "subOverflow": 0,
+      "summaryH": 45.7,
+      "chips": [
+       {
+        "key": "review",
+        "text": "审核1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "pending",
+        "text": "待定1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "coins",
+        "text": "可购13",
+        "title": "可购 13 件 · 180–720 金币",
+        "cls": "pw-status-chip tone-gold",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "achievement",
+        "text": "成就19",
+        "title": "",
+        "cls": "pw-status-chip tone-neutral",
+        "h": 30,
+        "font": "12px"
+       }
+      ],
+      "filters": [
+       "全部 34",
+       "已得 0",
+       "未得 34"
+      ],
+      "filterH": 34,
+      "statusRowH": 37,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "beforeTry": {
+      "cardCount": 34,
+      "worn": null,
+      "coinsAction": {
+       "name": "青衿学士冠",
+       "action": "试穿"
+      }
+     },
+     "picked": {
+      "id": "history-cap",
+      "name": "青衿学士冠"
+     },
+     "trying": {
+      "found": true,
+      "name": "青衿学士冠",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderColor": "rgb(90, 103, 216)",
+      "bg": "rgb(240, 243, 255)",
+      "boxShadow": "rgb(90, 103, 216) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "试穿中",
+       "cls": "pw-flag is-trying",
+       "bg": "rgb(90, 103, 216)",
+       "color": "rgb(255, 255, 255)",
+       "right": 4,
+       "top": 4
+      },
+      "sub": null,
+      "action": {
+       "text": "取消",
+       "cls": "pw-action is-try-text",
+       "bg": "rgba(0, 0, 0, 0)",
+       "color": "rgb(30, 58, 138)",
+       "underline": "underline",
+       "h": 38
+      },
+      "cardsTrying": 1,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "wornSample": {
+      "found": true,
+      "name": "史官明镜",
+      "border": "rgb(167, 220, 198)",
+      "bg": "rgb(244, 251, 247)",
+      "boxShadow": "rgba(4, 120, 87, 0.18) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "穿戴中",
+       "cls": "pw-flag is-worn",
+       "bg": "rgb(236, 253, 245)",
+       "color": "rgb(4, 120, 87)"
+      },
+      "action": {
+       "text": "使用中",
+       "cls": "pw-action is-worn"
+      },
+      "sub": "使用中"
+     },
+     "bottom": {
+      "scrollY": 3198,
+      "lastCard": {
+       "top": 616.4,
+       "bottom": 843
+      },
+      "lastAction": {
+       "top": 798,
+       "bottom": 836,
+       "h": 38
+      },
+      "dock": {
+       "top": 867,
+       "bottom": 932,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "gapAboveDock": 24,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "statusFilter": {
+      "key": "review",
+      "label": "审核1",
+      "result": {
+       "total": 1,
+       "states": [
+        "review"
+       ],
+       "activeChip": "审核1"
+      }
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "profile-shop-about",
+    "ok": true,
+    "ms": 13144,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "headerBottom": 277,
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 138
+      },
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 398,
+       "h": 95
+      },
+      "firstMenuTop": 289,
+      "redZero": false,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       }
+      ],
+      "menuItems": [
+       {
+        "text": "周常任务",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "家长周报",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "知识图鉴",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "我的摘录",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题本",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题复习",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题重练",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无错题",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "清除错题本",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无可清",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       },
+       {
+        "text": "关于与更新",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       }
+      ],
+      "menuTextFont": "16px",
+      "aboutEntry": {
+       "visible": true,
+       "text": "ℹ️关于与更新v2.1.5›",
+       "version": "v2.1.5",
+       "versionFont": "13px",
+       "h": 60,
+       "y": 1656
+      },
+      "aboutCard": {
+       "x": 16,
+       "y": 1652,
+       "w": 398,
+       "h": 68
+      },
+      "aboutInAdvanced": false,
+      "advancedTextLen": 8,
+      "legacyBadgeFont": "13px"
+     },
+     "about": {
+      "sheet": {
+       "x": 0,
+       "y": 409,
+       "w": 430,
+       "h": 523
+      },
+      "text": "关于与更新✕星芽 · 时空探索v2.1.5题库已同步 · 25 册内容包包内资源内容知识卡 299 张 · 25 册答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名诊断信息展开 ›应用更新查看版本说明、检查更新与下载状态",
+      "version": "v2.1.5",
+      "rows": [
+       "题库已同步 · 25 册",
+       "内容包包内资源",
+       "内容知识卡 299 张 · 25 册",
+       "答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0",
+       "平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名"
+      ],
+      "diagDefaultOpen": false,
+      "diagHead": "诊断信息展开 ›",
+      "openUpdateBtn": {
+       "text": "应用更新",
+       "h": 44
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "diag": {
+      "monos": [
+       {
+        "text": "题库哈希：590615cdd6e2",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "内容包版本：包内资源",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "应用版本：v2.1.5",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       }
+      ],
+      "copyText": "复制诊断信息",
+      "copyH": 44
+     },
+     "copyToast": {
+      "label": "copy-diag",
+      "found": true,
+      "text": "已复制诊断信息",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 149.5,
+       "y": 446.5,
+       "w": 131,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "aboutToUpdate": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "aboutOpen": false
+     },
+     "shop": {
+      "balance": {
+       "rect": {
+        "x": 248.4,
+        "y": 132.3,
+        "w": 101.6,
+        "h": 44,
+        "right": 350,
+        "bottom": 176.3
+       },
+       "minH": "44px",
+       "marginRight": "24px",
+       "iconW": 18,
+       "num": "1,280",
+       "numFont": "15px",
+       "getText": "获取",
+       "gapToClose": 24
+      },
+      "close": {
+       "x": 374,
+       "y": 132.3,
+       "w": 44,
+       "h": 44,
+       "right": 418,
+       "bottom": 176.3
+      },
+      "tabs": {
+       "count": 4,
+       "items": [
+        {
+         "key": "badges",
+         "text": "徽章",
+         "active": true,
+         "rect": {
+          "x": 16,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 109.5,
+          "bottom": 233.3
+         }
+        },
+        {
+         "key": "avatars",
+         "text": "头像",
+         "active": false,
+         "rect": {
+          "x": 117.5,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 211,
+          "bottom": 233.3
+         }
+        },
+        {
+         "key": "partner",
+         "text": "伙伴单品",
+         "active": false,
+         "rect": {
+          "x": 219,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 312.5,
+          "bottom": 233.3
+         }
+        },
+        {
+         "key": "theme",
+         "text": "主题",
+         "active": false,
+         "rect": {
+          "x": 320.5,
+          "y": 197.3,
+          "w": 93.5,
+          "h": 36,
+          "right": 414,
+          "bottom": 233.3
+         }
+        }
+       ],
+       "rect": {
+        "x": 0,
+        "y": 189.3,
+        "w": 430,
+        "h": 53,
+        "right": 430,
+        "bottom": 242.3
+       }
+      },
+      "headRect": {
+       "x": 0,
+       "y": 120.3,
+       "w": 430,
+       "h": 69,
+       "right": 430,
+       "bottom": 189.3
+      },
+      "scrollRect": {
+       "x": 0,
+       "y": 242.3,
+       "w": 430,
+       "h": 689.7,
+       "right": 430,
+       "bottom": 932
+      },
+      "scrollTop": 0,
+      "sections": [
+       {
+        "key": "badges",
+        "el": "ref: <Node>",
+        "top": 246.9
+       },
+       {
+        "key": "avatars",
+        "el": "ref: <Node>",
+        "top": 488.7
+       },
+       {
+        "key": "partner",
+        "el": "ref: <Node>",
+        "top": 2550.5
+       },
+       {
+        "key": "theme",
+        "el": "ref: <Node>",
+        "top": 2665
+       },
+       {
+        "key": "collectibles",
+        "el": "ref: <Node>",
+        "top": 3646.8
+       }
+      ],
+      "order": [
+       "shop-sec-badges",
+       "shop-sec-avatars",
+       "shop-sec-partner",
+       "shop-sec-theme",
+       "shop-sec-collectibles"
+      ],
+      "collectibleMeta": "已收录 0/3 · 仅展示不出售",
+      "collectibleTitle": "🧭 成就 / 藏品",
+      "buttons": {
+       "count": 43,
+       "repeatableTrue": 0,
+       "repeatableFalse": 43
+      }
+     },
+     "earn": {
+      "panel": {
+       "text": "怎么获得金币？· 每日一题、闯关答题与周常任务都会奖励金币· 完成每日任务/周常进度还能领取额外金币去答题赚金币 ›收起",
+       "h": 123
+      },
+      "go": {
+       "text": "去答题赚金币 ›",
+       "h": 40
+      },
+      "layerClass": "shop-layer has-earn"
+     },
+     "tabJump": {
+      "active": "头像",
+      "scrollTop": 0,
+      "secTopVsScrollTop": 4.4,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "beforeBuy": {
+      "name": "星际旅人",
+      "repeatable": "false",
+      "coinsBefore": 1280
+     },
+     "afterBuy": {
+      "qtyMaskEver": false,
+      "qtyPanel": false,
+      "coinsAfter": 1200,
+      "ownedBadges": 1,
+      "rowStateText": "使用中"
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 12070,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 139.2,
+         "y": 446.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 123.5,
+         "y": 446.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 130,
+         "y": 446.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 430,
+         "inner": 430
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 123.5,
+        "y": 446.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 130,
+        "y": 446.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 139.2,
+        "y": 446.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "collection",
+    "ok": true,
+    "ms": 5625,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      },
+      "gridRect": {
+       "x": 27.8,
+       "y": 263,
+       "w": 374.5,
+       "h": 238
+      },
+      "rowGap": "11.4667px",
+      "colGap": "normal",
+      "measuredRowGap": 11.5,
+      "cellCount": 9,
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(61, 63, 69)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(111, 114, 108)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 113.3,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       }
+      ],
+      "head": {
+       "x": 13.8,
+       "y": 57.8,
+       "w": 402.5,
+       "h": 121
+      },
+      "firstCell": {
+       "x": 27.8,
+       "y": 263,
+       "w": 71.3,
+       "h": 113.3
+      },
+      "hiddenImgsInLocked": 0
+     },
+     "liveState": "ready",
+     "detail": {
+      "card": {
+       "x": 84.3,
+       "y": 84,
+       "w": 261.4,
+       "h": 383
+      },
+      "intro": {
+       "x": 56.1,
+       "y": 487,
+       "w": 317.7,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "close": {
+       "x": 374,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "dpr": 3,
+      "canvas": {
+       "width": 426,
+       "height": 426,
+       "css": {
+        "w": 142.3,
+        "h": 142.3
+       }
+      },
+      "slotCss": {
+       "w": 142.3,
+       "h": 142.3
+      },
+      "bufferExpected": {
+       "w": 426,
+       "h": 426
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "locked": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "h": 48
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 129.5,
+       "y": 446.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "update",
+    "ok": true,
+    "ms": 5845,
+    "value": {
+     "idle": {
+      "title": "暂无下载任务",
+      "subtitle": "当前 v2.1.5 · 尚未检查更新",
+      "appVersion": "v2.1.5",
+      "lastCheck": "尚未检查",
+      "note": null,
+      "btns": [
+       {
+        "action": "update-back",
+        "text": "返回",
+        "cls": "btn btn-ghost",
+        "rect": {
+         "x": 36,
+         "y": 243,
+         "w": 174,
+         "h": 46
+        }
+       },
+       {
+        "action": "check-update",
+        "text": "检查更新",
+        "cls": "btn btn-primary",
+        "rect": {
+         "x": 222,
+         "y": 243,
+         "w": 172,
+         "h": 46
+        }
+       }
+      ],
+      "meta": {
+       "x": 36,
+       "y": 159,
+       "w": 358,
+       "h": 62
+      },
+      "notes": {
+       "text": "更新说明· 内容包（题库、知识卡、配图）会自动静默更新，不打断答题。· 安装包更新由用户确认后下载；下载过程可随时取消，取消后不会保留未完成的安装包。· 检查更新需要网络连接；网络断开或检查失败会明确提示，不会误报“已是最新”。· 当前 v2.1.5 · 内容包 包内资源",
+       "h": 190,
+       "count": 4
+      },
+      "pageH": 932,
+      "hasLatestClaim": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "checked": {
+      "title": "当前环境不支持应用内更新",
+      "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
+      "lastCheck": "2026-12-20 17:45",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "btnText": "检查更新",
+      "tone": "hero tone-muted",
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "reloaded": {
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:45",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "appVersion": "v2.1.5"
+     },
+     "viaAbout": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:45"
+     },
+     "backNav": {
+      "hash": "#/pages/profile/profile",
+      "updateVisible": false,
+      "profileVisible": true
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "game-q03",
+    "ok": true,
+    "ms": 4502,
+    "value": {
+     "wrongInfo": {
+      "pick": {
+       "idx": 0,
+       "text": "云南元谋"
+      },
+      "res": {
+       "found": true,
+       "resultText": "回答错误 · 正确答案：北京周口店",
+       "resultFont": "18px",
+       "resultColor": "rgb(31, 41, 55)",
+       "markText": "✗",
+       "markCls": "result-mark wrong",
+       "markBg": "rgba(0, 0, 0, 0)",
+       "markBorder": "rgb(185, 28, 28)",
+       "markBorderStyle": "solid",
+       "markColor": "rgb(185, 28, 28)",
+       "correctAnswerBlock": false,
+       "sessionCorrectAnswerCount": 0,
+       "wrongOption": {
+        "border": "rgb(185, 28, 28)",
+        "bg": "rgb(254, 242, 242)",
+        "labelBg": "rgb(185, 28, 28)",
+        "labelColor": "rgb(255, 255, 255)"
+       },
+       "correctOption": {
+        "border": "rgb(23, 163, 74)",
+        "bg": "rgb(235, 247, 239)"
+       },
+       "dimCount": 2,
+       "tip": {
+        "text": "看看解析，下一题再试",
+        "bg": "rgb(249, 250, 251)",
+        "color": "rgb(89, 97, 115)",
+        "borderLeft": "rgba(0, 0, 0, 0)",
+        "borderLeftWidth": "4px"
+       },
+       "explanationTitle": {
+        "text": "📖 解析",
+        "color": "rgb(90, 103, 216)"
+       },
+       "resultLineH": 27,
+       "resultLineDisplay": "flex",
+       "doc": {
+        "sw": 430,
+        "inner": 430
+       }
+      },
+      "attempts": 1
+     },
+     "attempts": 1
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "story-q04",
+    "ok": true,
+    "ms": 4339,
+    "value": {
+     "overlayAppeared": true,
+     "initial": {
+      "overlayBg": "rgba(17, 24, 39, 0.68)",
+      "overlayBackdrop": "blur(3px)",
+      "overlayZ": "9998",
+      "overlayRect": {
+       "x": 0,
+       "y": 0,
+       "w": 430,
+       "h": 932
+      },
+      "cardRect": {
+       "x": 24,
+       "y": 259.1,
+       "w": 382,
+       "h": 413.8
+      },
+      "textFont": "17px",
+      "textLh": "29px",
+      "textLen": 55,
+      "totalClues": 3,
+      "visibleClues": 1,
+      "toggle": {
+       "text": "查看线索（共 3 条）",
+       "h": 44,
+       "exists": true
+      },
+      "start": {
+       "text": "开始答题",
+       "h": 46
+      },
+      "skip": {
+       "text": "跳过",
+       "h": 44
+      },
+      "backgroundOptionVisible": 446,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "expanded": {
+      "visibleClues": 3,
+      "totalClues": 3,
+      "toggleText": "收起线索",
+      "overlayStillOpen": true,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "dismissed": {
+      "overlayOpen": false,
+      "questionVisible": true
+     }
+    }
+   },
+   {
+    "profile": "430x932-dpr3",
+    "step": "achievements",
+    "ok": true,
+    "ms": 10606,
+    "value": {
+     "unlock": {
+      "visible": true,
+      "summaryMode": true,
+      "title": "成就解锁",
+      "name": "获得 12 枚成就",
+      "sub": "展示前 5 枚，完整列表见成就墙",
+      "items": [
+       {
+        "text": "🏆收藏家",
+        "w": 66.5
+       },
+       {
+        "text": "🟩基础扎实",
+        "w": 66.5
+       },
+       {
+        "text": "🎯初出茅庐",
+        "w": 66.5
+       },
+       {
+        "text": "📗渐入佳境",
+        "w": 66.5
+       },
+       {
+        "text": "🌱小有所成",
+        "w": 66.5
+       },
+       {
+        "text": "+7更多",
+        "w": 66.5
+       }
+      ],
+      "icon": "🏆",
+      "close": {
+       "x": 342,
+       "y": 131.5,
+       "w": 44,
+       "h": 44
+      },
+      "closeFont": "16px",
+      "acceptAll": {
+       "text": "全部收下",
+       "h": 63.9,
+       "bg": "linear-gradient(135deg, rgb(102, 126, 234), rgb(118, 75, 162))",
+       "color": "rgb(255, 255, 255)"
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 57,
+       "color": "rgba(255, 255, 255, 0.75)"
+      },
+      "card": {
+       "x": 43,
+       "y": 130.5,
+       "w": 344,
+       "h": 459.3
+      },
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "cardRadius": "18.3467px",
+      "legacyNextBtn": false,
+      "legacyQueueTip": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "afterViewWall": {
+      "overlayOpen": false,
+      "wallVisible": true,
+      "hash": "#/packageQuiz/achievements/achievements"
+     },
+     "a01": {
+      "primary": [
+       {
+        "series": "overview",
+        "text": "全部系列",
+        "active": true,
+        "rect": {
+         "x": 16,
+         "y": 254.8,
+         "w": 127.3,
+         "h": 36
+        }
+       },
+       {
+        "series": "recent",
+        "text": "最近可拿44",
+        "active": false,
+        "rect": {
+         "x": 151.3,
+         "y": 254.8,
+         "w": 127.3,
+         "h": 36
+        }
+       },
+       {
+        "series": "unlocked",
+        "text": "已获得12",
+        "active": false,
+        "rect": {
+         "x": 286.7,
+         "y": 254.8,
+         "w": 127.3,
+         "h": 36
+        }
+       }
+      ],
+      "subCount": 31,
+      "subFirst": [
+       {
+        "series": "answer",
+        "text": "📝答题量2/10",
+        "rect": {
+         "x": 72,
+         "y": 298.8,
+         "w": 104.1,
+         "h": 36.7
+        }
+       },
+       {
+        "series": "correct",
+        "text": "✅答对量1/10",
+        "rect": {
+         "x": 180.7,
+         "y": 298.8,
+         "w": 104.1,
+         "h": 36.7
+        }
+       },
+       {
+        "series": "accuracy",
+        "text": "🎯正确率2/8",
+        "rect": {
+         "x": 289.3,
+         "y": 298.8,
+         "w": 96.4,
+         "h": 36.7
+        }
+       }
+      ],
+      "subLabel": "全部分类",
+      "rail": {
+       "clientW": 358,
+       "innerW": 3439.2,
+       "overflow": 3081.2
+      },
+      "fade": {
+       "w": 16,
+       "display": "block"
+      },
+      "chipH": 36.7,
+      "hasOverviewChip": false,
+      "hasLegacyOverviewLabel": false,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "recentView": {
+      "active": "recent",
+      "panelTitle": "最近可拿",
+      "focusCards": 44,
+      "seriesCards": 0,
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "unlockedView": {
+      "active": "unlocked",
+      "panelTitle": "已获得",
+      "bodyText": "已获得共 12 枚 · 点击查看所属系列🎯初出茅庐答题量已获得完成首次答题📗渐入佳境答题量已获得累计答题 50 题🌱小有所成答对量已获得累计答对 60 题🟢稳过及格线正确率已获得答满 50 题且正确率 ≥60%🟩基础扎实正确率已获",
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "beforeAccept": {
+      "overlay": true,
+      "unlocked": 12,
+      "summary": true
+     },
+     "afterAccept": {
+      "overlay": false,
+      "unlocked": 12,
+      "storageUnlocked": 12
+     },
+     "single": {
+      "visible": true,
+      "summaryMode": false,
+      "title": "成就解锁",
+      "name": "初出茅庐",
+      "desc": "完成首次答题",
+      "summaryItems": [],
+      "next": {
+       "text": "继续探索",
+       "h": 63.9
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 57
+      },
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 430,
+       "inner": 430
+      }
+     },
+     "afterSingle": {
+      "overlay": false,
+      "wallVisible": true
+     }
+    }
+   }
+  ]
+ },
+ "375x812-dpr2": {
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "375x812-dpr2",
+    "step": "home",
+    "ok": true,
+    "ms": 2640,
+    "value": {
+     "doc": {
+      "sw": 375,
+      "inner": 375,
+      "sh": 862
+     },
+     "overflow": 0,
+     "partnerBg": "rgb(238, 240, 255)",
+     "atlasBg": "rgb(255, 247, 230)",
+     "titleColor": "rgb(47, 50, 56)",
+     "titleFont": "16px",
+     "descColor": "rgb(97, 104, 117)",
+     "descFont": "12px",
+     "arrow": {
+      "text": "›",
+      "color": "rgb(138, 144, 156)",
+      "font": "16px",
+      "visible": true
+     },
+     "lockOverlayCount": 0,
+     "locked": [
+      {
+       "title": "历史时间轴",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      },
+      {
+       "title": "地理探索图谱",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      }
+     ],
+     "collect": {
+      "x": 16,
+      "y": 233,
+      "w": 343,
+      "h": 64,
+      "bottom": 297
+     },
+     "entries": 2,
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "allOpacity": null,
+     "taskTop": 123
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "companion-wardrobe",
+    "ok": true,
+    "ms": 9649,
+    "value": {
+     "comp": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "vital": {
+       "x": 16,
+       "y": 581.5,
+       "w": 343,
+       "h": 93
+      },
+      "vitalHead": "Lv.1 初识经验 0/40 · 还差 40",
+      "lv": "Lv.1 初识",
+      "exp": "经验 0/40 · 还差 40",
+      "rows": [
+       {
+        "text": "升级0%",
+        "label": "升级",
+        "fillH": 6,
+        "fillBg": "rgb(90, 103, 216)",
+        "trackH": null,
+        "trackBg": null
+       },
+       {
+        "text": "心情60/100",
+        "label": "心情",
+        "fillH": 6,
+        "fillBg": "rgb(233, 112, 95)",
+        "trackH": null,
+        "trackBg": null
+       }
+      ],
+      "hero": {
+       "x": 37.5,
+       "y": 160,
+       "w": 300,
+       "h": 300
+      },
+      "quickCount": 3,
+      "actions": [
+       {
+        "rect": {
+         "x": 24,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1"
+       },
+       {
+        "rect": {
+         "x": 193.5,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1"
+       }
+      ]
+     },
+     "overview": {
+      "count": 14,
+      "cats": [
+       {
+        "name": "头饰",
+        "count": "0/34",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发夹",
+        "count": "0/46",
+        "current": "未穿戴",
+        "statusText": "审核中 8",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "眼镜",
+        "count": "1/15",
+        "current": "当前 · 史官明镜",
+        "statusText": "可购 10",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "耳饰",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "成就 8",
+        "statusTone": "tone-neutral",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(154, 160, 166)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "面具",
+        "count": "0/9",
+        "current": "未穿戴",
+        "statusText": "可购 7",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发色",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "上衣",
+        "count": "1/13",
+        "current": "当前 · 长袍",
+        "statusText": "可购 13",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "下衣",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "鞋",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背饰",
+        "count": "0/23",
+        "current": "未穿戴",
+        "statusText": "审核中 3",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "手持",
+        "count": "0/20",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "虹膜",
+        "count": "0/2",
+        "current": "未穿戴",
+        "statusText": "可购 2",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "徽章",
+        "count": "0/6",
+        "current": "未穿戴",
+        "statusText": "待定 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背景",
+        "count": "0/5",
+        "current": "未穿戴",
+        "statusText": "套装 5",
+        "statusTone": "tone-brand",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(90, 103, 216)",
+        "sideOverflow": 0,
+        "rowH": 72
+       }
+      ],
+      "legacyMissing": 0,
+      "legacyHint": 0,
+      "headRect": {
+       "x": 17,
+       "y": -283.5,
+       "w": 341,
+       "h": 53
+      },
+      "firstCatRect": {
+       "x": 29,
+       "y": -128.5,
+       "w": 317,
+       "h": 72
+      }
+     },
+     "w04": {
+      "name": "头饰",
+      "sub": "已得 0/34 · 13 件可购",
+      "subFont": "12px",
+      "subLh": "16.2px",
+      "subH": 16.2,
+      "subOverflow": 0,
+      "summaryH": 45.7,
+      "chips": [
+       {
+        "key": "review",
+        "text": "审核1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "pending",
+        "text": "待定1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "coins",
+        "text": "可购13",
+        "title": "可购 13 件 · 180–720 金币",
+        "cls": "pw-status-chip tone-gold",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "achievement",
+        "text": "成就19",
+        "title": "",
+        "cls": "pw-status-chip tone-neutral",
+        "h": 30,
+        "font": "12px"
+       }
+      ],
+      "filters": [
+       "全部 34",
+       "已得 0",
+       "未得 34"
+      ],
+      "filterH": 34,
+      "statusRowH": 37,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "beforeTry": {
+      "cardCount": 34,
+      "worn": null,
+      "coinsAction": {
+       "name": "青衿学士冠",
+       "action": "试穿"
+      }
+     },
+     "picked": {
+      "id": "history-cap",
+      "name": "青衿学士冠"
+     },
+     "trying": {
+      "found": true,
+      "name": "青衿学士冠",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderColor": "rgb(90, 103, 216)",
+      "bg": "rgb(240, 243, 255)",
+      "boxShadow": "rgb(90, 103, 216) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "试穿中",
+       "cls": "pw-flag is-trying",
+       "bg": "rgb(90, 103, 216)",
+       "color": "rgb(255, 255, 255)",
+       "right": 4,
+       "top": 4
+      },
+      "sub": null,
+      "action": {
+       "text": "取消",
+       "cls": "pw-action is-try-text",
+       "bg": "rgba(0, 0, 0, 0)",
+       "color": "rgb(30, 58, 138)",
+       "underline": "underline",
+       "h": 38
+      },
+      "cardsTrying": 1,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "wornSample": {
+      "found": true,
+      "name": "史官明镜",
+      "border": "rgb(167, 220, 198)",
+      "bg": "rgb(244, 251, 247)",
+      "boxShadow": "rgba(4, 120, 87, 0.18) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "穿戴中",
+       "cls": "pw-flag is-worn",
+       "bg": "rgb(236, 253, 245)",
+       "color": "rgb(4, 120, 87)"
+      },
+      "action": {
+       "text": "使用中",
+       "cls": "pw-action is-worn"
+      },
+      "sub": "使用中"
+     },
+     "bottom": {
+      "scrollY": 3148,
+      "lastCard": {
+       "top": 510,
+       "bottom": 722.7
+      },
+      "lastAction": {
+       "top": 677.7,
+       "bottom": 715.7,
+       "h": 38
+      },
+      "dock": {
+       "top": 747,
+       "bottom": 812,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "gapAboveDock": 24.3,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "statusFilter": {
+      "key": "review",
+      "label": "审核1",
+      "result": {
+       "total": 1,
+       "states": [
+        "review"
+       ],
+       "activeChip": "审核1"
+      }
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "profile-shop-about",
+    "ok": true,
+    "ms": 12729,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "headerBottom": 277,
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 138
+      },
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 343,
+       "h": 95
+      },
+      "firstMenuTop": 289,
+      "redZero": false,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       }
+      ],
+      "menuItems": [
+       {
+        "text": "周常任务",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "家长周报",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "知识图鉴",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "我的摘录",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题本",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题复习",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题重练",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无错题",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "清除错题本",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无可清",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       },
+       {
+        "text": "关于与更新",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       }
+      ],
+      "menuTextFont": "16px",
+      "aboutEntry": {
+       "visible": true,
+       "text": "ℹ️关于与更新v2.1.5›",
+       "version": "v2.1.5",
+       "versionFont": "13px",
+       "h": 60,
+       "y": 1651.3
+      },
+      "aboutCard": {
+       "x": 16,
+       "y": 1647.3,
+       "w": 343,
+       "h": 68
+      },
+      "aboutInAdvanced": false,
+      "advancedTextLen": 8,
+      "legacyBadgeFont": "13px"
+     },
+     "about": {
+      "sheet": {
+       "x": 0,
+       "y": 289,
+       "w": 375,
+       "h": 523
+      },
+      "text": "关于与更新✕星芽 · 时空探索v2.1.5题库已同步 · 25 册内容包包内资源内容知识卡 299 张 · 25 册答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名诊断信息展开 ›应用更新查看版本说明、检查更新与下载状态",
+      "version": "v2.1.5",
+      "rows": [
+       "题库已同步 · 25 册",
+       "内容包包内资源",
+       "内容知识卡 299 张 · 25 册",
+       "答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0",
+       "平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名"
+      ],
+      "diagDefaultOpen": false,
+      "diagHead": "诊断信息展开 ›",
+      "openUpdateBtn": {
+       "text": "应用更新",
+       "h": 44
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "diag": {
+      "monos": [
+       {
+        "text": "题库哈希：590615cdd6e2",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "内容包版本：包内资源",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "应用版本：v2.1.5",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       }
+      ],
+      "copyText": "复制诊断信息",
+      "copyH": 44
+     },
+     "copyToast": {
+      "label": "copy-diag",
+      "found": true,
+      "text": "已复制诊断信息",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 122,
+       "y": 386.5,
+       "w": 131,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "aboutToUpdate": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "aboutOpen": false
+     },
+     "shop": {
+      "balance": {
+       "rect": {
+        "x": 193.4,
+        "y": 101.1,
+        "w": 101.6,
+        "h": 44,
+        "right": 295,
+        "bottom": 145.1
+       },
+       "minH": "44px",
+       "marginRight": "24px",
+       "iconW": 18,
+       "num": "1,280",
+       "numFont": "15px",
+       "getText": "获取",
+       "gapToClose": 24
+      },
+      "close": {
+       "x": 319,
+       "y": 101.1,
+       "w": 44,
+       "h": 44,
+       "right": 363,
+       "bottom": 145.1
+      },
+      "tabs": {
+       "count": 4,
+       "items": [
+        {
+         "key": "badges",
+         "text": "徽章",
+         "active": true,
+         "rect": {
+          "x": 16,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 95.8,
+          "bottom": 202.1
+         }
+        },
+        {
+         "key": "avatars",
+         "text": "头像",
+         "active": false,
+         "rect": {
+          "x": 103.8,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 183.5,
+          "bottom": 202.1
+         }
+        },
+        {
+         "key": "partner",
+         "text": "伙伴单品",
+         "active": false,
+         "rect": {
+          "x": 191.5,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 271.3,
+          "bottom": 202.1
+         }
+        },
+        {
+         "key": "theme",
+         "text": "主题",
+         "active": false,
+         "rect": {
+          "x": 279.3,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 359,
+          "bottom": 202.1
+         }
+        }
+       ],
+       "rect": {
+        "x": 0,
+        "y": 158.1,
+        "w": 375,
+        "h": 53,
+        "right": 375,
+        "bottom": 211.1
+       }
+      },
+      "headRect": {
+       "x": 0,
+       "y": 89.1,
+       "w": 375,
+       "h": 69,
+       "right": 375,
+       "bottom": 158.1
+      },
+      "scrollRect": {
+       "x": 0,
+       "y": 211.1,
+       "w": 375,
+       "h": 600.9,
+       "right": 375,
+       "bottom": 812
+      },
+      "scrollTop": 0,
+      "sections": [
+       {
+        "key": "badges",
+        "el": "ref: <Node>",
+        "top": 215.1
+       },
+       {
+        "key": "avatars",
+        "el": "ref: <Node>",
+        "top": 452.6
+       },
+       {
+        "key": "partner",
+        "el": "ref: <Node>",
+        "top": 2510.1
+       },
+       {
+        "key": "theme",
+        "el": "ref: <Node>",
+        "top": 2612.5
+       },
+       {
+        "key": "collectibles",
+        "el": "ref: <Node>",
+        "top": 3590
+       }
+      ],
+      "order": [
+       "shop-sec-badges",
+       "shop-sec-avatars",
+       "shop-sec-partner",
+       "shop-sec-theme",
+       "shop-sec-collectibles"
+      ],
+      "collectibleMeta": "已收录 0/3 · 仅展示不出售",
+      "collectibleTitle": "🧭 成就 / 藏品",
+      "buttons": {
+       "count": 43,
+       "repeatableTrue": 0,
+       "repeatableFalse": 43
+      }
+     },
+     "earn": {
+      "panel": {
+       "text": "怎么获得金币？· 每日一题、闯关答题与周常任务都会奖励金币· 完成每日任务/周常进度还能领取额外金币去答题赚金币 ›收起",
+       "h": 123
+      },
+      "go": {
+       "text": "去答题赚金币 ›",
+       "h": 40
+      },
+      "layerClass": "shop-layer has-earn"
+     },
+     "tabJump": {
+      "active": "头像",
+      "scrollTop": 0,
+      "secTopVsScrollTop": 3.5,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "beforeBuy": {
+      "name": "星际旅人",
+      "repeatable": "false",
+      "coinsBefore": 1280
+     },
+     "afterBuy": {
+      "qtyMaskEver": false,
+      "qtyPanel": false,
+      "coinsAfter": 1200,
+      "ownedBadges": 1,
+      "rowStateText": "使用中"
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 11773,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 111.7,
+         "y": 386.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 96,
+         "y": 386.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 102.5,
+         "y": 386.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 96,
+        "y": 386.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 102.5,
+        "y": 386.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 111.7,
+        "y": 386.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "collection",
+    "ok": true,
+    "ms": 4810,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "gridRect": {
+       "x": 26,
+       "y": 260.1,
+       "w": 323,
+       "h": 216
+      },
+      "rowGap": "10px",
+      "colGap": "normal",
+      "measuredRowGap": 10,
+      "cellCount": 9,
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(61, 63, 69)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(111, 114, 108)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       }
+      ],
+      "head": {
+       "x": 12,
+       "y": 56,
+       "w": 351,
+       "h": 121
+      },
+      "firstCell": {
+       "x": 26,
+       "y": 260.1,
+       "w": 62.2,
+       "h": 103
+      },
+      "hiddenImgsInLocked": 0
+     },
+     "liveState": "ready",
+     "detail": {
+      "card": {
+       "x": 73.5,
+       "y": 84,
+       "w": 228,
+       "h": 334
+      },
+      "intro": {
+       "x": 50.5,
+       "y": 438,
+       "w": 274,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "close": {
+       "x": 319,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "dpr": 2,
+      "canvas": {
+       "width": 248,
+       "height": 248,
+       "css": {
+        "w": 124.1,
+        "h": 124.1
+       }
+      },
+      "slotCss": {
+       "w": 124.1,
+       "h": 124.1
+      },
+      "bufferExpected": {
+       "w": 248,
+       "h": 248
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "locked": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "h": 48
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 102,
+       "y": 386.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "update",
+    "ok": true,
+    "ms": 5710,
+    "value": {
+     "idle": {
+      "title": "暂无下载任务",
+      "subtitle": "当前 v2.1.5 · 尚未检查更新",
+      "appVersion": "v2.1.5",
+      "lastCheck": "尚未检查",
+      "note": null,
+      "btns": [
+       {
+        "action": "update-back",
+        "text": "返回",
+        "cls": "btn btn-ghost",
+        "rect": {
+         "x": 36,
+         "y": 243,
+         "w": 146.5,
+         "h": 46
+        }
+       },
+       {
+        "action": "check-update",
+        "text": "检查更新",
+        "cls": "btn btn-primary",
+        "rect": {
+         "x": 194.5,
+         "y": 243,
+         "w": 144.5,
+         "h": 46
+        }
+       }
+      ],
+      "meta": {
+       "x": 36,
+       "y": 159,
+       "w": 303,
+       "h": 62
+      },
+      "notes": {
+       "text": "更新说明· 内容包（题库、知识卡、配图）会自动静默更新，不打断答题。· 安装包更新由用户确认后下载；下载过程可随时取消，取消后不会保留未完成的安装包。· 检查更新需要网络连接；网络断开或检查失败会明确提示，不会误报“已是最新”。· 当前 v2.1.5 · 内容包 包内资源",
+       "h": 209,
+       "count": 4
+      },
+      "pageH": 812,
+      "hasLatestClaim": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "checked": {
+      "title": "当前环境不支持应用内更新",
+      "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
+      "lastCheck": "2026-12-20 17:46",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "btnText": "检查更新",
+      "tone": "hero tone-muted",
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "reloaded": {
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:46",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "appVersion": "v2.1.5"
+     },
+     "viaAbout": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:46"
+     },
+     "backNav": {
+      "hash": "#/pages/profile/profile",
+      "updateVisible": false,
+      "profileVisible": true
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "game-q03",
+    "ok": true,
+    "ms": 4371,
+    "value": {
+     "wrongInfo": {
+      "pick": {
+       "idx": 0,
+       "text": "约70万年"
+      },
+      "res": {
+       "found": true,
+       "resultText": "回答错误 · 正确答案：约170万年",
+       "resultFont": "18px",
+       "resultColor": "rgb(31, 41, 55)",
+       "markText": "✗",
+       "markCls": "result-mark wrong",
+       "markBg": "rgba(0, 0, 0, 0)",
+       "markBorder": "rgb(185, 28, 28)",
+       "markBorderStyle": "solid",
+       "markColor": "rgb(185, 28, 28)",
+       "correctAnswerBlock": false,
+       "sessionCorrectAnswerCount": 0,
+       "wrongOption": {
+        "border": "rgb(185, 28, 28)",
+        "bg": "rgb(254, 242, 242)",
+        "labelBg": "rgb(185, 28, 28)",
+        "labelColor": "rgb(255, 255, 255)"
+       },
+       "correctOption": {
+        "border": "rgb(23, 163, 74)",
+        "bg": "rgb(235, 247, 239)"
+       },
+       "dimCount": 2,
+       "tip": {
+        "text": "看看解析，下一题再试",
+        "bg": "rgb(249, 250, 251)",
+        "color": "rgb(89, 97, 115)",
+        "borderLeft": "rgba(0, 0, 0, 0)",
+        "borderLeftWidth": "4px"
+       },
+       "explanationTitle": {
+        "text": "📖 解析",
+        "color": "rgb(90, 103, 216)"
+       },
+       "resultLineH": 27,
+       "resultLineDisplay": "flex",
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      },
+      "attempts": 1
+     },
+     "attempts": 1
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "story-q04",
+    "ok": true,
+    "ms": 3381,
+    "value": {
+     "overlayAppeared": true,
+     "initial": {
+      "overlayBg": "rgba(17, 24, 39, 0.68)",
+      "overlayBackdrop": "blur(3px)",
+      "overlayZ": "9998",
+      "overlayRect": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 812
+      },
+      "cardRect": {
+       "x": 24,
+       "y": 184.6,
+       "w": 327,
+       "h": 442.8
+      },
+      "textFont": "17px",
+      "textLh": "29px",
+      "textLen": 55,
+      "totalClues": 3,
+      "visibleClues": 1,
+      "toggle": {
+       "text": "查看线索（共 3 条）",
+       "h": 44,
+       "exists": true
+      },
+      "start": {
+       "text": "开始答题",
+       "h": 46
+      },
+      "skip": {
+       "text": "跳过",
+       "h": 44
+      },
+      "backgroundOptionVisible": 446,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "expanded": {
+      "visibleClues": 3,
+      "totalClues": 3,
+      "toggleText": "收起线索",
+      "overlayStillOpen": true,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "dismissed": {
+      "overlayOpen": false,
+      "questionVisible": true
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr2",
+    "step": "achievements",
+    "ok": true,
+    "ms": 10107,
+    "value": {
+     "unlock": {
+      "visible": true,
+      "summaryMode": true,
+      "title": "成就解锁",
+      "name": "获得 12 枚成就",
+      "sub": "展示前 5 枚，完整列表见成就墙",
+      "items": [
+       {
+        "text": "🏆收藏家",
+        "w": 58
+       },
+       {
+        "text": "🟩基础扎实",
+        "w": 58
+       },
+       {
+        "text": "🎯初出茅庐",
+        "w": 58
+       },
+       {
+        "text": "📗渐入佳境",
+        "w": 58
+       },
+       {
+        "text": "🌱小有所成",
+        "w": 58
+       },
+       {
+        "text": "+7更多",
+        "w": 58
+       }
+      ],
+      "icon": "🏆",
+      "close": {
+       "x": 292.5,
+       "y": 114.7,
+       "w": 44,
+       "h": 44
+      },
+      "closeFont": "16px",
+      "acceptAll": {
+       "text": "全部收下",
+       "h": 55.8,
+       "bg": "linear-gradient(135deg, rgb(102, 126, 234), rgb(118, 75, 162))",
+       "color": "rgb(255, 255, 255)"
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 49.9,
+       "color": "rgba(255, 255, 255, 0.75)"
+      },
+      "card": {
+       "x": 37.5,
+       "y": 113.7,
+       "w": 300,
+       "h": 401.2
+      },
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "cardRadius": "16px",
+      "legacyNextBtn": false,
+      "legacyQueueTip": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "afterViewWall": {
+      "overlayOpen": false,
+      "wallVisible": true,
+      "hash": "#/packageQuiz/achievements/achievements"
+     },
+     "a01": {
+      "primary": [
+       {
+        "series": "overview",
+        "text": "全部系列",
+        "active": true,
+        "rect": {
+         "x": 16,
+         "y": 229.5,
+         "w": 109,
+         "h": 36
+        }
+       },
+       {
+        "series": "recent",
+        "text": "最近可拿44",
+        "active": false,
+        "rect": {
+         "x": 133,
+         "y": 229.5,
+         "w": 109,
+         "h": 36
+        }
+       },
+       {
+        "series": "unlocked",
+        "text": "已获得12",
+        "active": false,
+        "rect": {
+         "x": 250,
+         "y": 229.5,
+         "w": 109,
+         "h": 36
+        }
+       }
+      ],
+      "subCount": 31,
+      "subFirst": [
+       {
+        "series": "answer",
+        "text": "📝答题量2/10",
+        "rect": {
+         "x": 72,
+         "y": 273.5,
+         "w": 91.1,
+         "h": 32
+        }
+       },
+       {
+        "series": "correct",
+        "text": "✅答对量1/10",
+        "rect": {
+         "x": 167.1,
+         "y": 273.5,
+         "w": 91.1,
+         "h": 32
+        }
+       },
+       {
+        "series": "accuracy",
+        "text": "🎯正确率2/8",
+        "rect": {
+         "x": 262.2,
+         "y": 273.5,
+         "w": 84.4,
+         "h": 32
+        }
+       }
+      ],
+      "subLabel": "全部分类",
+      "rail": {
+       "clientW": 303,
+       "innerW": 3012.7,
+       "overflow": 2709.7
+      },
+      "fade": {
+       "w": 16,
+       "display": "block"
+      },
+      "chipH": 32,
+      "hasOverviewChip": false,
+      "hasLegacyOverviewLabel": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "recentView": {
+      "active": "recent",
+      "panelTitle": "最近可拿",
+      "focusCards": 44,
+      "seriesCards": 0,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "unlockedView": {
+      "active": "unlocked",
+      "panelTitle": "已获得",
+      "bodyText": "已获得共 12 枚 · 点击查看所属系列🎯初出茅庐答题量已获得完成首次答题📗渐入佳境答题量已获得累计答题 50 题🌱小有所成答对量已获得累计答对 60 题🟢稳过及格线正确率已获得答满 50 题且正确率 ≥60%🟩基础扎实正确率已获",
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "beforeAccept": {
+      "overlay": true,
+      "unlocked": 12,
+      "summary": true
+     },
+     "afterAccept": {
+      "overlay": false,
+      "unlocked": 12,
+      "storageUnlocked": 12
+     },
+     "single": {
+      "visible": true,
+      "summaryMode": false,
+      "title": "成就解锁",
+      "name": "初出茅庐",
+      "desc": "完成首次答题",
+      "summaryItems": [],
+      "next": {
+       "text": "继续探索",
+       "h": 55.8
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 49.9
+      },
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "afterSingle": {
+      "overlay": false,
+      "wallVisible": true
+     }
+    }
+   }
+  ]
+ },
+ "375x812-dpr3": {
+  "consoleErrors": [],
+  "consoleErrorsUnexpected": [],
+  "steps": [
+   {
+    "profile": "375x812-dpr3",
+    "step": "home",
+    "ok": true,
+    "ms": 2733,
+    "value": {
+     "doc": {
+      "sw": 375,
+      "inner": 375,
+      "sh": 862
+     },
+     "overflow": 0,
+     "partnerBg": "rgb(238, 240, 255)",
+     "atlasBg": "rgb(255, 247, 230)",
+     "titleColor": "rgb(47, 50, 56)",
+     "titleFont": "16px",
+     "descColor": "rgb(97, 104, 117)",
+     "descFont": "12px",
+     "arrow": {
+      "text": "›",
+      "color": "rgb(138, 144, 156)",
+      "font": "16px",
+      "visible": true
+     },
+     "lockOverlayCount": 0,
+     "locked": [
+      {
+       "title": "历史时间轴",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      },
+      {
+       "title": "地理探索图谱",
+       "titleColor": "rgb(107, 114, 128)",
+       "hintText": "答对18道题解锁",
+       "hintFont": "12px",
+       "hintColor": "rgb(107, 114, 128)",
+       "hintH": 16,
+       "hintOverflow": 0,
+       "iconW": 14,
+       "titleHintOverlap": false
+      }
+     ],
+     "collect": {
+      "x": 16,
+      "y": 233,
+      "w": 343,
+      "h": 64,
+      "bottom": 297
+     },
+     "entries": 2,
+     "fourName": "12px",
+     "fourStatus": "11px",
+     "allOpacity": null,
+     "taskTop": 123
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "companion-wardrobe",
+    "ok": true,
+    "ms": 10085,
+    "value": {
+     "comp": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "vital": {
+       "x": 16,
+       "y": 581.5,
+       "w": 343,
+       "h": 93
+      },
+      "vitalHead": "Lv.1 初识经验 0/40 · 还差 40",
+      "lv": "Lv.1 初识",
+      "exp": "经验 0/40 · 还差 40",
+      "rows": [
+       {
+        "text": "升级0%",
+        "label": "升级",
+        "fillH": 6,
+        "fillBg": "rgb(90, 103, 216)",
+        "trackH": null,
+        "trackBg": null
+       },
+       {
+        "text": "心情60/100",
+        "label": "心情",
+        "fillH": 6,
+        "fillBg": "rgb(233, 112, 95)",
+        "trackH": null,
+        "trackBg": null
+       }
+      ],
+      "hero": {
+       "x": 37.5,
+       "y": 160,
+       "w": 300,
+       "h": 300
+      },
+      "quickCount": 3,
+      "actions": [
+       {
+        "rect": {
+         "x": 24,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1"
+       },
+       {
+        "rect": {
+         "x": 193.5,
+         "y": 694.5,
+         "w": 157.5,
+         "h": 87
+        },
+        "opacity": "1"
+       }
+      ]
+     },
+     "overview": {
+      "count": 14,
+      "cats": [
+       {
+        "name": "头饰",
+        "count": "0/34",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发夹",
+        "count": "0/46",
+        "current": "未穿戴",
+        "statusText": "审核中 8",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "眼镜",
+        "count": "1/15",
+        "current": "当前 · 史官明镜",
+        "statusText": "可购 10",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "耳饰",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "成就 8",
+        "statusTone": "tone-neutral",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(154, 160, 166)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "面具",
+        "count": "0/9",
+        "current": "未穿戴",
+        "statusText": "可购 7",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "发色",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "上衣",
+        "count": "1/13",
+        "current": "当前 · 长袍",
+        "statusText": "可购 13",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "下衣",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "鞋",
+        "count": "0/8",
+        "current": "未穿戴",
+        "statusText": "可购 8",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背饰",
+        "count": "0/23",
+        "current": "未穿戴",
+        "statusText": "审核中 3",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "手持",
+        "count": "0/20",
+        "current": "未穿戴",
+        "statusText": "审核中 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "虹膜",
+        "count": "0/2",
+        "current": "未穿戴",
+        "statusText": "可购 2",
+        "statusTone": "tone-gold",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(192, 138, 62)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "徽章",
+        "count": "0/6",
+        "current": "未穿戴",
+        "statusText": "待定 1",
+        "statusTone": "tone-warning",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(217, 119, 6)",
+        "sideOverflow": 0,
+        "rowH": 72
+       },
+       {
+        "name": "背景",
+        "count": "0/5",
+        "current": "未穿戴",
+        "statusText": "套装 5",
+        "statusTone": "tone-brand",
+        "statusColor": "rgb(101, 108, 126)",
+        "statusFont": "12px",
+        "dotW": 8,
+        "dotBg": "rgb(90, 103, 216)",
+        "sideOverflow": 0,
+        "rowH": 72
+       }
+      ],
+      "legacyMissing": 0,
+      "legacyHint": 0,
+      "headRect": {
+       "x": 17,
+       "y": -283.5,
+       "w": 341,
+       "h": 53
+      },
+      "firstCatRect": {
+       "x": 29,
+       "y": -128.5,
+       "w": 317,
+       "h": 72
+      }
+     },
+     "w04": {
+      "name": "头饰",
+      "sub": "已得 0/34 · 13 件可购",
+      "subFont": "12px",
+      "subLh": "16.2px",
+      "subH": 16.2,
+      "subOverflow": 0,
+      "summaryH": 45.7,
+      "chips": [
+       {
+        "key": "review",
+        "text": "审核1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "pending",
+        "text": "待定1",
+        "title": "",
+        "cls": "pw-status-chip tone-warning",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "coins",
+        "text": "可购13",
+        "title": "可购 13 件 · 180–720 金币",
+        "cls": "pw-status-chip tone-gold",
+        "h": 30,
+        "font": "12px"
+       },
+       {
+        "key": "achievement",
+        "text": "成就19",
+        "title": "",
+        "cls": "pw-status-chip tone-neutral",
+        "h": 30,
+        "font": "12px"
+       }
+      ],
+      "filters": [
+       "全部 34",
+       "已得 0",
+       "未得 34"
+      ],
+      "filterH": 34,
+      "statusRowH": 37,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "beforeTry": {
+      "cardCount": 34,
+      "worn": null,
+      "coinsAction": {
+       "name": "青衿学士冠",
+       "action": "试穿"
+      }
+     },
+     "picked": {
+      "id": "history-cap",
+      "name": "青衿学士冠"
+     },
+     "trying": {
+      "found": true,
+      "name": "青衿学士冠",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderColor": "rgb(90, 103, 216)",
+      "bg": "rgb(240, 243, 255)",
+      "boxShadow": "rgb(90, 103, 216) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "试穿中",
+       "cls": "pw-flag is-trying",
+       "bg": "rgb(90, 103, 216)",
+       "color": "rgb(255, 255, 255)",
+       "right": 4,
+       "top": 4
+      },
+      "sub": null,
+      "action": {
+       "text": "取消",
+       "cls": "pw-action is-try-text",
+       "bg": "rgba(0, 0, 0, 0)",
+       "color": "rgb(30, 58, 138)",
+       "underline": "underline",
+       "h": 38
+      },
+      "cardsTrying": 1,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "wornSample": {
+      "found": true,
+      "name": "史官明镜",
+      "border": "rgb(167, 220, 198)",
+      "bg": "rgb(244, 251, 247)",
+      "boxShadow": "rgba(4, 120, 87, 0.18) 0px 0px 0px 1px inset",
+      "flag": {
+       "text": "穿戴中",
+       "cls": "pw-flag is-worn",
+       "bg": "rgb(236, 253, 245)",
+       "color": "rgb(4, 120, 87)"
+      },
+      "action": {
+       "text": "使用中",
+       "cls": "pw-action is-worn"
+      },
+      "sub": "使用中"
+     },
+     "bottom": {
+      "scrollY": 3148,
+      "lastCard": {
+       "top": 510,
+       "bottom": 722.7
+      },
+      "lastAction": {
+       "top": 677.7,
+       "bottom": 715.7,
+       "h": 38
+      },
+      "dock": {
+       "top": 747,
+       "bottom": 812,
+       "h": 65
+      },
+      "dockAtViewportBottom": true,
+      "lastActionVisibleAboveDock": true,
+      "gapAboveDock": 24.3,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "statusFilter": {
+      "key": "review",
+      "label": "审核1",
+      "result": {
+       "total": 1,
+       "states": [
+        "review"
+       ],
+       "activeChip": "审核1"
+      }
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "profile-shop-about",
+    "ok": true,
+    "ms": 13145,
+    "value": {
+     "prof": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "headerBottom": 277,
+      "userCard": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 138
+      },
+      "avatar": {
+       "x": 20,
+       "y": 20,
+       "w": 68,
+       "h": 68
+      },
+      "titleCard": {
+       "x": 16,
+       "y": 122,
+       "w": 343,
+       "h": 95
+      },
+      "firstMenuTop": 289,
+      "redZero": false,
+      "badges": [
+       {
+        "text": "本周 0/8",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       },
+       {
+        "text": "已收录 0/299",
+        "bg": "rgb(240, 243, 255)",
+        "color": "rgb(30, 58, 138)",
+        "font": "13px"
+       }
+      ],
+      "menuItems": [
+       {
+        "text": "周常任务",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "家长周报",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "知识图鉴",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "我的摘录",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题本",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题复习",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "错题重练",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无错题",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "block"
+       },
+       {
+        "text": "清除错题本",
+        "h": 60,
+        "disabled": true,
+        "opacity": "1",
+        "textColor": "rgb(154, 160, 166)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "grayscale(1)",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": "暂无可清",
+        "reasonColor": "rgb(154, 160, 166)",
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       },
+       {
+        "text": "关于与更新",
+        "h": 60,
+        "disabled": false,
+        "opacity": "1",
+        "textColor": "rgb(31, 41, 55)",
+        "textFont": "16px",
+        "iconW": 24,
+        "iconH": 24,
+        "iconFilter": "none",
+        "iconColor": "rgb(89, 97, 115)",
+        "reason": null,
+        "reasonColor": null,
+        "afterH": "1px",
+        "afterLeft": "72px",
+        "afterDisplay": "none"
+       }
+      ],
+      "menuTextFont": "16px",
+      "aboutEntry": {
+       "visible": true,
+       "text": "ℹ️关于与更新v2.1.5›",
+       "version": "v2.1.5",
+       "versionFont": "13px",
+       "h": 60,
+       "y": 1651.3
+      },
+      "aboutCard": {
+       "x": 16,
+       "y": 1647.3,
+       "w": 343,
+       "h": 68
+      },
+      "aboutInAdvanced": false,
+      "advancedTextLen": 8,
+      "legacyBadgeFont": "13px"
+     },
+     "about": {
+      "sheet": {
+       "x": 0,
+       "y": 289,
+       "w": 375,
+       "h": 523
+      },
+      "text": "关于与更新✕星芽 · 时空探索v2.1.5题库已同步 · 25 册内容包包内资源内容知识卡 299 张 · 25 册答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名诊断信息展开 ›应用更新查看版本说明、检查更新与下载状态",
+      "version": "v2.1.5",
+      "rows": [
+       "题库已同步 · 25 册",
+       "内容包包内资源",
+       "内容知识卡 299 张 · 25 册",
+       "答题音乐李斯特《钟》，Nano Yozakura 演奏，CC BY 3.0",
+       "平时音乐Lofi Beat Loop（Seth_Makes_Sounds），CC0 免署名"
+      ],
+      "diagDefaultOpen": false,
+      "diagHead": "诊断信息展开 ›",
+      "openUpdateBtn": {
+       "text": "应用更新",
+       "h": 44
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "diag": {
+      "monos": [
+       {
+        "text": "题库哈希：590615cdd6e2",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "内容包版本：包内资源",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       },
+       {
+        "text": "应用版本：v2.1.5",
+        "font": "12px",
+        "lh": "18px",
+        "family": "SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+        "color": "rgb(89, 97, 115)"
+       }
+      ],
+      "copyText": "复制诊断信息",
+      "copyH": 44
+     },
+     "copyToast": {
+      "label": "copy-diag",
+      "found": true,
+      "text": "已复制诊断信息",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 122,
+       "y": 386.5,
+       "w": 131,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "aboutToUpdate": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "aboutOpen": false
+     },
+     "shop": {
+      "balance": {
+       "rect": {
+        "x": 193.4,
+        "y": 101.1,
+        "w": 101.6,
+        "h": 44,
+        "right": 295,
+        "bottom": 145.1
+       },
+       "minH": "44px",
+       "marginRight": "24px",
+       "iconW": 18,
+       "num": "1,280",
+       "numFont": "15px",
+       "getText": "获取",
+       "gapToClose": 24
+      },
+      "close": {
+       "x": 319,
+       "y": 101.1,
+       "w": 44,
+       "h": 44,
+       "right": 363,
+       "bottom": 145.1
+      },
+      "tabs": {
+       "count": 4,
+       "items": [
+        {
+         "key": "badges",
+         "text": "徽章",
+         "active": true,
+         "rect": {
+          "x": 16,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 95.8,
+          "bottom": 202.1
+         }
+        },
+        {
+         "key": "avatars",
+         "text": "头像",
+         "active": false,
+         "rect": {
+          "x": 103.8,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 183.5,
+          "bottom": 202.1
+         }
+        },
+        {
+         "key": "partner",
+         "text": "伙伴单品",
+         "active": false,
+         "rect": {
+          "x": 191.5,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 271.3,
+          "bottom": 202.1
+         }
+        },
+        {
+         "key": "theme",
+         "text": "主题",
+         "active": false,
+         "rect": {
+          "x": 279.3,
+          "y": 166.1,
+          "w": 79.8,
+          "h": 36,
+          "right": 359,
+          "bottom": 202.1
+         }
+        }
+       ],
+       "rect": {
+        "x": 0,
+        "y": 158.1,
+        "w": 375,
+        "h": 53,
+        "right": 375,
+        "bottom": 211.1
+       }
+      },
+      "headRect": {
+       "x": 0,
+       "y": 89.1,
+       "w": 375,
+       "h": 69,
+       "right": 375,
+       "bottom": 158.1
+      },
+      "scrollRect": {
+       "x": 0,
+       "y": 211.1,
+       "w": 375,
+       "h": 600.9,
+       "right": 375,
+       "bottom": 812
+      },
+      "scrollTop": 0,
+      "sections": [
+       {
+        "key": "badges",
+        "el": "ref: <Node>",
+        "top": 215.1
+       },
+       {
+        "key": "avatars",
+        "el": "ref: <Node>",
+        "top": 452.6
+       },
+       {
+        "key": "partner",
+        "el": "ref: <Node>",
+        "top": 2510.1
+       },
+       {
+        "key": "theme",
+        "el": "ref: <Node>",
+        "top": 2612.5
+       },
+       {
+        "key": "collectibles",
+        "el": "ref: <Node>",
+        "top": 3590
+       }
+      ],
+      "order": [
+       "shop-sec-badges",
+       "shop-sec-avatars",
+       "shop-sec-partner",
+       "shop-sec-theme",
+       "shop-sec-collectibles"
+      ],
+      "collectibleMeta": "已收录 0/3 · 仅展示不出售",
+      "collectibleTitle": "🧭 成就 / 藏品",
+      "buttons": {
+       "count": 43,
+       "repeatableTrue": 0,
+       "repeatableFalse": 43
+      }
+     },
+     "earn": {
+      "panel": {
+       "text": "怎么获得金币？· 每日一题、闯关答题与周常任务都会奖励金币· 完成每日任务/周常进度还能领取额外金币去答题赚金币 ›收起",
+       "h": 123
+      },
+      "go": {
+       "text": "去答题赚金币 ›",
+       "h": 40
+      },
+      "layerClass": "shop-layer has-earn"
+     },
+     "tabJump": {
+      "active": "头像",
+      "scrollTop": 0,
+      "secTopVsScrollTop": 3.5,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "earnNav": {
+      "hash": "#/",
+      "shopOpen": false,
+      "homeVisible": true
+     },
+     "beforeBuy": {
+      "name": "星际旅人",
+      "repeatable": "false",
+      "coinsBefore": 1280
+     },
+     "afterBuy": {
+      "qtyMaskEver": false,
+      "qtyPanel": false,
+      "coinsAfter": 1200,
+      "ownedBadges": 1,
+      "rowStateText": "使用中"
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "qa-b13-01-toasts",
+    "ok": true,
+    "ms": 12000,
+    "value": {
+     "catCount": 14,
+     "evaluated": [
+      {
+       "state": "coins",
+       "ok": true,
+       "card": {
+        "state": "coins",
+        "id": "history-cap",
+        "name": "青衿学士冠",
+        "price": 200,
+        "sub": "还差 200 金币"
+       },
+       "detailText": {
+        "name": "青衿学士冠",
+        "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+        "primary": "金币不足 · 还差 200"
+       },
+       "toast": {
+        "label": "shop-coins",
+        "found": true,
+        "text": "金币不足 · 还差 200",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 111.7,
+         "y": 386.5,
+         "w": 151.6,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "review",
+       "ok": true,
+       "card": {
+        "state": "review",
+        "id": "cw8-hat-general-plume",
+        "name": "棕金兜鍪红缨头饰",
+        "price": 0,
+        "sub": "审核中 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "棕金兜鍪红缨头饰",
+        "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+        "primary": "审核中"
+       },
+       "toast": {
+        "label": "shop-review",
+        "found": true,
+        "text": "内容审核中，暂不可购买",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 96,
+         "y": 386.5,
+         "w": 183,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      },
+      {
+       "state": "pending",
+       "ok": true,
+       "card": {
+        "state": "pending",
+        "id": "b6-hat-perfect-orbit",
+        "name": "全对星环",
+        "price": 0,
+        "sub": "成就待定 · 暂不可获得"
+       },
+       "detailText": {
+        "name": "全对星环",
+        "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+        "primary": "成就待定"
+       },
+       "toast": {
+        "label": "shop-pending",
+        "found": true,
+        "text": "成就待定，暂不可获得",
+        "zIndex": "3000",
+        "pointerEvents": "none",
+        "ancestorZ": 3000,
+        "rect": {
+         "x": 102.5,
+         "y": 386.5,
+         "w": 170,
+         "h": 39
+        },
+        "topTag": "p.uni-simple-toast__text",
+        "topmost": true,
+        "visible": true,
+        "modalOpen": true,
+        "doc": {
+         "sw": 375,
+         "inner": 375
+        }
+       }
+      }
+     ],
+     "review": {
+      "ok": true,
+      "card": {
+       "state": "review",
+       "id": "cw8-hat-general-plume",
+       "name": "棕金兜鍪红缨头饰",
+       "price": 0,
+       "sub": "审核中 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "棕金兜鍪红缨头饰",
+       "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+       "primary": "审核中"
+      },
+      "toast": {
+       "label": "shop-review",
+       "found": true,
+       "text": "内容审核中，暂不可购买",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 96,
+        "y": 386.5,
+        "w": 183,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "pending": {
+      "ok": true,
+      "card": {
+       "state": "pending",
+       "id": "b6-hat-perfect-orbit",
+       "name": "全对星环",
+       "price": 0,
+       "sub": "成就待定 · 暂不可获得"
+      },
+      "detailText": {
+       "name": "全对星环",
+       "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+       "primary": "成就待定"
+      },
+      "toast": {
+       "label": "shop-pending",
+       "found": true,
+       "text": "成就待定，暂不可获得",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 102.5,
+        "y": 386.5,
+        "w": 170,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "coins": {
+      "ok": true,
+      "card": {
+       "state": "coins",
+       "id": "history-cap",
+       "name": "青衿学士冠",
+       "price": 200,
+       "sub": "还差 200 金币"
+      },
+      "detailText": {
+       "name": "青衿学士冠",
+       "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+       "primary": "金币不足 · 还差 200"
+      },
+      "toast": {
+       "label": "shop-coins",
+       "found": true,
+       "text": "金币不足 · 还差 200",
+       "zIndex": "3000",
+       "pointerEvents": "none",
+       "ancestorZ": 3000,
+       "rect": {
+        "x": 111.7,
+        "y": 386.5,
+        "w": 151.6,
+        "h": 39
+       },
+       "topTag": "p.uni-simple-toast__text",
+       "topmost": true,
+       "visible": true,
+       "modalOpen": true,
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      }
+     },
+     "missing": []
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "collection",
+    "ok": true,
+    "ms": 5341,
+    "value": {
+     "grid": {
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      },
+      "gridRect": {
+       "x": 26,
+       "y": 260.1,
+       "w": 323,
+       "h": 216
+      },
+      "rowGap": "10px",
+      "colGap": "normal",
+      "measuredRowGap": 10,
+      "cellCount": 9,
+      "cells": [
+       {
+        "locked": false,
+        "name": "燧石火种",
+        "rarity": "普通",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(61, 63, 69)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(111, 114, 108)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 2",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       },
+       {
+        "locked": true,
+        "name": "未发现",
+        "rarity": "专属残片 0",
+        "h": 103,
+        "nameFont": "12px",
+        "nameLh": "16px",
+        "nameColor": "rgb(125, 128, 125)",
+        "nameH": 16,
+        "nameLines": 1,
+        "rarityFont": "11px",
+        "rarityLh": "14px",
+        "rarityColor": "rgb(125, 128, 125)"
+       }
+      ],
+      "head": {
+       "x": 12,
+       "y": 56,
+       "w": 351,
+       "h": 121
+      },
+      "firstCell": {
+       "x": 26,
+       "y": 260.1,
+       "w": 62.2,
+       "h": 103
+      },
+      "hiddenImgsInLocked": 0
+     },
+     "liveState": "ready",
+     "detail": {
+      "card": {
+       "x": 73.5,
+       "y": 84,
+       "w": 228,
+       "h": 334
+      },
+      "intro": {
+       "x": 50.5,
+       "y": 438,
+       "w": 274,
+       "h": 48
+      },
+      "gap": 20,
+      "rotor": "matrix(1, 0, 0, 1, 0, 0)",
+      "close": {
+       "x": 319,
+       "y": 12,
+       "w": 44,
+       "h": 44
+      },
+      "dpr": 3,
+      "canvas": {
+       "width": 372,
+       "height": 372,
+       "css": {
+        "w": 124.1,
+        "h": 124.1
+       }
+      },
+      "slotCss": {
+       "w": 124.1,
+       "h": 124.1
+      },
+      "bufferExpected": {
+       "w": 372,
+       "h": 372
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "locked": {
+      "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 2通用残片 5兑换藏品通用换专属 3:1通用残片兑换",
+      "imgs": 2,
+      "canvas": false,
+      "hasRarity": false,
+      "hasSerial": false
+     },
+     "confirmShort": {
+      "title": "兑换未发现藏品",
+      "desc": "需要专属残片 24 片（现有 2 片，还差 22 片）。",
+      "label": "还差 22 片",
+      "cls": "collection-detail-btn exchange-confirm is-short",
+      "h": 48
+     },
+     "qaCollectionToast": {
+      "label": "collection-exchange-short",
+      "found": true,
+      "text": "专属残片不足 · 还差 22",
+      "zIndex": "3000",
+      "pointerEvents": "none",
+      "ancestorZ": 3000,
+      "rect": {
+       "x": 102,
+       "y": 386.5,
+       "w": 171.1,
+       "h": 39
+      },
+      "topTag": "p.uni-simple-toast__text",
+      "topmost": true,
+      "visible": true,
+      "modalOpen": true,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "update",
+    "ok": true,
+    "ms": 5815,
+    "value": {
+     "idle": {
+      "title": "暂无下载任务",
+      "subtitle": "当前 v2.1.5 · 尚未检查更新",
+      "appVersion": "v2.1.5",
+      "lastCheck": "尚未检查",
+      "note": null,
+      "btns": [
+       {
+        "action": "update-back",
+        "text": "返回",
+        "cls": "btn btn-ghost",
+        "rect": {
+         "x": 36,
+         "y": 243,
+         "w": 146.5,
+         "h": 46
+        }
+       },
+       {
+        "action": "check-update",
+        "text": "检查更新",
+        "cls": "btn btn-primary",
+        "rect": {
+         "x": 194.5,
+         "y": 243,
+         "w": 144.5,
+         "h": 46
+        }
+       }
+      ],
+      "meta": {
+       "x": 36,
+       "y": 159,
+       "w": 303,
+       "h": 62
+      },
+      "notes": {
+       "text": "更新说明· 内容包（题库、知识卡、配图）会自动静默更新，不打断答题。· 安装包更新由用户确认后下载；下载过程可随时取消，取消后不会保留未完成的安装包。· 检查更新需要网络连接；网络断开或检查失败会明确提示，不会误报“已是最新”。· 当前 v2.1.5 · 内容包 包内资源",
+       "h": 209,
+       "count": 4
+      },
+      "pageH": 812,
+      "hasLatestClaim": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "checked": {
+      "title": "当前环境不支持应用内更新",
+      "subtitle": "当前 v2.1.5 · 仅 Android 客户端支持应用内更新",
+      "lastCheck": "2026-12-20 17:47",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "btnText": "检查更新",
+      "tone": "hero tone-muted",
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "reloaded": {
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:47",
+      "note": "当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。",
+      "appVersion": "v2.1.5"
+     },
+     "viaAbout": {
+      "hash": "#/pages/update/update",
+      "updateVisible": true,
+      "title": "当前环境不支持应用内更新",
+      "lastCheck": "2026-12-20 17:47"
+     },
+     "backNav": {
+      "hash": "#/pages/profile/profile",
+      "updateVisible": false,
+      "profileVisible": true
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "game-q03",
+    "ok": true,
+    "ms": 4376,
+    "value": {
+     "wrongInfo": {
+      "pick": {
+       "idx": 0,
+       "text": "磨制石器"
+      },
+      "res": {
+       "found": true,
+       "resultText": "回答错误 · 正确答案：打制石器",
+       "resultFont": "18px",
+       "resultColor": "rgb(31, 41, 55)",
+       "markText": "✗",
+       "markCls": "result-mark wrong",
+       "markBg": "rgba(0, 0, 0, 0)",
+       "markBorder": "rgb(185, 28, 28)",
+       "markBorderStyle": "solid",
+       "markColor": "rgb(185, 28, 28)",
+       "correctAnswerBlock": false,
+       "sessionCorrectAnswerCount": 0,
+       "wrongOption": {
+        "border": "rgb(185, 28, 28)",
+        "bg": "rgb(254, 242, 242)",
+        "labelBg": "rgb(185, 28, 28)",
+        "labelColor": "rgb(255, 255, 255)"
+       },
+       "correctOption": {
+        "border": "rgb(23, 163, 74)",
+        "bg": "rgb(235, 247, 239)"
+       },
+       "dimCount": 2,
+       "tip": {
+        "text": "看看解析，下一题再试",
+        "bg": "rgb(249, 250, 251)",
+        "color": "rgb(89, 97, 115)",
+        "borderLeft": "rgba(0, 0, 0, 0)",
+        "borderLeftWidth": "4px"
+       },
+       "explanationTitle": {
+        "text": "📖 解析",
+        "color": "rgb(90, 103, 216)"
+       },
+       "resultLineH": 27,
+       "resultLineDisplay": "flex",
+       "doc": {
+        "sw": 375,
+        "inner": 375
+       }
+      },
+      "attempts": 1
+     },
+     "attempts": 1
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "story-q04",
+    "ok": true,
+    "ms": 3750,
+    "value": {
+     "overlayAppeared": true,
+     "initial": {
+      "overlayBg": "rgba(17, 24, 39, 0.68)",
+      "overlayBackdrop": "blur(3px)",
+      "overlayZ": "9998",
+      "overlayRect": {
+       "x": 0,
+       "y": 0,
+       "w": 375,
+       "h": 812
+      },
+      "cardRect": {
+       "x": 24,
+       "y": 184.6,
+       "w": 327,
+       "h": 442.8
+      },
+      "textFont": "17px",
+      "textLh": "29px",
+      "textLen": 55,
+      "totalClues": 3,
+      "visibleClues": 1,
+      "toggle": {
+       "text": "查看线索（共 3 条）",
+       "h": 44,
+       "exists": true
+      },
+      "start": {
+       "text": "开始答题",
+       "h": 46
+      },
+      "skip": {
+       "text": "跳过",
+       "h": 44
+      },
+      "backgroundOptionVisible": 446,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "expanded": {
+      "visibleClues": 3,
+      "totalClues": 3,
+      "toggleText": "收起线索",
+      "overlayStillOpen": true,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "dismissed": {
+      "overlayOpen": false,
+      "questionVisible": true
+     }
+    }
+   },
+   {
+    "profile": "375x812-dpr3",
+    "step": "achievements",
+    "ok": true,
+    "ms": 10548,
+    "value": {
+     "unlock": {
+      "visible": true,
+      "summaryMode": true,
+      "title": "成就解锁",
+      "name": "获得 12 枚成就",
+      "sub": "展示前 5 枚，完整列表见成就墙",
+      "items": [
+       {
+        "text": "🏆收藏家",
+        "w": 58
+       },
+       {
+        "text": "🟩基础扎实",
+        "w": 58
+       },
+       {
+        "text": "🎯初出茅庐",
+        "w": 58
+       },
+       {
+        "text": "📗渐入佳境",
+        "w": 58
+       },
+       {
+        "text": "🌱小有所成",
+        "w": 58
+       },
+       {
+        "text": "+7更多",
+        "w": 58
+       }
+      ],
+      "icon": "🏆",
+      "close": {
+       "x": 292.5,
+       "y": 114.7,
+       "w": 44,
+       "h": 44
+      },
+      "closeFont": "16px",
+      "acceptAll": {
+       "text": "全部收下",
+       "h": 55.8,
+       "bg": "linear-gradient(135deg, rgb(102, 126, 234), rgb(118, 75, 162))",
+       "color": "rgb(255, 255, 255)"
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 49.9,
+       "color": "rgba(255, 255, 255, 0.75)"
+      },
+      "card": {
+       "x": 37.5,
+       "y": 113.7,
+       "w": 300,
+       "h": 401.2
+      },
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "cardRadius": "16px",
+      "legacyNextBtn": false,
+      "legacyQueueTip": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "afterViewWall": {
+      "overlayOpen": false,
+      "wallVisible": true,
+      "hash": "#/packageQuiz/achievements/achievements"
+     },
+     "a01": {
+      "primary": [
+       {
+        "series": "overview",
+        "text": "全部系列",
+        "active": true,
+        "rect": {
+         "x": 16,
+         "y": 229.5,
+         "w": 109,
+         "h": 36
+        }
+       },
+       {
+        "series": "recent",
+        "text": "最近可拿44",
+        "active": false,
+        "rect": {
+         "x": 133,
+         "y": 229.5,
+         "w": 109,
+         "h": 36
+        }
+       },
+       {
+        "series": "unlocked",
+        "text": "已获得12",
+        "active": false,
+        "rect": {
+         "x": 250,
+         "y": 229.5,
+         "w": 109,
+         "h": 36
+        }
+       }
+      ],
+      "subCount": 31,
+      "subFirst": [
+       {
+        "series": "answer",
+        "text": "📝答题量2/10",
+        "rect": {
+         "x": 72,
+         "y": 273.5,
+         "w": 91.1,
+         "h": 32
+        }
+       },
+       {
+        "series": "correct",
+        "text": "✅答对量1/10",
+        "rect": {
+         "x": 167.1,
+         "y": 273.5,
+         "w": 91.1,
+         "h": 32
+        }
+       },
+       {
+        "series": "accuracy",
+        "text": "🎯正确率2/8",
+        "rect": {
+         "x": 262.2,
+         "y": 273.5,
+         "w": 84.4,
+         "h": 32
+        }
+       }
+      ],
+      "subLabel": "全部分类",
+      "rail": {
+       "clientW": 303,
+       "innerW": 3012.7,
+       "overflow": 2709.7
+      },
+      "fade": {
+       "w": 16,
+       "display": "block"
+      },
+      "chipH": 32,
+      "hasOverviewChip": false,
+      "hasLegacyOverviewLabel": false,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "recentView": {
+      "active": "recent",
+      "panelTitle": "最近可拿",
+      "focusCards": 44,
+      "seriesCards": 0,
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "unlockedView": {
+      "active": "unlocked",
+      "panelTitle": "已获得",
+      "bodyText": "已获得共 12 枚 · 点击查看所属系列🎯初出茅庐答题量已获得完成首次答题📗渐入佳境答题量已获得累计答题 50 题🌱小有所成答对量已获得累计答对 60 题🟢稳过及格线正确率已获得答满 50 题且正确率 ≥60%🟩基础扎实正确率已获",
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "beforeAccept": {
+      "overlay": true,
+      "unlocked": 12,
+      "summary": true
+     },
+     "afterAccept": {
+      "overlay": false,
+      "unlocked": 12,
+      "storageUnlocked": 12
+     },
+     "single": {
+      "visible": true,
+      "summaryMode": false,
+      "title": "成就解锁",
+      "name": "初出茅庐",
+      "desc": "完成首次答题",
+      "summaryItems": [],
+      "next": {
+       "text": "继续探索",
+       "h": 55.8
+      },
+      "viewWall": {
+       "text": "查看成就墙",
+       "h": 49.9
+      },
+      "close": {
+       "w": 44,
+       "h": 44
+      },
+      "doc": {
+       "sw": 375,
+       "inner": 375
+      }
+     },
+     "afterSingle": {
+      "overlay": false,
+      "wallVisible": true
+     }
+    }
+   }
+  ]
+ }
+}

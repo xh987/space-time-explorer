@@ -1,0 +1,175 @@
+# 星芽 2.1.5 正式版发布与验收报告
+
+- 版本：`2.1.5` / versionCode `2028`（四文件统一：`package.json`、`src/manifest.json`、`android/app/build.gradle`、`updates/version.json`）
+- `contentVersion`：保持 `2026121503` 未动；`updates/version.json` 的 `packages.apk` 指针保持 `apk/spacetime-2.1.4-2014.apk`（14,139,420 B / sha256 `2b9381…789f`）未动，留给发布工程师填写；`packages.content` 未动
+- 审查包：`ui-review-beta13.zip`（sha256 `513e29b0a261aa90102462944740aa6f0afbd9bcb180bf4c250979a063352860`，已核对）
+- 本地提交（分支 `feat/xingya-beta9`，未 push、未打包 APK）：
+  - `9089c00` feat(xingya): 2.1.5 UI 审查剩余 17 条修复
+  - `4e05207` chore(xingya): 版本 2.1.5 / versionCode 2028
+  - 本报告随后单独提交（`docs(xingya): 2.1.5 发布与归档报告`）
+- H5 归档（由干净 HEAD `4e05207` 构建，`git status` 干净，构建后已还原被改写的 `src/static/quiz/manifest.json`）：
+  - 路径：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e05207.tar.gz`
+  - 大小：**44,818,989 B**（42.74 MiB）
+  - sha256：**`77ed7be5eae6beee5a34bc3bcce3055221c9b0c8f644272cc43ef6e1401cd708`**
+  - 条目数：**2280**（普通文件 **2206** + 目录 **74**，含 `h5/` 根）
+- 验收环境：Playwright + 本机 Chrome（headless，`serviceWorkers: block`，`reducedMotion: reduce`），430×932 / 375×812 × DPR2 / DPR3；Asia/Shanghai 2026-12-20。
+
+## 1. 范围与原则
+
+本次只处理审查报告剩余 17 条，并回归 beta.14 已修的 22 条与 QA-B13-01：
+
+- 首页/伙伴：H03、H04、C03
+- 衣橱：W04、W05、W06
+- 商店：S02、S03、S04
+- 答题：Q03、Q04
+- 收藏：K03
+- 成就：A01、A03
+- 个人/关于/更新：P03、P04、U01
+
+**17 条全部 fixed，无 blocked、无静默跳过。** 未改存档结构、核心业务规则、题库/内容包数据；S04 只加可重复商品的通用数量层与事务入口（当前商店目录没有任何 `repeatable: true` 商品，未伪造商品，唯一商品仍保持单件）；A03 只加批量庆祝层界面与“收下/查看成就墙”编排，未伪造成就。QA beta.14 新缺陷不在本次范围，未处理。
+
+## 2. 17 条逐条结论与实测
+
+改前数值取自审查包 `REPORT.md`；改后为本次 2.1.5 干净构建在 430×932 / 375×812 × DPR2 / DPR3 的实测（未注明时两档一致，DPR3 与 DPR2 数值一致）。截图位于 `reports/dev/xingya-2.1.5/shots/<profile>-<name>.png`（4 档共 104 张）；原始指标见 `verify-2-1-5-results.json`。
+
+### H03 · fixed（入口配色与箭头统一）
+- 改动：伙伴入口底 `#EEF0FF`、图鉴保留 `#FFF7E6`；标题 `#2F3238`、描述 `#616875`、新增箭头 `›` `#8A909C`。
+- 实测：伙伴底 `rgb(238,240,255)`、图鉴底 `rgb(255,247,230)`；标题 `rgb(47,50,56)` 16px；描述 `rgb(97,104,117)` 12px；箭头 `›` `rgb(138,144,156)` 16px 可见。改前标题 `#7A4B00`、描述 `#9A6B12` 已消除。
+- 证据：`shots/430x932-dpr2-home.png`、`shots/375x812-dpr2-home.png`（DPR3 同名）。
+
+### H04 · fixed（锁定卡去遮罩重影）
+- 改动：删除 `.lock-overlay` 白遮罩；锁定卡改为左上标题 `#6B7280` + 下方锁图标（14px）+ 解锁提示单行，“历史时间轴 / 地理探索图谱”共用样式。
+- 实测：`.lock-overlay` 数量 0；两张锁定卡标题 `rgb(107,114,128)`，提示“答对18道题解锁”12px / 行高 16px / `#6B7280`，提示高 16px、横向溢出 0，锁图标宽 14px，标题与提示重叠 false。改前 92% 白遮罩与重影消失。
+- 证据：`shots/430x932-dpr2-home.png`、`shots/375x812-dpr2-home.png`。
+
+### C03 · fixed（升级/心情双行进度卡）
+- 改动：合并为一张 `.companion-vital` 卡：头部“Lv.1 初识”+“经验 0/40 · 还差 40”，第一行升级、第二行心情；进度条统一 6px 高，经验品牌紫、心情珊瑚 `#e9705f`。
+- 实测：卡高 93px；头部 `Lv.1 初识` / `经验 0/40 · 还差 40`；两行条高均 6px，升级 `rgb(90,103,216)`、心情 `rgb(233,112,95)`；无溢出。改前两行约 8px 高、蓝紫/灰、说明另起一行。
+- 证据：`shots/430x932-dpr2-companion.png`、`shots/375x812-dpr2-companion.png`。
+
+### W04 · fixed（分类摘要收敛 + 状态筛选 chip）
+- 改动：摘要只保留“已得 x/y · n 件可购”；价格区间移入“可购”筛选项 title；审核/待定/可购/成就改为独立小 chip，无该类不显示。
+- 实测（头饰 0/34）：摘要“已得 0/34 · 13 件可购”，12px / 行高 16.2px / 单行高 16.2px / 溢出 0（改前 375 排两行）；状态 chip：审核1、待定1、可购13（title“可购 13 件 · 180–720 金币”）、成就19，均 12px 高 30px；筛选按钮高 34px；状态行高 37px。点击“审核1”后列表仅 1 件且 `data-state=review`。
+- 证据：`shots/430x932-dpr2-wardrobe-detail.png`、`shots/375x812-dpr2-wardrobe-detail.png`。
+
+### W05 · fixed（试穿/穿戴状态样式）
+- 改动：试穿卡改品牌紫实线内描边（1px + 1px inset）+ 浅紫底，无虚线；右上“试穿中”胶囊品牌紫底白字；隐藏副文案，操作区仅“取消”文字按钮；穿戴中用绿色系“穿戴中”。
+- 实测：`.pw-card.is-trying` `border-style: solid`、`rgb(90,103,216)`、底 `rgb(240,243,255)`、`box-shadow: rgb(90,103,216) 0 0 0 1px inset`；“试穿中”`rgb(90,103,216)/白`，距图区右/上各 4px；副文案 null；“取消”透明底 `rgb(30,58,138)` 下划线、高 38px；同屏试穿卡 1 张。`.pw-card.is-worn`（史官明镜）：边框 `rgb(167,220,198)`、底 `rgb(244,251,247)`、“穿戴中”`rgb(236,253,245)/rgb(4,120,87)`，操作“使用中”。
+- 证据：`shots/430x932-dpr2-wardrobe-trying.png`、`shots/375x812-dpr2-wardrobe-trying.png`、`*-wardrobe-worn.png`。
+
+### W06 · fixed（收起态单状态 + 装备副状态）
+- 改动：分类行左侧标题/`已得 x/y`，右侧只保留最高优先级一项状态（审核中 > 待发放 > 待定 > 可购 > 成就 > 套装），12px 中性文字 + 8px 状态点；“未穿戴/当前 · xxx”移到分类名下方。
+- 实测：14 个分类行高 72px；头饰 `0/34 / 未穿戴 / 审核中 1`（点 `rgb(217,119,6)`）、发夹 `0/46 / 审核中 8`、眼镜 `1/15 / 当前 · 史官明镜 / 可购 10`（点 `rgb(192,138,62)`）、耳饰 `0/8 / 成就 8`（点 `rgb(154,160,166)`）；状态文字 12px、点宽 8px，侧栏溢出 0；旧 `.pw-cat-missing` / `.pw-cat-hint` 数量 0。
+- 证据：`shots/430x932-dpr2-wardrobe-overview.png`、`shots/375x812-dpr2-wardrobe-overview.png`。
+
+### S02 · fixed（商店四段页签与分组定位）
+- 改动：标题下新增固定四段页签“徽章 / 头像 / 伙伴单品 / 主题”，位于滚动区之上；点击定位到对应分组；旅程藏品并入“🧭 成就 / 藏品（仅展示不出售）”。
+- 实测：页签 4 个（徽章/头像/伙伴单品/主题），页签区 y189.3–242.3 在滚动区（y242.3 起）上方；点击“头像”后 active=头像，目标分组顶距滚动区顶 4.4px（375：3.5px）——已定位至顶部；分组顺序 badges→avatars→partner→theme→collectibles；藏品组标题“🧭 成就 / 藏品”，meta“已收录 0/3 · 仅展示不出售”。
+- 证据：`shots/430x932-dpr2-shop.png`、`shots/430x932-dpr2-shop-tab-avatars.png`、`shots/375x812-dpr2-shop.png`。
+
+### S03 · fixed（余额图标/千分位/获取入口）
+- 改动：余额改为金币图标 18px + 千分位数字 + “获取”；余额与关闭按钮间距 ≥24px；点击“获取”展开答题/周常赚币途径与“去答题赚金币 ›”。
+- 实测（coins=1280）：余额“1,280”15px、图标 18px、含“获取”，最小高 44px、`margin-right: 24px`，与关闭按钮实测间距 **24px**（关闭按钮 44×44）；获取面板高 123px，含两行途径与“去答题赚金币 ›”；点击后回首页（hash `#/`、商店关闭、首页可见）。375 同数值，位置随视口收缩。
+- 证据：`shots/430x932-dpr2-shop.png`、`shots/430x932-dpr2-shop-earn.png`、`shots/375x812-dpr2-shop-earn.png`。
+
+### S04 · fixed（可重复商品数量层与事务入口；当前无 repeatable 商品）
+- 改动：新增 `src/utils/shopQuantity.js`（`isRepeatableShopItem` 仅 `repeatable===true && available!==false && price>0`；数量 1–99；快捷 1/5/10；单价/合计/差额；`runRepeatShopOrder` 不足/不可用不调用结算，成功仅调用一次 execute）。商店三处商品按钮接入统一 `handleShopBuy`：仅可重复商品打开数量确认层（− 1 +、快捷 1/5/10、单价、合计、差额、确认），唯一商品保持原单件逻辑；已拥有仍为使用/穿戴。
+- 实测（唯一商品校验）：当前商店 43 个购买按钮 **全部 `data-repeatable="false"`**（`repeatableTrue=0`），目录中无 `repeatable:true` 商品；coins=1280 点击首个徽章“星际旅人”（80 金币）后**未出现数量层**（`.shop-qty-mask` / `.shop-qty-panel` 均 false），coins 1280→1200、已拥有徽章 0→1、按钮变“使用中”。数量层界面与纯函数由 `tests/xingya-2-1-5-ui-review.test.js` 覆盖（数量 1/5/10、差额、余额不足不执行、成功只执行一次、唯一商品拒绝进入）；未伪造任何商品。
+- 证据：`shots/430x932-dpr2-shop.png`、`shots/375x812-dpr2-shop.png`；`verify-2-1-5-results.json` → `profile-shop-about.shop.buttons / beforeBuy / afterBuy`。
+
+### Q03 · fixed（错误反馈降噪）
+- 改动：错误项只保留红描边、红字母、一个叉，底色 `#FEF2F2`；“回答错误”与正确答案合并一行；答错鼓励改中性“看看解析，下一题再试”；解析标题品牌蓝。
+- 实测：无 `.correct-answer` 独立块（0 个）；结果行单行 `display:flex`、高 54px（375 同）；文字“回答错误 · 正确答案：xxx”18px `rgb(31,41,55)`；叉为描边样式 `border 1.5px solid rgb(185,28,28)`、透明底；错误选项描边 `rgb(185,28,28)`、底 `rgb(254,242,242)`、字母圆 `rgb(185,28,28)` 白字（判断题同：描边红、底 `#FEF2F2`、字 `#1F2937`）；鼓励条底 `rgb(249,250,251)`、字 `rgb(89,97,115)`、左框透明（无红色左边框）；解析标题 `rgb(90,103,216)`。
+- 证据：`shots/375x812-dpr2-game-wrong.png`、`shots/430x932-dpr3-game-wrong.png`（选择题）；`shots/430x932-dpr2-game-wrong.png`（本档命中判断题变体，同一套规格）。
+
+### Q04 · fixed（剧情引子聚焦与线索折叠）
+- 改动：遮罩 `rgba(17,24,39,.68)` + `backdrop-filter: blur(3px)`；正文 17px/29px；线索默认只显示第 1 条，其余收进“查看线索（共 N 条）/ 收起线索”；主按钮 ≥46px、跳过 ≥44px。
+- 实测（历史七上第 1 课，`levelId=1-1&volume=upper`）：遮罩 `rgba(17,24,39,0.68)`、`blur(3px)`、z-index 9998；正文 17px/行高 29px；默认可见线索 1/3 + 按钮“查看线索（共 3 条）”高 44px；点击后可见 3/3、按钮“收起线索”；开始答题高 46px、跳过高 44px；点击开始后遮罩关闭、题目区可见、无横向溢出。
+- 证据：`shots/430x932-dpr2-story.png`、`shots/430x932-dpr2-story-clues.png`、`shots/375x812-dpr2-story-clues.png`。
+
+### K03 · fixed（五列小卡层级与行距）
+- 改动：已获得名称 12px/16px `#3D3F45` 单行省略，稀有度 11px/14px `#6F726C`；未获得名称/稀有度统一 `#7D807D`（第二行“专属残片 N”）；网格行距 20rpx（375=10px、430=11.5px）。
+- 实测：名称 12px/行高 16px、单行高 16px、行数 1、颜色 `rgb(61,63,69)`；稀有度 11px/14px `rgb(111,114,108)`；未获得名称 `rgb(125,128,125)`；行距实测 375=10px、430=11.5px；整格高 375=**103px**（报告目标 96–103），430=113.3px（rpx 等比放大）。未获得卡不渲染真实图（0 张）。
+- 证据：`shots/430x932-dpr2-collection.png`、`shots/375x812-dpr2-collection.png`、`shots/375x812-dpr2-collection-detail.png`。
+
+### A01 · fixed（三主筛选 + 第二行分类横滑）
+- 改动：首行固定“全部系列 / 最近可拿 N / 已获得 N”三个筛选；“全部系列”不重复总数；学科/能力分类收进第二行“全部分类”横向 chips（31 个），右缘 16px 渐隐提示可横滑；总览/最近可拿/已获得视图均可切换。
+- 实测：主筛选 3 个：全部系列（无计数）、最近可拿44、已获得12，430 各宽 127.3px 高 36px（375 宽 109px）；第二行标签“全部分类”，31 个 chip，高 36.7px（375：32px）；横向内容宽 3439.2px、可视 358px（375：3012.7/303），**页签内横滑、文档无溢出**；渐隐层宽 **16px** 显示；切换“最近可拿”显示 44 张、无系列卡；“已获得”显示 12 枚列表。改前首屏只露三个半分类 chip。
+- 证据：`shots/430x932-dpr2-achievements.png`、`shots/430x932-dpr2-achievements-recent.png`、`shots/375x812-dpr2-achievements.png`。
+
+### A03 · fixed（批量摘要 + 全部收下/查看成就墙）
+- 改动：保留深色庆祝层风格；多枚解锁合并为“获得 N 枚成就”横向列表（最多展示 5 枚 + “+N 更多”），提供“全部收下”与“查看成就墙”；关闭热区 44×44；单枚仍保留“继续探索 + 查看成就墙”逐条卡片。
+- 实测：默认种子一次解锁 **12 枚** → 摘要“获得 12 枚成就 / 展示前 5 枚，完整列表见成就墙”，列表 5 枚 + “+7 更多”；关闭按钮 44×44；“全部收下”高 63.9px（375：55.8）、“查看成就墙”高 57px（375：49.9）；点击“全部收下”浮层关闭且 12 枚均已写入 `store.achievements`；点击“查看成就墙”浮层关闭并停留成就墙（`overlayOpen=false`）。单枚（仅 `first_blood` 未领）实测显示“初出茅庐 / 完成首次答题”，`summaryMode=false`，“继续探索”高 63.9px（375：55.8），点击后关闭。结果页也接入 `@view-wall` 跳转成就墙。
+- 证据：`shots/430x932-dpr2-unlock-summary.png`、`shots/430x932-dpr2-unlock-single.png`、`shots/375x812-dpr2-unlock-summary.png`。
+
+### P03 · fixed（菜单图标槽/行高/分隔线/禁用原因）
+- 改动：菜单行高统一 60px，图标槽 24×24；标题 16px，辅助值/徽章/版本 13px；分隔线左缩进 72px；禁用行不再整行半透明，文字 `#9AA0A6` 并保留原因“暂无错题 / 暂无可清”。
+- 实测：菜单项高 60px；图标槽 24×24；标题 16px；`::after` 分隔线高 1px、`left: 72px`（末项隐藏）；禁用行“错题重练/清除错题本” `opacity: 1`、文字 `rgb(154,160,166)`、图标灰阶、原因“暂无错题/暂无可清”同为 `rgb(154,160,166)` 13px；`about` 版本值 13px。
+- 证据：`shots/430x932-dpr2-profile.png`、`shots/375x812-dpr2-profile.png`。
+
+### P04 · fixed（关于与更新直达 + 折叠诊断信息）
+- 改动：设置区直接新增“关于与更新 v2.1.5”一行（移出高级设置）；半屏展示版本、题库、内容包、内容、两条音乐署名；题库哈希/内容包版本/应用版本改为“诊断信息”等宽 12px、默认折叠、可复制；保留“应用更新”入口。
+- 实测：`[data-entry="about-update"]` 直接可见、高 60px，文案“ℹ️ 关于与更新 v2.1.5 ›”；高级设置内已无“关于/应用更新”（`aboutInAdvanced=false`）；打开半屏后诊断信息默认折叠（`.diag-body` 不存在）；展开后三条 `12px/18px`、等宽字体、色 `rgb(89,97,115)`（题库哈希 `590615cdd6e2`）；点击复制出现“已复制诊断信息”toast 可见（z=3000，topmost=true）；点“应用更新”跳转 `#/pages/update/update` 且关于层关闭。
+- 证据：`shots/430x932-dpr2-about.png`、`shots/430x932-dpr2-about-diag.png`、`shots/375x812-dpr2-about-diag.png`。
+
+### U01 · fixed（更新页状态页）
+- 改动：空状态改为应用更新状态页：默认“暂无下载任务 / 当前 v2.1.5 · 尚未检查更新”，显示当前版本、最近检查、状态说明；主按钮“检查更新”、次按钮“返回”；下方 4 条更新说明；按真实结果进入 latest/available/unsupported/error，未检查不声称已是最新。
+- 实测（H5 浏览器）：初始标题“暂无下载任务”、当前版本 `v2.1.5`、最近检查“尚未检查”、页面无“已是最新版本”；按钮“返回/检查更新”各高 46px；说明区 4 条、高 190px。点击“检查更新”后进入真实结果：H5 下 `当前环境不支持应用内更新` + 说明“当前为浏览器/网页环境，仅 Android 客户端支持应用内检查与下载安装包。” + 最近检查 `2026-12-20 17:44`（375：17:46；四档一致）；刷新后状态与时间保留；从个人页关于入口进入后点“返回”回到个人页（updateVisible=false、profileVisible=true）。`latest/available` 分支需 Android 客户端真机验证（H5 无法触达）。
+- 证据：`shots/430x932-dpr2-update-idle.png`、`shots/430x932-dpr2-update-checked.png`、`shots/375x812-dpr2-update-idle.png`。
+
+## 3. 已修 22 条 + QA-B13-01 回归（4 档全部通过）
+
+回归脚本：`reports/dev/xingya-2.1.5/verify-regression.mjs`（沿用 beta.14 验收口径，仅改输出路径/端口）；原始指标 `regression-results.json`；截图 `regression-shots/` 与本次 `shots/`（专项截图）以及 beta.14 的 `shots/after/`（历史对照）。4 档所有步骤 ok；控制台错误：DPR2 两档各 2 条均为 K05 用例主动 abort GLB 的预期错误（`unexpected=0`），DPR3 两档 0 条；所有页面文档无横向溢出（`scrollWidth==innerWidth`）。
+
+| 编号 | 结论 | 本次 2.1.5 回归实测（430 / 375） | 证据 |
+| --- | --- | --- | --- |
+| H01 | 无回归 | 收藏双入口横排高 64px、2 项；任务区较 beta.13 上移量保持（430 top 452.5 / 375 top 427.0），首页无溢出 | `shots/*-home.png` |
+| H02 | 无回归 | `.four-name` 12px、`.four-status` 11px、状态行高 15px；首页卡片样式未回退，无溢出 | `shots/*-home.png` |
+| C01 | 无回归 | 舞台 300×300，三入口 3 项，`.companion-vital` 93px；喂食/出游卡各 87px opacity 1；衣橱 top 430=920.8、375=915.5；规则收进弹层 | `shots/*-companion.png` |
+| C02 | 无回归 | 禁用卡 opacity 1、底 `rgb(242,244,248)`、边 `rgb(226,230,239)`；标题 15px `rgb(89,97,115)`、副文案 13px `rgb(104,111,124)`；“去答题 ›”可见，headOverflow 0 | `shots/*-companion.png`（禁用态亦随回归脚本记录） |
+| W01 | 无回归 | 试穿末卡操作底 836 < dock 顶 867（430），715.7 < 747（375）；距 dock 24 / 24.3px；dock 吸附视口底 | `shots/*-wardrobe-trying.png` |
+| W02 | 无回归 | 首卡名称 14px/20px 高 40px，副文案 11px 单行省略，价格独立行，操作高 38px | `regression-shots/`、`shots/*-wardrobe-detail.png` |
+| W03 | 无回归 | dock“已选 1 件 / 合计 200”，副行 430 宽 210=210、375 宽 160=160（overflow 0 不换行）；主按钮 44px 品牌紫“购买并穿戴·200”，清空透明底 44px | `shots/*-wardrobe-trying.png` |
+| S01 | 无回归 | 80 金币按钮金底 `rgb(255,246,228)`/字 `rgb(180,83,9)` 高 64；不足“金币不足·差20/差80”白底 `rgb(255,255,255)` 字 `rgb(89,97,115)` 高 74 + “去赚金币 ›”；点击回首页；使用中（绿底）/佩戴文案保留 | `shots/*-shop.png`、`regression-shots/` |
+| Q01 | 无回归 | 导航标题 430 x64–366 / 375 x64–311；星芽挂件 40×40 位于 430 x382–422 / 375 x327–367；台词行高 34px y89–123，不重叠 | `shots/*-game-wrong.png`、`regression-results.json` |
+| Q02 | 无回归 | 选项高 `[60,60,60,60]`、间距 `[12,12,12]`；未选项 opacity 1；结果区不压缩选项；页脚 padding `10px 20px` | `shots/*-game-wrong.png`、`regression-results.json` |
+| K01 | 无回归 | 页头高 121px；首卡 y 430=263 / 375=260.1 | `shots/*-collection.png` |
+| K02 | 无回归 | 未获得网格卡名“未发现”、第二行“专属残片 N”、图片节点 0；未获得详情无稀有度/编号/成本、无 canvas（2 个图片节点为装饰底图/图标） | `shots/*-collection.png`、`regression-results.json` |
+| K04 | 无回归 | 大卡 430=261.4×383、375=228×334；转子矩阵 identity（正面 0°）；卡底到简介 20px；关闭 44×44（430 x374,y12 / 375 x319,y12） | `shots/*-collection-detail.png`、`regression-shots/*-collection-owned-detail.png` |
+| K05 | 无回归 | 3D 就绪；缓冲 DPR2：430 284×284 / 375 248×248，DPR3：430 426×426 / 375 372×372（均等于 slot×DPR）；失败回退（DPR2 两档实测）“静态图 · 重试 3D”高 28px、静态图可见、点重试恢复 ready；DPR3 两档直接 ready | `regression-shots/*-collection-owned-detail.png`、`*-k05-failed.png` |
+| K06 | 无回归 | 兑换确认层 0 残片“还差 22 片”高 48px、底 `rgb(242,244,248)`；残片足够兑换成功且 toast 可见 | `regression-shots/*-k06-exchange-short.png`、`*-qa-collection-exchange-toast.png` |
+| P01 | 无回归 | 头部到资源卡底总高 277px，头像 68px，称号卡与头部重叠 16px，首个菜单 y=289（430/375 一致） | `shots/*-profile.png` |
+| P02 | 无回归 | 0 摘录不出现红色 0（`redZero=false`）；进度胶囊“本周 0/8”底 `rgb(240,243,255)` 字 `rgb(30,58,138)` | `shots/*-profile.png` |
+| X01 | 无回归 | 关键页字号保持 11/12/13/16px（任务名 12、任务状态 11、收藏入口标题 16/说明 12、个人菜单 16/版本 13、K03 名称 12/稀有度 11、W04 摘要 12、Q03 结果 18） | `shots/*`、`regression-results.json` |
+| X04 | 无回归 | 答题页脚 padding `10px 20px`；选项 60px/间距 12px 保持，内容区预留 140px + 安全区；结果区不压选项 | `regression-results.json`（game+achievements.after） |
+| X02 | 无回归 | 成就页圆角实测：周常卡 12px、内容面板 18px、系列卡 12px；beta.14 的 12/18/24 三档体系未改动，弹层 24px 见 `shots/*-unlock-summary.png` | `shots/*-achievements.png`、`shots/*-unlock-summary.png`、`regression-results.json` |
+| X03 | 无回归 | 个人菜单图标槽 24×24、星芽三入口与图鉴图标 24px | `shots/*-profile.png`、`shots/*-companion.png` |
+| A02 | 无回归 | 进度色 86/85/82/80%（is-near）为金 `rgb(242,169,59)`，64% 及以下为品牌紫 `rgb(90,103,216)`；周常卡圆角 12px、面板 18px | `shots/*-achievements.png`、`regression-results.json` |
+| QA-B13-01 | 无回归 | 伙伴单品详情内三种 toast 均可见且 topmost=true、z-index 3000：审核“内容审核中，暂不可购买”、待定“成就待定，暂不可获得”、金币不足“金币不足 · 还差 200”；四档均缺项 0 | `shots/*-qa-toast-review.png`、`*-qa-toast-pending.png`、`*-qa-toast-coins.png` |
+
+说明：上表共 22 条已修项（14 条 P1：H01、H02、C01、C02、W01、W02、W03、S01、Q01、K01、K02、K04、P01、X01；Top10 去重 8 条：X04、Q02、P02、K06、K05、X02、X03、A02），另加 QA-B13-01 一行为验收项，共 23 行无重复。
+
+## 4. 命令与构建输出
+
+- `npm run test:xingya`：**193 tests / 193 pass / 0 fail**（含新增 `tests/xingya-2-1-5-ui-review.test.js` 17 项与既有测试规格同步）。
+- `npm run check-version`：
+  - `[check-version] OK`
+  - `versionName 2.1.5`
+  - `versionCode 2028（单调发布序号）`
+  - `contentVersion 2026121503`
+  - `下一版 versionCode 至少 2029`
+- `npm run build:h5`（干净 HEAD `4e05207`）：退出码 0；`attach-pwa` 外壳版本 `590615cdd6e2`、SW 缓存名 `v2.1.5-590615cd`、预缓存 101 assets、102 组 `.gz/.br`；构建改写的 `src/static/quiz/manifest.json` 已 `git checkout --` 还原。
+- 浏览器回归：`verify-2-1-5.mjs` 4 档（430/375 × DPR2/DPR3）26 类状态/档共 104 张截图，所有步骤 ok，控制台错误 **0**，所有页面文档横向溢出 **0**；`verify-regression.mjs` 4 档所有步骤 ok，非预期控制台错误 **0**，文档横向溢出 **0**。A01 第二行分类条与 S02 分组滚动为设计内横向滚动容器，不是页面溢出。
+
+## 5. 交接与回归要点
+
+- 复现脚本：
+  - `node reports/dev/xingya-2.1.5/verify-2-1-5.mjs`（430/375 × DPR2/DPR3，17 条 + QA + 专项截图，端口 8987）
+  - `node reports/dev/xingya-2.1.5/verify-regression.mjs`（beta.14 22 条 + QA-B13-01，端口 8986）
+  - 测试：`npm run test:xingya`、`npm run check-version`、`npm run build:h5`
+- 建议测试工程师重点回归：
+  1. 商店数量层：当前目录无 `repeatable` 商品，需在后续加入可重复商品后回归“− 1 + / 快捷 1·5·10 / 单价 / 合计 / 差额 / 确认一次扣款”；唯一商品保持单件、已拥有显示使用/穿戴中。
+  2. A03：多枚解锁摘要（5 枚 + “+N 更多”）、“全部收下”“查看成就墙”、关闭热区 44px；结果页触发批量解锁后跳成就墙；单枚仍逐条展示。
+  3. U01：H5/浏览器 `unsupported` 已实测；Android 客户端需真机回归 `latest` / `available` 与下载中取消/重试。
+  4. QA-B13-01：详情弹层内三种 toast 仍置顶可见；K05 失败重试与 DPR 缓冲、K06 兑换确认层在 4 档下无回归。
+  5. 存档结构、题库/内容包、`contentVersion` 与 APK 指针均未改；APK 打包与 `packages.apk` 指针由发布工程师处理。
