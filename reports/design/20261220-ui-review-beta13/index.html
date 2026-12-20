@@ -1,0 +1,536 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星芽 beta.13 · UI 审美审查</title>
+<style>
+:root{--ink:#20242d;--muted:#687080;--line:#e5e8ef;--paper:#f4f5f8;--card:#fff;--purple:#5865d8;--p0:#dc2626;--p1:#ea580c;--p2:#2563eb;--p3:#6b7280;--green:#16755b;--amber:#9a5b0b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75}a{color:inherit}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:#eef0f6;padding:1px 5px;border-radius:5px}.wrap{max-width:1240px;margin:auto;padding:0 32px}.hero{background:#1f2433;color:white;padding:64px 0 44px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:540px;height:540px;border:1px solid #ffffff16;border-radius:50%;right:-160px;top:-250px;box-shadow:0 0 0 80px #ffffff05,0 0 0 160px #ffffff04}.eyebrow{font-size:12px;letter-spacing:.18em;color:#b8c0ff;font-weight:700}.hero h1{font-size:42px;line-height:1.25;letter-spacing:-.03em;margin:16px 0 14px;max-width:850px}.hero .lede{max-width:820px;color:#d5d9e7;font-size:17px;margin:0}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.pill{border:1px solid #ffffff26;background:#ffffff0a;border-radius:999px;padding:5px 12px;font-size:12px;color:#e7e9f2}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px;position:relative;z-index:1}.stat{background:#ffffff0b;border:1px solid #ffffff16;border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:28px;line-height:1.2}.stat span{font-size:12px;color:#bcc3d5}.stat.p0 b{color:#fca5a5}.stat.p1 b{color:#fdba74}.stat.p2 b{color:#93c5fd}.notice{margin:26px 0 0;background:#fff8e8;border:1px solid #efdcae;border-left:4px solid #c77b16;border-radius:12px;padding:18px 22px}.notice h2{font-size:16px;margin:0 0 6px}.notice p{margin:4px 0;color:#654b24;font-size:13px}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:34px;padding:34px 0 70px}.toc{position:sticky;top:20px;align-self:start}.toc strong{display:block;font-size:12px;color:#8a91a0;letter-spacing:.12em;margin:0 0 10px 12px}.toc a{display:flex;justify-content:space-between;text-decoration:none;padding:8px 12px;border-radius:9px;color:#596173;font-size:13px}.toc a:hover{background:#e9ecf5;color:#3340a4}.toc a span{color:#9aa1af}.toc .toc-tools{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.toc .toc-tools a{color:var(--purple)}.content{min-width:0}.section-title{font-size:30px;line-height:1.35;margin:8px 0 8px}.section-sub{color:var(--muted);margin:0 0 24px}.top-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.top-item{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px}.top-no{font-size:12px;font-weight:800;color:var(--purple);border:1px solid #dfe3fa;background:#f1f3ff;border-radius:9px;height:30px;min-width:30px;display:grid;place-items:center}.top-main{min-width:0}.top-main h3{font-size:16px;line-height:1.45;margin:2px 0 8px}.refs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.ref{text-decoration:none;font:700 11px ui-monospace,monospace;border-radius:5px;padding:1px 6px;background:#f1f3f7}.ref.P1{color:var(--p1);background:#fff3e9}.ref.P2{color:var(--p2);background:#edf3ff}.top-main p{font-size:13px;color:#51596a;margin:6px 0}.top-main .accept{color:#17634e;background:#eff9f5;border-radius:8px;padding:8px 10px}.accept b{margin-right:6px}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.principle{background:#1f2433;color:#e8eaf1;border-radius:14px;padding:18px}.principle b{color:#b8c0ff;font-size:12px;letter-spacing:.08em}.principle p{margin:8px 0 0;font-size:13px}.token-table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;font-size:13px}.token-table th,.token-table td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}.token-table th{background:#eef0f6;font-size:12px;color:#626a7b}.good{background:#edf8f3;border:1px solid #d2ebdf;border-radius:16px;padding:22px;margin:28px 0}.good h3{margin:0 0 10px;color:#17634e}.good ul{margin:0;padding-left:20px}.good li{margin:6px 0}.group-heading{display:flex;align-items:baseline;gap:12px;border-top:1px solid #d9dde6;padding-top:42px;margin:44px 0 18px;scroll-margin-top:20px}.group-heading p{display:none}.group-heading h2{font-size:25px;margin:0}.group-heading>span{color:#8b93a2;font-size:13px}.issue{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:0 0 24px;overflow:hidden;scroll-margin-top:18px;box-shadow:0 3px 14px #26304704}.issue:target{outline:3px solid #aab4ff;outline-offset:2px}.issue-head{padding:22px 24px 16px;border-bottom:1px solid #eef0f4;position:relative}.issue-id{font:800 13px ui-monospace,monospace;text-decoration:none;color:#4d58b8;margin-right:8px}.badge{display:inline-block;border-radius:6px;font-size:11px;font-weight:800;padding:1px 7px;vertical-align:1px}.badge.P0{color:var(--p0);background:#fef2f2}.badge.P1{color:var(--p1);background:#fff4eb}.badge.P2{color:var(--p2);background:#eff5ff}.badge.P3{color:var(--p3);background:#f1f3f5}.issue-page{color:#8b93a2;font-size:12px;margin-left:10px}.issue-head h3{font-size:20px;line-height:1.5;margin:10px 0 0;letter-spacing:-.01em}.issue-grid{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr)}.shot-link{display:block;background:#e9ecf2;padding:18px;text-align:center;text-decoration:none;border-right:1px solid var(--line)}.shot-link img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 8px 28px #2530471c}.zoom{display:inline-block;margin-top:12px;color:#5360ba;font-size:12px}.issue-copy{padding:20px 24px}.issue-copy section{margin:0 0 16px}.issue-copy h4{font-size:11px;letter-spacing:.1em;color:#8b93a2;margin:0 0 4px}.issue-copy p{margin:0;font-size:14px;line-height:1.8}.issue-copy .before{background:#f7f8fa;border-radius:10px;padding:12px 14px}.issue-copy .after{background:#f0f3ff;border-left:3px solid #7180e6;border-radius:0 10px 10px 0;padding:12px 14px}.issue-copy .after h4{color:#5360ba}.state-line{display:flex;justify-content:space-between;gap:10px;font-size:11px!important;color:#8b93a2;margin-bottom:16px!important}.state-line a{color:#5360ba;white-space:nowrap}.original-link{display:inline-block;font-size:12px;color:#5360ba;margin:4px 12px 0 0}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gallery-item{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;padding:10px}.gallery-item img{width:100%;height:280px;object-fit:cover;object-position:top;display:block;background:#e9ecf2;border-radius:6px}.gallery-item span{display:block;font:11px ui-monospace,monospace;margin-top:8px;word-break:break-all}.gallery-item small{color:#8b93a2;font-size:11px}.footer{background:#1f2433;color:#bcc3d5;padding:28px 0;font-size:12px}.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}.filter-bar button{border:1px solid #d8ddea;background:white;color:#5b6475;border-radius:999px;padding:6px 13px;cursor:pointer;font:inherit;font-size:12px}.filter-bar button.active{background:#303b91;color:white;border-color:#303b91}.empty-filter{display:none;background:white;padding:20px;border-radius:12px;color:#6b7280}.checklist li{margin:8px 0}.small{font-size:12px;color:var(--muted)}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.toc{position:static;display:flex;gap:6px;flex-wrap:wrap}.toc strong,.toc-tools{display:none}.toc a{background:white;border:1px solid var(--line)}.top-grid{grid-template-columns:1fr}.issue-grid{grid-template-columns:320px 1fr}.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.wrap{padding:0 18px}.hero{padding:42px 0 30px}.hero h1{font-size:31px}.stats{grid-template-columns:repeat(3,1fr)}.layout{padding-top:20px}.issue-grid{grid-template-columns:1fr}.shot-link{border-right:0;border-bottom:1px solid var(--line);padding:14px}.shot-link img{max-height:760px;object-fit:contain}.issue-head{padding:18px}.issue-head h3{font-size:18px}.issue-copy{padding:18px}.principles{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.gallery-item img{height:230px}.state-line{flex-direction:column}.token-table{display:block;overflow-x:auto}}
+@media print{.hero{background:white;color:black;padding:20px 0}.hero .lede,.stat span{color:#555}.stat{border-color:#ddd}.stat b{color:#222}.pill{color:#333;border-color:#ccc}.toc,.filter-bar,.zoom{display:none}.layout{display:block}.issue{break-inside:avoid;box-shadow:none}.shot-link{max-width:360px}.top-item{break-inside:avoid}body{background:white}.issue-copy p{font-size:12px}.group-heading{break-after:avoid}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">DESIGN REVIEW · ACTUAL H5 BUILD</div><h1>星芽 beta.13<br>全页面 UI 审美审查</h1><p class="lede">只评实际界面，不改业务代码。以儿童能否一眼读懂、戴上是否像长在身上为尺度；所有建议均给出具体数值与验收条件。</p><div class="hero-meta"><span class="pill">430×932 / 375×812</span><span class="pill">DPR2 原图</span><span class="pill">39 条问题 · 10 个优先修复包</span><span class="pill">2026-12-20</span></div><div class="stats"><div class="stat p0"><b>0</b><span>P0 阻断审美</span></div><div class="stat p1"><b>14</b><span>P1 应改</span></div><div class="stat p2"><b>23</b><span>P2 打磨</span></div><div class="stat"><b>2</b><span>P3 可选</span></div><div class="stat"><b>31</b><span>无标注原图</span></div></div></div></header>
+<main class="wrap">
+ <section class="notice"><h2>先核对版本：归档名与包内版本不是同一标识</h2><p>归档 <code>xingya-h5-beta13-7e9092f.tar.gz</code>，文件名/commit 为 <b>7e9092f</b>；但 <code>version.json</code> 与关于页实际为 <b>v2.1.5-beta.13</b>、题库/构建哈希 <code>9908293dcabc</code>。本报告不把二者当作同一 commit。</p><p>SHA256 <code>bb70ca92f26cff4c59ca4aa586c4e6b9be4c9c379bb0fb0edc29b76d45d70777</code> · 44,780,133 B · 指定归档已逐字节核验。</p></section>
+ <section style="margin-top:34px" id="top10"><p class="eyebrow" style="color:#6571cf">FIRST 10</p><h2 class="section-title">先做这 10 条</h2><p class="section-sub">按“一次可交付的修复包”合并关联问题；每条都有可检查的验收结果。 <a href="top-10.html" style="color:#5360ba">打开独立清单 ↗</a></p><div class="top-grid"><article class="top-item"><div class="top-no">01</div><div class="top-main"><h3>理顺衣橱滚动与底部操作区</h3><div class="refs"><a href="#W01" class="ref P1">W01</a><a href="#X04" class="ref P2">X04</a></div><p>明确整页/容器滚动模型，压缩多余筛选高度；底部条不切半排，末项留足间距，统一安全区。</p><p class="accept"><b>验收</b>375×812 与 430×932 均能滚到最后一排完整价格和按钮，无内外滚动跳位，最后一项不被底部条或 Home 条遮住。</p></div></article><article class="top-item"><div class="top-no">02</div><div class="top-main"><h3>重排商品卡信息并对齐按钮</h3><div class="refs"><a href="#W02" class="ref P1">W02</a><a href="#W03" class="ref P1">W03</a></div><p>固定图区、名称两行高度、状态单行省略、价格行和 36–40px 操作位；底部金额改一行。</p><p class="accept"><b>验收</b>同排按钮底边对齐；“200 金币”不在“金/币”间断行；长状态不越出卡宽。</p></div></article><article class="top-item"><div class="top-no">03</div><div class="top-main"><h3>把儿童关键文字提到可读字号</h3><div class="refs"><a href="#H02" class="ref P1">H02</a><a href="#X01" class="ref P1">X01</a></div><p>任务名称≥12px、状态≥11px；辅助文字最低11px，正文15px；关键说明用13px。</p><p class="accept"><b>验收</b>375 屏不再出现9px任务状态；完成态文字对比≥4.5:1。</p></div></article><article class="top-item"><div class="top-no">04</div><div class="top-main"><h3>修复答题顶部遮挡与反馈跳动</h3><div class="refs"><a href="#Q01" class="ref P1">Q01</a><a href="#Q02" class="ref P2">Q02</a></div><p>头像缩为进度行36–40px挂件，题干/进度右侧预留48px；选项固定56–60px最小高度。</p><p class="accept"><b>验收</b>导航标题、进度数字、气泡互不重叠；作答前后选项区不发生44/66px跳变。</p></div></article><article class="top-item"><div class="top-no">05</div><div class="top-main"><h3>让禁用操作保留下一步信息</h3><div class="refs"><a href="#C02" class="ref P1">C02</a><a href="#S01" class="ref P1">S01</a></div><p>取消整卡 opacity:.5；不足态使用可读灰字、浅底/描边，并提供“去答题”或“差X”。</p><p class="accept"><b>验收</b>“金币不足·差10”和“先完成今日答题”对比≥4.5:1；价格与购买动作不重复拥挤。</p></div></article><article class="top-item"><div class="top-no">06</div><div class="top-main"><h3>清除个人页假告警与头部拥挤</h3><div class="refs"><a href="#P02" class="ref P2">P02</a><a href="#P01" class="ref P1">P01</a></div><p>0 条不显示红色气泡；进度胶囊与未读红点分色；个人头部压缩至250–280px并改紧凑资料行。</p><p class="accept"><b>验收</b>0 摘录不再出现红0；430 首屏至少多露出一行常用功能，375 不发生横向溢出。</p></div></article><article class="top-item"><div class="top-no">07</div><div class="top-main"><h3>统一未获得藏品的隐私表达</h3><div class="refs"><a href="#K02" class="ref P1">K02</a></div><p>隐藏真实稀有度、??????编号和可反推品质的成本；网格与详情只保留“未发现”和统一进度。</p><p class="accept"><b>验收</b>未获得前后截图均无法从名称、品质、编号、成本推断具体藏品；兑换确认层再显示所需残片。</p></div></article><article class="top-item"><div class="top-no">08</div><div class="top-main"><h3>收紧收藏大卡与简介的信息距离</h3><div class="refs"><a href="#K04" class="ref P1">K04</a><a href="#K06" class="ref P2">K06</a></div><p>大卡正面或≤4°微透视，名称20–22px；卡下间距20–24px；兑换改1主+2次操作并加右上关闭。</p><p class="accept"><b>验收</b>卡底到简介不出现约90–100px空档；关闭热区≥44×44px；0残片时按钮文字仍可读。</p></div></article><article class="top-item"><div class="top-no">09</div><div class="top-main"><h3>补齐实时3D状态、手势提示与DPR适配</h3><div class="refs"><a href="#K05" class="ref P2">K05</a></div><p>按实际舞台CSS尺寸×DPR设置缓冲；补“3D/可旋转”、加载与失败回退状态。</p><p class="accept"><b>验收</b>126×141舞台在DPR2至少252×282；放大舞台时同步提升缓冲；失败显示768静态图与重试，用户知道可以旋转。</p></div></article><article class="top-item"><div class="top-no">10</div><div class="top-main"><h3>建立跨页圆角、间距、状态 token</h3><div class="refs"><a href="#X02" class="ref P2">X02</a><a href="#X03" class="ref P2">X03</a><a href="#A02" class="ref P2">A02</a></div><p>圆角收敛为8–10/12/18/24/999；进度条统一品牌紫，≥80%金色、完成绿色；图标统一24px槽。</p><p class="accept"><b>验收</b>同类卡片不再出现6.88/9.17/13.76/18.35多种半径；图标与进度色语义一致。</p></div></article></div></section>
+ <section id="tokens"><h2 class="section-title" style="margin-top:46px">建议统一的基础 token</h2><p class="section-sub">不是另起一套视觉，而是把现有紫、纸白、金色藏品和星芽 3D 资产收拢成稳定规则。</p><div class="principles"><div class="principle"><b>ONE PRIMARY ACTION</b><p>每屏只保留一个品牌紫主行动；金币购买用琥珀，不再让浅黄购买按钮与主 CTA 竞争。</p></div><div class="principle"><b>READABLE FIRST</b><p>关键条件、价格、剩余数量不低于 12–13px；非关键标签最低 11px，不能用 9px 塞下长句。</p></div><div class="principle"><b>STATE WITHOUT SHOUTING</b><p>禁用保留原因；0 条不用红告警；红=错误/待处理，绿=正确/已获得，金=稀有/即将完成。</p></div></div>
+ <table class="token-table"><thead><tr><th>元素</th><th>建议值</th><th>备注</th></tr></thead><tbody>
+ <tr><td>字号</td><td>11 / 13 / 15 / 17 / 20 / 26px</td><td>以 375px 设计宽为基准，约 22 / 26 / 30 / 34 / 40 / 52rpx；430px 屏按 rpx 自然放大。页面主标题可 20–23px，儿童关键正文≥13px。</td></tr>
+ <tr><td>圆角</td><td>8–10 / 12 / 18 / 24 / 999px</td><td>控件 / 小卡 / 内容大卡 / 弹层 / 标签；不再并存 6.88、9.17、13.76、18.35 等连续近似值。</td></tr>
+ <tr><td>边框与阴影</td><td><code>1px solid #E9ECF2</code><br><code>0 2px 8px rgba(31,41,55,.05)</code></td><td>同一层级以一种为主，避免有的卡靠线、有的卡靠投影。</td></tr>
+ <tr><td>文字</td><td>主 #20242D · 次 #596173 · 弱 #6B7280</td><td>白底上 #6B7280 约 4.83:1；#9CA3AF 仅约 2.54:1，不用于关键状态。</td></tr>
+ <tr><td>底部操作区</td><td><code>padding:10px 20px calc(10px + env(safe-area-inset-bottom))</code></td><td>内容预留约 84px + 安全区；tab 页另加 tabBar。必须真机复核。</td></tr>
+ <tr><td>图标槽</td><td>功能 24×24px；商品/成就 40×40px</td><td>同类使用同一线性/面性语言；emoji 不与定制3D物件无规则混排。</td></tr>
+ </tbody></table></section>
+ <section class="good"><h3>已经成立、应保留的部分</h3><ul><li><b>星芽与藏品 3D 资产：</b>角色轮廓、帽饰和青铜爵已有辨识度，方向不是换成扁平贴图，而是提升舞台、贴合与状态提示。</li><li><b>收藏五列小厚卡：</b>密度适合100件收藏，纸壳层次和品质色有收藏感；只需修文字层级与锁定泄密，不必推翻网格。</li><li><b>成就庆祝层：</b>深色底 + 金色徽章有仪式感；保留视觉，改多枚领取节奏。</li><li><b>答题反馈与知识卡联动：</b>对错后可直接看解析、定位本课易错点，学习闭环完整；减少冗余红色和布局跳动即可。</li><li><b>关于页署名与内容信息：</b>题库、知识卡数量和音乐授权完整，应保留；只需把诊断信息折叠到合适层级。</li></ul></section>
+ <section id="scope"><h2 class="section-title">覆盖范围与证据边界</h2><ul class="checklist"><li>归档文件名/commit 为 7e9092f，但 version.json 与关于页实际显示 v2.1.5-beta.13、题库/构建哈希 9908293dcabc；本报告不把二者当作同一提交。</li><li>临时测试态仅向当前浏览器 Pinia 写入少量金币、残片或藏品，用于截图“金币充足/已获得”；不代表真实玩家存档，未写入构建文件。</li><li>未获得详情仍显示真实稀有度与成本，属于隐私策略待确认项；本报告按既定“不露真实品质”目标判为 P1。</li><li>自动浏览器无真实 iOS Home 指示条，安全区只做静态推断；需真机复核。深色主题、完整长分类末尾和全部 255 个成就未逐一穷举。</li><li>金币商店与衣橱当前构建均未发现“批量购买/数量步进器”控件；相关条目是新增能力建议，不是对现有控件的视觉还原。</li><li>商店“已拥有/使用中”和衣橱真实购买后的“穿戴中”未完整走到，不对这些状态作截图定性；本轮“购买后”证据仅到试穿和临时增加金币。</li><li>衣橱底部汇总条经滚动验证位于正常文档流，可随内部商品滚动到末尾；因此未判永久遮挡或 P0。主要问题是嵌套滚动、固定视口偏矮和半排裁切。</li><li>截图中的浮动星芽头像属于跨页快捷入口；它在伙伴/收藏等页面也会出现。报告只在实际遮挡内容的位置提出问题，不把其存在本身都视为缺陷。</li><li>实际覆盖：首页、伙伴、衣橱收起/展开/搜索/试穿、商店0币/1280测试币、答题剧情/未答/反馈、收藏网格/锁定详情/已获得详情/实时3D、成就庆祝层/总览/系列、个人/关于、更新。</li><li>未把旧分支、旧设计稿或此前的收藏改版方案当作本次实现；旧稿没有进入证据链。</li><li>专项核查后不单列问题：首页右上角金币与头像/等级同卡，0 金币清晰且未见遮挡；衣橱分类“一次只展开一类”可用；搜索“冠”能返回4件；商店分组头当前不是折叠控件，已作为锚点不足写入 S02。</li></ul><p class="small">截图状态在每张问题卡和图下注明。坐标框基于对应 CSS 视口（430 或 375），按 DPR2 放大绘制；框只圈出问题区域，不代表组件准确边界。</p></section>
+ <div class="layout"><aside class="toc"><strong>逐页问题</strong><a href="#group-0">首页 / 伙伴<span>7</span></a><a href="#group-1">试穿衣橱<span>6</span></a><a href="#group-2">金币商店<span>4</span></a><a href="#group-3">答题页<span>4</span></a><a href="#group-4">收藏页与详情<span>6</span></a><a href="#group-5">成就页<span>3</span></a><a href="#group-6">个人 / 关于 / 更新<span>5</span></a><a href="#group-7">跨页一致性<span>4</span></a><div class="toc-tools"><a href="#gallery">全部原图索引 ↗</a><a href="REPORT.md">Markdown 版 ↗</a><a href="manifest.json">manifest.json ↗</a></div></aside><div class="content"><div class="filter-bar" id="filters"><button class="active" data-filter="ALL">全部 39</button><button data-filter="P0">P0 0</button><button data-filter="P1">P1 14</button><button data-filter="P2">P2 23</button><button data-filter="P3">P3 2</button></div><p class="small" id="filter-status" aria-live="polite"></p><section class="page-group" id="group-0"><div class="group-heading"><p>PAGE REVIEW 01</p><h2>首页 / 伙伴</h2><span>7 条</span></div><article class="issue" id="H01" data-level="P1" data-page="首页">
+  <header class="issue-head"><a class="issue-id" href="#H01">H01</a><span class="badge P1">P1</span><span class="issue-page">首页</span><h3>首屏被任务入口塞满，星芽与主学习动作之后缺少清晰视觉重心</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/H01.png" target="_blank" rel="noopener"><img src="annotated/H01.png" alt="H01 首屏被任务入口塞满，星芽与主学习动作之后缺少清晰视觉重心标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/home-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>430 首屏从用户卡、EXP、主 CTA、四格今日任务，到伙伴/图鉴两条大入口和四个小卡，信息层级接近；伙伴 3D 不在首页首屏，“学习伙伴”只是一张带小头像的横条。页面滚动高约 1062px（后续真实进度档为 1300+），每日任务白卡在约 540–590px 才开始，具体随存档状态变化。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>主 CTA 50.5px 高；伙伴/图鉴标题 18.35px、描述 13.76px；四格状态 10.32px。多个白卡/浅色卡同时争夺注意力。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>保留“用户卡 → 主 CTA → 今日任务”三条一级结构。伙伴与图鉴合并为一个“我的收藏”双入口横排，或伙伴入口改为 88–104px 高的星芽小舞台；伙伴/图鉴标题降为 16px，描述统一 12–13px。每日任务区上移至少 72px。</p></section>
+    <section><h4>对孩子的影响</h4><p>孩子先看到“今天做什么”，再看到收藏；减少首屏滚动和多入口选择压力。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="H02" data-level="P1" data-page="首页">
+  <header class="issue-head"><a class="issue-id" href="#H02">H02</a><span class="badge P1">P1</span><span class="issue-page">首页</span><h3>四格任务状态只有 9–10px，且完成态对比度不足</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/H02.png" target="_blank" rel="noopener"><img src="annotated/H02.png" alt="H02 四格任务状态只有 9–10px，且完成态对比度不足标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实答题后进度</span><a href="originals/home-375x812.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>375 屏 <code>.four-status</code> 实测 9px，任务名 10.5px；“✓ 0/20·无到期”使用 #9CA3AF，在 #F9FAFB 上对比约 2.5:1。完成/未完成主要靠小勾和圆点区分。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>375：名称 10.5px，状态 9px；430：名称 12.04px，状态 10.32px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>名称至少 12px（推荐 24rpx），状态至少 11px（22rpx，最好 24rpx）；默认文字 #5F6368，完成态也不要低于 #6B7280。四格改为 2×2 或允许状态换两行，不能靠继续缩字塞下“还差60关”。</p></section>
+    <section><h4>对孩子的影响</h4><p>儿童能读懂剩余条件，家长也无需放大屏幕；完成状态不只靠颜色。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="H03" data-level="P2" data-page="首页">
+  <header class="issue-head"><a class="issue-id" href="#H03">H03</a><span class="badge P2">P2</span><span class="issue-page">首页</span><h3>伙伴/图鉴入口的黄色文字与主品牌紫脱节</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/H03.png" target="_blank" rel="noopener"><img src="annotated/H03.png" alt="H03 伙伴/图鉴入口的黄色文字与主品牌紫脱节标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/home-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>两张入口分别使用浅紫/浅黄底，但标题同为 #7A4B00、描述 #9A6B12；与主 CTA #5A67D8、其他白卡灰字形成另一套“金黄入口”语言。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>标题 18.35px/700 #7A4B00；描述 13.76px #9A6B12；圆角 13.76px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>保留浅黄作为“图鉴/金币”语义，伙伴入口改用品牌浅紫 #EEF0FF；标题统一 #2F3238，描述 #616875，箭头用 #8A909C。若保留主题色标题，只用于小标签，不用于整句描述。</p></section>
+    <section><h4>对孩子的影响</h4><p>首页从多套彩色标题回到“紫色主行动、中性信息、黄色收藏/金币”的稳定层级。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="H04" data-level="P2" data-page="首页">
+  <header class="issue-head"><a class="issue-id" href="#H04">H04</a><span class="badge P2">P2</span><span class="issue-page">首页</span><h3>锁定卡用 92% 白遮罩盖住原标题，锁定后反而出现两套文字</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/H04.png" target="_blank" rel="noopener"><img src="annotated/H04.png" alt="H04 锁定卡用 92% 白遮罩盖住原标题，锁定后反而出现两套文字标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/home-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>历史/地理锁定卡上，原标题仍在遮罩下以浅灰显示，中央又出现“答对30道题解锁”，视觉上像禁用和重影；锁图标位置也不统一。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>lock-overlay 背景 rgba(255,255,255,.92)，提示 13.76px #4B5563；原卡标题 14.91px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>遮罩改为 rgba(247,248,252,.72)，原标题保持 #6B7280 但不与解锁文案叠放；固定为左上标题 + 下方“🔒 答对30题解锁”，或锁定时直接替换描述行。</p></section>
+    <section><h4>对孩子的影响</h4><p>消除重影，锁定原因和入口状态更易扫读。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="C01" data-level="P1" data-page="伙伴页">
+  <header class="issue-head"><a class="issue-id" href="#C01">C01</a><span class="badge P1">P1</span><span class="issue-page">伙伴页</span><h3>3D 舞台很高，货架/衣橱入口过深</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/C01.png" target="_blank" rel="noopener"><img src="annotated/C01.png" alt="C01 3D 舞台很高，货架/衣橱入口过深标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/companion-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>430 首屏舞台约 360×393px，加上头像卡、心情、升级和操作区后，学科/收藏入口在 996px 左右，衣橱更在约 1500px 之后。页面总高约 4180px（含套装说明）。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>舞台 y=172、高393；喂饼干/出游卡各约181×111px；规则说明 13.76px/22px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>默认首屏舞台压缩到 300–320px 高，心情与升级合并为一张双行进度卡；喂饼干/出游改为 80–88px 高的主/次按钮。将“衣橱 / 收藏 / 商店”做成舞台下方固定三入口，衣橱首屏或第二屏可达。详细概率规则收进“?”弹层。</p></section>
+    <section><h4>对孩子的影响</h4><p>保留星芽存在感，同时让用户更快到达装扮与收藏，不必长滚规则说明。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="C02" data-level="P1" data-page="伙伴页">
+  <header class="issue-head"><a class="issue-id" href="#C02">C02</a><span class="badge P1">P1</span><span class="issue-page">伙伴页</span><h3>禁用操作整卡 opacity:.5，导致余额不足原因也变灰难读</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/C02.png" target="_blank" rel="noopener"><img src="annotated/C02.png" alt="C02 禁用操作整卡 opacity:.5，导致余额不足原因也变灰难读标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/companion-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>两个 <code>.companion-action.disabled</code> 整体半透明，标题和“金币不足·差10/先完成今日答题”一起变淡；背景装饰线反而明显。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>整卡 opacity .5；标题 16.05px/700，副文 13.76px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>容器 opacity 1，背景 #F2F4F8、边框 #E2E6EF；标题 #596173，原因 #6B7280。仅图标和按钮禁用，保留“差10金币”的可读性；若可通过答题获得，补“去答题”文字入口。</p></section>
+    <section><h4>对孩子的影响</h4><p>禁用不等于隐藏原因，孩子知道下一步做什么。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="C03" data-level="P2" data-page="伙伴页">
+  <header class="issue-head"><a class="issue-id" href="#C03">C03</a><span class="badge P2">P2</span><span class="issue-page">伙伴页</span><h3>心情与升级两条进度视觉权重相同，数值和说明分散</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/C03.png" target="_blank" rel="noopener"><img src="annotated/C03.png" alt="C03 心情与升级两条进度视觉权重相同，数值和说明分散标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/companion-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>心情 60/100、升级 0/40 各占一行，图标风格一红一绿，进度条使用蓝紫和灰；“距 Lv.2 还差40经验”又单独占一行。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>标签约16px，数值约16px；进度条高约8px；说明13.76px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>合并为一张“Lv.1 初识”卡：第一行经验 0/40 与“还差40”；第二行心情 60/100。进度条统一 6px 高，经验用品牌紫，心情用珊瑚/绿色之一并保持全 App 同义。</p></section>
+    <section><h4>对孩子的影响</h4><p>减少一行结构和颜色噪声，等级目标更明确。</p></section>
+    
+   </div>
+  </div>
+ </article></section><section class="page-group" id="group-1"><div class="group-heading"><p>PAGE REVIEW 02</p><h2>试穿衣橱</h2><span>6 条</span></div><article class="issue" id="W01" data-level="P1" data-page="试穿衣橱">
+  <header class="issue-head"><a class="issue-id" href="#W01">W01</a><span class="badge P1">P1</span><span class="issue-page">试穿衣橱</span><h3>双层滚动视口偏矮，商品被底部条切成半排</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/W01.png" target="_blank" rel="noopener"><img src="annotated/W01.png" alt="W01 双层滚动视口偏矮，商品被底部条切成半排标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/wardrobe-review-category-375x812.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>实测 <code>.pw-scroll</code> 是 <code>overflow:auto</code> 的内部滚动区，底部“已拥有/全部分类”条在正常文档流中；手动滚到 scrollTop=626 后可以看到末排和完整按钮，因此不是永久遮挡或 P0。但 375 屏内部视口只有约372px高，头饰列表内容高约998px（继续加载后实测1898px），首屏必然出现半排卡片；页面外层同时可滚，形成嵌套滚动和定位跳动。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>375：展开头饰时 pw-scroll y≈173.7、高371.8px；dock y≈545.5、高64px；底部说明约11px。430 商品卡宽约115px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>二选一：①详情态改为整页滚动，顶部工具吸顶，取消固定高度内部 scroll；②保留内部滚动则让衣橱面板占满导航下视口，搜索/筛选区压缩，并为末项保留18–24px下间距。底部条高度控制在64–72px（不含安全区），搜索态隐藏无关“全部分类”大按钮。</p></section>
+    <section><h4>对孩子的影响</h4><p>减少内外双滚和“看不到还有多少”的断裂感；不是死路，但显著拖慢长分类浏览。</p></section>
+    <a class="original-link" href="originals/wardrobe-headwear-scrolled-bottom-375x812.png" target="_blank" rel="noopener">辅助原图：wardrobe-headwear-scrolled-bottom-375x812.png ↗</a>
+   </div>
+  </div>
+ </article><article class="issue" id="W02" data-level="P1" data-page="试穿衣橱">
+  <header class="issue-head"><a class="issue-id" href="#W02">W02</a><span class="badge P1">P1</span><span class="issue-page">试穿衣橱</span><h3>三列商品卡缺少固定文本区，说明被右缘裁切、按钮纵向错位</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/W02.png" target="_blank" rel="noopener"><img src="annotated/W02.png" alt="W02 三列商品卡缺少固定文本区，说明被右缘裁切、按钮纵向错位标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/wardrobe-headwear-open-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>卡片图、名称、状态和按钮高度随文案变化；“成就奖励·不可金币购买”“200金币·购买后穿上”等长句在 115px 卡宽内被截断。首排成就卡按钮约在 y=348，第二排商品卡说明约从 y=570 开始、按钮更靠下，跨排无法横向扫读。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>430 卡宽约115px，操作按钮高44px、字号10px；名称约14px；说明约11–12px。375 卡宽约103px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>卡片固定结构：图区 1:0.82；名称 14px/20px、最多2行、最小40px；状态 11px/16px 单行省略并给完整 title；价格独立一行 13px/700；底部按钮高36–40px、字号12px。同排按钮底边对齐。不要在卡内重复“金币”和“购买后穿上”，改为“200”+金币图标，试穿/购买分工由底部条说明。</p></section>
+    <section><h4>对孩子的影响</h4><p>提升扫描效率，消除裁切和错位；仍保留三列商品密度。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="W03" data-level="P1" data-page="试穿衣橱">
+  <header class="issue-head"><a class="issue-id" href="#W03">W03</a><span class="badge P1">P1</span><span class="issue-page">试穿衣橱</span><h3>试穿汇总在 375 屏断行，购买按钮语义弱</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/W03.png" target="_blank" rel="noopener"><img src="annotated/W03.png" alt="W03 试穿汇总在 375 屏断行，购买按钮语义弱标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实试穿1件</span><a href="originals/wardrobe-tryon-dock-375x812.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>“试穿1件·可购1件·200金币”在“金/币”之间换行；购买按钮为浅黄底棕字，金额不突出。顶部形象卡也重复“试穿1件/合计200金币”。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>dock 高约64.5px、padding 8px 12px；主按钮浅黄底，文字“购买200”；标题约15–16px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>顶部只显示“试穿中1件”，金额汇总留给底部。底部主行：“已选1件” + 右侧“合计 200”；副行最多一句“预览不保存，购买后自动穿上”。按钮改为品牌紫实心或金币琥珀实心其中一种，高44px，文案“购买并穿戴 · 200”。若多件，提供“批量购买”数量弹层。</p></section>
+    <section><h4>对孩子的影响</h4><p>金额与动作在一行内可读，减少重复和误触。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="W04" data-level="P2" data-page="试穿衣橱">
+  <header class="issue-head"><a class="issue-id" href="#W04">W04</a><span class="badge P2">P2</span><span class="issue-page">试穿衣橱</span><h3>分类摘要把审核、待定、成就数量堆成一段，两行仍显拥挤</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/W04.png" target="_blank" rel="noopener"><img src="annotated/W04.png" alt="W04 分类摘要把审核、待定、成就数量堆成一段，两行仍显拥挤标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实搜索“冠”</span><a href="originals/wardrobe-search-375x812.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>头饰摘要同时列“13件可购·180–720金币·1件审核中·1件待定·19件成就”，375 屏实际排成两行，信息仍密；审核/待定是状态，不应与价格区间同句竞争。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>375 当前图摘要为两行，约11–12px、行高约1.45；分类标题约18–20px；筛选按钮高约48px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>首行只保留“已得0/34 · 13件可购”；价格区间移入筛选/排序或“可购”标签。审核中/待定/成就改为独立小筛选 chip：“审核1”“待定1”“成就19”，没有时不显示。</p></section>
+    <section><h4>对孩子的影响</h4><p>长分类头部可降低约20–40px（视屏宽与换行而定），状态更易按类型查找。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="W05" data-level="P2" data-page="试穿衣橱">
+  <header class="issue-head"><a class="issue-id" href="#W05">W05</a><span class="badge P2">P2</span><span class="issue-page">试穿衣橱</span><h3>试穿中虚线框与“试穿中”标签样式偏开发态</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/W05.png" target="_blank" rel="noopener"><img src="annotated/W05.png" alt="W05 试穿中虚线框与“试穿中”标签样式偏开发态标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实试穿1件</span><a href="originals/wardrobe-tryon-dock-375x812.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>高饱和蓝色虚线框包住整张商品卡，和页面 12px 圆角、浅蓝选中底不一致；“预览不保存”与价格分成三行。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>虚线约2px #5865D8；标签浅绿；卡片圆角约12px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>改为 2px 品牌紫实线内描边 + 浅紫底，不使用虚线；右上角统一“试穿中”胶囊，卡内只保留“取消”文字按钮。已拥有并穿戴时用绿色/品牌色“穿戴中”，与“试穿中”明确区分。</p></section>
+    <section><h4>对孩子的影响</h4><p>试穿、拥有、穿戴三种状态不再混淆，视觉更统一。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="W06" data-level="P2" data-page="试穿衣橱">
+  <header class="issue-head"><a class="issue-id" href="#W06">W06</a><span class="badge P2">P2</span><span class="issue-page">试穿衣橱</span><h3>收起态右侧并列“未得/未穿戴”和多种彩色状态，分类完成度不直观</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/W06.png" target="_blank" rel="noopener"><img src="annotated/W06.png" alt="W06 收起态右侧并列“未得/未穿戴”和多种彩色状态，分类完成度不直观标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/wardrobe-collapsed-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>默认收起态的一次只展开一类交互清楚，但每行右侧同时放“未得34/46…”“未穿戴”和“13件可购/8件审核中/8件成就”。可购用琥珀、审核用橙、成就用蓝，颜色和数字都在争夺同一列；“未穿戴”是当前装备状态，“未得”是收集状态，却被排成同级两行。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>分类标题约18px，“未得”约16px，右侧状态约13.76px；分类行高约92px，图标槽约64px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>第一行统一为“已得 0/34”或“0/34”，第二行只显示最高优先级的一项：审核中 &gt; 待定 &gt; 可购 &gt; 成就；状态用12px中性文字 + 8px状态点，仅异常/可购使用对应色。“未穿戴”移到分类名下方作为装备副状态，不与收集数并列。</p></section>
+    <section><h4>对孩子的影响</h4><p>快速扫读14个分类时先看到完成度，再看到待处理事项，减少彩色数字噪声。</p></section>
+    
+   </div>
+  </div>
+ </article></section><section class="page-group" id="group-2"><div class="group-heading"><p>PAGE REVIEW 03</p><h2>金币商店</h2><span>4 条</span></div><article class="issue" id="S01" data-level="P1" data-page="金币商店">
+  <header class="issue-head"><a class="issue-id" href="#S01">S01</a><span class="badge P1">P1</span><span class="issue-page">金币商店</span><h3>价格与购买动作重复，金币不足只给结果、不给赚取路径</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/S01.png" target="_blank" rel="noopener"><img src="annotated/S01.png" alt="S01 价格与购买动作重复，金币不足只给结果、不给赚取路径标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/shop-default-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>余额0时，每行已经显示“80/120/180金币”，右侧再放“金币不足”，同一区域承担两次价格/状态信息。不足态并非不可读，但普通文字 #656C7E 对 #E5E7EB 的对比约4.24:1，略低于4.5:1；更关键的是没有“如何获得金币”的下一步。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>购买按钮高44px；可购买态文字 #B45309、底 #FFF6E4（约4.68:1）；不足态底 #E5E7EB、字 #656C7E（约4.24:1）；价格数字约18.67px、#9A6A12。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>可购买：价格与按钮合并为一个琥珀色按钮“80 金币”；不足：保留“差80”或“金币不足”，白底 + 1px #D8DCE5 边、#596173 文字（对比≥4.5:1），旁边提供“去赚金币”。已拥有：浅绿/浅紫“使用中”，不可重复购买。</p></section>
+    <section><h4>对孩子的影响</h4><p>价格与动作合一，不足状态达到儿童阅读对比度，并把“差一点”连接到答题/任务。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="S02" data-level="P2" data-page="金币商店">
+  <header class="issue-head"><a class="issue-id" href="#S02">S02</a><span class="badge P2">P2</span><span class="issue-page">金币商店</span><h3>商店分组缺少吸顶锚点，徽章/藏品/头像/单品混在一条长列表</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/S02.png" target="_blank" rel="noopener"><img src="annotated/S02.png" alt="S02 商店分组缺少吸顶锚点，徽章/藏品/头像/单品混在一条长列表标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：临时测试态</span><a href="originals/shop-funded-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>实测共5个分组：徽章195.6px、旅程藏品209.7px、个人头像1581.9px、伙伴单品112.8px、典藏商店694.7px；分组头没有按钮角色、tabindex或点击折叠行为。长列表没有分类 tab 或吸顶分组，用户难以直接定位。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>分组标题约14.9px，组间距约16–24px；商品行高约58.7px；弹层顶部圆角约18.35px（建议统一为24px）。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>标题下增加横向分段“徽章 / 头像 / 伙伴单品 / 主题”，吸顶在商店标题下；当前组标题和数量保留。旅程藏品可并入“成就/藏品”而非与购买物混排。</p></section>
+    <section><h4>对孩子的影响</h4><p>缩短定位路径，商店更像完整商城而不是设置里的长清单。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="S03" data-level="P2" data-page="金币商店">
+  <header class="issue-head"><a class="issue-id" href="#S03">S03</a><span class="badge P2">P2</span><span class="issue-page">金币商店</span><h3>余额只显示数字，缺少金币图标与获取入口</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/S03.png" target="_blank" rel="noopener"><img src="annotated/S03.png" alt="S03 余额只显示数字，缺少金币图标与获取入口标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：临时测试态</span><a href="originals/shop-funded-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>“余额1280”位于右上角，但和关闭按钮距离较近；没有“如何获得金币”的说明或快捷入口。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>余额约16px，棕金色；关闭“✕”约20px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>改为金币图标 +“1,280”，右侧“获取”文字按钮；余额与关闭之间至少24px。不足时点击“获取”展开答题/任务途径，而不是只弹 toast 说差多少。</p></section>
+    <section><h4>对孩子的影响</h4><p>余额和下一步赚取路径形成闭环，降低挫败感。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="S04" data-level="P3" data-page="金币商店">
+  <header class="issue-head"><a class="issue-id" href="#S04">S04</a><span class="badge P3">P3</span><span class="issue-page">金币商店</span><h3>批量购买能力缺失，建议在数量确认层而不是小行内实现</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/S04.png" target="_blank" rel="noopener"><img src="annotated/S04.png" alt="S04 批量购买能力缺失，建议在数量确认层而不是小行内实现标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：临时测试态</span><a href="originals/shop-funded-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>当前构建未发现批量购买或数量控件。徽章/头像/主题大多唯一，真正可能需要批量的是可重复礼盒、通用残片或未来消耗品；不应给所有商品强加步进器。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>每行只有单个“购买”按钮，点击即走单件逻辑。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>仅对明确可重复购买的商品显示“数量”；弹层使用“− 1 +”、快捷 1/5/10、单价、合计、余额不足差额和确认按钮。唯一商品保持单件购买，已拥有显示“使用/穿戴中”。</p></section>
+    <section><h4>对孩子的影响</h4><p>避免误购，同时不把当前商店行复杂化。</p></section>
+    
+   </div>
+  </div>
+ </article></section><section class="page-group" id="group-3"><div class="group-heading"><p>PAGE REVIEW 04</p><h2>答题页</h2><span>4 条</span></div><article class="issue" id="Q01" data-level="P1" data-page="答题页">
+  <header class="issue-head"><a class="issue-id" href="#Q01">Q01</a><span class="badge P1">P1</span><span class="issue-page">答题页</span><h3>星芽头像与气泡侵入导航标题区，右上角对齐失控</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/Q01.png" target="_blank" rel="noopener"><img src="annotated/Q01.png" alt="Q01 星芽头像与气泡侵入导航标题区，右上角对齐失控标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/quiz-playing-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>头像 dock 位于右上，圆形底色和人物伸入导航标题右侧与进度上方留白；气泡“我在旁边看着你”向左伸出，和“关卡挑战1/17”的标题尾部争夺空间。截图中尚未直接盖住进度条，但顶部三层元素的安全区已经互相挤压。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>头像视觉约64–72px；气泡深色底、白字约13–14px；导航标题居中。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>把头像收进进度行右侧的 36–40px 圆形挂件，进度条右侧预留48px；气泡限制在题干上方独立一行，或改为偶发底部小提示。导航标题保持居中且不与头像重叠。</p></section>
+    <section><h4>对孩子的影响</h4><p>恢复标题/进度的安全区，避免遮挡和视觉跳动。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="Q02" data-level="P2" data-page="答题页">
+  <header class="issue-head"><a class="issue-id" href="#Q02">Q02</a><span class="badge P2">P2</span><span class="issue-page">答题页</span><h3>题干与选项间空白过大，选项卡高度与反馈态跳变</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/Q02.png" target="_blank" rel="noopener"><img src="annotated/Q02.png" alt="Q02 题干与选项间空白过大，选项卡高度与反馈态跳变标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/quiz-playing-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>430 题干最多两行，题干底约247px，首个选项从271px开始，尚属合理；但选项区在未作答时四卡各66px、间距12px，作答后变为44px、间距8px，整页内容突然上移，底部解析区随后填入。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>未答：选项高66px、圆角12px、A/B圆32px；反馈：高44px、圆角10px、字母26px、未选中项 opacity .6。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>固定选项最小高度56–60px和10–12px间距，反馈时只改变颜色/右侧图标，不缩小字母圆和卡片高度；解析区作为固定底部卡片或平滑展开，避免题干和按钮位置跳动。</p></section>
+    <section><h4>对孩子的影响</h4><p>减少答题后的布局位移，降低误触下一题的风险。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="Q03" data-level="P2" data-page="答题页">
+  <header class="issue-head"><a class="issue-id" href="#Q03">Q03</a><span class="badge P2">P2</span><span class="issue-page">答题页</span><h3>错误反馈颜色层过多，鼓励文案与解析争夺注意力</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/Q03.png" target="_blank" rel="noopener"><img src="annotated/Q03.png" alt="Q03 错误反馈颜色层过多，鼓励文案与解析争夺注意力标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实答题后</span><a href="originals/quiz-feedback-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>错误项同时有红边、浅红底、红字母、红叉；下方还有“回答错误”“正确答案”“慢一点，看清楚再选”和解析。红色出现面积过大，且“慢一点”带轻微责备感。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>错误红 #B91C1C；正确绿 #047857；鼓励条浅红底、左边框；解析卡白底。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>错误只保留红色描边/字母与一个叉，底色降到 #FEF2F2；“回答错误”与正确答案合并为一行；鼓励文案改中性“看看解析，下一题再试”。解析标题用品牌蓝，下一题按钮保持主紫。</p></section>
+    <section><h4>对孩子的影响</h4><p>孩子能快速定位正确答案，不被大面积失败色挫败。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="Q04" data-level="P2" data-page="答题页">
+  <header class="issue-head"><a class="issue-id" href="#Q04">Q04</a><span class="badge P2">P2</span><span class="issue-page">答题页</span><h3>剧情引子的背景题目仍完整可见，弹层焦点不唯一</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/Q04.png" target="_blank" rel="noopener"><img src="annotated/Q04.png" alt="Q04 剧情引子的背景题目仍完整可见，弹层焦点不唯一标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/quiz-entry-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>剧情层使用 rgba(0,0,0,.55) 遮罩，但背后的题干、标签和选项轮廓仍清楚；白色剧情卡内又有大段故事与三条线索，信息密度高于普通弹窗。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>剧情卡圆角20px、宽382px；正文18px/32.4px；线索14px/22.4px；主按钮高约65px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>遮罩提高到 rgba(17,24,39,.68)，背景加轻微模糊；剧情正文降到17px/29px，线索默认只显示标题或第一条，其余“查看线索”。主按钮与“跳过”保持至少44px高点击区。</p></section>
+    <section><h4>对孩子的影响</h4><p>剧情阅读更聚焦，首次进入答题的路径更短。</p></section>
+    
+   </div>
+  </div>
+ </article></section><section class="page-group" id="group-4"><div class="group-heading"><p>PAGE REVIEW 05</p><h2>收藏页与详情</h2><span>6 条</span></div><article class="issue" id="K01" data-level="P1" data-page="收藏页">
+  <header class="issue-head"><a class="issue-id" href="#K01">K01</a><span class="badge P1">P1</span><span class="issue-page">收藏页</span><h3>页头规则长达四行，第一排藏品被推到首屏中部</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/K01.png" target="_blank" rel="noopener"><img src="annotated/K01.png" alt="K01 页头规则长达四行，第一排藏品被推到首屏中部标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/collection-grid-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>顶部白卡同时放标题、进度、概率、重复补偿、残片优先规则和本周新发现，高约222px；第一排小卡从 y≈370 才开始。页面标题在蓝色导航和白卡内重复两次。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>规则 13.76px/22.02px，实测高88.1px、约4行；页头标题20.64px；第一排卡约71×118px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>白卡只保留“已收集 x/100 + 进度条 + 通用残片 + 本周新发现”，总高控制在132–150px；概率和补偿规则收进“玩法说明”弹层。蓝色导航保留“旅途收藏”，卡内标题可缩为“收集进度”或去除重复 H1。第一排卡上移约70–90px。</p></section>
+    <section><h4>对孩子的影响</h4><p>孩子更快看到藏品本身，完整规则仍可查但不占据每次浏览的首屏。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="K02" data-level="P1" data-page="收藏页/详情">
+  <header class="issue-head"><a class="issue-id" href="#K02">K02</a><span class="badge P1">P1</span><span class="issue-page">收藏页/详情</span><h3>未获得仍逐件显示“普通”，详情还显示真实稀有度和 NO.??????</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/K02.png" target="_blank" rel="noopener"><img src="annotated/K02.png" alt="K02 未获得仍逐件显示“普通”，详情还显示真实稀有度和 NO.??????标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/collection-detail-locked-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>五列锁定格均为“未发现 + 真实稀有度”；未获得详情顶部显示“历史 / ◆普通”，底部再次显示“未获得 / NO.??????”，兑换成本24也可反推品质。这与既定“不露名称/编号/轮廓”的隐私目标不一致。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>网格名称13.76px #9CA3AF，稀有度12.61px #6B7280；详情有 subject、rarity 和六位问号编号；专属兑换0/24。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>网格第二行改为统一残片 <code>0/24</code>（若保留成本）或留空；详情隐藏 rarity、真实 id/编号和品质色，只显示“未发现”。<code>NO.??????</code> 删除而不是用问号模拟编号。若要求成本也不能反推品质，则把24/42/72/135/270一并移入兑换确认层。</p></section>
+    <section><h4>对孩子的影响</h4><p>消除锁定状态泄密和重复信息，同时保留可执行的残片进度；隐私等级需产品明确。</p></section>
+    <a class="original-link" href="originals/collection-grid-430x932.png" target="_blank" rel="noopener">辅助原图：collection-grid-430x932.png ↗</a>
+   </div>
+  </div>
+ </article><article class="issue" id="K03" data-level="P2" data-page="收藏页">
+  <header class="issue-head"><a class="issue-id" href="#K03">K03</a><span class="badge P2">P2</span><span class="issue-page">收藏页</span><h3>五列小厚卡方向正确，但名称/稀有度层级弱、锁定灰阶过浅</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/K03.png" target="_blank" rel="noopener"><img src="annotated/K03.png" alt="K03 五列小厚卡方向正确，但名称/稀有度层级弱、锁定灰阶过浅标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实答题后·收藏未获得</span><a href="originals/collection-grid-375x812.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>375 五列卡宽约62px，纸壳和星印清晰；卡外“未发现”约12px、“普通”约11px，名称颜色偏浅，且两行文字让每格高度约118px。已获得名称与稀有度也使用接近的灰黑色，主次不够明显。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>430 卡约71.3px宽，名称13.76px/17.2px，稀有度12.61px/16.05px；375 名称约12px、稀有度约11px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>已获得：名称12px/16px、#3D3F45、单行省略；稀有度11px/14px、使用品质色或统一 #6F726C。未获得：名称 #7D807D、第二行统一残片或“待发现”。整格高度控制在96–103px，行间距10–12px；不要恢复两行名称。</p></section>
+    <section><h4>对孩子的影响</h4><p>保留五列密度，同时让已获得藏品名称可读、锁定状态统一。</p></section>
+    <a class="original-link" href="originals/collection-owned-grid-430x932.png" target="_blank" rel="noopener">辅助原图：collection-owned-grid-430x932.png ↗</a>
+   </div>
+  </div>
+ </article><article class="issue" id="K04" data-level="P1" data-page="收藏详情">
+  <header class="issue-head"><a class="issue-id" href="#K04">K04</a><span class="badge P1">P1</span><span class="issue-page">收藏详情</span><h3>大厚卡透视过强、卡面文字偏小，卡与简介之间留一大段空白</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/K04.png" target="_blank" rel="noopener"><img src="annotated/K04.png" alt="K04 大厚卡透视过强、卡面文字偏小，卡与简介之间留一大段空白标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：临时兑换已获得</span><a href="originals/collection-detail-owned-static-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>详情使用多层纸坯和明显 rotate 透视，卡片在弹窗中倾斜；卡面“青铜爵”约14px、NO.HIS-018约10px，与巨大卡面不成比例。卡片底部约560px，简介却到约660px才出现，中间空档约90–100px；弹窗没有明显关闭按钮，只能点遮罩或“知道了”。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>弹窗宽约344px、圆角约24px；卡面视觉宽约280px；名称约14px；简介16px/25.6px；“知道了”按钮约190×50px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>保留大厚卡但改为正面或≤4°微透视；卡面名称提到20–22px、编号11–12px，减少无用的大面积留白。卡下间距收紧到20–24px，名称/学科/品质/简介形成连续信息区；右上角增加44×44px关闭热区。已获得主按钮可保持底部居中，但不要用长空白把卡与说明分开。</p></section>
+    <section><h4>对孩子的影响</h4><p>大卡仍是主角，但文字可读、信息聚合，关闭路径明确。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="K05" data-level="P2" data-page="收藏详情/实时3D">
+  <header class="issue-head"><a class="issue-id" href="#K05">K05</a><span class="badge P2">P2</span><span class="issue-page">收藏详情/实时3D</span><h3>实时3D缺少加载与手势提示，固定缓冲需随实际舞台和DPR校验</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/K05.png" target="_blank" rel="noopener"><img src="annotated/K05.png" alt="K05 实时3D缺少加载与手势提示，固定缓冲需随实际舞台和DPR校验标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：临时兑换已获得</span><a href="originals/collection-detail-live3d-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>打开已获得详情会自动尝试 GLB；实测存在 <code>.collection-object-canvas</code>，CSS 区域约125.8×140.9px，绘图缓冲为270×270。按这个小区域计算，DPR2 至少需约252×282，当前宽度足够、高度略欠，不能笼统判定为严重模糊；但固定270缓冲没有随更大舞台/DPR扩展。页面也没有“可旋转/加载中/3D”提示，用户可能以为只是静态图。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>canvas width/height=270；CSS约126×141px；静态768图成功加载；无独立实验开关（构建逻辑为自动尝试实时查看，失败回退）。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>按实际渲染舞台设置缓冲：若保持126×141 CSS，DPR2 至少252×282；若卡面主视觉扩大到约280×300 CSS，则对应560×600，DPR上限2–3。不要为凑分辨率把 canvas 拉满整张卡。开窗左上提供“3D”状态，首次显示“单指旋转·双指缩放”，加载/失败时回退768图并允许重试。</p></section>
+    <section><h4>对孩子的影响</h4><p>避免不同清晰度下边缘发虚，用户知道可以旋转；加载失败也不会误以为藏品缺失。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="K06" data-level="P2" data-page="收藏详情/未获得">
+  <header class="issue-head"><a class="issue-id" href="#K06">K06</a><span class="badge P2">P2</span><span class="issue-page">收藏详情/未获得</span><h3>三个兑换按钮挤在一行，主次不清且禁用文字偏弱</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/K06.png" target="_blank" rel="noopener"><img src="annotated/K06.png" alt="K06 三个兑换按钮挤在一行，主次不清且禁用文字偏弱标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/collection-detail-locked-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>“通用换专属3:1 / 专属兑换24 / 通用兑换72”被放进同一行，每个约100px宽、14px字号；0残片时三个按钮都呈浅紫/浅灰，主按钮与两个次级操作层级不清。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>操作行三列；按钮高约48–50px；主按钮浅紫 disabled；残片文字约16px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>改为“1个主兑换按钮 + 下方两个文字/次按钮”：残片足够时主按钮“专属兑换 24”，不足时显示“还差24片”并保持可读；“通用换专属3:1”为次级操作，“通用兑换72”放入兑换方式说明或底部第二行。主按钮高48–52px、圆角14–16px，禁用文字 #6B7280。</p></section>
+    <section><h4>对孩子的影响</h4><p>兑换路径更易读，减少三个相似按钮导致的误触。</p></section>
+    
+   </div>
+  </div>
+ </article></section><section class="page-group" id="group-5"><div class="group-heading"><p>PAGE REVIEW 06</p><h2>成就页</h2><span>3 条</span></div><article class="issue" id="A01" data-level="P2" data-page="成就页">
+  <header class="issue-head"><a class="issue-id" href="#A01">A01</a><span class="badge P2">P2</span><span class="issue-page">成就页</span><h3>分类 chip 数量过多且首屏只露三个半，缺少“总览/分类”优先级</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/A01.png" target="_blank" rel="noopener"><img src="annotated/A01.png" alt="A01 分类 chip 数量过多且首屏只露三个半，缺少“总览/分类”优先级标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实答题后·庆祝层已关闭</span><a href="originals/achievements-wall-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>页头标明共31个系列，分类 chips 单行横向排列，首个“系列总览 3/255”宽140.7px，后面是答题量、答对量等；首屏只露三个半，用户难以发现还有多少分类，也没有滚动提示。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>chip 高50.5px、圆角999px、文字13.76px；总览与页头都显示3/255。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>首行固定“总览 + 最近可拿 + 已获得”三个筛选；学科/能力分类收进“全部分类”下拉或第二行可换行 chips。总览 chip 不重复总数，只写“全部系列”。右缘用16px渐隐提示可横滑。</p></section>
+    <section><h4>对孩子的影响</h4><p>减少横向寻找成本，避免首屏被半个 chip 切断。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="A02" data-level="P2" data-page="成就页">
+  <header class="issue-head"><a class="issue-id" href="#A02">A02</a><span class="badge P2">P2</span><span class="issue-page">成就页</span><h3>页头、周常入口、最近可拿和系列卡使用四种圆角与多种进度色</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/A02.png" target="_blank" rel="noopener"><img src="annotated/A02.png" alt="A02 页头、周常入口、最近可拿和系列卡使用四种圆角与多种进度色标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实答题后·庆祝层已关闭</span><a href="originals/achievements-wall-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>周常入口圆角约6.88px，最近可拿大卡约13.76px，系列卡约12–14px，头像/标签又是胶囊；进度条出现蓝、紫、青、灰等多种颜色，缺少“完成/未完成”统一语义。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>页头紫渐变；周常白卡；分类胶囊；最近进度条多色；系列卡两列。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>卡片统一三档：小卡/入口12px、内容大卡18px、弹层24px；标签999px。进度条统一品牌紫，只有“即将完成 ≥80%”用金色，已完成用绿色。</p></section>
+    <section><h4>对孩子的影响</h4><p>255个成就的长页更有秩序，用户能用颜色判断进度而不是识别不同系列。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="A03" data-level="P3" data-page="成就页">
+  <header class="issue-head"><a class="issue-id" href="#A03">A03</a><span class="badge P3">P3</span><span class="issue-page">成就页</span><h3>成就解锁庆祝层完成度高，但连续3个自动弹窗需要批量节奏</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/A03.png" target="_blank" rel="noopener"><img src="annotated/A03.png" alt="A03 成就解锁庆祝层完成度高，但连续3个自动弹窗需要批量节奏标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：首次进入·庆祝层</span><a href="originals/achievements-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>首次进入自动出现1/3解锁层，深色底、金色“成就解锁”和大图标有仪式感；但1/3意味着需逐枚点“下一个”，连续操作会阻断浏览，且没有“全部收下/稍后再看”。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>弹层深色近黑、圆角约24px；主按钮蓝紫渐变；右上1/3。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>保留视觉风格；提供“全部收下”和“查看成就墙”，多个成就合并为“获得3枚”的横向列表或一次排队摘要。关闭热区至少44px。</p></section>
+    <section><h4>对孩子的影响</h4><p>保留奖励惊喜，同时避免连续弹窗打断找成就。</p></section>
+    
+   </div>
+  </div>
+ </article></section><section class="page-group" id="group-6"><div class="group-heading"><p>PAGE REVIEW 07</p><h2>个人 / 关于 / 更新</h2><span>5 条</span></div><article class="issue" id="P01" data-level="P1" data-page="个人页">
+  <header class="issue-head"><a class="issue-id" href="#P01">P01</a><span class="badge P1">P1</span><span class="issue-page">个人页</span><h3>紫色头部过高且对齐中心摇摆，首屏功能入口被推到下方</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/P01.png" target="_blank" rel="noopener"><img src="annotated/P01.png" alt="P01 紫色头部过高且对齐中心摇摆，首屏功能入口被推到下方标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/profile-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>头部高377px，头像103px、姓名27.5px、等级18.3px、EXP分散排列；头像和姓名居中，称号卡又左对齐。称号卡与统计区延续到约590px，430 首屏只露出学习功能约3–4行（末行接近 tabBar），金币商店/伙伴/关于仍在长滚之后。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>头像框102.6px；用户名27.52px/41.28px；EXP 16.05px；头部底部约377px；称号卡 y=400。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>头部压缩到约250–280px：左上64–72px头像，右侧姓名+等级+EXP一行；编辑入口放右上。称号卡上移并与头部重叠16–20px，保留当前称号和三本书/统计，但减少独立行。金币、学习天数、错题合并为头部下方三栏。</p></section>
+    <section><h4>对孩子的影响</h4><p>个人页首屏能看到更多常用功能，视觉中心从“大头像”转为“我的进度”。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="P02" data-level="P2" data-page="个人页">
+  <header class="issue-head"><a class="issue-id" href="#P02">P02</a><span class="badge P2">P2</span><span class="issue-page">个人页</span><h3>菜单徽章一律高饱和蓝/红，0 条也显示红色数字</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/P02.png" target="_blank" rel="noopener"><img src="annotated/P02.png" alt="P02 菜单徽章一律高饱和蓝/红，0 条也显示红色数字标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/profile-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>“我的摘录 0”使用红底白字圆形徽章，错题本有未读数1也使用同一种红；“本周0/8”“已收录0/299”则使用蓝色胶囊。0 和待处理没有区分。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>进度胶囊蓝 #5A67D8；“我的摘录 0”为红色圆底白字（视觉接近 #DC2626）；徽章高约25px、字号13.76px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>计数为0时不显示红色气泡，或改为中性灰底 #EEF0F4/#6B7280；只有错题、待复习、待领取等需要处理的数量用红色。进度型“0/8”统一浅紫底深紫字，避免与未读红点混用。</p></section>
+    <section><h4>对孩子的影响</h4><p>减少无意义告警色，让真正待处理事项突出。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="P03" data-level="P2" data-page="个人页">
+  <header class="issue-head"><a class="issue-id" href="#P03">P03</a><span class="badge P2">P2</span><span class="issue-page">个人页</span><h3>功能列表混用 emoji、自定义图标和纯文字，菜单密度与分隔线不统一</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/P03.png" target="_blank" rel="noopener"><img src="annotated/P03.png" alt="P03 功能列表混用 emoji、自定义图标和纯文字，菜单密度与分隔线不统一标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/profile-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>周常/家长周报/摘录使用 emoji，知识图鉴没有图标，错题本等又是另一套彩色图像；行高约56px，但部分卡片内行距、徽章和箭头位置不同。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>菜单标题18.35px；图标约20.64px；行高56px；卡片圆角13.76px；禁用行 opacity .4。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>建立24×24px线性/面性图标槽，统一品牌灰或学科色；无图标项也保留相同占位。菜单标题16px、辅助值13px、行高60–64px；分隔线左缩进72px。禁用行不要整行 .4，改为 #9AA0A6 文字并保留原因。</p></section>
+    <section><h4>对孩子的影响</h4><p>提升长列表的扫读一致性，减少“拼装感”。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="P04" data-level="P2" data-page="个人页/关于">
+  <header class="issue-head"><a class="issue-id" href="#P04">P04</a><span class="badge P2">P2</span><span class="issue-page">个人页/关于</span><h3>关于与更新入口藏在高级设置长页深处，技术哈希直接面向儿童</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/P04.png" target="_blank" rel="noopener"><img src="annotated/P04.png" alt="P04 关于与更新入口藏在高级设置长页深处，技术哈希直接面向儿童标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/profile-about-version-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>关于卡内容完整，含 v2.1.5-beta.13、题库9908293dcabc、内容包和音乐署名；但需展开“高级设置”并滚到数据管理之后。题库哈希与版本号同样以普通正文呈现。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>关于行约14–16px；版本 v2.1.5-beta.13；题库9908293dcabc；关于卡高约406px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>在个人页设置区直接给“关于与更新”一行，显示 v2.1.5-beta.13；进入后再展示题库、内容包和署名。哈希改为“诊断信息”等宽12px、默认折叠，并提供复制。音乐署名保留。</p></section>
+    <section><h4>对孩子的影响</h4><p>家长/测试人员更容易核对版本，儿童不必看到无意义哈希。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="U01" data-level="P2" data-page="更新页">
+  <header class="issue-head"><a class="issue-id" href="#U01">U01</a><span class="badge P2">P2</span><span class="issue-page">更新页</span><h3>空状态页只有一张卡，缺少版本、检查更新和返回首页的明确层级</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/U01.png" target="_blank" rel="noopener"><img src="annotated/U01.png" alt="U01 空状态页只有一张卡，缺少版本、检查更新和返回首页的明确层级标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/update-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>“没有进行中的下载”只描述下载任务，不等于“已是最新版本”；页面没有当前版本、最近检查时间、检查更新按钮或更新日志，下方约600px空白。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>状态卡 x=16、y≈68（导航下）、宽398px、圆角20px；标题约22px；返回为浅色大按钮；说明13.76px 浅灰。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>改为“应用更新”状态页：插图/图标 +“当前已是最新版本”或“暂无下载任务”（按真实检查结果区分），显示 v2.1.5-beta.13；主按钮“检查更新”，次按钮“返回”；下方放更新说明/网络与取消下载规则。未检查时不要直接声称“已是最新”。</p></section>
+    <section><h4>对孩子的影响</h4><p>用户能判断版本状态并主动检查，不再面对大面积空白和含糊文案。</p></section>
+    
+   </div>
+  </div>
+ </article></section><section class="page-group" id="group-7"><div class="group-heading"><p>PAGE REVIEW 08</p><h2>跨页一致性</h2><span>4 条</span></div><article class="issue" id="X01" data-level="P1" data-page="跨页一致性">
+  <header class="issue-head"><a class="issue-id" href="#X01">X01</a><span class="badge P1">P1</span><span class="issue-page">跨页一致性</span><h3>字号阶梯过多，10/11/12/13.76/14.9/16/18.35px 同时承担辅助信息</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/X01.png" target="_blank" rel="noopener"><img src="annotated/X01.png" alt="X01 字号阶梯过多，10/11/12/13.76/14.9/16/18.35px 同时承担辅助信息标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/home-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>rpx 直接换算导致 430 屏出现 11.47、12.04、12.61、13.76、14.91、16.05、18.35px 等连续但无层级的字号；375 屏进一步出现9、10、10.5px。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>实测首页/衣橱/收藏辅助文字至少7种；行高从15到24px不等。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>收敛为 11 / 13 / 15 / 17 / 20 / 26px 六档（对应约22/26/30/34/40/52rpx，可按0.5取整）；页面主标题20–23px，卡片标题15–17px，正文15px，辅助13px，最低11px且只用于非关键标签。儿童正文建议≥13px。</p></section>
+    <section><h4>对孩子的影响</h4><p>跨页面建立稳定阅读节奏，也减少开发逐页魔法数。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="X02" data-level="P2" data-page="跨页一致性">
+  <header class="issue-head"><a class="issue-id" href="#X02">X02</a><span class="badge P2">P2</span><span class="issue-page">跨页一致性</span><h3>圆角、阴影和描边缺少统一 token</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/X02.png" target="_blank" rel="noopener"><img src="annotated/X02.png" alt="X02 圆角、阴影和描边缺少统一 token标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实答题后·庆祝层已关闭</span><a href="originals/achievements-wall-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>同样是白色内容卡，首页/个人/成就/收藏使用约6.88、9.17、12、13.76、18.35px；收藏详情弹窗约24px。阴影普遍很轻，但部分卡片靠边框、部分靠投影、部分无边界。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>实测半径：6.88 / 9.17 / 10 / 12 / 13.76 / 18.35 / 20 / 24px；按钮另有10/12/999px。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>统一：标签/小徽章999px；小行内控件8–10px；商品/任务小卡12px；内容大卡18px；底部弹层24px。阴影只用 <code>0 2px 8px rgba(31,41,55,.05)</code>，边框 <code>1px solid #E9ECF2</code>，二者按页面层级择一为主。</p></section>
+    <section><h4>对孩子的影响</h4><p>页面切换更像同一产品，降低后续新页面自行发挥的成本。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="X03" data-level="P2" data-page="跨页一致性">
+  <header class="issue-head"><a class="issue-id" href="#X03">X03</a><span class="badge P2">P2</span><span class="issue-page">跨页一致性</span><h3>emoji 与定制3D/线性图标混用，视觉精细度不一致</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/X03.png" target="_blank" rel="noopener"><img src="annotated/X03.png" alt="X03 emoji 与定制3D/线性图标混用，视觉精细度不一致标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：初始/未获得态</span><a href="originals/profile-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>🎯📊📚📝🗂️🗑️🌱🪙等 emoji 随平台改变造型和颜色；星芽与藏品已有统一3D资产，商店头像又是蓝色几何图标。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>emoji 约20–28px；部分自定义图像28–40px；菜单图标槽没有统一尺寸。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>优先复用现有 SVG/PNG 图标，建立24px功能图标和40px商品/成就图标两类；未替换前至少统一 emoji 容器为24×24、居中、去背景，不把不同平台 emoji 与3D物件混在同一行。</p></section>
+    <section><h4>对孩子的影响</h4><p>减少平台差异和廉价感，让星芽/藏品成为主要视觉资产。</p></section>
+    
+   </div>
+  </div>
+ </article><article class="issue" id="X04" data-level="P2" data-page="跨页一致性">
+  <header class="issue-head"><a class="issue-id" href="#X04">X04</a><span class="badge P2">P2</span><span class="issue-page">跨页一致性</span><h3>底部安全区与固定操作条需要统一验收</h3></header>
+  <div class="issue-grid">
+   <a class="shot-link" href="annotated/X04.png" target="_blank" rel="noopener"><img src="annotated/X04.png" alt="X04 底部安全区与固定操作条需要统一验收标注截图" loading="lazy"><span class="zoom">点开标注图 ↗</span></a>
+   <div class="issue-copy">
+    <p class="state-line"><span>证据：真实答题后</span><a href="originals/quiz-feedback-430x932.png" target="_blank" rel="noopener">无标注原图 ↗</a></p>
+    <section><h4>问题 / 影响</h4><p>答题反馈的“下一题/报告错误”位于底部白色操作区；个人/首页有原生 tabBar，衣橱/收藏又有内部 dock。不同页面的底部高度、背景渐隐和安全区处理不一致。</p></section>
+    <section class="before"><h4>改前 · 实测或可见状态</h4><p>答题底部主按钮约50px、次按钮约44px；自动浏览器无真实 Home 指示条；tabBar 高约50px。本轮未确认具体机型上的安全区遮挡。</p></section>
+    <section class="after"><h4>改后 · 建议规格（非已实现）</h4><p>固定操作条统一 <code>padding:10px 20px calc(10px + env(safe-area-inset-bottom))</code>，上方内容预留 <code>calc(84px + env(safe-area-inset-bottom))</code>；tab 页额外加 tabBar 高度。真机检查最后一行不被 Home 条遮挡。</p></section>
+    <section><h4>对孩子的影响</h4><p>避免小屏/全面屏最后一个按钮或商品不可点。</p></section>
+    
+   </div>
+  </div>
+ </article></section><div class="empty-filter" id="empty-filter">当前级别没有问题。</div></div></div>
+ <section id="gallery" style="padding-bottom:60px"><h2 class="section-title">全部无标注原图</h2><p class="section-sub">共 31 张，DPR2。点击打开原始 PNG；测试态请以图注为准。</p><div class="gallery"><a class="gallery-item" href="originals/achievements-375x812.png" target="_blank" rel="noopener"><img src="originals/achievements-375x812.png" alt="achievements-375x812" loading="lazy"><span>achievements-375x812</span><small>真实答题后进度</small></a><a class="gallery-item" href="originals/achievements-430x932.png" target="_blank" rel="noopener"><img src="originals/achievements-430x932.png" alt="achievements-430x932" loading="lazy"><span>achievements-430x932</span><small>首次进入·庆祝层</small></a><a class="gallery-item" href="originals/achievements-series-430x932.png" target="_blank" rel="noopener"><img src="originals/achievements-series-430x932.png" alt="achievements-series-430x932" loading="lazy"><span>achievements-series-430x932</span><small>真实答题后·庆祝层已关闭</small></a><a class="gallery-item" href="originals/achievements-wall-430x932.png" target="_blank" rel="noopener"><img src="originals/achievements-wall-430x932.png" alt="achievements-wall-430x932" loading="lazy"><span>achievements-wall-430x932</span><small>真实答题后·庆祝层已关闭</small></a><a class="gallery-item" href="originals/collection-detail-live3d-430x932.png" target="_blank" rel="noopener"><img src="originals/collection-detail-live3d-430x932.png" alt="collection-detail-live3d-430x932" loading="lazy"><span>collection-detail-live3d-430x932</span><small>临时兑换已获得</small></a><a class="gallery-item" href="originals/collection-detail-locked-430x932.png" target="_blank" rel="noopener"><img src="originals/collection-detail-locked-430x932.png" alt="collection-detail-locked-430x932" loading="lazy"><span>collection-detail-locked-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/collection-detail-owned-static-430x932.png" target="_blank" rel="noopener"><img src="originals/collection-detail-owned-static-430x932.png" alt="collection-detail-owned-static-430x932" loading="lazy"><span>collection-detail-owned-static-430x932</span><small>临时兑换已获得</small></a><a class="gallery-item" href="originals/collection-grid-375x812.png" target="_blank" rel="noopener"><img src="originals/collection-grid-375x812.png" alt="collection-grid-375x812" loading="lazy"><span>collection-grid-375x812</span><small>真实答题后·收藏未获得</small></a><a class="gallery-item" href="originals/collection-grid-430x932.png" target="_blank" rel="noopener"><img src="originals/collection-grid-430x932.png" alt="collection-grid-430x932" loading="lazy"><span>collection-grid-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/collection-owned-grid-430x932.png" target="_blank" rel="noopener"><img src="originals/collection-owned-grid-430x932.png" alt="collection-owned-grid-430x932" loading="lazy"><span>collection-owned-grid-430x932</span><small>临时测试态</small></a><a class="gallery-item" href="originals/companion-375x812.png" target="_blank" rel="noopener"><img src="originals/companion-375x812.png" alt="companion-375x812" loading="lazy"><span>companion-375x812</span><small>真实答题后进度</small></a><a class="gallery-item" href="originals/companion-430x932.png" target="_blank" rel="noopener"><img src="originals/companion-430x932.png" alt="companion-430x932" loading="lazy"><span>companion-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/home-375x812.png" target="_blank" rel="noopener"><img src="originals/home-375x812.png" alt="home-375x812" loading="lazy"><span>home-375x812</span><small>真实答题后进度</small></a><a class="gallery-item" href="originals/home-430x932.png" target="_blank" rel="noopener"><img src="originals/home-430x932.png" alt="home-430x932" loading="lazy"><span>home-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/profile-375x812.png" target="_blank" rel="noopener"><img src="originals/profile-375x812.png" alt="profile-375x812" loading="lazy"><span>profile-375x812</span><small>真实答题后进度</small></a><a class="gallery-item" href="originals/profile-430x932.png" target="_blank" rel="noopener"><img src="originals/profile-430x932.png" alt="profile-430x932" loading="lazy"><span>profile-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/profile-about-version-430x932.png" target="_blank" rel="noopener"><img src="originals/profile-about-version-430x932.png" alt="profile-about-version-430x932" loading="lazy"><span>profile-about-version-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/quiz-entry-430x932.png" target="_blank" rel="noopener"><img src="originals/quiz-entry-430x932.png" alt="quiz-entry-430x932" loading="lazy"><span>quiz-entry-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/quiz-feedback-430x932.png" target="_blank" rel="noopener"><img src="originals/quiz-feedback-430x932.png" alt="quiz-feedback-430x932" loading="lazy"><span>quiz-feedback-430x932</span><small>真实答题后</small></a><a class="gallery-item" href="originals/quiz-playing-430x932.png" target="_blank" rel="noopener"><img src="originals/quiz-playing-430x932.png" alt="quiz-playing-430x932" loading="lazy"><span>quiz-playing-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/shop-default-430x932.png" target="_blank" rel="noopener"><img src="originals/shop-default-430x932.png" alt="shop-default-430x932" loading="lazy"><span>shop-default-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/shop-entry-collapsed-430x932.png" target="_blank" rel="noopener"><img src="originals/shop-entry-collapsed-430x932.png" alt="shop-entry-collapsed-430x932" loading="lazy"><span>shop-entry-collapsed-430x932</span><small>临时测试态</small></a><a class="gallery-item" href="originals/shop-funded-430x932.png" target="_blank" rel="noopener"><img src="originals/shop-funded-430x932.png" alt="shop-funded-430x932" loading="lazy"><span>shop-funded-430x932</span><small>临时测试态</small></a><a class="gallery-item" href="originals/update-375x812.png" target="_blank" rel="noopener"><img src="originals/update-375x812.png" alt="update-375x812" loading="lazy"><span>update-375x812</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/update-430x932.png" target="_blank" rel="noopener"><img src="originals/update-430x932.png" alt="update-430x932" loading="lazy"><span>update-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/wardrobe-collapsed-430x932.png" target="_blank" rel="noopener"><img src="originals/wardrobe-collapsed-430x932.png" alt="wardrobe-collapsed-430x932" loading="lazy"><span>wardrobe-collapsed-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/wardrobe-headwear-open-430x932.png" target="_blank" rel="noopener"><img src="originals/wardrobe-headwear-open-430x932.png" alt="wardrobe-headwear-open-430x932" loading="lazy"><span>wardrobe-headwear-open-430x932</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/wardrobe-headwear-scrolled-bottom-375x812.png" target="_blank" rel="noopener"><img src="originals/wardrobe-headwear-scrolled-bottom-375x812.png" alt="wardrobe-headwear-scrolled-bottom-375x812" loading="lazy"><span>wardrobe-headwear-scrolled-bottom-375x812</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/wardrobe-review-category-375x812.png" target="_blank" rel="noopener"><img src="originals/wardrobe-review-category-375x812.png" alt="wardrobe-review-category-375x812" loading="lazy"><span>wardrobe-review-category-375x812</span><small>初始/未获得态</small></a><a class="gallery-item" href="originals/wardrobe-search-375x812.png" target="_blank" rel="noopener"><img src="originals/wardrobe-search-375x812.png" alt="wardrobe-search-375x812" loading="lazy"><span>wardrobe-search-375x812</span><small>真实搜索“冠”</small></a><a class="gallery-item" href="originals/wardrobe-tryon-dock-375x812.png" target="_blank" rel="noopener"><img src="originals/wardrobe-tryon-dock-375x812.png" alt="wardrobe-tryon-dock-375x812" loading="lazy"><span>wardrobe-tryon-dock-375x812</span><small>真实试穿1件</small></a></div></section>
+</main><footer class="footer"><div class="wrap">星芽 beta.13 UI 审美审查 · 不改 src、不提交、不 push · 报告中的“改后”均为设计建议，不是已落地代码。</div></footer>
+<script>
+const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.issue')],groups=[...document.querySelectorAll('.page-group')],status=document.getElementById('filter-status'),empty=document.getElementById('empty-filter');
+buttons.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));let shown=0;cards.forEach(c=>{const show=f==='ALL'||c.dataset.level===f;c.style.display=show?'':'none';if(show)shown++});groups.forEach(g=>{const any=[...g.querySelectorAll('.issue')].some(c=>c.style.display!=='none');g.style.display=any?'':'none'});empty.style.display=shown?'none':'block';status.textContent=f==='ALL'?'显示全部 '+shown+' 条':f+'：显示 '+shown+' 条';}));
+</script></body></html>

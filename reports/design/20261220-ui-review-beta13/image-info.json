@@ -1,0 +1,117 @@
+{
+  "home-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "home-375x812": {
+    "width": 750,
+    "height": 1624,
+    "state": "真实答题后进度"
+  },
+  "companion-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "wardrobe-review-category-375x812": {
+    "width": 750,
+    "height": 1624,
+    "state": "初始/未获得态"
+  },
+  "wardrobe-headwear-open-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "wardrobe-tryon-dock-375x812": {
+    "width": 750,
+    "height": 1624,
+    "state": "真实试穿1件"
+  },
+  "wardrobe-search-375x812": {
+    "width": 750,
+    "height": 1624,
+    "state": "真实搜索“冠”"
+  },
+  "wardrobe-collapsed-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "shop-default-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "shop-funded-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "临时测试态"
+  },
+  "quiz-playing-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "quiz-feedback-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "真实答题后"
+  },
+  "quiz-entry-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "achievements-wall-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "真实答题后·庆祝层已关闭"
+  },
+  "achievements-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "首次进入·庆祝层"
+  },
+  "profile-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "profile-about-version-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "update-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "collection-grid-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "collection-detail-locked-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "初始/未获得态"
+  },
+  "collection-grid-375x812": {
+    "width": 750,
+    "height": 1624,
+    "state": "真实答题后·收藏未获得"
+  },
+  "collection-detail-owned-static-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "临时兑换已获得"
+  },
+  "collection-detail-live3d-430x932": {
+    "width": 860,
+    "height": 1864,
+    "state": "临时兑换已获得"
+  }
+}
