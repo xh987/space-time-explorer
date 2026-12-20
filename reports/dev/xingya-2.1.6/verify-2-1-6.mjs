@@ -151,6 +151,11 @@ async function main() {
         reducedMotion: 'reduce'
       })
       const page = await context.newPage()
+      // 自动化种子存档用同步 localStorage 后端（应用支持的回退路径），避免 IDB 异步写队列导致的种子竞态；
+      // 迁移/回退/预览等业务逻辑与后端无关，独立单测另行覆盖 pure 函数。
+      await page.addInitScript(() => {
+        try { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }) } catch (e) { /* ignore */ }
+      })
       page.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push({ step: 'console', text: msg.text().slice(0, 300) }) })
       page.on('pageerror', (err) => consoleErrors.push({ step: 'pageerror', text: String((err && err.message) || err).slice(0, 300) }))
       page.on('request', (req) => {
@@ -305,6 +310,133 @@ async function main() {
         return { chips, clickResult, legacyCall }
       })
 
+      // 5b) 试穿页浮动小预览：滚动选款时保留、实时跟随 look、避让底部 dock/按钮、点击回顶
+      await step('tryon_float_preview', async () => {
+        await page.goto(`${BASE}/?t=${Date.now()}${COMPANION}`, { waitUntil: 'commit', timeout: 30000 })
+        await waitReady(page)
+        // 打开「头饰」分类并选一件未拥有的金币件试穿（老档金币 1775，能出现「购买并穿戴」dock）
+        await page.evaluate(() => { document.querySelector('.pw-cat')?.click() })
+        await sleep(700)
+        const beforeSrc = await page.evaluate(() => document.querySelector('.partner-float img')?.getAttribute('src') || '')
+        const picked = await page.evaluate(() => {
+          const cards = Array.from(document.querySelectorAll('.pw-card'))
+          const card = cards.find((c) => {
+            const act = c.querySelector('.pw-action')
+            return c.dataset.owned === 'false' && act && act.textContent.trim() === '试穿'
+          })
+          if (!card) return null
+          const act = card.querySelector('.pw-action')
+          act.click()
+          return { id: card.dataset.itemId, label: act.textContent.trim() }
+        })
+        await sleep(2100)
+        const readFloat = () => {
+          const f = document.querySelector('.partner-float')
+          if (!f) return { missing: true }
+          const fr = f.getBoundingClientRect()
+          const cs = getComputedStyle(f)
+          const hit = document.elementFromPoint(fr.left + fr.width / 2, fr.top + fr.height / 2)
+          const dock = document.querySelector('.pw-dock')
+          const dr = dock ? dock.getBoundingClientRect() : null
+          const buttons = Array.from(document.querySelectorAll('.pw-dock-btn')).map((el) => {
+            const r = el.getBoundingClientRect()
+            return { x: r.x, y: r.y, w: r.width, h: r.height, text: (el.textContent || '').trim() }
+          })
+          const overlap = (a, b) => Boolean(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
+          const frObj = { left: fr.left, right: fr.right, top: fr.top, bottom: fr.bottom }
+          const vh = window.innerHeight || document.documentElement.clientHeight
+          const vw = window.innerWidth || document.documentElement.clientWidth
+          const dockOnScreen = dr ? (dr.bottom > 0 && dr.top < vh) : false
+          const buttonOverlap = buttons.some((b) => b.w > 0 && b.h > 0 && overlap(frObj, { left: b.x, right: b.x + b.w, top: b.y, bottom: b.y + b.h }))
+          return {
+            scrollY: Math.round(window.scrollY),
+            vh,
+            vw,
+            float: { x: +fr.x.toFixed(1), y: +fr.y.toFixed(1), w: +fr.width.toFixed(1), h: +fr.height.toFixed(1), z: cs.zIndex, pos: cs.position, opacity: cs.opacity, visibility: cs.visibility, bottom: +fr.bottom.toFixed(1) },
+            dock: dr ? { top: +dr.top.toFixed(1), bottom: +dr.bottom.toFixed(1), h: +dr.height.toFixed(1) } : null,
+            dockOnScreen,
+            overlapDock: dockOnScreen ? overlap(frObj, { left: dr.left, right: dr.right, top: dr.top, bottom: dr.bottom }) : false,
+            overlapButtons: buttonOverlap,
+            inView: fr.left >= 0 && fr.top >= 0 && fr.right <= vw && fr.bottom <= vh,
+            hitFloat: Boolean(hit && hit.closest && hit.closest('.partner-float')),
+            hitDockButton: buttons.every((b) => {
+              if (!(b.w > 0 && b.h > 0)) return true
+              const target = document.elementFromPoint(b.x + b.w / 2, b.y + b.h / 2)
+              return Boolean(target && target.closest && target.closest('.pw-dock-btn'))
+            }),
+            dockText: dock ? (dock.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 100) : '',
+            trying: document.querySelectorAll('.pw-card.is-trying').length,
+            source: document.querySelector('.partner-float img')?.getAttribute('src') || ''
+          }
+        }
+        // 列表中部
+        await page.evaluate(() => {
+          const cards = document.querySelectorAll('.pw-card')
+          cards[Math.floor(cards.length / 2)]?.scrollIntoView({ block: 'center' })
+        })
+        await sleep(600)
+        const mid = await page.evaluate(readFloat)
+        // 列表底部（最后一张卡居中，dock 回到文档末尾）
+        await page.evaluate(() => {
+          const cards = document.querySelectorAll('.pw-card')
+          cards[cards.length - 1]?.scrollIntoView({ block: 'center' })
+        })
+        await sleep(650)
+        const bottom = await page.evaluate(readFloat)
+        await shot('tryon-float-bottom')
+        // 整页底部
+        await page.evaluate(() => { window.scrollTo(0, document.documentElement.scrollHeight) })
+        await sleep(650)
+        const pageBottom = await page.evaluate(readFloat)
+        await shot('tryon-float-page-bottom')
+        // 点小预览直接回到顶部主预览，不打开弹层
+        const preY = await page.evaluate(() => window.scrollY)
+        await page.evaluate(() => { document.querySelector('.partner-float')?.click() })
+        await sleep(500)
+        const back = await page.evaluate(() => ({
+          scrollY: Math.round(window.scrollY),
+          modalOpen: Boolean(document.querySelector('.partner-preview-mask')),
+          floatVisible: Boolean(document.querySelector('.partner-float')),
+          heroTop: +(document.querySelector('.companion-hero-wrap') || document.querySelector('.companion-hero') || document.body).getBoundingClientRect().top.toFixed(1)
+        }))
+        await shot('tryon-back-top')
+        const strip = (row) => {
+          const { source, ...rest } = row
+          return { ...rest, sourceChanged: source !== beforeSrc, sourceLen: source.length }
+        }
+        return {
+          picked,
+          beforeSrcLen: beforeSrc.length,
+          mid: strip(mid),
+          bottom: strip(bottom),
+          pageBottom: strip(pageBottom),
+          scrollBack: { preY: Math.round(preY), ...back },
+          midSrcChanged: mid.source !== beforeSrc,
+          bottomSrcChanged: bottom.source !== beforeSrc
+        }
+      })
+
+      // 5c) 商店页伙伴单品不出现试穿浮窗
+      await step('shop_no_floating_preview', async () => {
+        await page.goto(`${BASE}/?t=${Date.now()}#/pages/profile/profile`, { waitUntil: 'commit', timeout: 30000 })
+        await page.waitForFunction(() => Boolean(document.querySelector('.profile') && document.querySelector('.shop-entry')), null, { timeout: 30000, polling: 100 })
+        await sleep(400)
+        await page.evaluate(() => { document.querySelector('.shop-entry')?.click() })
+        await page.waitForFunction(() => Boolean(document.querySelector('.shop-layer')), null, { timeout: 8000, polling: 100 })
+        await sleep(400)
+        await page.evaluate(() => { document.querySelector('.shop-tab[data-tab="partner"]')?.click() })
+        await sleep(500)
+        await page.evaluate(() => { document.querySelector('[data-entry="partner-wardrobe"]')?.click() })
+        await page.waitForFunction(() => Boolean(document.querySelector('.shop-partner-view .pw')), null, { timeout: 8000, polling: 100 })
+        await sleep(600)
+        const state = await page.evaluate(() => ({
+          shopVisible: Boolean(document.querySelector('.shop-partner-view .pw')),
+          floatCount: document.querySelectorAll('.partner-float').length
+        }))
+        await shot('shop-partner-no-float')
+        return state
+      })
+
       // 6) 旅途收藏预览三件走 256 WebP，0 旧 2D 请求
       await page.goto(`${BASE}/?t=${Date.now()}${COMPANION}`, { waitUntil: 'commit', timeout: 30000 })
       await waitReady(page)
@@ -352,11 +484,14 @@ async function main() {
         await page.locator('.collection-section-head').filter({ hasText: '历史' }).first().scrollIntoViewIfNeeded().catch(() => {})
         await shot('collection-page')
         const state = await readState(page)
+        const historyCells = await page.evaluate(() => Array.from(document.querySelectorAll('.collection-cell')).map((el) => ({
+          name: el.querySelector('.collection-name')?.textContent || '',
+          img: (el.querySelector('img')?.getAttribute('src') || '').replace(/^\.\//, '/')
+        })))
+        const targetCells = historyCells.filter((row) => /半两钱|郑和宝船|青铜爵/.test(row.name) || /his-00[4]\.webp|his-01[48]\.webp/.test(row.img))
         return {
-          historyCells: await page.evaluate(() => Array.from(document.querySelectorAll('.collection-cell')).slice(0, 6).map((el) => ({
-            name: el.querySelector('.collection-name')?.textContent || '',
-            img: el.querySelector('img')?.getAttribute('src') || ''
-          }))),
+          historyCells: historyCells.slice(0, 6),
+          targetCells,
           list256: Array.from(new Set(requests.filter((u) => u.includes('/collection-3d/v1.1/images/list-256/')).map((u) => new URL(u).pathname))).slice(0, 12),
           doc: state.doc
         }

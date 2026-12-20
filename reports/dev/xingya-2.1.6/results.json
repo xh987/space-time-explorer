@@ -6,7 +6,7 @@
         {
           "step": "fresh_initial_look",
           "ok": true,
-          "ms": 2195,
+          "ms": 2371,
           "value": {
             "owned": [],
             "layerCount": 0,
@@ -53,7 +53,7 @@
         {
           "step": "fresh_quiz_avatar",
           "ok": true,
-          "ms": 3074,
+          "ms": 3033,
           "value": {
             "questionVisible": true,
             "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -69,7 +69,7 @@
         {
           "step": "legacy_green_save",
           "ok": true,
-          "ms": 7855,
+          "ms": 8040,
           "value": {
             "owned": [
               "history-cap",
@@ -102,7 +102,7 @@
         {
           "step": "legacy_quiz_avatar",
           "ok": true,
-          "ms": 2766,
+          "ms": 2094,
           "value": {
             "questionVisible": true,
             "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -118,7 +118,7 @@
         {
           "step": "expression_delist_think",
           "ok": true,
-          "ms": 3357,
+          "ms": 3351,
           "value": {
             "chips": [
               "平静",
@@ -145,9 +145,132 @@
           }
         },
         {
+          "step": "tryon_float_preview",
+          "ok": true,
+          "ms": 16692,
+          "value": {
+            "picked": {
+              "id": "geography-hat",
+              "label": "试穿"
+            },
+            "beforeSrcLen": 33134,
+            "mid": {
+              "scrollY": 1378,
+              "vh": 932,
+              "vw": 430,
+              "float": {
+                "x": 354,
+                "y": 764,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 844
+              },
+              "dock": {
+                "top": 867,
+                "bottom": 932,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "bottom": {
+              "scrollY": 1603,
+              "vh": 932,
+              "vw": 430,
+              "float": {
+                "x": 354,
+                "y": 593,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 673
+              },
+              "dock": {
+                "top": 685.2,
+                "bottom": 750.2,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "pageBottom": {
+              "scrollY": 5648,
+              "vh": 932,
+              "vw": 430,
+              "float": {
+                "x": 354,
+                "y": 764,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 844
+              },
+              "dock": {
+                "top": -1535.5,
+                "bottom": -1470.5,
+                "h": 65
+              },
+              "dockOnScreen": false,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": false,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "scrollBack": {
+              "preY": 5648,
+              "scrollY": 0,
+              "modalOpen": false,
+              "floatVisible": true,
+              "heroTop": 161.8
+            },
+            "midSrcChanged": true,
+            "bottomSrcChanged": true
+          }
+        },
+        {
+          "step": "shop_no_floating_preview",
+          "ok": true,
+          "ms": 4073,
+          "value": {
+            "shopVisible": true,
+            "floatCount": 0
+          }
+        },
+        {
           "step": "collection_preview_256",
           "ok": true,
-          "ms": 9830,
+          "ms": 9512,
           "value": {
             "previewImgs": [
               {
@@ -189,12 +312,12 @@
         {
           "step": "collection_page_compare",
           "ok": true,
-          "ms": 4187,
+          "ms": 4033,
           "value": {
             "historyCells": [
               {
                 "name": "燧石火种",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-001.webp"
               },
               {
                 "name": "未发现",
@@ -206,7 +329,7 @@
               },
               {
                 "name": "半两钱",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
               },
               {
                 "name": "未发现",
@@ -217,9 +340,23 @@
                 "img": ""
               }
             ],
+            "targetCells": [
+              {
+                "name": "半两钱",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "郑和宝船模型",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-014.webp"
+              },
+              {
+                "name": "青铜爵",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+              }
+            ],
             "list256": [
-              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
               "/static/collection-3d/v1.1/images/list-256/his-001.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
               "/static/collection-3d/v1.1/images/list-256/his-014.webp",
               "/static/collection-3d/v1.1/images/list-256/his-018.webp"
             ],
@@ -237,7 +374,7 @@
         {
           "step": "fresh_initial_look",
           "ok": true,
-          "ms": 2566,
+          "ms": 2469,
           "value": {
             "owned": [],
             "layerCount": 0,
@@ -284,7 +421,7 @@
         {
           "step": "fresh_quiz_avatar",
           "ok": true,
-          "ms": 2835,
+          "ms": 2123,
           "value": {
             "questionVisible": true,
             "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -300,7 +437,7 @@
         {
           "step": "legacy_green_save",
           "ok": true,
-          "ms": 7993,
+          "ms": 8258,
           "value": {
             "owned": [
               "history-cap",
@@ -349,7 +486,7 @@
         {
           "step": "expression_delist_think",
           "ok": true,
-          "ms": 3611,
+          "ms": 3477,
           "value": {
             "chips": [
               "平静",
@@ -376,9 +513,132 @@
           }
         },
         {
+          "step": "tryon_float_preview",
+          "ok": true,
+          "ms": 16601,
+          "value": {
+            "picked": {
+              "id": "geography-hat",
+              "label": "试穿"
+            },
+            "beforeSrcLen": 33134,
+            "mid": {
+              "scrollY": 1378,
+              "vh": 932,
+              "vw": 430,
+              "float": {
+                "x": 354,
+                "y": 764,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 844
+              },
+              "dock": {
+                "top": 867,
+                "bottom": 932,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "bottom": {
+              "scrollY": 1603,
+              "vh": 932,
+              "vw": 430,
+              "float": {
+                "x": 354,
+                "y": 593,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 673
+              },
+              "dock": {
+                "top": 685.2,
+                "bottom": 750.2,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "pageBottom": {
+              "scrollY": 5648,
+              "vh": 932,
+              "vw": 430,
+              "float": {
+                "x": 354,
+                "y": 764,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 844
+              },
+              "dock": {
+                "top": -1535.5,
+                "bottom": -1470.5,
+                "h": 65
+              },
+              "dockOnScreen": false,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": false,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "scrollBack": {
+              "preY": 5648,
+              "scrollY": 0,
+              "modalOpen": false,
+              "floatVisible": true,
+              "heroTop": 161.8
+            },
+            "midSrcChanged": true,
+            "bottomSrcChanged": true
+          }
+        },
+        {
+          "step": "shop_no_floating_preview",
+          "ok": true,
+          "ms": 4106,
+          "value": {
+            "shopVisible": true,
+            "floatCount": 0
+          }
+        },
+        {
           "step": "collection_preview_256",
           "ok": true,
-          "ms": 9739,
+          "ms": 9969,
           "value": {
             "previewImgs": [
               {
@@ -420,12 +680,12 @@
         {
           "step": "collection_page_compare",
           "ok": true,
-          "ms": 4263,
+          "ms": 4188,
           "value": {
             "historyCells": [
               {
                 "name": "燧石火种",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-001.webp"
               },
               {
                 "name": "未发现",
@@ -437,7 +697,7 @@
               },
               {
                 "name": "半两钱",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
               },
               {
                 "name": "未发现",
@@ -448,11 +708,25 @@
                 "img": ""
               }
             ],
+            "targetCells": [
+              {
+                "name": "半两钱",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "郑和宝船模型",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-014.webp"
+              },
+              {
+                "name": "青铜爵",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+              }
+            ],
             "list256": [
-              "/static/collection-3d/v1.1/images/list-256/his-001.webp",
               "/static/collection-3d/v1.1/images/list-256/his-004.webp",
-              "/static/collection-3d/v1.1/images/list-256/his-014.webp",
-              "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+              "/static/collection-3d/v1.1/images/list-256/his-001.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-018.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-014.webp"
             ],
             "doc": {
               "sw": 430,
@@ -468,7 +742,7 @@
         {
           "step": "fresh_initial_look",
           "ok": true,
-          "ms": 2191,
+          "ms": 2434,
           "value": {
             "owned": [],
             "layerCount": 0,
@@ -515,7 +789,7 @@
         {
           "step": "fresh_quiz_avatar",
           "ok": true,
-          "ms": 2833,
+          "ms": 2096,
           "value": {
             "questionVisible": true,
             "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -531,7 +805,7 @@
         {
           "step": "legacy_green_save",
           "ok": true,
-          "ms": 8014,
+          "ms": 8318,
           "value": {
             "owned": [
               "history-cap",
@@ -564,7 +838,7 @@
         {
           "step": "legacy_quiz_avatar",
           "ok": true,
-          "ms": 1969,
+          "ms": 2063,
           "value": {
             "questionVisible": true,
             "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -580,7 +854,7 @@
         {
           "step": "expression_delist_think",
           "ok": true,
-          "ms": 3336,
+          "ms": 3454,
           "value": {
             "chips": [
               "平静",
@@ -607,9 +881,132 @@
           }
         },
         {
+          "step": "tryon_float_preview",
+          "ok": true,
+          "ms": 16583,
+          "value": {
+            "picked": {
+              "id": "geography-hat",
+              "label": "试穿"
+            },
+            "beforeSrcLen": 33134,
+            "mid": {
+              "scrollY": 1398,
+              "vh": 812,
+              "vw": 375,
+              "float": {
+                "x": 299,
+                "y": 644,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 724
+              },
+              "dock": {
+                "top": 747,
+                "bottom": 812,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "bottom": {
+              "scrollY": 1610,
+              "vh": 812,
+              "vw": 375,
+              "float": {
+                "x": 299,
+                "y": 525,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 605
+              },
+              "dock": {
+                "top": 617.9,
+                "bottom": 682.9,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "pageBottom": {
+              "scrollY": 5398,
+              "vh": 812,
+              "vw": 375,
+              "float": {
+                "x": 299,
+                "y": 644,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 724
+              },
+              "dock": {
+                "top": -1455.7,
+                "bottom": -1390.7,
+                "h": 65
+              },
+              "dockOnScreen": false,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": false,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "scrollBack": {
+              "preY": 5398,
+              "scrollY": 0,
+              "modalOpen": false,
+              "floatVisible": true,
+              "heroTop": 160
+            },
+            "midSrcChanged": true,
+            "bottomSrcChanged": true
+          }
+        },
+        {
+          "step": "shop_no_floating_preview",
+          "ok": true,
+          "ms": 4015,
+          "value": {
+            "shopVisible": true,
+            "floatCount": 0
+          }
+        },
+        {
           "step": "collection_preview_256",
           "ok": true,
-          "ms": 9677,
+          "ms": 9542,
           "value": {
             "previewImgs": [
               {
@@ -651,12 +1048,12 @@
         {
           "step": "collection_page_compare",
           "ok": true,
-          "ms": 4063,
+          "ms": 3960,
           "value": {
             "historyCells": [
               {
                 "name": "燧石火种",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-001.webp"
               },
               {
                 "name": "未发现",
@@ -668,7 +1065,7 @@
               },
               {
                 "name": "半两钱",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
               },
               {
                 "name": "未发现",
@@ -679,9 +1076,23 @@
                 "img": ""
               }
             ],
+            "targetCells": [
+              {
+                "name": "半两钱",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "郑和宝船模型",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-014.webp"
+              },
+              {
+                "name": "青铜爵",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-018.webp"
+              }
+            ],
             "list256": [
-              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
               "/static/collection-3d/v1.1/images/list-256/his-001.webp",
+              "/static/collection-3d/v1.1/images/list-256/his-004.webp",
               "/static/collection-3d/v1.1/images/list-256/his-014.webp",
               "/static/collection-3d/v1.1/images/list-256/his-018.webp"
             ],
@@ -699,7 +1110,7 @@
         {
           "step": "fresh_initial_look",
           "ok": true,
-          "ms": 2190,
+          "ms": 2336,
           "value": {
             "owned": [],
             "layerCount": 0,
@@ -746,7 +1157,7 @@
         {
           "step": "fresh_quiz_avatar",
           "ok": true,
-          "ms": 2805,
+          "ms": 2124,
           "value": {
             "questionVisible": true,
             "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -762,7 +1173,7 @@
         {
           "step": "legacy_green_save",
           "ok": true,
-          "ms": 7808,
+          "ms": 7915,
           "value": {
             "owned": [
               "history-cap",
@@ -795,7 +1206,7 @@
         {
           "step": "legacy_quiz_avatar",
           "ok": true,
-          "ms": 2016,
+          "ms": 2008,
           "value": {
             "questionVisible": true,
             "snapshotSig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
@@ -811,7 +1222,7 @@
         {
           "step": "expression_delist_think",
           "ok": true,
-          "ms": 3413,
+          "ms": 3324,
           "value": {
             "chips": [
               "平静",
@@ -838,9 +1249,132 @@
           }
         },
         {
+          "step": "tryon_float_preview",
+          "ok": true,
+          "ms": 16364,
+          "value": {
+            "picked": {
+              "id": "geography-hat",
+              "label": "试穿"
+            },
+            "beforeSrcLen": 33134,
+            "mid": {
+              "scrollY": 1398,
+              "vh": 812,
+              "vw": 375,
+              "float": {
+                "x": 299,
+                "y": 644,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 724
+              },
+              "dock": {
+                "top": 747,
+                "bottom": 812,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "bottom": {
+              "scrollY": 1610,
+              "vh": 812,
+              "vw": 375,
+              "float": {
+                "x": 299,
+                "y": 525,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 605
+              },
+              "dock": {
+                "top": 617.9,
+                "bottom": 682.9,
+                "h": 65
+              },
+              "dockOnScreen": true,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": true,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "pageBottom": {
+              "scrollY": 5398,
+              "vh": 812,
+              "vw": 375,
+              "float": {
+                "x": 299,
+                "y": 644,
+                "w": 64,
+                "h": 80,
+                "z": "24",
+                "pos": "fixed",
+                "opacity": "1",
+                "visibility": "visible",
+                "bottom": 724
+              },
+              "dock": {
+                "top": -1455.7,
+                "bottom": -1390.7,
+                "h": 65
+              },
+              "dockOnScreen": false,
+              "overlapDock": false,
+              "overlapButtons": false,
+              "inView": true,
+              "hitFloat": true,
+              "hitDockButton": false,
+              "dockText": "已选 1 件 合计 220 预览不保存，购买后自动穿上 清空 购买并穿戴·220",
+              "trying": 1,
+              "sourceChanged": true,
+              "sourceLen": 33682
+            },
+            "scrollBack": {
+              "preY": 5398,
+              "scrollY": 0,
+              "modalOpen": false,
+              "floatVisible": true,
+              "heroTop": 160
+            },
+            "midSrcChanged": true,
+            "bottomSrcChanged": true
+          }
+        },
+        {
+          "step": "shop_no_floating_preview",
+          "ok": true,
+          "ms": 4096,
+          "value": {
+            "shopVisible": true,
+            "floatCount": 0
+          }
+        },
+        {
           "step": "collection_preview_256",
           "ok": true,
-          "ms": 9739,
+          "ms": 9692,
           "value": {
             "previewImgs": [
               {
@@ -882,12 +1416,12 @@
         {
           "step": "collection_page_compare",
           "ok": true,
-          "ms": 4168,
+          "ms": 4043,
           "value": {
             "historyCells": [
               {
                 "name": "燧石火种",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-001.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-001.webp"
               },
               {
                 "name": "未发现",
@@ -899,7 +1433,7 @@
               },
               {
                 "name": "半两钱",
-                "img": "./static/collection-3d/v1.1/images/list-256/his-004.webp"
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
               },
               {
                 "name": "未发现",
@@ -908,6 +1442,20 @@
               {
                 "name": "未发现",
                 "img": ""
+              }
+            ],
+            "targetCells": [
+              {
+                "name": "半两钱",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-004.webp"
+              },
+              {
+                "name": "郑和宝船模型",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-014.webp"
+              },
+              {
+                "name": "青铜爵",
+                "img": "/static/collection-3d/v1.1/images/list-256/his-018.webp"
               }
             ],
             "list256": [
