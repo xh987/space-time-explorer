@@ -1,0 +1,1766 @@
+{
+  "name": "round1",
+  "startedAt": "2026-12-20T03:19:17.288Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:8972",
+    "commit": "8c8f0c9fd2a79c54b938f6b42674c191f2115142",
+    "branch": "qa/beta12-8c8f0c9",
+    "node": "v22.23.4",
+    "android": "adb/emulator not found",
+    "serverVersionJson": {
+      "version": "00523a89cfdd",
+      "sw": "v2.1.5-beta.12-00523a89",
+      "generatedAt": "2026-12-20T03:10:19.978Z",
+      "entry": {
+        "js": "assets/index-Du9f2z4o.js",
+        "css": [
+          "assets/uni.6dd08a43.css",
+          "assets/index-Cq2Xd8cO.css"
+        ]
+      },
+      "assets": [
+        "assets/AchievementUnlock-DkZcDzYo.css",
+        "assets/AchievementUnlock.C2nOvwZI.js",
+        "assets/EmptyState-BlXUjKuM.css",
+        "assets/EmptyState.BO1kLQRX.js",
+        "assets/GLTFLoader.C7Csc1dW.js",
+        "assets/NavBar-BqQv8w8c.css",
+        "assets/NavBar.TIzrHEop.js",
+        "assets/SettleConfetti-C33vXXbc.css",
+        "assets/SettleConfetti.CjVE9139.js",
+        "assets/StoryNarration-Chy72QGA.css",
+        "assets/StoryNarration.CckvHlSb.js",
+        "assets/UserAvatar-D6USI62k.css",
+        "assets/UserAvatar.B2GVngTI.js",
+        "assets/XingyaThumb-BOU87CVd.css",
+        "assets/XingyaThumb.DmIEPkKx.js",
+        "assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "assets/achievements-BwUa1wpu.css",
+        "assets/achievements.CRJMCde0.js",
+        "assets/achievements.DpXkCO0i.js",
+        "assets/adventure-map-CNCjOXII.css",
+        "assets/adventure-map.CGigA1fy.js",
+        "assets/cardUnlock.D3cz6x4D.js",
+        "assets/chain-CoZ4M5aY.css",
+        "assets/chain.D8Xo8v5U.js",
+        "assets/chainProgress.DUFcTaDE.js",
+        "assets/challengeConfig.BrI3iBnH.js",
+        "assets/collection-bBWRj4mt.css",
+        "assets/collection-live-viewer.DCZmEFRk.js",
+        "assets/collection.BQaa7rVm.js",
+        "assets/companion-BT2j1FWn.css",
+        "assets/companion.DL-az_6h.js",
+        "assets/companionLines.Vzonqntr.js",
+        "assets/dailyPlan.ZNgvDcD2.js",
+        "assets/event-detail-qRGnbfae.css",
+        "assets/event-detail.BHmJdyhi.js",
+        "assets/examPaper.C9l6dt-6.js",
+        "assets/game-aJm_aZja.css",
+        "assets/game.NG690_K7.js",
+        "assets/geo-explore-CAlgvhKA.css",
+        "assets/geo-explore.B3Kw-Pqq.js",
+        "assets/index-Cq2Xd8cO.css",
+        "assets/index-DKL0D4XT.css",
+        "assets/index-Du9f2z4o.js",
+        "assets/index.BlXtBs19.js",
+        "assets/index.CIKTWVCk.js",
+        "assets/index.CJAiHm2h.js",
+        "assets/index.CUz2XdOD.js",
+        "assets/index.DW-aft_f.js",
+        "assets/knowledge-atlas-CbkCIJAz.css",
+        "assets/knowledge-atlas.Df0Jym2l.js",
+        "assets/knowledge-links-Dgehyfu8.css",
+        "assets/knowledge-links.7j_FN2bV.js",
+        "assets/knowledge-search-B5L6ottg.css",
+        "assets/knowledge-search.BRqBaHat.js",
+        "assets/knowledgeSearch.B53yGGy4.js",
+        "assets/learning-report-CD5Apecx.css",
+        "assets/learning-report.BaihVwzy.js",
+        "assets/look-adapter.CKDJ0qF4.js",
+        "assets/nativeShell.2tp3E-ZP.js",
+        "assets/parent-report-BvYHR_hW.css",
+        "assets/parent-report.CRZGUUmq.js",
+        "assets/partnerShelf.DM6Ekm8L.js",
+        "assets/prereq.Dbk3Uv2i.js",
+        "assets/profile-CcQn0tom.css",
+        "assets/profile.B43T5F9T.js",
+        "assets/questionLoader.DVhaAkRn.js",
+        "assets/quizPrefetch.3pQtgbAP.js",
+        "assets/reportShare.BEcoZx1p.js",
+        "assets/result-Btlb4pu8.css",
+        "assets/result.DKSi70RQ.js",
+        "assets/reviewVariant.B_oSttO7.js",
+        "assets/scene.C_gkoik0.js",
+        "assets/smartAnalysis.8Zj4DGsq.js",
+        "assets/sprint-D_lxlX3X.css",
+        "assets/sprint.CDF4AWtR.js",
+        "assets/sprintVolume.DIgKLUCc.js",
+        "assets/terrain-profile-puzzles-CTyHFOsl.css",
+        "assets/terrain-profile-puzzles.C8IFCFGE.js",
+        "assets/timeline-Lm16bucZ.css",
+        "assets/timeline.Dj_iYvko.js",
+        "assets/timelineBookData.B0Ht6Y5s.js",
+        "assets/timelineMeta.BoG0_WRF.js",
+        "assets/uni-app.es.DdB6MSXD.js",
+        "assets/uni.6dd08a43.css",
+        "assets/update-BCMf-wBS.css",
+        "assets/update.Bhq7Ta16.js",
+        "assets/useNavBar.xqr0ceW8.js",
+        "assets/volume-select-DTlPZdwT.css",
+        "assets/volume-select.B2L4-Nrc.js",
+        "assets/volumeTitle.wrxZpgGc.js",
+        "assets/weak-points-DYiQid8z.css",
+        "assets/weak-points.BO3Xv-Hm.js",
+        "assets/weakPoints.D-jx8V1G.js",
+        "assets/web.BDlK6p9g.js",
+        "assets/web.CNb7NsY7.js",
+        "assets/web.gnKMnC0y.js",
+        "assets/weekly-BNKy_ayR.css",
+        "assets/weekly.D2Kkqzq5.js",
+        "assets/wrong-book-DN0u0LKJ.css",
+        "assets/wrong-book.h4ZhuzJ8.js"
+      ],
+      "books": {
+        "history-grade7-complete": {
+          "f": "history-grade7-complete.e128038da1.json",
+          "h": "e128038da1",
+          "b": 469323,
+          "gz": 126870,
+          "br": 91133,
+          "i": "history-grade7-complete.b9c4161f57.index.json",
+          "ib": 283
+        },
+        "history-grade7-lower": {
+          "f": "history-grade7-lower.d79d1870db.json",
+          "h": "d79d1870db",
+          "b": 489356,
+          "gz": 124846,
+          "br": 95494,
+          "i": "history-grade7-lower.e981b7f6f4.index.json",
+          "ib": 292
+        },
+        "history-grade8-upper": {
+          "f": "history-grade8-upper.270595f66d.json",
+          "h": "270595f66d",
+          "b": 655877,
+          "gz": 147580,
+          "br": 111354,
+          "i": "history-grade8-upper.45968fcff2.index.json",
+          "ib": 292
+        },
+        "history-grade8-lower": {
+          "f": "history-grade8-lower.513958a6d3.json",
+          "h": "513958a6d3",
+          "b": 701210,
+          "gz": 156499,
+          "br": 118974,
+          "i": "history-grade8-lower.1d113121b9.index.json",
+          "ib": 292
+        },
+        "world-history-grade9-upper": {
+          "f": "world-history-grade9-upper.b6460fc5d9.json",
+          "h": "b6460fc5d9",
+          "b": 476612,
+          "gz": 128699,
+          "br": 100348,
+          "i": "world-history-grade9-upper.c471e14cde.index.json",
+          "ib": 308
+        },
+        "world-history-grade9-lower": {
+          "f": "world-history-grade9-lower.4273009005.json",
+          "h": "4273009005",
+          "b": 501381,
+          "gz": 124612,
+          "br": 95619,
+          "i": "world-history-grade9-lower.8d3bcf471d.index.json",
+          "ib": 342
+        },
+        "morality-grade7-upper": {
+          "f": "morality-grade7-upper.54b1c5bf83.json",
+          "h": "54b1c5bf83",
+          "b": 260169,
+          "gz": 72415,
+          "br": 58717,
+          "i": "morality-grade7-upper.e6ceaee7cc.index.json",
+          "ib": 185
+        },
+        "morality-grade7-lower": {
+          "f": "morality-grade7-lower.857f48161a.json",
+          "h": "857f48161a",
+          "b": 245925,
+          "gz": 69705,
+          "br": 56692,
+          "i": "morality-grade7-lower.2470e3734d.index.json",
+          "ib": 166
+        },
+        "morality-grade8-upper": {
+          "f": "morality-grade8-upper.115a8565c4.json",
+          "h": "115a8565c4",
+          "b": 316638,
+          "gz": 92389,
+          "br": 72915,
+          "i": "morality-grade8-upper.a55b9f8ad2.index.json",
+          "ib": 180
+        },
+        "morality-grade8-lower": {
+          "f": "morality-grade8-lower.23f4e0e089.json",
+          "h": "23f4e0e089",
+          "b": 391470,
+          "gz": 90968,
+          "br": 68319,
+          "i": "morality-grade8-lower.e33076f3c6.index.json",
+          "ib": 208
+        },
+        "morality-grade9-upper": {
+          "f": "morality-grade9-upper.ff1d2df727.json",
+          "h": "ff1d2df727",
+          "b": 198142,
+          "gz": 53191,
+          "br": 42988,
+          "i": "morality-grade9-upper.77d55c12be.index.json",
+          "ib": 124
+        },
+        "morality-grade9-lower": {
+          "f": "morality-grade9-lower.e3a37c802c.json",
+          "h": "e3a37c802c",
+          "b": 156679,
+          "gz": 42782,
+          "br": 35198,
+          "i": "morality-grade9-lower.2e53853e5d.index.json",
+          "ib": 110
+        },
+        "geography-grade7-upper": {
+          "f": "geography-grade7-upper.2a81054ee1.json",
+          "h": "2a81054ee1",
+          "b": 359664,
+          "gz": 92710,
+          "br": 74896,
+          "i": "geography-grade7-upper.c9be31aab5.index.json",
+          "ib": 241
+        },
+        "geography-grade7-lower": {
+          "f": "geography-grade7-lower.d8973aae62.json",
+          "h": "d8973aae62",
+          "b": 241453,
+          "gz": 59189,
+          "br": 46645,
+          "i": "geography-grade7-lower.b42f2a1857.index.json",
+          "ib": 194
+        },
+        "geography-grade8-upper": {
+          "f": "geography-grade8-upper.2f8e7d11c8.json",
+          "h": "2f8e7d11c8",
+          "b": 266429,
+          "gz": 67137,
+          "br": 53588,
+          "i": "geography-grade8-upper.6a6953bced.index.json",
+          "ib": 222
+        },
+        "geography-grade8-lower": {
+          "f": "geography-grade8-lower.86609195d8.json",
+          "h": "86609195d8",
+          "b": 255745,
+          "gz": 62688,
+          "br": 49820,
+          "i": "geography-grade8-lower.609508596c.index.json",
+          "ib": 208
+        },
+        "biology-grade7-upper": {
+          "f": "biology-grade7-upper.a19d46d4a3.json",
+          "h": "a19d46d4a3",
+          "b": 111576,
+          "gz": 28932,
+          "br": 23805,
+          "i": "biology-grade7-upper.05a254911a.index.json",
+          "ib": 77
+        },
+        "biology-grade7-lower": {
+          "f": "biology-grade7-lower.86fd71fb37.json",
+          "h": "86fd71fb37",
+          "b": 97271,
+          "gz": 24410,
+          "br": 20253,
+          "i": "biology-grade7-lower.351012e720.index.json",
+          "ib": 64
+        },
+        "biology-grade8-lower": {
+          "f": "biology-grade8-lower.4c3df4b177.json",
+          "h": "4c3df4b177",
+          "b": 92331,
+          "gz": 24102,
+          "br": 20078,
+          "i": "biology-grade8-lower.ddeb3677cf.index.json",
+          "ib": 68
+        },
+        "biology-grade9-upper": {
+          "f": "biology-grade9-upper.d20be45baa.json",
+          "h": "d20be45baa",
+          "b": 141508,
+          "gz": 36978,
+          "br": 29349,
+          "i": "biology-grade9-upper.097bf86bd1.index.json",
+          "ib": 96
+        },
+        "biology-grade9-lower": {
+          "f": "biology-grade9-lower.b15c7169e8.json",
+          "h": "b15c7169e8",
+          "b": 298368,
+          "gz": 80076,
+          "br": 61203,
+          "i": "biology-grade9-lower.e797875b4c.index.json",
+          "ib": 208
+        },
+        "chemistry-grade7-lower": {
+          "f": "chemistry-grade7-lower.2df0f61f07.json",
+          "h": "2df0f61f07",
+          "b": 155124,
+          "gz": 35924,
+          "br": 28683,
+          "i": "chemistry-grade7-lower.2044137f11.index.json",
+          "ib": 90
+        },
+        "chemistry-grade8-upper": {
+          "f": "chemistry-grade8-upper.697f08c097.json",
+          "h": "697f08c097",
+          "b": 78622,
+          "gz": 18776,
+          "br": 15876,
+          "i": "chemistry-grade8-upper.f567da6e43.index.json",
+          "ib": 92
+        },
+        "chemistry-grade8-lower": {
+          "f": "chemistry-grade8-lower.48e8cebf41.json",
+          "h": "48e8cebf41",
+          "b": 122201,
+          "gz": 29851,
+          "br": 24486,
+          "i": "chemistry-grade8-lower.102db5045f.index.json",
+          "ib": 80
+        },
+        "chemistry-grade9-upper": {
+          "f": "chemistry-grade9-upper.2e3bad2c45.json",
+          "h": "2e3bad2c45",
+          "b": 99364,
+          "gz": 23274,
+          "br": 19389,
+          "i": "chemistry-grade9-upper.6d054e308c.index.json",
+          "ib": 68
+        }
+      }
+    },
+    "packageVersion": "2.1.5-beta.12",
+    "manifest": {
+      "name": "时空印记",
+      "appid": "__UNI__1F18DAA",
+      "description": "历史、道法、地理学科的辅助学习",
+      "versionName": "2.1.5-beta.12",
+      "versionCode": "2025",
+      "transformPx": false,
+      "mp-weixin": {
+        "appid": "wxbe8abb80dde43398",
+        "setting": {
+          "urlCheck": false,
+          "es6": true,
+          "postcss": true,
+          "minified": true
+        },
+        "usingComponents": true,
+        "cloudfunctionRoot": "cloudfunctions/",
+        "permission": {
+          "scope.userLocation": {
+            "desc": "你的位置信息将用于小程序位置接口的效果展示"
+          }
+        }
+      },
+      "app-plus": {
+        "usingComponents": true,
+        "screenOrientation": [
+          "portrait-primary"
+        ],
+        "splashscreen": {
+          "alwaysShowBeforeRender": true,
+          "waiting": true,
+          "autoclose": true,
+          "delay": 0
+        },
+        "modules": {},
+        "distribute": {
+          "android": {
+            "packagename": "com.spacetime.imprint",
+            "permissions": [
+              "<uses-permission android:name=\"android.permission.INTERNET\" />",
+              "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />"
+            ]
+          },
+          "icons": {
+            "android": {
+              "mdpi": "static/app-icons/android-48.png",
+              "hdpi": "static/app-icons/android-72.png",
+              "xhdpi": "static/app-icons/android-96.png",
+              "xxhdpi": "static/app-icons/android-144.png",
+              "xxxhdpi": "static/app-icons/android-192.png"
+            }
+          },
+          "ios": {
+            "dSYMs": false
+          }
+        }
+      },
+      "h5": {
+        "devServer": {
+          "port": 4173,
+          "disableHostCheck": true
+        },
+        "title": "时空印记"
+      },
+      "fallbackLocale": "zh-Hans",
+      "vueVersion": "3"
+    },
+    "gradle": [
+      "versionCode 2025",
+      "        versionName \"2.1.5-beta.12\""
+    ],
+    "updatesVersion": {
+      "schemaVersion": 1,
+      "contentVersion": 2026121503,
+      "apkVersion": 2025,
+      "apkVersionName": "2.1.5-beta.12",
+      "publishedAt": "2026-12-16T18:32:29.779+08:00",
+      "notes": "引子配图 B 层次版 6 张（历史七上9/14课、地理七上5/13课、生物七上1节/九下26节）；同包含 2026121502 题库修正 7 册分片，累计配图 9 张",
+      "packages": {
+        "content": {
+          "url": "content/content-pack-2026121503.zip",
+          "sha256": "ab5300f16ae2ee2bc3928b5b29a600444c418ae784093be3530fe9a46f2dd6e0",
+          "size": 1103522
+        },
+        "apk": {
+          "url": "apk/spacetime-2.1.4-2014.apk",
+          "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+          "size": 14139420
+        }
+      }
+    },
+    "checkVersionLog": "\n> space-time-explorer-uniapp@2.1.5-beta.12 check-version\n> node scripts/check-version.mjs\n\n[check-version] OK\n  versionName    2.1.5-beta.12\n  versionCode    2025（单调发布序号）\n  contentVersion 2026121503\n  下一版 versionCode 至少 2026\n"
+  },
+  "checks": [
+    {
+      "id": "B12-R1-1",
+      "name": "DEF-01/02：四处版本 2.1.5-beta.12/2025、check-version 通过、updates/version.json 与 APK 包元数据",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "package.json version=2.1.5-beta.12"
+        },
+        {
+          "ok": true,
+          "msg": "src/manifest.json=2.1.5-beta.12 / 2025"
+        },
+        {
+          "ok": true,
+          "msg": "android/app/build.gradle=2.1.5-beta.12 / 2025"
+        },
+        {
+          "ok": true,
+          "msg": "运行期「关于」显示 v2.1.5-beta.12"
+        },
+        {
+          "ok": true,
+          "msg": "构建产物 version.json / SW 缓存名含 beta.12"
+        },
+        {
+          "ok": true,
+          "msg": "updates/version.json 顶层版本=2.1.5-beta.12 / 2025（不再停 2.1.4/2014）"
+        },
+        {
+          "ok": true,
+          "msg": "npm run check-version 通过"
+        },
+        {
+          "ok": false,
+          "msg": "updates/version.json packages.apk.url 指向 beta.12/2025 包"
+        },
+        {
+          "ok": false,
+          "msg": "updates/version.json packages.apk 的大小与 sha256 与任务提供 APK 一致（41,853,922 B / c977a78e…c07c2aa）"
+        }
+      ],
+      "failures": [
+        "updates/version.json packages.apk.url 指向 beta.12/2025 包 :: {\"url\":\"apk/spacetime-2.1.4-2014.apk\",\"sha256\":\"2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f\",\"size\":14139420}",
+        "updates/version.json packages.apk 的大小与 sha256 与任务提供 APK 一致（41,853,922 B / c977a78e…c07c2aa） :: {\"actualSize\":14139420,\"actualSha\":\"2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f\",\"expectedSize\":41853922,\"expectedShaPrefix\":\"c977a78e\",\"expectedShaSuffix\":\"c07c2aa\"}"
+      ],
+      "passed": false,
+      "detail": {
+        "uiVer": "2.1.5-beta.12",
+        "packageVersion": "2.1.5-beta.12",
+        "manifest": "2.1.5-beta.12/2025",
+        "gradle": [
+          "versionCode 2025",
+          "        versionName \"2.1.5-beta.12\""
+        ],
+        "serverSw": "v2.1.5-beta.12-00523a89",
+        "updatesTop": {
+          "apkVersionName": "2.1.5-beta.12",
+          "apkVersion": 2025
+        },
+        "apkPkg": {
+          "url": "apk/spacetime-2.1.4-2014.apk",
+          "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+          "size": 14139420
+        },
+        "checkVersionLog": [
+          "  versionCode    2025（单调发布序号）",
+          "  contentVersion 2026121503",
+          "  下一版 versionCode 至少 2026"
+        ]
+      }
+    },
+    {
+      "id": "B12-R1-2",
+      "name": "DEF-03：断网首开未见藏品详情→本地占位+「图片加载失败/重试」；离线重试不空白；联网重试回实时 3D",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "断网加载失败后切到本地占位态 is-local-fallback"
+        },
+        {
+          "ok": true,
+          "msg": "本地占位图为内联 data:image/webp，实际渲染 192px（不空白）"
+        },
+        {
+          "ok": true,
+          "msg": "显示「图片加载失败 / 重试」"
+        },
+        {
+          "ok": true,
+          "msg": "GLB 失败后 canvas 释放、上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "离线重试后仍显示本地占位图与重试（不空白）"
+        },
+        {
+          "ok": true,
+          "msg": "离线重试后 canvas=0 且上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "恢复网络点击重试后回到实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 就绪后占位层隐藏、单 canvas"
+        },
+        {
+          "ok": true,
+          "msg": "无实时 3D 开关文案"
+        },
+        {
+          "ok": true,
+          "msg": "关闭后上下文释放"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "target": "半两钱",
+        "off": {
+          "cls": "collection-object-image is-local-fallback",
+          "rootVisible": true,
+          "imgVisible": true,
+          "imgSrcHead": "data:image/webp;base64,UklGR",
+          "imgNaturalWidth": 192,
+          "retryVisible": true,
+          "retryText": "图片加载失败 | 重试",
+          "liveReady": false,
+          "canvasCount": 0,
+          "name": "半两钱",
+          "switchText": false,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "retryOff": {
+          "cls": "collection-object-image is-local-fallback",
+          "rootVisible": true,
+          "imgVisible": true,
+          "imgSrcHead": "data:image/webp;base64,UklGR",
+          "imgNaturalWidth": 192,
+          "retryVisible": true,
+          "retryText": "图片加载失败 | 重试",
+          "liveReady": false,
+          "canvasCount": 0,
+          "name": "半两钱",
+          "switchText": false,
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "on": {
+          "cls": "collection-object-image",
+          "rootVisible": false,
+          "imgVisible": true,
+          "imgSrcHead": "./static/collection-3d/v1.1/",
+          "imgNaturalWidth": 768,
+          "retryVisible": false,
+          "retryText": "",
+          "liveReady": true,
+          "canvasCount": 1,
+          "name": "半两钱",
+          "switchText": false,
+          "ctx": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "closed": {
+          "canvas": 0,
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "expectedInjected": {
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)"
+          ],
+          "failedResponses": [
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/images/detail-768/his-004.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/correct.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/wrong.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/combo.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/sparkle.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/break.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/success.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/fail.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/reward.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/achievement.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/card.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/sfx/preview.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/audio/bgm/lofi.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collect/his-004.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collect/placeholder.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/models/his-004.glb"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/images/detail-768/his-004.webp?_retry=1"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collect/his-004.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/models/his-004.glb"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8972/static/collect/placeholder.webp"
+            }
+          ],
+          "failedRequests": []
+        }
+      }
+    },
+    {
+      "id": "B12-R1-3",
+      "name": "阴影：实时 3D 地面投影（调试指标 + 4 件截图）与 768 静态图对比",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "[his-001] 实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 阴影启用/地面可见/有投射体"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 阴影类型 PCFSoft & opacity≈0.16"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 画布采样检测到地面投影像素"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 投影位于右下方且不出画布"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 模型居中不出界"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 无 GL 错误"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 阴影启用/地面可见/有投射体"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 阴影类型 PCFSoft & opacity≈0.16"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 画布采样检测到地面投影像素"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 投影位于右下方且不出画布"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 模型居中不出界"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 无 GL 错误"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 阴影启用/地面可见/有投射体"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 阴影类型 PCFSoft & opacity≈0.16"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 画布采样检测到地面投影像素"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 投影位于右下方且不出画布"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 模型居中不出界"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 无 GL 错误"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 阴影启用/地面可见/有投射体"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 阴影类型 PCFSoft & opacity≈0.16"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 画布采样检测到地面投影像素"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 投影位于右下方且不出画布"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 模型居中不出界"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 无 GL 错误"
+        },
+        {
+          "ok": true,
+          "msg": "4 件均检测到地面投影"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "results": [
+          {
+            "id": "his-001",
+            "name": "燧石火种",
+            "ready": true,
+            "shadow": {
+              "enabled": true,
+              "type": 1,
+              "opacity": 0.16,
+              "color": "#3b2f22",
+              "mapSize": 512,
+              "radius": 4,
+              "groundY": -1.2048,
+              "groundVisible": true,
+              "casters": 7,
+              "halfExtent": 3.0493,
+              "lightPosition": [
+                -2.2316,
+                6.5,
+                4.2306
+              ],
+              "lightTarget": [
+                -0.0316,
+                0,
+                0.0306
+              ]
+            },
+            "canvasRect": {
+              "w": 270,
+              "h": 270
+            },
+            "sampleShadow": {
+              "pixels": 1921,
+              "ratio": 0.0264,
+              "lowerRightRatio": 0.7788,
+              "alphaAvg": 36.8584,
+              "alphaMax": 95,
+              "minX": 0.2889,
+              "maxX": 0.8519,
+              "minY": 0.6815,
+              "maxY": 0.8407,
+              "centerX": 0.5704,
+              "centerY": 0.7611,
+              "widthRatio": 0.563,
+              "heightRatio": 0.1593,
+              "touchesEdge": false
+            },
+            "model": {
+              "minX": 0.2444,
+              "maxX": 0.7815,
+              "minY": 0.1778,
+              "maxY": 0.8037,
+              "centerX": 0.513,
+              "centerY": 0.4907,
+              "widthRatio": 0.537,
+              "heightRatio": 0.6259,
+              "touchesEdge": false
+            },
+            "glError": 0
+          },
+          {
+            "id": "his-005",
+            "name": "竹简",
+            "ready": true,
+            "shadow": {
+              "enabled": true,
+              "type": 1,
+              "opacity": 0.16,
+              "color": "#3b2f22",
+              "mapSize": 512,
+              "radius": 4,
+              "groundY": -1.2048,
+              "groundVisible": true,
+              "casters": 5,
+              "halfExtent": 2.9919,
+              "lightPosition": [
+                -2.2,
+                6.5,
+                4.2
+              ],
+              "lightTarget": [
+                0,
+                0,
+                0
+              ]
+            },
+            "canvasRect": {
+              "w": 270,
+              "h": 270
+            },
+            "sampleShadow": {
+              "pixels": 1819,
+              "ratio": 0.025,
+              "lowerRightRatio": 0.8846,
+              "alphaAvg": 36.3766,
+              "alphaMax": 95,
+              "minX": 0.2333,
+              "maxX": 1,
+              "minY": 0.7037,
+              "maxY": 0.8704,
+              "centerX": 0.6167,
+              "centerY": 0.787,
+              "widthRatio": 0.7667,
+              "heightRatio": 0.1667,
+              "touchesEdge": true
+            },
+            "model": {
+              "minX": 0.2,
+              "maxX": 0.8333,
+              "minY": 0.1481,
+              "maxY": 0.8667,
+              "centerX": 0.5167,
+              "centerY": 0.5074,
+              "widthRatio": 0.6333,
+              "heightRatio": 0.7185,
+              "touchesEdge": false
+            },
+            "glError": 0
+          },
+          {
+            "id": "his-009",
+            "name": "指南针",
+            "ready": true,
+            "shadow": {
+              "enabled": true,
+              "type": 1,
+              "opacity": 0.16,
+              "color": "#3b2f22",
+              "mapSize": 512,
+              "radius": 4,
+              "groundY": -1.2048,
+              "groundVisible": true,
+              "casters": 8,
+              "halfExtent": 2.8673,
+              "lightPosition": [
+                -2.2,
+                6.5,
+                4.2
+              ],
+              "lightTarget": [
+                0,
+                0,
+                0
+              ]
+            },
+            "canvasRect": {
+              "w": 270,
+              "h": 270
+            },
+            "sampleShadow": {
+              "pixels": 2128,
+              "ratio": 0.0292,
+              "lowerRightRatio": 0.9337,
+              "alphaAvg": 37.1748,
+              "alphaMax": 128,
+              "minX": 0.3519,
+              "maxX": 0.9407,
+              "minY": 0.1741,
+              "maxY": 0.8444,
+              "centerX": 0.6463,
+              "centerY": 0.5093,
+              "widthRatio": 0.5889,
+              "heightRatio": 0.6704,
+              "touchesEdge": false
+            },
+            "model": {
+              "minX": 0.2333,
+              "maxX": 0.8074,
+              "minY": 0.1407,
+              "maxY": 0.8296,
+              "centerX": 0.5204,
+              "centerY": 0.4852,
+              "widthRatio": 0.5741,
+              "heightRatio": 0.6889,
+              "touchesEdge": false
+            },
+            "glError": 0
+          },
+          {
+            "id": "che-020",
+            "name": "炼金瓶",
+            "ready": true,
+            "shadow": {
+              "enabled": true,
+              "type": 1,
+              "opacity": 0.16,
+              "color": "#3b2f22",
+              "mapSize": 512,
+              "radius": 4,
+              "groundY": -1.1994,
+              "groundVisible": true,
+              "casters": 4,
+              "halfExtent": 2.7939,
+              "lightPosition": [
+                -2.2,
+                6.5027,
+                4.2
+              ],
+              "lightTarget": [
+                0,
+                0.0027,
+                0
+              ]
+            },
+            "canvasRect": {
+              "w": 270,
+              "h": 270
+            },
+            "sampleShadow": {
+              "pixels": 2069,
+              "ratio": 0.0284,
+              "lowerRightRatio": 0.8584,
+              "alphaAvg": 37.9386,
+              "alphaMax": 95,
+              "minX": 0.3963,
+              "maxX": 0.8074,
+              "minY": 0.6852,
+              "maxY": 0.837,
+              "centerX": 0.6019,
+              "centerY": 0.7611,
+              "widthRatio": 0.4111,
+              "heightRatio": 0.1519,
+              "touchesEdge": false
+            },
+            "model": {
+              "minX": 0.3148,
+              "maxX": 0.6815,
+              "minY": 0.1815,
+              "maxY": 0.8296,
+              "centerX": 0.4981,
+              "centerY": 0.5056,
+              "widthRatio": 0.3667,
+              "heightRatio": 0.6481,
+              "touchesEdge": false
+            },
+            "glError": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "B12-R1-4",
+      "name": "阴影对比：768 静态图的投影观感对照（同 4 件，GLB 注入失败显示静态图）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "[his-001] 静态 768 图正常显示"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 静态 768 图正常显示"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 静态 768 图正常显示"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 静态 768 图正常显示"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "items": [
+          {
+            "id": "his-001",
+            "fell": true,
+            "nw": 768,
+            "src": "his-001.webp"
+          },
+          {
+            "id": "his-005",
+            "fell": true,
+            "nw": 768,
+            "src": "his-005.webp"
+          },
+          {
+            "id": "his-009",
+            "fell": true,
+            "nw": 768,
+            "src": "his-009.webp"
+          },
+          {
+            "id": "che-020",
+            "fell": true,
+            "nw": 768,
+            "src": "che-020.webp"
+          }
+        ],
+        "expectedInjected": {
+          "consoleErrors": [
+            "Failed to load resource: net::ERR_FAILED",
+            "Failed to load resource: net::ERR_FAILED",
+            "Failed to load resource: net::ERR_FAILED",
+            "Failed to load resource: net::ERR_FAILED"
+          ],
+          "failedResponses": []
+        }
+      }
+    },
+    {
+      "id": "B12-R1-5",
+      "name": "弱网 480kbps/120ms：首开 his-001 在 18 秒内成功出实时 3D",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "480kbps 下成功出实时 3D（非回退）"
+        },
+        {
+          "ok": false,
+          "msg": "点击到实时 3D 就绪 ≤18s"
+        },
+        {
+          "ok": true,
+          "msg": "弱网加载期间占位层可见且尚未就绪"
+        },
+        {
+          "ok": true,
+          "msg": "弱网就绪后单 canvas 且阴影启用"
+        },
+        {
+          "ok": true,
+          "msg": "弱网关闭后上下文平衡"
+        }
+      ],
+      "failures": [
+        "点击到实时 3D 就绪 ≤18s :: {\"elapsedMs\":18188}"
+      ],
+      "passed": false,
+      "detail": {
+        "outcome": "live",
+        "elapsedMs": 18188,
+        "glbRequests": 1,
+        "during": {
+          "staticVisible": true,
+          "imgNw": 0,
+          "ready": false,
+          "canvas": 0
+        },
+        "after": {
+          "ready": true,
+          "canvas": 1,
+          "shadowEnabled": true,
+          "imgDisp": "none"
+        },
+        "closed": {
+          "canvas": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "B12-R1-6",
+      "name": "成就数据契约：23 成就 / 100 绑定 / 14 审核件 / mor-007 隐藏",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "23 个星芽装扮成就"
+        },
+        {
+          "ok": true,
+          "msg": "23 个成就共绑定 100 件且不重复"
+        },
+        {
+          "ok": true,
+          "msg": "服饰目录中 100 件带 achievement 绑定"
+        },
+        {
+          "ok": true,
+          "msg": "每个成就 4–5 件奖励"
+        },
+        {
+          "ok": true,
+          "msg": "审核中内容件 14 件"
+        },
+        {
+          "ok": true,
+          "msg": "14 件审核件分属 3 个成就"
+        },
+        {
+          "ok": true,
+          "msg": "mor-007 属于内容审核件并由法治成就绑定"
+        },
+        {
+          "ok": true,
+          "msg": "成就页「星芽装扮」渲染 23 张卡"
+        },
+        {
+          "ok": true,
+          "msg": "新存档 23 张全部初始锁定"
+        },
+        {
+          "ok": true,
+          "msg": "「稳准第一步」双条件进度：0/100 题 · 正确率 0%（≥75%）"
+        },
+        {
+          "ok": true,
+          "msg": "「严谨学者」双条件进度：0/500 题 · 正确率 0%（≥90%）"
+        },
+        {
+          "ok": true,
+          "msg": "「三百星远征」神话品质/颜色/0/300"
+        },
+        {
+          "ok": true,
+          "msg": "审核成就 5 件奖励均标「审核中」"
+        },
+        {
+          "ok": true,
+          "msg": "初始无任何奖励显示已拥有"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "tilesCount": 23,
+        "locked": 23,
+        "sample": [
+          {
+            "name": "开学新装扮",
+            "locked": true,
+            "state": "未获得",
+            "num": "0/30",
+            "tag": "普通",
+            "tagColor": "rgb(149, 165, 166)",
+            "rewards": [
+              {
+                "t": "音符发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "圆角蝴蝶结发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "小雏菊发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "三珍珠发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "小圆钥匙发夹",
+                "cls": "reward-chip"
+              }
+            ]
+          },
+          {
+            "name": "稳准第一步",
+            "locked": true,
+            "state": "未获得",
+            "num": "0/100",
+            "detail": "首通 0/100 题 · 正确率 0%（需 ≥75%）",
+            "tag": "稀有",
+            "tagColor": "rgb(52, 152, 219)",
+            "rewards": [
+              {
+                "t": "螺旋菊石印记圆角发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "绿色细胞阵列透明封片发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "分子彩球发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "圆孔灰黑炭块金属包边发夹",
+                "cls": "reward-chip"
+              }
+            ]
+          },
+          {
+            "name": "严谨学者",
+            "locked": true,
+            "state": "未获得",
+            "num": "0/500",
+            "detail": "首通 0/500 题 · 正确率 0%（需 ≥90%）",
+            "tag": "传说",
+            "tagColor": "rgb(243, 156, 18)",
+            "rewards": [
+              {
+                "t": "红心感恩信发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "网络文明盾牌书签发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "圆环比色卡圆角发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "红星彩珠团结纪念发夹",
+                "cls": "reward-chip"
+              }
+            ]
+          },
+          {
+            "name": "三百星远征",
+            "locked": true,
+            "state": "未获得",
+            "num": "0/300",
+            "tag": "神话",
+            "tagColor": "rgb(184, 50, 128)",
+            "rewards": [
+              {
+                "t": "东方红卫星发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "航海罗盘握具",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "圆角植物细胞浮雕发夹",
+                "cls": "reward-chip"
+              },
+              {
+                "t": "星纹紫晶装饰瓶握具",
+                "cls": "reward-chip"
+              }
+            ]
+          },
+          {
+            "name": "法治与公共记忆·审核后发放",
+            "locked": true,
+            "state": "未获得",
+            "num": "0/150",
+            "tag": "史诗",
+            "tagColor": "rgb(155, 89, 182)",
+            "rewards": [
+              {
+                "t": "五星红旗圆角封装发夹 · 审核中",
+                "cls": "reward-chip pending"
+              },
+              {
+                "t": "宪法书签流苏发夹 · 审核中",
+                "cls": "reward-chip pending"
+              },
+              {
+                "t": "班级公约短卷标题发夹 · 审核中",
+                "cls": "reward-chip pending"
+              },
+              {
+                "t": "民法典短卷背饰 · 审核中",
+                "cls": "reward-chip pending"
+              },
+              {
+                "t": "金星放射纪念章发夹 · 审核中",
+                "cls": "reward-chip pending"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B12-R1-7",
+      "name": "成就锁定态：货架/商店标签与 mor-007 不可见不可购买",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "货架含 99 件可见绑定件且无 mor-007"
+        },
+        {
+          "ok": true,
+          "msg": "货架标签：86 件正常=成就解锁、13 件审核=内容审核中"
+        },
+        {
+          "ok": true,
+          "msg": "商店含 99 件可见绑定件且无 mor-007"
+        },
+        {
+          "ok": true,
+          "msg": "商店按钮/状态：正常件「成就解锁」、审核件「审核中/内容审核中」"
+        },
+        {
+          "ok": true,
+          "msg": "18 件身体足部件仍为金币购买"
+        },
+        {
+          "ok": true,
+          "msg": "点击成就解锁/审核中商店行不扣款不入库"
+        },
+        {
+          "ok": true,
+          "msg": "API：成就未解锁件/mor-007 不可购买、审核件不可强制穿戴"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "shelfCount": 205,
+        "shelfMissing": [],
+        "shelfBad": [],
+        "shopRows": 248,
+        "shopMissing": [],
+        "shopBad": [],
+        "api": {
+          "r1": {
+            "ok": false,
+            "reason": "locked"
+          },
+          "r2": {
+            "ok": false,
+            "reason": "locked"
+          },
+          "r3": {
+            "ok": false,
+            "reason": "locked"
+          },
+          "unchanged": true
+        },
+        "sample": {
+          "music": {
+            "name": "音符发夹",
+            "btn": "成就解锁",
+            "owned": "成就",
+            "price": ""
+          },
+          "law": {
+            "name": "宪法书签流苏发夹",
+            "btn": "审核中",
+            "owned": "内容审核中",
+            "price": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "B12-R1-8",
+      "name": "成就达成：达成前锁定→补算闩锁→普通 13 件发放；审核 4 件只闩锁不发放；不重复",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "内容审核成就达成后已闩锁（achievements 记录）"
+        },
+        {
+          "ok": true,
+          "msg": "3 个普通成就（30题/120残片/10藏品）已闩锁"
+        },
+        {
+          "ok": true,
+          "msg": "未顺带发放旧成就"
+        },
+        {
+          "ok": true,
+          "msg": "普通成就奖励 13 件全部发放入库"
+        },
+        {
+          "ok": true,
+          "msg": "owned=13 件奖励（+默认初始件 hat-graduate，若存在）"
+        },
+        {
+          "ok": true,
+          "msg": "审核成就 4 件达成后仍不发放"
+        },
+        {
+          "ok": true,
+          "msg": "发放账本 13 条与普通奖励一致"
+        },
+        {
+          "ok": true,
+          "msg": "审核 4 件不写发放账本"
+        },
+        {
+          "ok": true,
+          "msg": "成就发放不改动金币/经验"
+        },
+        {
+          "ok": true,
+          "msg": "二次进入不重复发放（owned 数不变、账本仍 13 且去重）"
+        },
+        {
+          "ok": true,
+          "msg": "二次进入不改金币/经验/成就数"
+        },
+        {
+          "ok": true,
+          "msg": "普通成就卡显示已获得且奖励已拥有"
+        },
+        {
+          "ok": true,
+          "msg": "内容审核成就卡显示「内容审核中」且奖励未拥有"
+        },
+        {
+          "ok": true,
+          "msg": "已发放件「音符发夹」货架已拥有且可穿戴"
+        },
+        {
+          "ok": true,
+          "msg": "审核件货架仍锁定：点「全部购买」被拒绝，不入库不扣款"
+        },
+        {
+          "ok": true,
+          "msg": "14 件审核件仍未进入 owned"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "achievements": [
+          "ach-first-answers",
+          "ach-first-ten-collectibles",
+          "ach-fragments-120",
+          "ach-content-bronze-review"
+        ],
+        "ownedCount": 14,
+        "ledger": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl",
+          "ach-first-ten-collectibles:ah1-ear-bell",
+          "ach-first-ten-collectibles:ah1-ear-cherry",
+          "ach-first-ten-collectibles:ah1-hat-kite",
+          "ach-first-ten-collectibles:ah1-hat-teapot",
+          "ach-fragments-120:cw6-clip-ore",
+          "ach-fragments-120:cw6-tool-protection-handbook",
+          "ach-fragments-120:cw6-tool-red-storybook",
+          "ach-fragments-120:cw8-tool-weight"
+        ],
+        "coins": 500,
+        "exp": 120,
+        "achievementPage": [
+          {
+            "name": "开学新装扮",
+            "state": "已获得",
+            "rewards": [
+              "reward-chip owned",
+              "reward-chip owned",
+              "reward-chip owned",
+              "reward-chip owned",
+              "reward-chip owned"
+            ]
+          },
+          {
+            "name": "初次拾遗",
+            "state": "已获得",
+            "rewards": [
+              "reward-chip owned",
+              "reward-chip owned",
+              "reward-chip owned",
+              "reward-chip owned"
+            ]
+          },
+          {
+            "name": "残片储蓄罐",
+            "state": "已获得",
+            "rewards": [
+              "reward-chip owned",
+              "reward-chip owned",
+              "reward-chip owned",
+              "reward-chip owned"
+            ]
+          },
+          {
+            "name": "收藏成册",
+            "state": "进行中",
+            "rewards": [
+              "reward-chip",
+              "reward-chip",
+              "reward-chip",
+              "reward-chip",
+              "reward-chip"
+            ]
+          },
+          {
+            "name": "百关行者",
+            "state": "进行中",
+            "rewards": [
+              "reward-chip",
+              "reward-chip",
+              "reward-chip",
+              "reward-chip"
+            ]
+          },
+          {
+            "name": "青铜与军阵·审核后发放",
+            "state": "内容审核中",
+            "detail": "进度已达成 · 内容审核中",
+            "rewards": [
+              "reward-chip pending",
+              "reward-chip pending",
+              "reward-chip pending",
+              "reward-chip pending"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B12-R1-9",
+      "name": "老存档首次进入：自动补算补发成就（30 题→5 件），保留旧成就/账本/金币，不重复",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧成就保留（total_100/suit_history）"
+        },
+        {
+          "ok": true,
+          "msg": "首次进入补算闩锁 ach-first-answers（30 题）"
+        },
+        {
+          "ok": true,
+          "msg": "未达条件成就未被误发"
+        },
+        {
+          "ok": true,
+          "msg": "补发 5 件音符系列发夹入库"
+        },
+        {
+          "ok": true,
+          "msg": "旧 owned（含 history-robe）保留"
+        },
+        {
+          "ok": true,
+          "msg": "旧成就金币账本 total_100 保留；新发饰账本 5 条"
+        },
+        {
+          "ok": true,
+          "msg": "补发不改金币/经验"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动不重复发放/不重复记账，旧账本保留"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动金币/经验保持不变"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "achievements": [
+          "total_100",
+          "suit_history",
+          "ach-first-answers"
+        ],
+        "owned": 7,
+        "ledger": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl"
+        ],
+        "coins": 500,
+        "exp": 430
+      }
+    }
+  ],
+  "counts": {
+    "tests": 9,
+    "assertions": 103,
+    "failedTests": 2,
+    "failedAssertions": 3,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 4
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "at": "2026-12-20T03:20:30.257Z",
+      "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/models/his-001.glb",
+      "method": "GET",
+      "resourceType": "fetch",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "at": "2026-12-20T03:20:35.172Z",
+      "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/models/his-005.glb",
+      "method": "GET",
+      "resourceType": "fetch",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "at": "2026-12-20T03:20:43.704Z",
+      "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/models/his-009.glb",
+      "method": "GET",
+      "resourceType": "fetch",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "at": "2026-12-20T03:20:48.799Z",
+      "url": "http://127.0.0.1:8972/static/collection-3d/v1.1/models/che-020.glb",
+      "method": "GET",
+      "resourceType": "fetch",
+      "error": "net::ERR_FAILED"
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-20T03:22:14.034Z",
+  "passed": false
+}

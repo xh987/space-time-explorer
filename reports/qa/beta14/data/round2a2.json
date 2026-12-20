@@ -1,0 +1,683 @@
+{
+  "name": "round2a2",
+  "startedAt": "2026-12-20T09:42:24.971Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:8974",
+    "archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-beta14/xingya-h5-beta14-6ef5627.tar.gz",
+    "commit": "6ef562770241971aab33f320d5f41c2f49c07c1f",
+    "branch": "qa/beta14-6ef5627",
+    "node": "v22.23.4",
+    "serverVersionJson": {
+      "version": "857e8e969432",
+      "sw": "v2.1.5-beta.14-857e8e96",
+      "generatedAt": "2026-12-20T08:58:36.120Z",
+      "entry": {
+        "js": "assets/index-CYirK8pJ.js",
+        "css": [
+          "assets/uni.6dd08a43.css",
+          "assets/index-B_tsgwbn.css"
+        ]
+      },
+      "assets": [
+        "assets/AchievementUnlock-DkZcDzYo.css",
+        "assets/AchievementUnlock.gJJp5QPN.js",
+        "assets/EmptyState-BlXUjKuM.css",
+        "assets/EmptyState.CneZBu4x.js",
+        "assets/GLTFLoader.C7Csc1dW.js",
+        "assets/NavBar-BqQv8w8c.css",
+        "assets/NavBar.Fj9n1ixw.js",
+        "assets/PartnerWardrobe-BX0sirIQ.css",
+        "assets/PartnerWardrobe.fh4ejIQ7.js",
+        "assets/SettleConfetti-C33vXXbc.css",
+        "assets/SettleConfetti.BoFixLJ5.js",
+        "assets/StoryNarration-Chy72QGA.css",
+        "assets/StoryNarration.D4xQql0b.js",
+        "assets/UserAvatar-D6USI62k.css",
+        "assets/UserAvatar.DZ51-j7L.js",
+        "assets/XingyaThumb-BOU87CVd.css",
+        "assets/XingyaThumb.pPyv32RQ.js",
+        "assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "assets/achievements-D_v8wg7s.css",
+        "assets/achievements.BcgBkpvy.js",
+        "assets/achievements.T2g1kBQz.js",
+        "assets/adventure-map-CNCjOXII.css",
+        "assets/adventure-map.ibqbuM84.js",
+        "assets/cardUnlock.CxGlK4DT.js",
+        "assets/chain-CoZ4M5aY.css",
+        "assets/chain.B9LUDnuj.js",
+        "assets/chainProgress.BV8-ONde.js",
+        "assets/challengeConfig.ku87817I.js",
+        "assets/collection-DgRYguYk.css",
+        "assets/collection-live-viewer.C3onNXlq.js",
+        "assets/collection.CnqxkYjr.js",
+        "assets/companion-D-c7mRob.css",
+        "assets/companion.DZj2yY39.js",
+        "assets/companionLines.Jbe9hiUR.js",
+        "assets/dailyPlan.xY1Ofw8f.js",
+        "assets/event-detail-qRGnbfae.css",
+        "assets/event-detail.CbqYXPe0.js",
+        "assets/examPaper.CuFWAmdW.js",
+        "assets/game-CFtBi2tA.css",
+        "assets/game.BI7xN6Hv.js",
+        "assets/geo-explore-CAlgvhKA.css",
+        "assets/geo-explore.BOu0lxyb.js",
+        "assets/index-B6UYPGCt.css",
+        "assets/index-B_tsgwbn.css",
+        "assets/index-CYirK8pJ.js",
+        "assets/index.BlXtBs19.js",
+        "assets/index.CJAiHm2h.js",
+        "assets/index.CUz2XdOD.js",
+        "assets/index.DW-aft_f.js",
+        "assets/index.kxYvvwFu.js",
+        "assets/knowledge-atlas-CbkCIJAz.css",
+        "assets/knowledge-atlas.xzBh57s0.js",
+        "assets/knowledge-links-Dgehyfu8.css",
+        "assets/knowledge-links.CpIJpEpp.js",
+        "assets/knowledge-search-B5L6ottg.css",
+        "assets/knowledge-search.CsEmPuL3.js",
+        "assets/knowledgeSearch.DfZ8GtQy.js",
+        "assets/learning-report-CD5Apecx.css",
+        "assets/learning-report.P4II_qZI.js",
+        "assets/look-adapter.BEE6N52_.js",
+        "assets/nativeShell.2tp3E-ZP.js",
+        "assets/parent-report-BvYHR_hW.css",
+        "assets/parent-report.DDuE7bfr.js",
+        "assets/prereq.DK7aF-bF.js",
+        "assets/profile-BFLtx6tn.css",
+        "assets/profile.Dm2nLiCD.js",
+        "assets/questionLoader.BJL3hFna.js",
+        "assets/quizPrefetch.hY_lsx5r.js",
+        "assets/reportShare.SFtIXlTv.js",
+        "assets/result-Btlb4pu8.css",
+        "assets/result.Br_w5qA7.js",
+        "assets/reviewVariant.BBooZgX9.js",
+        "assets/scene.D1ezozRi.js",
+        "assets/smartAnalysis.DonS6vK4.js",
+        "assets/sprint-D_lxlX3X.css",
+        "assets/sprint.HaH857Vm.js",
+        "assets/sprintVolume.DHXalxWg.js",
+        "assets/terrain-profile-puzzles-CTyHFOsl.css",
+        "assets/terrain-profile-puzzles.JEuGeDAq.js",
+        "assets/timeline-Lm16bucZ.css",
+        "assets/timeline.BFAubAsZ.js",
+        "assets/timelineBookData.BGMAl94e.js",
+        "assets/timelineMeta.BoG0_WRF.js",
+        "assets/uni-app.es.DyOI_as0.js",
+        "assets/uni.6dd08a43.css",
+        "assets/update-BCMf-wBS.css",
+        "assets/update.BhMXnBls.js",
+        "assets/useNavBar.CMuW_wzf.js",
+        "assets/volume-select-DTlPZdwT.css",
+        "assets/volume-select.DC_GO0qN.js",
+        "assets/volumeTitle.DpQf5jBO.js",
+        "assets/weak-points-DYiQid8z.css",
+        "assets/weak-points.6t5nfK8p.js",
+        "assets/weakPoints.C2lyFoWI.js",
+        "assets/web.BDlK6p9g.js",
+        "assets/web.CNb7NsY7.js",
+        "assets/web.gnKMnC0y.js",
+        "assets/weekly-BNKy_ayR.css",
+        "assets/weekly.DjHLKXzg.js",
+        "assets/wrong-book-DN0u0LKJ.css",
+        "assets/wrong-book.CChfHikV.js"
+      ],
+      "books": {
+        "history-grade7-complete": {
+          "f": "history-grade7-complete.e128038da1.json",
+          "h": "e128038da1",
+          "b": 469323,
+          "gz": 126870,
+          "br": 91133,
+          "i": "history-grade7-complete.b9c4161f57.index.json",
+          "ib": 283
+        },
+        "history-grade7-lower": {
+          "f": "history-grade7-lower.d79d1870db.json",
+          "h": "d79d1870db",
+          "b": 489356,
+          "gz": 124846,
+          "br": 95494,
+          "i": "history-grade7-lower.e981b7f6f4.index.json",
+          "ib": 292
+        },
+        "history-grade8-upper": {
+          "f": "history-grade8-upper.270595f66d.json",
+          "h": "270595f66d",
+          "b": 655877,
+          "gz": 147580,
+          "br": 111354,
+          "i": "history-grade8-upper.45968fcff2.index.json",
+          "ib": 292
+        },
+        "history-grade8-lower": {
+          "f": "history-grade8-lower.513958a6d3.json",
+          "h": "513958a6d3",
+          "b": 701210,
+          "gz": 156499,
+          "br": 118974,
+          "i": "history-grade8-lower.1d113121b9.index.json",
+          "ib": 292
+        },
+        "world-history-grade9-upper": {
+          "f": "world-history-grade9-upper.b6460fc5d9.json",
+          "h": "b6460fc5d9",
+          "b": 476612,
+          "gz": 128699,
+          "br": 100348,
+          "i": "world-history-grade9-upper.c471e14cde.index.json",
+          "ib": 308
+        },
+        "world-history-grade9-lower": {
+          "f": "world-history-grade9-lower.4273009005.json",
+          "h": "4273009005",
+          "b": 501381,
+          "gz": 124612,
+          "br": 95619,
+          "i": "world-history-grade9-lower.8d3bcf471d.index.json",
+          "ib": 342
+        },
+        "morality-grade7-upper": {
+          "f": "morality-grade7-upper.54b1c5bf83.json",
+          "h": "54b1c5bf83",
+          "b": 260169,
+          "gz": 72415,
+          "br": 58717,
+          "i": "morality-grade7-upper.e6ceaee7cc.index.json",
+          "ib": 185
+        },
+        "morality-grade7-lower": {
+          "f": "morality-grade7-lower.857f48161a.json",
+          "h": "857f48161a",
+          "b": 245925,
+          "gz": 69705,
+          "br": 56692,
+          "i": "morality-grade7-lower.2470e3734d.index.json",
+          "ib": 166
+        },
+        "morality-grade8-upper": {
+          "f": "morality-grade8-upper.115a8565c4.json",
+          "h": "115a8565c4",
+          "b": 316638,
+          "gz": 92389,
+          "br": 72915,
+          "i": "morality-grade8-upper.a55b9f8ad2.index.json",
+          "ib": 180
+        },
+        "morality-grade8-lower": {
+          "f": "morality-grade8-lower.23f4e0e089.json",
+          "h": "23f4e0e089",
+          "b": 391470,
+          "gz": 90968,
+          "br": 68319,
+          "i": "morality-grade8-lower.e33076f3c6.index.json",
+          "ib": 208
+        },
+        "morality-grade9-upper": {
+          "f": "morality-grade9-upper.ff1d2df727.json",
+          "h": "ff1d2df727",
+          "b": 198142,
+          "gz": 53191,
+          "br": 42988,
+          "i": "morality-grade9-upper.77d55c12be.index.json",
+          "ib": 124
+        },
+        "morality-grade9-lower": {
+          "f": "morality-grade9-lower.e3a37c802c.json",
+          "h": "e3a37c802c",
+          "b": 156679,
+          "gz": 42782,
+          "br": 35198,
+          "i": "morality-grade9-lower.2e53853e5d.index.json",
+          "ib": 110
+        },
+        "geography-grade7-upper": {
+          "f": "geography-grade7-upper.2a81054ee1.json",
+          "h": "2a81054ee1",
+          "b": 359664,
+          "gz": 92710,
+          "br": 74896,
+          "i": "geography-grade7-upper.c9be31aab5.index.json",
+          "ib": 241
+        },
+        "geography-grade7-lower": {
+          "f": "geography-grade7-lower.d8973aae62.json",
+          "h": "d8973aae62",
+          "b": 241453,
+          "gz": 59189,
+          "br": 46645,
+          "i": "geography-grade7-lower.b42f2a1857.index.json",
+          "ib": 194
+        },
+        "geography-grade8-upper": {
+          "f": "geography-grade8-upper.2f8e7d11c8.json",
+          "h": "2f8e7d11c8",
+          "b": 266429,
+          "gz": 67137,
+          "br": 53588,
+          "i": "geography-grade8-upper.6a6953bced.index.json",
+          "ib": 222
+        },
+        "geography-grade8-lower": {
+          "f": "geography-grade8-lower.86609195d8.json",
+          "h": "86609195d8",
+          "b": 255745,
+          "gz": 62688,
+          "br": 49820,
+          "i": "geography-grade8-lower.609508596c.index.json",
+          "ib": 208
+        },
+        "biology-grade7-upper": {
+          "f": "biology-grade7-upper.a19d46d4a3.json",
+          "h": "a19d46d4a3",
+          "b": 111576,
+          "gz": 28932,
+          "br": 23805,
+          "i": "biology-grade7-upper.05a254911a.index.json",
+          "ib": 77
+        },
+        "biology-grade7-lower": {
+          "f": "biology-grade7-lower.86fd71fb37.json",
+          "h": "86fd71fb37",
+          "b": 97271,
+          "gz": 24410,
+          "br": 20253,
+          "i": "biology-grade7-lower.351012e720.index.json",
+          "ib": 64
+        },
+        "biology-grade8-lower": {
+          "f": "biology-grade8-lower.4c3df4b177.json",
+          "h": "4c3df4b177",
+          "b": 92331,
+          "gz": 24102,
+          "br": 20078,
+          "i": "biology-grade8-lower.ddeb3677cf.index.json",
+          "ib": 68
+        },
+        "biology-grade9-upper": {
+          "f": "biology-grade9-upper.d20be45baa.json",
+          "h": "d20be45baa",
+          "b": 141508,
+          "gz": 36978,
+          "br": 29349,
+          "i": "biology-grade9-upper.097bf86bd1.index.json",
+          "ib": 96
+        },
+        "biology-grade9-lower": {
+          "f": "biology-grade9-lower.b15c7169e8.json",
+          "h": "b15c7169e8",
+          "b": 298368,
+          "gz": 80076,
+          "br": 61203,
+          "i": "biology-grade9-lower.e797875b4c.index.json",
+          "ib": 208
+        },
+        "chemistry-grade7-lower": {
+          "f": "chemistry-grade7-lower.2df0f61f07.json",
+          "h": "2df0f61f07",
+          "b": 155124,
+          "gz": 35924,
+          "br": 28683,
+          "i": "chemistry-grade7-lower.2044137f11.index.json",
+          "ib": 90
+        },
+        "chemistry-grade8-upper": {
+          "f": "chemistry-grade8-upper.697f08c097.json",
+          "h": "697f08c097",
+          "b": 78622,
+          "gz": 18776,
+          "br": 15876,
+          "i": "chemistry-grade8-upper.f567da6e43.index.json",
+          "ib": 92
+        },
+        "chemistry-grade8-lower": {
+          "f": "chemistry-grade8-lower.48e8cebf41.json",
+          "h": "48e8cebf41",
+          "b": 122201,
+          "gz": 29851,
+          "br": 24486,
+          "i": "chemistry-grade8-lower.102db5045f.index.json",
+          "ib": 80
+        },
+        "chemistry-grade9-upper": {
+          "f": "chemistry-grade9-upper.2e3bad2c45.json",
+          "h": "2e3bad2c45",
+          "b": 99364,
+          "gz": 23274,
+          "br": 19389,
+          "i": "chemistry-grade9-upper.6d054e308c.index.json",
+          "ib": 68
+        }
+      }
+    },
+    "packageVersion": "2.1.5-beta.14",
+    "manifest": {
+      "name": "时空印记",
+      "appid": "__UNI__1F18DAA",
+      "description": "历史、道法、地理学科的辅助学习",
+      "versionName": "2.1.5-beta.14",
+      "versionCode": "2027",
+      "transformPx": false,
+      "mp-weixin": {
+        "appid": "wxbe8abb80dde43398",
+        "setting": {
+          "urlCheck": false,
+          "es6": true,
+          "postcss": true,
+          "minified": true
+        },
+        "usingComponents": true,
+        "cloudfunctionRoot": "cloudfunctions/",
+        "permission": {
+          "scope.userLocation": {
+            "desc": "你的位置信息将用于小程序位置接口的效果展示"
+          }
+        }
+      },
+      "app-plus": {
+        "usingComponents": true,
+        "screenOrientation": [
+          "portrait-primary"
+        ],
+        "splashscreen": {
+          "alwaysShowBeforeRender": true,
+          "waiting": true,
+          "autoclose": true,
+          "delay": 0
+        },
+        "modules": {},
+        "distribute": {
+          "android": {
+            "packagename": "com.spacetime.imprint",
+            "permissions": [
+              "<uses-permission android:name=\"android.permission.INTERNET\" />",
+              "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />"
+            ]
+          },
+          "icons": {
+            "android": {
+              "mdpi": "static/app-icons/android-48.png",
+              "hdpi": "static/app-icons/android-72.png",
+              "xhdpi": "static/app-icons/android-96.png",
+              "xxhdpi": "static/app-icons/android-144.png",
+              "xxxhdpi": "static/app-icons/android-192.png"
+            }
+          },
+          "ios": {
+            "dSYMs": false
+          }
+        }
+      },
+      "h5": {
+        "devServer": {
+          "port": 4173,
+          "disableHostCheck": true
+        },
+        "title": "时空印记"
+      },
+      "fallbackLocale": "zh-Hans",
+      "vueVersion": "3"
+    },
+    "gradle": [
+      "versionCode 2027",
+      "        versionName \"2.1.5-beta.14\""
+    ],
+    "updatesTop": {
+      "apkVersionName": "2.1.5-beta.14",
+      "apkVersion": 2027,
+      "contentVersion": 2026121503
+    },
+    "apkPointer": {
+      "url": "apk/spacetime-2.1.4-2014.apk",
+      "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+      "size": 14139420
+    }
+  },
+  "checks": [
+    {
+      "id": "B14-R2-3",
+      "name": "成就达成：3 个普通成就 13 件发放并写入账本；审核 4 件只闩锁不发放；抽屉行/分组计数联动；二次进入幂等",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "4 个成就已闩锁（3 普通 + 1 审核）"
+        },
+        {
+          "ok": true,
+          "msg": "普通成就奖励 13 件全部入库（仅允许默认件 hat-graduate 额外存在）"
+        },
+        {
+          "ok": true,
+          "msg": "审核 4 件不发放、不写账本"
+        },
+        {
+          "ok": true,
+          "msg": "发放账本 13 条（`${achId}:${itemId}`）"
+        },
+        {
+          "ok": true,
+          "msg": "成就发放不改金币/经验"
+        },
+        {
+          "ok": true,
+          "msg": "抽屉行计数联动：发夹 6/46、耳饰 2/8、道具 3/20、头饰随已拥有件联动"
+        },
+        {
+          "ok": true,
+          "msg": "未得数/提示/分组/工具条计数与已拥有数联动正确（含默认初始件「我的旧款 1/1」）"
+        },
+        {
+          "ok": true,
+          "msg": "已发放的「音符发夹」抽屉内已拥有且可穿戴"
+        },
+        {
+          "ok": true,
+          "msg": "审核件（宪法书签流苏发夹）仍未拥有、仅预览"
+        },
+        {
+          "ok": true,
+          "msg": "成就页 23 卡：3 个普通成就显示已获得且奖励 chip 已拥有"
+        },
+        {
+          "ok": true,
+          "msg": "审核成就卡：进度已达成 · 内容审核中，奖励未拥有"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动幂等：owned 数不变、发饰账本 13 条不重复；其余成就结算增加金币/经验/成就数属正常"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "achievements": [
+          "ach-first-answers",
+          "ach-first-ten-collectibles",
+          "ach-fragments-120",
+          "ach-content-bronze-review"
+        ],
+        "ownedCount": 14,
+        "ledger": [
+          "ach-first-answers:ah1-clip-bow",
+          "ach-first-answers:ah1-clip-daisy",
+          "ach-first-answers:ah1-clip-key",
+          "ach-first-answers:ah1-clip-music",
+          "ach-first-answers:ah1-clip-pearl",
+          "ach-first-ten-collectibles:ah1-ear-bell",
+          "ach-first-ten-collectibles:ah1-ear-cherry",
+          "ach-first-ten-collectibles:ah1-hat-kite",
+          "ach-first-ten-collectibles:ah1-hat-teapot",
+          "ach-fragments-120:cw6-clip-ore",
+          "ach-fragments-120:cw6-tool-protection-handbook",
+          "ach-fragments-120:cw6-tool-red-storybook",
+          "ach-fragments-120:cw8-tool-weight"
+        ],
+        "coins": 500,
+        "rows": {
+          "ownedTotal": 14,
+          "hairClip": "6/46",
+          "headwear": "2/34",
+          "ear": "2/8",
+          "tool": "3/20",
+          "missing": {
+            "hairClip": "未得 40",
+            "ear": "未得 6"
+          }
+        },
+        "counts": {
+          "shelfOwned": 13,
+          "legacyOwnedCount": 1,
+          "headOwned": 10,
+          "carryOwned": 3
+        },
+        "afterReload": {
+          "owned": 14,
+          "firstOwned": 14,
+          "ledger": 13,
+          "coins": 780,
+          "exp": 295,
+          "achievements": 15
+        }
+      }
+    },
+    {
+      "id": "B14-R2-4",
+      "name": "beta.10 旧存档升级：37 owned/19 层/6 收藏/23 残片/5 旧成就保留、不误发 88 件、抽屉「我的旧款」仅回显已拥有、3D 正常",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧档首页渲染"
+        },
+        {
+          "ok": true,
+          "msg": "金币/等级/经验/答题累计保留"
+        },
+        {
+          "ok": true,
+          "msg": "37 件旧 owned 全部保留且无误发（仅允许默认初始件 hat-graduate）"
+        },
+        {
+          "ok": true,
+          "msg": "19 个旧外观字段全部保留"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 6 件 + 残片 23 保留"
+        },
+        {
+          "ok": true,
+          "msg": "5 项旧成就与旧账本保留"
+        },
+        {
+          "ok": true,
+          "msg": "totalAnswered=20 未触发补发；88 件非旧档持有的成就绑定件未自动拥有"
+        },
+        {
+          "ok": true,
+          "msg": "旧外观在 3D 中正常渲染"
+        },
+        {
+          "ok": true,
+          "msg": "抽屉出现「我的旧款」分类行（仅已拥有，5 件旧款）"
+        },
+        {
+          "ok": true,
+          "msg": "工具条 31/205；14 分类行计数与旧档持有逐一吻合（旧款 5 + 审核旧持有 1 + 上架可计 31 = 37）"
+        },
+        {
+          "ok": true,
+          "msg": "我的旧款仅含已拥有件，按钮为穿戴/使用中，无购买入口"
+        },
+        {
+          "ok": true,
+          "msg": "旧款概要说明「旧款仅回显已拥有，不再出售」"
+        },
+        {
+          "ok": true,
+          "msg": "旧档已拥有的潜水盔在新抽屉内显示已拥有且可穿戴"
+        },
+        {
+          "ok": true,
+          "msg": "未拥有的金币件（史官明镜）状态正确（W02：价格 180 + 金币图标，无“金币”文字）"
+        },
+        {
+          "ok": true,
+          "msg": "mor-007 抽屉内不可见"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动旧档持久（owned 数不变/23 残片/1234 金币）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "legacyRow": {
+          "key": "legacy",
+          "aria": "false",
+          "name": "我的旧款",
+          "count": "5/5",
+          "current": "当前 · 波浪",
+          "missing": "已得 5/5",
+          "hint": "仅已拥有",
+          "hintCls": "pw-cat-hint tone-default"
+        },
+        "legacyCount": 5,
+        "legacySummary": "‹ 全部分类 我的旧款 · 5/5 已得 5/5 · 旧款仅回显已拥有，不再出售",
+        "toolsSub": "已拥有 31/205 · 一次只展开一类"
+      }
+    },
+    {
+      "id": "B14-R2-5",
+      "name": "老存档首次进入自动补算补发（30 题→5 件音符发夹），保留旧成就/旧账本/金币，抽屉联动且二次进入不重复",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧成就保留 + 补算闩锁 ach-first-answers"
+        },
+        {
+          "ok": true,
+          "msg": "补发 5 件音符发夹入库，旧 owned 保留"
+        },
+        {
+          "ok": true,
+          "msg": "旧金币账本 total_100 保留；新发饰账本 5 条"
+        },
+        {
+          "ok": true,
+          "msg": "补发不改金币/经验"
+        },
+        {
+          "ok": true,
+          "msg": "抽屉联动：发夹 5/46、未得 41、总拥有数与状态一致"
+        },
+        {
+          "ok": true,
+          "msg": "补发的「音符发夹」在抽屉内已拥有且可穿戴"
+        },
+        {
+          "ok": true,
+          "msg": "二次启动不重复发放/记账，旧账本与金币/经验不变"
+        }
+      ],
+      "failures": [],
+      "passed": true
+    }
+  ],
+  "counts": {
+    "tests": 3,
+    "assertions": 35,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T09:45:09.622Z",
+  "passed": true
+}

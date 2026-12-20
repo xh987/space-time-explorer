@@ -1,0 +1,83 @@
+{
+  "name": "round1b-k-dpr3",
+  "startedAt": "2026-12-20T09:41:06.969Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "B14-R1-K-430x932-dpr3-RETEST",
+      "name": "430 DPR3 收藏：残片足够兑换（确认按钮品牌紫/成功 toast topmost/owned 写回/残片清零）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "种子写入 exclusive his-002=24"
+        },
+        {
+          "ok": true,
+          "msg": "第二格为未获得藏品"
+        },
+        {
+          "ok": true,
+          "msg": "确认层“现有 24 片，数量足够”、按钮“确认兑换”品牌紫"
+        },
+        {
+          "ok": true,
+          "msg": "成功 toast “已兑换「彩陶罐」” z=3000 visible/topmost"
+        },
+        {
+          "ok": true,
+          "msg": "owned 写入 his-002、exclusive 清零"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "pre": {
+          "owned": [
+            "his-001"
+          ],
+          "exclusive": {
+            "his-002": 24
+          },
+          "cells": 9
+        },
+        "enough": {
+          "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+          "label": "确认兑换",
+          "cls": "collection-detail-btn exchange-confirm",
+          "bg": "rgb(90, 103, 216)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "1"
+        },
+        "tOk": true,
+        "toast": {
+          "text": "已兑换「彩陶罐」",
+          "zIndex": "3000",
+          "opacity": "1",
+          "topmost": true,
+          "visible": true
+        },
+        "afterEx": {
+          "owned": true,
+          "exclusiveLeft": null
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 1,
+    "assertions": 5,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T09:41:21.382Z",
+  "passed": true
+}

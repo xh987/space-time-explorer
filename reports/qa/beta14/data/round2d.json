@@ -1,0 +1,330 @@
+{
+  "name": "round2d",
+  "startedAt": "2026-12-20T09:49:32.757Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "B14-R2-11",
+      "name": "衣橱试穿整单：2 件金币件直接购买并穿戴（扣款=合计、owned/layers 写回）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "选中 2 件金币件进入试穿"
+        },
+        {
+          "ok": true,
+          "msg": "dock 主行/按钮与合计一致"
+        },
+        {
+          "ok": true,
+          "msg": "2 件写入 owned 且金币扣除等于合计"
+        },
+        {
+          "ok": true,
+          "msg": "owned 包含所选 2 件"
+        },
+        {
+          "ok": true,
+          "msg": "layers 已穿戴所购件"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "before": {
+          "coins": 5000,
+          "owned": 2
+        },
+        "picks": [
+          {
+            "id": "shoe-sneaker",
+            "name": "帆布鞋",
+            "price": 120,
+            "action": "试穿"
+          },
+          {
+            "id": "top-jacket",
+            "name": "夹克",
+            "price": 220,
+            "action": "试穿"
+          }
+        ],
+        "dock1": {
+          "title": "已选 2 件",
+          "total": "合计 340",
+          "btn": "购买并穿戴·340"
+        },
+        "sum": 340,
+        "after": {
+          "coins": 4660,
+          "ownedDelta": [
+            "shoe-sneaker",
+            "top-jacket"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "history-glasses",
+            "mask": "",
+            "iris": "",
+            "top": "top-jacket",
+            "bottom": "",
+            "shoes": "shoe-sneaker",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "toast": "已购入 2 件 · 340 金币"
+        }
+      }
+    },
+    {
+      "id": "B14-R2-12",
+      "name": "衣橱试穿整单含潜水盔：弹确认层（含已选件数/合计/互斥说明），取消不变、确认后扣款穿戴并摘镜",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "选中 发色金币件 + 潜水盔"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔互斥横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "dock 显示已选 2 件/合计/购买并穿戴"
+        },
+        {
+          "ok": true,
+          "msg": "确认层文案完整（件数/合计/互斥说明）"
+        },
+        {
+          "ok": true,
+          "msg": "取消确认：金币与拥有不变"
+        },
+        {
+          "ok": true,
+          "msg": "确认后扣款=合计且两件均入库"
+        },
+        {
+          "ok": true,
+          "msg": "戴上潜水盔后摘除原眼镜（glasses 层已清空），headwear=helm-diver"
+        },
+        {
+          "ok": true,
+          "msg": "原眼镜仍保留拥有权"
+        },
+        {
+          "ok": true,
+          "msg": "选中 2 件合计 >100（100 金币不足）"
+        },
+        {
+          "ok": true,
+          "msg": "点击主按钮 → “金币不足 · 整单还差 X” toast"
+        },
+        {
+          "ok": true,
+          "msg": "金币不足不扣款、不入库"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "hair": {
+          "id": "hc-ink",
+          "name": "墨黑",
+          "price": 60,
+          "action": "试穿"
+        },
+        "diverCard": {
+          "id": "helm-diver",
+          "name": "深海潜水盔",
+          "price": 720,
+          "action": "试穿"
+        },
+        "before": {
+          "coins": 5000,
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "history-glasses",
+            "mask": "",
+            "iris": "",
+            "top": "top-robe",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          }
+        },
+        "dock": {
+          "title": "已选 2 件",
+          "total": "合计 780",
+          "btn": "购买并穿戴·780",
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。"
+        },
+        "confirm": {
+          "kicker": "整单含潜水盔",
+          "title": "确认购买 2 件？",
+          "text": "合计 780 金币。潜水盔会真正取下眼镜、面饰、耳饰、发夹；拥有权保留，摘下后不自动恢复。",
+          "ok": "确认购买",
+          "cancel": "再想想"
+        },
+        "after": {
+          "coins": 4220,
+          "ownedDelta": [
+            "hc-ink",
+            "helm-diver"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "hc-ink",
+            "headwear": "helm-diver",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "top-robe",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          }
+        },
+        "poor": {
+          "picks": [
+            {
+              "id": "shoe-sneaker",
+              "name": "帆布鞋",
+              "price": 120,
+              "action": "试穿"
+            },
+            {
+              "id": "top-jacket",
+              "name": "夹克",
+              "price": 220,
+              "action": "试穿"
+            }
+          ],
+          "sumPoor": 340,
+          "dockPoor": {
+            "title": "已选 2 件",
+            "total": "合计 340",
+            "btn": "购买并穿戴·340"
+          },
+          "tOk": true,
+          "tTxt": "金币不足 · 整单还差 240",
+          "coins": [
+            100,
+            100
+          ],
+          "ownedDelta": 0
+        }
+      }
+    },
+    {
+      "id": "B14-R2-13",
+      "name": "商店徽章 80 金币购买：扣款/入库/按钮变使用中；伙伴页禁用态“去答题”跳转答题页",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "购买 80 金币徽章：金币 -80、徽章入库"
+        },
+        {
+          "ok": true,
+          "msg": "购买后自动佩戴（activeBadge 更新）"
+        },
+        {
+          "ok": true,
+          "msg": "行按钮变为“使用中”浅绿"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "rowName": "星际旅人",
+        "before": {
+          "coins": 100,
+          "badges": [],
+          "active": ""
+        },
+        "after": {
+          "coins": 20,
+          "badges": [
+            "badge_castle"
+          ],
+          "active": "badge_castle"
+        },
+        "rowAfter": {
+          "text": "使用中",
+          "cls": "shop-btn is-owned is-active",
+          "bg": "rgb(236, 253, 245)"
+        }
+      }
+    },
+    {
+      "id": "B14-R2-14",
+      "name": "伙伴页禁用态“去答题 ›”点击 switchTab 回首页（首页进入每日答题）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "禁用态存在“去答题 ›”"
+        },
+        {
+          "ok": true,
+          "msg": "点击“去答题 ›” switchTab 回到首页（可由首页主按钮开始答题）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "hash": "#/",
+        "home": true,
+        "cta": "开始第一关 · 七上 第1课",
+        "question": false,
+        "companion": false
+      }
+    }
+  ],
+  "counts": {
+    "tests": 4,
+    "assertions": 21,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T09:50:35.912Z",
+  "passed": true
+}

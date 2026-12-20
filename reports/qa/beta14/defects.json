@@ -1,0 +1,133 @@
+{
+  "version": "2.1.5-beta.14",
+  "versionCode": 2027,
+  "commit": "6ef562770241971aab33f320d5f41c2f49c07c1f",
+  "scope": "beta.14 22 条 UI 改动独立复验 + 全量回归",
+  "verifiedAt": "2026-12-20 (Asia/Shanghai)",
+  "apkVerified": false,
+  "apkNote": "APK 暂未打包，环境无 adb；结论基于生产 H5 归档等价验证",
+  "previousIssues": [
+    {
+      "id": "QA-B13-01",
+      "title": "详情/弹层内 uni.showToast 被遮罩盖住（beta.13 P2）",
+      "beta14Status": "已修复",
+      "evidence": "App.vue 全局 .uni-toast/.uni-sample-toast z-index 3000 !important；4 档视口实测 审核中/成就待定/金币不足/专属残片不足/兑换成功 共 5 类 toast 均 z=3000、elementFromPoint topmost=true、visible=true（round1b.json / round2c.json）"
+    }
+  ],
+  "knownReleaseTodos": [
+    {
+      "id": "KNOWN-APK-POINTER",
+      "title": "updates/version.json packages.apk 仍指 2.1.4/2014（14,139,420 B）",
+      "status": "已知发布前待办（报告 §0/§7 已列），不计本轮新缺陷",
+      "blocking": false
+    },
+    {
+      "id": "KNOWN-SAFE-AREA",
+      "title": "真机 safe-area / 刘海屏与 DPR3 真 GPU 未验证",
+      "status": "环境无真机/adb，仅验证 CSS env() 与浏览器模拟；需真机复核",
+      "blocking": false
+    }
+  ],
+  "defects": [
+    {
+      "id": "QA-B14-01",
+      "title": "衣橱/商店商品卡操作按钮触控热区由 44px 退回 38px，且无透明扩展热区",
+      "severity": "P2",
+      "blockingInstall": false,
+      "status": "新发现",
+      "relatedItem": "W02（报告 §2：操作位 38px/12px；用户专项：44px 热区是否仍够）",
+      "component": "src/components/PartnerWardrobe.vue → .pw-action",
+      "scope": "衣橱试穿与商店单品所有卡片操作按钮（试穿/取消试穿/购买/佩戴/成就预览/审核预览/待定预览/套装预览/仅预览/去获得等）",
+      "expected": "触控目标高度 ≥44px（beta.13 基线为 44px，iOS HIG 44pt / WCAG 2.5.5 建议 44×44）",
+      "actual": "实测 .pw-action 高度 38px（430：103.1×38；375：86.3×38），padding 0 4px，::before/::after content=none；在按钮上/下 3px 与 6px 处 elementFromPoint 命中 .pw-card-bottom，不落在按钮上，不存在扩展热区",
+      "reproSteps": [
+        "起服务 PORT=8974 SITE_ROOT=tmp beta14 生产 H5，430×932 DPR2、isMobile+hasTouch 打开",
+        "进入伙伴页→滚动到衣橱→展开任意分类（如头饰）",
+        "测量 .pw-card .pw-action 的 getBoundingClientRect：height=38，padding='0px 4px'，伪元素 content=none",
+        "在按钮中线上下 3px/6px 调用 document.elementFromPoint，返回 .pw-card-bottom 而非 .pw-action"
+      ],
+      "impact": "卡片动作按钮可点区域高度仅 38px，低于 44px 触控建议，单手/行走场景漏触与误触概率上升；卡片主体 .pw-card-main 仍可打开详情、底部 dock 仍可完成试穿/购买主流程，功能与数据不受影响，不阻断装机。",
+      "suggestion": "为 .pw-action 增加至少 44px 的命中区（如透明 ::after 上下各外扩 3px，或外层按钮容器 min-height:44px 且视觉胶囊 38px 居中），并保留卡片间距避免相邻热区重叠；验收时复测 elementFromPoint 在按钮上/下 3px 均命中按钮。",
+      "evidence": [
+        "reports/qa/beta14/data/findings-probe.json（act：375/430 两档）",
+        "reports/qa/beta14/data/round1a.json（W01 hit：hitAtMinus6=false、hitAtPlus6=false）",
+        "reports/qa/beta14/screenshots/findings-375x812-wardrobe-card.png",
+        "reports/qa/beta14/screenshots/findings-430x932-wardrobe-card.png",
+        "reports/qa/beta14/logs/round1a.log"
+      ]
+    },
+    {
+      "id": "QA-B14-02",
+      "title": "X01 字号底线在 375 宽未完全落地：伙伴页“五学科外观套装”面板仍有 40 个可见文本 10/10.5px",
+      "severity": "P2",
+      "blockingInstall": false,
+      "status": "新发现（X01 部分落地）",
+      "relatedItem": "X01（报告 §2：7 个目标页关键文字最低 11px，仅剩 game 引子配图版权 10px 属 Q04）",
+      "component": "src/components/SubjectSuitPanel.vue → .ssp-reward / .ssp-piece-state（rpx 字号，750rpx 基准）",
+      "scope": "伙伴页下方“五学科外观套装”面板（本轮未改动区域）；仅 375 及以下窄屏，430 宽下折算 ≥11px 正常",
+      "expected": "7 个目标页（含伙伴页）可见文字 ≥11px（除已知 game .story-figure-credit 10px）",
+      "actual": "375×812：.ssp-piece-state 35 个可见文本（200 金币 · 点击试穿 / 使用中 / 240 金币 · 点击试穿 / 集满本科 6 件解锁 等）计算字号 10px；.ssp-reward 5 个可见文本（奖励称号「青衿学士」…）计算字号 10.5px；全页扫描 <11px 共 40 个文本节点。同页 430×932 实测 11.47px / 12.04px，无 <11px。",
+      "reproSteps": [
+        "375×812 DPR2 新档进入伙伴页，暂停/等待 3D",
+        "滚动到“五学科外观套装”(.ssp) 面板",
+        "读取 .ssp-piece-state 与 .ssp-reward 的 computed fontSize：10px / 10.5px（35 个与 5 个可见节点）",
+        "切到 430×932 同步骤：11.47px / 12.04px，≥11px"
+      ],
+      "impact": "375 窄屏（小屏手机/分屏）下套装面板的说明与状态文字低于 11px 字号底线，可读性下降；与开发报告 X01“最低 11px、仅剩引子版权 10px”的验收口径不一致。无功能影响，不阻断装机。",
+      "suggestion": "将 SubjectSuitPanel.vue 中 20rpx/21rpx 字号改为 px 固定值（如 11px/12px）或下限 clamp，使 375 下不低于 11px；也可将 X01 范围说明更改为“不含伙伴页下方学科套装面板”，并在验收脚本中纳入 375 扫描。",
+      "evidence": [
+        "reports/qa/beta14/data/round1b.json（B14-R1-X01-375x812-dpr2：bad=40，ssp-piece-state 34 / ssp-reward 6）",
+        "reports/qa/beta14/data/findings-probe.json（375：10px×35、10.5px×5；430：11.47px / 12.04px）",
+        "reports/qa/beta14/screenshots/findings-375x812-ssp.png",
+        "reports/qa/beta14/screenshots/findings-430x932-ssp.png",
+        "reports/qa/beta14/logs/round1b.log"
+      ]
+    },
+    {
+      "id": "QA-B14-03",
+      "title": "375 宽首页每日任务“闯关”状态仍换行并出现“关”单字孤行",
+      "severity": "P3",
+      "blockingInstall": false,
+      "status": "新发现（H02 偏差）",
+      "relatedItem": "H02（报告 §2：.four-status 11/15px；375 不再单字换行，高度 15px）",
+      "component": "src/pages/index/index.vue → .four-card .four-item .four-status（white-space: normal）",
+      "scope": "375 宽首页每日任务四格中“闯关”格（进度非满值时文案“0/60 · 还差60关”较长）；430 宽正常单行",
+      "expected": "375 下四格状态均单行（高 15px），不出现单字孤行",
+      "actual": "375×812 实测四格 .four-status 高度为 [15, 30, 15, 15]px；闯关格文案断为“0/60 · 还差60”+“关”，末字“关”单独成行，该格高于其余三格；430×932 四格均 15px。",
+      "reproSteps": [
+        "375×812 DPR2 新档（闯关 0/60）进入首页",
+        "查看“每日任务”四格：第 2 格“闯关”状态显示两行，第二行仅“关”字",
+        "量 .four-status 高度：闯关 30px，其余 15px；同状态 430 宽为 15px"
+      ],
+      "impact": "375 窄屏首屏任务卡高度参差、出现单字孤行，属轻微视觉瑕疵；不影响功能与读取，不阻断装机。",
+      "suggestion": "缩短闯关未完成短句（如“0/60 · 差60关”去掉空格或改“0/60 · 未达标”），或对 .four-status 在 ≤375 宽设置 10.5→11px 保持 + letter-spacing 微调/允许 nowrap+省略；目标是在 375 保持单行 15px。",
+      "evidence": [
+        "reports/qa/beta14/screenshots/r1a-375x812-dpr2-home.png",
+        "reports/qa/beta14/data/round1a.json（H01-H02-375：four.statusH=[15,30,15,15]，status='0/60 · 还差60关'）",
+        "reports/qa/beta14/logs/round1a.log"
+      ]
+    }
+  ],
+  "reportDiscrepancies": [
+    {
+      "item": "K01",
+      "note": "报告 §2 写“玩法说明弹层（含概率、保底、兑换说明）”；实测收藏玩法说明弹层文本含概率（8%/4.5%/2%/0.4%/0.1%）、空手带回残片与兑换说明，但无“保底”字样（保底表述在伙伴规则弹层）。属报告措辞偏差，非功能缺陷。"
+    },
+    {
+      "item": "H02",
+      "note": "报告写任务卡底 #F7F8FC，实测 .four-card 背景 rgb(249,250,251)=#F9FAFB；默认 #5F6368 对比度 5.37:1、完成 #6B7280 对比度 4.51:1，均 ≥4.5，结论不变。"
+    },
+    {
+      "item": "K01",
+      "note": "收藏页头 121px 对应非全收集状态；100/100 全收集时页头内出现“已集齐全部收藏”称号横幅，页头高 193.5px（430/375 同），属正常动态内容。"
+    },
+    {
+      "item": "P01",
+      "note": "个人页头部 138px / 首菜单 y≈289 对应未展示收藏称号的普通状态；100/100 全收集时 user-card 内增加 6 个称号徽章，430 高 196px、375 高 222px，属正常动态内容。"
+    },
+    {
+      "item": "C02/R2-14",
+      "note": "伙伴页禁用态“去答题 ›”点击行为为 uni.switchTab 回首页（#/，由首页主按钮开始每日答题），并非直接进入答题页；与源码一致，非缺陷。"
+    }
+  ]
+}

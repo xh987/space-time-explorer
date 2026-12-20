@@ -1,0 +1,126 @@
+{
+  "version": "2.1.5",
+  "versionCode": 2028,
+  "commit": "df6eba43fdfc340c4a676df7295755a3b7b776cf",
+  "scope": "2.1.5 / 2028 正式版最后一轮全量闸门（39 条 UI 设计项 + QA beta.14 三条 + 旧件下架退款 + 版本一致性 + 全量回归）",
+  "verifiedAt": "2026-12-20 (Asia/Shanghai)",
+  "apkVerified": false,
+  "apkNote": "本轮未打包 APK，环境无 adb；结论基于 commit df6eba4 的生产 H5 归档等价验证",
+  "gate": {
+    "p0": 0,
+    "p1": 1,
+    "p2": 1,
+    "p3": 0,
+    "blockingDefects": 1,
+    "p2Blocking": false,
+    "releaseVerdict": "不可作为 2.1.5 / 2028 正式版发布：存在 1 个 P1 阻断缺陷 QA-215-02（集卡赠品仍发放已下架旧件，导致新用户与已迁移老用户每次冷启动重复弹「旧件下架，已返还 0 金币」并写入 legacyItemRefunds，违反“旧件 0 残留 / 新用户不弹迁移提示”验收口径）；另有 1 个 P2 非阻断缺陷 QA-215-01（375 成就批量摘要名 10px）。修复 QA-215-02 并复验通过后方可发布；packages.apk 指针仍为发布前待办。"
+  },
+  "previousIssues": [
+    {
+      "id": "QA-B14-01",
+      "title": "衣橱/商店 .pw-action 触控热区 38px（beta.14 P2）",
+      "status215": "已修复",
+      "evidence": "r215c.json：全部 .pw-action ::after absolute top=-3px height=44px left/right=0；430/375 抽样首卡/金币件/已穿戴件有效命中高 45px（视觉高 38px），视觉上下 ±2px elementFromPoint 均命中按钮；条件通过"
+    },
+    {
+      "id": "QA-B14-02",
+      "title": "伙伴页五学科外观套装两处小字 10px（375，beta.14 P2）",
+      "status215": "已修复",
+      "evidence": "r215c.json：375 .ssp-piece-state / .ssp-reward 可见文本均 11px（430 为 11.4667px / 12.04px），无横向溢出；条件通过"
+    },
+    {
+      "id": "QA-B14-03",
+      "title": "375 每日任务「闯关」状态折行两行（beta.14 P2）",
+      "status215": "已修复",
+      "evidence": "r215c.json：375 闯关显示“0/60 · 差60关”单行高 15px，4 项任务状态均单行；430 显示“0/60 · 还差60关”单行；条件通过"
+    },
+    {
+      "id": "QA-B13-01",
+      "title": "详情/弹层内 uni.showToast 被遮罩盖住（beta.13 P2）",
+      "status215": "已回归通过",
+      "evidence": "r215b.json X215-R1-QAB13-01（430/375 DPR2/DPR3 四档）：审核中/成就待定/金币不足 等 toast visible=true、elementFromPoint topmost=true、z=3000"
+    }
+  ],
+  "knownReleaseTodos": [
+    {
+      "id": "KNOWN-APK-POINTER",
+      "title": "updates/version.json packages.apk 仍指 apk/spacetime-2.1.4-2014.apk（14,139,420 B，sha256 2b9381…789f）",
+      "status": "按用户口径为发布前待办，不计新缺陷；工作区 updates/apk 下尚无新 APK 实体",
+      "blocking": false,
+      "evidence": "version.json / r215a.json X215-R2-1"
+    },
+    {
+      "id": "KNOWN-APK-UNVERIFIED",
+      "title": "APK 本轮未打包，环境无 adb；真机安装、Android WebView GPU、safe-area 刘海屏未验证",
+      "status": "环境限制；H5 生产归档已验证，发布前需真机冒烟（尤其 U01 latest/available 分支仅 Android 可达）",
+      "blocking": false
+    }
+  ],
+  "defects": [
+    {
+      "id": "QA-215-01",
+      "title": "375 宽度下成就批量解锁摘要层名称文字 10px（.summary-item-name 20rpx），X01 小字下限回归 1 项",
+      "severity": "P2",
+      "blocking": false,
+      "blockingReason": "仅影响 375 宽度下“成就解锁”批量庆祝半屏内的 5 个成就名 + “更多”标签（10px，可读但低于 X01 ≥11px 基线）；430 宽度/DPR3 为 11.47px 合规；不影响成就发放、账本、穿戴、答题与任何数据流程，不阻断发布。",
+      "status": "新发现",
+      "relatedItem": "X01（7 个目标页可见文字无 <11px）与新设计项 A03（成就批量庆祝层）交叉",
+      "component": "src/components/AchievementUnlock.vue → .summary-item-name（font-size: 20rpx），第 257-259 行",
+      "scope": "375×812（DPR2/DPR3 同 CSS 像素）成就墙首次批量解锁摘要层：6 个节点（🏆 收藏家 / 🟩 基础扎实 / 🎯 初出茅庐 / 📗 渐入佳境 / 🌱 小有所成 / +7 更多）；单枚解锁模式与 430 宽度不受影响",
+      "expected": "X01 要求 7 个目标页可见文字（除答题页说明署名 10px）均 ≥11px；beta.14 QA-B14-02 已按 22rpx=11px@375 修复同类小字",
+      "actual": "375×812 DPR2 实测 .summary-item-name computed font-size=10px（20rpx 在 375 宽按 0.5 换算）；430×932 DPR2/DPR3 实测 11.4667px 通过；r215b X01 仅在 375×812-dpr2 profile 报 6 条 <11px 节点，随后 A03 功能断言全部通过",
+      "reproSteps": [
+        "起服务 PORT=8975 SITE_ROOT=/tmp/215-h5/h5 node scripts/serve-site.cjs，打开 http://127.0.0.1:8975/",
+        "视口设为 375×812、DPR2、isMobile+hasTouch；以默认新用户（或种子 totalAnswered=128/totalCorrect=96/studyDays=12 且 store.achievements=[]）进入 #/packageQuiz/achievements/achievements",
+        "首次进入弹出“成就解锁”批量摘要层，读取 .summary-item-name 的 getComputedStyle(el).fontSize → 10px",
+        "或运行 node reports/qa/2.1.5/scripts/r215b.mjs：X215-R1-X01-375x812-dpr2 失败，detail.found 列出 6 个 .summary-item-name 10px；430/DPR2 与 430/DPR3 均通过"
+      ],
+      "impact": "首批批量解锁时成就名在 375 小屏略小（10px vs 11px 基线），阅读稍吃力，不造成遮挡/截断/功能或数据错误，不阻断 2.1.5 / 2028 发布。",
+      "suggestion": "将 .summary-item-name 的 font-size 由 20rpx 调为 22rpx（375=11px，430≈12.6px），或在现有 @media (max-width:400px) 下覆写为 22rpx；同时跑现有 X01 字体扫描（375/430 × DPR2/DPR3）确认无新增 <11px 节点。",
+      "evidence": [
+        "reports/qa/2.1.5/logs/r215b.log（X215-R1-X01-375x812-dpr2 FAIL 明细）",
+        "reports/qa/2.1.5/data/r215b.json（X215-R1-X01-375x812-dpr2 detail.found）",
+        "reports/qa/2.1.5/screenshots/c215-375-ach-initial.png（375 批量摘要层截图，与 r215c A03 同屏）",
+        "reports/qa/2.1.5/screenshots/probe-375-ach-initial.png",
+        "reports/qa/2.1.5/scripts/r215b.mjs（X01 字体扫描）",
+        "src/components/AchievementUnlock.vue#L257-L259"
+      ]
+    },
+    {
+      "id": "QA-215-02",
+      "title": "集卡成套赠品仍发放已下架旧件（hat-graduate/back-pack/ear-chain/hair-buns）：新用户与已迁移老用户每次启动重复弹「旧件下架，已返还 0 金币」，集卡面板仍宣传「赠 学士帽」等旧件",
+      "severity": "P1",
+      "blocking": true,
+      "blockingReason": "直接违反本轮验收口径「货架/商店/我的旧件 0 残留」与「新用户不弹迁移提示」：新用户通关任意一册前 5 课 BOSS（正常学习路径解锁 5 张知识卡）即向 owned 写入已下架旧件，次次冷启动弹「旧件下架」；已迁移老用户只要名下有成套卡（每组 ≥5 张）并在本会话访问个人页/伙伴页，赠品会被再次补发，之后每次冷启动再次弹窗并显示「已返还 0 金币。已移除 1 件旧件并清空对应穿戴。」，同时把 hat-graduate:0 永久写入 legacyItemRefunds。无金币损失/数据丢失、答题主流程可用，不属 P0；但错误弹窗对普通用户反复出现、直接违背本版本主打功能（旧件下架退款）的验收口径与开发自查声明，属核心功能回归，需修复后复验再发布。",
+      "status": "新发现",
+      "relatedItem": "旧件下架退款（验收口径 3）+ 集卡成套赠品 CARD_SET_GIFTS",
+      "component": "src/utils/companion.js：CARD_SET_GIFTS（L77-82）、grantGiftIfMissing（L477-483）、settleCompanion（L292-294）、unlockKnowledgeCards（L468-472）、settleCardSetRewards（L489-504）；src/packageQuiz/companion/companion.vue（L206-210 集卡面板文案、L407-411 giftName）；src/pages/profile/profile.vue（L1110-1113）；src/App.vue（L79-99 迁移弹窗）",
+      "scope": "4 个集卡组任意一组达到 ≥5 张卡的用户：历史·七上→学士帽 hat-graduate、历史·七下→双肩包 back-pack、地理·七上→星垂长耳线 ear-chain、道法·七上→双丸子 hair-buns；新用户与已迁移老用户均受影响（老用户历史上集齐过卡组即命中）",
+      "expected": "旧件下架后不再向 companionOutfits.owned 写入 4 件旧赠品；集卡面板不再展示旧件奖励；新用户不弹「旧件下架」迁移提示；已迁移用户二次及后续启动不再弹窗，legacyItemRefunds 不再新增记录",
+      "actual": "(1) 新用户新档（coins 0 / owned []）通关历史七上第 1–5 课 BOSS（各 3 关 completed，真实解锁 5 张卡路径）后进入个人页（onShow→unlockCardsFromProgress→unlockKnowledgeCards→grantGiftIfMissing）：owned 变为 [\"hat-graduate\"]，legacyItemRefunds 仍 {}；(2) 伙伴页集卡面板显示「历史·七上 5/5 赠 学士帽」「历史·七下 0/5 未解锁」…；(3) 回首页重载（冷启动 #2）：弹出「旧件下架 旧件下架，已返还 0 金币。已移除 1 件旧件并清空对应穿戴。 知道了」，owned []、legacyItemRefunds {\"hat-graduate\":0}；(4) 关闭弹窗再进个人页：owned 再次变 [\"hat-graduate\"]（grantGiftIfMissing 仅校验 owned 不含即补发）；(5) 重载（冷启动 #3）再次弹出同一弹窗。(6) 迁移老档（companionCards 6 张历史七上卡 + owned [hair-short, hat-graduate, top-robe] + hair 层 hair-short，coins 500）：首启弹「旧件下架，已返还 180 金币。已移除 2 件旧件并清空对应穿戴。」coins 680、ledger {hair-short:180, hat-graduate:0}、owned [top-robe]；进个人页后 owned 再次 [hat-graduate, top-robe]；二次启动再次弹「旧件下架，已返还 0 金币。已移除 1 件旧件并清空对应穿戴。」coins 仍 680、ledger 不变。(7) reg2e E1（全成就场景）：首读 owned 14（13 件成就奖励 + hat-graduate），二次启动 owned 13、removedOnRelaunch=[hat-graduate]、legacyItemRefunds={\"hat-graduate\":0}、弹窗同文案。",
+      "reproSteps": [
+        "起服务 PORT=8975 SITE_ROOT=/tmp/215-h5/h5 node scripts/serve-site.cjs，打开 http://127.0.0.1:8975/（新用户全新 context）",
+        "在首页控制台（或等价档）将 game.levelProgress 的 1-1..5-3 标为 completed（模拟通关历史七上前 5 课 BOSS 关，解锁 5 张知识卡），保存后进入 #/pages/profile/profile（或走答题结果页 unlockCardsFromProgress）",
+        "读取 user.companionOutfits.owned → 实际为 [\"hat-graduate\"]（已下架旧件）；进入伙伴页 #/packageQuiz/companion/companion，集卡面板文本显示「历史·七上 5/5 赠 学士帽」",
+        "回首页执行 page.reload()：弹出「旧件下架，已返还 0 金币。已移除 1 件旧件并清空对应穿戴。」；owned 被清为 []，legacyItemRefunds={\"hat-graduate\":0}",
+        "关闭弹窗后再进个人页 → owned 再次出现 hat-graduate；再次 page.reload() → 同一弹窗再次出现（每次启动重复）",
+        "或直接运行 node reports/qa/2.1.5/scripts/reg2e.mjs：X215-R2-E4-cardset-gift 4 条断言全失败；X215-R2-E1-achievements 2 条幂等/无弹窗断言失败"
+      ],
+      "impact": "所有已集齐任意一册 5 张知识卡的新/老用户：每次冷启动看到错误的「旧件下架，已返还 0 金币。已移除 1 件旧件」弹窗；已下架旧件在每次访问个人页/伙伴页后重新进入 owned（虽不在货架/商店/我的旧款展示）；legacyItemRefunds 被写入 0 元记录；集卡面板仍以「赠 学士帽 / 双肩包 / 星垂长耳线 / 双丸子」宣传已下架旧件。金币与其它进度不受影响，无崩溃。",
+      "suggestion": "1) grantGiftIfMissing 中对 isLegacyWardrobeItem(giftId)（或 item 已 deprecated/不在 3D 分层目录）直接 return ''，不再写入 owned；CARD_SET_GIFTS 四件旧赠品按产品口径改为不发/换成新在架件。2) companion.vue 集卡面板对旧赠品不再渲染「赠 学士帽」等文案（隐藏赠品位或显示新奖励）。3) normalizeCompanionOutfits / 读档时过滤 owned 中旧件 id（现有迁移已做），并为已迁移用户补幂等回归：新用户解锁 5 卡→重载无弹窗；老档迁移→进个人/伙伴页→重载无弹窗、legacyItemRefunds 不新增。",
+      "evidence": [
+        "reports/qa/2.1.5/logs/reg2e.log（X215-R2-E1 FAIL、X215-R2-E4 FAIL）",
+        "reports/qa/2.1.5/data/reg2e.json（X215-R2-E4-cardset-gift detail：afterProfile / cardSetPanel / launch2 / launch3）",
+        "reports/qa/2.1.5/screenshots/reg2e/04-qa215-02-launch2-modal.jpg",
+        "reports/qa/2.1.5/screenshots/qa215-02-newuser-cardset-panel.jpg",
+        "reports/qa/2.1.5/screenshots/qa215-02-newuser-launch2-modal.jpg",
+        "reports/qa/2.1.5/screenshots/qa215-02-oldsave-launch1-modal.jpg",
+        "reports/qa/2.1.5/scripts/reg2e.mjs（X215-R2-E4-cardset-gift）",
+        "src/utils/companion.js#L77-L82",
+        "src/utils/companion.js#L292-L294",
+        "src/utils/companion.js#L468-L483",
+        "src/packageQuiz/companion/companion.vue#L206-L210"
+      ]
+    }
+  ]
+}

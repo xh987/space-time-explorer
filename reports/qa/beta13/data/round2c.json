@@ -1,0 +1,1027 @@
+{
+  "name": "round2c",
+  "startedAt": "2026-12-20T06:13:37.895Z",
+  "finishedAt": "2026-12-20T06:17:04.843Z",
+  "checks": [
+    {
+      "id": "B13-R2-9-430x932-dpr2",
+      "name": "视口 430x932-dpr2：首页/伙伴 3D/衣橱抽屉（三列、无溢出、dock 可点）/试穿/商店抽屉/收藏详情含阴影；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页（衣橱总览）无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内且侧栏未越界"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张，不超出面板"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身（不被浮钮遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部「余额/完成」dock 在视口内且可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后 canvas=0 且 WebGL 上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 2
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 52,
+          "t": -1113,
+          "r": 379,
+          "b": -786,
+          "w": 327,
+          "h": 327
+        },
+        "overview": {
+          "l": 18,
+          "r": 412,
+          "rows": 14,
+          "maxRowR": 399,
+          "minSideL": 334
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 31,
+          "gridR": 399,
+          "pwL": 18,
+          "pwR": 412,
+          "cardMaxR": 399,
+          "cardMinW": 117.09375,
+          "scSW": 391,
+          "scCW": 391,
+          "ov": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 19,
+            "t": 713,
+            "r": 411,
+            "b": 777
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 259,
+              "r": 313,
+              "t": 724,
+              "b": 768,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买 720",
+              "action": "buy-all",
+              "l": 321,
+              "r": 399,
+              "t": 724,
+              "b": 768,
+              "hitInBtn": true
+            }
+          ],
+          "float": {
+            "l": 350,
+            "t": 780,
+            "r": 414,
+            "b": 844
+          },
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。"
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 7,
+            "r": 423,
+            "w": 416
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 932,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 923,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 7,
+            "r": 423,
+            "t": 210,
+            "b": 254
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 411,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 401.5,
+          "minW": 71.3125
+        },
+        "clickedCell": "燧石火种",
+        "card": {
+          "l": 44,
+          "t": 159,
+          "r": 386,
+          "b": 773,
+          "w": 342,
+          "h": 615
+        },
+        "canvas": {
+          "l": 153,
+          "t": 258,
+          "r": 279,
+          "b": 399,
+          "w": 126,
+          "h": 141
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        },
+        "end": {
+          "canvas": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0,
+          "failedRequests": 0
+        }
+      }
+    },
+    {
+      "id": "B13-R2-9-430x932-dpr3",
+      "name": "视口 430x932-dpr3：首页/伙伴 3D/衣橱抽屉（三列、无溢出、dock 可点）/试穿/商店抽屉/收藏详情含阴影；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页（衣橱总览）无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内且侧栏未越界"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张，不超出面板"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身（不被浮钮遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部「余额/完成」dock 在视口内且可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后 canvas=0 且 WebGL 上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 3
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 52,
+          "t": -1113,
+          "r": 379,
+          "b": -786,
+          "w": 327,
+          "h": 327
+        },
+        "overview": {
+          "l": 18,
+          "r": 412,
+          "rows": 14,
+          "maxRowR": 399,
+          "minSideL": 334
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 31,
+          "gridR": 399,
+          "pwL": 18,
+          "pwR": 412,
+          "cardMaxR": 399,
+          "cardMinW": 117.09375,
+          "scSW": 391,
+          "scCW": 391,
+          "ov": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 19,
+            "t": 713,
+            "r": 411,
+            "b": 777
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 259,
+              "r": 313,
+              "t": 724,
+              "b": 768,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买 720",
+              "action": "buy-all",
+              "l": 321,
+              "r": 399,
+              "t": 724,
+              "b": 768,
+              "hitInBtn": true
+            }
+          ],
+          "float": {
+            "l": 350,
+            "t": 780,
+            "r": 414,
+            "b": 844
+          },
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。"
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 7,
+            "r": 423,
+            "w": 416
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 932,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 923,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 7,
+            "r": 423,
+            "t": 210,
+            "b": 254
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 411,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 401.5,
+          "minW": 71.3125
+        },
+        "clickedCell": "燧石火种",
+        "card": {
+          "l": 44,
+          "t": 159,
+          "r": 386,
+          "b": 773,
+          "w": 342,
+          "h": 615
+        },
+        "canvas": {
+          "l": 153,
+          "t": 258,
+          "r": 279,
+          "b": 399,
+          "w": 126,
+          "h": 141
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        },
+        "end": {
+          "canvas": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0,
+          "failedRequests": 0
+        }
+      }
+    },
+    {
+      "id": "B13-R2-9-375x812-dpr2",
+      "name": "视口 375x812-dpr2：首页/伙伴 3D/衣橱抽屉（三列、无溢出、dock 可点）/试穿/商店抽屉/收藏详情含阴影；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页（衣橱总览）无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内且侧栏未越界"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张，不超出面板"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身（不被浮钮遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部「余额/完成」dock 在视口内且可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后 canvas=0 且 WebGL 上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 2
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 24,
+          "t": -1074,
+          "r": 351,
+          "b": -747,
+          "w": 327,
+          "h": 327
+        },
+        "overview": {
+          "l": 16,
+          "r": 359,
+          "rows": 14,
+          "maxRowR": 346,
+          "minSideL": 281
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 29,
+          "gridR": 346,
+          "pwL": 16,
+          "pwR": 359,
+          "cardMaxR": 346,
+          "cardMinW": 100.328125,
+          "scSW": 341,
+          "scCW": 341,
+          "ov": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 17,
+            "t": 652,
+            "r": 358,
+            "b": 717
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 206,
+              "r": 260,
+              "t": 663,
+              "b": 707,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买 720",
+              "action": "buy-all",
+              "l": 268,
+              "r": 346,
+              "t": 663,
+              "b": 707,
+              "hitInBtn": true
+            }
+          ],
+          "float": {
+            "l": 295,
+            "t": 660,
+            "r": 359,
+            "b": 724
+          },
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。"
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 6,
+            "r": 369,
+            "w": 363
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 812,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 803,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 6,
+            "r": 369,
+            "t": 183,
+            "b": 227
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 357,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 350,
+          "minW": 62.1875
+        },
+        "clickedCell": "燧石火种",
+        "card": {
+          "l": 39,
+          "t": 138,
+          "r": 337,
+          "b": 674,
+          "w": 298,
+          "h": 536
+        },
+        "canvas": {
+          "l": 133,
+          "t": 225,
+          "r": 243,
+          "b": 348,
+          "w": 110,
+          "h": 123
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        },
+        "end": {
+          "canvas": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0,
+          "failedRequests": 0
+        }
+      }
+    },
+    {
+      "id": "B13-R2-9-375x812-dpr3",
+      "name": "视口 375x812-dpr3：首页/伙伴 3D/衣橱抽屉（三列、无溢出、dock 可点）/试穿/商店抽屉/收藏详情含阴影；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页 CTA 在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页（衣橱总览）无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内且侧栏未越界"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张，不超出面板"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身（不被浮钮遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部「余额/完成」dock 在视口内且可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "3D canvas 在卡片内且尺寸合理"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后 canvas=0 且 WebGL 上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 展开 100 格无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 长列表逐段懒加载无破图"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 3
+        },
+        "homeOverflow": 0,
+        "companionOverflow": 0,
+        "hero": {
+          "l": 24,
+          "t": -1074,
+          "r": 351,
+          "b": -747,
+          "w": 327,
+          "h": 327
+        },
+        "overview": {
+          "l": 16,
+          "r": 359,
+          "rows": 14,
+          "maxRowR": 346,
+          "minSideL": 281
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 29,
+          "gridR": 346,
+          "pwL": 16,
+          "pwR": 359,
+          "cardMaxR": 346,
+          "cardMinW": 100.328125,
+          "scSW": 341,
+          "scCW": 341,
+          "ov": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 17,
+            "t": 652,
+            "r": 358,
+            "b": 717
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 206,
+              "r": 260,
+              "t": 663,
+              "b": 707,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买 720",
+              "action": "buy-all",
+              "l": 268,
+              "r": 346,
+              "t": 663,
+              "b": 707,
+              "hitInBtn": true
+            }
+          ],
+          "float": {
+            "l": 295,
+            "t": 660,
+            "r": 359,
+            "b": 724
+          },
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。"
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 6,
+            "r": 369,
+            "w": 363
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 812,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 803,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 6,
+            "r": 369,
+            "t": 183,
+            "b": 227
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 357,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 350,
+          "minW": 62.1875
+        },
+        "clickedCell": "燧石火种",
+        "card": {
+          "l": 39,
+          "t": 138,
+          "r": 337,
+          "b": 674,
+          "w": 298,
+          "h": 536
+        },
+        "canvas": {
+          "l": 133,
+          "t": 225,
+          "r": 243,
+          "b": 348,
+          "w": 110,
+          "h": 123
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false
+        },
+        "end": {
+          "canvas": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "longList": {
+          "cells": 100,
+          "ov": 0,
+          "rendered": 30,
+          "steps": [
+            {
+              "r": 0.33,
+              "rendered": 55,
+              "broken": 0
+            },
+            {
+              "r": 0.66,
+              "rendered": 85,
+              "broken": 0
+            },
+            {
+              "r": 1,
+              "rendered": 100,
+              "broken": 0
+            }
+          ]
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0,
+          "failedRequests": 0
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 4,
+    "assertions": 90,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [
+    "由 round2cA(430×2)/round2cB(375×2) 合并"
+  ],
+  "passed": true
+}

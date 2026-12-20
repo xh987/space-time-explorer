@@ -1,0 +1,162 @@
+{
+  "375x812-dpr2": {
+    "ssp": {
+      "reward": {
+        "sel": ".ssp-reward",
+        "count": 5,
+        "under11": 5,
+        "fonts": [
+          "10.5px"
+        ],
+        "samples": [
+          {
+            "sel": ".ssp-reward",
+            "font": "10.5px",
+            "lh": "15.75px",
+            "text": "奖励称号「青衿学士」 · 收藏册历史边框 · 场景「",
+            "visible": true
+          },
+          {
+            "sel": ".ssp-reward",
+            "font": "10.5px",
+            "lh": "15.75px",
+            "text": "奖励称号「山河行者」 · 收藏册地理边框 · 场景「",
+            "visible": true
+          },
+          {
+            "sel": ".ssp-reward",
+            "font": "10.5px",
+            "lh": "15.75px",
+            "text": "奖励称号「明德议事官」 · 收藏册道德与法治边框 ·",
+            "visible": true
+          },
+          {
+            "sel": ".ssp-reward",
+            "font": "10.5px",
+            "lh": "15.75px",
+            "text": "奖励称号「万物观察师」 · 收藏册生物边框 · 场景",
+            "visible": true
+          }
+        ]
+      },
+      "pieceState": {
+        "sel": ".ssp-piece-state",
+        "count": 35,
+        "under11": 35,
+        "fonts": [
+          "10px"
+        ],
+        "samples": [
+          {
+            "sel": ".ssp-piece-state",
+            "font": "10px",
+            "lh": "14px",
+            "text": "200 金币 · 点击试穿",
+            "visible": true
+          },
+          {
+            "sel": ".ssp-piece-state",
+            "font": "10px",
+            "lh": "14px",
+            "text": "使用中",
+            "visible": true
+          },
+          {
+            "sel": ".ssp-piece-state",
+            "font": "10px",
+            "lh": "14px",
+            "text": "240 金币 · 点击试穿",
+            "visible": true
+          },
+          {
+            "sel": ".ssp-piece-state",
+            "font": "10px",
+            "lh": "14px",
+            "text": "240 金币 · 点击试穿",
+            "visible": true
+          }
+        ]
+      },
+      "titleFont": "16px",
+      "rect": {
+        "y": -0.5,
+        "h": 1717.7
+      }
+    },
+    "act": {
+      "actionText": "成就预览",
+      "action": {
+        "w": 86.3,
+        "h": 38,
+        "x": 36,
+        "y": 331.3,
+        "right": 122.3,
+        "bottom": 369.3
+      },
+      "padding": "0px 4px",
+      "before": "none",
+      "after": "none",
+      "card": {
+        "x": 29,
+        "y": 163.5,
+        "w": 100.3,
+        "h": 212.8
+      },
+      "atMinus3": "pw-card-bottom",
+      "atPlus3": "pw-card-bottom",
+      "minus3IsAction": false,
+      "plus3IsAction": false
+    }
+  },
+  "430x932-dpr2": {
+    "ssp": {
+      "reward": {
+        "sel": ".ssp-reward",
+        "count": 5,
+        "under11": 0,
+        "fonts": [
+          "12.04px"
+        ],
+        "samples": []
+      },
+      "pieceState": {
+        "sel": ".ssp-piece-state",
+        "count": 35,
+        "under11": 0,
+        "fonts": [
+          "11.4667px"
+        ],
+        "samples": []
+      },
+      "titleFont": "18.3467px",
+      "rect": {
+        "y": -0.2,
+        "h": 1962.2
+      }
+    },
+    "act": {
+      "actionText": "成就预览",
+      "action": {
+        "w": 103.1,
+        "h": 38,
+        "x": 38.3,
+        "y": 345.3,
+        "right": 141.4,
+        "bottom": 383.3
+      },
+      "padding": "0px 4px",
+      "before": "none",
+      "after": "none",
+      "card": {
+        "x": 31.3,
+        "y": 163.8,
+        "w": 117.1,
+        "h": 226.5
+      },
+      "atMinus3": "pw-card-bottom",
+      "atPlus3": "pw-card-bottom",
+      "minus3IsAction": false,
+      "plus3IsAction": false
+    }
+  }
+}
