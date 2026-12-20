@@ -8,20 +8,21 @@
   - `4e05207` chore(xingya): 版本 2.1.5 / versionCode 2028
   - `5c0f056` docs(xingya): 2.1.5 发布与归档报告
   - `328d7df` feat(xingya): 旧服装配饰下架退款与迁移账本
-  - `df6eba4` fix(xingya): 修复 QA beta.14 三条复验问题（最终 H5 构建 commit，版本仍 `2.1.5 / 2028`）
-  - 本报告随后单独提交（`docs(xingya): 2.1.5 QA beta.14 复验与最终归档报告`）
-- H5 归档（**当前有效**；由干净 HEAD `df6eba4` 构建，`git status` 干净，构建后已还原被改写的 `src/static/quiz/manifest.json`）：
-  - 路径：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-df6eba4.tar.gz`
-  - 大小：**44,827,259 B**（42.75 MiB）
-  - sha256：**`49f3f2c7b42eee89d6cb6a80e02dccc97f8addca14fcbdc719eea6b058cdcf06`**
+  - `df6eba4` fix(xingya): 修复 QA beta.14 三条复验问题（上一版 H5 构建 commit，已被下方最终包替代）
+  - `4e7ce01` fix(xingya): 修复 QA-215 集卡旧赠品残留与批量摘要字号（**最终 H5 构建 commit**，版本仍 `2.1.5 / 2028`）
+  - 本报告随后单独提交（`docs(xingya): 2.1.5 最终闸门 QA-215 修复与归档报告`）
+- H5 归档（**当前有效**；由干净 HEAD `4e7ce01` 构建，`git status` 干净，构建后已还原被改写的 `src/static/quiz/manifest.json`）：
+  - 路径：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e7ce01.tar.gz`
+  - 大小：**44,827,321 B**（42.75 MiB）
+  - sha256：**`fe869f5224f56c77c00ed3dc73e87ed870349f201d82041dd4142a0ff6b224cc`**
   - 条目数：**2280**（普通文件 **2206** + 目录 **74**，含 `h5/` 根）
-  - 构建：`attach-pwa` 外壳 `8ae92addc972`、SW 缓存名 `v2.1.5-8ae92add`、预缓存 101 assets、102 组 `.gz/.br`
-  - **替代关系：本包替代 `328d7df` 的归档 `xingya-h5-2.1.5-328d7df.tar.gz`（44,830,762 B / sha256 `a4af07d0…49e31`），也替代更早的 `4e05207` 归档。`328d7df` 包缺少 QA-B14-01/02/03 修复，发布请只使用 `df6eba4` 最终包。**
+  - 构建：`attach-pwa` 外壳 `3233776e5e5d`、SW 缓存名 `v2.1.5-3233776e`、预缓存 101 assets、102 组 `.gz/.br`
+  - **替代关系：本包替代 `df6eba4` 的归档 `xingya-h5-2.1.5-df6eba4.tar.gz`（44,827,259 B / sha256 `49f3f2c7…cdcf06`），也替代更早的 `328d7df`、`4e05207` 归档。`df6eba4` 包缺少 QA-215-02（集卡旧赠品反复弹 0 金币）与 QA-215-01（批量摘要字号）修复，发布请只使用 `4e7ce01` 最终包。**
 - 验收环境：Playwright + 本机 Chrome（headless，`serviceWorkers: block`，`reducedMotion: reduce`），430×932 / 375×812 × DPR2 / DPR3；Asia/Shanghai 2026-12-20。
 
 ## 1. 范围与原则
 
-本次包含三部分：① 处理 UI 审查报告剩余 17 条，并回归 beta.14 已修的 22 条与 QA-B13-01；② 追加旧服装配饰下架退款（第 4 节）；③ 修复 QA beta.14 复验发现的 3 条小问题（第 5 节）。版本仍 `2.1.5 / 2028`，未另起版本。
+本次包含四部分：① 处理 UI 审查报告剩余 17 条，并回归 beta.14 已修的 22 条与 QA-B13-01；② 追加旧服装配饰下架退款（第 4 节）；③ 修复 QA beta.14 复验发现的 3 条小问题（第 5 节）；④ 修复最终闸门 P1 QA-215-02 与 P2 QA-215-01（第 8 节）。版本仍 `2.1.5 / 2028`，未另起版本。
 
 - 首页/伙伴：H03、H04、C03
 - 衣橱：W04、W05、W06
@@ -31,7 +32,7 @@
 - 成就：A01、A03
 - 个人/关于/更新：P03、P04、U01
 
-**17 条全部 fixed，无 blocked、无静默跳过。** 17 条部分未改存档结构、核心业务规则、题库/内容包数据；S04 只加可重复商品的通用数量层与事务入口（当前商店目录没有任何 `repeatable: true` 商品，未伪造商品，唯一商品仍保持单件）；A03 只加批量庆祝层界面与“收下/查看成就墙”编排，未伪造成就。QA beta.14 新缺陷不在本次范围，未处理。追加的旧件退款按需求**仅新增** `companionOutfits.legacyItemRefunds` 退款账本字段，其余存档结构与业务进度不变。
+**17 条全部 fixed，无 blocked、无静默跳过。** 17 条部分未改存档结构、核心业务规则、题库/内容包数据；S04 只加可重复商品的通用数量层与事务入口（当前商店目录没有任何 `repeatable: true` 商品，未伪造商品，唯一商品仍保持单件）；A03 只加批量庆祝层界面与“收下/查看成就墙”编排，未伪造成就。QA beta.14 复验 3 条已在第 5 节修复，最终闸门 QA-215-01/02 已在第 8 节修复。追加的旧件退款按需求**仅新增** `companionOutfits.legacyItemRefunds` 退款账本字段，其余存档结构与业务进度不变；QA-215 修复未新增任何存档结构，未改动既有退款账本。
 
 ## 2. 17 条逐条结论与实测
 
@@ -297,15 +298,15 @@
 
 ## 6. 命令与构建输出
 
-- `npm run test:xingya`：**206 tests / 206 pass / 0 fail**（含 `tests/xingya-2-1-5-ui-review.test.js` 17 项、`tests/xingya-2-1-5-legacy-refund.test.js` 10 项、`tests/xingya-qa-b14-fixes.test.js` 3 项与既有测试规格同步）。
+- `npm run test:xingya`：**211 tests / 211 pass / 0 fail**（含 `tests/xingya-2-1-5-ui-review.test.js` 17 项、`tests/xingya-2-1-5-legacy-refund.test.js` 10 项、`tests/xingya-qa-b14-fixes.test.js` 3 项、`tests/xingya-2-1-5-gate-fixes.test.js` 5 项与既有测试规格同步）。
 - `npm run check-version`：
   - `[check-version] OK`
   - `versionName 2.1.5`
   - `versionCode 2028（单调发布序号）`
   - `contentVersion 2026121503`
   - `下一版 versionCode 至少 2029`
-- `npm run build:h5`（最终干净 HEAD `df6eba4`）：退出码 0；`attach-pwa` 外壳版本 `8ae92addc972`、SW 缓存名 `v2.1.5-8ae92add`、预缓存 101 assets、102 组 `.gz/.br`；构建改写的 `src/static/quiz/manifest.json` 已 `git checkout --` 还原。
-- 浏览器回归（QA beta.14 修复后重新执行）：`verify-qa-b14.mjs` 4 档各 3/3 项通过、`verify-2-1-5.mjs` 4 档各 9/9 步通过、`verify-regression.mjs` 4 档全部步骤通过（DPR2 8 步 / DPR3 7 步）、`verify-legacy-refund.mjs` 4 档各 8/8 步通过；非预期 console error **0**，文档横向溢出 **0**。A01 第二行分类条与 S02 分组滚动为设计内横向滚动容器，不是页面溢出。
+- `npm run build:h5`（最终干净 HEAD `4e7ce01`）：退出码 0；`check-quiz` 通过 25 册 / 12602 题；`attach-pwa` 外壳版本 `3233776e5e5d`、SW 缓存名 `v2.1.5-3233776e`、预缓存 101 assets、102 组 `.gz/.br`；构建改写的 `src/static/quiz/manifest.json` 已 `git checkout --` 还原。
+- 浏览器回归（QA-215 修复后重新执行）：`verify-qa-215.mjs` 4 档各 11/11 步通过、`verify-qa-b14.mjs` 4 档各 3/3 项通过、`verify-2-1-5.mjs` 4 档各 9/9 步通过、`verify-regression.mjs` 4 档全部步骤通过（DPR2 8 步 / DPR3 7 步）、`verify-legacy-refund.mjs` 4 档各 8/8 步通过；非预期 console error **0**，文档横向溢出 **0**。A01 第二行分类条与 S02 分组滚动为设计内横向滚动容器，不是页面溢出。
 
 ## 7. 交接与回归要点
 
@@ -314,6 +315,7 @@
   - `node reports/dev/xingya-2.1.5/verify-regression.mjs`（beta.14 22 条 + QA-B13-01，端口 8986）
   - `node reports/dev/xingya-2.1.5/verify-legacy-refund.mjs`（430/375 × DPR2/DPR3，旧件退款 8 步 + 32 张截图，端口 8988）
   - `node reports/dev/xingya-2.1.5/verify-qa-b14.mjs`（430/375 × DPR2/DPR3，QA-B14-01/02/03 + 12 张截图，端口 8989）
+  - `node reports/dev/xingya-2.1.5/verify-qa-215.mjs`（430/375 × DPR2/DPR3，QA-215-01/02 新用户 5 卡/2 次冷启动、老档迁移访问个人伙伴页重载、批量摘要字号 + 36 张截图，端口 8990）
   - 测试：`npm run test:xingya`、`npm run check-version`、`npm run build:h5`
 - 建议测试工程师重点回归：
   1. 商店数量层：当前目录无 `repeatable` 商品，需在后续加入可重复商品后回归“− 1 + / 快捷 1·5·10 / 单价 / 合计 / 差额 / 确认一次扣款”；唯一商品保持单件、已拥有显示使用/穿戴中。
@@ -322,4 +324,44 @@
   4. QA-B13-01：详情弹层内三种 toast 仍置顶可见；K05 失败重试与 DPR 缓冲、K06 兑换确认层在 4 档下无回归。
   5. 旧件退款：H5 已验证 4 档迁移提示/逐件退款/二次启动/中断重跑/货架商店旧件区清零/头像 r9 重绘；云合并与账本归一在本机单元测试覆盖，联网云同步环境建议再跑一次“本地迁移 + 远端旧档合并”确认不二次退款。新用户不弹提示；老档首次进入才弹“旧件下架，已返还 X 金币”。
   6. 存档仅新增 `companionOutfits.legacyItemRefunds`；题库/内容包、`contentVersion` 与 APK 指针均未改；APK 打包与 `packages.apk` 指针由发布工程师处理。
-  7. **H5 最终发布包使用 `xingya-h5-2.1.5-df6eba4.tar.gz`（commit `df6eba4`），替代 `328d7df` 归档及更早的 `4e05207` 归档。**
+  7. **QA-215 回归重点**：① 新用户通关历史七上 1–5 课 BOSS 解锁 5 张卡后，伙伴页集卡面板显示 `5/5 已集齐`、不再出现旧赠品名/奖励图标/“赠指定单品”；② 连续冷启动 2 次与访问个人页/伙伴页均无“旧件下架，已返还 0 金币”弹窗；③ 老档首次迁移只弹一次汇总（金币旧件照退、旧赠品记 0），迁移后访问个人页/伙伴页再重载无第二次弹窗、账本不动、不重复退款；④ 375 宽成就批量摘要 6 个 `.summary-item-name` 均 11px、430 为 12.61px 且无溢出。
+  8. **H5 最终发布包使用 `xingya-h5-2.1.5-4e7ce01.tar.gz`（commit `4e7ce01`），替代 `df6eba4` 归档及更早的 `328d7df`、`4e05207` 归档。**
+
+## 8. 最终闸门 QA-215 修复与复验
+
+**结论：P1 QA-215-02 fixed；P2 QA-215-01 fixed。** 版本保持 `2.1.5 / 2028`，未新增存档结构，未改动 `legacyItemRefunds` 账本语义。
+
+### 8.1 P1 QA-215-02 · fixed（集卡成套不再发放/展示已下架旧赠品）
+
+- **根因**：`CARD_SET_GIFTS` 仍把 `history:upper/lower`、`geography:upper`、`morality:upper` 映射到 4 件已下架旧赠品；`grantGiftIfMissing` 在 `settleCompanion` / `unlockKnowledgeCards` / `settleCardSetRewards` 中把旧件写回 `owned`；下次冷启动 `applyLegacyWardrobeRefund` 又把旧件移除并生成 0 金币退款/迁移提示，如此反复。`companion.vue` 集卡面板仍展示“赠 + 旧赠品名”。
+- **改动（最小范围）**：
+  - `src/utils/companion.js`：`grantGiftIfMissing` 增加 `isLegacyWardrobeItem(giftId)` 跳过；`cardSetGiftId` 对旧件返回空；`normalizeCompanionFields` 对 `normalizeCompanionOutfits` 结果统一调用 `stripLegacyWardrobeItems`，读档、`settleCompanion`、`settleCardSetRewards`、`unlockKnowledgeCards` 全链路过滤 `owned`/`layers` 旧件，账本原样保留。
+  - `src/utils/legacyWardrobeRefund.js`：新增 `stripLegacyWardrobeItems(outfits)`（只清 `owned`/`layers` 旧件，不动账本与其他字段）；`applyLegacyWardrobeRefund` 的 `migrated` 改为“有新处理旧件（新入账）或清掉旧穿戴层”才为 true，旧版残留但账本已记录的旧赠品静默清掉，不再弹 0 金币提示；`changed` 仍覆盖静默清 ownership，确保落盘清理。
+  - `src/App.vue`：将 `refundLegacyWardrobeItems()` 调到整套/立绘退款之前，保证先从原始存档识别旧件并记账，避免后续归一化过滤导致老档漏退。
+  - `src/packageQuiz/companion/companion.vue`：删除 `giftName`、`cardSetGiftId`、`itemById` 赠品展示；集卡区副标题改“闯关解锁 · 集齐 5 张成套”，完成态改“已集齐”，不展示 4 件旧赠品名与奖励图标，也未伪造替代商品。
+- **单测覆盖（`tests/xingya-2-1-5-gate-fixes.test.js`，5 项）**：
+  - 新用户历史七上 5 张卡解锁后 `newlyUnlockedGifts=[]`、`owned` 不含 4 件旧赠品；访问个人页/伙伴页（settle/unlock）后仍不含；模拟 2 次冷启动迁移均 `nochange / migrated=false / refunded=0`。
+  - 老档含金币旧件与旧赠品迁移后退 180、旧赠品账本记 0；访问个人页/伙伴页不补发、账本不变；重载 `nochange` 无第二次弹窗。
+  - `normalizeCompanionFields` 过滤 `owned`/`layers` 旧件且保留账本；已记账旧赠品残留静默清理 `migrated=false`；`cardSetGiftId` 不返回旧件；`grantGiftIfMissing` 源码含旧件判断。
+  - 集卡面板源码不含 4 件旧赠品名/ID、`giftName`、`cardSetGiftId`、“赠指定单品/指定单品”；包含“集齐 5 张成套”“已集齐/未解锁”。
+- **浏览器复验（`reports/dev/xingya-2.1.5/verify-qa-215.mjs`，4 档 430×932 / 375×812 × DPR2 / DPR3 各 11/11 步通过、checks 全 true、console error 0、文档无横向溢出）**：
+  1. **新用户流程**：种子历史七上第 1–5 课 BOSS 通关 → 进入个人页触发解锁 5 张卡（`history:upper:1–5`）→ 4 档 `owned` 均无 4 件旧赠品、账本 `{}`；伙伴页集卡面板 `历史·七上 5/5 已集齐`，无旧赠品 ID/名称、无奖励图标、无“赠指定单品”；解锁后冷启动 1 次、2 次 `modal.found=false`、`hasLegacyNotice=false`，5 张卡保留。
+  2. **老档流程**：种子 coins=500、`owned` 含 `hair-short` + 旧赠品 `hair-buns`/`hat-graduate` + 新件 `hat-paper-boat`、`layers.hair=hair-short`、已完成历史七上 5 张卡；首次启动弹出“旧件下架，已返还 180 金币”，退 `hair-short 180`，旧赠品记 0，最终 coins=**680**、owned=`['hat-paper-boat']`、账本 `{hair-buns:0, hair-short:180, hat-graduate:0}`、hair 层清空、headwear 保留；随后访问个人页、伙伴页均无弹窗、不补发旧赠品、账本不变；再重载 `modal.found=false`、coins 仍 680、账户无二次退款。
+- **回归**：4 档 `verify-legacy-refund.mjs` 8/8、`verify-2-1-5.mjs` 9/9、`verify-regression.mjs` 全步骤、`verify-qa-b14.mjs` 3/3 均通过；`tests/xingya-beta8-headwear.test.js` 互斥用例 fixture 从已下架 `hair-wave` 改为新件 `top-robe`，测点不变（普通帽保留非头饰层、潜水盔清 glasses/ear）。
+
+### 8.2 P2 QA-215-01 · fixed（375 宽成就批量摘要名称字号 ≥11px）
+
+- 改动：`src/components/AchievementUnlock.vue` `.summary-item-name` `font-size: 20rpx → 22rpx`，其余字重/行高/单行省略/颜色不变。
+- 4 档实测（批量摘要 6 个节点：收藏家、基础扎实、探险家、初出茅庐、渐入佳境、更多）：
+  - 375×812（DPR2/DPR3）：全部 **11px**（原 10px）；单行 `nowrap`，行高 14.85px、节点高 14.8px，宽 58px，`scrollWidth==clientWidth`。
+  - 430×932（DPR2/DPR3）：全部 **12.61px**（原 11.47px 等比随 rpx 放大），单行，摘要卡 344×460.8px、`scrollWidth==clientWidth`，无溢出/无换行回归。
+- 证据：`qa-215-shots/<profile>-achievement-unlock-summary.png`、`qa-215-results.json` → `qa_215_01_summary_item_name`。
+
+### 8.3 命令、测试与归档
+
+- `npm run test:xingya`：**211 tests / 211 pass / 0 fail**（新增 `tests/xingya-2-1-5-gate-fixes.test.js` 5 项）。
+- `npm run check-version`：`[check-version] OK`（`2.1.5 / 2028 / contentVersion 2026121503 / 下一版至少 2029`）。
+- `npm run build:h5`（干净 HEAD `4e7ce01`）：退出码 0；**25 册 / 12602 题**体检通过；外壳 `3233776e5e5d`、SW `v2.1.5-3233776e`、预缓存 101 assets、102 组 `.gz/.br`。
+- 归档（`git status` 干净后构建，构建后还原 `src/static/quiz/manifest.json`）：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e7ce01.tar.gz`
+  - commit：**`4e7ce01`**；大小：**44,827,321 B**；sha256：**`fe869f5224f56c77c00ed3dc73e87ed870349f201d82041dd4142a0ff6b224cc`**；条目 **2280**（文件 **2206** + 目录 **74**，根 `h5/`）。
+  - 替代 `df6eba4` 归档（`xingya-h5-2.1.5-df6eba4.tar.gz`）及更早 `328d7df`、`4e05207` 归档；本地提交未 push、未打包 APK。
