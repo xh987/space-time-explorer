@@ -7,20 +7,21 @@
   - `9089c00` feat(xingya): 2.1.5 UI 审查剩余 17 条修复
   - `4e05207` chore(xingya): 版本 2.1.5 / versionCode 2028
   - `5c0f056` docs(xingya): 2.1.5 发布与归档报告
-  - `328d7df` feat(xingya): 旧服装配饰下架退款与迁移账本（本次追加，版本仍 `2.1.5 / 2028`）
-  - 本报告随后单独提交（`docs(xingya): 2.1.5 旧件退款与替代归档报告`）
-- H5 归档（**当前有效**；由干净 HEAD `328d7df` 构建，`git status` 干净，构建后已还原被改写的 `src/static/quiz/manifest.json`）：
-  - 路径：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-328d7df.tar.gz`
-  - 大小：**44,830,762 B**（42.75 MiB）
-  - sha256：**`a4af07d083aec5250b3710a66af972c119c1f2e21c6c2efc52347eb5f5499e31`**
+  - `328d7df` feat(xingya): 旧服装配饰下架退款与迁移账本
+  - `df6eba4` fix(xingya): 修复 QA beta.14 三条复验问题（最终 H5 构建 commit，版本仍 `2.1.5 / 2028`）
+  - 本报告随后单独提交（`docs(xingya): 2.1.5 QA beta.14 复验与最终归档报告`）
+- H5 归档（**当前有效**；由干净 HEAD `df6eba4` 构建，`git status` 干净，构建后已还原被改写的 `src/static/quiz/manifest.json`）：
+  - 路径：`/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-df6eba4.tar.gz`
+  - 大小：**44,827,259 B**（42.75 MiB）
+  - sha256：**`49f3f2c7b42eee89d6cb6a80e02dccc97f8addca14fcbdc719eea6b058cdcf06`**
   - 条目数：**2280**（普通文件 **2206** + 目录 **74**，含 `h5/` 根）
-  - 构建：`attach-pwa` 外壳 `006e6e30af61`、SW 缓存名 `v2.1.5-006e6e30`、预缓存 101 assets、102 组 `.gz/.br`
-  - **替代关系：本包替代 `4e05207` 的归档 `xingya-h5-2.1.5-4e05207.tar.gz`（44,818,989 B / sha256 `77ed7be5…cd708`）。旧包缺少旧件下架退款与迁移账本，发布请只使用 `328d7df` 新包。**
+  - 构建：`attach-pwa` 外壳 `8ae92addc972`、SW 缓存名 `v2.1.5-8ae92add`、预缓存 101 assets、102 组 `.gz/.br`
+  - **替代关系：本包替代 `328d7df` 的归档 `xingya-h5-2.1.5-328d7df.tar.gz`（44,830,762 B / sha256 `a4af07d0…49e31`），也替代更早的 `4e05207` 归档。`328d7df` 包缺少 QA-B14-01/02/03 修复，发布请只使用 `df6eba4` 最终包。**
 - 验收环境：Playwright + 本机 Chrome（headless，`serviceWorkers: block`，`reducedMotion: reduce`），430×932 / 375×812 × DPR2 / DPR3；Asia/Shanghai 2026-12-20。
 
 ## 1. 范围与原则
 
-本次包含两部分：① 处理 UI 审查报告剩余 17 条，并回归 beta.14 已修的 22 条与 QA-B13-01；② 追加旧服装配饰下架退款（第 4 节）。版本仍 `2.1.5 / 2028`，未另起版本。
+本次包含三部分：① 处理 UI 审查报告剩余 17 条，并回归 beta.14 已修的 22 条与 QA-B13-01；② 追加旧服装配饰下架退款（第 4 节）；③ 修复 QA beta.14 复验发现的 3 条小问题（第 5 节）。版本仍 `2.1.5 / 2028`，未另起版本。
 
 - 首页/伙伴：H03、H04、C03
 - 衣橱：W04、W05、W06
@@ -253,26 +254,66 @@
    - base 缺失：coins=1420；两端各自从旧档独立迁移：coins=1420（只保留一份退款）；base 已迁移 + 远端旧档迟到：coins=1420。
    - 远端旧档额外花 140 买旧件 `beard-stache`、并新增新件 `cw3-ear-shell`：合并后 `beard-stache` 再退 140 一次，最终 coins=**1420**（500 − 140 花费 + 920 本地退款 + 140 新增旧件退款），账本记 `beard-stache:140`，owned=`['cw2-ear-leaf','cw3-ear-shell','hat-paper-boat']`（新件并集保留、不覆盖其他进度）；base 推进后再合并仍为 1420。
    - `normalizeLayerPayload('user', 旧档)` 自动结清 coins=1420；再次归一化仍 1420。
-8. **命令与构建**：`npm run test:xingya` → **203 tests / 203 pass / 0 fail**（新增旧件退款 10 项）；`npm run check-version` → OK（`2.1.5 / 2028 / contentVersion 2026121503`）；`npm run build:h5` 退出码 0（干净 HEAD `328d7df`，外壳 `006e6e30af61`，SW `v2.1.5-006e6e30`，102 组 gzip/br）；追加后重新跑既有回归：`verify-2-1-5.mjs` 4 档各 9/9 步通过、`verify-regression.mjs` 4 档全部步骤通过（DPR2 两档 8 步含 K05 失败重试，DPR3 两档 7 步），非预期 console error 0、文档横向溢出 0。
+8. **命令与构建**：`npm run test:xingya` → 当时 **203 tests / 203 pass / 0 fail**（新增旧件退款 10 项；加入 QA beta.14 修复后最终为 206/206，见第 6 节）；`npm run check-version` → OK（`2.1.5 / 2028 / contentVersion 2026121503`）；`npm run build:h5` 退出码 0（干净 HEAD `328d7df`，外壳 `006e6e30af61`，SW `v2.1.5-006e6e30`，102 组 gzip/br）；追加后重新跑既有回归：`verify-2-1-5.mjs` 4 档各 9/9 步通过、`verify-regression.mjs` 4 档全部步骤通过（DPR2 两档 8 步含 K05 失败重试，DPR3 两档 7 步），非预期 console error 0、文档横向溢出 0。
 
-## 5. 命令与构建输出
+## 5. QA beta.14 复验三条（QA-B14-01 / QA-B14-02 / QA-B14-03）
 
-- `npm run test:xingya`：**203 tests / 203 pass / 0 fail**（含 `tests/xingya-2-1-5-ui-review.test.js` 17 项、`tests/xingya-2-1-5-legacy-refund.test.js` 10 项与既有测试规格同步）。
+**结论：3 条全部 fixed。** 验证脚本 `reports/dev/xingya-2.1.5/verify-qa-b14.mjs`，原始指标 `qa-b14-results.json`，截图 `qa-b14-shots/`（4 档共 12 张）。4 档（430×932 / 375×812 × DPR2 / DPR3）均 `ok=true`、console error 0、文档横向溢出 0。
+
+### QA-B14-01 · fixed（`.pw-action` 触摸热区补到 44px，不改布局）
+- 改动：`.pw-action` 加入 `position: relative` 与 `overflow: visible`，新增 `.pw-action::after { position:absolute; left:0; right:0; top:-3px; height:44px; }`；按钮盒仍为 `height:38px; min-height:38px`，颜色、字号、圆角、卡片间距全部不变，热区只向上下各延伸 3px（上方留白 4px、底部内边距 6px 内，不覆盖相邻价格/其他元素）。
+- 实测（4 档一致；伪元素计算高度 `44px`）：
+  - 430：按钮视觉 **103.09×38**，命中探测高度 **44px**（提示框上下各 +3px）。
+  - 375：按钮视觉 **86.33×38**，命中探测高度 **45px**（取整探测，≥44px）。
+- 说明：按补充口径，W02 只动本条触摸热区；`.pw-card-sub` 430 省略 3px / 375 省略 20px 属合理现状，未改。
+- 证据：`qa-b14-shots/<profile>-qa-b14-wardrobe.png`、`qa-b14-results.json` → `wardrobe_action_hit_area`。
+
+### QA-B14-02 · fixed（375 套装面板状态/奖励字号 ≥11px，不溢出）
+- 改动：`SubjectSuitPanel.vue` 增加 `@media screen and (max-width: 400px)`，把 `.ssp-reward` 与 `.ssp-piece-state` 统一设为 `22rpx`（375 下 = 11px）；430 仍走原字号。
+- 实测：
+  - 375：`.ssp-piece-state` **35 处**全部计算字号 **11px**；`.ssp-reward` **5 处**全部 **11px**（改前 10 / 10.5px）；允许自然换行，`overflowStates=0`、`overflowRewards=0`、`overflowPieces=0`、`overflowCards=0`，文档无横向溢出。
+  - 430：`.ssp-piece-state` **11.4667px**、`.ssp-reward` **12.04px**（维持原值），无溢出。
+- 证据：`qa-b14-shots/<profile>-qa-b14-suit.png`、`qa-b14-results.json` → `suit_panel_typography`。
+
+### QA-B14-03 · fixed（375 每日任务「闯关」状态单行，430 维持现状）
+- 改动：`fourTasks` 的闯关项补充 `statusShort: '差N关'`（完成态仍“今日已闯”）；模板同时输出 `.four-status-full` 与 `.four-status-short`；`@media screen and (max-width: 400px)` 下隐藏 full、显示 short，`.four-item` 左右内边距由 8rpx 收到 6rpx，`.four-status` 设 `white-space: nowrap`。430 不命中媒体查询，仍显示 `meta · 还差N关`。
+- 实测（默认进度 0/60）：
+  - 375：可见文案 **`0/60 · 差60关`**，行数 **1**、状态高 **15px**、`scrollWidth ≤ clientWidth`；全 4 项均单行（高 15px），文档无溢出。
+  - 430：可见文案 **`0/60 · 还差60关`**（维持原状），行数 1、高 15px；全 4 项均单行，文档无溢出。
+- 证据：`qa-b14-shots/<profile>-qa-b14-home.png`、`qa-b14-results.json` → `home_four_tasks`。
+
+### W02 / W03 补充口径（不改逻辑）
+- W02：仅执行 QA-B14-01 触摸热区；`.pw-card-sub` 单行省略行为保持现状，不修。
+- W03：明确不做“数量步进”。当前商店 43 个购买按钮均为唯一商品，维持“已选 N 件 / 合计 X / 整单结算”；副行文案“另有 M 件仅预览，不计入金额”保留，逻辑不改；44px dock 主按钮、间距、空态、金币不足均已通过，不回退。
+
+### 回归结果（4 档）
+- `npm run test:xingya`：**206 tests / 206 pass / 0 fail**（新增 `tests/xingya-qa-b14-fixes.test.js` 3 项）。
+- `npm run check-version`：OK（`2.1.5 / 2028 / contentVersion 2026121503`）。
+- 4 档回归全部通过（非预期 console error 0、文档横向溢出 0）：
+  - `verify-qa-b14.mjs`：4 档各 3/3 项通过；
+  - `verify-2-1-5.mjs`：4 档各 9/9 步通过（17 条 UI 修复无回归）；
+  - `verify-regression.mjs`：4 档全部步骤通过（beta.14 22 条 + QA-B13-01，DPR2 两档 8 步 / DPR3 两档 7 步）；
+  - `verify-legacy-refund.mjs`：4 档各 8/8 步通过（旧件退款/迁移提示/二次启动/中断重跑/货架商店清零/头像 r9 无回归）。
+
+## 6. 命令与构建输出
+
+- `npm run test:xingya`：**206 tests / 206 pass / 0 fail**（含 `tests/xingya-2-1-5-ui-review.test.js` 17 项、`tests/xingya-2-1-5-legacy-refund.test.js` 10 项、`tests/xingya-qa-b14-fixes.test.js` 3 项与既有测试规格同步）。
 - `npm run check-version`：
   - `[check-version] OK`
   - `versionName 2.1.5`
   - `versionCode 2028（单调发布序号）`
   - `contentVersion 2026121503`
   - `下一版 versionCode 至少 2029`
-- `npm run build:h5`（干净 HEAD `328d7df`）：退出码 0；`attach-pwa` 外壳版本 `006e6e30af61`、SW 缓存名 `v2.1.5-006e6e30`、预缓存 101 assets、102 组 `.gz/.br`；构建改写的 `src/static/quiz/manifest.json` 已 `git checkout --` 还原。
-- 浏览器回归（追加旧件退款后重新执行）：`verify-2-1-5.mjs` 4 档（430/375 × DPR2/DPR3）各 9/9 步、104 张截图，所有步骤 ok，控制台错误 **0**，文档横向溢出 **0**；`verify-regression.mjs` 4 档所有步骤 ok（DPR2 8 步 / DPR3 7 步），非预期控制台错误 **0**，文档横向溢出 **0**；`verify-legacy-refund.mjs` 4 档各 8/8 步，console error 0，文档横向溢出 0。A01 第二行分类条与 S02 分组滚动为设计内横向滚动容器，不是页面溢出。
+- `npm run build:h5`（最终干净 HEAD `df6eba4`）：退出码 0；`attach-pwa` 外壳版本 `8ae92addc972`、SW 缓存名 `v2.1.5-8ae92add`、预缓存 101 assets、102 组 `.gz/.br`；构建改写的 `src/static/quiz/manifest.json` 已 `git checkout --` 还原。
+- 浏览器回归（QA beta.14 修复后重新执行）：`verify-qa-b14.mjs` 4 档各 3/3 项通过、`verify-2-1-5.mjs` 4 档各 9/9 步通过、`verify-regression.mjs` 4 档全部步骤通过（DPR2 8 步 / DPR3 7 步）、`verify-legacy-refund.mjs` 4 档各 8/8 步通过；非预期 console error **0**，文档横向溢出 **0**。A01 第二行分类条与 S02 分组滚动为设计内横向滚动容器，不是页面溢出。
 
-## 6. 交接与回归要点
+## 7. 交接与回归要点
 
 - 复现脚本：
   - `node reports/dev/xingya-2.1.5/verify-2-1-5.mjs`（430/375 × DPR2/DPR3，17 条 + QA + 专项截图，端口 8987）
   - `node reports/dev/xingya-2.1.5/verify-regression.mjs`（beta.14 22 条 + QA-B13-01，端口 8986）
   - `node reports/dev/xingya-2.1.5/verify-legacy-refund.mjs`（430/375 × DPR2/DPR3，旧件退款 8 步 + 32 张截图，端口 8988）
+  - `node reports/dev/xingya-2.1.5/verify-qa-b14.mjs`（430/375 × DPR2/DPR3，QA-B14-01/02/03 + 12 张截图，端口 8989）
   - 测试：`npm run test:xingya`、`npm run check-version`、`npm run build:h5`
 - 建议测试工程师重点回归：
   1. 商店数量层：当前目录无 `repeatable` 商品，需在后续加入可重复商品后回归“− 1 + / 快捷 1·5·10 / 单价 / 合计 / 差额 / 确认一次扣款”；唯一商品保持单件、已拥有显示使用/穿戴中。
@@ -281,4 +322,4 @@
   4. QA-B13-01：详情弹层内三种 toast 仍置顶可见；K05 失败重试与 DPR 缓冲、K06 兑换确认层在 4 档下无回归。
   5. 旧件退款：H5 已验证 4 档迁移提示/逐件退款/二次启动/中断重跑/货架商店旧件区清零/头像 r9 重绘；云合并与账本归一在本机单元测试覆盖，联网云同步环境建议再跑一次“本地迁移 + 远端旧档合并”确认不二次退款。新用户不弹提示；老档首次进入才弹“旧件下架，已返还 X 金币”。
   6. 存档仅新增 `companionOutfits.legacyItemRefunds`；题库/内容包、`contentVersion` 与 APK 指针均未改；APK 打包与 `packages.apk` 指针由发布工程师处理。
-  7. **H5 发布包使用 `xingya-h5-2.1.5-328d7df.tar.gz`，替代 `4e05207` 归档。**
+  7. **H5 最终发布包使用 `xingya-h5-2.1.5-df6eba4.tar.gz`（commit `df6eba4`），替代 `328d7df` 归档及更早的 `4e05207` 归档。**
