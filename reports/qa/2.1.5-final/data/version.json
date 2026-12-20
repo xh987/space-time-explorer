@@ -1,0 +1,154 @@
+{
+  "name": "version",
+  "startedAt": "2026-12-20T12:12:19.595Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "X215-V1",
+      "name": "版本四处 + updates 顶层 + contentVersion + check-version（2.1.5 / 2028 / 2026121503）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "package.json version 2.1.5（2.1.5）"
+        },
+        {
+          "ok": true,
+          "msg": "manifest 2.1.5 / 2028（2.1.5/2028）"
+        },
+        {
+          "ok": true,
+          "msg": "build.gradle 2.1.5 / 2028（2.1.5/2028）"
+        },
+        {
+          "ok": true,
+          "msg": "updates 顶层 2.1.5 / 2028（2.1.5/2028）"
+        },
+        {
+          "ok": true,
+          "msg": "contentVersion 仍 2026121503（2026121503）"
+        },
+        {
+          "ok": true,
+          "msg": "npm run check-version 通过（2.1.5 / 2028 / 2026121503）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "pkgVersion": "2.1.5",
+        "manifest": {
+          "versionName": "2.1.5",
+          "versionCode": "2028"
+        },
+        "gradle": {
+          "versionName": "2.1.5",
+          "versionCode": "2028"
+        },
+        "updates": {
+          "apkVersionName": "2.1.5",
+          "apkVersion": 2028,
+          "contentVersion": 2026121503
+        },
+        "packagesApk": {
+          "url": "apk/spacetime-2.1.4-2014.apk",
+          "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+          "size": 14139420
+        },
+        "content": {
+          "url": "content/content-pack-2026121503.zip",
+          "sha256": "ab5300f16ae2ee2bc3928b5b29a600444c418ae784093be3530fe9a46f2dd6e0",
+          "size": 1103522
+        }
+      }
+    },
+    {
+      "id": "X215-V2",
+      "name": "H5 归档：大小 44,827,321 / sha256 / 2206 普通文件 / 根 h5/ / SW v2.1.5-3233776e",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "归档大小 44827321（实测 44827321）"
+        },
+        {
+          "ok": true,
+          "msg": "sha256 匹配（fe869f5224f56c77…）"
+        },
+        {
+          "ok": true,
+          "msg": "普通文件 2206（实测 2206）"
+        },
+        {
+          "ok": true,
+          "msg": "归档条目均在根 h5/ 下"
+        },
+        {
+          "ok": true,
+          "msg": "线上 version.json：version 3233776e5e5d / sw v2.1.5-3233776e（3233776e5e5d / v2.1.5-3233776e）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e7ce01.tar.gz",
+        "size": 44827321,
+        "sha256": "fe869f5224f56c77c00ed3dc73e87ed870349f201d82041dd4142a0ff6b224cc",
+        "entries": 2280,
+        "files": 2206,
+        "dirs": 74,
+        "rootH5": true,
+        "versionJson": {
+          "version": "3233776e5e5d",
+          "sw": "v2.1.5-3233776e",
+          "generatedAt": "2026-12-20T12:00:55.328Z"
+        }
+      }
+    },
+    {
+      "id": "X215-V3",
+      "name": "单测 211/211 通过；packages.apk 仍指旧包按发布前待办记录（不算新缺陷）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "npm run test:xingya 211 tests / 211 pass / 0 fail"
+        },
+        {
+          "ok": true,
+          "msg": "packages.apk 指向旧包 apk/spacetime-2.1.4-2014.apk（14,139,420 B / 2b9381…789f）"
+        },
+        {
+          "ok": true,
+          "msg": "工作区 updates/apk 下尚无 APK 实体（apk/spacetime-2.1.4-2014.apk）→ 发布前待办，不算新缺陷"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "unitTestTail": "tion_ms: 5.266884\n  type: 'test'\n  ...\n# Subtest: 三档取景正确隐藏半身和全身配件\nok 211 - 三档取景正确隐藏半身和全身配件\n  ---\n  duration_ms: 4.991474\n  type: 'test'\n  ...\n1..211\n# tests 211\n# suites 0\n# pass 211\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 5170.193072\nEXIT=0\n",
+        "packagesApk": {
+          "url": "apk/spacetime-2.1.4-2014.apk",
+          "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+          "size": 14139420
+        },
+        "apkFileExists": false,
+        "apkFileSize": null
+      }
+    }
+  ],
+  "counts": {
+    "tests": 3,
+    "assertions": 14,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T12:12:20.330Z",
+  "passed": true
+}

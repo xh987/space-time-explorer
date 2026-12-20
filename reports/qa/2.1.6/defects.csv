@@ -1,0 +1,4 @@
+id,severity,status,introducedIn,blocking,title,evidence,verifiedBy
+QA-215-02,P1(历史),回归保持已修复,2.1.5,否,集卡成套赠品仍发放已下架旧件且冷启动重复弹旧件退款,reports/qa/2.1.6/data/reg2e.json / logs/reg2e.log / data/r215c.json,reg2e.mjs（4/32/0） / legacy.mjs（13/81/0） / r215c.mjs（46/460/0）
+QA-215-01,P2(历史),回归保持已修复,2.1.5,否,375 宽 AchievementUnlock 批量摘要 6 个名称 10px,reports/qa/2.1.6/data/r215c.json / data/r215b.json,r215c.mjs A03-375/430 通过 / r215b.mjs X01-375/430 通过
+OBS-216-01,P3,既有观察（非 2.1.6 新增）,2.1.5（9089c00；2.1.6 未改 game.vue）,否,375 宽每日题抽到长文本正确选项时答后 ✓ 图标挤压换行致正确项高 60→71px（与 r215b Q02 恒 60 断言冲突）,screenshots/r215b-375x812-dpr2-game-feedback.png / data/r215b.json / git diff 4e7ce01 c19831b -- src/packageQuiz/game/game.vue 为空,r215b.mjs X215-R1-Q01-Q02-375x812-dpr2（1 条断言失败；430 及 375 短选项通过）

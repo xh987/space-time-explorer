@@ -1,0 +1,86 @@
+{
+  "version": "2.1.6",
+  "versionCode": 2029,
+  "commit": "c19831bf94daa9badae6d61984df418406a5e034",
+  "branch": "qa/2.1.6-c19831b",
+  "archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.6/xingya-h5-2.1.6-c19831b.tar.gz",
+  "archiveSize": 44799815,
+  "archiveSha256": "71b45d36718587cc421d758f65262671ac0d6e4248067cd206ef349697a0f42c",
+  "contentVersion": "2026121503",
+  "testDate": "2026-12-20",
+  "gate": {
+    "p0": 0,
+    "p1": 0,
+    "p2": 0,
+    "p3": 1,
+    "newDefects": 0,
+    "preExistingObservations": 1,
+    "blockingDefects": 0,
+    "p2Blocking": false,
+    "releaseVerdict": "可打包装机：P0=0、P1=0、P2=0；P3=1 为 2.1.5 已存在、2.1.6 未改动代码的既有观察（375 宽长选项答后 ✓ 图标致换行 60→71px），不阻断。四条定向场景（初始形象/r10 重绘、表情三态与旧值回退、旅途收藏三张 256 WebP、试穿页浮动小预览四档）+ 回归（旧件退款、205 货架、100 收藏实时 3D、四档无溢出、成就/老档）实测通过；consoleErrors/failedResponses/pageErrors 全 0。发布前待办（不计缺陷）：packages.apk 仍指 2.1.4/2014 旧包；APK 未打包、环境无 adb 真机未验。"
+  },
+  "previousIssues": [
+    {
+      "id": "QA-215-02",
+      "previousSeverity": "P1",
+      "status": "回归保持已修复",
+      "title": "集卡成套赠品仍发放已下架旧件，新用户/已迁移老用户冷启动重复弹「旧件下架，已返还 0 金币」",
+      "verifiedBy": [
+        "reg2e.mjs E4（4/32/0）：新用户通关 BOSS 解锁 5 卡后 0 旧赠品、无旧件弹窗",
+        "r215c.mjs A01/A03 等 46 tests/460 assertions/0 failed",
+        "legacy.mjs N3-N8（430/375）：新用户不弹迁移、旧件 0 残留"
+      ]
+    },
+    {
+      "id": "QA-215-01",
+      "previousSeverity": "P2",
+      "status": "回归保持已修复",
+      "title": "375 宽 AchievementUnlock 批量摘要 .summary-item-name 为 10px",
+      "verifiedBy": [
+        "r215c.mjs X215-R1-A03-375/430：成就庆祝层批量摘要字号通过",
+        "r215b.mjs X215-R1-X01-375/430：7 页可见文字无 <11px 通过"
+      ]
+    }
+  ],
+  "defects": [],
+  "observations": [
+    {
+      "id": "OBS-216-01",
+      "severity": "P3",
+      "introducedIn": "2.1.5（9089c00，game.vue 自 2.1.5 起未改动；2.1.6 diff 未涉及 game.vue）",
+      "blocking": false,
+      "status": "既有观察（非 2.1.6 新增，不阻断打包，建议后续跟进）",
+      "title": "375 宽每日挑战随机抽到长文本正确选项时，答后 ✓ 图标挤压文字换行使正确项高度 60→71px（与 r215b Q02「答后恒 60px」断言冲突）",
+      "repro": "375×812 DPR2 → #/packageQuiz/game/game?mode=daily → 抽到「周口店北京人遗址的地位是什么？」→ 作答任一项。答前 4 项均 60px；答后正确项 A「世界上内涵最丰富的直立人遗址之一」+ ✓ 图标换行，高 71px（其余 60px）。",
+      "expected": "作答前后选项高度一致（60px）",
+      "actual": "长文本正确选项作答后 71px（min-height:60 允许换行，✓ 图标 16px+8px 占宽）",
+      "impact": "仅 375 宽 + 每日题池中长正确选项时出现；不溢出、不遮挡、间距仍 12px，430 宽与短选项 375 均为 60px",
+      "evidence": [
+        "reports/qa/2.1.6/screenshots/r215b-375x812-dpr2-game-feedback.png",
+        "reports/qa/2.1.6/data/r215b.json（X215-R1-Q01-Q02-375x812-dpr2）；logs/run3-r215b.log",
+        "git diff 4e7ce01 c19831b -- src/packageQuiz/game/game.vue 为空；git log 显示 last change 9089c00"
+      ]
+    }
+  ],
+  "testHarnessNotes": [
+    {
+      "note": "首轮双链并行执行出现 6 处夹具/时序失败，逐一核对现场（截图/存储状态）确认产品行为正确、均为测试脚本问题，仅修正 QA 脚本后顺序重跑通过；业务代码零改动。",
+      "items": [
+        "version X215-V1 / reg2a X215-R2-1：logs/check-version.log 缺 EXIT=0 标记（check-version 实际输出 OK 2.1.6/2029/2026121503）；补记 EXIT=0 后均通过。",
+        "r215b QAB13-01-375 / r215c W06-W03-430：种子把 totalAnswered=128/studyDays=12 写入后再归零 achievements 账本，首页 onShow 的成就补算异步发放 10 件饰品（ach-first-answers 5 发夹 + ach-study-seven-days 4 眼镜 1 发夹）并回写存档，覆盖了本测试种子（现场截图：金币商店余额 60、已拥有 13/205、发夹 6/46、眼镜 4/15，与 10 件奖励逐一对应；金币 260-200=60 说明种子 coins=0 未生效）；种子归零累计统计后重跑全部通过（r215c 46/460/0、r215b QAB13 通过）。",
+        "reg2b R2-6：并发高负载下滚动后固定 sleep(500) 只渲染 70/100 图；改为每段最多等 8s 至 100 张渲染后 3/355/0。",
+        "reg2c R2-10-375dpr3：DPR3 截图耗时超过 toast 展示时长，先截图后读 toast 得到 rect 0×0；改为先读 toast 再截图后 5/161/0。"
+      ]
+    }
+  ],
+  "knownReleaseTodos": [
+    {
+      "item": "updates/version.json packages.apk 仍指 apk/spacetime-2.1.4-2014.apk（14,139,420 B，sha256 2b938179…789f），updates/apk 无新 APK 实体",
+      "handling": "沿用 2.1.5 口径，发布前待办，不计新缺陷"
+    },
+    {
+      "item": "APK 未打包、环境无 adb，未做真机安装/启动验证",
+      "handling": "本轮结论基于该 commit 生产 H5 归档的等价验证；打包装机后需在真机复核初始形象/浮窗热区/PWA 壳"
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "name": "qa216expr",
+  "startedAt": "2026-12-20T15:30:41.630Z",
+  "environment": {
+    "commit": "c19831bf94daa9badae6d61984df418406a5e034"
+  },
+  "checks": [
+    {
+      "id": "QA216-F-06-picker-430x932-dpr2",
+      "name": "②表情选择器：仅「平静/开心/惊讶」，无「思考」；点击三态口型/表情正确、再次点击可取消",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "选择器仅「平静/开心/惊讶」3 项"
+        },
+        {
+          "ok": true,
+          "msg": "选择器无「思考」文案、口型集合无 mouth-think"
+        },
+        {
+          "ok": true,
+          "msg": "3D 口型仅 mouth-calm/mouth-happy/mouth-surprise"
+        },
+        {
+          "ok": true,
+          "msg": "点「平静」→ on=平静、expression=calm、仅 mouth-calm 可见"
+        },
+        {
+          "ok": true,
+          "msg": "点「开心」→ on=开心、expression=happy、仅 mouth-happy 可见"
+        },
+        {
+          "ok": true,
+          "msg": "点「惊讶」→ on=惊讶、expression=surprise、仅 mouth-surprise 可见"
+        },
+        {
+          "ok": true,
+          "msg": "再点「惊讶」取消选择，回退 mood 默认 happy 口型"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "base": {
+          "expression": "",
+          "look": {
+            "mood": "happy"
+          },
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "mouthNodes": [
+            "mouth-calm",
+            "mouth-happy",
+            "mouth-surprise"
+          ],
+          "chips": [
+            {
+              "t": "平静",
+              "on": false
+            },
+            {
+              "t": "开心",
+              "on": false
+            },
+            {
+              "t": "惊讶",
+              "on": false
+            }
+          ],
+          "facesText": "平静 开心 惊讶"
+        },
+        "clicks": [
+          {
+            "label": "平静",
+            "expression": "calm",
+            "mouths": {
+              "mouth-calm": true,
+              "mouth-happy": false,
+              "mouth-surprise": false
+            },
+            "chips": [
+              {
+                "t": "平静",
+                "on": true
+              },
+              {
+                "t": "开心",
+                "on": false
+              },
+              {
+                "t": "惊讶",
+                "on": false
+              }
+            ]
+          },
+          {
+            "label": "开心",
+            "expression": "happy",
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "chips": [
+              {
+                "t": "平静",
+                "on": false
+              },
+              {
+                "t": "开心",
+                "on": true
+              },
+              {
+                "t": "惊讶",
+                "on": false
+              }
+            ]
+          },
+          {
+            "label": "惊讶",
+            "expression": "surprise",
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": false,
+              "mouth-surprise": true
+            },
+            "chips": [
+              {
+                "t": "平静",
+                "on": false
+              },
+              {
+                "t": "开心",
+                "on": false
+              },
+              {
+                "t": "惊讶",
+                "on": true
+              }
+            ]
+          }
+        ],
+        "off": {
+          "expression": "",
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "chips": [
+            {
+              "t": "平静",
+              "on": false
+            },
+            {
+              "t": "开心",
+              "on": false
+            },
+            {
+              "t": "惊讶",
+              "on": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "QA216-F-07-legacy-values-430x932-dpr2",
+      "name": "②旧档存 think/thinking/sad/low/down → 均回退「平静」(calm/mouth-calm)，不报错；无 mouth-think",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧值 think → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 thinking → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 sad → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 low → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 down → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值调用过程无 pageErrors/consoleErrors"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "think": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "thinking": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "sad": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "low": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "down": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        }
+      }
+    },
+    {
+      "id": "QA216-F-06-picker-375x812-dpr2",
+      "name": "②表情选择器：仅「平静/开心/惊讶」，无「思考」；点击三态口型/表情正确、再次点击可取消",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "选择器仅「平静/开心/惊讶」3 项"
+        },
+        {
+          "ok": true,
+          "msg": "选择器无「思考」文案、口型集合无 mouth-think"
+        },
+        {
+          "ok": true,
+          "msg": "3D 口型仅 mouth-calm/mouth-happy/mouth-surprise"
+        },
+        {
+          "ok": true,
+          "msg": "点「平静」→ on=平静、expression=calm、仅 mouth-calm 可见"
+        },
+        {
+          "ok": true,
+          "msg": "点「开心」→ on=开心、expression=happy、仅 mouth-happy 可见"
+        },
+        {
+          "ok": true,
+          "msg": "点「惊讶」→ on=惊讶、expression=surprise、仅 mouth-surprise 可见"
+        },
+        {
+          "ok": true,
+          "msg": "再点「惊讶」取消选择，回退 mood 默认 happy 口型"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "base": {
+          "expression": "",
+          "look": {
+            "mood": "happy"
+          },
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "mouthNodes": [
+            "mouth-calm",
+            "mouth-happy",
+            "mouth-surprise"
+          ],
+          "chips": [
+            {
+              "t": "平静",
+              "on": false
+            },
+            {
+              "t": "开心",
+              "on": false
+            },
+            {
+              "t": "惊讶",
+              "on": false
+            }
+          ],
+          "facesText": "平静 开心 惊讶"
+        },
+        "clicks": [
+          {
+            "label": "平静",
+            "expression": "calm",
+            "mouths": {
+              "mouth-calm": true,
+              "mouth-happy": false,
+              "mouth-surprise": false
+            },
+            "chips": [
+              {
+                "t": "平静",
+                "on": true
+              },
+              {
+                "t": "开心",
+                "on": false
+              },
+              {
+                "t": "惊讶",
+                "on": false
+              }
+            ]
+          },
+          {
+            "label": "开心",
+            "expression": "happy",
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "chips": [
+              {
+                "t": "平静",
+                "on": false
+              },
+              {
+                "t": "开心",
+                "on": true
+              },
+              {
+                "t": "惊讶",
+                "on": false
+              }
+            ]
+          },
+          {
+            "label": "惊讶",
+            "expression": "surprise",
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": false,
+              "mouth-surprise": true
+            },
+            "chips": [
+              {
+                "t": "平静",
+                "on": false
+              },
+              {
+                "t": "开心",
+                "on": false
+              },
+              {
+                "t": "惊讶",
+                "on": true
+              }
+            ]
+          }
+        ],
+        "off": {
+          "expression": "",
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "chips": [
+            {
+              "t": "平静",
+              "on": false
+            },
+            {
+              "t": "开心",
+              "on": false
+            },
+            {
+              "t": "惊讶",
+              "on": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "QA216-F-07-legacy-values-375x812-dpr2",
+      "name": "②旧档存 think/thinking/sad/low/down → 均回退「平静」(calm/mouth-calm)，不报错；无 mouth-think",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧值 think → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 thinking → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 sad → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 low → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值 down → 回退平静：expression=calm、仅 mouth-calm 可见、无异常"
+        },
+        {
+          "ok": true,
+          "msg": "旧值调用过程无 pageErrors/consoleErrors"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "think": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "thinking": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "sad": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "low": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        },
+        "down": {
+          "expression": "calm",
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          }
+        }
+      }
+    },
+    {
+      "id": "QA216-F-08-mood30-fallback",
+      "name": "②旧心情值 30（旧「思考」档）：立绘回退 calm、仅 mouth-calm 可见，快照签名含 |calm|，无报错",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "look.mood=calm（mood 30 落入 20-39 档回退平静）"
+        },
+        {
+          "ok": true,
+          "msg": "仅 mouth-calm 可见"
+        },
+        {
+          "ok": true,
+          "msg": "头像快照签名 r10-2.1.6-initial-look|calm|…"
+        },
+        {
+          "ok": true,
+          "msg": "选择器仍仅 3 项无思考"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "mood": 30,
+        "hero": {
+          "expression": "",
+          "look": {
+            "mood": "calm"
+          },
+          "mouths": {
+            "mouth-calm": true,
+            "mouth-happy": false,
+            "mouth-surprise": false
+          },
+          "mouthNodes": [
+            "mouth-calm",
+            "mouth-happy",
+            "mouth-surprise"
+          ],
+          "chips": [
+            {
+              "t": "平静",
+              "on": false
+            },
+            {
+              "t": "开心",
+              "on": false
+            },
+            {
+              "t": "惊讶",
+              "on": false
+            }
+          ],
+          "facesText": "平静 开心 惊讶"
+        },
+        "sig": "r10-2.1.6-initial-look|calm|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    }
+  ],
+  "counts": {
+    "tests": 5,
+    "assertions": 30,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T15:31:19.043Z",
+  "passed": true
+}

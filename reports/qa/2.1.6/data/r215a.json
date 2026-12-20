@@ -1,0 +1,3359 @@
+{
+  "name": "r215a",
+  "startedAt": "2026-12-20T15:59:10.912Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "X215-R1-X02",
+      "name": "X02 设计令牌：tokens.scss 新增圆角/边框/阴影变量且目标页引用",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "tokens.scss 定义 $r-sm"
+        },
+        {
+          "ok": true,
+          "msg": "tokens.scss 定义 $r-card"
+        },
+        {
+          "ok": true,
+          "msg": "tokens.scss 定义 $r-lg"
+        },
+        {
+          "ok": true,
+          "msg": "tokens.scss 定义 $r-sheet"
+        },
+        {
+          "ok": true,
+          "msg": "tokens.scss 定义 $border-token"
+        },
+        {
+          "ok": true,
+          "msg": "tokens.scss 定义 $shadow-token"
+        },
+        {
+          "ok": true,
+          "msg": "至少一个目标文件引用令牌"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "found": {
+          "$r-sm": true,
+          "$r-card": true,
+          "$r-lg": true,
+          "$r-sheet": true,
+          "$border-token": true,
+          "$shadow-token": true
+        },
+        "usage": {
+          "src/components/PartnerWardrobe.vue": [],
+          "src/packageQuiz/collection/collection.vue": [
+            "$r-card",
+            "$r-lg",
+            "$r-sheet",
+            "$shadow-token"
+          ],
+          "src/packageQuiz/achievements/achievements.vue": [
+            "$r-card",
+            "$r-lg",
+            "$shadow-token"
+          ],
+          "src/packageQuiz/game/game.vue": [
+            "$r-sm",
+            "$r-card"
+          ],
+          "src/packageQuiz/collection/CollectibleSmallCard.vue": []
+        }
+      }
+    },
+    {
+      "id": "X215-R1-H01-H02-430x932-dpr2",
+      "name": "首页：每日任务区上移入首屏、收藏双入口横排、任务字号与对比度、全完成不降透明",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧 .companion-entry/.atlas-entry 已移除"
+        },
+        {
+          "ok": true,
+          "msg": "收藏区双入口共 2 枚"
+        },
+        {
+          "ok": true,
+          "msg": "两枚入口横排（同一行）"
+        },
+        {
+          "ok": true,
+          "msg": "两枚入口均在首屏内"
+        },
+        {
+          "ok": true,
+          "msg": "入口文案：学习伙伴/装扮·出游、知识图鉴/已收录 N/299"
+        },
+        {
+          "ok": true,
+          "msg": "每日任务区 top≈452.5（实测 452.5）"
+        },
+        {
+          "ok": true,
+          "msg": "每日任务区位于首屏内"
+        },
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏入口标题 16px / 说明 12px"
+        },
+        {
+          "ok": true,
+          "msg": ".four-name 12px"
+        },
+        {
+          "ok": true,
+          "msg": ".four-status 11px"
+        },
+        {
+          "ok": true,
+          "msg": "任务状态单行（高≈15px）"
+        },
+        {
+          "ok": true,
+          "msg": "默认状态对比度 ≥4.5（5.79）"
+        },
+        {
+          "ok": true,
+          "msg": "完成状态对比度 ≥4.5（4.63）"
+        },
+        {
+          "ok": true,
+          "msg": "任务卡 opacity=1（不整卡降透明）"
+        },
+        {
+          "ok": true,
+          "msg": "强制 .four-card.all 下任务卡 opacity 仍为 1"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 430,
+          "inner": 430,
+          "sh": 982
+        },
+        "taskTop": 452.5,
+        "taskTopViewport": 452.5,
+        "taskVisibleFirstScreen": true,
+        "collectRow": {
+          "x": 18.3,
+          "y": 239.5,
+          "w": 393.3,
+          "h": 64,
+          "right": 411.7,
+          "bottom": 303.5
+        },
+        "collectTitle": "16px",
+        "collectDesc": "12px",
+        "entries": [
+          {
+            "cls": "collect-entry collect-entry-partner",
+            "rect": {
+              "x": 18.3,
+              "y": 239.5,
+              "w": 192.7,
+              "h": 64,
+              "right": 211,
+              "bottom": 303.5
+            },
+            "title": "学习伙伴",
+            "desc": "装扮 · 出游",
+            "bg": "none"
+          },
+          {
+            "cls": "collect-entry collect-entry-atlas",
+            "rect": {
+              "x": 219,
+              "y": 239.5,
+              "w": 192.7,
+              "h": 64,
+              "right": 411.7,
+              "bottom": 303.5
+            },
+            "title": "知识图鉴",
+            "desc": "已收录 0/299",
+            "bg": "none"
+          }
+        ],
+        "oldCompanionEntry": 0,
+        "oldAtlasEntry": 0,
+        "fourCardCls": "four-card",
+        "fourCardBg": "rgb(249, 250, 251)",
+        "four": [
+          {
+            "cls": "four-item done",
+            "name": "复习",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/20 · 无到期0/20 · 无到期",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          },
+          {
+            "cls": "four-item",
+            "name": "闯关",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/60 · 还差60关0/60 · 差60关",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          },
+          {
+            "cls": "four-item",
+            "name": "喂饼干",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/1 · 还差 1 次0/1 · 还差 1 次",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          },
+          {
+            "cls": "four-item",
+            "name": "出游",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/3 · 先喂饼干0/3 · 先喂饼干",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          }
+        ],
+        "fourStatusColor": "rgb(95, 99, 104)",
+        "fourStatusDoneColor": "rgb(107, 114, 128)",
+        "fourNameColor": "rgb(31, 41, 55)",
+        "firstScreenBottom": 932,
+        "allForced": {
+          "had": false,
+          "ops": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "paddingTop": "2.29333px"
+        },
+        "contrast": {
+          "default": 5.79,
+          "done": 4.63,
+          "cardBg": "rgb(249, 250, 251)",
+          "statusColor": "rgb(95, 99, 104)",
+          "doneColor": "rgb(107, 114, 128)"
+        }
+      }
+    },
+    {
+      "id": "X215-R1-C01-C02-430x932-dpr2",
+      "name": "伙伴页：舞台 300×300、三入口、vital 高、喂食/出游 87px、规则弹层、禁用态可读",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 300×300（实测 300×300）"
+        },
+        {
+          "ok": true,
+          "msg": "舞台底部标签与状态不重叠"
+        },
+        {
+          "ok": true,
+          "msg": "舞台下三入口（衣橱/收藏/商店）"
+        },
+        {
+          "ok": true,
+          "msg": "vital 双行卡高≈93（实测 93）"
+        },
+        {
+          "ok": true,
+          "msg": "喂食/出游按钮高≈87（实测 87,87）"
+        },
+        {
+          "ok": true,
+          "msg": "长 tip 移除，规则入口存在"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱入口（.partner-wardrobe）首屏可达（docTop 920.8 < 932）"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态容器 opacity=1"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态背景/边框色符合"
+        },
+        {
+          "ok": true,
+          "msg": "禁用标题对比度 ≥4.5（5.64）"
+        },
+        {
+          "ok": true,
+          "msg": "禁用原因对比度 ≥4.5（4.59）"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态标题行不溢出"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态保留“去答题 ›”"
+        },
+        {
+          "ok": true,
+          "msg": "规则弹层可打开并含概率/保底/出游说明"
+        },
+        {
+          "ok": true,
+          "msg": "规则弹层可关闭"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        },
+        "hero": {
+          "x": 65,
+          "y": 161.8,
+          "w": 300,
+          "h": 300,
+          "right": 365,
+          "bottom": 461.8
+        },
+        "heroOverlap": false,
+        "heroCanvas": {
+          "x": 65,
+          "y": 161.8,
+          "w": 300,
+          "h": 300,
+          "right": 365,
+          "bottom": 461.8
+        },
+        "quick": {
+          "x": 18.3,
+          "y": 473.8,
+          "w": 393.3,
+          "h": 52,
+          "right": 411.7,
+          "bottom": 525.8
+        },
+        "quickCount": 3,
+        "quickTexts": [
+          "衣橱",
+          "收藏",
+          "商店"
+        ],
+        "vital": {
+          "x": 18.3,
+          "y": 583.3,
+          "w": 393.3,
+          "h": 93,
+          "right": 411.7,
+          "bottom": 676.3
+        },
+        "actions": [
+          {
+            "cls": "companion-action is-disabled",
+            "rect": {
+              "x": 26.3,
+              "y": 696.3,
+              "w": 182.7,
+              "h": 87,
+              "right": 209,
+              "bottom": 783.3
+            },
+            "opacity": "1",
+            "bg": "rgb(242, 244, 248)",
+            "border": "rgb(226, 230, 239)",
+            "title": {
+              "text": "喂饼干",
+              "color": "rgb(89, 97, 115)",
+              "font": "15px"
+            },
+            "sub": {
+              "text": "金币不足 · 差 10",
+              "color": "rgb(104, 111, 124)",
+              "font": "13px"
+            },
+            "icon": {
+              "opacity": "0.5",
+              "filter": "grayscale(0.35)"
+            },
+            "link": {
+              "text": "去答题 ›",
+              "visible": true,
+              "color": "rgb(30, 58, 138)"
+            },
+            "headOverflow": 0
+          },
+          {
+            "cls": "companion-action is-disabled",
+            "rect": {
+              "x": 221,
+              "y": 696.3,
+              "w": 182.7,
+              "h": 87,
+              "right": 403.7,
+              "bottom": 783.3
+            },
+            "opacity": "1",
+            "bg": "rgb(242, 244, 248)",
+            "border": "rgb(226, 230, 239)",
+            "title": {
+              "text": "伙伴出游",
+              "color": "rgb(89, 97, 115)",
+              "font": "15px"
+            },
+            "sub": {
+              "text": "先完成今日答题",
+              "color": "rgb(104, 111, 124)",
+              "font": "13px"
+            },
+            "icon": {
+              "opacity": "0.5",
+              "filter": "grayscale(0.35)"
+            },
+            "link": {
+              "text": "去答题 ›",
+              "visible": true,
+              "color": "rgb(30, 58, 138)"
+            },
+            "headOverflow": 0
+          }
+        ],
+        "wardrobeDocTop": 920.8,
+        "tips": 0,
+        "ruleEntry": true,
+        "ruleEntryText": "出游次数、喂食与收藏概率规则?",
+        "vh": 932,
+        "contrast": {
+          "title": 5.64,
+          "sub": 4.59,
+          "titleColor": "rgb(89, 97, 115)",
+          "subColor": "rgb(104, 111, 124)"
+        },
+        "rules": {
+          "rulesOpened": true,
+          "len": 192,
+          "text": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片 ×2 与定向学科专属残片 +1。连续 15 次没出新必出一件。"
+        }
+      }
+    },
+    {
+      "id": "X215-R1-W01-W02-W03-430x932-dpr2",
+      "name": "衣橱试穿：整页滚动、末排不被 dock 遮挡、卡片字号/状态/热区、dock 文案与颜色",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "衣橱无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "试穿态无内部滚动（整页滚动）"
+        },
+        {
+          "ok": true,
+          "msg": "顶栏 sticky 吸顶"
+        },
+        {
+          "ok": true,
+          "msg": "dock sticky bottom:0"
+        },
+        {
+          "ok": true,
+          "msg": "展开首分类并加载多批卡片"
+        },
+        {
+          "ok": true,
+          "msg": "商品卡名 14px/20px、两行区高 40px"
+        },
+        {
+          "ok": true,
+          "msg": "状态行 11px/16px 单行"
+        },
+        {
+          "ok": true,
+          "msg": "操作按钮高 38px（报告值）"
+        },
+        {
+          "ok": true,
+          "msg": "操作按钮 12px/圆角 999"
+        },
+        {
+          "ok": true,
+          "msg": "价格 13px + 金币图标且无“金币”文字"
+        },
+        {
+          "ok": true,
+          "msg": "图区比例≈1:0.82"
+        },
+        {
+          "ok": true,
+          "msg": ".pw-grid align-items:stretch"
+        },
+        {
+          "ok": true,
+          "msg": "成功选中一件金币件试穿"
+        },
+        {
+          "ok": true,
+          "msg": "dock 主行显示已选 1 件（已选 1 件）"
+        },
+        {
+          "ok": true,
+          "msg": "dock 显示合计（合计 200）"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行文案完整且不换行/不截断"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行可用宽≈210（实测 210）"
+        },
+        {
+          "ok": true,
+          "msg": "主按钮文案“购买并穿戴·X”"
+        },
+        {
+          "ok": true,
+          "msg": "主按钮品牌紫实心白字"
+        },
+        {
+          "ok": true,
+          "msg": "主按钮高 44px"
+        },
+        {
+          "ok": true,
+          "msg": "顶栏形象卡只显“试穿中 1 件 / 预览不保存…”"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底 dock 吸附视口底部"
+        },
+        {
+          "ok": true,
+          "msg": "末排价格/按钮完整位于 dock 上方"
+        },
+        {
+          "ok": true,
+          "msg": "末排与 dock 间距≈24（实测 24）"
+        },
+        {
+          "ok": true,
+          "msg": "搜索态按钮为“收起搜索”且收起后输入框移除"
+        },
+        {
+          "ok": true,
+          "msg": "选中不可购件（审核/待定/套装/成就）试穿"
+        },
+        {
+          "ok": true,
+          "msg": "buyable=0 时主按钮“仅预览”+data-disabled=true"
+        },
+        {
+          "ok": true,
+          "msg": "coins=0 选金币件点主按钮 → “金币不足 · 整单还差 X” toast"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "w01": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "pw": {
+            "x": 18.3,
+            "y": -224.2,
+            "w": 393.3,
+            "h": 3077.8,
+            "right": 411.7,
+            "bottom": 2853.6,
+            "height": "3077.8px",
+            "overflow": "visible"
+          },
+          "head": {
+            "x": 19.3,
+            "y": 44,
+            "w": 391.3,
+            "h": 178.7,
+            "right": 410.7,
+            "bottom": 222.7,
+            "position": "sticky",
+            "top": "44px"
+          },
+          "scroll": {
+            "x": 19.3,
+            "y": -44.5,
+            "w": 391.3,
+            "h": 2832.1,
+            "right": 410.7,
+            "bottom": 2787.6,
+            "overflowY": "visible",
+            "scrollH": 2832,
+            "clientH": 2832
+          },
+          "dock": {
+            "x": 19.3,
+            "y": 867,
+            "w": 391.3,
+            "h": 65,
+            "right": 410.7,
+            "bottom": "0px",
+            "position": "sticky",
+            "paddingBottom": "10px"
+          },
+          "cardCount": 34,
+          "first": {
+            "nameFont": "14px",
+            "nameLh": "20px",
+            "nameH": 40,
+            "nameClamp": "2",
+            "subFont": "11px",
+            "subH": 16,
+            "priceFont": "13px",
+            "priceH": 18,
+            "actionH": 38,
+            "actionFont": "12px",
+            "actionRadius": "999px",
+            "artRatio": 1.22,
+            "artRect": {
+              "x": 38.3,
+              "y": -29.5,
+              "w": 103.1,
+              "h": 84.5,
+              "right": 141.4,
+              "bottom": 55
+            },
+            "cardRect": {
+              "x": 31.3,
+              "y": -36.5,
+              "w": 117.1,
+              "h": 226.5,
+              "right": 148.4,
+              "bottom": 190
+            }
+          },
+          "gridAlign": "stretch",
+          "meta": [
+            {
+              "id": "crown-cards",
+              "state": "achievement",
+              "name": "全卡王冠",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 3,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 38.3,
+                "y": 145,
+                "w": 103.1,
+                "h": 38,
+                "right": 141.4,
+                "bottom": 183
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 190
+            },
+            {
+              "id": "crown-atlas",
+              "state": "achievement",
+              "name": "图鉴王冠",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 3,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 163.4,
+                "y": 145,
+                "w": 103.1,
+                "h": 38,
+                "right": 266.5,
+                "bottom": 183
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 190
+            },
+            {
+              "id": "headwear-fivecrown",
+              "state": "achievement",
+              "name": "五科冠",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 3,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 288.5,
+                "y": 145,
+                "w": 103.1,
+                "h": 38,
+                "right": 391.6,
+                "bottom": 183
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 190
+            },
+            {
+              "id": "history-cap",
+              "state": "coins",
+              "name": "青衿学士冠",
+              "subOverflow": null,
+              "priceText": "200",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 38.3,
+                "y": 361.5,
+                "w": 103.1,
+                "h": 38,
+                "right": 141.4,
+                "bottom": 399.5
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 406.5
+            },
+            {
+              "id": "geography-hat",
+              "state": "coins",
+              "name": "经纬宽檐帽",
+              "subOverflow": null,
+              "priceText": "220",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 163.4,
+                "y": 361.5,
+                "w": 103.1,
+                "h": 38,
+                "right": 266.5,
+                "bottom": 399.5
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 406.5
+            },
+            {
+              "id": "morality-beret",
+              "state": "coins",
+              "name": "明德贝雷帽",
+              "subOverflow": null,
+              "priceText": "180",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 288.5,
+                "y": 361.5,
+                "w": 103.1,
+                "h": 38,
+                "right": 391.6,
+                "bottom": 399.5
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 406.5
+            },
+            {
+              "id": "biology-leafhat",
+              "state": "coins",
+              "name": "萌芽观察帽",
+              "subOverflow": null,
+              "priceText": "200",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 38.3,
+                "y": 578.1,
+                "w": 103.1,
+                "h": 38,
+                "right": 141.4,
+                "bottom": 616.1
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 623.1
+            },
+            {
+              "id": "chemistry-beret",
+              "state": "coins",
+              "name": "元素贝雷帽",
+              "subOverflow": null,
+              "priceText": "220",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 163.4,
+                "y": 578.1,
+                "w": 103.1,
+                "h": 38,
+                "right": 266.5,
+                "bottom": 616.1
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 623.1
+            },
+            {
+              "id": "hat-paper-boat",
+              "state": "coins",
+              "name": "小纸船航海帽",
+              "subOverflow": null,
+              "priceText": "260",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 288.5,
+                "y": 578.1,
+                "w": 103.1,
+                "h": 38,
+                "right": 391.6,
+                "bottom": 616.1
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 623.1
+            },
+            {
+              "id": "hat-magnifier",
+              "state": "coins",
+              "name": "探索放大镜",
+              "sub": "还差 60 金币",
+              "subTitle": "还差 60 金币",
+              "subOverflow": 0,
+              "priceText": "320",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 38.3,
+                "y": 812.6,
+                "w": 103.1,
+                "h": 38,
+                "right": 141.4,
+                "bottom": 850.6
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 857.6
+            },
+            {
+              "id": "hat-hourglass",
+              "state": "achievement",
+              "name": "时光沙漏帽",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 3,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 163.4,
+                "y": 812.6,
+                "w": 103.1,
+                "h": 38,
+                "right": 266.5,
+                "bottom": 850.6
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 857.6
+            },
+            {
+              "id": "hat-rain-cloud",
+              "state": "coins",
+              "name": "积雨云小帽",
+              "sub": "还差 100 金币",
+              "subTitle": "还差 100 金币",
+              "subOverflow": 0,
+              "priceText": "360",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 288.5,
+                "y": 812.6,
+                "w": 103.1,
+                "h": 38,
+                "right": 391.6,
+                "bottom": 850.6
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 857.6
+            }
+          ],
+          "stickyTitle": "当前形象",
+          "stickySub": "自由搭配",
+          "hasPriceWord": false,
+          "coinIcon": true
+        },
+        "hit": {
+          "rect": {
+            "w": 103.1,
+            "h": 38
+          },
+          "padding": "0px 4px",
+          "pseudoBefore": "none",
+          "pseudoAfter": "\"\"",
+          "hitAtMinus6": false,
+          "hitAtPlus6": false,
+          "aboveCls": "pw-summary",
+          "belowCls": "pw-status-chip tone-warning"
+        },
+        "dock": {
+          "picked": {
+            "name": "青衿学士冠",
+            "action": "试穿",
+            "price": "200"
+          },
+          "dock": {
+            "x": 19.3,
+            "y": 867,
+            "w": 391.3,
+            "h": 65,
+            "right": 410.7,
+            "bottom": 932
+          },
+          "title": "已选 1 件",
+          "total": "合计 200",
+          "sub": {
+            "text": "预览不保存，购买后自动穿上",
+            "sw": 210,
+            "cw": 210,
+            "overflow": 0,
+            "font": "12px"
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "cls": "pw-dock-btn is-text",
+              "dataDisabled": null,
+              "rect": {
+                "x": 243.6,
+                "y": 878,
+                "w": 32,
+                "h": 44,
+                "right": 275.6,
+                "bottom": 922
+              },
+              "bg": "rgba(0, 0, 0, 0)",
+              "color": "rgb(89, 96, 116)",
+              "font": "12px"
+            },
+            {
+              "text": "购买并穿戴·200",
+              "cls": "pw-dock-btn is-primary",
+              "dataDisabled": "false",
+              "rect": {
+                "x": 279.6,
+                "y": 878,
+                "w": 121,
+                "h": 44,
+                "right": 400.7,
+                "bottom": 922
+              },
+              "bg": "rgb(90, 103, 216)",
+              "color": "rgb(255, 255, 255)",
+              "font": "13px"
+            }
+          ],
+          "stickyTitle": "试穿中 1 件",
+          "stickySub": "预览不保存，购买后自动穿上"
+        },
+        "bottom": {
+          "scrollY": 3198,
+          "target": 3198,
+          "maxY": 5630,
+          "lastDocBottom": 4041,
+          "lastCard": {
+            "top": 616.4,
+            "bottom": 843,
+            "h": 226.5
+          },
+          "acts": [
+            {
+              "cls": "pw-price",
+              "top": 776,
+              "bottom": 794,
+              "h": 18
+            },
+            {
+              "cls": "pw-action is-locked",
+              "top": 798,
+              "bottom": 836,
+              "h": 38
+            }
+          ],
+          "maxActBottom": 836,
+          "dock": {
+            "top": 867,
+            "bottom": 932,
+            "h": 65
+          },
+          "dockAtViewportBottom": true,
+          "gap": 24,
+          "actionVisibleAboveDock": true,
+          "cardAboveDock": true,
+          "vh": 932
+        },
+        "search": {
+          "ran": true,
+          "txtOpen": "收起搜索",
+          "txtClose": "搜索",
+          "hasInput": true,
+          "hasInputAfter": false
+        },
+        "broke": {
+          "broke": {
+            "name": "全卡王冠",
+            "action": "成就预览",
+            "state": "achievement"
+          },
+          "dockBroke": [
+            {
+              "text": "清空",
+              "cls": "pw-dock-btn is-text",
+              "dataDisabled": null,
+              "bg": "rgba(0, 0, 0, 0)",
+              "color": "rgb(89, 96, 116)",
+              "opacity": "1",
+              "h": 44
+            },
+            {
+              "text": "仅预览",
+              "cls": "pw-dock-btn is-primary is-disabled",
+              "dataDisabled": "true",
+              "bg": "rgb(239, 241, 248)",
+              "color": "rgb(101, 108, 126)",
+              "opacity": "1",
+              "h": 44
+            }
+          ]
+        },
+        "coinBroke": {
+          "coinPick": {
+            "name": "青衿学士冠",
+            "action": "试穿"
+          },
+          "tOk": true,
+          "toastText": "金币不足 · 整单还差 200"
+        }
+      }
+    },
+    {
+      "id": "X215-R1-S01-430x932-dpr2",
+      "name": "金币商店：单按钮三态（可买/金币不足/使用中/佩戴）+ 去赚金币回首页",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "至少 3 个商店行（徽章）"
+        },
+        {
+          "ok": true,
+          "msg": "80 金币：金底/字、高 44px、行高 64、无赚币入口"
+        },
+        {
+          "ok": true,
+          "msg": "存在金币不足行"
+        },
+        {
+          "ok": true,
+          "msg": "不足行样式（金币不足·差20）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行文字对比度 ≥4.5（6.21）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行含“去赚金币 ›”12px"
+        },
+        {
+          "ok": true,
+          "msg": "不足行样式（金币不足·差80）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行文字对比度 ≥4.5（6.21）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行含“去赚金币 ›”12px"
+        },
+        {
+          "ok": true,
+          "msg": "旧 .shop-row-price/.shop-row-owned 已移除"
+        },
+        {
+          "ok": true,
+          "msg": "点击“去赚金币”关闭商店并回首页"
+        },
+        {
+          "ok": true,
+          "msg": "已拥有+当前：使用中浅绿无赚币入口"
+        },
+        {
+          "ok": true,
+          "msg": "已拥有未佩戴：单动作“佩戴”"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "poor": {
+          "rows": [
+            {
+              "name": "星际旅人",
+              "h": 64,
+              "btnText": "80 金币",
+              "cls": "shop-btn",
+              "bg": "rgb(255, 246, 228)",
+              "border": "rgba(0, 0, 0, 0)",
+              "color": "rgb(180, 83, 9)",
+              "hBtn": 44,
+              "earn": null,
+              "oldPrice": false,
+              "oldOwned": false
+            },
+            {
+              "name": "博学之士",
+              "h": 74,
+              "btnText": "金币不足·差20",
+              "cls": "shop-btn is-poor",
+              "bg": "rgb(255, 255, 255)",
+              "border": "rgb(216, 220, 229)",
+              "color": "rgb(89, 97, 115)",
+              "hBtn": 44,
+              "earn": {
+                "text": "去赚金币 ›",
+                "color": "rgb(30, 58, 138)",
+                "font": "12px"
+              },
+              "oldPrice": false,
+              "oldOwned": false
+            },
+            {
+              "name": "知识王者",
+              "h": 74,
+              "btnText": "金币不足·差80",
+              "cls": "shop-btn is-poor",
+              "bg": "rgb(255, 255, 255)",
+              "border": "rgb(216, 220, 229)",
+              "color": "rgb(89, 97, 115)",
+              "hBtn": 44,
+              "earn": {
+                "text": "去赚金币 ›",
+                "color": "rgb(30, 58, 138)",
+                "font": "12px"
+              },
+              "oldPrice": false,
+              "oldOwned": false
+            }
+          ],
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        },
+        "nav": {
+          "hash": "#/",
+          "shopOpen": false,
+          "homeVisible": true
+        },
+        "active": {
+          "name": "星际旅人",
+          "text": "使用中",
+          "cls": "shop-btn is-owned is-active",
+          "bg": "rgb(236, 253, 245)",
+          "color": "rgb(4, 120, 87)",
+          "earn": false
+        },
+        "idle": {
+          "text": "佩戴",
+          "cls": "shop-btn is-owned",
+          "earn": false
+        }
+      }
+    },
+    {
+      "id": "X215-R1-P01-P02-X03-430x932-dpr2",
+      "name": "个人页：头部 138/重叠 16/总高 277/首菜单≈289、0 摘录无红 0、进度胶囊、菜单图标 24",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "个人页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "user-card 高≈138（实测 138）"
+        },
+        {
+          "ok": true,
+          "msg": "头像 68×68（实测 68×68）"
+        },
+        {
+          "ok": true,
+          "msg": "称号卡与头部重叠≈16（实测 16）"
+        },
+        {
+          "ok": true,
+          "msg": "头部总高 250–285（实测 277）"
+        },
+        {
+          "ok": true,
+          "msg": "首菜单 y≈289（实测 289）"
+        },
+        {
+          "ok": true,
+          "msg": "无红色 0 徽章"
+        },
+        {
+          "ok": true,
+          "msg": "菜单图标槽 24×24"
+        },
+        {
+          "ok": true,
+          "msg": "菜单文字 16px"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        },
+        "userCard": {
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 138,
+          "right": 430,
+          "bottom": 138
+        },
+        "titleCard": {
+          "x": 16,
+          "y": 122,
+          "w": 398,
+          "h": 95,
+          "right": 414,
+          "bottom": 217
+        },
+        "resources": {
+          "x": 16,
+          "y": 229,
+          "w": 398,
+          "h": 48,
+          "right": 414,
+          "bottom": 277
+        },
+        "firstMenu": {
+          "x": 16,
+          "y": 289,
+          "w": 398,
+          "h": 534,
+          "right": 414,
+          "bottom": 823
+        },
+        "avatar": {
+          "x": 20,
+          "y": 20,
+          "w": 68,
+          "h": 68,
+          "right": 88,
+          "bottom": 88
+        },
+        "titleOverlap": 16,
+        "headerTotal": 277,
+        "badges": [
+          {
+            "text": "本周 0/8",
+            "bg": "rgb(240, 243, 255)",
+            "color": "rgb(30, 58, 138)",
+            "cls": "menu-badge atlas-badge"
+          },
+          {
+            "text": "已收录 0/299",
+            "bg": "rgb(240, 243, 255)",
+            "color": "rgb(30, 58, 138)",
+            "cls": "menu-badge atlas-badge"
+          }
+        ],
+        "redZero": false,
+        "excerptText": "📝我的摘录›",
+        "excerptBadge": null,
+        "pills": [],
+        "icon": {
+          "w": "24px",
+          "h": "24px",
+          "lh": "24px",
+          "font": "18px"
+        },
+        "menuTextFont": "16px",
+        "resourceTexts": [
+          {
+            "cls": "",
+            "text": "260",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(23, 26, 35)"
+          },
+          {
+            "cls": "",
+            "text": "金币",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(89, 97, 115)"
+          },
+          {
+            "cls": "",
+            "text": "📚",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(154, 106, 18)"
+          },
+          {
+            "cls": "",
+            "text": "12",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(23, 26, 35)"
+          },
+          {
+            "cls": "",
+            "text": "学习天数",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(89, 97, 115)"
+          },
+          {
+            "cls": "",
+            "text": "📝",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(154, 106, 18)"
+          },
+          {
+            "cls": "",
+            "text": "0",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(23, 26, 35)"
+          },
+          {
+            "cls": "",
+            "text": "错题",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(89, 97, 115)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X215-R1-A02-430x932-dpr2",
+      "name": "成就页：圆角 12/18、统一阴影、进度条颜色（高进度金/低进度紫）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "成就页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "圆角 周常12/面板18/系列12"
+        },
+        {
+          "ok": true,
+          "msg": "面板统一阴影 0 2px 8px rgba(31,41,55,.05)"
+        },
+        {
+          "ok": true,
+          "msg": "存在进度条 .fill"
+        },
+        {
+          "ok": true,
+          "msg": "≥80% 进度条金色/完成态"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        },
+        "weeklyRadius": "12px",
+        "panelRadius": "18px",
+        "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+        "seriesRadius": "12px",
+        "tileRadius": null,
+        "fills": [
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "86%"
+          },
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "85%"
+          },
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "82%"
+          },
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "80%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "64%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "20%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "10%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "25%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "22%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "33%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "9%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "13%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "42%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "30%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "6%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "5%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "3%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "1%"
+          }
+        ],
+        "seriesCount": 31,
+        "panelCount": 2,
+        "fillAnalysis": {
+          "high": [
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "86%",
+              "pct": 86
+            },
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "85%",
+              "pct": 85
+            },
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "82%",
+              "pct": 82
+            },
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "80%",
+              "pct": 80
+            }
+          ],
+          "low": [
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "64%",
+              "pct": 64
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "20%",
+              "pct": 20
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "10%",
+              "pct": 10
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "25%",
+              "pct": 25
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "22%",
+              "pct": 22
+            }
+          ],
+          "total": 42
+        }
+      }
+    },
+    {
+      "id": "X215-R1-H01-H02-375x812-dpr2",
+      "name": "首页：每日任务区上移入首屏、收藏双入口横排、任务字号与对比度、全完成不降透明",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧 .companion-entry/.atlas-entry 已移除"
+        },
+        {
+          "ok": true,
+          "msg": "收藏区双入口共 2 枚"
+        },
+        {
+          "ok": true,
+          "msg": "两枚入口横排（同一行）"
+        },
+        {
+          "ok": true,
+          "msg": "两枚入口均在首屏内"
+        },
+        {
+          "ok": true,
+          "msg": "入口文案：学习伙伴/装扮·出游、知识图鉴/已收录 N/299"
+        },
+        {
+          "ok": true,
+          "msg": "每日任务区 top≈412（实测 412）"
+        },
+        {
+          "ok": true,
+          "msg": "每日任务区位于首屏内"
+        },
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏入口标题 16px / 说明 12px"
+        },
+        {
+          "ok": true,
+          "msg": ".four-name 12px"
+        },
+        {
+          "ok": true,
+          "msg": ".four-status 11px"
+        },
+        {
+          "ok": true,
+          "msg": "任务状态单行（高≈15px）"
+        },
+        {
+          "ok": true,
+          "msg": "默认状态对比度 ≥4.5（5.79）"
+        },
+        {
+          "ok": true,
+          "msg": "完成状态对比度 ≥4.5（4.63）"
+        },
+        {
+          "ok": true,
+          "msg": "任务卡 opacity=1（不整卡降透明）"
+        },
+        {
+          "ok": true,
+          "msg": "强制 .four-card.all 下任务卡 opacity 仍为 1"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 375,
+          "inner": 375,
+          "sh": 862
+        },
+        "taskTop": 412,
+        "taskTopViewport": 412,
+        "taskVisibleFirstScreen": true,
+        "collectRow": {
+          "x": 16,
+          "y": 218,
+          "w": 343,
+          "h": 64,
+          "right": 359,
+          "bottom": 282
+        },
+        "collectTitle": "16px",
+        "collectDesc": "12px",
+        "entries": [
+          {
+            "cls": "collect-entry collect-entry-partner",
+            "rect": {
+              "x": 16,
+              "y": 218,
+              "w": 167.5,
+              "h": 64,
+              "right": 183.5,
+              "bottom": 282
+            },
+            "title": "学习伙伴",
+            "desc": "装扮 · 出游",
+            "bg": "none"
+          },
+          {
+            "cls": "collect-entry collect-entry-atlas",
+            "rect": {
+              "x": 191.5,
+              "y": 218,
+              "w": 167.5,
+              "h": 64,
+              "right": 359,
+              "bottom": 282
+            },
+            "title": "知识图鉴",
+            "desc": "已收录 0/299",
+            "bg": "none"
+          }
+        ],
+        "oldCompanionEntry": 0,
+        "oldAtlasEntry": 0,
+        "fourCardCls": "four-card",
+        "fourCardBg": "rgb(249, 250, 251)",
+        "four": [
+          {
+            "cls": "four-item done",
+            "name": "复习",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/20 · 无到期0/20 · 无到期",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          },
+          {
+            "cls": "four-item",
+            "name": "闯关",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/60 · 还差60关0/60 · 差60关",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          },
+          {
+            "cls": "four-item",
+            "name": "喂饼干",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/1 · 还差 1 次0/1 · 还差 1 次",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          },
+          {
+            "cls": "four-item",
+            "name": "出游",
+            "nameFont": "12px",
+            "nameLh": "17px",
+            "status": "0/3 · 先喂饼干0/3 · 先喂饼干",
+            "statusFont": "11px",
+            "statusH": 15,
+            "opacity": "1"
+          }
+        ],
+        "fourStatusColor": "rgb(95, 99, 104)",
+        "fourStatusDoneColor": "rgb(107, 114, 128)",
+        "fourNameColor": "rgb(31, 41, 55)",
+        "firstScreenBottom": 812,
+        "allForced": {
+          "had": false,
+          "ops": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "bg": "rgba(0, 0, 0, 0)",
+          "paddingTop": "2px"
+        },
+        "contrast": {
+          "default": 5.79,
+          "done": 4.63,
+          "cardBg": "rgb(249, 250, 251)",
+          "statusColor": "rgb(95, 99, 104)",
+          "doneColor": "rgb(107, 114, 128)"
+        }
+      }
+    },
+    {
+      "id": "X215-R1-C01-C02-375x812-dpr2",
+      "name": "伙伴页：舞台 300×300、三入口、vital 高、喂食/出游 87px、规则弹层、禁用态可读",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 300×300（实测 300×300）"
+        },
+        {
+          "ok": true,
+          "msg": "舞台底部标签与状态不重叠"
+        },
+        {
+          "ok": true,
+          "msg": "舞台下三入口（衣橱/收藏/商店）"
+        },
+        {
+          "ok": true,
+          "msg": "vital 双行卡高≈93（实测 93）"
+        },
+        {
+          "ok": true,
+          "msg": "喂食/出游按钮高≈87（实测 87,87）"
+        },
+        {
+          "ok": true,
+          "msg": "长 tip 移除，规则入口存在"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱入口在 375 第二屏（docTop 915.5）"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态容器 opacity=1"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态背景/边框色符合"
+        },
+        {
+          "ok": true,
+          "msg": "禁用标题对比度 ≥4.5（5.64）"
+        },
+        {
+          "ok": true,
+          "msg": "禁用原因对比度 ≥4.5（4.59）"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态标题行不溢出"
+        },
+        {
+          "ok": true,
+          "msg": "禁用态保留“去答题 ›”"
+        },
+        {
+          "ok": true,
+          "msg": "规则弹层可打开并含概率/保底/出游说明"
+        },
+        {
+          "ok": true,
+          "msg": "规则弹层可关闭"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        },
+        "hero": {
+          "x": 37.5,
+          "y": 160,
+          "w": 300,
+          "h": 300,
+          "right": 337.5,
+          "bottom": 460
+        },
+        "heroOverlap": false,
+        "heroCanvas": {
+          "x": 37.5,
+          "y": 160,
+          "w": 300,
+          "h": 300,
+          "right": 337.5,
+          "bottom": 460
+        },
+        "quick": {
+          "x": 16,
+          "y": 472,
+          "w": 343,
+          "h": 52,
+          "right": 359,
+          "bottom": 524
+        },
+        "quickCount": 3,
+        "quickTexts": [
+          "衣橱",
+          "收藏",
+          "商店"
+        ],
+        "vital": {
+          "x": 16,
+          "y": 581.5,
+          "w": 343,
+          "h": 93,
+          "right": 359,
+          "bottom": 674.5
+        },
+        "actions": [
+          {
+            "cls": "companion-action is-disabled",
+            "rect": {
+              "x": 24,
+              "y": 694.5,
+              "w": 157.5,
+              "h": 87,
+              "right": 181.5,
+              "bottom": 781.5
+            },
+            "opacity": "1",
+            "bg": "rgb(242, 244, 248)",
+            "border": "rgb(226, 230, 239)",
+            "title": {
+              "text": "喂饼干",
+              "color": "rgb(89, 97, 115)",
+              "font": "15px"
+            },
+            "sub": {
+              "text": "金币不足 · 差 10",
+              "color": "rgb(104, 111, 124)",
+              "font": "13px"
+            },
+            "icon": {
+              "opacity": "0.5",
+              "filter": "grayscale(0.35)"
+            },
+            "link": {
+              "text": "去答题 ›",
+              "visible": true,
+              "color": "rgb(30, 58, 138)"
+            },
+            "headOverflow": 0
+          },
+          {
+            "cls": "companion-action is-disabled",
+            "rect": {
+              "x": 193.5,
+              "y": 694.5,
+              "w": 157.5,
+              "h": 87,
+              "right": 351,
+              "bottom": 781.5
+            },
+            "opacity": "1",
+            "bg": "rgb(242, 244, 248)",
+            "border": "rgb(226, 230, 239)",
+            "title": {
+              "text": "伙伴出游",
+              "color": "rgb(89, 97, 115)",
+              "font": "15px"
+            },
+            "sub": {
+              "text": "先完成今日答题",
+              "color": "rgb(104, 111, 124)",
+              "font": "13px"
+            },
+            "icon": {
+              "opacity": "0.5",
+              "filter": "grayscale(0.35)"
+            },
+            "link": {
+              "text": "去答题 ›",
+              "visible": true,
+              "color": "rgb(30, 58, 138)"
+            },
+            "headOverflow": 0
+          }
+        ],
+        "wardrobeDocTop": 915.5,
+        "tips": 0,
+        "ruleEntry": true,
+        "ruleEntryText": "出游次数、喂食与收藏概率规则?",
+        "vh": 812,
+        "contrast": {
+          "title": 5.64,
+          "sub": 4.59,
+          "titleColor": "rgb(89, 97, 115)",
+          "subColor": "rgb(104, 111, 124)"
+        },
+        "rules": {
+          "rulesOpened": true,
+          "len": 192,
+          "text": "玩法与概率说明✕喂食与出游当日答题并喂食后才能出游；每天 3 次：免费 1 次，付费第 1 次 30 金币、第 2 次 50 金币。收藏品概率与保底每次出游按稀有度概率出新（普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%，合计 15%）；没出新不会给重复藏品，改为空手带回通用残片 ×2 与定向学科专属残片 +1。连续 15 次没出新必出一件。"
+        }
+      }
+    },
+    {
+      "id": "X215-R1-W01-W02-W03-375x812-dpr2",
+      "name": "衣橱试穿：整页滚动、末排不被 dock 遮挡、卡片字号/状态/热区、dock 文案与颜色",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "衣橱无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "试穿态无内部滚动（整页滚动）"
+        },
+        {
+          "ok": true,
+          "msg": "顶栏 sticky 吸顶"
+        },
+        {
+          "ok": true,
+          "msg": "dock sticky bottom:0"
+        },
+        {
+          "ok": true,
+          "msg": "展开首分类并加载多批卡片"
+        },
+        {
+          "ok": true,
+          "msg": "商品卡名 14px/20px、两行区高 40px"
+        },
+        {
+          "ok": true,
+          "msg": "状态行 11px/16px 单行"
+        },
+        {
+          "ok": true,
+          "msg": "操作按钮高 38px（报告值）"
+        },
+        {
+          "ok": true,
+          "msg": "操作按钮 12px/圆角 999"
+        },
+        {
+          "ok": true,
+          "msg": "价格 13px + 金币图标且无“金币”文字"
+        },
+        {
+          "ok": true,
+          "msg": "图区比例≈1:0.82"
+        },
+        {
+          "ok": true,
+          "msg": ".pw-grid align-items:stretch"
+        },
+        {
+          "ok": true,
+          "msg": "成功选中一件金币件试穿"
+        },
+        {
+          "ok": true,
+          "msg": "dock 主行显示已选 1 件（已选 1 件）"
+        },
+        {
+          "ok": true,
+          "msg": "dock 显示合计（合计 200）"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行文案完整且不换行/不截断"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行可用宽≈160（实测 160）"
+        },
+        {
+          "ok": true,
+          "msg": "主按钮文案“购买并穿戴·X”"
+        },
+        {
+          "ok": true,
+          "msg": "主按钮品牌紫实心白字"
+        },
+        {
+          "ok": true,
+          "msg": "主按钮高 44px"
+        },
+        {
+          "ok": true,
+          "msg": "顶栏形象卡只显“试穿中 1 件 / 预览不保存…”"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底 dock 吸附视口底部"
+        },
+        {
+          "ok": true,
+          "msg": "末排价格/按钮完整位于 dock 上方"
+        },
+        {
+          "ok": true,
+          "msg": "末排与 dock 间距≈24（实测 24.3）"
+        },
+        {
+          "ok": true,
+          "msg": "搜索态按钮为“收起搜索”且收起后输入框移除"
+        },
+        {
+          "ok": true,
+          "msg": "选中不可购件（审核/待定/套装/成就）试穿"
+        },
+        {
+          "ok": true,
+          "msg": "buyable=0 时主按钮“仅预览”+data-disabled=true"
+        },
+        {
+          "ok": true,
+          "msg": "coins=0 选金币件点主按钮 → “金币不足 · 整单还差 X” toast"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "w01": {
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          },
+          "pw": {
+            "x": 16,
+            "y": -284.5,
+            "w": 343,
+            "h": 2912.8,
+            "right": 359,
+            "bottom": 2628.3,
+            "height": "2912.83px",
+            "overflow": "visible"
+          },
+          "head": {
+            "x": 17,
+            "y": 44,
+            "w": 341,
+            "h": 178.7,
+            "right": 358,
+            "bottom": 222.7,
+            "position": "sticky",
+            "top": "44px"
+          },
+          "scroll": {
+            "x": 17,
+            "y": -104.8,
+            "w": 341,
+            "h": 2667.1,
+            "right": 358,
+            "bottom": 2562.3,
+            "overflowY": "visible",
+            "scrollH": 2667,
+            "clientH": 2667
+          },
+          "dock": {
+            "x": 17,
+            "y": 747,
+            "w": 341,
+            "h": 65,
+            "right": 358,
+            "bottom": "0px",
+            "position": "sticky",
+            "paddingBottom": "10px"
+          },
+          "cardCount": 34,
+          "first": {
+            "nameFont": "14px",
+            "nameLh": "20px",
+            "nameH": 40,
+            "nameClamp": "2",
+            "subFont": "11px",
+            "subH": 16,
+            "priceFont": "13px",
+            "priceH": 18,
+            "actionH": 38,
+            "actionFont": "12px",
+            "actionRadius": "999px",
+            "artRatio": 1.22,
+            "artRect": {
+              "x": 36,
+              "y": -89.8,
+              "w": 86.3,
+              "h": 70.8,
+              "right": 122.3,
+              "bottom": -19
+            },
+            "cardRect": {
+              "x": 29,
+              "y": -96.8,
+              "w": 100.3,
+              "h": 212.8,
+              "right": 129.3,
+              "bottom": 116
+            }
+          },
+          "gridAlign": "stretch",
+          "meta": [
+            {
+              "id": "crown-cards",
+              "state": "achievement",
+              "name": "全卡王冠",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 20,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 36,
+                "y": 71,
+                "w": 86.3,
+                "h": 38,
+                "right": 122.3,
+                "bottom": 109
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 116
+            },
+            {
+              "id": "crown-atlas",
+              "state": "achievement",
+              "name": "图鉴王冠",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 20,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 144.3,
+                "y": 71,
+                "w": 86.3,
+                "h": 38,
+                "right": 230.7,
+                "bottom": 109
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 116
+            },
+            {
+              "id": "headwear-fivecrown",
+              "state": "achievement",
+              "name": "五科冠",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 20,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 252.7,
+                "y": 71,
+                "w": 86.3,
+                "h": 38,
+                "right": 339,
+                "bottom": 109
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 116
+            },
+            {
+              "id": "history-cap",
+              "state": "coins",
+              "name": "青衿学士冠",
+              "subOverflow": null,
+              "priceText": "200",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 36,
+                "y": 273.8,
+                "w": 86.3,
+                "h": 38,
+                "right": 122.3,
+                "bottom": 311.8
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 318.8
+            },
+            {
+              "id": "geography-hat",
+              "state": "coins",
+              "name": "经纬宽檐帽",
+              "subOverflow": null,
+              "priceText": "220",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 144.3,
+                "y": 273.8,
+                "w": 86.3,
+                "h": 38,
+                "right": 230.7,
+                "bottom": 311.8
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 318.8
+            },
+            {
+              "id": "morality-beret",
+              "state": "coins",
+              "name": "明德贝雷帽",
+              "subOverflow": null,
+              "priceText": "180",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 252.7,
+                "y": 273.8,
+                "w": 86.3,
+                "h": 38,
+                "right": 339,
+                "bottom": 311.8
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 318.8
+            },
+            {
+              "id": "biology-leafhat",
+              "state": "coins",
+              "name": "萌芽观察帽",
+              "subOverflow": null,
+              "priceText": "200",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 36,
+                "y": 476.6,
+                "w": 86.3,
+                "h": 38,
+                "right": 122.3,
+                "bottom": 514.6
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 521.6
+            },
+            {
+              "id": "chemistry-beret",
+              "state": "coins",
+              "name": "元素贝雷帽",
+              "subOverflow": null,
+              "priceText": "220",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 144.3,
+                "y": 476.6,
+                "w": 86.3,
+                "h": 38,
+                "right": 230.7,
+                "bottom": 514.6
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 521.6
+            },
+            {
+              "id": "hat-paper-boat",
+              "state": "coins",
+              "name": "小纸船航海帽",
+              "subOverflow": null,
+              "priceText": "260",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 252.7,
+                "y": 476.6,
+                "w": 86.3,
+                "h": 38,
+                "right": 339,
+                "bottom": 514.6
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 521.6
+            },
+            {
+              "id": "hat-magnifier",
+              "state": "coins",
+              "name": "探索放大镜",
+              "sub": "还差 60 金币",
+              "subTitle": "还差 60 金币",
+              "subOverflow": 0,
+              "priceText": "320",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 36,
+                "y": 697.4,
+                "w": 86.3,
+                "h": 38,
+                "right": 122.3,
+                "bottom": 735.4
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 742.4
+            },
+            {
+              "id": "hat-hourglass",
+              "state": "achievement",
+              "name": "时光沙漏帽",
+              "sub": "成就奖励 · 不可购买",
+              "subTitle": "成就奖励 · 不可购买",
+              "subOverflow": 20,
+              "priceText": "",
+              "priceFont": "13px",
+              "actionText": "成就预览",
+              "actionH": 38,
+              "actionRect": {
+                "x": 144.3,
+                "y": 697.4,
+                "w": 86.3,
+                "h": 38,
+                "right": 230.7,
+                "bottom": 735.4
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 742.4
+            },
+            {
+              "id": "hat-rain-cloud",
+              "state": "coins",
+              "name": "积雨云小帽",
+              "sub": "还差 100 金币",
+              "subTitle": "还差 100 金币",
+              "subOverflow": 0,
+              "priceText": "360",
+              "priceFont": "13px",
+              "actionText": "试穿",
+              "actionH": 38,
+              "actionRect": {
+                "x": 252.7,
+                "y": 697.4,
+                "w": 86.3,
+                "h": 38,
+                "right": 339,
+                "bottom": 735.4
+              },
+              "actionFont": "12px",
+              "actionRadius": "999px",
+              "bottom": 742.4
+            }
+          ],
+          "stickyTitle": "当前形象",
+          "stickySub": "自由搭配",
+          "hasPriceWord": false,
+          "coinIcon": true
+        },
+        "hit": {
+          "rect": {
+            "w": 86.3,
+            "h": 38
+          },
+          "padding": "0px 4px",
+          "pseudoBefore": "none",
+          "pseudoAfter": "\"\"",
+          "hitAtMinus6": false,
+          "hitAtPlus6": false,
+          "aboveCls": null,
+          "belowCls": null
+        },
+        "dock": {
+          "picked": {
+            "name": "青衿学士冠",
+            "action": "试穿",
+            "price": "200"
+          },
+          "dock": {
+            "x": 17,
+            "y": 747,
+            "w": 341,
+            "h": 65,
+            "right": 358,
+            "bottom": 812
+          },
+          "title": "已选 1 件",
+          "total": "合计 200",
+          "sub": {
+            "text": "预览不保存，购买后自动穿上",
+            "sw": 160,
+            "cw": 160,
+            "overflow": 0,
+            "font": "12px"
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "cls": "pw-dock-btn is-text",
+              "dataDisabled": null,
+              "rect": {
+                "x": 191,
+                "y": 758,
+                "w": 32,
+                "h": 44,
+                "right": 223,
+                "bottom": 802
+              },
+              "bg": "rgba(0, 0, 0, 0)",
+              "color": "rgb(89, 96, 116)",
+              "font": "12px"
+            },
+            {
+              "text": "购买并穿戴·200",
+              "cls": "pw-dock-btn is-primary",
+              "dataDisabled": "false",
+              "rect": {
+                "x": 227,
+                "y": 758,
+                "w": 121,
+                "h": 44,
+                "right": 348,
+                "bottom": 802
+              },
+              "bg": "rgb(90, 103, 216)",
+              "color": "rgb(255, 255, 255)",
+              "font": "13px"
+            }
+          ],
+          "stickyTitle": "试穿中 1 件",
+          "stickySub": "预览不保存，购买后自动穿上"
+        },
+        "bottom": {
+          "scrollY": 3148,
+          "target": 3147.7,
+          "maxY": 5380,
+          "lastDocBottom": 3870.7,
+          "lastCard": {
+            "top": 510,
+            "bottom": 722.7,
+            "h": 212.8
+          },
+          "acts": [
+            {
+              "cls": "pw-price",
+              "top": 655.7,
+              "bottom": 673.7,
+              "h": 18
+            },
+            {
+              "cls": "pw-action is-locked",
+              "top": 677.7,
+              "bottom": 715.7,
+              "h": 38
+            }
+          ],
+          "maxActBottom": 715.7,
+          "dock": {
+            "top": 747,
+            "bottom": 812,
+            "h": 65
+          },
+          "dockAtViewportBottom": true,
+          "gap": 24.3,
+          "actionVisibleAboveDock": true,
+          "cardAboveDock": true,
+          "vh": 812
+        },
+        "search": {
+          "ran": true,
+          "txtOpen": "收起搜索",
+          "txtClose": "搜索",
+          "hasInput": true,
+          "hasInputAfter": false
+        },
+        "broke": {
+          "broke": {
+            "name": "全卡王冠",
+            "action": "成就预览",
+            "state": "achievement"
+          },
+          "dockBroke": [
+            {
+              "text": "清空",
+              "cls": "pw-dock-btn is-text",
+              "dataDisabled": null,
+              "bg": "rgba(0, 0, 0, 0)",
+              "color": "rgb(89, 96, 116)",
+              "opacity": "1",
+              "h": 44
+            },
+            {
+              "text": "仅预览",
+              "cls": "pw-dock-btn is-primary is-disabled",
+              "dataDisabled": "true",
+              "bg": "rgb(239, 241, 248)",
+              "color": "rgb(101, 108, 126)",
+              "opacity": "1",
+              "h": 44
+            }
+          ]
+        },
+        "coinBroke": {
+          "coinPick": {
+            "name": "青衿学士冠",
+            "action": "试穿"
+          },
+          "tOk": true,
+          "toastText": "金币不足 · 整单还差 200"
+        }
+      }
+    },
+    {
+      "id": "X215-R1-S01-375x812-dpr2",
+      "name": "金币商店：单按钮三态（可买/金币不足/使用中/佩戴）+ 去赚金币回首页",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "至少 3 个商店行（徽章）"
+        },
+        {
+          "ok": true,
+          "msg": "80 金币：金底/字、高 44px、行高 64、无赚币入口"
+        },
+        {
+          "ok": true,
+          "msg": "存在金币不足行"
+        },
+        {
+          "ok": true,
+          "msg": "不足行样式（金币不足·差20）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行文字对比度 ≥4.5（6.21）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行含“去赚金币 ›”12px"
+        },
+        {
+          "ok": true,
+          "msg": "不足行样式（金币不足·差80）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行文字对比度 ≥4.5（6.21）"
+        },
+        {
+          "ok": true,
+          "msg": "不足行含“去赚金币 ›”12px"
+        },
+        {
+          "ok": true,
+          "msg": "旧 .shop-row-price/.shop-row-owned 已移除"
+        },
+        {
+          "ok": true,
+          "msg": "点击“去赚金币”关闭商店并回首页"
+        },
+        {
+          "ok": true,
+          "msg": "已拥有+当前：使用中浅绿无赚币入口"
+        },
+        {
+          "ok": true,
+          "msg": "已拥有未佩戴：单动作“佩戴”"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "poor": {
+          "rows": [
+            {
+              "name": "星际旅人",
+              "h": 64,
+              "btnText": "80 金币",
+              "cls": "shop-btn",
+              "bg": "rgb(255, 246, 228)",
+              "border": "rgba(0, 0, 0, 0)",
+              "color": "rgb(180, 83, 9)",
+              "hBtn": 44,
+              "earn": null,
+              "oldPrice": false,
+              "oldOwned": false
+            },
+            {
+              "name": "博学之士",
+              "h": 74,
+              "btnText": "金币不足·差20",
+              "cls": "shop-btn is-poor",
+              "bg": "rgb(255, 255, 255)",
+              "border": "rgb(216, 220, 229)",
+              "color": "rgb(89, 97, 115)",
+              "hBtn": 44,
+              "earn": {
+                "text": "去赚金币 ›",
+                "color": "rgb(30, 58, 138)",
+                "font": "12px"
+              },
+              "oldPrice": false,
+              "oldOwned": false
+            },
+            {
+              "name": "知识王者",
+              "h": 74,
+              "btnText": "金币不足·差80",
+              "cls": "shop-btn is-poor",
+              "bg": "rgb(255, 255, 255)",
+              "border": "rgb(216, 220, 229)",
+              "color": "rgb(89, 97, 115)",
+              "hBtn": 44,
+              "earn": {
+                "text": "去赚金币 ›",
+                "color": "rgb(30, 58, 138)",
+                "font": "12px"
+              },
+              "oldPrice": false,
+              "oldOwned": false
+            }
+          ],
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        },
+        "nav": {
+          "hash": "#/",
+          "shopOpen": false,
+          "homeVisible": true
+        },
+        "active": {
+          "name": "星际旅人",
+          "text": "使用中",
+          "cls": "shop-btn is-owned is-active",
+          "bg": "rgb(236, 253, 245)",
+          "color": "rgb(4, 120, 87)",
+          "earn": false
+        },
+        "idle": {
+          "text": "佩戴",
+          "cls": "shop-btn is-owned",
+          "earn": false
+        }
+      }
+    },
+    {
+      "id": "X215-R1-P01-P02-X03-375x812-dpr2",
+      "name": "个人页：头部 138/重叠 16/总高 277/首菜单≈289、0 摘录无红 0、进度胶囊、菜单图标 24",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "个人页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "user-card 高≈138（实测 138）"
+        },
+        {
+          "ok": true,
+          "msg": "头像 68×68（实测 68×68）"
+        },
+        {
+          "ok": true,
+          "msg": "称号卡与头部重叠≈16（实测 16）"
+        },
+        {
+          "ok": true,
+          "msg": "头部总高 250–285（实测 277）"
+        },
+        {
+          "ok": true,
+          "msg": "首菜单 y≈289（实测 289）"
+        },
+        {
+          "ok": true,
+          "msg": "无红色 0 徽章"
+        },
+        {
+          "ok": true,
+          "msg": "菜单图标槽 24×24"
+        },
+        {
+          "ok": true,
+          "msg": "菜单文字 16px"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        },
+        "userCard": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 138,
+          "right": 375,
+          "bottom": 138
+        },
+        "titleCard": {
+          "x": 16,
+          "y": 122,
+          "w": 343,
+          "h": 95,
+          "right": 359,
+          "bottom": 217
+        },
+        "resources": {
+          "x": 16,
+          "y": 229,
+          "w": 343,
+          "h": 48,
+          "right": 359,
+          "bottom": 277
+        },
+        "firstMenu": {
+          "x": 16,
+          "y": 289,
+          "w": 343,
+          "h": 534,
+          "right": 359,
+          "bottom": 823
+        },
+        "avatar": {
+          "x": 20,
+          "y": 20,
+          "w": 68,
+          "h": 68,
+          "right": 88,
+          "bottom": 88
+        },
+        "titleOverlap": 16,
+        "headerTotal": 277,
+        "badges": [
+          {
+            "text": "本周 0/8",
+            "bg": "rgb(240, 243, 255)",
+            "color": "rgb(30, 58, 138)",
+            "cls": "menu-badge atlas-badge"
+          },
+          {
+            "text": "已收录 0/299",
+            "bg": "rgb(240, 243, 255)",
+            "color": "rgb(30, 58, 138)",
+            "cls": "menu-badge atlas-badge"
+          }
+        ],
+        "redZero": false,
+        "excerptText": "📝我的摘录›",
+        "excerptBadge": null,
+        "pills": [],
+        "icon": {
+          "w": "24px",
+          "h": "24px",
+          "lh": "24px",
+          "font": "18px"
+        },
+        "menuTextFont": "16px",
+        "resourceTexts": [
+          {
+            "cls": "",
+            "text": "260",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(23, 26, 35)"
+          },
+          {
+            "cls": "",
+            "text": "金币",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(89, 97, 115)"
+          },
+          {
+            "cls": "",
+            "text": "📚",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(154, 106, 18)"
+          },
+          {
+            "cls": "",
+            "text": "12",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(23, 26, 35)"
+          },
+          {
+            "cls": "",
+            "text": "学习天数",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(89, 97, 115)"
+          },
+          {
+            "cls": "",
+            "text": "📝",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(154, 106, 18)"
+          },
+          {
+            "cls": "",
+            "text": "0",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(23, 26, 35)"
+          },
+          {
+            "cls": "",
+            "text": "错题",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(89, 97, 115)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X215-R1-A02-375x812-dpr2",
+      "name": "成就页：圆角 12/18、统一阴影、进度条颜色（高进度金/低进度紫）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "成就页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "圆角 周常12/面板18/系列12"
+        },
+        {
+          "ok": true,
+          "msg": "面板统一阴影 0 2px 8px rgba(31,41,55,.05)"
+        },
+        {
+          "ok": true,
+          "msg": "存在进度条 .fill"
+        },
+        {
+          "ok": true,
+          "msg": "≥80% 进度条金色/完成态"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        },
+        "weeklyRadius": "12px",
+        "panelRadius": "18px",
+        "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+        "seriesRadius": "12px",
+        "tileRadius": null,
+        "fills": [
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "86%"
+          },
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "85%"
+          },
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "82%"
+          },
+          {
+            "cls": "fill is-near",
+            "bg": "rgb(242, 169, 59)",
+            "width": "80%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "64%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "20%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "10%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "25%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "22%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "33%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "0%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "9%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "13%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "42%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "30%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "6%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "5%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "3%"
+          },
+          {
+            "cls": "fill",
+            "bg": "rgb(90, 103, 216)",
+            "width": "1%"
+          }
+        ],
+        "seriesCount": 31,
+        "panelCount": 2,
+        "fillAnalysis": {
+          "high": [
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "86%",
+              "pct": 86
+            },
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "85%",
+              "pct": 85
+            },
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "82%",
+              "pct": 82
+            },
+            {
+              "cls": "fill is-near",
+              "bg": "rgb(242, 169, 59)",
+              "width": "80%",
+              "pct": 80
+            }
+          ],
+          "low": [
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "64%",
+              "pct": 64
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "20%",
+              "pct": 20
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "10%",
+              "pct": 10
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "25%",
+              "pct": 25
+            },
+            {
+              "cls": "fill",
+              "bg": "rgb(90, 103, 216)",
+              "width": "22%",
+              "pct": 22
+            }
+          ],
+          "total": 42
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 13,
+    "assertions": 183,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T16:01:01.457Z",
+  "passed": true
+}

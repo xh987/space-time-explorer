@@ -1,0 +1,2090 @@
+{
+  "name": "reg2c",
+  "startedAt": "2026-12-20T12:32:39.621Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "X215-R2-9-430x932-dpr2",
+      "name": "视口 430x932-dpr2：首页/伙伴 3D/衣橱整页滚动+末排/试穿 dock/商店/收藏详情（缓冲/阴影/释放）/答题/个人/成就；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页双入口与任务名 12px"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 300×300"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且接近 300"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "卡片操作按钮 38px（各视口一致）"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底末排完整露出且距 dock≈24"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底 dock 吸底、无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行不溢出（单行省略范围在自身内）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部 dock 可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页头≈121（100/100 含集齐横幅 ≤205）"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情大卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "canvas 缓冲=槽位 CSS×DPR（期望 284×284，实测 284×284）"
+        },
+        {
+          "ok": true,
+          "msg": "430 DPR2 canvas 缓冲 284×284"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏/芯片就绪"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后无残留 canvas 且上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "作答前后选项均 60px"
+        },
+        {
+          "ok": true,
+          "msg": "星芽挂件不遮导航标题"
+        },
+        {
+          "ok": true,
+          "msg": "未选项不淡化"
+        },
+        {
+          "ok": true,
+          "msg": "个人页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "个人页头部 138/重叠 16/总高 277/无红 0"
+        },
+        {
+          "ok": true,
+          "msg": "成就页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "成就页圆角/阴影规范"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 2
+        },
+        "homeOverflow": 0,
+        "home": {
+          "taskTop": 452.5,
+          "entries": 2,
+          "fourFonts": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "fourStatus": [
+            {
+              "h": 15,
+              "text": "0/20 · 无到期0/20 · 无到期"
+            },
+            {
+              "h": 15,
+              "text": "0/60 · 还差60关0/60 · 差60关"
+            },
+            {
+              "h": 15,
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次"
+            },
+            {
+              "h": 15,
+              "text": "0/3 · 先答题0/3 · 先答题"
+            }
+          ]
+        },
+        "companionOverflow": 0,
+        "hero": {
+          "heroWrap": {
+            "l": 65,
+            "t": -1145.3,
+            "r": 365,
+            "b": -845.3,
+            "w": 300,
+            "h": 300
+          },
+          "hero": {
+            "l": 65,
+            "t": -1145.3,
+            "r": 365,
+            "b": -845.3,
+            "w": 300,
+            "h": 300
+          }
+        },
+        "overview": {
+          "l": 18,
+          "r": 412,
+          "rows": 14,
+          "maxRowR": 399,
+          "minSideL": 333
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 31,
+          "gridR": 399,
+          "pwL": 18,
+          "pwR": 412,
+          "cardMaxR": 399,
+          "cardMinW": 117.09375,
+          "scSW": 391,
+          "scCW": 391,
+          "ov": 0,
+          "actionMinH": 38
+        },
+        "bottom": {
+          "cards": 46,
+          "scrollY": 4172,
+          "target": 4172,
+          "lastBottom": 843.2,
+          "maxAct": 836.2,
+          "dockTop": 867,
+          "dockBottom": 932,
+          "gap": 23.8,
+          "vh": 932,
+          "ok": true,
+          "dockAtBottom": true,
+          "overflow": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 19,
+            "t": 866,
+            "r": 411,
+            "b": 931
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 244,
+              "r": 276,
+              "t": 877,
+              "b": 921,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买并穿戴·720",
+              "action": "buy-all",
+              "l": 280,
+              "r": 401,
+              "t": 877,
+              "b": 921,
+              "hitInBtn": true
+            }
+          ],
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。",
+          "sub": "预览不保存，购买后自动穿上",
+          "subOverflow": 0
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 7,
+            "r": 423,
+            "w": 416
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 932,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 922,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 7,
+            "r": 423
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 411,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 401,
+          "minW": 71,
+          "headH": 193.5,
+          "firstCellY": 350.5,
+          "firstCellDocY": 350.5,
+          "completeBanner": true
+        },
+        "detail": {
+          "card": {
+            "l": 84.3,
+            "t": 84,
+            "r": 345.7,
+            "b": 467,
+            "w": 261.4,
+            "h": 383
+          },
+          "cv": {
+            "l": 143.8,
+            "t": 155.8,
+            "r": 286.1,
+            "b": 298.1,
+            "w": 142.3,
+            "h": 142.3
+          },
+          "cvInfo": {
+            "attrW": 284,
+            "attrH": 284,
+            "slotW": 142.3,
+            "slotH": 142.3,
+            "expW": 284,
+            "expH": 284
+          }
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false,
+          "chip": "3D · 可旋转"
+        },
+        "end": {
+          "canvas": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "gameOverflow": 0,
+        "game": {
+          "before": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "overlap": false,
+            "dock": {
+              "w": 40,
+              "h": 40,
+              "right": 422
+            },
+            "footerPad": null
+          },
+          "after": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "dimOpacity": "1",
+            "dimBg": "rgb(249, 250, 251)",
+            "footerPad": "10px 20px",
+            "footerH": 125
+          }
+        },
+        "profileOverflow": 0,
+        "profile": {
+          "userCard": {
+            "y": 0,
+            "h": 138,
+            "b": 138
+          },
+          "overlap": 16,
+          "headerTotal": 277,
+          "firstMenuY": 289,
+          "redZero": false
+        },
+        "achOverflow": 0,
+        "ach": {
+          "weeklyRadius": "12px",
+          "panelRadius": "18px",
+          "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+          "seriesRadius": "12px",
+          "fills": [
+            {
+              "pct": 60,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 50,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 36,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 23,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 20,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 10,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            }
+          ]
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0
+        }
+      }
+    },
+    {
+      "id": "X215-R2-9-430x932-dpr3",
+      "name": "视口 430x932-dpr3：首页/伙伴 3D/衣橱整页滚动+末排/试穿 dock/商店/收藏详情（缓冲/阴影/释放）/答题/个人/成就；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页双入口与任务名 12px"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 300×300"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且接近 300"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "卡片操作按钮 38px（各视口一致）"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底末排完整露出且距 dock≈24"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底 dock 吸底、无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行不溢出（单行省略范围在自身内）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部 dock 可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页头≈121（100/100 含集齐横幅 ≤205）"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情大卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "canvas 缓冲=槽位 CSS×DPR（期望 426×426，实测 426×426）"
+        },
+        {
+          "ok": true,
+          "msg": "430 DPR3 canvas 缓冲 426×426"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏/芯片就绪"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后无残留 canvas 且上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "作答前后选项均 60px"
+        },
+        {
+          "ok": true,
+          "msg": "星芽挂件不遮导航标题"
+        },
+        {
+          "ok": true,
+          "msg": "未选项不淡化"
+        },
+        {
+          "ok": true,
+          "msg": "个人页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "个人页头部 138/重叠 16/总高 277/无红 0"
+        },
+        {
+          "ok": true,
+          "msg": "成就页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "成就页圆角/阴影规范"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 430,
+          "height": 932,
+          "dpr": 3
+        },
+        "homeOverflow": 0,
+        "home": {
+          "taskTop": 452.5,
+          "entries": 2,
+          "fourFonts": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "fourStatus": [
+            {
+              "h": 15,
+              "text": "0/20 · 无到期0/20 · 无到期"
+            },
+            {
+              "h": 15,
+              "text": "0/60 · 还差60关0/60 · 差60关"
+            },
+            {
+              "h": 15,
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次"
+            },
+            {
+              "h": 15,
+              "text": "0/3 · 先答题0/3 · 先答题"
+            }
+          ]
+        },
+        "companionOverflow": 0,
+        "hero": {
+          "heroWrap": {
+            "l": 65,
+            "t": -1145.3,
+            "r": 365,
+            "b": -845.3,
+            "w": 300,
+            "h": 300
+          },
+          "hero": {
+            "l": 65,
+            "t": -1145.3,
+            "r": 365,
+            "b": -845.3,
+            "w": 300,
+            "h": 300
+          }
+        },
+        "overview": {
+          "l": 18,
+          "r": 412,
+          "rows": 14,
+          "maxRowR": 399,
+          "minSideL": 333
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 31,
+          "gridR": 399,
+          "pwL": 18,
+          "pwR": 412,
+          "cardMaxR": 399,
+          "cardMinW": 117.09375,
+          "scSW": 391,
+          "scCW": 391,
+          "ov": 0,
+          "actionMinH": 38
+        },
+        "bottom": {
+          "cards": 46,
+          "scrollY": 4172,
+          "target": 4172,
+          "lastBottom": 843.2,
+          "maxAct": 836.2,
+          "dockTop": 867,
+          "dockBottom": 932,
+          "gap": 23.8,
+          "vh": 932,
+          "ok": true,
+          "dockAtBottom": true,
+          "overflow": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 19,
+            "t": 866,
+            "r": 411,
+            "b": 931
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 244,
+              "r": 276,
+              "t": 877,
+              "b": 921,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买并穿戴·720",
+              "action": "buy-all",
+              "l": 280,
+              "r": 401,
+              "t": 877,
+              "b": 921,
+              "hitInBtn": true
+            }
+          ],
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。",
+          "sub": "预览不保存，购买后自动穿上",
+          "subOverflow": 0
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 7,
+            "r": 423,
+            "w": 416
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 932,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 922,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 7,
+            "r": 423
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 411,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 401,
+          "minW": 71,
+          "headH": 193.5,
+          "firstCellY": 350.5,
+          "firstCellDocY": 350.5,
+          "completeBanner": true
+        },
+        "detail": {
+          "card": {
+            "l": 84.3,
+            "t": 84,
+            "r": 345.7,
+            "b": 467,
+            "w": 261.4,
+            "h": 383
+          },
+          "cv": {
+            "l": 143.8,
+            "t": 155.8,
+            "r": 286.1,
+            "b": 298.1,
+            "w": 142.3,
+            "h": 142.3
+          },
+          "cvInfo": {
+            "attrW": 426,
+            "attrH": 426,
+            "slotW": 142.3,
+            "slotH": 142.3,
+            "expW": 426,
+            "expH": 426
+          }
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false,
+          "chip": "3D · 可旋转"
+        },
+        "end": {
+          "canvas": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "gameOverflow": 0,
+        "game": {
+          "before": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "overlap": false,
+            "dock": {
+              "w": 40,
+              "h": 40,
+              "right": 422
+            },
+            "footerPad": null
+          },
+          "after": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "dimOpacity": "1",
+            "dimBg": "rgb(249, 250, 251)",
+            "footerPad": "10px 20px",
+            "footerH": 125
+          }
+        },
+        "profileOverflow": 0,
+        "profile": {
+          "userCard": {
+            "y": 0,
+            "h": 138,
+            "b": 138
+          },
+          "overlap": 16,
+          "headerTotal": 277,
+          "firstMenuY": 289,
+          "redZero": false
+        },
+        "achOverflow": 0,
+        "ach": {
+          "weeklyRadius": "12px",
+          "panelRadius": "18px",
+          "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+          "seriesRadius": "12px",
+          "fills": [
+            {
+              "pct": 60,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 50,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 36,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 23,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 20,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 10,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            }
+          ]
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0
+        }
+      }
+    },
+    {
+      "id": "X215-R2-9-375x812-dpr2",
+      "name": "视口 375x812-dpr2：首页/伙伴 3D/衣橱整页滚动+末排/试穿 dock/商店/收藏详情（缓冲/阴影/释放）/答题/个人/成就；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页双入口与任务名 12px"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 300×300"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且接近 300"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "卡片操作按钮 38px（各视口一致）"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底末排完整露出且距 dock≈24"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底 dock 吸底、无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行不溢出（单行省略范围在自身内）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部 dock 可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页头≈121（100/100 含集齐横幅 ≤205）"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情大卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "canvas 缓冲=槽位 CSS×DPR（期望 248×248，实测 248×248）"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR2 canvas 缓冲 248×248"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏/芯片就绪"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后无残留 canvas 且上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "作答前后选项均 60px"
+        },
+        {
+          "ok": true,
+          "msg": "星芽挂件不遮导航标题"
+        },
+        {
+          "ok": true,
+          "msg": "未选项不淡化"
+        },
+        {
+          "ok": true,
+          "msg": "个人页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "个人页头部 138/重叠 16/总高 277/无红 0"
+        },
+        {
+          "ok": true,
+          "msg": "成就页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "成就页圆角/阴影规范"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 2
+        },
+        "homeOverflow": 0,
+        "home": {
+          "taskTop": 412,
+          "entries": 2,
+          "fourFonts": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "fourStatus": [
+            {
+              "h": 15,
+              "text": "0/20 · 无到期0/20 · 无到期"
+            },
+            {
+              "h": 15,
+              "text": "0/60 · 还差60关0/60 · 差60关"
+            },
+            {
+              "h": 15,
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次"
+            },
+            {
+              "h": 15,
+              "text": "0/3 · 先答题0/3 · 先答题"
+            }
+          ]
+        },
+        "companionOverflow": 0,
+        "hero": {
+          "heroWrap": {
+            "l": 37.5,
+            "t": -1202,
+            "r": 337.5,
+            "b": -902,
+            "w": 300,
+            "h": 300
+          },
+          "hero": {
+            "l": 37.5,
+            "t": -1202,
+            "r": 337.5,
+            "b": -902,
+            "w": 300,
+            "h": 300
+          }
+        },
+        "overview": {
+          "l": 16,
+          "r": 359,
+          "rows": 14,
+          "maxRowR": 346,
+          "minSideL": 281
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 29,
+          "gridR": 346,
+          "pwL": 16,
+          "pwR": 359,
+          "cardMaxR": 346,
+          "cardMinW": 100.328125,
+          "scSW": 341,
+          "scCW": 341,
+          "ov": 0,
+          "actionMinH": 38
+        },
+        "bottom": {
+          "cards": 46,
+          "scrollY": 4067,
+          "target": 4067,
+          "lastBottom": 722.9,
+          "maxAct": 715.9,
+          "dockTop": 747,
+          "dockBottom": 812,
+          "gap": 24.1,
+          "vh": 812,
+          "ok": true,
+          "dockAtBottom": true,
+          "overflow": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 17,
+            "t": 541,
+            "r": 358,
+            "b": 606
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 191,
+              "r": 223,
+              "t": 552,
+              "b": 596,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买并穿戴·720",
+              "action": "buy-all",
+              "l": 227,
+              "r": 348,
+              "t": 552,
+              "b": 596,
+              "hitInBtn": true
+            }
+          ],
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。",
+          "sub": "预览不保存，购买后自动穿上",
+          "subOverflow": 0
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 6,
+            "r": 369,
+            "w": 363
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 812,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 802,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 6,
+            "r": 369
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 357,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 348,
+          "minW": 62,
+          "headH": 193.5,
+          "firstCellY": 347.6,
+          "firstCellDocY": 347.6,
+          "completeBanner": true
+        },
+        "detail": {
+          "card": {
+            "l": 73.5,
+            "t": 84,
+            "r": 301.5,
+            "b": 418,
+            "w": 228,
+            "h": 334
+          },
+          "cv": {
+            "l": 125.5,
+            "t": 149.7,
+            "r": 249.5,
+            "b": 273.8,
+            "w": 124.1,
+            "h": 124.1
+          },
+          "cvInfo": {
+            "attrW": 248,
+            "attrH": 248,
+            "slotW": 124.1,
+            "slotH": 124.1,
+            "expW": 248,
+            "expH": 248
+          }
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false,
+          "chip": "3D · 可旋转"
+        },
+        "end": {
+          "canvas": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "gameOverflow": 0,
+        "game": {
+          "before": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "overlap": false,
+            "dock": {
+              "w": 40,
+              "h": 40,
+              "right": 367
+            },
+            "footerPad": null
+          },
+          "after": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "dimOpacity": "1",
+            "dimBg": "rgb(249, 250, 251)",
+            "footerPad": "10px 20px",
+            "footerH": 125
+          }
+        },
+        "profileOverflow": 0,
+        "profile": {
+          "userCard": {
+            "y": 0,
+            "h": 138,
+            "b": 138
+          },
+          "overlap": 16,
+          "headerTotal": 277,
+          "firstMenuY": 289,
+          "redZero": false
+        },
+        "achOverflow": 0,
+        "ach": {
+          "weeklyRadius": "12px",
+          "panelRadius": "18px",
+          "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+          "seriesRadius": "12px",
+          "fills": [
+            {
+              "pct": 60,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 50,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 36,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 23,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 20,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 10,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            }
+          ]
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0
+        }
+      }
+    },
+    {
+      "id": "X215-R2-9-375x812-dpr3",
+      "name": "视口 375x812-dpr3：首页/伙伴 3D/衣橱整页滚动+末排/试穿 dock/商店/收藏详情（缓冲/阴影/释放）/答题/个人/成就；console/failedResponses 归零",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "首页双入口与任务名 12px"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 300×300"
+        },
+        {
+          "ok": true,
+          "msg": "3D 舞台 canvas 未溢出且接近 300"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱总览 14 行在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "衣橱展开：三列网格 + 首批 12 张"
+        },
+        {
+          "ok": true,
+          "msg": "展开长网格无横向溢出、卡宽 ≥88"
+        },
+        {
+          "ok": true,
+          "msg": "卡片操作按钮 38px（各视口一致）"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底末排完整露出且距 dock≈24"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底 dock 吸底、无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "潜水盔试穿横幅出现"
+        },
+        {
+          "ok": true,
+          "msg": "试穿 dock 在视口内且含 ≥2 按钮"
+        },
+        {
+          "ok": true,
+          "msg": "dock 每个按钮命中测试落在按钮自身"
+        },
+        {
+          "ok": true,
+          "msg": "dock 副行不溢出（单行省略范围在自身内）"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉 14 分类、面板与返回按钮在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉底部 dock 可命中"
+        },
+        {
+          "ok": true,
+          "msg": "商店抽屉展开眼镜：三列 12 张、无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏列表无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏 9 格/≥3 列/未溢出/宽≥60"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页头≈121（100/100 含集齐横幅 ≤205）"
+        },
+        {
+          "ok": true,
+          "msg": "收藏详情实时 3D 就绪"
+        },
+        {
+          "ok": true,
+          "msg": "详情大卡完整在视口内"
+        },
+        {
+          "ok": true,
+          "msg": "canvas 缓冲=槽位 CSS×DPR（期望 372×372，实测 372×372）"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 canvas 缓冲 372×372"
+        },
+        {
+          "ok": true,
+          "msg": "阴影开启/无开关/静态层隐藏/芯片就绪"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后无残留 canvas 且上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 展开 100 格无溢出"
+        },
+        {
+          "ok": true,
+          "msg": "375 DPR3 长列表逐段懒加载无破图"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "作答前后选项均 60px"
+        },
+        {
+          "ok": true,
+          "msg": "星芽挂件不遮导航标题"
+        },
+        {
+          "ok": true,
+          "msg": "未选项不淡化"
+        },
+        {
+          "ok": true,
+          "msg": "个人页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "个人页头部 138/重叠 16/总高 277/无红 0"
+        },
+        {
+          "ok": true,
+          "msg": "成就页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "成就页圆角/阴影规范"
+        },
+        {
+          "ok": true,
+          "msg": "本视口 consoleErrors / failedResponses / pageErrors 均为 0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "dpr": 3
+        },
+        "homeOverflow": 0,
+        "home": {
+          "taskTop": 412,
+          "entries": 2,
+          "fourFonts": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "fourStatus": [
+            {
+              "h": 15,
+              "text": "0/20 · 无到期0/20 · 无到期"
+            },
+            {
+              "h": 15,
+              "text": "0/60 · 还差60关0/60 · 差60关"
+            },
+            {
+              "h": 15,
+              "text": "0/1 · 还差 1 次0/1 · 还差 1 次"
+            },
+            {
+              "h": 15,
+              "text": "0/3 · 先答题0/3 · 先答题"
+            }
+          ]
+        },
+        "companionOverflow": 0,
+        "hero": {
+          "heroWrap": {
+            "l": 37.5,
+            "t": -1202,
+            "r": 337.5,
+            "b": -902,
+            "w": 300,
+            "h": 300
+          },
+          "hero": {
+            "l": 37.5,
+            "t": -1202,
+            "r": 337.5,
+            "b": -902,
+            "w": 300,
+            "h": 300
+          }
+        },
+        "overview": {
+          "l": 16,
+          "r": 359,
+          "rows": 14,
+          "maxRowR": 346,
+          "minSideL": 281
+        },
+        "grid": {
+          "cols": 3,
+          "lefts": 3,
+          "cards": 12,
+          "gridL": 29,
+          "gridR": 346,
+          "pwL": 16,
+          "pwR": 359,
+          "cardMaxR": 346,
+          "cardMinW": 100.328125,
+          "scSW": 341,
+          "scCW": 341,
+          "ov": 0,
+          "actionMinH": 38
+        },
+        "bottom": {
+          "cards": 46,
+          "scrollY": 4067,
+          "target": 4067,
+          "lastBottom": 722.9,
+          "maxAct": 715.9,
+          "dockTop": 747,
+          "dockBottom": 812,
+          "gap": 24.1,
+          "vh": 812,
+          "ok": true,
+          "dockAtBottom": true,
+          "overflow": 0
+        },
+        "dock": {
+          "dock": {
+            "l": 17,
+            "t": 541,
+            "r": 358,
+            "b": 606
+          },
+          "btns": [
+            {
+              "text": "清空",
+              "action": "clear-tryon",
+              "l": 191,
+              "r": 223,
+              "t": 552,
+              "b": 596,
+              "hitInBtn": true
+            },
+            {
+              "text": "购买并穿戴·720",
+              "action": "buy-all",
+              "l": 227,
+              "r": 348,
+              "t": 552,
+              "b": 596,
+              "hitInBtn": true
+            }
+          ],
+          "banner": "试穿潜水盔会暂时隐藏眼镜、面饰、耳饰、发夹；购买后才会真正取下。",
+          "sub": "预览不保存，购买后自动穿上",
+          "subOverflow": 0
+        },
+        "shopOverflow": 0,
+        "shop": {
+          "pw": {
+            "l": 6,
+            "r": 369,
+            "w": 363
+          },
+          "dockText": "余额 5000 金币 购买后自动入库并穿上；已拥有不重复扣费 完成",
+          "dockBottom": 812,
+          "btns": [
+            {
+              "text": "完成",
+              "action": "done",
+              "b": 802,
+              "hitInBtn": true
+            }
+          ],
+          "back": {
+            "l": 6,
+            "r": 369
+          },
+          "cats": 14
+        },
+        "shopGrid": {
+          "cols": 3,
+          "cards": 12,
+          "maxR": 357,
+          "ov": 0
+        },
+        "collectionOverflow": 0,
+        "cgrid": {
+          "n": 9,
+          "cols": 5,
+          "maxR": 348,
+          "minW": 62,
+          "headH": 193.5,
+          "firstCellY": 347.6,
+          "firstCellDocY": 347.6,
+          "completeBanner": true
+        },
+        "detail": {
+          "card": {
+            "l": 73.5,
+            "t": 84,
+            "r": 301.5,
+            "b": 418,
+            "w": 228,
+            "h": 334
+          },
+          "cv": {
+            "l": 125.5,
+            "t": 149.7,
+            "r": 249.5,
+            "b": 273.8,
+            "w": 124.1,
+            "h": 124.1
+          },
+          "cvInfo": {
+            "attrW": 372,
+            "attrH": 372,
+            "slotW": 124.1,
+            "slotH": 124.1,
+            "expW": 372,
+            "expH": 372
+          }
+        },
+        "shadow": {
+          "enabled": true,
+          "ground": true,
+          "sw": false,
+          "rootVisible": false,
+          "chip": "3D · 可旋转"
+        },
+        "end": {
+          "canvas": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "longList": {
+          "cells": 100,
+          "ov": 0,
+          "rendered": 30,
+          "steps": [
+            {
+              "r": 0.33,
+              "rendered": 55,
+              "broken": 0
+            },
+            {
+              "r": 0.66,
+              "rendered": 80,
+              "broken": 0
+            },
+            {
+              "r": 1,
+              "rendered": 100,
+              "broken": 0
+            }
+          ]
+        },
+        "gameOverflow": 0,
+        "game": {
+          "before": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "overlap": false,
+            "dock": {
+              "w": 40,
+              "h": 40,
+              "right": 367
+            },
+            "footerPad": null
+          },
+          "after": {
+            "opts": [
+              60,
+              60,
+              60,
+              60
+            ],
+            "dimOpacity": "1",
+            "dimBg": "rgb(249, 250, 251)",
+            "footerPad": "10px 20px",
+            "footerH": 125
+          }
+        },
+        "profileOverflow": 0,
+        "profile": {
+          "userCard": {
+            "y": 0,
+            "h": 138,
+            "b": 138
+          },
+          "overlap": 16,
+          "headerTotal": 277,
+          "firstMenuY": 289,
+          "redZero": false
+        },
+        "achOverflow": 0,
+        "ach": {
+          "weeklyRadius": "12px",
+          "panelRadius": "18px",
+          "panelShadow": "rgba(31, 41, 55, 0.05) 0px 2px 8px 0px",
+          "seriesRadius": "12px",
+          "fills": [
+            {
+              "pct": 60,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 50,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 36,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 23,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 20,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 10,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            },
+            {
+              "pct": 0,
+              "bg": "rgb(90, 103, 216)",
+              "cls": "fill"
+            }
+          ]
+        },
+        "errors": {
+          "console": 0,
+          "failedResponses": 0,
+          "pageErrors": 0
+        }
+      }
+    },
+    {
+      "id": "X215-R2-10-375x812-dpr3",
+      "name": "375 DPR3：QA-B13-01 商店审核/待定/金币不足 toast + 收藏残片不足 toast 均 visible/topmost",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "残片不足 toast visible/topmost/z=3000"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 review toast"
+        },
+        {
+          "ok": true,
+          "msg": "review 文案正确（内容审核中，暂不可购买）"
+        },
+        {
+          "ok": true,
+          "msg": "review visible/topmost/z=3000"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 pending toast"
+        },
+        {
+          "ok": true,
+          "msg": "pending 文案正确（成就待定，暂不可获得）"
+        },
+        {
+          "ok": true,
+          "msg": "pending visible/topmost/z=3000"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 coins toast"
+        },
+        {
+          "ok": true,
+          "msg": "coins 文案正确（金币不足 · 还差 200）"
+        },
+        {
+          "ok": true,
+          "msg": "coins visible/topmost/z=3000"
+        },
+        {
+          "ok": true,
+          "msg": "toast 检查期间无 console error"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "collectionShort": {
+          "ok": true,
+          "label": "collection-short",
+          "found": true,
+          "text": "专属残片不足 · 还差 24",
+          "zIndex": "3000",
+          "opacity": "1",
+          "rect": {
+            "x": 102,
+            "y": 386.5,
+            "w": 171.1,
+            "h": 39
+          },
+          "topTag": "p.uni-simple-toast__text",
+          "topmost": true,
+          "visible": true
+        },
+        "shop": {
+          "review": {
+            "ok": true,
+            "name": "棕金兜鍪红缨头饰",
+            "tOk": true,
+            "toast": {
+              "label": "shop-review",
+              "found": true,
+              "text": "内容审核中，暂不可购买",
+              "zIndex": "3000",
+              "opacity": "1",
+              "rect": {
+                "x": 96,
+                "y": 386.5,
+                "w": 183,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true
+            }
+          },
+          "pending": {
+            "ok": true,
+            "name": "全对星环",
+            "tOk": true,
+            "toast": {
+              "label": "shop-pending",
+              "found": true,
+              "text": "成就待定，暂不可获得",
+              "zIndex": "3000",
+              "opacity": "1",
+              "rect": {
+                "x": 102.5,
+                "y": 386.5,
+                "w": 170,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true
+            }
+          },
+          "coins": {
+            "ok": true,
+            "name": "青衿学士冠",
+            "tOk": true,
+            "toast": {
+              "label": "shop-coins",
+              "found": true,
+              "text": "金币不足 · 还差 200",
+              "zIndex": "3000",
+              "opacity": "1",
+              "rect": {
+                "x": 111.7,
+                "y": 386.5,
+                "w": 151.6,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 5,
+    "assertions": 161,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T12:36:47.015Z",
+  "passed": true
+}

@@ -1,0 +1,3507 @@
+{
+  "name": "r215b",
+  "startedAt": "2026-12-20T16:10:39.312Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "X215-R1-Q01-Q02-430x932-dpr2",
+      "name": "答题页：星芽挂件不遮导航、独立台词行、选项锁定 60px/12px、未选项不淡化、页脚安全区",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入含选择题的题目"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "星芽挂件 40×40（实测 40×40）"
+        },
+        {
+          "ok": true,
+          "msg": "挂件位于进度行右侧（右留白≈8）"
+        },
+        {
+          "ok": true,
+          "msg": "挂件与导航标题不重叠"
+        },
+        {
+          "ok": true,
+          "msg": "挂件嵌入进度行（非固定顶栏）"
+        },
+        {
+          "ok": true,
+          "msg": "进度行位于导航下方"
+        },
+        {
+          "ok": true,
+          "msg": "独立台词行高≈34（实测 34）"
+        },
+        {
+          "ok": true,
+          "msg": "作答前选项高度均为 60（60,60,60,60）"
+        },
+        {
+          "ok": true,
+          "msg": "作答前间距均为 12（12,12,12）"
+        },
+        {
+          "ok": true,
+          "msg": "选项文字 15px、字母圆 32px"
+        },
+        {
+          "ok": true,
+          "msg": "作答后选项高度仍为 60（60,60,60,60）"
+        },
+        {
+          "ok": true,
+          "msg": "作答后间距仍为 12（12,12,12）"
+        },
+        {
+          "ok": true,
+          "msg": "存在未选项 .option-item.dim"
+        },
+        {
+          "ok": true,
+          "msg": "未选项 opacity=1（不淡化）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项浅灰底 rgb(249,250,251)（实测 rgb(249, 250, 251)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项文字 #596173（实测 rgb(89, 97, 115)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项字母圆仍 32px"
+        },
+        {
+          "ok": true,
+          "msg": "未选项 opacity=1（不淡化）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项浅灰底 rgb(249,250,251)（实测 rgb(249, 250, 251)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项文字 #596173（实测 rgb(89, 97, 115)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项字母圆仍 32px"
+        },
+        {
+          "ok": true,
+          "msg": "未选项 opacity=1（不淡化）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项浅灰底 rgb(249,250,251)（实测 rgb(249, 250, 251)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项文字 #596173（实测 rgb(89, 97, 115)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项字母圆仍 32px"
+        },
+        {
+          "ok": true,
+          "msg": "answer-footer padding 10px 20px…（10px 20px）"
+        },
+        {
+          "ok": true,
+          "msg": "页脚高≈125（实测 125）"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底后解析区/结果区不被页脚遮挡"
+        },
+        {
+          "ok": true,
+          "msg": ".game.has-result 底部预留 ≥140px（140px）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "before": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "navTitle": {
+            "x": 64,
+            "y": 10,
+            "right": 366,
+            "bottom": 34,
+            "w": 302,
+            "h": 24
+          },
+          "dock": {
+            "x": 382,
+            "y": 46.5,
+            "right": 422,
+            "bottom": 86.5,
+            "w": 40,
+            "h": 40
+          },
+          "navDockOverlap": false,
+          "dockInsideProgress": true,
+          "mascotCanvas": false,
+          "progress": {
+            "x": 0,
+            "y": 44,
+            "w": 430,
+            "h": 45,
+            "right": 430,
+            "bottom": 89
+          },
+          "lineRow": {
+            "x": 0,
+            "y": 89,
+            "w": 430,
+            "h": 34,
+            "right": 430,
+            "bottom": 123
+          },
+          "lineText": "一组题而已，很快的",
+          "options": [
+            {
+              "y": 241,
+              "h": 60,
+              "bottom": 301
+            },
+            {
+              "y": 313,
+              "h": 60,
+              "bottom": 373
+            },
+            {
+              "y": 385,
+              "h": 60,
+              "bottom": 445
+            },
+            {
+              "y": 457,
+              "h": 60,
+              "bottom": 517
+            }
+          ],
+          "gaps": [
+            12,
+            12,
+            12
+          ],
+          "optRadius": "12px",
+          "optPad": "12px 16px",
+          "optTextFont": "15px",
+          "labelCircle": {
+            "w": 32,
+            "h": 32
+          },
+          "optBg": "rgb(255, 255, 255)",
+          "footerPad": null,
+          "gamePadBottom": "0px"
+        },
+        "judgeSeen": [],
+        "after": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "options": [
+            {
+              "y": 241,
+              "h": 60,
+              "bottom": 301,
+              "cls": "option-item correct"
+            },
+            {
+              "y": 313,
+              "h": 60,
+              "bottom": 373,
+              "cls": "option-item dim"
+            },
+            {
+              "y": 385,
+              "h": 60,
+              "bottom": 445,
+              "cls": "option-item dim"
+            },
+            {
+              "y": 457,
+              "h": 60,
+              "bottom": 517,
+              "cls": "option-item dim"
+            }
+          ],
+          "optH": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "gaps": [
+            12,
+            12,
+            12
+          ],
+          "dims": [
+            {
+              "opacity": "1",
+              "bg": "rgb(249, 250, 251)",
+              "color": "rgb(89, 97, 115)",
+              "textFont": "15px",
+              "label": {
+                "w": 32,
+                "h": 32
+              }
+            },
+            {
+              "opacity": "1",
+              "bg": "rgb(249, 250, 251)",
+              "color": "rgb(89, 97, 115)",
+              "textFont": "15px",
+              "label": {
+                "w": 32,
+                "h": 32
+              }
+            },
+            {
+              "opacity": "1",
+              "bg": "rgb(249, 250, 251)",
+              "color": "rgb(89, 97, 115)",
+              "textFont": "15px",
+              "label": {
+                "w": 32,
+                "h": 32
+              }
+            }
+          ],
+          "result": {
+            "x": 0,
+            "y": 537,
+            "w": 430,
+            "h": 170.2,
+            "right": 430,
+            "bottom": 707.2
+          },
+          "footer": {
+            "x": 0,
+            "y": 807,
+            "w": 430,
+            "h": 125,
+            "right": 430,
+            "bottom": 932
+          },
+          "footerPad": "10px 20px",
+          "footerH": 125,
+          "gamePadBottom": "140px",
+          "resultBottomVsFooter": -99.8,
+          "gameDocBottom": 0
+        },
+        "afterScrolled": {
+          "scrollY": 0,
+          "maxY": 0,
+          "resultBottom": 707.2,
+          "footerTop": 807,
+          "diff": -99.8
+        }
+      }
+    },
+    {
+      "id": "X215-R1-K-430x932-dpr2",
+      "name": "收藏：页头 121、未获得隐私、已获得大卡 0°/名称20/间距20/关闭44、DPR 缓冲与阴影、上下文释放、残片兑换不足/成功",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "收藏页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页头高≈121（实测 121）"
+        },
+        {
+          "ok": true,
+          "msg": "旧 .collection-hint/.collection-foot 已移除"
+        },
+        {
+          "ok": true,
+          "msg": "页头有“玩法说明 ?”入口"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡带 is-locked"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "玩法说明弹层含概率/残片/兑换说明"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 进入 ready/retry 状态"
+        },
+        {
+          "ok": true,
+          "msg": "his-001 已获得详情名称/编号正确"
+        },
+        {
+          "ok": true,
+          "msg": "大卡尺寸≈261.4×383（实测 261.4×383）"
+        },
+        {
+          "ok": true,
+          "msg": "大卡正面 0°（transform=matrix(1, 0, 0, 1, 0, 0)）"
+        },
+        {
+          "ok": true,
+          "msg": "名称 20px（实测 20px）"
+        },
+        {
+          "ok": true,
+          "msg": "卡底到简介 20px（实测 20）"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮 44×44"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮在右上角 safe-area 顶"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮位于大卡外"
+        },
+        {
+          "ok": true,
+          "msg": "遮罩顶部预留 72px（72px）"
+        },
+        {
+          "ok": true,
+          "msg": "canvas 缓冲 284×284（实测 284×284）"
+        },
+        {
+          "ok": true,
+          "msg": "canvas CSS 尺寸与槽位一致"
+        },
+        {
+          "ok": true,
+          "msg": "状态芯片“3D · 可旋转”+手势提示"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 阴影启用且地面可见"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 touch-action none / cursor grab"
+        },
+        {
+          "ok": true,
+          "msg": "手势后仍 ready 且仅 1 个 canvas"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后无残留遮罩/canvas/slot"
+        },
+        {
+          "ok": true,
+          "msg": "关闭后 WebGL 上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情名称为“未发现”且无编号"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情不露稀有度/编号"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情不露兑换成本数字"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情无 3D/canvas/GLB 请求"
+        },
+        {
+          "ok": true,
+          "msg": "底部 1 个主按钮（48px“兑换藏品”）"
+        },
+        {
+          "ok": true,
+          "msg": "两个文字次操作：通用换专属 3:1 / 通用残片兑换"
+        },
+        {
+          "ok": true,
+          "msg": "确认层显示所需/现有/差额（24/0/24）"
+        },
+        {
+          "ok": true,
+          "msg": "0 残片按钮灰字可读/高48/圆角14/opacity 1"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast 出现"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast 文案（专属残片不足 · 还差 24）"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast z=3000 且 visible/topmost"
+        },
+        {
+          "ok": true,
+          "msg": "残片足够：确认按钮“确认兑换”品牌紫"
+        },
+        {
+          "ok": true,
+          "msg": "兑换成功 toast 可见且 topmost"
+        },
+        {
+          "ok": true,
+          "msg": "兑换后写回 owned 且专属残片扣至 0（键删除）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "grid": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "head": {
+            "x": 13.8,
+            "y": 57.8,
+            "w": 402.5,
+            "h": 121,
+            "right": 416.3,
+            "bottom": 178.8
+          },
+          "headBg": "rgb(255, 255, 255)",
+          "firstSection": {
+            "x": 13.8,
+            "y": 190.8,
+            "w": 402.5,
+            "h": 371.8,
+            "right": 416.3,
+            "bottom": 562.5
+          },
+          "firstCell": {
+            "x": 27.8,
+            "y": 263,
+            "w": 71.3,
+            "h": 113.3,
+            "right": 99.1,
+            "bottom": 376.3
+          },
+          "cells": [
+            {
+              "i": 0,
+              "cls": "collection-cell",
+              "locked": false,
+              "name": "燧石火种",
+              "rarity": "普通",
+              "imgs": 2,
+              "aria": "普通三维卡片，燧石火种",
+              "h": 113.3
+            },
+            {
+              "i": 1,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 2,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 3,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 4,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 5,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            }
+          ],
+          "hint": false,
+          "foot": false,
+          "helpBtn": "玩法说明 ?",
+          "titleFont": "17px"
+        },
+        "rules": {
+          "rulesOpen": true,
+          "text": "玩法说明✕每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。没出新不会给重复藏品，改为空手带回：通用残片 ×2，定向学科再 +1 片专属残片（优先进度最高的未拥有件）。未发现藏品可用专属残片或通用残片兑换，所需数量在兑换确认层显示；通用换专属 3:1。残片不可换金币或经验。"
+        },
+        "owned": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "card": {
+            "x": 84.3,
+            "y": 84,
+            "w": 261.4,
+            "h": 383,
+            "right": 345.7,
+            "bottom": 467
+          },
+          "intro": {
+            "x": 56.1,
+            "y": 487,
+            "w": 317.7,
+            "h": 48,
+            "right": 373.8,
+            "bottom": 535
+          },
+          "gap": 20,
+          "rotorTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "nameFont": "20px",
+          "serialFont": "11px",
+          "introFont": "15px",
+          "nameText": "燧石火种",
+          "serialText": "NO. HIS-001",
+          "close": {
+            "x": 374,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "right": 418
+          },
+          "closeOutsideCard": true,
+          "liveChip": "3D · 可旋转",
+          "liveChipCls": "collection-live-chip is-ready",
+          "liveGesture": "单指旋转 · 双指缩放",
+          "dpr": 2,
+          "canvas": {
+            "attrW": 284,
+            "attrH": 284,
+            "cssW": 142.3,
+            "cssH": 142.3
+          },
+          "slotCss": {
+            "w": 142.3,
+            "h": 142.3
+          },
+          "bufferExpected": {
+            "w": 284,
+            "h": 284
+          },
+          "canvasFillsSlot": true,
+          "shadow": {
+            "enabled": true,
+            "type": 1,
+            "opacity": 0.16,
+            "color": "#3b2f22",
+            "mapSize": 512,
+            "radius": 4,
+            "groundY": -1.2048,
+            "groundVisible": true,
+            "casters": 7,
+            "halfExtent": 3.0493,
+            "lightPosition": [
+              -2.2316,
+              6.5,
+              4.2306
+            ],
+            "lightTarget": [
+              -0.0316,
+              0,
+              0.0306
+            ]
+          },
+          "ctx": {
+            "created": 1,
+            "lost": 0
+          },
+          "touchAction": "none",
+          "cursor": "grab",
+          "slots": 1,
+          "canvases": 1,
+          "glbRequests": 1,
+          "maskPadTop": "72px"
+        },
+        "gesture": {
+          "ran": true,
+          "touchAction": "none",
+          "cursor": "grab",
+          "stillReady": true,
+          "canvases": 1
+        },
+        "afterClose": {
+          "detail": 0,
+          "canvas": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "locked": {
+          "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 0通用残片 0兑换藏品通用换专属 3:1通用残片兑换",
+          "btns": [
+            {
+              "text": "兑换藏品",
+              "h": 48,
+              "radius": "14px",
+              "bg": "rgb(90, 103, 216)",
+              "color": "rgb(255, 255, 255)"
+            }
+          ],
+          "links": [
+            "通用换专属 3:1",
+            "通用残片兑换"
+          ],
+          "hasRarity": false,
+          "hasSerial": false,
+          "hasCostNum": false,
+          "canvas": false,
+          "liveSlot": false,
+          "imgEls": 2,
+          "imgSrc": [
+            "./static/collection-3d/v1.1/assets/rendered/locked.webp"
+          ],
+          "name": "未发现",
+          "serial": null,
+          "frags": "已攒专属残片 0通用残片 0",
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+          "aria": null,
+          "close": {
+            "x": 374,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "right": 418,
+            "bottom": 56
+          },
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "glbRequests": 0
+        },
+        "short": {
+          "title": "兑换未发现藏品",
+          "desc": "需要专属残片 24 片（现有 0 片，还差 24 片）。",
+          "label": "还差 24 片",
+          "cls": "collection-detail-btn exchange-confirm is-short",
+          "bg": "rgb(242, 244, 248)",
+          "color": "rgb(89, 97, 115)",
+          "opacity": "1",
+          "h": 48,
+          "radius": "14px",
+          "maskZ": 1400
+        },
+        "toastShort": {
+          "tOk": true,
+          "label": "collection-exchange-short",
+          "found": true,
+          "text": "专属残片不足 · 还差 24",
+          "cls": "uni-sample-toast",
+          "zIndex": "3000",
+          "opacity": "1",
+          "display": "block",
+          "pointerEvents": "none",
+          "ancestorZ": 3000,
+          "rect": {
+            "x": 129.5,
+            "y": 446.5,
+            "w": 171.1,
+            "h": 39
+          },
+          "topTag": "p.uni-simple-toast__text",
+          "topmost": true,
+          "visible": true,
+          "overlayZ": [
+            {
+              "cls": "collection-mask",
+              "z": 1000
+            },
+            {
+              "cls": "exchange-mask",
+              "z": 1400
+            }
+          ],
+          "vh": 932,
+          "vw": 430
+        },
+        "enough": {
+          "enough": {
+            "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+            "label": "确认兑换",
+            "cls": "collection-detail-btn exchange-confirm",
+            "bg": "rgb(90, 103, 216)",
+            "color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          "tOk2": true,
+          "tSuccess": {
+            "label": "collection-exchange-success",
+            "found": true,
+            "text": "已兑换「彩陶罐」",
+            "cls": "uni-sample-toast",
+            "zIndex": "3000",
+            "opacity": "1",
+            "display": "block",
+            "pointerEvents": "none",
+            "ancestorZ": 3000,
+            "rect": {
+              "x": 143,
+              "y": 446.5,
+              "w": 144,
+              "h": 39
+            },
+            "topTag": "p.uni-simple-toast__text",
+            "topmost": true,
+            "visible": true,
+            "overlayZ": [],
+            "vh": 932,
+            "vw": 430
+          },
+          "afterEx": {
+            "owned": true,
+            "exclusiveLeft": null,
+            "maskOpen": false
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-R1-QAB13-01-430x932-dpr2",
+      "name": "QA-B13-01：商店伙伴详情内审核/待定/金币不足 toast 在遮罩之上 visible/topmost",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "找到并触发 review toast"
+        },
+        {
+          "ok": true,
+          "msg": "review toast 文案正确（内容审核中，暂不可购买）"
+        },
+        {
+          "ok": true,
+          "msg": "review toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "review toast 层级高于遮罩"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 pending toast"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast 文案正确（成就待定，暂不可获得）"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast 层级高于遮罩"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 coins toast"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast 文案正确（金币不足 · 还差 200）"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast 层级高于遮罩"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "catCount": 14,
+        "evaluated": [
+          {
+            "state": "coins",
+            "ok": true,
+            "name": "青衿学士冠"
+          },
+          {
+            "state": "review",
+            "ok": true,
+            "name": "棕金兜鍪红缨头饰"
+          },
+          {
+            "state": "pending",
+            "ok": true,
+            "name": "全对星环"
+          }
+        ],
+        "found": {
+          "review": {
+            "ok": true,
+            "card": {
+              "state": "review",
+              "id": "cw8-hat-general-plume",
+              "name": "棕金兜鍪红缨头饰",
+              "price": 0
+            },
+            "detailText": {
+              "name": "棕金兜鍪红缨头饰",
+              "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+              "primary": "审核中",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-review",
+              "found": true,
+              "text": "内容审核中，暂不可购买",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 123.5,
+                "y": 446.5,
+                "w": 183,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 932,
+              "vw": 430
+            }
+          },
+          "pending": {
+            "ok": true,
+            "card": {
+              "state": "pending",
+              "id": "b6-hat-perfect-orbit",
+              "name": "全对星环",
+              "price": 0
+            },
+            "detailText": {
+              "name": "全对星环",
+              "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+              "primary": "成就待定",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-pending",
+              "found": true,
+              "text": "成就待定，暂不可获得",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 130,
+                "y": 446.5,
+                "w": 170,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 932,
+              "vw": 430
+            }
+          },
+          "coins": {
+            "ok": true,
+            "card": {
+              "state": "coins",
+              "id": "history-cap",
+              "name": "青衿学士冠",
+              "price": 200
+            },
+            "detailText": {
+              "name": "青衿学士冠",
+              "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+              "primary": "金币不足 · 还差 200",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-coins",
+              "found": true,
+              "text": "金币不足 · 还差 200",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 139.2,
+                "y": 446.5,
+                "w": 151.6,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 932,
+              "vw": 430
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-R1-X01-430x932-dpr2",
+      "name": "X01：7 个目标页可见文字无 <11px（仅允许 game .story-figure-credit 10px 属 Q04）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "7 页无 <11px 文字（除允许的 .story-figure-credit 10px）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "pages": [
+          {
+            "name": "home",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "game",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "collection",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "profile",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "achievements",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "achievements-after",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "companion",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "wardrobe",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "collection-detail",
+            "total": 0,
+            "items": []
+          }
+        ],
+        "bad": [],
+        "allowedCredit": 0
+      }
+    },
+    {
+      "id": "X215-R1-Q01-Q02-375x812-dpr2",
+      "name": "答题页：星芽挂件不遮导航、独立台词行、选项锁定 60px/12px、未选项不淡化、页脚安全区",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入含选择题的题目"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "星芽挂件 40×40（实测 40×40）"
+        },
+        {
+          "ok": true,
+          "msg": "挂件位于进度行右侧（右留白≈8）"
+        },
+        {
+          "ok": true,
+          "msg": "挂件与导航标题不重叠"
+        },
+        {
+          "ok": true,
+          "msg": "挂件嵌入进度行（非固定顶栏）"
+        },
+        {
+          "ok": true,
+          "msg": "进度行位于导航下方"
+        },
+        {
+          "ok": true,
+          "msg": "独立台词行高≈34（实测 34）"
+        },
+        {
+          "ok": true,
+          "msg": "作答前选项高度均为 60（60,60,60,60）"
+        },
+        {
+          "ok": true,
+          "msg": "作答前间距均为 12（12,12,12）"
+        },
+        {
+          "ok": true,
+          "msg": "选项文字 15px、字母圆 32px"
+        },
+        {
+          "ok": false,
+          "msg": "作答后选项高度仍为 60（60,60,71,60）"
+        },
+        {
+          "ok": true,
+          "msg": "作答后间距仍为 12（12,12,12）"
+        },
+        {
+          "ok": true,
+          "msg": "存在未选项 .option-item.dim"
+        },
+        {
+          "ok": true,
+          "msg": "未选项 opacity=1（不淡化）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项浅灰底 rgb(249,250,251)（实测 rgb(249, 250, 251)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项文字 #596173（实测 rgb(89, 97, 115)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项字母圆仍 32px"
+        },
+        {
+          "ok": true,
+          "msg": "未选项 opacity=1（不淡化）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项浅灰底 rgb(249,250,251)（实测 rgb(249, 250, 251)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项文字 #596173（实测 rgb(89, 97, 115)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项字母圆仍 32px"
+        },
+        {
+          "ok": true,
+          "msg": "answer-footer padding 10px 20px…（10px 20px）"
+        },
+        {
+          "ok": true,
+          "msg": "页脚高≈125（实测 125）"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底后解析区/结果区不被页脚遮挡"
+        },
+        {
+          "ok": true,
+          "msg": ".game.has-result 底部预留 ≥140px（140px）"
+        }
+      ],
+      "failures": [
+        "作答后选项高度仍为 60（60,60,71,60） :: [{\"y\":79,\"h\":60,\"bottom\":139,\"cls\":\"option-item wrong\"},{\"y\":151,\"h\":60,\"bottom\":211,\"cls\":\"option-item dim\"},{\"y\":223,\"h\":71,\"bottom\":294,\"cls\":\"option-item correct\"},{\"y\":306,\"h\":60,\"bottom\":366,\"cls\":\"option-item dim\"}]"
+      ],
+      "passed": false,
+      "detail": {
+        "before": {
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          },
+          "navTitle": {
+            "x": 64,
+            "y": 10,
+            "right": 311,
+            "bottom": 34,
+            "w": 247,
+            "h": 24
+          },
+          "dock": {
+            "x": 327,
+            "y": 46.5,
+            "right": 367,
+            "bottom": 86.5,
+            "w": 40,
+            "h": 40
+          },
+          "navDockOverlap": false,
+          "dockInsideProgress": true,
+          "mascotCanvas": false,
+          "progress": {
+            "x": 0,
+            "y": 44,
+            "w": 375,
+            "h": 45,
+            "right": 375,
+            "bottom": 89
+          },
+          "lineRow": {
+            "x": 0,
+            "y": 89,
+            "w": 375,
+            "h": 34,
+            "right": 375,
+            "bottom": 123
+          },
+          "lineText": "",
+          "options": [
+            {
+              "y": 273,
+              "h": 60,
+              "bottom": 333
+            },
+            {
+              "y": 345,
+              "h": 60,
+              "bottom": 405
+            },
+            {
+              "y": 417,
+              "h": 60,
+              "bottom": 477
+            },
+            {
+              "y": 489,
+              "h": 60,
+              "bottom": 549
+            }
+          ],
+          "gaps": [
+            12,
+            12,
+            12
+          ],
+          "optRadius": "12px",
+          "optPad": "12px 16px",
+          "optTextFont": "15px",
+          "labelCircle": {
+            "w": 32,
+            "h": 32
+          },
+          "optBg": "rgb(255, 255, 255)",
+          "footerPad": null,
+          "gamePadBottom": "0px"
+        },
+        "judgeSeen": [
+          {
+            "h": [
+              113.5,
+              113.5
+            ],
+            "font": [
+              "17px",
+              "17px"
+            ]
+          },
+          {
+            "h": [
+              113.5,
+              113.5
+            ],
+            "font": [
+              "17px",
+              "17px"
+            ]
+          }
+        ],
+        "after": {
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          },
+          "options": [
+            {
+              "y": 79,
+              "h": 60,
+              "bottom": 139,
+              "cls": "option-item wrong"
+            },
+            {
+              "y": 151,
+              "h": 60,
+              "bottom": 211,
+              "cls": "option-item dim"
+            },
+            {
+              "y": 223,
+              "h": 71,
+              "bottom": 294,
+              "cls": "option-item correct"
+            },
+            {
+              "y": 306,
+              "h": 60,
+              "bottom": 366,
+              "cls": "option-item dim"
+            }
+          ],
+          "optH": [
+            60,
+            60,
+            71,
+            60
+          ],
+          "gaps": [
+            12,
+            12,
+            12
+          ],
+          "dims": [
+            {
+              "opacity": "1",
+              "bg": "rgb(249, 250, 251)",
+              "color": "rgb(89, 97, 115)",
+              "textFont": "15px",
+              "label": {
+                "w": 32,
+                "h": 32
+              }
+            },
+            {
+              "opacity": "1",
+              "bg": "rgb(249, 250, 251)",
+              "color": "rgb(89, 97, 115)",
+              "textFont": "15px",
+              "label": {
+                "w": 32,
+                "h": 32
+              }
+            }
+          ],
+          "result": {
+            "x": 0,
+            "y": 386,
+            "w": 375,
+            "h": 317.2,
+            "right": 375,
+            "bottom": 703.2
+          },
+          "footer": {
+            "x": 0,
+            "y": 687,
+            "w": 375,
+            "h": 125,
+            "right": 375,
+            "bottom": 812
+          },
+          "footerPad": "10px 20px",
+          "footerH": 125,
+          "gamePadBottom": "140px",
+          "resultBottomVsFooter": 16.2,
+          "gameDocBottom": 225
+        },
+        "afterScrolled": {
+          "scrollY": 225,
+          "maxY": 225,
+          "resultBottom": 672.2,
+          "footerTop": 687,
+          "diff": -14.8
+        },
+        "judgeNote": "遇到判断题，见 judgeSeen"
+      }
+    },
+    {
+      "id": "X215-R1-K-375x812-dpr2",
+      "name": "收藏：页头 121、未获得隐私、已获得大卡 0°/名称20/间距20/关闭44、DPR 缓冲与阴影、上下文释放、残片兑换不足/成功",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "收藏页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页头高≈121（实测 121）"
+        },
+        {
+          "ok": true,
+          "msg": "旧 .collection-hint/.collection-foot 已移除"
+        },
+        {
+          "ok": true,
+          "msg": "页头有“玩法说明 ?”入口"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡带 is-locked"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "玩法说明弹层含概率/残片/兑换说明"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 进入 ready/retry 状态"
+        },
+        {
+          "ok": true,
+          "msg": "his-001 已获得详情名称/编号正确"
+        },
+        {
+          "ok": true,
+          "msg": "大卡尺寸≈228×334（实测 228×334）"
+        },
+        {
+          "ok": true,
+          "msg": "大卡正面 0°（transform=matrix(1, 0, 0, 1, 0, 0)）"
+        },
+        {
+          "ok": true,
+          "msg": "名称 20px（实测 20px）"
+        },
+        {
+          "ok": true,
+          "msg": "卡底到简介 20px（实测 20）"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮 44×44"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮在右上角 safe-area 顶"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮位于大卡外"
+        },
+        {
+          "ok": true,
+          "msg": "遮罩顶部预留 72px（72px）"
+        },
+        {
+          "ok": true,
+          "msg": "canvas 缓冲 248×248（实测 248×248）"
+        },
+        {
+          "ok": true,
+          "msg": "canvas CSS 尺寸与槽位一致"
+        },
+        {
+          "ok": true,
+          "msg": "状态芯片“3D · 可旋转”+手势提示"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 阴影启用且地面可见"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 touch-action none / cursor grab"
+        },
+        {
+          "ok": true,
+          "msg": "手势后仍 ready 且仅 1 个 canvas"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后无残留遮罩/canvas/slot"
+        },
+        {
+          "ok": true,
+          "msg": "关闭后 WebGL 上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情名称为“未发现”且无编号"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情不露稀有度/编号"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情不露兑换成本数字"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情无 3D/canvas/GLB 请求"
+        },
+        {
+          "ok": true,
+          "msg": "底部 1 个主按钮（48px“兑换藏品”）"
+        },
+        {
+          "ok": true,
+          "msg": "两个文字次操作：通用换专属 3:1 / 通用残片兑换"
+        },
+        {
+          "ok": true,
+          "msg": "确认层显示所需/现有/差额（24/0/24）"
+        },
+        {
+          "ok": true,
+          "msg": "0 残片按钮灰字可读/高48/圆角14/opacity 1"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast 出现"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast 文案（专属残片不足 · 还差 24）"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast z=3000 且 visible/topmost"
+        },
+        {
+          "ok": true,
+          "msg": "残片足够：确认按钮“确认兑换”品牌紫"
+        },
+        {
+          "ok": true,
+          "msg": "兑换成功 toast 可见且 topmost"
+        },
+        {
+          "ok": true,
+          "msg": "兑换后写回 owned 且专属残片扣至 0（键删除）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "grid": {
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          },
+          "head": {
+            "x": 12,
+            "y": 56,
+            "w": 351,
+            "h": 121,
+            "right": 363,
+            "bottom": 177
+          },
+          "headBg": "rgb(255, 255, 255)",
+          "firstSection": {
+            "x": 12,
+            "y": 189,
+            "w": 351,
+            "h": 348.6,
+            "right": 363,
+            "bottom": 537.6
+          },
+          "firstCell": {
+            "x": 26,
+            "y": 260.1,
+            "w": 62.2,
+            "h": 103,
+            "right": 88.2,
+            "bottom": 363.1
+          },
+          "cells": [
+            {
+              "i": 0,
+              "cls": "collection-cell",
+              "locked": false,
+              "name": "燧石火种",
+              "rarity": "普通",
+              "imgs": 2,
+              "aria": "普通三维卡片，燧石火种",
+              "h": 103
+            },
+            {
+              "i": 1,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 103
+            },
+            {
+              "i": 2,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 103
+            },
+            {
+              "i": 3,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 103
+            },
+            {
+              "i": 4,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 103
+            },
+            {
+              "i": 5,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 103
+            }
+          ],
+          "hint": false,
+          "foot": false,
+          "helpBtn": "玩法说明 ?",
+          "titleFont": "17px"
+        },
+        "rules": {
+          "rulesOpen": true,
+          "text": "玩法说明✕每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。没出新不会给重复藏品，改为空手带回：通用残片 ×2，定向学科再 +1 片专属残片（优先进度最高的未拥有件）。未发现藏品可用专属残片或通用残片兑换，所需数量在兑换确认层显示；通用换专属 3:1。残片不可换金币或经验。"
+        },
+        "owned": {
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          },
+          "card": {
+            "x": 73.5,
+            "y": 84,
+            "w": 228,
+            "h": 334,
+            "right": 301.5,
+            "bottom": 418
+          },
+          "intro": {
+            "x": 50.5,
+            "y": 438,
+            "w": 274,
+            "h": 48,
+            "right": 324.5,
+            "bottom": 486
+          },
+          "gap": 20,
+          "rotorTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "nameFont": "20px",
+          "serialFont": "11px",
+          "introFont": "15px",
+          "nameText": "燧石火种",
+          "serialText": "NO. HIS-001",
+          "close": {
+            "x": 319,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "right": 363
+          },
+          "closeOutsideCard": true,
+          "liveChip": "3D · 可旋转",
+          "liveChipCls": "collection-live-chip is-ready",
+          "liveGesture": "单指旋转 · 双指缩放",
+          "dpr": 2,
+          "canvas": {
+            "attrW": 248,
+            "attrH": 248,
+            "cssW": 124.1,
+            "cssH": 124.1
+          },
+          "slotCss": {
+            "w": 124.1,
+            "h": 124.1
+          },
+          "bufferExpected": {
+            "w": 248,
+            "h": 248
+          },
+          "canvasFillsSlot": true,
+          "shadow": {
+            "enabled": true,
+            "type": 1,
+            "opacity": 0.16,
+            "color": "#3b2f22",
+            "mapSize": 512,
+            "radius": 4,
+            "groundY": -1.2048,
+            "groundVisible": true,
+            "casters": 7,
+            "halfExtent": 3.0493,
+            "lightPosition": [
+              -2.2316,
+              6.5,
+              4.2306
+            ],
+            "lightTarget": [
+              -0.0316,
+              0,
+              0.0306
+            ]
+          },
+          "ctx": {
+            "created": 1,
+            "lost": 0
+          },
+          "touchAction": "none",
+          "cursor": "grab",
+          "slots": 1,
+          "canvases": 1,
+          "glbRequests": 1,
+          "maskPadTop": "72px"
+        },
+        "gesture": {
+          "ran": true,
+          "touchAction": "none",
+          "cursor": "grab",
+          "stillReady": true,
+          "canvases": 1
+        },
+        "afterClose": {
+          "detail": 0,
+          "canvas": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "locked": {
+          "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 0通用残片 0兑换藏品通用换专属 3:1通用残片兑换",
+          "btns": [
+            {
+              "text": "兑换藏品",
+              "h": 48,
+              "radius": "14px",
+              "bg": "rgb(90, 103, 216)",
+              "color": "rgb(255, 255, 255)"
+            }
+          ],
+          "links": [
+            "通用换专属 3:1",
+            "通用残片兑换"
+          ],
+          "hasRarity": false,
+          "hasSerial": false,
+          "hasCostNum": false,
+          "canvas": false,
+          "liveSlot": false,
+          "imgEls": 2,
+          "imgSrc": [
+            "./static/collection-3d/v1.1/assets/rendered/locked.webp"
+          ],
+          "name": "未发现",
+          "serial": null,
+          "frags": "已攒专属残片 0通用残片 0",
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+          "aria": null,
+          "close": {
+            "x": 319,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "right": 363,
+            "bottom": 56
+          },
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          },
+          "glbRequests": 0
+        },
+        "short": {
+          "title": "兑换未发现藏品",
+          "desc": "需要专属残片 24 片（现有 0 片，还差 24 片）。",
+          "label": "还差 24 片",
+          "cls": "collection-detail-btn exchange-confirm is-short",
+          "bg": "rgb(242, 244, 248)",
+          "color": "rgb(89, 97, 115)",
+          "opacity": "1",
+          "h": 48,
+          "radius": "14px",
+          "maskZ": 1400
+        },
+        "toastShort": {
+          "tOk": true,
+          "label": "collection-exchange-short",
+          "found": true,
+          "text": "专属残片不足 · 还差 24",
+          "cls": "uni-sample-toast",
+          "zIndex": "3000",
+          "opacity": "1",
+          "display": "block",
+          "pointerEvents": "none",
+          "ancestorZ": 3000,
+          "rect": {
+            "x": 102,
+            "y": 386.5,
+            "w": 171.1,
+            "h": 39
+          },
+          "topTag": "p.uni-simple-toast__text",
+          "topmost": true,
+          "visible": true,
+          "overlayZ": [
+            {
+              "cls": "collection-mask",
+              "z": 1000
+            },
+            {
+              "cls": "exchange-mask",
+              "z": 1400
+            }
+          ],
+          "vh": 812,
+          "vw": 375
+        },
+        "enough": {
+          "enough": {
+            "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+            "label": "确认兑换",
+            "cls": "collection-detail-btn exchange-confirm",
+            "bg": "rgb(90, 103, 216)",
+            "color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          "tOk2": true,
+          "tSuccess": {
+            "label": "collection-exchange-success",
+            "found": true,
+            "text": "已兑换「彩陶罐」",
+            "cls": "uni-sample-toast",
+            "zIndex": "3000",
+            "opacity": "1",
+            "display": "block",
+            "pointerEvents": "none",
+            "ancestorZ": 3000,
+            "rect": {
+              "x": 115.5,
+              "y": 386.5,
+              "w": 144,
+              "h": 39
+            },
+            "topTag": "p.uni-simple-toast__text",
+            "topmost": true,
+            "visible": true,
+            "overlayZ": [],
+            "vh": 812,
+            "vw": 375
+          },
+          "afterEx": {
+            "owned": true,
+            "exclusiveLeft": null,
+            "maskOpen": false
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-R1-QAB13-01-375x812-dpr2",
+      "name": "QA-B13-01：商店伙伴详情内审核/待定/金币不足 toast 在遮罩之上 visible/topmost",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "找到并触发 review toast"
+        },
+        {
+          "ok": true,
+          "msg": "review toast 文案正确（内容审核中，暂不可购买）"
+        },
+        {
+          "ok": true,
+          "msg": "review toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "review toast 层级高于遮罩"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 pending toast"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast 文案正确（成就待定，暂不可获得）"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast 层级高于遮罩"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 coins toast"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast 文案正确（金币不足 · 还差 200）"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast 层级高于遮罩"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "catCount": 14,
+        "evaluated": [
+          {
+            "state": "coins",
+            "ok": true,
+            "name": "青衿学士冠"
+          },
+          {
+            "state": "review",
+            "ok": true,
+            "name": "棕金兜鍪红缨头饰"
+          },
+          {
+            "state": "pending",
+            "ok": true,
+            "name": "全对星环"
+          }
+        ],
+        "found": {
+          "review": {
+            "ok": true,
+            "card": {
+              "state": "review",
+              "id": "cw8-hat-general-plume",
+              "name": "棕金兜鍪红缨头饰",
+              "price": 0
+            },
+            "detailText": {
+              "name": "棕金兜鍪红缨头饰",
+              "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+              "primary": "审核中",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-review",
+              "found": true,
+              "text": "内容审核中，暂不可购买",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 96,
+                "y": 386.5,
+                "w": 183,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 812,
+              "vw": 375
+            }
+          },
+          "pending": {
+            "ok": true,
+            "card": {
+              "state": "pending",
+              "id": "b6-hat-perfect-orbit",
+              "name": "全对星环",
+              "price": 0
+            },
+            "detailText": {
+              "name": "全对星环",
+              "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+              "primary": "成就待定",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-pending",
+              "found": true,
+              "text": "成就待定，暂不可获得",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 102.5,
+                "y": 386.5,
+                "w": 170,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 812,
+              "vw": 375
+            }
+          },
+          "coins": {
+            "ok": true,
+            "card": {
+              "state": "coins",
+              "id": "history-cap",
+              "name": "青衿学士冠",
+              "price": 200
+            },
+            "detailText": {
+              "name": "青衿学士冠",
+              "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+              "primary": "金币不足 · 还差 200",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-coins",
+              "found": true,
+              "text": "金币不足 · 还差 200",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 111.7,
+                "y": 386.5,
+                "w": 151.6,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 812,
+              "vw": 375
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-R1-X01-375x812-dpr2",
+      "name": "X01：7 个目标页可见文字无 <11px（仅允许 game .story-figure-credit 10px 属 Q04）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "7 页无 <11px 文字（除允许的 .story-figure-credit 10px）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "pages": [
+          {
+            "name": "home",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "game",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "collection",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "profile",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "achievements",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "achievements-after",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "companion",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "wardrobe",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "collection-detail",
+            "total": 0,
+            "items": []
+          }
+        ],
+        "bad": [],
+        "allowedCredit": 0
+      }
+    },
+    {
+      "id": "X215-R1-Q01-Q02-430x932-dpr3",
+      "name": "答题页：星芽挂件不遮导航、独立台词行、选项锁定 60px/12px、未选项不淡化、页脚安全区",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入含选择题的题目"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "星芽挂件 40×40（实测 40×40）"
+        },
+        {
+          "ok": true,
+          "msg": "挂件位于进度行右侧（右留白≈8）"
+        },
+        {
+          "ok": true,
+          "msg": "挂件与导航标题不重叠"
+        },
+        {
+          "ok": true,
+          "msg": "挂件嵌入进度行（非固定顶栏）"
+        },
+        {
+          "ok": true,
+          "msg": "进度行位于导航下方"
+        },
+        {
+          "ok": true,
+          "msg": "独立台词行高≈34（实测 34）"
+        },
+        {
+          "ok": true,
+          "msg": "作答前选项高度均为 60（60,60,60,60）"
+        },
+        {
+          "ok": true,
+          "msg": "作答前间距均为 12（12,12,12）"
+        },
+        {
+          "ok": true,
+          "msg": "选项文字 15px、字母圆 32px"
+        },
+        {
+          "ok": true,
+          "msg": "作答后选项高度仍为 60（60,60,60,60）"
+        },
+        {
+          "ok": true,
+          "msg": "作答后间距仍为 12（12,12,12）"
+        },
+        {
+          "ok": true,
+          "msg": "存在未选项 .option-item.dim"
+        },
+        {
+          "ok": true,
+          "msg": "未选项 opacity=1（不淡化）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项浅灰底 rgb(249,250,251)（实测 rgb(249, 250, 251)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项文字 #596173（实测 rgb(89, 97, 115)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项字母圆仍 32px"
+        },
+        {
+          "ok": true,
+          "msg": "未选项 opacity=1（不淡化）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项浅灰底 rgb(249,250,251)（实测 rgb(249, 250, 251)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项文字 #596173（实测 rgb(89, 97, 115)）"
+        },
+        {
+          "ok": true,
+          "msg": "未选项字母圆仍 32px"
+        },
+        {
+          "ok": true,
+          "msg": "answer-footer padding 10px 20px…（10px 20px）"
+        },
+        {
+          "ok": true,
+          "msg": "页脚高≈125（实测 125）"
+        },
+        {
+          "ok": true,
+          "msg": "滚到底后解析区/结果区不被页脚遮挡"
+        },
+        {
+          "ok": true,
+          "msg": ".game.has-result 底部预留 ≥140px（140px）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "before": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "navTitle": {
+            "x": 64,
+            "y": 10,
+            "right": 366,
+            "bottom": 34,
+            "w": 302,
+            "h": 24
+          },
+          "dock": {
+            "x": 382,
+            "y": 46.5,
+            "right": 422,
+            "bottom": 86.5,
+            "w": 40,
+            "h": 40
+          },
+          "navDockOverlap": false,
+          "dockInsideProgress": true,
+          "mascotCanvas": false,
+          "progress": {
+            "x": 0,
+            "y": 44,
+            "w": 430,
+            "h": 45,
+            "right": 430,
+            "bottom": 89
+          },
+          "lineRow": {
+            "x": 0,
+            "y": 89,
+            "w": 430,
+            "h": 34,
+            "right": 430,
+            "bottom": 123
+          },
+          "lineText": "一组题而已，很快的",
+          "options": [
+            {
+              "y": 273,
+              "h": 60,
+              "bottom": 333
+            },
+            {
+              "y": 345,
+              "h": 60,
+              "bottom": 405
+            },
+            {
+              "y": 417,
+              "h": 60,
+              "bottom": 477
+            },
+            {
+              "y": 489,
+              "h": 60,
+              "bottom": 549
+            }
+          ],
+          "gaps": [
+            12,
+            12,
+            12
+          ],
+          "optRadius": "12px",
+          "optPad": "12px 16px",
+          "optTextFont": "15px",
+          "labelCircle": {
+            "w": 32,
+            "h": 32
+          },
+          "optBg": "rgb(255, 255, 255)",
+          "footerPad": null,
+          "gamePadBottom": "0px"
+        },
+        "judgeSeen": [],
+        "after": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "options": [
+            {
+              "y": 235,
+              "h": 60,
+              "bottom": 295,
+              "cls": "option-item wrong"
+            },
+            {
+              "y": 307,
+              "h": 60,
+              "bottom": 367,
+              "cls": "option-item dim"
+            },
+            {
+              "y": 379,
+              "h": 60,
+              "bottom": 439,
+              "cls": "option-item correct"
+            },
+            {
+              "y": 451,
+              "h": 60,
+              "bottom": 511,
+              "cls": "option-item dim"
+            }
+          ],
+          "optH": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "gaps": [
+            12,
+            12,
+            12
+          ],
+          "dims": [
+            {
+              "opacity": "1",
+              "bg": "rgb(249, 250, 251)",
+              "color": "rgb(89, 97, 115)",
+              "textFont": "15px",
+              "label": {
+                "w": 32,
+                "h": 32
+              }
+            },
+            {
+              "opacity": "1",
+              "bg": "rgb(249, 250, 251)",
+              "color": "rgb(89, 97, 115)",
+              "textFont": "15px",
+              "label": {
+                "w": 32,
+                "h": 32
+              }
+            }
+          ],
+          "result": {
+            "x": 0,
+            "y": 531,
+            "w": 430,
+            "h": 291.6,
+            "right": 430,
+            "bottom": 822.6
+          },
+          "footer": {
+            "x": 0,
+            "y": 807,
+            "w": 430,
+            "h": 125,
+            "right": 430,
+            "bottom": 932
+          },
+          "footerPad": "10px 20px",
+          "footerH": 125,
+          "gamePadBottom": "140px",
+          "resultBottomVsFooter": 15.6,
+          "gameDocBottom": 69
+        },
+        "afterScrolled": {
+          "scrollY": 69,
+          "maxY": 69,
+          "resultBottom": 791.6,
+          "footerTop": 807,
+          "diff": -15.4
+        }
+      }
+    },
+    {
+      "id": "X215-R1-K-430x932-dpr3",
+      "name": "收藏：页头 121、未获得隐私、已获得大卡 0°/名称20/间距20/关闭44、DPR 缓冲与阴影、上下文释放、残片兑换不足/成功",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "收藏页无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页头高≈121（实测 121）"
+        },
+        {
+          "ok": true,
+          "msg": "旧 .collection-hint/.collection-foot 已移除"
+        },
+        {
+          "ok": true,
+          "msg": "页头有“玩法说明 ?”入口"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡带 is-locked"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡名称“未发现”/“专属残片 N”（未发现 / 专属残片 0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不渲染真实图（img/uni-image=0）"
+        },
+        {
+          "ok": true,
+          "msg": "未获得卡不露稀有度"
+        },
+        {
+          "ok": true,
+          "msg": "玩法说明弹层含概率/残片/兑换说明"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 进入 ready/retry 状态"
+        },
+        {
+          "ok": true,
+          "msg": "his-001 已获得详情名称/编号正确"
+        },
+        {
+          "ok": true,
+          "msg": "大卡尺寸≈261.4×383（实测 261.4×383）"
+        },
+        {
+          "ok": true,
+          "msg": "大卡正面 0°（transform=matrix(1, 0, 0, 1, 0, 0)）"
+        },
+        {
+          "ok": true,
+          "msg": "名称 20px（实测 20px）"
+        },
+        {
+          "ok": true,
+          "msg": "卡底到简介 20px（实测 20）"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮 44×44"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮在右上角 safe-area 顶"
+        },
+        {
+          "ok": true,
+          "msg": "关闭按钮位于大卡外"
+        },
+        {
+          "ok": true,
+          "msg": "遮罩顶部预留 72px（72px）"
+        },
+        {
+          "ok": true,
+          "msg": "canvas 缓冲 426×426（实测 426×426）"
+        },
+        {
+          "ok": true,
+          "msg": "DPR3 430 canvas 缓冲 426×426（实测 426×426）"
+        },
+        {
+          "ok": true,
+          "msg": "canvas CSS 尺寸与槽位一致"
+        },
+        {
+          "ok": true,
+          "msg": "状态芯片“3D · 可旋转”+手势提示"
+        },
+        {
+          "ok": true,
+          "msg": "实时 3D 阴影启用且地面可见"
+        },
+        {
+          "ok": true,
+          "msg": "舞台 touch-action none / cursor grab"
+        },
+        {
+          "ok": true,
+          "msg": "手势后仍 ready 且仅 1 个 canvas"
+        },
+        {
+          "ok": true,
+          "msg": "关闭详情后无残留遮罩/canvas/slot"
+        },
+        {
+          "ok": true,
+          "msg": "关闭后 WebGL 上下文 created==lost"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情名称为“未发现”且无编号"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情不露稀有度/编号"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情不露兑换成本数字"
+        },
+        {
+          "ok": true,
+          "msg": "未获得详情无 3D/canvas/GLB 请求"
+        },
+        {
+          "ok": true,
+          "msg": "底部 1 个主按钮（48px“兑换藏品”）"
+        },
+        {
+          "ok": true,
+          "msg": "两个文字次操作：通用换专属 3:1 / 通用残片兑换"
+        },
+        {
+          "ok": true,
+          "msg": "确认层显示所需/现有/差额（24/0/24）"
+        },
+        {
+          "ok": true,
+          "msg": "0 残片按钮灰字可读/高48/圆角14/opacity 1"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast 出现"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast 文案（专属残片不足 · 还差 24）"
+        },
+        {
+          "ok": true,
+          "msg": "残片不足 toast z=3000 且 visible/topmost"
+        },
+        {
+          "ok": true,
+          "msg": "残片足够：确认按钮“确认兑换”品牌紫"
+        },
+        {
+          "ok": true,
+          "msg": "兑换成功 toast 可见且 topmost"
+        },
+        {
+          "ok": true,
+          "msg": "兑换后写回 owned 且专属残片扣至 0（键删除）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "grid": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "head": {
+            "x": 13.8,
+            "y": 57.8,
+            "w": 402.5,
+            "h": 121,
+            "right": 416.3,
+            "bottom": 178.8
+          },
+          "headBg": "rgb(255, 255, 255)",
+          "firstSection": {
+            "x": 13.8,
+            "y": 190.8,
+            "w": 402.5,
+            "h": 371.8,
+            "right": 416.3,
+            "bottom": 562.5
+          },
+          "firstCell": {
+            "x": 27.8,
+            "y": 263,
+            "w": 71.3,
+            "h": 113.3,
+            "right": 99.1,
+            "bottom": 376.3
+          },
+          "cells": [
+            {
+              "i": 0,
+              "cls": "collection-cell",
+              "locked": false,
+              "name": "燧石火种",
+              "rarity": "普通",
+              "imgs": 2,
+              "aria": "普通三维卡片，燧石火种",
+              "h": 113.3
+            },
+            {
+              "i": 1,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 2,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 3,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 4,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            },
+            {
+              "i": 5,
+              "cls": "collection-cell is-locked",
+              "locked": true,
+              "name": "未发现",
+              "rarity": "专属残片 0",
+              "imgs": 0,
+              "aria": "未获得的藏品",
+              "h": 113.3
+            }
+          ],
+          "hint": false,
+          "foot": false,
+          "helpBtn": "玩法说明 ?",
+          "titleFont": "17px"
+        },
+        "rules": {
+          "rulesOpen": true,
+          "text": "玩法说明✕每次出游按稀有度概率出新：普通 8% · 稀有 4.5% · 史诗 2% · 传说 0.4% · 神话 0.1%（合计 15%）。没出新不会给重复藏品，改为空手带回：通用残片 ×2，定向学科再 +1 片专属残片（优先进度最高的未拥有件）。未发现藏品可用专属残片或通用残片兑换，所需数量在兑换确认层显示；通用换专属 3:1。残片不可换金币或经验。"
+        },
+        "owned": {
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "card": {
+            "x": 84.3,
+            "y": 84,
+            "w": 261.4,
+            "h": 383,
+            "right": 345.7,
+            "bottom": 467
+          },
+          "intro": {
+            "x": 56.1,
+            "y": 487,
+            "w": 317.7,
+            "h": 48,
+            "right": 373.8,
+            "bottom": 535
+          },
+          "gap": 20,
+          "rotorTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "nameFont": "20px",
+          "serialFont": "11px",
+          "introFont": "15px",
+          "nameText": "燧石火种",
+          "serialText": "NO. HIS-001",
+          "close": {
+            "x": 374,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "right": 418
+          },
+          "closeOutsideCard": true,
+          "liveChip": "3D · 可旋转",
+          "liveChipCls": "collection-live-chip is-ready",
+          "liveGesture": "单指旋转 · 双指缩放",
+          "dpr": 3,
+          "canvas": {
+            "attrW": 426,
+            "attrH": 426,
+            "cssW": 142.3,
+            "cssH": 142.3
+          },
+          "slotCss": {
+            "w": 142.3,
+            "h": 142.3
+          },
+          "bufferExpected": {
+            "w": 426,
+            "h": 426
+          },
+          "canvasFillsSlot": true,
+          "shadow": {
+            "enabled": true,
+            "type": 1,
+            "opacity": 0.16,
+            "color": "#3b2f22",
+            "mapSize": 512,
+            "radius": 4,
+            "groundY": -1.2048,
+            "groundVisible": true,
+            "casters": 7,
+            "halfExtent": 3.0493,
+            "lightPosition": [
+              -2.2316,
+              6.5,
+              4.2306
+            ],
+            "lightTarget": [
+              -0.0316,
+              0,
+              0.0306
+            ]
+          },
+          "ctx": {
+            "created": 1,
+            "lost": 0
+          },
+          "touchAction": "none",
+          "cursor": "grab",
+          "slots": 1,
+          "canvases": 1,
+          "glbRequests": 1,
+          "maskPadTop": "72px"
+        },
+        "gesture": {
+          "ran": true,
+          "touchAction": "none",
+          "cursor": "grab",
+          "stillReady": true,
+          "canvases": 1
+        },
+        "afterClose": {
+          "detail": 0,
+          "canvas": 0,
+          "slots": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "locked": {
+          "text": "历史历未发现未获得尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。已攒专属残片 0通用残片 0兑换藏品通用换专属 3:1通用残片兑换",
+          "btns": [
+            {
+              "text": "兑换藏品",
+              "h": 48,
+              "radius": "14px",
+              "bg": "rgb(90, 103, 216)",
+              "color": "rgb(255, 255, 255)"
+            }
+          ],
+          "links": [
+            "通用换专属 3:1",
+            "通用残片兑换"
+          ],
+          "hasRarity": false,
+          "hasSerial": false,
+          "hasCostNum": false,
+          "canvas": false,
+          "liveSlot": false,
+          "imgEls": 2,
+          "imgSrc": [
+            "./static/collection-3d/v1.1/assets/rendered/locked.webp"
+          ],
+          "name": "未发现",
+          "serial": null,
+          "frags": "已攒专属残片 0通用残片 0",
+          "intro": "尚未发现该藏品，集齐专属残片或使用通用残片兑换后解锁。",
+          "aria": null,
+          "close": {
+            "x": 374,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "right": 418,
+            "bottom": 56
+          },
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          },
+          "glbRequests": 0
+        },
+        "short": {
+          "title": "兑换未发现藏品",
+          "desc": "需要专属残片 24 片（现有 0 片，还差 24 片）。",
+          "label": "还差 24 片",
+          "cls": "collection-detail-btn exchange-confirm is-short",
+          "bg": "rgb(242, 244, 248)",
+          "color": "rgb(89, 97, 115)",
+          "opacity": "1",
+          "h": 48,
+          "radius": "14px",
+          "maskZ": 1400
+        },
+        "toastShort": {
+          "tOk": true,
+          "label": "collection-exchange-short",
+          "found": true,
+          "text": "专属残片不足 · 还差 24",
+          "cls": "uni-sample-toast",
+          "zIndex": "3000",
+          "opacity": "1",
+          "display": "block",
+          "pointerEvents": "none",
+          "ancestorZ": 3000,
+          "rect": {
+            "x": 129.5,
+            "y": 446.5,
+            "w": 171.1,
+            "h": 39
+          },
+          "topTag": "p.uni-simple-toast__text",
+          "topmost": true,
+          "visible": true,
+          "overlayZ": [
+            {
+              "cls": "collection-mask",
+              "z": 1000
+            },
+            {
+              "cls": "exchange-mask",
+              "z": 1400
+            }
+          ],
+          "vh": 932,
+          "vw": 430
+        },
+        "enough": {
+          "enough": {
+            "desc": "需要专属残片 24 片（现有 24 片，数量足够）。",
+            "label": "确认兑换",
+            "cls": "collection-detail-btn exchange-confirm",
+            "bg": "rgb(90, 103, 216)",
+            "color": "rgb(255, 255, 255)",
+            "opacity": "1"
+          },
+          "tOk2": true,
+          "tSuccess": {
+            "label": "collection-exchange-success",
+            "found": true,
+            "text": "已兑换「彩陶罐」",
+            "cls": "uni-sample-toast",
+            "zIndex": "3000",
+            "opacity": "1",
+            "display": "block",
+            "pointerEvents": "none",
+            "ancestorZ": 3000,
+            "rect": {
+              "x": 143,
+              "y": 446.5,
+              "w": 144,
+              "h": 39
+            },
+            "topTag": "p.uni-simple-toast__text",
+            "topmost": true,
+            "visible": true,
+            "overlayZ": [],
+            "vh": 932,
+            "vw": 430
+          },
+          "afterEx": {
+            "owned": true,
+            "exclusiveLeft": null,
+            "maskOpen": false
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-R1-QAB13-01-430x932-dpr3",
+      "name": "QA-B13-01：商店伙伴详情内审核/待定/金币不足 toast 在遮罩之上 visible/topmost",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "找到并触发 review toast"
+        },
+        {
+          "ok": true,
+          "msg": "review toast 文案正确（内容审核中，暂不可购买）"
+        },
+        {
+          "ok": true,
+          "msg": "review toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "review toast 层级高于遮罩"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 pending toast"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast 文案正确（成就待定，暂不可获得）"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "pending toast 层级高于遮罩"
+        },
+        {
+          "ok": true,
+          "msg": "找到并触发 coins toast"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast 文案正确（金币不足 · 还差 200）"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast z=3000 且 visible/topmost（maskZ=1200）"
+        },
+        {
+          "ok": true,
+          "msg": "coins toast 层级高于遮罩"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "catCount": 14,
+        "evaluated": [
+          {
+            "state": "coins",
+            "ok": true,
+            "name": "青衿学士冠"
+          },
+          {
+            "state": "review",
+            "ok": true,
+            "name": "棕金兜鍪红缨头饰"
+          },
+          {
+            "state": "pending",
+            "ok": true,
+            "name": "全对星环"
+          }
+        ],
+        "found": {
+          "review": {
+            "ok": true,
+            "card": {
+              "state": "review",
+              "id": "cw8-hat-general-plume",
+              "name": "棕金兜鍪红缨头饰",
+              "price": 0
+            },
+            "detailText": {
+              "name": "棕金兜鍪红缨头饰",
+              "status": "内容审核中：可试穿预览；审核通过并由成就账本发放前，不能购买、正式穿戴或视为已拥有。",
+              "primary": "审核中",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-review",
+              "found": true,
+              "text": "内容审核中，暂不可购买",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 123.5,
+                "y": 446.5,
+                "w": 183,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 932,
+              "vw": 430
+            }
+          },
+          "pending": {
+            "ok": true,
+            "card": {
+              "state": "pending",
+              "id": "b6-hat-perfect-orbit",
+              "name": "全对星环",
+              "price": 0
+            },
+            "detailText": {
+              "name": "全对星环",
+              "status": "成就待定：连续 3 次答题全对（成就待产品定义）。当前只可预览，不会出售或发放。",
+              "primary": "成就待定",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-pending",
+              "found": true,
+              "text": "成就待定，暂不可获得",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 130,
+                "y": 446.5,
+                "w": 170,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 932,
+              "vw": 430
+            }
+          },
+          "coins": {
+            "ok": true,
+            "card": {
+              "state": "coins",
+              "id": "history-cap",
+              "name": "青衿学士冠",
+              "price": 200
+            },
+            "detailText": {
+              "name": "青衿学士冠",
+              "status": "售价 200 金币；购买后入库并立即穿上。 当前还差 200 金币。",
+              "primary": "金币不足 · 还差 200",
+              "maskZ": 1200
+            },
+            "tOk": true,
+            "toast": {
+              "label": "shop-coins",
+              "found": true,
+              "text": "金币不足 · 还差 200",
+              "cls": "uni-sample-toast",
+              "zIndex": "3000",
+              "opacity": "1",
+              "display": "block",
+              "pointerEvents": "none",
+              "ancestorZ": 3000,
+              "rect": {
+                "x": 139.2,
+                "y": 446.5,
+                "w": 151.6,
+                "h": 39
+              },
+              "topTag": "p.uni-simple-toast__text",
+              "topmost": true,
+              "visible": true,
+              "overlayZ": [
+                {
+                  "cls": "shop-layer-mask",
+                  "z": 1000
+                },
+                {
+                  "cls": "shop-layer",
+                  "z": 0
+                },
+                {
+                  "cls": "pw-modal-mask",
+                  "z": 1200
+                }
+              ],
+              "vh": 932,
+              "vw": 430
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-R1-X01-430x932-dpr3",
+      "name": "X01：7 个目标页可见文字无 <11px（仅允许 game .story-figure-credit 10px 属 Q04）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "7 页无 <11px 文字（除允许的 .story-figure-credit 10px）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "pages": [
+          {
+            "name": "home",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "game",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "collection",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "profile",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "achievements",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "achievements-after",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "companion",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "wardrobe",
+            "total": 0,
+            "items": []
+          },
+          {
+            "name": "collection-detail",
+            "total": 0,
+            "items": []
+          }
+        ],
+        "bad": [],
+        "allowedCredit": 0
+      }
+    }
+  ],
+  "counts": {
+    "tests": 12,
+    "assertions": 281,
+    "failedTests": 1,
+    "failedAssertions": 1,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 2
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "at": "2026-12-20T16:11:43.789Z",
+      "url": "http://127.0.0.1:8977/version.json",
+      "method": "GET",
+      "resourceType": "fetch",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-12-20T16:14:25.643Z",
+      "url": "http://127.0.0.1:8977/version.json",
+      "method": "GET",
+      "resourceType": "fetch",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-20T16:14:39.650Z",
+  "passed": false
+}

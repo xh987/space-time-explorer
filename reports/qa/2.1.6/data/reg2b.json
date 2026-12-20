@@ -1,0 +1,1921 @@
+{
+  "name": "reg2b",
+  "startedAt": "2026-12-20T16:05:40.270Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "X215-R2-6",
+      "name": "100 件收藏：列表展开/懒加载 + 逐件详情实时 3D（含阴影/单 canvas/关闭释放）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首屏仅渲染首学科 9 格"
+        },
+        {
+          "ok": true,
+          "msg": "展开后 100 格名称唯一且列表无 canvas"
+        },
+        {
+          "ok": true,
+          "msg": "顶部未滚动时列表图按需渲染（懒加载）"
+        },
+        {
+          "ok": true,
+          "msg": "滚动逐段懒加载且无破图"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001 燧石火种] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-001] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-002 彩陶罐] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-002] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-002] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-003 甲骨片] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-003] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-003] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-004 半两钱] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-004] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-004] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005 竹简] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-005] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-006 兵马俑残片] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-006] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-006] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-007 丝绸卷] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-007] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-007] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-008 青花瓷片] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-008] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-008] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009 指南针] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-009] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-010 老式电话机] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-010] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-010] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-011 青铜鼎] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-011] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-011] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-012 将军俑] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-012] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-012] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-013 活字块] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-013] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-013] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-014 郑和宝船模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-014] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-014] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-015 蒸汽机模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-015] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-015] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-016 五四传单] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-016] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-016] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-017 开国大典纪念章] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-017] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-017] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-018 青铜爵] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-018] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-018] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-019 敦煌经卷] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-019] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-019] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[his-020 东方红一号模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[his-020] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[his-020] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001 椰枣] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-001] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002 咖啡豆] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-002] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003 橡胶块] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-003] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004 羊毛线] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-004] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005 茶叶罐] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-005] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006 香料包] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-006] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007 荷兰木鞋] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-007] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008 考拉玩偶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-008] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009 企鹅摆件] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-009] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010 骆驼玩偶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-010] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011 风车模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-011] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012 波斯地毯] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-012] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013 北极狐挂件] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-013] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014 大堡礁珊瑚] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-014] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015 亚马孙树叶标本] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-015] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016 青藏牦牛毛] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-016] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017 撒哈拉沙瓶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-017] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018 极地冰芯模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-018] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019 死海盐晶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-019] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020 环球航海罗盘] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[geo-020] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001 宪法书签] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-001] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002 天平模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-002] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003 志愿徽章] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-003] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004 家风木牌] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-004] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005 诚信印章] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-005] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006 法槌模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-006] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007 国旗徽章] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-007] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008 社区地图] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-008] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009 环保徽章] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-009] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010 感恩信] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-010] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011 时间胶囊] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-011] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012 班级公约卷轴] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-012] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013 民族团结徽章] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-013] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014 未成年人保护手册] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-014] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015 网络文明书签] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-015] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016 劳动工具模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-016] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017 红色故事连环画] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-017] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018 民法典卷轴] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-018] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019 和平鸽徽章] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-019] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020 共和国勋章模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[mor-020] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001 叶脉书签] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-001] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002 昆虫标本] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-002] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003 鸟羽] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-003] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004 松果] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-004] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005 蘑菇标本] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-005] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006 种子袋] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-006] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007 贝壳] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-007] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008 蜂巢块] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-008] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009 蝴蝶翅] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-009] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010 苔藓瓶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-010] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011 珊瑚枝] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-011] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012 蛙类标本] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-012] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013 鱼鳞片] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-013] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014 鸟巢模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-014] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015 化石拓片] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-015] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016 显微切片] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-016] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017 生态瓶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-017] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018 恐龙化石模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-018] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019 人体骨骼模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-019] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020 细胞模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[bio-020] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-001 元素方块] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-001] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-001] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-002 试管] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-002] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-002] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-003 烧瓶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-003] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-003] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-004 明矾晶体] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-004] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-004] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-005 pH 试纸] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-005] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-005] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-006 酒精灯] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-006] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-006] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-007 火柴] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-007] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-007] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-008 活性炭] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-008] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-008] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-009 比色卡] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-009] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-009] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-010 矿石标本] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-010] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-010] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-011 分子模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-011] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-011] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-012 电解装置] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-012] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-012] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-013 蒸馏装置] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-013] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-013] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-014 天平砝码] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-014] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-014] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-015 试剂瓶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-015] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-015] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-016 燃烧匙] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-016] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-016] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-017 过滤漏斗] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-017] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-017] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-018 门捷列夫周期表] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-018] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-018] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-019 侯氏制碱模型] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-019] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-019] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020 炼金瓶] 自动实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 单 canvas/无开关/静态层隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "[che-020] 关闭释放"
+        },
+        {
+          "ok": true,
+          "msg": "100 件详情全部通过（实时 3D/阴影/释放）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "list0": {
+          "cells": 9,
+          "imgs": 9,
+          "canvas": 0
+        },
+        "list1": {
+          "cells": 100,
+          "unique": 100
+        },
+        "lazy": {
+          "atTop": 9,
+          "steps": [
+            {
+              "r": 0.25,
+              "rendered": 50,
+              "broken": 0
+            },
+            {
+              "r": 0.5,
+              "rendered": 70,
+              "broken": 0
+            },
+            {
+              "r": 0.75,
+              "rendered": 90,
+              "broken": 0
+            },
+            {
+              "r": 1,
+              "rendered": 100,
+              "broken": 0
+            }
+          ]
+        },
+        "total": 100,
+        "passed": 100,
+        "avgReadyMs": 843,
+        "maxReadyMs": 1309,
+        "failures": [],
+        "shadowSamples": [
+          {
+            "id": "his-001",
+            "pixels": 2136,
+            "ratio": 0.0265,
+            "alphaAvg": 36.8371
+          },
+          {
+            "id": "his-011",
+            "pixels": 2779,
+            "ratio": 0.0345,
+            "alphaAvg": 38.19
+          },
+          {
+            "id": "geo-001",
+            "pixels": 2230,
+            "ratio": 0.0276,
+            "alphaAvg": 35.8534
+          },
+          {
+            "id": "geo-011",
+            "pixels": 1149,
+            "ratio": 0.0142,
+            "alphaAvg": 34.7528
+          },
+          {
+            "id": "mor-001",
+            "pixels": 2211,
+            "ratio": 0.0274,
+            "alphaAvg": 37.422
+          },
+          {
+            "id": "mor-011",
+            "pixels": 1655,
+            "ratio": 0.0205,
+            "alphaAvg": 37.4508
+          },
+          {
+            "id": "bio-001",
+            "pixels": 2100,
+            "ratio": 0.026,
+            "alphaAvg": 37.36
+          },
+          {
+            "id": "bio-011",
+            "pixels": 1848,
+            "ratio": 0.0229,
+            "alphaAvg": 33.71
+          },
+          {
+            "id": "che-001",
+            "pixels": 2976,
+            "ratio": 0.0369,
+            "alphaAvg": 38.0568
+          },
+          {
+            "id": "che-011",
+            "pixels": 2132,
+            "ratio": 0.0264,
+            "alphaAvg": 35.1937
+          }
+        ]
+      }
+    },
+    {
+      "id": "X215-R2-7",
+      "name": "GLB 故障 6 种：500/超时 18s/畸形/中断/空包/204 → 回退静态图 + “静态图 · 重试 3D” 并可重试恢复",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "[500] 命中注入并回退静态图+重试芯片"
+        },
+        {
+          "ok": true,
+          "msg": "[500] 静态图完整显示（naturalWidth>=512）"
+        },
+        {
+          "ok": true,
+          "msg": "[500] 失败芯片“静态图 · 重试 3D”高 28px"
+        },
+        {
+          "ok": true,
+          "msg": "[500] 名称正确/无开关"
+        },
+        {
+          "ok": true,
+          "msg": "[500] 失败后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[500] 点“重试 3D”后恢复实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[500] 关闭后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 命中注入并回退静态图+重试芯片"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 静态图完整显示（naturalWidth>=512）"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 失败芯片“静态图 · 重试 3D”高 28px"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 名称正确/无开关"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 失败后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 18s 超时窗口内回退"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 点“重试 3D”后恢复实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[timeout] 关闭后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[malformed] 命中注入并回退静态图+重试芯片"
+        },
+        {
+          "ok": true,
+          "msg": "[malformed] 静态图完整显示（naturalWidth>=512）"
+        },
+        {
+          "ok": true,
+          "msg": "[malformed] 失败芯片“静态图 · 重试 3D”高 28px"
+        },
+        {
+          "ok": true,
+          "msg": "[malformed] 名称正确/无开关"
+        },
+        {
+          "ok": true,
+          "msg": "[malformed] 失败后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[malformed] 点“重试 3D”后恢复实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[malformed] 关闭后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[abort] 命中注入并回退静态图+重试芯片"
+        },
+        {
+          "ok": true,
+          "msg": "[abort] 静态图完整显示（naturalWidth>=512）"
+        },
+        {
+          "ok": true,
+          "msg": "[abort] 失败芯片“静态图 · 重试 3D”高 28px"
+        },
+        {
+          "ok": true,
+          "msg": "[abort] 名称正确/无开关"
+        },
+        {
+          "ok": true,
+          "msg": "[abort] 失败后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[abort] 点“重试 3D”后恢复实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[abort] 关闭后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[empty200] 命中注入并回退静态图+重试芯片"
+        },
+        {
+          "ok": true,
+          "msg": "[empty200] 静态图完整显示（naturalWidth>=512）"
+        },
+        {
+          "ok": true,
+          "msg": "[empty200] 失败芯片“静态图 · 重试 3D”高 28px"
+        },
+        {
+          "ok": true,
+          "msg": "[empty200] 名称正确/无开关"
+        },
+        {
+          "ok": true,
+          "msg": "[empty200] 失败后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[empty200] 点“重试 3D”后恢复实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[empty200] 关闭后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[204] 命中注入并回退静态图+重试芯片"
+        },
+        {
+          "ok": true,
+          "msg": "[204] 静态图完整显示（naturalWidth>=512）"
+        },
+        {
+          "ok": true,
+          "msg": "[204] 失败芯片“静态图 · 重试 3D”高 28px"
+        },
+        {
+          "ok": true,
+          "msg": "[204] 名称正确/无开关"
+        },
+        {
+          "ok": true,
+          "msg": "[204] 失败后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "[204] 点“重试 3D”后恢复实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "[204] 关闭后上下文平衡"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "results": [
+          {
+            "id": "his-006",
+            "mode": "500",
+            "seen": 1,
+            "elapsedMs": 1085,
+            "fell": true,
+            "snap": {
+              "rootVisible": true,
+              "imgNw": 768,
+              "chipText": "静态图 · 重试 3D",
+              "chipRetry": true,
+              "chipH": 28,
+              "ready": false,
+              "canvas": 0,
+              "canvasHidden": null,
+              "name": "兵马俑残片",
+              "switchText": false,
+              "ctx": {
+                "created": 1,
+                "lost": 1
+              }
+            },
+            "expected": {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+              ],
+              "failedResponses": [
+                {
+                  "status": 500,
+                  "url": "http://127.0.0.1:8977/static/collection-3d/v1.1/models/his-006.glb"
+                }
+              ],
+              "failedRequests": []
+            }
+          },
+          {
+            "id": "his-007",
+            "mode": "timeout",
+            "seen": 1,
+            "elapsedMs": 18649,
+            "fell": true,
+            "snap": {
+              "rootVisible": true,
+              "imgNw": 768,
+              "chipText": "静态图 · 重试 3D",
+              "chipRetry": true,
+              "chipH": 28,
+              "ready": false,
+              "canvas": 0,
+              "canvasHidden": null,
+              "name": "丝绸卷",
+              "switchText": false,
+              "ctx": {
+                "created": 3,
+                "lost": 3
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": [
+                {
+                  "error": "net::ERR_ABORTED",
+                  "url": "http://127.0.0.1:8977/static/collection-3d/v1.1/models/his-007.glb"
+                }
+              ]
+            }
+          },
+          {
+            "id": "his-008",
+            "mode": "malformed",
+            "seen": 1,
+            "elapsedMs": 674,
+            "fell": true,
+            "snap": {
+              "rootVisible": true,
+              "imgNw": 768,
+              "chipText": "静态图 · 重试 3D",
+              "chipRetry": true,
+              "chipH": 28,
+              "ready": false,
+              "canvas": 0,
+              "canvasHidden": null,
+              "name": "青花瓷片",
+              "switchText": false,
+              "ctx": {
+                "created": 5,
+                "lost": 5
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": []
+            }
+          },
+          {
+            "id": "his-009",
+            "mode": "abort",
+            "seen": 1,
+            "elapsedMs": 660,
+            "fell": true,
+            "snap": {
+              "rootVisible": true,
+              "imgNw": 768,
+              "chipText": "静态图 · 重试 3D",
+              "chipRetry": true,
+              "chipH": 28,
+              "ready": false,
+              "canvas": 0,
+              "canvasHidden": null,
+              "name": "指南针",
+              "switchText": false,
+              "ctx": {
+                "created": 7,
+                "lost": 7
+              }
+            },
+            "expected": {
+              "consoleErrors": [
+                "Failed to load resource: net::ERR_FAILED"
+              ],
+              "failedResponses": [],
+              "failedRequests": [
+                {
+                  "error": "net::ERR_FAILED",
+                  "url": "http://127.0.0.1:8977/static/collection-3d/v1.1/models/his-009.glb"
+                }
+              ]
+            }
+          },
+          {
+            "id": "his-010",
+            "mode": "empty200",
+            "seen": 1,
+            "elapsedMs": 664,
+            "fell": true,
+            "snap": {
+              "rootVisible": true,
+              "imgNw": 768,
+              "chipText": "静态图 · 重试 3D",
+              "chipRetry": true,
+              "chipH": 28,
+              "ready": false,
+              "canvas": 0,
+              "canvasHidden": null,
+              "name": "老式电话机",
+              "switchText": false,
+              "ctx": {
+                "created": 9,
+                "lost": 9
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": []
+            }
+          },
+          {
+            "id": "his-011",
+            "mode": "204",
+            "seen": 1,
+            "elapsedMs": 719,
+            "fell": true,
+            "snap": {
+              "rootVisible": true,
+              "imgNw": 768,
+              "chipText": "静态图 · 重试 3D",
+              "chipRetry": true,
+              "chipH": 28,
+              "ready": false,
+              "canvas": 0,
+              "canvasHidden": null,
+              "name": "青铜鼎",
+              "switchText": false,
+              "ctx": {
+                "created": 11,
+                "lost": 11
+              }
+            },
+            "expected": {
+              "consoleErrors": [],
+              "failedResponses": [],
+              "failedRequests": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "X215-R2-8",
+      "name": "断网未缓存详情：本地占位+重试不空白；联网重试实时 3D；弱网 480kbps 回归",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "断网回退到本地占位图+「图片加载失败/重试」"
+        },
+        {
+          "ok": true,
+          "msg": "断网回退上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "离线重试仍为占位+重试（不空白）"
+        },
+        {
+          "ok": true,
+          "msg": "联网重试恢复实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "关闭后上下文平衡"
+        },
+        {
+          "ok": true,
+          "msg": "480kbps 弱网成功出实时 3D"
+        },
+        {
+          "ok": true,
+          "msg": "弱网关闭后上下文平衡"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "off": {
+          "cls": "collection-object-image is-local-fallback",
+          "rootVisible": true,
+          "nw": 192,
+          "retry": "图片加载失败|重试",
+          "retryVisible": true,
+          "ready": false,
+          "canvas": 0,
+          "ctx": {
+            "created": 1,
+            "lost": 1
+          }
+        },
+        "retryOff": {
+          "cls": "collection-object-image is-local-fallback",
+          "rootVisible": true,
+          "nw": 192,
+          "retry": "图片加载失败|重试",
+          "retryVisible": true,
+          "ready": false,
+          "canvas": 0,
+          "ctx": {
+            "created": 2,
+            "lost": 2
+          }
+        },
+        "on": {
+          "cls": "collection-object-image",
+          "rootVisible": false,
+          "nw": 768,
+          "retry": "",
+          "retryVisible": false,
+          "ready": true,
+          "canvas": 1,
+          "ctx": {
+            "created": 3,
+            "lost": 2
+          }
+        },
+        "closed": {
+          "canvas": 0,
+          "ctx": {
+            "created": 3,
+            "lost": 3
+          }
+        },
+        "expectedInjected": {
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)",
+            "Failed to load resource: the server responded with a status of 504 (Offline)"
+          ],
+          "failedResponses": [
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collection-3d/v1.1/images/detail-768/his-004.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/correct.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/wrong.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/combo.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/sparkle.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/break.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/success.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/fail.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/reward.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/achievement.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/card.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/sfx/preview.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/audio/bgm/lofi.m4a"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collect/his-004.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collect/placeholder.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collection-3d/v1.1/models/his-004.glb"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collection-3d/v1.1/images/detail-768/his-004.webp?_retry=1"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collect/his-004.webp"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collection-3d/v1.1/models/his-004.glb"
+            },
+            {
+              "status": 504,
+              "url": "http://127.0.0.1:8977/static/collect/placeholder.webp"
+            }
+          ],
+          "failedRequests": []
+        },
+        "weak": {
+          "ready": true,
+          "elapsedMs": 14022
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 3,
+    "assertions": 355,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T16:10:38.722Z",
+  "passed": true
+}

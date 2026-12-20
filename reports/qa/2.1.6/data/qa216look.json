@@ -1,0 +1,1600 @@
+{
+  "name": "qa216look",
+  "startedAt": "2026-12-20T15:28:23.583Z",
+  "environment": {
+    "commit": "c19831bf94daa9badae6d61984df418406a5e034",
+    "viewports": [
+      "430x932-dpr2",
+      "430x932-dpr3",
+      "375x812-dpr2",
+      "375x812-dpr3"
+    ]
+  },
+  "checks": [
+    {
+      "id": "QA216-F-01-fresh-companion-430x932-dpr2",
+      "name": "①新档首次进入伙伴页：owned/layers 全空；立绘仅 mood（无 history-robe/徽章/裤鞋）；快照 r10 初始签名；表情仅 平静/开心/惊讶",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 为空"
+        },
+        {
+          "ok": true,
+          "msg": "layers 19 槽全为空"
+        },
+        {
+          "ok": true,
+          "msg": "3D scene.look 仅 mood=happy，无任何 item 层（无 history-robe/top/bottom/shoes/badge）"
+        },
+        {
+          "ok": true,
+          "msg": "胸前罗盘徽章隐藏（compass=false）且穿戴层 root 子节点 0"
+        },
+        {
+          "ok": true,
+          "msg": "口型仅有 calm/happy/surprise 三套，当前 mood=60 显示 happy"
+        },
+        {
+          "ok": true,
+          "msg": "表情选择器仅「平静/开心/惊讶」"
+        },
+        {
+          "ok": true,
+          "msg": "空 look 快照签名 r10-2.1.6-initial-look|happy|44136f…（空装哈希），头像已生成"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "faces": [
+          "平静",
+          "开心",
+          "惊讶"
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        }
+      }
+    },
+    {
+      "id": "QA216-F-01b-fresh-quiz-430x932-dpr2",
+      "name": "①新档首次进入答题页：owned/layers 空；头像快照 r10 初始签名重绘；无旧 2D 默认形象",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入答题页且 3D 实例已就绪"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 owned=[]、layers 全空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页所有 3D 实例 look 仅 mood，无旧默认外套/徽章/裤鞋"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无胸前罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页头像快照 sig=r10-2.1.6-initial-look|happy|44136f… 且 quiz 图已生成"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          },
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        },
+        "hash": "#/packageQuiz/game/game?mode=level&subject=history&levelId=1-1&chapter=%E7%AC%AC1%E8%AF%BE&volume=upper"
+      }
+    },
+    {
+      "id": "QA216-F-02-legacy-history5-430x932-dpr2",
+      "name": "①老档带“历史 5 件默认拥有”+穿 history-robe：迁移后清历史穿戴层（top=\"\"）、库存 5 件保留、立绘无绿外套/徽章、快照 r10、无弹窗；重载持久",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 保留历史 5 件（不误删）"
+        },
+        {
+          "ok": true,
+          "msg": "历史穿戴层 top history-robe 已清空（19 槽全空）"
+        },
+        {
+          "ok": true,
+          "msg": "3D look 仅 mood（无 history-robe）、compass=false、穿戴层 0 节点"
+        },
+        {
+          "ok": true,
+          "msg": "旧档头像快照 r10 空装签名重绘（与初始形象一致）"
+        },
+        {
+          "ok": true,
+          "msg": "无旧件下架等弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "二次加载穿戴层仍空、库存 5 件仍保留（已持久化）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "",
+          "bottom": "",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        },
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "reload": {
+          "owned": [
+            "history-cap",
+            "history-glasses",
+            "history-robe",
+            "history-scroll",
+            "history-scrollpack"
+          ],
+          "nonEmpty": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "modal": null
+        },
+        "modal": null
+      }
+    },
+    {
+      "id": "QA216-F-02b-legacy-quiz-430x932-dpr2",
+      "name": "①老档迁移后答题页：无历史绿外套/徽章，头像快照 r10 空装签名重绘",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "答题页 owned 仍保留历史 5 件"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 layers 仍为空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 3D 实例无历史层、无罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页快照 r10 空装签名已重绘"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        }
+      }
+    },
+    {
+      "id": "QA216-F-01-fresh-companion-430x932-dpr3",
+      "name": "①新档首次进入伙伴页：owned/layers 全空；立绘仅 mood（无 history-robe/徽章/裤鞋）；快照 r10 初始签名；表情仅 平静/开心/惊讶",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 为空"
+        },
+        {
+          "ok": true,
+          "msg": "layers 19 槽全为空"
+        },
+        {
+          "ok": true,
+          "msg": "3D scene.look 仅 mood=happy，无任何 item 层（无 history-robe/top/bottom/shoes/badge）"
+        },
+        {
+          "ok": true,
+          "msg": "胸前罗盘徽章隐藏（compass=false）且穿戴层 root 子节点 0"
+        },
+        {
+          "ok": true,
+          "msg": "口型仅有 calm/happy/surprise 三套，当前 mood=60 显示 happy"
+        },
+        {
+          "ok": true,
+          "msg": "表情选择器仅「平静/开心/惊讶」"
+        },
+        {
+          "ok": true,
+          "msg": "空 look 快照签名 r10-2.1.6-initial-look|happy|44136f…（空装哈希），头像已生成"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "faces": [
+          "平静",
+          "开心",
+          "惊讶"
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        }
+      }
+    },
+    {
+      "id": "QA216-F-01b-fresh-quiz-430x932-dpr3",
+      "name": "①新档首次进入答题页：owned/layers 空；头像快照 r10 初始签名重绘；无旧 2D 默认形象",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入答题页且 3D 实例已就绪"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 owned=[]、layers 全空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页所有 3D 实例 look 仅 mood，无旧默认外套/徽章/裤鞋"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无胸前罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页头像快照 sig=r10-2.1.6-initial-look|happy|44136f… 且 quiz 图已生成"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          },
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        },
+        "hash": "#/packageQuiz/game/game?mode=level&subject=history&levelId=1-1&chapter=%E7%AC%AC1%E8%AF%BE&volume=upper"
+      }
+    },
+    {
+      "id": "QA216-F-02-legacy-history5-430x932-dpr3",
+      "name": "①老档带“历史 5 件默认拥有”+穿 history-robe：迁移后清历史穿戴层（top=\"\"）、库存 5 件保留、立绘无绿外套/徽章、快照 r10、无弹窗；重载持久",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 保留历史 5 件（不误删）"
+        },
+        {
+          "ok": true,
+          "msg": "历史穿戴层 top history-robe 已清空（19 槽全空）"
+        },
+        {
+          "ok": true,
+          "msg": "3D look 仅 mood（无 history-robe）、compass=false、穿戴层 0 节点"
+        },
+        {
+          "ok": true,
+          "msg": "旧档头像快照 r10 空装签名重绘（与初始形象一致）"
+        },
+        {
+          "ok": true,
+          "msg": "无旧件下架等弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "二次加载穿戴层仍空、库存 5 件仍保留（已持久化）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "",
+          "bottom": "",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        },
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "reload": {
+          "owned": [
+            "history-cap",
+            "history-glasses",
+            "history-robe",
+            "history-scroll",
+            "history-scrollpack"
+          ],
+          "nonEmpty": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "modal": null
+        },
+        "modal": null
+      }
+    },
+    {
+      "id": "QA216-F-02b-legacy-quiz-430x932-dpr3",
+      "name": "①老档迁移后答题页：无历史绿外套/徽章，头像快照 r10 空装签名重绘",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "答题页 owned 仍保留历史 5 件"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 layers 仍为空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 3D 实例无历史层、无罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页快照 r10 空装签名已重绘"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        }
+      }
+    },
+    {
+      "id": "QA216-F-01-fresh-companion-375x812-dpr2",
+      "name": "①新档首次进入伙伴页：owned/layers 全空；立绘仅 mood（无 history-robe/徽章/裤鞋）；快照 r10 初始签名；表情仅 平静/开心/惊讶",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 为空"
+        },
+        {
+          "ok": true,
+          "msg": "layers 19 槽全为空"
+        },
+        {
+          "ok": true,
+          "msg": "3D scene.look 仅 mood=happy，无任何 item 层（无 history-robe/top/bottom/shoes/badge）"
+        },
+        {
+          "ok": true,
+          "msg": "胸前罗盘徽章隐藏（compass=false）且穿戴层 root 子节点 0"
+        },
+        {
+          "ok": true,
+          "msg": "口型仅有 calm/happy/surprise 三套，当前 mood=60 显示 happy"
+        },
+        {
+          "ok": true,
+          "msg": "表情选择器仅「平静/开心/惊讶」"
+        },
+        {
+          "ok": true,
+          "msg": "空 look 快照签名 r10-2.1.6-initial-look|happy|44136f…（空装哈希），头像已生成"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "faces": [
+          "平静",
+          "开心",
+          "惊讶"
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        }
+      }
+    },
+    {
+      "id": "QA216-F-01b-fresh-quiz-375x812-dpr2",
+      "name": "①新档首次进入答题页：owned/layers 空；头像快照 r10 初始签名重绘；无旧 2D 默认形象",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入答题页且 3D 实例已就绪"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 owned=[]、layers 全空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页所有 3D 实例 look 仅 mood，无旧默认外套/徽章/裤鞋"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无胸前罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页头像快照 sig=r10-2.1.6-initial-look|happy|44136f… 且 quiz 图已生成"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          },
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        },
+        "hash": "#/packageQuiz/game/game?mode=level&subject=history&levelId=1-1&chapter=%E7%AC%AC1%E8%AF%BE&volume=upper"
+      }
+    },
+    {
+      "id": "QA216-F-02-legacy-history5-375x812-dpr2",
+      "name": "①老档带“历史 5 件默认拥有”+穿 history-robe：迁移后清历史穿戴层（top=\"\"）、库存 5 件保留、立绘无绿外套/徽章、快照 r10、无弹窗；重载持久",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 保留历史 5 件（不误删）"
+        },
+        {
+          "ok": true,
+          "msg": "历史穿戴层 top history-robe 已清空（19 槽全空）"
+        },
+        {
+          "ok": true,
+          "msg": "3D look 仅 mood（无 history-robe）、compass=false、穿戴层 0 节点"
+        },
+        {
+          "ok": true,
+          "msg": "旧档头像快照 r10 空装签名重绘（与初始形象一致）"
+        },
+        {
+          "ok": true,
+          "msg": "无旧件下架等弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "二次加载穿戴层仍空、库存 5 件仍保留（已持久化）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "",
+          "bottom": "",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        },
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "reload": {
+          "owned": [
+            "history-cap",
+            "history-glasses",
+            "history-robe",
+            "history-scroll",
+            "history-scrollpack"
+          ],
+          "nonEmpty": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "modal": null
+        },
+        "modal": null
+      }
+    },
+    {
+      "id": "QA216-F-02b-legacy-quiz-375x812-dpr2",
+      "name": "①老档迁移后答题页：无历史绿外套/徽章，头像快照 r10 空装签名重绘",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "答题页 owned 仍保留历史 5 件"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 layers 仍为空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 3D 实例无历史层、无罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页快照 r10 空装签名已重绘"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        }
+      }
+    },
+    {
+      "id": "QA216-F-01-fresh-companion-375x812-dpr3",
+      "name": "①新档首次进入伙伴页：owned/layers 全空；立绘仅 mood（无 history-robe/徽章/裤鞋）；快照 r10 初始签名；表情仅 平静/开心/惊讶",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 为空"
+        },
+        {
+          "ok": true,
+          "msg": "layers 19 槽全为空"
+        },
+        {
+          "ok": true,
+          "msg": "3D scene.look 仅 mood=happy，无任何 item 层（无 history-robe/top/bottom/shoes/badge）"
+        },
+        {
+          "ok": true,
+          "msg": "胸前罗盘徽章隐藏（compass=false）且穿戴层 root 子节点 0"
+        },
+        {
+          "ok": true,
+          "msg": "口型仅有 calm/happy/surprise 三套，当前 mood=60 显示 happy"
+        },
+        {
+          "ok": true,
+          "msg": "表情选择器仅「平静/开心/惊讶」"
+        },
+        {
+          "ok": true,
+          "msg": "空 look 快照签名 r10-2.1.6-initial-look|happy|44136f…（空装哈希），头像已生成"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "faces": [
+          "平静",
+          "开心",
+          "惊讶"
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        }
+      }
+    },
+    {
+      "id": "QA216-F-01b-fresh-quiz-375x812-dpr3",
+      "name": "①新档首次进入答题页：owned/layers 空；头像快照 r10 初始签名重绘；无旧 2D 默认形象",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入答题页且 3D 实例已就绪"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 owned=[]、layers 全空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页所有 3D 实例 look 仅 mood，无旧默认外套/徽章/裤鞋"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无胸前罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页头像快照 sig=r10-2.1.6-initial-look|happy|44136f… 且 quiz 图已生成"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          },
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        },
+        "hash": "#/packageQuiz/game/game?mode=level&subject=history&levelId=1-1&chapter=%E7%AC%AC1%E8%AF%BE&volume=upper"
+      }
+    },
+    {
+      "id": "QA216-F-02-legacy-history5-375x812-dpr3",
+      "name": "①老档带“历史 5 件默认拥有”+穿 history-robe：迁移后清历史穿戴层（top=\"\"）、库存 5 件保留、立绘无绿外套/徽章、快照 r10、无弹窗；重载持久",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 保留历史 5 件（不误删）"
+        },
+        {
+          "ok": true,
+          "msg": "历史穿戴层 top history-robe 已清空（19 槽全空）"
+        },
+        {
+          "ok": true,
+          "msg": "3D look 仅 mood（无 history-robe）、compass=false、穿戴层 0 节点"
+        },
+        {
+          "ok": true,
+          "msg": "旧档头像快照 r10 空装签名重绘（与初始形象一致）"
+        },
+        {
+          "ok": true,
+          "msg": "无旧件下架等弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "二次加载穿戴层仍空、库存 5 件仍保留（已持久化）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "",
+          "bottom": "",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        },
+        "nonEmpty": [],
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 0
+        },
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "reload": {
+          "owned": [
+            "history-cap",
+            "history-glasses",
+            "history-robe",
+            "history-scroll",
+            "history-scrollpack"
+          ],
+          "nonEmpty": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "modal": null
+        },
+        "modal": null
+      }
+    },
+    {
+      "id": "QA216-F-02b-legacy-quiz-375x812-dpr3",
+      "name": "①老档迁移后答题页：无历史绿外套/徽章，头像快照 r10 空装签名重绘",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "答题页 owned 仍保留历史 5 件"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 layers 仍为空"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 3D 实例无历史层、无罗盘徽章"
+        },
+        {
+          "ok": true,
+          "msg": "答题页快照 r10 空装签名已重绘"
+        },
+        {
+          "ok": true,
+          "msg": "答题页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "nonEmpty": [],
+        "inst": [
+          {
+            "inHero": false,
+            "look": {
+              "mood": "happy"
+            },
+            "compass": false,
+            "mouths": {
+              "mouth-calm": false,
+              "mouth-happy": true,
+              "mouth-surprise": false
+            },
+            "wearablesChildren": 0
+          }
+        ],
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "faceLen": 48798,
+          "bustLen": 0,
+          "fullLen": 33238,
+          "quizLen": 42098,
+          "hasFake": false
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        }
+      }
+    },
+    {
+      "id": "QA216-F-03-mixed-paid-kept",
+      "name": "①老档历史 5 件默认 + 付费件(b7-coat-cloud/b7-bottom-wide-denim) + 成就件(ah1-clip-music)：清历史层 headwear/glasses，保留付费/成就层与全部库存，无徽章",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 保留全部 8 件（历史 5 + 付费 2 + 成就 1，不误删付费件）"
+        },
+        {
+          "ok": true,
+          "msg": "付费 top/bottom 与成就发夹层保留"
+        },
+        {
+          "ok": true,
+          "msg": "历史层 headwear/glasses 已清空（仅剩 3 个非空层）"
+        },
+        {
+          "ok": true,
+          "msg": "3D look 与保留层一致：top/hairClip/bottom，无 headwear/glasses"
+        },
+        {
+          "ok": true,
+          "msg": "胸前罗盘徽章隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "无弹窗且二次加载保持（付费/成就层与库存保留、历史层仍清空）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "ah1-clip-music",
+          "b7-bottom-wide-denim",
+          "b7-coat-cloud",
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "ah1-clip-music",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "b7-coat-cloud",
+          "bottom": "b7-bottom-wide-denim",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        },
+        "hero": {
+          "inHero": true,
+          "look": {
+            "mood": "happy",
+            "top": "b7-coat-cloud",
+            "hairClip": "ah1-clip-music",
+            "bottom": "b7-bottom-wide-denim"
+          },
+          "compass": false,
+          "mouths": {
+            "mouth-calm": false,
+            "mouth-happy": true,
+            "mouth-surprise": false
+          },
+          "wearablesChildren": 3
+        },
+        "reload": {
+          "owned": [
+            "ah1-clip-music",
+            "b7-bottom-wide-denim",
+            "b7-coat-cloud",
+            "history-cap",
+            "history-glasses",
+            "history-robe",
+            "history-scroll",
+            "history-scrollpack"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "ah1-clip-music",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "b7-coat-cloud",
+            "bottom": "b7-bottom-wide-denim",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "id": "QA216-F-04-legit-history-badge",
+      "name": "①老档历史 5 件 + 成就徽章 history-badge（合规买家）：不参与自动清理，历史层与徽章保留、库存保留",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "owned 保留 6 件（历史 5 + 徽章）"
+        },
+        {
+          "ok": true,
+          "msg": "历史穿戴层（cap/glasses/robe/badge）均保留，未被误清"
+        },
+        {
+          "ok": true,
+          "msg": "无弹窗"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "owned": [
+          "history-badge",
+          "history-cap",
+          "history-glasses",
+          "history-robe",
+          "history-scroll",
+          "history-scrollpack"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "history-cap",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "history-glasses",
+          "mask": "",
+          "iris": "",
+          "top": "history-robe",
+          "bottom": "",
+          "shoes": "",
+          "gloves": "",
+          "back": "history-scrollpack",
+          "tool": "history-scroll",
+          "badge": "history-badge",
+          "bg": ""
+        },
+        "look": {
+          "mood": "happy",
+          "headwear": "history-cap",
+          "top": "history-robe",
+          "back": "history-scrollpack",
+          "glasses": "history-glasses",
+          "tool": "history-scroll",
+          "badge": "history-badge"
+        },
+        "modal": null
+      }
+    },
+    {
+      "id": "QA216-F-05-r10-redraw",
+      "name": "①r10 头像缓存重绘：预置 r9 旧假快照（含 think 旧签名）→ 伙伴页/答题页均以 r10-2.1.6-initial-look 签名重绘，不读 FAKE_OLD_R9",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "伙伴页快照签名升级为 r10-2.1.6-initial-look|happy|44136f…"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页快照全部重绘（face 48798 / full 33238 / quiz 42098），不含 FAKE_OLD_R9"
+        },
+        {
+          "ok": true,
+          "msg": "答题页快照 r10 重绘且不含 FAKE_OLD_R9"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 DOM 不引用旧假快照"
+        },
+        {
+          "ok": true,
+          "msg": "老档迁移与 r10 重绘同时生效：owned 保留 5 件、layers 空"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "companion": {
+          "snap": {
+            "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "faceLen": 48798,
+            "bustLen": 0,
+            "fullLen": 33238,
+            "quizLen": 42098,
+            "hasFake": false
+          },
+          "layers": [],
+          "owned": [
+            "history-cap",
+            "history-glasses",
+            "history-robe",
+            "history-scroll",
+            "history-scrollpack"
+          ]
+        },
+        "quiz": {
+          "snap": {
+            "sig": "r10-2.1.6-initial-look|happy|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "faceLen": 48798,
+            "bustLen": 0,
+            "fullLen": 33238,
+            "quizLen": 42098,
+            "hasFake": false
+          },
+          "hasFakeDom": false,
+          "layers": []
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 19,
+    "assertions": 114,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T15:30:18.849Z",
+  "passed": true
+}

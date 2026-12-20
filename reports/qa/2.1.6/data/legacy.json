@@ -1,0 +1,1623 @@
+{
+  "name": "legacy",
+  "startedAt": "2026-12-20T15:43:44.358Z",
+  "environment": {},
+  "checks": [
+    {
+      "id": "X215-L-N1",
+      "name": "源码口径：旧件 54 件 = 45 金币（标价合计 10,840）+ 5 成就 + 4 免费",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旧件总数 54（实测 54）"
+        },
+        {
+          "ok": true,
+          "msg": "金币来源 45 件（实测 45）"
+        },
+        {
+          "ok": true,
+          "msg": "金币旧件标价合计 10,840（实测 10840）"
+        },
+        {
+          "ok": true,
+          "msg": "成就来源 5 件 id 匹配"
+        },
+        {
+          "ok": true,
+          "msg": "免费来源 4 件 id 匹配"
+        },
+        {
+          "ok": true,
+          "msg": "金币旧件退款额=原标价且 >0"
+        },
+        {
+          "ok": true,
+          "msg": "免费/成就旧件退款额=0"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "total": 54,
+        "coinCount": 45,
+        "coinSum": 10840,
+        "coinItems": [
+          {
+            "id": "hair-short",
+            "price": 180,
+            "slot": "hair",
+            "name": "短发"
+          },
+          {
+            "id": "hair-wave",
+            "price": 200,
+            "slot": "hair",
+            "name": "波浪"
+          },
+          {
+            "id": "hair-pony",
+            "price": 240,
+            "slot": "hair",
+            "name": "马尾"
+          },
+          {
+            "id": "hair-short2",
+            "price": 240,
+            "slot": "hair",
+            "name": "齐耳短发"
+          },
+          {
+            "id": "hair-pony2",
+            "price": 320,
+            "slot": "hair",
+            "name": "高马尾"
+          },
+          {
+            "id": "hair-braid",
+            "price": 560,
+            "slot": "hair",
+            "name": "侧编发"
+          },
+          {
+            "id": "hair-long",
+            "price": 720,
+            "slot": "hair",
+            "name": "及腰长发"
+          },
+          {
+            "id": "hat-beret",
+            "price": 140,
+            "slot": "headwear",
+            "name": "贝雷帽"
+          },
+          {
+            "id": "hat-crown",
+            "price": 260,
+            "slot": "headwear",
+            "name": "小皇冠"
+          },
+          {
+            "id": "hat-phones",
+            "price": 180,
+            "slot": "headwear",
+            "name": "耳机"
+          },
+          {
+            "id": "hat-hood",
+            "price": 160,
+            "slot": "headwear",
+            "name": "兜帽"
+          },
+          {
+            "id": "hat-cap",
+            "price": 160,
+            "slot": "headwear",
+            "name": "鸭舌帽"
+          },
+          {
+            "id": "hat-beret2",
+            "price": 240,
+            "slot": "headwear",
+            "name": "格纹贝雷帽"
+          },
+          {
+            "id": "headband-bunny",
+            "price": 320,
+            "slot": "headwear",
+            "name": "兔耳发箍"
+          },
+          {
+            "id": "headset-cat",
+            "price": 560,
+            "slot": "headwear",
+            "name": "猫耳耳机"
+          },
+          {
+            "id": "helm-knight",
+            "price": 720,
+            "slot": "headwear",
+            "name": "骑士头盔"
+          },
+          {
+            "id": "ear-stud",
+            "price": 140,
+            "slot": "ear",
+            "name": "圆珠耳钉"
+          },
+          {
+            "id": "ear-hoop",
+            "price": 220,
+            "slot": "ear",
+            "name": "月牙耳环"
+          },
+          {
+            "id": "ear-wing",
+            "price": 320,
+            "slot": "ear",
+            "name": "羽骨耳翼"
+          },
+          {
+            "id": "face-mark",
+            "price": 190,
+            "slot": "face",
+            "name": "面纹"
+          },
+          {
+            "id": "mouth-smile",
+            "price": 120,
+            "slot": "mouth",
+            "name": "微笑"
+          },
+          {
+            "id": "mouth-press",
+            "price": 160,
+            "slot": "mouth",
+            "name": "抿嘴"
+          },
+          {
+            "id": "mouth-laugh",
+            "price": 220,
+            "slot": "mouth",
+            "name": "大笑"
+          },
+          {
+            "id": "mouth-pout",
+            "price": 300,
+            "slot": "mouth",
+            "name": "嘟嘴"
+          },
+          {
+            "id": "beard-stache",
+            "price": 140,
+            "slot": "beard",
+            "name": "小胡子"
+          },
+          {
+            "id": "beard-goatee",
+            "price": 200,
+            "slot": "beard",
+            "name": "山羊胡"
+          },
+          {
+            "id": "beard-full",
+            "price": 280,
+            "slot": "beard",
+            "name": "络腮胡"
+          },
+          {
+            "id": "glass-round",
+            "price": 160,
+            "slot": "glasses",
+            "name": "圆框眼镜"
+          },
+          {
+            "id": "glass-square",
+            "price": 240,
+            "slot": "glasses",
+            "name": "方框眼镜"
+          },
+          {
+            "id": "glass-sun",
+            "price": 340,
+            "slot": "glasses",
+            "name": "墨镜"
+          },
+          {
+            "id": "mask-eye",
+            "price": 220,
+            "slot": "mask",
+            "name": "半脸眼罩"
+          },
+          {
+            "id": "mask-butterfly",
+            "price": 320,
+            "slot": "mask",
+            "name": "蝴蝶面具"
+          },
+          {
+            "id": "mask-full",
+            "price": 460,
+            "slot": "mask",
+            "name": "全脸面罩"
+          },
+          {
+            "id": "top-tee",
+            "price": 160,
+            "slot": "top",
+            "name": "短袖"
+          },
+          {
+            "id": "top-tunic",
+            "price": 200,
+            "slot": "top",
+            "name": "长衫"
+          },
+          {
+            "id": "bot-skirt",
+            "price": 170,
+            "slot": "bottom",
+            "name": "短裙"
+          },
+          {
+            "id": "glove-knit",
+            "price": 140,
+            "slot": "gloves",
+            "name": "针织手套"
+          },
+          {
+            "id": "glove-bracelet",
+            "price": 160,
+            "slot": "gloves",
+            "name": "手环"
+          },
+          {
+            "id": "glove-ring",
+            "price": 180,
+            "slot": "gloves",
+            "name": "戒指"
+          },
+          {
+            "id": "bg-dawn",
+            "price": 80,
+            "slot": "bg",
+            "name": "晨曦"
+          },
+          {
+            "id": "bg-forest",
+            "price": 80,
+            "slot": "bg",
+            "name": "林间"
+          },
+          {
+            "id": "bg-night",
+            "price": 100,
+            "slot": "bg",
+            "name": "星夜"
+          },
+          {
+            "id": "bg-paper",
+            "price": 60,
+            "slot": "bg",
+            "name": "素纸"
+          },
+          {
+            "id": "face-glasses",
+            "price": 120,
+            "slot": "glasses",
+            "name": "圆框眼镜（旧版）"
+          },
+          {
+            "id": "face-mask",
+            "price": 160,
+            "slot": "mask",
+            "name": "口罩（旧版）"
+          }
+        ],
+        "achievementIds": [
+          "hair-galaxy",
+          "ear-peak",
+          "ear-day300",
+          "beard-long",
+          "mask-companion"
+        ],
+        "freeIds": [
+          "hair-buns",
+          "hat-graduate",
+          "ear-chain",
+          "back-pack"
+        ]
+      }
+    },
+    {
+      "id": "X215-L-N2",
+      "name": "云合并/归一化幂等：单端旧档自动结清、base 缺失、两端旧档、双端已迁、远端迟到新增旧件、重复合并不重复退",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "归一化旧档：coins 500→680、清 owned/layers、账本 hair-short:180"
+        },
+        {
+          "ok": true,
+          "msg": "重复归一化不再加币（幂等 680）"
+        },
+        {
+          "ok": true,
+          "msg": "账本归一：未知 id 丢弃、hair-short 固定 180、免费件 0、已记账不重复退（coins 仍 1000）"
+        },
+        {
+          "ok": true,
+          "msg": "场景1 base/remote 旧档 + local 已迁：合并后 coins 680 不重复退、owned 清旧"
+        },
+        {
+          "ok": true,
+          "msg": "场景2 base 缺失（{}）：coins 仍 680，不重复退"
+        },
+        {
+          "ok": true,
+          "msg": "场景3 两端均旧档：合并一次性退 180（500→680）并清旧"
+        },
+        {
+          "ok": true,
+          "msg": "场景4 两端各自已迁（各 680）：合并后仍 680，不双退"
+        },
+        {
+          "ok": true,
+          "msg": "场景5 远端迟到旧档新增 ear-hoop：并集退 180+220=400，coins=500+200+400=1100"
+        },
+        {
+          "ok": true,
+          "msg": "场景6 对已合并结果再次三方合并：coins 仍 1100、账本仍 400"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "normalizeOld": {
+          "coins": 680,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180
+          },
+          "ledgerSum": 180
+        },
+        "normalizeAgain": {
+          "coins": 680,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180
+          },
+          "ledgerSum": 180
+        },
+        "normalizeLedger": {
+          "coins": 1000,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-buns": 0,
+            "hair-short": 180
+          },
+          "ledgerSum": 180
+        },
+        "case1_baseOld_localMig_remoteOld": {
+          "coins": 680,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180
+          },
+          "ledgerSum": 180
+        },
+        "case2_noBase": {
+          "coins": 680,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180
+          },
+          "ledgerSum": 180
+        },
+        "case3_bothOld": {
+          "coins": 680,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180
+          },
+          "ledgerSum": 180
+        },
+        "case4_bothMigrated": {
+          "coins": 680,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "hair-short": 180
+          },
+          "ledgerSum": 180
+        },
+        "case5_remoteLate": {
+          "coins": 1100,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "ear-hoop": 220,
+            "hair-short": 180
+          },
+          "ledgerSum": 400
+        },
+        "case6_repeat": {
+          "coins": 1100,
+          "owned": [
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "ear-hoop": 220,
+            "hair-short": 180
+          },
+          "ledgerSum": 400
+        }
+      }
+    },
+    {
+      "id": "X215-L-N3-newuser-430",
+      "name": "新用户首启：不弹“旧件下架”迁移提示、无退款账本、默认无旧件",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "无 .uni-modal 迁移弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "无“旧件下架”toast"
+        },
+        {
+          "ok": true,
+          "msg": "legacyItemRefunds 为空"
+        },
+        {
+          "ok": true,
+          "msg": "owned/layers 无旧件"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal": null,
+        "toast": [],
+        "state": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {}
+        }
+      }
+    },
+    {
+      "id": "X215-L-N4-firstlaunch-430",
+      "name": "场景A 老档首启：逐件退款 1680、账本=标价之和、owned/旧穿戴层清空、新件与非外观进度保留、弹窗文案",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首启弹出“旧件下架”提示"
+        },
+        {
+          "ok": true,
+          "msg": "弹窗金额/件数正确（旧件下架，已返还 1680 金币。已移除 20 件旧件并清空对应穿戴。）"
+        },
+        {
+          "ok": true,
+          "msg": "仅一个“知道了”按钮（showCancel:false）"
+        },
+        {
+          "ok": true,
+          "msg": "点“知道了”后弹窗关闭"
+        },
+        {
+          "ok": true,
+          "msg": "coins 500→2180（实测 2180）"
+        },
+        {
+          "ok": true,
+          "msg": "账本逐件=标价之和（45 金币件中已拥有 10 件按原价，免费/成就记 0）"
+        },
+        {
+          "ok": true,
+          "msg": "账本金额合计 1680（实测 1680）"
+        },
+        {
+          "ok": true,
+          "msg": "owned 旧件全清、新 3D 件保留"
+        },
+        {
+          "ok": true,
+          "msg": "已穿戴旧层（含仅穿戴未购 glove-knit/face-mask）全部清空"
+        },
+        {
+          "ok": true,
+          "msg": "新 3D 件穿戴层保留（top/bottom）"
+        },
+        {
+          "ok": true,
+          "msg": "等级/经验/学习天数/答题数/收藏/成就等非外观进度保留"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "expected": {
+          "refund": 1680,
+          "ledger": {
+            "hair-short": 180,
+            "hat-beret": 140,
+            "ear-hoop": 220,
+            "top-tee": 160,
+            "face-mark": 190,
+            "glass-round": 160,
+            "mouth-smile": 120,
+            "mask-eye": 220,
+            "face-glasses": 120,
+            "bot-skirt": 170,
+            "hair-buns": 0,
+            "hat-graduate": 0,
+            "ear-chain": 0,
+            "back-pack": 0,
+            "hair-galaxy": 0,
+            "ear-peak": 0,
+            "beard-long": 0,
+            "mask-companion": 0
+          },
+          "coins": 2180,
+          "owned": [
+            "b7-bottom-wide-denim",
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ]
+        },
+        "modal": {
+          "title": "旧件下架",
+          "content": "旧件下架，已返还 1680 金币。已移除 20 件旧件并清空对应穿戴。",
+          "btns": [
+            "知道了"
+          ],
+          "text": "旧件下架 旧件下架，已返还 1680 金币。已移除 20 件旧件并清空对应穿戴。 知道了"
+        },
+        "modalGone": null,
+        "state": {
+          "coins": 2180,
+          "owned": [
+            "b7-bottom-wide-denim",
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "b7-coat-cloud",
+            "bottom": "b7-bottom-wide-denim",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "back-pack": 0,
+            "beard-long": 0,
+            "bot-skirt": 170,
+            "ear-chain": 0,
+            "ear-hoop": 220,
+            "ear-peak": 0,
+            "face-glasses": 120,
+            "face-mark": 190,
+            "glass-round": 160,
+            "hair-buns": 0,
+            "hair-galaxy": 0,
+            "hair-short": 180,
+            "hat-beret": 140,
+            "hat-graduate": 0,
+            "mask-companion": 0,
+            "mask-eye": 220,
+            "mouth-smile": 120,
+            "top-tee": 160
+          },
+          "level": 3,
+          "exp": 180,
+          "studyDays": 3,
+          "totalAnswered": 20,
+          "totalCorrect": 15,
+          "collectionOwned": [
+            "his-001"
+          ],
+          "fragments": 3,
+          "achievements": [
+            "timeline_first",
+            "timeline_10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "X215-L-N5-secondlaunch-430",
+      "name": "场景A 二次启动：不重复弹窗、不重复退款、账本与状态不变",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "二次启动无迁移弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "coins 保持 2180（实测 2180）"
+        },
+        {
+          "ok": true,
+          "msg": "账本不变"
+        },
+        {
+          "ok": true,
+          "msg": "owned 保持仅新件"
+        },
+        {
+          "ok": true,
+          "msg": "旧层不再回来、新层保持"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal2": null,
+        "coins": 2180,
+        "ledger": {
+          "back-pack": 0,
+          "beard-long": 0,
+          "bot-skirt": 170,
+          "ear-chain": 0,
+          "ear-hoop": 220,
+          "ear-peak": 0,
+          "face-glasses": 120,
+          "face-mark": 190,
+          "glass-round": 160,
+          "hair-buns": 0,
+          "hair-galaxy": 0,
+          "hair-short": 180,
+          "hat-beret": 140,
+          "hat-graduate": 0,
+          "mask-companion": 0,
+          "mask-eye": 220,
+          "mouth-smile": 120,
+          "top-tee": 160
+        },
+        "owned": [
+          "b7-bottom-wide-denim",
+          "b7-coat-cloud",
+          "hat-paper-boat"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "b7-coat-cloud",
+          "bottom": "b7-bottom-wide-denim",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        }
+      }
+    },
+    {
+      "id": "X215-L-N6-r10-snapshot-430",
+      "name": "r10 头像缓存重绘：旧 r9 假快照被 r10-2.1.6-initial-look 签名覆盖、答题头像不读旧缓存",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入每日答题页"
+        },
+        {
+          "ok": true,
+          "msg": "快照签名升级为 r10-2.1.6-initial-look|…（r10-2.1.6-initial-look|happy|5cc1865987063ae63a49f051e5ba3dde30b601b5404f2f40de54f0518fe49bd6）"
+        },
+        {
+          "ok": true,
+          "msg": "快照已重绘（quiz 长度 44510，不含 FAKE_OLD_R9）"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 DOM/头像不引用旧假快照"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "quizOk": true,
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|5cc1865987063ae63a49f051e5ba3dde30b601b5404f2f40de54f0518fe49bd6",
+          "faceLen": 0,
+          "bustLen": 0,
+          "fullLen": 0,
+          "quizLen": 44510,
+          "quizHead": "data:image/png;base64,iVBORw0K",
+          "hasFake": false
+        },
+        "quizAvatar": {
+          "imgs": [
+            "data:image/png;base64,iVBORw0KGg",
+            "./static/images/home-active.png",
+            "./static/images/profile.png"
+          ],
+          "hasFakeDom": false,
+          "look": {
+            "mood": "happy",
+            "top": "b7-coat-cloud",
+            "bottom": "b7-bottom-wide-denim"
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-L-N7-interrupted-430",
+      "name": "迁移中断重跑：仅补退未记账旧件（ear-hoop 220 + hat-beret 140 = 360）、账本并集 540、再次启动不再退",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "弹窗仅返还未记账部分 360 金币（旧件下架，已返还 360 金币。已移除 4 件旧件并清空对应穿戴。）"
+        },
+        {
+          "ok": true,
+          "msg": "coins 680→1040（实测 1040）"
+        },
+        {
+          "ok": true,
+          "msg": "账本 hair-short:180 + ear-hoop:220 + hat-beret:140 = 540"
+        },
+        {
+          "ok": true,
+          "msg": "旧件/旧层（含仅穿戴未购 glove-knit）清空、新件保留"
+        },
+        {
+          "ok": true,
+          "msg": "再次启动不弹窗、不重复退款（仍 1040）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal": {
+          "title": "旧件下架",
+          "content": "旧件下架，已返还 360 金币。已移除 4 件旧件并清空对应穿戴。",
+          "btns": [
+            "知道了"
+          ],
+          "text": "旧件下架 旧件下架，已返还 360 金币。已移除 4 件旧件并清空对应穿戴。 知道了"
+        },
+        "first": {
+          "coins": 1040,
+          "ledger": {
+            "ear-hoop": 220,
+            "hair-short": 180,
+            "hat-beret": 140
+          },
+          "owned": [
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "b7-coat-cloud",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          }
+        },
+        "modal2": null,
+        "second": {
+          "coins": 1040,
+          "ledger": {
+            "ear-hoop": 220,
+            "hair-short": 180,
+            "hat-beret": 140
+          },
+          "owned": [
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "b7-coat-cloud",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-L-N3-newuser-375",
+      "name": "新用户首启：不弹“旧件下架”迁移提示、无退款账本、默认无旧件",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "无 .uni-modal 迁移弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "无“旧件下架”toast"
+        },
+        {
+          "ok": true,
+          "msg": "legacyItemRefunds 为空"
+        },
+        {
+          "ok": true,
+          "msg": "owned/layers 无旧件"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal": null,
+        "toast": [],
+        "state": {
+          "coins": 0,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {}
+        }
+      }
+    },
+    {
+      "id": "X215-L-N4-firstlaunch-375",
+      "name": "场景A 老档首启：逐件退款 1680、账本=标价之和、owned/旧穿戴层清空、新件与非外观进度保留、弹窗文案",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "首启弹出“旧件下架”提示"
+        },
+        {
+          "ok": true,
+          "msg": "弹窗金额/件数正确（旧件下架，已返还 1680 金币。已移除 20 件旧件并清空对应穿戴。）"
+        },
+        {
+          "ok": true,
+          "msg": "仅一个“知道了”按钮（showCancel:false）"
+        },
+        {
+          "ok": true,
+          "msg": "点“知道了”后弹窗关闭"
+        },
+        {
+          "ok": true,
+          "msg": "coins 500→2180（实测 2180）"
+        },
+        {
+          "ok": true,
+          "msg": "账本逐件=标价之和（45 金币件中已拥有 10 件按原价，免费/成就记 0）"
+        },
+        {
+          "ok": true,
+          "msg": "账本金额合计 1680（实测 1680）"
+        },
+        {
+          "ok": true,
+          "msg": "owned 旧件全清、新 3D 件保留"
+        },
+        {
+          "ok": true,
+          "msg": "已穿戴旧层（含仅穿戴未购 glove-knit/face-mask）全部清空"
+        },
+        {
+          "ok": true,
+          "msg": "新 3D 件穿戴层保留（top/bottom）"
+        },
+        {
+          "ok": true,
+          "msg": "等级/经验/学习天数/答题数/收藏/成就等非外观进度保留"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "expected": {
+          "refund": 1680,
+          "ledger": {
+            "hair-short": 180,
+            "hat-beret": 140,
+            "ear-hoop": 220,
+            "top-tee": 160,
+            "face-mark": 190,
+            "glass-round": 160,
+            "mouth-smile": 120,
+            "mask-eye": 220,
+            "face-glasses": 120,
+            "bot-skirt": 170,
+            "hair-buns": 0,
+            "hat-graduate": 0,
+            "ear-chain": 0,
+            "back-pack": 0,
+            "hair-galaxy": 0,
+            "ear-peak": 0,
+            "beard-long": 0,
+            "mask-companion": 0
+          },
+          "coins": 2180,
+          "owned": [
+            "b7-bottom-wide-denim",
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ]
+        },
+        "modal": {
+          "title": "旧件下架",
+          "content": "旧件下架，已返还 1680 金币。已移除 20 件旧件并清空对应穿戴。",
+          "btns": [
+            "知道了"
+          ],
+          "text": "旧件下架 旧件下架，已返还 1680 金币。已移除 20 件旧件并清空对应穿戴。 知道了"
+        },
+        "modalGone": null,
+        "state": {
+          "coins": 2180,
+          "owned": [
+            "b7-bottom-wide-denim",
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "b7-coat-cloud",
+            "bottom": "b7-bottom-wide-denim",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "ledger": {
+            "back-pack": 0,
+            "beard-long": 0,
+            "bot-skirt": 170,
+            "ear-chain": 0,
+            "ear-hoop": 220,
+            "ear-peak": 0,
+            "face-glasses": 120,
+            "face-mark": 190,
+            "glass-round": 160,
+            "hair-buns": 0,
+            "hair-galaxy": 0,
+            "hair-short": 180,
+            "hat-beret": 140,
+            "hat-graduate": 0,
+            "mask-companion": 0,
+            "mask-eye": 220,
+            "mouth-smile": 120,
+            "top-tee": 160
+          },
+          "level": 3,
+          "exp": 180,
+          "studyDays": 3,
+          "totalAnswered": 20,
+          "totalCorrect": 15,
+          "collectionOwned": [
+            "his-001"
+          ],
+          "fragments": 3,
+          "achievements": [
+            "timeline_first",
+            "timeline_10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "X215-L-N5-secondlaunch-375",
+      "name": "场景A 二次启动：不重复弹窗、不重复退款、账本与状态不变",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "二次启动无迁移弹窗"
+        },
+        {
+          "ok": true,
+          "msg": "coins 保持 2180（实测 2180）"
+        },
+        {
+          "ok": true,
+          "msg": "账本不变"
+        },
+        {
+          "ok": true,
+          "msg": "owned 保持仅新件"
+        },
+        {
+          "ok": true,
+          "msg": "旧层不再回来、新层保持"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal2": null,
+        "coins": 2180,
+        "ledger": {
+          "back-pack": 0,
+          "beard-long": 0,
+          "bot-skirt": 170,
+          "ear-chain": 0,
+          "ear-hoop": 220,
+          "ear-peak": 0,
+          "face-glasses": 120,
+          "face-mark": 190,
+          "glass-round": 160,
+          "hair-buns": 0,
+          "hair-galaxy": 0,
+          "hair-short": 180,
+          "hat-beret": 140,
+          "hat-graduate": 0,
+          "mask-companion": 0,
+          "mask-eye": 220,
+          "mouth-smile": 120,
+          "top-tee": 160
+        },
+        "owned": [
+          "b7-bottom-wide-denim",
+          "b7-coat-cloud",
+          "hat-paper-boat"
+        ],
+        "layers": {
+          "hair": "",
+          "hairColor": "",
+          "headwear": "",
+          "hairClip": "",
+          "ear": "",
+          "face": "",
+          "mouth": "",
+          "beard": "",
+          "glasses": "",
+          "mask": "",
+          "iris": "",
+          "top": "b7-coat-cloud",
+          "bottom": "b7-bottom-wide-denim",
+          "shoes": "",
+          "gloves": "",
+          "back": "",
+          "tool": "",
+          "badge": "",
+          "bg": ""
+        }
+      }
+    },
+    {
+      "id": "X215-L-N6-r10-snapshot-375",
+      "name": "r10 头像缓存重绘：旧 r9 假快照被 r10-2.1.6-initial-look 签名覆盖、答题头像不读旧缓存",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "进入每日答题页"
+        },
+        {
+          "ok": true,
+          "msg": "快照签名升级为 r10-2.1.6-initial-look|…（r10-2.1.6-initial-look|happy|5cc1865987063ae63a49f051e5ba3dde30b601b5404f2f40de54f0518fe49bd6）"
+        },
+        {
+          "ok": true,
+          "msg": "快照已重绘（quiz 长度 44510，不含 FAKE_OLD_R9）"
+        },
+        {
+          "ok": true,
+          "msg": "答题页 DOM/头像不引用旧假快照"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "quizOk": true,
+        "snap": {
+          "sig": "r10-2.1.6-initial-look|happy|5cc1865987063ae63a49f051e5ba3dde30b601b5404f2f40de54f0518fe49bd6",
+          "faceLen": 0,
+          "bustLen": 0,
+          "fullLen": 0,
+          "quizLen": 44510,
+          "quizHead": "data:image/png;base64,iVBORw0K",
+          "hasFake": false
+        },
+        "quizAvatar": {
+          "imgs": [
+            "data:image/png;base64,iVBORw0KGg",
+            "./static/images/home-active.png",
+            "./static/images/profile.png"
+          ],
+          "hasFakeDom": false,
+          "look": {
+            "mood": "happy",
+            "top": "b7-coat-cloud",
+            "bottom": "b7-bottom-wide-denim"
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-L-N7-interrupted-375",
+      "name": "迁移中断重跑：仅补退未记账旧件（ear-hoop 220 + hat-beret 140 = 360）、账本并集 540、再次启动不再退",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "弹窗仅返还未记账部分 360 金币（旧件下架，已返还 360 金币。已移除 4 件旧件并清空对应穿戴。）"
+        },
+        {
+          "ok": true,
+          "msg": "coins 680→1040（实测 1040）"
+        },
+        {
+          "ok": true,
+          "msg": "账本 hair-short:180 + ear-hoop:220 + hat-beret:140 = 540"
+        },
+        {
+          "ok": true,
+          "msg": "旧件/旧层（含仅穿戴未购 glove-knit）清空、新件保留"
+        },
+        {
+          "ok": true,
+          "msg": "再次启动不弹窗、不重复退款（仍 1040）"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "modal": {
+          "title": "旧件下架",
+          "content": "旧件下架，已返还 360 金币。已移除 4 件旧件并清空对应穿戴。",
+          "btns": [
+            "知道了"
+          ],
+          "text": "旧件下架 旧件下架，已返还 360 金币。已移除 4 件旧件并清空对应穿戴。 知道了"
+        },
+        "first": {
+          "coins": 1040,
+          "ledger": {
+            "ear-hoop": 220,
+            "hair-short": 180,
+            "hat-beret": 140
+          },
+          "owned": [
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "b7-coat-cloud",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          }
+        },
+        "modal2": null,
+        "second": {
+          "coins": 1040,
+          "ledger": {
+            "ear-hoop": 220,
+            "hair-short": 180,
+            "hat-beret": 140
+          },
+          "owned": [
+            "b7-coat-cloud",
+            "hat-paper-boat"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "b7-coat-cloud",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-L-N8-shelf-shop-residue",
+      "name": "货架/商店 0 残留：14 分类共 205 件上架、命中旧件 54 清单 0 件、商店伙伴视图无 legacy 分类",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "14 个分类全部扫描（实测 14）"
+        },
+        {
+          "ok": true,
+          "msg": "无 legacy/old 分类"
+        },
+        {
+          "ok": true,
+          "msg": "货架在售 205 件（卡片 205，去重 205）"
+        },
+        {
+          "ok": true,
+          "msg": "总览 meta 显示上架 205 件（上架 205 件 · 86 件金币 · 112 件成就/审核 · 2 件待定 · 5 件套装）"
+        },
+        {
+          "ok": true,
+          "msg": "货架 205 件与旧件 54 清单交集 0"
+        },
+        {
+          "ok": true,
+          "msg": "商店伙伴入口 14 个分类 · 205 件在售（🧥 进入伙伴单品衣橱 14 个分类 · 205 件在售 · 金币 / 成就 / 套装件分开筛选 进入 ›）"
+        },
+        {
+          "ok": true,
+          "msg": "商店伙伴视图 14 分类、无 legacy 分类、无“旧件/旧款”字样"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "shelfMeta": "上架 205 件 · 86 件金币 · 112 件成就/审核 · 2 件待定 · 5 件套装",
+        "categories": {
+          "headwear": 34,
+          "hairClip": 46,
+          "glasses": 15,
+          "ear": 8,
+          "mask": 9,
+          "hairColor": 8,
+          "top": 13,
+          "bottom": 8,
+          "shoes": 8,
+          "back": 23,
+          "tool": 20,
+          "iris": 2,
+          "badge": 6,
+          "bg": 5
+        },
+        "totalCards": 205,
+        "uniqueIds": 205,
+        "legacyHits": [],
+        "shop": {
+          "entry": "🧥 进入伙伴单品衣橱 14 个分类 · 205 件在售 · 金币 / 成就 / 套装件分开筛选 进入 ›",
+          "cats": 14,
+          "legacyCat": 0,
+          "text": "‹\n返回商品总览\n伙伴单品\n已拥有 0/205 · 按分类购买与穿戴\n全部收起\n上架 205 件 · 86 件金币 · 112 件成就/审核 · 2 件待定 · 5 件套装\n回到上次：背景\n›\n头部造型\n0/120\n头饰\n0/34\n⌄\n未穿戴\n审核中 1\n发夹\n0/46\n⌄\n未穿戴\n审核中 8\n眼镜\n0/15\n⌄\n未穿戴\n可购 10\n耳饰\n0/8\n⌄\n未穿戴\n成就 8\n面具\n0/9\n⌄\n未穿戴\n可购 7\n发色\n0/8\n⌄\n未穿戴\n可购 8\n身上穿搭\n0/29\n上衣\n0/13\n⌄\n未穿戴\n可购 13\n下衣\n0/8\n⌄\n未穿戴\n可购 8\n鞋\n0/8\n⌄\n未穿戴\n可购 8\n随行搭配\n0/43\n背饰\n0/23\n⌄\n未穿戴\n审核中 3\n手持\n0/20\n⌄\n未穿戴\n审核中 1\n更多细节\n0/13\n虹膜\n0/2\n⌄\n未穿戴\n可购 2\n徽章\n0/6\n⌄\n未穿戴\n待定 1\n背景\n0/5\n⌄\n未穿戴\n套装 5",
+          "hasLegacyWord": false
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 13,
+    "assertions": 81,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T15:45:01.938Z",
+  "passed": true
+}

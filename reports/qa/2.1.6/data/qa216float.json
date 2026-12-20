@@ -1,0 +1,1650 @@
+{
+  "name": "qa216float",
+  "startedAt": "2026-12-20T15:41:02.030Z",
+  "environment": {
+    "commit": "c19831bf94daa9badae6d61984df418406a5e034"
+  },
+  "checks": [
+    {
+      "id": "QA216-F-12-float-430x932-dpr2",
+      "name": "④试穿页浮动小预览（430x932-dpr2）：顶部可见、跟随两次换装 look、滚到列表底部避让 dock 且不挡购买按钮、点浮窗回顶部不弹放大层、商店页无浮窗",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "顶部浮窗 64×80、fixed、z-index 24"
+        },
+        {
+          "ok": true,
+          "msg": "顶部右下角（距底 88px）、视口内"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗可命中（未被遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗显示 XingyaThumb 小预览"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 1 件（鞋）后 hero look 含 shoes"
+        },
+        {
+          "ok": true,
+          "msg": "第 1 次试穿后浮窗小预览重绘（data:image 生成、角标 1）"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 2 件（头饰）后 hero look 同时含 shoes+headwear（试穿不写回用户 layers，符合既有口径）"
+        },
+        {
+          "ok": true,
+          "msg": "第 2 次试穿后浮窗小预览再次重绘（跟随当前 look、角标 2）"
+        },
+        {
+          "ok": true,
+          "msg": "已滚到衣橱列表底部且 dock 位于视口内底部"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部浮窗仍完整可见并可命中"
+        },
+        {
+          "ok": true,
+          "msg": "浮窗避开底部 dock：与 dock 及所有 dock 按钮无交集、在 dock 上方留 ≥6px"
+        },
+        {
+          "ok": true,
+          "msg": "dock 全部按钮（含购买并穿戴）中心命中按钮自身、不被浮窗遮挡"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "真实点击浮窗成功（未被遮挡/可点击）"
+        },
+        {
+          "ok": true,
+          "msg": "点击浮窗回到页面顶部（scrollY=0）"
+        },
+        {
+          "ok": true,
+          "msg": "点击后不弹放大层（.partner-preview-mask 不存在），主预览 hero 回到视口"
+        },
+        {
+          "ok": true,
+          "msg": "回顶部后无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "底部坐标点击「购买并穿戴」成功：2 件入库并穿戴、金币 5000→4680（不被浮窗遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店伙伴页无浮窗（.partner-float 0 个）"
+        },
+        {
+          "ok": true,
+          "msg": "商店页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "picks": [
+          {
+            "id": "shoe-sneaker",
+            "name": "帆布鞋",
+            "price": 120
+          },
+          {
+            "id": "history-cap",
+            "name": "青衿学士冠",
+            "price": 200
+          }
+        ],
+        "img": {
+          "top": {
+            "present": true,
+            "bgLen": 33245,
+            "hash": 1547405932,
+            "isData": true,
+            "hasPh": false,
+            "tag": null
+          },
+          "after1": {
+            "present": true,
+            "bgLen": 34041,
+            "hash": 1621109246,
+            "isData": true,
+            "hasPh": false,
+            "tag": "1"
+          },
+          "after2": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "atBottom": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "afterClick": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          }
+        },
+        "top0": {
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "floatZ": "24",
+          "floatPos": "fixed",
+          "floatBottomCss": "88px",
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        },
+        "top1Float": {
+          "x": 354,
+          "y": 764,
+          "w": 64,
+          "h": 80,
+          "right": 418,
+          "bottom": 844
+        },
+        "st1": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "st2": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "bot": {
+          "sy": 3231,
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "floatStyle": "bottom: 88px;",
+          "floatBottomCss": "88px",
+          "dock": {
+            "x": 19.3,
+            "y": 863.6,
+            "w": 391.3,
+            "h": 65,
+            "right": 410.7,
+            "bottom": 928.6
+          },
+          "dockText": "已选 2 件 合计 320 帆布鞋 答题页不显示 清空 购买并穿戴·320",
+          "btns": [
+            {
+              "text": "清空",
+              "rect": {
+                "x": 243.6,
+                "y": 874.6,
+                "w": 32,
+                "h": 44,
+                "right": 275.6,
+                "bottom": 918.6
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "清空"
+              }
+            },
+            {
+              "text": "购买并穿戴·320",
+              "rect": {
+                "x": 279.6,
+                "y": 874.6,
+                "w": 121,
+                "h": 44,
+                "right": 400.7,
+                "bottom": 918.6
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "购买并穿戴·320"
+              }
+            }
+          ],
+          "floatOverDock": false,
+          "floatOverAnyBtn": false,
+          "hitFloat": {
+            "tag": "IMG",
+            "cls": "",
+            "inFloat": true,
+            "inDockBtn": false,
+            "inDock": false,
+            "btnText": null
+          },
+          "hitBuy": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        },
+        "clickErr": null,
+        "afterClick": {
+          "sy": 0,
+          "mask": false,
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "hero": {
+            "x": 65,
+            "y": 161.8,
+            "w": 300,
+            "h": 300,
+            "right": 365,
+            "bottom": 461.8
+          },
+          "floatStyle": ""
+        },
+        "buyErr": null,
+        "bot2": {
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "dock": {
+            "x": 19.3,
+            "y": 863.6,
+            "w": 391.3,
+            "h": 65,
+            "right": 410.7,
+            "bottom": 928.6
+          },
+          "buyHit": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "floatOverAnyBtn": false
+        },
+        "expectedSum": 320,
+        "stAfterBuy": {
+          "coins": 4680,
+          "owned": [
+            "history-cap",
+            "shoe-sneaker"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "history-cap",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "shoe-sneaker",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "shop": {
+          "float": 0,
+          "floatRole": 0,
+          "shopView": true,
+          "floatVisible": 0,
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      }
+    },
+    {
+      "id": "QA216-F-12-float-430x932-dpr3",
+      "name": "④试穿页浮动小预览（430x932-dpr3）：顶部可见、跟随两次换装 look、滚到列表底部避让 dock 且不挡购买按钮、点浮窗回顶部不弹放大层、商店页无浮窗",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "顶部浮窗 64×80、fixed、z-index 24"
+        },
+        {
+          "ok": true,
+          "msg": "顶部右下角（距底 88px）、视口内"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗可命中（未被遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗显示 XingyaThumb 小预览"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 1 件（鞋）后 hero look 含 shoes"
+        },
+        {
+          "ok": true,
+          "msg": "第 1 次试穿后浮窗小预览重绘（data:image 生成、角标 1）"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 2 件（头饰）后 hero look 同时含 shoes+headwear（试穿不写回用户 layers，符合既有口径）"
+        },
+        {
+          "ok": true,
+          "msg": "第 2 次试穿后浮窗小预览再次重绘（跟随当前 look、角标 2）"
+        },
+        {
+          "ok": true,
+          "msg": "已滚到衣橱列表底部且 dock 位于视口内底部"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部浮窗仍完整可见并可命中"
+        },
+        {
+          "ok": true,
+          "msg": "浮窗避开底部 dock：与 dock 及所有 dock 按钮无交集、在 dock 上方留 ≥6px"
+        },
+        {
+          "ok": true,
+          "msg": "dock 全部按钮（含购买并穿戴）中心命中按钮自身、不被浮窗遮挡"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "真实点击浮窗成功（未被遮挡/可点击）"
+        },
+        {
+          "ok": true,
+          "msg": "点击浮窗回到页面顶部（scrollY=0）"
+        },
+        {
+          "ok": true,
+          "msg": "点击后不弹放大层（.partner-preview-mask 不存在），主预览 hero 回到视口"
+        },
+        {
+          "ok": true,
+          "msg": "回顶部后无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "底部坐标点击「购买并穿戴」成功：2 件入库并穿戴、金币 5000→4680（不被浮窗遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店伙伴页无浮窗（.partner-float 0 个）"
+        },
+        {
+          "ok": true,
+          "msg": "商店页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "picks": [
+          {
+            "id": "shoe-sneaker",
+            "name": "帆布鞋",
+            "price": 120
+          },
+          {
+            "id": "history-cap",
+            "name": "青衿学士冠",
+            "price": 200
+          }
+        ],
+        "img": {
+          "top": {
+            "present": true,
+            "bgLen": 33245,
+            "hash": 1547405932,
+            "isData": true,
+            "hasPh": false,
+            "tag": null
+          },
+          "after1": {
+            "present": true,
+            "bgLen": 34041,
+            "hash": 1621109246,
+            "isData": true,
+            "hasPh": false,
+            "tag": "1"
+          },
+          "after2": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "atBottom": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "afterClick": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          }
+        },
+        "top0": {
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "floatZ": "24",
+          "floatPos": "fixed",
+          "floatBottomCss": "88px",
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        },
+        "top1Float": {
+          "x": 354,
+          "y": 764,
+          "w": 64,
+          "h": 80,
+          "right": 418,
+          "bottom": 844
+        },
+        "st1": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "st2": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "bot": {
+          "sy": 3231,
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "floatStyle": "bottom: 88px;",
+          "floatBottomCss": "88px",
+          "dock": {
+            "x": 19.3,
+            "y": 863.6,
+            "w": 391.3,
+            "h": 65,
+            "right": 410.7,
+            "bottom": 928.6
+          },
+          "dockText": "已选 2 件 合计 320 帆布鞋 答题页不显示 清空 购买并穿戴·320",
+          "btns": [
+            {
+              "text": "清空",
+              "rect": {
+                "x": 243.6,
+                "y": 874.6,
+                "w": 32,
+                "h": 44,
+                "right": 275.6,
+                "bottom": 918.6
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "清空"
+              }
+            },
+            {
+              "text": "购买并穿戴·320",
+              "rect": {
+                "x": 279.6,
+                "y": 874.6,
+                "w": 121,
+                "h": 44,
+                "right": 400.7,
+                "bottom": 918.6
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "购买并穿戴·320"
+              }
+            }
+          ],
+          "floatOverDock": false,
+          "floatOverAnyBtn": false,
+          "hitFloat": {
+            "tag": "IMG",
+            "cls": "",
+            "inFloat": true,
+            "inDockBtn": false,
+            "inDock": false,
+            "btnText": null
+          },
+          "hitBuy": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        },
+        "clickErr": null,
+        "afterClick": {
+          "sy": 0,
+          "mask": false,
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "hero": {
+            "x": 65,
+            "y": 161.8,
+            "w": 300,
+            "h": 300,
+            "right": 365,
+            "bottom": 461.8
+          },
+          "floatStyle": ""
+        },
+        "buyErr": null,
+        "bot2": {
+          "float": {
+            "x": 354,
+            "y": 764,
+            "w": 64,
+            "h": 80,
+            "right": 418,
+            "bottom": 844
+          },
+          "dock": {
+            "x": 19.3,
+            "y": 863.6,
+            "w": 391.3,
+            "h": 65,
+            "right": 410.7,
+            "bottom": 928.6
+          },
+          "buyHit": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "floatOverAnyBtn": false
+        },
+        "expectedSum": 320,
+        "stAfterBuy": {
+          "coins": 4680,
+          "owned": [
+            "history-cap",
+            "shoe-sneaker"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "history-cap",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "shoe-sneaker",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "shop": {
+          "float": 0,
+          "floatRole": 0,
+          "shopView": true,
+          "floatVisible": 0,
+          "doc": {
+            "sw": 430,
+            "inner": 430
+          }
+        }
+      }
+    },
+    {
+      "id": "QA216-F-12-float-375x812-dpr2",
+      "name": "④试穿页浮动小预览（375x812-dpr2）：顶部可见、跟随两次换装 look、滚到列表底部避让 dock 且不挡购买按钮、点浮窗回顶部不弹放大层、商店页无浮窗",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "顶部浮窗 64×80、fixed、z-index 24"
+        },
+        {
+          "ok": true,
+          "msg": "顶部右下角（距底 88px）、视口内"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗可命中（未被遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗显示 XingyaThumb 小预览"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 1 件（鞋）后 hero look 含 shoes"
+        },
+        {
+          "ok": true,
+          "msg": "第 1 次试穿后浮窗小预览重绘（data:image 生成、角标 1）"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 2 件（头饰）后 hero look 同时含 shoes+headwear（试穿不写回用户 layers，符合既有口径）"
+        },
+        {
+          "ok": true,
+          "msg": "第 2 次试穿后浮窗小预览再次重绘（跟随当前 look、角标 2）"
+        },
+        {
+          "ok": true,
+          "msg": "已滚到衣橱列表底部且 dock 位于视口内底部"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部浮窗仍完整可见并可命中"
+        },
+        {
+          "ok": true,
+          "msg": "浮窗避开底部 dock：与 dock 及所有 dock 按钮无交集、在 dock 上方留 ≥6px"
+        },
+        {
+          "ok": true,
+          "msg": "dock 全部按钮（含购买并穿戴）中心命中按钮自身、不被浮窗遮挡"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "真实点击浮窗成功（未被遮挡/可点击）"
+        },
+        {
+          "ok": true,
+          "msg": "点击浮窗回到页面顶部（scrollY=0）"
+        },
+        {
+          "ok": true,
+          "msg": "点击后不弹放大层（.partner-preview-mask 不存在），主预览 hero 回到视口"
+        },
+        {
+          "ok": true,
+          "msg": "回顶部后无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "底部坐标点击「购买并穿戴」成功：2 件入库并穿戴、金币 5000→4680（不被浮窗遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店伙伴页无浮窗（.partner-float 0 个）"
+        },
+        {
+          "ok": true,
+          "msg": "商店页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "picks": [
+          {
+            "id": "shoe-sneaker",
+            "name": "帆布鞋",
+            "price": 120
+          },
+          {
+            "id": "history-cap",
+            "name": "青衿学士冠",
+            "price": 200
+          }
+        ],
+        "img": {
+          "top": {
+            "present": true,
+            "bgLen": 33245,
+            "hash": 1547405932,
+            "isData": true,
+            "hasPh": false,
+            "tag": null
+          },
+          "after1": {
+            "present": true,
+            "bgLen": 34041,
+            "hash": 1621109246,
+            "isData": true,
+            "hasPh": false,
+            "tag": "1"
+          },
+          "after2": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "atBottom": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "afterClick": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          }
+        },
+        "top0": {
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "floatZ": "24",
+          "floatPos": "fixed",
+          "floatBottomCss": "88px",
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        },
+        "top1Float": {
+          "x": 299,
+          "y": 644,
+          "w": 64,
+          "h": 80,
+          "right": 363,
+          "bottom": 724
+        },
+        "st1": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "st2": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "bot": {
+          "sy": 3181,
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "floatStyle": "bottom: 88px;",
+          "floatBottomCss": "88px",
+          "dock": {
+            "x": 17,
+            "y": 743.3,
+            "w": 341,
+            "h": 65,
+            "right": 358,
+            "bottom": 808.3
+          },
+          "dockText": "已选 2 件 合计 320 帆布鞋 答题页不显示 清空 购买并穿戴·320",
+          "btns": [
+            {
+              "text": "清空",
+              "rect": {
+                "x": 191,
+                "y": 754.3,
+                "w": 32,
+                "h": 44,
+                "right": 223,
+                "bottom": 798.3
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "清空"
+              }
+            },
+            {
+              "text": "购买并穿戴·320",
+              "rect": {
+                "x": 227,
+                "y": 754.3,
+                "w": 121,
+                "h": 44,
+                "right": 348,
+                "bottom": 798.3
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "购买并穿戴·320"
+              }
+            }
+          ],
+          "floatOverDock": false,
+          "floatOverAnyBtn": false,
+          "hitFloat": {
+            "tag": "IMG",
+            "cls": "",
+            "inFloat": true,
+            "inDockBtn": false,
+            "inDock": false,
+            "btnText": null
+          },
+          "hitBuy": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        },
+        "clickErr": null,
+        "afterClick": {
+          "sy": 0,
+          "mask": false,
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "hero": {
+            "x": 37.5,
+            "y": 160,
+            "w": 300,
+            "h": 300,
+            "right": 337.5,
+            "bottom": 460
+          },
+          "floatStyle": ""
+        },
+        "buyErr": null,
+        "bot2": {
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "dock": {
+            "x": 17,
+            "y": 743.3,
+            "w": 341,
+            "h": 65,
+            "right": 358,
+            "bottom": 808.3
+          },
+          "buyHit": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "floatOverAnyBtn": false
+        },
+        "expectedSum": 320,
+        "stAfterBuy": {
+          "coins": 4680,
+          "owned": [
+            "history-cap",
+            "shoe-sneaker"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "history-cap",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "shoe-sneaker",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "shop": {
+          "float": 0,
+          "floatRole": 0,
+          "shopView": true,
+          "floatVisible": 0,
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      }
+    },
+    {
+      "id": "QA216-F-12-float-375x812-dpr3",
+      "name": "④试穿页浮动小预览（375x812-dpr3）：顶部可见、跟随两次换装 look、滚到列表底部避让 dock 且不挡购买按钮、点浮窗回顶部不弹放大层、商店页无浮窗",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "顶部浮窗 64×80、fixed、z-index 24"
+        },
+        {
+          "ok": true,
+          "msg": "顶部右下角（距底 88px）、视口内"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗可命中（未被遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "顶部浮窗显示 XingyaThumb 小预览"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 1 件（鞋）后 hero look 含 shoes"
+        },
+        {
+          "ok": true,
+          "msg": "第 1 次试穿后浮窗小预览重绘（data:image 生成、角标 1）"
+        },
+        {
+          "ok": true,
+          "msg": "试穿第 2 件（头饰）后 hero look 同时含 shoes+headwear（试穿不写回用户 layers，符合既有口径）"
+        },
+        {
+          "ok": true,
+          "msg": "第 2 次试穿后浮窗小预览再次重绘（跟随当前 look、角标 2）"
+        },
+        {
+          "ok": true,
+          "msg": "已滚到衣橱列表底部且 dock 位于视口内底部"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部浮窗仍完整可见并可命中"
+        },
+        {
+          "ok": true,
+          "msg": "浮窗避开底部 dock：与 dock 及所有 dock 按钮无交集、在 dock 上方留 ≥6px"
+        },
+        {
+          "ok": true,
+          "msg": "dock 全部按钮（含购买并穿戴）中心命中按钮自身、不被浮窗遮挡"
+        },
+        {
+          "ok": true,
+          "msg": "列表底部无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "真实点击浮窗成功（未被遮挡/可点击）"
+        },
+        {
+          "ok": true,
+          "msg": "点击浮窗回到页面顶部（scrollY=0）"
+        },
+        {
+          "ok": true,
+          "msg": "点击后不弹放大层（.partner-preview-mask 不存在），主预览 hero 回到视口"
+        },
+        {
+          "ok": true,
+          "msg": "回顶部后无横向溢出"
+        },
+        {
+          "ok": true,
+          "msg": "底部坐标点击「购买并穿戴」成功：2 件入库并穿戴、金币 5000→4680（不被浮窗遮挡）"
+        },
+        {
+          "ok": true,
+          "msg": "商店伙伴页无浮窗（.partner-float 0 个）"
+        },
+        {
+          "ok": true,
+          "msg": "商店页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "picks": [
+          {
+            "id": "shoe-sneaker",
+            "name": "帆布鞋",
+            "price": 120
+          },
+          {
+            "id": "history-cap",
+            "name": "青衿学士冠",
+            "price": 200
+          }
+        ],
+        "img": {
+          "top": {
+            "present": true,
+            "bgLen": 33245,
+            "hash": 1547405932,
+            "isData": true,
+            "hasPh": false,
+            "tag": null
+          },
+          "after1": {
+            "present": true,
+            "bgLen": 34041,
+            "hash": 1621109246,
+            "isData": true,
+            "hasPh": false,
+            "tag": "1"
+          },
+          "after2": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "atBottom": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          },
+          "afterClick": {
+            "present": true,
+            "bgLen": 34385,
+            "hash": 3911794484,
+            "isData": true,
+            "hasPh": false,
+            "tag": "2"
+          }
+        },
+        "top0": {
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "floatZ": "24",
+          "floatPos": "fixed",
+          "floatBottomCss": "88px",
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        },
+        "top1Float": {
+          "x": 299,
+          "y": 644,
+          "w": 64,
+          "h": 80,
+          "right": 363,
+          "bottom": 724
+        },
+        "st1": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "st2": {
+          "coins": 5000,
+          "owned": [],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "bot": {
+          "sy": 3181,
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "floatStyle": "bottom: 88px;",
+          "floatBottomCss": "88px",
+          "dock": {
+            "x": 17,
+            "y": 743.3,
+            "w": 341,
+            "h": 65,
+            "right": 358,
+            "bottom": 808.3
+          },
+          "dockText": "已选 2 件 合计 320 帆布鞋 答题页不显示 清空 购买并穿戴·320",
+          "btns": [
+            {
+              "text": "清空",
+              "rect": {
+                "x": 191,
+                "y": 754.3,
+                "w": 32,
+                "h": 44,
+                "right": 223,
+                "bottom": 798.3
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "清空"
+              }
+            },
+            {
+              "text": "购买并穿戴·320",
+              "rect": {
+                "x": 227,
+                "y": 754.3,
+                "w": 121,
+                "h": 44,
+                "right": 348,
+                "bottom": 798.3
+              },
+              "hit": {
+                "tag": "SPAN",
+                "cls": "",
+                "inFloat": false,
+                "inDockBtn": true,
+                "inDock": true,
+                "btnText": "购买并穿戴·320"
+              }
+            }
+          ],
+          "floatOverDock": false,
+          "floatOverAnyBtn": false,
+          "hitFloat": {
+            "tag": "IMG",
+            "cls": "",
+            "inFloat": true,
+            "inDockBtn": false,
+            "inDock": false,
+            "btnText": null
+          },
+          "hitBuy": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        },
+        "clickErr": null,
+        "afterClick": {
+          "sy": 0,
+          "mask": false,
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "hero": {
+            "x": 37.5,
+            "y": 160,
+            "w": 300,
+            "h": 300,
+            "right": 337.5,
+            "bottom": 460
+          },
+          "floatStyle": ""
+        },
+        "buyErr": null,
+        "bot2": {
+          "float": {
+            "x": 299,
+            "y": 644,
+            "w": 64,
+            "h": 80,
+            "right": 363,
+            "bottom": 724
+          },
+          "dock": {
+            "x": 17,
+            "y": 743.3,
+            "w": 341,
+            "h": 65,
+            "right": 358,
+            "bottom": 808.3
+          },
+          "buyHit": {
+            "tag": "SPAN",
+            "cls": "",
+            "inFloat": false,
+            "inDockBtn": true,
+            "inDock": true,
+            "btnText": "购买并穿戴·320"
+          },
+          "floatOverAnyBtn": false
+        },
+        "expectedSum": 320,
+        "stAfterBuy": {
+          "coins": 4680,
+          "owned": [
+            "history-cap",
+            "shoe-sneaker"
+          ],
+          "layers": {
+            "hair": "",
+            "hairColor": "",
+            "headwear": "history-cap",
+            "hairClip": "",
+            "ear": "",
+            "face": "",
+            "mouth": "",
+            "beard": "",
+            "glasses": "",
+            "mask": "",
+            "iris": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "shoe-sneaker",
+            "gloves": "",
+            "back": "",
+            "tool": "",
+            "badge": "",
+            "bg": ""
+          },
+          "heroLook": {
+            "mood": "happy",
+            "headwear": "history-cap",
+            "shoes": "shoe-sneaker"
+          }
+        },
+        "shop": {
+          "float": 0,
+          "floatRole": 0,
+          "shopView": true,
+          "floatVisible": 0,
+          "doc": {
+            "sw": 375,
+            "inner": 375
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 4,
+    "assertions": 80,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T15:43:31.712Z",
+  "passed": true
+}

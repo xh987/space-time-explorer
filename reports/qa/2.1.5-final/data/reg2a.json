@@ -1,0 +1,1533 @@
+{
+  "name": "reg2a",
+  "startedAt": "2026-12-20T12:12:20.281Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:8976",
+    "archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e7ce01.tar.gz",
+    "commit": "4e7ce01d5aca9523b474e91a9243890361992eaf",
+    "branch": "qa/2.1.5-final-4e7ce01",
+    "node": "v22.23.4",
+    "serverVersionJson": {
+      "version": "3233776e5e5d",
+      "sw": "v2.1.5-3233776e",
+      "generatedAt": "2026-12-20T12:00:55.328Z",
+      "entry": {
+        "js": "assets/index-DXJMv_6g.js",
+        "css": [
+          "assets/uni.6dd08a43.css",
+          "assets/index-B_tsgwbn.css"
+        ]
+      },
+      "assets": [
+        "assets/AchievementUnlock-z2XFFq_F.css",
+        "assets/AchievementUnlock.DT3JdOhV.js",
+        "assets/EmptyState-BlXUjKuM.css",
+        "assets/EmptyState.CpHP7MUO.js",
+        "assets/GLTFLoader.C7Csc1dW.js",
+        "assets/NavBar-BqQv8w8c.css",
+        "assets/NavBar.CHfDfldK.js",
+        "assets/PartnerWardrobe-CTzv_lZK.css",
+        "assets/PartnerWardrobe.BRtC4DCm.js",
+        "assets/SettleConfetti-C33vXXbc.css",
+        "assets/SettleConfetti.DQ6z6T-N.js",
+        "assets/StoryNarration-Chy72QGA.css",
+        "assets/StoryNarration.CJ5Vyx3V.js",
+        "assets/UserAvatar-D6USI62k.css",
+        "assets/UserAvatar.CMeogR-S.js",
+        "assets/XingyaThumb-BOU87CVd.css",
+        "assets/XingyaThumb.DSXEC_O4.js",
+        "assets/_plugin-vue_export-helper.BCo6x5W8.js",
+        "assets/achievements-C_qrKOEf.css",
+        "assets/achievements.6iFYVR6m.js",
+        "assets/achievements.S_6Jexcb.js",
+        "assets/adventure-map-CNCjOXII.css",
+        "assets/adventure-map.Cb8kBnh-.js",
+        "assets/cardUnlock._XNgWdJu.js",
+        "assets/chain-CoZ4M5aY.css",
+        "assets/chain.C4kWZT81.js",
+        "assets/chainProgress.COsDTKb_.js",
+        "assets/challengeConfig.Bh68l6_-.js",
+        "assets/collection-BM-GWnCS.css",
+        "assets/collection-live-viewer.C3onNXlq.js",
+        "assets/collection.C9-mQZNX.js",
+        "assets/companion-BJVKDrHU.css",
+        "assets/companion.BrU_mZIl.js",
+        "assets/companionLines.AnCsh0hY.js",
+        "assets/dailyPlan.D_2VmoLr.js",
+        "assets/event-detail-qRGnbfae.css",
+        "assets/event-detail.DCSVPwen.js",
+        "assets/examPaper.CJicFb2d.js",
+        "assets/game-CybGCwtl.css",
+        "assets/game.B0lG_yFq.js",
+        "assets/geo-explore-CAlgvhKA.css",
+        "assets/geo-explore.CVd8JjC2.js",
+        "assets/index-B_tsgwbn.css",
+        "assets/index-DXJMv_6g.js",
+        "assets/index-DmMhrZbA.css",
+        "assets/index.Bg8_AfHn.js",
+        "assets/index.BlXtBs19.js",
+        "assets/index.CJAiHm2h.js",
+        "assets/index.CUz2XdOD.js",
+        "assets/index.DW-aft_f.js",
+        "assets/knowledge-atlas-CbkCIJAz.css",
+        "assets/knowledge-atlas.Dvo6i_Pt.js",
+        "assets/knowledge-links-Dgehyfu8.css",
+        "assets/knowledge-links.NzVr32_-.js",
+        "assets/knowledge-search-B5L6ottg.css",
+        "assets/knowledge-search.Df_gg1u5.js",
+        "assets/knowledgeSearch.BLgsgA4b.js",
+        "assets/learning-report-CD5Apecx.css",
+        "assets/learning-report.AJIOShDy.js",
+        "assets/look-adapter.DuY-Mk9B.js",
+        "assets/nativeShell.2tp3E-ZP.js",
+        "assets/parent-report-BvYHR_hW.css",
+        "assets/parent-report.Cn5U7eCR.js",
+        "assets/prereq.B03c3b8D.js",
+        "assets/profile-phcUjTWa.css",
+        "assets/profile.CIwFJ3Wn.js",
+        "assets/questionLoader.DYLV2x0M.js",
+        "assets/quizPrefetch.DwO75fbS.js",
+        "assets/reportShare.B1C1OLKN.js",
+        "assets/result-B1WpKjS-.css",
+        "assets/result.Dvefh4um.js",
+        "assets/reviewVariant.vINAAHXj.js",
+        "assets/scene.D8XpDwCq.js",
+        "assets/smartAnalysis.BgofQXRZ.js",
+        "assets/sprint-D_lxlX3X.css",
+        "assets/sprint.CIywzSHu.js",
+        "assets/sprintVolume.OAmJejMR.js",
+        "assets/terrain-profile-puzzles-CTyHFOsl.css",
+        "assets/terrain-profile-puzzles.ByWEvHOx.js",
+        "assets/timeline-Lm16bucZ.css",
+        "assets/timeline.OeNfxVdV.js",
+        "assets/timelineBookData.BLAUqMe0.js",
+        "assets/timelineMeta.BoG0_WRF.js",
+        "assets/uni-app.es.C1PeA0Cw.js",
+        "assets/uni.6dd08a43.css",
+        "assets/update-y2233Azs.css",
+        "assets/update.6ZGy8gL5.js",
+        "assets/useNavBar.BX0SiCqZ.js",
+        "assets/volume-select-DTlPZdwT.css",
+        "assets/volume-select.ovaXL8h8.js",
+        "assets/volumeTitle.DZg3Bm8T.js",
+        "assets/weak-points-DYiQid8z.css",
+        "assets/weak-points.BaK7hP-R.js",
+        "assets/weakPoints.BW2od1HH.js",
+        "assets/web.BDlK6p9g.js",
+        "assets/web.CNb7NsY7.js",
+        "assets/web.gnKMnC0y.js",
+        "assets/weekly-BNKy_ayR.css",
+        "assets/weekly.BTSDV-E5.js",
+        "assets/wrong-book-DN0u0LKJ.css",
+        "assets/wrong-book.DPrpspDt.js"
+      ],
+      "books": {
+        "history-grade7-complete": {
+          "f": "history-grade7-complete.e128038da1.json",
+          "h": "e128038da1",
+          "b": 469323,
+          "gz": 126870,
+          "br": 91133,
+          "i": "history-grade7-complete.b9c4161f57.index.json",
+          "ib": 283
+        },
+        "history-grade7-lower": {
+          "f": "history-grade7-lower.d79d1870db.json",
+          "h": "d79d1870db",
+          "b": 489356,
+          "gz": 124846,
+          "br": 95494,
+          "i": "history-grade7-lower.e981b7f6f4.index.json",
+          "ib": 292
+        },
+        "history-grade8-upper": {
+          "f": "history-grade8-upper.270595f66d.json",
+          "h": "270595f66d",
+          "b": 655877,
+          "gz": 147580,
+          "br": 111354,
+          "i": "history-grade8-upper.45968fcff2.index.json",
+          "ib": 292
+        },
+        "history-grade8-lower": {
+          "f": "history-grade8-lower.513958a6d3.json",
+          "h": "513958a6d3",
+          "b": 701210,
+          "gz": 156499,
+          "br": 118974,
+          "i": "history-grade8-lower.1d113121b9.index.json",
+          "ib": 292
+        },
+        "world-history-grade9-upper": {
+          "f": "world-history-grade9-upper.b6460fc5d9.json",
+          "h": "b6460fc5d9",
+          "b": 476612,
+          "gz": 128699,
+          "br": 100348,
+          "i": "world-history-grade9-upper.c471e14cde.index.json",
+          "ib": 308
+        },
+        "world-history-grade9-lower": {
+          "f": "world-history-grade9-lower.4273009005.json",
+          "h": "4273009005",
+          "b": 501381,
+          "gz": 124612,
+          "br": 95619,
+          "i": "world-history-grade9-lower.8d3bcf471d.index.json",
+          "ib": 342
+        },
+        "morality-grade7-upper": {
+          "f": "morality-grade7-upper.54b1c5bf83.json",
+          "h": "54b1c5bf83",
+          "b": 260169,
+          "gz": 72415,
+          "br": 58717,
+          "i": "morality-grade7-upper.e6ceaee7cc.index.json",
+          "ib": 185
+        },
+        "morality-grade7-lower": {
+          "f": "morality-grade7-lower.857f48161a.json",
+          "h": "857f48161a",
+          "b": 245925,
+          "gz": 69705,
+          "br": 56692,
+          "i": "morality-grade7-lower.2470e3734d.index.json",
+          "ib": 166
+        },
+        "morality-grade8-upper": {
+          "f": "morality-grade8-upper.115a8565c4.json",
+          "h": "115a8565c4",
+          "b": 316638,
+          "gz": 92389,
+          "br": 72915,
+          "i": "morality-grade8-upper.a55b9f8ad2.index.json",
+          "ib": 180
+        },
+        "morality-grade8-lower": {
+          "f": "morality-grade8-lower.23f4e0e089.json",
+          "h": "23f4e0e089",
+          "b": 391470,
+          "gz": 90968,
+          "br": 68319,
+          "i": "morality-grade8-lower.e33076f3c6.index.json",
+          "ib": 208
+        },
+        "morality-grade9-upper": {
+          "f": "morality-grade9-upper.ff1d2df727.json",
+          "h": "ff1d2df727",
+          "b": 198142,
+          "gz": 53191,
+          "br": 42988,
+          "i": "morality-grade9-upper.77d55c12be.index.json",
+          "ib": 124
+        },
+        "morality-grade9-lower": {
+          "f": "morality-grade9-lower.e3a37c802c.json",
+          "h": "e3a37c802c",
+          "b": 156679,
+          "gz": 42782,
+          "br": 35198,
+          "i": "morality-grade9-lower.2e53853e5d.index.json",
+          "ib": 110
+        },
+        "geography-grade7-upper": {
+          "f": "geography-grade7-upper.2a81054ee1.json",
+          "h": "2a81054ee1",
+          "b": 359664,
+          "gz": 92710,
+          "br": 74896,
+          "i": "geography-grade7-upper.c9be31aab5.index.json",
+          "ib": 241
+        },
+        "geography-grade7-lower": {
+          "f": "geography-grade7-lower.d8973aae62.json",
+          "h": "d8973aae62",
+          "b": 241453,
+          "gz": 59189,
+          "br": 46645,
+          "i": "geography-grade7-lower.b42f2a1857.index.json",
+          "ib": 194
+        },
+        "geography-grade8-upper": {
+          "f": "geography-grade8-upper.2f8e7d11c8.json",
+          "h": "2f8e7d11c8",
+          "b": 266429,
+          "gz": 67137,
+          "br": 53588,
+          "i": "geography-grade8-upper.6a6953bced.index.json",
+          "ib": 222
+        },
+        "geography-grade8-lower": {
+          "f": "geography-grade8-lower.86609195d8.json",
+          "h": "86609195d8",
+          "b": 255745,
+          "gz": 62688,
+          "br": 49820,
+          "i": "geography-grade8-lower.609508596c.index.json",
+          "ib": 208
+        },
+        "biology-grade7-upper": {
+          "f": "biology-grade7-upper.a19d46d4a3.json",
+          "h": "a19d46d4a3",
+          "b": 111576,
+          "gz": 28932,
+          "br": 23805,
+          "i": "biology-grade7-upper.05a254911a.index.json",
+          "ib": 77
+        },
+        "biology-grade7-lower": {
+          "f": "biology-grade7-lower.86fd71fb37.json",
+          "h": "86fd71fb37",
+          "b": 97271,
+          "gz": 24410,
+          "br": 20253,
+          "i": "biology-grade7-lower.351012e720.index.json",
+          "ib": 64
+        },
+        "biology-grade8-lower": {
+          "f": "biology-grade8-lower.4c3df4b177.json",
+          "h": "4c3df4b177",
+          "b": 92331,
+          "gz": 24102,
+          "br": 20078,
+          "i": "biology-grade8-lower.ddeb3677cf.index.json",
+          "ib": 68
+        },
+        "biology-grade9-upper": {
+          "f": "biology-grade9-upper.d20be45baa.json",
+          "h": "d20be45baa",
+          "b": 141508,
+          "gz": 36978,
+          "br": 29349,
+          "i": "biology-grade9-upper.097bf86bd1.index.json",
+          "ib": 96
+        },
+        "biology-grade9-lower": {
+          "f": "biology-grade9-lower.b15c7169e8.json",
+          "h": "b15c7169e8",
+          "b": 298368,
+          "gz": 80076,
+          "br": 61203,
+          "i": "biology-grade9-lower.e797875b4c.index.json",
+          "ib": 208
+        },
+        "chemistry-grade7-lower": {
+          "f": "chemistry-grade7-lower.2df0f61f07.json",
+          "h": "2df0f61f07",
+          "b": 155124,
+          "gz": 35924,
+          "br": 28683,
+          "i": "chemistry-grade7-lower.2044137f11.index.json",
+          "ib": 90
+        },
+        "chemistry-grade8-upper": {
+          "f": "chemistry-grade8-upper.697f08c097.json",
+          "h": "697f08c097",
+          "b": 78622,
+          "gz": 18776,
+          "br": 15876,
+          "i": "chemistry-grade8-upper.f567da6e43.index.json",
+          "ib": 92
+        },
+        "chemistry-grade8-lower": {
+          "f": "chemistry-grade8-lower.48e8cebf41.json",
+          "h": "48e8cebf41",
+          "b": 122201,
+          "gz": 29851,
+          "br": 24486,
+          "i": "chemistry-grade8-lower.102db5045f.index.json",
+          "ib": 80
+        },
+        "chemistry-grade9-upper": {
+          "f": "chemistry-grade9-upper.2e3bad2c45.json",
+          "h": "2e3bad2c45",
+          "b": 99364,
+          "gz": 23274,
+          "br": 19389,
+          "i": "chemistry-grade9-upper.6d054e308c.index.json",
+          "ib": 68
+        }
+      }
+    },
+    "packageVersion": "2.1.5",
+    "manifest": {
+      "name": "时空印记",
+      "appid": "__UNI__1F18DAA",
+      "description": "历史、道法、地理学科的辅助学习",
+      "versionName": "2.1.5",
+      "versionCode": "2028",
+      "transformPx": false,
+      "mp-weixin": {
+        "appid": "wxbe8abb80dde43398",
+        "setting": {
+          "urlCheck": false,
+          "es6": true,
+          "postcss": true,
+          "minified": true
+        },
+        "usingComponents": true,
+        "cloudfunctionRoot": "cloudfunctions/",
+        "permission": {
+          "scope.userLocation": {
+            "desc": "你的位置信息将用于小程序位置接口的效果展示"
+          }
+        }
+      },
+      "app-plus": {
+        "usingComponents": true,
+        "screenOrientation": [
+          "portrait-primary"
+        ],
+        "splashscreen": {
+          "alwaysShowBeforeRender": true,
+          "waiting": true,
+          "autoclose": true,
+          "delay": 0
+        },
+        "modules": {},
+        "distribute": {
+          "android": {
+            "packagename": "com.spacetime.imprint",
+            "permissions": [
+              "<uses-permission android:name=\"android.permission.INTERNET\" />",
+              "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />"
+            ]
+          },
+          "icons": {
+            "android": {
+              "mdpi": "static/app-icons/android-48.png",
+              "hdpi": "static/app-icons/android-72.png",
+              "xhdpi": "static/app-icons/android-96.png",
+              "xxhdpi": "static/app-icons/android-144.png",
+              "xxxhdpi": "static/app-icons/android-192.png"
+            }
+          },
+          "ios": {
+            "dSYMs": false
+          }
+        }
+      },
+      "h5": {
+        "devServer": {
+          "port": 4173,
+          "disableHostCheck": true
+        },
+        "title": "时空印记"
+      },
+      "fallbackLocale": "zh-Hans",
+      "vueVersion": "3"
+    },
+    "gradle": [
+      "versionCode 2028",
+      "        versionName \"2.1.5\""
+    ],
+    "updatesTop": {
+      "apkVersionName": "2.1.5",
+      "apkVersion": 2028,
+      "contentVersion": 2026121503
+    },
+    "apkPointer": {
+      "url": "apk/spacetime-2.1.4-2014.apk",
+      "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+      "size": 14139420
+    }
+  },
+  "checks": [
+    {
+      "id": "X215-R2-1",
+      "name": "版本 2.1.5/2028；H5 归档 sha256/大小/文件数；check-version 与单测 211/211；updates 顶层与 APK 指针（已知待办）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "被测 commit=4e7ce01d5aca9523b474e91a9243890361992eaf"
+        },
+        {
+          "ok": true,
+          "msg": "package.json version=2.1.5"
+        },
+        {
+          "ok": true,
+          "msg": "src/manifest.json=2.1.5 / 2028"
+        },
+        {
+          "ok": true,
+          "msg": "android/app/build.gradle=2.1.5 / 2028"
+        },
+        {
+          "ok": true,
+          "msg": "运行期「关于」显示 v2.1.5"
+        },
+        {
+          "ok": true,
+          "msg": "H5 归档 version.json / SW 为 2.1.5（3233776e）"
+        },
+        {
+          "ok": true,
+          "msg": "updates/version.json 顶层=2.1.5 / 2028"
+        },
+        {
+          "ok": true,
+          "msg": "已知发布前待办：packages.apk 仍指 2.1.4/2014（本轮不计新缺陷，仅记录）"
+        },
+        {
+          "ok": true,
+          "msg": "H5 归档 sha256=fe869f52…24cc / 44,827,321 B / 2206 文件"
+        },
+        {
+          "ok": true,
+          "msg": "npm run check-version 通过（2.1.5 / 2028 / 2026121503）"
+        },
+        {
+          "ok": true,
+          "msg": "npm run test:xingya：211 tests / 0 fail（含 2.1.5 退款/UI 审查与 QA-215 修复测试）"
+        },
+        {
+          "ok": true,
+          "msg": "2.1.5 退款与 QA-B14 修复单测文件存在"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "sha": "fe869f5224f56c77c00ed3dc73e87ed870349f201d82041dd4142a0ff6b224cc",
+        "size": 44827321,
+        "files": 2206,
+        "uiVer": "2.1.5",
+        "cv": [
+          "  versionCode    2028（单调发布序号）",
+          "  contentVersion 2026121503",
+          "  下一版 versionCode 至少 2029",
+          "EXIT=0"
+        ],
+        "ut": {
+          "pass": 211,
+          "fail": 0
+        },
+        "env": {
+          "baseUrl": "http://127.0.0.1:8976",
+          "archive": "/trae/shared/agv2_10b21fe8115d8d09e9621095cb8c38cfd3dcc59b/xingya-2.1.5/xingya-h5-2.1.5-4e7ce01.tar.gz",
+          "commit": "4e7ce01d5aca9523b474e91a9243890361992eaf",
+          "branch": "qa/2.1.5-final-4e7ce01",
+          "node": "v22.23.4",
+          "serverVersionJson": {
+            "version": "3233776e5e5d",
+            "sw": "v2.1.5-3233776e",
+            "generatedAt": "2026-12-20T12:00:55.328Z",
+            "entry": {
+              "js": "assets/index-DXJMv_6g.js",
+              "css": [
+                "assets/uni.6dd08a43.css",
+                "assets/index-B_tsgwbn.css"
+              ]
+            },
+            "assets": [
+              "assets/AchievementUnlock-z2XFFq_F.css",
+              "assets/AchievementUnlock.DT3JdOhV.js",
+              "assets/EmptyState-BlXUjKuM.css",
+              "assets/EmptyState.CpHP7MUO.js",
+              "assets/GLTFLoader.C7Csc1dW.js",
+              "assets/NavBar-BqQv8w8c.css",
+              "assets/NavBar.CHfDfldK.js",
+              "assets/PartnerWardrobe-CTzv_lZK.css",
+              "assets/PartnerWardrobe.BRtC4DCm.js",
+              "assets/SettleConfetti-C33vXXbc.css",
+              "assets/SettleConfetti.DQ6z6T-N.js",
+              "assets/StoryNarration-Chy72QGA.css",
+              "assets/StoryNarration.CJ5Vyx3V.js",
+              "assets/UserAvatar-D6USI62k.css",
+              "assets/UserAvatar.CMeogR-S.js",
+              "assets/XingyaThumb-BOU87CVd.css",
+              "assets/XingyaThumb.DSXEC_O4.js",
+              "assets/_plugin-vue_export-helper.BCo6x5W8.js",
+              "assets/achievements-C_qrKOEf.css",
+              "assets/achievements.6iFYVR6m.js",
+              "assets/achievements.S_6Jexcb.js",
+              "assets/adventure-map-CNCjOXII.css",
+              "assets/adventure-map.Cb8kBnh-.js",
+              "assets/cardUnlock._XNgWdJu.js",
+              "assets/chain-CoZ4M5aY.css",
+              "assets/chain.C4kWZT81.js",
+              "assets/chainProgress.COsDTKb_.js",
+              "assets/challengeConfig.Bh68l6_-.js",
+              "assets/collection-BM-GWnCS.css",
+              "assets/collection-live-viewer.C3onNXlq.js",
+              "assets/collection.C9-mQZNX.js",
+              "assets/companion-BJVKDrHU.css",
+              "assets/companion.BrU_mZIl.js",
+              "assets/companionLines.AnCsh0hY.js",
+              "assets/dailyPlan.D_2VmoLr.js",
+              "assets/event-detail-qRGnbfae.css",
+              "assets/event-detail.DCSVPwen.js",
+              "assets/examPaper.CJicFb2d.js",
+              "assets/game-CybGCwtl.css",
+              "assets/game.B0lG_yFq.js",
+              "assets/geo-explore-CAlgvhKA.css",
+              "assets/geo-explore.CVd8JjC2.js",
+              "assets/index-B_tsgwbn.css",
+              "assets/index-DXJMv_6g.js",
+              "assets/index-DmMhrZbA.css",
+              "assets/index.Bg8_AfHn.js",
+              "assets/index.BlXtBs19.js",
+              "assets/index.CJAiHm2h.js",
+              "assets/index.CUz2XdOD.js",
+              "assets/index.DW-aft_f.js",
+              "assets/knowledge-atlas-CbkCIJAz.css",
+              "assets/knowledge-atlas.Dvo6i_Pt.js",
+              "assets/knowledge-links-Dgehyfu8.css",
+              "assets/knowledge-links.NzVr32_-.js",
+              "assets/knowledge-search-B5L6ottg.css",
+              "assets/knowledge-search.Df_gg1u5.js",
+              "assets/knowledgeSearch.BLgsgA4b.js",
+              "assets/learning-report-CD5Apecx.css",
+              "assets/learning-report.AJIOShDy.js",
+              "assets/look-adapter.DuY-Mk9B.js",
+              "assets/nativeShell.2tp3E-ZP.js",
+              "assets/parent-report-BvYHR_hW.css",
+              "assets/parent-report.Cn5U7eCR.js",
+              "assets/prereq.B03c3b8D.js",
+              "assets/profile-phcUjTWa.css",
+              "assets/profile.CIwFJ3Wn.js",
+              "assets/questionLoader.DYLV2x0M.js",
+              "assets/quizPrefetch.DwO75fbS.js",
+              "assets/reportShare.B1C1OLKN.js",
+              "assets/result-B1WpKjS-.css",
+              "assets/result.Dvefh4um.js",
+              "assets/reviewVariant.vINAAHXj.js",
+              "assets/scene.D8XpDwCq.js",
+              "assets/smartAnalysis.BgofQXRZ.js",
+              "assets/sprint-D_lxlX3X.css",
+              "assets/sprint.CIywzSHu.js",
+              "assets/sprintVolume.OAmJejMR.js",
+              "assets/terrain-profile-puzzles-CTyHFOsl.css",
+              "assets/terrain-profile-puzzles.ByWEvHOx.js",
+              "assets/timeline-Lm16bucZ.css",
+              "assets/timeline.OeNfxVdV.js",
+              "assets/timelineBookData.BLAUqMe0.js",
+              "assets/timelineMeta.BoG0_WRF.js",
+              "assets/uni-app.es.C1PeA0Cw.js",
+              "assets/uni.6dd08a43.css",
+              "assets/update-y2233Azs.css",
+              "assets/update.6ZGy8gL5.js",
+              "assets/useNavBar.BX0SiCqZ.js",
+              "assets/volume-select-DTlPZdwT.css",
+              "assets/volume-select.ovaXL8h8.js",
+              "assets/volumeTitle.DZg3Bm8T.js",
+              "assets/weak-points-DYiQid8z.css",
+              "assets/weak-points.BaK7hP-R.js",
+              "assets/weakPoints.BW2od1HH.js",
+              "assets/web.BDlK6p9g.js",
+              "assets/web.CNb7NsY7.js",
+              "assets/web.gnKMnC0y.js",
+              "assets/weekly-BNKy_ayR.css",
+              "assets/weekly.BTSDV-E5.js",
+              "assets/wrong-book-DN0u0LKJ.css",
+              "assets/wrong-book.DPrpspDt.js"
+            ],
+            "books": {
+              "history-grade7-complete": {
+                "f": "history-grade7-complete.e128038da1.json",
+                "h": "e128038da1",
+                "b": 469323,
+                "gz": 126870,
+                "br": 91133,
+                "i": "history-grade7-complete.b9c4161f57.index.json",
+                "ib": 283
+              },
+              "history-grade7-lower": {
+                "f": "history-grade7-lower.d79d1870db.json",
+                "h": "d79d1870db",
+                "b": 489356,
+                "gz": 124846,
+                "br": 95494,
+                "i": "history-grade7-lower.e981b7f6f4.index.json",
+                "ib": 292
+              },
+              "history-grade8-upper": {
+                "f": "history-grade8-upper.270595f66d.json",
+                "h": "270595f66d",
+                "b": 655877,
+                "gz": 147580,
+                "br": 111354,
+                "i": "history-grade8-upper.45968fcff2.index.json",
+                "ib": 292
+              },
+              "history-grade8-lower": {
+                "f": "history-grade8-lower.513958a6d3.json",
+                "h": "513958a6d3",
+                "b": 701210,
+                "gz": 156499,
+                "br": 118974,
+                "i": "history-grade8-lower.1d113121b9.index.json",
+                "ib": 292
+              },
+              "world-history-grade9-upper": {
+                "f": "world-history-grade9-upper.b6460fc5d9.json",
+                "h": "b6460fc5d9",
+                "b": 476612,
+                "gz": 128699,
+                "br": 100348,
+                "i": "world-history-grade9-upper.c471e14cde.index.json",
+                "ib": 308
+              },
+              "world-history-grade9-lower": {
+                "f": "world-history-grade9-lower.4273009005.json",
+                "h": "4273009005",
+                "b": 501381,
+                "gz": 124612,
+                "br": 95619,
+                "i": "world-history-grade9-lower.8d3bcf471d.index.json",
+                "ib": 342
+              },
+              "morality-grade7-upper": {
+                "f": "morality-grade7-upper.54b1c5bf83.json",
+                "h": "54b1c5bf83",
+                "b": 260169,
+                "gz": 72415,
+                "br": 58717,
+                "i": "morality-grade7-upper.e6ceaee7cc.index.json",
+                "ib": 185
+              },
+              "morality-grade7-lower": {
+                "f": "morality-grade7-lower.857f48161a.json",
+                "h": "857f48161a",
+                "b": 245925,
+                "gz": 69705,
+                "br": 56692,
+                "i": "morality-grade7-lower.2470e3734d.index.json",
+                "ib": 166
+              },
+              "morality-grade8-upper": {
+                "f": "morality-grade8-upper.115a8565c4.json",
+                "h": "115a8565c4",
+                "b": 316638,
+                "gz": 92389,
+                "br": 72915,
+                "i": "morality-grade8-upper.a55b9f8ad2.index.json",
+                "ib": 180
+              },
+              "morality-grade8-lower": {
+                "f": "morality-grade8-lower.23f4e0e089.json",
+                "h": "23f4e0e089",
+                "b": 391470,
+                "gz": 90968,
+                "br": 68319,
+                "i": "morality-grade8-lower.e33076f3c6.index.json",
+                "ib": 208
+              },
+              "morality-grade9-upper": {
+                "f": "morality-grade9-upper.ff1d2df727.json",
+                "h": "ff1d2df727",
+                "b": 198142,
+                "gz": 53191,
+                "br": 42988,
+                "i": "morality-grade9-upper.77d55c12be.index.json",
+                "ib": 124
+              },
+              "morality-grade9-lower": {
+                "f": "morality-grade9-lower.e3a37c802c.json",
+                "h": "e3a37c802c",
+                "b": 156679,
+                "gz": 42782,
+                "br": 35198,
+                "i": "morality-grade9-lower.2e53853e5d.index.json",
+                "ib": 110
+              },
+              "geography-grade7-upper": {
+                "f": "geography-grade7-upper.2a81054ee1.json",
+                "h": "2a81054ee1",
+                "b": 359664,
+                "gz": 92710,
+                "br": 74896,
+                "i": "geography-grade7-upper.c9be31aab5.index.json",
+                "ib": 241
+              },
+              "geography-grade7-lower": {
+                "f": "geography-grade7-lower.d8973aae62.json",
+                "h": "d8973aae62",
+                "b": 241453,
+                "gz": 59189,
+                "br": 46645,
+                "i": "geography-grade7-lower.b42f2a1857.index.json",
+                "ib": 194
+              },
+              "geography-grade8-upper": {
+                "f": "geography-grade8-upper.2f8e7d11c8.json",
+                "h": "2f8e7d11c8",
+                "b": 266429,
+                "gz": 67137,
+                "br": 53588,
+                "i": "geography-grade8-upper.6a6953bced.index.json",
+                "ib": 222
+              },
+              "geography-grade8-lower": {
+                "f": "geography-grade8-lower.86609195d8.json",
+                "h": "86609195d8",
+                "b": 255745,
+                "gz": 62688,
+                "br": 49820,
+                "i": "geography-grade8-lower.609508596c.index.json",
+                "ib": 208
+              },
+              "biology-grade7-upper": {
+                "f": "biology-grade7-upper.a19d46d4a3.json",
+                "h": "a19d46d4a3",
+                "b": 111576,
+                "gz": 28932,
+                "br": 23805,
+                "i": "biology-grade7-upper.05a254911a.index.json",
+                "ib": 77
+              },
+              "biology-grade7-lower": {
+                "f": "biology-grade7-lower.86fd71fb37.json",
+                "h": "86fd71fb37",
+                "b": 97271,
+                "gz": 24410,
+                "br": 20253,
+                "i": "biology-grade7-lower.351012e720.index.json",
+                "ib": 64
+              },
+              "biology-grade8-lower": {
+                "f": "biology-grade8-lower.4c3df4b177.json",
+                "h": "4c3df4b177",
+                "b": 92331,
+                "gz": 24102,
+                "br": 20078,
+                "i": "biology-grade8-lower.ddeb3677cf.index.json",
+                "ib": 68
+              },
+              "biology-grade9-upper": {
+                "f": "biology-grade9-upper.d20be45baa.json",
+                "h": "d20be45baa",
+                "b": 141508,
+                "gz": 36978,
+                "br": 29349,
+                "i": "biology-grade9-upper.097bf86bd1.index.json",
+                "ib": 96
+              },
+              "biology-grade9-lower": {
+                "f": "biology-grade9-lower.b15c7169e8.json",
+                "h": "b15c7169e8",
+                "b": 298368,
+                "gz": 80076,
+                "br": 61203,
+                "i": "biology-grade9-lower.e797875b4c.index.json",
+                "ib": 208
+              },
+              "chemistry-grade7-lower": {
+                "f": "chemistry-grade7-lower.2df0f61f07.json",
+                "h": "2df0f61f07",
+                "b": 155124,
+                "gz": 35924,
+                "br": 28683,
+                "i": "chemistry-grade7-lower.2044137f11.index.json",
+                "ib": 90
+              },
+              "chemistry-grade8-upper": {
+                "f": "chemistry-grade8-upper.697f08c097.json",
+                "h": "697f08c097",
+                "b": 78622,
+                "gz": 18776,
+                "br": 15876,
+                "i": "chemistry-grade8-upper.f567da6e43.index.json",
+                "ib": 92
+              },
+              "chemistry-grade8-lower": {
+                "f": "chemistry-grade8-lower.48e8cebf41.json",
+                "h": "48e8cebf41",
+                "b": 122201,
+                "gz": 29851,
+                "br": 24486,
+                "i": "chemistry-grade8-lower.102db5045f.index.json",
+                "ib": 80
+              },
+              "chemistry-grade9-upper": {
+                "f": "chemistry-grade9-upper.2e3bad2c45.json",
+                "h": "2e3bad2c45",
+                "b": 99364,
+                "gz": 23274,
+                "br": 19389,
+                "i": "chemistry-grade9-upper.6d054e308c.index.json",
+                "ib": 68
+              }
+            }
+          },
+          "packageVersion": "2.1.5",
+          "manifest": {
+            "name": "时空印记",
+            "appid": "__UNI__1F18DAA",
+            "description": "历史、道法、地理学科的辅助学习",
+            "versionName": "2.1.5",
+            "versionCode": "2028",
+            "transformPx": false,
+            "mp-weixin": {
+              "appid": "wxbe8abb80dde43398",
+              "setting": {
+                "urlCheck": false,
+                "es6": true,
+                "postcss": true,
+                "minified": true
+              },
+              "usingComponents": true,
+              "cloudfunctionRoot": "cloudfunctions/",
+              "permission": {
+                "scope.userLocation": {
+                  "desc": "你的位置信息将用于小程序位置接口的效果展示"
+                }
+              }
+            },
+            "app-plus": {
+              "usingComponents": true,
+              "screenOrientation": [
+                "portrait-primary"
+              ],
+              "splashscreen": {
+                "alwaysShowBeforeRender": true,
+                "waiting": true,
+                "autoclose": true,
+                "delay": 0
+              },
+              "modules": {},
+              "distribute": {
+                "android": {
+                  "packagename": "com.spacetime.imprint",
+                  "permissions": [
+                    "<uses-permission android:name=\"android.permission.INTERNET\" />",
+                    "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />"
+                  ]
+                },
+                "icons": {
+                  "android": {
+                    "mdpi": "static/app-icons/android-48.png",
+                    "hdpi": "static/app-icons/android-72.png",
+                    "xhdpi": "static/app-icons/android-96.png",
+                    "xxhdpi": "static/app-icons/android-144.png",
+                    "xxxhdpi": "static/app-icons/android-192.png"
+                  }
+                },
+                "ios": {
+                  "dSYMs": false
+                }
+              }
+            },
+            "h5": {
+              "devServer": {
+                "port": 4173,
+                "disableHostCheck": true
+              },
+              "title": "时空印记"
+            },
+            "fallbackLocale": "zh-Hans",
+            "vueVersion": "3"
+          },
+          "gradle": [
+            "versionCode 2028",
+            "        versionName \"2.1.5\""
+          ],
+          "updatesTop": {
+            "apkVersionName": "2.1.5",
+            "apkVersion": 2028,
+            "contentVersion": 2026121503
+          },
+          "apkPointer": {
+            "url": "apk/spacetime-2.1.4-2014.apk",
+            "sha256": "2b9381796d0b2c4de87512a5b6db400434c0178fa67aaffc236e5cbb7a16789f",
+            "size": 14139420
+          }
+        }
+      }
+    },
+    {
+      "id": "X215-R2-2",
+      "name": "205 件上架逐分类全量渲染（分批 12）与 118 新服饰覆盖；14 槽位各抽样 1 件试穿预览",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "头饰（headwear）全量渲染 34 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "头饰 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "发夹（hairClip）全量渲染 46 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "发夹 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "眼镜（glasses）全量渲染 15 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "眼镜 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "耳饰（ear）全量渲染 8 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "耳饰 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "面具（mask）全量渲染 9 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "面具 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "发色（hairColor）全量渲染 8 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "发色 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "上衣（top）全量渲染 13 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "上衣 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "下衣（bottom）全量渲染 8 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "下衣 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "鞋（shoes）全量渲染 8 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "鞋 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "背饰（back）全量渲染 23 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "背饰 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "手持（tool）全量渲染 20 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "手持 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "虹膜（iris）全量渲染 2 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "虹膜 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "徽章（badge）全量渲染 6 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "徽章 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "背景（bg）全量渲染 5 件不重不漏"
+        },
+        {
+          "ok": true,
+          "msg": "背景 状态分布与数据契约一致"
+        },
+        {
+          "ok": true,
+          "msg": "14 分类并集=205 件，与数据契约 205 个 id 完全一致"
+        },
+        {
+          "ok": true,
+          "msg": "118 件新服饰：117 件全部在架可见，mor-007 按设计隐藏"
+        },
+        {
+          "ok": true,
+          "msg": "mor-007(cw4-clip-flag) 不在任何分类 DOM 中"
+        },
+        {
+          "ok": true,
+          "msg": "头饰 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "头饰 抽样「全卡王冠」(achievement) 点「成就预览」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "发夹 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "发夹 抽样「东方红卫星发夹」(achievement) 点「成就预览」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "眼镜 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "眼镜 抽样「全三星镜」(achievement) 点「成就预览」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "耳饰 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "耳饰 抽样「叶脉垂坠耳饰」(achievement) 点「成就预览」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "面具 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "面具 抽样「幸运星面颊贴」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "发色 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "发色 抽样「墨黑」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "上衣 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "上衣 抽样「长袍」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "下衣 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "下衣 抽样「长裤」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "鞋 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "鞋 抽样「帆布鞋」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "背饰 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "背饰 抽样「披风」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "手持 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "手持 抽样「山河卷轴」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "虹膜 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "虹膜 抽样「星澜虹膜」(coins) 点「试穿」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "徽章 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "徽章 抽样「青铜时序徽」(achievement) 点「成就预览」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "背景 展开后首批有卡片"
+        },
+        {
+          "ok": true,
+          "msg": "背景 抽样「编年史卷」(suit) 点「套装预览」→ 试穿中/取消"
+        },
+        {
+          "ok": true,
+          "msg": "14 个槽位各抽样 1 件（14 个不同单品）"
+        },
+        {
+          "ok": true,
+          "msg": "14 槽位抽样试穿：mask↔glasses 互斥替换 1 件后 dock=已选 13 件 · 合计 1410 · 另有 5 件仅预览"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "union": 205,
+        "census": {
+          "headwear": {
+            "total": 34,
+            "rendered": 34,
+            "batches": [
+              12,
+              24,
+              34
+            ],
+            "states": {
+              "achievement": 19,
+              "coins": 13,
+              "pending": 1,
+              "review": 1
+            }
+          },
+          "hairClip": {
+            "total": 46,
+            "rendered": 46,
+            "batches": [
+              12,
+              24,
+              36,
+              46
+            ],
+            "states": {
+              "achievement": 38,
+              "review": 8
+            }
+          },
+          "glasses": {
+            "total": 15,
+            "rendered": 15,
+            "batches": [
+              12,
+              15
+            ],
+            "states": {
+              "achievement": 5,
+              "coins": 10
+            }
+          },
+          "ear": {
+            "total": 8,
+            "rendered": 8,
+            "batches": [
+              8
+            ],
+            "states": {
+              "achievement": 8
+            }
+          },
+          "mask": {
+            "total": 9,
+            "rendered": 9,
+            "batches": [
+              9
+            ],
+            "states": {
+              "achievement": 2,
+              "coins": 7
+            }
+          },
+          "hairColor": {
+            "total": 8,
+            "rendered": 8,
+            "batches": [
+              8
+            ],
+            "states": {
+              "coins": 8
+            }
+          },
+          "top": {
+            "total": 13,
+            "rendered": 13,
+            "batches": [
+              12,
+              13
+            ],
+            "states": {
+              "coins": 13
+            }
+          },
+          "bottom": {
+            "total": 8,
+            "rendered": 8,
+            "batches": [
+              8
+            ],
+            "states": {
+              "coins": 8
+            }
+          },
+          "shoes": {
+            "total": 8,
+            "rendered": 8,
+            "batches": [
+              8
+            ],
+            "states": {
+              "coins": 8
+            }
+          },
+          "back": {
+            "total": 23,
+            "rendered": 23,
+            "batches": [
+              12,
+              23
+            ],
+            "states": {
+              "achievement": 11,
+              "coins": 9,
+              "review": 3
+            }
+          },
+          "tool": {
+            "total": 20,
+            "rendered": 20,
+            "batches": [
+              12,
+              20
+            ],
+            "states": {
+              "achievement": 11,
+              "coins": 8,
+              "review": 1
+            }
+          },
+          "iris": {
+            "total": 2,
+            "rendered": 2,
+            "batches": [
+              2
+            ],
+            "states": {
+              "coins": 2
+            }
+          },
+          "badge": {
+            "total": 6,
+            "rendered": 6,
+            "batches": [
+              6
+            ],
+            "states": {
+              "achievement": 5,
+              "pending": 1
+            }
+          },
+          "bg": {
+            "total": 5,
+            "rendered": 5,
+            "batches": [
+              5
+            ],
+            "states": {
+              "suit": 5
+            }
+          }
+        },
+        "samples": [
+          {
+            "cat": "headwear",
+            "id": "crown-cards",
+            "name": "全卡王冠",
+            "state": "achievement",
+            "action": "成就预览",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "hairClip",
+            "id": "cw2-clip-satellite",
+            "name": "东方红卫星发夹",
+            "state": "achievement",
+            "action": "成就预览",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "glasses",
+            "id": "glass-star",
+            "name": "全三星镜",
+            "state": "achievement",
+            "action": "成就预览",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "ear",
+            "id": "cw2-ear-leaf",
+            "name": "叶脉垂坠耳饰",
+            "state": "achievement",
+            "action": "成就预览",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "mask",
+            "id": "b6-mask-lucky-star",
+            "name": "幸运星面颊贴",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "hairColor",
+            "id": "hc-ink",
+            "name": "墨黑",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "top",
+            "id": "top-robe",
+            "name": "长袍",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "bottom",
+            "id": "bot-pants",
+            "name": "长裤",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "shoes",
+            "id": "shoe-sneaker",
+            "name": "帆布鞋",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "back",
+            "id": "back-cape",
+            "name": "披风",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "tool",
+            "id": "history-scroll",
+            "name": "山河卷轴",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "iris",
+            "id": "b6-iris-galaxy",
+            "name": "星澜虹膜",
+            "state": "coins",
+            "action": "试穿",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "badge",
+            "id": "history-badge",
+            "name": "青铜时序徽",
+            "state": "achievement",
+            "action": "成就预览",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          },
+          {
+            "cat": "bg",
+            "id": "history-bg",
+            "name": "编年史卷",
+            "state": "suit",
+            "action": "套装预览",
+            "flag": "试穿中",
+            "trying": true,
+            "tryingTotal": 1
+          }
+        ],
+        "dockTxt": "已选 13 件 合计 1410 另有 5 件仅预览，不计入金额 清空 购买并穿戴·1410",
+        "conflictNote": "加入 mask b6-mask-lucky-star 时按 applyFaceConflicts 自动替换 glasses glass-star（既有互斥规则），故 14 槽位预览最终保留 13 件"
+      }
+    }
+  ],
+  "counts": {
+    "tests": 2,
+    "assertions": 73,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 2
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "at": "2026-12-20T12:12:50.974Z",
+      "url": "http://127.0.0.1:8976/static/images/home-active.png",
+      "method": "GET",
+      "resourceType": "image",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-12-20T12:12:50.974Z",
+      "url": "http://127.0.0.1:8976/static/images/profile.png",
+      "method": "GET",
+      "resourceType": "image",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-20T12:15:00.820Z",
+  "passed": true
+}

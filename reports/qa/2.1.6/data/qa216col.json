@@ -1,0 +1,384 @@
+{
+  "name": "qa216col",
+  "startedAt": "2026-12-20T15:36:42.386Z",
+  "environment": {
+    "commit": "c19831bf94daa9badae6d61984df418406a5e034"
+  },
+  "checks": [
+    {
+      "id": "QA216-F-09-companion-preview-430x932-dpr2",
+      "name": "③伙伴页旅途收藏预览三张（his-004 半两钱 / his-014 郑和宝船模型 / his-018 青铜爵）走 256 WebP，0 个旧 2D 请求",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旅途收藏预览 3 项"
+        },
+        {
+          "ok": true,
+          "msg": "三张为 半两钱 / 郑和宝船模型 / 青铜爵"
+        },
+        {
+          "ok": true,
+          "msg": "3 张 img src 均为 /static/collection-3d/v1.1/images/list-256/<id>.webp（256 WebP）"
+        },
+        {
+          "ok": true,
+          "msg": "无图片失败/重试占位"
+        },
+        {
+          "ok": true,
+          "msg": "三张 256 WebP 解码尺寸均 256×256"
+        },
+        {
+          "ok": true,
+          "msg": "请求仅 list-256 WebP（3 张）、0 个 /static/collect/ 旧 2D、0 detail-768"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "items": [
+          {
+            "name": "青铜爵",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-018.webp",
+            "hasRetry": false,
+            "w": 131.1,
+            "h": 76.8
+          },
+          {
+            "name": "郑和宝船模型",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-014.webp",
+            "hasRetry": false,
+            "w": 131.1,
+            "h": 76.8
+          },
+          {
+            "name": "半两钱",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-004.webp",
+            "hasRetry": false,
+            "w": 131.1,
+            "h": 76.8
+          }
+        ],
+        "dims": {
+          "青铜爵": {
+            "w": 256,
+            "h": 256
+          },
+          "郑和宝船模型": {
+            "w": 256,
+            "h": 256
+          },
+          "半两钱": {
+            "w": 256,
+            "h": 256
+          }
+        },
+        "requests": {
+          "list256": [
+            "his-018.webp",
+            "his-014.webp",
+            "his-004.webp"
+          ],
+          "old2d": [],
+          "detail": 0,
+          "total": 148
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        }
+      }
+    },
+    {
+      "id": "QA216-F-10-collection-consistent-430x932-dpr2",
+      "name": "③收藏页同样三件使用相同 256 WebP（与伙伴页预览一致）、0 个旧 2D 请求、无溢出",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "收藏页找到三件藏品格子"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页三件格子 img src 与伙伴页预览完全一致（list-256/<id>.webp）"
+        },
+        {
+          "ok": true,
+          "msg": "三件均为已拥有（非锁定占位）"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页请求 list-256 WebP 含三件、0 个旧 2D 请求、0 detail-768"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "cells": {
+          "半两钱": {
+            "name": "半两钱",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-004.webp",
+            "locked": false,
+            "w": 71.3,
+            "h": 113.3
+          },
+          "郑和宝船模型": {
+            "name": "郑和宝船模型",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-014.webp",
+            "locked": false,
+            "w": 71.3,
+            "h": 113.3
+          },
+          "青铜爵": {
+            "name": "青铜爵",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-018.webp",
+            "locked": false,
+            "w": 71.3,
+            "h": 113.3
+          }
+        },
+        "requests": {
+          "list256": [
+            "his-004.webp",
+            "his-001.webp",
+            "his-014.webp",
+            "his-018.webp"
+          ],
+          "old2d": [],
+          "detail": 0,
+          "total": 53
+        },
+        "doc": {
+          "sw": 430,
+          "inner": 430
+        }
+      }
+    },
+    {
+      "id": "QA216-F-09-companion-preview-375x812-dpr2",
+      "name": "③伙伴页旅途收藏预览三张（his-004 半两钱 / his-014 郑和宝船模型 / his-018 青铜爵）走 256 WebP，0 个旧 2D 请求",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "旅途收藏预览 3 项"
+        },
+        {
+          "ok": true,
+          "msg": "三张为 半两钱 / 郑和宝船模型 / 青铜爵"
+        },
+        {
+          "ok": true,
+          "msg": "3 张 img src 均为 /static/collection-3d/v1.1/images/list-256/<id>.webp（256 WebP）"
+        },
+        {
+          "ok": true,
+          "msg": "无图片失败/重试占位"
+        },
+        {
+          "ok": true,
+          "msg": "三张 256 WebP 解码尺寸均 256×256"
+        },
+        {
+          "ok": true,
+          "msg": "请求仅 list-256 WebP（3 张）、0 个 /static/collect/ 旧 2D、0 detail-768"
+        },
+        {
+          "ok": true,
+          "msg": "伙伴页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "items": [
+          {
+            "name": "青铜爵",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-018.webp",
+            "hasRetry": false,
+            "w": 114.3,
+            "h": 69.5
+          },
+          {
+            "name": "郑和宝船模型",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-014.webp",
+            "hasRetry": false,
+            "w": 114.3,
+            "h": 69.5
+          },
+          {
+            "name": "半两钱",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-004.webp",
+            "hasRetry": false,
+            "w": 114.3,
+            "h": 69.5
+          }
+        ],
+        "dims": {
+          "青铜爵": {
+            "w": 256,
+            "h": 256
+          },
+          "郑和宝船模型": {
+            "w": 256,
+            "h": 256
+          },
+          "半两钱": {
+            "w": 256,
+            "h": 256
+          }
+        },
+        "requests": {
+          "list256": [
+            "his-018.webp",
+            "his-014.webp",
+            "his-004.webp"
+          ],
+          "old2d": [],
+          "detail": 0,
+          "total": 148
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        }
+      }
+    },
+    {
+      "id": "QA216-F-10-collection-consistent-375x812-dpr2",
+      "name": "③收藏页同样三件使用相同 256 WebP（与伙伴页预览一致）、0 个旧 2D 请求、无溢出",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "收藏页找到三件藏品格子"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页三件格子 img src 与伙伴页预览完全一致（list-256/<id>.webp）"
+        },
+        {
+          "ok": true,
+          "msg": "三件均为已拥有（非锁定占位）"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页请求 list-256 WebP 含三件、0 个旧 2D 请求、0 detail-768"
+        },
+        {
+          "ok": true,
+          "msg": "收藏页无横向溢出"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "cells": {
+          "半两钱": {
+            "name": "半两钱",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-004.webp",
+            "locked": false,
+            "w": 62.2,
+            "h": 103
+          },
+          "郑和宝船模型": {
+            "name": "郑和宝船模型",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-014.webp",
+            "locked": false,
+            "w": 62.2,
+            "h": 103
+          },
+          "青铜爵": {
+            "name": "青铜爵",
+            "src": "./static/collection-3d/v1.1/images/list-256/his-018.webp",
+            "locked": false,
+            "w": 62.2,
+            "h": 103
+          }
+        },
+        "requests": {
+          "list256": [
+            "his-004.webp",
+            "his-001.webp",
+            "his-018.webp",
+            "his-014.webp"
+          ],
+          "old2d": [],
+          "detail": 0,
+          "total": 52
+        },
+        "doc": {
+          "sw": 375,
+          "inner": 375
+        }
+      }
+    },
+    {
+      "id": "QA216-F-11-unmapped-fallback",
+      "name": "③未映射件才回退旧 2D：100 件已映射藏品均解析为 list-256 WebP；未映射自定义件 kind=legacy-2d 且 src=item.asset（无 asset 回退 placeholder）",
+      "assertions": [
+        {
+          "ok": true,
+          "msg": "100 件真实藏品均为 mapped：list→list-256/<id>.webp、detail→detail-768/<id>.webp"
+        },
+        {
+          "ok": true,
+          "msg": "未映射件（带旧 asset）→ kind=legacy-2d、src=/static/collect/his-001.webp（回退旧 2D）"
+        },
+        {
+          "ok": true,
+          "msg": "未映射且无旧 asset → kind=legacy-2d、回退 placeholder.webp，不抛错"
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "detail": {
+        "total": 100,
+        "mapSize": 101,
+        "mappedBad": [],
+        "vList": {
+          "kind": "legacy-2d",
+          "src": "/static/collect/his-001.webp",
+          "sources": [
+            "/static/collect/his-001.webp",
+            "/static/collect/placeholder.webp"
+          ]
+        },
+        "vDetail": {
+          "kind": "legacy-2d",
+          "src": "/static/collect/his-001.webp"
+        },
+        "vNo": {
+          "kind": "legacy-2d",
+          "src": "/static/collect/placeholder.webp",
+          "sources": [
+            "/static/collect/placeholder.webp"
+          ]
+        }
+      }
+    }
+  ],
+  "counts": {
+    "tests": 5,
+    "assertions": 27,
+    "failedTests": 0,
+    "failedAssertions": 0,
+    "consoleErrors": 0,
+    "failedResponses": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "consoleErrors": [],
+  "failedResponses": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notes": [],
+  "finishedAt": "2026-12-20T15:37:08.170Z",
+  "passed": true
+}
